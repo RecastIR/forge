@@ -156,6 +156,19 @@ class ProcessExecution(unittest.TestCase):
         self.exercise("stack", "atomic_readonly", [(address, 1, memory(address, READ | WRITE, PERMISSION))])
         self.exercise("stack", "atomic_unaligned", [(1, 2, "unsupported")])
 
+    def test_dynamic_memcpy(self):
+        pe = Path(FIXTURES) / "crt-service-buffers.exe"
+        module = json.loads(run(FORGE, "inspect", pe, "--format", "json"))["modules"][0]
+        base = int(module["image_base_va"], 16)
+        sections = {s["name"]: base + int(s["rva"], 16) for s in module["sections"]}
+        src, dst = sections[".payload"], sections[".sink"]
+        self.exercise(pe, "copy_four", [(dst, src, f"return {dst}"),
+                                        (dst + 1, dst, f"return {dst + 1}"),
+                                        (dst, src + 10, memory(src + 12, READ, UNMAPPED)),
+                                        (src, dst, memory(src, WRITE, PERMISSION)),
+                                        (ENTRY_RSP - 2, src, memory(ENTRY_RSP, WRITE, STACK))],
+                      imports=[("msvcrt.dll", "memcpy")])
+
     def test_scalar_crosses_image_intervals(self):
         source = Path(FIXTURES) / "image.exe"
         module = json.loads(run(FORGE, "inspect", source, "--format", "json"))["modules"][0]

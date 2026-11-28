@@ -22,6 +22,9 @@ crt-app-type-fatal-gui.exe
 crt-app-type-fatal-unusual.exe
 crt-app-type-gui.exe
 crt-argument-heap.exe
+crt-argv-copy.exe
+crt-argv-strlen.exe
+crt-service-buffers.exe
 crt-initterm-nested_table.exe
 crt-initterm-spill.exe
 crt-initterm-terminal.exe

@@ -691,8 +691,10 @@ namespace {
         uint64_t claim = 0;
         const forge_rt_image_region rows[]{
             {base, left.size(), left.data(), FORGE_RT_READ, nullptr},
-            {base + 8, right.size(), right.data(), FORGE_RT_READ, nullptr},
-            {base + 16, output.size(), output.data(), readWrite, &claim},
+            {base + 8, 2, left.data(), FORGE_RT_READ, nullptr},
+            {base + 10, 2, right.data() + 2, FORGE_RT_READ, nullptr},
+            {base + 16, 2, output.data(), readWrite, &claim},
+            {base + 18, 2, output.data() + 2, readWrite, &claim},
         };
         const forge_rt_image image{base, 32, rows, std::size(rows)};
         auto instance = createInstance();
@@ -734,6 +736,7 @@ namespace {
         REQUIRE(word == base + 16 && output == right);
         expectFault(fault, {1, 2, 3});
 
+        word = 987;
         order = 987;
         REQUIRE(forge_rt_msvcrt_strcmp(rt, thread, base + 4, 0, &order, &fault) ==
                 FORGE_RT_GUEST_FAULT);
@@ -742,14 +745,21 @@ namespace {
         REQUIRE(forge_rt_msvcrt_memcpy(rt, thread, base + 17, base, 4, &word, &fault) ==
                 FORGE_RT_GUEST_FAULT);
         expectFault(fault, {base + 20, FORGE_RT_WRITE, FORGE_RT_FAULT_UNMAPPED});
-        REQUIRE(word == base + 16 && output == right);
+        REQUIRE(word == 987 && output == right);
         REQUIRE(forge_rt_msvcrt_memcpy(rt, thread, base + 16, base + 2, 4, &word, &fault) ==
                 FORGE_RT_GUEST_FAULT);
         expectFault(fault, {base + 4, FORGE_RT_READ, FORGE_RT_FAULT_UNMAPPED});
-        REQUIRE(word == base + 16 && output == right);
+        REQUIRE(word == 987 && output == right);
         REQUIRE(forge_rt_msvcrt_strlen(rt, thread, 0, &word, &fault) == FORGE_RT_GUEST_FAULT);
         expectFault(fault, {0, FORGE_RT_READ, FORGE_RT_FAULT_UNMAPPED});
-        REQUIRE(word == base + 16);
+        REQUIRE(word == 987);
+        REQUIRE(forge_rt_msvcrt_memcpy(rt, thread, base + 17, base + 16, 3, &word, &fault) ==
+                FORGE_RT_OK);
+        const std::array<uint8_t, 4> overlapped{0x80, 0x80, 2, 7};
+        REQUIRE(word == base + 17 && output == overlapped);
+        REQUIRE(forge_rt_msvcrt_memcpy(rt, thread, 1, 0, 0, &word, &fault) == FORGE_RT_OK);
+        REQUIRE(word == 1 && output == overlapped);
+
         uint32_t lastError = 0;
         REQUIRE(forge_rt_get_last_error(rt, thread, &lastError) == FORGE_RT_OK && lastError == 42);
         REQUIRE(active.leave() == FORGE_RT_OK);

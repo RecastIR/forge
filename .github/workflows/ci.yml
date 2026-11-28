@@ -353,6 +353,8 @@ jobs:
           echo "app_type=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-bounded-call executables
           echo "bounded_call=success" >> "$GITHUB_OUTPUT"
+          python -B tests/integration/test_executable.py windows-guest-buffers executables
+          echo "guest_buffers=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-tail-jump executables
           echo "tail_jump=success" >> "$GITHUB_OUTPUT"
           # A writable parent stdin must never receive a guest fwrite.

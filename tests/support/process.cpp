@@ -98,6 +98,7 @@ int main(int argc, char **argv) {
     require(argc >= 4 && argc % 2 == 0, "arguments");
     failGetter = std::string_view(argv[1]) == "fail-get";
     const bool console = std::string_view(argv[1]) == "console";
+    const bool guestArgs = std::string_view(argv[1]) == "argv";
     const auto *artifact = forge_lifted_artifact();
     require(artifact && artifact == forge_lifted_artifact(), "stable artifact");
     std::printf("entry %" PRIu64 " %" PRIu64 " %" PRIu64 "\n", artifact->base, artifact->entryRva,
@@ -113,13 +114,21 @@ int main(int argc, char **argv) {
         forge_rt_process *raw = nullptr;
         require(forge_rt_process_create(FORGE_RT_ABI_VERSION, &raw) == FORGE_RT_OK, "create");
         processes.emplace_back(raw, forge_rt_process_destroy);
-        require(forge_rt_process_register(raw, artifact) == FORGE_RT_OK, "register");
+        const forge_rt_process_startup startup{nullptr, 2, &argv[i], 0, nullptr};
+        const auto status = guestArgs
+                                ? forge_rt_process_register_with_startup(raw, artifact, &startup)
+                                : forge_rt_process_register(raw, artifact);
+        require(status == FORGE_RT_OK, "register");
     }
 
     for (size_t i = 0; i < processes.size(); ++i) {
         int64_t rcx = 0, rdx = 0;
-        require(parse_operand(argv[2 + 2 * i], &rcx) && parse_operand(argv[3 + 2 * i], &rdx),
-                "input pair");
+
+        if (!guestArgs) {
+            require(parse_operand(argv[2 + 2 * i], &rcx) && parse_operand(argv[3 + 2 * i], &rdx),
+                    "input pair");
+        }
+
         const forge_rt_entry_inputs inputs{static_cast<uint64_t>(rcx), static_cast<uint64_t>(rdx)};
         forge_rt_process_result result{};
         require(forge_rt_process_run(processes[i].get(), rcx || rdx ? &inputs : nullptr, &result) ==

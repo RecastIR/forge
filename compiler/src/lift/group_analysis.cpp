@@ -173,9 +173,11 @@ namespace forge::x86 {
           public:
             FunctionAnalyzer(const RecoveredFunctionGroup &group, uint32_t rva,
                              const InstructionOperands &operands, ImageMemory &imageMemory,
-                             FunctionPlan &plan, const std::vector<uint32_t> &terminationTargets)
+                             FunctionPlan &plan, const std::vector<uint32_t> &terminationTargets,
+                             bool managedProcess)
                 : group(group), function(group.function(rva)), rva(rva), operands(operands),
-                  imageMemory(imageMemory), plan(plan), terminationTargets(terminationTargets) {}
+                  imageMemory(imageMemory), plan(plan), terminationTargets(terminationTargets),
+                  managedProcess(managedProcess) {}
 
             void summarizeFunction(FunctionFlow &flow);
             void analyzeAddresses(CallAddresses &calls);
@@ -192,6 +194,7 @@ namespace forge::x86 {
             ImageMemory &imageMemory;
             FunctionPlan &plan;
             const std::vector<uint32_t> &terminationTargets;
+            bool managedProcess;
             AddressFact entryAddresses;
             bool callbackFrame = false;
             std::map<uint32_t, AddressFacts> blockAddresses;
@@ -676,7 +679,7 @@ namespace forge::x86 {
                 }
 
                 // A failed allocation plus the same nonzero offset could alias PE data
-                // at a low guest base. Such a string still requires image provenance.
+                // at a low guest base. Include eligible image bytes in that case.
                 const auto offset = address.allocationOffset();
                 const bool heapString = arg.extent == win64::Extent::CString && arg.size &&
                                         offset && !imageMemory.containsImageAddress(*offset);
@@ -687,6 +690,10 @@ namespace forge::x86 {
 
                 const auto &step = *function.instructionContaining(site.instruction);
                 if (!address.known()) {
+                    if (managedProcess && imageMemory.selectDynamicServiceArgument(step, arg)) {
+                        continue;
+                    }
+
                     step.reject(FailureCode::ImageMemory,
                                 "argument " + std::to_string(i + 1) + " to " +
                                     std::string(binding.name) +
@@ -1143,7 +1150,8 @@ namespace forge::x86 {
         for (const auto &[address, function] : group.functions()) {
             auto &analyzer = analyzers
                                  .try_emplace(address, group, address, operands, image,
-                                              result.functions[address], terminationTargets)
+                                              result.functions[address], terminationTargets,
+                                              output == LiftOutput::ProcessArtifact)
                                  .first->second;
             analyzer.summarizeFunction(result.flows[address]);
             result.stack |= analyzer.accessesMemory;

@@ -72,6 +72,7 @@ namespace forge::x86 {
         void checkStackMapping(const Step &step) const;
         void addressTaken(const Step &step, uint64_t va);
         void formattedInputs(const Step &step, llvm::ArrayRef<uint64_t> formats);
+        bool selectDynamicServiceArgument(const Step &step, const win64::Argument &argument);
         void serviceArgument(const Step &step, uint64_t va, const win64::Argument &argument,
                              std::optional<uint64_t> size);
 
@@ -106,7 +107,7 @@ namespace forge::x86 {
         std::optional<std::vector<RvaRange>> importWrites;
         uint64_t loadBase;
         llvm::StringRef executableHeaders;
-        const Step *formattedRead = nullptr;
+        const Step *serviceRead = nullptr;
         const Step *indirectRead = nullptr;
         const Step *indirectWrite = nullptr;
         bool overlapsStack;

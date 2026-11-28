@@ -51,6 +51,14 @@ def console_image(name):
     return FIXTURES / ("hello.exe" if name == "hello" else f"console-{name}.exe")
 
 
+# Lengths count guest bytes and exclude the NUL. Copy checks include the NUL.
+GUEST_BUFFER_CASES = {
+    "crt-argv-strlen.exe": [(("",), 0), (("a",), 1), (("four",), 4), (("two words",), 9)],
+    "crt-argv-copy.exe": [(("", "replacement"), 42), (("two words", "x"), 42), (("first", ""), 42)],
+    "crt-service-buffers.exe": [((), 11)],
+}
+
+
 def amsg_observations(reference, cases=AMSG_CASES):
     directory = Path(__file__).resolve().parents[1] / "differential/fixtures/startup/amsg-exit"
     with ZipFile(directory / f"{reference}-raw.zip") as archive:
@@ -325,25 +333,6 @@ class StartupAdmission(Workspace):
         struct.pack_into("<Q", data, Layout(data).opt + 24, 0)
         self.reject(data, "EXECUTABLE_UNSUPPORTED_STARTUP", "null guest address")
 
-    def test_unproved_heap_string_offsets(self):
-        original = (FIXTURES / "crt-puts-heap.exe").read_bytes()
-        allocate = bytes.fromhex("b9 08000000")
-        store_and_lea = bytes.fromhex("c703 41424300 488d4b01")
-        calloc_sizes = bytes.fromhex("b9 02000000 ba 04000000")
-        self.assertEqual(original.count(allocate), 1)
-        self.assertEqual(original.count(store_and_lea), 1)
-        self.assertEqual(original.count(calloc_sizes), 1)
-        for case, data, base in (
-            ("one past allocation", original.replace(store_and_lea, store_and_lea[:-1] + b"\x08"), None),
-            ("unknown size", original.replace(allocate, bytes.fromhex("4889d1 9090")), None),
-            ("overflowing product", original.replace(calloc_sizes, bytes.fromhex("48c7c1 fdffffff 4889ca")), None),
-            ("narrowed pointer", original.replace(store_and_lea, bytes.fromhex("c703 41424300 90 8d4b01")), None),
-            ("null plus offset in image", original.replace(allocate, bytes.fromhex("b9 00000200"))
-             .replace(store_and_lea, bytes.fromhex("909090 488d8b 00200100")), 0x10000),
-        ):
-            with self.subTest(case=case):
-                self.reject(data, "LIFT_IMAGE_MEMORY", "argument 1 to puts requires proven", guest_base=base)
-
     def test_loader_requirements(self):
         for name, reason in (("manifest", "manifest"), ("integrity", "signature verification")):
             with self.subTest(name=name):
@@ -541,16 +530,6 @@ class Readiness(Workspace):
         self.assertNotIn("branch_target", evidence)
         self.assertEqual(evidence["unresolved_calls"], [
             {"caller_rva": hex(root), "instruction_rva": hex(site + 7), "target_rva": hex(first)}])
-
-    def test_initializer_spill_with_reachable_callback(self):
-        data = bytearray((FIXTURES / "crt-initterm-spill.exe").read_bytes())
-        layout = Layout(data)
-        offset = data.index(bytes.fromhex("488d15"), layout.file_offset(entry(data)))
-        # Extend the first empty range over the NULL and the relocated callback.
-        struct.pack_into("<i", data, offset + 3, struct.unpack_from("<i", data, offset + 3)[0] + 16)
-        diagnostic = self.reject(data)
-        self.assertEqual(diagnostic["code"], "LIFT_IMAGE_MEMORY")
-        self.assertIn("argument 1 to strlen requires proven", diagnostic["message"])
 
     def test_initializer_refptr_requires_complete_virtual_qword(self):
         data, refs = initializer_zero_tail()
@@ -1577,29 +1556,13 @@ class Readiness(Workspace):
                 self.assertEqual(diagnostic["code"], "LIFT_IMAGE_MEMORY", diagnostic)
                 self.assertEqual(diagnostic["context"]["instruction_rva"], hex(root + 2))
 
-    def test_transformed_service_pointer_loses_provenance(self):
-        data = bytearray((FIXTURES / "crt-argument-heap.exe").read_bytes())
-        layout = Layout(data)
-        start = layout.file_offset(entry(data))
-        # This strlen call accepts a guest pointer returned by GetCommandLineA.
-        # Replacing MOV RCX,RAX with LEA ECX,[RAX+1] changes both its value and width.
-        copy = bytes.fromhex("48 89 c1 ff 15")
-        off = data.index(copy, start)
-        data[off:off + 3] = bytes.fromhex("8d 48 01")
-        diagnostic = self.reject(data)
-        self.assertEqual(diagnostic["code"], "LIFT_IMAGE_MEMORY", diagnostic)
-        self.assertIn("argument 1 to strlen", diagnostic["message"])
-
-    def test_crt_argv_string_service_boundary(self):
-        data = (FIXTURES / "crt-argv-strlen.exe").read_bytes()
-        diagnostic = self.reject(data)
-        self.assertEqual(diagnostic["code"], "LIFT_IMAGE_MEMORY", diagnostic)
-        self.assertIn("argument 1 to strlen requires proven", diagnostic["message"])
-        root = entry(data)
-        start = Layout(data).file_offset(root)
-        # The call follows MOV RCX,[RDX+8], which loads argv[1].
-        load = data.index(bytes.fromhex("48 8b 4a 08 ff 15"), start)
-        self.assertEqual(diagnostic["context"]["instruction_rva"], hex(root + load - start + 4))
+    def test_heap_size_from_undefined_entry_register(self):
+        data = (FIXTURES / "crt-puts-heap.exe").read_bytes()
+        allocate = bytes.fromhex("b9 08000000")
+        self.assertEqual(data.count(allocate), 1)
+        # RDX at a PE entry has no defined input value.
+        diagnostic = self.reject(data.replace(allocate, bytes.fromhex("4889d1 9090")))
+        self.assertEqual(diagnostic["code"], "LIFT_UNDEFINED_REGISTER")
 
     def test_managed_services_require_process(self):
         for pe, name in ((image("top-level-filter"), "SetUnhandledExceptionFilter"),
@@ -1699,6 +1662,12 @@ class Reference(Workspace):
         shutil.copyfile(source, pe)
         result = execute(reference_environment(suite)["container_image_id"], pe, list(args))
         return result.exit_code, result.stdout, result.stderr
+
+    def test_dynamic_buffers(self):
+        for name, cases in GUEST_BUFFER_CASES.items():
+            for args, code in cases:
+                with self.subTest(pe=name, args=args):
+                    self.assertEqual(self.capture(FIXTURES / name, args), (code, b"", b""))
 
     def test_executables(self):
         headers = image("headers")
@@ -1802,36 +1771,44 @@ class WindowsComparison(unittest.TestCase):
 
 
 class WindowsExecutable(unittest.TestCase):
-    def check_image(self, name, expected=(42, b"", b"")):
-        pe = image(name).resolve()
+    def check_image(self, pe, expected=(42, b"", b""), args=()):
+        pe = pe.resolve()
         manifest = FIXTURES / "SHA256SUMS"
         self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), os.environ["PE_MANIFEST_SHA256"])
         digest = hashlib.sha256(pe.read_bytes()).hexdigest()
         self.assertIn(f"{digest}  {pe.name}", manifest.read_text().splitlines())
-        result = subprocess.run([pe], capture_output=True, timeout=10)
-        print(f"{pe.name} sha256={digest} exit={result.returncode} stdout={result.stdout.hex()} stderr={result.stderr.hex()}")
+        result = subprocess.run([pe, *args], capture_output=True, timeout=10)
+        print(f"{pe.name} sha256={digest} args={args!r} exit={result.returncode} stdout={result.stdout.hex()} stderr={result.stderr.hex()}")
         self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
 
 
 class WindowsTailJump(WindowsExecutable):
     def test_tail_jump(self):
-        self.check_image("tail-jump")
-        self.check_image("forward-args")
+        self.check_image(image("tail-jump"))
+        self.check_image(image("forward-args"))
         for name, expected in IMPORT_TAIL.items():
             with self.subTest(image=name):
-                self.check_image(name, expected)
+                self.check_image(image(name), expected)
 
 
 class WindowsBoundedCall(WindowsExecutable):
     def test_branch_proofs(self):
         for name in ("branch-proof", "branch-boundaries"):
             with self.subTest(name=name):
-                self.check_image(name)
+                self.check_image(image(name))
 
     def test_bounded_call(self):
-        self.check_image("forward-call")
-        self.check_image("bounded-call")
-        self.check_image("bounded-cleanup")
+        self.check_image(image("forward-call"))
+        self.check_image(image("bounded-call"))
+        self.check_image(image("bounded-cleanup"))
+
+
+class WindowsGuestBuffers(WindowsExecutable):
+    def test_dynamic_buffers(self):
+        for name, cases in GUEST_BUFFER_CASES.items():
+            for args, code in cases:
+                with self.subTest(pe=name, args=args):
+                    self.check_image(FIXTURES / name, (code, b"", b""), args)
 
 
 class WindowsStartup(unittest.TestCase):
@@ -2715,32 +2692,40 @@ class Console(Workspace):
         sentinel = layout.file_offset(symbols["argc_sentinel"])
         self.assertEqual(original[value:value+3], bytes.fromhex("488d05"))
         self.assertEqual(original[sentinel:sentinel+4], bytes.fromhex("c7442428"))
+        mode_rva = symbols["argument_value"] + 7 + struct.unpack_from("<i", original, value + 3)[0]
+        mode_va = struct.unpack_from("<Q", original, layout.opt + 24)[0] + mode_rva
         for target in (wrapper, thunk):
-            for arg in ("pointer", "null", "newmode", "partial"):
+            for arg in ("pointer", "null", "newmode", "partial", "partial_same", "uninitialized"):
                 with self.subTest(target=hex(target), argument=arg):
                     data = bytearray(original)
                     struct.pack_into("<i", data, layout.file_offset(invoke) + 1, target - invoke - 5)
                     if arg == "null":
                         data[value:value+7] = bytes.fromhex("31c0") + b"\x90" * 5
                     elif arg == "newmode":
-                        origin = symbols["argument_value"]
-                        mode = origin + 7 + struct.unpack_from("<i", data, value + 3)[0]
-                        struct.pack_into("<I", data, layout.file_offset(mode), 1)
-                    elif arg == "partial":
-                        # Overwrite the high DWORD of the fifth argument.
+                        struct.pack_into("<I", data, layout.file_offset(mode_rva), 1)
+                    elif arg in ("partial", "partial_same"):
+                        # Redirect the sentinel store to the high DWORD of the fifth argument.
                         data[sentinel + 3] = 36
+                        if arg == "partial_same":
+                            struct.pack_into("<I", data, sentinel + 4, mode_va >> 32)
+                    elif arg == "uninitialized":
+                        # Store EAX only. The high DWORD of the fifth argument was never written.
+                        self.assertEqual(data[value+7:value+12], bytes.fromhex("4889442420"))
+                        data[value+7] = 0x40
                     pe = self.dir / "forward.exe"
                     pe.write_bytes(data)
-                    diagnostic = self.compile(pe, success=arg != "partial")
-                    if arg == "partial":
-                        self.assertEqual(diagnostic["code"], "LIFT_IMAGE_MEMORY")
-                        self.assertIn("argument 5 to __getmainargs", diagnostic["message"])
-                    else:
-                        result = self.program()
-                        expected = (42, b"", b"")
-                        if arg == "newmode":
-                            expected = (125, b"", b"forge: unsupported MSVCRT __getmainargs new-handler mode\n")
-                        self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
+                    self.compile(pe)
+                    result = self.program()
+                    expected = (42, b"", b"")
+                    if arg == "newmode":
+                        expected = (125, b"", b"forge: unsupported MSVCRT __getmainargs new-handler mode\n")
+                    elif arg == "uninitialized":
+                        expected = (125, b"", b"forge: guest memory fault address=0x70000fb4 access=1 reason=4\n")
+                    elif arg == "partial":
+                        # All eight bytes were initialized. This store replaces their high half.
+                        address = (0xffffffff << 32) | (mode_va & 0xffffffff)
+                        expected = (125, b"", f"forge: guest memory fault address={address:#x} access=1 reason=2\n".encode())
+                    self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
 
     def test_import_tail(self):
         for name, expected in IMPORT_TAIL.items():
@@ -3357,6 +3342,180 @@ class Native(Workspace):
         rebased = run(self.output)
         self.assertEqual((rebased.returncode, rebased.stdout, rebased.stderr), (42, "", ""))
 
+    def test_unproved_heap_string_offsets(self):
+        original = (FIXTURES / "crt-puts-heap.exe").read_bytes()
+        allocate = bytes.fromhex("b9 08000000")
+        store_and_lea = bytes.fromhex("c703 41424300 488d4b01")
+        calloc_sizes = bytes.fromhex("b9 02000000 ba 04000000")
+        self.assertEqual(original.count(allocate), 1)
+        self.assertEqual(original.count(store_and_lea), 1)
+        self.assertEqual(original.count(calloc_sizes), 1)
+        for case, data, base, expected in (
+            ("one past allocation", original.replace(store_and_lea, store_and_lea[:-1] + b"\x08"), None,
+             (125, b"", b"forge: guest memory fault address=0x20018 access=1 reason=2\n")),
+            ("overflowing product", original.replace(calloc_sizes, bytes.fromhex("48c7c1 fdffffff 4889ca")),
+             None, (1, b"BC\r\n", b"")),
+            ("narrowed pointer", original.replace(store_and_lea, bytes.fromhex("c703 41424300 90 8d4b01")),
+             None, (0, b"BC\r\nBC\r\n", b"")),
+            ("null plus offset in image", original.replace(allocate, bytes.fromhex("b9 00000200"))
+             .replace(store_and_lea, bytes.fromhex("909090 488d8b 00200100")), 0x10000, (0, b"\r\nBC\r\n", b"")),
+        ):
+            with self.subTest(case=case):
+                source = self.dir / "offset.exe"
+                source.write_bytes(data)
+                if base is None:
+                    self.compile(source)
+                else:
+                    run(CONTRACT, "--guest-base", hex(base), source, self.output,
+                        OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
+
+    def test_initializer_spill_with_reachable_callback(self):
+        data = bytearray((FIXTURES / "crt-initterm-spill.exe").read_bytes())
+        layout = Layout(data)
+        offset = data.index(bytes.fromhex("488d15"), layout.file_offset(entry(data)))
+        # Extend the first empty range over the NULL and the relocated callback.
+        struct.pack_into("<i", data, offset + 3, struct.unpack_from("<i", data, offset + 3)[0] + 16)
+        source = self.dir / "initializer.exe"
+        source.write_bytes(data)
+        self.compile(source)
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (2, b"", b""))
+
+    def test_narrowed_command_line_pointer(self):
+        data = bytearray((FIXTURES / "crt-argument-heap.exe").read_bytes())
+        layout = Layout(data)
+        start = layout.file_offset(entry(data))
+        # This strlen call accepts a guest pointer returned by GetCommandLineA.
+        # Replacing MOV RCX,RAX with LEA ECX,[RAX+1] changes both its value and width.
+        copy = bytes.fromhex("48 89 c1 ff 15")
+        off = data.index(copy, start)
+        data[off:off + 3] = bytes.fromhex("8d 48 01")
+        source = self.dir / "transformed.exe"
+        source.write_bytes(data)
+        self.compile(source)
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (41, b"", b""))
+
+    def test_dynamic_buffers(self):
+        for name, cases in GUEST_BUFFER_CASES.items():
+            source = self.dir / name
+            shutil.copyfile(FIXTURES / name, source)
+            context = self.compile(source)["context"]
+            if name == "crt-argv-copy.exe":
+                self.assertEqual([t["import_symbol"] for t in context["tail_transfers"]], ["strlen"])
+            source.unlink()
+            for args, code in cases:
+                with self.subTest(pe=name, args=args):
+                    result = subprocess.run([self.output, *args], capture_output=True, timeout=10)
+                    self.assertEqual((result.returncode, result.stdout, result.stderr), (code, b"", b""))
+
+        for name in GUEST_BUFFER_CASES:
+            pe = FIXTURES / name
+            run(CONTRACT, "--guest-base", "0x180000000", pe, self.output, OPT, LLC,
+                "/usr/bin/xcrun", *LINK, check=True)
+            args, code = GUEST_BUFFER_CASES[name][-1]
+            result = run(self.output, *args)
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (code, "", ""))
+
+        pe = FIXTURES / "crt-argv-strlen.exe"
+        obj = self.dir / "argv.o"
+        run(CONTRACT, pe, "--object", obj, OPT, LLC, check=True)
+        _, runtime, sdk, *flags = LINK
+        run("/usr/bin/xcrun", "--sdk", sdk, "clang++", "-arch", "arm64", *flags,
+            PROCESS_HARNESS, obj, runtime, "-o", self.output, check=True)
+        result = run(self.output, "argv", "two words", "", "four", "", check=True)
+        self.assertEqual(result.stdout.splitlines()[-2:], ["return 9", "return 4"])
+        self.assertEqual(result.stderr, "")
+
+    def test_service_buffer_image_selection(self):
+        original, symbols = bounded_fixture(FIXTURES / "crt-service-buffers.exe")
+        layout = Layout(original)
+        payload = next(rva for _, rva, _, _ in layout.sections
+                       if original.startswith(b".payload", layout.section_header(rva)))
+        sink = next(rva for _, rva, _, _ in layout.sections
+                    if original.startswith(b".sink\0", layout.section_header(rva)))
+        base = struct.unpack_from("<Q", original, layout.opt + 24)[0]
+        source = self.dir / "selection.exe"
+
+        for name, code in (("static_read", 11), ("write_only", 42), ("zero_count", 1),
+                           ("replace_spill", 11), ("released", 125), ("protect_write", 125)):
+            with self.subTest(name=name):
+                data = bytearray(original)
+                struct.pack_into("<I", data, layout.opt + 16, symbols[name])
+                if name in ("write_only", "zero_count", "static_read"):
+                    # A dynamic output requires writable data only. A known zero count
+                    # selects neither direction, even when both pointer values are unknown.
+                    Layout(data).add_unused_section(32 << 20, 0x40000040)
+                    if name == "zero_count":
+                        Layout(data).add_unused_section(256 << 20, 0xc0000080)
+                source.write_bytes(data)
+                self.compile(source)
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout), (code, b""))
+                if name == "released":
+                    self.assertRegex(result.stderr,
+                                     rb"^forge: guest memory fault address=0x[1-9a-f][0-9a-f]* access=1 reason=2\n$")
+                elif name == "protect_write":
+                    fault = f"forge: guest memory fault address={base + sink:#x} access=2 reason=3\n"
+                    self.assertEqual(result.stderr, fault.encode())
+                else:
+                    self.assertEqual(result.stderr, b"")
+
+        # LEA ECX truncates a relocated VA at the preferred base. At a low
+        # base the same operation produces a pointer one byte into the string.
+        data = bytearray(original)
+        struct.pack_into("<I", data, layout.opt + 16, symbols["narrow_read"])
+        source.write_bytes(data)
+        self.compile(source)
+        result = self.program()
+        truncated = (base + payload + 1) & 0xffffffff
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (125, b"", f"forge: guest memory fault address={truncated:#x} access=1 reason=2\n".encode()))
+        run(CONTRACT, "--guest-base", "0x10000000", source, self.output, OPT, LLC,
+            "/usr/bin/xcrun", *LINK, check=True)
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (10, b"", b""))
+
+        # Copying incoming RBX can preserve its opaque identity. A native buffer
+        # argument must consume concrete bytes even if the numeric bits are mapped.
+        data = bytearray(original)
+        start = layout.file_offset(entry(original))
+        load = data.index(bytes.fromhex("488b0d"), start, start + 32)
+        self.assertEqual(data[load+7:load+9], bytes.fromhex("ff15"))
+        data[load:load+7] = bytes.fromhex("4889d9") + b"\x90" * 4
+        source.write_bytes(data)
+        self.compile(source)
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (125, b"", b"forge: guest ABI fault\n"))
+
+        # A reserve-only section descriptor cannot satisfy this read's backing budget.
+        data = bytearray(original)
+        Layout(data).add_unused_section(32 << 20, 0x40000040)
+        source.write_bytes(data)
+        self.output.write_bytes(b"previous artifact")
+        diagnostic = self.compile(source, success=False)
+        self.assertEqual(diagnostic["code"], "LIFT_IMAGE_MEMORY")
+        self.assertIn("module limit for immutable extent", diagnostic["message"])
+        self.assertEqual(self.output.read_bytes(), b"previous artifact")
+
+        # Retarget just the relocated cell. The service is the only consumer of
+        # these bytes, and does not select the executable section as data.
+        field = next(rva for rva in layout.dir64_fields()
+                     if struct.unpack_from("<Q", original, layout.file_offset(rva))[0] == base + payload)
+        iat, _ = layout.directory(12)
+        for target in (entry(original), iat):
+            with self.subTest(target=hex(target)):
+                data = bytearray(original)
+                struct.pack_into("<Q", data, layout.file_offset(field), base + target)
+                source.write_bytes(data)
+                self.compile(source)
+                result = self.program()
+                fault = f"forge: guest memory fault address={base + target:#x} access=1 reason=2\n"
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (125, b"", fault.encode()))
+
     def test_crt_arguments_and_heap(self):
         self.compile(FIXTURES / "crt-argument-heap.exe")
         for args, expected in (([], 41), (["*example"], 42), (["another value"], ord("a"))):
@@ -3586,6 +3745,7 @@ if __name__ == "__main__":
         sys.exit(77)
     suites = {"compiler": ("Portable", "StartupAdmission"), "object": ("Object",),
               "readiness": ("Readiness",), "native": ("Native", "Console"), "reference": ("Reference",),
+              "windows-guest-buffers": ("WindowsGuestBuffers",),
               "windows-cmp16mi": ("WindowsComparison",), "windows-app-type": ("WindowsAppType",),
               "windows-bounded-call": ("WindowsBoundedCall",), "windows-tail-jump": ("WindowsTailJump",), "windows-startup": ("WindowsStartup",)}
     unittest.main(argv=[__file__, *suites[MODE]], verbosity=2)

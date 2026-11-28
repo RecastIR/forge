@@ -259,6 +259,15 @@ entry:
               exports=["argument_value", "argc_sentinel", "invoke", "forward"])
         image("crt-argv-strlen.exe", argv_strlen,
               [("msvcrt.dll", name) for name in ("__getmainargs", "strlen")])
+        copy_def = work / "copy.def"
+        copy_def.write_text("LIBRARY msvcrt.dll\nEXPORTS\nmemcpy\n")
+        run(dlltool, "-m", "i386:x86-64", "-d", copy_def, "-l", "copy.lib")
+        copy_libs = ["msvcrt.dll.lib", "copy.lib"]
+        image("crt-argv-copy.exe", (sources / "crt-argv-copy.s").read_text(), link_flags=copy_libs)
+        image("crt-service-buffers.exe", (sources / "crt-service-buffers.s").read_text(),
+              link_flags=[*copy_libs, "memory.lib"],
+              exports=["static_read", "write_only", "zero_count", "released", "copy_four",
+                       "replace_spill", "protect_write", "narrow_read"])
         image("crt-argument-heap.exe", (sources / "crt-argument-heap.s").read_text(),
               [("msvcrt.dll", name) for name in ("__getmainargs", "calloc", "free", "strlen",
                                                  "_fmode", "_commode", "__initenv", "_acmdln")] +

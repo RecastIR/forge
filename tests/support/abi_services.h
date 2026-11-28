@@ -55,6 +55,7 @@ namespace forge::test {
         setLastError,
         getLastError,
         stringLength,
+        crtMemcpy,
         crtSetAppType,
         crtAmsgExit,
         bind<Value::I64, i32, u32>("forgeabi.dll", "Pair", LastError::Preserve,

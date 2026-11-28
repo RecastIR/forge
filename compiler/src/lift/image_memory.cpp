@@ -666,13 +666,13 @@ namespace forge::x86 {
     }
 
     void ImageMemory::formattedInputs(const Step &step, ArrayRef<uint64_t> formats) {
-        if (formattedRead) {
+        if (serviceRead) {
             return;
         }
 
         // An unknown format can consume a slot containing a pointer to any eligible PE data.
         if (formats.empty()) {
-            formattedRead = &step;
+            serviceRead = &step;
             return;
         }
 
@@ -681,12 +681,37 @@ namespace forge::x86 {
             const auto extent =
                 contiguousInputExtent(va - loadBase, format.size, InputScan::LiteralFormat);
             if (!extent.literal) {
-                formattedRead = &step;
+                serviceRead = &step;
                 return;
             }
 
             serviceArgument(step, va, format, extent.size);
         }
+    }
+
+    bool ImageMemory::selectDynamicServiceArgument(const Step &step,
+                                                   const win64::Argument &argument) {
+        switch (argument.extent) {
+        case win64::Extent::Fixed:
+        case win64::Extent::CountArgument:
+        case win64::Extent::ElementProduct:
+        case win64::Extent::CString:
+            break;
+        default:
+            return false;
+        }
+
+        // Service reads cover eligible PE data. Scalar indirect reads can also select
+        // address-taken executable spans, which these buffer contracts do not require.
+        if (argument.access != win64::Access::Output && !serviceRead) {
+            serviceRead = &step;
+        }
+
+        if (argument.writes() && !indirectWrite) {
+            indirectWrite = &step;
+        }
+
+        return true;
     }
 
     void ImageMemory::serviceArgument(const Step &step, uint64_t va,
@@ -1041,7 +1066,7 @@ namespace forge::x86 {
             }
         }
 
-        const auto *read = indirectRead ? indirectRead : formattedRead;
+        const auto *read = indirectRead ? indirectRead : serviceRead;
         for (const auto &section : source.module().sections) {
             const auto *origin = section.writableData() && indirectWrite ? indirectWrite : read;
 
@@ -1056,7 +1081,7 @@ namespace forge::x86 {
     std::vector<ImageMemory::Span> ImageMemory::selectedSpans() {
         auto spans = std::move(direct);
 
-        if (indirectRead || indirectWrite || formattedRead) {
+        if (indirectRead || indirectWrite || serviceRead) {
             addIndirectSpans(spans);
         }
 
