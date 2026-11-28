@@ -1,5 +1,6 @@
 .text
 .globl empty_cleanup_exit, cleanup_site, pivot_cleanup, entry, terminal_runner, fault_runner, unbalanced, clobber, send, send_site
+.globl initialize, init_list, register_callback
 .seh_proc entry
 entry:
     pushq %rbx

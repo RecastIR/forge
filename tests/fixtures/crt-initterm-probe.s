@@ -87,6 +87,14 @@ initializer:
     leaq 72(%rsp), %rcx
     jmp tail_read
 .endif
+.ifdef implicit_arg
+    xorl %ecx, %ecx
+    xorl %edx, %edx
+    xorl %r8d, %r8d
+    xorl %r9d, %r9d
+    addq $40, %rsp
+    jmp WriteFile
+.endif
 .ifdef stack_arg
     movq 80(%rsp), %rax
 .endif
@@ -167,10 +175,22 @@ marker:
     movl $1, %r8d
     leaq 40(%rsp), %r9
     movq $0, 32(%rsp)
+.ifdef forward_write
+    call forward
+.else
     callq *__imp_WriteFile(%rip)
+.endif
     addq $56, %rsp
     retq
 .seh_endproc
+
+.ifdef forward_write
+.seh_proc forward
+forward:
+    .seh_endprologue
+    jmp WriteFile
+.seh_endproc
+.endif
 
 .section .CRT,"dw"
 .p2align 3

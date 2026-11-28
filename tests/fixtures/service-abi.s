@@ -292,6 +292,7 @@ finish
 
 # The fifth argument controls selection across the section boundary in the checked adapter.
 begin tail_stack_count
+    movl $3, 32(%rsp)
     call tail_count_wrapper
 finish
 
@@ -299,7 +300,6 @@ finish
 tail_count_wrapper:
     .seh_endprologue
     movq $1, 32(%rsp)
-    movq $3, 40(%rsp)
     leaq boundary_head(%rip), %rcx
     xorl %edx, %edx
     xorl %r8d, %r8d

@@ -15,6 +15,12 @@ namespace forge::x86 {
             std::array<AddressFact, registerCount> registers;
             StackSpills spills;
 
+            AddressFact serviceSlot(const ResolvedCallSite &site, ServiceLocation location) const {
+                const auto offset =
+                    site.isTailJump() ? location.entryOffset() : location.callerOffset();
+                return registers[rspIndex].plus(AddressFact(offset));
+            }
+
             AddressFact serviceValue(const ResolvedCallSite &site, size_t position,
                                      const AddressFact &entryRsps) const {
                 const ServiceLocation location{position};
@@ -24,9 +30,7 @@ namespace forge::x86 {
                     return width == 32 ? value.project(entryRsps).masked(UINT32_MAX) : value;
                 }
 
-                const auto offset =
-                    site.isTailJump() ? location.entryOffset() : location.callerOffset();
-                const auto slot = registers[rspIndex].plus(AddressFact(offset));
+                const auto slot = serviceSlot(site, location);
                 return spills.read(slot, entryRsps, width).reloaded(entryRsps);
             }
 
@@ -53,6 +57,34 @@ namespace forge::x86 {
                 facts.registers[rspIndex] = AddressFact::frameStack();
             }
 
+            CallInputs(const AddressFacts &caller, const AddressFact &callerEntry,
+                       size_t argumentCount)
+                : CallInputs(caller.registers[rspIndex]
+                                 .project(callerEntry)
+                                 .plus(AddressFact(uint64_t(0) - 8))) {
+                for (size_t i = 1; i <= 4; ++i) {
+                    facts.registers[i] = caller.registers[i].project(callerEntry);
+                }
+
+                // Only transport slots used by service signatures in this group. Both
+                // the slot and its saved value must leave the caller's frame coordinates.
+                for (size_t i = 4; i < argumentCount; ++i) {
+                    const ServiceLocation location{i};
+                    const auto slot = caller.registers[rspIndex]
+                                          .plus(AddressFact(location.callerOffset()))
+                                          .reloaded(callerEntry);
+                    for (const auto width : {64U, 32U}) {
+                        const auto value =
+                            caller.spills.read(slot, callerEntry, width).project(callerEntry);
+                        if (value.tracksSpill()) {
+                            facts.spills.write(AddressFact::frameStack(location.entryOffset()),
+                                               width, value);
+                            break;
+                        }
+                    }
+                }
+            }
+
             bool merge(const CallInputs &other) {
                 const auto rsp = frameRsp.join(other.frameRsp);
                 const bool changed = rsp != frameRsp || (other.callbackFrame && !callbackFrame);
@@ -76,6 +108,7 @@ namespace forge::x86 {
                 std::set<std::pair<uint32_t, uint32_t>> waiting;
             };
 
+            size_t serviceArgumentCount = 0;
             std::map<uint32_t, FunctionState> functions;
             std::set<uint32_t> pending;
 
@@ -171,6 +204,8 @@ namespace forge::x86 {
             std::map<uint32_t, AddressCursor> suspendedBlocks;
             void recordWrite(DefinitionEffect &state, RegisterView view);
             void requireMemory(const Step &s);
+            void checkCallbackAccess(const Step &s, const AddressFact &address,
+                                     unsigned width) const;
             void planMemoryAccess(const Step &s, unsigned width, bool write,
                                   const AddressOperand &operand, const AddressFact &address);
             void traceStackInstruction(const Step &s, StackOp op, AddressFacts &facts) const;
@@ -265,9 +300,8 @@ namespace forge::x86 {
             return dest.width == 64 ? sum : sum.masked(dest.mask());
         }
 
-        void FunctionAnalyzer::planMemoryAccess(const Step &s, unsigned width, bool write,
-                                                const AddressOperand &operand,
-                                                const AddressFact &address) {
+        void FunctionAnalyzer::checkCallbackAccess(const Step &s, const AddressFact &address,
+                                                   unsigned width) const {
             if (callbackFrame && address.frameOffset()) {
                 const auto offset = std::bit_cast<int64_t>(*address.frameOffset());
                 if (offset > int64_t{GuestMemory::initializerHomeEnd} - width / 8) {
@@ -275,6 +309,12 @@ namespace forge::x86 {
                              "initializer has no incoming Windows x64 stack arguments");
                 }
             }
+        }
+
+        void FunctionAnalyzer::planMemoryAccess(const Step &s, unsigned width, bool write,
+                                                const AddressOperand &operand,
+                                                const AddressFact &address) {
+            checkCallbackAccess(s, address, width);
 
             if (!operand.base && !operand.index) {
                 imageMemory.fixedAccess(s, operand.displacement, width, write);
@@ -569,6 +609,14 @@ namespace forge::x86 {
         void FunctionAnalyzer::traceServiceArguments(const ResolvedCallSite &site,
                                                      AddressFacts &facts, bool collect) const {
             const auto &binding = site.external()->binding;
+            if (collect && callbackFrame) {
+                const auto &step = *function.instructionContaining(site.instruction);
+                for (size_t i = 4; i < binding.arguments.size(); ++i) {
+                    checkCallbackAccess(step, facts.serviceSlot(site, ServiceLocation{i}),
+                                        win64::width(binding.arguments[i].type));
+                }
+            }
+
             if (binding.nativeSymbol == win64::virtualProtect.nativeSymbol ||
                 binding.nativeSymbol == win64::virtualQuery.nativeSymbol) {
                 traceProtectionArguments(site, facts, collect);
@@ -722,13 +770,7 @@ namespace forge::x86 {
                     inputs.facts = facts;
                     calls.enter(site.guest().rva, inputs);
                 } else {
-                    const auto rsp = facts.registers[rspIndex]
-                                         .project(entryAddresses)
-                                         .plus(AddressFact(uint64_t(0) - 8));
-                    CallInputs inputs(rsp);
-                    for (size_t i = 1; i <= 4; ++i) {
-                        inputs.facts.registers[i] = facts.registers[i].project(entryAddresses);
-                    }
+                    CallInputs inputs(facts, entryAddresses, calls.serviceArgumentCount);
                     for (const auto target : site.guestTargets()) {
                         calls.enter(target, inputs);
                     }
@@ -1053,6 +1095,7 @@ namespace forge::x86 {
         const InstructionOperands operands(group.registers(), guestBase);
         std::map<uint32_t, FunctionAnalyzer> analyzers;
 
+        CallAddresses calls;
         std::set<uint32_t> retainedTargets;
         for (const auto &[address, function] : group.functions()) {
             for (const auto &[instruction, call] : function.calls) {
@@ -1074,11 +1117,17 @@ namespace forge::x86 {
                 }
 
                 const auto *service = call.external();
-                if (service && service->binding.callback == win64::Callback::Cleanup) {
+                if (!service) {
+                    continue;
+                }
+
+                calls.serviceArgumentCount =
+                    std::max(calls.serviceArgumentCount, service->binding.arguments.size());
+                if (service->binding.callback == win64::Callback::Cleanup) {
                     result.usesTermination = true;
                 }
 
-                if (service && service->registration) {
+                if (service->registration) {
                     result.usesTermination = true;
                     for (const auto &[origin, target] : service->registration->targets) {
                         if (target) {
@@ -1105,7 +1154,6 @@ namespace forge::x86 {
 
         propagateTailWrites(group, result);
         proveCallFlow(group, result.flows, {entryRegisterDefinitions(mode), {}});
-        CallAddresses calls;
         CallInputs root{AddressFact(GuestMemory::entryRsp)};
         if (group.function(group.root()).incoming.empty()) {
             root.facts.registers[rspIndex] = AddressFact(GuestMemory::entryRsp, AddressFact::Stack);

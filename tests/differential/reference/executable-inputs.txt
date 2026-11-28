@@ -76,6 +76,7 @@ crt-vfprintf-zero_pad.exe
 executable-bounded-call.exe
 executable-bounded-cleanup.exe
 executable-cmp16mi.exe
+executable-forward-args.exe
 executable-forward-call.exe
 executable-headers.exe
 executable-import-register.exe

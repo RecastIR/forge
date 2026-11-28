@@ -64,13 +64,15 @@ def context_rva(context, name):
     return int(text, 16)
 
 
-def verify_tail_slot(image, context, instruction, encoded):
-    size, opcode = (1, 0xeb) if context["opcode"] == "JMP_1" else (4, 0xe9)
-    if len(encoded) <= size or encoded[-size-1] != opcode:
+def relative_jump_target(opcode, instruction, encoded):
+    size, byte = (1, 0xeb) if opcode == "JMP_1" else (4, 0xe9)
+    body = encoded[1:] if 0x40 <= encoded[0] <= 0x4f else encoded
+    if len(body) != size + 1 or body[0] != byte:
         raise ValueError("invalid relative JMP encoding")
-    target = instruction + len(encoded) + int.from_bytes(encoded[-size:], "little", signed=True)
-    if target != field(context, "branch_target", int):
-        raise ValueError("import thunk disagrees with relative JMP")
+    return instruction + len(encoded) + int.from_bytes(body[1:], "little", signed=True)
+
+
+def verify_tail_slot(image, context, target):
     data = Path(image).read_bytes()
     try:
         layout = Layout(data)
@@ -114,7 +116,8 @@ def validate_context(context, stage, category, code, image, selected, ir, resolv
             start = context_rva(context, "block_rva")
             if not owner.start <= start <= context_rva(context, "instruction_rva"):
                 raise ValueError("basic block disagrees with the instruction location")
-    import_tail = context.get("opcode") in ("JMP_1", "JMP_4") and "iat_slot_rva" in context
+    relative_jump = context.get("opcode") in ("JMP_1", "JMP_4")
+    import_tail = relative_jump and "iat_slot_rva" in context
     if import_tail or code == "LIFT_UNSUPPORTED_CONTROL_FLOW" or code in INVALID_TARGETS or (dispatch_pe and context.get("opcode") == "CALL64r"):
         allowed.add("branch_target")
         if "branch_target" in context:
@@ -147,7 +150,7 @@ def validate_context(context, stage, category, code, image, selected, ir, resolv
             raise ValueError("forward range requires independent caller evidence")
         register_target(table_owner, site, reported_range=proof, expected_target=target)
         allowed.update((*range_fields, "table_target_rva"))
-    if code == "LIFT_INVALID_BRANCH_TARGET" and (context.get("opcode") != "JMP64r"
+    if code == "LIFT_INVALID_BRANCH_TARGET" and ((context.get("opcode") != "JMP64r" and not relative_jump)
             or not {"instruction_rva", "branch_target", "bytes"} <= context.keys()):
         raise ValueError("invalid branch target diagnostic lacks a dispatch site")
     if dispatch_pe and not import_tail and (context.get("opcode") not in {"JMP64r", "CALL64r", "CALL64m"}
@@ -216,13 +219,17 @@ def validate_context(context, stage, category, code, image, selected, ir, resolv
         encoded = bytes.fromhex(text)
         if instruction + len(encoded) > owner.end:
             raise ValueError("instruction bytes extend beyond the diagnostic function range")
-        if code == "LIFT_INVALID_BRANCH_TARGET" or (dispatch_pe and context.get("opcode") == "JMP64r"):
+        if context.get("opcode") == "JMP64r" and (code == "LIFT_INVALID_BRANCH_TARGET" or dispatch_pe):
             # JMP r64 is FF /4 with register addressing and one optional REX.
             body = encoded[1:] if 0x40 <= encoded[0] <= 0x4f else encoded
             if len(body) != 2 or body[0] != 0xff or body[1] & 0xf8 != 0xe0:
                 raise ValueError("invalid register jump encoding")
-        if import_tail:
-            verify_tail_slot(image, context, instruction, encoded)
+        if import_tail or (relative_jump and code == "LIFT_INVALID_BRANCH_TARGET"):
+            target = relative_jump_target(context["opcode"], instruction, encoded)
+            if target != field(context, "branch_target", int):
+                raise ValueError("branch target disagrees with relative JMP")
+            if import_tail:
+                verify_tail_slot(image, context, target)
         elif "iat_slot_rva" in context:
             if iat_call_slot(encoded, instruction) != context_rva(context, "iat_slot_rva"):
                 raise ValueError("IAT slot disagrees with RIP-relative CALL")

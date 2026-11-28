@@ -34,9 +34,10 @@ namespace forge::x86 {
                                                     call.guest().rva};
                 }
 
-                // A failed CALL inside an admitted target has its own unresolved edge.
+                // A transfer inside an admitted target owns its failure. An unresolved
+                // tail jump is described by the diagnostic, outside the CALL inventory.
                 if (context.instructionRva == source.instruction ||
-                    !llvm::StringRef(context.opcode).starts_with("CALL")) {
+                    (!context.tailJump && !llvm::StringRef(context.opcode).starts_with("CALL"))) {
                     if (call.table()) {
                         return ExecutableUnresolvedCall{source.caller, source.instruction,
                                                         context.tableTargetRva};

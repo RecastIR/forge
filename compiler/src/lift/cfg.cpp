@@ -22,6 +22,7 @@ namespace forge::x86 {
         InspectionError failure(hex(rva) + ": " + (opcode + " [" + encoded + "]: " + reason).str(),
                                 kind);
         context.instructionRva = rva;
+        context.tailJump = flow == Flow::TailJump;
         context.opcode = opcode.str();
         context.bytes = std::move(encoded);
         failure.context = std::move(context);

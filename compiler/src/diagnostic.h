@@ -40,6 +40,8 @@ namespace forge {
             pointerLoadRva;
         std::optional<uint32_t> initializerTargetRva, terminationTargetRva;
         std::optional<int64_t> branchTarget;
+        // Internal recovery evidence for attributing a nested transfer failure.
+        bool tailJump = false;
         std::optional<uint32_t> importSlot;
         std::optional<ImportOwnershipFailure> importOwnership;
         std::string importDll, importSymbol;

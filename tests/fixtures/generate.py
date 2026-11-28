@@ -223,7 +223,7 @@ entry:
             image(f"executable-{name}.exe", setup + import_tail, entry=root,
                   link_flags=["KERNEL32.dll.lib", "msvcrt.dll.lib"],
                   exports=["send", "send_site", "fault_runner", "unbalanced", "clobber",
-                           "cleanup_site", "pivot_cleanup", "empty_cleanup_exit"])
+                           "cleanup_site", "pivot_cleanup", "empty_cleanup_exit", "initialize", "init_list", "register_callback"])
         startup_info = (sources / "executable-startup-info.s").read_text()
         for variant in ("a", "w"):
             setup = f"conditional_title = 1\nmeasured_fields = 1\nprobe_{variant} = 1\n"
@@ -248,7 +248,10 @@ entry:
         image("hello.exe", (sources / "hello.s").read_text(), console_imports)
         image("command-line.exe", (sources / "command-line.s").read_text(),
               [("KERNEL32.dll", "GetCommandLineA")])
-        image("crt-argv-strlen.exe", (sources / "crt-argv-strlen.s").read_text(),
+        argv_strlen = (sources / "crt-argv-strlen.s").read_text()
+        image("executable-forward-args.exe", "forward_args = 1\n" + argv_strlen, link_flags=["msvcrt.dll.lib"],
+              exports=["argument_value", "argc_sentinel", "invoke", "forward"])
+        image("crt-argv-strlen.exe", argv_strlen,
               [("msvcrt.dll", name) for name in ("__getmainargs", "strlen")])
         image("crt-argument-heap.exe", (sources / "crt-argument-heap.s").read_text(),
               [("msvcrt.dll", name) for name in ("__getmainargs", "calloc", "free", "strlen",
@@ -274,7 +277,7 @@ entry:
         for variant in ("terminal", "guest_fault", "unknown_target", "data_target", "other_function",
                         "other_initializer", "clobber", "bad_rsp", "read_return", "before_return", "write_return",
                         "service_return", "register_arg", "nonvolatile_arg", "stack_arg", "stack_alias",
-                        "service_alias", "tail_alias", "nested_table", "stack_exhaustion"):
+                        "service_alias", "tail_alias", "implicit_arg", "forward_write", "nested_table", "stack_exhaustion"):
             image(f"crt-initterm-{variant}.exe", f"{variant} = 1\n" + initializer_probe, link_flags=initializer_flags)
         termination = (sources / "crt-termination.s").read_text()
         null_registration = (sources / "crt-termination-null.s").read_text()

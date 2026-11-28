@@ -614,6 +614,21 @@ class LiftDiagnosticTests(unittest.TestCase):
             with self.subTest(code=code, context=context), self.assertRaises(ValueError):
                 parse(stage, category, code, context)
 
+    def test_short_relative_jump_diagnostic(self):
+        for raw, valid in (("eb80", True), ("40eb80", True), ("90eb80", False), ("4048eb80", False)):
+            with self.subTest(raw=raw):
+                encoded = bytes.fromhex(raw)
+                self.image.write_bytes(b"MZ" + encoded)
+                ctx = dict(self.diagnostic["context"], instruction_rva=self.rva, bytes=raw,
+                           opcode="JMP_1", branch_target=0x10 + len(encoded) - 128)
+                report = dict(self.diagnostic, category="invalid_input", code="LIFT_INVALID_BRANCH_TARGET", context=ctx)
+                if valid:
+                    self.assertEqual(lift_diagnostics.parse_diagnostic(self.encode(report), self.image,
+                                     self.selected, self.ir), report)
+                else:
+                    with self.assertRaisesRegex(ValueError, "relative JMP encoding"):
+                        lift_diagnostics.parse_diagnostic(self.encode(report), self.image, self.selected, self.ir)
+
     def test_invalid_table_target_requires_register_jump_bytes(self):
         for encoded, valid in [(b"\xff\xe0", True), (b"\x41\xff\xe1", True),
                                (b"\xff\x20", False), (b"\xe8\x00", False)]:

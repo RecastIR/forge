@@ -1175,6 +1175,77 @@ class Readiness(Workspace):
                                      (hex(slot), "KERNEL32.dll", "WriteFilo"))
                 self.assertNotIn(hex(site), [row["instruction_rva"] for row in ctx["tail_transfers"]])
 
+    def test_registration_tail_failure_ownership(self):
+        original, symbols = bounded_fixture(image("import-tail"))
+        layout = Layout(original)
+        register = symbols["register_callback"]
+        start = layout.file_offset(register)
+        self.assertEqual(original[start], 0xe9)
+        thunk = register + 5 + struct.unpack_from("<i", original, start + 1)[0]
+        slot = thunk + 6 + struct.unpack_from("<i", original, layout.file_offset(thunk) + 2)[0]
+        initialize, table = symbols["initialize"], symbols["init_list"]
+        base, = struct.unpack_from("<Q", original, layout.opt + 24)
+        for case in ("root", "callback", "missing"):
+            with self.subTest(case=case):
+                data = bytearray(original)
+                struct.pack_into("<I", data, layout.opt + 16, register if case == "root" else initialize)
+                struct.pack_into("<Q", data, layout.file_offset(table), base + register)
+                symbol = "_onexit"
+                if case == "missing":
+                    name = data.index(b"_onexit\0")
+                    symbol = "_onexix"
+                    data[name:name+7] = symbol.encode()
+                failure = self.reject(data)
+                self.assertEqual(failure["code"], "LIFT_UNSUPPORTED_CONTROL_FLOW")
+                self.assertIn("unsupported import" if case == "missing" else "proven direct guest caller",
+                              failure["message"])
+                ctx = failure["context"]
+                self.assertEqual((ctx["instruction_rva"], ctx["branch_target"], ctx["iat_slot_rva"],
+                                  ctx["import_dll"], ctx["import_symbol"]),
+                                 (hex(register), thunk, hex(slot), "msvcrt.dll", symbol))
+                if case != "root":
+                    self.assertEqual(ctx["function_rva"], hex(register))
+                    self.assertEqual(ctx["initializer_target_rva"], hex(register))
+                    outer, = ctx["initializer_tables"]
+                    self.assertEqual((ctx["caller_rva"], ctx["call_site_rva"]),
+                                     (hex(initialize), outer["instruction_rva"]))
+                    self.assertIn((hex(initialize), outer["instruction_rva"], "_initterm"),
+                                  [(e["caller_rva"], e["instruction_rva"], e["import_symbol"])
+                                   for e in ctx["tail_transfers"]])
+                self.assertEqual(ctx["unresolved_calls"], [])
+
+    def test_relative_jump_diagnostic_bytes(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
+        from lift_diagnostics import SelectedFunction, parse_diagnostic
+        sys.path.pop(0)
+        original, symbols = bounded_fixture(image("forward-args"))
+        layout = Layout(original)
+        root = entry(original)
+        off = layout.file_offset(root)
+        pdata = layout.file_offset(layout.directory(3)[0])
+        self.assertEqual(layout.u32(pdata), root)
+        selected = SelectedFunction(root, layout.u32(pdata + 4), off, "exe", False)
+        lea, wrapper = symbols["argument_value"], symbols["forward"]
+        readonly = lea + 7 + struct.unpack_from("<i", original, layout.file_offset(lea) + 3)[0]
+        thunk = wrapper + 5 + struct.unpack_from("<i", original, layout.file_offset(wrapper) + 1)[0]
+        for target, code in ((readonly, "LIFT_INVALID_BRANCH_TARGET"), (thunk, "LIFT_UNSUPPORTED_CONTROL_FLOW")):
+            with self.subTest(target=hex(target)):
+                data = bytearray(original)
+                data[off:off+6] = b"\x90\xe9" + struct.pack("<i", target - root - 6)
+                pe = self.dir / "relative.exe"
+                pe.write_bytes(data)
+                ir = self.dir / "relative.ll"
+                result = run(FORGE, "lift", pe, "--rva", hex(root), "--signature", "i64(i64,i64)",
+                             "--output", ir, "--diagnostics-format", "json")
+                self.assertEqual(result.returncode, 1)
+                report = parse_diagnostic(result.stderr.encode(), pe, selected, ir)
+                self.assertEqual(report["code"], code)
+                ctx = report["context"]
+                self.assertEqual((ctx["instruction_rva"], ctx["branch_target"]), (hex(root + 1), target))
+                ctx.update(instruction_rva=hex(root), file_offset=off, bytes=data[off:off+6].hex())
+                with self.assertRaisesRegex(ValueError, "relative JMP encoding"):
+                    parse_diagnostic((json.dumps(report) + "\n").encode(), pe, selected, ir)
+
     def test_tail_target_requires_stable_entry_evidence(self):
         data = bytearray(image("tail-jump").read_bytes())
         layout = Layout(data)
@@ -1584,6 +1655,7 @@ class Reference(Workspace):
         headers = image("headers")
         expected = {
             image("bounded-cleanup").name: (42, b"", b""),
+            image("forward-args").name: (42, b"", b""),
             image("forward-call").name: (42, b"", b""),
             image("bounded-call").name: (42, b"", b""),
             **{image(name).name: observation for name, observation in IMPORT_TAIL.items()},
@@ -1693,6 +1765,7 @@ class WindowsExecutable(unittest.TestCase):
 class WindowsTailJump(WindowsExecutable):
     def test_tail_jump(self):
         self.check_image("tail-jump")
+        self.check_image("forward-args")
         for name, expected in IMPORT_TAIL.items():
             with self.subTest(image=name):
                 self.check_image(name, expected)
@@ -2540,6 +2613,44 @@ class Console(Workspace):
         result = self.program()
         self.assertEqual((result.returncode, result.stdout, result.stderr), (57, b"", b""))
 
+    def test_forwarded_stack_argument(self):
+        original, symbols = bounded_fixture(image("forward-args"))
+        layout = Layout(original)
+        wrapper, invoke = symbols["forward"], symbols["invoke"]
+        branch = layout.file_offset(wrapper)
+        self.assertEqual(original[branch], 0xe9)
+        thunk = wrapper + 5 + struct.unpack_from("<i", original, branch + 1)[0]
+        value = layout.file_offset(symbols["argument_value"])
+        sentinel = layout.file_offset(symbols["argc_sentinel"])
+        self.assertEqual(original[value:value+3], bytes.fromhex("488d05"))
+        self.assertEqual(original[sentinel:sentinel+4], bytes.fromhex("c7442428"))
+        for target in (wrapper, thunk):
+            for arg in ("pointer", "null", "newmode", "partial"):
+                with self.subTest(target=hex(target), argument=arg):
+                    data = bytearray(original)
+                    struct.pack_into("<i", data, layout.file_offset(invoke) + 1, target - invoke - 5)
+                    if arg == "null":
+                        data[value:value+7] = bytes.fromhex("31c0") + b"\x90" * 5
+                    elif arg == "newmode":
+                        origin = symbols["argument_value"]
+                        mode = origin + 7 + struct.unpack_from("<i", data, value + 3)[0]
+                        struct.pack_into("<I", data, layout.file_offset(mode), 1)
+                    elif arg == "partial":
+                        # Overwrite the high DWORD of the fifth argument.
+                        data[sentinel + 3] = 36
+                    pe = self.dir / "forward.exe"
+                    pe.write_bytes(data)
+                    diagnostic = self.compile(pe, success=arg != "partial")
+                    if arg == "partial":
+                        self.assertEqual(diagnostic["code"], "LIFT_IMAGE_MEMORY")
+                        self.assertIn("argument 5 to __getmainargs", diagnostic["message"])
+                    else:
+                        result = self.program()
+                        expected = (42, b"", b"")
+                        if arg == "newmode":
+                            expected = (125, b"", b"forge: unsupported MSVCRT __getmainargs new-handler mode\n")
+                        self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
+
     def test_import_tail(self):
         for name, expected in IMPORT_TAIL.items():
             with self.subTest(image=name):
@@ -2886,7 +2997,7 @@ class Native(Workspace):
         unknown = "forge: unsupported MSVCRT initializer target\n"
         argument = "forge: unsupported guest access above the callback home space\n"
         for variant, status, stdout, stderr in (
-                ("nested_table", 42, "MMM", ""), ("terminal", 57, "", ""),
+                ("forward_write", 42, "MM", ""), ("nested_table", 42, "MMM", ""), ("terminal", 57, "", ""),
                 ("guest_fault", 125, "", "forge: guest memory fault address=0x1 access=1 reason=2\n"),
                 ("stack_exhaustion", 125, "", "forge: guest memory fault address=0x6fffffe8 access=2 reason=4\n"),
                 ("unknown_target", 125, "", unknown), ("data_target", 125, "", unknown),
@@ -2906,12 +3017,16 @@ class Native(Workspace):
     def test_initializer_unsupplied_arguments(self):
         for variant, code, reason in (
                 ("register_arg", "LIFT_UNDEFINED_REGISTER", "undefined incoming RCX"),
+                ("implicit_arg", "LIFT_UNSUPPORTED_CONTROL_FLOW", "no incoming Windows x64 stack arguments"),
                 ("stack_arg", "LIFT_UNSUPPORTED_CONTROL_FLOW", "no incoming Windows x64 stack arguments")):
             with self.subTest(variant=variant):
                 diagnostic = self.compile(FIXTURES / f"crt-initterm-{variant}.exe", success=False)
                 self.assertEqual((diagnostic["stage"], diagnostic["category"], diagnostic["code"]),
                                  ("lifting", "unsupported", code))
                 self.assertIn(reason, diagnostic["message"])
+                if variant == "implicit_arg":
+                    self.assertEqual(diagnostic["context"]["import_symbol"], "WriteFile")
+                    self.assertEqual(diagnostic["context"]["opcode"], "JMP_4")
                 self.assertFalse(self.output.exists())
 
     def test_termination_matches_windows(self):

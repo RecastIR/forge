@@ -268,6 +268,7 @@ namespace forge::x86 {
             void resolveRegistrationOrigin(ResolvedCallSite &site,
                                            const ResolvedCallSite &incoming);
             void resolveForwardedRegistrations();
+            void validateRegistrationOrigins() const;
             void run();
         };
 
@@ -1012,6 +1013,32 @@ namespace forge::x86 {
             }
         }
 
+        void GroupDiscovery::validateRegistrationOrigins() const {
+            for (const auto *site : forwardedRegistrations) {
+                const auto source = callbackSources.find(site->caller);
+                if (site->caller != entry.rva && source == callbackSources.end() &&
+                    !site->external()->registration->targets.empty()) {
+                    continue;
+                }
+
+                FailureContext context;
+                site->annotateFailure(context);
+                if (site->caller != entry.rva) {
+                    context.functionRva = site->caller;
+                }
+                if (source != callbackSources.end()) {
+                    source->second->annotateCallbackFailure(context, site->caller);
+                }
+
+                const auto &step =
+                    *functions.at(site->caller).instructionContaining(site->instruction);
+                throw step.errorAtInstruction(
+                    FailureCode::UnsupportedControlFlow,
+                    "CRT registration wrapper requires a proven direct guest caller",
+                    std::move(context));
+            }
+        }
+
         // The two SCC traversals borrow the same transfer records in opposite directions.
         std::vector<uint32_t>
         incomingFinishOrder(const std::map<uint32_t, RecoveredFunction> &functions) {
@@ -1165,15 +1192,7 @@ namespace forge::x86 {
                 }
             }
 
-            for (const auto *site : forwardedRegistrations) {
-                if (site->caller == entry.rva || callbackSources.contains(site->caller) ||
-                    site->external()->registration->targets.empty()) {
-                    functions.at(site->caller)
-                        .instructionContaining(site->instruction)
-                        ->reject(FailureCode::UnsupportedControlFlow,
-                                 "CRT registration wrapper requires a proven direct guest caller");
-                }
-            }
+            validateRegistrationOrigins();
 
             if (!deferred.empty()) {
                 std::vector<RvaRange> thunks;
@@ -1195,6 +1214,19 @@ namespace forge::x86 {
         context.importSlot = slot;
         context.importDll = descriptor.name;
         context.importSymbol = std::string(binding.name);
+    }
+
+    void ResolvedCallSite::annotateFailure(FailureContext &context) const {
+        if (const auto *import = external()) {
+            context.blockRva = block;
+            if (isTailJump()) {
+                context.branchTarget = import->thunkRva;
+            }
+            import->annotate(context);
+        } else if (const auto *bounded = table()) {
+            context.blockRva = block;
+            bounded->annotate(context);
+        }
     }
 
     void ResolvedCallSite::annotateCallbackFailure(FailureContext &context,
@@ -1433,17 +1465,7 @@ namespace forge::x86 {
         auto &context = failure.context;
 
         if (const auto *site = owner.callAt(*instruction)) {
-            if (const auto *target = site->external()) {
-                context.blockRva = site->block;
-                if (site->isTailJump()) {
-                    context.branchTarget = target->thunkRva;
-                }
-
-                target->annotate(context);
-            } else if (const auto *table = site->table()) {
-                context.blockRva = site->block;
-                table->annotate(context);
-            }
+            site->annotateFailure(context);
         }
 
         if (rva == entryRva) {

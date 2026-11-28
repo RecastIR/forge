@@ -142,6 +142,8 @@ namespace forge::x86 {
             return {};
         }
 
+        void annotateFailure(FailureContext &context) const;
+
         void annotateTableFailure(FailureContext &context, uint32_t targetRva) const {
             context.sourceCall = CallLocation{caller, instruction};
             table()->annotate(context, targetRva);
