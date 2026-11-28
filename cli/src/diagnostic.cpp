@@ -245,10 +245,16 @@ namespace forge {
             const auto transferRows = [](const std::vector<ExecutableCall> &sites) {
                 llvm::json::Array rows;
                 for (const auto &call : sites) {
-                    rows.emplace_back(
-                        llvm::json::Object{{"caller_rva", hex(call.callerRva)},
+                    llvm::json::Object row{{"caller_rva", hex(call.callerRva)},
                                            {"instruction_rva", hex(call.instructionRva)},
-                                           {"target_rva", hex(call.targetRva)}});
+                                           {"target_rva", hex(call.targetRva)}};
+                    if (const auto &service = call.imported) {
+                        row["iat_slot_rva"] = hex(service->slot);
+                        row["import_dll"] = service->dll;
+                        row["import_symbol"] = service->name;
+                    }
+
+                    rows.emplace_back(std::move(row));
                 }
                 return rows;
             };
@@ -424,7 +430,13 @@ namespace forge {
 
         for (const auto &edge : readiness.tailTransfers) {
             out << "  " << hex(edge.callerRva) << " tail-jumps to " << hex(edge.targetRva) << " at "
-                << hex(edge.instructionRva) << '\n';
+                << hex(edge.instructionRva);
+            if (const auto &service = edge.imported) {
+                out << " (" << service->dll << '!' << service->name << " via IAT "
+                    << hex(service->slot) << ')';
+            }
+
+            out << '\n';
         }
 
         for (const auto &table : readiness.initializerTables) {

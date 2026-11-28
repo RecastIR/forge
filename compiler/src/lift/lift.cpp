@@ -146,6 +146,7 @@ namespace forge {
             }
 
             void storeFlags();
+            Value *callbackDispatcher(const Step &step, Function *dispatch, Value *serviceRsp);
             Function *initializerDispatcher(const Step &s, const x86::InitializerTable &table);
             void lowerService(const Step &s, const x86::ExternalCallTarget &external,
                               Value *calleeRsp);
@@ -155,6 +156,7 @@ namespace forge {
                                  Value *target, Value *calleeRsp);
             void lowerCall(const Step &s, const x86::ResolvedCallSite &call);
             void lowerTailJump(const Step &step, const x86::ResolvedCallSite &site);
+            void emitTerminalReturn();
             void emitReturn(const Step &s);
             void emitDispatch(const x86::GuestBlock &block, const BlockStates &states);
             void lowerStack(const Step &s, StackOp op);
@@ -622,6 +624,32 @@ namespace forge {
             return dispatch;
         }
 
+        Value *Translator::callbackDispatcher(const Step &step, Function *dispatch,
+                                              Value *serviceRsp) {
+            if (step.flow != x86::Flow::TailJump || !analysis.hasGuestCallbacks) {
+                return dispatch;
+            }
+
+            // A callback reserves guest home space below the live service RSP. A pivot
+            // into an older activation cannot lend that space. Report the fault only if
+            // the adapter actually invokes a callback (the table or registry can be empty).
+            auto &module = *impl->getParent();
+            const auto name = dispatch == termination.invoke ? "forge_termination_frame_fault"
+                                                             : "forge_initializer_frame_fault";
+            auto *fault = module.getFunction(name);
+            if (!fault) {
+                fault = Function::Create(dispatch->getFunctionType(), Function::InternalLinkage,
+                                         name, module);
+                IRBuilder<> builder(BasicBlock::Create(ir.getContext(), "entry", fault));
+                const x86::ContextView view(builder, layout, fault->getArg(0));
+                x86::ExecutionChecks checks(builder);
+                checks.bind(view.result);
+                checks.fail(FORGE_RT_FAULT_CONTROL);
+            }
+
+            return ir.CreateSelect(ir.CreateICmpULE(serviceRsp, entryRsp), dispatch, fault);
+        }
+
         void Translator::lowerService(const Step &s, const x86::ExternalCallTarget &external,
                                       Value *calleeRsp) {
             const auto &binding = external.binding;
@@ -666,7 +694,8 @@ namespace forge {
                 auto *sameLast = ir.CreateICmpEQ(arguments[3], ir.getInt64(base + table->last));
                 memory.checks.requireSupported(ir.CreateAnd(sameFirst, sameLast),
                                                FORGE_RT_UNSUPPORTED_INITIALIZER_RANGE);
-                arguments.push_back(initializerDispatcher(s, *table));
+                arguments.push_back(
+                    callbackDispatcher(s, initializerDispatcher(s, *table), calleeRsp));
             } else if (const auto &proof = external.registration) {
                 Value *site = ir.getInt64(s.rva);
                 if (proof->forwarded) {
@@ -679,7 +708,7 @@ namespace forge {
                     FORGE_RT_UNSUPPORTED_TERMINATION_TARGET);
                 arguments.push_back(site);
             } else if (binding.callback == win64::Callback::Cleanup) {
-                arguments.push_back(termination.invoke);
+                arguments.push_back(callbackDispatcher(s, termination.invoke, calleeRsp));
             }
 
             SmallVector<Type *, 5> types;
@@ -830,11 +859,7 @@ namespace forge {
             if (s.flow == x86::Flow::TerminalCall) {
                 // A managed callee can physically return to propagate a fault or ExitProcess.
                 // Neither outcome executes the architectural RET half of this call.
-                if (memory.checks.managed()) {
-                    ir.CreateRet(ir.getFalse());
-                } else {
-                    ir.CreateUnreachable();
-                }
+                emitTerminalReturn();
                 return;
             }
 
@@ -857,6 +882,21 @@ namespace forge {
 
         void Translator::lowerTailJump(const Step &step, const x86::ResolvedCallSite &site) {
             const auto effect = x86::callEffect(site, analysis.flows);
+            if (const auto *external = site.external()) {
+                // JMP enters the adapter on the existing frame. The original CALL (or
+                // outer entry) validates that frame only after a normal service return.
+                lowerService(step, *external, read(step, stackPointer));
+                if (external->binding.control == win64::Control::Terminates) {
+                    emitTerminalReturn();
+                    return;
+                }
+
+                defined = effect.apply({defined, provedFlags}).registers;
+                semantics.flags = {};
+                emitReturn(step);
+                return;
+            }
+
             if (requiresFullReturn &&
                 effect.apply({defined, provedFlags}).registers[0] != UINT64_MAX) {
                 step.reject(FailureCode::UndefinedRegister, "tail return with undefined RAX",
@@ -872,6 +912,14 @@ namespace forge {
                 ir.CreateRet(transfer);
             } else {
                 ir.CreateRetVoid();
+            }
+        }
+
+        void Translator::emitTerminalReturn() {
+            if (memory.checks.managed()) {
+                ir.CreateRet(ir.getFalse());
+            } else {
+                ir.CreateUnreachable();
             }
         }
 

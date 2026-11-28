@@ -60,7 +60,16 @@ namespace forge::x86 {
                                const RecoveredFunction &function,
                                const std::optional<ExecutableUnresolvedCall> &failed) {
             for (const auto &[instruction, call] : function.calls) {
+                const bool failedSite = failed && failed->callerRva == function.entry &&
+                                        failed->instructionRva == instruction;
                 if (const auto *external = call.external()) {
+                    if (call.isTailJump() && !failedSite) {
+                        readiness.tailTransfers.push_back(
+                            {function.entry, instruction, external->thunkRva.value(),
+                             ExecutableImportTarget{external->slot, external->descriptor.name,
+                                                    std::string(external->binding.name)}});
+                    }
+
                     if (const auto &table = external->initializers) {
                         readiness.initializerTables.push_back({function.entry, instruction,
                                                                table->first, table->last,
@@ -76,8 +85,6 @@ namespace forge::x86 {
                                           : std::nullopt});
                 }
 
-                const bool failedSite = failed && failed->callerRva == function.entry &&
-                                        failed->instructionRva == instruction;
                 if (call.isTailJump()) {
                     if (!failedSite && !call.guest().recursiveTail) {
                         readiness.tailTransfers.push_back(

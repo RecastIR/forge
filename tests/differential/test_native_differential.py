@@ -152,6 +152,10 @@ class NativeDifferentialTests(unittest.TestCase):
         thunk = tail + 5 + 0x8dc
         symbol = next(s for s in crt["symbols"] if s["name"] == "__setusermatherr")
         slot = int(symbol["iat_slot_rva"], 16)
+        self.assertEqual((ctx["branch_target"], ctx["iat_slot_rva"], ctx["import_dll"], ctx["import_symbol"]),
+                         (thunk, hex(slot), crt["dll"], symbol["name"]))
+        self.assertIn(f"unsupported import {crt['dll']}!{symbol['name']} at IAT slot {hex(slot)}", record["message"])
+        self.assertFalse(symbol["catalogued_service"])
         self.assertEqual(data[thunk - 0xa00:thunk - 0xa00 + 6], b"\xff\x25" + struct.pack("<i", slot - thunk - 6))
         return report
 
@@ -287,7 +291,7 @@ class NativeDifferentialTests(unittest.TestCase):
                             self.assertEqual(ctx["branch_target"], 0x26a8)
                             self.assertIn({"caller_rva": "0x1010", "instruction_rva": "0x10ff",
                                            "target_rva": "0x1dc0"}, ctx["calls"])
-                            self.assertIn("tail jump requires an unwind-backed function entry", record["message"])
+                            self.assertIn("unsupported import msvcrt.dll!__setusermatherr at IAT slot 0x81f8", record["message"])
                             self.assertFalse(any(edge["instruction_rva"] == "0x1dc7"
                                                  for edge in ctx["tail_transfers"]))
 

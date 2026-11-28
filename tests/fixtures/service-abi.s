@@ -290,6 +290,23 @@ begin stack_count
     call *__imp_TailByte(%rip)
 finish
 
+# The fifth argument controls selection across the section boundary in the checked adapter.
+begin tail_stack_count
+    call tail_count_wrapper
+finish
+
+.seh_proc tail_count_wrapper
+tail_count_wrapper:
+    .seh_endprologue
+    movq $1, 32(%rsp)
+    movq $3, 40(%rsp)
+    leaq boundary_head(%rip), %rcx
+    xorl %edx, %edx
+    xorl %r8d, %r8d
+    xorl %r9d, %r9d
+    jmp TailByte
+.seh_endproc
+
 .section .abia,"dr"
     .space 4095
 boundary_head:

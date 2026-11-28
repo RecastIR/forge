@@ -212,6 +212,13 @@ class ProcessExecution(unittest.TestCase):
         self.exercise(image, "pivot", [(0, 0, "guard 3")])
         self.exercise(image, "bad_memory", [(1, 0, memory(1, READ, UNMAPPED))])
 
+    def test_import_tail_activation(self):
+        getter = [("kernel32.dll", "GetLastError")]
+        for name, fault in (("unbalanced", "guard 2"), ("clobber", "guard 3")):
+            self.exercise("executable-import-tail", name, [(0, 0, fault)], imports=getter)
+        self.exercise("executable-import-tail", "unbalanced", [(0, 0, "Gruntime 4")],
+                      imports=getter, probe=True, fail_get=True)
+
     def test_return_slot_continuations(self):
         self.exercise("stack", "tail_nine", [(0, 0, "return 144")])
         self.exercise("recursive-continuation", None, [(1, 0, "return 72"), (0, 0, memory(ENTRY_RSP, READ, STACK))])

@@ -15,16 +15,18 @@ namespace forge::x86 {
             std::array<AddressFact, registerCount> registers;
             StackSpills spills;
 
-            AddressFact serviceValue(const win64::ServiceBinding &binding, size_t position,
+            AddressFact serviceValue(const ResolvedCallSite &site, size_t position,
                                      const AddressFact &entryRsps) const {
                 const ServiceLocation location{position};
-                const auto width = win64::width(binding.arguments[position].type);
+                const auto width = win64::width(site.external()->binding.arguments[position].type);
                 if (location.inRegister()) {
                     const auto &value = registers[location.registerIndex()];
                     return width == 32 ? value.project(entryRsps).masked(UINT32_MAX) : value;
                 }
 
-                const auto slot = registers[rspIndex].plus(AddressFact(location.callerOffset()));
+                const auto offset =
+                    site.isTailJump() ? location.entryOffset() : location.callerOffset();
+                const auto slot = registers[rspIndex].plus(AddressFact(offset));
                 return spills.read(slot, entryRsps, width).reloaded(entryRsps);
             }
 
@@ -496,14 +498,14 @@ namespace forge::x86 {
             const unsigned outIndex = change ? 3 : 1;
             const auto outputSize = binding.arguments[outIndex].size;
             const auto sizes =
-                facts.serviceValue(binding, change ? 1 : 2, entryAddresses).project(entryAddresses);
+                facts.serviceValue(site, change ? 1 : 2, entryAddresses).project(entryAddresses);
             if (!change && sizes.known() && std::ranges::max(sizes.values()) < outputSize) {
                 return;
             }
 
             const auto target =
-                change ? facts.serviceValue(binding, 0, entryAddresses) : AddressFact{};
-            const auto output = facts.serviceValue(binding, outIndex, entryAddresses);
+                change ? facts.serviceValue(site, 0, entryAddresses) : AddressFact{};
+            const auto output = facts.serviceValue(site, outIndex, entryAddresses);
             invalidateServiceOutput(facts.spills, output, entryAddresses, outputSize);
             if (!collect) {
                 return;
@@ -576,7 +578,7 @@ namespace forge::x86 {
             if (binding.nativeSymbol == win64::crtVfprintf.nativeSymbol) {
                 if (collect) {
                     const auto formats =
-                        facts.serviceValue(binding, 1, entryAddresses).project(entryAddresses);
+                        facts.serviceValue(site, 1, entryAddresses).project(entryAddresses);
                     imageMemory.formattedInputs(*function.instructionContaining(site.instruction),
                                                 formats.known() ? formats.values()
                                                                 : llvm::ArrayRef<uint64_t>{});
@@ -604,13 +606,13 @@ namespace forge::x86 {
                 if (arg.extent == win64::Extent::Fixed) {
                     size = arg.size;
                 } else if (arg.extent == win64::Extent::ElementProduct) {
-                    const auto width = facts.serviceValue(binding, arg.size, entryAddresses);
-                    const auto count = facts.serviceValue(binding, arg.size + 1, entryAddresses);
+                    const auto width = facts.serviceValue(site, arg.size, entryAddresses);
+                    const auto count = facts.serviceValue(site, arg.size + 1, entryAddresses);
                     size =
                         elementExtent(width.project(entryAddresses), count.project(entryAddresses));
                 } else if (arg.extent == win64::Extent::CountArgument) {
-                    const auto count = facts.serviceValue(binding, arg.size, entryAddresses)
-                                           .project(entryAddresses);
+                    const auto count =
+                        facts.serviceValue(site, arg.size, entryAddresses).project(entryAddresses);
                     if (count.known()) {
                         size = std::ranges::max(count.values());
                     }
@@ -620,7 +622,7 @@ namespace forge::x86 {
                     continue;
                 }
 
-                const auto address = facts.serviceValue(binding, i, entryAddresses);
+                const auto address = facts.serviceValue(site, i, entryAddresses);
                 if (arg.writes()) {
                     invalidateServiceOutput(outgoing, address, entryAddresses, size);
                 }
@@ -686,11 +688,10 @@ namespace forge::x86 {
 
                 if (!targets.empty()) {
                     if (!collect) {
-                        // Relative to the guest caller's pre-CALL RSP, the imported
-                        // CALL and native callback frame both consume stack space.
+                        const uint64_t push = site.isTailJump() ? 0 : 8;
                         const auto rsp = facts.registers[rspIndex]
                                              .project(entryAddresses)
-                                             .plus(AddressFact(uint64_t(0) - 8 -
+                                             .plus(AddressFact(uint64_t(0) - push -
                                                                GuestMemory::initializerFrameSize));
                         for (auto target : targets) {
                             CallInputs callback(rsp);
@@ -706,9 +707,11 @@ namespace forge::x86 {
                 auto result = serviceResult(site.external()->binding, facts);
                 std::fill_n(facts.registers.begin(), callerSlots, AddressFact{});
                 facts.registers[0] = std::move(result);
-                // CALL itself overwrites the slot below the caller's RSP.
-                const auto slot = facts.registers[rspIndex].plus(AddressFact(uint64_t(0) - 8));
-                facts.spills.write(slot, 64, {});
+                if (!site.isTailJump()) {
+                    const auto slot = facts.registers[rspIndex].plus(AddressFact(uint64_t(0) - 8));
+                    facts.spills.write(slot, 64, {});
+                }
+
                 return true;
             }
 
@@ -857,7 +860,7 @@ namespace forge::x86 {
                     continue;
                 }
 
-                if (block.exit == Flow::Return || block.exit == Flow::TailJump) {
+                if (group.returnsFrom(function, block)) {
                     calls.recordReturn(rva, cursor.facts.registers[0].project(entryAddresses),
                                        incoming);
                 }
@@ -973,7 +976,9 @@ namespace forge::x86 {
                 try {
                     for (const auto &s : block.steps) {
                         if (const auto *site = function.callAt(s.rva)) {
-                            if (!site->isTailJump()) {
+                            if (!site->isTailJump() ||
+                                (site->external() &&
+                                 site->external()->binding.arguments.size() > 4)) {
                                 requireMemory(s);
                             }
                             if (const auto *service = site->external();

@@ -39,8 +39,14 @@ namespace forge {
         LiftOutput output = LiftOutput::Function;
     };
 
+    struct ExecutableImportTarget {
+        uint32_t slot;
+        std::string dll, name;
+    };
+
     struct ExecutableCall {
         uint32_t callerRva, instructionRva, targetRva;
+        std::optional<ExecutableImportTarget> imported = {};
     };
 
     struct ExecutableUnresolvedCall {

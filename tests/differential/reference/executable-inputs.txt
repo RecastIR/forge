@@ -79,6 +79,9 @@ executable-cmp16mi.exe
 executable-forward-call.exe
 executable-headers.exe
 executable-import-register.exe
+executable-import-tail-callback-exit.exe
+executable-import-tail-terminal.exe
+executable-import-tail.exe
 executable-noreturn.exe
 executable-startup-info-a.exe
 executable-startup-info-aw.exe

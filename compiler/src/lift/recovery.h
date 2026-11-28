@@ -116,6 +116,9 @@ namespace forge::x86 {
         const win64::ServiceBinding &binding;
         std::optional<InitializerTable> initializers = {};
         std::optional<TerminationRegistration> registration = {};
+        std::optional<uint32_t> thunkRva = {};
+
+        void annotate(FailureContext &context) const;
     };
 
     const win64::ServiceBinding *findService(std::span<const win64::ServiceBinding> services,
@@ -217,6 +220,7 @@ namespace forge::x86 {
 
         const RecoveredFunction &function(uint32_t rva) const && = delete;
 
+        bool returnsFrom(const RecoveredFunction &function, const GuestBlock &block) const;
         void annotateFailure(InspectionError &failure) const;
         std::set<std::pair<std::string_view, std::string_view>> requiredImports() const &;
         std::set<std::pair<std::string_view, std::string_view>> requiredImports() const && = delete;

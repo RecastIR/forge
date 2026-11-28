@@ -29,6 +29,8 @@ NAMES = ("return", "call", "data", "fault", "last-error")
 GREETING = b"Hello from Windows!\n"
 BINARY = b"A\x00\xff\n"
 # SETO and LAHF byte pairs for the five memory comparisons in the linked PE.
+IMPORT_TAIL = {"import-tail": (42, b"WC", b""), "import-tail-terminal": (57, b"W", b""),
+               "import-tail-callback-exit": (57, b"W", b"")}
 CMP16MI = (42, bytes.fromhex("00 46 01 12 01 87 00 12 00 86"), b"")
 # Pairs of (GetLastError, *_errno()) captured after six returning setter calls.
 APP_TYPE_RECORD = b"".join(struct.pack("<II", 700 + offset, 100 + offset) for offset in range(0, 48, 8))
@@ -448,7 +450,8 @@ class Readiness(Workspace):
         iat = thunk + 6 + struct.unpack_from("<i", data, layout.file_offset(thunk) + 2)[0]
 
         for opcode, call in (("CALL64pcrel32", data[offset + 18:offset + 23]),
-                             ("CALL64m", b"\xff\x15" + struct.pack("<i", iat - site - 6))):
+                             ("CALL64m", b"\xff\x15" + struct.pack("<i", iat - site - 6)),
+                             ("JMP_4", b"\xe9" + struct.pack("<i", thunk - site - 5))):
             with self.subTest(opcode=opcode):
                 edited = data.copy()
                 replacement = call + bytes.fromhex("31c04883c428c3")
@@ -464,12 +467,16 @@ class Readiness(Workspace):
                 self.assertIn("_initterm requires a managed process artifact", diagnostic["message"])
                 context = diagnostic["context"]
                 self.assertEqual((context["instruction_rva"], context["opcode"]), (hex(site), opcode))
+                if opcode == "JMP_4":
+                    self.assertEqual((context["branch_target"], context["iat_slot_rva"],
+                                      context["import_dll"], context["import_symbol"]),
+                                     (thunk, hex(iat), "msvcrt.dll", "_initterm"))
                 self.assertFalse(ir.exists())
                 failure = self.reject(edited)
                 self.assertEqual(failure["code"], "LIFT_INVALID_CALL_TARGET")
                 evidence = failure["context"]
                 self.assertEqual(evidence["initializer_target_rva"], hex(first))
-                if opcode == "CALL64pcrel32":
+                if opcode != "CALL64m":
                     self.assertEqual(evidence["branch_target"], thunk)
                 else:
                     self.assertNotIn("branch_target", evidence)
@@ -1132,6 +1139,42 @@ class Readiness(Workspace):
             dict(caller_rva=hex(root), instruction_rva=hex(site), target_rva=hex(target))
             for site, target in ((root + 4, left), (root + 9, broken))])
 
+    def test_import_tail_evidence(self):
+        original, symbols = bounded_fixture(image("import-tail"))
+        site = symbols["send_site"]
+        layout = Layout(original)
+        jump = layout.file_offset(site)
+        self.assertEqual(original[jump], 0xe9)
+        thunk = site + 5 + struct.unpack_from("<i", original, jump + 1)[0]
+        code = layout.file_offset(thunk)
+        self.assertEqual(original[code:code + 2], b"\xff\x25")
+        slot = thunk + 6 + struct.unpack_from("<i", original, code + 2)[0]
+        name = original.index(b"WriteFile\0")
+        hint = layout.u32(layout.file_offset(slot))
+
+        for case, reason in (("partial", "unwind-backed"), ("unstable", "relocated or recorded code"),
+                             ("missing", "unsupported import KERNEL32.dll!WriteFilo"),
+                             ("unstable-name", "import identity overlaps")):
+            with self.subTest(case=case):
+                data = bytearray(original)
+                if case == "partial":
+                    data[code + 1] = 0x24
+                if case in ("missing", "unstable-name"):
+                    data[name:name + 9] = b"WriteFilo"
+                if case in ("unstable", "unstable-name"):
+                    field = thunk + 2 if case == "unstable" else hint
+                    reloc = layout.file_offset(layout.directory(5)[0])
+                    struct.pack_into("<IIHH", data, reloc, field & ~4095, 12, 0xa000 | (field & 4095), 0)
+                    struct.pack_into("<I", data, layout.directories + 5 * 8 + 4, 12)
+                failure = self.reject(data)
+                self.assertIn(reason, failure["message"])
+                ctx = failure["context"]
+                self.assertEqual((ctx["instruction_rva"], ctx["branch_target"]), (hex(site), thunk))
+                if case == "missing":
+                    self.assertEqual((ctx["iat_slot_rva"], ctx["import_dll"], ctx["import_symbol"]),
+                                     (hex(slot), "KERNEL32.dll", "WriteFilo"))
+                self.assertNotIn(hex(site), [row["instruction_rva"] for row in ctx["tail_transfers"]])
+
     def test_tail_target_requires_stable_entry_evidence(self):
         data = bytearray(image("tail-jump").read_bytes())
         layout = Layout(data)
@@ -1543,6 +1586,7 @@ class Reference(Workspace):
             image("bounded-cleanup").name: (42, b"", b""),
             image("forward-call").name: (42, b"", b""),
             image("bounded-call").name: (42, b"", b""),
+            **{image(name).name: observation for name, observation in IMPORT_TAIL.items()},
             image("tail-jump").name: (42, b"", b""),
             headers.name: (header_result(headers.read_bytes()), b"", b""),
             image("cmp16mi").name: CMP16MI,
@@ -1635,7 +1679,7 @@ class WindowsComparison(unittest.TestCase):
 
 
 class WindowsExecutable(unittest.TestCase):
-    def check_image(self, name):
+    def check_image(self, name, expected=(42, b"", b"")):
         pe = image(name).resolve()
         manifest = FIXTURES / "SHA256SUMS"
         self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), os.environ["PE_MANIFEST_SHA256"])
@@ -1643,12 +1687,15 @@ class WindowsExecutable(unittest.TestCase):
         self.assertIn(f"{digest}  {pe.name}", manifest.read_text().splitlines())
         result = subprocess.run([pe], capture_output=True, timeout=10)
         print(f"{pe.name} sha256={digest} exit={result.returncode} stdout={result.stdout.hex()} stderr={result.stderr.hex()}")
-        self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+        self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
 
 
 class WindowsTailJump(WindowsExecutable):
     def test_tail_jump(self):
         self.check_image("tail-jump")
+        for name, expected in IMPORT_TAIL.items():
+            with self.subTest(image=name):
+                self.check_image(name, expected)
 
 
 class WindowsBoundedCall(WindowsExecutable):
@@ -2492,6 +2539,58 @@ class Console(Workspace):
         self.compile(probe)
         result = self.program()
         self.assertEqual((result.returncode, result.stdout, result.stderr), (57, b"", b""))
+
+    def test_import_tail(self):
+        for name, expected in IMPORT_TAIL.items():
+            with self.subTest(image=name):
+                ctx = self.compile(image(name))["context"]
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
+                data = image(name).read_bytes()
+                layout = Layout(data)
+                for edge in ctx["tail_transfers"]:
+                    site = int(edge["instruction_rva"], 16)
+                    start = layout.file_offset(site)
+                    opcode, size = (0xeb, 1) if edge["import_symbol"] == "_cexit" else (0xe9, 4)
+                    self.assertEqual(data[start], opcode)
+                    target = site + 1 + size + int.from_bytes(data[start+1:start+1+size], "little", signed=True)
+                    thunk = layout.file_offset(target)
+                    self.assertEqual(data[thunk:thunk+2], b"\xff\x25")
+                    slot = target + 6 + struct.unpack_from("<i", data, thunk + 2)[0]
+                    self.assertEqual((edge["target_rva"], edge["iat_slot_rva"]), (hex(target), hex(slot)))
+                symbols = {edge["import_symbol"] for edge in ctx["tail_transfers"]}
+                wanted = {"WriteFile"}
+                if name != "import-tail-terminal":
+                    wanted.update(("_initterm", "_onexit", "_cexit"))
+                if name != "import-tail":
+                    wanted.add("ExitProcess")
+                self.assertEqual(symbols, wanted)
+
+        pe = image("import-tail")
+        data, symbols = bounded_fixture(pe)
+        layout = Layout(data)
+        run(CONTRACT, "--guest-base", "0x180000000", pe, self.output,
+            OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), IMPORT_TAIL["import-tail"])
+
+        for case, expected in (
+                ("fault_runner", (125, b"W", b"forge: guest memory fault address=0x70000fd0 access=1 reason=4\n")),
+                ("pivot_cleanup", (125, b"W", b"forge: guest control fault\n")),
+                ("empty_cleanup_exit", (63, b"", b""))):
+            with self.subTest(case=case):
+                changed = bytearray(data)
+                if case != "pivot_cleanup":
+                    struct.pack_into("<I", changed, layout.opt + 16, symbols[case])
+                else:
+                    site = symbols["cleanup_site"]
+                    self.assertEqual(data[layout.file_offset(site)], 0xe8)
+                    struct.pack_into("<i", changed, layout.file_offset(site) + 1, symbols[case] - site - 5)
+                probe = self.dir / (case + ".exe")
+                probe.write_bytes(changed)
+                self.compile(probe)
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
 
     def test_cmp16mi(self):
         pe = image("cmp16mi")

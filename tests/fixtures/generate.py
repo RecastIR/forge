@@ -217,6 +217,13 @@ entry:
         image("executable-tail-jump.exe", (sources / "executable-tail-jump.s").read_text(),
               [("KERNEL32.dll", name) for name in ("SetLastError", "GetLastError", "ExitProcess")],
               exports=["bad_register", "nested_clobber", "bad_stack", "bad_memory", "terminal", "pivot"])
+        import_tail = (sources / "executable-import-tail.s").read_text()
+        for name, root, setup in (("import-tail", "entry", ""), ("import-tail-terminal", "terminal_runner", ""),
+                                  ("import-tail-callback-exit", "entry", "callback_exit = 1\n")):
+            image(f"executable-{name}.exe", setup + import_tail, entry=root,
+                  link_flags=["KERNEL32.dll.lib", "msvcrt.dll.lib"],
+                  exports=["send", "send_site", "fault_runner", "unbalanced", "clobber",
+                           "cleanup_site", "pivot_cleanup", "empty_cleanup_exit"])
         startup_info = (sources / "executable-startup-info.s").read_text()
         for variant in ("a", "w"):
             setup = f"conditional_title = 1\nmeasured_fields = 1\nprobe_{variant} = 1\n"
@@ -365,7 +372,7 @@ entry:
               exports=["pair", "triple", "four", "echo_bits", "six", "bad_stack", "bad_sig", "void_result", "repeat_after_void",
                        "write_call", "write_nested", "disjoint_record", "nested_disjoint", "nested_overlap", "nested_optional",
                        "unmapped", "stale_spill", "disjoint_spill", "image_output", "readonly_output",
-                       "counted_boundary", "counted_with_load", "fixed_boundary", "counted_gap", "stack_count", "zero_count"])
+                       "counted_boundary", "counted_with_load", "fixed_boundary", "counted_gap", "stack_count", "tail_stack_count", "zero_count"])
         image("checked-memory.exe", (sources / "checked-memory.s").read_text(), [("KERNEL32.dll", "GetLastError")],
               exports=["entry", "guard_then_service", "bridge_value,data", "bridge_constant,data"])
         image("import-call.exe", (sources / "import-call.s").read_text(), [("Physics.DLL", "Named")])

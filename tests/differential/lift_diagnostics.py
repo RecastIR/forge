@@ -3,9 +3,15 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 import re
+import struct
+import sys
 
 from build import iat_call_slot, register_call_encoding
 from manifests import field, unique_keys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integration"))
+from pe_layout import Layout
+sys.path.pop(0)
 
 
 INSTRUCTION_FAILURES = {"LIFT_IMAGE_MEMORY", "LIFT_UNSUPPORTED_INSTRUCTION", "LIFT_UNSUPPORTED_REGISTER", "LIFT_UNSUPPORTED_PREFIX",
@@ -58,6 +64,27 @@ def context_rva(context, name):
     return int(text, 16)
 
 
+def verify_tail_slot(image, context, instruction, encoded):
+    size, opcode = (1, 0xeb) if context["opcode"] == "JMP_1" else (4, 0xe9)
+    if len(encoded) <= size or encoded[-size-1] != opcode:
+        raise ValueError("invalid relative JMP encoding")
+    target = instruction + len(encoded) + int.from_bytes(encoded[-size:], "little", signed=True)
+    if target != field(context, "branch_target", int):
+        raise ValueError("import thunk disagrees with relative JMP")
+    data = Path(image).read_bytes()
+    try:
+        layout = Layout(data)
+        start = layout.file_offset(target)
+        end = layout.file_offset(target + 5)
+        if end != start + 5 or data[start:start+2] != b"\xff\x25":
+            raise ValueError("expected a complete indirect JMP thunk")
+        slot = target + 6 + struct.unpack_from("<i", data, start + 2)[0]
+    except struct.error as error:
+        raise ValueError("incomplete PE import thunk evidence") from error
+    if slot != context_rva(context, "iat_slot_rva"):
+        raise ValueError("IAT slot disagrees with the JMP thunk")
+
+
 def validate_context(context, stage, category, code, image, selected, ir, resolve_callee, register_target):
     allowed = {"input", "entry_rva", "signature"}
     owner = selected
@@ -87,7 +114,8 @@ def validate_context(context, stage, category, code, image, selected, ir, resolv
             start = context_rva(context, "block_rva")
             if not owner.start <= start <= context_rva(context, "instruction_rva"):
                 raise ValueError("basic block disagrees with the instruction location")
-    if code == "LIFT_UNSUPPORTED_CONTROL_FLOW" or code in INVALID_TARGETS or (dispatch_pe and context.get("opcode") == "CALL64r"):
+    import_tail = context.get("opcode") in ("JMP_1", "JMP_4") and "iat_slot_rva" in context
+    if import_tail or code == "LIFT_UNSUPPORTED_CONTROL_FLOW" or code in INVALID_TARGETS or (dispatch_pe and context.get("opcode") == "CALL64r"):
         allowed.add("branch_target")
         if "branch_target" in context:
             target = field(context, "branch_target", int)
@@ -122,7 +150,7 @@ def validate_context(context, stage, category, code, image, selected, ir, resolv
     if code == "LIFT_INVALID_BRANCH_TARGET" and (context.get("opcode") != "JMP64r"
             or not {"instruction_rva", "branch_target", "bytes"} <= context.keys()):
         raise ValueError("invalid branch target diagnostic lacks a dispatch site")
-    if dispatch_pe and (context.get("opcode") not in {"JMP64r", "CALL64r", "CALL64m"}
+    if dispatch_pe and not import_tail and (context.get("opcode") not in {"JMP64r", "CALL64r", "CALL64m"}
                         or "bytes" not in context
                         or (context["opcode"] == "CALL64m" and "iat_slot_rva" not in context)):
         raise ValueError("PE diagnostic at a dispatch lacks instruction or slot evidence")
@@ -142,7 +170,7 @@ def validate_context(context, stage, category, code, image, selected, ir, resolv
         allowed.update(("instruction_rva", "bytes", "opcode"))
     elif code == "LIFT_INVALID_ENCODING":
         allowed.update(("instruction_rva", "bytes"))
-    if context.get("opcode") == "CALL64m" and "iat_slot_rva" in context:
+    if import_tail or (context.get("opcode") == "CALL64m" and "iat_slot_rva" in context):
         if "bytes" not in context:
             raise ValueError("IAT call diagnostic lacks instruction bytes")
         allowed.update(("iat_slot_rva", "import_dll", "import_symbol"))
@@ -193,7 +221,9 @@ def validate_context(context, stage, category, code, image, selected, ir, resolv
             body = encoded[1:] if 0x40 <= encoded[0] <= 0x4f else encoded
             if len(body) != 2 or body[0] != 0xff or body[1] & 0xf8 != 0xe0:
                 raise ValueError("invalid register jump encoding")
-        if "iat_slot_rva" in context:
+        if import_tail:
+            verify_tail_slot(image, context, instruction, encoded)
+        elif "iat_slot_rva" in context:
             if iat_call_slot(encoded, instruction) != context_rva(context, "iat_slot_rva"):
                 raise ValueError("IAT slot disagrees with RIP-relative CALL")
         if context.get("opcode") == "CALL64r":

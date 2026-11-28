@@ -244,7 +244,8 @@ namespace forge::x86 {
             std::optional<ExternalCallTarget> bindImportThunk(uint32_t caller, const Step &step,
                                                               uint32_t target);
             std::optional<RecordedCode> calleeCode(uint32_t target, const Step &step);
-            RecordedCode validateTailTarget(uint32_t target, const Step &step);
+            void validateTailTarget(uint32_t target, const Step &step,
+                                    const std::optional<RecordedCode> &code);
             bool schedule(uint32_t target, const Step &step, const CallResolutions &resolutions);
             void stage(uint32_t rva, MappedRange code);
             Flow guestCallFlow(uint32_t caller, const Step &step, std::optional<int64_t> target);
@@ -323,8 +324,8 @@ namespace forge::x86 {
             return {};
         }
 
-        RecordedCode GroupDiscovery::validateTailTarget(uint32_t target, const Step &step) {
-            const auto code = calleeCode(target, step);
+        void GroupDiscovery::validateTailTarget(uint32_t target, const Step &step,
+                                                const std::optional<RecordedCode> &code) {
             if (!code) {
                 const auto recorded = rangesIn(functionRanges(), {target, uint64_t(target) + 1});
                 step.reject(FailureCode::UnsupportedControlFlow,
@@ -341,8 +342,6 @@ namespace forge::x86 {
                             "tail jump requires stable target function table and unwind metadata",
                             target);
             }
-
-            return *code;
         }
 
         bool GroupDiscovery::schedule(uint32_t target, const Step &step,
@@ -417,39 +416,44 @@ namespace forge::x86 {
             }
 
             const auto address = static_cast<uint32_t>(target);
-            const auto tailCode =
-                tail ? std::optional{validateTailTarget(address, step)} : std::nullopt;
+            const bool known = staging.contains(address) || functions.contains(address) ||
+                               leafCandidates.contains(address);
+            if (tail || !known) {
+                const auto code = calleeCode(address, step);
+                if (!code && (tail || step.isDirectCall())) {
+                    if (const auto service = bindImportThunk(caller, step, address)) {
+                        staging.at(caller).resolutions.emplace(step.rva, *service);
+                        return service->binding.control == win64::Control::Terminates
+                                   ? Flow::TerminalCall
+                                   : Flow::Fallthrough;
+                    }
+                }
+
+                if (tail) {
+                    validateTailTarget(address, step, code);
+                }
+
+                if (!code) {
+                    leafCandidates.insert(address);
+                    return Flow::Fallthrough;
+                }
+
+                if (!known) {
+                    stage(address, code->code);
+                }
+            }
 
             if (leafCandidates.contains(address)) {
                 return Flow::Fallthrough;
             }
 
-            // An initializer discovered during publication can call a previously
-            // published body. Its return proof has already reached the fixed point.
+            // An initializer can call a body whose return proof is already published.
             if (const auto published = functions.find(address); published != functions.end()) {
                 return published->second.mayReturn ? Flow::Fallthrough : Flow::TerminalCall;
             }
 
             if (address == entry.rva) {
                 checkCalledExtent(address, entry.code, step);
-            } else if (!staging.contains(address)) {
-                const auto code = tail ? tailCode : calleeCode(address, step);
-                if (!code) {
-                    if (step.isDirectCall()) {
-                        if (const auto service = bindImportThunk(caller, step, address)) {
-                            staging.at(caller).resolutions.emplace(step.rva, *service);
-                            return service->binding.control == win64::Control::Terminates
-                                       ? Flow::TerminalCall
-                                       : Flow::Fallthrough;
-                        }
-                    }
-
-                    // The existing leaf proof requires a reachable normal return.
-                    leafCandidates.insert(address);
-                    return Flow::Fallthrough;
-                }
-
-                stage(address, code->code);
             }
 
             auto &callee = staging.at(address);
@@ -606,9 +610,11 @@ namespace forge::x86 {
             }
 
             const auto leader = block.steps.front().rva;
+            const auto continuation =
+                step.flow == Flow::TailJump ? std::nullopt : std::optional{step.next};
             auto &site = caller.calls
                              .emplace(step.rva, ResolvedCallSite{caller.entry, leader, step.rva,
-                                                                 step.next, std::move(imported)})
+                                                                 continuation, std::move(imported)})
                              .first->second;
             if (const auto &proof = site.external()->registration) {
                 if (proof->forwarded) {
@@ -625,11 +631,9 @@ namespace forge::x86 {
             }
         } catch (InspectionError &error) {
             if (error.context.instructionRva == step.rva) {
-                error.context.branchTarget = step.directCallTarget();
+                error.context.branchTarget = service.thunkRva;
             }
-            error.context.importSlot = service.slot;
-            error.context.importDll = service.descriptor.name;
-            error.context.importSymbol = std::string(service.binding.name);
+            service.annotate(error.context);
             throw;
         }
 
@@ -726,8 +730,9 @@ namespace forge::x86 {
                 step.reject(FailureCode::UnsupportedControlFlow,
                             "import thunk target outside guest RVA space", target);
             }
-            const auto binding =
+            auto binding =
                 bindImport(caller, staging.at(caller).code, step, static_cast<uint32_t>(*slot));
+            binding.thunkRva = target;
             thunkStarts.insert(next, target);
             return binding;
         } catch (InspectionError &error) {
@@ -760,6 +765,14 @@ namespace forge::x86 {
                                 "bound IAT has no independent import lookup table");
                 }
 
+                if (const auto changed =
+                        imported->unstableIdentityRva(entry.relocations, loaderWrittenRanges())) {
+                    step.reject(
+                        FailureCode::UnsupportedControlFlow,
+                        "import identity overlaps loader-written or relocated bytes at RVA " +
+                            hex(*changed));
+                }
+
                 const auto *binding = findService(services, descriptor, symbol);
                 if (descriptor.delayed || !binding) {
                     step.reject(FailureCode::UnsupportedControlFlow,
@@ -774,15 +787,8 @@ namespace forge::x86 {
                                 "unsupported native service signature for " + descriptor.name +
                                     "!" + identity + ": " + std::string(error));
                 }
-                if (const auto changed =
-                        imported->unstableIdentityRva(entry.relocations, loaderWrittenRanges())) {
-                    step.reject(
-                        FailureCode::UnsupportedControlFlow,
-                        "import identity overlaps loader-written or relocated bytes at RVA " +
-                            hex(*changed));
-                }
 
-                if (binding->control == win64::Control::Returns &&
+                if (step.flow != Flow::TailJump && binding->control == win64::Control::Returns &&
                     step.next >= uint64_t(caller) + code.bytes.size()) {
                     step.reject(FailureCode::UnsupportedControlFlow,
                                 "external call has no in-function continuation");
@@ -871,15 +877,18 @@ namespace forge::x86 {
                     const auto &service = std::get<ExternalCallTarget>(resolution);
                     if (mode == RecoveryMode::FunctionLift &&
                         service.binding.callback != win64::Callback::None) {
-                        // A direct CALL encodes the thunk RVA. Only the memory CALL
-                        // has an IAT slot as its own operand in a function diagnostic.
-                        const auto slot =
-                            step.isMemoryCall() ? std::optional{service.slot} : std::nullopt;
-                        step.reject(FailureCode::UnsupportedControlFlow,
-                                    service.descriptor.name + "!" +
-                                        std::string(service.binding.name) +
-                                        " requires a managed process artifact or --executable",
-                                    {}, slot);
+                        auto error = step.errorAtInstruction(
+                            FailureCode::UnsupportedControlFlow,
+                            service.descriptor.name + "!" + std::string(service.binding.name) +
+                                " requires a managed process artifact or --executable");
+                        if (step.flow == Flow::TailJump) {
+                            service.annotate(error.context);
+                            error.context.branchTarget = service.thunkRva;
+                        } else if (step.isMemoryCall()) {
+                            error.context.importSlot = service.slot;
+                        }
+
+                        throw error;
                     }
 
                     publishImport(caller, block, step, service, initializers);
@@ -1084,7 +1093,7 @@ namespace forge::x86 {
 
             for (auto &[rva, function] : functions) {
                 for (auto &[site, transfer] : function.calls) {
-                    if (!transfer.isTailJump()) {
+                    if (!transfer.isTailJump() || transfer.external()) {
                         continue;
                     }
 
@@ -1182,6 +1191,12 @@ namespace forge::x86 {
         }
     } // namespace
 
+    void ExternalCallTarget::annotate(FailureContext &context) const {
+        context.importSlot = slot;
+        context.importDll = descriptor.name;
+        context.importSymbol = std::string(binding.name);
+    }
+
     void ResolvedCallSite::annotateCallbackFailure(FailureContext &context,
                                                    std::optional<uint32_t> targetRva) const {
         if (external()->registration) {
@@ -1193,10 +1208,7 @@ namespace forge::x86 {
         context.sourceCall = CallLocation{caller, instruction};
 
         if (!context.importSlot) {
-            const auto &service = *external();
-            context.importSlot = service.slot;
-            context.importDll = service.descriptor.name;
-            context.importSymbol = std::string(service.binding.name);
+            external()->annotate(context);
         }
     }
 
@@ -1387,6 +1399,20 @@ namespace forge::x86 {
         return names;
     }
 
+    bool RecoveredFunctionGroup::returnsFrom(const RecoveredFunction &owner,
+                                             const GuestBlock &block) const {
+        if (block.exit != Flow::TailJump) {
+            return block.exit == Flow::Return;
+        }
+
+        const auto &site = *owner.callAt(block.steps.back().rva);
+        if (const auto *external = site.external()) {
+            return external->binding.control == win64::Control::Returns;
+        }
+
+        return function(site.guest().rva).mayReturn;
+    }
+
     void RecoveredFunctionGroup::annotateFailure(InspectionError &failure) const {
         addLocation(failure, source, entryLocation(source, entryRva, function(entryRva).code));
         const auto instruction = failure.context.instructionRva;
@@ -1409,9 +1435,11 @@ namespace forge::x86 {
         if (const auto *site = owner.callAt(*instruction)) {
             if (const auto *target = site->external()) {
                 context.blockRva = site->block;
-                context.importSlot = target->slot;
-                context.importDll = target->descriptor.name;
-                context.importSymbol = std::string(target->binding.name);
+                if (site->isTailJump()) {
+                    context.branchTarget = target->thunkRva;
+                }
+
+                target->annotate(context);
             } else if (const auto *table = site->table()) {
                 context.blockRva = site->block;
                 table->annotate(context);

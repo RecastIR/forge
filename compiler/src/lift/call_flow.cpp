@@ -129,10 +129,7 @@ namespace forge::x86 {
                                           [](uint32_t, const DefinitionEffect &) {});
                 const auto &block = recovered.graph.at(address);
 
-                if (block.exit == Flow::Return ||
-                    (block.exit == Flow::TailJump &&
-                     group.function(recovered.callAt(block.steps.back().rva)->guest().rva)
-                         .mayReturn)) {
+                if (group.returnsFrom(recovered, block)) {
                     returns.intersect(out);
                 }
 

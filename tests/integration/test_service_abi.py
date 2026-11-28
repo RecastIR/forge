@@ -69,6 +69,7 @@ class ServiceAbi(unittest.TestCase):
         for entry in ("counted_boundary", "counted_with_load", "fixed_boundary"):
             self.execute(entry, [(0, 0, b"W198\n")], True)
         self.execute("counted_gap", [(0, 0, None)], True)
+        self.execute("tail_stack_count", [(0, 0, b"67\n")], True)
         self.execute("stack_count", [(0, 0, b"65\n"), (1, 0, b"67\n")], True)
         self.execute("zero_count", [(1, 0, b"W0\n"), (0, 0, None)], True)
 
