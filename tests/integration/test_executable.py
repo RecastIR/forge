@@ -16,13 +16,14 @@ from zipfile import ZipFile
 from pe_layout import Layout
 
 MODE, fixture_dir, *tools = sys.argv[1:]
+NATIVE_SUITES = {"native": ("Native", "Console"), "native_executable": ("Native",), "native_console": ("Console",)}
 if MODE == "compiler":
     CONTRACT, = tools
 elif MODE == "object":
     CONTRACT, OPT, LLC, READOBJ = tools
 elif MODE == "readiness":
     FORGE, = tools
-elif MODE == "native":
+elif MODE in NATIVE_SUITES:
     FORGE, CONTRACT, OPT, LLC, READOBJ, INVALID_ARTIFACT, PROCESS_HARNESS, *LINK = tools
 FIXTURES = Path(fixture_dir)
 NAMES = ("return", "call", "data", "fault", "last-error")
@@ -3747,10 +3748,10 @@ class Native(Workspace):
 
 
 if __name__ == "__main__":
-    if MODE == "native" and (platform.system(), platform.machine()) != ("Darwin", "arm64"):
+    if MODE in NATIVE_SUITES and (platform.system(), platform.machine()) != ("Darwin", "arm64"):
         sys.exit(77)
     suites = {"compiler": ("Portable", "StartupAdmission"), "object": ("Object",),
-              "readiness": ("Readiness",), "native": ("Native", "Console"), "reference": ("Reference",),
+              "readiness": ("Readiness",), **NATIVE_SUITES, "reference": ("Reference",),
               "windows-guest-buffers": ("WindowsGuestBuffers",),
               "windows-cmp16mi": ("WindowsComparison",), "windows-app-type": ("WindowsAppType",),
               "windows-bounded-call": ("WindowsBoundedCall",), "windows-tail-jump": ("WindowsTailJump",), "windows-startup": ("WindowsStartup",)}

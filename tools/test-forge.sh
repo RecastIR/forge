@@ -60,7 +60,7 @@ tests = ElementTree.parse(sys.argv[1]).findall(".//testcase")
 for name in ("native", "differential", "guest_stack", "guest_image", "guest_jump", "guest_indirect", "guest_imports",
              "guest_checked_memory", "guest_lstrlen", "guest_service_abi", "guest_process", "runtime_contract",
              "runtime_process_admission", "runtime_sleep_adapter",
-             "executable_contract", "executable_object", "executable_readiness", "native_executable",
+             "executable_contract", "executable_object", "executable_readiness", "native_executable", "native_console",
              "runtime_c_smoke", "runtime_ir_smoke", "build_provisioning"):
     found = [t for t in tests if t.get("name") == name]
     if len(found) != 1 or found[0].get("status") != "run" or len(found[0].findall("skipped")):

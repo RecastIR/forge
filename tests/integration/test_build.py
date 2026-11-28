@@ -171,7 +171,7 @@ class BuildConfig(BuildCase):
         if WITH_CLI == "1":
             self.assertIn("executable_object", names)
         self.assertFalse({"cli", "codegen", "native", "differential", "build_provisioning",
-                          "executable_readiness", "native_executable"} & names)
+                          "executable_readiness", "native_executable", "native_console"} & names)
 
     @unittest.skipUnless(WITH_CLI == "1", "requires a CLI-enabled parent toolchain")
     def test_cli_selection_follows_the_toolchain(self):
@@ -254,7 +254,8 @@ class BuildConfig(BuildCase):
         self.invoke(*configure, env=env)
         partial = self.configured_tests(build, env)
         self.assertTrue({"lift_contract", "runtime_contract", "runtime_c_smoke", "executable_contract"} <= partial)
-        self.assertFalse({"runtime_ir_smoke", "executable_object", "executable_readiness", "native_executable"} & partial)
+        self.assertFalse({"runtime_ir_smoke", "executable_object", "executable_readiness",
+                          "native_executable", "native_console"} & partial)
 
         if WITH_RUNTIME_IR == "1":
             for name in ("opt", "llc"):

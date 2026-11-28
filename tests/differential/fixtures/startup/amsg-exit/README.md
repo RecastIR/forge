@@ -72,4 +72,4 @@ docker cp "$container:/tmp/probes/raw" "$probe_dir/wine-raw"
 docker rm "$container"
 ```
 
-Run `./tools/test-forge.sh --executable-reference` to verify the original PEs under Wine. On Apple Silicon, run `make` followed by `ctest --test-dir build/dev -C Debug -R '^(native_executable|runtime_contract)$' --output-on-failure` for the standalone comparisons and the managed-process sweep.
+Run `./tools/test-forge.sh --executable-reference` to verify the original PEs under Wine. On Apple Silicon, run `make` followed by `ctest --test-dir build/dev -C Debug -R '^(native_executable|native_console|runtime_contract)$' --output-on-failure` for the standalone comparisons and the managed-process sweep.

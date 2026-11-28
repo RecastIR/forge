@@ -346,5 +346,5 @@ To reproduce the initializer and filter registration comparisons on an ARM64 Mac
 ```sh
 make fixtures
 ./tools/test-forge.sh --executable-reference
-ctest --test-dir build/dev -C Debug -R '^native_executable$' --output-on-failure
+ctest --test-dir build/dev -C Debug -R '^native_(executable|console)$' --output-on-failure
 ```

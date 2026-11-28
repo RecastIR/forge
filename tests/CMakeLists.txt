@@ -380,11 +380,13 @@ foreach(mode codegen native differential)
 endforeach()
 
 if(APPLE)
-  add_test(NAME native_executable COMMAND "${Python3_EXECUTABLE}" -B
-    "${executable_test}" native "${fixtures}" "$<TARGET_FILE:forge>" "$<TARGET_FILE:executable_contract>" "${opt}" "${llc}" "${llvm-readobj}"
-    "$<TARGET_FILE:invalid_artifact>" "$<TARGET_OBJECTS:process_harness>"
-    "$<TARGET_FILE:forge_startup>" "$<TARGET_FILE:forge_runtime>" "${executable_sdk}" ${executable_link_flags})
-  set_tests_properties(native_executable PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 180)
+  foreach(suite native_executable native_console)
+    add_test(NAME ${suite} COMMAND "${Python3_EXECUTABLE}" -B
+      "${executable_test}" ${suite} "${fixtures}" "$<TARGET_FILE:forge>" "$<TARGET_FILE:executable_contract>" "${opt}" "${llc}" "${llvm-readobj}"
+      "$<TARGET_FILE:invalid_artifact>" "$<TARGET_OBJECTS:process_harness>"
+      "$<TARGET_FILE:forge_startup>" "$<TARGET_FILE:forge_runtime>" "${executable_sdk}" ${executable_link_flags})
+    set_tests_properties(${suite} PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 180)
+  endforeach()
   foreach(memory_suite stack image jump indirect)
     add_test(NAME guest_${memory_suite} COMMAND "${Python3_EXECUTABLE}" -B
       "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_${memory_suite}.py" "$<TARGET_FILE:forge>" "${fixtures}/${memory_suite}.exe"
