@@ -187,22 +187,27 @@ namespace forge::x86 {
 
         for (const auto &[rva, function] : group.functions()) {
             recordCallTargets(readiness, group, function, failed);
+            for (const auto &[leader, block] : function.graph) {
+                const auto &last = block.steps.back();
+                if (last.branchProof) {
+                    readiness.branches.push_back(
+                        {rva, last.rva, static_cast<uint32_t>(last.relativeTarget()), last.next,
+                         llvm::toHex(last.bytes, true), *last.branchProof});
+                }
+            }
         }
 
         for (const auto &[dll, name] : group.requiredImports()) {
             readiness.imports.push_back({std::string(dll), std::string(name)});
         }
 
-        if (!failure) {
-            return;
+        if (failure && !failure->context.importDll.empty() &&
+            !failure->context.importSymbol.empty()) {
+            recordImport(readiness, llvm::StringRef(failure->context.importDll).lower(),
+                         failure->context.importSymbol);
         }
 
-        const auto &context = failure->context;
-
-        if (!context.importDll.empty() && !context.importSymbol.empty()) {
-            recordImport(readiness, llvm::StringRef(context.importDll).lower(),
-                         context.importSymbol);
-        }
+        readiness.executionImports = readiness.imports;
     }
 
     namespace {

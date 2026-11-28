@@ -23,8 +23,10 @@ namespace forge::x86 {
 
             const auto &previous = std::prev(decoded.find(rva))->second;
             const auto [first, last] = branches.equal_range(rva);
-            const bool sequential = previous.next == rva && (previous.flow == Flow::Fallthrough ||
-                                                             previous.flow == Flow::Conditional);
+            const bool sequential =
+                previous.next == rva &&
+                (previous.flow == Flow::Fallthrough ||
+                 (previous.flow == Flow::Conditional && previous.admitsFallthrough()));
             if (!sequential && first == last) {
                 return false;
             }

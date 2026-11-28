@@ -217,6 +217,12 @@ entry:
         image("executable-tail-jump.exe", (sources / "executable-tail-jump.s").read_text(),
               [("KERNEL32.dll", name) for name in ("SetLastError", "GetLastError", "ExitProcess")],
               exports=["bad_register", "nested_clobber", "bad_stack", "bad_memory", "terminal", "pivot"])
+        branch = (sources / "executable-branch-proof.s").read_text()
+        image("executable-branch-proof.exe", branch, link_flags=["KERNEL32.dll.lib"], exports=[
+            "entry", "bounds", "after_load", "guard", "dead_call", "bad", "bad_site", "end_cell",
+            "writable_cell", "partial", "flags", "alternate", "changing", "resumed", "dispatch",
+            "independent", "shared", "budget", "fault"])
+        image("executable-branch-boundaries.exe", branch, entry="boundaries", link_flags=["KERNEL32.dll.lib"])
         import_tail = (sources / "executable-import-tail.s").read_text()
         for name, root, setup in (("import-tail", "entry", ""), ("import-tail-terminal", "terminal_runner", ""),
                                   ("import-tail-callback-exit", "entry", "callback_exit = 1\n")):

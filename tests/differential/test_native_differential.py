@@ -95,14 +95,16 @@ class NativeDifferentialTests(unittest.TestCase):
             dict(caller_rva=hex(target + 0xd0), instruction_rva=hex(target + 0x120),
                  pointer_load_rva=hex(target + 0x118), first_rva="0x9058", last_rva="0x9058",
                  initial_target_rvas=[])])
+        self.check_relocator_guard(ctx, data, target + 0x460, name)
+        self.assertEqual(ctx["execution_imports"], ctx["imports"])
         protect_slot = {"argc": "0x81b8", "argc_none": "0x81b8", "argv": "0x81c0",
                         "argv_edges": "0x81c0", "cleanup": "0x81e0", "globals": "0x81b8",
                         "puts": "0x81c0", "return": "0x81b8"}[name]
-        self.assertIn({"dll": "kernel32.dll", "name": "VirtualProtect"}, ctx["imports"])
+        self.assertNotIn({"dll": "kernel32.dll", "name": "VirtualProtect"}, ctx["imports"])
         kernel = next(d for d in ctx["load_imports"] if d["dll"].lower() == "kernel32.dll")
         protect = next(s for s in kernel["symbols"] if s["name"] == "VirtualProtect")
         self.assertEqual((protect["iat_slot_rva"], protect["catalogued_service"]), (protect_slot, True))
-        # The admitted register call still reads RSI from this precise IAT slot.
+        # The omitted restoration call still has an ordinary load-time IAT binding.
         call = target + 0x65d
         self.assertEqual(data[call - 0xa00:call - 0xa00 + 2], bytes.fromhex("ff d6"))
         load = call - 0x2f
@@ -112,14 +114,14 @@ class NativeDifferentialTests(unittest.TestCase):
         fwrite_slot = int(protect_slot, 16) + (0xb0 if name == "cleanup" else 0xa8)
         fwrite = next(s for s in crt["symbols"] if s["name"] == "fwrite")
         self.assertEqual((fwrite["catalogued_service"], fwrite["iat_slot_rva"]), (True, hex(fwrite_slot)))
-        self.assertIn({"dll": "msvcrt.dll", "name": "fwrite"}, ctx["imports"])
+        self.assertNotIn({"dll": "msvcrt.dll", "name": "fwrite"}, ctx["imports"])
         failure = target + 0x280
         extra_import = name in ("argv", "argv_edges", "puts")
         delta = 0xe8d if extra_import else 0xe85
         site = failure + 0x5e
         thunk = site + 5 + delta
         slot = fwrite_slot + (0x38 if extra_import else 0x30)
-        self.assertIn({"dll": "msvcrt.dll", "name": "vfprintf"}, ctx["imports"])
+        self.assertNotIn({"dll": "msvcrt.dll", "name": "vfprintf"}, ctx["imports"])
         formatted = next(s for s in crt["symbols"] if s["name"] == "vfprintf")
         self.assertEqual((formatted["catalogued_service"], formatted["iat_slot_rva"]), (True, hex(slot)))
         self.assertEqual(data[site - 0xa00:site - 0xa00 + 5], b"\xe8" + struct.pack("<i", delta))
@@ -127,7 +129,7 @@ class NativeDifferentialTests(unittest.TestCase):
         self.assertNotIn({"caller_rva": hex(failure), "instruction_rva": hex(site),
                           "target_rva": hex(thunk)}, ctx["unresolved_calls"])
         abort_site, abort_thunk, abort_slot = site + 5, site + 10 + 0xe28, fwrite_slot - 0x28
-        self.assertIn({"dll": "msvcrt.dll", "name": "abort"}, ctx["imports"])
+        self.assertNotIn({"dll": "msvcrt.dll", "name": "abort"}, ctx["imports"])
         abort = next(s for s in crt["symbols"] if s["name"] == "abort")
         self.assertEqual((abort["catalogued_service"], abort["iat_slot_rva"]), (True, hex(abort_slot)))
         self.assertEqual(data[abort_site - 0xa00:abort_site - 0xa00 + 5], bytes.fromhex("e8280e0000"))
@@ -138,7 +140,7 @@ class NativeDifferentialTests(unittest.TestCase):
         query_site, query_slot = failure + 0x11b, int(protect_slot, 16) + 8
         query = next(s for s in kernel["symbols"] if s["name"] == "VirtualQuery")
         self.assertEqual((query["catalogued_service"], query["iat_slot_rva"]), (True, hex(query_slot)))
-        self.assertIn({"dll": "kernel32.dll", "name": "VirtualQuery"}, ctx["imports"])
+        self.assertNotIn({"dll": "kernel32.dll", "name": "VirtualQuery"}, ctx["imports"])
         self.assertEqual(data[query_site - 0xa00:query_site - 0xa00 + 6],
                          b"\xff\x15" + struct.pack("<i", query_slot - query_site - 6))
         self.assertNotIn(hex(query_site), [c["instruction_rva"] for c in ctx["unresolved_calls"]])
@@ -158,6 +160,38 @@ class NativeDifferentialTests(unittest.TestCase):
         self.assertFalse(symbol["catalogued_service"])
         self.assertEqual(data[thunk - 0xa00:thunk - 0xa00 + 6], b"\xff\x25" + struct.pack("<i", slot - thunk - 6))
         return report
+
+    def check_relocator_guard(self, ctx, data, root, name):
+        from lift_diagnostics import Layout
+        layout = Layout(data)
+        slot = 0x43c0 if name == "argv_edges" else 0x4380 if name in ("argv", "puts") else 0x4360
+        bound = {0x4360: 0x48b0, 0x4380: 0x48d0, 0x43c0: 0x4910}[slot]
+        definitions = []
+        fixups = layout.dir64_fields()
+        for site, field, opcode in ((root + 0x5e, slot, b"\x4c\x8b\x2d"),
+                                    (root + 0x65, slot + 16, b"\x48\x8b\x1d")):
+            offset = layout.file_offset(site)
+            self.assertEqual(data[offset:offset + 3], opcode)
+            self.assertEqual(site + 7 + struct.unpack_from("<i", data, offset + 3)[0], field)
+            self.assertIn(field, fixups)
+            self.assertEqual(struct.unpack_from("<Q", data, layout.file_offset(field))[0], 0x140000000 + bound)
+            definitions.append(dict(instruction_rva=hex(site), dir64_slot_rva=hex(field), image_rva=hex(bound)))
+        definitions += [dict(instruction_rva=hex(root + offset)) for offset in (0x85, 0x88)]
+        compare = layout.file_offset(root + 0x85)
+        self.assertEqual(data[compare:compare + 12], bytes.fromhex("4c89e8 4829d8 4883f807 7e90"))
+        self.assertEqual(ctx["branch_proofs"], [dict(
+            function_rva=hex(root), instruction_rva=hex(root + 0x8f), bytes="7e90",
+            compare_rva=hex(root + 0x8b), width=64, predicate="signed_le", lhs="0x0", rhs="0x7",
+            taken=True, target_rva=hex(root + 0x21), fallthrough_rva=hex(root + 0x91), definitions=definitions)])
+        # The two preceding calls survive even if the later binding failure occurs
+        # before their bodies are published. All eight calls in the excluded arm disappear.
+        sites = ctx["calls"] + ctx["unresolved_calls"]
+        self.assertEqual([int(c["instruction_rva"], 16) for c in sites if c["caller_rva"] == hex(root)],
+                         [root + 0x42, root + 0x59])
+        for helper in (root - 0x170, root - 0x1e0):
+            self.assertFalse(any(c.get("target_rva") == hex(helper) or c["caller_rva"] == hex(helper)
+                                 for c in sites))
+        self.assertNotIn({"dll": "kernel32.dll", "name": "GetLastError"}, ctx["imports"])
 
     def test_other_conventional_startup_blockers(self):
         slots = {"argc_none": "0x81f0", "argv": "0x81f8", "argv_edges": "0x81f8", "cleanup": "0x8220",

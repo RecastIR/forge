@@ -997,6 +997,11 @@ namespace forge {
                 emitReturn(last);
                 break;
             case x86::Flow::Conditional:
+                if (last.branchProof) {
+                    ir.CreateBr(states.at(block.successors.front()).irBlock);
+                    break;
+                }
+
                 ir.CreateCondBr(condition(last), states.at(block.successors[0]).irBlock,
                                 states.at(block.successors[1]).irBlock);
                 break;

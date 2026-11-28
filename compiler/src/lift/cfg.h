@@ -1,6 +1,7 @@
 #pragma once
 
 #include "diagnostic.h"
+#include "lift/branch_proof.h"
 
 #include "llvm/ADT/STLFunctionalExtras.h"
 #include "llvm/ADT/SmallVector.h"
@@ -46,6 +47,11 @@ namespace forge::x86 {
 
         // Provisional until the complete loop and every incoming edge validate.
         bool forwardTableCandidate = false;
+        std::optional<BranchProof> branchProof = {};
+
+        bool admitsTaken() const { return !branchProof || branchProof->taken; }
+
+        bool admitsFallthrough() const { return !branchProof || !branchProof->taken; }
 
         bool isDirectCall() const { return opcode == "CALL64pcrel32"; }
 
@@ -113,7 +119,8 @@ namespace forge::x86 {
     class RecordedCFG {
       public:
         RecordedCFG(llvm::StringRef bytes, uint32_t begin, const llvm::MCDisassembler &dis,
-                    const llvm::MCInstrInfo &info, JumpTableReader &tables, bool registerImports);
+                    const llvm::MCInstrInfo &info, JumpTableReader &tables, bool registerImports,
+                    BranchEvaluator &branches);
         ~RecordedCFG();
         bool advance(CallFlow classify);
         void resume(uint32_t instruction);

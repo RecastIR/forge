@@ -188,8 +188,9 @@ namespace forge::x86 {
         struct FunctionDiscovery {
             FunctionDiscovery(uint32_t rva, MappedRange code, const MCDisassembler &dis,
                               const MCInstrInfo &instructions, JumpTableReader &tables,
-                              bool registerImports)
-                : code(code), cfg(code.bytes, rva, dis, instructions, tables, registerImports) {}
+                              bool registerImports, BranchEvaluator &branches)
+                : code(code),
+                  cfg(code.bytes, rva, dis, instructions, tables, registerImports, branches) {}
 
             MappedRange code;
             RecordedCFG cfg;
@@ -208,7 +209,8 @@ namespace forge::x86 {
                            const MCRegisterInfo &regs, RecoveryMode mode)
                 : entry(entry), services(services), functions(functions), dis(dis),
                   instructions(instructions), regs(regs), tables(entry.analysis.image(), regs),
-                  operands(regs, 0), mode(mode) {}
+                  branches(entry.analysis.image(), pointerInitialization), operands(regs, 0),
+                  mode(mode) {}
 
             const ValidatedEntry &entry;
             std::span<const win64::ServiceBinding> services;
@@ -220,6 +222,8 @@ namespace forge::x86 {
             const MCInstrInfo &instructions;
             const MCRegisterInfo &regs;
             JumpTableReader tables;
+            std::optional<ImageInitialization> pointerInitialization;
+            BranchEvaluator branches;
             std::map<uint32_t, FunctionDiscovery> staging;
             std::set<uint32_t> ready, leafCandidates;
             std::map<uint32_t, const ResolvedCallSite *> callbackSources;
@@ -227,7 +231,6 @@ namespace forge::x86 {
             RecoveryMode mode;
             std::optional<std::vector<RvaRange>> loaderWrites;
             std::optional<std::vector<RvaRange>> recordedRanges;
-            std::optional<ImageInitialization> pointerInitialization;
             std::set<uint32_t> thunkStarts;
             std::vector<RvaRange> tableData;
             std::map<uint32_t, const ResolvedCallSite *> tableSources;
@@ -373,7 +376,7 @@ namespace forge::x86 {
 
         void GroupDiscovery::stage(uint32_t rva, MappedRange code) {
             staging.try_emplace(rva, rva, code, dis, instructions, tables,
-                                mode == RecoveryMode::PeEntry);
+                                mode == RecoveryMode::PeEntry, branches);
             ready.insert(rva);
         }
 

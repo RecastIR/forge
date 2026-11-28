@@ -177,10 +177,10 @@ namespace forge::x86 {
           public:
             Discovery(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
                       const MCInstrInfo &info, LeafStepCheck validateLeaf, JumpTableReader *tables,
-                      bool registerImports)
+                      bool registerImports, BranchEvaluator *branches)
                 : bytes(bytes), begin(begin), end(begin + static_cast<uint32_t>(bytes.size())),
                   dis(dis), info(info), validateLeaf(validateLeaf), tables(tables),
-                  registerImports(registerImports) {
+                  registerImports(registerImports), branches(branches) {
                 leaders.emplace(begin, Leader{begin, true, {}});
                 pending.push_back(begin);
             }
@@ -200,6 +200,12 @@ namespace forge::x86 {
             LeafStepCheck validateLeaf;
             JumpTableReader *tables;
             bool registerImports;
+            BranchEvaluator *branches;
+            // Straight-line proof windows cannot straddle another terminator.
+            std::set<uint32_t> provedBranches;
+            std::vector<std::pair<uint32_t, bool>> restoredEdges;
+            void proveBranch(Step &step);
+            void invalidateBranch(uint32_t entry);
             bool returned = false;
             std::map<uint32_t, Step> decoded;
 
@@ -275,6 +281,7 @@ namespace forge::x86 {
                 }
             }
 
+            invalidateBranch(target);
             if (inserted) {
                 pending.push_back(target);
             }
@@ -378,6 +385,53 @@ namespace forge::x86 {
             return proof.target;
         }
 
+        void Discovery::proveBranch(Step &step) {
+            if (!branches || step.inst.getOperand(1).getImm() != 14 ||
+                step.relativeTarget() < begin || step.relativeTarget() >= end || step.next >= end) {
+                return;
+            }
+
+            const auto start = std::prev(leaders.upper_bound(step.rva))->first;
+            auto current = decoded.find(step.rva);
+            SmallVector<const Step *, BranchEvaluator::maxInstructions> window;
+            while (current->first > start && window.size() < BranchEvaluator::maxInstructions) {
+                const auto next = current->first;
+                const auto &previous = (--current)->second;
+                if (previous.next != next || previous.flow != Flow::Fallthrough ||
+                    info.get(previous.inst.getOpcode()).isCall()) {
+                    break;
+                }
+
+                window.push_back(&previous);
+            }
+
+            std::reverse(window.begin(), window.end());
+            step.branchProof = branches->evaluate(
+                window, step, InstructionOperands(*dis.getContext().getRegisterInfo(), 0));
+            if (step.branchProof) {
+                provedBranches.insert(step.rva);
+            }
+        }
+
+        void Discovery::invalidateBranch(uint32_t entry) {
+            const auto site = provedBranches.lower_bound(entry);
+            if (site == provedBranches.end()) {
+                return;
+            }
+
+            auto &step = decoded.at(*site);
+            const auto &proof = *step.branchProof;
+            if (entry <= proof.definitions.front().instruction) {
+                return;
+            }
+
+            // Only grow the graph. Revoke once, even for a new edge to an already decoded
+            // instruction. Drain the restored successor before reporting returnability.
+            restoredEdges.emplace_back(step.rva, !proof.taken);
+            step.branchProof.reset();
+            provedBranches.erase(site);
+        }
+
         void Discovery::recordEdges(Step &s, CallFlow classify) {
             if (s.isRegisterCall()) {
                 const auto target = registerTarget(s);
@@ -406,9 +460,17 @@ namespace forge::x86 {
                     return;
                 }
 
-                schedule(s, target, true);
-
                 if (s.flow == Flow::Conditional) {
+                    proveBranch(s);
+                }
+
+                // Scheduling the selected target can itself expose a bypassing backedge.
+                const bool fallthrough = s.flow == Flow::Conditional && s.admitsFallthrough();
+                if (s.admitsTaken()) {
+                    schedule(s, target, true);
+                }
+
+                if (fallthrough) {
                     schedule(s, s.next, false);
                 }
             }
@@ -587,7 +649,8 @@ namespace forge::x86 {
                 for (;;) {
                     auto &step = block.steps.emplace_back(std::move(it->second));
                     block.exit = step.flow;
-                    if (block.exit == Flow::Jump || block.exit == Flow::Conditional) {
+                    if (block.exit == Flow::Jump ||
+                        (block.exit == Flow::Conditional && step.admitsTaken())) {
                         block.successors.push_back(static_cast<uint32_t>(step.relativeTarget()));
                     }
 
@@ -597,7 +660,7 @@ namespace forge::x86 {
                         block.successors = std::move(edges.targets);
                     }
 
-                    if (block.exit == Flow::Conditional) {
+                    if (block.exit == Flow::Conditional && step.admitsFallthrough()) {
                         block.successors.push_back(step.next);
                     }
 
@@ -629,7 +692,16 @@ namespace forge::x86 {
                                       FailureCode::FunctionSize);
             }
 
-            while (!pending.empty() || !unresolved.empty() || !boundedCalls.empty()) {
+            while (!pending.empty() || !unresolved.empty() || !boundedCalls.empty() ||
+                   !restoredEdges.empty()) {
+                if (!restoredEdges.empty()) {
+                    const auto [site, taken] = restoredEdges.back();
+                    restoredEdges.pop_back();
+                    const auto &step = decoded.at(site);
+                    schedule(step, taken ? step.relativeTarget() : step.next, taken);
+                    continue;
+                }
+
                 if (pending.empty() && unresolved.empty()) {
                     const auto site = boundedCalls.extract(boundedCalls.begin()).value();
                     auto &step = decoded.at(site);
@@ -669,6 +741,7 @@ namespace forge::x86 {
             }
 
             call.flow = Flow::Fallthrough;
+            invalidateBranch(call.next);
 
             if (call.next < end && !decoded.contains(call.next)) {
                 pending.push_back(call.next);
@@ -690,9 +763,10 @@ namespace forge::x86 {
     };
 
     RecordedCFG::RecordedCFG(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
-                             const MCInstrInfo &info, JumpTableReader &tables, bool registerImports)
-        : state(std::make_unique<State>(bytes, begin, dis, info, nullptr, &tables,
-                                        registerImports)) {}
+                             const MCInstrInfo &info, JumpTableReader &tables, bool registerImports,
+                             BranchEvaluator &branches)
+        : state(std::make_unique<State>(bytes, begin, dis, info, nullptr, &tables, registerImports,
+                                        &branches)) {}
 
     RecordedCFG::~RecordedCFG() = default;
 
@@ -708,7 +782,7 @@ namespace forge::x86 {
 
     ControlFlowGraph discoverCFG(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
                                  const MCInstrInfo &info, LeafStepCheck validateLeaf) {
-        Discovery discovery(bytes, begin, dis, info, validateLeaf, nullptr, false);
+        Discovery discovery(bytes, begin, dis, info, validateLeaf, nullptr, false, nullptr);
         discovery.advance({});
         return discovery.finish();
     }

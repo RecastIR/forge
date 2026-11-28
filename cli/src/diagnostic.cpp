@@ -228,6 +228,41 @@ namespace forge {
             fields["load_imports"] = std::move(directories);
         }
 
+        llvm::json::Array branchRows(const std::vector<ExecutableBranch> &branches) {
+            llvm::json::Array rows;
+            for (const auto &site : branches) {
+                const auto &proof = site.proof;
+                llvm::json::Array definitions;
+                for (const auto &source : proof.definitions) {
+                    llvm::json::Object item{{"instruction_rva", hex(source.instruction)}};
+                    if (source.pointerSlot) {
+                        item["dir64_slot_rva"] = hex(*source.pointerSlot);
+                    }
+
+                    if (source.imageRva) {
+                        item["image_rva"] = hex(*source.imageRva);
+                    }
+
+                    definitions.emplace_back(std::move(item));
+                }
+
+                rows.emplace_back(llvm::json::Object{{"function_rva", hex(site.function)},
+                                                     {"instruction_rva", hex(site.instruction)},
+                                                     {"bytes", site.bytes},
+                                                     {"compare_rva", hex(proof.compare)},
+                                                     {"width", proof.width},
+                                                     {"predicate", "signed_le"},
+                                                     {"lhs", hex(proof.lhs)},
+                                                     {"rhs", hex(proof.rhs)},
+                                                     {"taken", proof.taken},
+                                                     {"target_rva", hex(site.taken)},
+                                                     {"fallthrough_rva", hex(site.fallthrough)},
+                                                     {"definitions", std::move(definitions)}});
+            }
+
+            return rows;
+        }
+
         void addReadinessFields(llvm::json::Object &fields, const ExecutableReadiness &readiness) {
             if (!readiness.architecture.empty()) {
                 fields["architecture"] = readiness.architecture;
@@ -240,7 +275,7 @@ namespace forge {
 
             fields["entry_recovered"] = readiness.entryRecovered;
             fields["recovery_complete"] = readiness.recoveryComplete;
-            llvm::json::Array imports, unresolved;
+            llvm::json::Array unresolved;
 
             const auto transferRows = [](const std::vector<ExecutableCall> &sites) {
                 llvm::json::Array rows;
@@ -259,11 +294,20 @@ namespace forge {
                 return rows;
             };
 
-            fields["tail_transfers"] = transferRows(readiness.tailTransfers);
-            for (const auto &service : readiness.imports) {
-                imports.emplace_back(
-                    llvm::json::Object{{"dll", service.dll}, {"name", service.name}});
+            if (!readiness.branches.empty()) {
+                fields["branch_proofs"] = branchRows(readiness.branches);
             }
+
+            fields["tail_transfers"] = transferRows(readiness.tailTransfers);
+            const auto importRows = [](const std::vector<ExecutableImport> &services) {
+                llvm::json::Array rows;
+                for (const auto &service : services) {
+                    rows.emplace_back(
+                        llvm::json::Object{{"dll", service.dll}, {"name", service.name}});
+                }
+
+                return rows;
+            };
 
             for (const auto &site : readiness.unresolvedCalls) {
                 llvm::json::Object call{{"caller_rva", hex(site.callerRva)},
@@ -279,7 +323,8 @@ namespace forge {
             }
 
             fields["calls"] = transferRows(readiness.calls);
-            fields["imports"] = std::move(imports);
+            fields["imports"] = importRows(readiness.imports);
+            fields["execution_imports"] = importRows(readiness.executionImports);
             fields["unresolved_calls"] = std::move(unresolved);
 
             const auto tableRows = [](const auto &sites) {
@@ -426,6 +471,12 @@ namespace forge {
         for (const auto &call : readiness.calls) {
             out << "  " << hex(call.callerRva) << " calls " << hex(call.targetRva) << " at "
                 << hex(call.instructionRva) << '\n';
+        }
+
+        for (const auto &branch : readiness.branches) {
+            out << "  signed JLE at " << hex(branch.instruction) << " in " << hex(branch.function)
+                << " selects " << hex(branch.proof.taken ? branch.taken : branch.fallthrough)
+                << '\n';
         }
 
         for (const auto &edge : readiness.tailTransfers) {

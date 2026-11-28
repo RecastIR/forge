@@ -75,6 +75,8 @@ crt-vfprintf-unknown.exe
 crt-vfprintf-zero_pad.exe
 executable-bounded-call.exe
 executable-bounded-cleanup.exe
+executable-branch-boundaries.exe
+executable-branch-proof.exe
 executable-cmp16mi.exe
 executable-forward-args.exe
 executable-forward-call.exe

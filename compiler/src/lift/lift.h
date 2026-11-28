@@ -1,7 +1,7 @@
 #pragma once
 
 #include "analysis/exception_scope.h"
-#include "pe/image.h"
+#include "lift/branch_proof.h"
 
 #include <cstdint>
 #include <filesystem>
@@ -61,6 +61,12 @@ namespace forge {
         std::optional<uint32_t> pointerLoadRva = {};
     };
 
+    struct ExecutableBranch {
+        uint32_t function, instruction, taken, fallthrough;
+        std::string bytes;
+        x86::BranchProof proof;
+    };
+
     struct ExecutableImport {
         std::string dll, name;
     };
@@ -85,8 +91,10 @@ namespace forge {
         std::optional<uint32_t> entryRva;
         bool entryRecovered = false, recoveryComplete = false;
         std::vector<ExecutableCall> calls, tailTransfers;
+        std::vector<ExecutableBranch> branches;
         std::vector<ExecutableInitializerTable> initializerTables, boundedCalls;
-        std::vector<ExecutableImport> imports;
+        // imports also includes binding requirements encountered during eager admission.
+        std::vector<ExecutableImport> imports, executionImports;
         std::vector<ExecutableUnresolvedCall> unresolvedCalls;
         // Image declarations are independent of the calls recovered before a failure.
         std::vector<ExecutableImportDirectory> loadImports;

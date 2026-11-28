@@ -431,6 +431,55 @@ class StartupAdmission(Workspace):
 
 
 class Readiness(Workspace):
+    def test_pruned_service_still_requires_load_binding(self):
+        pe = self.dir / "unbound.exe"
+        original = image("branch-proof").read_bytes()
+        self.assertEqual(original.count(b"GetLastError\0"), 1)
+        pe.write_bytes(original.replace(b"GetLastError\0", b"GetLostError\0"))
+        failure = self.compile(pe, success=False)
+        self.assertEqual(failure["code"], "EXECUTABLE_UNSUPPORTED_STARTUP")
+        ctx = failure["context"]
+        self.assertTrue(ctx["recovery_complete"])
+        self.assertTrue(ctx["branch_proofs"][0]["taken"])
+        self.assertEqual(ctx["execution_imports"], [])
+        self.assertIn("unsupported eager import KERNEL32.dll!GetLostError", failure["message"])
+
+    def test_impossible_branch_dependency_becomes_reachable(self):
+        original, symbols = bounded_fixture(image("branch-proof"))
+        layout = Layout(original)
+        for case in ("unequal", "unsigned", "writable", "unrelocated", "shared-section", "partial", "flags", "alternate", "changing",
+                     "resumed", "dispatch", "independent", "shared", "budget"):
+            with self.subTest(case=case):
+                data = bytearray(original)
+                if case == "unequal":
+                    cell = layout.file_offset(symbols["end_cell"])
+                    struct.pack_into("<Q", data, cell, struct.unpack_from("<Q", original, cell)[0] + 8)
+                elif case == "unsigned":
+                    guard = layout.file_offset(symbols["guard"])
+                    self.assertEqual(data[guard], 0x7e)
+                    data[guard] = 0x76  # JBE consumes different flags.
+                elif case == "unrelocated":
+                    fixup = layout.dir64_fields()[symbols["end_cell"]]
+                    struct.pack_into("<H", data, fixup, 0)
+                elif case == "shared-section":
+                    flags = layout.section_header(symbols["end_cell"]) + 36
+                    struct.pack_into("<I", data, flags, layout.u32(flags) | 0x10000000)
+                elif case == "writable":
+                    load = symbols["bounds"]
+                    struct.pack_into("<i", data, layout.file_offset(load) + 3,
+                                     symbols["writable_cell"] - (load + 7))
+                else:
+                    struct.pack_into("<I", data, layout.opt + 16, symbols[case])
+                pe = self.dir / "guard.exe"
+                pe.write_bytes(data)
+                failure = self.compile(pe, success=False)
+                self.assertEqual(failure["code"], "LIFT_UNSUPPORTED_CONTROL_FLOW", failure)
+                ctx = failure["context"]
+                self.assertEqual(ctx["instruction_rva"], hex(symbols["bad_site"]), failure)
+                self.assertEqual(ctx["opcode"], "CALL64r")
+                if case == "independent":
+                    self.assertIn(hex(symbols["guard"]), [b["instruction_rva"] for b in ctx["branch_proofs"]])
+
     def test_function_lift_rejects_initializer_before_callback_recovery(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
         from lift_diagnostics import SelectedFunction, parse_diagnostic
@@ -1654,6 +1703,8 @@ class Reference(Workspace):
     def test_executables(self):
         headers = image("headers")
         expected = {
+            image("branch-proof").name: (42, b"", b""),
+            image("branch-boundaries").name: (42, b"", b""),
             image("bounded-cleanup").name: (42, b"", b""),
             image("forward-args").name: (42, b"", b""),
             image("forward-call").name: (42, b"", b""),
@@ -1772,6 +1823,11 @@ class WindowsTailJump(WindowsExecutable):
 
 
 class WindowsBoundedCall(WindowsExecutable):
+    def test_branch_proofs(self):
+        for name in ("branch-proof", "branch-boundaries"):
+            with self.subTest(name=name):
+                self.check_image(name)
+
     def test_bounded_call(self):
         self.check_image("forward-call")
         self.check_image("bounded-call")
@@ -1855,6 +1911,41 @@ def set_forward_bounds(data, layout, bounds, first, last):
 
 
 class Console(Workspace):
+    def test_branch_proofs_and_fault(self):
+        pe = image("branch-proof")
+        data, symbols = bounded_fixture(pe)
+        layout = Layout(data)
+        ctx = self.compile(pe)["context"]
+        self.assertEqual(ctx["execution_imports"], [])
+        self.assertEqual([s["name"] for d in ctx["load_imports"] for s in d["symbols"]], ["GetLastError"])
+        self.assertEqual(len(ctx["calls"]), 1)
+        proof, = ctx["branch_proofs"]
+        self.assertEqual((proof["instruction_rva"], proof["taken"], proof["fallthrough_rva"]),
+                         (hex(symbols["guard"]), True, hex(symbols["dead_call"])))
+        self.assertFalse(any(site["target_rva"] == hex(symbols["bad"]) for site in ctx["calls"]))
+        for source in (pe, image("branch-boundaries")):
+            with self.subTest(source=source.name):
+                ctx = self.compile(source)["context"]
+                if source != pe:
+                    self.assertEqual([(p["width"], p["taken"]) for p in ctx["branch_proofs"]],
+                                     [(64, True), (64, False), (32, True), (64, False), (64, True)])
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+        run(CONTRACT, "--guest-base", hex(struct.unpack_from("<Q", data, layout.opt + 24)[0] + 0x30000000), pe, self.output,
+            OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+
+        edited = bytearray(data)
+        struct.pack_into("<I", edited, layout.opt + 16, symbols["fault"])
+        probe = self.dir / "fault.exe"
+        probe.write_bytes(edited)
+        ctx = self.compile(probe)["context"]
+        self.assertTrue(ctx["branch_proofs"][0]["taken"])
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout), (125, b""))
+        self.assertEqual(result.stderr, b"forge: guest memory fault address=0x1 access=1 reason=2\n")
+
     def test_forward_function_diagnostics(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
         import differential as diff
