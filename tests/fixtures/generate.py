@@ -257,8 +257,9 @@ entry:
         argv_strlen = (sources / "crt-argv-strlen.s").read_text()
         image("executable-forward-args.exe", "forward_args = 1\n" + argv_strlen, link_flags=["msvcrt.dll.lib"],
               exports=["argument_value", "argc_sentinel", "invoke", "forward"])
-        image("crt-argv-strlen.exe", argv_strlen,
-              [("msvcrt.dll", name) for name in ("__getmainargs", "strlen")])
+        argv_imports = [("msvcrt.dll", name) for name in ("__getmainargs", "strlen")]
+        image("crt-argv-strlen.exe", argv_strlen, argv_imports)
+        image("crt-argv-strlen-startup-info.exe", "startup_info = 1\n" + argv_strlen, argv_imports)
         copy_def = work / "copy.def"
         copy_def.write_text("LIBRARY msvcrt.dll\nEXPORTS\nmemcpy\n")
         run(dlltool, "-m", "i386:x86-64", "-d", copy_def, "-l", "copy.lib")

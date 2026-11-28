@@ -10,7 +10,9 @@ entry:
     leaq 48(%rsp), %rdx
     leaq 56(%rsp), %r8
     xorl %r9d, %r9d
-    movq $0, 32(%rsp)
+    movl $0, 96(%rsp)
+    leaq 96(%rsp), %rax
+    movq %rax, 32(%rsp)
     callq *__imp___getmainargs(%rip)
     testl %eax, %eax
     jne .Lbad

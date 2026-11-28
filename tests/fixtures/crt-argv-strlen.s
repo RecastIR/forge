@@ -24,7 +24,13 @@ invoke:
     jne .Ldone
     movl $42, %eax
 .else
+.ifdef startup_info
+    movl $0, 64(%rsp)
+    leaq 64(%rsp), %rax
+    movq %rax, 32(%rsp)
+.else
     movq $0, 32(%rsp)
+.endif
     call *__imp___getmainargs(%rip)
     testl %eax, %eax
     jne .Ldone

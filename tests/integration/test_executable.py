@@ -52,8 +52,10 @@ def console_image(name):
 
 
 # Lengths count guest bytes and exclude the NUL. Copy checks include the NUL.
+ARGV_LENGTH_CASES = [(("",), 0), (("a",), 1), (("four",), 4), (("two words",), 9)]
 GUEST_BUFFER_CASES = {
-    "crt-argv-strlen.exe": [(("",), 0), (("a",), 1), (("four",), 4), (("two words",), 9)],
+    "crt-argv-strlen.exe": ARGV_LENGTH_CASES,
+    "crt-argv-strlen-startup-info.exe": ARGV_LENGTH_CASES,
     "crt-argv-copy.exe": [(("", "replacement"), 42), (("two words", "x"), 42), (("first", ""), 42)],
     "crt-service-buffers.exe": [((), 11)],
 }
@@ -1728,8 +1730,9 @@ class Reference(Workspace):
             row = abort["cases"][variant + "-pipe"]
             expected[f"crt-abort-{variant}.exe"] = (
                 row["status"], bytes.fromhex(row["stdout"]), bytes.fromhex(row["stderr"]))
-        self.assertEqual(filenames, sorted([*expected, observer.name, denied.name, "crt-stream-invalid.exe",
-                                            "crt-stream-reference.exe", *(f"crt-puts-{v}.exe" for v in VARIANTS),
+        self.assertEqual(filenames, sorted([*expected, *GUEST_BUFFER_CASES, observer.name, denied.name,
+                                            "crt-stream-invalid.exe", "crt-stream-reference.exe",
+                                            *(f"crt-puts-{v}.exe" for v in VARIANTS),
                                             *(f"crt-vfprintf-{v}.exe" for v in crt_vfprintf.VARIANTS)]))
         for variant in crt_vfprintf.VARIANTS:
             pe = FIXTURES / f"crt-vfprintf-{variant}.exe"
@@ -1808,6 +1811,9 @@ class WindowsGuestBuffers(WindowsExecutable):
         for name, cases in GUEST_BUFFER_CASES.items():
             for args, code in cases:
                 with self.subTest(pe=name, args=args):
+                    # The original PE passes a null startup-info pointer to Windows MSVCRT.
+                    if name == "crt-argv-strlen.exe":
+                        code = 0xc0000005
                     self.check_image(FIXTURES / name, (code, b"", b""), args)
 
 

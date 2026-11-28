@@ -23,8 +23,8 @@ crt-app-type-fatal-unusual.exe
 crt-app-type-gui.exe
 crt-argument-heap.exe
 crt-argv-copy.exe
+crt-argv-strlen-startup-info.exe
 crt-argv-strlen.exe
-crt-service-buffers.exe
 crt-initterm-nested_table.exe
 crt-initterm-spill.exe
 crt-initterm-terminal.exe
@@ -39,6 +39,7 @@ crt-puts-immutable.exe
 crt-puts-mixed.exe
 crt-puts-newline.exe
 crt-puts-null.exe
+crt-service-buffers.exe
 crt-stream-block.exe
 crt-stream-exit.exe
 crt-stream-invalid.exe
