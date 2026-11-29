@@ -433,6 +433,8 @@ The Win32 `ExitProcess` adapter receives the low 32 bits of RCX and supplies a `
 
 ## Wine source investigation
 
+For the current startup workload, the pinned Wine 8 MSVCRT audit traces the actual AMD64 DLL from process attach through argument preparation and detach. It records which services and state Forge would have to supply and why the next experiment targets native math-error registration. [CRT provider feasibility](crt-provider-feasibility.md)
+
 The [WineHQ upstream][winehq] is mirrored on GitHub. This investigation reads Wine **10.0**, released January 21, 2025. The annotated [release tag][wine-tag] points to commit `b073859675060c9211fcbccfd90e4e87520dc2c2`. All Wine source links below use that commit. The separate Forge differential environment uses [Debian Wine 8.0](../tests/differential/toolchain/Dockerfile). The following traces come from source inspection. Mach-O portability judgments are architectural assessments. No Wine component was extracted, compiled or timed in this study.
 
 ### Representative call paths
