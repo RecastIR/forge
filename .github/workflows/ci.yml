@@ -19,6 +19,34 @@ env:
   FORGE_TEST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
 
 jobs:
+  matherr-windows:
+    runs-on: windows-2022
+    outputs:
+      probe_sha256: ${{ steps.identity.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build the explicit-entry AMD64 legacy math oracle
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          mkdir matherr
+          cl /nologo /std:c11 /O1 /Oi- /GS- /Zl /Bv tests\differential\reference\matherr.c /Fematherr\oracle.exe /link /nodefaultlib /entry:entry /subsystem:console /timestamp:0 kernel32.lib version.lib
+          if errorlevel 1 exit /b 1
+          dumpbin /imports /disasm /headers matherr\oracle.exe > matherr\producer.txt
+      - id: identity
+        shell: bash
+        run: echo "sha256=$(sha256sum matherr/oracle.exe | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Observe the loaded legacy MSVCRT
+        env:
+          MATHERR_PE_SHA256: ${{ steps.identity.outputs.sha256 }}
+        run: python -B tests/differential/reference/matherr.py matherr/oracle.exe matherr/windows
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matherr-reference
+          path: matherr
+          if-no-files-found: error
+
   macos-dev:
     runs-on: macos-26
     outputs:
@@ -378,7 +406,7 @@ jobs:
           if-no-files-found: error
 
   windows-executable-reference:
-    needs: macos-dev
+    needs: [macos-dev, matherr-windows]
     runs-on: ubuntu-24.04
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
@@ -402,6 +430,30 @@ jobs:
           echo "sha256=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Prepare the pinned Wine image
         run: make provision-fixtures
+      - uses: actions/download-artifact@v4
+        with:
+          name: matherr-reference
+          path: matherr
+      - name: Replay the Windows math oracle on pinned Wine
+        env:
+          MATHERR_PE_SHA256: ${{ needs.matherr-windows.outputs.probe_sha256 }}
+        run: |
+          image=$(python3 -B tests/differential/fixture_images.py --id reference)
+          install -d -m 1777 "$RUNNER_TEMP/matherr-wine"
+          docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
+            --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e MATHERR_PE_SHA256 \
+            -e FORGE_REFERENCE_IMAGE="$image" -e GITHUB_RUN_ID -e GITHUB_SHA \
+            -v "$PWD/matherr:/input:ro" -v "$PWD/tests/differential/reference:/suite:ro" \
+            -v "$RUNNER_TEMP/matherr-wine:/observations" --entrypoint /bin/sh "$image" -ec '
+              /usr/lib/wine/wineserver64 -p
+              "$FORGE_WINE" cmd /c ver >/dev/null
+              python3 -B /suite/matherr.py /input/oracle.exe /observations'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matherr-wine
+          path: ${{ runner.temp }}/matherr-wine
+          if-no-files-found: warn
       - name: Capture standalone PE behavior on Linux amd64
         id: verify
         run: |
