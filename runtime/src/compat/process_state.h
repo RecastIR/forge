@@ -6,6 +6,7 @@
 #include "win32/standard_handles.h"
 
 #include <array>
+#include <map>
 #include <optional>
 #include <vector>
 
@@ -37,12 +38,20 @@ namespace forge::runtime {
                         std::span<const forge_rt_image_region> rows) noexcept;
     };
 
+    struct CriticalSection {
+        static constexpr size_t objectLimit = 4096;
+        static constexpr uint32_t maxDepth = INT32_MAX;
+        forge_rt_thread_token owner = 0;
+        uint32_t depth = 0;
+    };
+
     // Owned at a stable address by the managed occurrence. Its core reservations borrow
     // the combined parameter mapping until registration rollback or process close.
     struct WindowsProcessState {
         ProcessParameters parameters;
         std::optional<StandardHandles> standardHandles;
         uint64_t topLevelExceptionFilter = 0;
+        std::map<uint64_t, CriticalSection> criticalSections;
 
         std::optional<CrtParameters> crt;
         std::unique_ptr<CrtStandardStreams> streams;

@@ -48,6 +48,13 @@ typedef uint32_t forge_rt_status;
 #define FORGE_RT_UNSUPPORTED_MEMORY_QUERY (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(14))
 #define FORGE_RT_UNSUPPORTED_CALLBACK_ARGUMENT (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(6))
 
+#define FORGE_RT_CRITICAL_SECTION_UNINITIALIZED (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(15))
+#define FORGE_RT_CRITICAL_SECTION_ALREADY_INITIALIZED                                              \
+    (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(16))
+#define FORGE_RT_CRITICAL_SECTION_CONTENTION (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(17))
+#define FORGE_RT_CRITICAL_SECTION_UNOWNED (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(18))
+#define FORGE_RT_CRITICAL_SECTION_NONOWNER (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(19))
+#define FORGE_RT_CRITICAL_SECTION_OWNED (FORGE_RT_UNSUPPORTED_SERVICE_FLAG | UINT32_C(20))
 #define FORGE_RT_READ UINT32_C(1)
 #define FORGE_RT_WRITE UINT32_C(2)
 #define FORGE_RT_EXECUTE UINT32_C(4)
@@ -161,6 +168,19 @@ forge_rt_status forge_rt_get_command_line_w(forge_rt_instance *instance,
                                             forge_rt_thread_token thread,
                                             uint64_t *outAddress) FORGE_RT_NOEXCEPT;
 
+/* Caller-owned Win64 critical-section storage, scoped to the active managed process. */
+forge_rt_status
+forge_rt_initialize_critical_section(forge_rt_instance *, forge_rt_thread_token, uint64_t address,
+                                     forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;
+forge_rt_status forge_rt_enter_critical_section(forge_rt_instance *, forge_rt_thread_token,
+                                                uint64_t address,
+                                                forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;
+forge_rt_status forge_rt_leave_critical_section(forge_rt_instance *, forge_rt_thread_token,
+                                                uint64_t address,
+                                                forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;
+forge_rt_status forge_rt_delete_critical_section(forge_rt_instance *, forge_rt_thread_token,
+                                                 uint64_t address,
+                                                 forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;
 forge_rt_status forge_rt_virtual_protect(forge_rt_instance *, forge_rt_thread_token,
                                          uint64_t address, uint64_t size, uint32_t protection,
                                          uint64_t oldProtection, int32_t *result,

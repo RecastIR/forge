@@ -1571,8 +1571,13 @@ class Readiness(Workspace):
         self.assertEqual(diagnostic["code"], "LIFT_UNDEFINED_REGISTER")
 
     def test_managed_services_require_process(self):
+        section = FIXTURES / "critical-section.exe"
+        _, entries = bounded_fixture(section)
+        section_cases = [(section, name + "CriticalSection", entries[wrapper])
+                         for wrapper, name in (("init", "Initialize"), ("acquire", "Enter"),
+                                               ("release", "Leave"), ("retire", "Delete"))]
         matherr = FIXTURES / "crt-matherr-install.exe"
-        for pe, name, root in ((image("top-level-filter"), "SetUnhandledExceptionFilter", None),
+        for pe, name, root in (*section_cases, (image("top-level-filter"), "SetUnhandledExceptionFilter", None),
                                (FIXTURES / "crt-amsg-exit-31.exe", "_amsg_exit", None),
                                (FIXTURES / "crt-app-type-fatal-console.exe", "__set_app_type", None),
                                # The wrapper alone reaches the setter through its imported tail.
@@ -1682,6 +1687,7 @@ class Reference(Workspace):
     def test_executables(self):
         headers = image("headers")
         expected = {
+            "critical-section.exe": (42, b"", b""),
             image("branch-proof").name: (42, b"", b""),
             image("branch-boundaries").name: (42, b"", b""),
             image("bounded-cleanup").name: (42, b"", b""),
@@ -1824,6 +1830,11 @@ class WindowsGuestBuffers(WindowsExecutable):
                     if name == "crt-argv-strlen.exe":
                         code = 0xc0000005
                     self.check_image(FIXTURES / name, (code, b"", b""), args)
+
+
+class WindowsCriticalSection(WindowsExecutable):
+    def test_lifecycle(self):
+        self.check_image(FIXTURES / "critical-section.exe")
 
 
 class WindowsMathErr(WindowsExecutable):
@@ -2890,6 +2901,15 @@ class Console(Workspace):
                     self.assertEqual(result.stderr, "")
                     self.assertEqual(result.stdout.splitlines()[-2 * len(occurrence):], occurrence * 2)
 
+    def test_critical_section_lifecycle(self):
+        pe = FIXTURES / "critical-section.exe"
+        self.compile(pe)
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+        run(CONTRACT, "--guest-base", "0x180000000", pe, self.output, OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+
     def test_math_error_registration_boundaries(self):
         # The wrapper's tail still runs inside the initializer callback's stack bound.
         self.compile(FIXTURES / "crt-matherr-escape.exe")
@@ -3843,5 +3863,5 @@ if __name__ == "__main__":
               "windows-guest-buffers": ("WindowsGuestBuffers",),
               "windows-cmp16mi": ("WindowsComparison",), "windows-app-type": ("WindowsAppType",),
               "windows-bounded-call": ("WindowsBoundedCall",), "windows-tail-jump": ("WindowsTailJump",), "windows-startup": ("WindowsStartup",),
-              "windows-matherr": ("WindowsMathErr",)}
+              "windows-critical-section": ("WindowsCriticalSection",), "windows-matherr": ("WindowsMathErr",)}
     unittest.main(argv=[__file__, *suites[MODE]], verbosity=2)

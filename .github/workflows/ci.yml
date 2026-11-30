@@ -449,6 +449,8 @@ jobs:
           echo "guest_buffers=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-tail-jump executables
           echo "tail_jump=success" >> "$GITHUB_OUTPUT"
+          python -B tests/integration/test_executable.py windows-critical-section executables
+          echo "critical_section=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-matherr executables
           echo "math_registration=success" >> "$GITHUB_OUTPUT"
           # A writable parent stdin must never receive a guest fwrite.

@@ -38,8 +38,7 @@ namespace forge::win64 {
         forge_rt_status validate() const
             requires(arg.extent != Extent::CString && arg.extent != Extent::FormatArguments)
         {
-            constexpr uint32_t access = (arg.access != Access::Output ? FORGE_RT_READ : 0u) |
-                                        (arg.writes() ? FORGE_RT_WRITE : 0u);
+            constexpr uint32_t access = arg.permissions();
             uint64_t address;
             const auto status = locate(0, size, access, address);
             if (status != FORGE_RT_OK) {

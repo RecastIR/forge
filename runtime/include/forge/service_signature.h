@@ -101,6 +101,11 @@ namespace forge::win64 {
         unsigned size = 0;
         bool optional = false;
 
+        constexpr uint32_t permissions() const {
+            return (access == Access::Input || access == Access::InOut ? FORGE_RT_READ : 0u) |
+                   (writes() ? FORGE_RT_WRITE : 0u);
+        }
+
         constexpr bool writes() const {
             return access == Access::Output || access == Access::InOut;
         }
@@ -390,6 +395,24 @@ namespace forge::win64 {
             "kernel32.dll", "SetUnhandledExceptionFilter", LastError::Preserve,
             FORGE_SERVICE_ADAPTER(forge_rt_set_unhandled_exception_filter), Requirement::Process);
 
+    inline constexpr unsigned criticalSectionSize = 40;
+    inline constexpr Argument criticalSectionOutput{Value::Address, Access::Output, Extent::Fixed,
+                                                    criticalSectionSize};
+    inline constexpr Argument criticalSectionStorage{Value::Address, Access::InOut, Extent::Fixed,
+                                                     criticalSectionSize};
+    inline constexpr auto initializeCriticalSection = bind<Value::Void, criticalSectionOutput>(
+        "kernel32.dll", "InitializeCriticalSection", LastError::Preserve,
+        FORGE_SERVICE_ADAPTER(forge_rt_initialize_critical_section), Requirement::Process);
+    inline constexpr auto enterCriticalSection = bind<Value::Void, criticalSectionStorage>(
+        "kernel32.dll", "EnterCriticalSection", LastError::Preserve,
+        FORGE_SERVICE_ADAPTER(forge_rt_enter_critical_section), Requirement::Process);
+    inline constexpr auto leaveCriticalSection = bind<Value::Void, criticalSectionStorage>(
+        "kernel32.dll", "LeaveCriticalSection", LastError::Preserve,
+        FORGE_SERVICE_ADAPTER(forge_rt_leave_critical_section), Requirement::Process);
+    inline constexpr auto deleteCriticalSection = bind<Value::Void, criticalSectionStorage>(
+        "kernel32.dll", "DeleteCriticalSection", LastError::Preserve,
+        FORGE_SERVICE_ADAPTER(forge_rt_delete_critical_section), Requirement::Process);
+
     inline constexpr auto virtualProtect =
         bind<Value::I32, Argument{Value::Address}, Argument{Value::U64}, Argument{Value::U32},
              Argument{Value::Address, Access::Output, Extent::Fixed, 4}>(
@@ -534,5 +557,9 @@ namespace forge::win64 {
         crtAbort,
         virtualQuery,
         crtSetUserMathErr,
+        initializeCriticalSection,
+        enterCriticalSection,
+        leaveCriticalSection,
+        deleteCriticalSection,
     };
 } // namespace forge::win64

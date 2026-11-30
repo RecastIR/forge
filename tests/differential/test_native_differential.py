@@ -160,27 +160,33 @@ class NativeDifferentialTests(unittest.TestCase):
         self.assertIn({"dll": "msvcrt.dll", "name": "__setusermatherr"}, ctx["imports"])
 
         # __tmainCRTStartup's guarded call reaches __dyn_tls_init. Its call into
-        # __mingw_TLScallback now reaches an uncatalogued critical-section import.
+        # __mingw_TLScallback binds its ordinary Initialize and Delete calls.
         tls_init = tail + 0x319 - 0xa50
         self.assertIn({"caller_rva": "0x1180", "instruction_rva": "0x124a", "target_rva": hex(tls_init)},
                       ctx["calls"])
         callback = tail + 0x319
         self.assertIn({"caller_rva": hex(tls_init), "instruction_rva": hex(tls_init + 0x70),
                        "target_rva": hex(callback)}, ctx["calls"])
-        blocker = callback + 0xb5
-        delete = next(s for s in kernel["symbols"] if s["name"] == "DeleteCriticalSection")
-        delete_slot = int(delete["iat_slot_rva"], 16)
-        self.assertFalse(delete["catalogued_service"])
+        helper = callback - 0x170
+        slots = {s["name"]: int(s["iat_slot_rva"], 16) for s in kernel["symbols"] if s["catalogued_service"]}
+        for service, site, opcode in (("InitializeCriticalSection", callback + 0xe7, b"\xff\x15"),
+                                      ("DeleteCriticalSection", callback + 0xb5, b"\xff\x15"),
+                                      ("EnterCriticalSection", helper + 0x14, b"\xff\x15"),
+                                      ("LeaveCriticalSection", helper + 0x69, b"\x48\xff\x25")):
+            length = len(opcode) + 4
+            expected = opcode + struct.pack("<i", slots[service] - site - length)
+            self.assertEqual(data[site - 0xa00:site - 0xa00 + length], expected)
+        for service in ("InitializeCriticalSection", "DeleteCriticalSection"):
+            self.assertIn({"dll": "kernel32.dll", "name": service}, ctx["imports"])
+        self.assertIn({"caller_rva": hex(callback), "instruction_rva": hex(callback + 0xd0),
+                       "target_rva": hex(helper)}, ctx["unresolved_calls"])
+        # The failure precedes publication of the helper's recovered calls. Decode the
+        # seven-byte RIP-relative epilogue jump to its actual LeaveCriticalSection slot.
+        blocker = helper + 0x69
         self.assertEqual((ctx["function_rva"], ctx["block_rva"], ctx["instruction_rva"], ctx["opcode"]),
-                         (hex(callback), hex(blocker - 0x1c), hex(blocker), "CALL64m"))
-        self.assertEqual(data[blocker - 0xa00:blocker - 0xa00 + 6],
-                         b"\xff\x15" + struct.pack("<i", delete_slot - blocker - 6))
-        self.assertEqual((ctx["bytes"], ctx["file_offset"]), (data[blocker - 0xa00:blocker - 0xa00 + 6].hex(),
-                                                              blocker - 0xa00))
-        self.assertEqual((ctx["iat_slot_rva"], ctx["import_dll"], ctx["import_symbol"]),
-                         (hex(delete_slot), kernel["dll"], delete["name"]))
-        self.assertIn(f"unsupported import {kernel['dll']}!DeleteCriticalSection at IAT slot {hex(delete_slot)}",
-                      record["message"])
+                         (hex(helper), hex(helper + 0x5c), hex(blocker), "JMP64m"))
+        self.assertEqual((ctx["bytes"], ctx["file_offset"]), (expected.hex(), blocker - 0xa00))
+        self.assertIn("unsupported control transfer", record["message"])
         return report
 
     def check_relocator_guard(self, ctx, data, root, name):

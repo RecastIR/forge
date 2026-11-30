@@ -108,6 +108,10 @@ namespace forge::runtime {
                                          const GuestWrite &result, uint64_t length,
                                          ImageWrite &probe, forge_rt_memory_fault &fault);
 
+    // Validate the entire span under the caller's mapping lock without borrowing its bytes.
+    forge_rt_status checkGuestAccess(const forge_rt_instance &instance, const Thread &active,
+                                     uint64_t address, size_t size, uint32_t access,
+                                     forge_rt_memory_fault &fault, ImageWrite *image = nullptr);
     forge_rt_status checkGuestWrite(const forge_rt_instance &instance, const Thread &active,
                                     GuestWrite &write, forge_rt_memory_fault &fault);
     // Reserve sparse tracking before a multi-output service makes any observable changes.

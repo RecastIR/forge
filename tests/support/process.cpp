@@ -76,6 +76,24 @@ extern "C" forge_rt_status probe_process_get(forge_rt_instance *instance,
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
+extern "C" forge_rt_status probe_section_checkpoint(forge_rt_instance *instance,
+                                                    forge_rt_thread_token thread, uint32_t *out) {
+    const auto status = forge_rt_get_last_error(instance, thread, out);
+    require(status == FORGE_RT_OK, "live checkpoint");
+    const std::lock_guard lock(instance->mutex);
+    const auto &sections = instance->windows->criticalSections;
+    if (sections.empty()) {
+        std::printf("%u:absent ", *out);
+    } else {
+        require(sections.size() == 1, "one critical section");
+        const auto &section = sections.begin()->second;
+        require(section.owner == (section.depth ? thread : 0), "checkpoint guest owner");
+        std::printf("%u:%u ", *out, section.depth);
+    }
+    return status;
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
 extern "C" forge_rt_status probe_process_set_app_type(forge_rt_instance *instance,
                                                       forge_rt_thread_token thread, int32_t type) {
     std::printf("app_type %" PRId32 " ", type);

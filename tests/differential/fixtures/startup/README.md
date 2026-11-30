@@ -69,7 +69,7 @@ A third fixture loads a relocated pointer from writable PE storage. Only the ser
 
 ## Compatibility boundary
 
-For the primary PE, Forge recognizes 28 of 36 load-time symbols. These are KERNEL32 `GetLastError`, `GetStartupInfoA`, `SetUnhandledExceptionFilter`, `Sleep`, `VirtualProtect` and `VirtualQuery`, the eighteen MSVCRT functions `__getmainargs`, `__iob_func`, `__set_app_type`, `__setusermatherr`, `_amsg_exit`, `_cexit`, `_initterm`, `_onexit`, `abort`, `calloc`, `exit`, `free`, `fwrite`, `malloc`, `memcpy`, `strlen`, `strncmp` and `vfprintf`, and the four MSVCRT data exports. Six KERNEL32 symbols (`DeleteCriticalSection`, `EnterCriticalSection`, `InitializeCriticalSection`, `LeaveCriticalSection`, `TlsGetValue` and `__C_specific_handler`) and two MSVCRT symbols (`fprintf` and `signal`) still lack bindings. The argument fixture’s additional `strcmp` import has a binding.
+For the primary PE, Forge recognizes 32 of 36 load-time symbols. These include the four KERNEL32 critical-section services, KERNEL32 `GetLastError`, `GetStartupInfoA`, `SetUnhandledExceptionFilter`, `Sleep`, `VirtualProtect` and `VirtualQuery`, the eighteen MSVCRT functions `__getmainargs`, `__iob_func`, `__set_app_type`, `__setusermatherr`, `_amsg_exit`, `_cexit`, `_initterm`, `_onexit`, `abort`, `calloc`, `exit`, `free`, `fwrite`, `malloc`, `memcpy`, `strlen`, `strncmp` and `vfprintf`, and the four MSVCRT data exports. Two KERNEL32 symbols (`TlsGetValue` and `__C_specific_handler`) and two MSVCRT symbols (`fprintf` and `signal`) still lack bindings. The argument fixture’s additional `strcmp` import has a binding.
 
 In `__tmainCRTStartup`, the startup conflict branch loads error 31 at `0x1407`. Forge recovers the terminating call at `0x140c` to **`msvcrt.dll!_amsg_exit`**. In the primary PE the thunk is at `0x26b0` in Debug and `0x2680` in Release, both jumping through IAT slot `0x8208`. Separate focused PEs execute `_amsg_exit(31)` through the same import-thunk shape and exercise an unused import. [Original Windows, Wine and ARM64 observations](amsg-exit/) · [Lifted tests](../../../integration/test_executable.py)
 
@@ -221,7 +221,7 @@ The math-error registration rerun used the same sixteen producer PEs. Each match
 - Branch proofs, initializer tables, bounded calls, TLS evidence and the entry exception scope are identical.
 - The one new resolved edge is `__dyn_tls_init` → `__mingw_TLScallback`. `__tmainCRTStartup` reaches `__dyn_tls_init` through its existing guarded call at `0x124a`.
 
-The next diagnostic in every input is `LIFT_UNSUPPORTED_CONTROL_FLOW` at the `CALL64m` to `KERNEL32.dll!DeleteCriticalSection` in `__mingw_TLScallback`. Recovery and translation fail. Native build, publication, artifact verification, execution and comparison remain unrun. Native startup comparisons completed: **0/16**.
+At the math-error registration revision, the next diagnostic in every input was `LIFT_UNSUPPORTED_CONTROL_FLOW` at the `CALL64m` to `KERNEL32.dll!DeleteCriticalSection` in `__mingw_TLScallback`. Recovery and translation fail. Native build, publication, artifact verification, execution and comparison remain unrun. Native startup comparisons completed: **0/16**.
 
 Binding the tail shows that this path can be translated. It does not show that the original binaries execute it. `_MINGW_INSTALL_DEBUG_MATHERR` guards the wrapper call and starts at `0xffffffff`, and the Wine relay recorded no setter call. Task 13.3 remains open and Task 13.4 remains gated. [Regression assertions](../../test_native_differential.py)
 
@@ -249,6 +249,25 @@ The comparator's per-row `result.json` retains the complete structured diagnosti
 The SDK-free forward-call fixture changes the current slot after the load and later slots before their loads. Its single-entry initializer calls a guest helper that writes the first home slot and returns the low four bits of its entry RSP. The initializer resumes, checks for the expected value of eight and adds the marker from its home slot to the visit count. Exit 42 requires that count to be one. The fixture also checks callback order, a tail transfer, register and stack sentinels, last error and the outer attach reason. [Focused PE](../../../fixtures/executable-forward-call.s) · [Bounded call design](../../../../docs/program-architecture.md#bounded-indirect-calls-through-pointer-tables)
 
 Windows Server 2022, pinned Wine 8 and the standalone ARM64 translation returned 42 with empty stdout and stderr for PE SHA-256 `075cc462472df820b34a960c00f890d855c17411c670014bcf24f9402aa09452`. ARM64 produced the same result at a guest base offset by `0x30000000`. Two managed processes using the same artifact at base `0x10000000` each returned 42 in both the unoptimized and O2 runs. [Windows reference observation](https://github.com/RecastIR/forge/actions/runs/45879006669/job/140118342619) · [Rebased executable test](../../../integration/test_executable.py) · [Managed-process test](../../../integration/test_process.py)
+
+### Critical-section lifecycle and the original destructor helper
+
+MinGW-w64 v10 initializes `__mingwthr_cs` on loader process attach. On detach the key-destructor helper enters before loading the list head and leaves even when that head is null. Process detach then frees any nodes, clears the separate initialization flag and deletes the object. All sixteen PEs have five direct address calculations for the object. The add/remove, destructor and TLS paths pass this address to the four APIs. List links and the initialized flag occupy separate storage. At RVA `0x124a` the CRT explicitly calls the dynamic initializer with reason 2 (`DLL_THREAD_ATTACH`), which walks the initializer range. Loader process attach and detach still require PE TLS delivery. [MinGW TLS dispatch](https://github.com/mingw-w64/mingw-w64/blob/v10.0.0/mingw-w64-crt/crt/tlssup.c) · [Key destructors](https://github.com/mingw-w64/mingw-w64/blob/v10.0.0/mingw-w64-crt/crt/tlsthrd.c) · [CRT startup](https://github.com/mingw-w64/mingw-w64/blob/v10.0.0/mingw-w64-crt/crt/crtexe.c)
+
+The rerun verified all sixteen producer hashes and reference publications. Every original advances past the Delete import and binds Initialize. Recovery stops inside `__mingwthr_run_key_dtors.part.0` at its seven-byte `48 ff 25 disp32` epilogue, an indirect jump through the Leave IAT slot. The helper's earlier ordinary Enter call and its tail Leave do not appear as completed execution imports because recovery of its body failed. The diagnostic is `LIFT_UNSUPPORTED_CONTROL_FLOW` / `JMP64m`. Native startup comparisons completed **0/16**. For every row the reference passed, recovery and translation failed, and native build, publication, artifact verification, execution and comparison did not run.
+
+| Fixture | Debug Leave jump / IAT RVA | Release Leave jump / IAT RVA |
+| --- | --- | --- |
+| argc | 0x1fd9 / 0x8198 | 0x1fa9 / 0x8198 |
+| argc_none | 0x1fd9 / 0x8198 | 0x1fa9 / 0x8198 |
+| argv | 0x2049 / 0x81a0 | 0x1fa9 / 0x81a0 |
+| argv_edges | 0x20f9 / 0x81a0 | 0x1fa9 / 0x81a0 |
+| cleanup | 0x20c9 / 0x81c0 | 0x2049 / 0x81c0 |
+| globals | 0x1ff9 / 0x8198 | 0x1fa9 / 0x8198 |
+| puts | 0x1fd9 / 0x81a0 | 0x1fa9 / 0x81a0 |
+| return | 0x1fc9 / 0x8198 | 0x1fa9 / 0x8198 |
+
+Compared with the math-error registration revision, only the four catalogue flags changed in the load descriptors. Every branch proof, initializer table, bounded call, previously recorded tail transfer, TLS record and entry exception scope matched. Recovery now includes the TLS callback's call to `fpreset` and reaches the process-detach call to the destructor helper. In the primary Debug report these are RVAs `0x21a0` and `0x21b0`. The latter replaces the former unresolved Delete call. Eager binding, TLS admission and exception publication still apply. Task 13.3 remains open and Task 13.4 stays gated. [Regression assertions](../../test_native_differential.py) · [Focused runtime and reference evidence](../../../../docs/runtime-architecture.md#managed-win32-critical-sections)
 
 ### Focused imported tail transfers
 
@@ -308,7 +327,7 @@ A successful scalar read requires both bytes to fit one readable mapping. Two re
 | Wine `_onexit` allocation exhaustion | Parity remains unverified. |
 | PE TLS initialization and callbacks | Separate loader task covering template copying, index publication and pre-entry callbacks. |
 | TLS storage, thread attach/detach and destructors | Deferred with TEB/TLS lifecycle support. |
-| Missing Windows and CRT services | Future compatibility tasks, including the critical-section lifecycle (`DeleteCriticalSection` in `__mingw_TLScallback` is the identified next missing binding) and `fprintf` (a separate variadic entry point). Further narrow conversions, floating-point, locale and wide formatting are deferred. |
+| Missing Windows and CRT services | Future compatibility tasks include `TlsGetValue`, `signal` and `fprintf` (a separate variadic entry point). Further narrow conversions, floating-point, locale and wide formatting are deferred. |
 | CRT math-error delivery | `__setusermatherr` registration only. Delivery needs an admitted producer with proven callback targets, the `_exception` argument layout, an integer return contract and dispatch. |
 | GUI CRT error reporting | Detect required GUI routing at `_amsg_exit`. The message-box backend is deferred. |
 | Guest exception delivery and SEH | Separate exception-delivery task. |

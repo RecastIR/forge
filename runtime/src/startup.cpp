@@ -50,7 +50,19 @@ namespace {
 
             return failureExit;
         case FORGE_RT_UNSUPPORTED:
-            if (result.status == FORGE_RT_UNSUPPORTED_CRT_FORMAT) {
+            if (result.status == FORGE_RT_CRITICAL_SECTION_UNINITIALIZED) {
+                std::fputs("forge: uninitialized critical section\n", stderr);
+            } else if (result.status == FORGE_RT_CRITICAL_SECTION_ALREADY_INITIALIZED) {
+                std::fputs("forge: critical section is already initialized\n", stderr);
+            } else if (result.status == FORGE_RT_CRITICAL_SECTION_CONTENTION) {
+                std::fputs("forge: unsupported critical-section contention\n", stderr);
+            } else if (result.status == FORGE_RT_CRITICAL_SECTION_UNOWNED) {
+                std::fputs("forge: leave of an unowned critical section\n", stderr);
+            } else if (result.status == FORGE_RT_CRITICAL_SECTION_NONOWNER) {
+                std::fputs("forge: critical-section leave by a non-owner\n", stderr);
+            } else if (result.status == FORGE_RT_CRITICAL_SECTION_OWNED) {
+                std::fputs("forge: delete of an owned critical section\n", stderr);
+            } else if (result.status == FORGE_RT_UNSUPPORTED_CRT_FORMAT) {
                 std::fputs("forge: unsupported legacy MSVCRT vfprintf format or limit\n", stderr);
             } else if (result.status == FORGE_RT_UNSUPPORTED_CRT_STREAM) {
                 std::fputs("forge: unsupported legacy MSVCRT stream operation\n", stderr);

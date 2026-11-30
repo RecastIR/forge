@@ -322,16 +322,24 @@ forge_rt_status forge::runtime::probeGuestWritePages(const forge_rt_instance &in
     }
 }
 
+forge_rt_status forge::runtime::checkGuestAccess(const forge_rt_instance &instance,
+                                                 const Thread &active, uint64_t address,
+                                                 size_t size, uint32_t access,
+                                                 forge_rt_memory_fault &fault, ImageWrite *image) {
+    if (!GuestRange::fromOffset({address}, 0, size)) {
+        return report(fault, address, access, FORGE_RT_FAULT_OVERFLOW);
+    }
+
+    return preflight(Cursor(instance.reservations, address), active, address, size, access, fault,
+                     false, image);
+}
+
 forge_rt_status forge::runtime::checkGuestWrite(const forge_rt_instance &instance,
                                                 const Thread &active, GuestWrite &write,
                                                 forge_rt_memory_fault &fault) {
-    if (!GuestRange::fromOffset({write.address}, 0, write.size)) {
-        return report(fault, write.address, FORGE_RT_WRITE, FORGE_RT_FAULT_OVERFLOW);
-    }
-
     write.image = {};
-    return preflight(Cursor(instance.reservations, write.address), active, write.address,
-                     write.size, FORGE_RT_WRITE, fault, false, &write.image);
+    return checkGuestAccess(instance, active, write.address, write.size, FORGE_RT_WRITE, fault,
+                            &write.image);
 }
 
 forge_rt_status forge::runtime::prepareGuestWrites(const forge_rt_instance &instance,

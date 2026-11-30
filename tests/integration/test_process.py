@@ -28,7 +28,7 @@ def memory(address, access, reason):
 
 class ProcessExecution(unittest.TestCase):
     def exercise(self, image, entry, cases, *, base=None, imports=(), probe=False, fail_get=False,
-                 partial_store=False, probe_app_type=False, expected_stderr=None):
+                 partial_store=False, probe_app_type=False, section_checkpoints=False, expected_stderr=None):
         pe = (Path(FIXTURES) / image).with_suffix(".exe")
         module = json.loads(run(FORGE, "inspect", pe, "--format", "json"))["modules"][0]
         pe_entry = int(module["entry_point_rva"], 16)
@@ -42,6 +42,9 @@ class ProcessExecution(unittest.TestCase):
             if probe:
                 self.assertIn("call i32 @forge_rt_get_last_error(", ir)
                 ir = ir.replace("@forge_rt_get_last_error(", "@probe_process_get(")
+            if section_checkpoints:
+                self.assertIn("call i32 @forge_rt_get_last_error(", ir)
+                ir = ir.replace("@forge_rt_get_last_error(", "@probe_section_checkpoint(")
             if probe_app_type:
                 self.assertIn("call i32 @forge_rt_msvcrt_set_app_type(", ir)
                 ir = ir.replace("@forge_rt_msvcrt_set_app_type(", "@probe_process_set_app_type(")
@@ -76,6 +79,15 @@ class ProcessExecution(unittest.TestCase):
                         actual_imports.append((dll.lower(), symbol))
                     self.assertCountEqual(actual_imports, imports)
                     self.assertEqual(lines[1 + len(imports):], [answer for _, _, answer in cases])
+
+    def test_critical_section_checkpoints(self):
+        trace = "901:0 902:1 903:2 904:1 905:0 906:absent 907:0 908:1 909:0 910:absent return 42"
+        imports = [("kernel32.dll", name) for name in
+                   ("InitializeCriticalSection", "EnterCriticalSection", "LeaveCriticalSection",
+                    "DeleteCriticalSection", "SetLastError", "GetLastError")]
+        for base in (None, 0x180000000):
+            self.exercise("critical-section", None, [(0, 0, trace), (0, 0, trace)], base=base,
+                          imports=[*imports, ("msvcrt.dll", "_initterm")], section_checkpoints=True)
 
     def test_app_type_argument(self):
         self.exercise("crt-app-type-argument", None,

@@ -274,6 +274,12 @@ entry:
                                                  "_fmode", "_commode", "__initenv", "_acmdln")] +
               [("KERNEL32.dll", "GetCommandLineA")])
         initializer_flags = ["/section:.CRT,RW", "msvcrt.dll.lib", "KERNEL32.dll.lib"]
+        section_def = work / "critical-section.def"
+        section_def.write_text("LIBRARY KERNEL32.dll\nEXPORTS\nInitializeCriticalSection\n"
+                               "EnterCriticalSection\nLeaveCriticalSection\nDeleteCriticalSection\n")
+        run(dlltool, "-m", "i386:x86-64", "-d", section_def, "-l", "critical-section.lib")
+        image("critical-section.exe", (sources / "critical-section.s").read_text(),
+              exports=["init", "acquire", "release", "retire"], link_flags=["critical-section.lib", *initializer_flags])
         matherr_def = work / "matherr.def"
         matherr_def.write_text("LIBRARY msvcrt.dll\nEXPORTS\n__setusermatherr\nsqrt\n")
         run(dlltool, "-m", "i386:x86-64", "-d", matherr_def, "-l", "matherr.lib")
