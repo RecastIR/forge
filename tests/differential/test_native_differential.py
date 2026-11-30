@@ -145,20 +145,42 @@ class NativeDifferentialTests(unittest.TestCase):
                          b"\xff\x15" + struct.pack("<i", query_slot - query_site - 6))
         self.assertNotIn(hex(query_site), [c["instruction_rva"] for c in ctx["unresolved_calls"]])
 
-        # __mingw_setusermatherr saves its argument then jumps to a linker thunk.
+        # __mingw_setusermatherr saves its argument then jumps to a linker thunk. The
+        # catalogued registration binds the tail and recovery continues past it.
         tail = query_site + 0x46c
-        self.assertEqual((ctx["function_rva"], ctx["block_rva"], ctx["instruction_rva"], ctx["opcode"]),
-                         (hex(tail - 7), hex(tail - 7), hex(tail), "JMP_4"))
-        self.assertEqual((ctx["bytes"], ctx["file_offset"]), ("e9dc080000", tail - 0xa00))
-        self.assertEqual(data[tail - 0xa00:tail - 0xa00 + 5], bytes.fromhex(ctx["bytes"]))
+        self.assertEqual(data[tail - 0xa00:tail - 0xa00 + 5], bytes.fromhex("e9dc080000"))
         thunk = tail + 5 + 0x8dc
         symbol = next(s for s in crt["symbols"] if s["name"] == "__setusermatherr")
         slot = int(symbol["iat_slot_rva"], 16)
-        self.assertEqual((ctx["branch_target"], ctx["iat_slot_rva"], ctx["import_dll"], ctx["import_symbol"]),
-                         (thunk, hex(slot), crt["dll"], symbol["name"]))
-        self.assertIn(f"unsupported import {crt['dll']}!{symbol['name']} at IAT slot {hex(slot)}", record["message"])
-        self.assertFalse(symbol["catalogued_service"])
+        self.assertTrue(symbol["catalogued_service"])
         self.assertEqual(data[thunk - 0xa00:thunk - 0xa00 + 6], b"\xff\x25" + struct.pack("<i", slot - thunk - 6))
+        self.assertIn({"caller_rva": hex(tail - 7), "iat_slot_rva": hex(slot), "import_dll": crt["dll"],
+                       "import_symbol": symbol["name"], "instruction_rva": hex(tail), "target_rva": hex(thunk)},
+                      ctx["tail_transfers"])
+        self.assertIn({"dll": "msvcrt.dll", "name": "__setusermatherr"}, ctx["imports"])
+
+        # __tmainCRTStartup's guarded call reaches __dyn_tls_init. Its call into
+        # __mingw_TLScallback now reaches an uncatalogued critical-section import.
+        tls_init = tail + 0x319 - 0xa50
+        self.assertIn({"caller_rva": "0x1180", "instruction_rva": "0x124a", "target_rva": hex(tls_init)},
+                      ctx["calls"])
+        callback = tail + 0x319
+        self.assertIn({"caller_rva": hex(tls_init), "instruction_rva": hex(tls_init + 0x70),
+                       "target_rva": hex(callback)}, ctx["calls"])
+        blocker = callback + 0xb5
+        delete = next(s for s in kernel["symbols"] if s["name"] == "DeleteCriticalSection")
+        delete_slot = int(delete["iat_slot_rva"], 16)
+        self.assertFalse(delete["catalogued_service"])
+        self.assertEqual((ctx["function_rva"], ctx["block_rva"], ctx["instruction_rva"], ctx["opcode"]),
+                         (hex(callback), hex(blocker - 0x1c), hex(blocker), "CALL64m"))
+        self.assertEqual(data[blocker - 0xa00:blocker - 0xa00 + 6],
+                         b"\xff\x15" + struct.pack("<i", delete_slot - blocker - 6))
+        self.assertEqual((ctx["bytes"], ctx["file_offset"]), (data[blocker - 0xa00:blocker - 0xa00 + 6].hex(),
+                                                              blocker - 0xa00))
+        self.assertEqual((ctx["iat_slot_rva"], ctx["import_dll"], ctx["import_symbol"]),
+                         (hex(delete_slot), kernel["dll"], delete["name"]))
+        self.assertIn(f"unsupported import {kernel['dll']}!DeleteCriticalSection at IAT slot {hex(delete_slot)}",
+                      record["message"])
         return report
 
     def check_relocator_guard(self, ctx, data, root, name):
@@ -317,17 +339,20 @@ class NativeDifferentialTests(unittest.TestCase):
                             self.assertIs(ctx["recovery_complete"], True)
                             self.assertIn({"dll": "msvcrt.dll", "name": "__getmainargs"}, ctx["imports"])
                         else:
-                            self.assertEqual((record["code"], ctx["function_rva"], ctx["instruction_rva"],
-                                              ctx["opcode"], ctx["bytes"]),
-                                             ("LIFT_UNSUPPORTED_CONTROL_FLOW", "0x1dc0", "0x1dc7",
-                                              "JMP_4", "e9dc080000"))
+                            # _initterm -> pre_c_init -> __mingw_setusermatherr -> imported tail
+                            # completes recovery. Executable admission then stops at PE TLS.
+                            self.assertEqual((record["code"], record["message"]),
+                                             ("EXECUTABLE_UNSUPPORTED_STARTUP",
+                                              "executable requires TLS initialization"))
+                            self.assertIs(ctx["recovery_complete"], True)
                             self.assertIn({"dll": "msvcrt.dll", "name": "__set_app_type"}, ctx["imports"])
-                            self.assertEqual(ctx["branch_target"], 0x26a8)
+                            self.assertIn({"dll": "msvcrt.dll", "name": "__setusermatherr"}, ctx["imports"])
                             self.assertIn({"caller_rva": "0x1010", "instruction_rva": "0x10ff",
                                            "target_rva": "0x1dc0"}, ctx["calls"])
-                            self.assertIn("unsupported import msvcrt.dll!__setusermatherr at IAT slot 0x81f8", record["message"])
-                            self.assertFalse(any(edge["instruction_rva"] == "0x1dc7"
-                                                 for edge in ctx["tail_transfers"]))
+                            self.assertIn({"caller_rva": "0x1dc0", "iat_slot_rva": "0x81f8",
+                                           "import_dll": "msvcrt.dll", "import_symbol": "__setusermatherr",
+                                           "instruction_rva": "0x1dc7", "target_rva": "0x26a8"},
+                                          ctx["tail_transfers"])
 
     def test_lstrlen_rebased_reference(self):
         fixture = "imports/lstrlen"

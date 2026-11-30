@@ -37,6 +37,9 @@ CMP16MI = (42, bytes.fromhex("00 46 01 12 01 87 00 12 00 86"), b"")
 APP_TYPE_RECORD = b"".join(struct.pack("<II", 700 + offset, 100 + offset) for offset in range(0, 48, 8))
 APP_TYPE_RETURN = (42, APP_TYPE_RECORD, b"")
 AMSG_CASES = ("31", "8", "-1", "-2147483648", "unused")
+# Handler exports passed to __setusermatherr by each translated prefix. None clears it.
+MATHERR_CALLS = {"install": ("handler_a",), "replace": ("handler_a", "handler_b"),
+                 "clear": ("handler_a", "handler_b", None), "direct": ("handler_a", "handler_b")}
 AMSG_MARKERS = ("marker-control", "marker-fatal")
 
 
@@ -1568,11 +1571,15 @@ class Readiness(Workspace):
         self.assertEqual(diagnostic["code"], "LIFT_UNDEFINED_REGISTER")
 
     def test_managed_services_require_process(self):
-        for pe, name in ((image("top-level-filter"), "SetUnhandledExceptionFilter"),
-                         (FIXTURES / "crt-amsg-exit-31.exe", "_amsg_exit"),
-                         (FIXTURES / "crt-app-type-fatal-console.exe", "__set_app_type")):
+        matherr = FIXTURES / "crt-matherr-install.exe"
+        for pe, name, root in ((image("top-level-filter"), "SetUnhandledExceptionFilter", None),
+                               (FIXTURES / "crt-amsg-exit-31.exe", "_amsg_exit", None),
+                               (FIXTURES / "crt-app-type-fatal-console.exe", "__set_app_type", None),
+                               # The wrapper alone reaches the setter through its imported tail.
+                               (matherr, "__setusermatherr", bounded_fixture(matherr)[1]["registration"])):
             with self.subTest(name=name):
-                result = run(FORGE, "lift", pe, "--rva", hex(entry(pe.read_bytes())), "--checked-memory",
+                root = entry(pe.read_bytes()) if root is None else root
+                result = run(FORGE, "lift", pe, "--rva", hex(root), "--checked-memory",
                              "--signature", "i64(i64,i64)", "--diagnostics-format", "json", "--output", self.output)
                 self.assertEqual(result.returncode, 1)
                 diagnostic = json.loads(result.stderr)
@@ -1694,6 +1701,7 @@ class Reference(Workspace):
             "crt-initterm-spill.exe": (2, b"", b""),
             "crt-initterm-nested_table.exe": (42, b"MMM", b""),
             "crt-initterm-terminal.exe": (57, b"", b""),
+            **{f"crt-matherr-{name}.exe": (42, b"", b"") for name in MATHERR_CALLS},
             image("import-register").name: (42, b"", b""),
             image("noreturn").name: (42, b"", b""),
             image("tib").name: (42, b"", b""),
@@ -1816,6 +1824,14 @@ class WindowsGuestBuffers(WindowsExecutable):
                     if name == "crt-argv-strlen.exe":
                         code = 0xc0000005
                     self.check_image(FIXTURES / name, (code, b"", b""), args)
+
+
+class WindowsMathErr(WindowsExecutable):
+    def test_math_error_registration(self):
+        # The system MSVCRT checks the same registration prefixes that Forge translates.
+        for name in MATHERR_CALLS:
+            with self.subTest(name=name):
+                self.check_image(FIXTURES / f"crt-matherr-{name}.exe")
 
 
 class WindowsStartup(unittest.TestCase):
@@ -2815,6 +2831,78 @@ class Console(Workspace):
                 result = self.program()
                 self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
 
+    def test_math_error_registration(self):
+        _, runtime, sdk, *flags = LINK
+        adapter = "@forge_rt_msvcrt_setusermatherr("
+        for name, calls in MATHERR_CALLS.items():
+            pe = FIXTURES / f"crt-matherr-{name}.exe"
+            data, symbols = bounded_fixture(pe)
+            layout = Layout(data)
+            preferred, = struct.unpack_from("<Q", data, layout.opt + 24)
+            with self.subTest(name=name):
+                ctx = self.compile(pe)["context"]
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+                tails = ctx["tail_transfers"]
+                if name == "direct":
+                    self.assertEqual(tails, [])
+                else:
+                    edge, = tails
+                    site = int(edge["instruction_rva"], 16)
+                    start = layout.file_offset(site)
+                    self.assertEqual(data[start], 0xe9)
+                    thunk = site + 5 + struct.unpack_from("<i", data, start + 1)[0]
+                    self.assertEqual(data[layout.file_offset(thunk):layout.file_offset(thunk) + 2], b"\xff\x25")
+                    slot = thunk + 6 + struct.unpack_from("<i", data, layout.file_offset(thunk) + 2)[0]
+                    self.assertEqual((edge["caller_rva"], edge["target_rva"], edge["iat_slot_rva"],
+                                      edge["import_dll"], edge["import_symbol"]),
+                                     (hex(symbols["registration"]), hex(thunk), hex(slot), "msvcrt.dll",
+                                      "__setusermatherr"))
+                # Registration retains guest bits. No recovered edge reaches either handler.
+                targets = {row["target_rva"] for row in ctx["calls"] + tails}
+                for table in ctx["initializer_tables"]:
+                    targets.update(table["initial_target_rvas"])
+                self.assertFalse(targets & {hex(symbols["handler_a"]), hex(symbols["handler_b"])})
+                self.assertEqual(ctx["unresolved_calls"], [])
+
+            rebased = preferred + 0x30000000
+            with self.subTest(name=name, base=hex(rebased)):
+                run(CONTRACT, "--guest-base", hex(rebased), pe, self.output,
+                    OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+
+            # The harness reads the occurrence's managed CRT state after each translated run.
+            for base in (preferred, rebased):
+                with self.subTest(name=name, base=hex(base), observer="process"):
+                    ir = run(CONTRACT, "--guest-base", hex(base), pe, check=True).stdout
+                    self.assertEqual(ir.count(adapter), 1 + (len(calls) if name == "direct" else 1))
+                    probe = self.dir / "matherr.ll"
+                    probe.write_text(ir.replace(adapter, "@probe_process_setusermatherr("))
+                    obj = self.dir / "matherr.o"
+                    run(LLC, "-filetype=obj", probe, "-o", obj, check=True)
+                    run("/usr/bin/xcrun", "--sdk", sdk, "clang++", "-arch", "arm64", *flags,
+                        PROCESS_HARNESS, obj, runtime, "-o", self.output, check=True)
+                    result = run(self.output, "run", "0", "0", "0", "0", check=True)
+                    values = [hex(base + symbols[handler]) if handler else "0" for handler in calls]
+                    occurrence = [*(f"matherr {value}" for value in values), "return 42",
+                                  f"retained {values[-1]}"]
+                    self.assertEqual(result.stderr, "")
+                    self.assertEqual(result.stdout.splitlines()[-2 * len(occurrence):], occurrence * 2)
+
+    def test_math_error_registration_boundaries(self):
+        # The wrapper's tail still runs inside the initializer callback's stack bound.
+        self.compile(FIXTURES / "crt-matherr-escape.exe")
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (125, b"", b"forge: unsupported guest access above the callback home space\n"))
+
+        # Math producers remain unbound. A catalogued producer would also need XMM values.
+        diagnostic = self.compile(FIXTURES / "crt-matherr-producer.exe", success=False)
+        self.assertEqual(diagnostic["code"], "LIFT_UNSUPPORTED_CONTROL_FLOW")
+        self.assertEqual((diagnostic["context"]["import_dll"], diagnostic["context"]["import_symbol"]),
+                         ("msvcrt.dll", "sqrt"))
+
     def test_gui_subsystem_before_setter(self):
         # Translate a GUI copy of each console probe without launching a Windows dialog.
         for fixture, stdout in (("crt-amsg-exit-8.exe", b""), ("crt-abort-direct.exe", b"RB")):
@@ -3754,5 +3842,6 @@ if __name__ == "__main__":
               "readiness": ("Readiness",), **NATIVE_SUITES, "reference": ("Reference",),
               "windows-guest-buffers": ("WindowsGuestBuffers",),
               "windows-cmp16mi": ("WindowsComparison",), "windows-app-type": ("WindowsAppType",),
-              "windows-bounded-call": ("WindowsBoundedCall",), "windows-tail-jump": ("WindowsTailJump",), "windows-startup": ("WindowsStartup",)}
+              "windows-bounded-call": ("WindowsBoundedCall",), "windows-tail-jump": ("WindowsTailJump",), "windows-startup": ("WindowsStartup",),
+              "windows-matherr": ("WindowsMathErr",)}
     unittest.main(argv=[__file__, *suites[MODE]], verbosity=2)

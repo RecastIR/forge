@@ -14,6 +14,7 @@ add_library(forge_runtime STATIC
   src/compat/crt/initterm.cpp
   src/compat/crt/termination.cpp
   src/compat/crt/msvcrt.cpp
+  src/compat/crt/math_error.cpp
   src/compat/crt/process_heap.cpp
   src/compat/crt/crt_parameters.cpp
   src/compat/win32/startup_info.cpp

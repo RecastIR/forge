@@ -18,6 +18,7 @@ void testRuntimeWrite();
 void testRuntimeStartupInfo();
 void testRuntimePageProtection();
 void testRuntimeMemoryQuery();
+void testRuntimeMathError();
 
 namespace {
     volatile std::sig_atomic_t caughtAlarm = 0;
@@ -215,6 +216,7 @@ int main(int argc, char **argv) {
     testRuntimeStartupInfo();
     testRuntimePageProtection();
     testRuntimeMemoryQuery();
+    testRuntimeMathError();
 
     for (unsigned trial = 0; trial < 64 && passed; ++trial) {
         passed = raceDestruction(runtime);

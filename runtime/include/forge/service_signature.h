@@ -465,6 +465,10 @@ namespace forge::win64 {
             "msvcrt.dll", "__getmainargs", LastError::Preserve,
             FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_getmainargs), Requirement::Process);
 
+    inline constexpr auto crtSetUserMathErr = bind<Value::Void, Argument{Value::Address}>(
+        "msvcrt.dll", "__setusermatherr", LastError::Preserve,
+        FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_setusermatherr), Requirement::Process);
+
     inline constexpr auto crtSetAppType = bind<Value::Void, Argument{Value::I32}>(
         "msvcrt.dll", "__set_app_type", LastError::Preserve,
         FORGE_SERVICE_ADAPTER(forge_rt_msvcrt_set_app_type), Requirement::Process);
@@ -529,5 +533,6 @@ namespace forge::win64 {
         crtVfprintf,
         crtAbort,
         virtualQuery,
+        crtSetUserMathErr,
     };
 } // namespace forge::win64

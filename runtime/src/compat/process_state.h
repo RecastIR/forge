@@ -47,6 +47,9 @@ namespace forge::runtime {
         std::optional<CrtParameters> crt;
         std::unique_ptr<CrtStandardStreams> streams;
         CrtApplicationType appType;
+        // Opaque guest VA from __setusermatherr. Zero means no handler. Nothing calls it;
+        // it is released with the occurrence.
+        uint64_t mathErrorHandler = 0;
         int32_t crtErrno = 0;
         size_t heapUsage = 0;
         TerminationRegistry termination;

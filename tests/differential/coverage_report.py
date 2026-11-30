@@ -23,7 +23,7 @@ JOB_STAGES = {
     "windows-fixtures": ("build", "capture", "wine_tests"),
     "matherr-windows": ("oracle",),
     "windows-executable-reference": ("matherr_wine", "executable_reference", "crt_streams", "crt_vfprintf", "crt_abort"),
-    "windows-integer-reference": ("cmp16mi", "app_type", "guest_buffers", "tail_jump", "bounded_call", "crt_streams", "crt_vfprintf", "virtual_protect", "startup"),
+    "windows-integer-reference": ("cmp16mi", "app_type", "guest_buffers", "tail_jump", "math_registration", "bounded_call", "crt_streams", "crt_vfprintf", "virtual_protect", "startup"),
     "differential": ("debug", "release", "negative_tests"),
 }
 FORGE_PRODUCERS = {"debug": "macos-sanitize", "release": "macos-dev"}

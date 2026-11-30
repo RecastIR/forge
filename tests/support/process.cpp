@@ -1,3 +1,5 @@
+#include "../../runtime/src/compat/process_state.h"
+#include "../../runtime/src/core/instance.h"
 #include "../differential/fixtures/arithmetic/operand.h"
 #include <forge/msvcrt_process.h>
 #include <forge/process.h>
@@ -14,6 +16,8 @@ extern "C" const forge_rt_artifact *forge_lifted_artifact();
 
 namespace {
     bool failGetter = false;
+    // The occurrence whose math-error registration the current run reached.
+    forge_rt_instance *mathErrorInstance = nullptr;
     using Process = std::unique_ptr<forge_rt_process, decltype(&forge_rt_process_destroy)>;
 
     void require(bool passed, const char *operation) {
@@ -76,6 +80,15 @@ extern "C" forge_rt_status probe_process_set_app_type(forge_rt_instance *instanc
                                                       forge_rt_thread_token thread, int32_t type) {
     std::printf("app_type %" PRId32 " ", type);
     return forge_rt_msvcrt_set_app_type(instance, thread, type);
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
+extern "C" forge_rt_status probe_process_setusermatherr(forge_rt_instance *instance,
+                                                        forge_rt_thread_token thread,
+                                                        uint64_t handler) {
+    std::printf("matherr %#" PRIx64 "\n", handler);
+    mathErrorInstance = instance;
+    return forge_rt_msvcrt_setusermatherr(instance, thread, handler);
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
@@ -142,6 +155,15 @@ int main(int argc, char **argv) {
                     state == terminal,
                 "terminal state");
         report(result);
+
+        // Observe the managed CRT state after guest execution and before close retires it.
+        if (mathErrorInstance) {
+            const std::lock_guard lock(mathErrorInstance->mutex);
+            require(mathErrorInstance->windows, "live Windows state");
+            std::printf("retained %#" PRIx64 "\n", mathErrorInstance->windows->mathErrorHandler);
+            mathErrorInstance = nullptr;
+        }
+
         require(forge_rt_process_close(processes[i].get()) == FORGE_RT_OK, "close");
         processes[i].reset();
 

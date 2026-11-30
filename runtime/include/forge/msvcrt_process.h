@@ -45,6 +45,12 @@ forge_rt_status forge_rt_msvcrt_vfprintf(forge_rt_instance *, forge_rt_thread_to
                                          int32_t *outResult,
                                          forge_rt_memory_fault *fault) FORGE_CRT_NOEXCEPT;
 
+/* Replace the active legacy CRT process's math-error handler with an opaque guest VA,
+ * or clear it with zero. Preserves last error and errno and never invokes the handler. */
+forge_rt_status forge_rt_msvcrt_setusermatherr(forge_rt_instance *instance,
+                                               forge_rt_thread_token thread,
+                                               uint64_t handler) FORGE_CRT_NOEXCEPT;
+
 /* Set the effective legacy CRT application type for the active process. */
 forge_rt_status forge_rt_msvcrt_set_app_type(forge_rt_instance *instance,
                                              forge_rt_thread_token thread,

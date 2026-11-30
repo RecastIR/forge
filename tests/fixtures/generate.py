@@ -274,6 +274,16 @@ entry:
                                                  "_fmode", "_commode", "__initenv", "_acmdln")] +
               [("KERNEL32.dll", "GetCommandLineA")])
         initializer_flags = ["/section:.CRT,RW", "msvcrt.dll.lib", "KERNEL32.dll.lib"]
+        matherr_def = work / "matherr.def"
+        matherr_def.write_text("LIBRARY msvcrt.dll\nEXPORTS\n__setusermatherr\nsqrt\n")
+        run(dlltool, "-m", "i386:x86-64", "-d", matherr_def, "-l", "matherr.lib")
+        matherr = (sources / "crt-matherr.s").read_text()
+        for name, phases in (("install", 1), ("replace", 2), ("clear", 3), ("direct", 2),
+                             ("escape", 1), ("producer", 1)):
+            setup = (f"{name} = 1\n" if name in ("direct", "escape", "producer") else "") + f"phases = {phases}\n"
+            wrapper = [] if name == "direct" else ["registration"]
+            image(f"crt-matherr-{name}.exe", setup + matherr, exports=["handler_a", "handler_b", *wrapper],
+                  link_flags=["matherr.lib", *initializer_flags])
         app_type = (sources / "crt-app-type.s").read_text()
         for name, setup, subsystem in (("console", "", "console"), ("gui", "", "windows"),
                                        ("fatal-console", "fatal_type = 1", "console"),
