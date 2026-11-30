@@ -19,6 +19,67 @@ env:
   FORGE_TEST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
 
 jobs:
+  critical-section-windows:
+    runs-on: windows-2022
+    outputs:
+      sha256: ${{ steps.identity.outputs.sha256 }}
+      stages: >-
+        {"oracle": "${{ steps.capture.outcome }}"}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build and inspect the AMD64 SDK critical-section oracle
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          mkdir critical-section
+          cl /nologo /std:c11 /O1 /Oi- /GS- /Zl /Bv /Brepro tests\differential\reference\critical-section.c /Fecritical-section\oracle.exe /link /Brepro /nodefaultlib /entry:entry /subsystem:console kernel32.lib
+          if errorlevel 1 exit /b 1
+          dumpbin /imports /disasm /headers critical-section\oracle.exe > critical-section\producer.txt
+      - id: identity
+        shell: bash
+        run: echo "sha256=$(sha256sum critical-section/oracle.exe | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - id: capture
+        env:
+          CRITICAL_SECTION_SHA256: ${{ steps.identity.outputs.sha256 }}
+        run: python -B tests/differential/reference/critical_section.py critical-section/oracle.exe critical-section/windows
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: critical-section-windows
+          path: critical-section
+          if-no-files-found: error
+
+  critical-section-wine:
+    needs: critical-section-windows
+    runs-on: ubuntu-24.04
+    outputs:
+      stages: >-
+        {"oracle": "${{ steps.capture.outcome }}"}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: critical-section-windows
+          path: critical-section
+      - run: make provision-fixtures
+      - id: capture
+        env:
+          CRITICAL_SECTION_SHA256: ${{ needs.critical-section-windows.outputs.sha256 }}
+        run: |
+          image=$(python3 -B tests/differential/fixture_images.py --id reference)
+          install -d -m 1777 "$RUNNER_TEMP/critical-section-wine"
+          docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
+            --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e CRITICAL_SECTION_SHA256 \
+            -e FORGE_REFERENCE_IMAGE="$image" -v "$PWD/critical-section:/input:ro" \
+            -v "$PWD/tests/differential/reference:/suite:ro" -v "$RUNNER_TEMP/critical-section-wine:/out" \
+            --entrypoint /bin/sh "$image" -ec '/usr/lib/wine/wineserver64 -p; "$FORGE_WINE" cmd /c ver >/dev/null; python3 -B /suite/critical_section.py /input/oracle.exe /out'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: critical-section-wine
+          path: ${{ runner.temp }}/critical-section-wine
+          if-no-files-found: error
+
   matherr-windows:
     runs-on: windows-2022
     outputs:
@@ -570,7 +631,7 @@ jobs:
 
   regression-gate:
     if: ${{ always() }}
-    needs: [matherr-windows, macos-dev, macos-sanitize, macos-presets, windows-fixtures, windows-executable-reference, windows-integer-reference, legacy-windows-capture, wine-query-capture, differential]
+    needs: [critical-section-windows, critical-section-wine, matherr-windows, macos-dev, macos-sanitize, macos-presets, windows-fixtures, windows-executable-reference, windows-integer-reference, legacy-windows-capture, wine-query-capture, differential]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
