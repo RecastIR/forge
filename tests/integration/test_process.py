@@ -28,7 +28,7 @@ def memory(address, access, reason):
 
 class ProcessExecution(unittest.TestCase):
     def exercise(self, image, entry, cases, *, base=None, imports=(), probe=False, fail_get=False,
-                 partial_store=False, probe_app_type=False, section_checkpoints=False, expected_stderr=None):
+                 partial_store=False, probe_app_type=False, section_mode=None, expected_stderr=None):
         pe = (Path(FIXTURES) / image).with_suffix(".exe")
         module = json.loads(run(FORGE, "inspect", pe, "--format", "json"))["modules"][0]
         pe_entry = int(module["entry_point_rva"], 16)
@@ -42,7 +42,7 @@ class ProcessExecution(unittest.TestCase):
             if probe:
                 self.assertIn("call i32 @forge_rt_get_last_error(", ir)
                 ir = ir.replace("@forge_rt_get_last_error(", "@probe_process_get(")
-            if section_checkpoints:
+            if section_mode:
                 self.assertIn("call i32 @forge_rt_get_last_error(", ir)
                 ir = ir.replace("@forge_rt_get_last_error(", "@probe_section_checkpoint(")
             if probe_app_type:
@@ -61,7 +61,7 @@ class ProcessExecution(unittest.TestCase):
                     run(LLC, "-filetype=obj", variant, "-o", obj)
                     run(*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe)
                     args = [str(v) for a, b, _ in cases for v in (a, b)]
-                    command = [exe, "fail-get" if fail_get else "run", *args]
+                    command = [exe, section_mode or ("fail-get" if fail_get else "run"), *args]
                     if expected_stderr is None:
                         lines = run(*command).splitlines()
                     else:
@@ -87,7 +87,9 @@ class ProcessExecution(unittest.TestCase):
                     "DeleteCriticalSection", "SetLastError", "GetLastError")]
         for base in (None, 0x180000000):
             self.exercise("critical-section", None, [(0, 0, trace), (0, 0, trace)], base=base,
-                          imports=[*imports, ("msvcrt.dll", "_initterm")], section_checkpoints=True)
+                          imports=[*imports, ("msvcrt.dll", "_initterm")], section_mode="run")
+        self.exercise("critical-section", None, [(0, 0, "901:0 902:1 unsupported critical-section contention")],
+                      imports=[*imports, ("msvcrt.dll", "_initterm")], section_mode="section-contention")
 
     def test_app_type_argument(self):
         self.exercise("crt-app-type-argument", None,

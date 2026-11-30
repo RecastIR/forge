@@ -16,6 +16,7 @@ extern "C" const forge_rt_artifact *forge_lifted_artifact();
 
 namespace {
     bool failGetter = false;
+    bool simulateContention = false;
     // The occurrence whose math-error registration the current run reached.
     forge_rt_instance *mathErrorInstance = nullptr;
     using Process = std::unique_ptr<forge_rt_process, decltype(&forge_rt_process_destroy)>;
@@ -55,11 +56,16 @@ namespace {
             break;
         case FORGE_RT_UNSUPPORTED:
             require((result.status == FORGE_RT_OK ||
+                     result.status == FORGE_RT_CRITICAL_SECTION_CONTENTION ||
                      result.status == FORGE_RT_UNSUPPORTED_CRT_ERROR_ROUTING) &&
                         result.value == 0 && result.fault == 0 && result.memory.address == 0 &&
                         result.memory.access == 0 && result.memory.reason == 0,
                     "unsupported result");
-            std::puts(result.status == FORGE_RT_OK ? "unsupported" : "unsupported CRT routing");
+            if (result.status == FORGE_RT_CRITICAL_SECTION_CONTENTION) {
+                std::puts("unsupported critical-section contention");
+            } else {
+                std::puts(result.status == FORGE_RT_OK ? "unsupported" : "unsupported CRT routing");
+            }
             break;
         default:
             require(false, "unexpected outcome");
@@ -81,14 +87,19 @@ extern "C" forge_rt_status probe_section_checkpoint(forge_rt_instance *instance,
     const auto status = forge_rt_get_last_error(instance, thread, out);
     require(status == FORGE_RT_OK, "live checkpoint");
     const std::lock_guard lock(instance->mutex);
-    const auto &sections = instance->windows->criticalSections;
+    auto &sections = instance->windows->criticalSections;
     if (sections.empty()) {
         std::printf("%u:absent ", *out);
     } else {
         require(sections.size() == 1, "one critical section");
-        const auto &section = sections.begin()->second;
+        auto &section = sections.begin()->second;
         require(section.owner == (section.depth ? thread : 0), "checkpoint guest owner");
         std::printf("%u:%u ", *out, section.depth);
+        // The negative control lets the callback encounter a foreign owner without
+        // admitting another guest thread. The ordinary checkpoint only observes state.
+        if (simulateContention && *out == 902) {
+            section.owner = thread + 1;
+        }
     }
     return status;
 }
@@ -128,6 +139,7 @@ extern "C" void probe_stos_fault(forge_rt_execution *view, uint64_t address, uin
 int main(int argc, char **argv) {
     require(argc >= 4 && argc % 2 == 0, "arguments");
     failGetter = std::string_view(argv[1]) == "fail-get";
+    simulateContention = std::string_view(argv[1]) == "section-contention";
     const bool console = std::string_view(argv[1]) == "console";
     const bool guestArgs = std::string_view(argv[1]) == "argv";
     const auto *artifact = forge_lifted_artifact();

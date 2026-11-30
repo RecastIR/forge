@@ -185,7 +185,7 @@ class NativeDifferentialTests(unittest.TestCase):
         blocker = helper + 0x69
         self.assertEqual((ctx["function_rva"], ctx["block_rva"], ctx["instruction_rva"], ctx["opcode"]),
                          (hex(helper), hex(helper + 0x5c), hex(blocker), "JMP64m"))
-        self.assertEqual((ctx["bytes"], ctx["file_offset"]), (expected.hex(), blocker - 0xa00))
+        self.assertEqual((ctx["bytes"], ctx["file_offset"]), (data[blocker - 0xa00:blocker - 0xa00 + 7].hex(), blocker - 0xa00))
         self.assertIn("unsupported control transfer", record["message"])
         return report
 

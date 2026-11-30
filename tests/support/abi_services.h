@@ -51,6 +51,11 @@ namespace forge::test {
                   rejected({Value::Address, Access::Input, Extent::CountArgument, 0}));
 
     inline constexpr ServiceBinding abiServices[] = {
+        initializeCriticalSection,
+        enterCriticalSection,
+        leaveCriticalSection,
+        deleteCriticalSection,
+        crtInitterm,
         virtualProtect,
         setLastError,
         getLastError,

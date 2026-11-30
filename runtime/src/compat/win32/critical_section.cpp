@@ -2,6 +2,7 @@
 #include "../../core/page_protection.h"
 #include "../process_state.h"
 
+#include "forge/guest_range.h"
 #include "forge/service_signature.h"
 
 namespace {
@@ -64,8 +65,40 @@ namespace {
     }
 
     template <const win64::ServiceBinding &service>
+    forge_rt_status updateSection(forge_rt_instance &process, const Thread &active,
+                                  forge_rt_thread_token thread, forge::GuestAddress address,
+                                  forge_rt_memory_fault &fault) {
+        constexpr auto storage = service.arguments.front();
+        const auto checked = checkGuestAccess(process, active, address.value, storage.size,
+                                              storage.permissions(), fault);
+        if (checked != FORGE_RT_OK) {
+            return checked;
+        }
+
+        auto &sections = process.windows->criticalSections;
+        const auto it = sections.find(address.value);
+        if (it == sections.end()) {
+            return FORGE_RT_CRITICAL_SECTION_UNINITIALIZED;
+        }
+
+        if constexpr (&service == &win64::enterCriticalSection) {
+            return enterSection(it->second, thread);
+        } else if constexpr (&service == &win64::leaveCriticalSection) {
+            return leaveSection(it->second, thread);
+        } else {
+            static_assert(&service == &win64::deleteCriticalSection);
+            if (it->second.owner) {
+                return FORGE_RT_CRITICAL_SECTION_OWNED;
+            }
+
+            sections.erase(it);
+            return FORGE_RT_OK;
+        }
+    }
+
+    template <const win64::ServiceBinding &service>
     forge_rt_status criticalSectionCall(forge_rt_instance *instance, forge_rt_thread_token thread,
-                                        uint64_t address, forge_rt_memory_fault *fault) {
+                                        forge::GuestAddress address, forge_rt_memory_fault *fault) {
         if (!fault) {
             return FORGE_RT_INVALID_ARGUMENT;
         }
@@ -76,40 +109,16 @@ namespace {
                 return admission;
             }
 
-            constexpr auto storage = service.arguments.front();
-            if (!address) {
-                *fault = {address, storage.permissions(), FORGE_RT_FAULT_UNMAPPED};
+            if (!address.value) {
+                *fault = {0, service.arguments.front().permissions(), FORGE_RT_FAULT_UNMAPPED};
                 return FORGE_RT_GUEST_FAULT;
             }
 
             const auto &active = process.threads.at(thread);
             if constexpr (&service == &win64::initializeCriticalSection) {
-                return initializeSection(process, active, address, *fault);
-            }
-
-            const auto checked = checkGuestAccess(process, active, address, storage.size,
-                                                  storage.permissions(), *fault);
-            if (checked != FORGE_RT_OK) {
-                return checked;
-            }
-
-            auto &sections = process.windows->criticalSections;
-            const auto it = sections.find(address);
-            if (it == sections.end()) {
-                return FORGE_RT_CRITICAL_SECTION_UNINITIALIZED;
-            }
-
-            if constexpr (&service == &win64::enterCriticalSection) {
-                return enterSection(it->second, thread);
-            } else if constexpr (&service == &win64::leaveCriticalSection) {
-                return leaveSection(it->second, thread);
+                return initializeSection(process, active, address.value, *fault);
             } else {
-                if (it->second.owner) {
-                    return FORGE_RT_CRITICAL_SECTION_OWNED;
-                }
-
-                sections.erase(it);
-                return FORGE_RT_OK;
+                return updateSection<service>(process, active, thread, address, *fault);
             }
         });
     }
@@ -118,26 +127,27 @@ namespace {
 extern "C" forge_rt_status
 forge_rt_initialize_critical_section(forge_rt_instance *instance, forge_rt_thread_token thread,
                                      uint64_t address, forge_rt_memory_fault *fault) noexcept {
-    return criticalSectionCall<win64::initializeCriticalSection>(instance, thread, address, fault);
+    return criticalSectionCall<win64::initializeCriticalSection>(instance, thread, {address},
+                                                                 fault);
 }
 
 extern "C" forge_rt_status forge_rt_enter_critical_section(forge_rt_instance *instance,
                                                            forge_rt_thread_token thread,
                                                            uint64_t address,
                                                            forge_rt_memory_fault *fault) noexcept {
-    return criticalSectionCall<win64::enterCriticalSection>(instance, thread, address, fault);
+    return criticalSectionCall<win64::enterCriticalSection>(instance, thread, {address}, fault);
 }
 
 extern "C" forge_rt_status forge_rt_leave_critical_section(forge_rt_instance *instance,
                                                            forge_rt_thread_token thread,
                                                            uint64_t address,
                                                            forge_rt_memory_fault *fault) noexcept {
-    return criticalSectionCall<win64::leaveCriticalSection>(instance, thread, address, fault);
+    return criticalSectionCall<win64::leaveCriticalSection>(instance, thread, {address}, fault);
 }
 
 extern "C" forge_rt_status forge_rt_delete_critical_section(forge_rt_instance *instance,
                                                             forge_rt_thread_token thread,
                                                             uint64_t address,
                                                             forge_rt_memory_fault *fault) noexcept {
-    return criticalSectionCall<win64::deleteCriticalSection>(instance, thread, address, fault);
+    return criticalSectionCall<win64::deleteCriticalSection>(instance, thread, {address}, fault);
 }
