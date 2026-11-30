@@ -37,10 +37,10 @@ CMP16MI = (42, bytes.fromhex("00 46 01 12 01 87 00 12 00 86"), b"")
 APP_TYPE_RECORD = b"".join(struct.pack("<II", 700 + offset, 100 + offset) for offset in range(0, 48, 8))
 APP_TYPE_RETURN = (42, APP_TYPE_RECORD, b"")
 AMSG_CASES = ("31", "8", "-1", "-2147483648", "unused")
+AMSG_MARKERS = ("marker-control", "marker-fatal")
 # Handler exports passed to __setusermatherr by each translated prefix. None clears it.
 MATHERR_CALLS = {"install": ("handler_a",), "replace": ("handler_a", "handler_b"),
                  "clear": ("handler_a", "handler_b", None), "direct": ("handler_a", "handler_b")}
-AMSG_MARKERS = ("marker-control", "marker-fatal")
 
 
 def run(*args, **options):

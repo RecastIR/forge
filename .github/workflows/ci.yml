@@ -412,6 +412,8 @@ jobs:
 
   windows-executable-reference:
     needs: [macos-dev, matherr-windows]
+    # A failed Windows math oracle must not hide the independent Wine stages.
+    if: ${{ !cancelled() && needs.macos-dev.result == 'success' }}
     runs-on: ubuntu-24.04
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
@@ -434,13 +436,16 @@ jobs:
           echo "$EXPECTED_SHA256  SHA256SUMS" | sha256sum --strict --check -
           echo "sha256=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Prepare the pinned Wine image
+        id: provision
         run: make provision-fixtures
       - uses: actions/download-artifact@v4
+        if: ${{ !cancelled() && needs.matherr-windows.result == 'success' }}
         with:
           name: matherr-reference
           path: matherr
       - name: Replay the Windows math oracle on pinned Wine
         id: matherr
+        if: ${{ !cancelled() && needs.matherr-windows.result == 'success' }}
         env:
           MATHERR_PE_SHA256: ${{ needs.matherr-windows.outputs.probe_sha256 }}
         run: |
@@ -462,6 +467,8 @@ jobs:
           if-no-files-found: warn
       - name: Capture standalone PE behavior on Linux amd64
         id: verify
+        # A skipped or failed replay is recorded as matherr_wine and rejected by the gate.
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' && steps.provision.outcome == 'success' }}
         run: |
           echo "matherr_wine=${{ steps.matherr.outcome }}" >> "$GITHUB_OUTPUT"
           test "$(uname -m)" = x86_64

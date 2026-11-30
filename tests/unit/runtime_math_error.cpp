@@ -199,7 +199,8 @@ namespace {
         REQUIRE(results[0].kind == FORGE_RT_RETURNED && results[1].kind == FORGE_RT_RETURNED);
         REQUIRE(results[0].value + results[1].value == 121);
 
-        // A destroyed occurrence retains a registration. A replacement starts empty.
+        // Both occurrences are destroyed while holding registrations.
+        // A new occurrence starts at zero.
         first.reset();
         second.reset();
         REQUIRE(run(registered(artifactWith(startsEmpty))).value == 42);

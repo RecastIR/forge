@@ -51,7 +51,7 @@ def imported_dlls(pe):
 
     def offset(rva):
         for _, size, start, raw_size, raw in rows:
-            if start <= rva < start + max(size, raw_size):
+            if start <= rva < start + min(size, raw_size):
                 return raw + rva - start
         raise ValueError(f"unmapped import RVA {rva:#x}")
 
