@@ -21,7 +21,8 @@ JOB_STAGES = {
     "macos-sanitize": ("sanitize", "sanitize_oracles"),
     "macos-presets": ("formatting", "lint", "release", "xcode_debug", "xcode_release_build", "xcode_release_ctest", "layout"),
     "windows-fixtures": ("build", "capture", "wine_tests"),
-    "windows-executable-reference": ("executable_reference", "crt_streams", "crt_vfprintf", "crt_abort"),
+    "matherr-windows": ("oracle",),
+    "windows-executable-reference": ("matherr_wine", "executable_reference", "crt_streams", "crt_vfprintf", "crt_abort"),
     "windows-integer-reference": ("cmp16mi", "app_type", "guest_buffers", "tail_jump", "bounded_call", "crt_streams", "crt_vfprintf", "virtual_protect", "startup"),
     "differential": ("debug", "release", "negative_tests"),
 }

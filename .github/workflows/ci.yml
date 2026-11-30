@@ -23,6 +23,8 @@ jobs:
     runs-on: windows-2022
     outputs:
       probe_sha256: ${{ steps.identity.outputs.sha256 }}
+      stages: >-
+        {"oracle": "${{ steps.observe.outcome }}"}
     steps:
       - uses: actions/checkout@v6
       - name: Build the explicit-entry AMD64 legacy math oracle
@@ -30,13 +32,14 @@ jobs:
         run: |
           for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
           mkdir matherr
-          cl /nologo /std:c11 /O1 /Oi- /GS- /Zl /Bv tests\differential\reference\matherr.c /Fematherr\oracle.exe /link /nodefaultlib /entry:entry /subsystem:console /timestamp:0 kernel32.lib version.lib
+          cl /nologo /std:c11 /O1 /Oi- /GS- /Zl /Bv /Brepro tests\differential\reference\matherr.c /Fematherr\oracle.exe /link /Brepro /nodefaultlib /entry:entry /subsystem:console kernel32.lib version.lib
           if errorlevel 1 exit /b 1
           dumpbin /imports /disasm /headers matherr\oracle.exe > matherr\producer.txt
       - id: identity
         shell: bash
         run: echo "sha256=$(sha256sum matherr/oracle.exe | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Observe the loaded legacy MSVCRT
+        id: observe
         env:
           MATHERR_PE_SHA256: ${{ steps.identity.outputs.sha256 }}
         run: python -B tests/differential/reference/matherr.py matherr/oracle.exe matherr/windows
@@ -435,6 +438,7 @@ jobs:
           name: matherr-reference
           path: matherr
       - name: Replay the Windows math oracle on pinned Wine
+        id: matherr
         env:
           MATHERR_PE_SHA256: ${{ needs.matherr-windows.outputs.probe_sha256 }}
         run: |
@@ -457,6 +461,7 @@ jobs:
       - name: Capture standalone PE behavior on Linux amd64
         id: verify
         run: |
+          echo "matherr_wine=${{ steps.matherr.outcome }}" >> "$GITHUB_OUTPUT"
           test "$(uname -m)" = x86_64
           image=$(python3 -B tests/differential/fixture_images.py --id reference)
           # The pinned image writes as UID 1000, independently of the hosted runner's UID.
@@ -556,7 +561,7 @@ jobs:
 
   regression-gate:
     if: ${{ always() }}
-    needs: [macos-dev, macos-sanitize, macos-presets, windows-fixtures, windows-executable-reference, windows-integer-reference, legacy-windows-capture, wine-query-capture, differential]
+    needs: [matherr-windows, macos-dev, macos-sanitize, macos-presets, windows-fixtures, windows-executable-reference, windows-integer-reference, legacy-windows-capture, wine-query-capture, differential]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
