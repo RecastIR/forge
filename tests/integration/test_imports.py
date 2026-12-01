@@ -112,17 +112,24 @@ class Imports(Case):
         ctx = self.invoke_lift(writable, reason="mutable", code=unsupported, symbol="GetLastError")
         self.assertEqual(ctx["bytes"], writable[self.code:self.code+7].hex())
 
-    def test_direct_tail_diagnostic_evidence(self):
+    def parse_failure(self, modified=None):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
         from lift_diagnostics import SelectedFunction, parse_diagnostic
         sys.path.pop(0)
+        directory, size = self.layout.directory(3)
+        table = self.layout.file_offset(directory)
+        end, = [self.layout.u32(at + 4) for at in range(table, table + size, 12)
+                if self.layout.u32(at) == self.root]
+        selected = SelectedFunction(self.root, end, self.code, "exe", False)
+        raw = self.lift_stderr if modified is None else (json.dumps(modified) + "\n").encode()
+        return parse_diagnostic(raw, self.dir / "guest.exe", selected, self.output, forge=FORGE)
+
+    def test_direct_tail_diagnostic_evidence(self):
         for prefix, slot in (("ff25", self.root - 8), ("48ff25", self.slots["SwitchToThread"])):
             data = self.patch("90", (prefix, slot))
             ctx = self.invoke_lift(data, reason="unsupported import" if prefix == "48ff25" else "validated IAT",
                                    code="LIFT_UNSUPPORTED_CONTROL_FLOW")
-            selected = SelectedFunction(self.root, int(ctx["end_rva"], 16), self.code, "exe", False)
-            args = (self.dir / "guest.exe", selected, self.output)
-            self.assertEqual(parse_diagnostic(self.lift_stderr, *args, forge=FORGE)["context"], ctx)
+            self.assertEqual(self.parse_failure()["context"], ctx)
             wrong = [dict(bytes=ctx["bytes"][:-2]), dict(iat_slot_rva=hex(slot + 1)),
                      dict(branch_target=slot), dict(import_dll="another.dll"),
                      dict(instruction_rva=hex(self.root), file_offset=self.code, bytes="90" + ctx["bytes"])]
@@ -133,13 +140,13 @@ class Imports(Case):
             for key in ("iat_slot_rva", "import_symbol", "import_dll"):
                 stripped["context"].pop(key, None)
             with self.assertRaisesRegex(ValueError, "lacks its slot"):
-                parse_diagnostic((json.dumps(stripped) + "\n").encode(), *args, forge=FORGE)
+                self.parse_failure(stripped)
             for fields in wrong:
                 with self.subTest(prefix=prefix, forged=fields):
                     report = json.loads(self.lift_stderr)
                     report["context"].update(fields)
                     with self.assertRaises(ValueError):
-                        parse_diagnostic((json.dumps(report) + "\n").encode(), *args, forge=FORGE)
+                        self.parse_failure(report)
 
     def test_direct_import_thunk_proofs(self):
         # The section contains file padding after its final recorded function. Expose
@@ -277,6 +284,11 @@ class Imports(Case):
         report = self.report(self.dir / "guest.exe")["modules"][0]
         kernel = next(d for d in report["imports"] if d["normalized_name"] == "kernel32.dll")
         self.assertEqual(kernel["symbols"], [{"unresolved": True}]*3)
+        missing[self.code+1] = 0x25  # The same disp32 now belongs to a direct tail.
+        ctx = self.invoke_lift(missing, reason="no independent", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+        parsed = self.parse_failure()
+        self.assertEqual(parsed["context"]["import_dll"], "KERNEL32.dll")
+        self.assertNotIn("import_symbol", parsed["context"])
         struct.pack_into("<Q", data, self.layout.file_offset(self.lookup), 0x7ffaa0001111)
         self.invoke_lift(data, reason="hint/name RVA", code="INVALID_PE")
 
@@ -312,26 +324,20 @@ class Imports(Case):
         ctx = self.invoke_lift(data, reason="another loader-written field", code="INVALID_PE")
         self.assertEqual(ctx["import_ownership_reason"], "overlapping_loader_field")
         # Pass the real CLI diagnostic through the differential runner and test a forged slot.
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
-        from lift_diagnostics import SelectedFunction, parse_diagnostic
-        sys.path.pop(0)
-        image = self.dir / "guest.exe"
-        end = int(ctx["end_rva"], 16)
-        selected = SelectedFunction(self.root, end, self.code, "exe", False)
-        parsed = parse_diagnostic(self.lift_stderr, image, selected, self.output)
+        parsed = self.parse_failure()
         self.assertEqual(parsed["context"], ctx)
         parsed["context"]["iat_slot_rva"] = hex(self.slots["GetLastError"] + 1)
         with self.assertRaisesRegex(ValueError, "IAT slot disagrees"):
-            parse_diagnostic((json.dumps(parsed) + "\n").encode(), image, selected, self.output)
+            self.parse_failure(parsed)
 
         jump = self.patch(("48ff25", self.slots["GetLastError"]))
         data[self.code:self.code+7] = jump[self.code:self.code+7]
         ctx = self.invoke_lift(data, reason="another loader-written field", code="INVALID_PE")
-        parsed = parse_diagnostic(self.lift_stderr, image, selected, self.output, forge=FORGE)
+        parsed = self.parse_failure()
         self.assertEqual(parsed["context"], ctx)
         parsed["context"]["import_descriptor_rva"] = hex(self.root)
         with self.assertRaisesRegex(ValueError, "ownership"):
-            parse_diagnostic((json.dumps(parsed) + "\n").encode(), image, selected, self.output, forge=FORGE)
+            self.parse_failure(parsed)
 
         other = self.descriptors + (20 if self.descriptor == self.descriptors else 0)
         owner = self.layout.directory(1)[0] + other - self.descriptors

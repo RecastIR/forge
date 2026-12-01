@@ -45,6 +45,10 @@ namespace forge {
     };
 
     struct ExecutableCall {
+        uint32_t callerRva, instructionRva, targetRva;
+    };
+
+    struct ExecutableTailTransfer {
         uint32_t callerRva, instructionRva;
         // A direct IAT tail identifies its service entirely through imported.
         std::optional<uint32_t> targetRva;
@@ -92,7 +96,8 @@ namespace forge {
         std::string architecture;
         std::optional<uint32_t> entryRva;
         bool entryRecovered = false, recoveryComplete = false;
-        std::vector<ExecutableCall> calls, tailTransfers;
+        std::vector<ExecutableCall> calls;
+        std::vector<ExecutableTailTransfer> tailTransfers;
         std::vector<ExecutableBranch> branches;
         std::vector<ExecutableInitializerTable> initializerTables, boundedCalls;
         // imports also includes binding requirements encountered during eager admission.

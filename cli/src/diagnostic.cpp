@@ -263,6 +263,30 @@ namespace forge {
             return rows;
         }
 
+        llvm::json::Object transferRow(uint32_t caller, uint32_t instruction,
+                                       std::optional<uint32_t> target) {
+            return llvm::json::Object{{"caller_rva", hex(caller)},
+                                      {"instruction_rva", hex(instruction)},
+                                      {"target_rva", target ? llvm::json::Value(hex(*target))
+                                                            : llvm::json::Value(nullptr)}};
+        }
+
+        llvm::json::Array tailRows(const std::vector<ExecutableTailTransfer> &transfers) {
+            llvm::json::Array rows;
+            for (const auto &edge : transfers) {
+                auto row = transferRow(edge.callerRva, edge.instructionRva, edge.targetRva);
+                if (const auto &service = edge.imported) {
+                    row["iat_slot_rva"] = hex(service->slot);
+                    row["import_dll"] = service->dll;
+                    row["import_symbol"] = service->name;
+                }
+
+                rows.emplace_back(std::move(row));
+            }
+
+            return rows;
+        }
+
         void addReadinessFields(llvm::json::Object &fields, const ExecutableReadiness &readiness) {
             if (!readiness.architecture.empty()) {
                 fields["architecture"] = readiness.architecture;
@@ -277,30 +301,11 @@ namespace forge {
             fields["recovery_complete"] = readiness.recoveryComplete;
             llvm::json::Array unresolved;
 
-            const auto transferRows = [](const std::vector<ExecutableCall> &sites) {
-                llvm::json::Array rows;
-                for (const auto &call : sites) {
-                    llvm::json::Object row{
-                        {"caller_rva", hex(call.callerRva)},
-                        {"instruction_rva", hex(call.instructionRva)},
-                        {"target_rva", call.targetRva ? llvm::json::Value(hex(*call.targetRva))
-                                                      : llvm::json::Value(nullptr)}};
-                    if (const auto &service = call.imported) {
-                        row["iat_slot_rva"] = hex(service->slot);
-                        row["import_dll"] = service->dll;
-                        row["import_symbol"] = service->name;
-                    }
-
-                    rows.emplace_back(std::move(row));
-                }
-                return rows;
-            };
-
             if (!readiness.branches.empty()) {
                 fields["branch_proofs"] = branchRows(readiness.branches);
             }
 
-            fields["tail_transfers"] = transferRows(readiness.tailTransfers);
+            fields["tail_transfers"] = tailRows(readiness.tailTransfers);
             const auto importRows = [](const std::vector<ExecutableImport> &services) {
                 llvm::json::Array rows;
                 for (const auto &service : services) {
@@ -324,7 +329,13 @@ namespace forge {
                 unresolved.emplace_back(std::move(call));
             }
 
-            fields["calls"] = transferRows(readiness.calls);
+            llvm::json::Array calls;
+            for (const auto &call : readiness.calls) {
+                calls.emplace_back(
+                    transferRow(call.callerRva, call.instructionRva, call.targetRva));
+            }
+
+            fields["calls"] = std::move(calls);
             fields["imports"] = importRows(readiness.imports);
             fields["execution_imports"] = importRows(readiness.executionImports);
             fields["unresolved_calls"] = std::move(unresolved);
@@ -471,7 +482,7 @@ namespace forge {
         }
 
         for (const auto &call : readiness.calls) {
-            out << "  " << hex(call.callerRva) << " calls " << hex(call.targetRva.value()) << " at "
+            out << "  " << hex(call.callerRva) << " calls " << hex(call.targetRva) << " at "
                 << hex(call.instructionRva) << '\n';
         }
 

@@ -726,10 +726,14 @@ namespace {
         try {
             if (const auto slot = image.importBindings().at(rva)) {
                 const auto &symbol = slot->symbol;
-                return llvm::json::Object{
-                    {"import_dll", slot->descriptor.name},
-                    {"import_symbol",
-                     symbol.ordinal ? "#" + std::to_string(*symbol.ordinal) : symbol.name}};
+                llvm::json::Object evidence{{"import_dll", slot->descriptor.name}};
+                if (symbol.ordinal) {
+                    evidence["import_symbol"] = "#" + std::to_string(*symbol.ordinal);
+                } else if (!symbol.name.empty()) {
+                    evidence["import_symbol"] = symbol.name;
+                }
+
+                return evidence;
             }
         } catch (const InspectionError &error) {
             if (const auto &owner = error.context.importOwnership) {
