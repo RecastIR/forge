@@ -6,7 +6,9 @@
 #include "win32/standard_handles.h"
 
 #include <array>
+#include <bitset>
 #include <map>
+#include <memory>
 #include <optional>
 #include <vector>
 
@@ -45,6 +47,25 @@ namespace forge::runtime {
         uint32_t depth = 0;
     };
 
+    struct DynamicTls {
+        static constexpr uint32_t baseSlots = 64, indexLimit = 1088;
+        using Expansion = std::array<uint64_t, indexLimit - baseSlots>;
+
+        struct ThreadValues {
+            std::array<uint64_t, baseSlots> base{};
+            std::unique_ptr<Expansion> expansion;
+
+            uint64_t read(uint32_t index) const noexcept;
+            // Mutations require an in-range index and prepared backing.
+            uint64_t &slot(uint32_t index) noexcept;
+            void prepare(uint32_t index);
+        };
+
+        std::bitset<indexLimit> allocated;
+        // Selected only after validating the managed primary guest-thread token.
+        ThreadValues primary;
+    };
+
     // Owned at a stable address by the managed occurrence. Its core reservations borrow
     // the combined parameter mapping until registration rollback or process close.
     struct WindowsProcessState {
@@ -52,6 +73,7 @@ namespace forge::runtime {
         std::optional<StandardHandles> standardHandles;
         uint64_t topLevelExceptionFilter = 0;
         std::map<uint64_t, CriticalSection> criticalSections;
+        DynamicTls tls;
 
         std::optional<CrtParameters> crt;
         std::unique_ptr<CrtStandardStreams> streams;

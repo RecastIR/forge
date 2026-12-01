@@ -33,6 +33,7 @@ BINARY = b"A\x00\xff\n"
 IMPORT_TAIL = {"import-tail": (42, b"WC", b""), "import-tail-terminal": (57, b"W", b""),
                "import-tail-callback-exit": (57, b"W", b"")}
 CMP16MI = (42, bytes.fromhex("00 46 01 12 01 87 00 12 00 86"), b"")
+DYNAMIC_TLS = ("dynamic-tls", "dynamic-tls-abi")
 # Pairs of (GetLastError, *_errno()) captured after six returning setter calls.
 APP_TYPE_RECORD = b"".join(struct.pack("<II", 700 + offset, 100 + offset) for offset in range(0, 48, 8))
 APP_TYPE_RETURN = (42, APP_TYPE_RECORD, b"")
@@ -1608,7 +1609,12 @@ class Readiness(Workspace):
                          for wrapper, name in (("init", "Initialize"), ("acquire", "Enter"),
                                                ("release", "Leave"), ("retire", "Delete"))]
         matherr = FIXTURES / "crt-matherr-install.exe"
-        for pe, name, root in (*section_cases, (image("top-level-filter"), "SetUnhandledExceptionFilter", None),
+        tls = image("dynamic-tls-abi")
+        _, entries = bounded_fixture(tls)
+        tls_cases = [(tls, service, entries[wrapper])
+                     for service, wrapper in (("TlsAlloc", "allocate_slot"), ("TlsSetValue", "store_slot"),
+                                              ("TlsGetValue", "lookup_slot"), ("TlsFree", "release_slot"))]
+        for pe, name, root in (*section_cases, *tls_cases, (image("top-level-filter"), "SetUnhandledExceptionFilter", None),
                                (FIXTURES / "crt-amsg-exit-31.exe", "_amsg_exit", None),
                                (FIXTURES / "crt-app-type-fatal-console.exe", "__set_app_type", None),
                                # The wrapper alone reaches the setter through its imported tail.
@@ -1719,6 +1725,7 @@ class Reference(Workspace):
         headers = image("headers")
         expected = {
             "critical-section.exe": (42, b"", b""),
+            **{image(name).name: (42, b"", b"") for name in DYNAMIC_TLS},
             image("branch-proof").name: (42, b"", b""),
             image("branch-boundaries").name: (42, b"", b""),
             image("bounded-cleanup").name: (42, b"", b""),
@@ -1866,6 +1873,13 @@ class WindowsGuestBuffers(WindowsExecutable):
 class WindowsCriticalSection(WindowsExecutable):
     def test_lifecycle(self):
         self.check_image(FIXTURES / "critical-section.exe")
+
+
+class WindowsDynamicTLS(WindowsExecutable):
+    def test_lifecycle_and_abi(self):
+        for name in DYNAMIC_TLS:
+            with self.subTest(image=name):
+                self.check_image(image(name))
 
 
 class WindowsMathErr(WindowsExecutable):
@@ -3196,6 +3210,35 @@ class Console(Workspace):
 
 
 class Native(Workspace):
+    def test_dynamic_tls(self):
+        for name in DYNAMIC_TLS:
+            with self.subTest(image=name):
+                pe = image(name)
+                readiness = self.compile(pe)["context"]
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+                data = pe.read_bytes()
+                layout = Layout(data)
+                preferred = struct.unpack_from("<Q", data, layout.opt + 24)[0]
+                run(CONTRACT, "--guest-base", hex(preferred + 0x30000000), pe, self.output,
+                    OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+
+                if name == "dynamic-tls-abi":
+                    _, symbols = bounded_fixture(pe)
+                    load = symbols["register_load"]
+                    call = symbols["register_call"]
+                    tail = symbols["free_tail"]
+                    kernel = next(row for row in readiness["load_imports"] if row["dll"].lower() == "kernel32.dll")
+                    slots = {row["name"]: int(row["iat_slot_rva"], 16) for row in kernel["symbols"]}
+                    self.assertEqual(data[layout.file_offset(load):layout.file_offset(load) + 7],
+                                     b"\x48\x8b\x2d" + struct.pack("<i", slots["TlsGetValue"] - load - 7))
+                    self.assertEqual(data[layout.file_offset(call):layout.file_offset(call) + 2], b"\xff\xd5")
+                    self.assertIn({"caller_rva": hex(symbols["release_slot"]), "instruction_rva": hex(tail),
+                                   "iat_slot_rva": hex(slots["TlsFree"]), "import_dll": kernel["dll"],
+                                   "import_symbol": "TlsFree", "target_rva": None}, readiness["tail_transfers"])
+
     def test_repeated_cross_block_initializer_ranges(self):
         count = 6
         data, end = initializer_calls_at_image_end([0] * count, cross_block=True)
@@ -3925,5 +3968,6 @@ if __name__ == "__main__":
               "windows-guest-buffers": ("WindowsGuestBuffers",),
               "windows-cmp16mi": ("WindowsComparison",), "windows-app-type": ("WindowsAppType",),
               "windows-bounded-call": ("WindowsBoundedCall",), "windows-tail-jump": ("WindowsTailJump",), "windows-startup": ("WindowsStartup",),
-              "windows-critical-section": ("WindowsCriticalSection",), "windows-matherr": ("WindowsMathErr",)}
+              "windows-critical-section": ("WindowsCriticalSection",), "windows-dynamic-tls": ("WindowsDynamicTLS",),
+              "windows-matherr": ("WindowsMathErr",)}
     unittest.main(argv=[__file__, *suites[MODE]], verbosity=2)

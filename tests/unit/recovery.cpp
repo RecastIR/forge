@@ -748,14 +748,16 @@ namespace {
         return llvm::json::Object{{"lookup", "absent"}};
     }
 
-    llvm::json::Object directTailBindings(const fs::path &path) {
+    llvm::json::Object discoveryBindings(const fs::path &path) {
         const AnalyzedImage analysis(
             std::make_unique<ParsedImage>(InputFile(path), ParsePolicy::FunctionAnalysis),
             DebugInfo::Omit);
         const auto entry = x86::validateEntry(analysis, analysis.module().entryPoint);
         llvm::json::Array sites;
+        std::set<std::pair<uint32_t, uint32_t>> discovered;
         const auto observe = [&](uint32_t caller, const x86::Step &step,
                                  const x86::ExternalCallTarget &target) {
+            discovered.emplace(caller, step.rva);
             sites.emplace_back(llvm::json::Object{{"caller", hex(caller)},
                                                   {"instruction", hex(step.rva)},
                                                   {"end", hex(step.next)},
@@ -765,10 +767,24 @@ namespace {
                                                   {"has_thunk", target.thunkRva.has_value()}});
         };
 
+        llvm::json::Array published;
+        const auto recordPublished = [&](const RecoveredFunctionGroup &group) {
+            for (const auto &[caller, instruction] : discovered) {
+                const auto function = group.functions().find(caller);
+                if (function != group.functions().end() &&
+                    function->second.calls.contains(instruction)) {
+                    published.emplace_back(hex(instruction));
+                }
+            }
+        };
+
         llvm::json::Object report;
         try {
-            const RecoveredFunctionGroup group(entry, win64::services, nullptr,
+            const auto onFailure = [&](const RecoveredFunctionGroup &group,
+                                       const InspectionError &) { recordPublished(group); };
+            const RecoveredFunctionGroup group(entry, win64::services, onFailure,
                                                x86::RecoveryMode::PeEntry, observe);
+            recordPublished(group);
         } catch (const InspectionError &error) {
             report["failure"] = failureKind(error.kind).code;
             if (error.context.instructionRva) {
@@ -777,6 +793,7 @@ namespace {
         }
 
         report["bindings"] = std::move(sites);
+        report["published"] = std::move(published);
         return report;
     }
 
@@ -848,8 +865,8 @@ namespace {
 } // namespace
 
 int main(int argc, char **argv) try {
-    if (argc == 3 && llvm::StringRef(argv[1]) == "--direct-tail-bindings") {
-        llvm::outs() << llvm::json::Value(directTailBindings(argv[2])) << '\n';
+    if (argc == 3 && llvm::StringRef(argv[1]) == "--discovery-bindings") {
+        llvm::outs() << llvm::json::Value(discoveryBindings(argv[2])) << '\n';
         return 0;
     }
 

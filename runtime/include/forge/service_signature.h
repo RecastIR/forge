@@ -413,6 +413,20 @@ namespace forge::win64 {
         "kernel32.dll", "DeleteCriticalSection", LastError::Preserve,
         FORGE_SERVICE_ADAPTER(forge_rt_delete_critical_section), Requirement::Process);
 
+    inline constexpr auto tlsAlloc =
+        bind<Value::U32>("kernel32.dll", "TlsAlloc", LastError::OnFailure,
+                         FORGE_SERVICE_ADAPTER(forge_rt_tls_alloc), Requirement::Process);
+    inline constexpr auto tlsFree = bind<Value::I32, Argument{Value::U32}>(
+        "kernel32.dll", "TlsFree", LastError::OnFailure, FORGE_SERVICE_ADAPTER(forge_rt_tls_free),
+        Requirement::Process);
+    inline constexpr auto tlsSetValue =
+        bind<Value::I32, Argument{Value::U32}, Argument{Value::Word}>(
+            "kernel32.dll", "TlsSetValue", LastError::OnFailure,
+            FORGE_SERVICE_ADAPTER(forge_rt_tls_set_value), Requirement::Process);
+    inline constexpr auto tlsGetValue = bind<Value::Word, Argument{Value::U32}>(
+        "kernel32.dll", "TlsGetValue", LastError::Write,
+        FORGE_SERVICE_ADAPTER(forge_rt_tls_get_value), Requirement::Process);
+
     inline constexpr auto virtualProtect =
         bind<Value::I32, Argument{Value::Address}, Argument{Value::U64}, Argument{Value::U32},
              Argument{Value::Address, Access::Output, Extent::Fixed, 4}>(
@@ -561,5 +575,9 @@ namespace forge::win64 {
         enterCriticalSection,
         leaveCriticalSection,
         deleteCriticalSection,
+        tlsAlloc,
+        tlsFree,
+        tlsSetValue,
+        tlsGetValue,
     };
 } // namespace forge::win64

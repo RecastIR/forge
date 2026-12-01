@@ -5,6 +5,7 @@ add_library(forge_runtime STATIC
   src/core/page_protection.cpp
   src/core/image_query.cpp
   src/compat/win32/critical_section.cpp
+  src/compat/win32/dynamic_tls.cpp
   src/compat/win32/virtual_query.cpp
   src/compat/win32/virtual_protect.cpp
   src/core/heap.cpp

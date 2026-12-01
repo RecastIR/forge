@@ -122,7 +122,7 @@ namespace forge::x86 {
     };
 
     // Called synchronously during discovery, before ordered publication of the caller.
-    using DirectTailBindingObserver =
+    using ImportBindingObserver =
         llvm::function_ref<void(uint32_t caller, const Step &, const ExternalCallTarget &)>;
 
     const win64::ServiceBinding *findService(std::span<const win64::ServiceBinding> services,
@@ -207,7 +207,7 @@ namespace forge::x86 {
             llvm::function_ref<void(const RecoveredFunctionGroup &, const InspectionError &)>
                 onFailure = nullptr,
             RecoveryMode mode = RecoveryMode::CompleteGroup,
-            DirectTailBindingObserver onDirectTailBinding = nullptr);
+            ImportBindingObserver onImportBinding = nullptr);
         ~RecoveredFunctionGroup();
         RecoveredFunctionGroup(const RecoveredFunctionGroup &) = delete;
         RecoveredFunctionGroup &operator=(const RecoveredFunctionGroup &) = delete;

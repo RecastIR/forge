@@ -75,6 +75,55 @@ namespace {
 
     constexpr uint64_t imageBase = 0x400000, page = FORGE_RT_GUEST_PAGE_SIZE;
 
+    template <bool allocate> void failTlsExpansion(forge_rt_execution *execution) {
+        constexpr uint32_t firstExpansion = 64, seed = 73;
+        constexpr uint64_t value = 0xfedcba9876543210;
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        const auto &tls = instance->windows->tls;
+        uint32_t index = UINT32_MAX;
+        int32_t result = -1;
+
+        if constexpr (allocate) {
+            for (uint32_t next = 0; next < firstExpansion; ++next) {
+                REQUIRE(forge_rt_tls_alloc(instance, thread, &index) == FORGE_RT_OK &&
+                        index == next);
+            }
+        }
+
+        REQUIRE(forge_rt_tls_set_value(instance, thread, 63, value, &result) == FORGE_RT_OK &&
+                result == 1);
+        REQUIRE(forge_rt_set_last_error(instance, thread, seed) == FORGE_RT_OK);
+        const auto before = tls.allocated;
+        index = 147;
+        result = -1;
+        rejectAllocations = true;
+        const auto status =
+            allocate ? forge_rt_tls_alloc(instance, thread, &index)
+                     : forge_rt_tls_set_value(instance, thread, firstExpansion, value, &result);
+        rejectAllocations = false;
+        REQUIRE(status == FORGE_RT_RESOURCE_EXHAUSTED && index == 147 && result == -1);
+        REQUIRE(!tls.primary.expansion && tls.allocated == before && tls.primary.read(63) == value);
+        uint32_t error{};
+        REQUIRE(forge_rt_get_last_error(instance, thread, &error) == FORGE_RT_OK && error == seed);
+
+        uint64_t observed = UINT64_MAX;
+        if constexpr (allocate) {
+            REQUIRE(forge_rt_tls_alloc(instance, thread, &index) == FORGE_RT_OK &&
+                    index == firstExpansion);
+        } else {
+            REQUIRE(forge_rt_tls_set_value(instance, thread, firstExpansion, value, &result) ==
+                        FORGE_RT_OK &&
+                    result == 1);
+            REQUIRE(tls.allocated == before);
+        }
+
+        REQUIRE(forge_rt_tls_get_value(instance, thread, firstExpansion, &observed) ==
+                    FORGE_RT_OK &&
+                observed == (allocate ? 0 : value));
+        returnToHost(execution);
+    }
+
     void failCriticalSectionAllocation(forge_rt_execution *execution) {
         constexpr auto size = forge::win64::criticalSectionSize;
         constexpr size_t offset = 160;
@@ -433,6 +482,8 @@ int main() {
     checkAdmission(true);
     checkProtectionAllocation(failProtectionAllocation);
     checkProtectionAllocation(failCriticalSectionAllocation);
+    checkProtectionAllocation(failTlsExpansion<true>);
+    checkProtectionAllocation(failTlsExpansion<false>);
     checkProtectionAllocation(failQueryAllocation);
     checkProtectionAllocation(queryOutsideWindowsAllocation, 0x1000);
     checkProtectionAllocation(queryOutsideWindowsAllocation, UINT64_C(0x7ffffffee000));

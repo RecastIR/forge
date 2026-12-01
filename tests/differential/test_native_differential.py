@@ -31,10 +31,11 @@ class NativeDifferentialTests(unittest.TestCase):
 
     def check_startup_blocker(self, manifest, config, work, slot):
         report = startup.run_case(self.forge, manifest, config, work)
+        evidence = None
         if os.getenv("GITHUB_ACTIONS") == "true":
-            evidence = diff.BUILD / "differential/startup" / config / manifest.case["id"]
-            evidence.mkdir(parents=True, exist_ok=True)
-            (evidence / "result.json").write_bytes((work / "result.json").read_bytes())
+            evidence = diff.BUILD / "differential/startup" / config / manifest.case["id"] / "result.json"
+            evidence.parent.mkdir(parents=True, exist_ok=True)
+            evidence.write_bytes((work / "result.json").read_bytes())
         self.assertEqual(report.get("failure_stage"), "translation", report.get("diagnostic"))
         self.assertEqual(report["stages"], dict(reference="passed", recovery="failed", translation="failed",
                                                 native_build="not_run", publication="not_run", artifact="not_run",
@@ -183,33 +184,51 @@ class NativeDifferentialTests(unittest.TestCase):
         self.assertIn({"caller_rva": hex(callback), "instruction_rva": hex(callback + 0xd0),
                        "target_rva": hex(helper)}, ctx["calls"])
 
-        # The direct Leave tail completes CFG discovery. Ordered publication then
-        # reaches an unsupported register import in the helper's nonempty-list arm.
-        blocker, load = helper + 0x3a, helper + 0x26
+        # Bind the RBP import before the unproved destructor at CALL RAX.
+        lookup, load = helper + 0x3a, helper + 0x26
+        blocker = helper + 0x51
         tls = next(row for row in kernel["symbols"] if row["name"] == "TlsGetValue")
-        self.assertFalse(tls["catalogued_service"])
+        tls_slot = 0x81d8 if name == "cleanup" else 0x81b8 if name in ("argv", "argv_edges", "puts") else 0x81b0
+        self.assertEqual((tls["catalogued_service"], tls["iat_slot_rva"]), (True, hex(tls_slot)))
         self.assertEqual(data[load - 0xa00:load - 0xa00 + 3], bytes.fromhex("488b2d"))
-        self.assertEqual(load + 7 + struct.unpack_from("<i", data, load - 0xa00 + 3)[0],
-                         int(tls["iat_slot_rva"], 16))
-        self.assertEqual(data[blocker - 0xa00:blocker - 0xa00 + 2], bytes.fromhex("ffd5"))
+        self.assertEqual(load + 7 + struct.unpack_from("<i", data, load - 0xa00 + 3)[0], tls_slot)
+        self.assertEqual(data[lookup - 0xa00:lookup - 0xa00 + 2], bytes.fromhex("ffd5"))
+        destructor_load = blocker - 7
+        self.assertEqual(data[destructor_load - 0xa00:blocker - 0xa00 + 2],
+                         bytes.fromhex("488b4308 4889f1 ffd0"))
         self.assertEqual((ctx["function_rva"], ctx["block_rva"], ctx["instruction_rva"], ctx["opcode"],
                           ctx["bytes"], ctx["file_offset"]),
-                         (hex(helper), hex(helper + 0x38), hex(blocker), "CALL64r", "ffd5", blocker - 0xa00))
-        self.assertEqual((ctx["iat_slot_rva"], ctx["import_dll"], ctx["import_symbol"]),
-                         (tls["iat_slot_rva"], kernel["dll"], tls["name"]))
+                         (hex(helper), hex(destructor_load), hex(blocker), "CALL64r", "ffd0", blocker - 0xa00))
+        self.assertTrue({"iat_slot_rva", "import_dll", "import_symbol"}.isdisjoint(ctx))
         self.assertIn({"caller_rva": hex(helper), "instruction_rva": hex(blocker)}, ctx["unresolved_calls"])
-        self.assertIn("unsupported import", record["message"])
-        # CFG binding precedes publication of this block. Observe the actual recovery
-        # of the same PE, including the binding which the later TLS failure masks.
+        self.assertNotIn(hex(lookup), [call["instruction_rva"] for call in ctx["unresolved_calls"]])
+        self.assertIn({"dll": "kernel32.dll", "name": "TlsGetValue"}, ctx["execution_imports"])
+        self.assertIn("unsupported register call: unproven forward loop", record["message"])
+        unbound = [s["name"] for d in ctx["load_imports"] for s in d["symbols"]
+                   if not (s["catalogued_service"] or s["catalogued_data_export"])]
+        self.assertCountEqual(unbound, ["__C_specific_handler", "fprintf", "signal"])
+
         pe = diff.BINARIES / config / manifest.case["binary"]
-        observed = json.loads(subprocess.check_output([recovery_contract(self.forge), "--direct-tail-bindings", pe],
+        observed = json.loads(subprocess.check_output([recovery_contract(self.forge), "--discovery-bindings", pe],
                                                       timeout=30))
         self.assertEqual((observed["failure"], observed["instruction"]), (record["code"], hex(blocker)))
         leave = helper + 0x69
-        self.assertEqual([binding for binding in observed["bindings"] if binding["instruction"] == hex(leave)],
-                         [dict(caller=hex(helper), instruction=hex(leave), end=hex(leave + 7),
-                               slot=hex(slots["LeaveCriticalSection"]), dll=kernel["dll"],
-                               symbol="LeaveCriticalSection", has_thunk=False)])
+        flows = [(lookup, 2, tls_slot, "TlsGetValue", True),
+                 (lookup + 5, 2, slots["GetLastError"], "GetLastError", True),
+                 (leave, 7, slots["LeaveCriticalSection"], "LeaveCriticalSection", False)]
+        discovered = []
+        for site, length, iat, symbol, published in flows:
+            binding = dict(caller=hex(helper), instruction=hex(site), end=hex(site + length),
+                           slot=hex(iat), dll=kernel["dll"], symbol=symbol, has_thunk=False)
+            self.assertEqual([found for found in observed["bindings"] if found["instruction"] == hex(site)],
+                             [binding])
+            self.assertEqual(hex(site) in observed["published"], published)
+            discovered.append(dict(binding, ordered_publication=published))
+
+        discovered[0]["load"] = hex(load)
+        report["discovered_imports"] = discovered
+        if evidence is not None:
+            evidence.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         return report
 
     def check_relocator_guard(self, ctx, data, root, name):
@@ -242,7 +261,6 @@ class NativeDifferentialTests(unittest.TestCase):
         for helper in (root - 0x170, root - 0x1e0):
             self.assertFalse(any(c.get("target_rva") == hex(helper) or c["caller_rva"] == hex(helper)
                                  for c in sites))
-        self.assertNotIn({"dll": "kernel32.dll", "name": "GetLastError"}, ctx["imports"])
 
     def test_other_conventional_startup_blockers(self):
         slots = {"argc_none": "0x81f0", "argv": "0x81f8", "argv_edges": "0x81f8", "cleanup": "0x8220",

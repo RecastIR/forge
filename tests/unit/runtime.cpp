@@ -20,6 +20,7 @@ void testRuntimePageProtection();
 void testRuntimeMemoryQuery();
 void testRuntimeMathError();
 void testRuntimeCriticalSection();
+void testRuntimeDynamicTls();
 
 namespace {
     volatile std::sig_atomic_t caughtAlarm = 0;
@@ -219,6 +220,7 @@ int main(int argc, char **argv) {
     testRuntimeMemoryQuery();
     testRuntimeMathError();
     testRuntimeCriticalSection();
+    testRuntimeDynamicTls();
 
     for (unsigned trial = 0; trial < 64 && passed; ++trial) {
         passed = raceDestruction(runtime);

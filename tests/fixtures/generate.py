@@ -280,6 +280,15 @@ entry:
         run(dlltool, "-m", "i386:x86-64", "-d", section_def, "-l", "critical-section.lib")
         image("critical-section.exe", (sources / "critical-section.s").read_text(),
               exports=["init", "acquire", "release", "retire"], link_flags=["critical-section.lib", *initializer_flags])
+        tls_def = work / "dynamic-tls.def"
+        tls_def.write_text("LIBRARY KERNEL32.dll\nEXPORTS\nTlsAlloc\nTlsFree\nTlsSetValue\nTlsGetValue\n")
+        run(dlltool, "-m", "i386:x86-64", "-d", tls_def, "-l", "dynamic-tls.lib")
+        tls = (sources / "executable-dynamic-tls.s").read_text()
+        tls_flags = ["dynamic-tls.lib", *initializer_flags]
+        image("executable-dynamic-tls.exe", tls, link_flags=tls_flags)
+        image("executable-dynamic-tls-abi.exe", "register_import = 1\n" + tls, link_flags=tls_flags,
+              exports=["allocate_slot", "store_slot", "lookup_slot", "read_slot", "register_load", "register_call",
+                       "release_slot", "free_tail"])
         matherr_def = work / "matherr.def"
         matherr_def.write_text("LIBRARY msvcrt.dll\nEXPORTS\n__setusermatherr\nsqrt\n")
         run(dlltool, "-m", "i386:x86-64", "-d", matherr_def, "-l", "matherr.lib")

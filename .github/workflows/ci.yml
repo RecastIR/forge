@@ -41,7 +41,7 @@ jobs:
       - id: capture
         env:
           DYNAMIC_TLS_SHA256: ${{ steps.identity.outputs.sha256 }}
-        run: python -B tests/differential/reference/dynamic_tls.py dynamic-tls/oracle.exe dynamic-tls/windows --capture
+        run: python -B tests/differential/reference/dynamic_tls.py dynamic-tls/oracle.exe dynamic-tls/windows
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -73,7 +73,7 @@ jobs:
             --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e DYNAMIC_TLS_SHA256 \
             -e FORGE_REFERENCE_IMAGE="$image" -v "$PWD/dynamic-tls:/input:ro" \
             -v "$PWD/tests/differential/reference:/suite:ro" -v "$RUNNER_TEMP/dynamic-tls-wine:/out" \
-            --entrypoint /bin/sh "$image" -ec '/usr/lib/wine/wineserver64 -p; "$FORGE_WINE" cmd /c ver >/dev/null; python3 -B /suite/dynamic_tls.py /input/oracle.exe /out --capture'
+            --entrypoint /bin/sh "$image" -ec '/usr/lib/wine/wineserver64 -p; "$FORGE_WINE" cmd /c ver >/dev/null; python3 -B /suite/dynamic_tls.py /input/oracle.exe /out'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -514,6 +514,8 @@ jobs:
           echo "tail_jump=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-critical-section executables
           echo "critical_section=success" >> "$GITHUB_OUTPUT"
+          python -B tests/integration/test_executable.py windows-dynamic-tls executables
+          echo "dynamic_tls=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-matherr executables
           echo "math_registration=success" >> "$GITHUB_OUTPUT"
           # A writable parent stdin must never receive a guest fwrite.

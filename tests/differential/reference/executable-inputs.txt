@@ -87,6 +87,8 @@ executable-bounded-cleanup.exe
 executable-branch-boundaries.exe
 executable-branch-proof.exe
 executable-cmp16mi.exe
+executable-dynamic-tls-abi.exe
+executable-dynamic-tls.exe
 executable-forward-args.exe
 executable-forward-call.exe
 executable-headers.exe

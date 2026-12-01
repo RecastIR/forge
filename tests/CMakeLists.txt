@@ -13,7 +13,8 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   configure_forge_cxx(runtime_transfer_probe)
   add_executable(runtime_contract unit/runtime.cpp unit/runtime_memory.cpp unit/runtime_process.cpp
     unit/runtime_console_process.cpp unit/runtime_write.cpp unit/runtime_startup_info.cpp unit/runtime_page_protection.cpp unit/runtime_memory_query.cpp
-    unit/runtime_math_error.cpp unit/runtime_critical_section.cpp $<TARGET_OBJECTS:runtime_transfer_probe>)
+    unit/runtime_math_error.cpp unit/runtime_critical_section.cpp unit/runtime_dynamic_tls.cpp
+    $<TARGET_OBJECTS:runtime_transfer_probe>)
   target_link_libraries(runtime_contract PRIVATE forge_runtime Threads::Threads)
   configure_forge_cxx(runtime_contract)
 

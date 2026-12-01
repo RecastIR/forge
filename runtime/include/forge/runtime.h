@@ -181,6 +181,17 @@ forge_rt_status forge_rt_leave_critical_section(forge_rt_instance *, forge_rt_th
 forge_rt_status forge_rt_delete_critical_section(forge_rt_instance *, forge_rt_thread_token,
                                                  uint64_t address,
                                                  forge_rt_memory_fault *fault) FORGE_RT_NOEXCEPT;
+
+/* Dynamic TLS on the active managed guest thread. Values are opaque 64-bit words. */
+forge_rt_status forge_rt_tls_alloc(forge_rt_instance *, forge_rt_thread_token,
+                                   uint32_t *result) FORGE_RT_NOEXCEPT;
+forge_rt_status forge_rt_tls_free(forge_rt_instance *, forge_rt_thread_token, uint32_t index,
+                                  int32_t *result) FORGE_RT_NOEXCEPT;
+forge_rt_status forge_rt_tls_set_value(forge_rt_instance *, forge_rt_thread_token, uint32_t index,
+                                       uint64_t value, int32_t *result) FORGE_RT_NOEXCEPT;
+forge_rt_status forge_rt_tls_get_value(forge_rt_instance *, forge_rt_thread_token, uint32_t index,
+                                       uint64_t *result) FORGE_RT_NOEXCEPT;
+
 forge_rt_status forge_rt_virtual_protect(forge_rt_instance *, forge_rt_thread_token,
                                          uint64_t address, uint64_t size, uint32_t protection,
                                          uint64_t oldProtection, int32_t *result,

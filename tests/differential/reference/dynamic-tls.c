@@ -170,16 +170,26 @@ void entry(void) {
     }
 
     switch (end[-1]) {
-    case L'l': lifecycle(); break;
-    case L'e': exhaustion(); break;
-    case L't': threads(); break;
-    case L'v': validation(); break;
-    default: ExitProcess(3);
+    case L'l':
+        lifecycle();
+        break;
+    case L'e':
+        exhaustion();
+        break;
+    case L't':
+        threads();
+        break;
+    case L'v':
+        validation();
+        break;
+    default:
+        ExitProcess(3);
     }
 
     DWORD written;
     const DWORD size = count * (DWORD)sizeof(rows[0]);
-    if (!WriteFile(GetStdHandle(STD_OUTPUT_HANDLE), rows, size, &written, NULL) || written != size) {
+    if (!WriteFile(GetStdHandle(STD_OUTPUT_HANDLE), rows, size, &written, NULL) ||
+        written != size) {
         ExitProcess(4);
     }
 

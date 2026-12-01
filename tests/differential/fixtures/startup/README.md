@@ -69,7 +69,7 @@ A third fixture loads a relocated pointer from writable PE storage. Only the ser
 
 ## Compatibility boundary
 
-For the primary PE, Forge recognizes 32 of 36 load-time symbols. These include the four KERNEL32 critical-section services, KERNEL32 `GetLastError`, `GetStartupInfoA`, `SetUnhandledExceptionFilter`, `Sleep`, `VirtualProtect` and `VirtualQuery`, the eighteen MSVCRT functions `__getmainargs`, `__iob_func`, `__set_app_type`, `__setusermatherr`, `_amsg_exit`, `_cexit`, `_initterm`, `_onexit`, `abort`, `calloc`, `exit`, `free`, `fwrite`, `malloc`, `memcpy`, `strlen`, `strncmp` and `vfprintf`, and the four MSVCRT data exports. Two KERNEL32 symbols (`TlsGetValue` and `__C_specific_handler`) and two MSVCRT symbols (`fprintf` and `signal`) still lack bindings. The argument fixture’s additional `strcmp` import has a binding.
+For the primary PE, Forge recognizes 33 of 36 load-time symbols. These include the four KERNEL32 critical-section services, KERNEL32 `GetLastError`, `GetStartupInfoA`, `SetUnhandledExceptionFilter`, `Sleep`, `TlsGetValue`, `VirtualProtect` and `VirtualQuery`, the eighteen MSVCRT functions `__getmainargs`, `__iob_func`, `__set_app_type`, `__setusermatherr`, `_amsg_exit`, `_cexit`, `_initterm`, `_onexit`, `abort`, `calloc`, `exit`, `free`, `fwrite`, `malloc`, `memcpy`, `strlen`, `strncmp` and `vfprintf`, and the four MSVCRT data exports. KERNEL32 `__C_specific_handler` and MSVCRT `fprintf` and `signal` still lack service bindings. The argument fixture’s additional `strcmp` import has a binding.
 
 In `__tmainCRTStartup`, the startup conflict branch loads error 31 at `0x1407`. Forge recovers the terminating call at `0x140c` to **`msvcrt.dll!_amsg_exit`**. In the primary PE the thunk is at `0x26b0` in Debug and `0x2680` in Release, both jumping through IAT slot `0x8208`. Separate focused PEs execute `_amsg_exit(31)` through the same import-thunk shape and exercise an unused import. [Original Windows, Wine and ARM64 observations](amsg-exit/) · [Lifted tests](../../../integration/test_executable.py)
 
@@ -256,20 +256,33 @@ MinGW-w64 v10 initializes `__mingwthr_cs` on loader process attach. On detach th
 
 At baseline `afac1889`, all sixteen originals stopped at the seven-byte `48 ff 25 disp32` Leave epilogue in `__mingwthr_run_key_dtors.part.0`. The startup regression runs PE-entry recovery on each unchanged input and observes the successful binding before ordered publication. It checks the helper RVA, jump start and end, IAT slot, `LeaveCriticalSection` identity and absence of a linker thunk. The startup comparator verifies all sixteen producer hashes and their existing Wine publications.
 
-Every original now stops on the helper's nonempty-list path at `CALL64r` (`ff d5`, call RBP). In primary Debug, `48 8b 2d 13 62 00 00` at RVA `0x1f96` loads RBP from the `KERNEL32.dll!TlsGetValue` slot at `0x81b0`. Recovery reports `LIFT_UNSUPPORTED_CONTROL_FLOW` at `0x1faa` because that service has no catalogue binding. CFG discovery has already bound the Leave epilogue. The ordered call scan reaches the TLS lookup before publishing that epilogue, so the partial readiness report includes Enter and the failing TLS import. The RVAs below identify both transfers in each input.
+At `6b9ebbc`, the missing `TlsGetValue` binding stopped every original at the helper’s `CALL RBP` (`ff d5`). Discovery had admitted the `LeaveCriticalSection` epilogue. The ordered call scan stopped ahead of its publication.
 
-| Fixture | Debug Leave jump / IAT | Debug TLS call / IAT | Release Leave jump / IAT | Release TLS call / IAT |
-| --- | --- | --- | --- | --- |
-| argc | 0x1fd9 / 0x8198 | 0x1faa / 0x81b0 | 0x1fa9 / 0x8198 | 0x1f7a / 0x81b0 |
-| argc_none | 0x1fd9 / 0x8198 | 0x1faa / 0x81b0 | 0x1fa9 / 0x8198 | 0x1f7a / 0x81b0 |
-| argv | 0x2049 / 0x81a0 | 0x201a / 0x81b8 | 0x1fa9 / 0x81a0 | 0x1f7a / 0x81b8 |
-| argv_edges | 0x20f9 / 0x81a0 | 0x20ca / 0x81b8 | 0x1fa9 / 0x81a0 | 0x1f7a / 0x81b8 |
-| cleanup | 0x20c9 / 0x81c0 | 0x209a / 0x81d8 | 0x2049 / 0x81c0 | 0x201a / 0x81d8 |
-| globals | 0x1ff9 / 0x8198 | 0x1fca / 0x81b0 | 0x1fa9 / 0x8198 | 0x1f7a / 0x81b0 |
-| puts | 0x1fd9 / 0x81a0 | 0x1faa / 0x81b8 | 0x1fa9 / 0x81a0 | 0x1f7a / 0x81b8 |
-| return | 0x1fc9 / 0x8198 | 0x1f9a / 0x81b0 | 0x1fa9 / 0x8198 | 0x1f7a / 0x81b0 |
+### Win32 dynamic TLS
 
-All rows passed reference verification and failed recovery and translation. Native build, publication, artifact verification, execution and comparison remained unrun. Completed native startup comparisons were **0/16**. Relative to the baseline, the import descriptors, symbols, slots and catalogue classifications matched, as did the branch proofs, initializer tables, bounded calls, previously published tails, TLS records and exception metadata. Eager binding, TLS admission and exception publication still apply. Task 13.3 remains open and Task 13.4 stays gated. [Regression assertions](../../test_native_differential.py)
+The explicit-entry AMD64 SDK oracle ran four fresh processes per backend from PE SHA-256 `b7f99e301a5d84fe483a3b2588e2e6fd19785c6d3879cd4f313de352d1fde207`. Both Windows Server 2022 build 20348 and pinned Wine 8 returned full exit status `0x71a2902a` and empty stderr in every scenario. Get cleared LastError for zero and nonzero reads. Get and Set accepted the tested freed slots and unallocated expansion slots. A valid Free cleared the slot, a second Free returned zero and error 87, and reallocation yielded a fresh zero. The worker used its caller’s index and read its own value independently. Windows issued 1,086 successful allocations before exhaustion and Wine issued 1,087. The exhaustion sentinel was `0xffffffff` with error 8 on Windows and 259 on Wine. The comparator retains raw indices and verifies logical allocation relationships and exact values, BOOL results and LastError. [Runtime contract](../../../../docs/runtime-architecture.md#managed-win32-dynamic-tls) · [Windows capture](https://github.com/RecastIR/forge/actions/runs/46724785288/job/142919632400) · [Wine capture](https://github.com/RecastIR/forge/actions/runs/46724785288/job/142919894346)
+
+Two focused PEs exercise ordinary IAT calls, the RBP-loaded import and the direct `TlsFree` tail. Their caller and initializer verify the shared TLS values, stack and nonvolatile state, full-width value transport, LastError after a zero read, and checked access through a heap pointer retrieved from TLS. Both PEs returned 42 with empty streams under pinned Wine and standalone ARM64. ARM64 matched at `0x140000000` and `0x170000000`. The Windows executable reference job verifies the same producer PEs and expected observations. [Assembly](../../../fixtures/executable-dynamic-tls.s) · [Executable tests](../../../integration/test_executable.py)
+
+| Focused PE | SHA-256 |
+| --- | --- |
+| `executable-dynamic-tls.exe` | `621702704bd10769aef8222df6887f64d041f25f72a2191584b166ff7d1be8cf` |
+| `executable-dynamic-tls-abi.exe` | `0e192763d5d99f4fae602384cede18825f3b79897d88f30e525814f1bab7557d` |
+
+The unchanged startup PEs now bind `TlsGetValue` during discovery and publish it in the ordered recovery scan, followed by the register call to `GetLastError`. On the nonempty-list path the helper loads a destructor from `[RBX+8]` and invokes it through `CALL RAX` (`ff d0`). Every input reports `LIFT_UNSUPPORTED_CONTROL_FLOW` with `unsupported register call: unproven forward loop` at that call. The `LeaveCriticalSection` tail is still bound during discovery at the TLS call RVA plus `0x2f`, through an IAT slot `0x18` before the TLS slot. Ordered recovery stops before publishing that tail. [Regression assertions](../../test_native_differential.py)
+
+| Fixture | TLS IAT slot | Debug RBP load / TLS call | Debug blocker | Release RBP load / TLS call | Release blocker |
+| --- | --- | --- | --- | --- | --- |
+| argc | `0x81b0` | `0x1f96` / `0x1faa` | `0x1fc1` | `0x1f66` / `0x1f7a` | `0x1f91` |
+| argc_none | `0x81b0` | `0x1f96` / `0x1faa` | `0x1fc1` | `0x1f66` / `0x1f7a` | `0x1f91` |
+| argv | `0x81b8` | `0x2006` / `0x201a` | `0x2031` | `0x1f66` / `0x1f7a` | `0x1f91` |
+| argv_edges | `0x81b8` | `0x20b6` / `0x20ca` | `0x20e1` | `0x1f66` / `0x1f7a` | `0x1f91` |
+| cleanup | `0x81d8` | `0x2086` / `0x209a` | `0x20b1` | `0x2006` / `0x201a` | `0x2031` |
+| globals | `0x81b0` | `0x1fb6` / `0x1fca` | `0x1fe1` | `0x1f66` / `0x1f7a` | `0x1f91` |
+| puts | `0x81b8` | `0x1f96` / `0x1faa` | `0x1fc1` | `0x1f66` / `0x1f7a` | `0x1f91` |
+| return | `0x81b0` | `0x1f86` / `0x1f9a` | `0x1fb1` | `0x1f66` / `0x1f7a` | `0x1f91` |
+
+All 16 original producer identities and reference publications verified. All 16 failed full recovery and translation at the recorded destructor call. Native build, publication, artifact verification, execution and comparison did not run. Completed native startup comparisons remain **0/16**. `TlsGetValue` is the only load-time catalogue classification that changed. The original import descriptors, symbols, IAT slots, branch proofs, initializer tables, bounded calls, prior tails, loader TLS records and exception metadata were preserved. Eager binding, loader TLS admission and exception publication still apply. Task 13.3 remains open and Task 13.4 stays gated.
 
 ### Focused imported tail transfers
 
@@ -329,7 +342,7 @@ A successful scalar read requires both bytes to fit one readable mapping. Two re
 | Wine `_onexit` allocation exhaustion | Parity remains unverified. |
 | PE TLS initialization and callbacks | Separate loader task covering template copying, index publication and pre-entry callbacks. |
 | TLS storage, thread attach/detach and destructors | Deferred with TEB/TLS lifecycle support. |
-| Missing Windows and CRT services | Future compatibility tasks include `TlsGetValue`, `signal` and `fprintf` (a separate variadic entry point). Further narrow conversions, floating-point, locale and wide formatting are deferred. |
+| Missing Windows and CRT services | Future compatibility tasks include `__C_specific_handler`, `signal` and `fprintf` (a separate variadic entry point). Further narrow conversions, floating-point, locale and wide formatting are deferred. |
 | CRT math-error delivery | `__setusermatherr` registration only. Delivery needs an admitted producer with proven callback targets, the `_exception` argument layout, an integer return contract and dispatch. |
 | GUI CRT error reporting | Detect required GUI routing at `_amsg_exit`. The message-box backend is deferred. |
 | Guest exception delivery and SEH | Separate exception-delivery task. |

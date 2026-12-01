@@ -207,11 +207,11 @@ namespace forge::x86 {
                            std::map<uint32_t, RecoveredFunction> &functions,
                            const MCDisassembler &dis, const MCInstrInfo &instructions,
                            const MCRegisterInfo &regs, RecoveryMode mode,
-                           DirectTailBindingObserver onDirectTailBinding)
+                           ImportBindingObserver onImportBinding)
                 : entry(entry), services(services), functions(functions), dis(dis),
                   instructions(instructions), regs(regs), tables(entry.analysis.image(), regs),
                   branches(entry.analysis.image(), pointerInitialization), operands(regs, 0),
-                  mode(mode), onDirectTailBinding(onDirectTailBinding) {}
+                  mode(mode), onImportBinding(onImportBinding) {}
 
             const ValidatedEntry &entry;
             std::span<const win64::ServiceBinding> services;
@@ -230,7 +230,7 @@ namespace forge::x86 {
             std::map<uint32_t, const ResolvedCallSite *> callbackSources;
             const InstructionOperands operands;
             RecoveryMode mode;
-            DirectTailBindingObserver onDirectTailBinding;
+            ImportBindingObserver onImportBinding;
             std::optional<std::vector<RvaRange>> loaderWrites;
             std::optional<std::vector<RvaRange>> recordedRanges;
             std::set<uint32_t> thunkStarts;
@@ -829,8 +829,8 @@ namespace forge::x86 {
 
                 const auto imported = bindImport(rva, caller.code, step, *slot);
                 caller.resolutions.emplace(step.rva, imported);
-                if (onDirectTailBinding && step.isDirectImportJump()) {
-                    onDirectTailBinding(rva, step, imported);
+                if (onImportBinding && (step.isDirectImportJump() || step.registerImportSlot)) {
+                    onImportBinding(rva, step, imported);
                 }
 
                 return imported.binding.control == win64::Control::Terminates ? Flow::TerminalCall
@@ -1385,14 +1385,13 @@ namespace forge::x86 {
     RecoveredFunctionGroup::RecoveredFunctionGroup(
         const ValidatedEntry &entry, std::span<const win64::ServiceBinding> services,
         llvm::function_ref<void(const RecoveredFunctionGroup &, const InspectionError &)> onFailure,
-        RecoveryMode mode, DirectTailBindingObserver onDirectTailBinding)
+        RecoveryMode mode, ImportBindingObserver onImportBinding)
         : source(entry.analysis.image()), entryRva(entry.rva) {
         const auto location = entryLocation(source, entryRva, entry.code);
         withLocation(source, location, FailureCode::LiftingInternal, [&] {
             decoder = std::make_unique<Decoder>(entryRva);
             GroupDiscovery discovery(entry, services, recovered, *decoder->dis,
-                                     *decoder->instructions, *decoder->regs, mode,
-                                     onDirectTailBinding);
+                                     *decoder->instructions, *decoder->regs, mode, onImportBinding);
             try {
                 discovery.run();
             } catch (const InspectionError &failure) {

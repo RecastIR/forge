@@ -71,7 +71,9 @@ def canonical_exhaustion(rows):
     require(rows[-5]["result"] == rows[-4]["index"] == 64, "sole available index was not reused")
     successful_reads(rows, {32: 0, 33: 0, 36: FIRST_VALUE, 37: SECOND_VALUE,
                             39: REPLACEMENT, 46: 0, 47: FIRST_VALUE, 48: REPLACEMENT})
-    # Every distinct error remains observable. The count can vary with native reservations.
+    # The count can vary with native reservations. Check every successful call first.
+    require(all(row["last_error"] == row["seed"] for row in allocations[:-1]),
+            "successful allocation changed LastError before exhaustion")
     errors = sorted({row["last_error"] for row in allocations[:-1]})
     summary = dict(allocations="distinct indices", last_errors=errors)
     return [summary, *rows[len(allocations) - 1:]]
