@@ -16,8 +16,8 @@ import sys
 import tempfile
 import time
 
-from build import CONDITIONS, FALLTHROUGH, direct_target, iat_call_slot, reachable_instructions, register_call_targets
-from caller_tables import CallerTables, ForwardCall, forward_call
+from build import direct_target
+from caller_tables import CallerTables, ForwardCall
 from comparison import describe, differences
 from lift_diagnostics import SelectedFunction, caller_decoder, parse_diagnostic
 from manifests import FIXTURE_ID, SUITE, field, load_catalog, unique_keys
@@ -143,43 +143,19 @@ def verified_call_target(image, module, caller, site, forge, *, require_continua
     begin, end = base + caller.start, base + caller.end
     try:
         decode = caller_decoder(image, begin, end)
-        tables = CallerTables(image, module, caller, decode)
-        ordinary = FALLTHROUGH | {"adc", "sbb", "leave", "lahf", "sal"} | {
-            prefix + jump[1:] for prefix in ("cmov", "set") for jump in CONDITIONS}
-        slots = set()
+        tables = CallerTables(image, base, caller, decode)
         with image.open("rb") as source:
             def encoding(first, last):
                 source.seek(caller.file_offset + first - begin)
                 return source.read(last - first)
 
-            def iat_call(first, last):
-                if last >= end:
-                    return False
-                slot = iat_call_slot(encoding(first, last), first - base)
-                if slot is None or not 0 <= slot <= 0xffffffff:
-                    return False
-                slots.add(slot)
-                return True
+            graph = tables.reachable(encoding)
 
-            graph = reachable_instructions(begin, decode, lambda a: begin <= a < end,
-                                           lambda _: True, ordinary, end=end, indirect=tables.targets,
-                                           register_calls=True, iat_call=iat_call, terminals=("ret", "ud2"))
-
-            def table_call(address, reg, predecessors):
-                proof = forward_call(graph, decode, base, address, reg, predecessors)
-                # Only the diagnostic about this loop may describe a bypassed guard.
-                if not proof.guarded and (require_continuation or reported_range is None or address != base + site):
-                    raise ValueError("caller edge bypasses forward pointer load or guard")
-                return proof
-
-            registers = register_call_targets(graph, decode, encoding=encoding,
-                                              forward_call=table_call)
+            unguarded = base + site if reported_range is not None and not require_continuation else None
+            registers = tables.register_targets(graph, encoding, unguarded_site=unguarded)
     except (OSError, subprocess.SubprocessError) as error:
         raise ValueError(f"cannot disassemble the leaf caller: {error}") from error
 
-    addresses = sorted(graph)
-    if any(decode(a)[1] > b for a, b in zip(addresses, addresses[1:])):
-        raise ValueError("overlapping reachable instructions in the leaf caller")
     address = base + site
     if address in graph:
         text, continuation = decode(address)
@@ -196,13 +172,12 @@ def verified_call_target(image, module, caller, site, forge, *, require_continua
                     table_target = ()
                 else:
                     table_target = (dest.first, dest.last, expected_target)
-                tables.validate(graph, forge, register_calls=True, iat_slots=slots,
-                                forward_target=table_target)
+                tables.validate(graph, forge, register_calls=True, forward_target=table_target)
                 return expected_target
             if reported_range is not None:
                 raise ValueError("reported pointer range requires a forward register call")
             if dest is not None:
-                tables.validate(graph, forge, register_calls=bool(registers), iat_slots=slots)
+                tables.validate(graph, forge, register_calls=bool(registers))
                 return dest - base
     raise ValueError("callee disagrees with reachable direct CALL or register call evidence")
 

@@ -52,7 +52,7 @@ class Imports(Case):
         if name:
             self.assertEqual(ctx["import_dll"], name)
         if "instruction_rva" in ctx:
-            site = self.layout.file_offset(int(ctx["instruction_rva"], 16))
+            site = Layout(data).file_offset(int(ctx["instruction_rva"], 16))
             self.assertTrue(ctx["bytes"])
             self.assertEqual(bytes.fromhex(ctx["bytes"]), data[site:site + len(ctx["bytes"])//2])
         return ctx
@@ -105,6 +105,11 @@ class Imports(Case):
         for raw in ("ff20", "ffe0", "ff2425 00000000"):
             ctx = self.invoke_lift(self.patch(raw), reason="unsupported control transfer", code=unsupported)
             self.assertNotIn("iat_slot_rva", ctx)
+            if ctx["opcode"] == "JMP64m":
+                self.assertEqual(self.parse_failure()["context"], ctx)
+        ctx = self.invoke_lift(self.patch("48ff25 00000080"), reason="mapped IAT slot", code=unsupported)
+        self.assertNotIn("iat_slot_rva", ctx)
+        self.assertEqual(self.parse_failure()["context"], ctx)
         self.invoke_lift(self.patch(("67ff25", slot)), reason="prefix", code="LIFT_UNSUPPORTED_PREFIX")
         writable = self.patch(("48ff25", slot))
         flags = self.layout.section_header(self.root) + 36
@@ -141,12 +146,103 @@ class Imports(Case):
                 stripped["context"].pop(key, None)
             with self.assertRaisesRegex(ValueError, "lacks its slot"):
                 self.parse_failure(stripped)
+            stripped["context"]["bytes"] = ctx["bytes"][:-2]
+            with self.assertRaises(ValueError):
+                self.parse_failure(stripped)
+            for key in ("bytes", "opcode"):
+                stripped["context"].pop(key)
+                with self.assertRaises(ValueError):
+                    self.parse_failure(stripped)
+            stripped["context"].update(instruction_rva=hex(self.root), file_offset=self.code,
+                                       bytes="90" + ctx["bytes"], opcode="JMP64m")
+            with self.assertRaisesRegex(ValueError, "memory JMP disagrees"):
+                self.parse_failure(stripped)
             for fields in wrong:
                 with self.subTest(prefix=prefix, forged=fields):
                     report = json.loads(self.lift_stderr)
                     report["context"].update(fields)
                     with self.assertRaises(ValueError):
                         self.parse_failure(report)
+
+    def test_reachable_direct_tail_after_inline_data(self):
+        slot = self.slots["SwitchToThread"]
+        # The skipped MOV opcode uses the true jump prefix as part of its immediate in linear disassembly.
+        data = self.patch("eb01 b8", ("48ff25", slot))
+        ctx = self.invoke_lift(data, reason="unsupported import", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+        self.assertEqual(ctx["instruction_rva"], hex(self.root + 3))
+        self.assertEqual(self.parse_failure()["context"], ctx)
+
+        data = self.patch("eb07", ("48ff25", slot), ("48ff25", slot))
+        self.invoke_lift(data, reason="unsupported import", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+        report = self.parse_failure()
+        report["context"].update(instruction_rva=hex(self.root + 2), file_offset=self.code + 2,
+                                 block_rva=hex(self.root), bytes=data[self.code+2:self.code+9].hex())
+        with self.assertRaisesRegex(ValueError, "reachable instruction"):
+            self.parse_failure(report)
+
+    def test_direct_tail_malformed_lookup_classification(self):
+        data = self.patch(("ff25", self.slots["GetLastError"]))
+        struct.pack_into("<Q", data, self.layout.file_offset(self.iat), 0)
+        self.invoke_lift(data, reason="disagree", code="INVALID_PE")
+        record = self.parse_failure()
+        record.update(stage="lifting", category="unsupported", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+        with self.assertRaisesRegex(ValueError, "classification"):
+            self.parse_failure(record)
+
+    def test_import_tail_failure_order(self):
+        text = self.layout.section_header(self.root)
+        size = self.layout.u32(text + 8)
+        thunk = self.layout.u32(text + 12) + size
+        wrapper = self.layout.file_offset(self.helper)
+        for relative in (False, True):
+            for continuation in ("ff20", "c3", "0fa2 c3"):
+                with self.subTest(relative=relative, continuation=continuation):
+                    data = self.patch("4883ec28", ("e8", self.helper), continuation)
+                    jump = thunk if relative else self.helper
+                    prefix = bytes.fromhex("ff25" if relative else "48ff25")
+                    target = self.slots["SwitchToThread"]
+                    if relative:
+                        struct.pack_into("<I", data, text + 8, size + 6)
+                        data[wrapper:wrapper+5] = b"\xe9" + struct.pack("<i", thunk - self.helper - 5)
+                    raw = prefix + struct.pack("<i", target - jump - len(prefix) - 4)
+                    pos = Layout(data).file_offset(jump)
+                    data[pos:pos+len(raw)] = raw
+                    if continuation == "ff20":
+                        ctx = self.invoke_lift(data, reason="unsupported control transfer", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+                        self.assertEqual((ctx["instruction_rva"], ctx["opcode"], ctx["bytes"]),
+                                         (hex(self.root + 9), "JMP64m", "ff20"))
+                        self.assertTrue({"iat_slot_rva", "import_dll", "import_symbol"}.isdisjoint(ctx))
+                    else:
+                        ctx = self.invoke_lift(data, reason="unsupported import", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+                        expected = data[wrapper:wrapper+5] if relative else raw
+                        self.assertEqual((ctx["function_rva"], ctx["instruction_rva"], ctx["opcode"], ctx["bytes"],
+                                          ctx["iat_slot_rva"], ctx["import_dll"], ctx["import_symbol"]),
+                                         (hex(self.helper), hex(self.helper), "JMP_4" if relative else "JMP64m",
+                                          expected.hex(), hex(target), "KERNEL32.dll", "SwitchToThread"))
+                        self.assertEqual(ctx.get("branch_target"), thunk if relative else None)
+
+    def test_inferred_leaf_failure_with_direct_tail_in_caller(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
+        import differential as diff
+        sys.path.pop(0)
+        text = self.layout.section_header(self.root)
+        size = self.layout.u32(text + 8)
+        leaf = self.layout.u32(text + 12) + size
+        data = self.patch("4883ec28", ("e8", leaf), "4883c428", ("ff25", self.slots["GetLastError"]))
+        struct.pack_into("<I", data, text + 8, size + 3)
+        offset = Layout(data).file_offset(leaf)
+        data[offset:offset+3] = bytes.fromhex("0fa2c3")
+        pe = self.dir / "guest.exe"
+        name = data.index(b"GetLastError\0")
+        for service in (b"GetLastError\0", b"ExitProcess\0"):
+            with self.subTest(service=service):
+                data[name:name+len(service)] = service
+                ctx = self.invoke_lift(data, reason="CPUID", code="LIFT_UNSUPPORTED_INSTRUCTION")
+                entry = diff.analyze(FORGE, pe, "last_error", self.dir)
+                parsed = diff.parse_lift_failure(self.lift_stderr, pe, entry, self.dir / "generated/lifted.ll", FORGE)
+                self.assertEqual(parsed["context"], ctx)
+                self.assertEqual((ctx["function_rva"], ctx["caller_rva"], ctx["call_site_rva"], ctx["opcode"]),
+                                 (hex(leaf), hex(self.root), hex(self.root + 4), "CPUID"))
 
     def test_direct_import_thunk_proofs(self):
         # The section contains file padding after its final recorded function. Expose

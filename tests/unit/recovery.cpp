@@ -726,7 +726,8 @@ namespace {
         try {
             if (const auto slot = image.importBindings().at(rva)) {
                 const auto &symbol = slot->symbol;
-                llvm::json::Object evidence{{"import_dll", slot->descriptor.name}};
+                llvm::json::Object evidence{{"lookup", "found"},
+                                            {"import_dll", slot->descriptor.name}};
                 if (symbol.ordinal) {
                     evidence["import_symbol"] = "#" + std::to_string(*symbol.ordinal);
                 } else if (!symbol.name.empty()) {
@@ -736,15 +737,47 @@ namespace {
                 return evidence;
             }
         } catch (const InspectionError &error) {
+            llvm::json::Object evidence{{"lookup", "error"},
+                                        {"code", failureKind(error.kind).code}};
             if (const auto &owner = error.context.importOwnership) {
-                return llvm::json::Object{{"import_descriptor_rva", hex(owner->descriptorRva)},
-                                          {"import_ownership_reason", owner->reason}};
+                evidence["import_descriptor_rva"] = hex(owner->descriptorRva);
+                evidence["import_ownership_reason"] = owner->reason;
             }
-            if (error.kind != FailureCode::InvalidPe) {
-                throw;
+            return evidence;
+        }
+        return llvm::json::Object{{"lookup", "absent"}};
+    }
+
+    llvm::json::Object directTailBindings(const fs::path &path) {
+        const AnalyzedImage analysis(
+            std::make_unique<ParsedImage>(InputFile(path), ParsePolicy::FunctionAnalysis),
+            DebugInfo::Omit);
+        const auto entry = x86::validateEntry(analysis, analysis.module().entryPoint);
+        llvm::json::Array sites;
+        const auto observe = [&](uint32_t caller, const x86::Step &step,
+                                 const x86::ExternalCallTarget &target) {
+            sites.emplace_back(llvm::json::Object{{"caller", hex(caller)},
+                                                  {"instruction", hex(step.rva)},
+                                                  {"end", hex(step.next)},
+                                                  {"slot", hex(target.slot)},
+                                                  {"dll", target.descriptor.name},
+                                                  {"symbol", std::string(target.binding.name)},
+                                                  {"has_thunk", target.thunkRva.has_value()}});
+        };
+
+        llvm::json::Object report;
+        try {
+            const RecoveredFunctionGroup group(entry, win64::services, nullptr,
+                                               x86::RecoveryMode::PeEntry, observe);
+        } catch (const InspectionError &error) {
+            report["failure"] = failureKind(error.kind).code;
+            if (error.context.instructionRva) {
+                report["instruction"] = hex(*error.context.instructionRva);
             }
         }
-        return {};
+
+        report["bindings"] = std::move(sites);
+        return report;
     }
 
     // Check PE stability for the differential runner's independently disassembled caller.
@@ -785,22 +818,41 @@ namespace {
         if (slots != bounds.end()) {
             const RelocationIndex relocations(image.module().relocations);
             for (const auto *arg : bounds.drop_front(beforeSlots.size() + 1)) {
+                llvm::StringRef text(arg);
+                const bool tail = text.consume_front("tail:");
+                const char *unproven = tail ? "unproven supported-service IAT tail"
+                                            : "unproven supported-service IAT call";
                 uint32_t rva = 0;
-                check(!llvm::StringRef(arg).getAsInteger(0, rva), "invalid IAT slot RVA");
+                check(!text.getAsInteger(0, rva), "invalid IAT slot RVA");
                 const auto slot = image.importBindings().at(rva);
                 check(slot && !slot->descriptor.delayed &&
-                          slot->descriptor.normalizedName == "kernel32.dll" &&
-                          (slot->symbol.name == "GetLastError" ||
-                           slot->symbol.name == "SetLastError" ||
-                           slot->symbol.name == "lstrlenA") &&
+                          (!slot->descriptor.bound || slot->descriptor.lookupRva) &&
                           !slot->unstableIdentityRva(relocations, init.excluded),
-                      "unproven supported-service IAT call");
+                      unproven);
+                if (tail) {
+                    const auto *service =
+                        x86::findService(win64::services, slot->descriptor, slot->symbol);
+                    check(service && service->callback == win64::Callback::None &&
+                              service->error().empty(),
+                          unproven);
+                } else {
+                    check(slot->descriptor.normalizedName == "kernel32.dll" &&
+                              (slot->symbol.name == "GetLastError" ||
+                               slot->symbol.name == "SetLastError" ||
+                               slot->symbol.name == "lstrlenA"),
+                          unproven);
+                }
             }
         }
     }
 } // namespace
 
 int main(int argc, char **argv) try {
+    if (argc == 3 && llvm::StringRef(argv[1]) == "--direct-tail-bindings") {
+        llvm::outs() << llvm::json::Value(directTailBindings(argv[2])) << '\n';
+        return 0;
+    }
+
     if (argc == 4 && llvm::StringRef(argv[1]) == "--import-slot") {
         llvm::outs() << llvm::json::Value(importSlotEvidence(argv[2], argv[3])) << '\n';
         return 0;

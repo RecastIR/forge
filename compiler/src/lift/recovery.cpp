@@ -206,11 +206,12 @@ namespace forge::x86 {
                            std::span<const win64::ServiceBinding> services,
                            std::map<uint32_t, RecoveredFunction> &functions,
                            const MCDisassembler &dis, const MCInstrInfo &instructions,
-                           const MCRegisterInfo &regs, RecoveryMode mode)
+                           const MCRegisterInfo &regs, RecoveryMode mode,
+                           DirectTailBindingObserver onDirectTailBinding)
                 : entry(entry), services(services), functions(functions), dis(dis),
                   instructions(instructions), regs(regs), tables(entry.analysis.image(), regs),
                   branches(entry.analysis.image(), pointerInitialization), operands(regs, 0),
-                  mode(mode) {}
+                  mode(mode), onDirectTailBinding(onDirectTailBinding) {}
 
             const ValidatedEntry &entry;
             std::span<const win64::ServiceBinding> services;
@@ -229,6 +230,7 @@ namespace forge::x86 {
             std::map<uint32_t, const ResolvedCallSite *> callbackSources;
             const InstructionOperands operands;
             RecoveryMode mode;
+            DirectTailBindingObserver onDirectTailBinding;
             std::optional<std::vector<RvaRange>> loaderWrites;
             std::optional<std::vector<RvaRange>> recordedRanges;
             std::set<uint32_t> thunkStarts;
@@ -827,6 +829,10 @@ namespace forge::x86 {
 
                 const auto imported = bindImport(rva, caller.code, step, *slot);
                 caller.resolutions.emplace(step.rva, imported);
+                if (onDirectTailBinding && step.isDirectImportJump()) {
+                    onDirectTailBinding(rva, step, imported);
+                }
+
                 return imported.binding.control == win64::Control::Terminates ? Flow::TerminalCall
                                                                               : Flow::Fallthrough;
             } catch (const InspectionError &) {
@@ -1243,7 +1249,8 @@ namespace forge::x86 {
 
         context.sourceCall = CallLocation{caller, instruction};
 
-        if (!context.importSlot) {
+        // A nested tail owns its operand evidence, including an unrepresentable slot.
+        if (!context.importSlot && (!context.tailJump || context.instructionRva == instruction)) {
             external()->annotate(context);
         }
     }
@@ -1378,13 +1385,14 @@ namespace forge::x86 {
     RecoveredFunctionGroup::RecoveredFunctionGroup(
         const ValidatedEntry &entry, std::span<const win64::ServiceBinding> services,
         llvm::function_ref<void(const RecoveredFunctionGroup &, const InspectionError &)> onFailure,
-        RecoveryMode mode)
+        RecoveryMode mode, DirectTailBindingObserver onDirectTailBinding)
         : source(entry.analysis.image()), entryRva(entry.rva) {
         const auto location = entryLocation(source, entryRva, entry.code);
         withLocation(source, location, FailureCode::LiftingInternal, [&] {
             decoder = std::make_unique<Decoder>(entryRva);
             GroupDiscovery discovery(entry, services, recovered, *decoder->dis,
-                                     *decoder->instructions, *decoder->regs, mode);
+                                     *decoder->instructions, *decoder->regs, mode,
+                                     onDirectTailBinding);
             try {
                 discovery.run();
             } catch (const InspectionError &failure) {

@@ -366,6 +366,7 @@ foreach(suite metadata dependencies malformed cli discovery lift guest_imports)
     "$<TARGET_FILE:forge>" "${fixtures}" "${llvm-readobj}")
   set_tests_properties(${suite} PROPERTIES FIXTURES_REQUIRED pe_images TIMEOUT 90)
 endforeach()
+set_property(TEST guest_imports APPEND PROPERTY ENVIRONMENT "LLVM_DIR=${LLVM_DIR}")
 set(harness_linker "${CMAKE_CXX_COMPILER}" ${executable_link_flags})
 if(APPLE)
   # A compiler invoked directly by a harness build needs the selected SDK.

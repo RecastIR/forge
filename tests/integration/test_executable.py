@@ -1214,6 +1214,27 @@ class Readiness(Workspace):
             with self.subTest(image=name):
                 self.check_registration_tail_failure(name)
 
+    def test_cleanup_callback_tail_without_a_slot(self):
+        original, symbols = bounded_fixture(image("import-tail-callback-exit"))
+        layout = Layout(original)
+        # Only the second callback tail-jumps directly after setting exit code 57.
+        call = symbols["register_callback"]
+        root = entry(original)
+        marker = bytes.fromhex("b939000000 ff25")
+        self.assertEqual(original.count(marker), 1)
+        offset = original.index(marker)
+        callback = root + offset - layout.file_offset(root)
+        data = bytearray(original)
+        struct.pack_into("<i", data, offset + 7, -(1 << 31))
+        record = self.reject(data)
+        ctx = record["context"]
+        self.assertEqual(record["code"], "LIFT_UNSUPPORTED_CONTROL_FLOW")
+        self.assertEqual((ctx["instruction_rva"], ctx["bytes"], ctx["opcode"]),
+                         (hex(callback + 5), "ff2500000080", "JMP64m"))
+        self.assertEqual((ctx["termination_target_rva"], ctx["caller_rva"], ctx["call_site_rva"]),
+                         (hex(callback), hex(call), hex(call)))
+        self.assertTrue({"iat_slot_rva", "import_dll", "import_symbol", "branch_target"}.isdisjoint(ctx))
+
     def check_registration_tail_failure(self, name):
         original, symbols = bounded_fixture(image(name))
         layout = Layout(original)

@@ -1,5 +1,6 @@
 """Native regression runs using the genuine PE, Wine publication, Forge and native build."""
 import argparse
+import json
 import os
 from pathlib import Path
 import re
@@ -13,6 +14,7 @@ from unittest.mock import patch
 
 import differential as diff
 import startup
+from caller_tables import recovery_contract
 from calculate_driver_cases import CASES as CALCULATE_INPUTS
 
 CASE = "arithmetic/add_i64"
@@ -197,6 +199,17 @@ class NativeDifferentialTests(unittest.TestCase):
                          (tls["iat_slot_rva"], kernel["dll"], tls["name"]))
         self.assertIn({"caller_rva": hex(helper), "instruction_rva": hex(blocker)}, ctx["unresolved_calls"])
         self.assertIn("unsupported import", record["message"])
+        # CFG binding precedes publication of this block. Observe the actual recovery
+        # of the same PE, including the binding which the later TLS failure masks.
+        pe = diff.BINARIES / config / manifest.case["binary"]
+        observed = json.loads(subprocess.check_output([recovery_contract(self.forge), "--direct-tail-bindings", pe],
+                                                      timeout=30))
+        self.assertEqual((observed["failure"], observed["instruction"]), (record["code"], hex(blocker)))
+        leave = helper + 0x69
+        self.assertEqual([binding for binding in observed["bindings"] if binding["instruction"] == hex(leave)],
+                         [dict(caller=hex(helper), instruction=hex(leave), end=hex(leave + 7),
+                               slot=hex(slots["LeaveCriticalSection"]), dll=kernel["dll"],
+                               symbol="LeaveCriticalSection", has_thunk=False)])
         return report
 
     def check_relocator_guard(self, ctx, data, root, name):
