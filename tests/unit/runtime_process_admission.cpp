@@ -1,7 +1,9 @@
 #include "../../runtime/src/compat/process_state.h"
 #include "../../runtime/src/core/instance.h"
+#include "../../runtime/src/core/page_protection.h"
 #include <forge/msvcrt_process.h>
 #include <forge/process.h>
+#include <forge/service_signature.h>
 
 #include <algorithm>
 #include <array>
@@ -72,6 +74,52 @@ namespace {
     }
 
     constexpr uint64_t imageBase = 0x400000, page = FORGE_RT_GUEST_PAGE_SIZE;
+
+    void failCriticalSectionAllocation(forge_rt_execution *execution) {
+        constexpr auto size = forge::win64::criticalSectionSize;
+        constexpr size_t offset = 160;
+        constexpr uint64_t stack = FORGE_RT_STACK_BASE + offset;
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        const auto &sections = instance->windows->criticalSections;
+        forge_rt_memory_fault fault{};
+        const auto failInitialization = [&](uint64_t address) {
+            rejectAllocations = true;
+            const auto status =
+                forge_rt_initialize_critical_section(instance, thread, address, &fault);
+            rejectAllocations = false;
+            REQUIRE(status == FORGE_RT_RESOURCE_EXHAUSTED && sections.empty());
+        };
+
+        // Stack storage needs only the registry node. Preserve its uninitialized marks.
+        auto *bytes = execution->stackBytes + offset;
+        std::fill_n(bytes, size, 0xa5);
+        failInitialization(stack);
+
+        for (size_t i = 0; i < size; ++i) {
+            REQUIRE(bytes[i] == 0xa5 &&
+                    execution->stackMarks[offset + i] == FORGE_RT_MARK_UNINITIALIZED);
+        }
+
+        // A first write to the image also needs sparse page-tracking storage.
+        const auto *image = static_cast<const uint8_t *>(execution->regions[0].bytes);
+        failInitialization(imageBase);
+        REQUIRE(std::all_of(image, image + size, [](auto byte) { return byte == 0xa5; }));
+        const auto region = forge::runtime::queryImageRegion(instance->reservations, imageBase);
+        REQUIRE(region && region->access == forge::runtime::PageAccess::ImageCopy);
+
+        for (const auto address : {stack, imageBase}) {
+            REQUIRE(forge_rt_initialize_critical_section(instance, thread, address, &fault) ==
+                    FORGE_RT_OK);
+            const auto &section = sections.at(address);
+            REQUIRE(section.owner == 0 && section.depth == 0);
+            REQUIRE(forge_rt_delete_critical_section(instance, thread, address, &fault) ==
+                    FORGE_RT_OK);
+            REQUIRE(sections.empty());
+        }
+
+        returnToHost(execution);
+    }
 
     void failQueryAllocation(forge_rt_execution *execution) {
         auto *instance = execution->instance;
@@ -384,6 +432,7 @@ int main() {
     checkAdmission(false);
     checkAdmission(true);
     checkProtectionAllocation(failProtectionAllocation);
+    checkProtectionAllocation(failCriticalSectionAllocation);
     checkProtectionAllocation(failQueryAllocation);
     checkProtectionAllocation(queryOutsideWindowsAllocation, 0x1000);
     checkProtectionAllocation(queryOutsideWindowsAllocation, UINT64_C(0x7ffffffee000));

@@ -90,6 +90,15 @@ class CoverageTests(ArtifactSetup):
                     self.assertEqual(report["gate"], "failed")
                     self.assertIn(f"{job}: {outcome}", report["errors"])
 
+    def test_critical_section_windows_mismatch_with_successful_wine_capture(self):
+        needs = self.needs()
+        needs["critical-section-windows"] = {"result": "failure", "outputs": {"stages": '{"oracle":"failure"}'}}
+        report = self.hosted(needs)
+        self.assertEqual(report["gate"], "failed")
+        self.assertIn("critical-section-windows: failure", report["errors"])
+        self.assertEqual(report["job_stages"]["critical-section-windows"]["oracle"], "failure")
+        self.assertEqual(report["job_stages"]["critical-section-wine"]["oracle"], "success")
+
     def test_windows_capture_required_when_requested(self):
         needs = self.needs()
         job = "legacy-windows-capture"

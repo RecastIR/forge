@@ -2,6 +2,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
@@ -9,6 +10,7 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
+import critical_section
 import crt_puts
 import crt_streams
 import docker_wine
@@ -19,6 +21,35 @@ from termination import observe
 
 
 class CaptureTests(unittest.TestCase):
+    def test_critical_section_wine_exit_code(self):
+        evidence = Path(__file__).with_name("critical-section-observations.json")
+        records = json.loads(evidence.read_bytes())["wine"]["records"]
+        stdout = b"".join(struct.pack("<IIII40s", row["step"], row["operation"], row["object"],
+                                      row["value"], bytes.fromhex(row["opaque"])) for row in records)
+
+        def wine(command, cwd=None, **kwargs):
+            if command[1] == r"Z:\opt\forge\capture.exe":
+                (cwd / "ready").touch()
+                (cwd / "exit.bin").write_bytes(struct.pack("<I", status))
+                return subprocess.CompletedProcess(command, 0, stdout, b"")
+            # Direct Wine invocation exposes only the low byte through the Unix process status.
+            return subprocess.CompletedProcess(command, status & 0xff, stdout, b"")
+
+        with (tempfile.TemporaryDirectory() as tmp, patch.object(subprocess, "run", side_effect=wine),
+              patch("platform.platform", return_value="test"), contextlib.redirect_stdout(io.StringIO())):
+            pe = Path(tmp) / "oracle.exe"
+            pe.write_bytes(b"test producer")
+            digest = run.sha256(pe.read_bytes())
+            for status in (42, 0x12a):
+                with self.subTest(status=status):
+                    destination = Path(tmp) / str(status)
+                    expected = contextlib.nullcontext() if status == 42 else self.assertRaisesRegex(
+                        ValueError, "critical-section reference observations differ")
+                    with expected:
+                        critical_section.observe(pe, destination, "wine64", digest)
+                    report = json.loads((destination / "observations.json").read_bytes())
+                    self.assertEqual(report["exit_code"], status)
+
     def test_full_startup_title(self):
         archives = Path(__file__).resolve().parents[1] / "fixtures/startup/termination"
         for backend, root in (("windows", "D:\\a\\forge\\forge\\inputs"), ("wine", "Z:\\inputs")):
