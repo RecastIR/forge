@@ -21,6 +21,8 @@ JOB_STAGES = {
     "macos-sanitize": ("sanitize", "sanitize_oracles"),
     "macos-presets": ("formatting", "lint", "release", "xcode_debug", "xcode_release_build", "xcode_release_ctest", "layout"),
     "windows-fixtures": ("build", "capture", "wine_tests"),
+    "dynamic-tls-windows": ("oracle",),
+    "dynamic-tls-wine": ("oracle",),
     "critical-section-windows": ("oracle",),
     "critical-section-wine": ("oracle",),
     "matherr-windows": ("oracle",),
