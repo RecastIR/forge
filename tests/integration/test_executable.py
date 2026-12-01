@@ -3211,19 +3211,39 @@ class Console(Workspace):
 
 class Native(Workspace):
     def test_dynamic_tls(self):
+        _, runtime, sdk, *flags = LINK
         for name in DYNAMIC_TLS:
             with self.subTest(image=name):
                 pe = image(name)
+                self.output = self.dir / f"{name}-preferred"
                 readiness = self.compile(pe)["context"]
                 result = self.program()
                 self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+
                 data = pe.read_bytes()
                 layout = Layout(data)
                 preferred = struct.unpack_from("<Q", data, layout.opt + 24)[0]
-                run(CONTRACT, "--guest-base", hex(preferred + 0x30000000), pe, self.output,
-                    OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+                rebased = preferred + 0x30000000
+                self.output = self.dir / f"{name}-rebased"
+                run(CONTRACT, "--guest-base", hex(rebased), pe, self.output, OPT, LLC,
+                    "/usr/bin/xcrun", *LINK, check=True)
                 result = self.program()
                 self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+
+                # Darwin's process status exposes only the low byte of the guest result.
+                for base in (preferred, rebased):
+                    with self.subTest(guest_base=hex(base)):
+                        obj = self.dir / f"{name}-{base:x}.o"
+                        harness = obj.with_suffix("")
+                        run(CONTRACT, "--guest-base", hex(base), pe, "--object", obj, OPT, LLC, check=True)
+                        run("/usr/bin/xcrun", "--sdk", sdk, "clang++", "-arch", "arm64", *flags,
+                            PROCESS_HARNESS, obj, runtime, "-o", harness, check=True)
+                        result = run(harness, "run", "0", "0", check=True)
+                        self.assertEqual(result.stderr, "")
+                        lines = result.stdout.splitlines()
+                        self.assertTrue(lines, result)
+                        self.assertEqual(lines[0].split()[:2], ["entry", str(base)])
+                        self.assertEqual(lines[-1], "return 42")
 
                 if name == "dynamic-tls-abi":
                     _, symbols = bounded_fixture(pe)

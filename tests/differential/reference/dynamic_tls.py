@@ -100,6 +100,16 @@ CANONICAL = {"lifecycle": canonical_lifecycle, "exhaustion": canonical_exhaustio
              "threads": canonical_threads, "validation": canonical_validation}
 
 
+def expected_contract(backend):
+    expected = json.loads(Path(__file__).with_name("dynamic-tls-windows.json").read_text())
+    if backend == "wine":
+        # Wine reports ERROR_NO_MORE_ITEMS on both exhausted allocation attempts.
+        attempts = {row["operation"]: row for row in expected["exhaustion"]["rows"] if "operation" in row}
+        for operation in (31, 49):
+            attempts[operation]["last_error"] = 259
+    return expected
+
+
 def observe(pe, directory, wine, expected_digest, capture_only):
     digest = hashlib.sha256(pe.read_bytes()).hexdigest()
     require(digest == expected_digest, "TLS oracle differs from producer")
@@ -124,8 +134,8 @@ def observe(pe, directory, wine, expected_digest, capture_only):
     (directory / "contract.json").write_text(serialized)
     print(serialized, end="")
     if not capture_only:
-        expected = json.loads(Path(__file__).with_name(f"dynamic-tls-{backend}.json").read_text())
-        require(canonical == expected, f"{backend} TLS observations differ from the checked-in contract")
+        require(canonical == expected_contract(backend),
+                f"{backend} TLS observations differ from the checked-in contract")
 
 
 if __name__ == "__main__":

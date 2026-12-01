@@ -83,6 +83,17 @@ entry:
     movl %eax, second_slot(%rip)
     read %ebx, 0, failed
     read %esi, 0, failed
+
+    movl $903, %ecx
+    callq *__imp_SetLastError(%rip)
+    index $1088
+    lookup
+    testq %rax, %rax
+    jne failed
+    callq *__imp_GetLastError(%rip)
+    cmpl $87, %eax
+    jne failed
+
     put %ebx, first_value, failed
     put %esi, second_value, failed
 
