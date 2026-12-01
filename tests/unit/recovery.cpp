@@ -13,6 +13,7 @@
 
 #include <array>
 #include <future>
+#include <map>
 #include <type_traits>
 #include <utility>
 
@@ -748,16 +749,37 @@ namespace {
         return llvm::json::Object{{"lookup", "absent"}};
     }
 
+    llvm::json::Array
+    publishedImports(const RecoveredFunctionGroup &group,
+                     const std::map<std::pair<uint32_t, uint32_t>, uint32_t> &discovered) {
+        llvm::json::Array sites;
+        for (const auto &[location, slot] : discovered) {
+            const auto &[caller, instruction] = location;
+            const auto function = group.functions().find(caller);
+            if (function == group.functions().end()) {
+                continue;
+            }
+
+            const auto *call = function->second.callAt(instruction);
+            const auto *target = call ? call->external() : nullptr;
+            if (target && target->slot == slot) {
+                sites.emplace_back(hex(instruction));
+            }
+        }
+
+        return sites;
+    }
+
     llvm::json::Object discoveryBindings(const fs::path &path) {
         const AnalyzedImage analysis(
             std::make_unique<ParsedImage>(InputFile(path), ParsePolicy::FunctionAnalysis),
             DebugInfo::Omit);
         const auto entry = x86::validateEntry(analysis, analysis.module().entryPoint);
         llvm::json::Array sites;
-        std::set<std::pair<uint32_t, uint32_t>> discovered;
+        std::map<std::pair<uint32_t, uint32_t>, uint32_t> discovered;
         const auto observe = [&](uint32_t caller, const x86::Step &step,
                                  const x86::ExternalCallTarget &target) {
-            discovered.emplace(caller, step.rva);
+            discovered.emplace(std::pair{caller, step.rva}, target.slot);
             sites.emplace_back(llvm::json::Object{{"caller", hex(caller)},
                                                   {"instruction", hex(step.rva)},
                                                   {"end", hex(step.next)},
@@ -768,23 +790,15 @@ namespace {
         };
 
         llvm::json::Array published;
-        const auto recordPublished = [&](const RecoveredFunctionGroup &group) {
-            for (const auto &[caller, instruction] : discovered) {
-                const auto function = group.functions().find(caller);
-                if (function != group.functions().end() &&
-                    function->second.calls.contains(instruction)) {
-                    published.emplace_back(hex(instruction));
-                }
-            }
-        };
-
         llvm::json::Object report;
         try {
             const auto onFailure = [&](const RecoveredFunctionGroup &group,
-                                       const InspectionError &) { recordPublished(group); };
+                                       const InspectionError &) {
+                published = publishedImports(group, discovered);
+            };
             const RecoveredFunctionGroup group(entry, win64::services, onFailure,
                                                x86::RecoveryMode::PeEntry, observe);
-            recordPublished(group);
+            published = publishedImports(group, discovered);
         } catch (const InspectionError &error) {
             report["failure"] = failureKind(error.kind).code;
             if (error.context.instructionRva) {

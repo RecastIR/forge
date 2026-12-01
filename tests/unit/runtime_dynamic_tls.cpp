@@ -58,11 +58,11 @@ namespace {
             REQUIRE(result == success && lastError() == (success ? seed : invalidParameter));
         }
 
-        uint64_t get(uint32_t index, uint32_t error = 0) const {
+        uint64_t get(uint32_t index, bool success = true) const {
             seedError();
             uint64_t value = UINT64_MAX;
             REQUIRE(forge_rt_tls_get_value(instance, thread, index, &value) == FORGE_RT_OK);
-            REQUIRE(lastError() == error);
+            REQUIRE(lastError() == (success ? 0 : invalidParameter));
             return value;
         }
 
@@ -135,7 +135,7 @@ namespace {
         REQUIRE(probe.get(64) == firstValue);
 
         for (const uint32_t index : {1088U, UINT32_MAX}) {
-            REQUIRE(probe.get(index, invalidParameter) == 0);
+            REQUIRE(probe.get(index, false) == 0);
             probe.set(index, secondValue, false);
             probe.release(index, false);
         }

@@ -50,18 +50,21 @@ extern "C" forge_rt_status forge_rt_tls_alloc(forge_rt_instance *instance,
                                               forge_rt_thread_token thread,
                                               uint32_t *result) noexcept {
     return tlsCall(instance, thread, result, [](DynamicTls &tls, uint32_t &lastError) {
-        for (uint32_t index = 0; index < DynamicTls::indexLimit; ++index) {
-            if (!tls.allocated[index]) {
-                // Expansion may throw. Publish the index only after its backing is ready.
-                tls.primary.prepare(index);
-                tls.primary.slot(index) = 0;
-                tls.allocated[index] = true;
-                return index;
-            }
+        uint32_t index = 0;
+        while (index < DynamicTls::indexLimit && tls.allocated[index]) {
+            ++index;
         }
 
-        lastError = errorNotEnoughMemory;
-        return UINT32_MAX;
+        if (index == DynamicTls::indexLimit) {
+            lastError = errorNotEnoughMemory;
+            return UINT32_MAX;
+        }
+
+        // Expansion may throw. Publish the index only after its backing is ready.
+        tls.primary.prepare(index);
+        tls.primary.slot(index) = 0;
+        tls.allocated[index] = true;
+        return index;
     });
 }
 
