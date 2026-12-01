@@ -72,8 +72,6 @@ write_byte:
     movq $19, 40(%rsp)
     call send
     incl write_returns(%rip)
-    cmpq $17, 24(%rsp)
-    jne write_failed
     cmpq $19, 40(%rsp)
     jne write_failed
     cmpl $1, 48(%rsp)
@@ -94,6 +92,9 @@ send:
     .seh_stackalloc 32
     .seh_endprologue
     movl $99, %ebx
+    # The lower neighbor is WriteFile's fourth home slot. Read it before the tail.
+    cmpq $17, 72(%rsp)
+    jne bad_home_canary
     addq $32, %rsp
     popq %rbx
 send_site:
@@ -103,6 +104,11 @@ send_site:
     jmp *__imp_WriteFile(%rip)
 .endif
     ud2
+bad_home_canary:
+    xorl %eax, %eax
+    addq $32, %rsp
+    popq %rbx
+    retq
 .seh_endproc
 
 .seh_proc initialize
