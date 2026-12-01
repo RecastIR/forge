@@ -33,7 +33,16 @@ jobs:
           TLS_MSVC_VERSION: '14.44.35207'
           TLS_WINDOWS_SDK_VERSION: '10.0.26100.0'
         run: |
-          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version "[17.0,18.0)" -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvarsall.bat" x64 %TLS_WINDOWS_SDK_VERSION% -vcvars_ver=%TLS_MSVC_VERSION%
+          mkdir dynamic-tls
+          "%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -version "[17.0,18.0)" -property installationPath > dynamic-tls\producer.txt
+          if errorlevel 1 exit /b 1
+          set "TLS_VS_INSTALLATION="
+          set /p "TLS_VS_INSTALLATION=" < dynamic-tls\producer.txt
+          if not defined TLS_VS_INSTALLATION (
+            >&2 echo Visual Studio 2022 was not found
+            exit /b 1
+          )
+          call "%TLS_VS_INSTALLATION%\VC\Auxiliary\Build\vcvarsall.bat" x64 %TLS_WINDOWS_SDK_VERSION% -vcvars_ver=%TLS_MSVC_VERSION%
           if errorlevel 1 exit /b 1
           if not "%VCToolsVersion%"=="%TLS_MSVC_VERSION%" (
             >&2 echo Expected MSVC toolset %TLS_MSVC_VERSION%, got "%VCToolsVersion%"
@@ -43,8 +52,7 @@ jobs:
             >&2 echo Expected Windows SDK %TLS_WINDOWS_SDK_VERSION%, got "%WindowsSDKVersion%"
             exit /b 1
           )
-          mkdir dynamic-tls
-          echo MSVC toolset %VCToolsVersion% > dynamic-tls\producer.txt
+          echo MSVC toolset %VCToolsVersion% >> dynamic-tls\producer.txt
           echo Windows SDK %WindowsSDKVersion:\=% >> dynamic-tls\producer.txt
           cl /nologo /std:c11 /W4 /WX /O1 /Oi- /GS- /Zl /Bv /Brepro tests\differential\reference\dynamic-tls.c /Fedynamic-tls\oracle.exe /link /Brepro /nodefaultlib /entry:entry /subsystem:console kernel32.lib
           if errorlevel 1 exit /b 1
