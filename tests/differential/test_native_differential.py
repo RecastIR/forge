@@ -176,17 +176,27 @@ class NativeDifferentialTests(unittest.TestCase):
             length = len(opcode) + 4
             expected = opcode + struct.pack("<i", slots[service] - site - length)
             self.assertEqual(data[site - 0xa00:site - 0xa00 + length], expected)
-        for service in ("InitializeCriticalSection", "DeleteCriticalSection"):
-            self.assertIn({"dll": "kernel32.dll", "name": service}, ctx["imports"])
+        for service in ("InitializeCriticalSection", "DeleteCriticalSection", "EnterCriticalSection"):
+            self.assertIn({"dll": "kernel32.dll", "name": service}, ctx["execution_imports"])
         self.assertIn({"caller_rva": hex(callback), "instruction_rva": hex(callback + 0xd0),
-                       "target_rva": hex(helper)}, ctx["unresolved_calls"])
-        # The failure precedes publication of the helper's recovered calls. Decode the
-        # seven-byte RIP-relative epilogue jump to its actual LeaveCriticalSection slot.
-        blocker = helper + 0x69
-        self.assertEqual((ctx["function_rva"], ctx["block_rva"], ctx["instruction_rva"], ctx["opcode"]),
-                         (hex(helper), hex(helper + 0x5c), hex(blocker), "JMP64m"))
-        self.assertEqual((ctx["bytes"], ctx["file_offset"]), (data[blocker - 0xa00:blocker - 0xa00 + 7].hex(), blocker - 0xa00))
-        self.assertIn("unsupported control transfer", record["message"])
+                       "target_rva": hex(helper)}, ctx["calls"])
+
+        # The direct Leave tail completes CFG discovery. Ordered publication then
+        # reaches an unsupported register import in the helper's nonempty-list arm.
+        blocker, load = helper + 0x3a, helper + 0x26
+        tls = next(row for row in kernel["symbols"] if row["name"] == "TlsGetValue")
+        self.assertFalse(tls["catalogued_service"])
+        self.assertEqual(data[load - 0xa00:load - 0xa00 + 3], bytes.fromhex("488b2d"))
+        self.assertEqual(load + 7 + struct.unpack_from("<i", data, load - 0xa00 + 3)[0],
+                         int(tls["iat_slot_rva"], 16))
+        self.assertEqual(data[blocker - 0xa00:blocker - 0xa00 + 2], bytes.fromhex("ffd5"))
+        self.assertEqual((ctx["function_rva"], ctx["block_rva"], ctx["instruction_rva"], ctx["opcode"],
+                          ctx["bytes"], ctx["file_offset"]),
+                         (hex(helper), hex(helper + 0x38), hex(blocker), "CALL64r", "ffd5", blocker - 0xa00))
+        self.assertEqual((ctx["iat_slot_rva"], ctx["import_dll"], ctx["import_symbol"]),
+                         (tls["iat_slot_rva"], kernel["dll"], tls["name"]))
+        self.assertIn({"caller_rva": hex(helper), "instruction_rva": hex(blocker)}, ctx["unresolved_calls"])
+        self.assertIn("unsupported import", record["message"])
         return report
 
     def check_relocator_guard(self, ctx, data, root, name):

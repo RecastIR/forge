@@ -4,10 +4,12 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 import struct
+import subprocess
 import sys
 
 from build import iat_call_slot, register_call_encoding
-from manifests import field, unique_keys
+from caller_tables import recovery_contract
+from manifests import SUITE, field, unique_keys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integration"))
 from pe_layout import Layout
@@ -46,6 +48,7 @@ class SelectedFunction:
     file_offset: int
     image_kind: str
     relocation_overlap: bool
+    recorded: bool = True
 
     def entry_restriction(self):
         if self.image_kind == "dll":
@@ -62,6 +65,38 @@ def context_rva(context, name):
     if not re.fullmatch(r"0x[0-9a-f]{1,8}", text):
         raise ValueError(f"invalid {name}")
     return int(text, 16)
+
+
+def caller_decoder(image, begin, end, *, linear_boundaries=False):
+    bindir = subprocess.check_output(["cmake", "--log-level=ERROR", "-P",
+                                      SUITE.parents[1] / "cmake/llvm.cmake"], text=True, timeout=30)
+    tool = Path(bindir.strip()) / "llvm-objdump"
+    rows = {}
+    row = re.compile(r"^[ \t]*([0-9a-f]+):[ \t]+((?:[0-9a-f]{2} )*[0-9a-f]{2})[ \t]+(\S.*)$", re.MULTILINE)
+
+    def disassemble(first, limit):
+        # Include enough bytes to decode any instruction starting before the chunk limit.
+        stop = min(end, limit + 15)
+        listing = subprocess.check_output([tool, "-d", "--disassemble-zeroes", "--x86-asm-syntax=intel",
+                                           f"--start-address={first}", f"--stop-address={stop}", image],
+                                          text=True, timeout=30)
+        for address, raw, text in row.findall(listing):
+            address = int(address, 16)
+            following = address + len(bytes.fromhex(raw))
+            if first <= address < limit and following <= end:
+                rows[address] = (" ".join(text.split()), following)
+
+    disassemble(begin, end)
+
+    def decode(address):
+        if address not in rows and not linear_boundaries:
+            # A branch can skip inline bytes whose linear disassembly hid the target.
+            disassemble(address, min(end, address + 256))
+        if address not in rows:
+            raise ValueError(f"no complete caller instruction at {address:#x}")
+        return rows[address]
+
+    return decode
 
 
 def relative_jump_target(opcode, instruction, encoded):
@@ -87,7 +122,40 @@ def verify_tail_slot(image, context, target):
         raise ValueError("IAT slot disagrees with the JMP thunk")
 
 
-def validate_context(context, stage, category, code, image, selected, ir, resolve_callee, register_target):
+def direct_tail_slot(instruction, encoded):
+    body = encoded.removeprefix(b"\x48")
+    if len(body) != 6 or body[:2] != b"\xff\x25":
+        return None
+    return instruction + len(encoded) + int.from_bytes(body[2:], "little", signed=True)
+
+
+def verify_direct_tail(image, owner, context, instruction, encoded, forge):
+    slot = direct_tail_slot(instruction, encoded)
+    if slot is None:
+        raise ValueError("invalid direct IAT JMP encoding")
+    if slot != context_rva(context, "iat_slot_rva") or "branch_target" in context:
+        raise ValueError("direct JMP disagrees with reported slot or executable target")
+
+    # Starting disassembly at the reported RVA could silently discard a REX prefix.
+    if forge is None:
+        raise ValueError("direct IAT JMP requires independent PE binding evidence")
+    try:
+        layout = Layout(Path(image).read_bytes())
+        base, = struct.unpack_from("<Q", layout.data, layout.opt + 24)
+        decode = caller_decoder(image, base + owner.start, base + owner.end, linear_boundaries=True)
+        _, end = decode(base + instruction)
+        if end != base + instruction + len(encoded):
+            raise ValueError("direct IAT JMP extent disagrees with the disassembly")
+        raw = subprocess.check_output([recovery_contract(forge), "--import-slot", image, hex(slot)], timeout=30)
+    except (OSError, struct.error, subprocess.SubprocessError) as error:
+        raise ValueError("cannot verify direct IAT JMP evidence") from error
+
+    fields = ("import_descriptor_rva", "import_ownership_reason", "import_dll", "import_symbol")
+    if json.loads(raw) != {key: context[key] for key in fields if key in context}:
+        raise ValueError("direct IAT JMP import ownership or identity disagrees with the PE")
+
+
+def validate_context(context, stage, category, code, image, selected, ir, resolve_callee, register_target, forge):
     allowed = {"input", "entry_rva", "signature"}
     owner = selected
     # A PE failure at an indirect transfer has both metadata and instruction provenance.
@@ -117,7 +185,8 @@ def validate_context(context, stage, category, code, image, selected, ir, resolv
             if not owner.start <= start <= context_rva(context, "instruction_rva"):
                 raise ValueError("basic block disagrees with the instruction location")
     relative_jump = context.get("opcode") in ("JMP_1", "JMP_4")
-    import_tail = relative_jump and "iat_slot_rva" in context
+    direct_tail = context.get("opcode") == "JMP64m" and "iat_slot_rva" in context
+    import_tail = (relative_jump and "iat_slot_rva" in context) or direct_tail
     if import_tail or code == "LIFT_UNSUPPORTED_CONTROL_FLOW" or code in INVALID_TARGETS or (dispatch_pe and context.get("opcode") == "CALL64r"):
         allowed.add("branch_target")
         if "branch_target" in context:
@@ -224,7 +293,13 @@ def validate_context(context, stage, category, code, image, selected, ir, resolv
             body = encoded[1:] if 0x40 <= encoded[0] <= 0x4f else encoded
             if len(body) != 2 or body[0] != 0xff or body[1] & 0xf8 != 0xe0:
                 raise ValueError("invalid register jump encoding")
-        if import_tail or (relative_jump and code == "LIFT_INVALID_BRANCH_TARGET"):
+        if direct_tail:
+            verify_direct_tail(image, owner, context, instruction, encoded, forge)
+        elif owner.recorded and context.get("opcode") == "JMP64m":
+            slot = direct_tail_slot(instruction, encoded)
+            if slot is not None and 0 <= slot <= 0xffffffff:
+                raise ValueError("direct IAT JMP lacks its slot")
+        elif import_tail or (relative_jump and code == "LIFT_INVALID_BRANCH_TARGET"):
             target = relative_jump_target(context["opcode"], instruction, encoded)
             if target != field(context, "branch_target", int):
                 raise ValueError("branch target disagrees with relative JMP")
@@ -273,11 +348,11 @@ def decode_diagnostic(raw):
     return diagnostic
 
 
-def parse_diagnostic(raw, image, selected, ir, resolve_callee=None, register_target=None):
+def parse_diagnostic(raw, image, selected, ir, resolve_callee=None, register_target=None, *, forge=None):
     diagnostic = decode_diagnostic(raw)
     kind = diagnostic["stage"], diagnostic["category"]
     if diagnostic["code"] not in FAILURE_KINDS.get(kind, ()):
         raise ValueError("unrecognized diagnostic stage, category and code combination")
     validate_context(diagnostic["context"], *kind, diagnostic["code"], image,
-                     selected, ir, resolve_callee, register_target)
+                     selected, ir, resolve_callee, register_target, forge)
     return diagnostic

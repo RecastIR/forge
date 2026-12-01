@@ -94,7 +94,21 @@ callback_done:
 .endm
 adapter init, InitializeCriticalSection
 adapter acquire, EnterCriticalSection
-adapter release, LeaveCriticalSection
+# Restore the original caller frame before the void service tail.
+.globl release
+.seh_proc release
+release:
+    pushq %rbx
+    .seh_pushreg %rbx
+    subq $32, %rsp
+    .seh_stackalloc 32
+    .seh_endprologue
+    movq %rcx, %rbx
+    movq %rbx, %rcx
+    addq $32, %rsp
+    popq %rbx
+    rex64 jmp *__imp_LeaveCriticalSection(%rip)
+.seh_endproc
 adapter retire, DeleteCriticalSection
 
 .section .CRT,"dw"

@@ -66,7 +66,7 @@ namespace forge::x86 {
                 if (const auto *external = call.external()) {
                     if (call.isTailJump() && !failedSite) {
                         readiness.tailTransfers.push_back(
-                            {function.entry, instruction, external->thunkRva.value(),
+                            {function.entry, instruction, external->thunkRva,
                              ExecutableImportTarget{external->slot, external->descriptor.name,
                                                     std::string(external->binding.name)}});
                     }

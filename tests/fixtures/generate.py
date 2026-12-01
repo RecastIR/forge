@@ -224,11 +224,11 @@ entry:
             "independent", "shared", "budget", "fault"])
         image("executable-branch-boundaries.exe", branch, entry="boundaries", link_flags=["KERNEL32.dll.lib"])
         import_tail = (sources / "executable-import-tail.s").read_text()
-        for name, root, setup in (("import-tail", "entry", ""), ("import-tail-terminal", "terminal_runner", ""),
+        for name, root, setup in (("import-tail", "entry", ""), ("import-tail-terminal", "terminal_runner", "relative_send = 1\n"),
                                   ("import-tail-callback-exit", "entry", "callback_exit = 1\n")):
             image(f"executable-{name}.exe", setup + import_tail, entry=root,
                   link_flags=["KERNEL32.dll.lib", "msvcrt.dll.lib"],
-                  exports=["send", "send_site", "fault_runner", "unbalanced", "clobber",
+                  exports=["send", "send_site", "fault_runner", "unbalanced", "clobber", "failed_adapter_caller",
                            "cleanup_site", "pivot_cleanup", "empty_cleanup_exit", "initialize", "init_list", "register_callback"])
         startup_info = (sources / "executable-startup-info.s").read_text()
         for variant in ("a", "w"):

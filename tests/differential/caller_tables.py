@@ -13,6 +13,14 @@ DWORD = dict(zip("rax rbx rcx rdx rsi rdi rsp rbp".split(), "eax ebx ecx edx esi
 DWORD.update({f"r{i}": f"r{i}d" for i in range(8, 16)})
 
 
+def recovery_contract(forge):
+    binary_dir = Path(forge).resolve().parent
+    helper = binary_dir / "tests/recovery_contract"
+    if helper.is_file():
+        return helper
+    return binary_dir.parent / "tests" / binary_dir.name / "recovery_contract"
+
+
 @dataclass(frozen=True)
 class ForwardCall:
     first: int
@@ -170,10 +178,6 @@ class CallerTables:
 
         # Use the PE layer solely for loader-written fields, permissions and fixups.
         # The disassembly, index bounds and signed table words above establish the edges.
-        binary_dir = Path(forge).resolve().parent
-        helper = binary_dir / "tests/recovery_contract"
-        if not helper.is_file():  # Multi-configuration CMake layout.
-            helper = binary_dir.parent / "tests" / binary_dir.name / "recovery_contract"
         ranges = [(self.caller.start, self.caller.end), *sorted(self.spans)]
         args = [hex(rva) for pair in ranges for rva in pair]
         if forward_target:
@@ -181,7 +185,7 @@ class CallerTables:
         if iat_slots:
             args.extend(["--iat-slots", *map(hex, sorted(iat_slots))])
         try:
-            result = subprocess.run([helper, "--check-dispatch-spans", self.image, *args],
+            result = subprocess.run([recovery_contract(forge), "--check-dispatch-spans", self.image, *args],
                                     capture_output=True, text=True, timeout=30)
         except (OSError, subprocess.SubprocessError) as error:
             raise ValueError(f"cannot verify caller PE evidence: {error}") from error

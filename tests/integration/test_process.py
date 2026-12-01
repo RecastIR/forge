@@ -243,7 +243,7 @@ class ProcessExecution(unittest.TestCase):
         getter = [("kernel32.dll", "GetLastError")]
         for name, fault in (("unbalanced", "guard 2"), ("clobber", "guard 3")):
             self.exercise("executable-import-tail", name, [(0, 0, fault)], imports=getter)
-        self.exercise("executable-import-tail", "unbalanced", [(0, 0, "Gruntime 4")],
+        self.exercise("executable-import-tail", "failed_adapter_caller", [(0, 0, "Gruntime 4")],
                       imports=getter, probe=True, fail_get=True)
 
     def test_return_slot_continuations(self):

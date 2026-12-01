@@ -5,7 +5,7 @@ import struct
 import sys
 import unittest
 
-from cli_case import Case, FIXTURES
+from cli_case import Case, FIXTURES, FORGE
 from pe_layout import Layout
 
 
@@ -94,6 +94,52 @@ class Imports(Case):
         ir = self.invoke_lift(self.patch("89c8 c3"))
         self.assertNotIn("@forge_rt_", ir)
         self.assertIn("@forge_lifted_with_runtime(", ir)
+
+    def test_direct_iat_tail_boundaries(self):
+        slot = self.slots["GetLastError"]
+        unsupported = "LIFT_UNSUPPORTED_CONTROL_FLOW"
+        for target in (self.root - 8, slot + 1):
+            ctx = self.invoke_lift(self.patch(("ff25", target)), reason="complete validated IAT", code=unsupported)
+            self.assertEqual((ctx["opcode"], ctx["iat_slot_rva"]), ("JMP64m", hex(target)))
+            self.assertNotIn("branch_target", ctx)
+        for raw in ("ff20", "ffe0", "ff2425 00000000"):
+            ctx = self.invoke_lift(self.patch(raw), reason="unsupported control transfer", code=unsupported)
+            self.assertNotIn("iat_slot_rva", ctx)
+        self.invoke_lift(self.patch(("67ff25", slot)), reason="prefix", code="LIFT_UNSUPPORTED_PREFIX")
+        writable = self.patch(("48ff25", slot))
+        flags = self.layout.section_header(self.root) + 36
+        struct.pack_into("<I", writable, flags, self.layout.u32(flags) | 0x80000000)
+        ctx = self.invoke_lift(writable, reason="mutable", code=unsupported, symbol="GetLastError")
+        self.assertEqual(ctx["bytes"], writable[self.code:self.code+7].hex())
+
+    def test_direct_tail_diagnostic_evidence(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
+        from lift_diagnostics import SelectedFunction, parse_diagnostic
+        sys.path.pop(0)
+        for prefix, slot in (("ff25", self.root - 8), ("48ff25", self.slots["SwitchToThread"])):
+            data = self.patch("90", (prefix, slot))
+            ctx = self.invoke_lift(data, reason="unsupported import" if prefix == "48ff25" else "validated IAT",
+                                   code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+            selected = SelectedFunction(self.root, int(ctx["end_rva"], 16), self.code, "exe", False)
+            args = (self.dir / "guest.exe", selected, self.output)
+            self.assertEqual(parse_diagnostic(self.lift_stderr, *args, forge=FORGE)["context"], ctx)
+            wrong = [dict(bytes=ctx["bytes"][:-2]), dict(iat_slot_rva=hex(slot + 1)),
+                     dict(branch_target=slot), dict(import_dll="another.dll"),
+                     dict(instruction_rva=hex(self.root), file_offset=self.code, bytes="90" + ctx["bytes"])]
+            if prefix == "48ff25":
+                wrong.append(dict(instruction_rva=hex(self.root + 2), file_offset=self.code + 2,
+                                  bytes=ctx["bytes"][2:]))
+            stripped = json.loads(self.lift_stderr)
+            for key in ("iat_slot_rva", "import_symbol", "import_dll"):
+                stripped["context"].pop(key, None)
+            with self.assertRaisesRegex(ValueError, "lacks its slot"):
+                parse_diagnostic((json.dumps(stripped) + "\n").encode(), *args, forge=FORGE)
+            for fields in wrong:
+                with self.subTest(prefix=prefix, forged=fields):
+                    report = json.loads(self.lift_stderr)
+                    report["context"].update(fields)
+                    with self.assertRaises(ValueError):
+                        parse_diagnostic((json.dumps(report) + "\n").encode(), *args, forge=FORGE)
 
     def test_direct_import_thunk_proofs(self):
         # The section contains file padding after its final recorded function. Expose
@@ -278,6 +324,15 @@ class Imports(Case):
         with self.assertRaisesRegex(ValueError, "IAT slot disagrees"):
             parse_diagnostic((json.dumps(parsed) + "\n").encode(), image, selected, self.output)
 
+        jump = self.patch(("48ff25", self.slots["GetLastError"]))
+        data[self.code:self.code+7] = jump[self.code:self.code+7]
+        ctx = self.invoke_lift(data, reason="another loader-written field", code="INVALID_PE")
+        parsed = parse_diagnostic(self.lift_stderr, image, selected, self.output, forge=FORGE)
+        self.assertEqual(parsed["context"], ctx)
+        parsed["context"]["import_descriptor_rva"] = hex(self.root)
+        with self.assertRaisesRegex(ValueError, "ownership"):
+            parse_diagnostic((json.dumps(parsed) + "\n").encode(), image, selected, self.output, forge=FORGE)
+
         other = self.descriptors + (20 if self.descriptor == self.descriptors else 0)
         owner = self.layout.directory(1)[0] + other - self.descriptors
         struct.pack_into("<Q", data, self.layout.file_offset(reloc) + size + 16, base + owner + 16)
@@ -354,7 +409,7 @@ class Imports(Case):
         hint = self.layout.u32(self.layout.file_offset(entry))
         for field in (entry, hint, self.layout.u32(self.descriptor + 12)):
             with self.subTest(field=field):
-                data = bytearray(original)
+                data = self.patch(("48ff25", target)) if field == hint else bytearray(original)
                 reloc = self.layout.file_offset(self.layout.directory(5)[0])
                 struct.pack_into("<I", data, self.layout.directories + 5*8+4, 12)
                 struct.pack_into("<IIHH", data, reloc, field & ~4095, 12, 0xa000 | (field & 4095), 0)

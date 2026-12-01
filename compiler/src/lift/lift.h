@@ -45,7 +45,9 @@ namespace forge {
     };
 
     struct ExecutableCall {
-        uint32_t callerRva, instructionRva, targetRva;
+        uint32_t callerRva, instructionRva;
+        // A direct IAT tail identifies its service entirely through imported.
+        std::optional<uint32_t> targetRva;
         std::optional<ExecutableImportTarget> imported = {};
     };
 

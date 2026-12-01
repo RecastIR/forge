@@ -8,6 +8,7 @@
 #include "llvm/ADT/STLExtras.h"
 #include "llvm/ADT/StringExtras.h"
 #include "llvm/Support/Endian.h"
+#include "llvm/Support/JSON.h"
 #include "llvm/Support/raw_ostream.h"
 
 #include <array>
@@ -717,6 +718,31 @@ namespace {
         check(found, "target lacks a relocated slot in the reported forward table");
     }
 
+    // Query only the PE binding index. The Python harness independently decodes the JMP.
+    llvm::json::Object importSlotEvidence(const fs::path &path, llvm::StringRef slotText) {
+        uint32_t rva = 0;
+        check(!slotText.getAsInteger(0, rva), "invalid import slot RVA");
+        const ParsedImage image(InputFile(path), ParsePolicy::FunctionAnalysis);
+        try {
+            if (const auto slot = image.importBindings().at(rva)) {
+                const auto &symbol = slot->symbol;
+                return llvm::json::Object{
+                    {"import_dll", slot->descriptor.name},
+                    {"import_symbol",
+                     symbol.ordinal ? "#" + std::to_string(*symbol.ordinal) : symbol.name}};
+            }
+        } catch (const InspectionError &error) {
+            if (const auto &owner = error.context.importOwnership) {
+                return llvm::json::Object{{"import_descriptor_rva", hex(owner->descriptorRva)},
+                                          {"import_ownership_reason", owner->reason}};
+            }
+            if (error.kind != FailureCode::InvalidPe) {
+                throw;
+            }
+        }
+        return {};
+    }
+
     // Check PE stability for the differential runner's independently disassembled caller.
     // The first interval is code. Each following interval is a relative table.
     void checkDispatchSpans(const fs::path &path, llvm::ArrayRef<char *> bounds) {
@@ -771,6 +797,11 @@ namespace {
 } // namespace
 
 int main(int argc, char **argv) try {
+    if (argc == 4 && llvm::StringRef(argv[1]) == "--import-slot") {
+        llvm::outs() << llvm::json::Value(importSlotEvidence(argv[2], argv[3])) << '\n';
+        return 0;
+    }
+
     if (argc >= 3 && llvm::StringRef(argv[1]) == "--check-dispatch-spans") {
         checkDispatchSpans(argv[2], llvm::ArrayRef(argv + 3, static_cast<size_t>(argc - 3)));
         return 0;

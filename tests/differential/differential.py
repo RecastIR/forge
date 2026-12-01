@@ -19,7 +19,7 @@ import time
 from build import CONDITIONS, FALLTHROUGH, direct_target, iat_call_slot, reachable_instructions, register_call_targets
 from caller_tables import CallerTables, ForwardCall, forward_call
 from comparison import describe, differences
-from lift_diagnostics import SelectedFunction, parse_diagnostic
+from lift_diagnostics import SelectedFunction, caller_decoder, parse_diagnostic
 from manifests import FIXTURE_ID, SUITE, field, load_catalog, unique_keys
 
 sys.path.insert(0, str(SUITE / "reference"))
@@ -137,38 +137,6 @@ def resolve_function(module, analysis, rva, description):
     return SelectedFunction(rva, end, offsets[0], module["image_kind"], relocated)
 
 
-def caller_decoder(image, begin, end):
-    bindir = subprocess.check_output(["cmake", "--log-level=ERROR", "-P",
-                                      SUITE.parents[1] / "cmake/llvm.cmake"], text=True, timeout=30)
-    tool = Path(bindir.strip()) / "llvm-objdump"
-    rows = {}
-    row = re.compile(r"^[ \t]*([0-9a-f]+):[ \t]+((?:[0-9a-f]{2} )*[0-9a-f]{2})[ \t]+(\S.*)$", re.MULTILINE)
-
-    def disassemble(first, limit):
-        # Include enough bytes to decode any instruction starting before the chunk limit.
-        stop = min(end, limit + 15)
-        listing = subprocess.check_output([tool, "-d", "--disassemble-zeroes", "--x86-asm-syntax=intel",
-                                           f"--start-address={first}", f"--stop-address={stop}", image],
-                                          text=True, timeout=30)
-        for address, raw, text in row.findall(listing):
-            address = int(address, 16)
-            following = address + len(bytes.fromhex(raw))
-            if first <= address < limit and following <= end:
-                rows[address] = (" ".join(text.split()), following)
-
-    disassemble(begin, end)
-
-    def decode(address):
-        if address not in rows:
-            # A branch can skip inline bytes whose linear disassembly hid the target.
-            disassemble(address, min(end, address + 256))
-        if address not in rows:
-            raise ValueError(f"no complete caller instruction at {address:#x}")
-        return rows[address]
-
-    return decode
-
-
 def verified_call_target(image, module, caller, site, forge, *, require_continuation,
                          reported_range=None, expected_target=None):
     base = int(field(module, "image_base_va", str), 16)
@@ -264,7 +232,7 @@ def resolve_leaf_window(module, analysis, image, rva, caller_rva, site, forge=DE
         end = start + min(section["raw_size"], section["virtual_size"])
         if start <= rva < end and section["permissions"].endswith("x"):
             return SelectedFunction(rva, min(end, limit), section["file_offset"] + rva - start,
-                                    module["image_kind"], False)
+                                    module["image_kind"], False, recorded=False)
     raise ValueError("inferred callee requires file-backed executable bytes")
 
 
@@ -322,7 +290,7 @@ def parse_lift_failure(raw, image, selected, ir, forge):
         module = read_json(work / "inspect.json")["modules"][0]
         return verified_call_target(image, module, owner, site, forge, require_continuation=False, **evidence)
 
-    return parse_diagnostic(raw, image, selected, ir, resolve_callee, register_target)
+    return parse_diagnostic(raw, image, selected, ir, resolve_callee, register_target, forge=forge)
 
 
 def native_differences(wanted, actual, harness, args):

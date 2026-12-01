@@ -39,6 +39,8 @@ cleanup_site:
     call write_byte
     cmpl $1, %eax
     jne failed
+    cmpl $2, write_returns(%rip)
+    jne failed
     movl $42, %eax
     jmp done
 failed:
@@ -69,8 +71,14 @@ write_byte:
     movq $0, 32(%rsp)
     movq $19, 40(%rsp)
     call send
+    incl write_returns(%rip)
+    cmpq $17, 24(%rsp)
+    jne write_failed
+    cmpq $19, 40(%rsp)
+    jne write_failed
     cmpl $1, 48(%rsp)
     je wrote
+write_failed:
     xorl %eax, %eax
 wrote:
     addq $64, %rsp
@@ -89,7 +97,11 @@ send:
     addq $32, %rsp
     popq %rbx
 send_site:
+.ifdef relative_send
     jmp WriteFile
+.else
+    jmp *__imp_WriteFile(%rip)
+.endif
     ud2
 .seh_endproc
 
@@ -111,7 +123,11 @@ init:
 .seh_proc register_callback
 register_callback:
     .seh_endprologue
+.ifdef callback_exit
+    jmp *__imp__onexit(%rip)
+.else
     jmp _onexit
+.endif
 .seh_endproc
 
 .seh_proc cleanup
@@ -127,7 +143,7 @@ cleanup:
 pivot_cleanup:
     .seh_endprologue
     addq $64, %rsp
-    jmp _cexit
+    jmp *__imp__cexit(%rip)
 .seh_endproc
 
 .seh_proc first
@@ -141,7 +157,7 @@ second:
     .seh_endprologue
 .ifdef callback_exit
     movl $57, %ecx
-    jmp ExitProcess
+    jmp *__imp_ExitProcess(%rip)
 .else
     movl $20, visits(%rip)
 .endif
@@ -165,7 +181,7 @@ terminal_runner:
 .seh_proc terminate
 terminate:
     .seh_endprologue
-    jmp ExitProcess
+    jmp *__imp_ExitProcess(%rip)
 .seh_endproc
 
 .seh_proc fault_runner
@@ -197,22 +213,36 @@ empty_cleanup_exit:
     jmp exit
 .seh_endproc
 
+.globl failed_adapter_caller
+.seh_proc failed_adapter_caller
+failed_adapter_caller:
+    subq $40, %rsp
+    .seh_stackalloc 40
+    .seh_endprologue
+    call unbalanced
+    # The probe prints a second G if an adapter failure resumes this caller.
+    call GetLastError
+    addq $40, %rsp
+    retq
+.seh_endproc
+
 .seh_proc unbalanced
 unbalanced:
     subq $16, %rsp
     .seh_stackalloc 16
     .seh_endprologue
-    jmp GetLastError
+    jmp *__imp_GetLastError(%rip)
 .seh_endproc
 .seh_proc clobber
 clobber:
     .seh_endprologue
     movl $7, %ebx
-    jmp GetLastError
+    jmp *__imp_GetLastError(%rip)
 .seh_endproc
 
 .data
 visits: .long 0
+write_returns: .long 0
 .section .rdata,"dr"
 written_byte: .ascii "W"
 continued_byte: .ascii "C"

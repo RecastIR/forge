@@ -280,9 +280,11 @@ namespace forge {
             const auto transferRows = [](const std::vector<ExecutableCall> &sites) {
                 llvm::json::Array rows;
                 for (const auto &call : sites) {
-                    llvm::json::Object row{{"caller_rva", hex(call.callerRva)},
-                                           {"instruction_rva", hex(call.instructionRva)},
-                                           {"target_rva", hex(call.targetRva)}};
+                    llvm::json::Object row{
+                        {"caller_rva", hex(call.callerRva)},
+                        {"instruction_rva", hex(call.instructionRva)},
+                        {"target_rva", call.targetRva ? llvm::json::Value(hex(*call.targetRva))
+                                                      : llvm::json::Value(nullptr)}};
                     if (const auto &service = call.imported) {
                         row["iat_slot_rva"] = hex(service->slot);
                         row["import_dll"] = service->dll;
@@ -469,7 +471,7 @@ namespace forge {
         }
 
         for (const auto &call : readiness.calls) {
-            out << "  " << hex(call.callerRva) << " calls " << hex(call.targetRva) << " at "
+            out << "  " << hex(call.callerRva) << " calls " << hex(call.targetRva.value()) << " at "
                 << hex(call.instructionRva) << '\n';
         }
 
@@ -480,8 +482,12 @@ namespace forge {
         }
 
         for (const auto &edge : readiness.tailTransfers) {
-            out << "  " << hex(edge.callerRva) << " tail-jumps to " << hex(edge.targetRva) << " at "
-                << hex(edge.instructionRva);
+            out << "  " << hex(edge.callerRva) << " tail-jumps";
+            if (edge.targetRva) {
+                out << " to " << hex(*edge.targetRva);
+            }
+
+            out << " at " << hex(edge.instructionRva);
             if (const auto &service = edge.imported) {
                 out << " (" << service->dll << '!' << service->name << " via IAT "
                     << hex(service->slot) << ')';

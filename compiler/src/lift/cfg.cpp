@@ -151,6 +151,10 @@ namespace forge::x86 {
                 return Flow::Indirect;
             }
 
+            if (recordedExtent && s.isDirectImportJump()) {
+                return Flow::TailJump;
+            }
+
             if (recordedExtent && s.isMemoryCall()) {
                 return Flow::Fallthrough;
             }
@@ -448,6 +452,8 @@ namespace forge::x86 {
                 s.flow = Flow::TerminalCall;
             } else if (classify && (s.isDirectCall() || s.isMemoryCall())) {
                 s.flow = classify(s, s.directCallTarget());
+            } else if (s.flow == Flow::TailJump) {
+                returned |= classify(s, {}) == Flow::Fallthrough;
             } else if (s.flow == Flow::Return) {
                 returned = true;
             } else if (s.flow == Flow::Indirect) {

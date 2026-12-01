@@ -66,6 +66,11 @@ namespace forge::x86 {
 
         bool isMemoryCall() const { return opcode == "CALL64m"; }
 
+        bool isDirectImportJump() const {
+            return opcode == "JMP64m" &&
+                   (bytes.starts_with("\xff\x25") || bytes.starts_with("\x48\xff\x25"));
+        }
+
         bool isRegisterCall() const { return opcode == "CALL64r"; }
 
         bool isRepeatedQwordStore() const { return opcode == "STOSQ" && bytes == "\xf3\x48\xab"; }

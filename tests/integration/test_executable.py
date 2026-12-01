@@ -1174,7 +1174,7 @@ class Readiness(Workspace):
             for site, target in ((root + 4, left), (root + 9, broken))])
 
     def test_import_tail_evidence(self):
-        original, symbols = bounded_fixture(image("import-tail"))
+        original, symbols = bounded_fixture(image("import-tail-terminal"))
         site = symbols["send_site"]
         layout = Layout(original)
         jump = layout.file_offset(site)
@@ -1210,13 +1210,23 @@ class Readiness(Workspace):
                 self.assertNotIn(hex(site), [row["instruction_rva"] for row in ctx["tail_transfers"]])
 
     def test_registration_tail_failure_ownership(self):
-        original, symbols = bounded_fixture(image("import-tail"))
+        for name in ("import-tail", "import-tail-callback-exit"):
+            with self.subTest(image=name):
+                self.check_registration_tail_failure(name)
+
+    def check_registration_tail_failure(self, name):
+        original, symbols = bounded_fixture(image(name))
         layout = Layout(original)
         register = symbols["register_callback"]
         start = layout.file_offset(register)
-        self.assertEqual(original[start], 0xe9)
-        thunk = register + 5 + struct.unpack_from("<i", original, start + 1)[0]
-        slot = thunk + 6 + struct.unpack_from("<i", original, layout.file_offset(thunk) + 2)[0]
+        thunk = None
+        if name == "import-tail":
+            self.assertEqual(original[start], 0xe9)
+            thunk = register + 5 + struct.unpack_from("<i", original, start + 1)[0]
+        jump = register if thunk is None else thunk
+        offset = layout.file_offset(jump)
+        self.assertEqual(original[offset:offset+2], b"\xff\x25")
+        slot = jump + 6 + struct.unpack_from("<i", original, offset + 2)[0]
         initialize, table = symbols["initialize"], symbols["init_list"]
         base, = struct.unpack_from("<Q", original, layout.opt + 24)
         for case in ("root", "callback", "missing"):
@@ -1234,7 +1244,7 @@ class Readiness(Workspace):
                 self.assertIn("unsupported import" if case == "missing" else "proven direct guest caller",
                               failure["message"])
                 ctx = failure["context"]
-                self.assertEqual((ctx["instruction_rva"], ctx["branch_target"], ctx["iat_slot_rva"],
+                self.assertEqual((ctx["instruction_rva"], ctx.get("branch_target"), ctx["iat_slot_rva"],
                                   ctx["import_dll"], ctx["import_symbol"]),
                                  (hex(register), thunk, hex(slot), "msvcrt.dll", symbol))
                 if case != "root":
@@ -2772,13 +2782,22 @@ class Console(Workspace):
                 for edge in ctx["tail_transfers"]:
                     site = int(edge["instruction_rva"], 16)
                     start = layout.file_offset(site)
-                    opcode, size = (0xeb, 1) if edge["import_symbol"] == "_cexit" else (0xe9, 4)
-                    self.assertEqual(data[start], opcode)
-                    target = site + 1 + size + int.from_bytes(data[start+1:start+1+size], "little", signed=True)
-                    thunk = layout.file_offset(target)
-                    self.assertEqual(data[thunk:thunk+2], b"\xff\x25")
-                    slot = target + 6 + struct.unpack_from("<i", data, thunk + 2)[0]
-                    self.assertEqual((edge["target_rva"], edge["iat_slot_rva"]), (hex(target), hex(slot)))
+                    if data[start] in (0xeb, 0xe9):
+                        size = 1 if data[start] == 0xeb else 4
+                        target = site + 1 + size + int.from_bytes(data[start+1:start+1+size], "little", signed=True)
+                        self.assertEqual(edge["target_rva"], hex(target))
+                        jump = target
+                    else:
+                        self.assertIsNone(edge["target_rva"])
+                        jump = site
+                    offset = layout.file_offset(jump)
+                    self.assertEqual(data[offset:offset+2], b"\xff\x25")
+                    slot = jump + 6 + struct.unpack_from("<i", data, offset + 2)[0]
+                    self.assertEqual(edge["iat_slot_rva"], hex(slot))
+                direct = {edge["import_symbol"] for edge in ctx["tail_transfers"] if edge["target_rva"] is None}
+                expected_direct = {"import-tail": {"WriteFile"}, "import-tail-terminal": {"ExitProcess"},
+                                   "import-tail-callback-exit": {"WriteFile", "_onexit", "ExitProcess"}}
+                self.assertEqual(direct, expected_direct[name])
                 symbols = {edge["import_symbol"] for edge in ctx["tail_transfers"]}
                 wanted = {"WriteFile"}
                 if name != "import-tail-terminal":
@@ -2787,13 +2806,27 @@ class Console(Workspace):
                     wanted.add("ExitProcess")
                 self.assertEqual(symbols, wanted)
 
-        pe = image("import-tail")
-        data, symbols = bounded_fixture(pe)
+                run(CONTRACT, "--guest-base", "0x180000000", image(name), self.output,
+                    OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
+
+                # Darwin exposes only eight exit bits. The process result retains the full guest value.
+                obj = self.dir / "tail.o"
+                run(CONTRACT, "--guest-base", "0x180000000", image(name), "--object", obj, OPT, LLC, check=True)
+                _, runtime, sdk, *flags = LINK
+                run("/usr/bin/xcrun", "--sdk", sdk, "clang++", "-arch", "arm64", *flags,
+                    PROCESS_HARNESS, obj, runtime, "-o", self.output, check=True)
+                with tempfile.TemporaryFile() as output:
+                    tagged = subprocess.run([self.output, "run", "0", "0"], stdout=output,
+                                            stderr=subprocess.PIPE, timeout=10, check=True)
+                    self.assertEqual(tagged.stderr, b"")
+                    output.seek(0)
+                    self.assertEqual(output.read().splitlines()[-1],
+                                     b"return 42" if name == "import-tail" else b"exit 57")
+
+        data, symbols = bounded_fixture(image("import-tail"))
         layout = Layout(data)
-        run(CONTRACT, "--guest-base", "0x180000000", pe, self.output,
-            OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
-        result = self.program()
-        self.assertEqual((result.returncode, result.stdout, result.stderr), IMPORT_TAIL["import-tail"])
 
         for case, expected in (
                 ("fault_runner", (125, b"W", b"forge: guest memory fault address=0x70000fd0 access=1 reason=4\n")),
@@ -2903,7 +2936,15 @@ class Console(Workspace):
 
     def test_critical_section_lifecycle(self):
         pe = FIXTURES / "critical-section.exe"
-        self.compile(pe)
+        ctx = self.compile(pe)["context"]
+        edge, = ctx["tail_transfers"]
+        data = pe.read_bytes()
+        site = int(edge["instruction_rva"], 16)
+        offset = Layout(data).file_offset(site)
+        self.assertEqual(data[offset-1:offset+3], bytes.fromhex("5b 48 ff 25"))
+        slot = site + 7 + struct.unpack_from("<i", data, offset + 3)[0]
+        self.assertEqual((edge["target_rva"], edge["iat_slot_rva"], edge["import_symbol"]),
+                         (None, hex(slot), "LeaveCriticalSection"))
         result = self.program()
         self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
         run(CONTRACT, "--guest-base", "0x180000000", pe, self.output, OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)

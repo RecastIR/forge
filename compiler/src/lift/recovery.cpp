@@ -525,7 +525,7 @@ namespace forge::x86 {
                     (step.isMemoryCall() && !operands.ripRva(step, 0))) {
                     return tableFlow(rva, active, step);
                 }
-                return step.isMemoryCall() || step.registerImportSlot
+                return step.isMemoryCall() || step.isDirectImportJump() || step.registerImportSlot
                            ? importFlow(rva, active, step)
                            : guestCallFlow(rva, step, target);
             };
@@ -818,7 +818,7 @@ namespace forge::x86 {
                     const auto target = operands.ripRva(step, 0);
                     if (!target || !std::in_range<uint32_t>(*target)) {
                         step.reject(FailureCode::UnsupportedControlFlow,
-                                    "expected RIP-relative call through a mapped IAT slot");
+                                    "expected RIP-relative transfer through a mapped IAT slot");
                     }
 
                     operands.decodeAddress(step, 0, true);
@@ -851,7 +851,8 @@ namespace forge::x86 {
                 const auto *producer = std::exchange(previous, &step);
                 const auto found = resolutions.find(step.rva);
                 if (found != resolutions.end() &&
-                    (step.isMemoryCall() || step.forwardTableCandidate || step.registerImportSlot ||
+                    (step.isMemoryCall() || step.isDirectImportJump() ||
+                     step.forwardTableCandidate || step.registerImportSlot ||
                      std::holds_alternative<ExternalCallTarget>(found->second))) {
                     const auto &resolution = found->second;
 
