@@ -79,7 +79,7 @@ proc \name\()_helper
     finish
 .endm
 
-# The root-to-wrapper call contributes the last edge of each ancestry walk.
+# Each ancestry walk counts one root-to-wrapper edge in addition to the wrapper calls.
 ancestry ancestry_at, 255
 ancestry ancestry_over, 256
 
@@ -121,11 +121,6 @@ decision 8, fresh_helper
 
 proc fresh_helper
     arms fresh, 1
-    finish
-
-proc fresh_root
-    movl $1, %edx
-    call fresh_helper
     finish
 
 proc staged_root

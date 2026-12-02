@@ -239,7 +239,7 @@ entry:
                           for suffix in ("", "_decision", "_selected", "_alternate", "_call")]
         image("executable-call-input-limits.exe", limits, entry="replay_root",
               exports=[*boundary_exports, *replay_exports, "replay_root", "replay_conflict",
-                       "fresh_root", "fresh_helper", "fresh_compare", "fresh_decision",
+                       "fresh_helper", "fresh_compare", "fresh_decision",
                        "fresh_selected", "fresh_alternate", "selected_marker", "alternate_marker"])
         staged_exports = ["staged_root", "staged_root_definition", "staged_root_call",
                           "staged_dependency_call", "staged_caller_call", "staged_helper",

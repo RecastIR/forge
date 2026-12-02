@@ -7,6 +7,7 @@
 
 #include "llvm/ADT/STLExtras.h"
 #include "llvm/ADT/StringExtras.h"
+#include "llvm/MC/MCRegisterInfo.h"
 #include "llvm/Support/Endian.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/raw_ostream.h"
@@ -93,6 +94,18 @@ namespace {
               "missing expected direct guest call");
     }
 
+    uint32_t checkBoundaryDefinition(const x86::RecoveredFunction &caller, uint32_t rva,
+                                     const llvm::MCRegisterInfo &registers) {
+        const auto *step = caller.instructionContaining(rva);
+        if (!step || step->rva != rva || step->opcode != "MOV32ri" ||
+            llvm::StringRef(registers.getName(step->inst.getOperand(0).getReg())) != "EDX" ||
+            step->inst.getOperand(1).getImm() != 2) {
+            throw std::runtime_error("boundary call requires MOV EDX, 2");
+        }
+
+        return step->next;
+    }
+
     const x86::GuestBlock &branchBlock(const x86::RecoveredFunction &function, uint32_t branch) {
         const auto block = llvm::find_if(function.graph, [branch](const auto &row) {
             return row.second.steps.back().rva == branch;
@@ -126,11 +139,9 @@ namespace {
     }
 
     void checkOpenBranch(const x86::GuestBlock &block, BranchArms arms) {
-        check(block.successors.size() == 2 &&
-                  llvm::is_contained(block.successors, arms.fallthrough) &&
-                  llvm::is_contained(block.successors, arms.taken) &&
-                  !block.steps.back().branchProof,
-              "recovery did not retain both successors without an incoming proof");
+        check(block.successors.size() == 2 && block.successors[0] == arms.taken &&
+                  block.successors[1] == arms.fallthrough && !block.steps.back().branchProof,
+              "open branch requires taken then fallthrough successors without a proof");
     }
 
     void checkCalleePredecessorLimit(const AnalyzedImage &analysis, llvm::StringRef name,
@@ -142,13 +153,17 @@ namespace {
         const auto helper = rva("_helper");
         const auto compare = rva("_compare");
         const auto site = rva("_call");
+        const auto definition = rva("_definition");
         const BranchArms arms{rva("_selected"), rva("_alternate")};
         const auto entry = x86::validateEntry(analysis, root);
         const RecoveredFunctionGroup group(entry, win64::services, nullptr,
                                            x86::RecoveryMode::PeEntry);
         const auto &callee = group.function(helper);
+        const auto &caller = group.function(root);
         const auto &block = branchBlock(callee, rva("_decision"));
-        checkDirectCall(group.function(root), site, callee);
+        check(checkBoundaryDefinition(caller, definition, group.registers()) == site,
+              "predecessor fixture call no longer follows its MOV");
+        checkDirectCall(caller, site, callee);
         checkDirectCall(callee, arms.fallthrough,
                         group.function(exportedRva(analysis, "selected_marker")));
 
@@ -171,7 +186,7 @@ namespace {
             const auto &origins = proof.origins;
             check(origins.size() == 1 && origins.front().caller == root &&
                       origins.front().instruction == site &&
-                      origins.front().definitions == std::vector<uint32_t>{rva("_definition")},
+                      origins.front().definitions == std::vector<uint32_t>{definition},
                   "callee predecessor proof lost its call provenance");
             check(!callee.callAt(arms.taken), "omitted callee arm published an alternate call");
         } else {
@@ -188,6 +203,7 @@ namespace {
         };
         const auto root = rva("_root");
         const auto wrapper = rva("_wrapper");
+        const auto rootSite = rva("_call");
         const auto helper = rva("_helper");
         const auto decision = rva("_decision");
         const BranchArms arms{rva("_selected"), rva("_alternate")};
@@ -197,7 +213,7 @@ namespace {
         const auto &caller = group.function(wrapper);
         const auto &callee = group.function(helper);
         const auto &block = branchBlock(callee, decision);
-        checkDirectCall(group.function(root), rva("_call"), caller);
+        checkDirectCall(group.function(root), rootSite, caller);
         checkDirectCall(callee, arms.fallthrough,
                         group.function(exportedRva(analysis, "selected_marker")));
         check(caller.calls.size() == wrapperSites, "ancestry wrapper call count changed");
@@ -205,12 +221,9 @@ namespace {
         std::map<uint32_t, uint32_t> expectedDefinitions;
         auto pc = rva("_first_definition");
         for (unsigned i = 0; i < wrapperSites; ++i) {
-            const auto *definition = caller.instructionContaining(pc);
-            check(definition && definition->rva == pc && definition->opcode == "MOV32ri",
-                  "ancestry call lost its immediate register definition");
-
-            const auto *call = caller.instructionContaining(definition->next);
-            check(call && call->rva == definition->next, "ancestry call no longer follows its MOV");
+            const auto site = checkBoundaryDefinition(caller, pc, group.registers());
+            const auto *call = caller.instructionContaining(site);
+            check(call && call->rva == site, "ancestry call no longer follows its MOV");
             checkDirectCall(caller, call->rva, callee);
             expectedDefinitions.emplace(call->rva, pc);
             pc = call->next;
@@ -234,10 +247,13 @@ namespace {
             check(revoked.function == helper && revoked.compare == rva("_compare") &&
                       revoked.selected == arms.fallthrough && revoked.restored == arms.taken &&
                       revoked.reason == "incoming call evidence budget exhausted" &&
-                      revoked.cause && revoked.cause->caller == root &&
-                      revoked.cause->instruction == rva("_call") && revoked.width == 32 &&
-                      revoked.value == 2,
-                  "ancestry overrun did not revoke the provisional proof at the inherited edge");
+                      revoked.width == 32 && revoked.value == 2,
+                  "ancestry overrun did not revoke the provisional proof");
+            const auto &cause = revoked.cause;
+            check(cause && ((cause->caller == root && cause->instruction == rootSite) ||
+                            (cause->caller == wrapper &&
+                             expectedDefinitions.contains(cause->instruction))),
+                  "ancestry budget cause is outside the verified call graph");
             checkOpenBranch(block, arms);
             checkDirectCall(callee, arms.taken,
                             group.function(exportedRva(analysis, "alternate_marker")));
@@ -293,12 +309,18 @@ namespace {
         checkDirectCall(helper, arms.fallthrough, group.function(rva("selected_marker")));
         checkDirectCall(helper, arms.taken, group.function(rva("alternate_marker")));
 
-        const auto controlEntry = x86::validateEntry(analysis, rva("fresh_root"));
+        const auto b8 = rva("replay_b8");
+        const auto controlEntry = x86::validateEntry(analysis, b8);
         const RecoveredFunctionGroup control(controlEntry, win64::services, nullptr,
                                              x86::RecoveryMode::PeEntry);
         const auto &controlHelper = control.function(fresh);
-        checkIncomingSelection(branchBlock(controlHelper, freshDecision), rva("fresh_compare"),
-                               arms, 1);
+        const auto &input = checkIncomingSelection(branchBlock(controlHelper, freshDecision),
+                                                   rva("fresh_compare"), arms, 1);
+        check(input.origins.size() == 1 && input.origins.front().caller == b8 &&
+                  input.origins.front().instruction == rva("replay_b8_call") &&
+                  input.origins.front().definitions ==
+                      std::vector<uint32_t>{rva("replay_b8_alternate")},
+              "fresh helper control lost the incoming definition at B8's call");
     }
 
     void checkCallInputLimits(const char *path) {

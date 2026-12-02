@@ -2168,8 +2168,16 @@ class Console(Workspace):
                         self.assertIn("callback", revoked["reason"])
 
     def test_call_input_replay_native(self):
-        report = self.compile(image("call-input-limits"))
+        pe = image("call-input-limits")
+        _, symbols = bounded_fixture(pe)
+        report = self.compile(pe)
         self.assertEqual(report["code"], "EXECUTABLE_READY")
+        ctx = report["context"]
+        self.assertEqual(ctx["entry_rva"], hex(symbols["replay_root"]))
+        self.assertIn((hex(symbols["replay_b8"]), hex(symbols["replay_b8_decision"])), [
+            (row["function_rva"], row["instruction_rva"]) for row in ctx["revoked_branch_proofs"]
+            if row["reason"] == "recovery replay budget exhausted"
+        ])
         result = self.program()
         self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
 
