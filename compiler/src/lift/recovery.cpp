@@ -1,8 +1,12 @@
 #include "lift/recovery.h"
+#include "lift/bounded_table.h"
+#include "lift/call_inputs.h"
 
 #include "analysis/analysis.h"
 #include "forge/guest_range.h"
 #include "lift/asm_info.h"
+#include "lift/guarded_call.h"
+#include "lift/initializer_table.h"
 #include "lift/jump_table.h"
 #include "lift/leaf_recovery.h"
 
@@ -11,9 +15,11 @@
 #include "llvm/MC/MCInstrInfo.h"
 #include "llvm/MC/MCRegisterInfo.h"
 #include "llvm/MC/MCSubtargetInfo.h"
+#include "llvm/Support/Endian.h"
 #include "llvm/Support/TargetSelect.h"
 
 #include <algorithm>
+#include <exception>
 #include <mutex>
 #include <utility>
 
@@ -81,9 +87,14 @@ namespace forge::x86 {
         constexpr StringLiteral invalidFunctionStart =
             "expected an exact, valid, unambiguous discovered function start";
 
-        std::optional<MappedRange> validateFunction(const AnalyzedImage &analysis, uint32_t rva,
-                                                    const RelocationIndex &relocations,
-                                                    FailureContext &location) {
+        struct RecordedCode {
+            const FunctionRange &range;
+            MappedRange code;
+        };
+
+        std::optional<RecordedCode> validateFunction(const AnalyzedImage &analysis, uint32_t rva,
+                                                     const RelocationIndex &relocations,
+                                                     FailureContext &location) {
             const auto &functions = analysis.functions();
             auto it = llvm::lower_bound(functions, rva, [](const auto &function, uint32_t address) {
                 return function.record.begin < address;
@@ -139,17 +150,23 @@ namespace forge::x86 {
                             "function bytes overlap base relocation at " + hex(rel->rva));
             }
 
-            return code;
+            return RecordedCode{*it, *code};
         }
 
-        std::optional<MappedRange> validateCallee(const AnalyzedImage &analysis,
-                                                  const RelocationIndex &relocations,
-                                                  const Step &step, uint32_t target) {
+        std::optional<RecordedCode> validateCallee(const AnalyzedImage &analysis,
+                                                   const RelocationIndex &relocations,
+                                                   const Step &step, uint32_t target) {
             const auto *section = analysis.image().sectionAtRva(target);
 
+            const auto invalid = step.flow == Flow::TailJump ? FailureCode::InvalidBranchTarget
+                                                             : FailureCode::InvalidCallTarget;
             if (!section || section->permissions[2] != 'x') {
-                step.reject(FailureCode::InvalidCallTarget,
-                            "call target outside executable image sections", target);
+                step.reject(invalid, "target outside executable image sections", target);
+            }
+
+            if (step.flow == Flow::TailJump && !section->immutable()) {
+                step.reject(FailureCode::UnsupportedControlFlow,
+                            "tail jump requires immutable target code", target);
             }
 
             FailureContext location;
@@ -157,32 +174,119 @@ namespace forge::x86 {
                 return validateFunction(analysis, target, relocations, location);
             } catch (const InspectionError &error) {
                 const auto kind = failureKind(error.kind).category == "invalid_input"
-                                      ? FailureCode::InvalidCallTarget
+                                      ? invalid
                                       : FailureCode::UnsupportedControlFlow;
                 step.reject(kind, error.what(), target);
             }
         }
 
+        // A guest call needs an entry here only if its target failed admission. Replay that
+        // error at publication so earlier call sites remain available to diagnostics.
+        using CallResolutions =
+            std::map<uint32_t,
+                     std::variant<ExternalCallTarget, BoundedTableCall, std::exception_ptr>>;
+
+        struct FunctionDiscovery {
+            FunctionDiscovery(uint32_t rva, MappedRange code, const MCDisassembler &dis,
+                              const MCInstrInfo &instructions, JumpTableReader &tables,
+                              bool registerImports, BranchEvaluator &branches,
+                              CallInputAnalysis &inputs)
+                : code(code), cfg(code.bytes, rva, dis, instructions, tables, registerImports,
+                                  branches, inputs) {}
+
+            MappedRange code;
+            RecordedCFG cfg;
+            CallResolutions resolutions;
+            std::set<uint32_t> inputSites;
+
+            void validateInputs() {
+                cfg.validateInputPaths();
+                for (auto site : inputSites) {
+                    cfg.refreshCallInputs(site);
+                }
+            }
+
+            unsigned remainingTableEntries = 4096;
+            std::exception_ptr failure;
+            bool mayReturn = false;
+            std::vector<CallLocation> waiting;
+        };
+
         struct GroupDiscovery {
+            GroupDiscovery(const ValidatedEntry &entry,
+                           std::span<const win64::ServiceBinding> services,
+                           std::map<uint32_t, RecoveredFunction> &functions,
+                           const MCDisassembler &dis, const MCInstrInfo &instructions,
+                           const MCRegisterInfo &regs, RecoveryMode mode,
+                           ImportBindingObserver onImportBinding, CallInputAnalysis &inputs)
+                : entry(entry), services(services), functions(functions), dis(dis),
+                  instructions(instructions), regs(regs), tables(entry.analysis.image(), regs),
+                  branches(entry.analysis.image(), pointerInitialization), operands(regs, 0),
+                  mode(mode), onImportBinding(onImportBinding), inputs(inputs) {}
+
             const ValidatedEntry &entry;
             std::span<const win64::ServiceBinding> services;
             std::map<uint32_t, RecoveredFunction> &functions;
-            std::map<uint32_t, MappedRange> pending;
+            std::set<uint32_t> pending;
             std::map<uint32_t, const ResolvedCallSite *> deferred;
 
+            const MCDisassembler &dis;
+            const MCInstrInfo &instructions;
+            const MCRegisterInfo &regs;
+            JumpTableReader tables;
+            std::optional<ImageInitialization> pointerInitialization;
+            BranchEvaluator branches;
+            std::map<uint32_t, FunctionDiscovery> staging;
+            std::set<uint32_t> ready, leafCandidates;
+            std::map<uint32_t, const ResolvedCallSite *> callbackSources;
             const InstructionOperands operands;
+            RecoveryMode mode;
+            ImportBindingObserver onImportBinding;
+            CallInputAnalysis &inputs;
             std::optional<std::vector<RvaRange>> loaderWrites;
+            std::optional<std::vector<RvaRange>> recordedRanges;
+            std::set<uint32_t> thunkStarts;
+            std::vector<RvaRange> tableData;
+            std::map<uint32_t, const ResolvedCallSite *> tableSources;
 
             ArrayRef<RvaRange> loaderWrittenRanges();
+            ArrayRef<RvaRange> functionRanges();
+            RegisterCallEvidence pointerTarget(const Step &step, GuardedPointerCall proof);
             std::optional<uint64_t> firstLoaderWrite(uint32_t start, const MappedRange &code);
             void checkCalledExtent(uint32_t target, const MappedRange &code, const Step &step);
-            void validateCallEvidence(const RecoveredFunction &caller, const Step &call,
-                                      int64_t target);
-            ExternalCallTarget bindImport(const RecoveredFunction &caller, const Step &step);
-            bool schedule(uint32_t target, const Step &step);
-            void scanCalls(RecoveredFunction &caller, const GuestBlock &block);
-            void run(const MCDisassembler &dis, const MCInstrInfo &instructions,
-                     const MCRegisterInfo &regs);
+            void validateCallEvidence(uint32_t caller, const MappedRange &code, const Step &call,
+                                      std::optional<int64_t> target);
+            ExternalCallTarget bindImport(uint32_t caller, const MappedRange &code,
+                                          const Step &step, uint32_t slot);
+            std::optional<ExternalCallTarget> bindImportThunk(uint32_t caller, const Step &step,
+                                                              uint32_t target);
+            std::optional<RecordedCode> calleeCode(uint32_t target, const Step &step);
+            void validateTailTarget(uint32_t target, const Step &step,
+                                    const std::optional<RecordedCode> &code);
+            bool schedule(uint32_t target, const Step &step, const CallResolutions &resolutions);
+            void stage(uint32_t rva, MappedRange code);
+            Flow guestCallFlow(uint32_t caller, const Step &step, std::optional<int64_t> target);
+            Flow stageGuestTarget(uint32_t caller, const Step &step, std::optional<int64_t> target);
+            bool advance(uint32_t rva, FunctionDiscovery &active);
+            void resumeCallers(FunctionDiscovery &callee);
+            void discoverReturns();
+            void publishImport(RecoveredFunction &caller, const GuestBlock &block, const Step &step,
+                               const ExternalCallTarget &service,
+                               InitializerRecovery &initializers);
+            void admitCallback(const ResolvedCallSite &site, const Step &step, uint32_t rva);
+            void scanCalls(RecoveredFunction &caller, const GuestBlock &block,
+                           const CallResolutions &resolutions, InitializerRecovery &initializers);
+            Flow admitTableTarget(uint32_t caller, const Step &step, const BoundedTableCall &table,
+                                  uint32_t target);
+            Flow tableFlow(uint32_t caller, FunctionDiscovery &active, const Step &step);
+            Flow importFlow(uint32_t rva, FunctionDiscovery &caller, const Step &step);
+            std::vector<ResolvedCallSite *> forwardedRegistrations;
+
+            void resolveRegistrationOrigin(ResolvedCallSite &site,
+                                           const ResolvedCallSite &incoming);
+            void resolveForwardedRegistrations();
+            void validateRegistrationOrigins() const;
+            void run();
         };
 
         ArrayRef<RvaRange> GroupDiscovery::loaderWrittenRanges() {
@@ -191,6 +295,13 @@ namespace forge::x86 {
             }
 
             return *loaderWrites;
+        }
+
+        ArrayRef<RvaRange> GroupDiscovery::functionRanges() {
+            if (!recordedRanges) {
+                recordedRanges = recordedFunctionRanges(entry.analysis);
+            }
+            return *recordedRanges;
         }
 
         std::optional<uint64_t> GroupDiscovery::firstLoaderWrite(uint32_t start,
@@ -212,7 +323,47 @@ namespace forge::x86 {
             }
         }
 
-        bool GroupDiscovery::schedule(uint32_t target, const Step &step) {
+        std::optional<RecordedCode> GroupDiscovery::calleeCode(uint32_t target, const Step &step) {
+            const auto code = validateCallee(entry.analysis, entry.relocations, step, target);
+
+            if (code) {
+                checkCalledExtent(target, code->code, step);
+                return code;
+            }
+
+            if (const auto &table = entry.analysis.module().exceptions;
+                table && table->trailingBytes()) {
+                step.reject(
+                    FailureCode::UnsupportedControlFlow,
+                    "insufficient evidence for leaf recovery: partial runtime function record",
+                    target);
+            }
+
+            return {};
+        }
+
+        void GroupDiscovery::validateTailTarget(uint32_t target, const Step &step,
+                                                const std::optional<RecordedCode> &code) {
+            if (!code) {
+                const auto recorded = rangesIn(functionRanges(), {target, uint64_t(target) + 1});
+                step.reject(FailureCode::UnsupportedControlFlow,
+                            recorded.empty()
+                                ? "tail jump requires an unwind-backed function entry"
+                                : "tail jump enters the interior of a recorded function",
+                            target);
+            }
+
+            const StableMetadata stable{entry.analysis.image(), entry.relocations,
+                                        loaderWrittenRanges()};
+            if (!stable.containsUnwindRecord(code->range)) {
+                step.reject(FailureCode::UnsupportedControlFlow,
+                            "tail jump requires stable target function table and unwind metadata",
+                            target);
+            }
+        }
+
+        bool GroupDiscovery::schedule(uint32_t target, const Step &step,
+                                      const CallResolutions &resolutions) {
             // The selected root was seeded without an incoming call. A recursive call
             // can reach it before the root's final extent check.
             if (target == entry.rva) {
@@ -220,67 +371,402 @@ namespace forge::x86 {
                 return true;
             }
 
-            if (functions.contains(target) || pending.contains(target)) {
-                return true;
+            if (const auto failed = resolutions.find(step.rva);
+                failed != resolutions.end() &&
+                std::holds_alternative<std::exception_ptr>(failed->second)) {
+                std::rethrow_exception(std::get<std::exception_ptr>(failed->second));
             }
 
-            const auto code = validateCallee(entry.analysis, entry.relocations, step, target);
-            if (!code) {
-                const auto &table = entry.analysis.module().exceptions;
-                if (table && table->trailingBytes()) {
-                    step.reject(
-                        FailureCode::UnsupportedControlFlow,
-                        "insufficient evidence for leaf recovery: partial runtime function record",
-                        target);
-                }
-
+            if (leafCandidates.contains(target)) {
                 return false;
             }
 
-            checkCalledExtent(target, *code, step);
-            pending.emplace(target, *code);
+            if (!functions.contains(target)) {
+                pending.insert(target);
+            }
+
             return true;
         }
 
-        void GroupDiscovery::validateCallEvidence(const RecoveredFunction &caller, const Step &call,
-                                                  int64_t target) {
+        void GroupDiscovery::stage(uint32_t rva, MappedRange code) {
+            staging.try_emplace(rva, rva, code, dis, instructions, tables,
+                                mode == RecoveryMode::PeEntry, branches, inputs);
+            ready.insert(rva);
+        }
+
+        RegisterCallEvidence GroupDiscovery::pointerTarget(const Step &step,
+                                                           GuardedPointerCall proof) {
             const auto &image = entry.analysis.image();
-            if (image.advertisesDynamicRelocations() || !caller.code.section.immutable()) {
-                call.reject(
-                    FailureCode::UnsupportedControlFlow,
-                    "cannot prove a stable indirect call in mutable or dynamically relocated code",
-                    target);
+            if (!pointerInitialization) {
+                pointerInitialization = image.imageInitialization();
+            }
+            return {guardedCallTarget(step, proof.slot, image, *pointerInitialization),
+                    proof.producer};
+        }
+
+        Flow GroupDiscovery::guestCallFlow(uint32_t caller, const Step &step,
+                                           std::optional<int64_t> immediate) try {
+            return stageGuestTarget(caller, step, immediate);
+        } catch (const InspectionError &) {
+            staging.at(caller).resolutions.emplace(step.rva, std::current_exception());
+            return Flow::Fallthrough;
+        }
+
+        Flow GroupDiscovery::stageGuestTarget(uint32_t caller, const Step &step,
+                                              std::optional<int64_t> immediate) {
+            int64_t target;
+            if (immediate) {
+                target = *immediate;
+            } else if (step.guardedPointerCall) {
+                target = pointerTarget(step, *step.guardedPointerCall).target;
+            } else {
+                step.reject(FailureCode::LiftingInternal, "guest call lacks target evidence");
+            }
+            const bool tail = step.flow == Flow::TailJump;
+            if (step.isRegisterCall() || tail) {
+                validateCallEvidence(caller, staging.at(caller).code, step, target);
+            }
+
+            if (target < 0 || target > UINT32_MAX) {
+                step.reject(step.flow == Flow::TailJump ? FailureCode::UnsupportedControlFlow
+                                                        : FailureCode::InvalidCallTarget,
+                            "transfer target outside the guest RVA space", target);
+            }
+
+            const auto address = static_cast<uint32_t>(target);
+            const bool known = staging.contains(address) || functions.contains(address) ||
+                               leafCandidates.contains(address);
+            if (tail || !known) {
+                const auto code = calleeCode(address, step);
+                if (!code && (tail || step.isDirectCall())) {
+                    if (const auto service = bindImportThunk(caller, step, address)) {
+                        staging.at(caller).resolutions.emplace(step.rva, *service);
+                        return service->binding.control == win64::Control::Terminates
+                                   ? Flow::TerminalCall
+                                   : Flow::Fallthrough;
+                    }
+                }
+
+                if (tail) {
+                    validateTailTarget(address, step, code);
+                }
+
+                if (!code) {
+                    leafCandidates.insert(address);
+                    return Flow::Fallthrough;
+                }
+
+                if (!known) {
+                    stage(address, code->code);
+                }
+            }
+
+            if (leafCandidates.contains(address)) {
+                return Flow::Fallthrough;
+            }
+
+            inputs.admit(address, caller, step.rva);
+            auto &source = staging.at(caller);
+            if (source.inputSites.insert(step.rva).second) {
+                source.cfg.refreshCallInputs(step.rva);
+            }
+
+            // An initializer can call a body whose return proof is already published.
+            if (const auto published = functions.find(address); published != functions.end()) {
+                return published->second.mayReturn ? Flow::Fallthrough : Flow::TerminalCall;
+            }
+
+            if (address == entry.rva) {
+                checkCalledExtent(address, entry.code, step);
+            }
+
+            auto &callee = staging.at(address);
+            if (callee.mayReturn) {
+                return Flow::Fallthrough;
+            }
+
+            callee.waiting.push_back({caller, step.rva});
+            return Flow::TerminalCall;
+        }
+
+        Flow GroupDiscovery::admitTableTarget(uint32_t caller, const Step &step,
+                                              const BoundedTableCall &table, uint32_t target) try {
+            const auto &image = entry.analysis.image();
+            const auto *section = image.sectionAtRva(target);
+            if (!section || !section->immutable() || section->permissions[2] != 'x') {
+                step.reject(FailureCode::InvalidCallTarget,
+                            "bounded table target outside immutable executable code at table " +
+                                hex(table.originRva()),
+                            target);
+            }
+            const auto code = calleeCode(target, step);
+            if (code && !StableMetadata{image, entry.relocations, loaderWrittenRanges()}
+                             .containsUnwindRecord(code->range)) {
+                step.reject(FailureCode::UnsupportedControlFlow,
+                            "unstable bounded target function record", target);
+            }
+            return stageGuestTarget(caller, step, target);
+        } catch (InspectionError &failure) {
+            table.annotate(failure.context, target);
+            throw;
+        }
+
+        Flow GroupDiscovery::tableFlow(uint32_t caller, FunctionDiscovery &active,
+                                       const Step &step) try {
+            const auto &image = entry.analysis.image();
+            if (!pointerInitialization) {
+                pointerInitialization = image.imageInitialization();
+            }
+            validateCallEvidence(caller, active.code, step, std::nullopt);
+            auto table = recoverTableCall(active.cfg.steps(), step, operands, image,
+                                          *pointerInitialization, functionRanges(),
+                                          loaderWrittenRanges(), active.remainingTableEntries);
+
+            bool returns = false;
+            for (const auto target : table.targets) {
+                returns |= admitTableTarget(caller, step, table, target) == Flow::Fallthrough;
+            }
+
+            active.resolutions.emplace(step.rva, std::move(table));
+            return returns ? Flow::Fallthrough : Flow::TerminalCall;
+        } catch (const InspectionError &failure) {
+            auto error = std::current_exception();
+            if (!failure.context.instructionRva && failureKind(failure.kind).stage == "pe") {
+                error = std::make_exception_ptr(
+                    step.errorAtInstruction(failure.kind, failure.what(), failure.context));
+            }
+            active.resolutions.emplace(step.rva, std::move(error));
+            return Flow::Fallthrough;
+        }
+
+        bool GroupDiscovery::advance(uint32_t rva, FunctionDiscovery &active) try {
+            const auto classify = [&](const Step &step, std::optional<int64_t> target) {
+                if (step.forwardTableCandidate ||
+                    (step.isMemoryCall() && !operands.ripRva(step, 0))) {
+                    return tableFlow(rva, active, step);
+                }
+                return step.isMemoryCall() || step.isDirectImportJump() || step.registerImportSlot
+                           ? importFlow(rva, active, step)
+                           : guestCallFlow(rva, step, target);
+            };
+            return active.cfg.advance(classify);
+        } catch (const InspectionError &) {
+            // Preserve the failed body for publication in caller-first order.
+            active.failure = std::current_exception();
+            return true;
+        }
+
+        void GroupDiscovery::resumeCallers(FunctionDiscovery &callee) {
+            callee.mayReturn = true;
+            for (const auto &site : callee.waiting) {
+                auto &caller = staging.at(site.caller);
+                if (!caller.failure) {
+                    caller.cfg.resume(site.instruction);
+                    ready.insert(site.caller);
+                }
+            }
+
+            callee.waiting.clear();
+        }
+
+        void GroupDiscovery::discoverReturns() {
+            while (!ready.empty()) {
+                std::set<uint32_t> closed;
+                while (!ready.empty()) {
+                    const auto rva = ready.extract(ready.begin()).value();
+                    auto &active = staging.at(rva);
+                    const bool returned = advance(rva, active);
+                    if (active.mayReturn) {
+                        continue;
+                    }
+
+                    if (returned) {
+                        resumeCallers(active);
+                    } else {
+                        closed.insert(rva);
+                    }
+                }
+
+                // A closed recursive cycle can prove non-return. A failed target or a
+                // bypassed proof cannot. Check changed bodies after the RET worklist settles,
+                // so an ordinary returning callee never forces a rescan of its caller's proofs.
+                for (auto rva : closed) {
+                    auto &body = staging.at(rva);
+                    if (!body.mayReturn &&
+                        (llvm::any_of(body.resolutions,
+                                      [](const auto &site) {
+                                          return std::holds_alternative<std::exception_ptr>(
+                                              site.second);
+                                      }) ||
+                         body.cfg.hasBypassedProof())) {
+                        resumeCallers(body);
+                    }
+                }
+            }
+        }
+
+        void GroupDiscovery::publishImport(RecoveredFunction &caller, const GuestBlock &block,
+                                           const Step &step, const ExternalCallTarget &service,
+                                           InitializerRecovery &initializers) try {
+            auto imported = service;
+            const auto callback = imported.binding.callback;
+            if (!pointerInitialization && (callback == win64::Callback::Initializer ||
+                                           callback == win64::Callback::Registration)) {
+                pointerInitialization = entry.analysis.image().imageInitialization();
+            }
+
+            if (callback == win64::Callback::Initializer) {
+                imported.initializers = recoverInitializerTable(
+                    caller, block, step, imported.binding, entry.analysis.image(),
+                    *pointerInitialization, instructions, regs, initializers);
+            }
+
+            if (callback == win64::Callback::Registration) {
+                auto &proof = imported.registration.emplace();
+                if (const auto target =
+                        terminationTarget(caller, block, step, entry.analysis.image(),
+                                          *pointerInitialization, instructions, regs)) {
+                    proof.targets.emplace(0, *target);
+                } else {
+                    proof.forwarded = true;
+                    caller.receivesRegistrationOrigin = true;
+                }
+            }
+
+            const auto leader = block.steps.front().rva;
+            const auto continuation =
+                step.flow == Flow::TailJump ? std::nullopt : std::optional{step.next};
+            auto &site = caller.calls
+                             .emplace(step.rva, ResolvedCallSite{caller.entry, leader, step.rva,
+                                                                 continuation, std::move(imported)})
+                             .first->second;
+            if (const auto &proof = site.external()->registration) {
+                if (proof->forwarded) {
+                    forwardedRegistrations.push_back(&site);
+                } else if (const auto target = proof->targets.at(0)) {
+                    admitCallback(site, step, target);
+                }
+            }
+
+            if (site.external()->initializers) {
+                for (const auto rva : site.external()->initializers->targets) {
+                    admitCallback(site, step, rva);
+                }
+            }
+        } catch (InspectionError &error) {
+            if (error.context.instructionRva == step.rva) {
+                error.context.branchTarget = service.thunkRva;
+            }
+            service.annotate(error.context);
+            throw;
+        }
+
+        void GroupDiscovery::admitCallback(const ResolvedCallSite &site, const Step &step,
+                                           uint32_t rva) try {
+            const auto *section = entry.analysis.image().sectionAtRva(rva);
+            if (!section || section->permissions[2] != 'x' || !section->immutable()) {
+                step.reject(FailureCode::InvalidCallTarget,
+                            site.external()->registration
+                                ? "termination callback requires immutable executable bytes"
+                                : "initializer target requires immutable executable bytes");
+            }
+
+            inputs.independent(rva, {site.caller, site.instruction});
+            if (!callbackSources.try_emplace(rva, &site).second || functions.contains(rva)) {
+                return;
+            }
+
+            if (!staging.contains(rva) && !leafCandidates.contains(rva)) {
+                if (const auto code = calleeCode(rva, step)) {
+                    stage(rva, code->code);
+                } else {
+                    leafCandidates.insert(rva);
+                }
+            }
+
+            if (leafCandidates.contains(rva)) {
+                deferred.insert_or_assign(rva, &site);
+            } else {
+                pending.insert(rva);
+            }
+        } catch (InspectionError &error) {
+            site.annotateCallbackFailure(error.context, rva);
+            throw;
+        }
+
+        void GroupDiscovery::validateCallEvidence(uint32_t caller, const MappedRange &code,
+                                                  const Step &call, std::optional<int64_t> target) {
+            const auto &image = entry.analysis.image();
+            if (image.advertisesDynamicRelocations() || !code.section.immutable()) {
+                const auto transfer = call.flow == Flow::TailJump ? "tail jump" : "indirect call";
+                call.reject(FailureCode::UnsupportedControlFlow,
+                            Twine("cannot prove a stable ") + transfer +
+                                " in mutable or dynamically relocated code",
+                            target);
             }
 
             // Nested recorded extents have already passed the loader-write check at admission.
-            if (caller.entry != entry.rva) {
+            if (caller != entry.rva) {
                 return;
             }
 
             std::optional<uint64_t> write;
             try {
-                write = firstLoaderWrite(caller.entry, caller.code);
+                write = firstLoaderWrite(caller, code);
             } catch (const InspectionError &error) {
                 call.reject(error.kind, error.what(), target);
             }
 
             if (write) {
                 call.reject(FailureCode::UnsupportedControlFlow,
-                            "indirect call proof depends on loader-written code at " + hex(*write),
+                            Twine(call.flow == Flow::TailJump ? "tail jump" : "indirect call") +
+                                " proof depends on loader-written code at " + hex(*write),
                             target);
             }
         }
 
-        ExternalCallTarget GroupDiscovery::bindImport(const RecoveredFunction &caller,
-                                                      const Step &step) {
-            const auto target = operands.ripRva(step, 0);
-            if (!target || *target < 0 || *target > UINT32_MAX) {
-                step.reject(FailureCode::UnsupportedControlFlow,
-                            "expected RIP-relative call through a mapped IAT slot");
+        std::optional<ExternalCallTarget>
+        GroupDiscovery::bindImportThunk(uint32_t caller, const Step &step, uint32_t target) try {
+            const auto code = entry.analysis.image().mapRva(target, amd64ImportThunkSize);
+            const auto slot = code ? amd64ImportThunkSlot(target, code->bytes) : std::nullopt;
+            if (!slot) {
+                return {};
             }
 
-            operands.decodeAddress(step, 0, true);
-            const auto slot = static_cast<uint32_t>(*target);
+            const RvaRange extent{target, uint64_t(target) + amd64ImportThunkSize};
+            if (!code->section.immutable() || !rangesIn(functionRanges(), extent).empty() ||
+                entry.relocations.firstOverlap(extent) ||
+                !rangesIn(loaderWrittenRanges(), extent).empty()) {
+                step.reject(
+                    FailureCode::UnsupportedControlFlow,
+                    "import thunk overlaps mutable, loader-written, relocated or recorded code",
+                    target);
+            }
+
+            const auto next = thunkStarts.lower_bound(target);
+            if ((next != thunkStarts.end() && *next != target && *next < extent.end) ||
+                (next != thunkStarts.begin() &&
+                 uint64_t(*std::prev(next)) + amd64ImportThunkSize > target)) {
+                step.reject(FailureCode::UnsupportedControlFlow, "overlapping import thunks",
+                            target);
+            }
+
+            if (!std::in_range<uint32_t>(*slot)) {
+                step.reject(FailureCode::UnsupportedControlFlow,
+                            "import thunk target outside guest RVA space", target);
+            }
+            auto binding =
+                bindImport(caller, staging.at(caller).code, step, static_cast<uint32_t>(*slot));
+            binding.thunkRva = target;
+            thunkStarts.insert(next, target);
+            return binding;
+        } catch (InspectionError &error) {
+            error.context.branchTarget = target;
+            throw;
+        }
+
+        ExternalCallTarget GroupDiscovery::bindImport(uint32_t caller, const MappedRange &code,
+                                                      const Step &step, uint32_t slot) {
             std::string identity;
 
             const auto imported = [&] {
@@ -304,22 +790,6 @@ namespace forge::x86 {
                                 "bound IAT has no independent import lookup table");
                 }
 
-                const auto binding = std::ranges::find_if(services, [&](const auto &service) {
-                    return service.dll == descriptor.normalizedName && service.name == symbol.name;
-                });
-                if (descriptor.delayed || binding == services.end()) {
-                    step.reject(FailureCode::UnsupportedControlFlow,
-                                Twine(descriptor.delayed ? "unsupported delay import "
-                                                         : "unsupported import ") +
-                                    descriptor.name + "!" + identity + " at IAT slot " + hex(slot));
-                }
-
-                validateCallEvidence(caller, step, slot);
-                if (const auto error = binding->error(); !error.empty()) {
-                    step.reject(FailureCode::UnsupportedControlFlow,
-                                "unsupported native service signature for " + descriptor.name +
-                                    "!" + identity + ": " + std::string(error));
-                }
                 if (const auto changed =
                         imported->unstableIdentityRva(entry.relocations, loaderWrittenRanges())) {
                     step.reject(
@@ -328,9 +798,29 @@ namespace forge::x86 {
                             hex(*changed));
                 }
 
-                if (step.next >= uint64_t(caller.entry) + caller.code.bytes.size()) {
+                const auto *binding = findService(services, descriptor, symbol);
+                if (descriptor.delayed || !binding) {
+                    step.reject(FailureCode::UnsupportedControlFlow,
+                                Twine(descriptor.delayed ? "unsupported delay import "
+                                                         : "unsupported import ") +
+                                    descriptor.name + "!" + identity + " at IAT slot " + hex(slot));
+                }
+
+                validateCallEvidence(caller, code, step, slot);
+                if (const auto error = binding->error(); !error.empty()) {
+                    step.reject(FailureCode::UnsupportedControlFlow,
+                                "unsupported native service signature for " + descriptor.name +
+                                    "!" + identity + ": " + std::string(error));
+                }
+
+                if (step.flow != Flow::TailJump && binding->control == win64::Control::Returns &&
+                    step.next >= uint64_t(caller) + code.bytes.size()) {
                     step.reject(FailureCode::UnsupportedControlFlow,
                                 "external call has no in-function continuation");
+                }
+
+                if (step.flow != Flow::TailJump && binding->control == win64::Control::Returns) {
+                    inputs.returningImport(step.rva);
                 }
 
                 return {slot, descriptor, *binding};
@@ -346,7 +836,39 @@ namespace forge::x86 {
             }
         }
 
-        void GroupDiscovery::scanCalls(RecoveredFunction &caller, const GuestBlock &block) try {
+        Flow GroupDiscovery::importFlow(uint32_t rva, FunctionDiscovery &caller, const Step &step) {
+            try {
+                auto slot = step.registerImportSlot;
+                if (!slot) {
+                    const auto target = operands.ripRva(step, 0);
+                    if (!target || !std::in_range<uint32_t>(*target)) {
+                        step.reject(FailureCode::UnsupportedControlFlow,
+                                    "expected RIP-relative transfer through a mapped IAT slot");
+                    }
+
+                    operands.decodeAddress(step, 0, true);
+                    slot = static_cast<uint32_t>(*target);
+                }
+
+                const auto imported = bindImport(rva, caller.code, step, *slot);
+                caller.resolutions.emplace(step.rva, imported);
+                if (onImportBinding && (step.isDirectImportJump() || step.registerImportSlot)) {
+                    onImportBinding(rva, step, imported);
+                }
+
+                return imported.binding.control == win64::Control::Terminates ? Flow::TerminalCall
+                                                                              : Flow::Fallthrough;
+            } catch (const InspectionError &) {
+                // Only a proven non-returning import stops decoding. Report failed proofs in
+                // the ordered call scan, after recording every preceding call in that block.
+                caller.resolutions.emplace(step.rva, std::current_exception());
+                return Flow::Fallthrough;
+            }
+        }
+
+        void GroupDiscovery::scanCalls(RecoveredFunction &caller, const GuestBlock &block,
+                                       const CallResolutions &resolutions,
+                                       InitializerRecovery &initializers) try {
             const auto leader = block.steps.front().rva;
             // Partitioning has already placed every possible entry to the sequence at a leader.
             const Step *previous = nullptr;
@@ -356,25 +878,86 @@ namespace forge::x86 {
                 }
 
                 const auto *producer = std::exchange(previous, &step);
-                if (step.isMemoryCall()) {
-                    caller.calls.emplace(step.rva,
-                                         ResolvedCallSite{caller.entry, leader, step.rva, step.next,
-                                                          bindImport(caller, step)});
+                const auto found = resolutions.find(step.rva);
+                if (found != resolutions.end() &&
+                    (step.isMemoryCall() || step.isDirectImportJump() ||
+                     step.forwardTableCandidate || step.registerImportSlot ||
+                     std::holds_alternative<ExternalCallTarget>(found->second))) {
+                    const auto &resolution = found->second;
+
+                    if (const auto *error = std::get_if<std::exception_ptr>(&resolution)) {
+                        std::rethrow_exception(*error);
+                    }
+
+                    if (const auto *table = std::get_if<BoundedTableCall>(&resolution)) {
+                        validateTableLoop(caller, step, *table, operands);
+                        if (table->extent().begin < table->extent().end) {
+                            tableData.push_back(table->extent());
+                        }
+                        const auto &site =
+                            caller.calls
+                                .emplace(step.rva, ResolvedCallSite{caller.entry, leader, step.rva,
+                                                                    step.next, *table})
+                                .first->second;
+                        for (const auto target : table->targets) {
+                            tableSources.try_emplace(target, &site);
+                            if (!schedule(target, step, resolutions)) {
+                                deferred.try_emplace(target, &site);
+                            }
+                        }
+                        continue;
+                    }
+
+                    const auto &service = std::get<ExternalCallTarget>(resolution);
+                    if (mode == RecoveryMode::FunctionLift &&
+                        service.binding.callback != win64::Callback::None) {
+                        auto error = step.errorAtInstruction(
+                            FailureCode::UnsupportedControlFlow,
+                            service.descriptor.name + "!" + std::string(service.binding.name) +
+                                " requires a managed process artifact or --executable");
+                        if (step.flow == Flow::TailJump) {
+                            service.annotate(error.context);
+                            error.context.branchTarget = service.thunkRva;
+                        } else if (step.isMemoryCall()) {
+                            error.context.importSlot = service.slot;
+                        }
+
+                        throw error;
+                    }
+
+                    publishImport(caller, block, step, service, initializers);
+                    continue;
+                }
+
+                if (step.flow == Flow::TailJump) {
+                    if (found != resolutions.end()) {
+                        std::rethrow_exception(std::get<std::exception_ptr>(found->second));
+                    }
+
+                    const auto target = static_cast<uint32_t>(step.relativeTarget());
+                    schedule(target, step, resolutions);
+                    caller.calls.emplace(
+                        step.rva,
+                        ResolvedCallSite{caller.entry, leader, step.rva, std::nullopt,
+                                         GuestCallTarget{target, CallKind::TailJump, step.rva}});
                     continue;
                 }
 
                 CallKind kind;
                 int64_t target;
                 uint32_t evidence;
-                if (step.isDirectCall()) {
+                if (const auto direct = step.directCallTarget()) {
                     kind = CallKind::Direct;
-                    target = int64_t(step.next) + step.inst.getOperand(0).getImm();
+                    target = *direct;
                     evidence = step.rva;
                 } else if (step.isRegisterCall()) {
-                    target = operands.registerCallRva(step, producer);
-                    validateCallEvidence(caller, step, target);
+                    const auto proof = step.guardedPointerCall
+                                           ? pointerTarget(step, *step.guardedPointerCall)
+                                           : operands.leaCallTarget(step, producer);
+                    target = proof.target;
+                    evidence = proof.producer;
+                    validateCallEvidence(caller.entry, caller.code, step, target);
                     kind = CallKind::RipRelativeRegister;
-                    evidence = producer->rva;
                 } else {
                     continue;
                 }
@@ -392,7 +975,7 @@ namespace forge::x86 {
                                                   GuestCallTarget{address, kind, evidence}})
                         .first->second;
 
-                if (!deferred.contains(address) && !schedule(address, step)) {
+                if (!deferred.contains(address) && !schedule(address, step, resolutions)) {
                     deferred.emplace(address, &site);
                 }
             }
@@ -404,23 +987,216 @@ namespace forge::x86 {
             throw;
         }
 
-        void GroupDiscovery::run(const MCDisassembler &dis, const MCInstrInfo &instructions,
-                                 const MCRegisterInfo &regs) {
-            JumpTableReader tables(entry.analysis.image(), regs);
-            pending.emplace(entry.rva, entry.code);
+        void GroupDiscovery::resolveRegistrationOrigin(ResolvedCallSite &site,
+                                                       const ResolvedCallSite &incoming) try {
+            auto &proof = *std::get<ExternalCallTarget>(site.target).registration;
+            if (proof.targets.contains(incoming.instruction)) {
+                return;
+            }
+
+            const auto &caller = functions.at(incoming.caller);
+            const auto &step = *caller.instructionContaining(incoming.instruction);
+            if (incoming.table() || incoming.guest().kind == CallKind::RipRelativeRegister ||
+                proof.targets.size() >= 4096) {
+                step.reject(FailureCode::UnsupportedControlFlow,
+                            "unsupported CRT registration wrapper origin");
+            }
+
+            const auto target = terminationTarget(caller, caller.graph.at(incoming.block), step,
+                                                  entry.analysis.image(), *pointerInitialization,
+                                                  instructions, regs);
+            if (!target) {
+                step.reject(FailureCode::UnsupportedControlFlow,
+                            "unproven callback at caller of CRT registration wrapper");
+            }
+
+            proof.targets.emplace(incoming.instruction, *target);
+            if (*target) {
+                admitCallback(site, step, *target);
+            }
+        } catch (InspectionError &error) {
+            auto &context = error.context;
+            context.functionRva = incoming.caller;
+            context.blockRva = incoming.block;
+            context.branchTarget = site.caller;
+            if (!context.sourceCall) {
+                site.annotateCallbackFailure(context, {});
+            }
+            throw;
+        }
+
+        void GroupDiscovery::resolveForwardedRegistrations() {
+            if (forwardedRegistrations.empty()) {
+                return;
+            }
+
+            std::map<uint32_t, std::vector<const ResolvedCallSite *>> callers;
+            for (const auto &[rva, function] : functions) {
+                for (const auto &[address, call] : function.calls) {
+                    for (const auto target : call.guestTargets()) {
+                        callers[target].push_back(&call);
+                    }
+                }
+            }
+
+            for (auto *site : forwardedRegistrations) {
+                for (const auto *incoming : callers[site->caller]) {
+                    resolveRegistrationOrigin(*site, *incoming);
+                }
+            }
+        }
+
+        void GroupDiscovery::validateRegistrationOrigins() const {
+            for (const auto *site : forwardedRegistrations) {
+                const auto source = callbackSources.find(site->caller);
+                if (site->caller != entry.rva && source == callbackSources.end() &&
+                    !site->external()->registration->targets.empty()) {
+                    continue;
+                }
+
+                FailureContext context;
+                site->annotateFailure(context);
+                if (site->caller != entry.rva) {
+                    context.functionRva = site->caller;
+                }
+                if (source != callbackSources.end()) {
+                    source->second->annotateCallbackFailure(context, site->caller);
+                }
+
+                const auto &step =
+                    *functions.at(site->caller).instructionContaining(site->instruction);
+                throw step.errorAtInstruction(
+                    FailureCode::UnsupportedControlFlow,
+                    "CRT registration wrapper requires a proven direct guest caller",
+                    std::move(context));
+            }
+        }
+
+        // The two SCC traversals borrow the same transfer records in opposite directions.
+        std::vector<uint32_t>
+        incomingFinishOrder(const std::map<uint32_t, RecoveredFunction> &functions) {
+            std::set<uint32_t> seen;
+            std::vector<uint32_t> order;
+            for (const auto &[entry, function] : functions) {
+                if (!seen.insert(entry).second) {
+                    continue;
+                }
+
+                std::vector<std::pair<uint32_t, size_t>> stack{{entry, 0}};
+                while (!stack.empty()) {
+                    auto &[rva, index] = stack.back();
+                    const auto &incoming = functions.at(rva).incoming;
+                    if (index == incoming.size()) {
+                        order.push_back(rva);
+                        stack.pop_back();
+                        continue;
+                    }
+
+                    const auto source = incoming[index++]->caller;
+                    if (seen.insert(source).second) {
+                        stack.emplace_back(source, 0);
+                    }
+                }
+            }
+
+            return order;
+        }
+
+        std::map<uint32_t, uint32_t>
+        transferComponents(const std::map<uint32_t, RecoveredFunction> &functions) {
+            const auto order = incomingFinishOrder(functions);
+            std::map<uint32_t, uint32_t> components;
+            for (auto start : llvm::reverse(order)) {
+                if (!components.emplace(start, start).second) {
+                    continue;
+                }
+
+                std::vector<uint32_t> pending{start};
+                while (!pending.empty()) {
+                    const auto rva = pending.back();
+                    pending.pop_back();
+                    for (const auto &[site, transfer] : functions.at(rva).calls) {
+                        for (const auto target : transfer.guestTargets()) {
+                            if (functions.contains(target) &&
+                                components.emplace(target, start).second) {
+                                pending.push_back(target);
+                            }
+                        }
+                    }
+                }
+            }
+
+            return components;
+        }
+
+        // Also classify the published portion of a group when a later dependency fails.
+        const ResolvedCallSite *indexTransfers(std::map<uint32_t, RecoveredFunction> &functions) {
+            bool hasTailJump = false;
+            for (const auto &[caller, function] : functions) {
+                for (const auto &[instruction, call] : function.calls) {
+                    for (const auto rva : call.guestTargets()) {
+                        const auto target = functions.find(rva);
+                        if (target != functions.end()) {
+                            target->second.incoming.push_back(&call);
+                            hasTailJump |= call.isTailJump();
+                        }
+                    }
+                }
+            }
+
+            if (!hasTailJump) {
+                return nullptr;
+            }
+
+            const auto components = transferComponents(functions);
+            const ResolvedCallSite *first = nullptr;
+
+            for (auto &[rva, function] : functions) {
+                for (auto &[site, transfer] : function.calls) {
+                    if (!transfer.isTailJump() || transfer.external()) {
+                        continue;
+                    }
+
+                    auto &target = std::get<GuestCallTarget>(transfer.target);
+                    const auto component = components.find(target.rva);
+                    if (component == components.end() || component->second != components.at(rva)) {
+                        continue;
+                    }
+
+                    target.recursiveTail = true;
+
+                    if (!first) {
+                        first = &transfer;
+                    }
+                }
+            }
+
+            return first;
+        }
+
+        void GroupDiscovery::run() {
+            stage(entry.rva, entry.code);
+            pending.insert(entry.rva);
             while (!pending.empty()) {
-                auto scheduled = pending.extract(pending.begin());
-                const auto rva = scheduled.key();
+                discoverReturns();
+                const auto rva = pending.extract(pending.begin()).value();
+                auto staged = staging.extract(rva);
+                auto &state = staged.mapped();
+                state.validateInputs();
                 auto &function =
-                    functions
-                        .try_emplace(rva, rva, RecoveryOrigin::UnwindBacked, scheduled.mapped())
+                    functions.try_emplace(rva, rva, RecoveryOrigin::UnwindBacked, state.code)
                         .first->second;
 
                 try {
-                    function.graph =
-                        discoverCFG(function.code.bytes, rva, dis, instructions, tables);
+                    if (state.failure) {
+                        std::rethrow_exception(state.failure);
+                    }
+
+                    function.mayReturn = state.mayReturn;
+                    function.graph = state.cfg.finish();
+                    InitializerRecovery initializers;
                     for (const auto &[leader, block] : function.graph) {
-                        scanCalls(function, block);
+                        scanCalls(function, block, state.resolutions, initializers);
                     }
 
                     // Give a register CALL or table JMP its more specific proof diagnostic first.
@@ -435,25 +1211,82 @@ namespace forge::x86 {
                         error.context.functionRva = rva;
                     }
 
+                    const auto indirect = tableSources.find(rva);
+                    if (!error.context.sourceCall && indirect != tableSources.end()) {
+                        indirect->second->annotateTableFailure(error.context, rva);
+                    }
+                    const auto source = callbackSources.find(rva);
+                    if (!error.context.sourceCall && source != callbackSources.end()) {
+                        source->second->annotateCallbackFailure(error.context, rva);
+                    }
                     throw;
                 }
+                if (pending.empty()) {
+                    resolveForwardedRegistrations();
+                }
             }
+
+            validateRegistrationOrigins();
 
             if (!deferred.empty()) {
-                recoverLeaves(entry, functions, deferred, loaderWrittenRanges(), dis, instructions,
-                              regs);
+                std::vector<RvaRange> thunks;
+                for (const auto start : thunkStarts) {
+                    thunks.push_back({start, uint64_t(start) + amd64ImportThunkSize});
+                }
+                tableData = mergeRanges(std::move(tableData));
+                recoverLeaves(entry, functions, deferred, functionRanges(), thunks,
+                              loaderWrittenRanges(), tableData, dis, instructions, regs);
             }
 
-            // Incoming indices follow source order even when discovery began at a higher RVA.
-            for (const auto &[caller, function] : functions) {
-                for (const auto &[instruction, call] : function.calls) {
-                    if (!call.external()) {
-                        functions.at(call.guest().rva).incoming.push_back(&call);
-                    }
-                }
+            for (const auto &[rva, site] : callbackSources) {
+                functions.at(rva).callbackSource = site;
             }
         }
     } // namespace
+
+    void ExternalCallTarget::annotate(FailureContext &context) const {
+        context.importSlot = slot;
+        context.importDll = descriptor.name;
+        context.importSymbol = std::string(binding.name);
+    }
+
+    void ResolvedCallSite::annotateFailure(FailureContext &context) const {
+        if (const auto *import = external()) {
+            context.blockRva = block;
+            if (isTailJump()) {
+                context.branchTarget = import->thunkRva;
+            }
+            import->annotate(context);
+        } else if (const auto *bounded = table()) {
+            context.blockRva = block;
+            bounded->annotate(context);
+        }
+    }
+
+    void ResolvedCallSite::annotateCallbackFailure(FailureContext &context,
+                                                   std::optional<uint32_t> targetRva) const {
+        if (external()->registration) {
+            context.terminationTargetRva = targetRva;
+        } else {
+            context.initializerTargetRva = targetRva;
+        }
+
+        context.sourceCall = CallLocation{caller, instruction};
+
+        // A nested tail owns its operand evidence, including an unrepresentable slot.
+        if (!context.importSlot && (!context.tailJump || context.instructionRva == instruction)) {
+            external()->annotate(context);
+        }
+    }
+
+    const win64::ServiceBinding *findService(std::span<const win64::ServiceBinding> services,
+                                             const Import &descriptor, const Symbol &symbol) {
+        const auto binding = std::ranges::find_if(services, [&](const auto &service) {
+            return service.dll == descriptor.normalizedName && service.name == symbol.name;
+        });
+
+        return binding == services.end() ? nullptr : &*binding;
+    }
 
     ValidatedEntry::ValidatedEntry(const AnalyzedImage &analysis, uint32_t rva, MappedRange code,
                                    RelocationIndex &&relocations)
@@ -473,7 +1306,7 @@ namespace forge::x86 {
                 throw atRva(FailureCode::InvalidEntry, rva, invalidFunctionStart);
             }
 
-            return ValidatedEntry{analysis, rva, *code, std::move(relocations)};
+            return ValidatedEntry{analysis, rva, code->code, std::move(relocations)};
         });
     }
 
@@ -573,21 +1406,114 @@ namespace forge::x86 {
     RecoveredFunctionGroup::RecoveredFunctionGroup(const AnalyzedImage &analysis, uint32_t rva)
         : RecoveredFunctionGroup(validateEntry(analysis, rva)) {}
 
-    RecoveredFunctionGroup::RecoveredFunctionGroup(const ValidatedEntry &entry,
-                                                   std::span<const win64::ServiceBinding> services)
+    RecoveredFunctionGroup::RecoveredFunctionGroup(
+        const ValidatedEntry &entry, std::span<const win64::ServiceBinding> services,
+        llvm::function_ref<void(const RecoveredFunctionGroup &, const InspectionError &)> onFailure,
+        RecoveryMode mode, ImportBindingObserver onImportBinding)
         : source(entry.analysis.image()), entryRva(entry.rva) {
         const auto location = entryLocation(source, entryRva, entry.code);
         withLocation(source, location, FailureCode::LiftingInternal, [&] {
             decoder = std::make_unique<Decoder>(entryRva);
-            GroupDiscovery discovery{
-                entry, services, recovered, {}, {}, InstructionOperands(*decoder->regs, 0), {}};
-            discovery.run(*decoder->dis, *decoder->instructions, *decoder->regs);
+            // The observer runs synchronously against the settled path. Only observational
+            // clients need a final replay to avoid duplicate or superseded notifications.
+            bool notify = false;
+            unsigned retries = 0;
+            try {
+                for (;;) {
+                    CallInputAnalysis inputs(entryRva, revoked,
+                                             retries < CallInputAnalysis::maxRetries);
+                    GroupDiscovery discovery(entry, services, recovered, *decoder->dis,
+                                             *decoder->instructions, *decoder->regs, mode,
+                                             notify ? onImportBinding : nullptr, inputs);
+                    std::exception_ptr failure;
+                    try {
+                        discovery.run();
+                    } catch (const InspectionError &) {
+                        failure = std::current_exception();
+                    }
+
+                    // A failed dependency can stop ordered publication while other decoded
+                    // bodies still own provisional CFGs. Include their late edges as well.
+                    for (auto &[rva, body] : discovery.staging) {
+                        body.validateInputs();
+                    }
+
+                    if (!inputs.validate(recovered)) {
+                        if (++retries == CallInputAnalysis::maxRetries) {
+                            inputs.exhausted();
+                        }
+                    } else if (onImportBinding && !notify) {
+                        notify = true;
+                    } else if (failure) {
+                        std::rethrow_exception(failure);
+                    } else {
+                        break;
+                    }
+
+                    // All staged pointers are borrowed only within this attempt.
+                    recovered.clear();
+                }
+            } catch (const InspectionError &error) {
+                if (onFailure) {
+                    indexTransfers(recovered);
+                    onFailure(*this, error);
+                }
+
+                throw;
+            }
+
+            if (const auto *cycle = indexTransfers(recovered)) {
+                const auto &function = recovered.at(cycle->caller);
+                try {
+                    function.instructionContaining(cycle->instruction)
+                        ->reject(FailureCode::UnsupportedControlFlow,
+                                 "recursive cross-function tail transfer", cycle->guest().rva);
+                } catch (InspectionError &failure) {
+                    failure.context.functionRva = cycle->caller;
+                    failure.context.blockRva = cycle->block;
+
+                    if (onFailure) {
+                        onFailure(*this, failure);
+                    }
+
+                    throw;
+                }
+            }
         });
     }
 
     RecoveredFunctionGroup::~RecoveredFunctionGroup() = default;
 
     const MCRegisterInfo &RecoveredFunctionGroup::registers() const & { return *decoder->regs; }
+
+    std::set<std::pair<std::string_view, std::string_view>>
+    RecoveredFunctionGroup::requiredImports() const & {
+        std::set<std::pair<std::string_view, std::string_view>> names;
+
+        for (const auto &[rva, function] : recovered) {
+            for (const auto &[site, call] : function.calls) {
+                if (const auto *service = call.external()) {
+                    names.emplace(service->binding.dll, service->binding.name);
+                }
+            }
+        }
+
+        return names;
+    }
+
+    bool RecoveredFunctionGroup::returnsFrom(const RecoveredFunction &owner,
+                                             const GuestBlock &block) const {
+        if (block.exit != Flow::TailJump) {
+            return block.exit == Flow::Return;
+        }
+
+        const auto &site = *owner.callAt(block.steps.back().rva);
+        if (const auto *external = site.external()) {
+            return external->binding.control == win64::Control::Returns;
+        }
+
+        return function(site.guest().rva).mayReturn;
+    }
 
     void RecoveredFunctionGroup::annotateFailure(InspectionError &failure) const {
         addLocation(failure, source, entryLocation(source, entryRva, function(entryRva).code));
@@ -597,27 +1523,43 @@ namespace forge::x86 {
             return;
         }
 
-        for (const auto &[rva, owner] : recovered) {
-            if (const auto *site = owner.callAt(*instruction); site && site->external()) {
-                const auto &target = *site->external();
-                failure.context.blockRva = site->block;
-                failure.context.importSlot = target.slot;
-                failure.context.importDll = target.descriptor.name;
-                failure.context.importSymbol = std::string(target.binding.name);
-            }
+        const auto found = std::ranges::find_if(recovered, [instruction](const auto &entry) {
+            return entry.second.instructionContaining(*instruction) != nullptr;
+        });
 
-            if (rva == entryRva || !owner.instructionContaining(*instruction)) {
-                continue;
-            }
-
-            failure.context.functionRva = rva;
-
-            if (owner.origin == RecoveryOrigin::InferredLeaf) {
-                const auto &site = *owner.incoming.front();
-                failure.context.sourceCall = CallLocation{site.caller, site.instruction};
-            }
-
+        if (found == recovered.end()) {
             return;
+        }
+
+        const auto &[rva, owner] = *found;
+        auto &context = failure.context;
+
+        if (const auto *site = owner.callAt(*instruction)) {
+            site->annotateFailure(context);
+        }
+
+        if (rva == entryRva) {
+            return;
+        }
+
+        context.functionRva = rva;
+
+        if (context.sourceCall) {
+            return;
+        }
+
+        for (const auto *incoming : owner.incoming) {
+            if (incoming->table()) {
+                incoming->annotateTableFailure(context, rva);
+                return;
+            }
+        }
+
+        if (const auto *sourceSite = owner.callbackSource) {
+            sourceSite->annotateCallbackFailure(context, rva);
+        } else if (owner.origin == RecoveryOrigin::InferredLeaf && !owner.incoming.empty()) {
+            const auto &site = *owner.incoming.front();
+            context.sourceCall = CallLocation{site.caller, site.instruction};
         }
     }
 } // namespace forge::x86

@@ -5,7 +5,7 @@ import struct
 import sys
 import unittest
 
-from cli_case import Case, FIXTURES
+from cli_case import Case, FIXTURES, FORGE
 from pe_layout import Layout
 
 
@@ -52,7 +52,7 @@ class Imports(Case):
         if name:
             self.assertEqual(ctx["import_dll"], name)
         if "instruction_rva" in ctx:
-            site = self.layout.file_offset(int(ctx["instruction_rva"], 16))
+            site = Layout(data).file_offset(int(ctx["instruction_rva"], 16))
             self.assertTrue(ctx["bytes"])
             self.assertEqual(bytes.fromhex(ctx["bytes"]), data[site:site + len(ctx["bytes"])//2])
         return ctx
@@ -95,6 +95,256 @@ class Imports(Case):
         self.assertNotIn("@forge_rt_", ir)
         self.assertIn("@forge_lifted_with_runtime(", ir)
 
+    def test_direct_iat_tail_boundaries(self):
+        slot = self.slots["GetLastError"]
+        unsupported = "LIFT_UNSUPPORTED_CONTROL_FLOW"
+        for target in (self.root - 8, slot + 1):
+            ctx = self.invoke_lift(self.patch(("ff25", target)), reason="complete validated IAT", code=unsupported)
+            self.assertEqual((ctx["opcode"], ctx["iat_slot_rva"]), ("JMP64m", hex(target)))
+            self.assertNotIn("branch_target", ctx)
+        for raw in ("ff20", "ffe0", "ff2425 00000000"):
+            ctx = self.invoke_lift(self.patch(raw), reason="unsupported control transfer", code=unsupported)
+            self.assertNotIn("iat_slot_rva", ctx)
+            if ctx["opcode"] == "JMP64m":
+                self.assertEqual(self.parse_failure()["context"], ctx)
+        ctx = self.invoke_lift(self.patch("48ff25 00000080"), reason="mapped IAT slot", code=unsupported)
+        self.assertNotIn("iat_slot_rva", ctx)
+        self.assertEqual(self.parse_failure()["context"], ctx)
+        self.invoke_lift(self.patch(("67ff25", slot)), reason="prefix", code="LIFT_UNSUPPORTED_PREFIX")
+        writable = self.patch(("48ff25", slot))
+        flags = self.layout.section_header(self.root) + 36
+        struct.pack_into("<I", writable, flags, self.layout.u32(flags) | 0x80000000)
+        ctx = self.invoke_lift(writable, reason="mutable", code=unsupported, symbol="GetLastError")
+        self.assertEqual(ctx["bytes"], writable[self.code:self.code+7].hex())
+
+    def parse_failure(self, modified=None):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
+        from lift_diagnostics import SelectedFunction, parse_diagnostic
+        sys.path.pop(0)
+        directory, size = self.layout.directory(3)
+        table = self.layout.file_offset(directory)
+        end, = [self.layout.u32(at + 4) for at in range(table, table + size, 12)
+                if self.layout.u32(at) == self.root]
+        selected = SelectedFunction(self.root, end, self.code, "exe", False)
+        raw = self.lift_stderr if modified is None else (json.dumps(modified) + "\n").encode()
+        return parse_diagnostic(raw, self.dir / "guest.exe", selected, self.output, forge=FORGE)
+
+    def test_direct_tail_diagnostic_evidence(self):
+        for prefix, slot in (("ff25", self.root - 8), ("48ff25", self.slots["SwitchToThread"])):
+            data = self.patch("90", (prefix, slot))
+            ctx = self.invoke_lift(data, reason="unsupported import" if prefix == "48ff25" else "validated IAT",
+                                   code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+            self.assertEqual(self.parse_failure()["context"], ctx)
+            wrong = [dict(bytes=ctx["bytes"][:-2]), dict(iat_slot_rva=hex(slot + 1)),
+                     dict(branch_target=slot), dict(import_dll="another.dll"),
+                     dict(instruction_rva=hex(self.root), file_offset=self.code, bytes="90" + ctx["bytes"])]
+            if prefix == "48ff25":
+                wrong.append(dict(instruction_rva=hex(self.root + 2), file_offset=self.code + 2,
+                                  bytes=ctx["bytes"][2:]))
+            stripped = json.loads(self.lift_stderr)
+            for key in ("iat_slot_rva", "import_symbol", "import_dll"):
+                stripped["context"].pop(key, None)
+            with self.assertRaisesRegex(ValueError, "lacks its slot"):
+                self.parse_failure(stripped)
+            stripped["context"]["bytes"] = ctx["bytes"][:-2]
+            with self.assertRaises(ValueError):
+                self.parse_failure(stripped)
+            for key in ("bytes", "opcode"):
+                stripped["context"].pop(key)
+                with self.assertRaises(ValueError):
+                    self.parse_failure(stripped)
+            stripped["context"].update(instruction_rva=hex(self.root), file_offset=self.code,
+                                       bytes="90" + ctx["bytes"], opcode="JMP64m")
+            with self.assertRaisesRegex(ValueError, "memory JMP disagrees"):
+                self.parse_failure(stripped)
+            for fields in wrong:
+                with self.subTest(prefix=prefix, forged=fields):
+                    report = json.loads(self.lift_stderr)
+                    report["context"].update(fields)
+                    with self.assertRaises(ValueError):
+                        self.parse_failure(report)
+
+    def test_reachable_direct_tail_after_inline_data(self):
+        slot = self.slots["SwitchToThread"]
+        # The skipped MOV opcode uses the true jump prefix as part of its immediate in linear disassembly.
+        data = self.patch("eb01 b8", ("48ff25", slot))
+        ctx = self.invoke_lift(data, reason="unsupported import", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+        self.assertEqual(ctx["instruction_rva"], hex(self.root + 3))
+        self.assertEqual(self.parse_failure()["context"], ctx)
+
+        data = self.patch("eb07", ("48ff25", slot), ("48ff25", slot))
+        self.invoke_lift(data, reason="unsupported import", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+        report = self.parse_failure()
+        report["context"].update(instruction_rva=hex(self.root + 2), file_offset=self.code + 2,
+                                 block_rva=hex(self.root), bytes=data[self.code+2:self.code+9].hex())
+        with self.assertRaisesRegex(ValueError, "reachable instruction"):
+            self.parse_failure(report)
+
+    def test_direct_tail_malformed_lookup_classification(self):
+        data = self.patch(("ff25", self.slots["GetLastError"]))
+        struct.pack_into("<Q", data, self.layout.file_offset(self.iat), 0)
+        self.invoke_lift(data, reason="disagree", code="INVALID_PE")
+        record = self.parse_failure()
+        record.update(stage="lifting", category="unsupported", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+        with self.assertRaisesRegex(ValueError, "classification"):
+            self.parse_failure(record)
+
+    def test_import_tail_failure_order(self):
+        text = self.layout.section_header(self.root)
+        size = self.layout.u32(text + 8)
+        thunk = self.layout.u32(text + 12) + size
+        wrapper = self.layout.file_offset(self.helper)
+        for relative in (False, True):
+            for continuation in ("ff20", "c3", "0fa2 c3"):
+                with self.subTest(relative=relative, continuation=continuation):
+                    data = self.patch("4883ec28", ("e8", self.helper), continuation)
+                    jump = thunk if relative else self.helper
+                    prefix = bytes.fromhex("ff25" if relative else "48ff25")
+                    target = self.slots["SwitchToThread"]
+                    if relative:
+                        struct.pack_into("<I", data, text + 8, size + 6)
+                        data[wrapper:wrapper+5] = b"\xe9" + struct.pack("<i", thunk - self.helper - 5)
+                    raw = prefix + struct.pack("<i", target - jump - len(prefix) - 4)
+                    pos = Layout(data).file_offset(jump)
+                    data[pos:pos+len(raw)] = raw
+                    if continuation == "ff20":
+                        ctx = self.invoke_lift(data, reason="unsupported control transfer", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+                        self.assertEqual((ctx["instruction_rva"], ctx["opcode"], ctx["bytes"]),
+                                         (hex(self.root + 9), "JMP64m", "ff20"))
+                        self.assertTrue({"iat_slot_rva", "import_dll", "import_symbol"}.isdisjoint(ctx))
+                    else:
+                        ctx = self.invoke_lift(data, reason="unsupported import", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+                        expected = data[wrapper:wrapper+5] if relative else raw
+                        self.assertEqual((ctx["function_rva"], ctx["instruction_rva"], ctx["opcode"], ctx["bytes"],
+                                          ctx["iat_slot_rva"], ctx["import_dll"], ctx["import_symbol"]),
+                                         (hex(self.helper), hex(self.helper), "JMP_4" if relative else "JMP64m",
+                                          expected.hex(), hex(target), "KERNEL32.dll", "SwitchToThread"))
+                        self.assertEqual(ctx.get("branch_target"), thunk if relative else None)
+
+    def test_inferred_leaf_failure_with_direct_tail_in_caller(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
+        import differential as diff
+        sys.path.pop(0)
+        text = self.layout.section_header(self.root)
+        size = self.layout.u32(text + 8)
+        leaf = self.layout.u32(text + 12) + size
+        data = self.patch("4883ec28", ("e8", leaf), "4883c428", ("ff25", self.slots["GetLastError"]))
+        struct.pack_into("<I", data, text + 8, size + 3)
+        offset = Layout(data).file_offset(leaf)
+        data[offset:offset+3] = bytes.fromhex("0fa2c3")
+        pe = self.dir / "guest.exe"
+        name = data.index(b"GetLastError\0")
+        for service in (b"GetLastError\0", b"ExitProcess\0"):
+            with self.subTest(service=service):
+                data[name:name+len(service)] = service
+                ctx = self.invoke_lift(data, reason="CPUID", code="LIFT_UNSUPPORTED_INSTRUCTION")
+                entry = diff.analyze(FORGE, pe, "last_error", self.dir)
+                parsed = diff.parse_lift_failure(self.lift_stderr, pe, entry, self.dir / "generated/lifted.ll", FORGE)
+                self.assertEqual(parsed["context"], ctx)
+                self.assertEqual((ctx["function_rva"], ctx["caller_rva"], ctx["call_site_rva"], ctx["opcode"]),
+                                 (hex(leaf), hex(self.root), hex(self.root + 4), "CPUID"))
+
+    def test_direct_import_thunk_proofs(self):
+        # The section contains file padding after its final recorded function. Expose
+        # 16 bytes before an ordinary six-byte linker thunk for independent leaf tests.
+        text = self.layout.section_header(self.root)
+        end = self.layout.u32(text + 12) + self.layout.u32(text + 8)
+        thunk = end + 16
+        slot = self.slots["GetLastError"]
+
+        def image(*calls):
+            data = self.patch("48 83 ec 28", *(("e8", callee) for callee in calls), "48 83 c4 28 c3")
+            struct.pack_into("<I", data, text + 8, self.layout.u32(text + 8) + 22)
+            offset = Layout(data).file_offset(thunk)
+            data[offset:offset + 6] = b"\xff\x25" + struct.pack("<i", slot - thunk - 6)
+            return data
+
+        ir = self.invoke_lift(image(thunk, thunk))
+        self.assertEqual(ir.count("call i32 @forge_rt_get_last_error"), 2)
+
+        # An existing record ends immediately before the unused bytes. Extending
+        # it one byte into the thunk forbids inference even when that body is uncalled.
+        data = image(thunk)
+        table, size = self.layout.directory(3)
+        final_end = self.layout.file_offset(table + size - 12) + 4
+        self.assertEqual(self.layout.u32(final_end), end)
+        struct.pack_into("<I", data, final_end, thunk + 1)
+        self.invoke_lift(data, reason="recorded", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+
+        # MOV EAX, imm32 starts outside the thunk but consumes four thunk bytes.
+        for calls in ((thunk - 1, thunk), (thunk, thunk - 1)):
+            data = image(*calls)
+            data[Layout(data).file_offset(thunk - 1)] = 0xb8
+            self.invoke_lift(data, reason="overlaps a proven import thunk",
+                             code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+
+        data = image(thunk)
+        struct.pack_into("<I", data, text + 36, self.layout.u32(text + 36) | 0x80000000)
+        self.invoke_lift(data, reason="mutable", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+
+    def test_process_services_require_managed_entry(self):
+        slot = self.slots["GetLastError"]
+        hint = self.layout.u32(self.layout.file_offset(self.lookup) + slot - self.iat)
+        start = self.layout.file_offset(hint) + 2
+        for name in ("GetStdHandle", "WriteFile", "ExitProcess"):
+            with self.subTest(name=name):
+                data = self.patch(("ff15", slot), "c3")
+                replacement = name.encode() + b"\0"
+                data[start:start+len(replacement)] = replacement
+                ctx = self.invoke_lift(data, "--signature", "i64(i64,i64)", "--checked-memory",
+                                       reason="managed process artifact", code="LIFT_UNSUPPORTED_CONTROL_FLOW",
+                                       symbol=name, name="KERNEL32.dll")
+                self.assertEqual(int(ctx["iat_slot_rva"], 16), slot)
+                self.assertEqual(int(ctx["instruction_rva"], 16), self.root)
+
+    def test_partial_executable_recovery_keeps_calls_before_bad_import(self):
+        data = self.patch(("e8", self.helper), ("ff15", self.slots["GetLastError"]),
+                          ("ff15", self.slots["SwitchToThread"]), "c3")
+        struct.pack_into("<I", data, self.layout.opt + 16, self.root)
+        source = self.dir / "partial.exe"
+        source.write_bytes(data)
+        result = self.invoke("lift", source, "--executable", "--output", self.dir / "program",
+                             "--diagnostics-format", "json", code=1)
+        ctx = json.loads(result.stderr)["context"]
+        self.assertFalse(ctx["recovery_complete"])
+        self.assertEqual(ctx["import_symbol"], "SwitchToThread")
+        self.assertIn({"dll": "kernel32.dll", "name": "GetLastError"}, ctx["imports"])
+        self.assertIn({"caller_rva": hex(self.root), "instruction_rva": hex(self.root),
+                       "target_rva": hex(self.helper)}, ctx["unresolved_calls"])
+
+    def test_executable_rejects_unproved_import_register(self):
+        get = self.slots["GetLastError"]
+        load = ("4c8b25", get)  # mov r12, [rip + GetLastError slot]
+        other = ("4c8b25", self.slots["SetLastError"])
+        # Each conditional edge tests the preceding service result. In the last
+        # case only the backedge carries the modified low byte back into CALL.
+        cases = (
+            ("bypass", "41ffd4", "7407", load, "41ffd4 c3"),
+            ("partial write", "41ffd4", load, "7403 41fec4 41ffd4 c3"),
+            ("different slots", "41ffd4", load, "7407", other, "41ffd4 c3"),
+            ("backedge clobber", "41ffd4", load, "41ffd4 41fec4 85c0 75f6 c3"),
+            # LAHF defines AH. A completed Windows call clobbers volatile R10.
+            ("implicit AH write", "ffd0", ("488b05", get), "9f ffd0 c3"),
+            ("volatile across call", "41ffd2", ("4c8b15", get), ("ff15", get), "41ffd2 c3"),
+        )
+        for label, call, *body in cases:
+            with self.subTest(label=label):
+                data = self.patch(("ff15", get), "85c0", *body)
+                struct.pack_into("<I", data, self.layout.opt + 16, self.root)
+                source = self.dir / "unproved.exe"
+                source.write_bytes(data)
+                self.output.write_bytes(b"previous output")
+                result = self.invoke("lift", source, "--executable", "--output", self.output,
+                                     "--diagnostics-format", "json", code=1)
+                diagnostic = json.loads(result.stderr)
+                self.assertEqual(diagnostic["code"], "LIFT_UNSUPPORTED_CONTROL_FLOW", diagnostic)
+                where = diagnostic["context"]
+                site = data.index(bytes.fromhex(call), self.code)
+                self.assertEqual((where["instruction_rva"], where["bytes"], where["opcode"]),
+                                 (hex(self.root + site - self.code), call, "CALL64r"))
+                self.assertFalse(where["recovery_complete"])
+                self.assertEqual(self.output.read_bytes(), b"previous output")
+
     def test_checked_reservation_covers_pe_headers(self):
         # The fixed guest stack occupies only the first page, before the first section.
         self.assertGreaterEqual(min(start for size, start, _, _ in self.layout.sections if size), 0x1000)
@@ -130,6 +380,11 @@ class Imports(Case):
         report = self.report(self.dir / "guest.exe")["modules"][0]
         kernel = next(d for d in report["imports"] if d["normalized_name"] == "kernel32.dll")
         self.assertEqual(kernel["symbols"], [{"unresolved": True}]*3)
+        missing[self.code+1] = 0x25  # The same disp32 now belongs to a direct tail.
+        ctx = self.invoke_lift(missing, reason="no independent", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+        parsed = self.parse_failure()
+        self.assertEqual(parsed["context"]["import_dll"], "KERNEL32.dll")
+        self.assertNotIn("import_symbol", parsed["context"])
         struct.pack_into("<Q", data, self.layout.file_offset(self.lookup), 0x7ffaa0001111)
         self.invoke_lift(data, reason="hint/name RVA", code="INVALID_PE")
 
@@ -165,17 +420,20 @@ class Imports(Case):
         ctx = self.invoke_lift(data, reason="another loader-written field", code="INVALID_PE")
         self.assertEqual(ctx["import_ownership_reason"], "overlapping_loader_field")
         # Pass the real CLI diagnostic through the differential runner and test a forged slot.
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential"))
-        from lift_diagnostics import SelectedFunction, parse_diagnostic
-        sys.path.pop(0)
-        image = self.dir / "guest.exe"
-        end = int(ctx["end_rva"], 16)
-        selected = SelectedFunction(self.root, end, self.code, "exe", False)
-        parsed = parse_diagnostic(self.lift_stderr, image, selected, self.output)
+        parsed = self.parse_failure()
         self.assertEqual(parsed["context"], ctx)
         parsed["context"]["iat_slot_rva"] = hex(self.slots["GetLastError"] + 1)
         with self.assertRaisesRegex(ValueError, "IAT slot disagrees"):
-            parse_diagnostic((json.dumps(parsed) + "\n").encode(), image, selected, self.output)
+            self.parse_failure(parsed)
+
+        jump = self.patch(("48ff25", self.slots["GetLastError"]))
+        data[self.code:self.code+7] = jump[self.code:self.code+7]
+        ctx = self.invoke_lift(data, reason="another loader-written field", code="INVALID_PE")
+        parsed = self.parse_failure()
+        self.assertEqual(parsed["context"], ctx)
+        parsed["context"]["import_descriptor_rva"] = hex(self.root)
+        with self.assertRaisesRegex(ValueError, "ownership"):
+            self.parse_failure(parsed)
 
         other = self.descriptors + (20 if self.descriptor == self.descriptors else 0)
         owner = self.layout.directory(1)[0] + other - self.descriptors
@@ -229,9 +487,10 @@ class Imports(Case):
         self.invoke_lift(wrong, reason="unsupported import", code="LIFT_UNSUPPORTED_CONTROL_FLOW", symbol="GetLastError")
         for target in (self.root, slot + 1):
             self.invoke_lift(self.patch(("ff15", target), "c3"), reason="complete validated IAT", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
-        self.invoke_lift(self.patch(("ff15", self.slots["Sleep"]), "c3"), reason="unsupported import",
-                         code="LIFT_UNSUPPORTED_CONTROL_FLOW", symbol="Sleep")
-        self.invoke_lift(self.patch("ff11 c3"), reason="RIP-relative call", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+        self.invoke_lift(self.patch(("ff15", self.slots["SwitchToThread"]), "c3"), reason="unsupported import",
+                         code="LIFT_UNSUPPORTED_CONTROL_FLOW", symbol="SwitchToThread")
+        self.invoke_lift(self.patch("ff11 c3"), reason="unproven bounded table-call loop", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
+        # Function-wrapper mode has no process loader to provide a stable imported function address.
         self.invoke_lift(self.patch(("488b05", slot), "ffd0 c3"), reason="expected a same-block", code="LIFT_UNSUPPORTED_CONTROL_FLOW")
         self.invoke_lift(self.patch(("488b05", slot), "c3"), reason="loader-written", code="LIFT_IMAGE_MEMORY")
         store = self.patch(("48890d", slot), "89c8 c3")
@@ -252,7 +511,7 @@ class Imports(Case):
         hint = self.layout.u32(self.layout.file_offset(entry))
         for field in (entry, hint, self.layout.u32(self.descriptor + 12)):
             with self.subTest(field=field):
-                data = bytearray(original)
+                data = self.patch(("48ff25", target)) if field == hint else bytearray(original)
                 reloc = self.layout.file_offset(self.layout.directory(5)[0])
                 struct.pack_into("<I", data, self.layout.directories + 5*8+4, 12)
                 struct.pack_into("<IIHH", data, reloc, field & ~4095, 12, 0xa000 | (field & 4095), 0)

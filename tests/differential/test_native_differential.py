@@ -1,5 +1,6 @@
 """Native regression runs using the genuine PE, Wine publication, Forge and native build."""
 import argparse
+import json
 import os
 from pathlib import Path
 import re
@@ -12,6 +13,8 @@ import unittest
 from unittest.mock import patch
 
 import differential as diff
+import startup
+from caller_tables import recovery_contract
 from calculate_driver_cases import CASES as CALCULATE_INPUTS
 
 CASE = "arithmetic/add_i64"
@@ -25,6 +28,429 @@ class NativeDifferentialTests(unittest.TestCase):
     def setUp(self):
         self.tmp = diff.BUILD / "tmp"
         self.tmp.mkdir(parents=True, exist_ok=True)
+
+    def check_startup_blocker(self, manifest, config, work, slot):
+        report = startup.run_case(self.forge, manifest, config, work)
+        evidence = None
+        if os.getenv("GITHUB_ACTIONS") == "true":
+            evidence = diff.BUILD / "differential/startup" / config / manifest.case["id"] / "result.json"
+            evidence.parent.mkdir(parents=True, exist_ok=True)
+            evidence.write_bytes((work / "result.json").read_bytes())
+        self.assertEqual(report.get("failure_stage"), "translation", report.get("diagnostic"))
+        self.assertEqual(report["stages"], dict(reference="passed", recovery="failed", translation="failed",
+                                                native_build="not_run", publication="not_run", artifact="not_run",
+                                                execution="not_run", comparison="not_run"))
+        self.assertFalse(os.path.lexists(work / "translated"))
+        record = report["compiler_diagnostic"]
+        vector_prefix = config == "release" and manifest.case["id"] == "startup/argv_edges"
+        expected = "LIFT_UNSUPPORTED_PREFIX" if vector_prefix else "LIFT_UNSUPPORTED_CONTROL_FLOW"
+        self.assertEqual((record["stage"], record["category"], record["code"]), ("lifting", "unsupported", expected))
+        ctx = record["context"]
+        self.assertIs(ctx["entry_recovered"], True)
+        self.assertIs(ctx["recovery_complete"], False)
+        self.assertEqual(ctx["entry_rva"], "0x14d0")
+        self.assertIn({"dll": "msvcrt.dll", "name": "__set_app_type"}, ctx["imports"])
+        crt = next(d for d in ctx["load_imports"] if d["dll"].lower() == "msvcrt.dll")
+        setter = next(s for s in crt["symbols"] if s["name"] == "__set_app_type")
+        self.assertEqual((setter["iat_slot_rva"], setter["catalogued_service"]), (slot, True))
+
+        # Check the original setter thunk against its IAT slot independently of the
+        # later blocker. All eight PEs place .text at RVA 0x1000, file offset 0x600.
+        data = (diff.BINARIES / config / manifest.case["binary"]).read_bytes()
+        self.assertEqual(data[0x644:0x649], bytes.fromhex("66 81 38 4d 5a"))
+        self.assertEqual(data[0x672], 0xe8)
+        thunk = 0x1077 + struct.unpack_from("<i", data, 0x673)[0]
+        offset = thunk - 0x1000 + 0x600
+        self.assertEqual(data[offset:offset + 2], b"\xff\x25")
+        self.assertEqual(thunk + 6 + struct.unpack_from("<i", data, offset + 2)[0], int(slot, 16))
+        self.assertNotIn({"caller_rva": "0x1010", "instruction_rva": "0x1072", "target_rva": hex(thunk)},
+                         ctx["unresolved_calls"])
+
+        name = manifest.case["id"].split("/")[1]
+        if name == "puts" and config == "debug":
+            self.assertIn({"dll": "msvcrt.dll", "name": "puts"}, ctx["imports"])
+            puts = next(symbol for symbol in crt["symbols"] if symbol["name"] == "puts")
+            self.assertEqual((puts["catalogued_service"], puts["iat_slot_rva"]), (True, "0x8280"))
+            self.assertEqual(data[0xb47:0xb4c], bytes.fromhex("e8c4110000"))
+            self.assertEqual(0x154c + struct.unpack_from("<i", data, 0xb48)[0], 0x2710)
+            self.assertEqual(data[0x1d10:0x1d12], bytes.fromhex("ff25"))
+            self.assertEqual(0x2716 + struct.unpack_from("<i", data, 0x1d12)[0], 0x8280)
+
+        debug = {"argc": 0x1630, "argc_none": 0x1630, "argv": 0x16a0, "argv_edges": 0x1750,
+                 "cleanup": 0x1720, "globals": 0x1650, "puts": 0x1630, "return": 0x1620}
+        root = debug[name] if config == "debug" else (0x16a0 if name == "cleanup" else 0x1600)
+        target = root - 0x70
+        self.assertIn({"caller_rva": hex(root), "instruction_rva": hex(root + 0x1a),
+                       "target_rva": hex(target)}, ctx["tail_transfers"])
+        # Independently read .text's sentinel, relocated targets and terminator.
+        headers = {"argc": (0x2780, 0x2780), "argc_none": (0x2780, 0x2780),
+                   "argv": (0x2800, 0x27e0), "argv_edges": (0x28b0, 0x2870),
+                   "cleanup": (0x2870, 0x2850), "globals": (0x27a0, 0x27a0),
+                   "puts": (0x2790, 0x2780), "return": (0x2770, 0x2770)}
+        header = headers[name][config == "release"]
+        count = 2 if name == "cleanup" else 1
+        words = struct.unpack_from(f"<{count + 2}Q", data, 0x600 + header - 0x1000)
+        self.assertEqual((words[0], words[-1]), (2**64 - 1, 0))
+        targets = sorted(w - 0x140000000 for w in words[1:-1])
+        self.assertEqual(ctx["bounded_calls"], [
+            dict(caller_rva=hex(target), instruction_rva=hex(target + 0x30),
+                 first_rva=hex(header + 8), last_rva=hex(header + 8 * (count + 1)),
+                 initial_target_rvas=list(map(hex, targets))),
+            dict(caller_rva=hex(target + 0xd0), instruction_rva=hex(target + 0x120),
+                 pointer_load_rva=hex(target + 0x118), first_rva="0x9058", last_rva="0x9058",
+                 initial_target_rvas=[])])
+        self.check_relocator_guard(ctx, data, target + 0x460, name)
+        self.assertEqual(ctx["execution_imports"], ctx["imports"])
+        protect_slot = {"argc": "0x81b8", "argc_none": "0x81b8", "argv": "0x81c0",
+                        "argv_edges": "0x81c0", "cleanup": "0x81e0", "globals": "0x81b8",
+                        "puts": "0x81c0", "return": "0x81b8"}[name]
+        self.assertNotIn({"dll": "kernel32.dll", "name": "VirtualProtect"}, ctx["imports"])
+        kernel = next(d for d in ctx["load_imports"] if d["dll"].lower() == "kernel32.dll")
+        protect = next(s for s in kernel["symbols"] if s["name"] == "VirtualProtect")
+        self.assertEqual((protect["iat_slot_rva"], protect["catalogued_service"]), (protect_slot, True))
+        # The omitted restoration call still has an ordinary load-time IAT binding.
+        call = target + 0x65d
+        self.assertEqual(data[call - 0xa00:call - 0xa00 + 2], bytes.fromhex("ff d6"))
+        load = call - 0x2f
+        self.assertEqual(data[load - 0xa00:load - 0xa00 + 3], bytes.fromhex("48 8b 35"))
+        self.assertEqual(load + 7 + struct.unpack_from("<i", data, load - 0xa00 + 3)[0], int(protect_slot, 16))
+        self.assertNotIn({"caller_rva": hex(target + 0x460), "instruction_rva": hex(call)}, ctx["unresolved_calls"])
+        fwrite_slot = int(protect_slot, 16) + (0xb0 if name == "cleanup" else 0xa8)
+        fwrite = next(s for s in crt["symbols"] if s["name"] == "fwrite")
+        self.assertEqual((fwrite["catalogued_service"], fwrite["iat_slot_rva"]), (True, hex(fwrite_slot)))
+        self.assertNotIn({"dll": "msvcrt.dll", "name": "fwrite"}, ctx["imports"])
+        failure = target + 0x280
+        extra_import = name in ("argv", "argv_edges", "puts")
+        delta = 0xe8d if extra_import else 0xe85
+        site = failure + 0x5e
+        thunk = site + 5 + delta
+        slot = fwrite_slot + (0x38 if extra_import else 0x30)
+        self.assertNotIn({"dll": "msvcrt.dll", "name": "vfprintf"}, ctx["imports"])
+        formatted = next(s for s in crt["symbols"] if s["name"] == "vfprintf")
+        self.assertEqual((formatted["catalogued_service"], formatted["iat_slot_rva"]), (True, hex(slot)))
+        self.assertEqual(data[site - 0xa00:site - 0xa00 + 5], b"\xe8" + struct.pack("<i", delta))
+        self.assertEqual(data[thunk - 0xa00:thunk - 0xa00 + 6], b"\xff\x25" + struct.pack("<i", slot - thunk - 6))
+        self.assertNotIn({"caller_rva": hex(failure), "instruction_rva": hex(site),
+                          "target_rva": hex(thunk)}, ctx["unresolved_calls"])
+        abort_site, abort_thunk, abort_slot = site + 5, site + 10 + 0xe28, fwrite_slot - 0x28
+        self.assertNotIn({"dll": "msvcrt.dll", "name": "abort"}, ctx["imports"])
+        abort = next(s for s in crt["symbols"] if s["name"] == "abort")
+        self.assertEqual((abort["catalogued_service"], abort["iat_slot_rva"]), (True, hex(abort_slot)))
+        self.assertEqual(data[abort_site - 0xa00:abort_site - 0xa00 + 5], bytes.fromhex("e8280e0000"))
+        self.assertEqual(data[abort_thunk - 0xa00:abort_thunk - 0xa00 + 6],
+                         b"\xff\x25" + struct.pack("<i", abort_slot - abort_thunk - 6))
+        self.assertNotIn(hex(abort_site), [c["instruction_rva"] for c in ctx["unresolved_calls"]])
+
+        query_site, query_slot = failure + 0x11b, int(protect_slot, 16) + 8
+        query = next(s for s in kernel["symbols"] if s["name"] == "VirtualQuery")
+        self.assertEqual((query["catalogued_service"], query["iat_slot_rva"]), (True, hex(query_slot)))
+        self.assertNotIn({"dll": "kernel32.dll", "name": "VirtualQuery"}, ctx["imports"])
+        self.assertEqual(data[query_site - 0xa00:query_site - 0xa00 + 6],
+                         b"\xff\x15" + struct.pack("<i", query_slot - query_site - 6))
+        self.assertNotIn(hex(query_site), [c["instruction_rva"] for c in ctx["unresolved_calls"]])
+
+        # __mingw_setusermatherr saves its argument then jumps to a linker thunk. The
+        # catalogued registration binds the tail and recovery continues past it.
+        tail = query_site + 0x46c
+        self.assertEqual(data[tail - 0xa00:tail - 0xa00 + 5], bytes.fromhex("e9dc080000"))
+        thunk = tail + 5 + 0x8dc
+        symbol = next(s for s in crt["symbols"] if s["name"] == "__setusermatherr")
+        slot = int(symbol["iat_slot_rva"], 16)
+        self.assertTrue(symbol["catalogued_service"])
+        self.assertEqual(data[thunk - 0xa00:thunk - 0xa00 + 6], b"\xff\x25" + struct.pack("<i", slot - thunk - 6))
+        self.assertIn({"caller_rva": hex(tail - 7), "iat_slot_rva": hex(slot), "import_dll": crt["dll"],
+                       "import_symbol": symbol["name"], "instruction_rva": hex(tail), "target_rva": hex(thunk)},
+                      ctx["tail_transfers"])
+        self.assertIn({"dll": "msvcrt.dll", "name": "__setusermatherr"}, ctx["imports"])
+
+        # The CRT call enters the initializer with EDX=2. The PE TLS directory
+        # independently names this address, but loader dispatch is still gated.
+        tls_init = tail + 0x319 - 0xa50
+        self.assertEqual(data[0x840:0x84c], bytes.fromhex("4531c0 ba02000000 31c9 ffd0"))
+        self.assertEqual([c for c in ctx["calls"] if c["target_rva"] == hex(tls_init)],
+                         [dict(caller_rva="0x1180", instruction_rva="0x124a", target_rva=hex(tls_init))])
+        self.assertIn(hex(0x140000000 + tls_init), ctx["tls"]["callback_vas"])
+        self.assertEqual(data[tls_init - 0xa00 + 0x18:tls_init - 0xa00 + 0x22],
+                         bytes.fromhex("83fa02 7413 83fa01 744e"))
+        proof, = [p for p in ctx["branch_proofs"] if "incoming" in p]
+        self.assertEqual((proof["compare_rva"], proof["instruction_rva"], proof["predicate"],
+                          proof["selected_rva"], proof["omitted_rva"]),
+                         tuple(map(hex, (tls_init + 0x18, tls_init + 0x1b))) +
+                         ("equal", hex(tls_init + 0x30), hex(tls_init + 0x1d)))
+        self.assertEqual(proof["incoming"], dict(register="RDX", width=32, value="0x2", guest_calls=[
+            dict(caller_rva="0x1180", instruction_rva="0x124a", definitions=["0x1243"])]))
+        self.assertFalse(any(c["caller_rva"] == hex(tls_init + 0xa50) for c in ctx["calls"]))
+        self.assertNotIn(hex(tls_init + 0x70), [c["instruction_rva"] for c in ctx["calls"]])
+        if vector_prefix:
+            self.assertEqual((ctx["function_rva"], ctx["instruction_rva"], ctx["bytes"], ctx["opcode"]),
+                             ("0x2750", "0x27cb", "66480f6ec7", "MOV64toPQIrr"))
+        else:
+            dtors = target - 0x40
+            self.assertEqual((ctx["function_rva"], ctx["instruction_rva"], ctx["bytes"], ctx["opcode"],
+                              ctx["termination_target_rva"], ctx["import_symbol"]),
+                             (hex(dtors), hex(dtors + 0x18), "ffd0", "CALL64r", hex(dtors), "_onexit"))
+
+        # Select the initializer independently in a copy. This retains coverage of the
+        # original TLS key-destructor path and its binding order under unknown inputs.
+        from lift_diagnostics import Layout
+        selected = bytearray(data)
+        struct.pack_into("<I", selected, Layout(data).opt + 16, tls_init)
+        pe = work / "selected-tls-init.exe"
+        pe.write_bytes(selected)
+        result = subprocess.run([self.forge, "lift", pe, "--executable", "--output", work / "independent",
+                                 "--diagnostics-format", "json"], capture_output=True, check=False)
+        self.assertEqual(result.returncode, 1)
+        independent = json.loads(result.stderr)
+        ctx = independent["context"]
+        self.assertFalse(ctx.get("branch_proofs"))
+        callback = tail + 0x319
+        self.assertIn({"caller_rva": hex(tls_init), "instruction_rva": hex(tls_init + 0x70),
+                       "target_rva": hex(callback)}, ctx["calls"])
+        helper = callback - 0x170
+        slots = {s["name"]: int(s["iat_slot_rva"], 16) for s in kernel["symbols"] if s["catalogued_service"]}
+        for service, site, opcode in (("InitializeCriticalSection", callback + 0xe7, b"\xff\x15"),
+                                      ("DeleteCriticalSection", callback + 0xb5, b"\xff\x15"),
+                                      ("EnterCriticalSection", helper + 0x14, b"\xff\x15"),
+                                      ("LeaveCriticalSection", helper + 0x69, b"\x48\xff\x25")):
+            length = len(opcode) + 4
+            expected = opcode + struct.pack("<i", slots[service] - site - length)
+            self.assertEqual(data[site - 0xa00:site - 0xa00 + length], expected)
+        for service in ("InitializeCriticalSection", "DeleteCriticalSection", "EnterCriticalSection"):
+            self.assertIn({"dll": "kernel32.dll", "name": service}, ctx["execution_imports"])
+        self.assertIn({"caller_rva": hex(callback), "instruction_rva": hex(callback + 0xd0),
+                       "target_rva": hex(helper)}, ctx["calls"])
+
+        # Bind the RBP import before the unproved destructor at CALL RAX.
+        lookup, load = helper + 0x3a, helper + 0x26
+        blocker = helper + 0x51
+        tls = next(row for row in kernel["symbols"] if row["name"] == "TlsGetValue")
+        tls_slot = 0x81d8 if name == "cleanup" else 0x81b8 if name in ("argv", "argv_edges", "puts") else 0x81b0
+        self.assertEqual((tls["catalogued_service"], tls["iat_slot_rva"]), (True, hex(tls_slot)))
+        self.assertEqual(data[load - 0xa00:load - 0xa00 + 3], bytes.fromhex("488b2d"))
+        self.assertEqual(load + 7 + struct.unpack_from("<i", data, load - 0xa00 + 3)[0], tls_slot)
+        self.assertEqual(data[lookup - 0xa00:lookup - 0xa00 + 2], bytes.fromhex("ffd5"))
+        destructor_load = blocker - 7
+        self.assertEqual(data[destructor_load - 0xa00:blocker - 0xa00 + 2],
+                         bytes.fromhex("488b4308 4889f1 ffd0"))
+        self.assertEqual((ctx["function_rva"], ctx["block_rva"], ctx["instruction_rva"], ctx["opcode"],
+                          ctx["bytes"], ctx["file_offset"]),
+                         (hex(helper), hex(destructor_load), hex(blocker), "CALL64r", "ffd0", blocker - 0xa00))
+        self.assertTrue({"iat_slot_rva", "import_dll", "import_symbol"}.isdisjoint(ctx))
+        self.assertIn({"caller_rva": hex(helper), "instruction_rva": hex(blocker)}, ctx["unresolved_calls"])
+        self.assertNotIn(hex(lookup), [call["instruction_rva"] for call in ctx["unresolved_calls"]])
+        self.assertIn({"dll": "kernel32.dll", "name": "TlsGetValue"}, ctx["execution_imports"])
+        self.assertIn("unsupported register call: unproven forward loop", independent["message"])
+        unbound = [s["name"] for d in ctx["load_imports"] for s in d["symbols"]
+                   if not (s["catalogued_service"] or s["catalogued_data_export"])]
+        self.assertCountEqual(unbound, ["__C_specific_handler", "fprintf", "signal"])
+
+        observed = json.loads(subprocess.check_output([recovery_contract(self.forge), "--discovery-bindings", pe],
+                                                      timeout=30))
+        self.assertEqual((observed["failure"], observed["instruction"]), (independent["code"], hex(blocker)))
+        leave = helper + 0x69
+        flows = [(lookup, 2, tls_slot, "TlsGetValue", True),
+                 (lookup + 5, 2, slots["GetLastError"], "GetLastError", True),
+                 (leave, 7, slots["LeaveCriticalSection"], "LeaveCriticalSection", False)]
+        discovered = []
+        for site, length, iat, symbol, published in flows:
+            binding = dict(caller=hex(helper), instruction=hex(site), end=hex(site + length),
+                           slot=hex(iat), dll=kernel["dll"], symbol=symbol, has_thunk=False)
+            self.assertEqual([found for found in observed["bindings"] if found["instruction"] == hex(site)],
+                             [binding])
+            self.assertEqual(hex(site) in observed["published"], published)
+            discovered.append(dict(binding, ordered_publication=published))
+
+        discovered[0]["load"] = hex(load)
+        report["independently_selected_tls_init"] = dict(entry_rva=hex(tls_init), discovered_imports=discovered)
+        if evidence is not None:
+            evidence.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        return report
+
+    def check_relocator_guard(self, ctx, data, root, name):
+        from lift_diagnostics import Layout
+        layout = Layout(data)
+        slot = 0x43c0 if name == "argv_edges" else 0x4380 if name in ("argv", "puts") else 0x4360
+        bound = {0x4360: 0x48b0, 0x4380: 0x48d0, 0x43c0: 0x4910}[slot]
+        definitions = []
+        fixups = layout.dir64_fields()
+        for site, field, opcode in ((root + 0x5e, slot, b"\x4c\x8b\x2d"),
+                                    (root + 0x65, slot + 16, b"\x48\x8b\x1d")):
+            offset = layout.file_offset(site)
+            self.assertEqual(data[offset:offset + 3], opcode)
+            self.assertEqual(site + 7 + struct.unpack_from("<i", data, offset + 3)[0], field)
+            self.assertIn(field, fixups)
+            self.assertEqual(struct.unpack_from("<Q", data, layout.file_offset(field))[0], 0x140000000 + bound)
+            definitions.append(dict(instruction_rva=hex(site), dir64_slot_rva=hex(field), image_rva=hex(bound)))
+        definitions += [dict(instruction_rva=hex(root + offset)) for offset in (0x85, 0x88)]
+        compare = layout.file_offset(root + 0x85)
+        self.assertEqual(data[compare:compare + 12], bytes.fromhex("4c89e8 4829d8 4883f807 7e90"))
+        self.assertEqual([p for p in ctx["branch_proofs"] if p["predicate"] == "signed_le"], [dict(
+            function_rva=hex(root), instruction_rva=hex(root + 0x8f), bytes="7e90",
+            compare_rva=hex(root + 0x8b), width=64, predicate="signed_le", lhs="0x0", rhs="0x7",
+            taken=True, target_rva=hex(root + 0x21), fallthrough_rva=hex(root + 0x91), definitions=definitions)])
+        # The two preceding calls survive even if the later binding failure occurs
+        # before their bodies are published. All eight calls in the excluded arm disappear.
+        sites = ctx["calls"] + ctx["unresolved_calls"]
+        self.assertEqual([int(c["instruction_rva"], 16) for c in sites if c["caller_rva"] == hex(root)],
+                         [root + 0x42, root + 0x59])
+        for helper in (root - 0x170, root - 0x1e0):
+            self.assertFalse(any(c.get("target_rva") == hex(helper) or c["caller_rva"] == hex(helper)
+                                 for c in sites))
+
+    def test_other_conventional_startup_blockers(self):
+        slots = {"argc_none": "0x81f0", "argv": "0x81f8", "argv_edges": "0x81f8", "cleanup": "0x8220",
+                 "globals": "0x81f0", "puts": "0x81f8", "return": "0x81f0"}
+        manifests = {m.case["id"]: m for m in diff.load_catalog()}
+        for name, slot in slots.items():
+            for config in ("debug", "release"):
+                with self.subTest(name=name, config=config), tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+                    self.check_startup_blocker(manifests["startup/" + name], config, Path(tmp), slot)
+
+    def test_conventional_startup_readiness(self):
+        manifest = next(m for m in diff.load_catalog() if m.case["id"] == "startup/argc")
+        # Independent llvm-readobj import/header and llvm-objdump .CRT/disassembly
+        # observations for these two reproducible PEs. TLS callback order matters.
+        inputs = {
+            "debug": ("e2192c63caae30f8dfe5697c3bec3888abcb7831cd7fe33a0f07c09309b0bfb6",
+                      ["0x140001690", "0x140001660"]),
+            "release": ("d21038a0b109685d0946014d2a1982a7464bcec35565996f42db000449233aaa",
+                        ["0x140001660", "0x140001630"]),
+        }
+        imports = {
+            "kernel32.dll": "DeleteCriticalSection EnterCriticalSection GetLastError GetStartupInfoA "
+                            "InitializeCriticalSection LeaveCriticalSection SetUnhandledExceptionFilter Sleep "
+                            "TlsGetValue VirtualProtect VirtualQuery __C_specific_handler",
+            "msvcrt.dll": "__getmainargs __initenv __iob_func __set_app_type __setusermatherr _acmdln "
+                          "_amsg_exit _cexit _commode _fmode _initterm _onexit abort calloc exit fprintf "
+                          "free fwrite malloc memcpy signal strlen strncmp vfprintf",
+        }
+        for config, (digest, callbacks) in inputs.items():
+            with self.subTest(config=config), tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+                work = Path(tmp)
+                report = self.check_startup_blocker(manifest, config, work, "0x81f0")
+                self.assertEqual(report["binary_sha256"], digest)
+                context = report["compiler_diagnostic"]["context"]
+                self.assertIn({"caller_rva": "0x1180", "instruction_rva": "0x142a",
+                               "first_rva": "0x9000", "last_rva": "0x9010",
+                               "initial_target_rvas": ["0x1130"]}, context["initializer_tables"])
+                unresolved = context["unresolved_calls"]
+                self.assertIn({"caller_rva": "0x1180", "instruction_rva": "0x1494",
+                               "first_rva": "0x9018", "last_rva": "0x9028",
+                               "initial_target_rvas": ["0x1010"]}, context["initializer_tables"])
+                for dll, symbol, site in (("kernel32.dll", "GetStartupInfoA", "0x1453"),
+                                          ("kernel32.dll", "Sleep", "0x11e6"),
+                                          ("kernel32.dll", "SetUnhandledExceptionFilter", "0x1258"),
+                                          ("msvcrt.dll", "_amsg_exit", "0x140c"),
+                                          ("msvcrt.dll", "_cexit", "0x1460"),
+                                          ("msvcrt.dll", "exit", "0x14a8"),
+                                          ("msvcrt.dll", "_initterm", "0x142a"),
+                                          ("msvcrt.dll", "_initterm", "0x1494")):
+                    self.assertIn({"dll": dll, "name": symbol}, context["imports"])
+                    self.assertNotIn(site, [c["instruction_rva"] for c in unresolved])
+                pe = diff.BINARIES / config / manifest.case["binary"]
+                data = pe.read_bytes()
+                call_bytes = "e891120000" if config == "debug" else "e861120000"
+                self.assertEqual(data[0xa2a:0xa2f], bytes.fromhex(call_bytes))
+                # llvm-objdump and llvm-readobj place the original R12 load and register CALL
+                # in the pinned .text section at file offsets 0x7c8 and 0x7e6.
+                self.assertEqual(data[0x7c8:0x7cf], bytes.fromhex("4c8b25d96f0000"))
+                self.assertEqual(data[0x7e6:0x7e9], bytes.fromhex("41ffd4"))
+                # RCX receives the relocated filter from .rdata, then RAX is saved after the IAT call.
+                self.assertEqual(data[0x851:0x85e], bytes.fromhex("488b0d68320000 ff15426f0000"))
+                self.assertEqual(data[0x86c:0x86f], bytes.fromhex("488902"))
+                filter_va, = struct.unpack_from("<Q", data, 0x24c0)
+                self.assertEqual(filter_va, 0x140001dd0 if config == "debug" else 0x140001da0)
+                scope = context["entry_unwind_handler"]["c_specific_handler"]["scope"]
+                self.assertEqual((scope["begin_rva"], scope["end_rva"], scope["filter_rva"]),
+                                 ("0x14d4", "0x14e7", "0x1dd0" if config == "debug" else "0x1da0"))
+                tls = context["tls"]
+                self.assertEqual((tls["raw_data_start_va"], tls["raw_data_end_va"], tls["index_va"]),
+                                 ("0x14000a000", "0x14000a008", "0x14000708c"))
+                self.assertEqual(tls["callback_vas"], callbacks)
+                self.assertIn("unsupported", tls["limitation"])
+                # Select the second TLS callback with its own unknown inputs. Its
+                # reason-3 and reason-0 edges still reach the key-destructor dispatcher.
+                from lift_diagnostics import Layout
+                detach = int(callbacks[1], 16) - 0x140000000
+                probe = bytearray(data)
+                struct.pack_into("<I", probe, Layout(data).opt + 16, detach)
+                selected = work / "selected-tls-dtor.exe"
+                selected.write_bytes(probe)
+                result = subprocess.run([self.forge, "lift", selected, "--executable", "--output", work / "detach",
+                                         "--diagnostics-format", "json"], capture_output=True)
+                self.assertEqual(result.returncode, 1)
+                detached = json.loads(result.stderr)["context"]
+                self.assertFalse(detached.get("branch_proofs"))
+                self.assertIn(dict(caller_rva=hex(detach), instruction_rva=hex(detach + 0x20),
+                                   target_rva=hex(detach + 0xa80)), detached["calls"])
+                self.assertEqual(detached["instruction_rva"], "0x1fc1" if config == "debug" else "0x1f91")
+                directories = context["load_imports"]
+                crt = next(d for d in directories if d["dll"].lower() == "msvcrt.dll")
+                fatal = next(s for s in crt["symbols"] if s["name"] == "_amsg_exit")
+                self.assertEqual(fatal["iat_slot_rva"], "0x8208")
+                self.assertIs(fatal["catalogued_service"], True)
+                initializer = next(s for s in crt["symbols"] if s["name"] == "_initterm")
+                self.assertEqual(initializer["iat_slot_rva"], "0x8228")
+                self.assertIs(initializer["catalogued_service"], True)
+                self.assertCountEqual([d["dll"].lower() for d in directories], imports)
+                for directory in directories:
+                    self.assertIs(directory["delayed"], False)
+                    self.assertCountEqual([s["name"] for s in directory["symbols"]],
+                                          imports[directory["dll"].lower()].split())
+
+    def test_both_conventional_initializer_tables(self):
+        sys.path.insert(0, str(diff.SUITE.parent / "integration"))
+        from pe_layout import Layout
+        sys.path.pop(0)
+
+        original = (diff.BINARIES / "debug/crt_argc.exe").read_bytes()
+        # Isolate each original argument sequence, import call and table. The startup
+        # comparison above uses the untouched PE and reaches the second table’s initializer.
+        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+            pe, output = Path(tmp) / "probe.exe", Path(tmp) / "translated"
+            for start, site, slot in ((0x141c, 0x142a, 0x9008), (0x1480, 0x1494, 0x9020)):
+                for invalid in (False, True):
+                    with self.subTest(site=hex(site), invalid=invalid):
+                        data = bytearray(original)
+                        layout = Layout(data)
+                        entry = layout.file_offset(0x1180)
+                        data[entry:entry+5] = b"\xe9" + struct.pack("<i", start - 0x1185)
+                        data[layout.file_offset(site + 5)] = 0xc3
+                        if invalid:
+                            struct.pack_into("<Q", data, layout.file_offset(slot), 0x140009000)
+                        pe.write_bytes(data)
+                        result = subprocess.run([self.forge, "lift", pe, "--executable", "--output", output,
+                                                 "--diagnostics-format", "json"], capture_output=True, timeout=30)
+                        record = startup.compiler_diagnostic(result.stderr, result.returncode, pe, output)
+                        ctx = record["context"]
+                        if not invalid:
+                            first, last, target = ((0x9000, 0x9010, 0x1130) if site == 0x142a
+                                                   else (0x9018, 0x9028, 0x1010))
+                            self.assertIn({"caller_rva": "0x1180", "instruction_rva": hex(site),
+                                           "first_rva": hex(first), "last_rva": hex(last),
+                                           "initial_target_rvas": [hex(target)]},
+                                          ctx["initializer_tables"])
+                        if invalid:
+                            self.assertEqual((record["code"], ctx["instruction_rva"]),
+                                             ("LIFT_INVALID_CALL_TARGET", hex(site)))
+                        elif site == 0x142a:
+                            self.assertIs(ctx["recovery_complete"], True)
+                            self.assertIn({"dll": "msvcrt.dll", "name": "__getmainargs"}, ctx["imports"])
+                        else:
+                            # _initterm -> pre_c_init -> __mingw_setusermatherr -> imported tail
+                            # completes recovery. Executable admission then stops at PE TLS.
+                            self.assertEqual((record["code"], record["message"]),
+                                             ("EXECUTABLE_UNSUPPORTED_STARTUP",
+                                              "executable requires TLS initialization"))
+                            self.assertIs(ctx["recovery_complete"], True)
+                            self.assertIn({"dll": "msvcrt.dll", "name": "__set_app_type"}, ctx["imports"])
+                            self.assertIn({"dll": "msvcrt.dll", "name": "__setusermatherr"}, ctx["imports"])
+                            self.assertIn({"caller_rva": "0x1010", "instruction_rva": "0x10ff",
+                                           "target_rva": "0x1dc0"}, ctx["calls"])
+                            self.assertIn({"caller_rva": "0x1dc0", "iat_slot_rva": "0x81f8",
+                                           "import_dll": "msvcrt.dll", "import_symbol": "__setusermatherr",
+                                           "instruction_rva": "0x1dc7", "target_rva": "0x26a8"},
+                                          ctx["tail_transfers"])
 
     def test_lstrlen_rebased_reference(self):
         fixture = "imports/lstrlen"

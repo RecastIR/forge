@@ -4,6 +4,7 @@ from conan.tools.cmake import CMakeDeps, CMakeToolchain
 
 
 class ForgeDependencies(ConanFile):
+    license = "Apache-2.0 WITH LLVM-exception"
     settings = "os", "arch", "compiler", "build_type"
     options = {"with_cli": [True, False]}
     default_options = {"with_cli": True}

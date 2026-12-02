@@ -1,27 +1,162 @@
 """Verify bounded table edges in the disassembly used to check a reported leaf call."""
 from bisect import bisect_right
+from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 import re
 import struct
 import subprocess
+import sys
 
-from build import CONDITIONS
+from build import CONDITIONS, FALLTHROUGH, iat_call_slot, reachable_instructions, register_call_targets
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integration"))
+from pe_layout import Layout
+sys.path.pop(0)
 
 
 DWORD = dict(zip("rax rbx rcx rdx rsi rdi rsp rbp".split(), "eax ebx ecx edx esi edi esp ebp".split()))
 DWORD.update({f"r{i}": f"r{i}d" for i in range(8, 16)})
 
 
+def recovery_contract(forge):
+    binary_dir = Path(forge).resolve().parent
+    helper = binary_dir / "tests/recovery_contract"
+    if helper.is_file():
+        return helper
+    return binary_dir.parent / "tests" / binary_dir.name / "recovery_contract"
+
+
+def direct_tail_slot(instruction, encoded):
+    body = encoded.removeprefix(b"\x48")
+    if len(body) != 6 or body[:2] != b"\xff\x25":
+        return None
+    return instruction + len(encoded) + int.from_bytes(body[2:], "little", signed=True)
+
+
+@dataclass(frozen=True)
+class ForwardCall:
+    first: int
+    last: int
+    load: int
+    guarded: bool
+
+
+def forward_call(graph, decode, base, site, reg, predecessors):
+    """Read the contiguous forward loop from reachable instructions in the PE snapshot."""
+    before = []
+    cursor = site
+    while len(before) < 8:
+        previous = [a for a in predecessors.get(cursor, ()) if decode(a)[1] == cursor]
+        if len(previous) != 1:
+            break
+        cursor, = previous
+        before.append(cursor)
+
+    def asm(addr):
+        return decode(addr)[0].partition("#")[0].strip()
+
+    def reject():
+        raise ValueError(f"unproven register call at {site:x}")
+
+    store = bool(before and re.fullmatch(r"mov qword ptr \[.+\], .+", asm(before[0])))
+    prefix = before[1:] if store else before
+    if len(prefix) < 7:
+        reject()
+    skip, test, load, empty, compare, end_def, begin_def = prefix[:7]
+    bound = r"lea (\w+), \[rip(?: ([+-]) (0x[0-9a-f]+|\d+))?\]"
+    first, last = (re.fullmatch(bound, asm(a)) for a in (begin_def, end_def))
+    if not first or not last:
+        reject()
+    cursor, limit = first[1], last[1]
+    saved = {"rbx", "rbp", "rsi", "rdi", "r12", "r13", "r14", "r15"}
+    compares = {f"cmp {cursor}, {limit}", f"cmp {limit}, {cursor}"}
+    if (cursor not in saved or limit not in saved or cursor == limit or reg in {cursor, limit, "rsp"}
+            or asm(compare) not in compares or not asm(empty).startswith("je ")
+            or asm(load) != f"mov {reg}, qword ptr [{cursor}]" or asm(test) != f"test {reg}, {reg}"
+            or not asm(skip).startswith("je ") or graph[skip][0] != decode(site)[1]):
+        reject()
+    increment = decode(site)[1]
+    latch = decode(increment)[1] if increment in graph else None
+    back = decode(latch)[1] if latch in graph else None
+    if (back not in graph or asm(increment) not in (f"add {cursor}, 8", f"add {cursor}, 0x8")
+            or asm(latch) not in compares or not asm(back).startswith("jne ")
+            or graph[back][0] != load or begin_def <= graph[empty][0] < decode(back)[1]):
+        reject()
+
+    # A failed range or bypass can still have genuine bound definitions. Require
+    # dominance when the caller uses this proof to establish an incoming call edge.
+    guarded = not (begin_def < next(iter(graph)) < decode(back)[1])
+    protected = [a for a in before if a > begin_def] + [site, increment, latch, back]
+    for dest in protected:
+        for src in predecessors.get(dest, ()):
+            if (src, dest) in ((back, load), (skip, increment)):
+                continue
+            op = asm(src).partition(" ")[0]
+            if decode(src)[1] != dest or op == "jmp" or (op in CONDITIONS and graph[src][0] == dest):
+                guarded = False
+
+    def endpoint(addr, lea):
+        disp = int(lea[3] or "0", 0) * (-1 if lea[2] == "-" else 1)
+        return decode(addr)[1] - base + disp
+
+    return ForwardCall(endpoint(begin_def, first), endpoint(end_def, last), load - base, guarded)
+
+
 class CallerTables:
-    def __init__(self, image, module, caller, decode):
+    def __init__(self, image, base, caller, decode):
         self.image = image
-        self.sections = module["sections"]
-        self.base = int(module["image_base_va"], 16)
+        self.base = base
         self.caller = caller
         self.decode = decode
         self.proofs = []
         self.spans = set()
         self.entries = 0
+        self.call_slots = set()
+        self.tail_slots = set()
+
+    @cached_property
+    def layout(self):
+        return Layout(self.image.read_bytes())
+
+    def reachable(self, encoding, *, diagnostic_site=None):
+        begin, end = self.base + self.caller.start, self.base + self.caller.end
+        ordinary = FALLTHROUGH | {"adc", "sbb", "leave", "lahf", "sal"} | {
+            prefix + jump[1:] for prefix in ("cmov", "set") for jump in CONDITIONS}
+        def iat_call(first, last):
+            slot = iat_call_slot(encoding(first, last), first - self.base)
+            if last >= end or slot is None or not 0 <= slot <= 0xffffffff:
+                return False
+            self.call_slots.add(slot)
+            return True
+
+        def jump(first, operand, graph):
+            _, last = self.decode(first)
+            slot = direct_tail_slot(first - self.base, encoding(first, last))
+            if slot is None:
+                return self.targets(first, operand, graph)
+            # At the diagnostic site the binding itself may be absent or malformed.
+            if first != diagnostic_site:
+                self.tail_slots.add(slot)
+            return []
+
+        graph = reachable_instructions(begin, self.decode, lambda a: begin <= a < end,
+                                       lambda _: True, ordinary, end=end, indirect=jump,
+                                       register_calls=True, iat_call=iat_call, terminals=("ret", "ud2"))
+        addresses = sorted(graph)
+        if any(self.decode(a)[1] > b for a, b in zip(addresses, addresses[1:])):
+            raise ValueError("overlapping reachable instructions in the caller")
+        return graph
+
+    def register_targets(self, graph, encoding, *, unguarded_site=None):
+        def table_call(address, reg, predecessors):
+            proof = forward_call(graph, self.decode, self.base, address, reg, predecessors)
+            # Only the diagnostic about this loop may describe a bypassed guard.
+            if not proof.guarded and address != unguarded_site:
+                raise ValueError("caller edge bypasses forward pointer load or guard")
+            return proof
+
+        return register_call_targets(graph, self.decode, encoding=encoding, forward_call=table_call)
 
     def targets(self, site, target, graph):
         cursor = site
@@ -66,24 +201,20 @@ class CallerTables:
         self.proofs.append((cursor, site))
         self.spans.add((table, table + 4 * count))
 
-        for section in self.sections:
-            delta = table - int(section["rva"], 16)
-            if (section["permissions"] == "r--" and delta >= 0
-                    and delta + 4 * count <= min(section["raw_size"], section["virtual_size"])):
-                with self.image.open("rb") as snapshot:
-                    snapshot.seek(section["file_offset"] + delta)
-                    raw = snapshot.read(4 * count)
-                if len(raw) == 4 * count:
-                    break
-        else:
+        header = self.layout.section_header(table)
+        size, start, raw_size, offset = struct.unpack_from("<IIII", self.layout.data, header + 8)
+        delta = table - start
+        read_only = (self.layout.u32(header + 36) & 0xe0000000) == 0x40000000
+        raw = self.layout.data[offset + delta:offset + delta + 4 * count]
+        if not read_only or delta + 4 * count > min(size, raw_size) or len(raw) != 4 * count:
             raise ValueError("caller dispatch requires a complete read-only table")
         targets = [table + offset for offset, in struct.iter_unpack("<i", raw)]
         if any(not self.caller.start <= dest < self.caller.end for dest in targets):
             raise ValueError("caller dispatch target outside its recorded function")
         return [self.base + dest for dest in targets]
 
-    def validate(self, graph, forge, *, register_calls=False, iat_slots=()):
-        if not self.proofs and not register_calls and not iat_slots:
+    def validate(self, graph, forge, *, register_calls=False, forward_target=()):
+        if not self.proofs and not register_calls and not self.call_slots and not self.tail_slots:
             return
         explicit = {self.base + self.caller.start}
         for addr, edges in graph.items():
@@ -100,15 +231,17 @@ class CallerTables:
 
         # Use the PE layer solely for loader-written fields, permissions and fixups.
         # The disassembly, index bounds and signed table words above establish the edges.
-        binary_dir = Path(forge).resolve().parent
-        helper = binary_dir / "tests/recovery_contract"
-        if not helper.is_file():  # Multi-configuration CMake layout.
-            helper = binary_dir.parent / "tests" / binary_dir.name / "recovery_contract"
         ranges = [(self.caller.start, self.caller.end), *sorted(self.spans)]
         args = [hex(rva) for pair in ranges for rva in pair]
-        if iat_slots:
-            args.extend(["--iat-slots", *map(hex, sorted(iat_slots))])
-        result = subprocess.run([helper, "--check-dispatch-spans", self.image, *args],
-                                capture_output=True, text=True, timeout=30)
+        if forward_target:
+            args.extend(["--forward-target", *map(hex, forward_target)])
+        if self.call_slots or self.tail_slots:
+            args.extend(["--iat-slots", *map(hex, sorted(self.call_slots))])
+            args.extend(f"tail:{slot:#x}" for slot in sorted(self.tail_slots - self.call_slots))
+        try:
+            result = subprocess.run([recovery_contract(forge), "--check-dispatch-spans", self.image, *args],
+                                    capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.SubprocessError) as error:
+            raise ValueError(f"cannot verify caller PE evidence: {error}") from error
         if result.returncode:
             raise ValueError(f"unstable caller dispatch: {result.stderr.strip()}")

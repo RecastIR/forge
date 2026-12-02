@@ -16,10 +16,10 @@ import sys
 import tempfile
 import time
 
-from build import CONDITIONS, FALLTHROUGH, direct_target, iat_call_slot, reachable_instructions, register_call_targets
-from caller_tables import CallerTables
+from build import direct_target
+from caller_tables import CallerTables, ForwardCall
 from comparison import describe, differences
-from lift_diagnostics import SelectedFunction, parse_diagnostic
+from lift_diagnostics import SelectedFunction, caller_decoder, parse_diagnostic
 from manifests import FIXTURE_ID, SUITE, field, load_catalog, unique_keys
 
 sys.path.insert(0, str(SUITE / "reference"))
@@ -137,79 +137,47 @@ def resolve_function(module, analysis, rva, description):
     return SelectedFunction(rva, end, offsets[0], module["image_kind"], relocated)
 
 
-def caller_decoder(image, begin, end):
-    bindir = subprocess.check_output(["cmake", "--log-level=ERROR", "-P",
-                                      SUITE.parents[1] / "cmake/llvm.cmake"], text=True, timeout=30)
-    tool = Path(bindir.strip()) / "llvm-objdump"
-    rows = {}
-    row = re.compile(r"^[ \t]*([0-9a-f]+):[ \t]+((?:[0-9a-f]{2} )*[0-9a-f]{2})[ \t]+(\S.*)$", re.MULTILINE)
-
-    def disassemble(first, limit):
-        # Include enough bytes to decode any instruction starting before the chunk limit.
-        stop = min(end, limit + 15)
-        listing = subprocess.check_output([tool, "-d", "--disassemble-zeroes", "--x86-asm-syntax=intel",
-                                           f"--start-address={first}", f"--stop-address={stop}", image],
-                                          text=True, timeout=30)
-        for address, raw, text in row.findall(listing):
-            address = int(address, 16)
-            following = address + len(bytes.fromhex(raw))
-            if first <= address < limit and following <= end:
-                rows[address] = (" ".join(text.split()), following)
-
-    disassemble(begin, end)
-
-    def decode(address):
-        if address not in rows:
-            # A branch can skip inline bytes whose linear disassembly hid the target.
-            disassemble(address, min(end, address + 256))
-        if address not in rows:
-            raise ValueError(f"no complete caller instruction at {address:#x}")
-        return rows[address]
-
-    return decode
-
-
-def verified_call_target(image, module, caller, site, forge, *, require_continuation):
+def verified_call_target(image, module, caller, site, forge, *, require_continuation,
+                         reported_range=None, expected_target=None):
     base = int(field(module, "image_base_va", str), 16)
     begin, end = base + caller.start, base + caller.end
     try:
         decode = caller_decoder(image, begin, end)
-        tables = CallerTables(image, module, caller, decode)
-        ordinary = FALLTHROUGH | {"adc", "sbb", "leave", "lahf", "sal"} | {
-            prefix + jump[1:] for prefix in ("cmov", "set") for jump in CONDITIONS}
-        slots = set()
+        tables = CallerTables(image, base, caller, decode)
         with image.open("rb") as source:
             def encoding(first, last):
                 source.seek(caller.file_offset + first - begin)
                 return source.read(last - first)
 
-            def iat_call(first, last):
-                if last >= end:
-                    return False
-                slot = iat_call_slot(encoding(first, last), first - base)
-                if slot is None or not 0 <= slot <= 0xffffffff:
-                    return False
-                slots.add(slot)
-                return True
+            graph = tables.reachable(encoding)
 
-            graph = reachable_instructions(begin, decode, lambda a: begin <= a < end,
-                                           lambda _: True, ordinary, end=end, indirect=tables.targets,
-                                           register_calls=True, iat_call=iat_call, terminals=("ret", "ud2"))
-            registers = register_call_targets(graph, decode, encoding=encoding)
-        tables.validate(graph, forge, register_calls=bool(registers), iat_slots=slots)
+            unguarded = base + site if reported_range is not None and not require_continuation else None
+            registers = tables.register_targets(graph, encoding, unguarded_site=unguarded)
     except (OSError, subprocess.SubprocessError) as error:
         raise ValueError(f"cannot disassemble the leaf caller: {error}") from error
 
-    addresses = sorted(graph)
-    if any(decode(a)[1] > b for a, b in zip(addresses, addresses[1:])):
-        raise ValueError("overlapping reachable instructions in the leaf caller")
     address = base + site
     if address in graph:
         text, continuation = decode(address)
         opcode, _, operands = text.partition(" ")
         if opcode == "call" and (not require_continuation or continuation < end):
             dest = registers.get(address, direct_target(operands))
+            if isinstance(dest, ForwardCall):
+                if reported_range is not None and (dest.first, dest.last, dest.load) != reported_range:
+                    raise ValueError("forward range or load disagrees with the caller instructions")
+                if expected_target is None:
+                    if reported_range is None:
+                        raise ValueError("forward register call requires a site-specific target")
+                    # Check the caller even when the diagnostic describes a malformed range.
+                    table_target = ()
+                else:
+                    table_target = (dest.first, dest.last, expected_target)
+                tables.validate(graph, forge, register_calls=True, forward_target=table_target)
+                return expected_target
+            if reported_range is not None:
+                raise ValueError("reported pointer range requires a forward register call")
             if dest is not None:
+                tables.validate(graph, forge, register_calls=bool(registers))
                 return dest - base
     raise ValueError("callee disagrees with reachable direct CALL or register call evidence")
 
@@ -218,9 +186,13 @@ def resolve_leaf_window(module, analysis, image, rva, caller_rva, site, forge=DE
     caller = resolve_function(module, analysis, caller_rva, "leaf caller")
     if caller.entry_restriction() or not caller.start <= site < caller.end:
         raise ValueError("leaf call site outside eligible caller")
-    target = verified_call_target(image, module, caller, site, forge, require_continuation=True)
+    target = verified_call_target(image, module, caller, site, forge, require_continuation=True,
+                                  expected_target=rva)
     if rva != target:
         raise ValueError("callee disagrees with reachable direct CALL or register call evidence")
+
+    if any(int(row["start_rva"], 16) == rva for row in analysis["functions"]):
+        return resolve_function(module, analysis, rva, "callee")
 
     # Bound a reported location independently. No gap becomes an analysis function.
     limit = min(0xffffffff, rva + 65536)
@@ -235,7 +207,7 @@ def resolve_leaf_window(module, analysis, image, rva, caller_rva, site, forge=DE
         end = start + min(section["raw_size"], section["virtual_size"])
         if start <= rva < end and section["permissions"].endswith("x"):
             return SelectedFunction(rva, min(end, limit), section["file_offset"] + rva - start,
-                                    module["image_kind"], False)
+                                    module["image_kind"], False, recorded=False)
     raise ValueError("inferred callee requires file-backed executable bytes")
 
 
@@ -269,6 +241,19 @@ def lift(forge, image, case, selected, ir):
         return
     if status != 1 or os.path.lexists(ir):
         raise ValueError(f"unexpected forge lift status {status} or output after failure ({log.name})")
+    try:
+        diagnostic = parse_lift_failure(log.read_bytes(), image, selected, ir, forge)
+    except ValueError as error:
+        raise ValueError(f"invalid forge lift diagnostic ({log.name}): {error}") from error
+    detail = f"{diagnostic['stage']}/{diagnostic['code']}: {diagnostic['message']} ({log.name})"
+    if diagnostic["category"] == "unsupported":
+        raise Unsupported(detail)
+    raise ValueError(detail)
+
+
+def parse_lift_failure(raw, image, selected, ir, forge):
+    work = ir.parent.parent
+
     def resolve_callee(rva, caller=None, site=None):
         module = read_json(work / "inspect.json")["modules"][0]
         analysis = read_json(work / "analysis.json")
@@ -276,18 +261,11 @@ def lift(forge, image, case, selected, ir):
             return resolve_leaf_window(module, analysis, image, rva, caller, site, forge)
         return resolve_function(module, analysis, rva, "callee")
 
-    def register_target(owner, site):
+    def register_target(owner, site, **evidence):
         module = read_json(work / "inspect.json")["modules"][0]
-        return verified_call_target(image, module, owner, site, forge, require_continuation=False)
+        return verified_call_target(image, module, owner, site, forge, require_continuation=False, **evidence)
 
-    try:
-        diagnostic = parse_diagnostic(log.read_bytes(), image, selected, ir, resolve_callee, register_target)
-    except ValueError as error:
-        raise ValueError(f"invalid forge lift diagnostic ({log.name}): {error}") from error
-    detail = f"{diagnostic['stage']}/{diagnostic['code']}: {diagnostic['message']} ({log.name})"
-    if diagnostic["category"] == "unsupported":
-        raise Unsupported(detail)
-    raise ValueError(detail)
+    return parse_diagnostic(raw, image, selected, ir, resolve_callee, register_target, forge=forge)
 
 
 def native_differences(wanted, actual, harness, args):

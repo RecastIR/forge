@@ -1,0 +1,99 @@
+{
+  "provenance": {
+    "run": "46212187616",
+    "commit": "222185305e7275bc29394968c15cc89969423902",
+    "source": "488693468e739ace67d265b9513d7c03a3206514",
+    "probe": "2854b99d4cd6b1854cbf7d504bd695766e3d1c83652b5460cd5a0a10d5c9c40d",
+    "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.36",
+    "image": "sha256:06031837e436d652c30898fa00de306897e24db5c279873040730a5bb285eae8",
+    "producer": "MSVC cl 19.44.35230.0, link 14.44.35230.0 (VS 17.14.45)"
+  },
+  "status": 42,
+  "stderr": "",
+  "dll": "C:\\windows\\system32\\msvcrt.dll",
+  "dll_sha256": "3e11c9af5a4b04da3e6b6626f181233a583ce173ce74910da4aad9742fcb585f",
+  "version": [
+    7,
+    0,
+    2600,
+    2180
+  ],
+  "export_rvas": {
+    "__setusermatherr": 180112,
+    "sqrt": 195168,
+    "_errno": 82016
+  },
+  "phases": [
+    {
+      "phase": 0,
+      "last_error": 1126236160,
+      "errno": 71,
+      "setter_a": 0,
+      "setter_b": 0,
+      "producer_a": 0,
+      "producer_b": 0,
+      "producer_errno": 33,
+      "type": 0,
+      "padding": 0,
+      "arg_bits": 0,
+      "result_bits": 18444492273895866368
+    },
+    {
+      "phase": 1,
+      "last_error": 1126236161,
+      "errno": 72,
+      "setter_a": 0,
+      "setter_b": 0,
+      "producer_a": 1,
+      "producer_b": 0,
+      "producer_errno": 72,
+      "type": 1,
+      "padding": 0,
+      "arg_bits": 13830554455654793216,
+      "result_bits": 4620693217682128896
+    },
+    {
+      "phase": 2,
+      "last_error": 1126236162,
+      "errno": 73,
+      "setter_a": 1,
+      "setter_b": 0,
+      "producer_a": 1,
+      "producer_b": 1,
+      "producer_errno": 73,
+      "type": 1,
+      "padding": 0,
+      "arg_bits": 13830554455654793216,
+      "result_bits": 4625196817309499392
+    },
+    {
+      "phase": 3,
+      "last_error": 1126236163,
+      "errno": 74,
+      "setter_a": 1,
+      "setter_b": 1,
+      "producer_a": 1,
+      "producer_b": 1,
+      "producer_errno": 33,
+      "type": 0,
+      "padding": 0,
+      "arg_bits": 0,
+      "result_bits": 18444492273895866368
+    },
+    {
+      "phase": 4,
+      "last_error": 1126236164,
+      "errno": 75,
+      "setter_a": 1,
+      "setter_b": 1,
+      "producer_a": 2,
+      "producer_b": 1,
+      "producer_errno": 75,
+      "type": 1,
+      "padding": 0,
+      "arg_bits": 13830554455654793216,
+      "result_bits": 4620693217682128896
+    }
+  ],
+  "wine": "wine-8.0 (Debian 8.0~repack-4)"
+}

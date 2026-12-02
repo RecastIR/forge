@@ -79,6 +79,21 @@ begin void_result
     call *__imp_SetLastError(%rip)
 finish
 
+begin repeat_after_void
+    movq %rdx, 32(%rsp)
+    movq %rdi, 48(%rsp)
+    leaq 40(%rsp), %rdi
+    movq $17, (%rdi)
+    movl $89, %eax
+    call *__imp_SetLastError(%rip)
+    # Restoring only AL leaves the rest of the clobbered register undefined.
+    movb $5, %al
+    movq 32(%rsp), %rcx
+    rep stosq
+    movq 40(%rsp), %rax
+    movq 48(%rsp), %rdi
+finish
+
 begin write_nested
     call write_stack_pointer
 finish
@@ -274,6 +289,23 @@ begin stack_count
     xorl %r9d, %r9d
     call *__imp_TailByte(%rip)
 finish
+
+# The fifth argument controls selection across the section boundary in the checked adapter.
+begin tail_stack_count
+    movl $3, 32(%rsp)
+    call tail_count_wrapper
+finish
+
+.seh_proc tail_count_wrapper
+tail_count_wrapper:
+    .seh_endprologue
+    movq $1, 32(%rsp)
+    leaq boundary_head(%rip), %rcx
+    xorl %edx, %edx
+    xorl %r8d, %r8d
+    xorl %r9d, %r9d
+    jmp TailByte
+.seh_endproc
 
 .section .abia,"dr"
     .space 4095
