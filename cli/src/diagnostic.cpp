@@ -1,5 +1,6 @@
 #include "diagnostic.h"
 #include "lift/lift.h"
+#include "lift/operands.h"
 #include "pe/image.h"
 #include "report.h"
 #include "tls_report.h"
@@ -228,6 +229,39 @@ namespace forge {
             fields["load_imports"] = std::move(directories);
         }
 
+        llvm::StringRef predicateName(x86::BranchPredicate predicate) {
+            switch (predicate) {
+            case x86::BranchPredicate::Equal:
+                return "equal";
+            case x86::BranchPredicate::NotEqual:
+                return "not_equal";
+            case x86::BranchPredicate::SignedLE:
+                return "signed_le";
+            }
+            llvm_unreachable("invalid branch predicate");
+        }
+
+        llvm::json::Object inputRow(const x86::CallInputProof &input, unsigned width,
+                                    uint64_t value) {
+            llvm::json::Array origins;
+            for (const auto &origin : input.origins) {
+                llvm::json::Array definitions;
+                for (auto rva : origin.definitions) {
+                    definitions.emplace_back(hex(rva));
+                }
+
+                origins.emplace_back(
+                    llvm::json::Object{{"caller_rva", hex(origin.caller)},
+                                       {"instruction_rva", hex(origin.instruction)},
+                                       {"definitions", std::move(definitions)}});
+            }
+
+            return llvm::json::Object{{"register", x86::registerName(input.reg)},
+                                      {"width", width},
+                                      {"value", hex(value)},
+                                      {"guest_calls", std::move(origins)}};
+        }
+
         llvm::json::Array branchRows(const std::vector<ExecutableBranch> &branches) {
             llvm::json::Array rows;
             for (const auto &site : branches) {
@@ -246,18 +280,25 @@ namespace forge {
                     definitions.emplace_back(std::move(item));
                 }
 
-                rows.emplace_back(llvm::json::Object{{"function_rva", hex(site.function)},
-                                                     {"instruction_rva", hex(site.instruction)},
-                                                     {"bytes", site.bytes},
-                                                     {"compare_rva", hex(proof.compare)},
-                                                     {"width", proof.width},
-                                                     {"predicate", "signed_le"},
-                                                     {"lhs", hex(proof.lhs)},
-                                                     {"rhs", hex(proof.rhs)},
-                                                     {"taken", proof.taken},
-                                                     {"target_rva", hex(site.taken)},
-                                                     {"fallthrough_rva", hex(site.fallthrough)},
-                                                     {"definitions", std::move(definitions)}});
+                llvm::json::Object row{{"function_rva", hex(site.function)},
+                                       {"instruction_rva", hex(site.instruction)},
+                                       {"bytes", site.bytes},
+                                       {"compare_rva", hex(proof.compare)},
+                                       {"width", proof.width},
+                                       {"predicate", predicateName(proof.predicate)},
+                                       {"lhs", hex(proof.lhs)},
+                                       {"rhs", hex(proof.rhs)},
+                                       {"taken", proof.taken},
+                                       {"target_rva", hex(site.taken)},
+                                       {"fallthrough_rva", hex(site.fallthrough)},
+                                       {"definitions", std::move(definitions)}};
+                if (proof.input) {
+                    row["incoming"] = inputRow(*proof.input, proof.width, proof.lhs);
+                    row["selected_rva"] = hex(proof.taken ? site.taken : site.fallthrough);
+                    row["omitted_rva"] = hex(proof.taken ? site.fallthrough : site.taken);
+                }
+
+                rows.emplace_back(std::move(row));
             }
 
             return rows;
@@ -303,6 +344,26 @@ namespace forge {
 
             if (!readiness.branches.empty()) {
                 fields["branch_proofs"] = branchRows(readiness.branches);
+            }
+
+            if (!readiness.revokedBranches.empty()) {
+                llvm::json::Array revoked;
+                for (const auto &d : readiness.revokedBranches) {
+                    llvm::json::Object row{{"function_rva", hex(d.function)},
+                                           {"instruction_rva", hex(d.branch)},
+                                           {"compare_rva", hex(d.compare)},
+                                           {"selected_rva", hex(d.selected)},
+                                           {"restored_rva", hex(d.restored)},
+                                           {"reason", d.reason},
+                                           {"incoming", inputRow(d.input, d.width, d.value)}};
+                    if (d.cause) {
+                        row["source_caller_rva"] = hex(d.cause->caller);
+                        row["source_instruction_rva"] = hex(d.cause->instruction);
+                    }
+
+                    revoked.emplace_back(std::move(row));
+                }
+                fields["revoked_branch_proofs"] = std::move(revoked);
             }
 
             fields["tail_transfers"] = tailRows(readiness.tailTransfers);
@@ -487,9 +548,35 @@ namespace forge {
         }
 
         for (const auto &branch : readiness.branches) {
-            out << "  signed JLE at " << hex(branch.instruction) << " in " << hex(branch.function)
-                << " selects " << hex(branch.proof.taken ? branch.taken : branch.fallthrough)
-                << '\n';
+            const auto &proof = branch.proof;
+            out << "  " << predicateName(proof.predicate) << " at " << hex(branch.instruction)
+                << " in " << hex(branch.function) << " selects "
+                << hex(proof.taken ? branch.taken : branch.fallthrough) << ", omits "
+                << hex(proof.taken ? branch.fallthrough : branch.taken) << " after comparison at "
+                << hex(proof.compare) << '\n';
+            if (const auto &inputProof = proof.input) {
+                out << "    " << x86::registerName(inputProof->reg) << " (" << proof.width
+                    << " bits) = " << hex(proof.lhs) << '\n';
+                for (const auto &origin : inputProof->origins) {
+                    out << "    caller " << hex(origin.caller) << " at " << hex(origin.instruction)
+                        << ", defined at";
+                    for (auto rva : origin.definitions) {
+                        out << " " << hex(rva);
+                    }
+
+                    out << '\n';
+                }
+            }
+        }
+
+        for (const auto &d : readiness.revokedBranches) {
+            out << "  revoked branch at " << hex(d.branch) << ", restored " << hex(d.restored)
+                << " (" << d.reason << ")";
+            if (d.cause) {
+                out << " at " << hex(d.cause->instruction) << " in " << hex(d.cause->caller);
+            }
+
+            out << '\n';
         }
 
         for (const auto &edge : readiness.tailTransfers) {

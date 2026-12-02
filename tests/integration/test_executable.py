@@ -1726,6 +1726,7 @@ class Reference(Workspace):
         expected = {
             "critical-section.exe": (42, b"", b""),
             **{image(name).name: (42, b"", b"") for name in DYNAMIC_TLS},
+            image("call-input").name: (42, b"K", b""),
             image("branch-proof").name: (42, b"", b""),
             image("branch-boundaries").name: (42, b"", b""),
             image("bounded-cleanup").name: (42, b"", b""),
@@ -1849,6 +1850,7 @@ class WindowsTailJump(WindowsExecutable):
 
 class WindowsBoundedCall(WindowsExecutable):
     def test_branch_proofs(self):
+        self.check_image(image("call-input"), (42, b"K", b""))
         for name in ("branch-proof", "branch-boundaries"):
             with self.subTest(name=name):
                 self.check_image(image(name))
@@ -1967,6 +1969,99 @@ def set_forward_bounds(data, layout, bounds, first, last):
 
 
 class Console(Workspace):
+    def test_call_input_paths(self):
+        pe = image("call-input")
+        data, symbols = bounded_fixture(pe)
+        layout = Layout(data)
+        ctx = self.compile(pe)["context"]
+        proof, = ctx["branch_proofs"]
+        self.assertEqual((proof["predicate"], proof["instruction_rva"], proof["taken"]),
+                         ("not_equal", hex(symbols["decision"]), False))
+        incoming = proof["incoming"]
+        self.assertEqual((incoming["register"], incoming["width"], incoming["value"]), ("RDX", 32, "0x2"))
+        self.assertEqual(len(incoming["guest_calls"][0]["definitions"]), 2)
+        for base in (0x140000000, 0x180000000):
+            for optimize in (False, True):
+                with self.subTest(base=hex(base), optimize=optimize):
+                    options = ["--optimize"] if optimize else []
+                    run(CONTRACT, *options, "--guest-base", hex(base), pe, self.output,
+                        OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+                    result = self.program()
+                    self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"K", b""))
+
+        for root, expected in (("agree", 42), ("low_agree", 42), ("zero_root", 42), ("import_root", 42),
+                               ("conflict", 19), ("unknown", 19), ("indirect", 19), ("bypass_root", 19),
+                               ("partial", 19), ("joined", 42), ("budget", 42), ("recursion_root", 17)):
+            with self.subTest(root=root):
+                edited = bytearray(data)
+                struct.pack_into("<I", edited, layout.opt + 16, symbols[root])
+                source = self.dir / (root + ".exe")
+                source.write_bytes(edited)
+                ctx = self.compile(source)["context"]
+                if root in ("agree", "low_agree"):
+                    proof, = ctx["branch_proofs"]
+                    origins = proof["incoming"]["guest_calls"]
+                    self.assertEqual(len(origins), 2)
+                    if root == "agree":
+                        self.assertEqual(len({o["caller_rva"] for o in origins}), 2)
+                elif root in ("zero_root", "import_root"):
+                    proof, = ctx["branch_proofs"]
+                    self.assertEqual((proof["width"], proof["lhs"]), (64, "0x0") if root == "zero_root" else (32, "0x7"))
+                else:
+                    self.assertFalse(ctx.get("branch_proofs"))
+                    if root != "recursion_root":
+                        self.assertIn(hex(symbols["other"]), [c["target_rva"] for c in ctx["calls"]])
+                if root in ("conflict", "unknown", "recursion_root", "indirect", "bypass_root"):
+                    revoked, = ctx["revoked_branch_proofs"]
+                    self.assertTrue(revoked["reason"])
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (expected, b"", b""))
+
+        signed = bytearray(data)
+        offset = layout.file_offset(symbols["decision"])
+        self.assertEqual(signed[offset], 0x75)
+        signed[offset] = 0x7e  # 2 <= 2 takes the alternate arm.
+        source = self.dir / "signed-input.exe"
+        source.write_bytes(signed)
+        proof, = self.compile(source)["context"]["branch_proofs"]
+        self.assertEqual((proof["predicate"], proof["taken"]), ("signed_le", True))
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (9, b"", b""))
+
+        # The late conflict makes the indirect transfer reachable again. Recovery must
+        # report that instruction before linking or executing an artifact.
+        edited = bytearray(data)
+        struct.pack_into("<I", edited, layout.opt + 16, symbols["conflict"])
+        offset = layout.file_offset(symbols["other"]) + 4
+        self.assertEqual(edited[offset:offset + 5], bytes.fromhex("b813000000"))
+        edited[offset:offset + 5] = bytes.fromhex("41ffd39090")
+        source = self.dir / "restored-indirect.exe"
+        source.write_bytes(edited)
+        report = self.compile(source, success=False)
+        self.assertEqual((report["code"], report["context"]["instruction_rva"]),
+                         ("LIFT_UNSUPPORTED_CONTROL_FLOW", hex(symbols["other"] + 4)))
+        self.assertIn("revoked_branch_proofs", report["context"])
+
+        for root in ("helper", "independent", "fault"):
+            with self.subTest(root=root):
+                edited = bytearray(data)
+                struct.pack_into("<I", edited, layout.opt + 16, symbols[root])
+                source = self.dir / (root + ".exe")
+                source.write_bytes(edited)
+                if root == "fault":
+                    ctx = self.compile(source)["context"]
+                    self.assertEqual(len(ctx["branch_proofs"]), 1)
+                    result = self.program()
+                    self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                     (125, b"", b"forge: guest memory fault address=0x1 access=1 reason=2\n"))
+                else:
+                    ctx = self.compile(source, success=False)["context"]
+                    self.assertFalse(ctx.get("branch_proofs"))
+                    self.assertIn(hex(symbols["other"]), [c["target_rva"] for c in ctx["calls"]])
+                    if root == "independent":
+                        revoked, = ctx["revoked_branch_proofs"]
+                        self.assertIn("callback", revoked["reason"])
+
     def test_branch_proofs_and_fault(self):
         pe = image("branch-proof")
         data, symbols = bounded_fixture(pe)

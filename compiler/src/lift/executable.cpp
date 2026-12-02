@@ -179,6 +179,10 @@ namespace forge::x86 {
                                   const RecoveredFunctionGroup &group,
                                   const InspectionError *failure) {
         readiness.recoveryComplete = !failure;
+        for (const auto &[site, revoked] : group.revokedBranches()) {
+            readiness.revokedBranches.push_back(revoked);
+        }
+
         const auto failed = failure ? failedCall(group, failure->context) : std::nullopt;
 
         if (failed) {

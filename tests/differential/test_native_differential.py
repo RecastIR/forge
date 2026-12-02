@@ -42,8 +42,9 @@ class NativeDifferentialTests(unittest.TestCase):
                                                 execution="not_run", comparison="not_run"))
         self.assertFalse(os.path.lexists(work / "translated"))
         record = report["compiler_diagnostic"]
-        self.assertEqual((record["stage"], record["category"], record["code"]),
-                         ("lifting", "unsupported", "LIFT_UNSUPPORTED_CONTROL_FLOW"))
+        vector_prefix = config == "release" and manifest.case["id"] == "startup/argv_edges"
+        expected = "LIFT_UNSUPPORTED_PREFIX" if vector_prefix else "LIFT_UNSUPPORTED_CONTROL_FLOW"
+        self.assertEqual((record["stage"], record["category"], record["code"]), ("lifting", "unsupported", expected))
         ctx = record["context"]
         self.assertIs(ctx["entry_recovered"], True)
         self.assertIs(ctx["recovery_complete"], False)
@@ -162,11 +163,46 @@ class NativeDifferentialTests(unittest.TestCase):
                       ctx["tail_transfers"])
         self.assertIn({"dll": "msvcrt.dll", "name": "__setusermatherr"}, ctx["imports"])
 
-        # __tmainCRTStartup's guarded call reaches __dyn_tls_init. Its call into
-        # __mingw_TLScallback binds its ordinary Initialize and Delete calls.
+        # The CRT call enters the initializer with EDX=2. The PE TLS directory
+        # independently names this address, but loader dispatch is still gated.
         tls_init = tail + 0x319 - 0xa50
-        self.assertIn({"caller_rva": "0x1180", "instruction_rva": "0x124a", "target_rva": hex(tls_init)},
-                      ctx["calls"])
+        self.assertEqual(data[0x840:0x84c], bytes.fromhex("4531c0 ba02000000 31c9 ffd0"))
+        self.assertEqual([c for c in ctx["calls"] if c["target_rva"] == hex(tls_init)],
+                         [dict(caller_rva="0x1180", instruction_rva="0x124a", target_rva=hex(tls_init))])
+        self.assertIn(hex(0x140000000 + tls_init), ctx["tls"]["callback_vas"])
+        self.assertEqual(data[tls_init - 0xa00 + 0x18:tls_init - 0xa00 + 0x22],
+                         bytes.fromhex("83fa02 7413 83fa01 744e"))
+        proof, = [p for p in ctx["branch_proofs"] if "incoming" in p]
+        self.assertEqual((proof["compare_rva"], proof["instruction_rva"], proof["predicate"],
+                          proof["selected_rva"], proof["omitted_rva"]),
+                         tuple(map(hex, (tls_init + 0x18, tls_init + 0x1b))) +
+                         ("equal", hex(tls_init + 0x30), hex(tls_init + 0x1d)))
+        self.assertEqual(proof["incoming"], dict(register="RDX", width=32, value="0x2", guest_calls=[
+            dict(caller_rva="0x1180", instruction_rva="0x124a", definitions=["0x1243"])]))
+        self.assertFalse(any(c["caller_rva"] == hex(tls_init + 0xa50) for c in ctx["calls"]))
+        self.assertNotIn(hex(tls_init + 0x70), [c["instruction_rva"] for c in ctx["calls"]])
+        if vector_prefix:
+            self.assertEqual((ctx["function_rva"], ctx["instruction_rva"], ctx["bytes"], ctx["opcode"]),
+                             ("0x2750", "0x27cb", "66480f6ec7", "MOV64toPQIrr"))
+        else:
+            dtors = target - 0x40
+            self.assertEqual((ctx["function_rva"], ctx["instruction_rva"], ctx["bytes"], ctx["opcode"],
+                              ctx["termination_target_rva"], ctx["import_symbol"]),
+                             (hex(dtors), hex(dtors + 0x18), "ffd0", "CALL64r", hex(dtors), "_onexit"))
+
+        # Select the initializer independently in a copy. This retains coverage of the
+        # original TLS key-destructor path and its binding order under unknown inputs.
+        from lift_diagnostics import Layout
+        selected = bytearray(data)
+        struct.pack_into("<I", selected, Layout(data).opt + 16, tls_init)
+        pe = work / "selected-tls-init.exe"
+        pe.write_bytes(selected)
+        result = subprocess.run([self.forge, "lift", pe, "--executable", "--output", work / "independent",
+                                 "--diagnostics-format", "json"], capture_output=True, check=False)
+        self.assertEqual(result.returncode, 1)
+        independent = json.loads(result.stderr)
+        ctx = independent["context"]
+        self.assertFalse(ctx.get("branch_proofs"))
         callback = tail + 0x319
         self.assertIn({"caller_rva": hex(tls_init), "instruction_rva": hex(tls_init + 0x70),
                        "target_rva": hex(callback)}, ctx["calls"])
@@ -203,15 +239,14 @@ class NativeDifferentialTests(unittest.TestCase):
         self.assertIn({"caller_rva": hex(helper), "instruction_rva": hex(blocker)}, ctx["unresolved_calls"])
         self.assertNotIn(hex(lookup), [call["instruction_rva"] for call in ctx["unresolved_calls"]])
         self.assertIn({"dll": "kernel32.dll", "name": "TlsGetValue"}, ctx["execution_imports"])
-        self.assertIn("unsupported register call: unproven forward loop", record["message"])
+        self.assertIn("unsupported register call: unproven forward loop", independent["message"])
         unbound = [s["name"] for d in ctx["load_imports"] for s in d["symbols"]
                    if not (s["catalogued_service"] or s["catalogued_data_export"])]
         self.assertCountEqual(unbound, ["__C_specific_handler", "fprintf", "signal"])
 
-        pe = diff.BINARIES / config / manifest.case["binary"]
         observed = json.loads(subprocess.check_output([recovery_contract(self.forge), "--discovery-bindings", pe],
                                                       timeout=30))
-        self.assertEqual((observed["failure"], observed["instruction"]), (record["code"], hex(blocker)))
+        self.assertEqual((observed["failure"], observed["instruction"]), (independent["code"], hex(blocker)))
         leave = helper + 0x69
         flows = [(lookup, 2, tls_slot, "TlsGetValue", True),
                  (lookup + 5, 2, slots["GetLastError"], "GetLastError", True),
@@ -226,7 +261,7 @@ class NativeDifferentialTests(unittest.TestCase):
             discovered.append(dict(binding, ordered_publication=published))
 
         discovered[0]["load"] = hex(load)
-        report["discovered_imports"] = discovered
+        report["independently_selected_tls_init"] = dict(entry_rva=hex(tls_init), discovered_imports=discovered)
         if evidence is not None:
             evidence.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         return report
@@ -249,7 +284,7 @@ class NativeDifferentialTests(unittest.TestCase):
         definitions += [dict(instruction_rva=hex(root + offset)) for offset in (0x85, 0x88)]
         compare = layout.file_offset(root + 0x85)
         self.assertEqual(data[compare:compare + 12], bytes.fromhex("4c89e8 4829d8 4883f807 7e90"))
-        self.assertEqual(ctx["branch_proofs"], [dict(
+        self.assertEqual([p for p in ctx["branch_proofs"] if p["predicate"] == "signed_le"], [dict(
             function_rva=hex(root), instruction_rva=hex(root + 0x8f), bytes="7e90",
             compare_rva=hex(root + 0x8b), width=64, predicate="signed_le", lhs="0x0", rhs="0x7",
             taken=True, target_rva=hex(root + 0x21), fallthrough_rva=hex(root + 0x91), definitions=definitions)])
@@ -333,6 +368,22 @@ class NativeDifferentialTests(unittest.TestCase):
                                  ("0x14000a000", "0x14000a008", "0x14000708c"))
                 self.assertEqual(tls["callback_vas"], callbacks)
                 self.assertIn("unsupported", tls["limitation"])
+                # Select the second TLS callback with its own unknown inputs. Its
+                # reason-3 and reason-0 edges still reach the key-destructor dispatcher.
+                from lift_diagnostics import Layout
+                detach = int(callbacks[1], 16) - 0x140000000
+                probe = bytearray(data)
+                struct.pack_into("<I", probe, Layout(data).opt + 16, detach)
+                selected = work / "selected-tls-dtor.exe"
+                selected.write_bytes(probe)
+                result = subprocess.run([self.forge, "lift", selected, "--executable", "--output", work / "detach",
+                                         "--diagnostics-format", "json"], capture_output=True)
+                self.assertEqual(result.returncode, 1)
+                detached = json.loads(result.stderr)["context"]
+                self.assertFalse(detached.get("branch_proofs"))
+                self.assertIn(dict(caller_rva=hex(detach), instruction_rva=hex(detach + 0x20),
+                                   target_rva=hex(detach + 0xa80)), detached["calls"])
+                self.assertEqual(detached["instruction_rva"], "0x1fc1" if config == "debug" else "0x1f91")
                 directories = context["load_imports"]
                 crt = next(d for d in directories if d["dll"].lower() == "msvcrt.dll")
                 fatal = next(s for s in crt["symbols"] if s["name"] == "_amsg_exit")

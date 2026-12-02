@@ -18,6 +18,7 @@ namespace llvm {
 
 namespace forge::x86 {
     class JumpTableReader;
+    class CallInputAnalysis;
 
     enum class Flow : uint8_t {
         Fallthrough,
@@ -125,10 +126,12 @@ namespace forge::x86 {
       public:
         RecordedCFG(llvm::StringRef bytes, uint32_t begin, const llvm::MCDisassembler &dis,
                     const llvm::MCInstrInfo &info, JumpTableReader &tables, bool registerImports,
-                    BranchEvaluator &branches);
+                    BranchEvaluator &branches, CallInputAnalysis &inputs);
         ~RecordedCFG();
         bool advance(CallFlow classify);
         void resume(uint32_t instruction);
+        void refreshCallInputs(uint32_t site);
+        void validateInputPaths();
         const std::map<uint32_t, Step> &steps() const &;
         const std::map<uint32_t, Step> &steps() const && = delete;
         bool hasBypassedProof() const;

@@ -8,6 +8,12 @@
 #include <string_view>
 
 int main(int argc, char **argv) try {
+    const bool optimize = argc > 1 && std::string_view(argv[1]) == "--optimize";
+    if (optimize) {
+        --argc;
+        ++argv;
+    }
+
     std::optional<uint64_t> guestBase;
     if (argc >= 4 && std::string_view(argv[1]) == "--guest-base") {
         uint64_t value;
@@ -50,7 +56,7 @@ int main(int argc, char **argv) try {
 
     forge::ExecutableToolchain tools{argv[3], argv[4], argv[5], argv[6], argv[7], argv[8], {}};
     tools.linkFlags.assign(argv + 9, argv + argc);
-    forge::publishExecutable(*module, analysis.image(), argv[2], tools, false);
+    forge::publishExecutable(*module, analysis.image(), argv[2], tools, optimize);
 } catch (const forge::InspectionError &error) {
     llvm::errs() << forge::failureKind(error.kind).code << ": " << error.what() << '\n';
     return 1;

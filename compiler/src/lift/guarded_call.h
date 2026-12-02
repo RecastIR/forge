@@ -4,6 +4,10 @@
 #include "pe/image.h"
 
 namespace forge::x86 {
+    bool visitPredecessors(const std::map<uint32_t, Step> &decoded,
+                           const std::multimap<uint32_t, uint32_t> &branches, uint32_t rva,
+                           bool admitsEntry, llvm::function_ref<bool(const Step &)> visit);
+
     bool clobbersRegister(const Step &step, llvm::MCRegister reg, RegisterView view,
                           const llvm::MCInstrInfo &info, const llvm::MCRegisterInfo &registers);
     uint32_t relocatedPointerRva(const Step &call, const Module &module,

@@ -86,6 +86,7 @@ executable-bounded-call.exe
 executable-bounded-cleanup.exe
 executable-branch-boundaries.exe
 executable-branch-proof.exe
+executable-call-input.exe
 executable-cmp16mi.exe
 executable-dynamic-tls-abi.exe
 executable-dynamic-tls.exe

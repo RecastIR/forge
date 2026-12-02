@@ -1,4 +1,5 @@
 #include "lift/cfg.h"
+#include "lift/call_inputs.h"
 #include "lift/guarded_call.h"
 #include "lift/integer.h"
 #include "lift/jump_table.h"
@@ -181,10 +182,10 @@ namespace forge::x86 {
           public:
             Discovery(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
                       const MCInstrInfo &info, LeafStepCheck validateLeaf, JumpTableReader *tables,
-                      bool registerImports, BranchEvaluator *branches)
+                      bool registerImports, BranchEvaluator *branches, CallInputAnalysis *inputs)
                 : bytes(bytes), begin(begin), end(begin + static_cast<uint32_t>(bytes.size())),
                   dis(dis), info(info), validateLeaf(validateLeaf), tables(tables),
-                  registerImports(registerImports), branches(branches) {
+                  registerImports(registerImports), branches(branches), inputs(inputs) {
                 leaders.emplace(begin, Leader{begin, true, {}});
                 pending.push_back(begin);
             }
@@ -193,6 +194,8 @@ namespace forge::x86 {
 
             bool advance(CallFlow classify);
             void resume(uint32_t instruction);
+            void refreshCallInputs(uint32_t site);
+            void validateInputPaths();
             bool hasBypassedProof() const;
             ControlFlowGraph finish();
 
@@ -205,6 +208,12 @@ namespace forge::x86 {
             JumpTableReader *tables;
             bool registerImports;
             BranchEvaluator *branches;
+            CallInputAnalysis *inputs;
+            std::set<uint32_t> inputBranches;
+            using Window = SmallVector<const Step *, BranchEvaluator::maxInstructions>;
+            Window preceding(uint32_t site) const;
+            bool inputReaches(const Step &compare) const;
+            void proveInputBranch(Step &step, const Window &window);
             // Straight-line proof windows cannot straddle another terminator.
             std::set<uint32_t> provedBranches;
             std::vector<std::pair<uint32_t, bool>> restoredEdges;
@@ -273,7 +282,7 @@ namespace forge::x86 {
             auto &leader = found->second;
             leader.explicitEntry |= explicitEntry;
 
-            if (registerImports && explicitEntry) {
+            if ((registerImports || inputs) && explicitEntry) {
                 branchPredecessors.emplace(target, s.rva);
             }
 
@@ -389,15 +398,10 @@ namespace forge::x86 {
             return proof.target;
         }
 
-        void Discovery::proveBranch(Step &step) {
-            if (!branches || step.inst.getOperand(1).getImm() != 14 ||
-                step.relativeTarget() < begin || step.relativeTarget() >= end || step.next >= end) {
-                return;
-            }
-
-            const auto start = std::prev(leaders.upper_bound(step.rva))->first;
-            auto current = decoded.find(step.rva);
-            SmallVector<const Step *, BranchEvaluator::maxInstructions> window;
+        Discovery::Window Discovery::preceding(uint32_t site) const {
+            const auto start = std::prev(leaders.upper_bound(site))->first;
+            auto current = decoded.find(site);
+            Window window;
             while (current->first > start && window.size() < BranchEvaluator::maxInstructions) {
                 const auto next = current->first;
                 const auto &previous = (--current)->second;
@@ -410,10 +414,108 @@ namespace forge::x86 {
             }
 
             std::reverse(window.begin(), window.end());
+            return window;
+        }
+
+        void Discovery::refreshCallInputs(uint32_t site) {
+            const auto window = preceding(site);
+            inputs->update(
+                site,
+                callConstants(window, InstructionOperands(*dis.getContext().getRegisterInfo(), 0),
+                              *branches));
+        }
+
+        bool Discovery::inputReaches(const Step &compare) const {
+            const auto &regs = *dis.getContext().getRegisterInfo();
+            const auto reg = compare.inst.getOperand(0).getReg();
+            const auto view = InstructionOperands(regs, 0).destination(
+                compare, *integerInstruction(compare.opcode));
+            std::set<uint32_t> visited;
+            std::vector<uint32_t> work{compare.rva};
+            bool reachedEntry = false;
+            size_t edges = 0;
+            const auto visit = [&](const Step &s) {
+                if (++edges > CallInputAnalysis::maxEvidenceEdges ||
+                    (info.get(s.inst.getOpcode()).isCall() && !inputs->hasImportReturn(s.rva)) ||
+                    clobbersRegister(s, reg, view, info, regs) ||
+                    !branches->stable(s.rva, s.next)) {
+                    return false;
+                }
+
+                work.push_back(s.rva);
+                return true;
+            };
+
+            while (!work.empty()) {
+                const auto pc = work.back();
+                work.pop_back();
+                if (!visited.insert(pc).second) {
+                    continue;
+                }
+
+                reachedEntry |= pc == begin;
+                if (!visitPredecessors(decoded, branchPredecessors, pc, true, visit)) {
+                    return false;
+                }
+            }
+
+            return reachedEntry;
+        }
+
+        void Discovery::proveInputBranch(Step &step, const Window &window) {
+            if (!inputs->available(step.rva) || window.empty()) {
+                return;
+            }
+
+            const auto &compare = *window.back();
+            const auto op = integerInstruction(compare.opcode);
+            if (!op || op->op != Op::Cmp || op->form != Form::Immediate || op->width < 32 ||
+                !branches->stable(compare.rva, step.next) || !inputReaches(compare)) {
+                return;
+            }
+
+            const auto view = InstructionOperands(*dis.getContext().getRegisterInfo(), 0)
+                                  .destination(compare, *op);
+            step.branchProof = inputs->evaluate(begin, step, compare, view);
+            if (step.branchProof) {
+                inputBranches.insert(step.rva);
+            }
+        }
+
+        void Discovery::validateInputPaths() {
+            for (const auto site : inputBranches) {
+                const auto &branch = decoded.at(site);
+                const auto compare = branch.branchProof->compare;
+                // A new transfer into the Jcc can bypass the flags as well as the register.
+                if (leaders.contains(site) || !inputReaches(decoded.at(compare))) {
+                    inputs->localBypass(site);
+                }
+            }
+        }
+
+        void Discovery::proveBranch(Step &step) {
+            if (!branches || step.relativeTarget() < begin || step.relativeTarget() >= end ||
+                step.next >= end) {
+                return;
+            }
+
+            const auto condition = step.inst.getOperand(1).getImm();
+            if (condition == 4 || condition == 5) {
+                proveInputBranch(step, preceding(step.rva));
+                return;
+            }
+
+            if (condition != 14) {
+                return;
+            }
+
+            const auto window = preceding(step.rva);
             step.branchProof = branches->evaluate(
                 window, step, InstructionOperands(*dis.getContext().getRegisterInfo(), 0));
             if (step.branchProof) {
                 provedBranches.insert(step.rva);
+            } else {
+                proveInputBranch(step, window);
             }
         }
 
@@ -770,13 +872,17 @@ namespace forge::x86 {
 
     RecordedCFG::RecordedCFG(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
                              const MCInstrInfo &info, JumpTableReader &tables, bool registerImports,
-                             BranchEvaluator &branches)
+                             BranchEvaluator &branches, CallInputAnalysis &inputs)
         : state(std::make_unique<State>(bytes, begin, dis, info, nullptr, &tables, registerImports,
-                                        &branches)) {}
+                                        &branches, &inputs)) {}
 
     RecordedCFG::~RecordedCFG() = default;
 
     bool RecordedCFG::advance(CallFlow classify) { return state->advance(classify); }
+
+    void RecordedCFG::validateInputPaths() { state->validateInputPaths(); }
+
+    void RecordedCFG::refreshCallInputs(uint32_t site) { state->refreshCallInputs(site); }
 
     void RecordedCFG::resume(uint32_t instruction) { state->resume(instruction); }
 
@@ -788,7 +894,8 @@ namespace forge::x86 {
 
     ControlFlowGraph discoverCFG(StringRef bytes, uint32_t begin, const MCDisassembler &dis,
                                  const MCInstrInfo &info, LeafStepCheck validateLeaf) {
-        Discovery discovery(bytes, begin, dis, info, validateLeaf, nullptr, false, nullptr);
+        Discovery discovery(bytes, begin, dis, info, validateLeaf, nullptr, false, nullptr,
+                            nullptr);
         discovery.advance({});
         return discovery.finish();
     }

@@ -1,5 +1,6 @@
 #include "lift/recovery.h"
 #include "lift/bounded_table.h"
+#include "lift/call_inputs.h"
 
 #include "analysis/analysis.h"
 #include "forge/guest_range.h"
@@ -188,13 +189,23 @@ namespace forge::x86 {
         struct FunctionDiscovery {
             FunctionDiscovery(uint32_t rva, MappedRange code, const MCDisassembler &dis,
                               const MCInstrInfo &instructions, JumpTableReader &tables,
-                              bool registerImports, BranchEvaluator &branches)
-                : code(code),
-                  cfg(code.bytes, rva, dis, instructions, tables, registerImports, branches) {}
+                              bool registerImports, BranchEvaluator &branches,
+                              CallInputAnalysis &inputs)
+                : code(code), cfg(code.bytes, rva, dis, instructions, tables, registerImports,
+                                  branches, inputs) {}
 
             MappedRange code;
             RecordedCFG cfg;
             CallResolutions resolutions;
+            std::set<uint32_t> inputSites;
+
+            void validateInputs() {
+                cfg.validateInputPaths();
+                for (auto site : inputSites) {
+                    cfg.refreshCallInputs(site);
+                }
+            }
+
             unsigned remainingTableEntries = 4096;
             std::exception_ptr failure;
             bool mayReturn = false;
@@ -207,11 +218,11 @@ namespace forge::x86 {
                            std::map<uint32_t, RecoveredFunction> &functions,
                            const MCDisassembler &dis, const MCInstrInfo &instructions,
                            const MCRegisterInfo &regs, RecoveryMode mode,
-                           ImportBindingObserver onImportBinding)
+                           ImportBindingObserver onImportBinding, CallInputAnalysis &inputs)
                 : entry(entry), services(services), functions(functions), dis(dis),
                   instructions(instructions), regs(regs), tables(entry.analysis.image(), regs),
                   branches(entry.analysis.image(), pointerInitialization), operands(regs, 0),
-                  mode(mode), onImportBinding(onImportBinding) {}
+                  mode(mode), onImportBinding(onImportBinding), inputs(inputs) {}
 
             const ValidatedEntry &entry;
             std::span<const win64::ServiceBinding> services;
@@ -231,6 +242,7 @@ namespace forge::x86 {
             const InstructionOperands operands;
             RecoveryMode mode;
             ImportBindingObserver onImportBinding;
+            CallInputAnalysis &inputs;
             std::optional<std::vector<RvaRange>> loaderWrites;
             std::optional<std::vector<RvaRange>> recordedRanges;
             std::set<uint32_t> thunkStarts;
@@ -378,7 +390,7 @@ namespace forge::x86 {
 
         void GroupDiscovery::stage(uint32_t rva, MappedRange code) {
             staging.try_emplace(rva, rva, code, dis, instructions, tables,
-                                mode == RecoveryMode::PeEntry, branches);
+                                mode == RecoveryMode::PeEntry, branches, inputs);
             ready.insert(rva);
         }
 
@@ -451,6 +463,12 @@ namespace forge::x86 {
 
             if (leafCandidates.contains(address)) {
                 return Flow::Fallthrough;
+            }
+
+            inputs.admit(address, caller, step.rva);
+            auto &source = staging.at(caller);
+            if (source.inputSites.insert(step.rva).second) {
+                source.cfg.refreshCallInputs(step.rva);
             }
 
             // An initializer can call a body whose return proof is already published.
@@ -653,6 +671,7 @@ namespace forge::x86 {
                                 : "initializer target requires immutable executable bytes");
             }
 
+            inputs.independent(rva, {site.caller, site.instruction});
             if (!callbackSources.try_emplace(rva, &site).second || functions.contains(rva)) {
                 return;
             }
@@ -798,6 +817,10 @@ namespace forge::x86 {
                     step.next >= uint64_t(caller) + code.bytes.size()) {
                     step.reject(FailureCode::UnsupportedControlFlow,
                                 "external call has no in-function continuation");
+                }
+
+                if (step.flow != Flow::TailJump && binding->control == win64::Control::Returns) {
+                    inputs.returningImport(step.rva);
                 }
 
                 return {slot, descriptor, *binding};
@@ -1159,6 +1182,7 @@ namespace forge::x86 {
                 const auto rva = pending.extract(pending.begin()).value();
                 auto staged = staging.extract(rva);
                 auto &state = staged.mapped();
+                state.validateInputs();
                 auto &function =
                     functions.try_emplace(rva, rva, RecoveryOrigin::UnwindBacked, state.code)
                         .first->second;
@@ -1390,14 +1414,49 @@ namespace forge::x86 {
         const auto location = entryLocation(source, entryRva, entry.code);
         withLocation(source, location, FailureCode::LiftingInternal, [&] {
             decoder = std::make_unique<Decoder>(entryRva);
-            GroupDiscovery discovery(entry, services, recovered, *decoder->dis,
-                                     *decoder->instructions, *decoder->regs, mode, onImportBinding);
+            // The observer runs synchronously against the settled path. Only observational
+            // clients need a final replay to avoid duplicate or superseded notifications.
+            bool notify = false;
+            unsigned retries = 0;
             try {
-                discovery.run();
-            } catch (const InspectionError &failure) {
+                for (;;) {
+                    CallInputAnalysis inputs(entryRva, revoked,
+                                             retries < CallInputAnalysis::maxRetries);
+                    GroupDiscovery discovery(entry, services, recovered, *decoder->dis,
+                                             *decoder->instructions, *decoder->regs, mode,
+                                             notify ? onImportBinding : nullptr, inputs);
+                    std::exception_ptr failure;
+                    try {
+                        discovery.run();
+                    } catch (const InspectionError &) {
+                        failure = std::current_exception();
+                    }
+
+                    // A failed dependency can stop ordered publication while other decoded
+                    // bodies still own provisional CFGs. Include their late edges as well.
+                    for (auto &[rva, body] : discovery.staging) {
+                        body.validateInputs();
+                    }
+
+                    if (!inputs.validate(recovered)) {
+                        if (++retries == CallInputAnalysis::maxRetries) {
+                            inputs.exhausted();
+                        }
+                    } else if (onImportBinding && !notify) {
+                        notify = true;
+                    } else if (failure) {
+                        std::rethrow_exception(failure);
+                    } else {
+                        break;
+                    }
+
+                    // All staged pointers are borrowed only within this attempt.
+                    recovered.clear();
+                }
+            } catch (const InspectionError &error) {
                 if (onFailure) {
                     indexTransfers(recovered);
-                    onFailure(*this, failure);
+                    onFailure(*this, error);
                 }
 
                 throw;

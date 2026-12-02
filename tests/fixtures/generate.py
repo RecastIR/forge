@@ -223,6 +223,11 @@ entry:
             "writable_cell", "partial", "flags", "alternate", "changing", "resumed", "dispatch",
             "independent", "shared", "budget", "fault"])
         image("executable-branch-boundaries.exe", branch, entry="boundaries", link_flags=["KERNEL32.dll.lib"])
+        image("executable-call-input.exe", (sources / "executable-call-input.s").read_text(),
+              link_flags=["KERNEL32.dll.lib", "msvcrt.dll.lib"],
+              exports=["entry", "helper", "decision", "other", "agree", "conflict", "unknown",
+                       "partial", "joined", "budget", "recursion_root", "independent", "fault",
+                       "zero_root", "low_agree", "import_root", "indirect", "bypass_root"])
         import_tail = (sources / "executable-import-tail.s").read_text()
         for name, root, setup in (("import-tail", "entry", ""), ("import-tail-terminal", "terminal_runner", "relative_send = 1\n"),
                                   ("import-tail-callback-exit", "entry", "callback_exit = 1\n")):

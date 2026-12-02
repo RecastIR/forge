@@ -164,6 +164,8 @@ Five SDK-free console PEs use the fixture producer's existing x64 assembler and 
 
 ### Startup comparison results
 
+The [caller-proven TLS reason matrix](#caller-proven-tls-reason) records the current stage results for all 16 original inputs.
+
 All 16 original PEs have a writable `.CRT` section with `__xd_a` at RVA `0x9050` and `__xd_z` at `0x9058`. Both RIP-relative LEAs resolve to `0x9058`. The half-open initializer range contains zero slots. In primary Debug, the empty branch at `0x16d1` skips the loop. The qword load at `0x16d8` feeds the NULL guard and the call at `0x16e0`. The NULL path and a successful return rejoin at `0x16e2`, where RBX advances by eight. The backedge at `0x16e9` returns to the load. The older outer function sets `_CRT_MT` to 2 and calls `__mingw_TLScallback` for process attach. Thread attach traverses the range of no-argument functions. The newer MinGW implementation has a different outer function. [Linked CRT source](https://github.com/mingw-w64/mingw-w64/blob/v10.0.0/mingw-w64-crt/crt/tlssup.c) · [Later implementation](https://github.com/mingw-w64/mingw-w64/blob/9c44fc5d65f515470dbb6febac91c33c2b58edbc/mingw-w64-crt/crt/tlsdyn.c)
 
 All 16 producer PEs take the signed empty-range branch in the linked relocator. The proof is present in each full executable diagnostic before recovery reaches its first missing binding. Compared with `fb46c1a`, each partial report has 11 fewer resolved guest call sites, four fewer unresolved sites and six fewer execution-required services. Every original import descriptor, symbol, IAT slot and catalogue classification matched its baseline. All 16 reference checks passed. Recovery and translation failed, and native build, publication, verification, execution and comparison remain unrun.
@@ -269,7 +271,7 @@ Two focused PEs exercise ordinary IAT calls, the RBP-loaded import and the direc
 | `executable-dynamic-tls.exe` | `9f1823eff8b1e6f4e588cfff9579b88dfebf8a22836b71573dc6d9c558c8fdab` |
 | `executable-dynamic-tls-abi.exe` | `e06e45b8ac916c17db3c7b910fd1a1c31d545800ef704454eede4be1b0de47f9` |
 
-The unchanged startup PEs now bind `TlsGetValue` during discovery and publish it in the ordered recovery scan, followed by the register call to `GetLastError`. On the nonempty-list path the helper loads a destructor from `[RBX+8]` and invokes it through `CALL RAX` (`ff d0`). Every input reports `LIFT_UNSUPPORTED_CONTROL_FLOW` with `unsupported register call: unproven forward loop` at that call. The `LeaveCriticalSection` tail is still bound during discovery at the TLS call RVA plus `0x2f`, through an IAT slot `0x18` before the TLS slot. Ordered recovery stops before publishing that tail. [Regression assertions](../../test_native_differential.py)
+At the dynamic TLS revision, the unchanged startup PEs bind `TlsGetValue` during discovery and publish it in the ordered recovery scan, followed by the register call to `GetLastError`. On the nonempty-list path the helper loads a destructor from `[RBX+8]` and invokes it through `CALL RAX` (`ff d0`). Every input reports `LIFT_UNSUPPORTED_CONTROL_FLOW` with `unsupported register call: unproven forward loop` at that call. The `LeaveCriticalSection` tail is still bound during discovery at the TLS call RVA plus `0x2f`, through an IAT slot `0x18` before the TLS slot. Ordered recovery stops before publishing that tail. [Regression assertions](../../test_native_differential.py)
 
 | Fixture | TLS IAT slot | Debug RBP load / TLS call | Debug blocker | Release RBP load / TLS call | Release blocker |
 | --- | --- | --- | --- | --- | --- |
@@ -283,6 +285,35 @@ The unchanged startup PEs now bind `TlsGetValue` during discovery and publish it
 | return | `0x81b0` | `0x1f86` / `0x1f9a` | `0x1fb1` | `0x1f66` / `0x1f7a` | `0x1f91` |
 
 All 16 original producer identities and reference publications verified. All 16 failed full recovery and translation at the recorded destructor call. Native build, publication, artifact verification, execution and comparison did not run. Completed native startup comparisons remain **0/16**. `TlsGetValue` is the only load-time catalogue classification that changed. The original import descriptors, symbols, IAT slots, branch proofs, initializer tables, bounded calls, prior tails, loader TLS records and exception metadata were preserved. Eager binding, loader TLS admission and exception publication still apply. Task 13.3 remains open and Task 13.4 stays gated.
+
+### Caller-proven TLS reason
+
+All sixteen original startup inputs verified against their producer SHA-256 manifests and preserved reference publications. In every input the guarded register call at RVA `0x124a` is the sole admitted guest transfer to the dynamic TLS initializer. The CRT loads a relocated pointer at `0x1231`, dereferences it at `0x1238`, tests RAX, and skips the call when it is null. On the call path `xor r8d,r8d` at `0x1240`, `mov edx,2` at `0x1243` and `xor ecx,ecx` at `0x1248` precede `call rax`. The existing pointer proof checks both read-only DIR64 fields. In Debug and Release `argc` they are at `0x4380` and `0x4000`. Only the EDX definition contributes to the reason comparison.
+
+The callee first checks a writable DWORD through RAX and conditionally stores 2. Both paths preserve EDX. Its `cmp edx,2; je` selects the initializer-range path. The omitted fallthrough starts with `cmp edx,1; je` and can call the TLS dispatcher at callee offset `+0x70`. The earlier pseudo-relocator signed-JLE proof and both initializer tables remain in the results. Neither table admits the TLS initializer. The TLS directory separately lists the initializer and the detach callback. Selecting the initializer independently with unknown inputs restores both reason checks and the TLS key-destructor path. The independent probe again fails at its unresolved destructor call. Loader detach can also reach the dispatcher through the second callback. The writable destructor list supplies no input to this analysis. [Startup regressions](../../test_native_differential.py)
+
+The focused producer PE has SHA-256 `26fd4ddb8b09734dd31c8daee9467ef47d84713f1f5e60b2621e43a3adda97bc`. Its callee conditionally writes 75 and reads it back on the selected branch. The caller then writes the byte `K` to stdout and exits 42. The pinned Wine image (`sha256:7a63784d0811417bcbc410e78069213ca252ce23455dc18f9d689329acd3b367`) produced that exit status, exactly one stdout byte and empty stderr. Baseline and optimized ARM64 executables at guest bases 0x140000000 and 0x180000000 matched all three observations. The Windows Server workflow packages the same PE and checks all three observations. A genuine Windows result for this hash is pending. The full pinned Wine run on Apple Silicon also reported an auxiliary-carry mismatch in the separate `executable-cmp16mi.exe` fixture. [Source fixture](../../../fixtures/executable-call-input.s) · [Executable comparisons](../../../integration/test_executable.py) · [Wine host and flag differences](../../README.md#troubleshooting-and-ci)
+
+| Fixture | PE | Producer SHA-256 prefix | Callee RVA | CMP / JE | Selected / omitted RVA | Next failure RVA |
+| --- | --- | --- | --- | --- | --- | --- |
+| argc | Debug | `e2192c63caae` | `0x1690` | `0x16a8` / `0x16ab` | `0x16c0` / `0x16ad` | global dtors, `0x1598` |
+| argc_none | Debug | `e2192c63caae` | `0x1690` | `0x16a8` / `0x16ab` | `0x16c0` / `0x16ad` | global dtors, `0x1598` |
+| argv | Debug | `591c6da56b87` | `0x1700` | `0x1718` / `0x171b` | `0x1730` / `0x171d` | global dtors, `0x1608` |
+| argv_edges | Debug | `f7b0cc0dd5f6` | `0x17b0` | `0x17c8` / `0x17cb` | `0x17e0` / `0x17cd` | global dtors, `0x16b8` |
+| cleanup | Debug | `41d30e8ae2b6` | `0x1780` | `0x1798` / `0x179b` | `0x17b0` / `0x179d` | global dtors, `0x1688` |
+| globals | Debug | `c2681f686e7b` | `0x16b0` | `0x16c8` / `0x16cb` | `0x16e0` / `0x16cd` | global dtors, `0x15b8` |
+| puts | Debug | `bd847aba6bf4` | `0x1690` | `0x16a8` / `0x16ab` | `0x16c0` / `0x16ad` | global dtors, `0x1598` |
+| return | Debug | `2523cee47c54` | `0x1680` | `0x1698` / `0x169b` | `0x16b0` / `0x169d` | global dtors, `0x1588` |
+| argc | Release | `d21038a0b109` | `0x1660` | `0x1678` / `0x167b` | `0x1690` / `0x167d` | global dtors, `0x1568` |
+| argc_none | Release | `d21038a0b109` | `0x1660` | `0x1678` / `0x167b` | `0x1690` / `0x167d` | global dtors, `0x1568` |
+| argv | Release | `2fd52569d514` | `0x1660` | `0x1678` / `0x167b` | `0x1690` / `0x167d` | global dtors, `0x1568` |
+| argv_edges | Release | `02bbf231f7ce` | `0x1660` | `0x1678` / `0x167b` | `0x1690` / `0x167d` | main, MOVQ, `0x27cb` |
+| cleanup | Release | `b21f9d124027` | `0x1700` | `0x1718` / `0x171b` | `0x1730` / `0x171d` | global dtors, `0x1608` |
+| globals | Release | `1f58c91ff59d` | `0x1660` | `0x1678` / `0x167b` | `0x1690` / `0x167d` | global dtors, `0x1568` |
+| puts | Release | `82348ee039f5` | `0x1660` | `0x1678` / `0x167b` | `0x1690` / `0x167d` | global dtors, `0x1568` |
+| return | Release | `e00d57c4d6e9` | `0x1660` | `0x1678` / `0x167b` | `0x1690` / `0x167d` | global dtors, `0x1568` |
+
+The fifteen global-destructor failures are `LIFT_UNSUPPORTED_CONTROL_FLOW` at an indirect `CALL RAX` in the independently registered `__do_global_dtors` callback. This is a different body from the TLS key-destructor helper. Release `argv_edges` reports `LIFT_UNSUPPORTED_PREFIX` at `66 48 0f 6e c7` in `main`. For every row, reference verification passed, recovery and translation failed, and native build, publication, artifact verification, execution and comparison did not run. Native startup comparisons remain **0/16**. Task 13.3 remains open and Task 13.4 remains gated.
 
 ### Focused imported tail transfers
 

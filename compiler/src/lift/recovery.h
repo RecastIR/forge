@@ -212,6 +212,8 @@ namespace forge::x86 {
         RecoveredFunctionGroup(const RecoveredFunctionGroup &) = delete;
         RecoveredFunctionGroup &operator=(const RecoveredFunctionGroup &) = delete;
 
+        const auto &revokedBranches() const & { return revoked; }
+
         uint32_t root() const { return entryRva; }
 
         const ParsedImage &image() const { return source; }
@@ -239,5 +241,6 @@ namespace forge::x86 {
         // Destroy steps and call indices before the MC objects backing the decoded instructions.
         std::unique_ptr<Decoder> decoder;
         std::map<uint32_t, RecoveredFunction> recovered;
+        std::map<uint32_t, RevokedBranch> revoked;
     };
 } // namespace forge::x86

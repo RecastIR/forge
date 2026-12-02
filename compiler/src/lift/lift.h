@@ -99,6 +99,7 @@ namespace forge {
         std::vector<ExecutableCall> calls;
         std::vector<ExecutableTailTransfer> tailTransfers;
         std::vector<ExecutableBranch> branches;
+        std::vector<x86::RevokedBranch> revokedBranches;
         std::vector<ExecutableInitializerTable> initializerTables, boundedCalls;
         // imports also includes binding requirements encountered during eager admission.
         std::vector<ExecutableImport> imports, executionImports;

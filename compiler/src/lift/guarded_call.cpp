@@ -11,34 +11,35 @@
 namespace forge::x86 {
     using namespace llvm;
 
-    namespace {
-        bool allPredecessors(const std::map<uint32_t, Step> &decoded,
-                             const std::multimap<uint32_t, uint32_t> &branches, uint32_t rva,
-                             llvm::function_ref<bool(const Step &)> matches) {
-            // The function entry always includes the caller's unknown register value,
-            // even when it also has a predecessor within the function.
-            if (rva == decoded.begin()->first) {
-                return false;
-            }
-
-            const auto &previous = std::prev(decoded.find(rva))->second;
-            const auto [first, last] = branches.equal_range(rva);
-            const bool sequential =
-                previous.next == rva &&
-                (previous.flow == Flow::Fallthrough ||
-                 (previous.flow == Flow::Conditional && previous.admitsFallthrough()));
-            if (!sequential && first == last) {
-                return false;
-            }
-
-            if (sequential && !matches(previous)) {
-                return false;
-            }
-
-            return std::all_of(first, last,
-                               [&](const auto &edge) { return matches(decoded.at(edge.second)); });
+    bool visitPredecessors(const std::map<uint32_t, Step> &decoded,
+                           const std::multimap<uint32_t, uint32_t> &branches, uint32_t rva,
+                           bool admitsEntry, llvm::function_ref<bool(const Step &)> matches) {
+        // The function entry always includes the caller's unknown register value,
+        // even when it also has a predecessor within the function.
+        const bool entry = rva == decoded.begin()->first;
+        if (entry && !admitsEntry) {
+            return false;
         }
 
+        const Step *previous = entry ? nullptr : &std::prev(decoded.find(rva))->second;
+        const auto [first, last] = branches.equal_range(rva);
+        const bool sequential =
+            previous && previous->next == rva &&
+            (previous->flow == Flow::Fallthrough ||
+             (previous->flow == Flow::Conditional && previous->admitsFallthrough()));
+        if (!entry && !sequential && first == last) {
+            return false;
+        }
+
+        if (sequential && !matches(*previous)) {
+            return false;
+        }
+
+        return std::all_of(first, last,
+                           [&](const auto &edge) { return matches(decoded.at(edge.second)); });
+    }
+
+    namespace {
         bool mergeImportLoad(const Step &load, const InstructionOperands &operands,
                              std::optional<uint32_t> &slot) {
             const auto rva = operands.ripRva(load, 1);
@@ -167,7 +168,7 @@ namespace forge::x86 {
             }
 
             if (visited.size() > maxProofInstructions ||
-                !allPredecessors(decoded, branchPredecessors, rva, visitPredecessor)) {
+                !visitPredecessors(decoded, branchPredecessors, rva, false, visitPredecessor)) {
                 return {};
             }
         }

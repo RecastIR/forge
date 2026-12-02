@@ -81,10 +81,8 @@ namespace forge::x86 {
                     return;
                 }
 
-                // JLE consumes ZF || SF != OF from CMP, equivalent to signed <=
-                // at the operand width even when the machine subtraction overflows.
-                const bool taken = llvm::APInt(width, lhs->bits).sle(llvm::APInt(width, rhs->bits));
-                proof.emplace(BranchProof{step.rva, width, lhs->bits, rhs->bits, taken, {}});
+                proof = BranchProof::comparison(step.rva, width, lhs->bits, rhs->bits,
+                                                BranchPredicate::SignedLE);
                 auto mask = lhs->definitions | rhs->definitions;
                 while (mask) {
                     proof->definitions.push_back(
@@ -163,21 +161,34 @@ namespace forge::x86 {
         };
     } // namespace
 
-    std::optional<BranchProof> BranchEvaluator::evaluate(llvm::ArrayRef<const Step *> window,
-                                                         const Step &branch,
-                                                         const InstructionOperands &operands) try {
-        if (window.empty() || window.size() > maxInstructions || unavailable) {
-            return {};
+    BranchProof BranchProof::comparison(uint32_t compare, unsigned width, uint64_t lhs,
+                                        uint64_t rhs, BranchPredicate predicate) {
+        const llvm::APInt left(width, lhs), right(width, rhs);
+        bool taken = left == right;
+        if (predicate == BranchPredicate::NotEqual) {
+            taken = !taken;
+        } else if (predicate == BranchPredicate::SignedLE) {
+            // Signed <= matches ZF || SF != OF, including subtraction overflow.
+            taken = left.sle(right);
         }
 
-        const auto *section = image.sectionAtRva(window.front()->rva);
+        return {compare, width, left.getZExtValue(), right.getZExtValue(),
+                taken,   {},    predicate,           {}};
+    }
+
+    bool BranchEvaluator::stable(uint32_t begin, uint32_t end) {
+        if (unavailable) {
+            return false;
+        }
+
+        const auto *section = image.sectionAtRva(begin);
         if (!section || !section->immutable()) {
-            return {};
+            return false;
         }
 
         if (image.advertisesDynamicRelocations()) {
             unavailable = true;
-            return {};
+            return false;
         }
 
         if (!initialization) {
@@ -185,11 +196,21 @@ namespace forge::x86 {
                 initialization = image.imageInitialization();
             } catch (const InspectionError &) {
                 unavailable = true;
-                return {};
+                return false;
             }
         }
 
-        if (!initialization->exclusionsIn({window.front()->rva, branch.next}).empty()) {
+        return initialization->exclusionsIn({begin, end}).empty();
+    }
+
+    std::optional<BranchProof> BranchEvaluator::evaluate(llvm::ArrayRef<const Step *> window,
+                                                         const Step &branch,
+                                                         const InstructionOperands &operands) try {
+        if (window.empty() || window.size() > maxInstructions || unavailable) {
+            return {};
+        }
+
+        if (!stable(window.front()->rva, branch.next)) {
             return {};
         }
 
