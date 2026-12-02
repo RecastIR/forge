@@ -164,7 +164,7 @@ Five SDK-free console PEs use the fixture producer's existing x64 assembler and 
 
 ### Startup comparison results
 
-The [caller-proven TLS reason matrix](#caller-proven-tls-reason) records the current stage results for all 16 original inputs.
+The [persistent destructor cursor matrix](#persistent-destructor-cursor) records the current stage results for all 16 original inputs.
 
 All 16 original PEs have a writable `.CRT` section with `__xd_a` at RVA `0x9050` and `__xd_z` at `0x9058`. Both RIP-relative LEAs resolve to `0x9058`. The half-open initializer range contains zero slots. In primary Debug, the empty branch at `0x16d1` skips the loop. The qword load at `0x16d8` feeds the NULL guard and the call at `0x16e0`. The NULL path and a successful return rejoin at `0x16e2`, where RBX advances by eight. The backedge at `0x16e9` returns to the load. The older outer function sets `_CRT_MT` to 2 and calls `__mingw_TLScallback` for process attach. Thread attach traverses the range of no-argument functions. The newer MinGW implementation has a different outer function. [Linked CRT source](https://github.com/mingw-w64/mingw-w64/blob/v10.0.0/mingw-w64-crt/crt/tlssup.c) · [Later implementation](https://github.com/mingw-w64/mingw-w64/blob/9c44fc5d65f515470dbb6febac91c33c2b58edbc/mingw-w64-crt/crt/tlsdyn.c)
 
@@ -314,6 +314,44 @@ The focused producer PE has SHA-256 `26fd4ddb8b09734dd31c8daee9467ef47d84713f1f5
 | return | Release | `e00d57c4d6e9` | `0x1660` | `0x1678` / `0x167b` | `0x1690` / `0x167d` | global dtors, `0x1568` |
 
 The fifteen global-destructor failures are `LIFT_UNSUPPORTED_CONTROL_FLOW` at an indirect `CALL RAX` in the independently registered `__do_global_dtors` callback. This is a different body from the TLS key-destructor helper. Release `argv_edges` reports `LIFT_UNSUPPORTED_PREFIX` at `66 48 0f 6e c7` in `main`. For every row, reference verification passed, recovery and translation failed, and native build, publication, artifact verification, execution and comparison did not run. Native startup comparisons remain **0/16**. Task 13.3 remains open and Task 13.4 remains gated.
+
+### Persistent destructor cursor
+
+All sixteen original startup inputs verified against their producer SHA-256 manifests and preserved Wine reference publications. This matrix supersedes the next-failure column of the [caller-proven TLS reason matrix](#caller-proven-tls-reason). Each PE registers `__do_global_dtors` through `_onexit`. In every input its GCC loop has the same shape:
+- It loads a writable cursor cell into RAX and loads a slot through RAX.
+- It tests the slot and branches 0x22 bytes forward to the exit on NULL.
+- After a five-byte NOP, it calls RAX.
+- After a returning call, it reloads the cell, advances it by eight through RDX, loads the next slot, stores RDX and branches back to the CALL while the slot is nonzero.
+
+The cell holds a DIR64 pointer to the qword after the `-1` header of `__DTOR_LIST__` at the end of immutable `.text`. That qword is the NULL terminator, so every initial list is empty. [Bounded call design](../../../../docs/program-architecture.md#bounded-indirect-calls-through-pointer-tables)
+
+Fifteen inputs now record a cursor proof in `bounded_calls`: `cursor_cell_rva`, equal `first_rva` and `terminator_rva`, a `last_rva` eight bytes later, `pointer_load_rva` thirteen bytes before the CALL, and no initial targets. With no admitted target the CALL stays terminal. Its loop update is never decoded, and the range up to the NULL exit stays protected. A reached CALL would raise a guest control fault, but the guest only reaches it if the immutable terminator changes. Recovery then advances to the pseudo-relocator. Its call to the stack probe `___chkstk_ms` is the next blocker, already listed in `unresolved_calls`. The probe has no unwind record, so recovery treats it as an inferred leaf, and its first instruction pushes RCX. The diagnostic is `LIFT_UNSUPPORTED_CONTROL_FLOW` with "inferred leaf modifies RSP".
+
+Release `argv_edges` still stops at the MOVQ `66 48 0f 6e c7` in `main` (`LIFT_UNSUPPORTED_PREFIX`) before recovery reaches the registered destructor helper. It records no cursor row. In every row:
+- reference verification passed;
+- recovery and translation failed;
+- native build, publication, artifact verification, execution and comparison did not run.
+
+Native startup comparisons remain **0/16**. Task 13.3 remains open and Task 13.4 remains gated. The stack probe, the Release MOVQ and the linked TLS key-destructor list reached through the independently selected TLS initializer remain follow-up work. [Startup regressions](../../test_native_differential.py)
+
+| Fixture | PE | Producer SHA-256 prefix | Cursor CALL / cell / terminator | Next failure |
+| --- | --- | --- | --- | --- |
+| argc | Debug | `e2192c63caae` | `0x1598` / `0x3010` / `0x27a0` | relocator `0x1a20`, CALL `0x1a79` → stack probe `0x25e0` |
+| argc_none | Debug | `e2192c63caae` | `0x1598` / `0x3010` / `0x27a0` | relocator `0x1a20`, CALL `0x1a79` → stack probe `0x25e0` |
+| argv | Debug | `591c6da56b87` | `0x1608` / `0x3020` / `0x2820` | relocator `0x1a90`, CALL `0x1ae9` → stack probe `0x2650` |
+| argv_edges | Debug | `f7b0cc0dd5f6` | `0x16b8` / `0x3010` / `0x28d0` | relocator `0x1b40`, CALL `0x1b99` → stack probe `0x2700` |
+| cleanup | Debug | `41d30e8ae2b6` | `0x1688` / `0x3010` / `0x2898` | relocator `0x1b10`, CALL `0x1b69` → stack probe `0x26d0` |
+| globals | Debug | `c2681f686e7b` | `0x15b8` / `0x3020` / `0x27c0` | relocator `0x1a40`, CALL `0x1a99` → stack probe `0x2600` |
+| puts | Debug | `bd847aba6bf4` | `0x1598` / `0x3010` / `0x27b0` | relocator `0x1a20`, CALL `0x1a79` → stack probe `0x25e0` |
+| return | Debug | `2523cee47c54` | `0x1588` / `0x3010` / `0x2790` | relocator `0x1a10`, CALL `0x1a69` → stack probe `0x25d0` |
+| argc | Release | `d21038a0b109` | `0x1568` / `0x3010` / `0x27a0` | relocator `0x19f0`, CALL `0x1a49` → stack probe `0x25b0` |
+| argc_none | Release | `d21038a0b109` | `0x1568` / `0x3010` / `0x27a0` | relocator `0x19f0`, CALL `0x1a49` → stack probe `0x25b0` |
+| argv | Release | `2fd52569d514` | `0x1568` / `0x3020` / `0x2800` | relocator `0x19f0`, CALL `0x1a49` → stack probe `0x25b0` |
+| argv_edges | Release | `02bbf231f7ce` | not reached | main, MOVQ, `0x27cb` |
+| cleanup | Release | `b21f9d124027` | `0x1608` / `0x3010` / `0x2878` | relocator `0x1a90`, CALL `0x1ae9` → stack probe `0x2650` |
+| globals | Release | `1f58c91ff59d` | `0x1568` / `0x3020` / `0x27c0` | relocator `0x19f0`, CALL `0x1a49` → stack probe `0x25b0` |
+| puts | Release | `82348ee039f5` | `0x1568` / `0x3010` / `0x27a0` | relocator `0x19f0`, CALL `0x1a49` → stack probe `0x25b0` |
+| return | Release | `e00d57c4d6e9` | `0x1568` / `0x3010` / `0x2790` | relocator `0x19f0`, CALL `0x1a49` → stack probe `0x25b0` |
 
 ### Focused imported tail transfers
 
