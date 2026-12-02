@@ -228,6 +228,28 @@ entry:
               exports=["entry", "helper", "decision", "other", "agree", "conflict", "unknown",
                        "partial", "joined", "budget", "recursion_root", "independent", "fault",
                        "zero_root", "low_agree", "import_root", "indirect", "bypass_root"])
+        limits = (sources / "executable-call-input-limits.s").read_text()
+        boundary_exports = [f"{case}_{label}" for case in ("pred_at", "pred_over")
+                            for label in ("root", "definition", "call", "helper", "compare",
+                                          "decision", "selected", "alternate")]
+        boundary_exports += [f"{case}_{label}" for case in ("ancestry_at", "ancestry_over")
+                             for label in ("root", "call", "wrapper", "first_definition",
+                                           "helper", "compare", "decision", "selected", "alternate")]
+        replay_exports = [f"replay_b{n}{suffix}" for n in range(9)
+                          for suffix in ("", "_decision", "_selected", "_alternate", "_call")]
+        image("executable-call-input-limits.exe", limits, entry="replay_root",
+              exports=[*boundary_exports, *replay_exports, "replay_root", "replay_conflict",
+                       "fresh_root", "fresh_helper", "fresh_compare", "fresh_decision",
+                       "fresh_selected", "fresh_alternate", "selected_marker", "alternate_marker"])
+        staged_exports = ["staged_root", "staged_root_definition", "staged_root_call",
+                          "staged_dependency_call", "staged_caller_call", "staged_helper",
+                          "staged_compare", "staged_decision", "staged_definition",
+                          "staged_selected", "staged_alternate", "staged_restored_failure",
+                          "staged_dependency", "staged_provisional_failure", "staged_caller",
+                          "staged_site", "selected_marker", "alternate_marker"]
+        for name, setup in (("staged-control", ""), ("staged-bypass", "staged_bypass = 1\n")):
+            image(f"executable-call-input-{name}.exe", setup + limits, entry="staged_root",
+                  exports=staged_exports)
         import_tail = (sources / "executable-import-tail.s").read_text()
         for name, root, setup in (("import-tail", "entry", ""), ("import-tail-terminal", "terminal_runner", "relative_send = 1\n"),
                                   ("import-tail-callback-exit", "entry", "callback_exit = 1\n")):
