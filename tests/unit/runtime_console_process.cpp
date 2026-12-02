@@ -1,17 +1,19 @@
 #include "../../runtime/src/compat/process_state.h"
 #include "../../runtime/src/core/instance.h"
 #include "../../runtime/src/platform/darwin/io.h"
+#include "fatal_messages.h"
 #include <forge/msvcrt_process.h>
 #include <forge/process.h>
 #include <forge/service_signature.h>
 
-#include <algorithm>
+#include <array>
 #include <cerrno>
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <fcntl.h>
+#include <initializer_list>
 #include <iterator>
 #include <memory>
 #include <optional>
@@ -25,7 +27,6 @@
 #include <sys/socket.h>
 #include <thread>
 #include <unistd.h>
-#include <utility>
 
 namespace {
     void require(bool ok, const char *expression, int line) {
@@ -807,8 +808,7 @@ namespace {
         auto fatal = registeredWithStderr(artifact, fileno(err.get()));
         const auto result = run(fatal);
         REQUIRE(result.kind == FORGE_RT_EXIT_PROCESS && result.value == 255);
-        REQUIRE(fileContentsEqual(
-            err.get(), "\r\nruntime error R6008\r\n- Argument storage allocation failed\r\nG"));
+        REQUIRE(fileContentsEqual(err.get(), std::string(expectedFatalMessage(8)) + "G"));
 
         int ends[2];
         REQUIRE(pipe(ends) == 0 && close(ends[0]) == 0);
@@ -826,46 +826,6 @@ namespace {
         auto safe = registeredWithStderr(artifact, ends[1]);
         REQUIRE(run(safe).kind == FORGE_RT_RETURNED);
         REQUIRE(sigaction(SIGPIPE, &previous, nullptr) == 0 && close(ends[1]) == 0);
-    }
-
-    // Expected Forge diagnostics. Only the explanatory fields differ from Windows.
-    constexpr std::string_view fatalPrefix = "\r\nruntime error ";
-    constexpr std::string_view fatal31 =
-        "\r\nruntime error R6031\r\n- Duplicate CRT initialization.\n"
-        "Check the application's startup path.\r\n";
-
-    std::string_view expectedFatalSuffix(int32_t errorNumber) {
-        using Message = std::pair<int32_t, std::string_view>;
-        constexpr Message messages[]{
-            {2, "R6002\r\n- Missing floating-point runtime support\r\n"},
-            {8, "R6008\r\n- Argument storage allocation failed\r\n"},
-            {9, "R6009\r\n- Environment storage allocation failed\r\n"},
-            {10, "\r\nThe application ended through a fatal CRT path.\n"
-                 "Ask the application vendor for help.\r\n"},
-            {16, "R6016\r\n- Thread data allocation failed\r\n"},
-            {17, "R6017\r\n- CRT thread synchronization failed\r\n"},
-            {18, "R6018\r\n- CRT heap operation failed\r\n"},
-            {19, "R6019\r\n- Console device open failed\r\n"},
-            {24, "R6024\r\n- Exit-handler table allocation failed\r\n"},
-            {25, "R6025\r\n- Call to a pure virtual function\r\n"},
-            {26, "R6026\r\n- Standard I/O setup ran out of memory\r\n"},
-            {27, "R6027\r\n- Low-level I/O setup ran out of memory\r\n"},
-            {28, "R6028\r\n- CRT heap setup failed\r\n"},
-            {30, "R6030\r\n- CRT used before initialization\r\n"},
-            {31, fatal31.substr(fatalPrefix.size())},
-            {32, "R6032\r\n- Locale data allocation failed\r\n"},
-            {33, "R6033\r\n- MSIL ran during native startup.\n"
-                 "Move managed calls out of native constructors and DllMain.\r\n"},
-            {34, "R6034\r\nInvalid C runtime load.\n"
-                 "Check how the application loads its runtime.\r\n"},
-            {120, "DOMAIN error\r\n"},
-            {121, "SING error\r\n"},
-            {122, "TLOSS error\r\n"},
-            {252, "\r\n"},
-            {255, "runtime error "},
-        };
-        const auto message = std::ranges::find(messages, errorNumber, &Message::first);
-        return message == std::end(messages) ? std::string_view{} : message->second;
     }
 
     void checkFatalDiagnostic(int32_t errorNumber) {
@@ -889,9 +849,7 @@ namespace {
                             result.memory.access == 0 && result.memory.reason == 0 &&
                             result.value == 255);
         compare("stdout", fileContentsEqual(out.get(), ""));
-        std::string expected(fatalPrefix);
-        expected += expectedFatalSuffix(errorNumber);
-        compare("stderr", fileContentsEqual(err.get(), expected));
+        compare("stderr", fileContentsEqual(err.get(), expectedFatalMessage(errorNumber)));
     }
 
     void checkFatalProcessIsolation(int32_t errorNumber, std::string_view message) {
@@ -1561,7 +1519,7 @@ namespace {
 } // namespace
 
 void testRuntimeConsoleProcess() {
-    checkFatalProcessIsolation(31, fatal31);
+    checkFatalProcessIsolation(31, expectedFatalMessage(31));
 
     for (int32_t number = 0; number <= 256; ++number) {
         checkFatalDiagnostic(number);
@@ -1577,7 +1535,7 @@ void testRuntimeConsoleProcess() {
     checkStreamWriteRetries();
     checkStreamTermination();
     checkAbortIsolation();
-    checkFatalPartialWrite(31, fatal31);
+    checkFatalPartialWrite(31, expectedFatalMessage(31));
     checkFatalOutputFailures();
     checkRedirection();
     checkRegistrationRetry();

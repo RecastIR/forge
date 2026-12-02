@@ -10,12 +10,15 @@ import unittest
 
 from pe_layout import Layout
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential/reference"))
+from amsg_exit import expected_fatal_message
+
 FORGE, FIXTURES, OPT, LLC, LIFT, DRIVER, ADAPTERS, RUNTIME, *LINKER = sys.argv[1:]
 STACK_END = 0x70001000
 ENTRY_RSP = STACK_END - 40
 READ, WRITE = 1, 2
 OVERFLOW, UNMAPPED, PERMISSION, STACK = 1, 2, 3, 4
-R6008 = b"\r\nruntime error R6008\r\n- Argument storage allocation failed\r\n"
+R6008 = expected_fatal_message(8)
 
 
 def run(*args):

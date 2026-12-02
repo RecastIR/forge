@@ -1,12 +1,19 @@
 """Regression checks for the fatal CRT evidence and the allowed wording differences."""
+import contextlib
 import copy
 import hashlib
+import io
+import json
+from pathlib import Path
 import struct
+import subprocess
+import tempfile
 import unittest
+from unittest.mock import patch
 
-from amsg_exit import (check_windows_reference, forge_stderr, PREFIX, prose_frame, SWEEP_IDS,
-                       summarize_case, windows_evidence, windows_observations)
-from crt_streams import evidence, stream_observation
+from amsg_exit import (check_forge_sweep, check_windows_reference, forge_messages, forge_stderr, PREFIX,
+                       prose_frame, summarize_case, windows_evidence, windows_observations)
+from crt_streams import evidence, observe, observe_stream_case, stream_digest, stream_observation
 
 
 class FatalCrtEvidence(unittest.TestCase):
@@ -20,8 +27,6 @@ class FatalCrtEvidence(unittest.TestCase):
         self.assertNotEqual(hashlib.sha256(message).hexdigest(), self.row["stderr"]["sha256"])
         self.assertEqual(forge_stderr(self.reference["cases"]["-1"]["pipe"], -1), PREFIX)
         self.assertEqual(forge_stderr(self.reference["cases"]["unused"]["pipe"], None), b"")
-        with self.assertRaisesRegex(ValueError, "no standalone diagnostic expectation"):
-            forge_stderr(self.row, 10)
 
     def test_reference_probe_mismatches(self):
         check_windows_reference(copy.deepcopy(self.reference), self.reference)
@@ -49,11 +54,82 @@ class FatalCrtEvidence(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "framing"):
                 prose_frame(31, bad)
 
-    def test_sweep_inputs(self):
-        arguments = sorted(number for group in self.reference["error_id_sweep"] for number in group["arguments"])
-        self.assertEqual(arguments, list(SWEEP_IDS))
+    def test_forge_signed_sweep(self):
+        check_forge_sweep(self.reference)
+        messages = forge_messages()
+        for number, old, new, error in (("33", ".\n", ".\r\n", "framing"),
+                                        ("252", "\r\n", "\n", "exact stderr"),
+                                        ("unknown", "error ", "error", "exact stderr")):
+            with self.subTest(number=number), patch.dict(messages, {number: messages[number].replace(old, new)}):
+                with self.assertRaisesRegex(ValueError, error):
+                    check_forge_sweep(self.reference)
+
+    def test_sweep_rejects_missing_and_duplicate_inputs(self):
         with self.assertRaisesRegex(ValueError, "missing or extra"):
             windows_observations({"cases": {}, "error_id_sweep": {"0": {}}})
+        for change in ("missing", "duplicate"):
+            observed = copy.deepcopy(self.reference)
+            if change == "missing":
+                del observed["cases"]["-2147483648"]
+            else:
+                observed["error_id_sweep"][0]["arguments"].append(0)
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "signed Windows fatal inputs"):
+                check_forge_sweep(observed)
+        for field, value in (("exit_code", 42), ("stdout_hex", "4d")):
+            observed = copy.deepcopy(self.reference)
+            observed["error_id_sweep"][0][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "exit code or stdout"):
+                check_forge_sweep(observed)
+
+    def test_windows_stream_capture_rejects_stale_destination(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            destination = Path(tmp)
+            legacy = destination / "file-36.stderr"
+            legacy.write_bytes(b"old private capture")
+            with self.assertRaises(FileExistsError):
+                observe(destination / "unused-inputs", destination)
+            self.assertEqual(list(destination.iterdir()), [legacy])
+            self.assertEqual(legacy.read_bytes(), b"old private capture")
+
+    def test_windows_fatal_records_are_checked_before_publication(self):
+        marker = b"private!"
+        for case in (36, 37):
+            expected = evidence("windows")["cases"][str(case)]
+            records = b"".join(struct.pack("<12Q", *record) for record in expected["records"])
+            for boundary, log in (("valid", records), ("short", records[:-96]),
+                                  ("overlap", records[:-len(marker)] + marker),
+                                  ("displaced", marker + records)):
+                stdout, stderr = (b"M", log + marker) if case == 36 else (log, marker)
+
+                def launch(pe, args, wine, **streams):
+                    if "stdout" in streams:
+                        streams["stdout"].write(stdout)
+                        streams["stderr"].write(stderr)
+                    return subprocess.CompletedProcess(args, 255, stdout, stderr)
+
+                for redirect in ("pipe", "file"):
+                    context = self.subTest(case=case, boundary=boundary, redirect=redirect)
+                    with context, tempfile.TemporaryDirectory() as tmp:
+                        destination = Path(tmp)
+                        console = io.StringIO()
+                        with (patch("crt_streams.launch", launch), contextlib.redirect_stdout(console),
+                              contextlib.redirect_stderr(console)):
+                            if boundary == "valid":
+                                row = observe_stream_case(None, case, redirect, destination, expected, None)
+                                self.assertEqual(json.loads(json.dumps(row)), {
+                                    "status": 255, "records": expected["records"],
+                                    "output": stream_digest(stdout if case == 36 else stderr),
+                                    "log_suffix": stream_digest(marker) if case == 36 else "",
+                                })
+                                for encoding in (marker.decode(), marker.hex(), str(int.from_bytes(marker, "little"))):
+                                    self.assertNotIn(encoding, console.getvalue())
+                            else:
+                                with self.assertRaises(ValueError) as failure:
+                                    observe_stream_case(None, case, redirect, destination, expected, None)
+                                self.assertEqual(str(failure.exception),
+                                                 f"{redirect}-{case}: fatal CRT stream record prefix differs")
+                                self.assertEqual(console.getvalue(), "")
+                        self.assertEqual(list(destination.iterdir()), [])
 
     def test_stream_case_37_requires_empty_record_suffix(self):
         row = evidence("windows")["cases"]["37"]

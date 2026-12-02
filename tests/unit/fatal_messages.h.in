@@ -1,0 +1,9 @@
+#pragma once
+
+#include <cstdint>
+#include <string_view>
+
+constexpr std::string_view expectedFatalMessage(std::int32_t number) noexcept {
+    switch (number) {
+@fatal_cases@    }
+}

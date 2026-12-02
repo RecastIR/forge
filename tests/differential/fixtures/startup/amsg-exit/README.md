@@ -15,7 +15,7 @@ The original reference used Microsoft Windows Server 2022 Datacenter AMD64, buil
 
 The fatal PEs emit no stdout. Invalid handles and closed pipe readers also yield 255. In the attached-console cases, redirecting both streams to pipes leaves the screen unchanged. Routing both streams to the console changes the screen and cursor. The independent `CONOUT$` control writes its own marker and moves the cursor to (15, 0). The observer also calls the system DLL for IDs 0 through 256, 32767, and 2147483647.
 
-[The historical summary](windows-observations.json) derives from the original archive. It retains producer metadata, PE and observer hashes, exit DWORDs, readable-stream presence, exact fixture-owned stdout, stderr byte counts and hashes, framing, and console geometry, cursor positions, and cell hashes. Sweep arguments sharing the same observation are grouped. The original archive is no longer part of the current tree. To reproduce the summary from a separately retained original archive, use `python3 -B tests/differential/reference/amsg_exit.py historical-summary PATH_TO_ARCHIVE`. The conversion checks the original archive digest and cross-checks its byte fields against the separate capture files.
+[The historical summary](windows-observations.json) derives from the original archive. It retains the original Windows and MSVCRT version records, runner metadata, PE and observer hashes, exit DWORDs, readable-stream presence, exact fixture-owned stdout, stderr byte counts and hashes, framing, and console geometry, cursor positions, and cell hashes. Sweep arguments sharing the same observation are grouped. The original archive is no longer part of the current tree. To reproduce the summary from a separately retained original archive, use `python3 -B tests/differential/reference/amsg_exit.py historical-summary PATH_TO_ARCHIVE`. The conversion checks the original archive digest and cross-checks its byte fields against the separate capture files.
 
 ## Wine 8
 
@@ -31,16 +31,16 @@ The direct console control succeeded in both attached setups, including when the
 
 ## Exact and semantic compatibility
 
-| Field | Standalone Forge checks |
+| Check | Coverage |
 | --- | --- |
-| Exit status, stdout, routing, and bytes outside an explanatory field | Exact, including the marker after the call, unknown IDs, the conventional math labels, and the fragments for 252 and 255 |
-| Diagnostic structure | Exact CRLF, bare LF, header, error code, and separators |
-| Explanatory fields for IDs 2, 8, 9, 10, 16–19, 24–28, 30–34 | Preserve the meaning and check the complete Forge output against explicit Forge wording |
-| Missing, invalid, disconnected, or partially writable stderr | Preserve routing, the existing termination result, and already-committed bytes |
+| Exit code, stdout and stderr for all 261 signed inputs | The managed runtime checks each exit, empty stdout and complete Forge stderr. The reference test compares the same expectations against Windows, including exact stderr size and SHA-256 for the 243 inputs outside the reworded set. |
+| Explanatory fields for IDs 2, 8, 9, 10, 16–19, 24–28, 30–34 | All 18 use explicit Forge wording. The reference test checks the header, identifier, separators, CRLF and bare LF against Windows. |
+| Standalone execution | The original PEs exercise IDs 8, 31 and both negative inputs, marker and unused-import controls, exit status, stream routing and redirected handles. |
+| Partial writes and invalid invocations | The managed tests check the termination result and the already-written prefix. |
 
-The standalone checks exercise the original PEs at their preferred and a rebased guest address. The managed `runtime_contract` test runs all 261 signed inputs, including the two negative probes, and exercises process isolation, descriptor lifetime, signal policy, partial writes and invalid invocations. Pending CRT stream data retains its ordering relative to the diagnostic. [Executable tests](../../../../integration/test_executable.py) · [Managed tests](../../../../unit/runtime_console_process.cpp)
+The standalone checks exercise the original PEs at their preferred and a rebased guest address. The managed and standalone suites share the same Forge stderr fixture. The managed tests also exercise process isolation, descriptor lifetime, signal policy and the ordering of pending CRT stream data relative to the diagnostic. [Forge expectations](forge-stderr.json) · [Executable tests](../../../../integration/test_executable.py) · [Managed tests](../../../../unit/runtime_console_process.cpp)
 
-Hosted Windows CI reruns the original probes and the sweep on the recorded MSVCRT identity. It checks the macOS producer's PE manifest, the observer transfer, and every observed result against the historical summary. Only structured observations are uploaded. For CRT stream cases 36 and 37, CI checks exact binary records and stream fingerprints and keeps the raw bytes in scratch storage. The existing pinned Wine executable tests compare against the separate Wine observations exactly. [Distribution policy](../../../../../docs/runtime-architecture.md#third-party-source-and-distribution-policy)
+Hosted Windows CI reruns the original probes and the sweep on the recorded MSVCRT identity. It checks the macOS producer's PE manifest, the observer transfer, and every observed result against the historical summary. The Windows stream observer requires a new output directory. For cases 36 and 37 it verifies the entire binary record prefix before reporting fields and retains only stream fingerprints alongside the verified records. Raw bytes stay in memory or temporary files. The aggregate is written after every comparison passes. The pinned Wine executable tests compare against the separate Wine observations exactly. [Distribution policy](../../../../../docs/runtime-architecture.md#third-party-source-and-distribution-policy)
 
 ## Reproduce
 

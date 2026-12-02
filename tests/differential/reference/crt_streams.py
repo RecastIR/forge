@@ -66,6 +66,17 @@ def stream_observation(case, status, stdout, stderr, expected, wine):
     record = struct.Struct("<12Q")
     records, output = (stdout, stderr) if case % 2 else (stderr, stdout)
     end = len(expected["records"]) * record.size
+    if not wine and case in (36, 37):
+        # A short or displaced record can overlap the diagnostic on stderr. Only
+        # publish fields known to be records, including on comparison failures.
+        prefix = b"".join(record.pack(*fields) for fields in expected["records"])
+        if not records.startswith(prefix):
+            raise ValueError("fatal CRT stream record prefix differs")
+        if case == 37 and len(records) != end:
+            raise ValueError("unexpected bytes after fatal CRT stream records")
+        return dict(status=status, records=expected["records"], output=stream_digest(output),
+                    log_suffix=stream_digest(records[end:]) if case == 36 else "")
+
     if len(records) < end:
         raise ValueError("missing CRT stream records")
     fields = list(record.iter_unpack(records[:end]))
@@ -78,16 +89,6 @@ def stream_observation(case, status, stdout, stderr, expected, wine):
                 notice.startswith(b"wine: Unhandled page fault on ")):
             raise ValueError("unexpected bytes at Wine debugger boundary")
         row["output"] = "wine page fault"
-    elif not wine and case in (36, 37):
-        # Both selectors emit R6008 on stderr. In case 36 stderr holds the records
-        # and the message follows them. In case 37 stderr is the other stream.
-        row["output"] = stream_digest(output)
-        if case == 36:
-            row["log_suffix"] = stream_digest(suffix)
-        elif suffix:
-            raise ValueError("unexpected bytes after fatal CRT stream records")
-        else:
-            row["log_suffix"] = ""
     elif case // 2 == 18:
         row["log_suffix"] = suffix.hex()
     elif suffix:
@@ -102,7 +103,40 @@ def producer_inputs(directory):
     return {name: sha for sha, name in (line.split("  ", 1) for line in manifest.decode().splitlines())}
 
 
+def observe_stream_case(pe, case, redirect, destination, expected, wine):
+    args = [f"{case:02}"]
+    prefix = destination / f"{redirect}-{case:02}"
+    out, err = prefix.with_suffix(".stdout"), prefix.with_suffix(".stderr")
+    private = not wine and case in (36, 37)
+    if redirect == "pipe":
+        run = launch(pe, args, wine, capture_output=True)
+        stdout, stderr = run.stdout, run.stderr
+        if not private:
+            out.write_bytes(stdout)
+            err.write_bytes(stderr)
+    elif private:
+        with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
+            run = launch(pe, args, wine, stdout=output, stderr=errors)
+            output.seek(0)
+            errors.seek(0)
+            stdout, stderr = output.read(), errors.read()
+    else:
+        with out.open("wb") as output, err.open("wb") as errors:
+            run = launch(pe, args, wine, stdout=output, stderr=errors)
+        stdout, stderr = out.read_bytes(), err.read_bytes()
+    status = run.returncode & 0xffffffff
+    try:
+        row = stream_observation(case, status, stdout, stderr, expected, wine)
+    except ValueError as exc:
+        raise ValueError(f"{prefix.name}: {exc}") from exc
+    print(prefix.name, hex(status), row["records"][3:], row["output"], flush=True)
+    return row
+
+
 def observe(directory, destination, wine=None):
+    # Claim a new Windows capture directory before running any probes. Older
+    # directories can contain raw diagnostics, including an old observations.json.
+    destination.mkdir(parents=True, exist_ok=bool(wine))
     pe = (directory / "crt-stream-reference.exe").resolve()
     digest = hashlib.sha256(pe.read_bytes()).hexdigest()
     backend = "wine" if wine else "windows"
@@ -111,7 +145,6 @@ def observe(directory, destination, wine=None):
     for name, checksum in {pe.name: expected["observer"], **expected["inputs"]}.items():
         if declared.get(name) != checksum or hashlib.sha256((directory / name).read_bytes()).hexdigest() != checksum:
             raise ValueError(f"{backend}: {name} checksum mismatch")
-    destination.mkdir(parents=True, exist_ok=True)
     from crt_puts import observe_puts
     observe_puts(directory, destination, wine, declared, launch, windows_output_failure)
     observed = {}
@@ -122,39 +155,9 @@ def observe(directory, destination, wine=None):
         print("Windows MSVCRT", version, hashlib.sha256(dll.read_bytes()).hexdigest(), digest, flush=True)
     for redirect in ("pipe", "file"):
         for case in range(48):
-            args = [f"{case:02}"]
-            prefix = destination / f"{redirect}-{case:02}"
-            if not wine and case in (36, 37):
-                # Raw Microsoft diagnostics stay in memory or anonymous scratch files,
-                # outside both the upload directory and failure output.
-                if redirect == "file":
-                    with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
-                        run = launch(pe, args, wine, stdout=out, stderr=err)
-                        out.seek(0)
-                        err.seek(0)
-                        stdout, stderr = out.read(), err.read()
-                else:
-                    run = launch(pe, args, wine, capture_output=True)
-                    stdout, stderr = run.stdout, run.stderr
-            else:
-                out, err = prefix.with_suffix(".stdout"), prefix.with_suffix(".stderr")
-                if redirect == "file":
-                    with out.open("wb") as stdout, err.open("wb") as stderr:
-                        run = launch(pe, args, wine, stdout=stdout, stderr=stderr)
-                    stdout, stderr = out.read_bytes(), err.read_bytes()
-                else:
-                    run = launch(pe, args, wine, capture_output=True)
-                    stdout, stderr = run.stdout, run.stderr
-                    out.write_bytes(stdout)
-                    err.write_bytes(stderr)
-            status = run.returncode & 0xffffffff
-            try:
-                row = stream_observation(case, status, stdout, stderr,
-                                         expected["cases"][args[0]], wine)
-            except ValueError as exc:
-                raise ValueError(f"{prefix.name}: {exc}") from exc
-            observed[prefix.name] = row
-            print(prefix.name, hex(status), row["records"][3:], row["output"], flush=True)
+            key = f"{redirect}-{case:02}"
+            observed[key] = observe_stream_case(pe, case, redirect, destination,
+                                                expected["cases"][f"{case:02}"], wine)
     for pe_name in ("crt-stream-return.exe", "crt-stream-exit.exe", "crt-stream-state.exe", "crt-stream-sections.exe"):
         focus = (directory / pe_name).resolve()
         checksum = hashlib.sha256(focus.read_bytes()).hexdigest()
@@ -177,7 +180,6 @@ def observe(directory, destination, wine=None):
     if not wine:
         observed.update(output_failures(pe, destination))
         output_failures(block, destination, block=True)
-    (destination / "observations.json").write_text(json.dumps(observed, indent=2))
     # JSON normalizes the unpacked tuples to arrays. Both redirections must match
     # each independently captured row, including statuses and output hashes.
     checked = set()
@@ -188,6 +190,7 @@ def observe(directory, destination, wine=None):
             raise ValueError(f"{backend} {key}: observed {row}, expected {expected['cases'][case]}")
     if checked != expected["cases"].keys():
         raise ValueError(f"{backend}: missing observations {expected['cases'].keys() - checked}")
+    (destination / "observations.json").write_text(json.dumps(observed, indent=2))
     print(f"{backend}: verified {len(observed)} observations")
 
 

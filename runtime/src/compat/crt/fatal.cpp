@@ -48,7 +48,7 @@ namespace {
         case 32:
             return "\r\nruntime error R6032\r\n- Locale data allocation failed\r\n";
         case 33:
-            return "\r\nruntime error R6033\r\n- MSIL ran during native startup.\n"
+            return "\r\nruntime error R6033\r\n- Native startup attempted to call managed code.\n"
                    "Move managed calls out of native constructors and DllMain.\r\n";
         case 34:
             return "\r\nruntime error R6034\r\nInvalid C runtime load.\n"

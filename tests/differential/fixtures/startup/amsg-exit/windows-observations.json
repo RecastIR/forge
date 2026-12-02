@@ -1,7 +1,19 @@
 {
   "source_archive": {
     "sha256": "d2781aae0442c28d4ea9e2ccb479f19811a28e2090403c35ea7d36b4e6e53379",
-    "actions_artifact": 14477504752
+    "actions_artifact": 14477504752,
+    "msvcrt_version": {
+      "FileVersion": "7.0.20348.5756 (WinBuild.160101.0800)",
+      "ProductVersion": "7.0.20348.5756",
+      "OriginalFilename": "msvcrt.dll",
+      "Language": "English (United States)"
+    },
+    "windows_version": {
+      "Caption": "Microsoft Windows Server 2022 Datacenter",
+      "Version": "10.0.20348",
+      "BuildNumber": "20348",
+      "OSArchitecture": "64-bit"
+    }
   },
   "environment": {
     "actions_attempt": "1",

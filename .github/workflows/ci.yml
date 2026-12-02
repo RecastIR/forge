@@ -543,6 +543,10 @@ jobs:
         with:
           name: amsg-observer
           path: amsg-observer
+      - name: Create a fresh Windows evidence directory
+        id: evidence
+        shell: bash
+        run: mkdir windows-crt-evidence
       - name: Observe integer, CRT, page protection and startup behavior on Windows x64
         id: verify
         shell: bash
@@ -551,7 +555,7 @@ jobs:
           echo "cmp16mi=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-app-type executables
           echo "app_type=success" >> "$GITHUB_OUTPUT"
-          python -B tests/differential/reference/amsg_exit.py verify-windows executables amsg-observer/capture.exe "$AMSG_OBSERVER_SHA256" amsg-windows-observations.json
+          python -B tests/differential/reference/amsg_exit.py verify-windows executables amsg-observer/capture.exe "$AMSG_OBSERVER_SHA256" windows-crt-evidence/amsg-windows-observations.json
           echo "amsg_exit=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-bounded-call executables
           echo "bounded_call=success" >> "$GITHUB_OUTPUT"
@@ -566,10 +570,10 @@ jobs:
           python -B tests/integration/test_executable.py windows-matherr executables
           echo "math_registration=success" >> "$GITHUB_OUTPUT"
           # A writable parent stdin must never receive a guest fwrite.
-          python -B tests/differential/reference/crt_streams.py executables stream-observations 0<> stream-probe-stdin
+          python -B tests/differential/reference/crt_streams.py executables windows-crt-evidence/stream-observations 0<> stream-probe-stdin
           test ! -s stream-probe-stdin
           echo "crt_streams=success" >> "$GITHUB_OUTPUT"
-          python -B tests/differential/reference/crt_vfprintf.py executables stream-observations
+          python -B tests/differential/reference/crt_vfprintf.py executables windows-crt-evidence/stream-observations
           echo "crt_vfprintf=success" >> "$GITHUB_OUTPUT"
           python -B tests/differential/reference/virtual_protect.py executables
           echo "virtual_protect=success" >> "$GITHUB_OUTPUT"
@@ -580,12 +584,15 @@ jobs:
           AMSG_OBSERVER_SHA256: ${{ needs.windows-fixtures.outputs.amsg_observer_sha256 }}
 
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.evidence.outcome == 'success'
         with:
           name: windows-crt-stream-observations
           path: |
-            stream-observations
-            amsg-windows-observations.json
+            windows-crt-evidence/
+            !windows-crt-evidence/stream-observations/file-36.std*
+            !windows-crt-evidence/stream-observations/file-37.std*
+            !windows-crt-evidence/stream-observations/pipe-36.std*
+            !windows-crt-evidence/stream-observations/pipe-37.std*
           if-no-files-found: error
 
   windows-executable-reference:

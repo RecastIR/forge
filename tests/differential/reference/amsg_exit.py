@@ -1,5 +1,6 @@
 """Verify the original Windows fatal CRT probes without publishing their prose."""
 import argparse
+from functools import cache
 import hashlib
 import json
 from pathlib import Path
@@ -17,9 +18,6 @@ HISTORICAL_ARCHIVE_SHA256 = "d2781aae0442c28d4ea9e2ccb479f19811a28e2090403c35ea7
 OBSERVER = Path(__file__).with_name("amsg-exit") / "observe.py"
 
 PREFIX = b"\r\nruntime error "
-FORGE_R6008 = PREFIX + b"R6008\r\n- Argument storage allocation failed\r\n"
-FORGE_R6031 = (PREFIX + b"R6031\r\n- Duplicate CRT initialization.\n"
-               b"Check the application's startup path.\r\n")
 PROSE_IDS = frozenset((2, 8, 9, 10, 16, 17, 18, 19, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34))
 MULTILINE_IDS = frozenset((10, 31, 33, 34))
 SWEEP_IDS = (*range(257), 32767, 2147483647)
@@ -86,6 +84,8 @@ def historical_summary(archive):
         raise ValueError("unexpected historical Windows archive SHA-256")
     with ZipFile(archive) as capture:
         raw = json.loads(capture.read("results.json"))
+        dll_version = json.loads(capture.read("msvcrt-version.json"))
+        os_version = json.loads(capture.read("windows-version.json"))
         # The aggregate lists the exact observations. Verify its byte fields against the
         # original separate files as well, including UTF-16LE cells where available.
         runs = [(f"{'control' if case == 'console-control' else case}-{mode}", row)
@@ -105,7 +105,8 @@ def historical_summary(archive):
                     if actual != row[screen]["raw_sha256"]:
                         raise ValueError(f"historical {directory} {screen} disagrees with results.json")
     return {
-        "source_archive": {"sha256": HISTORICAL_ARCHIVE_SHA256, "actions_artifact": 14477504752},
+        "source_archive": {"sha256": HISTORICAL_ARCHIVE_SHA256, "actions_artifact": 14477504752,
+                           "msvcrt_version": dll_version, "windows_version": os_version},
         "environment": raw["environment"],
         "pe_sha256": raw["pe_sha256"],
         "observations": windows_observations(raw),
@@ -148,6 +149,7 @@ def verify_windows(inputs, observer, observer_sha256):
                 raise ValueError(f"Windows _amsg_exit reference identity changed for {field}")
         observed = windows_observations(raw)
         check_windows_reference(observed, historical["observations"])
+        check_forge_sweep(observed)
         return {
             "environment": raw["environment"],
             "pe_sha256": raw["pe_sha256"],
@@ -162,18 +164,36 @@ def validate_file(path, checksum):
         raise ValueError(f"{path.name}: SHA-256 mismatch")
 
 
+@cache
+def forge_messages():
+    return json.loads(BASELINE.with_name("forge-stderr.json").read_bytes())
+
+
+def expected_fatal_message(number):
+    messages = forge_messages()
+    return messages.get(str(number), messages["unknown"]).encode("ascii")
+
+
 def forge_stderr(row, number):
-    if number in (8, 31):
-        message = FORGE_R6008 if number == 8 else FORGE_R6031
+    message = b"" if number is None else expected_fatal_message(number)
+    if number in PROSE_IDS:
         if prose_frame(number, message) != row["stderr_frame"]:
             raise ValueError(f"_amsg_exit({number}): Forge framing differs from the Windows evidence")
-        return message
-    if number in (None, -1, -2147483648):
-        message = b"" if number is None else PREFIX
-        if byte_identity(message) != row["stderr"]:
-            raise ValueError(f"_amsg_exit({number}): exact stderr differs from the Windows evidence")
-        return message
-    raise ValueError(f"_amsg_exit({number}): no standalone diagnostic expectation")
+    elif byte_identity(message) != row["stderr"]:
+        raise ValueError(f"_amsg_exit({number}): exact stderr differs from the Windows evidence")
+    return message
+
+
+def check_forge_sweep(observations):
+    rows = [(number, group) for group in observations["error_id_sweep"] for number in group["arguments"]]
+    rows.extend((int(case), modes["pipe"]) for case, modes in observations["cases"].items()
+                if case.startswith("-"))
+    if sorted(number for number, _ in rows) != sorted((*SWEEP_IDS, -1, -2147483648)):
+        raise ValueError("missing, extra or duplicate signed Windows fatal inputs")
+    for number, row in rows:
+        if (row["exit_code"], row["stdout_hex"]) != (255, ""):
+            raise ValueError(f"_amsg_exit({number}): unexpected exit code or stdout")
+        forge_stderr(row, number)
 
 
 def main():
