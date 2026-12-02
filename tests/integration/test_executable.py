@@ -445,6 +445,90 @@ class StartupAdmission(Workspace):
 
 
 class Readiness(Workspace):
+    def test_call_inputs_from_unpublished_caller(self):
+        for bypass in (False, True):
+            with self.subTest(bypass=bypass):
+                pe = image("call-input-staged-bypass" if bypass else "call-input-staged-control")
+                _, symbols = bounded_fixture(pe)
+
+                def rva(label):
+                    return hex(symbols[label])
+
+                def edge(caller, site, target=None):
+                    row = {"caller_rva": rva(caller), "instruction_rva": rva(site)}
+                    if target is not None:
+                        row["target_rva"] = rva(target)
+                    return row
+
+                report = self.compile(pe, success=False)
+                ctx = report["context"]
+                self.assertEqual((report["code"], report["category"], ctx["opcode"]),
+                                 ("LIFT_UNSUPPORTED_CONTROL_FLOW", "unsupported", "CALL64m"))
+                self.assertIn("no complete validated IAT slot", report["message"])
+                self.assertTrue(ctx["entry_recovered"])
+                self.assertFalse(ctx["recovery_complete"])
+                self.assertFalse(self.output.exists())
+
+                root_call = edge("staged_root", "staged_root_call", "staged_helper")
+                dependency_call = edge("staged_root", "staged_dependency_call", "staged_dependency")
+                unpublished = edge("staged_root", "staged_caller_call", "staged_caller")
+                selected_call = edge("staged_helper", "staged_selected", "selected_marker")
+                alternate_call = edge("staged_helper", "staged_alternate", "alternate_marker")
+                root_origin = edge("staged_root", "staged_root_call") | {
+                    "definitions": [rva("staged_root_definition")],
+                }
+                staged_origin = edge("staged_caller", "staged_site") | {
+                    "definitions": [rva("staged_definition")],
+                }
+                self.assertIn(root_call, ctx["calls"])
+                self.assertIn(selected_call, ctx["calls"])
+                self.assertNotIn(unpublished, ctx["calls"])
+                self.assertIn(unpublished, ctx["unresolved_calls"])
+                self.assertFalse(any(c["caller_rva"] == rva("staged_caller") for c in ctx["calls"]))
+
+                if bypass:
+                    self.assertEqual(ctx["instruction_rva"], rva("staged_restored_failure"))
+                    self.assertEqual(ctx["function_rva"], rva("staged_helper"))
+                    self.assertIn(alternate_call, ctx["calls"])
+                    self.assertNotIn(dependency_call, ctx["calls"])
+                    self.assertCountEqual(ctx["unresolved_calls"], [
+                        unpublished, dependency_call, edge("staged_helper", "staged_restored_failure"),
+                    ])
+                    self.assertFalse(ctx.get("branch_proofs"))
+
+                    revoked, = ctx["revoked_branch_proofs"]
+                    self.assertEqual(revoked, {
+                        "function_rva": rva("staged_helper"),
+                        "instruction_rva": rva("staged_decision"),
+                        "compare_rva": rva("staged_compare"),
+                        "selected_rva": rva("staged_selected"),
+                        "restored_rva": rva("staged_alternate"),
+                        "reason": "unknown incoming register value",
+                        "source_caller_rva": rva("staged_caller"),
+                        "source_instruction_rva": rva("staged_site"),
+                        "incoming": {"register": "RDX", "width": 32, "value": "0x2",
+                                     "guest_calls": [root_origin]},
+                    })
+                else:
+                    self.assertEqual(ctx["instruction_rva"], rva("staged_provisional_failure"))
+                    self.assertEqual(ctx["function_rva"], rva("staged_dependency"))
+                    self.assertIn(dependency_call, ctx["calls"])
+                    self.assertNotIn(alternate_call, ctx["calls"])
+                    self.assertCountEqual(ctx["unresolved_calls"], [
+                        unpublished, edge("staged_dependency", "staged_provisional_failure"),
+                    ])
+                    self.assertFalse(ctx.get("revoked_branch_proofs"))
+
+                    proof, = ctx["branch_proofs"]
+                    self.assertEqual((proof["function_rva"], proof["instruction_rva"], proof["compare_rva"],
+                                      proof["selected_rva"], proof["omitted_rva"], proof["taken"]),
+                                     (rva("staged_helper"), rva("staged_decision"), rva("staged_compare"),
+                                      rva("staged_selected"), rva("staged_alternate"), False))
+                    incoming = proof["incoming"]
+                    self.assertEqual((incoming["register"], incoming["width"], incoming["value"]),
+                                     ("RDX", 32, "0x2"))
+                    self.assertCountEqual(incoming["guest_calls"], [root_origin, staged_origin])
+
     def test_pruned_service_still_requires_load_binding(self):
         pe = self.dir / "unbound.exe"
         original = image("branch-proof").read_bytes()
@@ -2082,6 +2166,20 @@ class Console(Workspace):
                     if root == "independent":
                         revoked, = ctx["revoked_branch_proofs"]
                         self.assertIn("callback", revoked["reason"])
+
+    def test_call_input_replay_native(self):
+        pe = image("call-input-limits")
+        _, symbols = bounded_fixture(pe)
+        report = self.compile(pe)
+        self.assertEqual(report["code"], "EXECUTABLE_READY")
+        ctx = report["context"]
+        self.assertEqual(ctx["entry_rva"], hex(symbols["replay_root"]))
+        self.assertIn((hex(symbols["replay_b8"]), hex(symbols["replay_b8_decision"])), [
+            (row["function_rva"], row["instruction_rva"]) for row in ctx["revoked_branch_proofs"]
+            if row["reason"] == "recovery replay budget exhausted"
+        ])
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
 
     def test_branch_proofs_and_fault(self):
         pe = image("branch-proof")
