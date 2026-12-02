@@ -1,0 +1,37 @@
+# Forge documentation
+
+[Forge](../README.md) inspects and experimentally recompiles Windows x64 binaries
+for Apple Silicon.
+
+## Use Forge
+
+- [Getting started](getting-started.md) builds Forge and runs the bundled Windows console fixture as a native program.
+- [Building](building.md) covers LLVM, Conan, presets, alternate build trees, and troubleshooting.
+- [CLI reference](cli-reference.md) lists arguments, defaults, and exit codes.
+- [Inspection and function discovery](inspection.md) explains PE metadata, static dependency resolution, and unwind-backed function ranges.
+- [Lifting](lifting.md) covers function-to-IR and executable workflows and their support boundaries.
+- [Diagnostics](diagnostics.md) documents report schemas, readiness evidence, and failure codes.
+- [Licensing](licensing.md) covers notices, third-party material, and distribution.
+
+## Develop or embed Forge
+
+- [Program architecture](program-architecture.md) describes pipeline stages, recovery, guest memory, and compiler interfaces.
+- [Runtime architecture](runtime-architecture.md) describes guest process ownership, the native C ABI, and compatibility services.
+- [Runtime build and embedding](../runtime/README.md) shows how to build and link the runtime independently.
+- [Component design guide](design-guide.md) maps the repository and shows where to extend each stage.
+- [C++ style guide](cpp-style.md) covers coding and review conventions.
+- [Testing](testing.md) describes native checks and fixture generation.
+- [Windows fixtures and differential testing](../tests/differential/README.md) covers producing and validating reference observations.
+- [Contributor and agent instructions](../AGENTS.md) define engineering and documentation conventions.
+
+## Research and verification records
+
+These reports describe the revisions, fixtures, and environments studied. See
+the user guides above for current support.
+
+- [Binary lifting evaluation](binary-lifting-evaluation.md)
+- [Conventional MinGW startup and reference results](../tests/differential/fixtures/startup/README.md)
+- [CRT provider feasibility](crt-provider-feasibility.md)
+- [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)
+- [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
+- [Historical function verification and fastgron probe](research/early-lifting-verification.md)

@@ -31,12 +31,12 @@ flowchart TD
 
 | Stage | What it owns and what crosses the boundary |
 | --- | --- |
-| File input and PE parsing | `InputFile` opens the file and captures its physical identity. `ParsedImage` owns the snapshot, the LLVM COFF reader that borrows it, and `forge::Module` with observed PE records. Section mappings borrow the image. The parser maps relative virtual addresses (RVAs) to file bytes, distinguishes file-backed from zero-filled extents, and identifies relocations and loader-written ranges. [Input](../compiler/src/pe/input.h) · [Image contract](../compiler/src/pe/image.h) · [Parser](../compiler/src/pe/pe.cpp) |
-| Inspection and analysis | `inspect` reports imports by name or ordinal, exports, and how each DLL dependency was classified or resolved. Function analysis skips the import/export symbol tables and retains complete exception records when trailing bytes warrant a finding. Image planning can still protect loader-written import slots. `AnalyzedImage` owns the image, coalesces identical begin/end/unwind triples while retaining their record indices, identifies conflicts and chained fragments, and optionally enriches eligible ranges with DWARF. Gaps in executable sections can contain code, padding or data. [Inspection](../compiler/src/pe/dependencies.cpp) · [Range discovery](../compiler/src/analysis/analysis.cpp) |
+| File input and PE parsing | Validates the open descriptor, captures physical identity, and snapshots file bytes. [Snapshot and parse policies](#pe-snapshot-and-stage-policies) [Input](../compiler/src/pe/input.h) · [Image contract](../compiler/src/pe/image.h) · [Parser](../compiler/src/pe/pe.cpp) |
+| Inspection and analysis | Inspection produces a detached module and DLL dependency report. Function analysis retains the image and discovers candidate function ranges. [Discovery rules](inspection.md#function-discovery) [Inspection](../compiler/src/pe/dependencies.cpp) · [Range discovery](../compiler/src/analysis/analysis.cpp) |
 | Recovery | Select an exact eligible start and decode only reachable blocks and resolved callees. The recovered functions retain validated ranges, ordered instructions and CFG successors, including parallel edges. Each resolved call records its caller, block, instruction and continuation. Guest targets identify the callee and the evidence for its address. External targets identify the IAT slot, owning descriptor and service binding. The guest return address is the RVA immediately after the call, adjusted by the guest image base. Recovery follows that address as a continuation only when the callee can return. A returning call needs an in-function continuation. A terminal call can end at the exclusive end of the function. Each guest callee’s incoming-site index refers to its callers’ records. [Recovery](../compiler/src/lift/recovery.cpp) · [CFG discovery](../compiler/src/lift/cfg.cpp) |
 | Group analysis | For the selected entry contract, compose register-bit and flag effects to a fixed point and propagate caller definitions. The address worklist uses the selected guest base, argument and return facts, and recovered continuations to determine stack access routes and select image bytes. Finish relocation, permission and budget checks before creating an LLVM module. [Group analysis](../compiler/src/lift/group_analysis.cpp) · [Call-flow proof](../compiler/src/lift/call_flow.cpp) |
 | LLVM emission | Select the Darwin ARM64 data layout, declare the guest bodies, and emit the adapter and shared image resolver. Each body lowers the recovered CFG using the proofs and checked memory routes. The module owns its LLVM globals and their initialization. [Body emission](../compiler/src/lift/lift.cpp) · [Image storage](../compiler/src/lift/image_memory.cpp) · [Entry adapters](../compiler/src/lift/execution_context.cpp) |
-| Verification, CLI and publication | The caller owns the returned `llvm::Module` and supplies an `LLVMContext` that outlives it. The module is verified and independent of the input bytes after generation. The CLI owns options, diagnostics rendering and exit status. It preflights the output, then publication checks input identity again, closes a sibling temporary and renames it. A failed lift preserves an existing output. [Lift executor](../cli/src/commands/lift_execution.cpp) · [Publication](../compiler/src/output/publication.cpp) · [Core contract tests](../tests/unit/lift.cpp) |
+| Verification, CLI and publication | Verifies and hands off the generated module. The CLI owns options, diagnostics rendering, and exit status. [Compiler interfaces and publication](#compiler-interfaces-and-publication) [Lift executor](../cli/src/commands/lift_execution.cpp) · [Publication](../compiler/src/output/publication.cpp) · [Core contract tests](../tests/unit/lift.cpp) |
 | Generated code and native execution tests | Checked stack operations, image lookup, traps and any image initializer are emitted into the LLVM module. Only the CLI links CLI11. LLVM supplies PE/DWARF readers, MC decoding and IR services. Native test rules invoke `opt` and `llc` and link an ARM64 harness. The Wine reference environment belongs to testing. Function lifts publish IR. Executable lifts run the configured optimizer, ARM64 backend, and native linker, verify the Mach-O and atomically publish it. [CLI dependencies](../cli/CMakeLists.txt) · [Compiler dependencies](../compiler/CMakeLists.txt) · [Generated memory operations](../compiler/src/lift/memory.cpp) · [Native build rules](../tests/CMakeLists.txt) |
 | Native runtime | The compiler and runtime build independently and share the service catalogue and ABI headers. Generated ARM64 code calls linked C adapters and, for a managed artifact, borrows the process-owned execution context and bound image. The host or standalone startup adapter drives the process ABI. The runtime architecture owns the component and lifetime contracts. [Runtime component boundaries](runtime-architecture.md#runtime-component-boundaries) · [Import-to-adapter path](runtime-architecture.md#from-pe-import-to-native-call) · [Function-entry ownership](runtime-architecture.md#function-level-entry-ownership) |
 
@@ -175,7 +175,7 @@ Register and flag proofs apply to reads on every incoming path. A shared helper 
 
 The counter has a different lifetime. The resolver maps guest VAs to selected immutable spans or writable sections after checking the full access width and permissions. Supported PE relocations affect the initial bytes, and protected loader slots remain inaccessible. All accesses to the counter's writable section use one module-owned backing. Repeated entry calls see prior writes. Starting a fresh native harness process initializes the module again. This fixture uses the ordinary entry. Checked-memory entries bind the initialized writable backing to one occurrence and reject a second process claiming it. The manifest's first and last argument pairs are both `0 1`. The counter's intervening writes change the expected output from `33` to `141`. Separate lift requests create separate modules and backings. [Image storage and initialization](../compiler/src/lift/image_memory.cpp) · [Expected sequence](../tests/differential/manifests/functions_sequence.json)
 
-The Windows reference executes the whole fixture under Wine. The native side calls the selected export's lifted group through the declared harness signature. For enabled cases, baseline and O2 must each match the validated reference's exit status and raw stdout/stderr for the specified PE configuration. The evidence binds those observations to the PE and IR digests. The optional Unicorn CTest compares function-level machine-code results separately. A passing function comparison establishes behavior for those inputs and observations. The harness cannot convey an arbitrary nonzero Windows exit. The `native_executable` suite independently launches linked PE-entry translations and checks their native exit status and fault diagnostics. [Case contracts](../tests/differential/cases.json) · [Comparison and artifact rules](../tests/differential/README.md#compare-a-lifted-function-with-wine) · [Unicorn test scope](../README.md#verification-and-fastgron)
+The Windows reference executes the whole fixture under Wine. The native side calls the selected export's lifted group through the declared harness signature. For enabled cases, baseline and O2 must each match the validated reference's exit status and raw stdout/stderr for the specified PE configuration. The evidence binds those observations to the PE and IR digests. The optional Unicorn CTest compares function-level machine-code results separately. A passing function comparison establishes behavior for those inputs and observations. The harness cannot convey an arbitrary nonzero Windows exit. The `native_executable` suite independently launches linked PE-entry translations and checks their native exit status and fault diagnostics. [Case contracts](../tests/differential/cases.json) · [Comparison and artifact rules](../tests/differential/README.md#compare-a-lifted-function-with-wine) · [Unicorn test scope](testing.md#function-level-verification)
 
 ## Architectural Assessment
 
@@ -196,6 +196,32 @@ The private compiler library owns image facts, recovery and the plan for emitted
 2. **Per selected group.** A function's in-memory identity is the source snapshot and its start RVA. One noncopyable `RecoveredFunctionGroup` borrows the caller's live analyzed image, owns its LLVM MC decoder resources, and owns the CFGs and call records. The mapped section and instruction bytes borrow the snapshot. Opcode names borrow the decoder's instruction table. The CFGs are destroyed before the decoder. Lookup by instruction RVA and the ordered incoming-site index both refer to the same call record. A consumer that retains evidence beyond this scope needs snapshot identity and value locations, such as an instruction RVA and extent. Keeping recovery private and scoped to the requested entry lets analysis-only clients inspect ranges without paying to decode them. [Recovery contract](../compiler/src/lift/recovery.h)
 3. **Per lift and execution.** Register and flag proofs borrow recovered call sites. Image selection borrows sections and selecting steps while it checks access widths, permissions, relocation exclusions and budgets. Its finished plan owns relocated initialized bytes and accessible intervals. These facts depend on guest semantics, the entry contract and the guest load base. Native pointer layout, LLVM globals, resolver instructions and Mach-O initialization belong to emission. The recovered group and proofs can be released before the caller uses the verified module. [Group preparation](../compiler/src/lift/group_analysis.h) · [Image plan](../compiler/src/lift/image_memory.h) · [Execution state](../compiler/src/lift/execution_context.h)
 
+### PE snapshot and stage policies
+
+`InputFile` validates the opened descriptor and copies its bytes into owned
+storage. `ParsedImage` owns the captured physical file identity, the snapshot,
+the LLVM COFF reader that borrows it, and the validated `forge::Module`
+records. A checked RVA mapping borrows a section and bytes for the lifetime
+of the image. The parser distinguishes file-backed data from zero-filled
+extents. The CLI closes the descriptor after acquisition. Replacing the file
+on disk after that point leaves discovery and lifting on the same snapshot.
+
+`ParsePolicy::Inspection` reads the import and export tables and rejects
+a partial exception record. The dependency report retains detached module
+metadata. `ParsePolicy::FunctionAnalysis` validates the file-backed extents
+it consumes, skips the import, delay-import, and export directories, reads
+relocations and TLS, and turns recoverable exception-record defects into
+findings. Image planning can still protect loader-written import slots.
+`AnalyzedImage` owns the parsed image and the discovered ranges. Analysis
+requests optional DWARF enrichment. The lifter reuses the checked ranges
+and bytes without reopening the path.
+
+RVAs are 32-bit image-relative quantities. File offsets, guest VAs, and
+native pointers retain their own widths and ownership. Convert guest VAs to
+RVAs with the selected image base and checked range arithmetic. Use `mapRva`
+for file-backed bytes. [PE ownership and mapping](../compiler/src/pe/image.h) ·
+[Analysis model](../compiler/src/analysis/analysis.h)
+
 ### Platform and transformation boundaries
 
 | Concern | Current assumption | Extension boundary |
@@ -212,7 +238,275 @@ The existing verifier belongs immediately after emission. Canonicalization and c
 
 For a **compatibility transformation**, record its input identity, assumptions, promised observables and comparison oracle. Preserve the same defined results, memory effects and traps within the declared scope. For **modernization**, specify the intended difference, permitted inputs and affected observations before applying the change. Compare unaffected behavior to the old reference and the changed behavior to an independently specified expectation. A verifier failure, unmet assumption, missing observation or unexplained change disqualifies the candidate. Keep the canonical input and the failed stage's evidence. ML-guided pass selection belongs at this same decision point. LLM-assisted analysis can suggest a target or repair for review, with its evidence recorded as an inference until validated.
 
-For provenance, the durable anchor is the input image, function RVA, instruction range and, for a transfer, the recovered edge and its kind. Group analysis reports its input path and requested entry even when invoked independently of emission. An instruction failure can also identify the actual nested function, block, instruction bytes, file offset and attempted target. Add LLVM annotations only where a consumer can use them. A guard may be synthetic, an inlined operation may have several origins, and a deleted instruction may have no output location. The evidence accompanying an optimized artifact should identify its canonical input and the transformation that produced it, even when a precise instruction mapping is unavailable. [Diagnostic schema](../README.md#lift-diagnostics) · [Callee and target regressions](../tests/integration/test_functions.py)
+For provenance, the durable anchor is the input image, function RVA, instruction range and, for a transfer, the recovered edge and its kind. Group analysis reports its input path and requested entry even when invoked independently of emission. An instruction failure can also identify the actual nested function, block, instruction bytes, file offset and attempted target. Add LLVM annotations only where a consumer can use them. A guard may be synthetic, an inlined operation may have several origins, and a deleted instruction may have no output location. The evidence accompanying an optimized artifact should identify its canonical input and the transformation that produced it, even when a precise instruction mapping is unavailable. [Diagnostic schema](diagnostics.md#function-lift-diagnostics) · [Callee and target regressions](../tests/integration/test_functions.py)
+
+## Guest invocation and memory
+
+### Guest stack memory
+
+#### Invocation adapters
+
+The register-state entry retains `forge_lifted_<hex RVA>(ptr)` through optimization.
+Its four-byte-aligned pointer addresses RAX, RCX, RDX, R8, R9, R10, and R11
+as seven consecutive 64-bit slots in that order. Signatureless callers supply the incoming
+slots and observe writes in place.
+
+The import-free typed entry exports
+`extern "C" int64_t forge_lifted(int64_t, int64_t)`. It wraps the register-state
+entry, places the caller’s arguments in RCX and RDX, and returns all 64 bits
+of RAX. The caller declares that signature as an entry contract. It supplies
+no evidence about the original PE function’s source prototype.
+
+The adapter initializes one invocation context. Other GPRs are private to that
+invocation. RSP starts at the guest stack entry address, condition flags start
+undefined, and incoming nonvolatile GPRs can carry opaque byte origins. All recovered
+guest bodies share this context across calls. Each LLVM call activation retains its
+own expected frame values. The runtime-enabled typed entry adds [instance and thread
+identity](runtime-architecture.md#function-level-entry-ownership).
+
+#### Register and flag proofs
+
+Register slots carry values along the path that executes. A backedge to the
+first guest instruction resumes with the current register values. A worklist
+intersects register bits and flags until their availability stabilizes. It
+includes the initial ABI state at a loop entry. At a join, every incoming path
+must define the observed bits of a register read. For example, one path can
+write AL and AH separately and another can write AX before a shared AX read.
+CMOVcc requires the source and old destination to be defined at the operand
+width, even when an earlier comparison fixes the condition.
+
+Flags follow the same all-path rule. LLVM flag PHIs receive a value for each
+incoming edge. This includes both edges when a conditional jump targets its
+own fallthrough. A CL shift with a possible effective count of zero requires
+a prior ZF definition for a later ZF read. A possible count above one prevents
+a later SETO. A count that can reach the operand width prevents reading CF
+after an 8- or 16-bit SHL or SHR. An overwritten or unused undefined flag
+has no effect on eligibility.
+
+#### Stack layout and access
+
+An invocation using stack storage starts with a downward-growing 4 KiB guest stack in
+`[0x70000000, 0x70001000)`. Entry RSP is `0x70000fd8` (8 modulo 16). The eight bytes
+at that address are reserved for the synthetic return slot. The next 32 bytes are the
+caller-provided shadow space and are available for guest stores. Only the protected
+return slot starts initialized, with an internal return marker.
+
+Stack memory operands use 64-bit guest addresses. Base and index must be defined GPRs
+when present. Index scales are 1, 2, 4 or 8 and displacement is signed.
+Effective-address arithmetic wraps at 64 bits. LEA computes the integer expression
+without accessing storage. Managed code can read the primary thread’s NT_TIB self
+pointer through a 64-bit MOV from GS:[0x30]. Other segment overrides, absolute-only
+data addresses and address-size overrides are unsupported.
+
+Each executed stack load or store must fit entirely in the mapped range and avoid the
+outer synthetic slot. Unaligned accesses use x86 little-endian byte order. A store
+initializes exactly its bytes, and a read requires every requested byte to have been
+written earlier on that execution path. Re-entering a guest block retains its memory.
+Starting a new invocation resets validity. An access below live RSP uses the same
+bounds and validity rules. Windows considers this area volatile during asynchronous
+activity. [Windows x64 stack
+usage](https://learn.microsoft.com/en-us/cpp/build/stack-usage?view=msvc-170)
+
+#### Calls, returns, and saved registers
+
+A guest CALL requires a 16-byte-aligned RSP and 32 bytes of outgoing shadow space
+below the current frame's return slot. It pushes the guest virtual address of the
+following instruction and enters the callee with RSP at 8 modulo 16. The first four
+integer or pointer arguments use RCX, RDX, R8 and R9. At callee entry the fifth
+argument is at `[rsp+0x28]`, the sixth at `[rsp+0x30]`. A narrow argument or return
+requires only the bits its consumer reads. The caller allocates and releases the
+outgoing argument area. [Windows x64 calling
+convention](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention)
+
+Guest code can read live nested return addresses as ordinary guest bytes. When a
+full-width copy of a return VA is used to read the caller’s code, Forge selects the
+requested bytes at each possible resolved call continuation. This also covers
+constant displacements, tracked register and stack copies, and a proved return value
+carried in RAX. Multiple callers can share a helper. Reading or returning the VA
+alone embeds no code. Partial reads of the slot produce ordinary numerical values. If
+a transformation loses the connection to the continuation, subsequent accesses use
+the existing [PE image memory](#pe-image-memory) checks. The selected code bytes
+remain read-only and subject to the usual section, relocation, and mapping limits.
+
+A write or read-modify-write overlapping any live return slot fails, including
+through a pointer into an ancestor's frame. RET checks RSP, the stored address, and
+protection on all eight bytes before it releases the slot, pops eight bytes, and
+resumes the matching caller. Released bytes retain their value until overwritten.
+Recursive calls share one bounded stack and have distinct return slots. Exhausting
+the stack fails on the executed path. Invalid accesses trap in a function lift and
+propagate a tagged failure in a managed process artifact.
+
+Every nested call and the typed outer entry validate the incoming bits and byte
+origins of modified nonvolatile GPRs (RBX, RBP, RSI, RDI, R12–R15). The outer
+signatureless entry permits guest changes to these private registers. The outer
+return checks its protected synthetic boundary. Unsupported return forms fail during
+lifting.
+
+Opaque incoming bytes can be saved to the stack or another register. They cannot be
+used as addresses, arithmetic operands, or observable results before they become
+concrete. LLVM `freeze` supplies stable backing bits. Plain MOV and stack transfers
+preserve the marks alongside the bits. Swapping two saves or overwriting a byte with
+a literal fails restoration even if the bits match. To return from a signatureless
+invocation, every exposed byte must be concrete. For example, overwrite R10 after
+using it to save RBX. All four shadow slots can be read once initialized.
+
+### PE image memory
+
+#### Guest addresses and backing
+
+RIP-relative operands use the selected guest load base plus the **next** instruction
+RVA and the signed displacement. LEA returns that integer VA, with a 32-bit
+destination taking its low 32 bits. The CLI uses the preferred PE base. Core callers
+can set `LiftRequest::guestLoadBase` for deterministic rebasing. A PE marked
+`IMAGE_FILE_RELOCS_STRIPPED` requires its preferred base. Requesting another base
+produces `LIFT_IMAGE_MEMORY`.
+
+Readable, non-discardable data sections contribute their virtual extent. The first
+`min(rawSize, virtualSize)` bytes come from the PE file. Remaining bytes start at
+zero. Section characteristics determine writability, including for sections with
+unconventional names. A little-endian unaligned access can cross the
+initialized-prefix/zero-fill boundary. Each access must fit one permitted interval
+within one section. [PE section
+layout](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#section-table-section-headers)
+
+`ImageMemory` merges selected immutable spans and writable sections by RVA. The
+finished plan owns relocated bytes and permitted intervals. In a function lift, each
+writable section has one mutable backing global shared by its aliases. Fully
+initialized sections can use a static LLVM initializer. A large virtual tail uses
+zero-backed storage and is marked `externally_initialized` to keep the optimizer from
+materializing it. Ordinary entries and the module constructor share an idempotent
+initializer for the materialized bytes and fixups. An early call from another native
+constructor sees the PE initial state and keeps its writes. Checked entries
+synchronize initialization in the descriptor accessor before publication. Successive
+entry calls see prior writes, including via reloaded or indexed pointers. A fresh
+native artifact starts with the PE initial state.
+
+Managed process artifacts use immutable backing templates and sparse initialization
+fragments. Registration materializes writable backing for each process and binds the
+generated resolver to its interval table. See [managed
+registration](runtime-architecture.md#12f--process-lifecycle-integration).
+
+#### Address selection
+
+A fixed immutable load embeds its requested bytes. For a computed access, Forge can
+select the immutable byte spans or writable sections reached by up to eight proven
+guest addresses. It tracks address copies, constant offsets, small masked indices,
+conditional selections, and complete pointer values saved to known stack slots. It
+also recognizes a zero index produced by 32- or 64-bit XOR or SUB of a register with
+itself. For a 32-bit immediate ADD or SUB, the offset wraps at 32 bits and the
+register write clears the upper half. A load through a pointer selected between two
+immutable tables can embed only the bytes read from those tables. LEA alone embeds no
+bytes. Proven stack accesses consume no image budget. Address analysis follows
+register arguments across resolved calls. Distinct offsets from a nested frame’s
+entry RSP meet at a branch using ordinary stack/image resolution. A pointer passed to
+another frame uses its guest address and may reach PE data after arithmetic.
+Recursive entry addresses and ordinary numeric alternatives widen to unknown once
+their finite bound is exceeded.
+
+The control-flow worklist shares a spill map when copying a block state. Writes and
+joins detach it only when a fact changes. Joins union possible values. An ordinary
+spill is known when every incoming path establishes it. A path that saved a
+continuation can still select those code bytes if another path leaves the spill
+unknown. An overlapping write, including a numeric alias, invalidates the affected
+saves. An unknown write address discards the spill map. Collect spans after the
+worklist stabilizes. Keep stack-only routing proofs distinct from numeric address
+facts. A zeroing idiom or 32-bit arithmetic can yield a known offset while the access
+still needs stack/image dispatch.
+
+An unknown incoming value, an unbounded index, or more than eight alternatives can
+require conservative mapping. The analysis recognizes a full-width load from a validated
+MSVCRT data import slot as an address of process-owned storage. Other pointers loaded
+from image fields remain unknown. In particular, a writable pointer initialized by a
+`DIR64` relocation can change between calls. Scalar reads through unknown pointers
+select eligible data sections and readable executable literals identified by a
+reachable RIP-relative LEA. Writes through unknown pointers select eligible writable
+data. Managed calls and imported tails accept runtime-obtained guest VAs for ordinary
+checked service buffers. Unknown service inputs select eligible non-executable data,
+with current mappings and permissions checked at each use. [Managed service data
+addresses](runtime-architecture.md#managed-service-data-addresses)
+
+#### Limits and access checks
+
+The aggregate initialized image-data budget is 32 MiB, and the aggregate writable
+virtual extent is limited to 256 MiB. Immutable mappings retain a 32 MiB extent limit
+and an 8 MiB limit per whole executable section. Exceeding a budget produces a lift
+diagnostic.
+
+At execution, a binary search finds the last mapped interval starting at or below the
+guest address. The complete access must fit that interval and have the required
+permission before the resolver returns a native pointer. Protected holes split
+intervals even within a shared backing. Lookup takes logarithmic time in the number
+of intervals.
+
+Proven and implicit stack accesses use the checked invocation stack. Other accesses
+dispatch by guest address across sorted, disjoint intervals. Read-modify-write
+operands share the same arithmetic semantics as register operands. The emitted guard
+continuation is the actual predecessor of a successor’s flag PHI.
+
+#### Relocations and protected fields
+
+AMD64 `ABSOLUTE` relocation records supply padding. Each applicable `DIR64` field
+takes its original little-endian 64-bit value plus the difference between the
+selected and preferred image bases, modulo 2⁶⁴. Reading any part of the field
+observes those relocated bytes. A relocated pointer remains a guest VA and goes
+through the usual permission and range checks on dereference. Instruction bytes that
+overlap a relocation remain ineligible for lifting. A narrow read or a field spanning
+initialized and zero-filled bytes still uses the complete loader-visible relocation
+field. Metadata-derived addresses stay relative to the preferred base. Apply the
+selected base to relocation values, RIP-relative accesses, and resolver intervals.
+
+Ordinary loader-written import address slots, delay-import slots and handles, TLS
+index storage, the load-config security cookie, recognized Control Flow Guard slots,
+and unsupported relocation fields remain protected. A fixup in executable bytes or PE
+directory metadata stays excluded. Overlapping fixups protect the bytes covered by
+the conflict. Adjacent globals in the same section remain accessible. A direct access
+that intersects the conflict fails lifting with `INVALID_PE`. A computed access to
+protected, unmapped, or out-of-bounds bytes fails on the executed path, as does a
+computed store to immutable memory. Guest stack saves can carry opaque incoming
+register bytes. Persistent image stores require concrete bytes. Function-wrapper
+entries retain loader-write protection for ordinary IAT reads and writes. A
+[proved executable function IAT read](#imported-call-recovery) uses the slot
+published by managed registration.
+
+### Standalone PE headers
+
+Standalone artifacts register exactly the first `SizeOfHeaders` bytes of the
+validated PE snapshot as read-only data at the selected, nonzero guest image base.
+Direct reads, computed reads, and supported read-only service arguments share the
+same mapping. This includes the DOS stub, NT headers, section table, and
+file-alignment padding within `SizeOfHeaders`. Bytes between this range and the first
+section are outside Forge’s mapping. A rebase moves the mapping and preserves the
+original header contents, including the preferred `ImageBase` field. A relocation or
+loader write targeting these bytes prevents executable compilation. The header counts
+toward the aggregate image limits.
+
+## Compiler interfaces and publication
+
+`generateIR(analyzedImage, request, context)` takes an exact discovered start RVA, an
+explicit runtime opt-in (default false), and an entry mode, `RegisterState` or
+`WindowsX64I64Pair`. It validates the selected range, unwind and relocation
+constraints, translates the function, verifies the LLVM module, and returns exclusive
+ownership of that module. Declare the caller-owned `LLVMContext` before the returned
+module so the context survives its destruction. The verified module no longer borrows
+the input bytes. The CLI preflights the output.
+
+Publication serializes the completed module to a sibling temporary, checks writing
+and closing, and replaces the destination by rename. Publication protects the input
+directory entry as opened and the captured physical file identity, including when a
+caller changes working directories. A failed publication preserves an existing
+output. Diagnostics retain the supplied path spelling.
+
+`generateExecutableIR` selects the header RVA and returns a verified process module
+with an owned readiness report. `publishIR` can save that module for inspection.
+`publishNativeObject` can emit its ARM64 Mach-O object using the same baseline or O2
+code generation used by `publishExecutable`. The final linking step requires an Apple
+Silicon host. [Compiler interface](../compiler/src/lift/lift.h) · [Native output
+interface](../compiler/src/output/executable.h)
+
+The implemented guest is AMD64. LLVM MC opcode names and operand layouts follow LLVM
+23. Rerun decoder and behavioral tests when upgrading LLVM. The [platform
+boundaries](#platform-and-transformation-boundaries) identify the separate Windows
+guest and macOS output triples.
 
 ## Design Contracts
 

@@ -83,7 +83,11 @@ Every behavior change requires tests at the lowest useful level and, where cross
 
 Documentation is part of the change, not follow-up work.
 
-- Update the relevant architecture, CLI/API, pipeline, runtime, developer, and test documentation whenever behavior or contracts change.
+- Keep the root README focused on Forge’s mission, current capabilities, quick start, and links. Use the [documentation index](docs/README.md) to make detailed guides discoverable.
+- Put usage, build, CLI, diagnostic, and test instructions in their dedicated guides. Keep shared pipeline, ABI, and ownership contracts in the architecture documents.
+- Keep component-specific implementation and integration details with the component. Link to shared contracts from component README files.
+- Keep historical investigations and measurements in research or evaluation documents. Identify which revision, inputs, and observations establish each result.
+- When functionality changes, update its authoritative documentation. Update the root README when the project introduction or the reader’s first steps change.
 - Document public inputs/outputs, invariants, supported and unsupported cases, diagnostics, and reproducibility requirements.
 - Keep examples executable and consistent with current CLI flags and actual implementation.
 - Record significant design decisions and rejected alternatives in the repository's established decision-record format, if one exists. Do not create a parallel documentation system.
@@ -133,7 +137,7 @@ For changes affecting these lifetimes or access guarantees, include a brief **Me
 
 ## Repository-specific instructions
 
-- Follow the [repository layout](README.md#repository-layout) when adding production code, test support, and suites. Keep one root CMake project. Register `forge` in `cli/CMakeLists.txt`, `forge_core` in `compiler/CMakeLists.txt`, `forge_runtime` in `runtime/CMakeLists.txt`, and tests in `tests/CMakeLists.txt`. Place command orchestration and rendering in `cli/src/`. Keep compiler algorithms, the diagnostic model, and output publication in `compiler/src/`. Keep the runtime independent of the compiler and expose its [native C ABI](docs/runtime-architecture.md) through `runtime/include/`.
+- Follow the [repository layout](docs/design-guide.md#repository-layout) when adding production code, test support, and suites. Keep one root CMake project. Register `forge` in `cli/CMakeLists.txt`, `forge_core` in `compiler/CMakeLists.txt`, `forge_runtime` in `runtime/CMakeLists.txt`, and tests in `tests/CMakeLists.txt`. Place command orchestration and rendering in `cli/src/`. Keep compiler algorithms, the diagnostic model, and output publication in `compiler/src/`. Keep the runtime independent of the compiler and expose its [native C ABI](docs/runtime-architecture.md) through `runtime/include/`.
 - Follow [Adding a CLI command](docs/design-guide.md#adding-a-cli-command) for typed options, final callbacks, shared renderers, and command tests. Keep CLI11 private to the `forge` executable.
 - Follow the [runtime boundaries and ownership matrix](docs/runtime-architecture.md#runtime-component-boundaries) and [runtime service guide](docs/design-guide.md#adding-a-runtime-service). Core owns guest lifetimes and mappings, Win32 and CRT own their observable semantics, and Darwin supplies native mechanisms. Keep core and Darwin independent of compatibility implementations.
 - Bind each imported function through the [shared service catalogue](runtime/include/forge/service_signature.h). Treat guest VAs and callback addresses as guest values. Preserve the versioned C ABI, both static archives (`forge_runtime` and `forge_startup`) and the runtime-only build.

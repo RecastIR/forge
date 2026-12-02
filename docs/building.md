@@ -1,0 +1,158 @@
+# Building Forge
+
+## LLVM and host tools
+
+The native toolchain uses Apple Silicon, Apple Clang with C++20, the macOS SDK,
+and CMake 3.20 or newer as declared by the root project. Install Apple’s
+developer tools with `xcode-select --install`, or select an installed Xcode.
+The Xcode preset requires Xcode. The CI-equivalent suite needs CTest’s JUnit output, available in CMake
+3.21 and later.
+
+Install a complete stable LLVM 23.x toolchain separately. CI selects LLVM
+23.1.5. The [macOS ARM64 release](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.5)
+includes `llvm-config`, `opt`, `llc`, LLVM Clang, `llvm-mc`, `llvm-dlltool`,
+`lld-link`, `llvm-readobj`, and the formatter and linter. Use `zstd` and `tar`
+to extract the verified archive.
+
+```sh
+# From a directory containing the release archive, extract to a new directory.
+echo '503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b  LLVM-23.1.5-macOS-ARM64.tar.zst' | shasum -a 256 -c -
+mkdir -p "$HOME/toolchains/llvm-23.1.5"
+zstd --long=30 -dc LLVM-23.1.5-macOS-ARM64.tar.zst | tar -xf - --strip-components=1 -C "$HOME/toolchains/llvm-23.1.5"
+export LLVM_CONFIG="$HOME/toolchains/llvm-23.1.5/bin/llvm-config"
+export LLVM_DIR="$("$LLVM_CONFIG" --cmakedir)"
+```
+
+When both selectors are set, they must identify the same installation. With
+neither set, discovery checks Homebrew and then `PATH` for stable LLVM 23.x.
+The native build uses Apple’s compiler, SDK, and linker. The Apple linker
+loads the selected LLVM package’s libLTO to read its ThinLTO bitcode.
+
+## Python and Conan
+
+Use Python 3.12, as in CI, to install the pinned tool versions from
+[requirements-build.txt](../requirements-build.txt). CMake’s test interpreter
+requires Python 3.9 or newer. Keep the virtual environment active for
+provisioning and testing. Run these commands from the repository root.
+
+```sh
+python3.12 -m venv build/tools/venv
+. build/tools/venv/bin/activate
+python -m pip install -r requirements-build.txt
+```
+
+If CMake selects a different test interpreter, use a
+`-DPython3_EXECUTABLE=...` argument in `CMAKE_ARGS` to select the virtual
+environment’s Python and enable tests that use its Unicorn package.
+
+Each configuration has its own `conan/` directory. Conan 2 reads `conanfile.py`,
+which declares header-only CLI11 2.7.2 for the CLI, and `conan.lock`, which pins
+its recipe revision. The native build and host profiles in `conan/profiles/`
+select macOS ARM64, Apple Clang 21, libc++, and C++20. The lint host profile uses
+Clang 23 from the selected LLVM installation. To use another compatible local
+compiler installation, set `CONAN_HOST_PROFILE` and, when appropriate,
+`CONAN_BUILD_PROFILE` to reviewed local profile paths before provisioning an empty
+directory. The generated toolchain and package descriptions refer to Conan’s
+shared package cache. Keep the cache available while using those configurations.
+
+`make provision PRESET=dev CACHE_ONLY=1` regenerates integration with remotes disabled and rejects a missing package. Ordinary provisioning can download locked packages. For a dependency update, edit the recipe, run `make update-lock`, review the lockfile diff, provision each affected workflow, and run its checks. Tool versions come from `requirements-build.txt`. LLVM, Xcode, the SDK, and the fixture images have separate provisioning.
+
+In CI, each preset gets fresh integration under `build/<preset>/`. The cache
+holds Conan packages and is keyed by the lockfile and profiles, preset
+definitions, and host toolchain identity, including architecture, compiler,
+LLVM, and SDK. A warm run still configures, links, and executes the tests.
+
+## Presets and build variants
+
+The checked-in [CMake presets](../CMakePresets.json) define the workflows.
+Conan writes generated presets only in the selected build directory’s
+`conan/` subdirectory. A developer’s root `CMakeUserPresets.json` stays private.
+Run `cmake --list-presets` to see the configurations. After provisioning,
+`cmake --preset dev`, `cmake --build --preset dev`, and `ctest --preset dev`
+can use the generated integration and cached headers directly.
+
+| Workflow | Provision | Use | Output |
+| --- | --- | --- | --- |
+| Development | `make provision PRESET=dev` | `make test` | `build/dev/` |
+| Release | `make provision PRESET=release` | `make test PRESET=release` | `build/release/` |
+| Debug ASan + UBSan | `make provision PRESET=sanitize` | `make sanitize` | `build/sanitize/` |
+| Clang analysis | `make provision PRESET=lint` | `make lint` | `build/lint/compile_commands.json` |
+| Xcode | `make provision PRESET=xcode` | `make test PRESET=xcode CONFIG=Release` | `build/xcode/Release/` |
+
+The normal build enables the CLI. Use `make build BUILD_TESTING=OFF` to omit tests
+and `make test BUILD_TESTING=ON` to re-enable them in the same tree. To build core
+and its applicable tests without provisioning CLI11 or Conan, configure a separate
+binary directory with `cmake -S . -B build/core -DFORGE_BUILD_CLI=OFF`, then
+`cmake --build build/core` and `ctest --test-dir build/core --output-on-failure`.
+For a Conan-managed core build, provision a separate exact directory with
+`WITH_CLI=OFF`. Native differential harnesses and the standalone MinGW project
+also work without Conan.
+
+To bound parallel compilation locally, set `CMAKE_BUILD_PARALLEL_LEVEL`
+before invoking Make. Pass CMake overrides such as a deployment target via
+`CMAKE_ARGS`.
+
+## Output paths and existing checkouts
+
+Set `CMAKE_RUNTIME_OUTPUT_DIRECTORY` to choose the location of `forge`. Set
+`CMAKE_ARCHIVE_OUTPUT_DIRECTORY` for `libforge_core.a`, `libforge_startup.a`, and
+`libforge_runtime.a`. Relative paths such as `bin` resolve from the preset's build
+directory. A per-configuration setting such as
+`CMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG` takes precedence. If a setting begins with
+a generator expression, CMake evaluates it in the target's component build
+directory. The CLI accepts startup and runtime archive paths containing spaces and
+literal double quotes. With the Xcode generator, choose a path without literal
+double quotes for `libforge_core.a` because Xcode strips those quotes when linking
+the CLI itself.
+
+`BUILD_ROOT` chooses the parent of named configurations. `BUILD_DIR` selects an exact directory for one workflow, including lint and sanitizers. Pass the same location to provisioning and subsequent commands.
+
+```sh
+make provision BUILD_ROOT="/tmp/forge checks" PRESET=release
+make test BUILD_ROOT="/tmp/forge checks" PRESET=release
+make provision BUILD_DIR="/tmp/asan check" PRESET=sanitize
+make sanitize BUILD_DIR="/tmp/asan check"
+make clean BUILD_DIR="/tmp/asan check"
+```
+
+With an exact directory and no selector, generic configure, build, test, and clean
+commands reuse its recorded workflow. A fresh selection defaults to `dev`.
+`CONFIG=Release` selects the single-configuration release workflow, or the Release
+build of an explicitly selected Xcode project. Select `PRESET=sanitize` explicitly
+when passing `CONFIG=Debug` to a generic command for a sanitizer directory. Reuse
+requires compatible profiles and settings. Select a fresh directory for a
+different workflow. `make clean` removes compiled targets from the selected
+configuration and retains its cache and dependency integration.
+
+If configure stops for a missing toolchain on the first run, use the printed
+provisioning command. A populated `conan/` directory requires a matching toolchain
+or a cache recording the original managed configuration. If its ownership is
+unclear, preserve its contents and provision a fresh `BUILD_DIR`. For a copied or
+moved build, use the original directory recorded in `CMAKE_CACHEFILE_DIR`, or
+provision and configure a fresh directory at the intended location.
+
+Older checkouts may contain a CMake cache directly in `build/`. Run `find .
+-maxdepth 2 -name CMakeCache.txt -print` to identify old top-level caches. Keep
+any wanted PEs, Wine references, and reports before retiring those generated files
+deliberately. Start new builds in the named subdirectories. Relocating a
+configured cache retains absolute paths to its former location. The nested
+workflows can run alongside the old files.
+
+## Lint compilation databases
+
+`make lint` configures the `lint` preset with Unix Makefiles and refreshes
+`build/lint/compile_commands.json`. It uses the Clang and clang-tidy from the
+selected LLVM installation with the macOS SDK. It can run alongside an
+Xcode build. A runtime-only build has its own
+[formatter setup](../runtime/README.md#build-and-test).
+
+```sh
+make lint LLVM_CONFIG=/path/to/bin/llvm-config
+make configure CMAKE_ARGS=-DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+make lint LINT_DATABASE=build/dev/compile_commands.json
+```
+
+The last two commands regenerate and use a Unix Makefiles or Ninja build’s
+own database. An external database must include the harness, unit tests, and
+every Forge translation unit. See the [C++ style guide](cpp-style.md#running-the-checks)
+for lint scope and advisories.
