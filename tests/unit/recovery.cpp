@@ -85,10 +85,11 @@ namespace {
     }
 
     void checkDirectCall(const x86::RecoveredFunction &caller, uint32_t instruction,
-                         uint32_t target) {
+                         const x86::RecoveredFunction &target) {
         const auto *site = caller.callAt(instruction);
-        check(site && site->caller == caller.entry && site->guest().kind == x86::CallKind::Direct &&
-                  site->guest().rva == target,
+        const auto *guest = site ? std::get_if<x86::GuestCallTarget>(&site->target) : nullptr;
+        check(guest && site->caller == caller.entry && guest->kind == x86::CallKind::Direct &&
+                  guest->rva == target.entry,
               "missing expected direct guest call");
     }
 
@@ -101,25 +102,33 @@ namespace {
         return block->second;
     }
 
-    const x86::BranchProof &checkIncomingSelection(const x86::GuestBlock &block, uint32_t compare,
-                                                   uint32_t selected, uint32_t omitted,
-                                                   uint64_t value) {
+    struct BranchArms {
+        uint32_t fallthrough, taken;
+    };
+
+    const x86::CallInputProof &checkIncomingSelection(const x86::GuestBlock &block,
+                                                      uint32_t compare, BranchArms arms,
+                                                      uint64_t value) {
         const auto &branch = block.steps.back();
-        check(block.successors.size() == 1 && block.successors.front() == selected &&
-                  branch.next == selected && branch.relativeTarget() == omitted,
+        check(block.successors.size() == 1 && block.successors.front() == arms.fallthrough &&
+                  branch.next == arms.fallthrough && branch.relativeTarget() == arms.taken,
               "incoming comparison did not select only the expected fallthrough");
         const auto &proof = branch.branchProof;
-        check(proof && proof->input && x86::registerName(proof->input->reg) == "RDX" &&
-                  proof->compare == compare && proof->width == 32 && proof->lhs == value &&
-                  proof->rhs == value && proof->predicate == x86::BranchPredicate::NotEqual &&
-                  !proof->taken,
-              "missing expected incoming comparison evidence");
-        return *proof;
+        if (!proof || !proof->input) {
+            throw std::runtime_error("missing incoming comparison proof");
+        }
+
+        check(x86::registerName(proof->input->reg) == "RDX" && proof->compare == compare &&
+                  proof->width == 32 && proof->lhs == value && proof->rhs == value &&
+                  proof->predicate == x86::BranchPredicate::NotEqual && !proof->taken,
+              "unexpected incoming comparison evidence");
+        return *proof->input;
     }
 
-    void checkOpenBranch(const x86::GuestBlock &block, uint32_t selected, uint32_t alternate) {
-        check(block.successors.size() == 2 && llvm::is_contained(block.successors, selected) &&
-                  llvm::is_contained(block.successors, alternate) &&
+    void checkOpenBranch(const x86::GuestBlock &block, BranchArms arms) {
+        check(block.successors.size() == 2 &&
+                  llvm::is_contained(block.successors, arms.fallthrough) &&
+                  llvm::is_contained(block.successors, arms.taken) &&
                   !block.steps.back().branchProof,
               "recovery did not retain both successors without an incoming proof");
     }
@@ -133,15 +142,15 @@ namespace {
         const auto helper = rva("_helper");
         const auto compare = rva("_compare");
         const auto site = rva("_call");
-        const auto selected = rva("_selected");
-        const auto alternate = rva("_alternate");
+        const BranchArms arms{rva("_selected"), rva("_alternate")};
         const auto entry = x86::validateEntry(analysis, root);
         const RecoveredFunctionGroup group(entry, win64::services, nullptr,
                                            x86::RecoveryMode::PeEntry);
         const auto &callee = group.function(helper);
         const auto &block = branchBlock(callee, rva("_decision"));
-        checkDirectCall(group.function(root), site, helper);
-        checkDirectCall(callee, selected, exportedRva(analysis, "selected_marker"));
+        checkDirectCall(group.function(root), site, callee);
+        checkDirectCall(callee, arms.fallthrough,
+                        group.function(exportedRva(analysis, "selected_marker")));
 
         // The entire path to the CMP is straight-line, with one edge for each decoded
         // instruction before it, starting with the stack-allocation prologue.
@@ -158,16 +167,17 @@ namespace {
               "decoded callee predecessor edge count changed");
 
         if (edgeCount == 256) {
-            const auto &proof = checkIncomingSelection(block, compare, selected, alternate, 2);
-            const auto &origins = proof.input->origins;
+            const auto &proof = checkIncomingSelection(block, compare, arms, 2);
+            const auto &origins = proof.origins;
             check(origins.size() == 1 && origins.front().caller == root &&
                       origins.front().instruction == site &&
                       origins.front().definitions == std::vector<uint32_t>{rva("_definition")},
                   "callee predecessor proof lost its call provenance");
-            check(!callee.callAt(alternate), "omitted callee arm published an alternate call");
+            check(!callee.callAt(arms.taken), "omitted callee arm published an alternate call");
         } else {
-            checkOpenBranch(block, selected, alternate);
-            checkDirectCall(callee, alternate, exportedRva(analysis, "alternate_marker"));
+            checkOpenBranch(block, arms);
+            checkDirectCall(callee, arms.taken,
+                            group.function(exportedRva(analysis, "alternate_marker")));
         }
     }
 
@@ -180,16 +190,16 @@ namespace {
         const auto wrapper = rva("_wrapper");
         const auto helper = rva("_helper");
         const auto decision = rva("_decision");
-        const auto selected = rva("_selected");
-        const auto alternate = rva("_alternate");
+        const BranchArms arms{rva("_selected"), rva("_alternate")};
         const auto entry = x86::validateEntry(analysis, root);
         const RecoveredFunctionGroup group(entry, win64::services, nullptr,
                                            x86::RecoveryMode::PeEntry);
         const auto &caller = group.function(wrapper);
         const auto &callee = group.function(helper);
         const auto &block = branchBlock(callee, decision);
-        checkDirectCall(group.function(root), rva("_call"), wrapper);
-        checkDirectCall(callee, selected, exportedRva(analysis, "selected_marker"));
+        checkDirectCall(group.function(root), rva("_call"), caller);
+        checkDirectCall(callee, arms.fallthrough,
+                        group.function(exportedRva(analysis, "selected_marker")));
         check(caller.calls.size() == wrapperSites, "ancestry wrapper call count changed");
 
         std::map<uint32_t, uint32_t> expectedDefinitions;
@@ -201,15 +211,14 @@ namespace {
 
             const auto *call = caller.instructionContaining(definition->next);
             check(call && call->rva == definition->next, "ancestry call no longer follows its MOV");
-            checkDirectCall(caller, call->rva, helper);
+            checkDirectCall(caller, call->rva, callee);
             expectedDefinitions.emplace(call->rva, pc);
             pc = call->next;
         }
 
         if (wrapperSites == 255) {
-            const auto &proof =
-                checkIncomingSelection(block, rva("_compare"), selected, alternate, 2);
-            for (const auto &origin : proof.input->origins) {
+            const auto &proof = checkIncomingSelection(block, rva("_compare"), arms, 2);
+            for (const auto &origin : proof.origins) {
                 const auto expected = expectedDefinitions.find(origin.instruction);
                 check(origin.caller == wrapper && expected != expectedDefinitions.end() &&
                           origin.definitions == std::vector<uint32_t>{expected->second},
@@ -219,18 +228,19 @@ namespace {
 
             check(expectedDefinitions.empty(),
                   "finalized ancestry proof lost agreeing call origins");
-            check(!callee.callAt(alternate), "omitted ancestry arm published an alternate call");
+            check(!callee.callAt(arms.taken), "omitted ancestry arm published an alternate call");
         } else {
             const auto &revoked = group.revokedBranches().at(decision);
             check(revoked.function == helper && revoked.compare == rva("_compare") &&
-                      revoked.selected == selected && revoked.restored == alternate &&
+                      revoked.selected == arms.fallthrough && revoked.restored == arms.taken &&
                       revoked.reason == "incoming call evidence budget exhausted" &&
                       revoked.cause && revoked.cause->caller == root &&
                       revoked.cause->instruction == rva("_call") && revoked.width == 32 &&
                       revoked.value == 2,
                   "ancestry overrun did not revoke the provisional proof at the inherited edge");
-            checkOpenBranch(block, selected, alternate);
-            checkDirectCall(callee, alternate, exportedRva(analysis, "alternate_marker"));
+            checkOpenBranch(block, arms);
+            checkDirectCall(callee, arms.taken,
+                            group.function(exportedRva(analysis, "alternate_marker")));
         }
     }
 
@@ -241,7 +251,8 @@ namespace {
         const RecoveredFunctionGroup group(entry, win64::services, nullptr,
                                            x86::RecoveryMode::PeEntry);
         const auto fresh = rva("fresh_helper");
-        checkDirectCall(group.function(root), rva("replay_conflict"), rva("replay_b0"));
+        checkDirectCall(group.function(root), rva("replay_conflict"),
+                        group.function(rva("replay_b0")));
 
         auto conflictingCaller = root;
         auto conflictingSite = rva("replay_conflict");
@@ -249,13 +260,12 @@ namespace {
             const auto name = "replay_b" + std::to_string(i);
             const auto function = rva(name);
             const auto decision = rva(name + "_decision");
-            const auto selected = rva(name + "_selected");
-            const auto alternate = rva(name + "_alternate");
+            const BranchArms arms{rva(name + "_selected"), rva(name + "_alternate")};
             const auto &body = group.function(function);
             const auto &revoked = group.revokedBranches().at(decision);
-            checkOpenBranch(branchBlock(body, decision), selected, alternate);
-            check(revoked.function == function && revoked.selected == selected &&
-                      revoked.restored == alternate && revoked.width == 32 && revoked.value == 2,
+            checkOpenBranch(branchBlock(body, decision), arms);
+            check(revoked.function == function && revoked.selected == arms.fallthrough &&
+                      revoked.restored == arms.taken && revoked.width == 32 && revoked.value == 2,
                   "replay revocation lost the provisional selection");
 
             if (i < 8) {
@@ -271,25 +281,24 @@ namespace {
             conflictingCaller = function;
             conflictingSite = rva(name + "_call");
             const auto target = i < 8 ? rva("replay_b" + std::to_string(i + 1)) : fresh;
-            checkDirectCall(body, conflictingSite, target);
+            checkDirectCall(body, conflictingSite, group.function(target));
         }
 
         const auto &helper = group.function(fresh);
         const auto freshDecision = rva("fresh_decision");
-        const auto selected = rva("fresh_selected");
-        const auto alternate = rva("fresh_alternate");
+        const BranchArms arms{rva("fresh_selected"), rva("fresh_alternate")};
         check(!group.revokedBranches().contains(freshDecision),
               "fresh helper was previously pruned");
-        checkOpenBranch(branchBlock(helper, freshDecision), selected, alternate);
-        checkDirectCall(helper, selected, rva("selected_marker"));
-        checkDirectCall(helper, alternate, rva("alternate_marker"));
+        checkOpenBranch(branchBlock(helper, freshDecision), arms);
+        checkDirectCall(helper, arms.fallthrough, group.function(rva("selected_marker")));
+        checkDirectCall(helper, arms.taken, group.function(rva("alternate_marker")));
 
         const auto controlEntry = x86::validateEntry(analysis, rva("fresh_root"));
         const RecoveredFunctionGroup control(controlEntry, win64::services, nullptr,
                                              x86::RecoveryMode::PeEntry);
         const auto &controlHelper = control.function(fresh);
         checkIncomingSelection(branchBlock(controlHelper, freshDecision), rva("fresh_compare"),
-                               selected, alternate, 1);
+                               arms, 1);
     }
 
     void checkCallInputLimits(const char *path) {
