@@ -88,6 +88,7 @@ executable-branch-boundaries.exe
 executable-branch-proof.exe
 executable-call-input.exe
 executable-cmp16mi.exe
+executable-cursor-call.exe
 executable-dynamic-tls-abi.exe
 executable-dynamic-tls.exe
 executable-forward-args.exe

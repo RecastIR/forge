@@ -290,6 +290,32 @@ namespace forge::x86 {
         }
     } // namespace
 
+    bool hasLeafReturn(const ValidatedEntry &entry, uint32_t target, ArrayRef<RvaRange> recorded,
+                       ArrayRef<RvaRange> loaderWrites, RvaRange table, const MCDisassembler &dis,
+                       const MCInstrInfo &instructions, const MCRegisterInfo &regs) try {
+        // The probe sees fewer occupied ranges, thunks and tables than final leaf recovery, so
+        // a rejected probe implies a rejected leaf.
+        std::map<uint32_t, RecoveredFunction> functions;
+        const std::map<uint32_t, const ResolvedCallSite *> deferred;
+        LeafRecovery probe{entry,
+                           functions,
+                           deferred,
+                           recorded,
+                           {},
+                           loaderWrites,
+                           ArrayRef<RvaRange>(table),
+                           dis,
+                           instructions,
+                           InstructionOperands(regs, entry.analysis.module().imageBase),
+                           {}};
+
+        probe.decode(target, probe.window(target));
+        return true;
+    } catch (const InspectionError &) {
+        // The ordered publishing pass attributes the failure to the CALL or inner instruction.
+        return false;
+    }
+
     void recoverLeaves(const ValidatedEntry &entry,
                        std::map<uint32_t, RecoveredFunction> &functions,
                        const std::map<uint32_t, const ResolvedCallSite *> &deferred,

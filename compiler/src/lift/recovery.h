@@ -59,14 +59,34 @@ namespace forge::x86 {
         std::optional<uint32_t> slotStore;
     };
 
+    // Instruction RVAs of the loop update after a returning cursor CALL.
+    struct CursorLoopLatch {
+        uint32_t reload, increment, pointerLoad, store, nullTest, backedge;
+    };
+
+    // A NULL-terminated walk through a persistent cursor in writable guest storage. The
+    // cell's relocated initial value selects the inspected span. Every traversal reads the
+    // live cell, so the span bounds each dereference rather than supplying a value.
+    struct CursorTableProof {
+        uint32_t cell, cursorLoad, pointerLoad, nullTest, nullBranch, exit;
+        unsigned target;
+        // Set on the completed CFG when an admitted target returns.
+        std::optional<CursorLoopLatch> latch = {};
+    };
+
     struct BoundedTableCall {
         uint32_t first, last;
         std::vector<uint32_t> targets;
-        std::variant<ReverseTableProof, ForwardTableProof> proof;
+        std::variant<ReverseTableProof, ForwardTableProof, CursorTableProof> proof;
 
         const ReverseTableProof *reverse() const { return std::get_if<ReverseTableProof>(&proof); }
 
         const ForwardTableProof *forward() const { return std::get_if<ForwardTableProof>(&proof); }
+
+        const CursorTableProof *cursor() const { return std::get_if<CursorTableProof>(&proof); }
+
+        // A sentinel walk also reads its terminator, so the extent ends after `last`.
+        bool sentinel() const { return cursor() || (reverse() && reverse()->sentinel); }
 
         uint32_t originRva() const {
             const auto *layout = reverse();
@@ -75,7 +95,7 @@ namespace forge::x86 {
 
         void annotate(FailureContext &context, std::optional<uint32_t> target = {}) const {
             // The failing call records its own proof before an incoming call supplies context.
-            if (context.tableFirstRva || context.tableHeaderRva) {
+            if (context.tableFirstRva || context.tableHeaderRva || context.cursorCellRva) {
                 return;
             }
 
@@ -85,6 +105,16 @@ namespace forge::x86 {
                 context.tableFirstRva = first;
                 context.tableLastRva = last;
                 context.pointerLoadRva = loop->pointerLoad;
+            } else if (const auto *walk = cursor()) {
+                context.cursorCellRva = walk->cell;
+                context.tableFirstRva = first;
+                context.tableLastRva = static_cast<uint32_t>(extent().end);
+                context.terminatorRva = last;
+                context.pointerLoadRva = walk->pointerLoad;
+
+                if (walk->latch) {
+                    context.nextPointerLoadRva = walk->latch->pointerLoad;
+                }
             } else {
                 context.tableHeaderRva = std::get<ReverseTableProof>(proof).header;
             }
@@ -92,8 +122,7 @@ namespace forge::x86 {
 
         RvaRange extent() const {
             const auto *layout = reverse();
-            return {layout ? layout->header : first,
-                    uint64_t(last) + (layout && layout->sentinel ? 8 : 0)};
+            return {layout ? layout->header : first, uint64_t(last) + (sentinel() ? 8 : 0)};
         }
     };
 

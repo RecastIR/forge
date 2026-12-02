@@ -70,6 +70,12 @@ typedef uint32_t forge_rt_status;
 #define FORGE_RT_FAULT_UNMAPPED UINT32_C(2)
 #define FORGE_RT_FAULT_PERMISSION UINT32_C(3)
 #define FORGE_RT_FAULT_STACK UINT32_C(4)
+/* Generated code reports these two reasons for a rejected bounded-table read through a
+ * persistent cursor. The detail carries the effective address with READ access. A misaligned
+ * address reports ALIGNMENT even when it is also outside the recovered range. The runtime
+ * never produces them, and the additions leave FORGE_RT_ABI_VERSION unchanged. */
+#define FORGE_RT_FAULT_TABLE_RANGE UINT32_C(5)
+#define FORGE_RT_FAULT_TABLE_ALIGNMENT UINT32_C(6)
 
 typedef uint64_t forge_rt_invocation_token;
 

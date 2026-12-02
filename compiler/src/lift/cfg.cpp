@@ -1,4 +1,5 @@
 #include "lift/cfg.h"
+#include "lift/bounded_table.h"
 #include "lift/call_inputs.h"
 #include "lift/guarded_call.h"
 #include "lift/integer.h"
@@ -388,7 +389,12 @@ namespace forge::x86 {
             const auto continuation = leaders.find(call.next);
             if (tables && !lea && continuation != leaders.end() &&
                 continuation->second.explicitEntry) {
-                call.forwardTableCandidate = true;
+                call.tableCandidate = Step::TableCandidate::Forward;
+                return {};
+            }
+
+            if (tables && !lea && hasCursorTablePrefix(decoded, call, operands)) {
+                call.tableCandidate = Step::TableCandidate::Cursor;
                 return {};
             }
 
@@ -541,7 +547,7 @@ namespace forge::x86 {
         void Discovery::recordEdges(Step &s, CallFlow classify) {
             if (s.isRegisterCall()) {
                 const auto target = registerTarget(s);
-                if (s.forwardTableCandidate) {
+                if (s.tableCandidate != Step::TableCandidate::None) {
                     boundedCalls.insert(s.rva);
                     s.flow = Flow::TerminalCall;
                 } else {

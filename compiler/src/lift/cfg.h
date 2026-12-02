@@ -47,7 +47,8 @@ namespace forge::x86 {
         std::optional<uint32_t> registerImportSlot = {};
 
         // Provisional until the complete loop and every incoming edge validate.
-        bool forwardTableCandidate = false;
+        enum class TableCandidate { None, Forward, Cursor };
+        TableCandidate tableCandidate = TableCandidate::None;
         std::optional<BranchProof> branchProof = {};
 
         bool admitsTaken() const { return !branchProof || branchProof->taken; }

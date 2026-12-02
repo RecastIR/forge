@@ -210,6 +210,15 @@ namespace forge::x86 {
             std::exception_ptr failure;
             bool mayReturn = false;
             std::vector<CallLocation> waiting;
+
+            // Each of these failures is replayed when the body is published.
+            bool hasDeferredFailure() const {
+                const auto failedCall = [](const auto &site) {
+                    return std::holds_alternative<std::exception_ptr>(site.second);
+                };
+
+                return failure || llvm::any_of(resolutions, failedCall) || cfg.hasBypassedProof();
+            }
         };
 
         struct GroupDiscovery {
@@ -238,6 +247,9 @@ namespace forge::x86 {
             BranchEvaluator branches;
             std::map<uint32_t, FunctionDiscovery> staging;
             std::set<uint32_t> ready, leafCandidates;
+            // Guest call targets by caller, retained after publication because inferred leaves
+            // still await final overlap checks. Cursor return evidence follows these edges.
+            std::map<uint32_t, std::set<uint32_t>> dependencies;
             std::map<uint32_t, const ResolvedCallSite *> callbackSources;
             const InstructionOperands operands;
             RecoveryMode mode;
@@ -268,14 +280,15 @@ namespace forge::x86 {
             Flow guestCallFlow(uint32_t caller, const Step &step, std::optional<int64_t> target);
             Flow stageGuestTarget(uint32_t caller, const Step &step, std::optional<int64_t> target);
             bool advance(uint32_t rva, FunctionDiscovery &active);
-            void resumeCallers(FunctionDiscovery &callee);
+            void resumeCallers(uint32_t target, FunctionDiscovery &callee);
+            bool hasReturnEvidence(uint32_t target, RvaRange table);
             void discoverReturns();
             void publishImport(RecoveredFunction &caller, const GuestBlock &block, const Step &step,
                                const ExternalCallTarget &service,
                                InitializerRecovery &initializers);
             void admitCallback(const ResolvedCallSite &site, const Step &step, uint32_t rva);
             void scanCalls(RecoveredFunction &caller, const GuestBlock &block,
-                           const CallResolutions &resolutions, InitializerRecovery &initializers);
+                           CallResolutions &resolutions, InitializerRecovery &initializers);
             Flow admitTableTarget(uint32_t caller, const Step &step, const BoundedTableCall &table,
                                   uint32_t target);
             Flow tableFlow(uint32_t caller, FunctionDiscovery &active, const Step &step);
@@ -286,6 +299,7 @@ namespace forge::x86 {
                                            const ResolvedCallSite &incoming);
             void resolveForwardedRegistrations();
             void validateRegistrationOrigins() const;
+            void checkTableReturns() const;
             void run();
         };
 
@@ -453,13 +467,12 @@ namespace forge::x86 {
 
                 if (!code) {
                     leafCandidates.insert(address);
-                    return Flow::Fallthrough;
-                }
-
-                if (!known) {
+                } else if (!known) {
                     stage(address, code->code);
                 }
             }
+
+            dependencies[caller].insert(address);
 
             if (leafCandidates.contains(address)) {
                 return Flow::Fallthrough;
@@ -499,13 +512,18 @@ namespace forge::x86 {
                                 hex(table.originRva()),
                             target);
             }
+
             const auto code = calleeCode(target, step);
             if (code && !StableMetadata{image, entry.relocations, loaderWrittenRanges()}
                              .containsUnwindRecord(code->range)) {
                 step.reject(FailureCode::UnsupportedControlFlow,
                             "unstable bounded target function record", target);
             }
-            return stageGuestTarget(caller, step, target);
+
+            const auto flow = stageGuestTarget(caller, step, target);
+            const bool unproven = flow == Flow::Fallthrough && table.cursor() &&
+                                  !hasReturnEvidence(target, table.extent());
+            return unproven ? Flow::TerminalCall : flow;
         } catch (InspectionError &failure) {
             table.annotate(failure.context, target);
             throw;
@@ -535,13 +553,17 @@ namespace forge::x86 {
                 error = std::make_exception_ptr(
                     step.errorAtInstruction(failure.kind, failure.what(), failure.context));
             }
+
             active.resolutions.emplace(step.rva, std::move(error));
-            return Flow::Fallthrough;
+            // Other forms continue past the failure to publish earlier diagnostics in order.
+            // A cursor CALL has no independent edge to its continuation.
+            return step.tableCandidate == Step::TableCandidate::Cursor ? Flow::TerminalCall
+                                                                       : Flow::Fallthrough;
         }
 
         bool GroupDiscovery::advance(uint32_t rva, FunctionDiscovery &active) try {
             const auto classify = [&](const Step &step, std::optional<int64_t> target) {
-                if (step.forwardTableCandidate ||
+                if (step.tableCandidate != Step::TableCandidate::None ||
                     (step.isMemoryCall() && !operands.ripRva(step, 0))) {
                     return tableFlow(rva, active, step);
                 }
@@ -556,14 +578,63 @@ namespace forge::x86 {
             return true;
         }
 
-        void GroupDiscovery::resumeCallers(FunctionDiscovery &callee) {
+        // A cursor CALL has no NULL-skip edge to its continuation, so only a returning target
+        // exposes the loop update. Ordinary recovery lets a failed call fall through, so it can
+        // publish earlier sites in instruction order, and assumes an inferred leaf returns until
+        // final leaf recovery. Neither is return evidence here, even behind a recorded wrapper
+        // that reached RET. Every body reachable from the target must be free of deferred
+        // failures, and every inferred leaf must reach a RET.
+        bool GroupDiscovery::hasReturnEvidence(uint32_t target, RvaRange table) {
+            std::vector<uint32_t> work{target};
+            std::set<uint32_t> seen;
+
+            while (!work.empty()) {
+                const auto current = work.back();
+                work.pop_back();
+
+                if (!seen.insert(current).second) {
+                    continue;
+                }
+
+                const auto body = staging.find(current);
+                if (body != staging.end() && body->second.hasDeferredFailure()) {
+                    return false;
+                }
+
+                if (leafCandidates.contains(current) &&
+                    !hasLeafReturn(entry, current, functionRanges(), loaderWrittenRanges(), table,
+                                   dis, instructions, regs)) {
+                    return false;
+                }
+
+                if (auto edges = dependencies.find(current); edges != dependencies.end()) {
+                    work.insert(work.end(), edges->second.begin(), edges->second.end());
+                }
+            }
+
+            return true;
+        }
+
+        void GroupDiscovery::resumeCallers(uint32_t target, FunctionDiscovery &callee) {
             callee.mayReturn = true;
             for (const auto &site : callee.waiting) {
                 auto &caller = staging.at(site.caller);
-                if (!caller.failure) {
-                    caller.cfg.resume(site.instruction);
-                    ready.insert(site.caller);
+                if (caller.failure) {
+                    continue;
                 }
+
+                const auto &call = caller.cfg.steps().at(site.instruction);
+                if (call.tableCandidate == Step::TableCandidate::Cursor) {
+                    const auto &resolution = caller.resolutions.at(site.instruction);
+                    const auto *table = std::get_if<BoundedTableCall>(&resolution);
+
+                    if (!table || !hasReturnEvidence(target, table->extent())) {
+                        continue;
+                    }
+                }
+
+                caller.cfg.resume(site.instruction);
+                ready.insert(site.caller);
             }
 
             callee.waiting.clear();
@@ -581,7 +652,7 @@ namespace forge::x86 {
                     }
 
                     if (returned) {
-                        resumeCallers(active);
+                        resumeCallers(rva, active);
                     } else {
                         closed.insert(rva);
                     }
@@ -592,14 +663,8 @@ namespace forge::x86 {
                 // so an ordinary returning callee never forces a rescan of its caller's proofs.
                 for (auto rva : closed) {
                     auto &body = staging.at(rva);
-                    if (!body.mayReturn &&
-                        (llvm::any_of(body.resolutions,
-                                      [](const auto &site) {
-                                          return std::holds_alternative<std::exception_ptr>(
-                                              site.second);
-                                      }) ||
-                         body.cfg.hasBypassedProof())) {
-                        resumeCallers(body);
+                    if (!body.mayReturn && body.hasDeferredFailure()) {
+                        resumeCallers(rva, body);
                     }
                 }
             }
@@ -867,7 +932,7 @@ namespace forge::x86 {
         }
 
         void GroupDiscovery::scanCalls(RecoveredFunction &caller, const GuestBlock &block,
-                                       const CallResolutions &resolutions,
+                                       CallResolutions &resolutions,
                                        InitializerRecovery &initializers) try {
             const auto leader = block.steps.front().rva;
             // Partitioning has already placed every possible entry to the sequence at a leader.
@@ -881,15 +946,15 @@ namespace forge::x86 {
                 const auto found = resolutions.find(step.rva);
                 if (found != resolutions.end() &&
                     (step.isMemoryCall() || step.isDirectImportJump() ||
-                     step.forwardTableCandidate || step.registerImportSlot ||
+                     step.tableCandidate != Step::TableCandidate::None || step.registerImportSlot ||
                      std::holds_alternative<ExternalCallTarget>(found->second))) {
-                    const auto &resolution = found->second;
+                    auto &resolution = found->second;
 
                     if (const auto *error = std::get_if<std::exception_ptr>(&resolution)) {
                         std::rethrow_exception(*error);
                     }
 
-                    if (const auto *table = std::get_if<BoundedTableCall>(&resolution)) {
+                    if (auto *table = std::get_if<BoundedTableCall>(&resolution)) {
                         validateTableLoop(caller, step, *table, operands);
                         if (table->extent().begin < table->extent().end) {
                             tableData.push_back(table->extent());
@@ -1174,6 +1239,42 @@ namespace forge::x86 {
             return first;
         }
 
+        // Lowering joins a returning table target to the CALL's continuation. A terminal CALL
+        // never decoded that continuation. Return gating should make this unreachable, so a
+        // violation is an internal recovery defect rather than a property of the input.
+        void GroupDiscovery::checkTableReturns() const {
+            for (const auto &[rva, caller] : functions) {
+                for (const auto &[instruction, site] : caller.calls) {
+                    const auto *table = site.table();
+                    const auto *step = caller.instructionContaining(instruction);
+
+                    if (!table || !step || step->flow != Flow::TerminalCall) {
+                        continue;
+                    }
+
+                    for (const auto target : table->targets) {
+                        const auto callee = functions.find(target);
+
+                        if (callee == functions.end() || !callee->second.mayReturn) {
+                            continue;
+                        }
+
+                        auto error = step->errorAtInstruction(
+                            FailureCode::LiftingInternal,
+                            "terminal bounded call admits a returning target at " + hex(target));
+
+                        if (rva != entry.rva) {
+                            error.context.functionRva = rva;
+                        }
+
+                        site.annotateFailure(error.context);
+                        error.context.tableTargetRva = target;
+                        throw error;
+                    }
+                }
+            }
+        }
+
         void GroupDiscovery::run() {
             stage(entry.rva, entry.code);
             pending.insert(entry.rva);
@@ -1237,6 +1338,8 @@ namespace forge::x86 {
                 recoverLeaves(entry, functions, deferred, functionRanges(), thunks,
                               loaderWrittenRanges(), tableData, dis, instructions, regs);
             }
+
+            checkTableReturns();
 
             for (const auto &[rva, site] : callbackSources) {
                 functions.at(rva).callbackSource = site;

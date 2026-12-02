@@ -10,6 +10,42 @@
 #include <utility>
 
 namespace forge {
+    namespace {
+        // A cursor proof names its cell and load before its array span validates.
+        void printTableEvidence(const FailureContext &context, llvm::raw_ostream &err) {
+            if (context.tableFirstRva) {
+                err << " (guest pointer range [" << hex(*context.tableFirstRva) << ", "
+                    << hex(*context.tableLastRva) << "), load at " << hex(*context.pointerLoadRva);
+            } else if (context.cursorCellRva) {
+                err << " (guest cursor cell " << hex(*context.cursorCellRva);
+
+                if (context.pointerLoadRva) {
+                    err << ", load at " << hex(*context.pointerLoadRva);
+                }
+            } else {
+                err << " (guest pointer table " << hex(*context.tableHeaderRva);
+            }
+
+            if (context.cursorCellRva && context.tableFirstRva) {
+                err << ", cursor cell " << hex(*context.cursorCellRva);
+            }
+
+            if (context.terminatorRva) {
+                err << ", terminator " << hex(*context.terminatorRva);
+            }
+
+            if (context.nextPointerLoadRva) {
+                err << ", next load at " << hex(*context.nextPointerLoadRva);
+            }
+
+            if (context.tableTargetRva) {
+                err << ", target " << hex(*context.tableTargetRva);
+            }
+
+            err << ")";
+        }
+    } // namespace
+
     void printFailure(const InspectionError &error, const fs::path &input, llvm::raw_ostream &err) {
         const auto prefix = failureKind(error.kind).legacy;
 
@@ -21,20 +57,9 @@ namespace forge {
 
         const auto callee = error.context.functionRva;
         const auto site = error.context.sourceCall;
-        if (error.context.tableHeaderRva || error.context.tableFirstRva) {
-            if (error.context.tableFirstRva) {
-                err << " (guest pointer range [" << hex(*error.context.tableFirstRva) << ", "
-                    << hex(*error.context.tableLastRva) << "), load at "
-                    << hex(*error.context.pointerLoadRva);
-            } else {
-                err << " (guest pointer table " << hex(*error.context.tableHeaderRva);
-            }
-
-            if (error.context.tableTargetRva) {
-                err << ", target " << hex(*error.context.tableTargetRva);
-            }
-
-            err << ")";
+        if (error.context.tableHeaderRva || error.context.tableFirstRva ||
+            error.context.cursorCellRva) {
+            printTableEvidence(error.context, err);
 
             if (site && site->instruction != error.context.instructionRva) {
                 err << " (reached from call at " << hex(site->instruction) << " in "
@@ -84,7 +109,23 @@ namespace forge {
             if (context.tableFirstRva) {
                 fields["table_first_rva"] = hex(*context.tableFirstRva);
                 fields["table_last_rva"] = hex(*context.tableLastRva);
+            }
+
+            // A cursor proof can name its load before its array span validates.
+            if (context.pointerLoadRva) {
                 fields["pointer_load_rva"] = hex(*context.pointerLoadRva);
+            }
+
+            if (context.cursorCellRva) {
+                fields["cursor_cell_rva"] = hex(*context.cursorCellRva);
+            }
+
+            if (context.terminatorRva) {
+                fields["terminator_rva"] = hex(*context.terminatorRva);
+            }
+
+            if (context.nextPointerLoadRva) {
+                fields["next_pointer_load_rva"] = hex(*context.nextPointerLoadRva);
             }
 
             if (context.tableTargetRva) {
@@ -413,8 +454,16 @@ namespace forge {
                                            {"first_rva", hex(table.firstRva)},
                                            {"last_rva", hex(table.lastRva)},
                                            {"initial_target_rvas", std::move(targets)}};
-                    if (table.pointerLoadRva) {
-                        row["pointer_load_rva"] = hex(*table.pointerLoadRva);
+                    const std::pair<llvm::StringRef, std::optional<uint32_t>> evidence[] = {
+                        {"pointer_load_rva", table.pointerLoadRva},
+                        {"cursor_cell_rva", table.cursorCellRva},
+                        {"terminator_rva", table.terminatorRva},
+                        {"next_pointer_load_rva", table.nextPointerLoadRva}};
+
+                    for (const auto &[key, rva] : evidence) {
+                        if (rva) {
+                            row[key] = hex(*rva);
+                        }
                     }
 
                     tables.emplace_back(std::move(row));

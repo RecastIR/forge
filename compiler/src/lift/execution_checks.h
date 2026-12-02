@@ -20,6 +20,7 @@ namespace forge::x86 {
 
         uint64_t tableOrigin = 0;
         void guard(llvm::Value *condition, uint32_t fault = FORGE_RT_FAULT_ABI);
+        void guardCursorRead(llvm::Value *address, llvm::Value *aligned, llvm::Value *inRange);
         void requireSupported(llvm::Value *condition, forge_rt_status status = FORGE_RT_OK);
         void unsupported(forge_rt_status status);
         void scalarBoundary(llvm::Value *condition, llvm::Value *address, unsigned size,

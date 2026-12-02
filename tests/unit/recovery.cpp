@@ -935,6 +935,97 @@ namespace {
         }
     }
 
+    void checkUnalignedCursorBase(const AnalyzedImage &image, const x86::ResolvedCallSite &call) {
+        // Select each walker separately so the first rejection cannot mask another list.
+        const auto &table = *call.table();
+        const auto &proof = *table.cursor();
+        const RecoveredFunctionGroup walker(image, call.caller);
+
+        for (const auto output : {LiftOutput::Function, LiftOutput::ProcessArtifact}) {
+            try {
+                x86::analyzeGroup(walker, 0x10000001, EntryMode::WindowsX64I64Pair, true, output);
+                throw std::runtime_error("accepted an unaligned cursor table");
+            } catch (const InspectionError &error) {
+                const auto &ctx = error.context;
+                check(error.kind == FailureCode::ImageMemory &&
+                          ctx.instructionRva == call.instruction &&
+                          ctx.cursorCellRva == proof.cell && ctx.tableFirstRva == table.first &&
+                          ctx.terminatorRva == table.last &&
+                          ctx.tableLastRva == table.extent().end &&
+                          ctx.pointerLoadRva == proof.pointerLoad,
+                      "unaligned selected base lost its cursor evidence");
+            }
+        }
+    }
+
+    void checkCursorCalls(const fs::path &path) {
+        const AnalyzedImage image(
+            std::make_unique<ParsedImage>(InputFile(path), ParsePolicy::Inspection),
+            DebugInfo::Omit);
+        const RecoveredFunctionGroup group(image, exportedRva(image, "check"));
+        const auto symbol = [&](llvm::StringRef name) { return exportedRva(image, name); };
+        const auto site = [&](llvm::StringRef name) -> const x86::ResolvedCallSite & {
+            const auto &owner = group.function(symbol((llvm::Twine(name) + "_walk").str()));
+            const auto *call = owner.callAt(symbol((llvm::Twine(name) + "_site").str()));
+            check(call && call->table() && call->table()->cursor(), "missing cursor proof");
+            return *call;
+        };
+
+        for (const llvm::StringRef name : {"empty", "single", "many", "text", "text_empty"}) {
+            const auto &call = site(name);
+            const auto &owner = group.function(call.caller);
+            const auto &table = *call.table();
+            const auto &proof = *table.cursor();
+            const auto *exit = owner.instructionContaining(proof.nullBranch);
+            check(proof.cell == symbol((llvm::Twine(name) + "_cell").str()) &&
+                      table.extent().end == uint64_t(table.last) + 8 && exit &&
+                      exit->relativeTarget() == proof.exit,
+                  "cursor cell, read span or NULL exit");
+
+            if (name.ends_with("empty")) {
+                check(!proof.latch && table.targets.empty() && table.first == table.last,
+                      "empty cursor reached its continuation");
+            } else {
+                const auto *backedge =
+                    proof.latch ? owner.instructionContaining(proof.latch->backedge) : nullptr;
+                check(backedge && backedge->relativeTarget() == call.instruction &&
+                          proof.latch->pointerLoad < proof.latch->store,
+                      "missing returning cursor latch or load/store order");
+            }
+
+            checkUnalignedCursorBase(image, call);
+        }
+
+        check(site("empty").table()->first == symbol("empty_slot"), "empty cursor origin");
+
+        const auto &single = *site("single").table();
+        check(single.targets == std::vector<uint32_t>{symbol("single_callback")} &&
+                  single.first == symbol("single_slots") && single.last == single.first + 8,
+              "incorrect inferred leaf or singleton extent");
+
+        // Duplicate slots share one admitted target but still count toward the extent.
+        const auto &many = *site("many").table();
+        const auto &walk = *many.cursor();
+        const std::vector<uint32_t> targets{symbol("changer"), symbol("writer"), symbol("append"),
+                                            symbol("unexpected")};
+        check(walk.cursorLoad == symbol("many_source") && walk.pointerLoad == symbol("many_load") &&
+                  walk.latch->pointerLoad == symbol("many_next") && many.first == symbol("slots") &&
+                  many.last == many.first + 56 && many.targets == targets,
+              "incorrect cursor origins, duplicate accounting or targets");
+
+        // Both executable-section lists end at the shared terminator, the section's last qword.
+        const auto end = symbol("text_end");
+        const auto &text = *site("text").table();
+        const auto &textEmpty = *site("text_empty").table();
+        const auto *section = group.image().sectionAtRva(end);
+        check(text.first == symbol("text_slots") && text.last == end &&
+                  text.targets == std::vector<uint32_t>{symbol("text_callback")} &&
+                  textEmpty.first == end && textEmpty.last == end && section &&
+                  section->permissions[2] == 'x' &&
+                  uint64_t(section->rva) + section->virtualSize == uint64_t(end) + 8,
+              "executable-section cursor lists");
+    }
+
     void checkForwardTarget(const ParsedImage &image, const ImageInitialization &init,
                             llvm::ArrayRef<char *> args) {
         uint32_t first = 0, last = 0, target = 0;
@@ -1144,8 +1235,8 @@ int main(int argc, char **argv) try {
         return 0;
     }
 
-    check(argc == 11, "expected stack, leaves, jump, indirect, last-error, noreturn, CRT, "
-                      "bounded-call, forward-call and call-input limits fixtures");
+    check(argc == 12, "expected stack, leaves, jump, indirect, last-error, noreturn, CRT, "
+                      "bounded-call, forward-call, call-input limits and cursor-call fixtures");
     checkGuestRanges();
     checkImportSnapshot(argv[5]);
     checkTerminalGuestCall(argv[6]);
@@ -1153,6 +1244,7 @@ int main(int argc, char **argv) try {
     checkBoundedCalls(argv[8]);
     checkForwardCalls(argv[9]);
     checkCallInputLimits(argv[10]);
+    checkCursorCalls(argv[11]);
     const AnalyzedImage analysis(
         std::make_unique<ParsedImage>(InputFile(argv[1]), ParsePolicy::Inspection),
         DebugInfo::Omit);

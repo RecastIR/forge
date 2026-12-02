@@ -205,6 +205,11 @@ class Workspace(unittest.TestCase):
 
 
 class Portable(Workspace):
+    def test_cursor_extent_controls(self):
+        # Four walks of 1024 occupied slots each, then an empty walk. All four
+        # lists share a single target and each still consumes its full slot budget.
+        run(CONTRACT, FIXTURES / "cursor-budget.exe", check=True)
+
     def test_empty_initializer_refptrs_can_name_image_end(self):
         data = bytearray((FIXTURES / "crt-initterm.exe").read_bytes())
         layout = Layout(data)
@@ -892,6 +897,233 @@ class Readiness(Workspace):
         diagnostic = self.compile(source, success=False)
         self.assertEqual(self.output.read_bytes(), b"previous output")
         return diagnostic
+
+    def test_cursor_image_boundaries(self):
+        original, names = bounded_fixture(image("cursor-call"))
+        layout = Layout(original)
+        base, = struct.unpack_from("<Q", original, layout.opt + 24)
+        cell, slots = names["single_cell"], names["single_slots"]
+        fixups = layout.dir64_fields()
+        size_of_image = layout.u32(layout.opt + 56)
+        messages = {
+            "conflicting_cell": f"overlapping base relocations at RVA {cell:#x}",
+            "conflicting_slot": f"overlapping base relocations at RVA {slots:#x}",
+            "no_null": f"invalid bounded table extent at {names['slots'] + 56:#x}",
+            "image_end": f"indirect call pointer outside the image at {cell:#x}",
+            "misaligned_origin": f"invalid guest pointer table at {slots + 4:#x}",
+        }
+        for case in ("missing_cell", "conflicting_cell", "missing_slot", "wrong_slot",
+                     "conflicting_slot", "no_null", "partial_null", "directory", "code",
+                     "readonly_cell", "image_end", "misaligned_origin"):
+            with self.subTest(case=case):
+                data = bytearray(original)
+                walk = "single"
+                if case == "missing_cell":
+                    struct.pack_into("<H", data, fixups[cell], 0)
+                elif case == "conflicting_cell":
+                    struct.pack_into("<H", data, fixups[names["many_cell"]], 0xa000 | (cell & 4095))
+                elif case in ("missing_slot", "wrong_slot"):
+                    struct.pack_into("<H", data, fixups[slots], 0 if case == "missing_slot" else 0x3000 | (slots & 4095))
+                elif case == "conflicting_slot":
+                    struct.pack_into("<H", data, fixups[names["many_cell"]], 0xa000 | (slots + 4 & 4095))
+                elif case == "no_null":
+                    # The last list in .data loses its terminator but keeps every relocated slot.
+                    walk = "many"
+                    terminator = names["slots"] + 56
+                    header = layout.section_header(terminator)
+                    struct.pack_into("<I", data, header + 8, terminator - layout.u32(header + 12))
+                elif case == "partial_null":
+                    tail = names["zero_tail"]
+                    struct.pack_into("<Q", data, layout.file_offset(cell), base + tail)
+                    struct.pack_into("<I", data, layout.section_header(tail) + 8, 7)
+                elif case == "directory":
+                    struct.pack_into("<II", data, layout.directories + 7 * 8, slots + 8, 8)
+                elif case == "code":
+                    struct.pack_into("<Q", data, layout.file_offset(cell), base + (names["many_walk"] + 7 & ~7))
+                elif case == "readonly_cell":
+                    header = layout.section_header(cell)
+                    struct.pack_into("<I", data, header + 36, layout.u32(header + 36) & ~0x80000000)
+                elif case == "image_end":
+                    struct.pack_into("<Q", data, layout.file_offset(cell), base + size_of_image)
+                else:
+                    struct.pack_into("<Q", data, layout.file_offset(cell), base + slots + 4)
+                struct.pack_into("<I", data, layout.opt + 16, names[f"{walk}_walk"])
+                diag = self.reject(data)
+                ctx = diag["context"]
+                # Prefix evidence names the cell and load, but no validated span or terminator.
+                self.assertEqual(ctx.get("instruction_rva"), hex(names[f"{walk}_site"]), diag["message"])
+                self.assertEqual(ctx.get("cursor_cell_rva"), hex(names[f"{walk}_cell"]))
+                self.assertIn("pointer_load_rva", ctx)
+                self.assertNotIn("terminator_rva", ctx)
+                self.assertNotIn("table_first_rva", ctx)
+                if case in messages:
+                    self.assertIn(messages[case], diag["message"])
+
+    def test_cursor_target_rejection(self):
+        # A target outside executable code fails after the span validated, so the
+        # diagnostic carries the complete array evidence in JSON and text.
+        original, names = bounded_fixture(image("cursor-call"))
+        data = bytearray(original)
+        layout = Layout(data)
+        base, = struct.unpack_from("<Q", data, layout.opt + 24)
+        slots, cell, data_target = names["single_slots"], names["single_cell"], names["slots"]
+        struct.pack_into("<I", data, layout.opt + 16, names["single_walk"])
+        struct.pack_into("<Q", data, layout.file_offset(slots), base + data_target)
+        ctx = self.reject(data)["context"]
+        self.assertEqual({k: ctx.get(k) for k in ("instruction_rva", "cursor_cell_rva", "table_first_rva",
+                                                   "table_last_rva", "terminator_rva", "table_target_rva")},
+                         dict(instruction_rva=hex(names["single_site"]), cursor_cell_rva=hex(cell),
+                              table_first_rva=hex(slots), table_last_rva=hex(slots + 16),
+                              terminator_rva=hex(slots + 8), table_target_rva=hex(data_target)))
+        source = self.dir / "target.exe"
+        source.write_bytes(data)
+        text = run(FORGE, "lift", source, "--executable", "--output", self.output).stderr
+        self.assertIn(f"(guest pointer range [{slots:#x}, {slots + 16:#x}), load at ", text)
+        self.assertIn(f", cursor cell {cell:#x}, terminator {slots + 8:#x}, target {data_target:#x})", text)
+
+        # Prefix-only evidence renders without a span.
+        fixups = layout.dir64_fields()
+        struct.pack_into("<Q", data, layout.file_offset(slots), base + names["single_callback"])
+        struct.pack_into("<H", data, fixups[slots], 0)
+        source.write_bytes(data)
+        text = run(FORGE, "lift", source, "--executable", "--output", self.output).stderr
+        self.assertIn(f"(guest cursor cell {cell:#x}, load at ", text)
+        self.assertNotIn("terminator", text)
+
+    def test_cursor_proof_bypass(self):
+        original, names = bounded_fixture(image("cursor-call"))
+        layout = Layout(original)
+        base, = struct.unpack_from("<Q", original, layout.opt + 24)
+        edge = names["late_edge"]
+        # The edge appears only after the earlier helper call returns. An empty list or a
+        # list of terminal targets leaves the CALL terminal, so its loop update stays protected.
+        arrays = {"returning": None, "empty": names["empty_slot"], "terminal": names["single_slots"]}
+        for array, origin in arrays.items():
+            for destination in (names["late_load"], names["late_load"] + 3, names["late_site"],
+                                names["late_next"]):
+                with self.subTest(array=array, destination=hex(destination)):
+                    data = bytearray(original)
+                    struct.pack_into("<I", data, layout.opt + 16, names["late_walk"])
+                    if origin is not None:
+                        struct.pack_into("<Q", data, layout.file_offset(names["late_cell"]), base + origin)
+                    if array == "terminal":
+                        struct.pack_into("<Q", data, layout.file_offset(origin), base + names["terminal"])
+                    self.assertEqual(data[layout.file_offset(edge)], 0xeb)
+                    struct.pack_into("<b", data, layout.file_offset(edge) + 1, destination - edge - 2)
+                    diag = self.reject(data)
+                    self.assertEqual(diag["context"]["instruction_rva"], hex(names["late_site"]))
+                    self.assertEqual(diag["context"]["cursor_cell_rva"], hex(names["late_cell"]))
+                    self.assertIn("bypasses bounded table proof", diag["message"])
+
+    def test_cursor_requires_null_exit(self):
+        # A NULL branch to the CALL's continuation is the forward-loop shape, not a cursor exit.
+        original, names = bounded_fixture(image("cursor-call"))
+        data = bytearray(original)
+        layout = Layout(data)
+        site = names["single_site"]
+        # JE rel8 and a four-byte NOP precede the CALL.
+        guard = layout.file_offset(site) - 6
+        self.assertEqual(data[guard:guard + 6], bytes.fromhex("7421 0f1f0400"))
+        struct.pack_into("<b", data, guard + 1, (site + 2) - (site - 4))
+        struct.pack_into("<I", data, layout.opt + 16, names["single_walk"])
+        diag = self.reject(data)
+        self.assertEqual(diag["context"]["instruction_rva"], hex(site))
+        self.assertNotIn("cursor_cell_rva", diag["context"])
+        self.assertNotIn("bounded_calls", diag["context"])
+
+    def test_cursor_unresolved_callee(self):
+        original, names = bounded_fixture(image("cursor-call"))
+        layout = Layout(original)
+        base, = struct.unpack_from("<Q", original, layout.opt + 24)
+        walk, site, slots = names["single_walk"], names["single_site"], names["single_slots"]
+        leaf, wrapper = names["single_callback"], names["late_walk"]
+        messages = {"leaf": "inferred leaf modifies RSP", "wrapped_leaf": "inferred leaf modifies RSP",
+                    "wrapped_invalid_call": "call enters decoded instruction",
+                    "wrapped_dispatch": "unrecognized relative jump-table dispatch"}
+        for case, message in messages.items():
+            with self.subTest(case=case):
+                data = bytearray(original)
+                struct.pack_into("<I", data, layout.opt + 16, walk)
+                # Without a returning target the loop update must not be decoded.
+                data[layout.file_offset(site + 2)] = 0x90
+                data[layout.file_offset(leaf)] = 0x51
+                if case != "leaf":
+                    struct.pack_into("<Q", data, layout.file_offset(slots), base + wrapper)
+                    body = bytes.fromhex("ffe0")
+                    if case != "wrapped_dispatch":
+                        dest = leaf if case == "wrapped_leaf" else walk + 1
+                        body = b"\xe8" + struct.pack("<i", dest - wrapper - 9) + bytes.fromhex("4883c438 c3")
+                    off = layout.file_offset(wrapper + 4)
+                    data[off:off + len(body)] = body
+                diag = self.reject(data)
+                ctx = diag["context"]
+                self.assertIn(message, diag["message"])
+                self.assertNotIn("unproven", diag["message"])
+                self.assertEqual(ctx["instruction_rva"], hex(site if case == "leaf" else wrapper + 4))
+                if case != "leaf":
+                    self.assertEqual(ctx["function_rva"], hex(wrapper))
+                if case == "wrapped_dispatch":
+                    # A published body names its incoming cursor CALL and the admitted target.
+                    # Final leaf recovery attributes the other cases to the wrapper's own CALL.
+                    self.assertEqual((ctx["caller_rva"], ctx["call_site_rva"], ctx["cursor_cell_rva"],
+                                      ctx["table_first_rva"], ctx["terminator_rva"], ctx["table_target_rva"]),
+                                     tuple(map(hex, (walk, site, names["single_cell"], slots, slots + 8,
+                                                     wrapper))))
+
+    def test_nested_cursor_failure(self):
+        # The inner walk keeps its own proof. The outer CALL supplies the incoming edge.
+        original, names = bounded_fixture(image("cursor-call"))
+        data = bytearray(original)
+        layout = Layout(data)
+        base, = struct.unpack_from("<Q", data, layout.opt + 24)
+        fixups = layout.dir64_fields()
+        struct.pack_into("<I", data, layout.opt + 16, names["single_walk"])
+        struct.pack_into("<Q", data, layout.file_offset(names["single_slots"]), base + names["many_walk"])
+        struct.pack_into("<H", data, fixups[names["slots"]], 0)
+        diag = self.reject(data)
+        ctx = diag["context"]
+        self.assertIn(f"exact DIR64 relocation at {names['slots']:#x}", diag["message"])
+        self.assertEqual((ctx["function_rva"], ctx["instruction_rva"], ctx["cursor_cell_rva"],
+                          ctx["pointer_load_rva"], ctx["caller_rva"], ctx["call_site_rva"]),
+                         tuple(map(hex, (names["many_walk"], names["many_site"], names["many_cell"],
+                                         names["many_load"], names["single_walk"], names["single_site"]))))
+
+    def test_cursor_image_planning_failure(self):
+        original, names = bounded_fixture(image("cursor-call"))
+        data = bytearray(original)
+        layout = Layout(data)
+        first = layout.u32(layout.opt + 56)
+        layout.add_unused_section(257 << 20, 0xc0000080)
+        base, = struct.unpack_from("<Q", data, layout.opt + 24)
+        cell, site = names["empty_cell"], names["empty_site"]
+        struct.pack_into("<Q", data, layout.file_offset(cell), base + first)
+        for root in (names["check"], names["empty_walk"]):
+            with self.subTest(root=hex(root)):
+                struct.pack_into("<I", data, layout.opt + 16, root)
+                report = self.reject(data)
+                self.assertEqual(report["code"], "LIFT_IMAGE_MEMORY")
+                self.assertIn("writable virtual limit", report["message"])
+                ctx = report["context"]
+                self.assertTrue(ctx["recovery_complete"])
+                self.assertEqual((ctx["instruction_rva"], ctx["cursor_cell_rva"], ctx["table_first_rva"],
+                                  ctx["table_last_rva"], ctx["terminator_rva"], ctx["pointer_load_rva"]),
+                                 tuple(map(hex, (site, cell, first, first + 8, first, names["empty_load"]))))
+                self.assertNotIn("table_target_rva", ctx)
+                self.assertNotIn("next_pointer_load_rva", ctx)
+
+    def test_cursor_entry_budgets(self):
+        original, names = bounded_fixture(FIXTURES / "cursor-budget.exe")
+        layout = Layout(original)
+        base, = struct.unpack_from("<Q", original, layout.opt + 24)
+        for cell, delta, message in (("budget_a_cell", -8, "missing bounded table terminator"),
+                                     ("budget_extra_cell", 1023 * 8, "bounded table entry budget exceeded")):
+            with self.subTest(cell=cell):
+                data = bytearray(original)
+                struct.pack_into("<Q", data, layout.file_offset(names[cell]), base + names["budget_first"] + delta)
+                diag = self.reject(data)
+                self.assertIn(message, diag["message"])
+                self.assertEqual(diag["context"]["cursor_cell_rva"], hex(names[cell]))
+                self.assertNotIn("terminator_rva", diag["context"])
 
     def test_bounded_table_rejections(self):
         original, symbols = bounded_fixture()
@@ -1833,6 +2065,7 @@ class Reference(Workspace):
             image("branch-boundaries").name: (42, b"", b""),
             image("bounded-cleanup").name: (42, b"", b""),
             image("forward-args").name: (42, b"", b""),
+            image("cursor-call").name: (42, b"1233", b""),
             image("forward-call").name: (42, b"", b""),
             image("bounded-call").name: (42, b"", b""),
             **{image(name).name: observation for name, observation in IMPORT_TAIL.items()},
@@ -1958,6 +2191,7 @@ class WindowsBoundedCall(WindowsExecutable):
                 self.check_image(image(name))
 
     def test_bounded_call(self):
+        self.check_image(image("cursor-call"), (42, b"1233", b""))
         self.check_image(image("forward-call"))
         self.check_image(image("bounded-call"))
         self.check_image(image("bounded-cleanup"))
@@ -2074,6 +2308,120 @@ def set_forward_bounds(data, layout, bounds, first, last):
 
 
 class Console(Workspace):
+    def test_cursor_zero_filled_terminator(self):
+        original, names = bounded_fixture(image("cursor-call"))
+        data = bytearray(original)
+        layout = Layout(data)
+        base, = struct.unpack_from("<Q", data, layout.opt + 24)
+        tail = names["zero_tail"]
+        self.assertEqual(layout.u32(layout.section_header(tail) + 16), 0)
+        struct.pack_into("<I", data, layout.opt + 16, names["empty_walk"])
+        struct.pack_into("<Q", data, layout.file_offset(names["empty_cell"]), base + tail)
+        # Only the initial NULL edge is reachable, even if the suffix is undecodable.
+        data[layout.file_offset(names["empty_site"] + 2)] = 0xf4
+        pe = self.dir / "zero-tail.exe"
+        pe.write_bytes(data)
+        proof, = self.compile(pe)["context"]["bounded_calls"]
+        self.assertEqual((proof["first_rva"], proof["terminator_rva"], proof["initial_target_rvas"]),
+                         (hex(tail), hex(tail), []))
+        # The walk reads the loader-zeroed terminator and returns it.
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"", b""))
+
+    def test_cursor_readiness_rows(self):
+        pe = image("cursor-call")
+        _, names = bounded_fixture(pe)
+        rows = {row["instruction_rva"]: row for row in self.compile(pe)["context"]["bounded_calls"]}
+        slots, end = names["slots"], names["text_end"]
+        expected = {
+            "many": dict(caller_rva=names["many_walk"], cursor_cell_rva=names["many_cell"],
+                         first_rva=slots, terminator_rva=slots + 56, last_rva=slots + 64,
+                         pointer_load_rva=names["many_load"], next_pointer_load_rva=names["many_next"],
+                         initial_target_rvas=[names[n] for n in ("changer", "writer", "append", "unexpected")]),
+            "text": dict(caller_rva=names["text_walk"], cursor_cell_rva=names["text_cell"],
+                         first_rva=names["text_slots"], terminator_rva=end, last_rva=end + 8,
+                         pointer_load_rva=names["text_load"], next_pointer_load_rva=names["text_next"],
+                         initial_target_rvas=[names["text_callback"]]),
+            # An empty list never returns from its CALL, so no loop update is recorded.
+            "text_empty": dict(caller_rva=names["text_empty_walk"], cursor_cell_rva=names["text_empty_cell"],
+                               first_rva=end, terminator_rva=end, last_rva=end + 8,
+                               pointer_load_rva=names["text_empty_load"], initial_target_rvas=[]),
+        }
+        for walk, fields in expected.items():
+            with self.subTest(walk=walk):
+                site = hex(names[f"{walk}_site"])
+                self.assertEqual(rows[site], {"instruction_rva": site} | {
+                    key: [hex(v) for v in value] if isinstance(value, list) else hex(value)
+                    for key, value in fields.items()})
+
+    def test_persistent_cursor_execution(self):
+        pe = image("cursor-call")
+        for base in (0x140000000, 0x180000000):
+            for options in ([], ["--optimize"]):
+                with self.subTest(base=base, options=options):
+                    run(CONTRACT, *options, "--guest-base", hex(base), pe, self.output,
+                        OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+                    result = self.program()
+                    self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"1233", b""))
+
+    def test_persistent_cursor_faults(self):
+        raw, symbols = bounded_fixture(image("cursor-call"))
+        layout = Layout(raw)
+        base, = struct.unpack_from("<Q", raw, layout.opt + 24)
+        for root, walk, table in (("misaligned", "many", "slots"), ("outside", "many", "slots"),
+                                  ("null_cursor", "many", "slots"), ("wrong_target", "many", "slots"),
+                                  ("wide_target", "many", "slots"), ("replace_end", "single", "single_slots"),
+                                  ("corrupt_empty", "empty", "empty_slot")):
+            with self.subTest(root=root):
+                data = bytearray(raw)
+                struct.pack_into("<I", data, layout.opt + 16, symbols[root])
+                pe = self.dir / "edited.exe"
+                pe.write_bytes(data)
+                self.compile(pe)
+                result = self.program()
+                origin = f"forge: bounded call RVA {symbols[walk + '_site']:#x} table RVA {symbols[table]:#x}\n"
+                faults = {"misaligned": (base + symbols["slots"] + 1, 6),
+                          "outside": (base + symbols["slots"] + 64, 5), "null_cursor": (0, 5),
+                          "replace_end": (base + symbols["single_slots"] + 16, 5)}
+                detail = "forge: guest control fault\n"
+                if root in faults:
+                    address, reason = faults[root]
+                    detail = f"forge: guest memory fault address={address:#x} access=1 reason={reason}\n"
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (125, b"", (origin + detail).encode()))
+
+        # The callee's misaligned cursor store succeeds. The next table load faults on its
+        # effective address, which no longer names a slot.
+        with self.subTest(root="bad_changer"):
+            data = bytearray(raw)
+            struct.pack_into("<I", data, layout.opt + 16, symbols["many_walk"])
+            struct.pack_into("<Q", data, layout.file_offset(symbols["slots"]), base + symbols["bad_changer"])
+            pe.write_bytes(data)
+            self.compile(pe)
+            result = self.program()
+            origin = f"forge: bounded call RVA {symbols['many_site']:#x} table RVA {symbols['slots']:#x}\n"
+            detail = f"forge: guest memory fault address={base + symbols['slots'] + 17:#x} access=1 reason=6\n"
+            self.assertEqual((result.returncode, result.stdout, result.stderr),
+                             (125, b"", (origin + detail).encode()))
+
+        for target, status in (("terminal", 57), ("faulting", 125)):
+            with self.subTest(target=target):
+                data = bytearray(raw)
+                struct.pack_into("<I", data, layout.opt + 16, symbols["single_walk"])
+                struct.pack_into("<Q", data, layout.file_offset(symbols["single_slots"]), base + symbols[target])
+                pe.write_bytes(data)
+                ctx = self.compile(pe)["context"]
+                proof, = ctx["bounded_calls"]
+                self.assertEqual(proof["initial_target_rvas"], [hex(symbols[target])])
+                if target == "terminal":
+                    self.assertNotIn("next_pointer_load_rva", proof)
+                result = self.program()
+                self.assertEqual((result.returncode, result.stdout), (status, b""))
+                if target == "terminal":
+                    self.assertEqual(result.stderr, b"")
+                else:
+                    self.assertIn(b"guest memory fault address=0x1 access=1 reason=2", result.stderr)
+
     def test_call_input_paths(self):
         pe = image("call-input")
         data, symbols = bounded_fixture(pe)

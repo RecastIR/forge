@@ -75,6 +75,21 @@ namespace forge::x86 {
         onFailure(condition, [&] { recordFault(fault); });
     }
 
+    void ExecutionChecks::guardCursorRead(Value *address, Value *aligned, Value *inRange) {
+        onFailure(ir.CreateAnd(aligned, inRange), [&] {
+            recordFault(FORGE_RT_FAULT_MEMORY);
+
+            // Report the effective address of the rejected read. Alignment takes precedence.
+            auto *detail = field(3);
+            auto *type = memoryFaultType(ir.getContext());
+            ir.CreateStore(address, ir.CreateStructGEP(type, detail, 0));
+            ir.CreateStore(ir.getInt32(FORGE_RT_READ), ir.CreateStructGEP(type, detail, 1));
+            auto *reason = ir.CreateSelect(aligned, ir.getInt32(FORGE_RT_FAULT_TABLE_RANGE),
+                                           ir.getInt32(FORGE_RT_FAULT_TABLE_ALIGNMENT));
+            ir.CreateStore(reason, ir.CreateStructGEP(type, detail, 2));
+        });
+    }
+
     void ExecutionChecks::recordUnsupported(forge_rt_status status) {
         ir.CreateStore(ir.getInt32(FORGE_RT_UNSUPPORTED), field(0));
         ir.CreateStore(ir.getInt32(status), field(1));
