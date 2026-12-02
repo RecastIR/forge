@@ -139,7 +139,7 @@ auto *maskedCount = ir.CreateAnd(wideCount, countMask);
 
 ## Running the checks
 
-Select the checksum-verified LLVM **23.1.5** package described in the [build instructions](../README.md#build-and-run). The quality commands verify the actual clang-format or clang-tidy executable. Ordinary builds support stable LLVM 23.x.
+Select the checksum-verified LLVM **23.1.5** package described in the [build instructions](building.md#llvm-and-host-tools). The quality commands verify the actual clang-format or clang-tidy executable. Ordinary builds support stable LLVM 23.x.
 
 ```sh
 make format         # Format all project-owned C, C++, and headers
@@ -148,6 +148,12 @@ make format-audit   # Run the same read-only whole-tree check
 make provision PRESET=lint
 make lint           # Run native safety, maintainability, and changed-line style checks
 ```
+
+Lint requires Python 3. Its temporary clang-tidy overlay annotates four
+upstream expressions used by LLVM’s co-allocated operand storage. LLVM
+allocates those operands before its C++ objects, which the bounds checker
+models as separate allocations. The overlay is limited to those expressions
+and that check.
 
 After configuring a build, `cmake --build --preset dev --target format` and `cmake --build --preset dev --target format-check` use the same commands as Make. In CLion or VS Code, select the release's clang-format binary and repository style for document formatting. For clangd or IDE linting, use the matching tools and `compile_commands.json` from the lint build. IDEs may display diagnostics throughout an open file.
 

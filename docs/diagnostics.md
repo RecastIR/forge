@@ -1,0 +1,110 @@
+# Forge reports and diagnostics
+
+Inspection and function analysis emit reports to stdout. Lift emits its
+diagnostic or executable readiness report on stderr. See the
+[CLI reference](cli-reference.md#output-and-exit-codes) for exit status and
+argument errors.
+
+## Inspection report
+
+Default text shows section layouts and counts for each metadata table and
+dependency status. Use `--verbose` for individual symbols, relocation entries,
+exception ranges, callbacks, resolution edges, and search paths. With `--format
+json`, stdout contains one schema-v1 document for a completed inspection.
+Human-readable diagnostics go to stderr.
+
+- `schema_version` is the integer `1`. `inspection.root_module` indexes `modules`. Each physical module records its first-discovered canonical path, binary metadata, sections, imports, exports, relocations, TLS, and exceptions. Absent TLS and exception directories are `null`. Empty tables use arrays.
+- Fields ending in `_rva` are relative virtual addresses. VA and RVA fields are hexadecimal strings. File offsets and sizes are integers in bytes. Relocation types use PE numeric codes.
+- `dependencies` retains one edge per import descriptor for each distinct importing directory. `importer` and `importer_directory` identify the source, and `import_index` indexes that module’s `imports`. A resolved edge’s `target_module` and `target_directory` identify the source of its outgoing edges. `path` preserves the selected filename, and `search_directory` records where Forge found it.
+- `diagnostics` associates stable codes with dependency indices. `summary` counts edges by status across all importing directories. Paths are absolute. The same files, locations, and search order produce byte-identical JSON.
+
+## Function analysis report
+
+`analyze --functions --format json` writes a schema-v1 object with
+`functions`, `unknown_executable_ranges`, and `diagnostics` alongside the
+integer `schema_version`. Function rows are sorted by start RVA, end RVA,
+unwind RVA, and original record index.
+
+Each row includes `start_rva`, `end_rva`, `unwind_rva`, `source`
+(`exception_directory`), `record_indices`, `status`, `liftable`, `size` in
+bytes or null, `contains_entry_point`, and `contains_tls_callback`. Optional
+fields describe the unwind version, a chained fragment, and a DWARF name and
+location. Unknown executable ranges contain the start and exclusive end
+RVAs. Diagnostic rows include `code`, `severity`, `message`, and
+`record_indices`. See [function discovery](inspection.md#function-discovery)
+for how those rows and findings are produced.
+
+## Function lift diagnostics
+
+For a handled function lift failure, `--diagnostics-format json` writes
+one UTF-8 JSON object followed by LF to stderr. For usage errors and output
+alias handling, see the [CLI reference](cli-reference.md#output-and-exit-codes).
+
+```json
+{"schema_version":1,"stage":"lifting","category":"unsupported","code":"LIFT_UNSUPPORTED_INSTRUCTION","message":"0x1003: PUSH64rmm [ff31]: unsupported instruction or operand form","context":{"input":"example.exe","entry_rva":"0x1000","end_rva":"0x1007","signature":"register-state","block_rva":"0x1000","instruction_rva":"0x1003","opcode":"PUSH64rmm","bytes":"ff31","file_offset":1027}}
+```
+
+The envelope contains integer `schema_version` 1 and string fields
+`stage`, `category`, `code`, and `message`. Classify failures by the stage,
+category, and code together. Paths and messages are rendered as valid UTF-8.
+
+The function lift `context` includes `input` as supplied, the requested
+`entry_rva`, and `signature` (the declared wrapper or `register-state`).
+If known, `end_rva` is the exclusive end of the external entry. The
+instruction can belong to another function.
+
+| Context | Fields |
+| --- | --- |
+| Instruction | `block_rva`, `instruction_rva`, LLVM MC `opcode`, lowercase hex `bytes` (the available prefix on decode error), and byte `file_offset` from the instruction’s own section. |
+| Call path | `function_rva` for the failing nested function. `caller_rva` and `call_site_rva` can identify the call that reached a candidate or callback. `initializer_target_rva` or `termination_target_rva` can identify the callback target. A failure inside an initializer retains its own instruction and any inner import identity. |
+| Branch | `branch_target` is a signed integer for the computed image-relative destination before range checking. For a failure at a direct call to an import thunk, it identifies that thunk. Recovered table failures can include table bounds, entry index, and target details. |
+| Import | `iat_slot_rva` identifies the addressed slot candidate. `import_dll` and `import_symbol` describe the resolved import when available. `import_descriptor_rva` identifies an offending descriptor or terminator. `import_ownership_reason` records `overlapping_iat`, `overlapping_lookup`, `overlapping_loader_field`, `relocated_ownership`, or `loader_written_ownership`. |
+| Input and output | `architecture` identifies the detected guest for unsupported architecture failures. `output` identifies the destination for publication failures. |
+
+RVA fields use lowercase hexadecimal strings with a `0x` prefix.
+`file_offset` is an integer byte offset.
+
+## Executable readiness
+
+A successful `lift --executable` emits `EXECUTABLE_READY` with stage
+`publication` and category `success`. A handled rejection reports a failure
+code for the blocker. The JSON renderer uses the lift diagnostic envelope
+and adds the available readiness evidence to `context`. Early failures can
+occur before the compiler has a readiness report.
+
+| Context | Interpretation |
+| --- | --- |
+| `architecture`, `entry_rva`, `entry_recovered`, `recovery_complete` | Detected PE machine, header entry and the progress of static recovery. |
+| `calls`, `unresolved_calls`, `tail_transfers` | Sites identified by caller and instruction RVAs. A resolved guest transfer carries its target RVA. Imported tails can carry IAT slot and import identity, with null target RVA for a direct IAT tail. |
+| `imports`, `execution_imports`, `load_imports` | Bindings encountered during eager admission or recovery, services encountered during recovery alone, and parsed eager and delayed import directories, respectively. Per-slot `catalogued_service` and `catalogued_data_export` flag candidate bindings. Executable admission separately checks slot and metadata integrity. |
+| `tls`, `entry_unwind_handler` | Parsed TLS information and entry unwind handler evidence when available. |
+| `branch_proofs`, `revoked_branch_proofs` | Conditional edge evidence and operand definitions. A revoked proof records which edge was restored and the invalidating evidence. |
+| `initializer_tables`, `bounded_calls` | Optional call sites, half-open table bounds, and distinct initial target RVAs. A pointer-table call can identify its pointer load. |
+
+Read the [renderer](../cli/src/diagnostic.cpp) for the emitted fields and
+the [recovery contracts](program-architecture.md#current-architecture)
+for the evidence behind them.
+
+## Failure codes
+
+The [failure registry](../compiler/src/diagnostics.def) defines stable
+stage, category, and code values. The table below covers the lift pipeline
+including native compilation.
+
+| Stage | Category | Codes and meaning |
+| --- | --- | --- |
+| `input` | `io` | `INPUT_OPEN` for opening or validating the descriptor, `INPUT_READ` for acquiring the snapshot |
+| `pe` | `invalid_input` | `INVALID_PE` for malformed or unmappable container metadata. PE initialization failures during jump-table recovery include the dispatch location and table range. Conflicting fixups within an entry also identify its index. |
+| `pe` | `unsupported` | `UNSUPPORTED_ARCHITECTURE` for the PE machine or hybrid image |
+| `entry` | `invalid_input` | `ENTRY_INVALID_START` for missing, invalid or ambiguous starts, `ENTRY_UNMAPPED_CODE` for a unique, non-overlapping exact record whose code bytes lack file backing |
+| `entry` | `unsupported` | `ENTRY_DLL`, `ENTRY_UNWIND_VERSION`, `ENTRY_CHAINED_FRAGMENT`, `ENTRY_RELOCATION_OVERLAP`, `EXECUTABLE_UNSUPPORTED_STARTUP` |
+| `lifting` | `invalid_input` | `LIFT_INVALID_ENCODING` for undecodable or truncated instructions, `LIFT_INVALID_BRANCH_TARGET` for an invalid recovered table destination, `LIFT_INVALID_CALL_TARGET` for a call into a decoded instruction, outside file-backed executable bytes, to a start with malformed or conflicting function metadata, or to a candidate with conflicting instruction boundaries |
+| `lifting` | `unsupported` | `LIFT_FUNCTION_SIZE`, `LIFT_IMAGE_MEMORY` (fixed access, collision, or mapping budget), `LIFT_UNSUPPORTED_INSTRUCTION` (including operand forms), `LIFT_UNSUPPORTED_REGISTER`, `LIFT_UNSUPPORTED_PREFIX`, `LIFT_UNSUPPORTED_CONTROL_FLOW`, `LIFT_UNDEFINED_REGISTER`, `LIFT_UNDEFINED_FLAG` |
+| `lifting` | `internal` | `LIFT_BACKEND_SETUP` for LLVM decoder setup |
+| `verification` | `internal` | `IR_VERIFICATION_FAILED` for LLVM's rejection of generated IR |
+| `optimization` | `tool` | `NATIVE_OPTIMIZATION_FAILED` |
+| `codegen` | `tool` | `NATIVE_CODEGEN_FAILED` |
+| `linking` | `unsupported`, `io`, or `tool` | `NATIVE_HOST_UNSUPPORTED`, `NATIVE_TOOL_UNAVAILABLE`, or `NATIVE_LINK_FAILED`, respectively |
+| `publication` | `invalid_input` | `OUTPUT_ALIAS` for an executable output that aliases the input or a required archive |
+| `publication` | `io` | `OUTPUT_CREATE`, `OUTPUT_DESCRIPTOR`, `OUTPUT_WRITE`, `OUTPUT_CLOSE`, `OUTPUT_REPLACE` identify the failed operation |
+| Respective stage | `internal` | `INPUT_INTERNAL`, `PE_INTERNAL`, `ANALYSIS_INTERNAL`, `ENTRY_INTERNAL`, `LIFTING_INTERNAL`, `VERIFICATION_INTERNAL`, `PUBLICATION_INTERNAL` cover unexpected handled exceptions |

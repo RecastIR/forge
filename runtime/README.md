@@ -6,7 +6,7 @@ Hosts using compiler-generated process artifacts can register the same artifact 
 
 Native C, C++ and generated ARM64 code share the same [public C ABI](include/forge/runtime.h). The runtime links independently of the Forge compiler, CLI and Wine.
 
-The separate `forge_startup` archive supplies the native `main` for executables linked by `forge lift --executable`. It forwards host startup inputs, calls the process ABI and reports the guest outcome. Existing C and C++ hosts link `forge_runtime` directly and supply their own entry. [Compile and run a native executable](../README.md#compile-and-run-a-native-executable)
+The separate `forge_startup` archive supplies the native `main` for executables linked by `forge lift --executable`. It forwards host startup inputs, calls the process ABI and reports the guest outcome. Existing C and C++ hosts link `forge_runtime` directly and supply their own entry. [Compile and run a native executable](../docs/getting-started.md#run-a-native-executable)
 
 Process artifacts can publish read-only function IAT slots containing stable guest addresses for imported services. Registration checks their backing and reserves their addresses for the process lifetime. [Imported function addresses](../docs/runtime-architecture.md#imported-function-addresses)
 
