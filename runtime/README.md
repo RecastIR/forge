@@ -60,7 +60,7 @@ add_executable(native_host main.c)
 target_link_libraries(native_host PRIVATE forge_runtime)
 ```
 
-The [runtime architecture](../docs/runtime-architecture.md) covers lifetimes, status codes, guest calling and memory contracts, Wine reuse, and lifted last-error services. The runtime's Forge-authored source uses [Apache-2.0](../LICENSE).
+The [runtime architecture](../docs/runtime-architecture.md) covers lifetimes, status codes, guest calling and memory contracts, Wine reuse, and lifted last-error services. The runtime's Forge-authored source uses the [project license](../LICENSE), `Apache-2.0 WITH LLVM-exception`.
 
 ## Link a lifted Windows function
 

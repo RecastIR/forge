@@ -9,8 +9,11 @@
 using namespace forge::runtime;
 
 namespace {
-    // Exact redirected stderr bytes from the legacy Windows MSVCRT. Some messages contain
-    // a bare LF between sentences. An empty view denotes an unknown identifier.
+    // Exact redirected stderr bytes from Microsoft's legacy Windows MSVCRT. The Forge
+    // license grant covers the surrounding implementation. See the third-party source
+    // and distribution policy in docs/runtime-architecture.md for the text's provenance.
+    // Some messages contain a bare LF between sentences. An empty view denotes an
+    // unknown identifier.
     constexpr std::string_view fatalMessage(int32_t errorNumber) noexcept {
         switch (errorNumber) {
         case 2:

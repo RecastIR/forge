@@ -4,6 +4,14 @@ Forge inspects Windows PE32+ AMD64 executables and DLLs on macOS. It reports the
 
 On Apple Silicon, `forge lift --executable` compiles a CRT-free PE entry point and its reachable functions into a standalone ARM64 Mach-O. [Build and run an executable](#compile-and-run-a-native-executable)
 
+## License
+
+Forge-authored material is licensed under the Apache License, Version 2.0, with LLVM Exceptions (`Apache-2.0 WITH LLVM-exception`). This covers the compiler and analysis infrastructure, runtime and compatibility libraries, CLI, Blueprint infrastructure, supporting tools, tests, fixtures, documentation, and examples. Third-party material, including quoted or captured diagnostics, retains its original terms. [Full license](LICENSE) · [Third-party provenance and open rights review](docs/runtime-architecture.md#third-party-source-and-distribution-policy)
+
+Include the root `LICENSE` and applicable third-party notices in each release archive. Stage binary notices separately from the Forge license, using the texts from the exact build inputs. For a CLI release, include the CLI11 license, the LLVM license and applicable notices for code incorporated by LLVM. Check the actual link inputs for transitive dependencies such as statically linked zstd and include their required notices. Keep the notices with the archive and verify its contents before publication.
+
+Review the rights and notices for the translated input and any Forge runtime or third-party material included in a generated artifact before distributing it. Apply the LLVM Exceptions according to their terms and the circumstances of the build.
+
 ## Repository layout
 
 The root CMake project builds the `forge_core` compiler library, the independent `forge_runtime` static library and, when `FORGE_BUILD_CLI` is enabled, the `forge` executable. The CLI and core contract tests call the compiler library. Native hosts can link the runtime through its [public C header](runtime/include/forge/runtime.h). See the [standalone build instructions](runtime/README.md).

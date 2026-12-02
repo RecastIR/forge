@@ -36,7 +36,7 @@ The assembly fixes the instruction forms at the PE input. The C cases also check
 
 ## Candidate comparison
 
-Dates below are the committer dates of the examined revisions. Integration cost is an engineering judgment for Forge’s PE64-to-Mach-O objective. Cost is lower for studying a technique than for adopting a runtime. Forge itself is [Apache-2.0](../LICENSE).
+Dates below are the committer dates of the examined revisions. Integration cost is an engineering judgment for Forge’s PE64-to-Mach-O objective. Cost is lower for studying a technique than for adopting a runtime. Forge uses [Apache-2.0 WITH LLVM-exception](../LICENSE).
 
 | Project and revision | Translation and platform evidence | Maintenance, license and cost to Forge |
 | --- | --- | --- |
@@ -73,7 +73,7 @@ FEX connects its x86 decoder and custom IR to an Arm JIT and per-thread CPU fram
 
 In M-HT/SR’s native Darwin build for Septerra Core, the scripts combine per-title labels, external procedures and instruction replacements with generated code and native shims. Its Windows loader checks for i386 PE32. Its D translator emits LLVM functions with a CPU pointer, `fastcc` and `nounwind`, and can dispatch using a 32-bit guest stack. ADC and x87 handlers exist. The game sidecar skips MMX detection and bypasses selected MMX regions. General SSE/AVX, atomics, PE64 exception handling and x64 COM are unverified. The useful convention is to keep user-supplied hints traceable beside the binary. Running its bundled decoder tests or selecting its arm64 target would not test Forge’s AMD64 fixture. [Game inputs][sr-script] · [Metadata reader][sr-hints] · [IR and return ABI][sr-ir] · [x87][sr-x87] · [Title-specific replacements][sr-mmx] · [Bundled decoder tests][sr-tests]
 
-**Licensing and maintenance.** The permissive projects have separate dependency and notice files. Before copying any implementation, identify the license of the actual file and generated or linked runtime code. McSema’s AGPL headers, IDA dependency and frozen dependency set make source integration a separate licensing and maintenance decision for Apache-licensed Forge. Studying the behavior and writing a Forge fixture from a documented ISA rule requires no third-party code in the tree. The commit dates and CI runs above establish activity at the pin. Future support remains unverified.
+**Licensing and maintenance.** The permissive projects have separate dependency and notice files. Before copying any implementation, identify the license of the actual file and generated or linked runtime code. McSema’s AGPL headers, IDA dependency and frozen dependency set make source integration a separate licensing and maintenance decision for Forge. Studying the behavior and writing a Forge fixture from a documented ISA rule requires no third-party code in the tree. The commit dates and CI runs above establish activity at the pin. Future support remains unverified.
 
 ### Fit against Forge’s enabled fixtures
 
