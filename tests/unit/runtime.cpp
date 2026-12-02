@@ -13,7 +13,7 @@
 
 void testRuntimeMemory();
 void testRuntimeProcess();
-void testRuntimeConsoleProcess(const char *fatalObservations);
+void testRuntimeConsoleProcess();
 void testRuntimeWrite();
 void testRuntimeStartupInfo();
 void testRuntimePageProtection();
@@ -197,12 +197,7 @@ namespace {
     }
 } // namespace
 
-int main(int argc, char **argv) {
-    if (argc > 2) {
-        std::fputs("Usage: runtime_contract [windows-fatal-observations]\n", stderr);
-        return 1;
-    }
-
+int main() {
     forge_rt_instance *runtime = nullptr;
 
     if (forge_rt_create(FORGE_RT_ABI_VERSION, &runtime) != FORGE_RT_OK) {
@@ -213,7 +208,7 @@ int main(int argc, char **argv) {
     bool passed = sleepContract(runtime);
     testRuntimeMemory();
     testRuntimeProcess();
-    testRuntimeConsoleProcess(argv[1]);
+    testRuntimeConsoleProcess();
     testRuntimeWrite();
     testRuntimeStartupInfo();
     testRuntimePageProtection();

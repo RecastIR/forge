@@ -4,20 +4,18 @@ These captures use the same seven AMD64 console PEs on Windows Server 2022 and p
 
 ## Windows Server 2022
 
-The reference ran on Microsoft Windows Server 2022 Datacenter AMD64, build 20348, with English (United States) system MSVCRT version `7.0.20348.5756`, DLL SHA-256 `dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e`. The runner image was `win22` version `20261112.366.7`. Forge implements the stderr bytes observed on this backend. [Windows run](https://github.com/RecastIR/forge/actions/runs/44414787210) · [Microsoft CRT contract](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/amsg-exit)
+The original reference used Microsoft Windows Server 2022 Datacenter AMD64, build 20348, with English (United States) system MSVCRT version `7.0.20348.5756`, DLL SHA-256 `dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e`. Runner image `win22` version `20261112.366.7` produced Actions artifact 14477504752, SHA-256 `d2781aae0442c28d4ea9e2ccb479f19811a28e2090403c35ea7d36b4e6e53379`. [Original Windows run](https://github.com/RecastIR/forge/actions/runs/44414787210) · [Microsoft CRT contract](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/amsg-exit)
 
-| Argument | Status | Raw stderr with pipe or file redirection |
+| Argument | Status | Stderr with pipe or file redirection |
 | --- | ---: | --- |
-| 31 | 255 | `b"\r\nruntime error R6031\r\n- Attempt to initialize the CRT more than once.\nThis indicates a bug in your application.\r\n"` (114 bytes) |
-| 8 | 255 | `b"\r\nruntime error R6008\r\n- not enough space for arguments\r\n"` (57 bytes) |
-| −1 and −2147483648 | 255 | `b"\r\nruntime error "` (16 bytes, final space) |
+| 31 | 255 | R6031 with two explanatory lines |
+| 8 | 255 | R6008 with one explanatory line |
+| −1 and −2147483648 | 255 | `b"\r\nruntime error "` |
 | Unused import | 42 | Empty |
 
-All four fatal PEs produced empty stdout in redirected runs. Closing both output pipe readers before starting the child and providing invalid output handles also yielded 255. Those two setups have no readable guest output channel. The raw observation files retain the DWORD returned by `GetExitCodeProcess`.
+The fatal PEs emit no stdout. Invalid handles and closed pipe readers also yield 255. In the attached-console cases, redirecting both streams to pipes leaves the screen unchanged. Routing both streams to the console changes the screen and cursor. The independent `CONOUT$` control writes its own marker and moves the cursor to (15, 0). The observer also calls the system DLL for IDs 0 through 256, 32767, and 2147483647.
 
-With a real console and separate redirected streams the console cells and cursor stayed unchanged and the diagnostic still went to stderr. With both standard output handles pointing to the console, 31 left the cursor at (0, 4), 8 at (0, 3), and both negative IDs at (14, 1). The observer records twelve rows of UTF-16LE cells before and after each run, together with screen dimensions and exact cursor positions. The independent direct-`CONOUT$` control wrote `CONOUT control!` and moved the cursor to (15, 0) in both attached setups.
-
-The same observer also ran its own child process with an indirect call to the system DLL for every error ID from 0 through 256 and for 32767 and 2147483647. All returned 255 with empty stdout. Each observed stderr is stored under `sweep-<id>-pipe/stderr.bin`. That series includes the extra text for IDs 10, 120–122, 252 and 255, the bare LF inside multi-line messages, and the generic 16-byte output for unrecognized IDs. The archive also contains the original seven-PE observations and OS version records. Its SHA-256 matches the digest published for Actions artifact 14477504752, `d2781aae0442c28d4ea9e2ccb479f19811a28e2090403c35ea7d36b4e6e53379`. [Raw Windows artifact](windows-raw.zip)
+[The historical summary](windows-observations.json) derives from the original archive. It retains producer metadata, PE and observer hashes, exit DWORDs, readable-stream presence, exact fixture-owned stdout, stderr byte counts and hashes, framing, and console geometry, cursor positions, and cell hashes. Sweep arguments sharing the same observation are grouped. The original archive is no longer part of the current tree. To reproduce the summary from a separately retained original archive, use `python3 -B tests/differential/reference/amsg_exit.py historical-summary PATH_TO_ARCHIVE`. The conversion checks the original archive digest and cross-checks its byte fields against the separate capture files.
 
 ## Wine 8
 
@@ -31,15 +29,22 @@ b"\r\n\x1b[?25lruntime error R60\x1b[?25h\x1b[?25l31\x1b[?25h\r\n"
 
 The direct console control succeeded in both attached setups, including when the guest's own stdout and stderr pipes remained empty. In a detached run it reported the absence of a working console (status 78). The archive's `results.json` records all terminal bytes, exact guest stream bytes when readable, exit status, PE hashes and environment. The archive SHA-256 is `21402d5b79e7ed2d4912a98136583faed89b1fbb02017ad3b0febd255f2acf82`. [Raw Wine captures](wine-raw.zip)
 
-## Standalone ARM64 comparison
+## Exact and semantic compatibility
 
-On macOS ARM64 the four translated fatal PEs matched the Windows exit code and exact redirected bytes at guest image bases `0x140000000` and `0x170000000`. At both bases the unused import returned 42 with empty streams. The marker control wrote `M` and returned 42. The fatal marker variant exited 255 with the Windows diagnostic and empty stdout. Error 31 also matched Windows with file redirection, invalid handles and a disconnected pipe. The Wine test compares the original PEs with the separate Wine observations above. [Executable tests](../../../../integration/test_executable.py)
+| Field | Standalone Forge checks |
+| --- | --- |
+| Exit status, stdout, routing, and bytes outside an explanatory field | Exact, including the marker after the call, unknown IDs, the conventional math labels, and the fragments for 252 and 255 |
+| Diagnostic structure | Exact CRLF, bare LF, header, error code, and separators |
+| Explanatory fields for IDs 2, 8, 9, 10, 16–19, 24–28, 30–34 | Preserve the meaning and check the complete Forge output against explicit Forge wording |
+| Missing, invalid, disconnected, or partially writable stderr | Preserve routing, the existing termination result, and already-committed bytes |
 
-The `runtime_contract` test compares the managed process result and both output streams against the raw Windows files for all 259 sweep arguments and the two negative probes. It also exercises a fatal call followed by a fresh process, descriptor lifetime, signal-safety rejection, partial writes and invalid invocations. [CRT process tests](../../../../unit/runtime_console_process.cpp) · [Output and termination contract](../../../../../docs/runtime-architecture.md#fatal-crt-diagnostics)
+The standalone checks exercise the original PEs at their preferred and a rebased guest address. The managed `runtime_contract` test runs all 261 signed inputs, including the two negative probes, and exercises process isolation, descriptor lifetime, signal policy, partial writes and invalid invocations. Pending CRT stream data retains its ordering relative to the diagnostic. [Executable tests](../../../../integration/test_executable.py) · [Managed tests](../../../../unit/runtime_console_process.cpp)
+
+Hosted Windows CI reruns the original probes and the sweep on the recorded MSVCRT identity. It checks the macOS producer's PE manifest, the observer transfer, and every observed result against the historical summary. Only structured observations are uploaded. For CRT stream cases 36 and 37, CI checks exact binary records and stream fingerprints and keeps the raw bytes in scratch storage. The existing pinned Wine executable tests compare against the separate Wine observations exactly. [Distribution policy](../../../../../docs/runtime-architecture.md#third-party-source-and-distribution-policy)
 
 ## Reproduce
 
-Build the PEs from the Forge repository root with the pinned LLVM 23.1.5 tools. The generator uses `llvm-mc` for x86_64-pc-windows-msvc, `llvm-dlltool` for the import library, and `lld-link` with a console entry, `/nodefaultlib` and `/timestamp:0`. For the four direct fatal probes, the import lookup and address tables are at RVAs 0x2028 and 0x2038. Their sole import is `msvcrt.dll!_amsg_exit`. The unused control retains that import at IAT RVA 0x2040. The two marker variants additionally import `KERNEL32.dll!GetStdHandle` and `WriteFile`. Each reference archive contains a `results.json` with the SHA-256 of every original PE and the observer. The executable tests read their expected observations directly from that file. [Observer source](../../../reference/amsg-exit/capture.c) · [Capture script](../../../reference/amsg-exit/observe.py)
+Build the PEs from the Forge repository root with the pinned LLVM 23.1.5 tools. The generator uses `llvm-mc` for x86_64-pc-windows-msvc, `llvm-dlltool` for the import library, and `lld-link` with a console entry, `/nodefaultlib` and `/timestamp:0`. For the four direct fatal probes, the import lookup and address tables are at RVAs 0x2028 and 0x2038. Their sole import is `msvcrt.dll!_amsg_exit`. The unused control retains that import at IAT RVA 0x2040. The two marker variants additionally import `KERNEL32.dll!GetStdHandle` and `WriteFile`. The reference records the SHA-256 of every original PE and the observer. The shared observer gained abort modes after the original capture. The hosted verifier records the current observer's source and binary digests separately from the historical identity. [Observer source](../../../reference/amsg-exit/capture.c) · [Capture script](../../../reference/amsg-exit/observe.py)
 
 ```sh
 make fixtures
@@ -56,7 +61,7 @@ docker run --rm --network none --platform linux/amd64 --user "$(id -u):$(id -g)"
 shasum -a 256 "$probe_dir"/*.exe
 ```
 
-On a Windows AMD64 host, copy that directory and run `python observe.py --sweep` from it. Start in a fresh directory each time. The executable input hashes must match `pe_sha256` in the captured JSON. The file `raw/results.json` describes each invocation. Pipe/file payloads, screen cells and exit observations are stored separately.
+For a private raw capture, copy the probe directory onto a Windows AMD64 host with the recorded MSVCRT and run `python -B observe.py --sweep` from that directory. Use a fresh directory each time and check the PE hashes against the historical summary. The command keeps pipe and file payloads, screen cells, and exact exit observations under `raw/` with the original capture layout. Keep this directory out of commits, public logs, and distributable artifacts. The hosted `amsg_exit.py verify-windows` command runs the same observer in temporary storage and writes only the checked summary.
 
 For the Wine capture, use the same PE directory and prepared reference image. The startup command warms the Wine prefix before timed observations. The child inherits a controlling PTY only in the two terminal scenarios. Use a fresh container name for each run.
 

@@ -9,8 +9,12 @@ import sys
 import tempfile
 
 
+def stream_digest(data):
+    return f"{len(data)} bytes sha256={hashlib.sha256(data).hexdigest()}"
+
+
 def summarize(data):
-    return data.hex() if len(data) < 64 else f"{len(data)} bytes sha256={hashlib.sha256(data).hexdigest()}"
+    return data.hex() if len(data) < 64 else stream_digest(data)
 
 
 def evidence(backend):
@@ -74,6 +78,16 @@ def stream_observation(case, status, stdout, stderr, expected, wine):
                 notice.startswith(b"wine: Unhandled page fault on ")):
             raise ValueError("unexpected bytes at Wine debugger boundary")
         row["output"] = "wine page fault"
+    elif not wine and case in (36, 37):
+        # Both selectors emit R6008 on stderr. In case 36 stderr holds the records
+        # and the message follows them. In case 37 stderr is the other stream.
+        row["output"] = stream_digest(output)
+        if case == 36:
+            row["log_suffix"] = stream_digest(suffix)
+        elif suffix:
+            raise ValueError("unexpected bytes after fatal CRT stream records")
+        else:
+            row["log_suffix"] = ""
     elif case // 2 == 18:
         row["log_suffix"] = suffix.hex()
     elif suffix:
@@ -110,17 +124,32 @@ def observe(directory, destination, wine=None):
         for case in range(48):
             args = [f"{case:02}"]
             prefix = destination / f"{redirect}-{case:02}"
-            out, err = prefix.with_suffix(".stdout"), prefix.with_suffix(".stderr")
-            if redirect == "file":
-                with out.open("wb") as stdout, err.open("wb") as stderr:
-                    run = launch(pe, args, wine, stdout=stdout, stderr=stderr)
+            if not wine and case in (36, 37):
+                # Raw Microsoft diagnostics stay in memory or anonymous scratch files,
+                # outside both the upload directory and failure output.
+                if redirect == "file":
+                    with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+                        run = launch(pe, args, wine, stdout=out, stderr=err)
+                        out.seek(0)
+                        err.seek(0)
+                        stdout, stderr = out.read(), err.read()
+                else:
+                    run = launch(pe, args, wine, capture_output=True)
+                    stdout, stderr = run.stdout, run.stderr
             else:
-                run = launch(pe, args, wine, capture_output=True)
-                out.write_bytes(run.stdout)
-                err.write_bytes(run.stderr)
+                out, err = prefix.with_suffix(".stdout"), prefix.with_suffix(".stderr")
+                if redirect == "file":
+                    with out.open("wb") as stdout, err.open("wb") as stderr:
+                        run = launch(pe, args, wine, stdout=stdout, stderr=stderr)
+                    stdout, stderr = out.read_bytes(), err.read_bytes()
+                else:
+                    run = launch(pe, args, wine, capture_output=True)
+                    stdout, stderr = run.stdout, run.stderr
+                    out.write_bytes(stdout)
+                    err.write_bytes(stderr)
             status = run.returncode & 0xffffffff
             try:
-                row = stream_observation(case, status, out.read_bytes(), err.read_bytes(),
+                row = stream_observation(case, status, stdout, stderr,
                                          expected["cases"][args[0]], wine)
             except ValueError as exc:
                 raise ValueError(f"{prefix.name}: {exc}") from exc

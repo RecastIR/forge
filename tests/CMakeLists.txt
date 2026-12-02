@@ -46,13 +46,7 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   endforeach()
 
   if(BUILD_TESTING)
-    set(amsg_archive "${CMAKE_CURRENT_SOURCE_DIR}/differential/fixtures/startup/amsg-exit/windows-raw.zip")
-    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${amsg_archive}")
-    file(SHA256 "${amsg_archive}" amsg_digest)
-    set(amsg_observations "${CMAKE_CURRENT_BINARY_DIR}/amsg-exit/${amsg_digest}")
-    file(ARCHIVE_EXTRACT INPUT "${amsg_archive}" DESTINATION "${amsg_observations}"
-      PATTERNS "sweep-*-pipe/*" "-1-pipe/*" "-2147483648-pipe/*")
-    add_test(NAME runtime_contract COMMAND runtime_contract "${amsg_observations}")
+    add_test(NAME runtime_contract COMMAND runtime_contract)
     add_test(NAME runtime_process_admission COMMAND runtime_process_admission)
     add_test(NAME runtime_sleep_adapter COMMAND runtime_sleep_adapter)
     set_tests_properties(runtime_contract runtime_process_admission runtime_sleep_adapter PROPERTIES TIMEOUT 60)
@@ -288,6 +282,8 @@ add_test(NAME windows_fixture_shape COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_fixture_shape.py")
 add_test(NAME windows_reference_runner COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_runner.py")
+add_test(NAME windows_fatal_reference COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_amsg_exit.py")
 add_test(NAME windows_differential_runner COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_differential.py")
 add_test(NAME differential_coverage COMMAND "${Python3_EXECUTABLE}" -B

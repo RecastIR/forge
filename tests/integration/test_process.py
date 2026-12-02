@@ -15,7 +15,7 @@ STACK_END = 0x70001000
 ENTRY_RSP = STACK_END - 40
 READ, WRITE = 1, 2
 OVERFLOW, UNMAPPED, PERMISSION, STACK = 1, 2, 3, 4
-R6008 = b"\r\nruntime error R6008\r\n- not enough space for arguments\r\n"
+R6008 = b"\r\nruntime error R6008\r\n- Argument storage allocation failed\r\n"
 
 
 def run(*args):

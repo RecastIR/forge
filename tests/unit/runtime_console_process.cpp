@@ -5,14 +5,13 @@
 #include <forge/process.h>
 #include <forge/service_signature.h>
 
+#include <algorithm>
 #include <cerrno>
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <fcntl.h>
-#include <filesystem>
-#include <fstream>
 #include <iterator>
 #include <memory>
 #include <optional>
@@ -26,6 +25,7 @@
 #include <sys/socket.h>
 #include <thread>
 #include <unistd.h>
+#include <utility>
 
 namespace {
     void require(bool ok, const char *expression, int line) {
@@ -287,21 +287,6 @@ namespace {
         }
 
         return std::fgetc(file) == EOF && std::feof(file) && !std::ferror(file);
-    }
-
-    std::string readObservation(const std::filesystem::path &path) {
-        std::ifstream input(path, std::ios::binary | std::ios::ate);
-        const std::streamoff size = input.tellg();
-
-        if (size >= 0) {
-            std::string bytes(static_cast<size_t>(size), '\0');
-            if (input.seekg(0) && input.read(bytes.data(), size)) {
-                return bytes;
-            }
-        }
-
-        std::fprintf(stderr, "Cannot read Windows observation %s\n", path.c_str());
-        std::abort();
     }
 
     constexpr auto scanLimit = forge::win64::crtPutsScanLimit;
@@ -823,7 +808,7 @@ namespace {
         const auto result = run(fatal);
         REQUIRE(result.kind == FORGE_RT_EXIT_PROCESS && result.value == 255);
         REQUIRE(fileContentsEqual(
-            err.get(), "\r\nruntime error R6008\r\n- not enough space for arguments\r\nG"));
+            err.get(), "\r\nruntime error R6008\r\n- Argument storage allocation failed\r\nG"));
 
         int ends[2];
         REQUIRE(pipe(ends) == 0 && close(ends[0]) == 0);
@@ -843,9 +828,47 @@ namespace {
         REQUIRE(sigaction(SIGPIPE, &previous, nullptr) == 0 && close(ends[1]) == 0);
     }
 
-    void checkFatalObservation(const std::filesystem::path &observations, int32_t errorNumber) {
-        const std::string prefix = errorNumber < 0 ? "" : "sweep-";
-        const auto directory = observations / (prefix + std::to_string(errorNumber) + "-pipe");
+    // Expected Forge diagnostics. Only the explanatory fields differ from Windows.
+    constexpr std::string_view fatalPrefix = "\r\nruntime error ";
+    constexpr std::string_view fatal31 =
+        "\r\nruntime error R6031\r\n- Duplicate CRT initialization.\n"
+        "Check the application's startup path.\r\n";
+
+    std::string_view expectedFatalSuffix(int32_t errorNumber) {
+        using Message = std::pair<int32_t, std::string_view>;
+        constexpr Message messages[]{
+            {2, "R6002\r\n- Missing floating-point runtime support\r\n"},
+            {8, "R6008\r\n- Argument storage allocation failed\r\n"},
+            {9, "R6009\r\n- Environment storage allocation failed\r\n"},
+            {10, "\r\nThe application ended through a fatal CRT path.\n"
+                 "Ask the application vendor for help.\r\n"},
+            {16, "R6016\r\n- Thread data allocation failed\r\n"},
+            {17, "R6017\r\n- CRT thread synchronization failed\r\n"},
+            {18, "R6018\r\n- CRT heap operation failed\r\n"},
+            {19, "R6019\r\n- Console device open failed\r\n"},
+            {24, "R6024\r\n- Exit-handler table allocation failed\r\n"},
+            {25, "R6025\r\n- Call to a pure virtual function\r\n"},
+            {26, "R6026\r\n- Standard I/O setup ran out of memory\r\n"},
+            {27, "R6027\r\n- Low-level I/O setup ran out of memory\r\n"},
+            {28, "R6028\r\n- CRT heap setup failed\r\n"},
+            {30, "R6030\r\n- CRT used before initialization\r\n"},
+            {31, fatal31.substr(fatalPrefix.size())},
+            {32, "R6032\r\n- Locale data allocation failed\r\n"},
+            {33, "R6033\r\n- MSIL ran during native startup.\n"
+                 "Move managed calls out of native constructors and DllMain.\r\n"},
+            {34, "R6034\r\nInvalid C runtime load.\n"
+                 "Check how the application loads its runtime.\r\n"},
+            {120, "DOMAIN error\r\n"},
+            {121, "SING error\r\n"},
+            {122, "TLOSS error\r\n"},
+            {252, "\r\n"},
+            {255, "runtime error "},
+        };
+        const auto message = std::ranges::find(messages, errorNumber, &Message::first);
+        return message == std::end(messages) ? std::string_view{} : message->second;
+    }
+
+    void checkFatalDiagnostic(int32_t errorNumber) {
         std::unique_ptr<FILE, decltype(&std::fclose)> out(std::tmpfile(), std::fclose);
         std::unique_ptr<FILE, decltype(&std::fclose)> err(std::tmpfile(), std::fclose);
         REQUIRE(out && err);
@@ -857,18 +880,18 @@ namespace {
 
         const auto compare = [&](const char *field, bool matches) {
             if (!matches) {
-                std::fprintf(stderr, "_amsg_exit(%d) %s differs from Windows capture %s\n",
-                             errorNumber, field, directory.c_str());
+                std::fprintf(stderr, "_amsg_exit(%d) unexpected %s\n", errorNumber, field);
                 std::abort();
             }
         };
-        const auto exit = "exit=" + std::to_string(result.value) + "\n";
         compare("exit", result.kind == FORGE_RT_EXIT_PROCESS && result.status == FORGE_RT_OK &&
                             result.fault == 0 && result.memory.address == 0 &&
                             result.memory.access == 0 && result.memory.reason == 0 &&
-                            exit == readObservation(directory / "observation.txt"));
-        compare("stdout", fileContentsEqual(out.get(), readObservation(directory / "stdout.bin")));
-        compare("stderr", fileContentsEqual(err.get(), readObservation(directory / "stderr.bin")));
+                            result.value == 255);
+        compare("stdout", fileContentsEqual(out.get(), ""));
+        std::string expected(fatalPrefix);
+        expected += expectedFatalSuffix(errorNumber);
+        compare("stderr", fileContentsEqual(err.get(), expected));
     }
 
     void checkFatalProcessIsolation(int32_t errorNumber, std::string_view message) {
@@ -1537,19 +1560,15 @@ namespace {
     }
 } // namespace
 
-void testRuntimeConsoleProcess(const char *fatalObservations) {
-    constexpr std::string_view fatal31 =
-        "\r\nruntime error R6031\r\n- Attempt to initialize the CRT more than once.\n"
-        "This indicates a bug in your application.\r\n";
+void testRuntimeConsoleProcess() {
     checkFatalProcessIsolation(31, fatal31);
-    if (fatalObservations) {
-        for (int32_t number = 0; number <= 256; ++number) {
-            checkFatalObservation(fatalObservations, number);
-        }
 
-        for (const int32_t number : {32767, INT32_MAX, -1, INT32_MIN}) {
-            checkFatalObservation(fatalObservations, number);
-        }
+    for (int32_t number = 0; number <= 256; ++number) {
+        checkFatalDiagnostic(number);
+    }
+
+    for (const int32_t number : {32767, INT32_MAX, -1, INT32_MIN}) {
+        checkFatalDiagnostic(number);
     }
 
     checkStreamIdentity();

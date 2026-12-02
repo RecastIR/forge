@@ -468,6 +468,7 @@ jobs:
   windows-fixtures:
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
+      amsg_observer_sha256: ${{ steps.amsg_observer.outputs.sha256 }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -483,6 +484,24 @@ jobs:
       - name: Build reproducible PEs, capture references, and verify Wine boundaries
         id: verify
         run: ./tools/test-forge.sh --references
+      - name: Build the fatal CRT observer with the pinned MinGW toolchain
+        id: amsg_observer
+        run: |
+          image=$(python3 -B tests/differential/fixture_images.py --id toolchain)
+          mkdir -p "$RUNNER_TEMP/amsg-observer"
+          docker run --rm --pull never --network none --platform linux/amd64 --user "$(id -u):$(id -g)" \
+            -v "$PWD/tests/differential/reference/amsg-exit:/source:ro" \
+            -v "$RUNNER_TEMP/amsg-observer:/output" -w /source "$image" \
+            x86_64-w64-mingw32-gcc-win32 -std=c11 -O2 -Wall -Wextra -Werror \
+            -static -Wl,--no-insert-timestamp capture.c -o /output/capture.exe
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/amsg-observer/capture.exe" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amsg-observer
+          path: ${{ runner.temp }}/amsg-observer/capture.exe
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
       - name: Transfer matching validated inputs
         uses: actions/upload-artifact@v4
         with:
@@ -520,6 +539,10 @@ jobs:
         with:
           name: windows-x64-inputs
           path: build
+      - uses: actions/download-artifact@v4
+        with:
+          name: amsg-observer
+          path: amsg-observer
       - name: Observe integer, CRT, page protection and startup behavior on Windows x64
         id: verify
         shell: bash
@@ -528,6 +551,8 @@ jobs:
           echo "cmp16mi=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-app-type executables
           echo "app_type=success" >> "$GITHUB_OUTPUT"
+          python -B tests/differential/reference/amsg_exit.py verify-windows executables amsg-observer/capture.exe "$AMSG_OBSERVER_SHA256" amsg-windows-observations.json
+          echo "amsg_exit=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-bounded-call executables
           echo "bounded_call=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-guest-buffers executables
@@ -552,12 +577,15 @@ jobs:
           echo "startup=success" >> "$GITHUB_OUTPUT"
         env:
           PE_MANIFEST_SHA256: ${{ needs.macos-dev.outputs.executable_inputs_sha256 }}
+          AMSG_OBSERVER_SHA256: ${{ needs.windows-fixtures.outputs.amsg_observer_sha256 }}
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: windows-crt-stream-observations
-          path: stream-observations
+          path: |
+            stream-observations
+            amsg-windows-observations.json
           if-no-files-found: error
 
   windows-executable-reference:

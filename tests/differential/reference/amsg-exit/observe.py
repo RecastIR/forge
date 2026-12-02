@@ -61,9 +61,10 @@ def main():
             errors.append(f"{directory}: launcher timeout")
             return {"error": "launcher timeout"}
         if result.returncode:
-            diagnostic = result.stderr.decode("utf-8", "backslashreplace")
-            errors.append(f"{directory}: launcher exit {result.returncode}: {diagnostic}")
-            return {"error": diagnostic, "launcher_exit": result.returncode}
+            errors.append(f"{directory}: launcher exit {result.returncode}")
+            directory.mkdir(exist_ok=True)
+            (directory / "launcher-stderr.bin").write_bytes(result.stderr)
+            return {"launcher_exit": result.returncode}
         info = (directory / "observation.txt").read_text()
         match = re.search(r"^exit=(\d+)$", info, re.M)
         if not match:
@@ -92,7 +93,7 @@ def main():
         observations = aggregate["cases"][label] = {}
         for mode in ("pipe", "file", "invalid", "broken-pipe", "console-pipe", "console"):
             observations[mode] = observe(label, program, mode)
-        print(label, observations["pipe"], flush=True)
+        print(f"{label}: recorded {len(observations)} capture modes", flush=True)
     for label in ("marker-control", "marker-fatal"):
         aggregate["cases"][label] = {"pipe": observe(label, "crt-amsg-" + label + ".exe", "pipe")}
     aggregate["cases"]["console-control"] = {mode: observe("control", "capture.exe", mode, ["--marker"])

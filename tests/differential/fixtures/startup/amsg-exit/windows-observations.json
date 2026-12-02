@@ -1,0 +1,1170 @@
+{
+  "source_archive": {
+    "sha256": "d2781aae0442c28d4ea9e2ccb479f19811a28e2090403c35ea7d36b4e6e53379",
+    "actions_artifact": 14477504752
+  },
+  "environment": {
+    "actions_attempt": "1",
+    "actions_run": "44414787210",
+    "architecture": "AMD64",
+    "dll": "C:\\Windows\\System32\\msvcrt.dll",
+    "dll_sha256": "dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e",
+    "host": "Windows-2022Server-10.0.20348-SP0",
+    "image": "win22",
+    "image_version": "20261112.366.7",
+    "user_ui_language": 1033
+  },
+  "pe_sha256": {
+    "capture.exe": "00bda3ae5256432ac84a17cf614e48aa11af8ba00b53a961a856c6d8e8e37264",
+    "crt-amsg-exit--1.exe": "9310a1f0b0aa8abec073bb4c1cd9655d42f4b8d596a00941212ef33b9dc902bd",
+    "crt-amsg-exit--2147483648.exe": "716a0cdeb80b2d6f5caac35b7ebcbe901338ee11d411f8a25cbeefa9dca80628",
+    "crt-amsg-exit-31.exe": "5e947d75ae8b57391409dd74f50917d1ed1768b7629e767f51828812be5914ab",
+    "crt-amsg-exit-8.exe": "426029371f0d5f583e2a61a78335bf14accc378878f1cdba90ca27231a2a1ace",
+    "crt-amsg-exit-unused.exe": "8568ac5d0d2a90b857041c67b3d1919a3c25c441ed26ef8feddcc52517832614",
+    "crt-amsg-marker-control.exe": "0cc16931e6c813d5ffc45a32650f7e9185d4a63807b870b8f0c21c1f9d7c766f",
+    "crt-amsg-marker-fatal.exe": "de43ee66c31adf91dfd654aa559cfde2c30011b3118749d0165f6a1aabb2dcfe"
+  },
+  "observations": {
+    "cases": {
+      "-1": {
+        "broken-pipe": {
+          "exit_code": 255
+        },
+        "console": {
+          "exit_code": 255,
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              14,
+              1
+            ],
+            "raw_sha256": "2954644e68cdfa814e56cd85afad5673b24a72e90fb1271b554721a178f443be"
+          }
+        },
+        "console-pipe": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 16,
+            "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f"
+          },
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          }
+        },
+        "file": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 16,
+            "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f"
+          }
+        },
+        "invalid": {
+          "exit_code": 255
+        },
+        "pipe": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 16,
+            "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f"
+          }
+        }
+      },
+      "-2147483648": {
+        "broken-pipe": {
+          "exit_code": 255
+        },
+        "console": {
+          "exit_code": 255,
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              14,
+              1
+            ],
+            "raw_sha256": "2954644e68cdfa814e56cd85afad5673b24a72e90fb1271b554721a178f443be"
+          }
+        },
+        "console-pipe": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 16,
+            "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f"
+          },
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          }
+        },
+        "file": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 16,
+            "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f"
+          }
+        },
+        "invalid": {
+          "exit_code": 255
+        },
+        "pipe": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 16,
+            "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f"
+          }
+        }
+      },
+      "31": {
+        "broken-pipe": {
+          "exit_code": 255
+        },
+        "console": {
+          "exit_code": 255,
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              4
+            ],
+            "raw_sha256": "097f87ee57a79cd1619681407be5f018c05e2db823a8406e6eb71f27df0df4c5"
+          }
+        },
+        "console-pipe": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 114,
+            "sha256": "65fe988a17de15cb6522b25f978796778efe350cf5defd3be957cb7467677ee5"
+          },
+          "stderr_frame": {
+            "header_hex": "0d0a72756e74696d65206572726f722052363033310d0a2d20",
+            "line_endings": [
+              "lf",
+              "crlf"
+            ]
+          },
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          }
+        },
+        "file": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 114,
+            "sha256": "65fe988a17de15cb6522b25f978796778efe350cf5defd3be957cb7467677ee5"
+          },
+          "stderr_frame": {
+            "header_hex": "0d0a72756e74696d65206572726f722052363033310d0a2d20",
+            "line_endings": [
+              "lf",
+              "crlf"
+            ]
+          }
+        },
+        "invalid": {
+          "exit_code": 255
+        },
+        "pipe": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 114,
+            "sha256": "65fe988a17de15cb6522b25f978796778efe350cf5defd3be957cb7467677ee5"
+          },
+          "stderr_frame": {
+            "header_hex": "0d0a72756e74696d65206572726f722052363033310d0a2d20",
+            "line_endings": [
+              "lf",
+              "crlf"
+            ]
+          }
+        }
+      },
+      "8": {
+        "broken-pipe": {
+          "exit_code": 255
+        },
+        "console": {
+          "exit_code": 255,
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              3
+            ],
+            "raw_sha256": "75917d5d084ed37e298d9b6e53f958f46d25bfab0fb91681ed8829213dc3079e"
+          }
+        },
+        "console-pipe": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 57,
+            "sha256": "af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7"
+          },
+          "stderr_frame": {
+            "header_hex": "0d0a72756e74696d65206572726f722052363030380d0a2d20",
+            "line_endings": [
+              "crlf"
+            ]
+          },
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          }
+        },
+        "file": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 57,
+            "sha256": "af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7"
+          },
+          "stderr_frame": {
+            "header_hex": "0d0a72756e74696d65206572726f722052363030380d0a2d20",
+            "line_endings": [
+              "crlf"
+            ]
+          }
+        },
+        "invalid": {
+          "exit_code": 255
+        },
+        "pipe": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 57,
+            "sha256": "af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7"
+          },
+          "stderr_frame": {
+            "header_hex": "0d0a72756e74696d65206572726f722052363030380d0a2d20",
+            "line_endings": [
+              "crlf"
+            ]
+          }
+        }
+      },
+      "console-control": {
+        "console": {
+          "exit_code": 77,
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              15,
+              0
+            ],
+            "raw_sha256": "1af13b4fa4fa9622a4b16621d2d71a253e86ec167f7a130254962dd51b387383"
+          }
+        },
+        "console-pipe": {
+          "exit_code": 77,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              15,
+              0
+            ],
+            "raw_sha256": "1af13b4fa4fa9622a4b16621d2d71a253e86ec167f7a130254962dd51b387383"
+          }
+        },
+        "pipe": {
+          "exit_code": 78,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "marker-control": {
+        "pipe": {
+          "exit_code": 42,
+          "stdout_hex": "4d",
+          "stderr": {
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "marker-fatal": {
+        "pipe": {
+          "exit_code": 255,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 114,
+            "sha256": "65fe988a17de15cb6522b25f978796778efe350cf5defd3be957cb7467677ee5"
+          },
+          "stderr_frame": {
+            "header_hex": "0d0a72756e74696d65206572726f722052363033310d0a2d20",
+            "line_endings": [
+              "lf",
+              "crlf"
+            ]
+          }
+        }
+      },
+      "unused": {
+        "broken-pipe": {
+          "exit_code": 42
+        },
+        "console": {
+          "exit_code": 42,
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          }
+        },
+        "console-pipe": {
+          "exit_code": 42,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "before": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          },
+          "after": {
+            "screen_size": [
+              120,
+              9001
+            ],
+            "cursor": [
+              0,
+              0
+            ],
+            "raw_sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27"
+          }
+        },
+        "file": {
+          "exit_code": 42,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "invalid": {
+          "exit_code": 42
+        },
+        "pipe": {
+          "exit_code": 42,
+          "stdout_hex": "",
+          "stderr": {
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    "error_id_sweep": [
+      {
+        "arguments": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          11,
+          12,
+          13,
+          14,
+          15,
+          20,
+          21,
+          22,
+          23,
+          29,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          253,
+          254,
+          256,
+          32767,
+          2147483647
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 16,
+          "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f"
+        }
+      },
+      {
+        "arguments": [
+          2
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 60,
+          "sha256": "e9fd0ee937eab5cffd922d9927fbdccb4340e0b30e49f08c8fd57a209f1324ac"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363030320d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          8
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 57,
+          "sha256": "af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363030380d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          9
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 59,
+          "sha256": "e264220ae87c772aeff2a7b718fb5bc24add6882498671d793126b98f0995d57"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363030390d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          10
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 165,
+          "sha256": "7996c56d3c6850ecae3ba1d087855fbc9c80ca849934e4af8fb62f7643b62003"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f72200d0a",
+          "line_endings": [
+            "lf",
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          16
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 59,
+          "sha256": "ba05bf188e939085d91dc32b006379ecc2d5cb210002f3becd46c0da7fd6928c"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363031360d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          17
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 60,
+          "sha256": "877044461614b187beba7222f5a1154714af7f18eef5aeab683e9de856782996"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363031370d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          18
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 48,
+          "sha256": "980f6fedff450feb75b98e3b787fd9f3ae3311050bb3447609881268cb609157"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363031380d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          19
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 56,
+          "sha256": "088246bf43ac44d4557d47d2801710619f76f5fa7db66f9d1679dbf7f3c014cb"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363031390d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          24
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 68,
+          "sha256": "5820fa231b3dfe5118b343050565fcac8ac59f3e0e9268ec45f41ab211e2bb76"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363032340d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          25
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 53,
+          "sha256": "c094a4565d3ec700b1260f582c6cd83c3c423442fec318a0276708b3fd910872"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363032350d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          26
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 68,
+          "sha256": "e08b962dc3dcb3284533edd677aee8e81c4bc738b875ea27af75567f7ffe7c8e"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363032360d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          27
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 68,
+          "sha256": "66c489dc2d7b421b11cc1d20af2c85189c0ae063205b5c686a22207751011af6"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363032370d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          28
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 52,
+          "sha256": "c6e57faf44c24fefca01b8dc21f8f9354b8861b5caa7695a3142046ceddcaa02"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363032380d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          30
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 46,
+          "sha256": "51451e6fb3ac47496a284a080b2207cfed90958a52672feb1e63ac96ea729bc9"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363033300d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          31
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 114,
+          "sha256": "65fe988a17de15cb6522b25f978796778efe350cf5defd3be957cb7467677ee5"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363033310d0a2d20",
+          "line_endings": [
+            "lf",
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          32
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 66,
+          "sha256": "78766f2156a16bb5ad8f53a86a470225e4a2edff7c6596e30bceedd126a3cacf"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363033320d0a2d20",
+          "line_endings": [
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          33
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 262,
+          "sha256": "420f8d96643c6e976859b7d1c77980fc63dd266b90a0c0312e002ba9431cace3"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363033330d0a2d20",
+          "line_endings": [
+            "lf",
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          34
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 170,
+          "sha256": "141ba8ae0098251e18164f24d43c34fe7b3567f918e7f085e258f3974f613662"
+        },
+        "stderr_frame": {
+          "header_hex": "0d0a72756e74696d65206572726f722052363033340d0a",
+          "line_endings": [
+            "lf",
+            "crlf"
+          ]
+        }
+      },
+      {
+        "arguments": [
+          120
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 30,
+          "sha256": "20fde311ccadb43b7518183f365935c263e8657ad6b4d90bdb15fbbf0ac2d962"
+        }
+      },
+      {
+        "arguments": [
+          121
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 28,
+          "sha256": "234835640c62f566d163b6be42edce360ae09a055b63fe1c35bdc7565977bfaa"
+        }
+      },
+      {
+        "arguments": [
+          122
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 29,
+          "sha256": "140dcbb63f90e93230206e1d13158f9c6e10e893abac7474ff101b06e9d115d2"
+        }
+      },
+      {
+        "arguments": [
+          252
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 18,
+          "sha256": "c7de2c2cd7d0637aa0f1612158f9b33389fc256a4e90f0e98cd92d74b67d32e2"
+        }
+      },
+      {
+        "arguments": [
+          255
+        ],
+        "exit_code": 255,
+        "stdout_hex": "",
+        "stderr": {
+          "size": 30,
+          "sha256": "78abf033f3a8299e5a531a758e6e8ab23fbb1a6ff84cc0ae988e55cd7e40ff95"
+        }
+      }
+    ]
+  }
+}

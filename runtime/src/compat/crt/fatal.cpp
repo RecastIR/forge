@@ -9,57 +9,50 @@
 using namespace forge::runtime;
 
 namespace {
-    // Exact redirected stderr bytes from Microsoft's legacy Windows MSVCRT. The Forge
-    // license grant covers the surrounding implementation. See the third-party source
-    // and distribution policy in docs/runtime-architecture.md for the text's provenance.
-    // Some messages contain a bare LF between sentences. An empty view denotes an
-    // unknown identifier.
+    // Keep the observed MSVCRT framing and identifiers around Forge's explanatory text.
+    // An empty view denotes an unknown identifier.
     constexpr std::string_view fatalMessage(int32_t errorNumber) noexcept {
         switch (errorNumber) {
         case 2:
-            return "\r\nruntime error R6002\r\n- floating point support not loaded\r\n";
+            return "\r\nruntime error R6002\r\n- Missing floating-point runtime support\r\n";
         case 8:
-            return "\r\nruntime error R6008\r\n- not enough space for arguments\r\n";
+            return "\r\nruntime error R6008\r\n- Argument storage allocation failed\r\n";
         case 9:
-            return "\r\nruntime error R6009\r\n- not enough space for environment\r\n";
+            return "\r\nruntime error R6009\r\n- Environment storage allocation failed\r\n";
         case 10:
-            return "\r\nruntime error \r\nThis application has requested the Runtime to terminate "
-                   "it in an unusual way.\nPlease contact the application's support team for more "
-                   "information.\r\n";
+            return "\r\nruntime error \r\nThe application ended through a fatal CRT path.\n"
+                   "Ask the application vendor for help.\r\n";
         case 16:
-            return "\r\nruntime error R6016\r\n- not enough space for thread data\r\n";
+            return "\r\nruntime error R6016\r\n- Thread data allocation failed\r\n";
         case 17:
-            return "\r\nruntime error R6017\r\n- unexpected multithread lock error\r\n";
+            return "\r\nruntime error R6017\r\n- CRT thread synchronization failed\r\n";
         case 18:
-            return "\r\nruntime error R6018\r\n- unexpected heap error\r\n";
+            return "\r\nruntime error R6018\r\n- CRT heap operation failed\r\n";
         case 19:
-            return "\r\nruntime error R6019\r\n- unable to open console device\r\n";
+            return "\r\nruntime error R6019\r\n- Console device open failed\r\n";
         case 24:
-            return "\r\nruntime error R6024\r\n- not enough space for _onexit/atexit table\r\n";
+            return "\r\nruntime error R6024\r\n- Exit-handler table allocation failed\r\n";
         case 25:
-            return "\r\nruntime error R6025\r\n- pure virtual function call\r\n";
+            return "\r\nruntime error R6025\r\n- Call to a pure virtual function\r\n";
         case 26:
-            return "\r\nruntime error R6026\r\n- not enough space for stdio initialization\r\n";
+            return "\r\nruntime error R6026\r\n- Standard I/O setup ran out of memory\r\n";
         case 27:
-            return "\r\nruntime error R6027\r\n- not enough space for lowio initialization\r\n";
+            return "\r\nruntime error R6027\r\n- Low-level I/O setup ran out of memory\r\n";
         case 28:
-            return "\r\nruntime error R6028\r\n- unable to initialize heap\r\n";
+            return "\r\nruntime error R6028\r\n- CRT heap setup failed\r\n";
         case 30:
-            return "\r\nruntime error R6030\r\n- CRT not initialized\r\n";
+            return "\r\nruntime error R6030\r\n- CRT used before initialization\r\n";
         case 31:
-            return "\r\nruntime error R6031\r\n- Attempt to initialize the CRT more than once.\n"
-                   "This indicates a bug in your application.\r\n";
+            return "\r\nruntime error R6031\r\n- Duplicate CRT initialization.\n"
+                   "Check the application's startup path.\r\n";
         case 32:
-            return "\r\nruntime error R6032\r\n- not enough space for locale information\r\n";
+            return "\r\nruntime error R6032\r\n- Locale data allocation failed\r\n";
         case 33:
-            return "\r\nruntime error R6033\r\n- Attempt to use MSIL code from this assembly "
-                   "during native code initialization\nThis indicates a bug in your application. "
-                   "It is most likely the result of calling an MSIL-compiled (/clr) function from "
-                   "a native constructor or from DllMain.\r\n";
+            return "\r\nruntime error R6033\r\n- MSIL ran during native startup.\n"
+                   "Move managed calls out of native constructors and DllMain.\r\n";
         case 34:
-            return "\r\nruntime error R6034\r\nAn application has made an attempt to load the C "
-                   "runtime library incorrectly.\nPlease contact the application's support team "
-                   "for more information.\r\n";
+            return "\r\nruntime error R6034\r\nInvalid C runtime load.\n"
+                   "Check how the application loads its runtime.\r\n";
         case 120:
             return "\r\nruntime error DOMAIN error\r\n";
         case 121:

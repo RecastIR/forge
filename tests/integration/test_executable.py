@@ -15,6 +15,9 @@ from zipfile import ZipFile
 
 from pe_layout import Layout
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential/reference"))
+from amsg_exit import byte_identity, forge_stderr, windows_evidence
+
 MODE, fixture_dir, *tools = sys.argv[1:]
 NATIVE_SUITES = {"native": ("Native", "Console"), "native_executable": ("Native",), "native_console": ("Console",)}
 if MODE == "compiler":
@@ -39,6 +42,8 @@ APP_TYPE_RECORD = b"".join(struct.pack("<II", 700 + offset, 100 + offset) for of
 APP_TYPE_RETURN = (42, APP_TYPE_RECORD, b"")
 AMSG_CASES = ("31", "8", "-1", "-2147483648", "unused")
 AMSG_MARKERS = ("marker-control", "marker-fatal")
+AMSG_ARGUMENTS = {"exit-31": 31, "exit-8": 8, "exit--1": -1, "exit--2147483648": -2147483648,
+                  "exit-unused": None, "marker-control": None, "marker-fatal": 31}
 # Handler exports passed to __setusermatherr by each translated prefix. None clears it.
 MATHERR_CALLS = {"install": ("handler_a",), "replace": ("handler_a", "handler_b"),
                  "clear": ("handler_a", "handler_b", None), "direct": ("handler_a", "handler_b")}
@@ -68,15 +73,28 @@ GUEST_BUFFER_CASES = {
 
 def amsg_observations(reference, cases=AMSG_CASES):
     directory = Path(__file__).resolve().parents[1] / "differential/fixtures/startup/amsg-exit"
-    with ZipFile(directory / f"{reference}-raw.zip") as archive:
-        evidence = json.loads(archive.read("results.json"))
+    if reference == "windows":
+        evidence = windows_evidence()
+        rows = evidence["observations"]["cases"]
+    elif reference == "wine":
+        with ZipFile(directory / "wine-raw.zip") as archive:
+            evidence = json.loads(archive.read("results.json"))
+        rows = evidence["cases"]
+    else:
+        raise ValueError(f"unknown fatal CRT reference {reference}")
     observations = {}
     for case in cases:
         filename = f"crt-amsg-{case}.exe" if case in AMSG_MARKERS else f"crt-amsg-exit-{case}.exe"
         if hashlib.sha256((FIXTURES / filename).read_bytes()).hexdigest() != evidence["pe_sha256"][filename]:
             raise ValueError(f"{filename} differs from the {reference} reference PE")
-        observations[filename] = evidence["cases"][case]
+        observations[filename] = rows[case]
     return observations
+
+
+def forge_fatal_streams(filename, row):
+    # The Windows observation still supplies the exact exit, stdout and framing.
+    argument = AMSG_ARGUMENTS[Path(filename).stem.removeprefix("crt-amsg-")]
+    return row["exit_code"], bytes.fromhex(row["stdout_hex"]), forge_stderr(row, argument)
 
 
 def captured_streams(row):
@@ -1925,21 +1943,24 @@ class WindowsAppType(unittest.TestCase):
         manifest = FIXTURES / "SHA256SUMS"
         self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), os.environ["PE_MANIFEST_SHA256"])
         hashes = {name: sha for sha, name in (line.split() for line in manifest.read_text().splitlines())}
-        fatal = captured_streams(amsg_observations("windows", ("8",))["crt-amsg-exit-8.exe"]["pipe"])
-        for name, expected in (("crt-app-type-console", APP_TYPE_RETURN), ("crt-app-type-gui", APP_TYPE_RETURN),
-                               ("crt-amsg-exit-8", fatal), ("crt-app-type-fatal-console", fatal),
-                               ("crt-app-type-fatal-conflict", fatal), ("crt-app-type-fatal-unusual", fatal),
-                               ("crt-app-type-fatal-gui-unknown", (255, b"", b"")),
-                               ("crt-app-type-fatal-gui-newline", (255, b"", b""))):
+        fatal = amsg_observations("windows", ("8",))["crt-amsg-exit-8.exe"]["pipe"]
+        fatal_result = (fatal["exit_code"], bytes.fromhex(fatal["stdout_hex"]), fatal["stderr"])
+        empty_stderr = byte_identity(b"")
+        for name, expected in (("crt-app-type-console", (*APP_TYPE_RETURN[:2], empty_stderr)),
+                               ("crt-app-type-gui", (*APP_TYPE_RETURN[:2], empty_stderr)),
+                               ("crt-amsg-exit-8", fatal_result), ("crt-app-type-fatal-console", fatal_result),
+                               ("crt-app-type-fatal-conflict", fatal_result), ("crt-app-type-fatal-unusual", fatal_result),
+                               ("crt-app-type-fatal-gui-unknown", (255, b"", empty_stderr)),
+                               ("crt-app-type-fatal-gui-newline", (255, b"", empty_stderr))):
             with self.subTest(name=name):
                 pe = (FIXTURES / (name + ".exe")).resolve()
                 digest = hashlib.sha256(pe.read_bytes()).hexdigest()
                 self.assertEqual(digest, hashes[pe.name])
                 # GUI children exercise returning setters and fatal IDs that skip the dialog.
                 result = subprocess.run([pe], capture_output=True, timeout=8)
-                print(f"{name} {digest} exit={result.returncode} stdout={result.stdout.hex()} "
-                      f"stderr={result.stderr.hex()}", flush=True)
-                self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
+                out, err = byte_identity(result.stdout), byte_identity(result.stderr)
+                print(f"{name} {digest} exit={result.returncode} stdout={out} stderr={err}", flush=True)
+                self.assertEqual((result.returncode, out, err), (expected[0], byte_identity(expected[1]), expected[2]))
 
 
 def bounded_fixture(pe=None):
@@ -2994,7 +3015,8 @@ class Console(Workspace):
         self.assertEqual((rebased.returncode, rebased.stdout, rebased.stderr), CMP16MI)
 
     def test_crt_app_type(self):
-        fatal = captured_streams(amsg_observations("windows", ("8",))["crt-amsg-exit-8.exe"]["pipe"])
+        filename = "crt-amsg-exit-8.exe"
+        fatal = forge_fatal_streams(filename, amsg_observations("windows", ("8",))[filename]["pipe"])
         for mode, expected in (("console", APP_TYPE_RETURN), ("gui", APP_TYPE_RETURN), ("fatal-console", fatal),
                                ("fatal-conflict", fatal), ("fatal-unusual", fatal),
                                ("fatal-gui-unknown", (255, b"", b"")), ("fatal-gui-newline", (255, b"", b"")),
@@ -3127,7 +3149,7 @@ class Console(Workspace):
                             "/usr/bin/xcrun", *LINK, check=True)
                     result = self.program()
                     self.assertEqual((result.returncode, result.stdout, result.stderr),
-                                     captured_streams(observations["pipe"]))
+                                     forge_fatal_streams(filename, observations["pipe"]))
 
     def test_crt_fatal_exit_skips_marker(self):
         for filename, observations in amsg_observations("windows", AMSG_MARKERS).items():
@@ -3135,7 +3157,7 @@ class Console(Workspace):
                 self.compile(FIXTURES / filename)
                 result = self.program()
                 self.assertEqual((result.returncode, result.stdout, result.stderr),
-                                 captured_streams(observations["pipe"]))
+                                 forge_fatal_streams(filename, observations["pipe"]))
                 self.assertEqual(result.stdout, b"M" if filename.endswith("-control.exe") else b"")
 
     def test_crt_fatal_exit_redirected_handles(self):
@@ -3145,7 +3167,7 @@ class Console(Workspace):
         with out.open("wb") as stdout, err.open("wb") as stderr:
             result = self.program(stdout=stdout, stderr=stderr)
         self.assertEqual((result.returncode, out.read_bytes(), err.read_bytes()),
-                         captured_streams(observations["file"]))
+                         forge_fatal_streams(filename, observations["file"]))
 
         def close_outputs():
             os.close(1)
