@@ -48,7 +48,8 @@ typedef uint32_t forge_rt_process_state;
 /* RETURNED supplies the complete guest RAX in value. EXIT_PROCESS supplies the
  * zero-extended DWORD from a terminal guest service such as ExitProcess, _amsg_exit or abort.
  * EXECUTION_FAULT identifies the fault class. FAULT_MEMORY carries the checked-copy diagnostic.
- * A bounded-call fault carries (call RVA << 32) | table header RVA in value.
+ * A bounded-call fault carries (call RVA << 32) | table origin RVA in value. The origin is
+ * the header of a reverse table and the first slot of a forward or cursor table.
  * RUNTIME_FAILURE supplies a nonzero native runtime status. */
 typedef struct forge_rt_process_result {
     uint32_t kind;

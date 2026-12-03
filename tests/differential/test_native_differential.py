@@ -92,7 +92,24 @@ class NativeDifferentialTests(unittest.TestCase):
         words = struct.unpack_from(f"<{count + 2}Q", data, 0x600 + header - 0x1000)
         self.assertEqual((words[0], words[-1]), (2**64 - 1, 0))
         targets = sorted(w - 0x140000000 for w in words[1:-1])
-        self.assertEqual(ctx["bounded_calls"], [
+        # Independently read the destructor helper's cursor cell, its DIR64 fixup and the
+        # empty list it initially selects: a -1 header, then the NULL terminator.
+        from lift_diagnostics import Layout
+        layout = Layout(data)
+        dtors = target - 0x40
+        source = layout.file_offset(dtors + 4)
+        self.assertEqual(data[source:source + 3], bytes.fromhex("488b05"))
+        cell = dtors + 11 + struct.unpack_from("<i", data, source + 3)[0]
+        self.assertIn(cell, layout.dir64_fields())
+        first = struct.unpack_from("<Q", data, layout.file_offset(cell))[0] - 0x140000000
+        self.assertEqual(struct.unpack_from("<2Q", data, layout.file_offset(first - 8)), (2**64 - 1, 0))
+        site = layout.file_offset(dtors + 0x18)
+        self.assertEqual(data[site - 13:site + 2], bytes.fromhex("488b00 4885c0 7422 0f1f440000 ffd0"))
+        cursor = dict(caller_rva=hex(dtors), instruction_rva=hex(dtors + 0x18), cursor_cell_rva=hex(cell),
+                      first_rva=hex(first), terminator_rva=hex(first), last_rva=hex(first + 8),
+                      pointer_load_rva=hex(dtors + 0xb), initial_target_rvas=[])
+        # Release argv_edges stops in main before recovery reaches the registered helper.
+        self.assertEqual(ctx["bounded_calls"], ([] if vector_prefix else [cursor]) + [
             dict(caller_rva=hex(target), instruction_rva=hex(target + 0x30),
                  first_rva=hex(header + 8), last_rva=hex(header + 8 * (count + 1)),
                  initial_target_rvas=list(map(hex, targets))),
@@ -185,14 +202,23 @@ class NativeDifferentialTests(unittest.TestCase):
             self.assertEqual((ctx["function_rva"], ctx["instruction_rva"], ctx["bytes"], ctx["opcode"]),
                              ("0x2750", "0x27cb", "66480f6ec7", "MOV64toPQIrr"))
         else:
-            dtors = target - 0x40
-            self.assertEqual((ctx["function_rva"], ctx["instruction_rva"], ctx["bytes"], ctx["opcode"],
-                              ctx["termination_target_rva"], ctx["import_symbol"]),
-                             (hex(dtors), hex(dtors + 0x18), "ffd0", "CALL64r", hex(dtors), "_onexit"))
+            # The pseudo-relocator calls its stack probe, a leaf without an unwind record
+            # whose first instruction pushes RCX.
+            relocator = target + 0x460
+            call = relocator + 0x59
+            offset = layout.file_offset(call)
+            self.assertEqual(data[offset], 0xe8)
+            probe = call + 5 + struct.unpack_from("<i", data, offset + 1)[0]
+            self.assertEqual(data[layout.file_offset(probe)], 0x51)
+            self.assertEqual((ctx["function_rva"], ctx["instruction_rva"], ctx["opcode"], ctx["branch_target"]),
+                             (hex(relocator), hex(call), "CALL64pcrel32", probe))
+            self.assertIn(f"cannot recover leaf at {probe:#x}", record["message"])
+            self.assertIn("inferred leaf modifies RSP", record["message"])
+            self.assertIn(dict(caller_rva=hex(relocator), instruction_rva=hex(call), target_rva=hex(probe)),
+                          ctx["unresolved_calls"])
 
         # Select the initializer independently in a copy. This retains coverage of the
         # original TLS key-destructor path and its binding order under unknown inputs.
-        from lift_diagnostics import Layout
         selected = bytearray(data)
         struct.pack_into("<I", selected, Layout(data).opt + 16, tls_init)
         pe = work / "selected-tls-init.exe"

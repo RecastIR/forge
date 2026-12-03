@@ -198,6 +198,7 @@ jobs:
 
   macos-dev:
     runs-on: macos-26
+    timeout-minutes: 30
     outputs:
       stages: ${{ steps.native.outputs.stages }}
       release_forge: ${{ steps.native.outputs.sha256 }}
@@ -423,6 +424,7 @@ jobs:
 
   macos-sanitize:
     runs-on: macos-26
+    timeout-minutes: 50
     outputs:
       stages: ${{ steps.native.outputs.stages }}
       debug_forge: ${{ steps.native.outputs.sha256 }}
@@ -437,6 +439,7 @@ jobs:
 
   macos-presets:
     runs-on: macos-26
+    timeout-minutes: 35
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
     steps:
@@ -698,6 +701,7 @@ jobs:
     env:
       FORGE_DIFF_JOBS: '4'
     runs-on: macos-26
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/llvm

@@ -37,7 +37,7 @@ namespace forge {
         // Source call evidence for an inferred leaf or a table-discovered initializer.
         std::optional<CallLocation> sourceCall;
         std::optional<uint32_t> tableHeaderRva, tableTargetRva, tableFirstRva, tableLastRva,
-            pointerLoadRva;
+            pointerLoadRva, cursorCellRva, terminatorRva, nextPointerLoadRva;
         std::optional<uint32_t> initializerTargetRva, terminationTargetRva;
         std::optional<int64_t> branchTarget;
         // Internal recovery evidence for attributing a nested transfer failure.

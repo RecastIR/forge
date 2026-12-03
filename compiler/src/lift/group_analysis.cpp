@@ -1113,6 +1113,14 @@ namespace forge::x86 {
                         instructions.emplace(reverse->countLoad, &call);
                         instructions.emplace(reverse->scanRead, &call);
                         instructions.emplace(reverse->zeroGuard, &call);
+                    } else if (const auto *cursor = table->cursor()) {
+                        // Both slot loads dereference the live cursor. Cell accesses keep
+                        // their ordinary guest-memory checks.
+                        instructions.emplace(cursor->pointerLoad, &call);
+
+                        if (cursor->latch) {
+                            instructions.emplace(cursor->latch->pointerLoad, &call);
+                        }
                     } else {
                         const auto &forward = *table->forward();
                         instructions.emplace(forward.pointerLoad, &call);

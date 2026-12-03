@@ -283,6 +283,8 @@ For a new enabled case, add its function contract to `cases.json` and add a matc
 
 ### CI timing and worker selection
 
+Forge CI caps `macos-dev` at 30 minutes, `macos-presets` at 35, `macos-sanitize` at 50, and `differential` at 45. These budgets allow for variation in hosted job execution time. Within the native suite, CTest allows five minutes for `native_console` with ASan and UBSan enabled.
+
 Use workflow creation through completion of `regression-gate` to measure PR latency. For a rerun, start the clock when GitHub creates the new attempt. Sum the durations of all macOS jobs to compare runner use. The Actions summaries separate configure, build and CTest on macOS. The differential summary gives wall time plus cumulative worker time for reference validation, analysis, lifting, configuration, object compilation, linking, execution and comparison. Cumulative times overlap when workers run concurrently.
 
 | Hosted run, 29 Windows references and 19 enabled fixtures per configuration | Elapsed through gate | macOS runner time | Differential job |

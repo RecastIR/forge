@@ -58,6 +58,7 @@ instruction can belong to another function.
 | Instruction | `block_rva`, `instruction_rva`, LLVM MC `opcode`, lowercase hex `bytes` (the available prefix on decode error), and byte `file_offset` from the instruction’s own section. |
 | Call path | `function_rva` for the failing nested function. `caller_rva` and `call_site_rva` can identify the call that reached a candidate or callback. `initializer_target_rva` or `termination_target_rva` can identify the callback target. A failure inside an initializer retains its own instruction and any inner import identity. |
 | Branch | `branch_target` is a signed integer for the computed image-relative destination before range checking. For a failure at a direct call to an import thunk, it identifies that thunk. Recovered table failures can include table bounds, entry index, and target details. |
+| Pointer-table call | `table_header_rva` names a reverse table. `table_first_rva` and `table_last_rva` bound a forward range or a cursor walk's read span, and `pointer_load_rva` names the slot load. A cursor walk adds `cursor_cell_rva` and, once its span validates, `terminator_rva`. A returning walk also has `next_pointer_load_rva`. Before the span validates, a cursor failure names only the cell and load. `table_target_rva` identifies the admitted target whose recovery failed. |
 | Import | `iat_slot_rva` identifies the addressed slot candidate. `import_dll` and `import_symbol` describe the resolved import when available. `import_descriptor_rva` identifies an offending descriptor or terminator. `import_ownership_reason` records `overlapping_iat`, `overlapping_lookup`, `overlapping_loader_field`, `relocated_ownership`, or `loader_written_ownership`. |
 | Input and output | `architecture` identifies the detected guest for unsupported architecture failures. `output` identifies the destination for publication failures. |
 
@@ -79,7 +80,7 @@ occur before the compiler has a readiness report.
 | `imports`, `execution_imports`, `load_imports` | Bindings encountered during eager admission or recovery, services encountered during recovery alone, and parsed eager and delayed import directories, respectively. Per-slot `catalogued_service` and `catalogued_data_export` flag candidate bindings. Executable admission separately checks slot and metadata integrity. |
 | `tls`, `entry_unwind_handler` | Parsed TLS information and entry unwind handler evidence when available. |
 | `branch_proofs`, `revoked_branch_proofs` | Conditional edge evidence and operand definitions. A revoked proof records which edge was restored and the invalidating evidence. |
-| `initializer_tables`, `bounded_calls` | Optional call sites, half-open table bounds, and distinct initial target RVAs. A pointer-table call can identify its pointer load. |
+| `initializer_tables`, `bounded_calls` | Optional call sites, half-open table bounds, and distinct initial target RVAs. A pointer-table call can identify its pointer load. A cursor row adds `cursor_cell_rva` and `terminator_rva`. Its `last_rva` is the exclusive end of the read span, which includes the terminator. A returning walk adds `next_pointer_load_rva`. |
 
 Read the [renderer](../cli/src/diagnostic.cpp) for the emitted fields and
 the [recovery contracts](program-architecture.md#current-architecture)

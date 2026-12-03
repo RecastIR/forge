@@ -151,7 +151,7 @@ namespace forge {
             void lowerService(const Step &s, const x86::ExternalCallTarget &external,
                               Value *calleeRsp);
             Value *checkedTableTarget(const Step &step, const x86::BoundedTableCall &table);
-            void guardTableSlot(Value *address, RvaRange slots);
+            void guardTableSlot(Value *address, RvaRange slots, bool cursorRead = false);
             void callTableBodies(const Step &step, const x86::BoundedTableCall &table,
                                  Value *target, Value *calleeRsp);
             void lowerCall(const Step &s, const x86::ResolvedCallSite &call);
@@ -303,7 +303,8 @@ namespace forge {
                 access && guard != plan.tableInstructions.end()) {
                 const auto &table = *guard->second->table();
                 if (const auto *reverse = table.reverse(); !reverse || reverse->scanRead == s.rva) {
-                    guardTableSlot(address, {table.first, table.extent().end});
+                    const bool cursorRead = table.cursor() != nullptr;
+                    guardTableSlot(address, {table.first, table.extent().end}, cursorRead);
                 }
             }
             return address;
@@ -739,20 +740,27 @@ namespace forge {
             }
         }
 
-        void Translator::guardTableSlot(Value *address, RvaRange slots) {
+        void Translator::guardTableSlot(Value *address, RvaRange slots, bool cursorRead) {
             // Both endpoints are qword-aligned, so every aligned start in the range fits.
             auto *offset =
                 ir.CreateSub(address, ir.getInt64(analysis.image.guestBase() + slots.begin));
             auto *inRange = ir.CreateICmpULT(offset, ir.getInt64(slots.end - slots.begin));
             auto *aligned = ir.CreateIsNull(ir.CreateAnd(offset, ir.getInt64(7)));
-            memory.checks.guard(ir.CreateAnd(inRange, aligned), FORGE_RT_FAULT_CONTROL);
+
+            // A cursor dereference reports its effective address as a memory fault. Other
+            // table forms keep their established control fault.
+            if (cursorRead) {
+                memory.checks.guardCursorRead(address, aligned, inRange);
+            } else {
+                memory.checks.guard(ir.CreateAnd(inRange, aligned), FORGE_RT_FAULT_CONTROL);
+            }
         }
 
         Value *Translator::checkedTableTarget(const Step &s, const x86::BoundedTableCall &table) {
             const auto guestBase = analysis.image.guestBase();
             Value *value;
-            if (const auto *forward = table.forward()) {
-                value = read(s, {forward->target, 64});
+            if (s.isRegisterCall()) {
+                value = read(s, operands.reg(s, s.inst.getOperand(0), 64));
             } else {
                 auto *address = effectiveAddress(s, 0, true);
                 guardTableSlot(address, {table.first, table.last});

@@ -1,4 +1,5 @@
 #include "lift/cfg.h"
+#include "lift/bounded_table.h"
 #include "lift/call_inputs.h"
 #include "lift/guarded_call.h"
 #include "lift/integer.h"
@@ -197,6 +198,7 @@ namespace forge::x86 {
             void refreshCallInputs(uint32_t site);
             void validateInputPaths();
             bool hasBypassedProof() const;
+            void visitBlockEdges(BlockEdgeVisitor visit) const;
             ControlFlowGraph finish();
 
           private:
@@ -260,6 +262,7 @@ namespace forge::x86 {
                                                      uint32_t instruction) const;
             [[noreturn]] void overlap(uint32_t target, uint32_t instruction) const;
             ControlFlowGraph partition();
+            void visitSuccessors(const Step &step, BlockEdgeVisitor visit) const;
             void annotate(InspectionError &error) const;
         };
 
@@ -388,7 +391,12 @@ namespace forge::x86 {
             const auto continuation = leaders.find(call.next);
             if (tables && !lea && continuation != leaders.end() &&
                 continuation->second.explicitEntry) {
-                call.forwardTableCandidate = true;
+                call.tableCandidate = Step::TableCandidate::Forward;
+                return {};
+            }
+
+            if (tables && !lea && hasCursorTablePrefix(decoded, call, operands)) {
+                call.tableCandidate = Step::TableCandidate::Cursor;
                 return {};
             }
 
@@ -541,7 +549,7 @@ namespace forge::x86 {
         void Discovery::recordEdges(Step &s, CallFlow classify) {
             if (s.isRegisterCall()) {
                 const auto target = registerTarget(s);
-                if (s.forwardTableCandidate) {
+                if (s.tableCandidate != Step::TableCandidate::None) {
                     boundedCalls.insert(s.rva);
                     s.flow = Flow::TerminalCall;
                 } else {
@@ -748,6 +756,34 @@ namespace forge::x86 {
             }
         }
 
+        void Discovery::visitSuccessors(const Step &step, BlockEdgeVisitor visit) const {
+            if (step.flow == Flow::Jump || (step.flow == Flow::Conditional && step.admitsTaken())) {
+                visit(step, static_cast<uint32_t>(step.relativeTarget()));
+            }
+
+            if (step.flow == Flow::Indirect) {
+                for (auto target : resolved.at(step.rva).targets) {
+                    visit(step, target);
+                }
+            }
+
+            if ((step.flow == Flow::Conditional && step.admitsFallthrough()) ||
+                (step.flow == Flow::Fallthrough && leaders.contains(step.next))) {
+                visit(step, step.next);
+            }
+        }
+
+        void Discovery::visitBlockEdges(BlockEdgeVisitor visit) const {
+            // Once advance() has drained the paths, consecutive leaders delimit blocks
+            // in the ordered instruction map, including across gaps in the function.
+            for (auto next = leaders.begin(); next != leaders.end();) {
+                ++next;
+                const auto after =
+                    next == leaders.end() ? decoded.end() : decoded.lower_bound(next->first);
+                visitSuccessors(std::prev(after)->second, visit);
+            }
+        }
+
         ControlFlowGraph Discovery::partition() {
             ControlFlowGraph graph;
             for (const auto &[start, source] : leaders) {
@@ -757,21 +793,6 @@ namespace forge::x86 {
                 for (;;) {
                     auto &step = block.steps.emplace_back(std::move(it->second));
                     block.exit = step.flow;
-                    if (block.exit == Flow::Jump ||
-                        (block.exit == Flow::Conditional && step.admitsTaken())) {
-                        block.successors.push_back(static_cast<uint32_t>(step.relativeTarget()));
-                    }
-
-                    if (block.exit == Flow::Indirect) {
-                        auto &edges = resolved.at(step.rva);
-                        block.table = edges.proof;
-                        block.successors = std::move(edges.targets);
-                    }
-
-                    if (block.exit == Flow::Conditional && step.admitsFallthrough()) {
-                        block.successors.push_back(step.next);
-                    }
-
                     if (block.exit != Flow::Fallthrough) {
                         break;
                     }
@@ -782,11 +803,21 @@ namespace forge::x86 {
                     }
 
                     if (leaders.contains(step.next)) {
-                        block.successors.push_back(step.next);
                         break;
                     }
 
                     ++it;
+                }
+
+                const auto &last = block.steps.back();
+                if (block.exit == Flow::Indirect) {
+                    auto &edges = resolved.at(last.rva);
+                    block.table = edges.proof;
+                    block.successors = std::move(edges.targets);
+                } else {
+                    visitSuccessors(last, [&](const Step &, uint32_t target) {
+                        block.successors.push_back(target);
+                    });
                 }
             }
 
@@ -887,6 +918,10 @@ namespace forge::x86 {
     void RecordedCFG::resume(uint32_t instruction) { state->resume(instruction); }
 
     const std::map<uint32_t, Step> &RecordedCFG::steps() const & { return state->steps(); }
+
+    void RecordedCFG::visitBlockEdges(BlockEdgeVisitor visit) const {
+        state->visitBlockEdges(visit);
+    }
 
     bool RecordedCFG::hasBypassedProof() const { return state->hasBypassedProof(); }
 

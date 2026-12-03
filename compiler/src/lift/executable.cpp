@@ -57,6 +57,28 @@ namespace forge::x86 {
             return {};
         }
 
+        ExecutableInitializerTable boundedCallRow(uint32_t caller, uint32_t instruction,
+                                                  const BoundedTableCall &table) {
+            ExecutableInitializerTable row{caller, instruction, table.first, table.last,
+                                           table.targets};
+
+            if (const auto *forward = table.forward()) {
+                row.pointerLoadRva = forward->pointerLoad;
+            } else if (const auto *cursor = table.cursor()) {
+                // The row spans every slot the walk may read, terminator included.
+                row.pointerLoadRva = cursor->pointerLoad;
+                row.cursorCellRva = cursor->cell;
+                row.terminatorRva = table.last;
+                row.lastRva = static_cast<uint32_t>(table.extent().end);
+
+                if (cursor->latch) {
+                    row.nextPointerLoadRva = cursor->latch->pointerLoad;
+                }
+            }
+
+            return row;
+        }
+
         void recordCallTargets(ExecutableReadiness &readiness, const RecoveredFunctionGroup &group,
                                const RecoveredFunction &function,
                                const std::optional<ExecutableUnresolvedCall> &failed) {
@@ -81,9 +103,7 @@ namespace forge::x86 {
 
                 if (const auto *table = call.table()) {
                     readiness.boundedCalls.push_back(
-                        {function.entry, instruction, table->first, table->last, table->targets,
-                         table->forward() ? std::optional{table->forward()->pointerLoad}
-                                          : std::nullopt});
+                        boundedCallRow(function.entry, instruction, *table));
                 }
 
                 if (call.isTailJump()) {

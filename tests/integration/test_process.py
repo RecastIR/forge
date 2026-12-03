@@ -221,6 +221,10 @@ class ProcessExecution(unittest.TestCase):
                       [(0, 0, "return 17"), (0, 1, "guard 3")],
                       imports=[("kernel32.dll", "SetLastError")])
 
+    def test_persistent_cursor_occurrences(self):
+        for base in (0x140000000, 0x180000000):
+            self.exercise("executable-cursor-call", "check", [(0, 0, "return 42")] * 2, base=base)
+
     def test_bounded_table_calls(self):
         self.exercise("executable-forward-call", None, [(0, 0, "return 42"), (0, 0, "return 42")],
                       base=0x10000000, imports=[("kernel32.dll", "SetLastError"), ("kernel32.dll", "GetLastError")])

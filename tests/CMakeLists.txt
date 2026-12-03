@@ -343,7 +343,8 @@ add_test(NAME input_lifetime COMMAND input_lifetime "${fixtures}/minimal.exe")
 add_test(NAME recovery_contract COMMAND recovery_contract "${fixtures}/stack.exe" "${fixtures}/leaves.exe"
   "${fixtures}/jump.exe" "${fixtures}/indirect.exe" "${fixtures}/last-error.exe" "${fixtures}/executable-noreturn.exe"
   "${fixtures}/crt-initterm.exe" "${fixtures}/executable-bounded-call.exe"
-  "${fixtures}/executable-forward-call.exe" "${fixtures}/executable-call-input-limits.exe")
+  "${fixtures}/executable-forward-call.exe" "${fixtures}/executable-call-input-limits.exe"
+  "${fixtures}/executable-cursor-call.exe")
 add_test(NAME lift_contract COMMAND lift_contract "${fixtures}/add.exe" "${fixtures}/cfg.exe"
   "${fixtures}/image.exe" "${fixtures}/stack.exe")
 add_test(NAME lift_command COMMAND lift_command "${fixtures}/add.exe")
@@ -408,6 +409,9 @@ if(APPLE)
       "$<TARGET_FILE:forge_startup>" "$<TARGET_FILE:forge_runtime>" "${executable_sdk}" ${executable_link_flags})
     set_tests_properties(${suite} PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 180)
   endforeach()
+  if(FORGE_ENABLE_SANITIZERS)
+    set_tests_properties(native_console PROPERTIES TIMEOUT 300)
+  endif()
   foreach(memory_suite stack image jump indirect)
     add_test(NAME guest_${memory_suite} COMMAND "${Python3_EXECUTABLE}" -B
       "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_${memory_suite}.py" "$<TARGET_FILE:forge>" "${fixtures}/${memory_suite}.exe"

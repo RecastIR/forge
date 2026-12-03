@@ -201,6 +201,21 @@ entry:
               exports=["outer", "many_bounds", "many_load", "many_site", "late_edge", "slots",
                        "slots_end", "writer", "single_callback", "tail_callback", "replacement",
                        "bad_return", "bad_save", "terminal", "empty", "tamper_null", "null_only", "null_site"])
+        image("executable-cursor-call.exe", (sources / "executable-cursor-call.s").read_text(),
+              link_flags=["KERNEL32.dll.lib"], exports=[
+                  "entry", "check", "many_walk", "single_walk", "empty_walk", "single_callback",
+                  "many_source", "many_site", "many_load", "many_next", "many_cell", "single_cell",
+                  "single_slots", "single_site", "empty_cell", "empty_slot", "empty_site", "slots",
+                  "changer", "writer", "append", "unexpected", "zero_tail", "terminal", "faulting",
+                  "late_walk", "late_edge", "late_load", "late_site", "late_source", "late_next",
+                  "misaligned", "outside", "null_cursor", "replace_end", "wrong_target",
+                  "wide_target", "corrupt_empty", "late_cell", "text_walk", "text_empty_walk",
+                  "text_callback", "text_cell", "text_empty_cell", "text_slots", "text_end",
+                  "text_site", "text_empty_site", "bad_changer", "empty_load", "text_load", "text_next",
+                  "text_empty_load"])
+        image("cursor-budget.exe", "budget_cases = 1\n" + (sources / "executable-cursor-call.s").read_text(),
+              entry="budget", link_flags=["KERNEL32.dll.lib"], exports=["budget", "budget_first",
+              "budget_a_cell", "budget_a_site", "budget_extra_cell", "budget_extra_site"])
         bounded = (sources / "executable-bounded-call.s").read_text()
         image("executable-bounded-cleanup.exe", "with_cleanup = 1\n" + bounded,
               [("msvcrt.dll", "_onexit"), ("msvcrt.dll", "_cexit"), ("KERNEL32.dll", "ExitProcess")],

@@ -573,9 +573,11 @@ namespace forge::x86 {
                         "bounded table overflows the selected guest address space");
         }
 
-        if (table.forward() && ((loadBase + extent.begin) % 8 || (loadBase + extent.end) % 8)) {
+        if (!table.reverse() && ((loadBase + extent.begin) % 8 || (loadBase + extent.end) % 8)) {
+            const std::string form =
+                table.cursor() ? "unaligned cursor table" : "unaligned forward pointer range";
             step.reject(FailureCode::ImageMemory,
-                        "unaligned forward pointer range at selected image base " + hex(loadBase));
+                        form + " at selected image base " + hex(loadBase));
         }
 
         if (extent.begin == extent.end) {

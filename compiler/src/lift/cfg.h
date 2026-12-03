@@ -47,7 +47,8 @@ namespace forge::x86 {
         std::optional<uint32_t> registerImportSlot = {};
 
         // Provisional until the complete loop and every incoming edge validate.
-        bool forwardTableCandidate = false;
+        enum class TableCandidate { None, Forward, Cursor };
+        TableCandidate tableCandidate = TableCandidate::None;
         std::optional<BranchProof> branchProof = {};
 
         bool admitsTaken() const { return !branchProof || branchProof->taken; }
@@ -117,6 +118,7 @@ namespace forge::x86 {
     // A recorded call may initially have no proven return. Recovery resumes its next PC
     // when the target acquires a reachable RET. The callback lives only during advance().
     using CallFlow = llvm::function_ref<Flow(const Step &, std::optional<int64_t> guestTarget)>;
+    using BlockEdgeVisitor = llvm::function_ref<void(const Step &, uint32_t destination)>;
 
     ControlFlowGraph discoverCFG(llvm::StringRef bytes, uint32_t begin,
                                  const llvm::MCDisassembler &dis, const llvm::MCInstrInfo &info,
@@ -134,6 +136,8 @@ namespace forge::x86 {
         void validateInputPaths();
         const std::map<uint32_t, Step> &steps() const &;
         const std::map<uint32_t, Step> &steps() const && = delete;
+        // Visit the current block exits after advance() drains the pending paths.
+        void visitBlockEdges(BlockEdgeVisitor visit) const;
         bool hasBypassedProof() const;
         ControlFlowGraph finish();
 
