@@ -119,5 +119,7 @@ Windows cross-builds, Wine reference capture, and baseline and O2 ARM64
 comparisons. Follow its
 [CI and local reproduction instructions](../tests/differential/README.md#regression-ci-and-local-reproduction)
 to provision the full Apple Silicon regression workflow and run
-`./tools/test-forge.sh --all`. Its stage and artifact descriptions explain
-what executed and which observations were compared.
+`./tools/test-forge.sh --all`. After provisioning the matching inputs and
+native tools, use `--differential-debug`, `--differential-release` or
+`--differential-negative` with the same script to reproduce an individual
+stage. The fixture guide describes the evidence each stage publishes.

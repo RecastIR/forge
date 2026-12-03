@@ -4,13 +4,18 @@ import copy
 import io
 import json
 import os
+from pathlib import Path
 import shutil
+import subprocess
+import tempfile
 import unittest
 from unittest.mock import patch
 
 import coverage_report as coverage
 import differential as diff
+from evidence import native_tools
 from test_differential import ArtifactSetup
+from test_native_differential import mandatory_tests, run_mandatory
 
 
 class CoverageTests(ArtifactSetup):
@@ -18,17 +23,35 @@ class CoverageTests(ArtifactSetup):
         super().setUp()
         self.revision = "a" * 40
         self.run_id = "42-1-" + self.revision
+        self.fixture_artifact = "300"
+        self.artifacts = {"debug": "301", "release": "302", "negative": "303"}
+        self.forge.chmod(0o755)
+        helpers = self.forge.parent / "tests"
+        helpers.mkdir()
+        for name in ("recovery_contract", "lift_contract"):
+            helper = helpers / name
+            helper.write_text(name)
+            helper.chmod(0o755)
         self.prepare_exports("release")
         self.output = self.root / "out"
+        self.negative = self.root / "negative"
+        self.negative.mkdir()
+        self.negative_suite = self.negative / "suite.json"
+        diff.write_json(self.negative_suite, dict(schema_version=1, stage="negative_tests", status="passed",
+                        run_id=self.run_id, fixture_artifact_id=self.fixture_artifact,
+                        native_tools=native_tools(self.forge),
+                        tests=[dict(name=name, status="passed") for name in mandatory_tests()]))
         self.baseline = self.suite / "coverage-baseline.json"
         self.required = [dict(id=self.case["fixture_id"], config=c, target=diff.TARGET) for c in diff.CONFIGS]
         diff.write_json(self.baseline, dict(schema_version=1, required_cases=self.required))
         for config in diff.CONFIGS:
             self.assertEqual(self.run_config(config), 0)
 
-    def run_config(self, config, *, build=None, execute=None, lift=None, failure=None):
+    def run_config(self, config, *, build=None, execute=None, lift=None, failure=None, run_id=None):
         with contextlib.ExitStack() as stack:
-            for ctx in (patch.dict(os.environ, FORGE_TEST_RUN_ID=self.run_id),
+            for ctx in (patch.dict(os.environ, FORGE_TEST_RUN_ID=run_id or self.run_id,
+                                   FORGE_DIFF_INPUT_ARTIFACT=self.fixture_artifact,
+                                   FORGE_DIFF_TESTED_TOOLS=json.dumps(native_tools(self.forge))),
                         patch.object(diff, "analyze", return_value=self.selected),
                         patch.object(diff, "lift", lift or self.lift_fixture),
                         patch.object(diff.native, "build", build or self.build_fixture),
@@ -40,30 +63,31 @@ class CoverageTests(ArtifactSetup):
             if failure:
                 stack.enter_context(failure)
             return diff.run(config, binaries=self.binaries, references=self.references,
-                            output=self.output, forge=self.forge, suite=self.suite)
+                            output=self.output, forge=self.forge, suite=self.suite, record_tools=True)
 
     def report(self, jobs=None, **kwargs):
         return coverage.aggregate(self.run_id, self.revision, jobs or dict.fromkeys(coverage.JOB_STAGES, "success"),
                                   suite_root=self.suite, binaries=self.binaries, references=self.references,
-                                  output=self.output, **kwargs)
+                                  output=self.output, negative_output=self.negative, **kwargs)
 
     def needs(self):
         needs = {job: {"result": "success", "outputs": {"stages": json.dumps(dict.fromkeys(stages, "success"))}}
                  for job, stages in coverage.JOB_STAGES.items()}
-        digest = diff.sha256(self.forge.read_bytes())
-        needs["macos-sanitize"]["outputs"]["debug_forge"] = digest
-        needs["macos-dev"]["outputs"]["release_forge"] = digest
+        for stage, job in coverage.DIFFERENTIAL_PRODUCERS.items():
+            needs[job]["outputs"].update(native_tools=json.dumps(native_tools(self.forge)),
+                                         evidence_run_id=self.run_id,
+                                         **{f"{stage}_outcome": "success", f"{stage}_artifact_id": self.artifacts[stage]})
+        needs["windows-fixtures"]["outputs"]["fixture_artifact_id"] = self.fixture_artifact
         needs["macos-dev"]["outputs"]["capture_requested"] = "false"
         needs["macos-dev"]["outputs"]["query_requested"] = "false"
         for job in ("macos-dev", "windows-executable-reference"):
             needs[job]["outputs"]["executable_inputs_sha256"] = "f" * 64
-        needs["differential"]["outputs"]["evidence_run_id"] = self.run_id
         return needs
 
     def hosted(self, needs, current_run=None):
         return coverage.hosted_report(json.dumps(needs), current_run or self.run_id, self.revision,
                                       suite_root=self.suite, binaries=self.binaries,
-                                      references=self.references, output=self.output)
+                                      references=self.references, output=self.output, negative_output=self.negative)
 
     def test_actual_matrix(self):
         report = self.report()
@@ -193,11 +217,13 @@ class CoverageTests(ArtifactSetup):
             for value in (None, "invalid", "0" * 64):
                 with self.subTest(config=config, value=value):
                     needs = self.needs()
-                    key = config + "_forge"
+                    key = "native_tools"
                     if value is None:
                         del needs[job]["outputs"][key]
-                    else:
+                    elif value == "invalid":
                         needs[job]["outputs"][key] = value
+                    else:
+                        needs[job]["outputs"][key] = json.dumps(dict(native_tools(self.forge), forge=value))
                     report = self.hosted(needs)
                     self.assertEqual(report["gate"], "failed")
                     self.assertEqual(report["configurations"][config]["counts"]["error"], 1)
@@ -207,11 +233,11 @@ class CoverageTests(ArtifactSetup):
         needs = self.needs()
         self.forge.write_bytes(b"sanitized Forge")
         self.assertEqual(self.run_config("debug"), 0)
-        needs["macos-sanitize"]["outputs"]["debug_forge"] = diff.sha256(self.forge.read_bytes())
+        needs["macos-sanitize"]["outputs"]["native_tools"] = json.dumps(native_tools(self.forge))
         self.assertEqual(self.hosted(needs)["gate"], "passed")
         dev = needs["macos-dev"]["outputs"]
         sanitize = needs["macos-sanitize"]["outputs"]
-        dev["release_forge"], sanitize["debug_forge"] = sanitize["debug_forge"], dev["release_forge"]
+        dev["native_tools"], sanitize["native_tools"] = sanitize["native_tools"], dev["native_tools"]
         report = self.hosted(needs)
         self.assertEqual(report["gate"], "failed")
         for config in diff.CONFIGS:
@@ -226,14 +252,77 @@ class CoverageTests(ArtifactSetup):
             with self.subTest(run_id=run_id):
                 needs = copy.deepcopy(valid)
                 if run_id is None:
-                    del needs["differential"]["outputs"]["evidence_run_id"]
+                    del needs["macos-sanitize"]["outputs"]["evidence_run_id"]
                 else:
-                    needs["differential"]["outputs"]["evidence_run_id"] = run_id
+                    needs["macos-sanitize"]["outputs"]["evidence_run_id"] = run_id
                 report = self.hosted(needs, current)
                 self.assertEqual(report["gate"], "failed")
                 self.assertTrue(any("evidence run ID" in error or "fresh, full differential suite" in error
                                     for error in report["errors"]))
         self.assertEqual(self.hosted(valid, "42-2-" + "b" * 40)["gate"], "failed")
+        self.assertEqual(self.run_config("debug", run_id=current), 0)
+        valid["macos-sanitize"]["outputs"].update(evidence_run_id=current, debug_artifact_id="312")
+        report = self.hosted(valid, current)
+        self.assertEqual(report["gate"], "passed", report["errors"])
+        self.assertEqual(report["producers"]["debug"]["run_id"], current)
+        for reused in ("release", "negative"):
+            self.assertEqual(report["producers"][reused]["run_id"], self.run_id)
+        self.assertEqual(self.hosted(valid, "42-3-" + self.revision)["gate"], "passed")
+
+    def test_artifact_isolation_and_identity(self):
+        valid = self.needs()
+        for stage, job in coverage.DIFFERENTIAL_PRODUCERS.items():
+            for invalid in ("", self.fixture_artifact, "unrelated"):
+                with self.subTest(stage=stage, invalid=invalid):
+                    needs = copy.deepcopy(valid)
+                    needs[job]["outputs"][f"{stage}_artifact_id"] = invalid
+                    self.assertEqual(self.hosted(needs)["gate"], "failed")
+        debug = self.output / "debug"
+        release = self.output / "release"
+        debug.rename(self.output / "isolated")
+        shutil.copytree(release, debug)
+        self.assertEqual(self.hosted(valid)["gate"], "failed")
+        shutil.rmtree(debug)
+        (self.output / "isolated").rename(debug)
+        self.assertEqual(self.hosted(valid)["gate"], "passed")
+
+    def test_invalid_fixture_and_helper_identity(self):
+        for path in (self.output / "debug/suite.json", self.output / "release/suite.json", self.negative_suite):
+            original = diff.read_json(path)
+            for field, value in (("native_tools", dict(original["native_tools"], lift_contract="0" * 64)),
+                                 ("fixture_artifact_id", "999")):
+                with self.subTest(path=path, field=field):
+                    diff.write_json(path, dict(original, **{field: value}))
+                    self.assertEqual(self.hosted(self.needs())["gate"], "failed")
+            diff.write_json(path, original)
+
+    def test_negative_inventory_and_outcomes(self):
+        needs = self.needs()
+        complete = diff.read_json(self.negative_suite)
+        tests = complete["tests"]
+        for change in (
+                dict(tests=tests[:-1]), dict(tests=tests + tests[:1]), dict(status="failed"),
+                dict(tests=[dict(tests[0], status="skipped"), *tests[1:]]),
+                dict(tests=[dict(tests[0], status="failed"), *tests[1:]]),
+                dict(tests=[dict(name="unexpected", status="passed"), *tests[1:]]),
+                dict(run_id="41-1-" + self.revision)):
+            with self.subTest(change=change):
+                diff.write_json(self.negative_suite, dict(complete, **change))
+                self.assertEqual(self.hosted(needs)["gate"], "failed")
+                self.assertEqual(self.report()["gate"], "failed")
+        self.negative_suite.unlink()
+        self.assertEqual(self.hosted(needs)["gate"], "failed")
+
+    def test_failed_config_leaves_other_stage_evidence_usable(self):
+        needs = self.needs()
+        needs["macos-dev"]["result"] = "failure"
+        needs["macos-dev"]["outputs"]["release_outcome"] = "failure"
+        shutil.rmtree(self.output / "release")
+        report = self.hosted(needs)
+        self.assertEqual(report["gate"], "failed")
+        self.assertEqual(report["configurations"]["debug"]["counts"]["passed"], 1)
+        self.assertEqual(report["negative_tests"]["status"], "passed")
+        self.assertIn("macos-dev: differential_release=failure", report["errors"])
 
     def test_membership_and_freshness(self):
         suite = self.output / "release/suite.json"
@@ -244,6 +333,11 @@ class CoverageTests(ArtifactSetup):
                 diff.write_json(suite, dict(original, **changes))
                 self.assertEqual(self.report()["gate"], "failed")
         diff.write_json(suite, original)
+        extra = self.output / "release/copy/result.json"
+        extra.parent.mkdir()
+        shutil.copy(self.output / "release/unit/enabled/result.json", extra)
+        self.assertTrue(any("unexpected ['copy/result.json']" in error for error in self.report()["errors"]))
+        extra.unlink()
         (self.output / "release/unit/enabled/result.json").unlink()
         self.assertEqual(self.report()["gate"], "failed")
 
@@ -430,6 +524,94 @@ class CoverageTests(ArtifactSetup):
         path = self.binaries / "debug/build.json"
         diff.write_json(path, dict(diff.read_json(path), reproducible=False))
         self.assertEqual(self.report()["gate"], "failed")
+
+
+class StageOrchestrationTests(unittest.TestCase):
+    def test_full_and_individual_stage_commands(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            tools = repo / "tools"
+            tools.mkdir()
+            script = tools / "test-forge.sh"
+            shutil.copy2(diff.SUITE.parents[1] / "tools/test-forge.sh", script)
+            stubs = {
+                tools / "run-differential.sh": """#!/bin/sh
+printf 'compare|%s|%s\n' "$CMAKE_GENERATOR" "$*" >> "$TRACE"
+test "${FAIL_DEBUG:-}:$*" != "yes:--all --record-tools --jobs 4 --config debug --forge $BUILD_ROOT/sanitize/forge"
+""",
+                tools / "python3": """#!/bin/sh
+printf 'python|%s|%s\n' "${CMAKE_GENERATOR:-}" "$*" >> "$TRACE"
+""",
+            }
+            for path, contents in stubs.items():
+                path.write_text(contents)
+                path.chmod(0o755)
+            trace = repo / "calls"
+            env = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}", FORGE_TEST_RUN_ID="local",
+                       BUILD_ROOT="build", TRACE=str(trace), FORGE_DIFF_JOBS="4", GITHUB_ACTIONS="false",
+                       GITHUB_OUTPUT="", GITHUB_STEP_SUMMARY="", FORGE_CI_TIMING_FILE="")
+            env.pop("CMAKE_GENERATOR", None)
+
+            def invoke(*modes, expected=0, **variables):
+                trace.write_text("")
+                for mode in modes:
+                    result = subprocess.run([script, mode], env=dict(env, **variables), check=False)
+                    self.assertEqual(result.returncode, expected, mode)
+                return trace.read_text().splitlines()
+
+            separate = invoke("--differential-debug", "--differential-release", "--differential-negative")
+            self.assertEqual(separate, [
+                f"compare|Xcode|--all --record-tools --jobs 4 --config debug --forge {repo}/build/sanitize/forge",
+                f"compare|Unix Makefiles|--all --record-tools --jobs 4 --config release --forge {repo}/build/dev/forge",
+                f"python|Unix Makefiles|-B tests/differential/test_native_differential.py --forge {repo}/build/dev/forge --record-suite",
+            ])
+            self.assertEqual(invoke("--differential"),
+                             separate + ["python||-B tests/differential/coverage_report.py --comparison success"])
+            self.assertEqual(invoke("--differential", expected=1, FAIL_DEBUG="yes"),
+                             separate + ["python||-B tests/differential/coverage_report.py --comparison failure"])
+
+    def test_mandatory_negative_runner_reports_failures_and_replaces_old_evidence(self):
+        class Example(unittest.TestCase):
+            def test_pass(self):
+                pass
+
+            def test_failure(self):
+                with self.subTest(example=1):
+                    self.fail("intentional")
+
+            @unittest.skip("intentional")
+            def test_skip(self):
+                pass
+
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "negative-tests"
+            output.mkdir()
+            stale = output / "stale"
+            stale.touch()
+            with (patch("test_native_differential.OUTPUT", output),
+                  patch("test_native_differential.NativeDifferentialTests", Example),
+                  patch("test_native_differential.stage_inputs", return_value={}),
+                  contextlib.redirect_stderr(io.StringIO())):
+                self.assertEqual(run_mandatory(Path(tmp) / "forge"), 1)
+            self.assertFalse(stale.exists())
+            report = diff.read_json(output / "suite.json")
+            self.assertEqual(report["status"], "failed")
+            self.assertEqual(report["tests"], [
+                dict(name="test_failure", status="failed"),
+                dict(name="test_pass", status="passed"),
+                dict(name="test_skip", status="skipped"),
+            ])
+
+    def test_negative_evidence_directory_preserves_selected_tools(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "negative-tests"
+            output.mkdir()
+            forge = output / "forge"
+            forge.touch()
+            with patch("test_native_differential.OUTPUT", output):
+                with self.assertRaisesRegex(ValueError, "overlaps native tool"):
+                    run_mandatory(forge)
+            self.assertTrue(forge.is_file())
 
 
 if __name__ == "__main__":

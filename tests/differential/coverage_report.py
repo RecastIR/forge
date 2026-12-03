@@ -1,6 +1,7 @@
 """Reconcile a full run with the fixture catalog and the reviewed coverage obligations."""
 import argparse
 from collections import Counter
+from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
@@ -11,9 +12,11 @@ import sys
 import differential as diff
 from artifacts import directory, file_sha256, read_file, reference
 from comparison import Observation, describe, differences
+from evidence import ARTIFACT_ID, SHA256, TOOL_NAMES
 from manifests import field, unique_keys
 from protocol import STREAM_LIMIT
 from run import verified_export
+from test_native_differential import OUTPUT as NEGATIVE_OUTPUT, mandatory_tests
 
 STATUSES = ("passed", "failed", "error", "reference_only", "blocked")
 JOB_STAGES = {
@@ -28,10 +31,18 @@ JOB_STAGES = {
     "matherr-windows": ("oracle",),
     "windows-executable-reference": ("matherr_wine", "executable_reference", "crt_streams", "crt_vfprintf", "crt_abort"),
     "windows-integer-reference": ("cmp16mi", "app_type", "amsg_exit", "guest_buffers", "tail_jump", "math_registration", "critical_section", "dynamic_tls", "bounded_call", "crt_streams", "crt_vfprintf", "virtual_protect", "startup"),
-    "differential": ("debug", "release", "negative_tests"),
 }
-FORGE_PRODUCERS = {"debug": "macos-sanitize", "release": "macos-dev"}
+DIFFERENTIAL_PRODUCERS = {"debug": "macos-sanitize", "release": "macos-dev", "negative": "macos-dev"}
+RUN_ID = re.compile(r"([1-9][0-9]*)-([1-9][0-9]*)-([0-9a-f]{40})")
 INVALID = (ValueError, OSError, KeyError, TypeError)
+
+
+@dataclass(frozen=True)
+class StageEvidence:
+    run_id: str
+    native_tools: dict[str, str]
+    fixture_artifact_id: str
+    artifact_id: str
 
 
 def require(condition, message):
@@ -63,7 +74,7 @@ def build_metadata(binaries, config):
 
 
 def suite_index(folder, config, run_id, expected, errors):
-    suite = diff.read_json(folder / "suite.json")
+    suite = diff.read_json(directory(folder, "suite.json"))
     require(field(suite, "schema_version", int) == 1 and suite["build_config"] == config
             and suite["selection"] == "all" and suite["run_id"] == run_id,
             "expected a fresh, full differential suite for this configuration")
@@ -75,7 +86,38 @@ def suite_index(folder, config, run_id, expected, errors):
     if index.keys() != expected:
         errors.append(f"{config} suite membership: missing {sorted(expected - index.keys())}, "
                       f"unexpected {sorted(index.keys() - expected)}")
+    expected_paths = {name + "/result.json" for name in expected}
+    actual_paths = {path.relative_to(folder).as_posix() for path in folder.rglob("result.json")}
+    if actual_paths != expected_paths:
+        errors.append(f"{config} result files: missing {sorted(expected_paths - actual_paths)}, "
+                      f"unexpected {sorted(actual_paths - expected_paths)}")
     return suite, index
+
+
+def check_stage_inputs(suite, producer):
+    require(suite.get("native_tools") == producer.native_tools,
+            "Forge or contract helper identity differs from the tested native build")
+    require(suite.get("fixture_artifact_id") == producer.fixture_artifact_id,
+            "Windows input artifact differs from the validated publication")
+
+
+def inspect_negative(folder, run_id, producer):
+    report = diff.read_json(directory(folder, "suite.json"))
+    require(field(report, "schema_version", int) == 1 and report.get("stage") == "negative_tests"
+            and report.get("run_id") == run_id, "invalid negative suite identity or evidence run ID")
+    if producer is not None:
+        check_stage_inputs(report, producer)
+    names = mandatory_tests()
+    records = field(report, "tests", list)
+    observed = {}
+    for record in records:
+        name = field(record, "name", str)
+        require(name not in observed, f"duplicate negative test {name}")
+        observed[name] = field(record, "status", str)
+    require(names and observed.keys() == set(names), "incomplete or unexpected negative test inventory")
+    require(report.get("status") == "passed" and all(status == "passed" for status in observed.values()),
+            "mandatory negative tests did not all pass")
+    return report
 
 
 def inspect_variant(folder, variant, evidence, identity, canonical_digest, wanted):
@@ -168,7 +210,8 @@ def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_fo
 
 
 def aggregate(run_id, revision, jobs, *, suite_root=diff.SUITE, binaries=diff.BINARIES,
-              references=diff.REFERENCES, output=diff.OUTPUT, forge_digests=None, prerequisite_errors=()):
+              references=diff.REFERENCES, output=diff.OUTPUT, negative_output=None,
+              producers=None, prerequisite_errors=()):
     report = dict(schema_version=1, revision=revision, run_id=run_id, target=diff.TARGET, jobs=jobs,
                   fixture_count=0, enabled_case_count=0, gate="failed", configurations={}, cases=[],
                   errors=list(prerequisite_errors))
@@ -176,6 +219,18 @@ def aggregate(run_id, revision, jobs, *, suite_root=diff.SUITE, binaries=diff.BI
     for job, outcome in jobs.items():
         if outcome != "success":
             errors.append(f"{job}: {outcome}")
+    if producers is not None:
+        report["producers"] = {stage: dict(run_id=producer.run_id, artifact_id=producer.artifact_id,
+                                          fixture_artifact_id=producer.fixture_artifact_id,
+                                          native_tools=producer.native_tools)
+                               for stage, producer in producers.items()}
+    if negative_output is not None:
+        producer = producers["negative"] if producers is not None else None
+        try:
+            report["negative_tests"] = inspect_negative(negative_output, producer.run_id if producer else run_id,
+                                                        producer)
+        except INVALID as error:
+            errors.append(f"negative tests: {error}")
     try:
         catalog = diff.load_catalog(suite_root)
         report["fixture_count"] = len(catalog)
@@ -192,6 +247,8 @@ def aggregate(run_id, revision, jobs, *, suite_root=diff.SUITE, binaries=diff.BI
 
     names = {m.case["id"] for m in catalog}
     for config in diff.CONFIGS:
+        producer = producers[config] if producers is not None else None
+        stage_run = producer.run_id if producer else run_id
         folder = output / config
         counts = dict.fromkeys(STATUSES, 0)
         categories = {}
@@ -206,7 +263,10 @@ def aggregate(run_id, revision, jobs, *, suite_root=diff.SUITE, binaries=diff.BI
             errors.append(f"{config} build: {error}")
         suite, index = None, {}
         try:
-            suite, index = suite_index(folder, config, run_id, names, errors)
+            directory(output, config)
+            suite, index = suite_index(folder, config, stage_run, names, errors)
+            if producer is not None:
+                check_stage_inputs(suite, producer)
         except INVALID as error:
             errors.append(f"{config} suite: {error}")
         executed = 0
@@ -228,9 +288,9 @@ def aggregate(run_id, revision, jobs, *, suite_root=diff.SUITE, binaries=diff.BI
                 summary["references_validated"] += 1
                 require(name in index, "missing full-suite evidence")
                 work = directory(output, config + "/" + name)
-                record = diff.read_json(work / "result.json")
-                inspect_result(row, case, record, index[name], work, wanted, run_id,
-                               forge_digests[config] if forge_digests is not None else None)
+                record = diff.read_json(directory(work, "result.json"))
+                inspect_result(row, case, record, index[name], work, wanted, stage_run,
+                               producer.native_tools.get("forge", "") if producer else None)
             except INVALID as error:
                 row["reason"] = str(error)
             executed += row.get("executed", False)
@@ -261,6 +321,8 @@ def markdown(report):
         stages = report.get("job_stages", {}).get(job, {})
         details = ", ".join(f"{k}={v}" for k, v in stages.items())
         lines.append(f"- {job}: {outcome}" + (f" ({details})" if details else ""))
+    if "negative_tests" in report:
+        lines.append(f"- Negative tests: {len(report['negative_tests']['tests'])} passed")
     lines.extend(["", "| Configuration / category | References | " + " | ".join(STATUSES) + " |",
                   "|---|---|" + "---|" * len(STATUSES)])
     for config, item in report["configurations"].items():
@@ -281,7 +343,7 @@ def markdown(report):
     return "\n".join(lines) + "\n"
 
 
-def hosted_report(raw_needs, current_run, revision, **paths):
+def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_OUTPUT, **paths):
     errors = []
     try:
         needs = json.loads(raw_needs, object_pairs_hook=unique_keys)
@@ -314,13 +376,17 @@ def hosted_report(raw_needs, current_run, revision, **paths):
     for job, expected in JOB_STAGES.items():
         check_stages(job, expected)
 
-    digests = {}
-    for config, job in FORGE_PRODUCERS.items():
-        digest = outputs[job].get(config + "_forge")
-        if not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest):
-            errors.append(f"{job}: missing or invalid {config} Forge digest")
-            digest = ""
-        digests[config] = digest
+    native_tools = {}
+    for job in dict.fromkeys(DIFFERENTIAL_PRODUCERS.values()):
+        try:
+            tools = json.loads(field(outputs[job], "native_tools", str), object_pairs_hook=unique_keys)
+            require(isinstance(tools, dict) and tools.keys() == set(TOOL_NAMES)
+                    and all(isinstance(digest, str) and SHA256.fullmatch(digest) for digest in tools.values()),
+                    "invalid Forge or contract helper digests")
+            native_tools[job] = tools
+        except INVALID as error:
+            errors.append(f"{job}: {error}")
+            native_tools[job] = {}
 
     producer_inputs = outputs["macos-dev"].get("executable_inputs_sha256")
     wine_inputs = outputs["windows-executable-reference"].get("executable_inputs_sha256")
@@ -343,18 +409,38 @@ def hosted_report(raw_needs, current_run, revision, **paths):
     if outputs["macos-dev"].get("query_requested") == "true":
         check_stages("wine-query-capture", ("query",))
 
-    # A gate-only rerun can consume the successful differential job's original attempt.
-    # Bind its reports to that job output, the current workflow run, and the checked-out revision.
-    run_id = outputs["differential"].get("evidence_run_id")
-    pattern = r"([1-9][0-9]*)-([1-9][0-9]*)-([0-9a-f]{40})"
-    current = re.fullmatch(pattern, current_run)
-    producer = re.fullmatch(pattern, run_id) if isinstance(run_id, str) else None
-    if not (current and producer and current[1] == producer[1] and int(producer[2]) <= int(current[2])
-            and current[3] == producer[3] == revision):
-        errors.append("differential: missing or invalid evidence run ID, attempt, or revision")
-        run_id = current_run
+    def artifact_id(job, key):
+        value = outputs[job].get(key)
+        if not isinstance(value, str) or not ARTIFACT_ID.fullmatch(value):
+            errors.append(f"{job}: missing or invalid {key}")
+            return ""
+        return value
 
-    report = aggregate(run_id, revision, jobs, forge_digests=digests, prerequisite_errors=errors, **paths)
+    fixture_artifact = artifact_id("windows-fixtures", "fixture_artifact_id")
+    seen_artifacts = {fixture_artifact}
+    current = RUN_ID.fullmatch(current_run)
+    producers = {}
+    for stage, job in DIFFERENTIAL_PRODUCERS.items():
+        stage_name = "negative_tests" if stage == "negative" else f"differential_{stage}"
+        outcome = outputs[job].get(f"{stage}_outcome") or "not_run"
+        stages[job][stage_name] = outcome
+        if outcome != "success":
+            errors.append(f"{job}: {stage_name}={outcome}")
+        artifact = artifact_id(job, f"{stage}_artifact_id")
+        if artifact and artifact in seen_artifacts:
+            errors.append(f"{job}: duplicate artifact ID {artifact} for {stage}")
+        seen_artifacts.add(artifact)
+        # Jobs reused by GitHub retain the outputs and attempt of their actual execution.
+        run_id = outputs[job].get("evidence_run_id")
+        producer = RUN_ID.fullmatch(run_id) if isinstance(run_id, str) else None
+        if not (current and producer and current[1] == producer[1] and int(producer[2]) <= int(current[2])
+                and current[3] == producer[3] == revision):
+            errors.append(f"{job}: missing or invalid {stage} evidence run ID, attempt, or revision")
+            run_id = ""
+        producers[stage] = StageEvidence(run_id, native_tools[job], fixture_artifact, artifact)
+
+    report = aggregate(current_run, revision, jobs, negative_output=negative_output, producers=producers,
+                       prerequisite_errors=errors, **paths)
     report["job_stages"] = stages
     if matching_inputs:
         report["executable_inputs_sha256"] = producer_inputs
@@ -375,7 +461,7 @@ def main():
         jobs = {"differential": args.comparison}
         if args.local_jobs:
             jobs = dict(zip(("macos", "windows-fixtures", "differential"), args.local_jobs))
-        report = aggregate(run_id, revision, jobs)
+        report = aggregate(run_id, revision, jobs, negative_output=NEGATIVE_OUTPUT)
     report["environment"] = "github-actions" if args.jobs is not None else "local"
     folder = diff.BUILD / "differential/coverage"
     folder.mkdir(parents=True, exist_ok=True)

@@ -4,7 +4,7 @@ set -eu
 repo=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$repo"
 usage() {
-    echo "usage: $0 --all | --native | --native-dev | --native-sanitize | --native-presets | --references | --executable-reference | --differential" >&2
+    echo "usage: $0 --all | --native | --native-dev | --native-sanitize | --native-presets | --references | --executable-reference | --differential | --differential-debug | --differential-release | --differential-negative" >&2
     exit 2
 }
 test "$#" = 1 || usage
@@ -52,11 +52,25 @@ stage() (
     return "$rc"
 )
 
+run_differential_stage() {
+    case "$1" in
+        debug)
+            CMAKE_GENERATOR=Xcode stage debug ./tools/run-differential.sh --all --record-tools \
+                --jobs "${FORGE_DIFF_JOBS:-1}" --config debug --forge "$BUILD_ROOT/sanitize/forge" ;;
+        release)
+            CMAKE_GENERATOR="${CMAKE_GENERATOR:-Unix Makefiles}" stage release ./tools/run-differential.sh --all --record-tools \
+                --jobs "${FORGE_DIFF_JOBS:-1}" --config release --forge "$BUILD_ROOT/dev/forge" ;;
+        negative)
+            CMAKE_GENERATOR="${CMAKE_GENERATOR:-Unix Makefiles}" stage negative_tests \
+                python3 -B "$suite/test_native_differential.py" --forge "$BUILD_ROOT/dev/forge" --record-suite ;;
+    esac
+}
+
 run_differential() (
     status=0
-    CMAKE_GENERATOR=Xcode stage debug ./tools/run-differential.sh --all --jobs "${FORGE_DIFF_JOBS:-1}" --config debug --forge "$BUILD_ROOT/sanitize/forge" || status=1
-    stage release ./tools/run-differential.sh --all --jobs "${FORGE_DIFF_JOBS:-1}" --config release --forge "$BUILD_ROOT/dev/forge" || status=1
-    stage negative_tests python3 -B "$suite/test_native_differential.py" --forge "$BUILD_ROOT/dev/forge" || status=1
+    for selection in debug release negative; do
+        run_differential_stage "$selection" || status=1
+    done
     exit "$status"
 )
 require_native() {
@@ -117,6 +131,8 @@ case "$1" in
 --executable-reference)
     stage executable_reference python3 -B "$repo/tests/integration/test_executable.py" reference \
         "$BUILD_ROOT/dev/fixtures/Debug" ;;
+--differential-debug | --differential-release | --differential-negative)
+    run_differential_stage "${1#--differential-}" ;;
 --differential)
     status=0
     run_differential || status=1

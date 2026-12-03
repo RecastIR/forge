@@ -249,11 +249,22 @@ The stage commands also work individually. Run `--native` for formatting, clang-
 
 Run `--references` to build both PE configurations twice, inspect them, capture Wine behavior, and exercise the real capture boundaries. Run `--differential` after those stages, or after extracting the matching CI inputs. It consumes the existing exports, checks every reference, runs both configurations and the negative integrations, and writes local coverage. Preserved Wine observations from before the Conan migration can be supplied with `--reference-root` on the individual differential runner. Each observation must match the selected PE and manifest and pass the same stream and provenance checks. Use the individual fixture commands above to investigate a failure. A single-fixture run replaces that configuration’s suite index. Rerun the full differential stage to produce complete evidence.
 
-PRs into `main` and pushes to `main` start three native jobs on macOS 26 ARM64 and the Linux fixture producer together. A newer commit cancels the superseded run for the same PR.
+Use the individual full-stage commands to reproduce one hosted stage locally.
+
+```sh
+FORGE_DIFF_JOBS=4 ./tools/test-forge.sh --differential-debug
+FORGE_DIFF_JOBS=4 ./tools/test-forge.sh --differential-release
+./tools/test-forge.sh --differential-negative
+./tools/test-forge.sh --differential
+```
+
+Debug uses Sanitize Forge and Xcode. Release uses Dev Forge and defaults to Unix Makefiles. The negative suite runs once in the full command, uses Dev Forge with both contract helpers and guest fixture configurations, and includes explicit Xcode and Unix Makefiles probes. The full command gives all three stages one local run ID and reconciles their reports.
+
+PRs into `main` and pushes to `main` start presets and the Linux fixture producer together. Dev and Sanitize become eligible for macOS 26 ARM64 runners when the fixture producer finishes. A newer commit cancels the superseded run for the same PR.
 
 | Job | Produces or verifies |
 | --- | --- |
-| `macos-dev` and `macos-sanitize` | Each runs its full CTest suite with outbound networking disabled, checks JUnit for execution of the native, Unicorn, guest memory/control-flow, runtime contract, C and LLVM IR runtime linkage, and provisioning tests, and publishes its tested Forge executable and SHA-256. |
+| `macos-dev` and `macos-sanitize` | Each runs its full CTest suite with outbound networking disabled, checks the mandatory JUnit oracles, and publishes the tested Forge executable and both contract helpers with their SHA-256 digests. Dev then runs Release and the negatives. Sanitize runs Debug independently. The differential stages reuse the tested tools and provisioned LLVM on their native runners. |
 | `macos-presets` | Runs formatting and clang-tidy, builds Release and both Xcode configurations, runs their CLI smoke tests with fixture setup, and checks the build layout. |
 | `windows-fixtures` | On Linux amd64, builds each Windows configuration twice, checks PE reproducibility, captures Wine behavior and tests the capture boundaries. Publishes the exports and references together. |
 | `windows-integer-reference` | On Windows Server 2022, runs the producer’s CMP16mi PE and the noninteractive legacy CRT application-type probes. Verifies the application-type PE hashes against the producer manifest and records the system CRT identity, exit status and stream bytes. |
@@ -262,14 +273,15 @@ PRs into `main` and pushes to `main` start three native jobs on macOS 26 ARM64 a
 | `critical-section-windows`, `critical-section-wine` | Windows Server 2022 builds and runs the SDK lifecycle probe. Pinned Wine checks the producer's SHA-256 and runs the same PE even if the Windows comparison fails. Its capture helper records the full 32-bit guest exit code. The gate requires both observations to pass. |
 | `dynamic-tls-windows`, `dynamic-tls-wine` | Windows Server 2022 builds the CRT-free SDK oracle with the MSVC and SDK versions pinned in the workflow. Both backends execute the same verified PE and compare full exit status and LastError against the Windows baseline with two explicit Wine exhaustion overrides. The gate requires both jobs. The packaged executable jobs run the focused fixture PEs on Windows and Wine. |
 | `windows-executable-reference` | Verifies the complete [standalone input manifest](reference/executable-inputs.txt) and its macOS producer digest. After input and image verification, runs all four pinned Wine comparisons on Linux amd64, records each outcome, and uploads available CRT observations even if a comparison fails. |
-| `differential` | Downloads the tested Forge executables, matching `recovery_contract` and `lift_contract` helpers, and the Windows inputs after those producers succeed. Verifies that all three executables are present and executable for each native preset before comparisons. Uses sanitized Forge with Xcode for Debug and ordinary dev Forge with Unix Makefiles for Release. Runs the negative integrations, including rebased string-service comparisons through `lift_contract`. |
-| `regression-gate` | Requires every preceding job and stage. Independently checks suite membership, producer digests, IR and saved native observations against the validated Windows inputs. |
+| `regression-gate` | Requires each mandatory job and stage. Independently checks all three suite inventories, producer digests, IR and saved native observations against the validated Windows inputs. |
 
 The gate requires the Wine stages `matherr_wine`, `executable_reference`, `crt_abort`, `crt_streams`, and `crt_vfprintf` to succeed. It also requires the Windows math-error oracle stage `oracle`, the Windows `math_registration` stage, and the `amsg_exit` stage. The fatal CRT stage verifies the original executable probes and full error-ID sweep against the historical Windows summary and publishes only structured evidence. Retrieve `executable-reference-inputs` from the run to inspect the full PE set and its checksums.
 
-The gate binds the differential evidence to its producing attempt, workflow run and checked-out revision. This allows a gate-only rerun to verify its successful producer's original artifacts. Each macOS runner verifies the pinned LLVM 23.1.5 archive before extraction. The native suites install Unicorn 2.1.4 for the function-level oracle.
+The gate uses each stage's artifact ID from the producer's job outputs. Every suite records the workflow run, producing attempt, checked-out revision, Windows input artifact ID and tool digests. Each positive case and native variant must match its own configuration's run ID. The gate checks the expected suite index against the result files, reopens both IR variants and their saved streams, and requires every discovered negative test to have one passing result. Reference-only and blocked cases still require validated inputs and their expected classification.
 
-The gate publishes a job summary and schema-v1 `build/differential/coverage/coverage.json`. Each row identifies its configuration, target, scope, reference and case report. Read the category totals and passing scopes separately for Debug and Release. A missing prerequisite, case report, or successful execution fails the gate. The JSON and diagnostic artifacts are available from the workflow run for seven days. Extract `macos-arm64-differential` under `build/differential/` to follow report paths. The native harness in the downloaded diagnostics can be made executable with `chmod +x`. Failed Windows captures are kept separately in `windows-diagnostics` and are ineligible as CI reference inputs.
+GitHub can reuse successful jobs from earlier attempts of the same run and revision. A gate-only rerun reopens those artifacts, and a Sanitize rerun pairs fresh Debug evidence with reused Release and negative evidence. Expired evidence fails the gate and requires rerunning its producer. If fixture production fails, native verification still runs. A Release failure still allows the negative suite and reference consumers with the required inputs to run. Dev's reference consumers can start when the entire Dev job finishes.
+
+The gate publishes a job summary and `build/differential/coverage/coverage.json`. Each row identifies its configuration, target, scope, reference and case report. Stage artifacts are named `macos-arm64-differential-<stage>-a<attempt>` and retained for seven days. Extract Debug and Release into `build/differential/windows-x64/<config>/` and negative evidence into `build/differential/negative-tests/`. The native harness in the downloaded diagnostics can be made executable with `chmod +x`. Failed Windows captures are available in `windows-diagnostics`.
 
 | Coverage status | Evidence |
 | --- | --- |
@@ -283,9 +295,9 @@ For a new enabled case, add its function contract to `cases.json` and add a matc
 
 ### CI timing and worker selection
 
-Forge CI caps `macos-dev` at 30 minutes, `macos-presets` at 35, `macos-sanitize` at 50, and `differential` at 45. These budgets allow for variation in hosted job execution time. Within the native suite, CTest allows five minutes for `native_console` with ASan and UBSan enabled.
+Forge CI caps `macos-dev` at 55 minutes, `macos-presets` at 35, and `macos-sanitize` at 65. Within the native suite, CTest allows five minutes for `native_console` with ASan and UBSan enabled.
 
-Use workflow creation through completion of `regression-gate` to measure PR latency. For a rerun, start the clock when GitHub creates the new attempt. Sum the durations of all macOS jobs to compare runner use. The Actions summaries separate configure, build and CTest on macOS. The differential summary gives wall time plus cumulative worker time for reference validation, analysis, lifting, configuration, object compilation, linking, execution and comparison. Cumulative times overlap when workers run concurrently.
+Each stage artifact contains `stages.tsv` with elapsed time and exit status. The differential summary also gives cumulative worker time for reference validation, analysis, lifting, configuration, object compilation, linking, execution and comparison. Cumulative times overlap when workers run concurrently. See the [CI performance audit](../../docs/research/ci-performance-audit.md#ci2-differential-execution) for the workflow timing method.
 
 | Hosted run, 29 Windows references and 19 enabled fixtures per configuration | Elapsed through gate | macOS runner time | Differential job |
 | --- | ---: | ---: | ---: |
@@ -295,7 +307,7 @@ Use workflow creation through completion of `regression-gate` to measure PR late
 
 Before the change, per-variant CMake configuration took 11m14s across 76 positive variants. The cold two-worker run included nearly five minutes waiting for the differential runner. On the warm rerun the two native builds had 27/27 compiler-cache hits, while the nine negative integrations took 3m54s versus 2m00s on the cold run. Queue time and Xcode performance both affect total latency.
 
-CI uses four fixture workers on one Apple Silicon runner. On identical inputs, both full positive suites took 257s with one worker, 150s with two, and 118s with four. Including setup, all negative integrations, transfers and gate reconciliation, one four-worker runner took 4m39s from job start. Splitting the fixtures over two four-worker runners took 6m44s and consumed 9m55s of macOS runner time versus 4m25s. All comparisons produced matching fixture evidence. The performance PR records end-to-end runs on the expanded control-flow catalog. [Hosted worker and sharding experiment](https://github.com/RecastIR/forge/actions/runs/43548398069) · [Production measurements](https://github.com/RecastIR/forge/pull/11)
+CI uses four fixture workers per positive stage. In an earlier single-runner experiment on identical inputs, both full positive suites took 257s with one worker, 150s with two, and 118s with four. Including setup, all negative integrations, transfers and gate reconciliation, one four-worker runner took 4m39s from job start. Splitting the fixtures over two four-worker runners took 6m44s and consumed 9m55s of macOS runner time versus 4m25s. All comparisons produced matching fixture evidence. [Hosted worker and sharding experiment](https://github.com/RecastIR/forge/actions/runs/43548398069) · [Production measurements](https://github.com/RecastIR/forge/pull/11)
 
 Native builds use three compilation jobs, a runner-local ThinLTO cache and a bounded ccache for the two Makefile test configurations. In a separate Debug trial, a fresh runner restored an 11.8 MB compiler cache and built in 65.8s versus 90.2s cold. Editing one translation unit caused one miss and 26 hits. The rebuilt object contained the changed symbol. A profile edit changed the Conan key and regenerated the same locked package identity. [Compiler-cache trial](https://github.com/RecastIR/forge/actions/runs/43546000884) · [Cold toolchain validation](https://github.com/RecastIR/forge/actions/runs/43546114845) · [Conan invalidation trial](https://github.com/RecastIR/forge/actions/runs/43547833484)
 

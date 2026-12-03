@@ -31,7 +31,7 @@ the public job API. No cache hit rate or individual CTest duration is inferred
 from the aggregate job time. The new retained JUnit and TSV evidence makes
 these fields directly available for future runs, including failures.
 
-## Dependency graph and critical path
+## Baseline dependency graph and critical path
 
 ```mermaid
 flowchart LR
@@ -258,11 +258,90 @@ Each gate verified its own Forge binaries, container images, and result
 records. Their producer digests differed across the separate builds. The
 image recipes, Wine version, PE identities, and observed streams matched.
 
+## CI.2 differential execution
+
+The combined differential job waited for Dev, Sanitize, and Windows fixture
+production. Dev provides Forge and both contract helpers for the negative
+suite, which exercises both guest configurations. It can run independently
+of the positive suites. The standalone Windows and Wine references, legacy
+CRT captures, and VirtualQuery captures consume Dev's packaged PEs. They
+depend on Dev job completion even when it uploads their inputs before
+running differential stages.
+
+| Baseline | Workflow wall | macOS / Ubuntu / Windows runner-min | Debug / Release / negative | Differential runner wait | Differential LLVM |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [CI.1b selected defaults](https://github.com/RecastIR/forge/actions/runs/47131910183) | 61m 03s | 79.13 / 9.67 / 3.27 | 652 s / 106 s / 854 s | 604 s | 53 s |
+| [CI.1 follow-up](https://github.com/RecastIR/forge/actions/runs/47176755124/attempts/2) | 38m 06s | 69.00 / 9.45 / 3.67 | 388 s / 62 s / 765 s | 2 s | 31 s |
+
+The stage durations come from the differential summaries and the negative
+runner. The older combined stage also includes launcher overhead. The
+fixture producer finished 234 s and 159 s after its attempt started. Dev's
+longest reference consumer finished 157 s and 232 s after Dev completed.
+
+### Architecture comparison
+
+| Option | Projected wall on CI.1b | Projected wall on CI.1 follow-up | Runner use |
+| --- | ---: | ---: | --- |
+| A. Independent Debug and Release jobs | 34m 56s with immediate differential runners, 45m 00s with the observed Debug runner wait | 30m 36s with immediate differential runners | Five macOS allocations, roughly 1–2 extra macOS runner-min for duplicated setup and transfer |
+| B. Differential stages on native runners | 37m 41s | 31m 44s | Three macOS allocations, roughly one fewer macOS runner-min after transfer and upload overhead |
+
+The estimates replay the observed DAG timings. Option A starts Debug after
+Sanitize and fixtures, and Release plus the negatives after Dev and
+fixtures. Each job pays the old differential job's setup and teardown
+cost, estimated at 84 s and 53 s in the two baselines. Option B moves the
+Dev and Sanitize start times back by the entire fixture producer's
+elapsed time, then adds the measured stage durations and approximately
+15 s for differential downloads and uploads. It also moves Dev's reference
+consumers back by the additional time on Dev. Both projections preserve
+the measured queue times for existing jobs. On CI.1b, Sanitize still paces
+the co-located workflow. On the faster follow-up baseline, the Dev-to-Wine
+chain can pace it. Runner contention and cache differences can move either
+critical path.
+
+Forge uses Option B. It removes the separate differential runner queue,
+uses the native runners' pinned LLVM, and runs each suite against the
+in-place tools that passed native verification. It retains the tested
+native archives for inspection. Independent differential allocations can
+be faster when macOS runners are immediately available, at the cost of
+two separate post-build allocations and duplicated provisioning.
+
+```mermaid
+flowchart LR
+  WF[windows-fixtures] --> DEV[macos-dev · Release and negatives]
+  WF --> SAN[macos-sanitize · Debug]
+  WF --> WINI[windows-integer-reference]
+  DEV --> WINI & LEG[legacy-windows-capture] & WQ[wine-query-capture] & WINE[windows-executable-reference]
+  MATH[matherr-windows] --> WINE
+  TLSW[dynamic-tls-windows] --> TLSI[dynamic-tls-wine]
+  CSW[critical-section-windows] --> CSI[critical-section-wine]
+  WF & DEV & SAN & WINI & LEG & WQ & WINE & MATH & TLSW & TLSI & CSW & CSI & PRE[macos-presets] --> GATE[regression-gate]
+```
+
+### Measurement method
+
+Use the existing native timing files and the three differential artifacts'
+`stages.tsv` files for stage durations. Use the same run and job APIs as
+above, selecting `/attempts/{attempt}/jobs?per_page=100` for partial reruns.
+Measure wall time from the attempt's `run_started_at` through the gate's
+completion. Sum running time by macOS, Ubuntu, and Windows, and report
+`created_at` to `started_at` separately for each job. The activation gap
+after the latest predecessor completes is a separate Actions delay.
+Use upload and download step timestamps for transfer overhead. For LLVM
+nested inside native setup, measure from the LLVM archive selection marker
+to the Python setup start in the timestamped job log. Record runner images,
+toolchain and cache conditions with the measurements. Trace the latest
+completing prerequisite from the gate back through the graph to identify the
+observed critical path.
+
+The [fixture guide](../../tests/differential/README.md#regression-ci-and-local-reproduction)
+documents configuration ownership, local reproduction, immutable artifacts,
+and the gate's failure and partial-rerun behavior.
+
 ## Next stages (projections, not measured gains)
 
 | Priority | Opportunity | Possible wall saving | Extra runner use | Isolation, evidence, complexity, risk |
 | --- | --- | --- | --- | --- |
-| 1 | Split Debug and Release differential jobs | Up to about half the 19–24 min comparison step if balanced | One extra macOS job, with similar total runner minutes plus setup | Separate output roots and per-config artifacts; gate must verify both run IDs, binary hashes, case inventories. Medium complexity; macOS capacity can erase gain. |
+| 1 | Measure repeated harness configuration in the negative suite | Depends on how much configuration contributes to Dev's new critical path | Potentially less macOS runner time | Preserve private mutated IR, failure isolation, and both generator probes. |
 | 2 | Reuse immutable validated build artifacts for preset checks | Up to several minutes of repeated compilation | Potentially less total runner time | Bind toolchain and source hashes to artifacts; never skip preset-specific configure or required CTests. Medium/high complexity; stale provenance is the key risk. |
 | 3 | Remove unnecessary dependencies after gate provenance review | Up to wait on a redundant predecessor | No added runner time | Audit each `needs` output and coverage gate input first. Low/medium complexity; missing evidence could false-pass. |
 | 4 | Parallelize independent preset validation | Part of the 16–20 min presets job | Additional macOS jobs, likely higher total runner minutes | Independent build directories, bounded compiler concurrency, separate tested configurations. Medium complexity; macOS queue and memory dominate. |

@@ -1,0 +1,78 @@
+name: Test a differential stage
+description: Run one mandatory stage on the runner that verified its Forge executable
+inputs:
+  stage:
+    description: debug, release, or negative
+    required: true
+  native-tools:
+    description: Digests from native verification
+    required: true
+  fixture-artifact-id:
+    description: Artifact ID of the validated Windows inputs
+    required: true
+outputs:
+  artifact-id:
+    description: Artifact ID of the stage evidence
+    value: ${{ steps.evidence.outputs.artifact-id }}
+runs:
+  using: composite
+  steps:
+    - name: Select the evidence directory
+      id: layout
+      shell: bash
+      env:
+        STAGE: ${{ inputs.stage }}
+      run: |
+        case "$STAGE" in
+          debug|release) path="build/differential/windows-x64/$STAGE" ;;
+          negative) path="build/differential/negative-tests" ;;
+          *) exit 2 ;;
+        esac
+        echo "path=$path" >> "$GITHUB_OUTPUT"
+    - name: Run the mandatory differential stage
+      id: verify
+      shell: bash
+      env:
+        STAGE: ${{ inputs.stage }}
+        FORGE_DIFF_JOBS: '4'
+        FORGE_DIFF_INPUT_ARTIFACT: ${{ inputs.fixture-artifact-id }}
+        FORGE_DIFF_TESTED_TOOLS: ${{ inputs.native-tools }}
+      run: |
+        unset CMAKE_ARGS CMAKE_GENERATOR CMAKE_TOOLCHAIN_FILE LDFLAGS
+        export FORGE_CI_TIMING_FILE="$RUNNER_TEMP/differential-$STAGE.tsv"
+        printf 'stage\tseconds\texit_code\n' > "$FORGE_CI_TIMING_FILE"
+        ./tools/test-forge.sh "--differential-$STAGE"
+    - name: Preserve stage timing
+      if: ${{ !cancelled() && steps.verify.outcome != 'skipped' && steps.layout.outcome == 'success' }}
+      shell: bash
+      env:
+        STAGE: ${{ inputs.stage }}
+        EVIDENCE_DIR: ${{ steps.layout.outputs.path }}
+      run: |
+        mkdir -p "$EVIDENCE_DIR"
+        cp "$RUNNER_TEMP/differential-$STAGE.tsv" "$EVIDENCE_DIR/stages.tsv"
+    - name: Publish stage evidence and diagnostics
+      id: evidence
+      if: ${{ !cancelled() && steps.layout.outcome == 'success' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: macos-arm64-differential-${{ inputs.stage }}-a${{ github.run_attempt }}
+        path: |
+          ${{ steps.layout.outputs.path }}/stages.tsv
+          ${{ steps.layout.outputs.path }}/**/suite.json
+          ${{ steps.layout.outputs.path }}/**/result.json
+          ${{ steps.layout.outputs.path }}/**/inspect.json
+          ${{ steps.layout.outputs.path }}/**/analysis.json
+          ${{ steps.layout.outputs.path }}/**/inspect.log
+          ${{ steps.layout.outputs.path }}/**/analysis.log
+          ${{ steps.layout.outputs.path }}/**/lifting.log
+          ${{ steps.layout.outputs.path }}/**/lifting.stdout
+          ${{ steps.layout.outputs.path }}/**/configuration.log
+          ${{ steps.layout.outputs.path }}/**/compilation.log
+          ${{ steps.layout.outputs.path }}/**/generated/*.ll
+          ${{ steps.layout.outputs.path }}/**/native/tests/optimized.ll
+          ${{ steps.layout.outputs.path }}/**/native/bin/differential_*
+          ${{ steps.layout.outputs.path }}/**/stdout.bin
+          ${{ steps.layout.outputs.path }}/**/stderr.bin
+        if-no-files-found: error
+        retention-days: 7
