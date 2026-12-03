@@ -16,6 +16,7 @@ permissions:
 
 env:
   CMAKE_BUILD_PARALLEL_LEVEL: '3'
+  FORGE_CTEST_PARALLEL_LEVEL: ${{ vars.FORGE_CTEST_PARALLEL_LEVEL }}
   FORGE_TEST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
 
 jobs:

@@ -30,6 +30,10 @@ stage() (
         elapsed=$(( $(date +%s) - start ))
         printf -- '- %s took %ss (exit %s)\n' "$name" "$elapsed" "$rc" >> "$GITHUB_STEP_SUMMARY"
     fi
+    if test -n "${FORGE_CI_TIMING_FILE:-}"; then
+        elapsed=$(( $(date +%s) - start ))
+        printf '%s\t%s\t%s\n' "$name" "$elapsed" "$rc" >> "$FORGE_CI_TIMING_FILE"
+    fi
     return "$rc"
 )
 
@@ -47,7 +51,14 @@ require_native() {
 native_tests() (
     preset=$1
     export FORGE_TEST_PROVISIONING=1
+    export CTEST_PARALLEL_LEVEL="${CTEST_PARALLEL_LEVEL:-1}"
+    case "$CTEST_PARALLEL_LEVEL" in
+        ''|*[!0-9]*|0) echo "CTEST_PARALLEL_LEVEL must be a positive integer" >&2; exit 2 ;;
+    esac
     result="$BUILD_ROOT/$preset/required-tests.xml"
+    export FORGE_CI_TIMING_FILE="$BUILD_ROOT/$preset/stages.tsv"
+    mkdir -p "$BUILD_ROOT/$preset"
+    printf 'stage\tseconds\texit_code\n' > "$FORGE_CI_TIMING_FILE"
     # A fresh result is necessary even when reusing a configured build tree.
     if test -f "$result"; then unlink "$result"; fi
     name=$preset

@@ -14,6 +14,19 @@ make provision PRESET=lint
 make lint
 ```
 
+Native CTest runs honor `CTEST_PARALLEL_LEVEL`. Set it to `1` for an explicit
+serial run or a larger positive integer to bound concurrent CTests, for example
+`CTEST_PARALLEL_LEVEL=2 ./tools/test-forge.sh --native-dev`. Local native gate
+runs default to one worker. Hosted CI uses three workers for Dev and two for
+Sanitize. The repository variable `FORGE_CTEST_PARALLEL_LEVEL` overrides both
+hosted defaults.
+Keep `CMAKE_BUILD_PARALLEL_LEVEL` bounded separately because build and
+provisioning CTests invoke compilers internally. See the
+[CI performance audit](research/ci-performance-audit.md) before raising the
+hosted value. The gate writes `build/<preset>/stages.tsv` and
+`build/<preset>/required-tests.xml`; CI retains both, including on failed runs
+when produced.
+
 The sanitizer preset runs Debug CTest with AddressSanitizer and
 UndefinedBehaviorSanitizer under `build/sanitize/`. Formatting and linting
 are opt-in locally. The [style guide](cpp-style.md#running-the-checks)
