@@ -271,11 +271,11 @@ running differential stages.
 | Baseline | Workflow wall | macOS / Ubuntu / Windows runner-min | Debug / Release / negative | Differential runner wait | Differential LLVM |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [CI.1b selected defaults](https://github.com/RecastIR/forge/actions/runs/47131910183) | 61m 03s | 79.13 / 9.67 / 3.27 | 652 s / 106 s / 854 s | 604 s | 53 s |
-| [CI.1 follow-up](https://github.com/RecastIR/forge/actions/runs/47176755124/attempts/2) | 38m 06s | 69.00 / 9.45 / 3.67 | 388 s / 62 s / 765 s | 2 s | 31 s |
+| [CI.1 follow-up](https://github.com/RecastIR/forge/actions/runs/47176755124/attempts/2) | 38m 11s | 69.00 / 9.45 / 3.67 | 388 s / 62 s / 765 s | 2 s | 31 s |
 
 The stage durations come from the differential summaries and the negative
 runner. The older combined stage also includes launcher overhead. The
-fixture producer finished 234 s and 159 s after its attempt started. Dev's
+fixture producer finished 234 s and 159 s after the initial jobs were created. Dev's
 longest reference consumer finished 157 s and 232 s after Dev completed.
 
 ### Architecture comparison
@@ -322,8 +322,10 @@ flowchart LR
 Use the existing native timing files and the three differential artifacts'
 `stages.tsv` files for stage durations. Use the same run and job APIs as
 above, selecting `/attempts/{attempt}/jobs?per_page=100` for partial reruns.
-Measure wall time from the attempt's `run_started_at` through the gate's
-completion. Sum running time by macOS, Ubuntu, and Windows, and report
+That response can include reused jobs. For the incremental runner cost,
+count only jobs that started on the new attempt. Measure workflow wall time
+from the attempt's `run_started_at` through its completed `updated_at`.
+Sum running time by macOS, Ubuntu, and Windows, and report
 `created_at` to `started_at` separately for each job. The activation gap
 after the latest predecessor completes is a separate Actions delay.
 Use upload and download step timestamps for transfer overhead. For LLVM
@@ -332,6 +334,54 @@ to the Python setup start in the timestamped job log. Record runner images,
 toolchain and cache conditions with the measurements. Trace the latest
 completing prerequisite from the gate back through the graph to identify the
 observed critical path.
+
+### Hosted qualification
+
+The first [CI.2 attempt](https://github.com/RecastIR/forge/actions/runs/47196222870/attempts/1)
+finished in 34m 53s and used 79.20 runner-min (67.00 macOS, 8.27 Ubuntu,
+3.93 Windows). Debug took 318 s, Release 61 s, and the 26 negative tests
+834 s. The critical path ran through Windows fixtures, Dev, and the
+standalone Wine reference. Dev waited 304 s for a runner, Presets 302 s,
+and Sanitize 2 s. LLVM provisioning took approximately 50 s on Dev, 39 s
+on Sanitize, and 54 s on Presets. Each restored the pinned LLVM and Conan
+archives, and both native test runners hit the compiler cache on 100 of 100
+lookups. Dev and Sanitize reported Xcode 26.6 on different macOS 26 ARM64
+image revisions.
+
+The fixture upload took 4 s, and its downloads took 3 s on Dev and 1 s on
+Sanitize. The Debug, Release, and negative evidence uploads took about 3 s,
+5 s, and 3 s respectively. The gate downloaded the fixtures and all three
+evidence artifacts in 6 s. There was no separate differential LLVM
+provisioning step or tested executable download.
+
+Both native CTest inventories and all differential stages passed. Two
+standalone Wine probes reported loader startup error `0x0000054f` on the
+same PE manifest published in both CI.1 baselines. The aggregate gate
+rejected that oracle outcome and preserved the passing differential
+evidence. The 34m 53s figure is the measured first attempt ending in that
+failure.
+
+The [targeted retry](https://github.com/RecastIR/forge/actions/runs/47196222870/attempts/2)
+ran only the standalone Wine job and the gate. Both passed with the
+original fixture and differential artifacts. The retry took 2m 50s,
+using 2.65 additional Ubuntu runner-min. From the first attempt's start
+through successful recovery, CI.2 took 38m 57s and 81.85 runner-min.
+The CI.1 follow-up took 38m 11s and 82.12 runner-min. Measured time through
+recovery therefore shows similar consumption and no wall-clock improvement
+against that baseline. The first attempt's 34m 53s remains a separate
+observation. These runs had different queue waits and runner image revisions.
+
+Compared with both successful CI.1 baselines, the passing gate had the
+same 45 CTests per native preset and matching outcomes for 160 differential
+records. Each configuration retained 62 passing fixtures in both baseline
+and O2 IR, 16 reference-only cases, and two blocked cases. All 524 saved
+stdout and stderr streams matched byte for byte. All 26 negative tests and
+the required Windows and Wine oracle stages passed.
+
+The Dev tail included nearly 14 minutes in the negative suite followed by
+the standalone Wine verification. Measure repeated native harness
+configuration in the negative cases before changing worker counts or
+reference scheduling.
 
 The [fixture guide](../../tests/differential/README.md#regression-ci-and-local-reproduction)
 documents configuration ownership, local reproduction, immutable artifacts,
