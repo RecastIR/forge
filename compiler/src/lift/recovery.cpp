@@ -197,7 +197,27 @@ namespace forge::x86 {
             MappedRange code;
             RecordedCFG cfg;
             CallResolutions resolutions;
+            // Keep the admitted table even when its current loop fails. A resumed call
+            // can expose more of the graph before the ordered call scan replays the error.
+            std::map<uint32_t, std::exception_ptr> loopFailures;
             std::set<uint32_t> inputSites;
+
+            void validateTableLoops(uint32_t entry, const InstructionOperands &ops) {
+                loopFailures.clear();
+
+                for (auto &[site, resolution] : resolutions) {
+                    auto *table = std::get_if<BoundedTableCall>(&resolution);
+                    if (!table) {
+                        continue;
+                    }
+
+                    try {
+                        validateTableLoop(entry, cfg, cfg.steps().at(site), *table, ops);
+                    } catch (const InspectionError &) {
+                        loopFailures.emplace(site, std::current_exception());
+                    }
+                }
+            }
 
             void validateInputs() {
                 cfg.validateInputPaths();
@@ -571,7 +591,9 @@ namespace forge::x86 {
                            ? importFlow(rva, active, step)
                            : guestCallFlow(rva, step, target);
             };
-            return active.cfg.advance(classify);
+            const bool returned = active.cfg.advance(classify);
+            active.validateTableLoops(rva, operands);
+            return returned;
         } catch (const InspectionError &) {
             // Preserve the failed body for publication in caller-first order.
             active.failure = std::current_exception();
@@ -597,7 +619,8 @@ namespace forge::x86 {
                 }
 
                 const auto body = staging.find(current);
-                if (body != staging.end() && body->second.hasDeferredFailure()) {
+                if (body != staging.end() &&
+                    (!body->second.loopFailures.empty() || body->second.hasDeferredFailure())) {
                     return false;
                 }
 
@@ -955,7 +978,6 @@ namespace forge::x86 {
                     }
 
                     if (auto *table = std::get_if<BoundedTableCall>(&resolution)) {
-                        validateTableLoop(caller, step, *table, operands);
                         if (table->extent().begin < table->extent().end) {
                             tableData.push_back(table->extent());
                         }
@@ -1295,6 +1317,11 @@ namespace forge::x86 {
 
                     function.mayReturn = state.mayReturn;
                     function.graph = state.cfg.finish();
+
+                    for (const auto &[site, error] : state.loopFailures) {
+                        state.resolutions.at(site) = error;
+                    }
+
                     InitializerRecovery initializers;
                     for (const auto &[leader, block] : function.graph) {
                         scanCalls(function, block, state.resolutions, initializers);

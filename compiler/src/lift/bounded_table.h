@@ -5,7 +5,6 @@
 
 namespace forge::x86 {
     struct BoundedTableCall;
-    struct RecoveredFunction;
 
     // CFG discovery defers a register CALL whose decoded prefix reads a slot through a
     // RIP-relative cursor cell and branches past the CALL on NULL. Recovery owns the proof.
@@ -19,8 +18,8 @@ namespace forge::x86 {
                                       llvm::ArrayRef<RvaRange> loaderWrites,
                                       unsigned &remainingEntries);
 
-    // Checks the loop against the completed CFG. A returning cursor CALL also records its
-    // loop update on the proof, so diagnostics and image planning can name the next load.
-    void validateTableLoop(const RecoveredFunction &function, const Step &call,
+    // Check the paths drained by advance(), including any newly returning continuation.
+    // A returning cursor records its loop update for diagnostics and image planning.
+    void validateTableLoop(uint32_t entry, const RecordedCFG &cfg, const Step &call,
                            BoundedTableCall &table, const InstructionOperands &operands);
 } // namespace forge::x86

@@ -349,26 +349,21 @@ namespace forge::x86 {
             return relocatedPointerRva(call, image.module(), init, cell, image.initialQword(cell));
         }
 
-        void validateIncomingEdges(const RecoveredFunction &function, const Step &call,
+        void validateIncomingEdges(const RecordedCFG &cfg, const Step &call,
                                    llvm::function_ref<bool(uint32_t)> protectedAddress,
                                    const std::set<std::pair<uint32_t, uint32_t>> &branches,
                                    std::optional<uint32_t> branchOnly = {}) {
-            for (const auto &[leader, block] : function.graph) {
-                const auto &last = block.steps.back();
-                const auto bypass = llvm::find_if(block.successors, [&](uint32_t dest) {
-                    const bool sequential =
-                        last.next == dest && dest != branchOnly &&
-                        (last.flow == Flow::Conditional || last.flow == Flow::Fallthrough);
-                    return protectedAddress(dest) && !sequential &&
-                           !branches.contains({last.rva, dest});
-                });
+            cfg.visitBlockEdges([&](const Step &last, uint32_t dest) {
+                const bool sequential =
+                    last.next == dest && dest != branchOnly &&
+                    (last.flow == Flow::Conditional || last.flow == Flow::Fallthrough);
 
-                if (bypass != block.successors.end()) {
+                if (protectedAddress(dest) && !sequential && !branches.contains({last.rva, dest})) {
                     call.reject(FailureCode::UnsupportedControlFlow,
                                 "edge bypasses bounded table proof from " + hex(last.rva) + " to " +
-                                    hex(*bypass));
+                                    hex(dest));
                 }
-            }
+            });
         }
 
         void reserveTableEntries(const BoundedTableCall &table, const Step &call, unsigned count,
@@ -606,8 +601,9 @@ namespace forge::x86 {
 
         // Only a returning target makes the loop update reachable. Without one, every address
         // after the cursor load and before the NULL exit remains protected.
-        void validateCursorLoop(const RecoveredFunction &function, const Step &call, Sequence &seq,
-                                const InstructionOperands &ops, CursorTableProof &cursor) {
+        void validateCursorLoop(uint32_t entry, const RecordedCFG &cfg, const Step &call,
+                                Sequence &seq, const InstructionOperands &ops,
+                                CursorTableProof &cursor) {
             std::set<std::pair<uint32_t, uint32_t>> branches;
 
             if (call.flow != Flow::TerminalCall) {
@@ -619,11 +615,11 @@ namespace forge::x86 {
                 return rva > cursor.cursorLoad && rva < cursor.exit;
             };
 
-            if (protectedAddress(function.entry)) {
+            if (protectedAddress(entry)) {
                 seq.reject();
             }
 
-            validateIncomingEdges(function, call, protectedAddress, branches);
+            validateIncomingEdges(cfg, call, protectedAddress, branches);
         }
     } // namespace
 
@@ -677,33 +673,30 @@ namespace forge::x86 {
         throw;
     }
 
-    void validateTableLoop(const RecoveredFunction &function, const Step &call,
+    void validateTableLoop(uint32_t entry, const RecordedCFG &cfg, const Step &call,
                            BoundedTableCall &table, const InstructionOperands &ops) try {
-        const auto lookup = [&](uint32_t rva, bool forward) -> const Step * {
-            if (!forward && !rva) {
-                return nullptr;
-            }
-            return function.instructionContaining(forward ? rva : rva - 1);
+        const auto lookup = [&](uint32_t rva, bool forward) {
+            return decodedStep(cfg.steps(), rva, forward);
         };
         Sequence seq{call, lookup, call.rva};
 
         if (auto *cursor = std::get_if<CursorTableProof>(&table.proof)) {
-            validateCursorLoop(function, call, seq, ops, *cursor);
+            validateCursorLoop(entry, cfg, call, seq, ops, *cursor);
             return;
         }
 
         if (const auto *forward = table.forward()) {
-            const auto end = function.instructionContaining(forward->backedge)->next;
+            const auto end = cfg.steps().at(forward->backedge).next;
             const auto protectedAddress = [&](uint32_t rva) {
                 return rva > forward->firstDefinition && rva < end;
             };
 
-            if (protectedAddress(function.entry)) {
+            if (protectedAddress(entry)) {
                 seq.reject();
             }
 
             validateIncomingEdges(
-                function, call, protectedAddress,
+                cfg, call, protectedAddress,
                 {{forward->backedge, forward->pointerLoad}, {forward->nullBranch, call.next}});
             return;
         }
@@ -733,13 +726,13 @@ namespace forge::x86 {
             return (rva > reverse.baseDefinition && rva < end) ||
                    (rva >= scanner.start && rva < scanner.end);
         };
-        if (protectedAddress(function.entry) ||
+        if (protectedAddress(entry) ||
             protectedAddress(static_cast<uint32_t>(loop.empty.relativeTarget())) ||
             (reverse.baseDefinition < scanner.end && scanner.start < end)) {
             seq.reject();
         }
 
-        validateIncomingEdges(function, call, protectedAddress, branches, scanner.start);
+        validateIncomingEdges(cfg, call, protectedAddress, branches, scanner.start);
     } catch (InspectionError &error) {
         table.annotate(error.context);
         throw;

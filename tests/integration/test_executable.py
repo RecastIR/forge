@@ -1088,6 +1088,49 @@ class Readiness(Workspace):
                          tuple(map(hex, (names["many_walk"], names["many_site"], names["many_cell"],
                                          names["many_load"], names["single_walk"], names["single_site"]))))
 
+    def test_nested_cursor_latch_failure(self):
+        original, names = bounded_fixture(image("cursor-call"))
+        valid = bytearray(original)
+        layout = Layout(valid)
+        base, = struct.unpack_from("<Q", valid, layout.opt + 24)
+        outer, inner = names["single_walk"], names["many_walk"]
+        struct.pack_into("<I", valid, layout.opt + 16, outer)
+        # One target in each list. The inner leaf returns immediately, exposing its loop update.
+        for field, target in (("single_slots", inner), ("many_cell", names["text_slots"]),
+                              ("text_slots", names["single_callback"])):
+            struct.pack_into("<Q", valid, layout.file_offset(names[field]), base + target)
+
+        source = self.dir / "nested.exe"
+        source.write_bytes(valid)
+        result = run(FORGE, "lift", source, "--rva", hex(outer), "--signature", "i64(i64,i64)",
+                     "--checked-memory", "--output", self.dir / "nested.ll")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        # With a valid inner walk, recovery reaches the damaged outer reload.
+        data = valid.copy()
+        reload = layout.file_offset(names["single_site"] + 2)
+        self.assertTrue(data.startswith(bytes.fromhex("488b05"), reload))
+        data[reload] = 0x90
+        outer_error = self.reject(data)
+        self.assertIn("unproven cursor table-call loop", outer_error["message"])
+        ctx = outer_error["context"]
+        self.assertEqual((ctx["instruction_rva"], ctx["cursor_cell_rva"]),
+                         (hex(names["single_site"]), hex(names["single_cell"])))
+
+        # Both updates are invalid. Redirect the inner store while preserving its decoded shape.
+        load = names["many_next"]
+        off = layout.file_offset(load)
+        self.assertTrue(data.startswith(bytes.fromhex("488b4008 488915"), off))
+        struct.pack_into("<i", data, off + 7, names["single_cell"] - (load + 11))
+        inner_error = self.reject(data)
+        self.assertEqual(inner_error["code"], "LIFT_UNSUPPORTED_CONTROL_FLOW")
+        self.assertIn("unproven cursor table-call loop", inner_error["message"])
+        ctx = inner_error["context"]
+        self.assertEqual((ctx.get("function_rva"), ctx["instruction_rva"], ctx["cursor_cell_rva"],
+                          ctx.get("caller_rva"), ctx.get("call_site_rva")),
+                         tuple(map(hex, (inner, names["many_site"], names["many_cell"],
+                                         outer, names["single_site"]))))
+
     def test_cursor_image_planning_failure(self):
         original, names = bounded_fixture(image("cursor-call"))
         data = bytearray(original)
