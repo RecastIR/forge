@@ -1,0 +1,90 @@
+name: Native CTest qualification
+
+on:
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: Preset to qualify
+        type: choice
+        options: [both, dev, sanitize]
+        default: both
+      workers:
+        description: Comma-separated worker counts from 1 to 4, including 1
+        type: string
+        default: '1,2,3'
+      repetitions:
+        description: Repetitions for each worker count
+        type: choice
+        options: ['1', '2', '3']
+        default: '1'
+
+permissions:
+  contents: read
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: '3'
+  FORGE_TEST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+
+jobs:
+  qualify:
+    name: Qualify ${{ matrix.preset }}
+    runs-on: macos-26
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: ${{ fromJSON(inputs.preset == 'dev' && '["dev"]' || inputs.preset == 'sanitize' && '["sanitize"]' || '["dev","sanitize"]') }}
+    env:
+      PRESET: ${{ matrix.preset }}
+      WORKERS: ${{ inputs.workers }}
+      REPETITIONS: ${{ inputs.repetitions }}
+      EVIDENCE_DIR: build/ctest-qualification/${{ matrix.preset }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate the experiment
+        run: |
+          python3 -B tools/qualify-native-ctest.py "$PRESET" --workers="$WORKERS" \
+            --repetitions="$REPETITIONS" --evidence-dir "$EVIDENCE_DIR" --phase validate
+      - uses: ./.github/actions/native-setup
+        with:
+          presets: ${{ matrix.preset }}
+          compiler-cache: 'true'
+      - name: Build the preset offline and record its identity
+        id: setup
+        timeout-minutes: 20
+        run: |
+          python -B tools/qualify-native-ctest.py "$PRESET" --workers="$WORKERS" \
+            --repetitions="$REPETITIONS" --evidence-dir "$EVIDENCE_DIR" --phase setup
+      - name: Upload setup evidence
+        if: ${{ !cancelled() && steps.setup.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-${{ matrix.preset }}-setup
+          path: ${{ env.EVIDENCE_DIR }}/setup/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: ./.github/actions/native-qualification-round
+        with:
+          round: '1'
+      - if: inputs.repetitions == '2' || inputs.repetitions == '3'
+        uses: ./.github/actions/native-qualification-round
+        with:
+          round: '2'
+      - if: inputs.repetitions == '3'
+        uses: ./.github/actions/native-qualification-round
+        with:
+          round: '3'
+      - name: Compare the execution records
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          python -B tools/qualify-native-ctest.py "$PRESET" --evidence-dir "$EVIDENCE_DIR" --phase compare
+      - name: Upload comparison evidence
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-${{ matrix.preset }}-comparison
+          path: ${{ env.EVIDENCE_DIR }}/comparison.json
+          if-no-files-found: error
+          retention-days: 30

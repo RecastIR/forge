@@ -8,6 +8,21 @@ usage() {
     exit 2
 }
 test "$#" = 1 || usage
+valid_ctest_workers() {
+    case "$1" in
+        ''|0*|*[!0123456789]*) return 1 ;;
+    esac
+    test "${#1}" -le 10 && test "$1" -le 2147483647
+}
+case "$1" in
+--all | --native | --native-dev | --native-sanitize | --native-presets)
+    CTEST_PARALLEL_LEVEL=${CTEST_PARALLEL_LEVEL:-1}
+    if ! valid_ctest_workers "$CTEST_PARALLEL_LEVEL"; then
+        echo 'CTEST_PARALLEL_LEVEL must be a decimal integer from 1 to 2147483647 without leading zeros.' >&2
+        exit 2
+    fi
+    export CTEST_PARALLEL_LEVEL ;;
+esac
 suite=tests/differential
 case ${BUILD_ROOT:-build} in
     /*) ;;
@@ -51,10 +66,6 @@ require_native() {
 native_tests() (
     preset=$1
     export FORGE_TEST_PROVISIONING=1
-    export CTEST_PARALLEL_LEVEL="${CTEST_PARALLEL_LEVEL:-1}"
-    case "$CTEST_PARALLEL_LEVEL" in
-        ''|*[!0-9]*|0) echo "CTEST_PARALLEL_LEVEL must be a positive integer" >&2; exit 2 ;;
-    esac
     result="$BUILD_ROOT/$preset/required-tests.xml"
     export FORGE_CI_TIMING_FILE="$BUILD_ROOT/$preset/stages.tsv"
     mkdir -p "$BUILD_ROOT/$preset"
@@ -64,19 +75,7 @@ native_tests() (
     name=$preset
     if test "$name" = dev; then name=debug; fi
     stage "$name" make test PRESET="$preset" BUILD_TESTING=ON CTEST_ARGS="--output-junit \"$result\""
-    stage "${preset}_oracles" python3 - "$result" <<'PYTHON'
-import sys
-from xml.etree import ElementTree
-tests = ElementTree.parse(sys.argv[1]).findall(".//testcase")
-for name in ("native", "differential", "guest_stack", "guest_image", "guest_jump", "guest_indirect", "guest_imports",
-             "guest_checked_memory", "guest_lstrlen", "guest_service_abi", "guest_process", "runtime_contract",
-             "runtime_process_admission", "runtime_sleep_adapter",
-             "executable_contract", "executable_object", "executable_readiness", "native_executable", "native_console",
-             "runtime_c_smoke", "runtime_ir_smoke", "build_provisioning"):
-    found = [t for t in tests if t.get("name") == name]
-    if len(found) != 1 or found[0].get("status") != "run" or len(found[0].findall("skipped")):
-        sys.exit(f"Required CTest {name} did not execute. Activate the documented build-tools environment before running the native gate.")
-PYTHON
+    stage "${preset}_oracles" python3 -B tools/native_oracles.py "$result"
 )
 
 check_layout() {

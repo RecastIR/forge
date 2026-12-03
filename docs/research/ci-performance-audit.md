@@ -163,6 +163,11 @@ Sanitize took 6.0 s and 75.1 s. The checked-out qualification commit was
 `4b0658ca20e12774665a96f63397b774a5b49e3d`. The experiment took 177.2 min
 wall time and 253.4 macOS runner-min. [Qualification run and raw artifacts](https://github.com/RecastIR/forge/actions/runs/47100336434#artifacts)
 
+The [durable qualification summary](ci1b-native-qualification.json) preserves
+the original trial measurements, inventory, evidence checks, and digests.
+See [Qualifying native CTest concurrency](../testing.md#qualifying-native-ctest-concurrency)
+for the current runner, subprocess budgets, and manual workflow.
+
 The controlled interval covers only the offline CTest process and its
 children. Every run includes the regular fixture setup, nested build and
 provisioning tests, and native and Unicorn oracles. The experiment runs the

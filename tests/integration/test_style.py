@@ -21,7 +21,7 @@ class StyleChecks(unittest.TestCase):
         self.root = Path(temp.name).resolve() / 'src' / 'forge'
         self.root.mkdir(parents=True)
         self.env = dict(os.environ, LLVM_CONFIG=str(LLVM_BIN / 'llvm-config'), GIT_CONFIG_NOSYSTEM='1',
-                        GIT_CONFIG_GLOBAL=os.devnull)
+                        GIT_CONFIG_GLOBAL=os.devnull, CMAKE_BUILD_PARALLEL_LEVEL='1')
         for key in ('LLVM_DIR', 'FORGE_STYLE_BASE', 'CMAKE_ARGS', 'MAKEFLAGS', 'MFLAGS', 'MAKEOVERRIDES',
                     'BUILD_DIR', 'BUILD_ROOT', 'PRESET', 'CONFIG', 'CMAKE_TOOLCHAIN_FILE'):
             self.env.pop(key, None)
