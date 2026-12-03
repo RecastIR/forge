@@ -20,16 +20,28 @@ TOOLCHAIN = Path("conan/conan_toolchain.cmake")
 ENV = os.environ
 # Nested CTest processes exercise the build wrapper themselves. Report only the requested outer run.
 TIMING_SUMMARY = ENV.pop("FORGE_CI_TIMING_SUMMARY", None)
+TIMING_FILE = ENV.pop("FORGE_CI_TIMING_FILE", None)
 
 
 def run(*args, timing=None):
     start = time.monotonic()
+    result = "0"
     try:
         subprocess.run(args, cwd=SOURCE, check=True)
+    except subprocess.CalledProcessError as error:
+        result = str(error.returncode)
+        raise
+    except OSError:
+        result = "-1"
+        raise
     finally:
+        elapsed = time.monotonic() - start
         if timing and TIMING_SUMMARY:
             with Path(TIMING_SUMMARY).open("a") as summary:
-                print(f"- {timing} took {time.monotonic() - start:.1f}s", file=summary)
+                print(f"- {timing} took {elapsed:.1f}s (exit {result})", file=summary)
+        if timing and TIMING_FILE:
+            with Path(TIMING_FILE).open("a") as summary:
+                print(f"{timing}\t{elapsed:.1f}\t{result}", file=summary)
 
 
 def output(*args):

@@ -22,10 +22,23 @@ runs:
       id: verify
       env:
         PRESET: ${{ inputs.preset }}
+        CTEST_PARALLEL_LEVEL: ${{ vars.FORGE_CTEST_PARALLEL_LEVEL || '1' }}
       shell: bash
       run: |
+        echo "- $PRESET CTest workers: $CTEST_PARALLEL_LEVEL" >> "$GITHUB_STEP_SUMMARY"
         /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
           ./tools/test-forge.sh "--native-$PRESET"
+    - name: Preserve native test timings
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: native-timings-${{ inputs.preset }}
+        path: |
+          build/${{ inputs.preset }}/required-tests.xml
+          build/${{ inputs.preset }}/stages.tsv
+        if-no-files-found: warn
+        retention-days: 7
+        overwrite: true
     - name: Package the tested executable and contract helpers
       id: package
       env:

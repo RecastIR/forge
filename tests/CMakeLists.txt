@@ -324,14 +324,16 @@ set(build_test_args
   "$<TARGET_EXISTS:runtime_ir_smoke>" "${PROJECT_BINARY_DIR}/fixtures/$<CONFIG>")
 add_test(NAME build_config COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_build.py" build ${build_test_args})
+set_tests_properties(build_config PROPERTIES PROCESSORS 2)
 if(FORGE_BUILD_CLI)
   add_test(NAME build_provisioning COMMAND "${Python3_EXECUTABLE}" -B
     "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_build.py" provisioning ${build_test_args})
-  set_tests_properties(build_provisioning PROPERTIES SKIP_RETURN_CODE 77)
+  set_tests_properties(build_provisioning PROPERTIES SKIP_RETURN_CODE 77 PROCESSORS 2)
 endif()
 if(llvm_version STREQUAL "23.1.5" AND EXISTS "${llvm_bin}/clang-format" AND EXISTS "${llvm_bin}/clang-tidy")
   add_test(NAME cpp_style COMMAND "${Python3_EXECUTABLE}" -B
     "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_style.py" "${PROJECT_SOURCE_DIR}" "${llvm_bin}" "${FORGE_BUILD_ROOT}/tmp")
+  set_tests_properties(cpp_style PROPERTIES PROCESSORS 2)
 endif()
 set(fixtures "${PROJECT_BINARY_DIR}/fixtures/$<CONFIG>")
 add_test(NAME fixtures COMMAND "${Python3_EXECUTABLE}" -B
