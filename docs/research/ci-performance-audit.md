@@ -104,6 +104,8 @@ audit. A serial versus parallel behavioral equivalence claim requires runs.
 
 ## CI.1 implementation and initial validation
 
+This section records the state of CI.1 before the native qualification below.
+
 The native gate now accepts standard `CTEST_PARALLEL_LEVEL` (positive integer)
 and defaults to explicit serial mode. CTest presets, fixture ordering,
 timeouts, skip codes, JUnit failure reporting, and the mandatory oracle check
@@ -143,23 +145,23 @@ workflow wall time and runner sum.
 
 The qualification carries forward CI.1 commit `8f5582167e7d4da50eab196fcef32a0a0ddc20d5`
 on top of main at `2a971135f84d5492ffbd2ed612950f3c5f912116`. The first
-[serial workflow](https://github.com/RecastIR/forge/actions/runs/47099852688)
-failed before either native suite started. The GitHub runner rejected the
-`vars` context in the composite action manifest. Forge CI now reads the
+serial workflow failed before either native suite started. The GitHub runner
+rejected the `vars` context in the composite action manifest. Forge CI now reads the
 repository variable in the workflow and supplies it to the action through
 the environment. The correction preserved the serial fallback and the
-mandatory test and oracle checks.
+mandatory test and oracle checks. [First serial workflow](https://github.com/RecastIR/forge/actions/runs/47099852688)
 
 ### Controlled CTest measurements
 
-[Qualification run 47100336434](https://github.com/RecastIR/forge/actions/runs/47100336434)
-uses two GitHub-hosted `macos-26` ARM64 runners with the same image revision
-`20261130.0538.1`, each with three vCPUs and 7 GiB of memory. Each runner
+The dispatched qualification used two GitHub-hosted `macos-26` ARM64 runners
+with image revision `20261130.0538.1`, three vCPUs, and 7 GiB of memory each.
+Each runner
 provisioned its preset with the pinned LLVM 23.1.5, Conan lock, and Unicorn
 2.1.4, then configured and built with CMake 4.5.1, Xcode 26.6, and build
 parallelism set to three. Dev configure and build took 4.2 s and 56.4 s.
 Sanitize took 6.0 s and 75.1 s. The checked-out qualification commit was
-`4b0658ca20e12774665a96f63397b774a5b49e3d`.
+`4b0658ca20e12774665a96f63397b774a5b49e3d`. The experiment took 177.2 min
+wall time and 253.4 macOS runner-min. [Qualification run and raw artifacts](https://github.com/RecastIR/forge/actions/runs/47100336434#artifacts)
 
 The controlled interval covers only the offline CTest process and its
 children. Every run includes the regular fixture setup, nested build and
@@ -213,19 +215,43 @@ Sanitize round one, `build_config` took 563 s at four workers versus 385 s at
 three and 269 s serially. In round two, `native_console` took 274 s at four
 workers against its existing 300 s timeout. Competing subprocess workloads
 and incomplete samples limit the higher Sanitize counts even though each
-test passed. No additional serial-only test was identified.
+test passed. The longest gap was 53 s at four workers. There were page-outs
+and compression in both presets, with the largest page-out deltas in the
+first serial runs. Swap-out and page-throttling counters stayed flat in all
+24 trials. No additional serial-only test was identified.
 
 ### Complete hosted workflow
 
-The corrected [serial baseline](https://github.com/RecastIR/forge/actions/runs/47100536445)
-passed all 15 jobs at `883a8a4bf8351bab1505a81b8379de810dd86677`. Workflow wall
-time was 62.0 min and the sum of job execution times was 88.7 runner-min
-(75.1 macOS, 10.9 Ubuntu, and 2.6 Windows, before rounding). Dev and Sanitize
-CTest took 678.1 s and 991.8 s, respectively. Sanitize spent 20.2 min waiting
-for a runner, ran for 18.9 min, and then unblocked the 22.1 min differential
-job. The gate recorded 62 passing functions in each PE configuration, in
-both baseline and O2 native IR, with 16 reference-only and two blocked
-entries per configuration. All mandatory Windows and Wine captures passed.
+Both workflows passed all 15 jobs. The serial baseline tested `883a8a4`
+with one worker per preset. The selected-default workflow tested `091c1eb`
+with Dev at three workers and Sanitize at two. Workflow wall time runs
+from `run_started_at` to completion. Runner consumption sums actual job
+execution time across macOS, Ubuntu, and Windows.
+
+| Workflow | Wall time | Total runner-min | macOS / Ubuntu / Windows runner-min | Dev CTest (s) | Sanitize CTest (s) |
+| --- | ---: | ---: | --- | ---: | ---: |
+| [Serial](https://github.com/RecastIR/forge/actions/runs/47100536445) | 62m 01s | 88.70 | 75.13 / 10.95 / 2.62 | 678.1 | 991.8 |
+| [Selected defaults](https://github.com/RecastIR/forge/actions/runs/47131910183) | 61m 03s | 92.07 | 79.13 / 9.67 / 3.27 | 458.5 | 1055.9 |
+
+The selected workflow finished 58 s sooner and used 3m 22s more aggregate
+runner time. Dev's CTest stage took 219.6 s less and Sanitize's took 64.1 s
+more. Both workflows restored the locked Conan cache and recorded 100/100
+compiler-cache hits in each native build. The critical path in both runs
+followed Sanitize and then differential. Sanitize's runner wait fell from
+20m 14s to 5s, while the differential job's wait rose from 3s to 10m 04s.
+The differential job itself grew from 22m 04s to 28m 17s. With this runner
+and queue variation, the full workflow pair does not establish an
+end-to-end performance gain from CTest parallelism. The controlled table
+measures the CTest speedups within a fixed build and runner.
+
+Both workflows passed the same 45 CTests per preset and all mandatory oracle
+stages, including the Windows and Wine captures. The differential gates had
+identical 160 case outcomes, fixture checksums, and 524 byte-identical stdout
+and stderr streams. Each PE configuration passed 62 functions in baseline
+and O2 native IR and recorded 16 reference-only and two blocked entries.
+Each gate verified its own Forge binaries, container images, and result
+records. Their producer digests differed across the separate builds. The
+image recipes, Wine version, PE identities, and observed streams matched.
 
 ## Next stages (projections, not measured gains)
 
