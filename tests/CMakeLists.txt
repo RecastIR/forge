@@ -409,6 +409,9 @@ if(APPLE)
       "$<TARGET_FILE:forge_startup>" "$<TARGET_FILE:forge_runtime>" "${executable_sdk}" ${executable_link_flags})
     set_tests_properties(${suite} PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 180)
   endforeach()
+  if(FORGE_ENABLE_SANITIZERS)
+    set_tests_properties(native_console PROPERTIES TIMEOUT 300)
+  endif()
   foreach(memory_suite stack image jump indirect)
     add_test(NAME guest_${memory_suite} COMMAND "${Python3_EXECUTABLE}" -B
       "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_${memory_suite}.py" "$<TARGET_FILE:forge>" "${fixtures}/${memory_suite}.exe"
