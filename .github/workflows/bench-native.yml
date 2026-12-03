@@ -1,0 +1,92 @@
+name: Native CTest qualification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: '3'
+  FORGE_TEST_PROVISIONING: '1'
+  FORGE_TEST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/ci/native-ctest-qualification'
+    name: Qualify ${{ matrix.preset }}
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [dev, sanitize]
+    env:
+      PRESET: ${{ matrix.preset }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+      - uses: ./.github/actions/native-setup
+        with:
+          presets: ${{ matrix.preset }}
+          compiler-cache: 'true'
+      - name: Build the preset once and record its identity
+        shell: bash
+        run: |
+          evidence="build/ctest-qualification/$PRESET"
+          mkdir -p "$evidence"
+          cp "$RUNNER_TEMP/forge-toolchain.txt" "$evidence/toolchain.txt"
+          printf 'stage\tseconds\texit_code\n' > "$evidence/build-stages.tsv"
+          export FORGE_CI_TIMING_FILE="$PWD/$evidence/build-stages.tsv"
+          /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
+            make build PRESET="$PRESET" CONFIG=Debug BUILD_TESTING=ON 2>&1 | tee "$evidence/build.log"
+          ccache --show-stats > "$evidence/ccache.txt"
+          python -B tools/qualify-native-ctest.py "$PRESET" setup
+      - name: Upload build and inventory evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-${{ matrix.preset }}-setup
+          path: build/ctest-qualification/${{ matrix.preset }}/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Measure the first round
+        run: python -B tools/qualify-native-ctest.py "$PRESET" 1
+      - name: Upload first round
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-${{ matrix.preset }}-round-1
+          path: build/ctest-qualification/${{ matrix.preset }}/round-1/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Measure the second round
+        run: python -B tools/qualify-native-ctest.py "$PRESET" 2
+      - name: Upload second round
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-${{ matrix.preset }}-round-2
+          path: build/ctest-qualification/${{ matrix.preset }}/round-2/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Measure the third round
+        run: python -B tools/qualify-native-ctest.py "$PRESET" 3
+      - name: Upload third round
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-${{ matrix.preset }}-round-3
+          path: build/ctest-qualification/${{ matrix.preset }}/round-3/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Compare the execution records
+        run: python -B tools/qualify-native-ctest.py "$PRESET" compare
+      - name: Upload comparison evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-${{ matrix.preset }}-comparison
+          path: build/ctest-qualification/${{ matrix.preset }}/comparison.json
+          if-no-files-found: warn
+          retention-days: 30
