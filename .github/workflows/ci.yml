@@ -198,17 +198,29 @@ jobs:
           if-no-files-found: error
 
   macos-dev:
+    needs: windows-fixtures
+    if: ${{ !cancelled() }}
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 55
     outputs:
       stages: ${{ steps.native.outputs.stages }}
-      release_forge: ${{ steps.native.outputs.sha256 }}
+      native_tools: ${{ steps.native.outputs.native_tools }}
+      evidence_run_id: ${{ env.FORGE_TEST_RUN_ID }}
+      release_outcome: ${{ steps.release.outcome }}
+      release_artifact_id: ${{ steps.release.outputs.artifact-id }}
+      negative_outcome: ${{ steps.negative.outcome }}
+      negative_artifact_id: ${{ steps.negative.outputs.artifact-id }}
+      executable_reference_ready: ${{ steps.native.outcome == 'success' && steps.executable_upload.outcome == 'success' }}
+      executable_inputs_artifact_id: ${{ steps.executable_upload.outputs.artifact-id }}
       executable_inputs_sha256: ${{ steps.executables.outputs.sha256 }}
       capture_requested: ${{ steps.capture.outputs.requested }}
       termination_sha256: ${{ steps.termination.outputs.sha256 }}
+      termination_artifact_id: ${{ steps.termination_upload.outputs.artifact-id }}
       query_requested: ${{ steps.capture.outputs.query_requested }}
       query_sha256: ${{ steps.query.outputs.sha256 }}
+      query_artifact_id: ${{ steps.query_upload.outputs.artifact-id }}
       abort_sha256: ${{ steps.abort.outputs.sha256 }}
+      abort_artifact_id: ${{ steps.abort_upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -259,6 +271,7 @@ jobs:
           bash .github/actions/package-reference-inputs.sh
           "$PWD/tests/differential/reference/executable-inputs.txt" "$RUNNER_TEMP/executable-inputs"
       - uses: actions/upload-artifact@v4
+        id: executable_upload
         if: ${{ !cancelled() && steps.executables.outputs.sha256 != '' }}
         with:
           name: executable-reference-inputs
@@ -274,6 +287,7 @@ jobs:
           bash .github/actions/package-reference-inputs.sh
           "$PWD/tests/differential/reference/termination/inputs.txt" "$RUNNER_TEMP/termination-inputs"
       - uses: actions/upload-artifact@v4
+        id: termination_upload
         if: ${{ !cancelled() && steps.termination.outputs.sha256 != '' }}
         with:
           name: termination-inputs
@@ -289,6 +303,7 @@ jobs:
           grep '^crt-abort-.*\.exe$' tests/differential/reference/executable-inputs.txt > "$list"
           bash .github/actions/package-reference-inputs.sh "$list" "$RUNNER_TEMP/abort-inputs"
       - uses: actions/upload-artifact@v4
+        id: abort_upload
         if: ${{ !cancelled() && steps.abort.outputs.sha256 != '' }}
         with:
           name: abort-inputs
@@ -303,12 +318,38 @@ jobs:
           bash .github/actions/package-reference-inputs.sh
           "$PWD/tests/differential/reference/virtual-query-inputs.txt" "$RUNNER_TEMP/query-inputs"
       - uses: actions/upload-artifact@v4
+        id: query_upload
         if: ${{ !cancelled() && steps.query.outputs.sha256 != '' }}
         with:
           name: query-inputs
           path: ${{ runner.temp }}/query-inputs
           if-no-files-found: error
           overwrite: true
+
+      - name: Download validated Windows fixture inputs
+        id: differential_inputs
+        if: ${{ !cancelled() && steps.native.outcome == 'success' && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
+          merge-multiple: true
+          path: build
+      - name: Compare Release fixtures
+        id: release
+        if: ${{ !cancelled() && steps.differential_inputs.outcome == 'success' }}
+        uses: ./.github/actions/differential-test
+        with:
+          stage: release
+          native-tools: ${{ steps.native.outputs.native_tools }}
+          fixture-artifact-id: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
+      - name: Run the negative differential suite
+        id: negative
+        if: ${{ !cancelled() && steps.differential_inputs.outcome == 'success' }}
+        uses: ./.github/actions/differential-test
+        with:
+          stage: negative
+          native-tools: ${{ steps.native.outputs.native_tools }}
+          fixture-artifact-id: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
 
   legacy-windows-capture:
     needs: macos-dev
@@ -323,9 +364,10 @@ jobs:
         id: checkout
       - uses: actions/download-artifact@v4
         id: termination_inputs
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && needs.macos-dev.outputs.capture_requested == 'true' }}
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && needs.macos-dev.outputs.capture_requested == 'true' && needs.macos-dev.outputs.termination_artifact_id != '' }}
         with:
-          name: termination-inputs
+          artifact-ids: ${{ needs.macos-dev.outputs.termination_artifact_id }}
+          merge-multiple: true
           path: inputs
       - name: Measure legacy system MSVCRT and startup information
         id: termination
@@ -343,9 +385,10 @@ jobs:
           overwrite: true
       - uses: actions/download-artifact@v4
         id: abort_inputs
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && needs.macos-dev.outputs.capture_requested == 'true' }}
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && needs.macos-dev.outputs.capture_requested == 'true' && needs.macos-dev.outputs.abort_artifact_id != '' }}
         with:
-          name: abort-inputs
+          artifact-ids: ${{ needs.macos-dev.outputs.abort_artifact_id }}
+          merge-multiple: true
           path: abort-inputs
       - name: Measure legacy abort
         id: abort
@@ -363,9 +406,10 @@ jobs:
 
       - uses: actions/download-artifact@v4
         id: query_inputs
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && needs.macos-dev.outputs.query_requested == 'true' }}
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && needs.macos-dev.outputs.query_requested == 'true' && needs.macos-dev.outputs.query_artifact_id != '' }}
         with:
-          name: query-inputs
+          artifact-ids: ${{ needs.macos-dev.outputs.query_artifact_id }}
+          merge-multiple: true
           path: query-inputs
       - name: Verify the installed x64 Windows SDK layout
         id: sdk
@@ -390,7 +434,7 @@ jobs:
 
   wine-query-capture:
     needs: macos-dev
-    if: ${{ !cancelled() && needs.macos-dev.outputs.query_requested == 'true' }}
+    if: ${{ !cancelled() && needs.macos-dev.outputs.query_requested == 'true' && needs.macos-dev.outputs.query_artifact_id != '' }}
     runs-on: ubuntu-24.04
     outputs:
       stages: >-
@@ -399,7 +443,8 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
         with:
-          name: query-inputs
+          artifact-ids: ${{ needs.macos-dev.outputs.query_artifact_id }}
+          merge-multiple: true
           path: query-inputs
       - run: make provision-fixtures
       - name: Measure VirtualQuery on pinned Linux amd64 Wine
@@ -424,11 +469,16 @@ jobs:
           overwrite: true
 
   macos-sanitize:
+    needs: windows-fixtures
+    if: ${{ !cancelled() }}
     runs-on: macos-26
-    timeout-minutes: 50
+    timeout-minutes: 65
     outputs:
       stages: ${{ steps.native.outputs.stages }}
-      debug_forge: ${{ steps.native.outputs.sha256 }}
+      native_tools: ${{ steps.native.outputs.native_tools }}
+      evidence_run_id: ${{ env.FORGE_TEST_RUN_ID }}
+      debug_outcome: ${{ steps.debug.outcome }}
+      debug_artifact_id: ${{ steps.debug.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -437,6 +487,22 @@ jobs:
         uses: ./.github/actions/native-test
         with:
           preset: sanitize
+      - name: Download validated Windows fixture inputs
+        id: differential_inputs
+        if: ${{ !cancelled() && steps.native.outcome == 'success' && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
+          merge-multiple: true
+          path: build
+      - name: Compare Debug fixtures
+        id: debug
+        if: ${{ !cancelled() && steps.differential_inputs.outcome == 'success' }}
+        uses: ./.github/actions/differential-test
+        with:
+          stage: debug
+          native-tools: ${{ steps.native.outputs.native_tools }}
+          fixture-artifact-id: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
 
   macos-presets:
     runs-on: macos-26
@@ -473,6 +539,7 @@ jobs:
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
       amsg_observer_sha256: ${{ steps.amsg_observer.outputs.sha256 }}
+      fixture_artifact_id: ${{ steps.fixture_upload.outputs.artifact-id }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -507,6 +574,7 @@ jobs:
           retention-days: 7
           overwrite: true
       - name: Transfer matching validated inputs
+        id: fixture_upload
         uses: actions/upload-artifact@v4
         with:
           name: windows-x64-inputs
@@ -530,6 +598,7 @@ jobs:
 
   windows-integer-reference:
     needs: [macos-dev, windows-fixtures]
+    if: ${{ !cancelled() && needs.macos-dev.outputs.executable_reference_ready == 'true' && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '' }}
     runs-on: windows-2022
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
@@ -537,11 +606,13 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
         with:
-          name: executable-reference-inputs
+          artifact-ids: ${{ needs.macos-dev.outputs.executable_inputs_artifact_id }}
+          merge-multiple: true
           path: executables
       - uses: actions/download-artifact@v4
         with:
-          name: windows-x64-inputs
+          artifact-ids: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
+          merge-multiple: true
           path: build
       - uses: actions/download-artifact@v4
         with:
@@ -602,7 +673,7 @@ jobs:
   windows-executable-reference:
     needs: [macos-dev, matherr-windows]
     # A failed Windows math oracle must not hide the independent Wine stages.
-    if: ${{ !cancelled() && needs.macos-dev.result == 'success' }}
+    if: ${{ !cancelled() && needs.macos-dev.outputs.executable_reference_ready == 'true' }}
     runs-on: ubuntu-24.04
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
@@ -611,7 +682,8 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
         with:
-          name: executable-reference-inputs
+          artifact-ids: ${{ needs.macos-dev.outputs.executable_inputs_artifact_id }}
+          merge-multiple: true
           path: build/dev/fixtures/Debug
       - name: Verify the native-tested PE set and checksums
         id: inputs
@@ -694,86 +766,39 @@ jobs:
             ${{ runner.temp }}/stream-observations/abort-observations
           if-no-files-found: warn
 
-  differential:
-    outputs:
-      evidence_run_id: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
-      stages: ${{ toJSON(steps.verify.outputs) }}
-    needs: [macos-dev, macos-sanitize, windows-fixtures]
-    env:
-      FORGE_DIFF_JOBS: '4'
-    runs-on: macos-26
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v6
-      - uses: ./.github/actions/llvm
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: tested-macos-arm64-*
-          merge-multiple: true
-          path: ${{ runner.temp }}/tested
-      - name: Extract and verify the tested Forge executables and contract helpers
-        env:
-          DEV_SHA256: ${{ needs.macos-dev.outputs.release_forge }}
-          SANITIZE_SHA256: ${{ needs.macos-sanitize.outputs.debug_forge }}
-        run: |
-          for preset in dev sanitize; do
-            tar -xzf "$RUNNER_TEMP/tested/tested-$preset.tgz"
-            for executable in forge tests/recovery_contract tests/lift_contract; do
-              artifact="build/$preset/$executable"
-              test -f "$artifact" && test -x "$artifact" || { echo "Missing or non-executable tested artifact: $artifact" >&2; exit 1; }
-            done
-          done
-          echo "$DEV_SHA256  build/dev/forge" | shasum -a 256 -c -
-          echo "$SANITIZE_SHA256  build/sanitize/forge" | shasum -a 256 -c -
-      - uses: actions/download-artifact@v4
-        with:
-          name: windows-x64-inputs
-          path: build
-      - name: Compare both configurations and exercise failure paths
-        id: verify
-        run: ./tools/test-forge.sh --differential
-      - name: Preserve case evidence and native diagnostics
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: macos-arm64-differential
-          path: |
-            build/differential/**/result.json
-            build/differential/**/suite.json
-            build/differential/**/inspect.json
-            build/differential/**/analysis.json
-            build/differential/**/inspect.log
-            build/differential/**/analysis.log
-            build/differential/**/lifting.log
-            build/differential/**/lifting.stdout
-            build/differential/**/configuration.log
-            build/differential/**/compilation.log
-            build/differential/**/generated/*.ll
-            build/differential/**/native/tests/optimized.ll
-            build/differential/**/native/bin/differential_*
-            build/differential/**/stdout.bin
-            build/differential/**/stderr.bin
-            !build/differential/reference/**
-          if-no-files-found: error
-          retention-days: 7
-          overwrite: true
-
   regression-gate:
     if: ${{ always() }}
-    needs: [dynamic-tls-windows, dynamic-tls-wine, critical-section-windows, critical-section-wine, matherr-windows, macos-dev, macos-sanitize, macos-presets, windows-fixtures, windows-executable-reference, windows-integer-reference, legacy-windows-capture, wine-query-capture, differential]
+    needs: [dynamic-tls-windows, dynamic-tls-wine, critical-section-windows, critical-section-wine, matherr-windows, macos-dev, macos-sanitize, macos-presets, windows-fixtures, windows-executable-reference, windows-integer-reference, legacy-windows-capture, wine-query-capture]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
-        if: ${{ always() && needs.windows-fixtures.result == 'success' }}
+        if: ${{ !cancelled() && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '' }}
         with:
-          name: windows-x64-inputs
+          artifact-ids: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
+          merge-multiple: true
           path: build
-      - uses: actions/download-artifact@v4
-        if: ${{ !cancelled() && (needs.differential.result == 'success' || needs.differential.result == 'failure') }}
+      - name: Download Debug evidence
+        if: ${{ !cancelled() && needs.macos-sanitize.outputs.debug_artifact_id != '' }}
+        uses: actions/download-artifact@v4
         with:
-          name: macos-arm64-differential
-          path: build/differential
+          artifact-ids: ${{ needs.macos-sanitize.outputs.debug_artifact_id }}
+          merge-multiple: true
+          path: build/differential/windows-x64/debug
+      - name: Download Release evidence
+        if: ${{ !cancelled() && needs.macos-dev.outputs.release_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.macos-dev.outputs.release_artifact_id }}
+          merge-multiple: true
+          path: build/differential/windows-x64/release
+      - name: Download negative evidence
+        if: ${{ !cancelled() && needs.macos-dev.outputs.negative_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.macos-dev.outputs.negative_artifact_id }}
+          merge-multiple: true
+          path: build/differential/negative-tests
       - name: Reconcile required executions with observed behavior
         if: ${{ always() }}
         env:

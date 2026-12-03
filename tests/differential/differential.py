@@ -26,6 +26,7 @@ sys.path.insert(0, str(SUITE / "reference"))
 from artifacts import directory, file_sha256, reference
 from run import BINARIES, BUILD, REFERENCES, interrupt, sha256, snapshot, verified_export
 import native
+from evidence import stage_inputs
 
 OUTPUT = BUILD / "differential/windows-x64"
 DEFAULT_FORGE = BUILD / "dev/forge"
@@ -460,7 +461,7 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
 
 
 def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, output=OUTPUT,
-        forge=DEFAULT_FORGE, suite=SUITE, jobs=1, step_summary=None):
+        forge=DEFAULT_FORGE, suite=SUITE, jobs=1, step_summary=None, record_tools=False):
     if config not in ("debug", "release") or (fixture is not None and not FIXTURE_ID.fullmatch(fixture)):
         raise ValueError("invalid configuration or fixture ID")
     if jobs < 1:
@@ -487,6 +488,8 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
                        status="failed", executed=0, passed=0, uncovered=0, blocked=0, cases=[],
                        run_id=os.environ.get("FORGE_TEST_RUN_ID"))
         try:
+            if record_tools:
+                summary.update(stage_inputs(forge))
             catalog = load_catalog(suite)
             cases = case_definitions(catalog, suite / "cases.json")
             selected = [m for m in catalog if fixture is None or m.case["id"] == fixture]
@@ -543,10 +546,12 @@ def main(argv=None):
     parser.add_argument("--binary-root", type=Path, default=BINARIES)
     parser.add_argument("--forge", type=Path, default=DEFAULT_FORGE, metavar="PATH",
                         help="Forge executable (default: dev/forge under the build root)")
+    parser.add_argument("--record-tools", action="store_true",
+                        help="verify and record the tools used by the mandatory stage")
     options = parser.parse_args(argv)
     return run(options.config, options.fixture, references=options.reference_root,
                binaries=options.binary_root, forge=options.forge.resolve(), jobs=options.jobs,
-               step_summary=os.environ.get("GITHUB_STEP_SUMMARY"))
+               step_summary=os.environ.get("GITHUB_STEP_SUMMARY"), record_tools=options.record_tools)
 
 
 if __name__ == "__main__":

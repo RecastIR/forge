@@ -1,9 +1,11 @@
 """Native regression runs using the genuine PE, Wine publication, Forge and native build."""
 import argparse
+import fcntl
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import signal
 import struct
 import subprocess
@@ -16,6 +18,7 @@ import differential as diff
 import startup
 from caller_tables import recovery_contract
 from calculate_driver_cases import CASES as CALCULATE_INPUTS
+from evidence import lift_contract, stage_inputs
 
 CASE = "arithmetic/add_i64"
 WEIGHTED = "arithmetic/weighted_pair_i64"
@@ -33,7 +36,7 @@ class NativeDifferentialTests(unittest.TestCase):
         report = startup.run_case(self.forge, manifest, config, work)
         evidence = None
         if os.getenv("GITHUB_ACTIONS") == "true":
-            evidence = diff.BUILD / "differential/startup" / config / manifest.case["id"] / "result.json"
+            evidence = OUTPUT / "startup" / config / manifest.case["id"] / "result.json"
             evidence.parent.mkdir(parents=True, exist_ok=True)
             evidence.write_bytes((work / "result.json").read_bytes())
         self.assertEqual(report.get("failure_stage"), "translation", report.get("diagnostic"))
@@ -480,9 +483,7 @@ class NativeDifferentialTests(unittest.TestCase):
 
     def test_lstrlen_rebased_reference(self):
         fixture = "imports/lstrlen"
-        contract = self.forge.resolve().parent / "tests/lift_contract"
-        if not contract.is_file():
-            contract = self.forge.resolve().parent.parent / "tests" / self.forge.parent.name / "lift_contract"
+        contract = lift_contract(self.forge)
         manifest = next(m for m in diff.load_catalog(diff.SUITE) if m.case["id"] == fixture)
         with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
             output = Path(tmp)
@@ -1041,9 +1042,86 @@ class NativeDifferentialTests(unittest.TestCase):
         self.assertEqual(report["stages"]["analysis"], "not_run")
 
 
-if __name__ == "__main__":
+def mandatory_tests():
+    return unittest.defaultTestLoader.getTestCaseNames(NativeDifferentialTests)
+
+
+class MandatoryResult(unittest.TextTestResult):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.records = []
+
+    def startTest(self, test):
+        super().startTest(test)
+        self.records.append(dict(name=test.id().rsplit(".", 1)[-1], status="incomplete"))
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        self.records[-1]["status"] = "passed"
+
+    def addFailure(self, test, error):
+        super().addFailure(test, error)
+        self.records[-1]["status"] = "failed"
+
+    def addError(self, test, error):
+        super().addError(test, error)
+        if self.records:
+            self.records[-1]["status"] = "error"
+
+    def addSkip(self, test, reason):
+        super().addSkip(test, reason)
+        if self.records:
+            self.records[-1]["status"] = "skipped"
+
+    def addSubTest(self, test, subtest, error):
+        super().addSubTest(test, subtest, error)
+        if error is not None:
+            self.records[-1]["status"] = "failed"
+
+
+def run_mandatory(forge):
+    for tool in (forge, recovery_contract(forge), lift_contract(forge)):
+        if diff.contains_path(OUTPUT, tool):
+            raise ValueError(f"negative evidence directory overlaps native tool: {tool}")
+    if OUTPUT.exists():
+        shutil.rmtree(OUTPUT)
+    OUTPUT.mkdir()
+    report = dict(schema_version=1, stage="negative_tests", status="failed", tests=[],
+                  run_id=os.environ.get("FORGE_TEST_RUN_ID"))
+    try:
+        report.update(stage_inputs(forge))
+        names = mandatory_tests()
+        suite = unittest.TestSuite(NativeDifferentialTests(name) for name in names)
+        result = unittest.TextTestRunner(resultclass=MandatoryResult).run(suite)
+        report["tests"] = result.records
+        expected = [dict(name=name, status="passed") for name in names]
+        if names and result.wasSuccessful() and result.records == expected:
+            report["status"] = "passed"
+    except (OSError, ValueError) as error:
+        report["diagnostic"] = str(error)
+        print(error, file=sys.stderr)
+    diff.write_json(OUTPUT / "suite.json", report)
+    return int(report["status"] != "passed")
+
+
+def main():
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--forge", type=Path, default=diff.DEFAULT_FORGE)
+    parser.add_argument("--record-suite", action="store_true")
     args, tests = parser.parse_known_args()
+    if args.record_suite and tests:
+        parser.error("--record-suite requires the entire negative suite")
     NativeDifferentialTests.forge = args.forge.resolve()
-    unittest.main(argv=[sys.argv[0], *tests])
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    with (OUTPUT.parent / ".negative-tests.lock").open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if OUTPUT.is_symlink():
+            raise ValueError(f"refusing symbolic link in output path: {OUTPUT}")
+        if args.record_suite:
+            return run_mandatory(NativeDifferentialTests.forge)
+        (OUTPUT / "suite.json").unlink(missing_ok=True)
+        unittest.main(argv=[sys.argv[0], *tests])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

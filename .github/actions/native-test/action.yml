@@ -8,9 +8,9 @@ outputs:
   stages:
     description: Required stage outcomes
     value: ${{ toJSON(steps.verify.outputs) }}
-  sha256:
-    description: SHA-256 of the tested executable
-    value: ${{ steps.package.outputs.sha256 }}
+  native_tools:
+    description: SHA-256 digests of the tested Forge binary and contract helpers
+    value: ${{ steps.package.outputs.native_tools }}
 runs:
   using: composite
   steps:
@@ -48,7 +48,8 @@ runs:
         binary="build/$PRESET/forge"
         tar -czf "$RUNNER_TEMP/tested-$PRESET.tgz" "$binary" \
           "build/$PRESET/tests/recovery_contract" "build/$PRESET/tests/lift_contract"
-        echo "sha256=$(shasum -a 256 "$binary" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+        tools=$(python3 -B tests/differential/evidence.py "$binary")
+        echo "native_tools=$tools" >> "$GITHUB_OUTPUT"
     - uses: actions/upload-artifact@v4
       with:
         name: tested-macos-arm64-${{ inputs.preset }}
