@@ -35,6 +35,9 @@ def generate(output, mc, link, dlltool, clang):
         def run(*args):
             subprocess.run(args, cwd=work, check=True)
 
+        def link_image(*args):
+            run(link, "/threads:1", *args)
+
         for dll, exports in definitions.items():
             # Import libraries use the public spelling, including NONAME ordinals.
             public = [line.split("=")[0] + (" " + line.split(" ", 1)[1] if " " in line else "")
@@ -55,7 +58,7 @@ def generate(output, mc, link, dlltool, clang):
                 definition = work / "exports.def"
                 definition.write_text("EXPORTS\n" + "\n".join(definitions[filename]) + "\n")
                 flags = ["/dll", "/noentry", "/def:exports.def", "/implib:unused.lib"]
-            run(link, "/nodefaultlib", "/timestamp:0", *flags, *link_flags, *("/export:" + name for name in exports), "/out:" + filename, "image.obj",
+            link_image("/nodefaultlib", "/timestamp:0", *flags, *link_flags, *("/export:" + name for name in exports), "/out:" + filename, "image.obj",
                 *dict.fromkeys(dll + ".lib" for dll, _ in imports),
                 *("/delayload:" + dll for dll in delays))
             (output / filename).write_bytes((work / filename).read_bytes())
@@ -93,7 +96,7 @@ entry:
 """, link_flags=memory_libraries)
         run(clang, "--target=x86_64-pc-windows-msvc", "-O1", "-ffreestanding", "-fno-stack-protector",
             "-c", sources / "virtual-query-reference.c", "-o", "query.obj")
-        run(link, "/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console",
+        link_image("/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console",
             "/out:virtual-query-reference.exe", "query.obj", *memory_libraries)
         (output / "virtual-query-reference.exe").write_bytes((work / "virtual-query-reference.exe").read_bytes())
         protect = (sources / "executable-virtual-protect.s").read_text()
@@ -114,7 +117,7 @@ entry:
         reference = "virtual-protect-reference.exe"
         run(clang, "--target=x86_64-pc-windows-msvc", "-O1", "-ffreestanding", "-fno-stack-protector",
             "-c", sources / "virtual-protect-reference.c", "-o", "reference.obj")
-        run(link, "/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console",
+        link_image("/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console",
             "/out:" + reference, "reference.obj", *memory_libraries)
         (output / reference).write_bytes((work / reference).read_bytes())
         stream_def = work / "streams.def"
@@ -126,7 +129,7 @@ entry:
         run(clang, "--target=x86_64-pc-windows-msvc", "-O1", "-ffreestanding", "-fno-stack-protector",
             "-c", sources / "crt-stream-reference.c", "-o", "streams.obj")
         stream_pe = "crt-stream-reference.exe"
-        run(link, "/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console",
+        link_image("/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console",
             "/out:" + stream_pe, "streams.obj", "streams.lib", "close.lib", "msvcrt.dll.lib", "KERNEL32.dll.lib")
         (output / stream_pe).write_bytes((work / stream_pe).read_bytes())
         streams = (sources / "crt-streams.s").read_text()
@@ -385,7 +388,7 @@ entry:
                 "-fno-stack-protector", "-D" + name.upper(), "-c", sources / "crt-termination-reference.c",
                 "-o", "reference.obj")
             filename = f"crt-observe-{name}.exe"
-            run(link, "/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console",
+            link_image("/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console",
                 "/out:" + filename, "reference.obj", "msvcrt.dll.lib", "KERNEL32.dll.lib")
             (output / filename).write_bytes((work / filename).read_bytes())
         fatal = (sources / "crt-amsg-exit.s").read_text()
@@ -400,7 +403,7 @@ entry:
         # Retain the compiler's instructions after the call to a non-returning guest helper.
         run(clang, "--target=x86_64-pc-windows-msvc", "-O2", "-fno-stack-protector", "-c",
             sources / "executable-noreturn.c", "-o", "noreturn.obj")
-        run(link, "/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console",
+        link_image("/nodefaultlib", "/timestamp:0", "/entry:entry", "/subsystem:console",
             "noreturn.obj", "KERNEL32.dll.lib", "/out:executable-noreturn.exe")
         (output / "executable-noreturn.exe").write_bytes((work / "executable-noreturn.exe").read_bytes())
         console_cases = (sources / "console-cases.s").read_text()
@@ -420,7 +423,7 @@ entry:
             with (work / f"{name}.s").open("a") as assembly:
                 assembly.write((sources / "leaf-range.s").read_text())
             run(mc, "-triple=x86_64-windows-msvc", "-filetype=obj", f"{name}.s", "-o", f"{name}.obj")
-            run(link, "/nodefaultlib", "/timestamp:0", "/debug:dwarf", "/entry:entry", "/subsystem:console",
+            link_image("/nodefaultlib", "/timestamp:0", "/debug:dwarf", "/entry:entry", "/subsystem:console",
                 f"/out:{name}.exe", f"{name}.obj")
             (output / f"{name}.exe").write_bytes((work / f"{name}.exe").read_bytes())
         cfg_leaves = sources.parent / "differential/fixtures/control_flow/cfg_cases.S"
@@ -483,7 +486,7 @@ entry:
         image("optional.exe", imports=[("Late.dll", "Later")], delays=["Late.dll"])
         (work / "x86.s").write_text(".text\n.globl _entry\n_entry:\n  retl\n")
         run(mc, "-triple=i686-pc-windows-msvc", "-filetype=obj", "x86.s", "-o", "x86.obj")
-        run(link, "/machine:x86", "/safeseh:no", "/nodefaultlib", "/entry:entry",
+        link_image("/machine:x86", "/safeseh:no", "/nodefaultlib", "/entry:entry",
             "/subsystem:console", "/timestamp:0", "/out:i386.exe", "x86.obj")
         (output / "i386.exe").write_bytes((work / "i386.exe").read_bytes())
 

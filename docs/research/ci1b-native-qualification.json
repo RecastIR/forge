@@ -1,0 +1,908 @@
+{
+  "measurement_limitations": [
+    "Timing covers offline CTest and its children. Provisioning, the initial build, and workflow queue time are outside the measured interval.",
+    "Summed process RSS can count shared pages more than once and miss peaks between samples. Process probes aimed for 250 ms intervals, with virtual-memory snapshots about every ten seconds.",
+    "Dev at four workers and Sanitize at three and four workers had process-table probe timeouts. Sampled peaks for those trials have incomplete coverage.",
+    "The experiment used two GitHub-hosted three-vCPU, 7 GiB macOS ARM64 VMs. The results describe that toolchain and runner configuration."
+  ],
+  "presets": {
+    "dev": {
+      "build_product_sha256": {
+        "forge": "acfee137f16655e78a73034034ba19fa65c071463615a748bab34f8b7e885535",
+        "libforge_core.a": "9eabf1361e37de07acd32d0eff144a96ffd4edd8f46460ba436fe99c973ebe71",
+        "libforge_runtime.a": "2e3de44aa87cbdc027132940316441d138c80b24d2042d6251cf1b942e335bce",
+        "libforge_startup.a": "0fe1b011e0c94e93d9095dc1ee116b6077d2be614dc0d38d86b9cc52da670e58",
+        "tests/asm_info_lifetime": "79945e6848e90c8442e0eb06b416ff78a9fa6c971385784f4593763768dc1d91",
+        "tests/executable_contract": "fd83ad2ba86dbd6d37c2eb5e1b37803f5d78487f4abccaa02ab9f11112be2ad9",
+        "tests/input_lifetime": "9843e58b7a3c6306f533281869b82443a42410d6c4ae0f4e6321bfce690558c2",
+        "tests/integer_semantics": "20e55bbf93ff5786cbe756c0b946f195af5671e7f9876e5e1bba4dc039eeff1e",
+        "tests/invalid_artifact": "342ecbfc2568d58b6385bc9979bbf714a30bdad6a90c84de6786006f7d09257e",
+        "tests/lift_command": "f3ecf80658ea27af96c9809096c24358bbac836b25b3a1a76c702c26e33e0f80",
+        "tests/lift_contract": "2e1fdaf7979e6e26b51ba698221dae4f62d89a50ac953675e3f884b2231be30d",
+        "tests/recovery_contract": "8caf8f82fda52a7fe51e9dd783572e03f8db38adad5c48ba94279aaf4ec74d94",
+        "tests/runtime_c_smoke": "e8f71e9322aba3d932d209cdcf27c1c87cf17b2012f3c614604fe610abba112f",
+        "tests/runtime_contract": "dd3fb6432874fd1b612c8e7e868201a4eae74e4d1d815692144d971efd326383",
+        "tests/runtime_ir_smoke": "c71280ff047aeac93e9c62061cd4057dba4de5e4986da1f8ddda90c319460d61",
+        "tests/runtime_process_admission": "96592b3389fa68d66a2c5980d3fb2e6f32478498dd7a7464701f77e186398d62",
+        "tests/runtime_sleep_adapter": "138acd2169d9b8de6e33f8ce30040a688eb0055a377e6cae26206da5207a14b0"
+      },
+      "fixture_manifest": {
+        "entries": 257,
+        "sha256": "aa917c49e3bab9a0017b3dda6b5b4e40f1abdb8cf592324648a8d15dcd810cc0"
+      },
+      "inventory": [
+        "asm_info_lifetime",
+        "build_config",
+        "build_provisioning",
+        "cli",
+        "codegen",
+        "cpp_style",
+        "dependencies",
+        "differential",
+        "differential_coverage",
+        "discovery",
+        "executable_contract",
+        "executable_object",
+        "executable_readiness",
+        "fixtures",
+        "guest_checked_memory",
+        "guest_image",
+        "guest_imports",
+        "guest_indirect",
+        "guest_jump",
+        "guest_lstrlen",
+        "guest_process",
+        "guest_service_abi",
+        "guest_stack",
+        "input_lifetime",
+        "integer_semantics",
+        "lift",
+        "lift_command",
+        "lift_contract",
+        "malformed",
+        "metadata",
+        "native",
+        "native_console",
+        "native_executable",
+        "recovery_contract",
+        "runtime_c_smoke",
+        "runtime_contract",
+        "runtime_ir_smoke",
+        "runtime_process_admission",
+        "runtime_sleep_adapter",
+        "windows_differential_runner",
+        "windows_fatal_reference",
+        "windows_fixture_manifest_validation",
+        "windows_fixture_manifests",
+        "windows_fixture_shape",
+        "windows_reference_runner"
+      ],
+      "inventory_count": 45,
+      "levels": [
+        {
+          "all_checks": true,
+          "beats_serial_each_round": false,
+          "median_seconds": 409.648,
+          "workers": 1
+        },
+        {
+          "all_checks": true,
+          "beats_serial_each_round": false,
+          "median_seconds": 488.02,
+          "workers": 2
+        },
+        {
+          "all_checks": true,
+          "beats_serial_each_round": true,
+          "median_seconds": 260.818,
+          "workers": 3
+        },
+        {
+          "all_checks": false,
+          "beats_serial_each_round": true,
+          "median_seconds": 263.512,
+          "workers": 4
+        }
+      ],
+      "runner": {
+        "build_parallel_level": 3,
+        "conan_lock_sha256": "7398a25e3f8928bdffe427d7eb5311c9be61d37511d96c06338d0babcb618f93",
+        "cpu_count": 3,
+        "machine": "arm64",
+        "memory_bytes": 7516192768,
+        "model": "VirtualMac2,1",
+        "provisioning_oracle_enabled": true,
+        "run_id": "47100336434-1-4b0658ca20e12774665a96f63397b774a5b49e3d",
+        "runner_image": "macos26",
+        "runner_image_version": "20261130.0538.1",
+        "tested_tree_parent": "eb240594d4a0be2ca70a187c90d8bf3f6453c502"
+      },
+      "runs": [
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1184960,
+          "process_sample_errors": [],
+          "process_samples": 1206,
+          "round": 1,
+          "seconds": 409.648,
+          "skip": 0,
+          "workers": 1
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1196064,
+          "process_sample_errors": [],
+          "process_samples": 846,
+          "round": 1,
+          "seconds": 298.843,
+          "skip": 0,
+          "workers": 2
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1332528,
+          "process_sample_errors": [],
+          "process_samples": 729,
+          "round": 1,
+          "seconds": 255.947,
+          "skip": 0,
+          "workers": 3
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": false,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1245424,
+          "process_sample_errors": [
+            "Command '['/bin/ps', '-ww', '-axo', 'pid=,ppid=,pgid=,rss=,state=,lstart=,comm=']' timed out after 4 seconds"
+          ],
+          "process_samples": 682,
+          "round": 1,
+          "seconds": 250.419,
+          "skip": 0,
+          "workers": 4
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1186000,
+          "process_sample_errors": [],
+          "process_samples": 742,
+          "round": 2,
+          "seconds": 260.818,
+          "skip": 0,
+          "workers": 3
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": false,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1230640,
+          "process_sample_errors": [
+            "Command '['/bin/ps', '-ww', '-axo', 'pid=,ppid=,pgid=,rss=,state=,lstart=,comm=']' timed out after 4 seconds"
+          ],
+          "process_samples": 715,
+          "round": 2,
+          "seconds": 263.512,
+          "skip": 0,
+          "workers": 4
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1094816,
+          "process_sample_errors": [],
+          "process_samples": 1142,
+          "round": 2,
+          "seconds": 403.189,
+          "skip": 0,
+          "workers": 1
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1108880,
+          "process_sample_errors": [],
+          "process_samples": 1302,
+          "round": 2,
+          "seconds": 488.02,
+          "skip": 0,
+          "workers": 2
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": false,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1232400,
+          "process_sample_errors": [
+            "Command '['/bin/ps', '-ww', '-axo', 'pid=,ppid=,pgid=,rss=,state=,lstart=,comm=']' timed out after 4 seconds"
+          ],
+          "process_samples": 1129,
+          "round": 3,
+          "seconds": 454.779,
+          "skip": 0,
+          "workers": 4
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1110000,
+          "process_sample_errors": [],
+          "process_samples": 1324,
+          "round": 3,
+          "seconds": 497.825,
+          "skip": 0,
+          "workers": 2
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1171376,
+          "process_sample_errors": [],
+          "process_samples": 1416,
+          "round": 3,
+          "seconds": 515.245,
+          "skip": 0,
+          "workers": 1
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1275968,
+          "process_sample_errors": [],
+          "process_samples": 954,
+          "round": 3,
+          "seconds": 353.567,
+          "skip": 0,
+          "workers": 3
+        }
+      ]
+    },
+    "sanitize": {
+      "build_product_sha256": {
+        "forge": "37920e2da049b3979eb9d50b35fe5fa75c7cd133660f0ec960d389e41eeda25a",
+        "libforge_core.a": "2a895ae50b6133416894741d67c2c490782e52919de472275302184d706e7c24",
+        "libforge_runtime.a": "4a222a0e327395dfd77ff0ee584c3b05a57c5f6300ebea7a6b04e27ae542481b",
+        "libforge_startup.a": "112484822b3702d058088312a168f6387fc2c8b59d122a18f8d7ee03226a8778",
+        "tests/asm_info_lifetime": "639389da07f9134e546b0cb2796b313091ab1ba4136ce4471faa95b1a54772f3",
+        "tests/executable_contract": "75b8bd2b03ce3cbf0b2eae5bb7905a40ed0776e56bc210990f1cc5d6fa597a4b",
+        "tests/input_lifetime": "813ddf0fb40d3b9729ed64f1e92067cdddfd3b510605f199c7d416d0219c11e5",
+        "tests/integer_semantics": "c87e1b2636de93087dc52a768999ee023ca88c5a4b444d134711e799dbdf0c26",
+        "tests/invalid_artifact": "dcb50461ff4cfe5261d2fc06dc7c839f67c325095d59432f69af9888bba979b9",
+        "tests/lift_command": "01f8a8b6591d513a2dbba530bb6c3155271db24343413edce9dedb1e5fdca1fd",
+        "tests/lift_contract": "51d4c8d73bd4410426ab138932e34e1472000a4839a845a955985c0728012680",
+        "tests/recovery_contract": "5ed59d16d5ba471ebaf3c93b8f1fb33946e7f29a10bdd67537a961f632989e0c",
+        "tests/runtime_c_smoke": "d72642d5b621174eb7bc51dbd50bd8af740554a68de3bd7c800ae477583c8e2c",
+        "tests/runtime_contract": "83c4b3c34196bae5477b2514f91053b38edccdaba1e7a1c9875afb843a6bd7a9",
+        "tests/runtime_ir_smoke": "136d8810de30f3ab0687f09bf34a9e88fced8c2db903f8ee83532f4186700bbf",
+        "tests/runtime_process_admission": "14f31d075c3712dfd29b086fdcd4570d29a37ac18db7ac4854b3e5d0f9994b70",
+        "tests/runtime_sleep_adapter": "83c67b6c759686c00cc0732e12bd37e9143e746042f9a7f16c624d45dcfd1bce"
+      },
+      "fixture_manifest": {
+        "entries": 257,
+        "sha256": "aa917c49e3bab9a0017b3dda6b5b4e40f1abdb8cf592324648a8d15dcd810cc0"
+      },
+      "inventory": [
+        "asm_info_lifetime",
+        "build_config",
+        "build_provisioning",
+        "cli",
+        "codegen",
+        "cpp_style",
+        "dependencies",
+        "differential",
+        "differential_coverage",
+        "discovery",
+        "executable_contract",
+        "executable_object",
+        "executable_readiness",
+        "fixtures",
+        "guest_checked_memory",
+        "guest_image",
+        "guest_imports",
+        "guest_indirect",
+        "guest_jump",
+        "guest_lstrlen",
+        "guest_process",
+        "guest_service_abi",
+        "guest_stack",
+        "input_lifetime",
+        "integer_semantics",
+        "lift",
+        "lift_command",
+        "lift_contract",
+        "malformed",
+        "metadata",
+        "native",
+        "native_console",
+        "native_executable",
+        "recovery_contract",
+        "runtime_c_smoke",
+        "runtime_contract",
+        "runtime_ir_smoke",
+        "runtime_process_admission",
+        "runtime_sleep_adapter",
+        "windows_differential_runner",
+        "windows_fatal_reference",
+        "windows_fixture_manifest_validation",
+        "windows_fixture_manifests",
+        "windows_fixture_shape",
+        "windows_reference_runner"
+      ],
+      "inventory_count": 45,
+      "levels": [
+        {
+          "all_checks": true,
+          "beats_serial_each_round": false,
+          "median_seconds": 1049.442,
+          "workers": 1
+        },
+        {
+          "all_checks": true,
+          "beats_serial_each_round": true,
+          "median_seconds": 915.489,
+          "workers": 2
+        },
+        {
+          "all_checks": false,
+          "beats_serial_each_round": true,
+          "median_seconds": 691.267,
+          "workers": 3
+        },
+        {
+          "all_checks": false,
+          "beats_serial_each_round": true,
+          "median_seconds": 741.462,
+          "workers": 4
+        }
+      ],
+      "runner": {
+        "build_parallel_level": 3,
+        "conan_lock_sha256": "7398a25e3f8928bdffe427d7eb5311c9be61d37511d96c06338d0babcb618f93",
+        "cpu_count": 3,
+        "machine": "arm64",
+        "memory_bytes": 7516192768,
+        "model": "VirtualMac2,1",
+        "provisioning_oracle_enabled": true,
+        "run_id": "47100336434-1-4b0658ca20e12774665a96f63397b774a5b49e3d",
+        "runner_image": "macos26",
+        "runner_image_version": "20261130.0538.1",
+        "tested_tree_parent": "eb240594d4a0be2ca70a187c90d8bf3f6453c502"
+      },
+      "runs": [
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1641408,
+          "process_sample_errors": [],
+          "process_samples": 3054,
+          "round": 1,
+          "seconds": 1162.527,
+          "skip": 0,
+          "workers": 1
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1667360,
+          "process_sample_errors": [],
+          "process_samples": 2202,
+          "round": 1,
+          "seconds": 864.422,
+          "skip": 0,
+          "workers": 2
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1664304,
+          "process_sample_errors": [],
+          "process_samples": 1628,
+          "round": 1,
+          "seconds": 640.518,
+          "skip": 0,
+          "workers": 3
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": false,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1631184,
+          "process_sample_errors": [
+            "Command '['/bin/ps', '-ww', '-axo', 'pid=,ppid=,pgid=,rss=,state=,lstart=,comm=']' timed out after 4 seconds"
+          ],
+          "process_samples": 1719,
+          "round": 1,
+          "seconds": 768.987,
+          "skip": 0,
+          "workers": 4
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": false,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1622768,
+          "process_sample_errors": [
+            "Command '['/bin/ps', '-ww', '-axo', 'pid=,ppid=,pgid=,rss=,state=,lstart=,comm=']' timed out after 4 seconds",
+            "Command '['/bin/ps', '-ww', '-axo', 'pid=,ppid=,pgid=,rss=,state=,lstart=,comm=']' timed out after 4 seconds"
+          ],
+          "process_samples": 1985,
+          "round": 2,
+          "seconds": 847.544,
+          "skip": 0,
+          "workers": 3
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": false,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1599232,
+          "process_sample_errors": [
+            "Command '['/bin/ps', '-ww', '-axo', 'pid=,ppid=,pgid=,rss=,state=,lstart=,comm=']' timed out after 4 seconds"
+          ],
+          "process_samples": 1643,
+          "round": 2,
+          "seconds": 741.462,
+          "skip": 0,
+          "workers": 4
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1715232,
+          "process_sample_errors": [],
+          "process_samples": 2631,
+          "round": 2,
+          "seconds": 979.67,
+          "skip": 0,
+          "workers": 1
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1574512,
+          "process_sample_errors": [],
+          "process_samples": 2278,
+          "round": 2,
+          "seconds": 915.489,
+          "skip": 0,
+          "workers": 2
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": false,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1645088,
+          "process_sample_errors": [
+            "Command '['/bin/ps', '-ww', '-axo', 'pid=,ppid=,pgid=,rss=,state=,lstart=,comm=']' timed out after 4 seconds",
+            "Command '['/bin/ps', '-ww', '-axo', 'pid=,ppid=,pgid=,rss=,state=,lstart=,comm=']' timed out after 4 seconds"
+          ],
+          "process_samples": 1616,
+          "round": 3,
+          "seconds": 727.417,
+          "skip": 0,
+          "workers": 4
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1629136,
+          "process_sample_errors": [],
+          "process_samples": 2453,
+          "round": 3,
+          "seconds": 1010.636,
+          "skip": 0,
+          "workers": 2
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1533760,
+          "process_sample_errors": [],
+          "process_samples": 2789,
+          "round": 3,
+          "seconds": 1049.442,
+          "skip": 0,
+          "workers": 1
+        },
+        {
+          "cases": 45,
+          "checks": {
+            "binaries": true,
+            "deterministic_behavior": true,
+            "fixtures": true,
+            "inventory": true,
+            "oracles": true,
+            "outcomes": true,
+            "process_cleanup": true,
+            "resource_samples": true,
+            "sanitizer_diagnostics": true
+          },
+          "ctest_exit": 0,
+          "fail": 0,
+          "pass": 45,
+          "peak_rss_kib": 1765696,
+          "process_sample_errors": [],
+          "process_samples": 1728,
+          "round": 3,
+          "seconds": 691.267,
+          "skip": 0,
+          "workers": 3
+        }
+      ]
+    }
+  },
+  "repetitions_per_worker_count": 3,
+  "schema_version": 1,
+  "selected_defaults": {
+    "dev": {
+      "rationale": "Beat serial in all three rounds, had the lowest Dev median, and passed every evidence check.",
+      "workers": 3
+    },
+    "sanitize": {
+      "rationale": "Beat serial in all three rounds and passed every evidence check. Counts of three and four had incomplete process sampling.",
+      "workers": 2
+    }
+  },
+  "source_revision": "4b0658ca20e12774665a96f63397b774a5b49e3d",
+  "toolchain": {
+    "apple_clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "apple_linker": {
+      "architectures": [
+        "armv6",
+        "armv7",
+        "armv7s",
+        "arm64",
+        "arm64e",
+        "arm64_32",
+        "i386",
+        "x86_64",
+        "x86_64h",
+        "armv6m",
+        "armv7k",
+        "armv7m",
+        "armv7em",
+        "armv8m.main",
+        "armv8.1m.main"
+      ],
+      "lto": {
+        "runtime_api_version": 30,
+        "static_api_version": 30,
+        "version_string": "LLVM version 21.0.0"
+      },
+      "tapi": {
+        "version": "21.0.0",
+        "version_string": "Apple TAPI version 21.0.0 (tapi-2100.0.2.6)"
+      },
+      "version": "1267"
+    },
+    "cmake": "4.5.1",
+    "conan": "2.34.0",
+    "llvm": "23.1.5",
+    "macos_build": "25G332",
+    "sdk_build": "25F70",
+    "unicorn": "2.1.4",
+    "xcode": "Xcode 26.6",
+    "xcode_build": "17F113"
+  },
+  "worker_order_by_round": [
+    [
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      3,
+      4,
+      1,
+      2
+    ],
+    [
+      4,
+      2,
+      1,
+      3
+    ]
+  ],
+  "workflow_run": {
+    "attempt": 1,
+    "id": 47100336434,
+    "url": "https://github.com/RecastIR/forge/actions/runs/47100336434"
+  }
+}

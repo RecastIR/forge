@@ -11,7 +11,19 @@ import unittest
 
 MODE = sys.argv[1]
 SOURCE, CMAKE, LLVM_DIR, LLVM_BIN, TMP_ROOT = map(Path, sys.argv[2:7])
-WITH_CLI, TOOLCHAIN, CONFIG, GENERATOR, WITH_RUNTIME_IR, fixture_dir = sys.argv[7:]
+WITH_CLI, TOOLCHAIN, CONFIG, GENERATOR, WITH_RUNTIME_IR, fixture_dir, BUILD_SLOTS = sys.argv[7:]
+
+
+def child_concurrency(parent):
+    requested = parent.get("CMAKE_BUILD_PARALLEL_LEVEL", "")
+    if not requested:
+        return dict(CMAKE_BUILD_PARALLEL_LEVEL=BUILD_SLOTS, CTEST_PARALLEL_LEVEL="1")
+    if not requested.isascii() or not requested.isdecimal() or not requested.lstrip("0"):
+        raise ValueError("CMAKE_BUILD_PARALLEL_LEVEL must be a positive decimal integer for nested builds")
+    # Ignore leading zeros before comparing the small scheduler budget with the user's limit.
+    requested = requested.lstrip("0")
+    cap = min(requested, BUILD_SLOTS, key=lambda value: (len(value), value))
+    return dict(CMAKE_BUILD_PARALLEL_LEVEL=cap, CTEST_PARALLEL_LEVEL="1")
 
 
 def read_cache(build):
@@ -26,7 +38,7 @@ class BuildCase(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory(dir=TMP_ROOT, prefix="build checks ")
         self.addCleanup(tmp.cleanup)
         self.tmp = Path(tmp.name).resolve()
-        self.env = dict(os.environ, CMAKE_GENERATOR="Unix Makefiles")
+        self.env = dict(os.environ, CMAKE_GENERATOR="Unix Makefiles", **child_concurrency(os.environ))
         for key in ("MAKEFLAGS", "MFLAGS", "MAKEOVERRIDES", "LLVM_DIR", "LLVM_CONFIG", "CMAKE_ARGS", "CONFIG",
                     "BUILD_TESTING", "SANITIZE", "BUILD_DIR", "BUILD_ROOT", "FORGE_PRESET",
                     "FORGE_BUILD_ROOT", "PRESET", "WITH_CLI", "CACHE_ONLY", "CMAKE_TOOLCHAIN_FILE",
@@ -52,6 +64,60 @@ class BuildCase(unittest.TestCase):
 
 
 class BuildConfig(BuildCase):
+    def test_native_gate_worker_validation(self):
+        bin_dir = self.tmp / "test tools"
+        bin_dir.mkdir()
+        for command, script in (
+                ("uname", "echo 'Darwin arm64'"),
+                ("make", "printf '%s\\n' \"$CTEST_PARALLEL_LEVEL\" > \"$FORGE_WORKER_PROBE\"\nexit 42")):
+            tool = bin_dir / command
+            tool.write_text(f"#!/bin/sh\n{script}\n")
+            tool.chmod(0o755)
+        probe = self.tmp / "workers"
+        build_root = self.tmp / "build"
+        env = dict(self.env, PATH=str(bin_dir) + os.pathsep + self.env["PATH"],
+                   BUILD_ROOT=str(build_root), FORGE_TEST_RUN_ID="worker-validation", FORGE_WORKER_PROBE=str(probe))
+        for key in ("GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY"):
+            env.pop(key, None)
+        gate = SOURCE / "tools/test-forge.sh"
+        for workers in ("0", "00", "000", "01", "003", "-1", "+1", "1.5", " ", "\t", "1 ", " 1", "1\n",
+                        "a", "1x", "１", "2147483648", "4294967296", "9" * 50):
+            for mode in ("--native", "--native-dev", "--native-sanitize", "--native-presets", "--all"):
+                with self.subTest(workers=workers, mode=mode):
+                    process = subprocess.run([gate, mode], env=dict(env, CTEST_PARALLEL_LEVEL=workers),
+                                             capture_output=True, text=True)
+                    self.assertEqual(process.returncode, 2, process.stderr)
+                    self.assertIn("CTEST_PARALLEL_LEVEL", process.stderr)
+                    self.assertFalse(probe.exists())
+                    self.assertFalse(build_root.exists())
+        for workers in (None, "", "1", "2", "3", "4", "2147483647"):
+            with self.subTest(workers=workers):
+                if workers is None:
+                    env.pop("CTEST_PARALLEL_LEVEL", None)
+                else:
+                    env["CTEST_PARALLEL_LEVEL"] = workers
+                process = subprocess.run([gate, "--native-dev"], env=env, capture_output=True, text=True)
+                self.assertEqual(process.returncode, 42, process.stderr)
+                self.assertEqual(probe.read_text().strip(), workers or "1")
+                probe.unlink()
+
+    def test_nested_worker_environment(self):
+        for key, value in child_concurrency(os.environ).items():
+            self.assertEqual(self.env[key], value)
+        probe = self.tmp / "probe"
+        probe.write_text('#!/bin/sh\nprintf "%s %s\\n" "$CMAKE_BUILD_PARALLEL_LEVEL" "$CTEST_PARALLEL_LEVEL"\n')
+        probe.chmod(0o755)
+        (self.tmp / "Makefile").write_text("check:\n\t@./probe\n")
+        for requested, expected in (("", BUILD_SLOTS), ("1", "1"), ("3", BUILD_SLOTS), ("04", BUILD_SLOTS)):
+            with self.subTest(requested=requested):
+                parent = dict(self.env, CMAKE_BUILD_PARALLEL_LEVEL=requested, CTEST_PARALLEL_LEVEL="3")
+                env = parent | child_concurrency(parent)
+                self.assertEqual(self.invoke(probe, env=env).strip(), f"{expected} 1")
+                self.assertEqual(self.invoke("make", "check", cwd=self.tmp, env=env).strip(), f"{expected} 1")
+
+    def test_native_qualification_evidence(self):
+        self.invoke(sys.executable, "-B", SOURCE / "tests/integration/test_qualify_native_ctest.py")
+
     @unittest.skipUnless(sys.platform == "darwin" and platform.machine() == "arm64", "requires native Apple Silicon")
     def test_runtime_benchmark_and_sleep_adapter_with_unity_and_ipo(self):
         build = self.tmp / "unity"
@@ -84,7 +150,7 @@ class BuildConfig(BuildCase):
             self.assertNotIn(str(LLVM_BIN.parent / "include"), entry["command"])
 
         ctest = CMAKE.parent / "ctest"
-        self.invoke(CMAKE, "--build", build, "--parallel", "4", env=env)
+        self.invoke(CMAKE, "--build", build, env=env)
         self.assertTrue((build / "libforge_runtime.a").is_file())
         native_tests = {"runtime_contract", "runtime_process_admission", "runtime_sleep_adapter", "runtime_c_smoke"}
         self.assertEqual(self.configured_tests(build, env), native_tests)
@@ -108,7 +174,7 @@ class BuildConfig(BuildCase):
                 (bin_dir / "llc").symlink_to(LLVM_BIN / "llc")
                 expected = native_tests | {"runtime_ir_smoke"}
             self.invoke(CMAKE, "-S", SOURCE, "-B", build, "-DFORGE_ENABLE_SANITIZERS=ON", env=env)
-            self.invoke(CMAKE, "--build", build, "--parallel", "4", env=env)
+            self.invoke(CMAKE, "--build", build, env=env)
             self.assertEqual(self.configured_tests(build, env), expected)
             self.invoke(ctest, "--test-dir", build, "--output-on-failure", "--no-tests=error", env=env)
             entries = json.loads((build / "compile_commands.json").read_text())
@@ -161,7 +227,7 @@ class BuildConfig(BuildCase):
         self.assertNotIn("forge", targets)
         self.assertIn("forge_core", targets)
         self.invoke(CMAKE, "--build", build, "--target", "forge_native_harness", "lift_command",
-                    "executable_contract", "--parallel", "4")
+                    "executable_contract")
         self.assertFalse((build / "libforge_runtime.a").exists())
         self.invoke(CMAKE.parent / "ctest", "--test-dir", build, "-R", "^(lift_command|executable_contract|executable_object)$",
                     "--output-on-failure", "--no-tests=error")
@@ -293,7 +359,7 @@ class BuildConfig(BuildCase):
         for options, bin_dir, lib_dir in cases:
             with self.subTest(output_options=options):
                 self.invoke(CMAKE, "-S", SOURCE, "-B", build, *options)
-                self.invoke(CMAKE, "--build", build, "--config", CONFIG, "--target", "forge", "--parallel", "4")
+                self.invoke(CMAKE, "--build", build, "--config", CONFIG, "--target", "forge")
                 core_dir = core_archives / suffix if lib_dir == archives / suffix else lib_dir
                 for product in (bin_dir / "forge", core_dir / "libforge_core.a",
                                 lib_dir / "libforge_startup.a", lib_dir / "libforge_runtime.a"):
@@ -324,7 +390,7 @@ class BuildConfig(BuildCase):
             # Xcode does not export compile_commands.json. Its lint workflow uses the lint preset.
             build = self.tmp / "ide build"
             self.invoke(CMAKE, "-G", GENERATOR, "-S", SOURCE, "-B", build, *options)
-            self.invoke(CMAKE, "--build", build, "--config", CONFIG, "--target", "forge", "--parallel", "4")
+            self.invoke(CMAKE, "--build", build, "--config", CONFIG, "--target", "forge")
             self.assertTrue((build / CONFIG / "forge").is_file())
             self.assertTrue((build / CONFIG / "libforge_core.a").is_file())
             self.check_custom_output_locations(build)
@@ -339,7 +405,7 @@ class BuildConfig(BuildCase):
         self.assertIn(str(harness), [e["file"] for e in entries])
         self.assertIn(str(SOURCE / "tests/support/register_state.cpp"), [e["file"] for e in entries])
         self.assertIn(str(SOURCE / "tests/unit/integer.cpp"), [e["file"] for e in entries])
-        self.invoke(CMAKE, "--build", build, "--parallel", "4")
+        self.invoke(CMAKE, "--build", build)
         self.assertTrue((build / "forge").is_file())
         self.assertTrue((build / "libforge_core.a").is_file())
         self.assertFalse((build / "tests/integer_semantics").exists())
