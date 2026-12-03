@@ -102,7 +102,7 @@ must still check memory pressure and process cleanup on the hosted runner.
 No isolation defect requiring a source correction was found in this static
 audit. A serial versus parallel behavioral equivalence claim requires runs.
 
-## Change and validation status
+## CI.1 implementation and initial validation
 
 The native gate now accepts standard `CTEST_PARALLEL_LEVEL` (positive integer)
 and defaults to explicit serial mode. CTest presets, fixture ordering,
@@ -138,6 +138,94 @@ evidence, sanitizer diagnostics, and remaining subprocesses. Measure wall
 time and peak RSS for each level. Only then raise the hosted default to the
 fastest stable level within memory limits and report actual before/after
 workflow wall time and runner sum.
+
+## CI.1b native qualification
+
+The qualification carries forward CI.1 commit `8f5582167e7d4da50eab196fcef32a0a0ddc20d5`
+on top of main at `2a971135f84d5492ffbd2ed612950f3c5f912116`. The first
+[serial workflow](https://github.com/RecastIR/forge/actions/runs/47099852688)
+failed before either native suite started. The GitHub runner rejected the
+`vars` context in the composite action manifest. Forge CI now reads the
+repository variable in the workflow and supplies it to the action through
+the environment. The correction preserved the serial fallback and the
+mandatory test and oracle checks.
+
+### Controlled CTest measurements
+
+[Qualification run 47100336434](https://github.com/RecastIR/forge/actions/runs/47100336434)
+uses two GitHub-hosted `macos-26` ARM64 runners with the same image revision
+`20261130.0538.1`, each with three vCPUs and 7 GiB of memory. Each runner
+provisioned its preset with the pinned LLVM 23.1.5, Conan lock, and Unicorn
+2.1.4, then configured and built with CMake 4.5.1, Xcode 26.6, and build
+parallelism set to three. Dev configure and build took 4.2 s and 56.4 s.
+Sanitize took 6.0 s and 75.1 s. The checked-out qualification commit was
+`4b0658ca20e12774665a96f63397b774a5b49e3d`.
+
+The controlled interval covers only the offline CTest process and its
+children. Every run includes the regular fixture setup, nested build and
+provisioning tests, and native and Unicorn oracles. The experiment runs the
+worker counts in orders `1, 2, 3, 4`, `3, 4, 1, 2`, and `4, 2, 1, 3`, reusing
+one build per preset. The sampler records process-tree RSS about every 250 ms
+and virtual-memory statistics about every ten seconds. The highest observed
+sum of RSS can include shared pages in multiple processes and can miss short
+peaks between samples. Each trial also retains JUnit, CTest output, fixture
+and binary checksums, sanitizer output, and a process check after exit.
+The comparator checks the full registered inventory and JUnit outcome map,
+runs the mandatory oracle check against each JUnit file, and compares the
+`codegen`, `native`, and `differential` transcripts and a strict CLI metadata
+inspection against the serial run. The sorted 257-file fixture checksum
+manifest has SHA-256
+`aa917c49e3bab9a0017b3dda6b5b4e40f1abdb8cf592324648a8d15dcd810cc0` for both
+presets.
+
+| Preset | Workers | Round wall times (s) | Median (s) | Highest sampled RSS (MiB) |
+| --- | ---: | --- | ---: | ---: |
+| Dev | 1 | 409.6, 403.2, 515.2 | 409.6 | 1157 |
+| Dev | 2 | 298.8, 488.0, 497.8 | 488.0 | 1168 |
+| Dev | 3 | 255.9, 260.8, 353.6 | 260.8 | 1301 |
+| Dev | 4 | 250.4, 263.5, 454.8 | 263.5 | 1216 |
+| Sanitize | 1 | 1162.5, 979.7, 1049.4 | 1049.4 | 1675 |
+| Sanitize | 2 | 864.4, 915.5, 1010.6 | 915.5 | 1628 |
+| Sanitize | 3 | 640.5, 847.5, 691.3 | 691.3 | 1724 |
+| Sanitize | 4 | 769.0, 741.5, 727.4 | 741.5 | 1607 |
+
+**Dev qualifies at three workers.** All 12 runs passed the 45-test inventory
+with zero skips and matching mandatory oracles, fixture and binary digests,
+and deterministic observations. Three workers beat serial in all three
+rounds and reduced the median CTest interval by 36.3%. At two workers the
+second round lost 102 s in `build_config` relative to that round's serial
+run. Four workers was slightly slower at the median, and one process-table
+probe timed out in each round. The retained RSS values at four
+workers have correspondingly less complete coverage. No Dev trial left
+descendants or reported sanitizer diagnostics, swap-outs, or page throttling.
+
+**Sanitize qualifies at two workers.** All 12 runs passed all 45 tests
+with zero skips, identical fixtures and behavioral observations, and no
+sanitizer diagnostics or subprocesses left after CTest. Two workers beat
+serial in every round and cut the median CTest interval by 12.8%. Three and
+four workers were faster but had process-table probe timeouts. The missing
+sample intervals exclude those levels from selection.
+
+`build_config`, `build_provisioning`, and `cpp_style` keep their two-slot
+budgets. Nested compiler activity drove the sampled RSS peaks. At four
+workers both nested builds can run together on the three-vCPU runner. In
+Sanitize round one, `build_config` took 563 s at four workers versus 385 s at
+three and 269 s serially. In round two, `native_console` took 274 s at four
+workers against its existing 300 s timeout. Competing subprocess workloads
+and incomplete samples limit the higher Sanitize counts even though each
+test passed. No additional serial-only test was identified.
+
+### Complete hosted workflow
+
+The corrected [serial baseline](https://github.com/RecastIR/forge/actions/runs/47100536445)
+passed all 15 jobs at `883a8a4bf8351bab1505a81b8379de810dd86677`. Workflow wall
+time was 62.0 min and the sum of job execution times was 88.7 runner-min
+(75.1 macOS, 10.9 Ubuntu, and 2.6 Windows, before rounding). Dev and Sanitize
+CTest took 678.1 s and 991.8 s, respectively. Sanitize spent 20.2 min waiting
+for a runner, ran for 18.9 min, and then unblocked the 22.1 min differential
+job. The gate recorded 62 passing functions in each PE configuration, in
+both baseline and O2 native IR, with 16 reference-only and two blocked
+entries per configuration. All mandatory Windows and Wine captures passed.
 
 ## Next stages (projections, not measured gains)
 

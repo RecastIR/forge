@@ -16,9 +16,10 @@ make lint
 
 Native CTest runs honor `CTEST_PARALLEL_LEVEL`. Set it to `1` for an explicit
 serial run or a larger positive integer to bound concurrent CTests, for example
-`CTEST_PARALLEL_LEVEL=2 ./tools/test-forge.sh --native-dev`. The full native gate
-defaults to one worker. The hosted native action can be configured with the
-repository variable `FORGE_CTEST_PARALLEL_LEVEL`; its default is also one.
+`CTEST_PARALLEL_LEVEL=2 ./tools/test-forge.sh --native-dev`. Local native gate
+runs default to one worker. Hosted CI uses three workers for Dev and two for
+Sanitize. The repository variable `FORGE_CTEST_PARALLEL_LEVEL` overrides both
+hosted defaults.
 Keep `CMAKE_BUILD_PARALLEL_LEVEL` bounded separately because build and
 provisioning CTests invoke compilers internally. See the
 [CI performance audit](research/ci-performance-audit.md) before raising the

@@ -22,7 +22,7 @@ runs:
       id: verify
       env:
         PRESET: ${{ inputs.preset }}
-        CTEST_PARALLEL_LEVEL: ${{ env.FORGE_CTEST_PARALLEL_LEVEL || '1' }}
+        CTEST_PARALLEL_LEVEL: ${{ env.FORGE_CTEST_PARALLEL_LEVEL || (inputs.preset == 'dev' && '3' || '2') }}
       shell: bash
       run: |
         echo "- $PRESET CTest workers: $CTEST_PARALLEL_LEVEL" >> "$GITHUB_STEP_SUMMARY"
