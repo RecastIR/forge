@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import platform
 import selectors
+import shutil
 import signal
 import subprocess
 import tempfile
@@ -20,7 +21,13 @@ from protocol import STREAM_LIMIT
 
 current_worker = ContextVar("differential_worker", default=None)
 
+current_timings = ContextVar("differential_timings", default=None)
+negative_projects = ContextVar("negative_harness_projects", default=None)
+
 OPTIMIZED_IR = Path("native/tests/optimized.ll")
+COMMAND_TIMEOUT = 180
+# The shared deadline covers the former object-compilation and link commands.
+NATIVE_BUILD_TIMEOUT = 2 * COMMAND_TIMEOUT
 
 
 class ExecutionFailure(ValueError):
@@ -85,12 +92,12 @@ def supervised(args, **options):
             process.wait()
 
 
-def command_status(args, stdout, stderr, *, timeout=180):
+def command_status(args, stdout, stderr, *, timeout=COMMAND_TIMEOUT):
     with supervised(args, stdout=stdout, stderr=stderr) as process:
         return process.wait(timeout=timeout)
 
 
-def command(args, log, stdout=None, *, timeout=180):
+def command(args, log, stdout=None, *, timeout=COMMAND_TIMEOUT):
     with log.open("ab") as errors, (stdout.open("wb") if stdout else nullcontext(errors)) as output:
         status = command_status(args, output, errors, timeout=timeout)
     if status:
@@ -108,25 +115,64 @@ def configure(tree, config, args):
             "-DBUILD_TESTING=OFF", "-DFORGE_BUILD_CLI=OFF", f"-DCMAKE_BUILD_TYPE={config.capitalize()}", *args]
 
 
-def phase(name, args, log, timings=None):
+def phase(name, args, log, timings=None, *, objects_ready=None, timeout=COMMAND_TIMEOUT):
+    if timings is None:
+        timings = current_timings.get()
     with log.open("a") as stream:
         print(f"\n--- {name} ---", file=stream)
     started = time.monotonic()
     try:
-        command(args, log)
+        command(args, log, timeout=timeout)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
-        raise ValueError(f"native {name} failed: {error}") from error
+        failed = name
+        if objects_ready is not None:
+            failed = "linking" if objects_ready.is_file() else "object compilation"
+        raise ValueError(f"native {failed} failed: {error}") from error
     finally:
         elapsed = time.monotonic() - started
         if timings is not None:
             timings[name] += elapsed
+            timings[name + " invocations"] += 1
         with log.open("a") as stream:
             print(f"{name}: {elapsed:.3f}s", file=stream)
 
 
+def file_identity(path):
+    try:
+        info = path.stat()
+    except FileNotFoundError:
+        return None
+    # ctime also changes on an in-place rewrite followed by restoring mtime.
+    return info.st_dev, info.st_ino, info.st_size, info.st_ctime_ns
+
+
+def clear_products(work, products, ir):
+    for directory in (work / "native", work / "native/bin", work / "native/tests"):
+        if directory.is_symlink():
+            raise ValueError(f"refusing symlink in native output: {directory}")
+    source = ir.resolve()
+    if any((work / path).resolve() == source for path in products):
+        raise ValueError(f"native output overlaps input IR: {ir}")
+    for path in products:
+        (work / path).unlink(missing_ok=True)
+
+
+def shared_sources():
+    root = SUITE.parents[1]
+    inputs = [root / p for p in ("CMakeLists.txt", "compiler/CMakeLists.txt", "runtime/CMakeLists.txt",
+                                "tests/CMakeLists.txt")]
+    inputs.extend((root / "cmake").glob("*.cmake"))
+    for folder in ("runtime/src", "runtime/include", "tests/support"):
+        inputs.extend(path for path in (root / folder).rglob("*") if path.is_file())
+    inputs.extend((SUITE / "fixtures").rglob("*.h"))
+    return inputs
+
+
 class SuiteBuild:
     """One fresh CMake project for a worker's disjoint fixture and variant targets."""
-    def __init__(self, tree, config, folder, cases, stop, timings):
+    def __init__(self, tree, config, folder, cases, stop, timings, *, parallel=None, configuration_log=None):
+        self.configuration_log = configuration_log or tree / "configuration.log"
+        self.parallel = parallel
         self.tree = tree
         self.config = config
         self.folder = folder
@@ -135,8 +181,34 @@ class SuiteBuild:
         self.timings = timings
         self.configured = False
         self.error = None
+        self.identities = {}
 
-    def build(self, ir, harness, work, config, variant):
+    def changed_input(self):
+        return next((path for path, old in self.identities.items()
+                     if old is not None and file_identity(path) != old), None)
+
+    def prepare(self):
+        if self.error is not None:
+            raise ValueError(self.error)
+        if not self.configured:
+            try:
+                self.tree.mkdir(parents=True)
+                self.configuration_log.parent.mkdir(parents=True, exist_ok=True)
+                entries = ";".join(f"{name}:{contract}" for name, contract in self.harnesses.items())
+                args = [f"-DFORGE_DIFFERENTIAL_CASES={entries}", f"-DFORGE_DIFFERENTIAL_OUTPUT={self.folder}"]
+                phase("configuration", configure(self.tree, self.config, args), self.configuration_log, self.timings)
+                inputs = shared_sources()
+                inventory = self.tree / "tests" / f"native-inputs-{self.config.capitalize()}.txt"
+                inputs.extend(Path(line) for line in inventory.read_text().splitlines() if line)
+                self.identities = {path: file_identity(path) for path in inputs}
+            except (OSError, ValueError) as error:
+                self.error = f"native configuration failed ({self.configuration_log}): {error}"
+                raise ValueError(self.error) from error
+            self.configured = True
+        elif changed := self.changed_input():
+            raise ValueError(f"native configuration input changed during this suite: {changed}")
+
+    def build(self, ir, harness, work, config, variant, *, evidence=None):
         case_id = work.parent.relative_to(self.folder)
         if config != self.config or self.harnesses.get(case_id.as_posix()) != harness:
             raise ValueError(f"unknown suite build target: {case_id} [{config}] harness {harness}")
@@ -144,30 +216,103 @@ class SuiteBuild:
             raise ValueError(f"suite variant {variant} disagrees with output {work}")
         if ir != work.parent / "generated/lifted.ll":
             raise ValueError(f"unexpected suite compiler input: {ir}")
-        configuration_log = self.tree / "configuration.log"
-        with (work / "compilation.log").open("a") as log:
-            print(f"Shared configuration: {os.path.relpath(configuration_log, work)}", file=log)
-        if self.error is not None:
-            raise ValueError(self.error)
-        if not self.configured:
-            self.tree.mkdir(parents=True)
-            entries = ";".join(f"{name}:{contract}" for name, contract in self.harnesses.items())
-            args = [f"-DFORGE_DIFFERENTIAL_CASES={entries}", f"-DFORGE_DIFFERENTIAL_OUTPUT={self.folder}"]
-            try:
-                phase("configuration", configure(self.tree, self.config, args), configuration_log, self.timings)
-            except (OSError, ValueError) as error:
-                self.error = f"{error} ({configuration_log})"
-                raise ValueError(self.error) from error
-            self.configured = True
-
+        evidence = evidence or work
+        log_path = evidence / "compilation.log"
+        with log_path.open("a") as log:
+            print(f"Shared configuration: {os.path.relpath(self.configuration_log, evidence)}", file=log)
+        self.prepare()
         target = "-".join(("diff", *case_id.parts, variant))
-        return build_targets(self.tree, target, ir, harness, work, config, variant, self.timings)
+        pending = [path for path, old in self.identities.items() if old is None and path.is_relative_to(self.tree)]
+        try:
+            return build_targets(self.tree, target, ir, harness, work, config, variant,
+                                 self.timings, self.parallel, log_path)
+        finally:
+            # A failed link can still have built valid shared prerequisites.
+            # Before that boundary, let CMake regenerate any partial product.
+            completed_objects = (work / "native/tests/objects.ready").is_file()
+            for path in pending:
+                if completed_objects:
+                    self.identities[path] = file_identity(path)
+                else:
+                    path.unlink(missing_ok=True)
+
+
+class HarnessProjects:
+    """Serial owner of invocation-local CMake trees for negative test inputs."""
+
+    harnesses = ("decimal_pairs", "calculate_pairs", "runtime_pairs")
+
+    def __init__(self, root, logs=None):
+        self.logs = logs
+        self.root = root
+        self.projects = {}
+        self.generations = 0
+
+    def build(self, ir, harness, work, config, variant):
+        if harness not in self.harnesses or config not in ("debug", "release") or variant not in ("baseline", "o2"):
+            raise ValueError(f"unknown native harness build: {config}/{harness}/{variant}")
+        # CMake initializes its cache from the environment, including compiler
+        # selection, flags, SDK, deployment target, generators and tool selectors.
+        key = (config, tuple(sorted(os.environ.items())))
+        project = self.projects.get(key)
+        if project is None or project.changed_input():
+            self.projects.pop(key, None)
+            self.generations += 1
+            folder = self.root / str(self.generations)
+            cases = [dict(fixture_id="harness/" + name, harness=name) for name in self.harnesses]
+            log = self.logs / folder.name / "configuration.log" if self.logs else None
+            project = SuiteBuild(folder / "cmake", config, folder, cases, None, None, configuration_log=log)
+
+        slot = project.folder / "harness" / harness
+        source = slot / "generated/lifted.ll"
+        source.parent.mkdir(parents=True, exist_ok=True)
+        scratch = slot / variant
+        scratch.mkdir(exist_ok=True)
+        executable = Path("native/bin") / ("differential_" + harness)
+        intermediates = [Path("native/tests/lifted.o")]
+        if variant == "o2":
+            intermediates.append(OPTIMIZED_IR)
+        products = [executable, *intermediates, Path("native/tests/objects.ready")]
+        clear_products(work, products, ir)
+        clear_products(scratch, products, ir)
+        with (work / "compilation.log").open("a") as log:
+            print(f"Native input: {ir} ({harness}, {config}, {variant})", file=log)
+        # Release the slot even after an injected failure. The executable is
+        # published last, after its intermediates have reached their owner.
+        try:
+            shutil.copyfile(ir, source)
+            try:
+                project.build(source, harness, scratch, config, variant, evidence=work)
+            except (OSError, ValueError) as error:
+                for relative in intermediates:
+                    product = scratch / relative
+                    if product.is_file() and not product.is_symlink():
+                        try:
+                            (work / relative).parent.mkdir(parents=True, exist_ok=True)
+                            product.replace(work / relative)
+                        except OSError as transfer:
+                            with (work / "compilation.log").open("a") as log:
+                                print(f"Could not preserve {relative}: {transfer}", file=log)
+                raise ValueError(f"{error}\nNative input: {ir}") from error
+            for relative in [*intermediates, executable]:
+                (work / relative).parent.mkdir(parents=True, exist_ok=True)
+                (scratch / relative).replace(work / relative)
+        finally:
+            # A failed variant can still leave a usable configured graph.
+            if project.configured:
+                self.projects[key] = project
+            source.unlink(missing_ok=True)
+            (scratch / executable).unlink(missing_ok=True)
+        return work / executable, work / OPTIMIZED_IR if variant == "o2" else ir
 
 
 def build(ir, harness, work, config, variant):
     worker = current_worker.get()
     if worker is not None:
         return worker.build(ir, harness, work, config, variant)
+    projects = negative_projects.get()
+    if projects is not None:
+        return projects.build(ir, harness, work, config, variant)
     tree = work / "native"
     args = [f"-DFORGE_DIFFERENTIAL_IR={ir}", f"-DFORGE_DIFFERENTIAL_VARIANT={variant}",
             f"-DFORGE_DIFFERENTIAL_HARNESS={harness}"]
@@ -175,14 +320,31 @@ def build(ir, harness, work, config, variant):
     return build_targets(tree, "differential_" + harness, ir, harness, work, config, variant)
 
 
-def build_targets(tree, target, ir, harness, work, config, variant, timings=None):
-    command_line = ["cmake", "--build", tree, "--config", config.capitalize(), "--target"]
-    log = work / "compilation.log"
-    phase("object compilation", [*command_line, target + "_objects"], log, timings)
-    phase("linking", [*command_line, target], log, timings)
+def build_targets(tree, target, ir, harness, work, config, variant, timings=None, parallel=None, log=None):
+    command_line = ["cmake", "--build", tree, "--config", config.capitalize(), "--target", target]
+    if parallel is not None:
+        command_line.extend(["--parallel", str(parallel)])
+    log = log or work / "compilation.log"
     executable = work / "native/bin" / ("differential_" + harness)
-    if not executable.is_file() or not os.access(executable, os.X_OK):
-        raise ValueError(f"native linking did not produce an executable harness: {executable} ({log.name})")
+    objects = work / "native/tests"
+    ready = objects / "objects.ready"
+    # Every variant must consume this invocation's input, even on a retry
+    # with identical timestamps. Keep only CMake-owned harness/runtime products.
+    products = (executable.relative_to(work), ready.relative_to(work), Path("native/tests/lifted.o"), OPTIMIZED_IR)
+    clear_products(work, products, ir)
+    try:
+        phase("native build", command_line, log, timings, objects_ready=ready, timeout=NATIVE_BUILD_TIMEOUT)
+        if executable.is_symlink() or not executable.is_file() or not os.access(executable, os.X_OK):
+            raise ValueError(f"native linking did not produce an executable harness: {executable} ({log.name})")
+        required = [ready, objects / "lifted.o"]
+        if variant == "o2":
+            required.append(work / OPTIMIZED_IR)
+        for path in required:
+            if path.is_symlink() or not path.is_file():
+                raise ValueError(f"native object compilation did not produce {path} ({log.name})")
+    except BaseException:
+        executable.unlink(missing_ok=True)
+        raise
     return executable, work / OPTIMIZED_IR if variant == "o2" else ir
 
 

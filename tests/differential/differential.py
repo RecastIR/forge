@@ -415,18 +415,26 @@ def contains_path(parent, path):
     return False
 
 
-def run_selection(selected, definitions, config, binaries, references, forge, folder, jobs, full_suite, step_summary):
+def run_selection(selected, definitions, config, binaries, references, forge, folder, jobs, full_suite, step_summary,
+                  standalone_cmake=False):
     workers = min(jobs, len(selected))
     stop = native.ActiveProcesses()
     started = time.monotonic()
+    cpu_started = time.process_time()
+    parent_timings = native.current_timings.get()
 
     def run_group(index):
         group = selected[index::workers]
         cases = [definitions[m.case["id"], config] for m in group
                  if (m.case["id"], config) in definitions and "blocked_reason" not in definitions[m.case["id"], config]]
         timings = Counter()
-        compiler = native.SuiteBuild(folder / "cmake-workers" / str(index + 1), config, folder, cases, stop, timings)
-        token = native.current_worker.set(compiler if full_suite else None)
+        compiler = None
+        if full_suite or (not standalone_cmake and native.negative_projects.get() is None):
+            tree = (folder / "cmake-workers" / str(index + 1) if full_suite
+                    else folder / group[0].case["id"] / "cmake-worker")
+            compiler = native.SuiteBuild(tree, config, folder, cases, stop, timings, parallel=1 if workers > 1 else None)
+        token = native.current_worker.set(compiler)
+        timing_token = native.current_timings.set(timings)
         try:
             for manifest in group:
                 name = manifest.case["id"]
@@ -437,6 +445,7 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
                 write_json(work / "result.json", result)
             return timings
         finally:
+            native.current_timings.reset(timing_token)
             native.current_worker.reset(token)
 
     if workers == 1:
@@ -451,9 +460,13 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
             except BaseException:
                 stop.cancel()
                 raise
+    if parent_timings is not None:
+        parent_timings.update(timings)
     elapsed = time.monotonic() - started
-    details = ", ".join(f"{name}={value:.2f}s" for name, value in sorted(timings.items()))
-    line = f"Differential {config}: {elapsed:.2f}s wall, {workers} worker(s). {details} (summed across workers)."
+    details = ", ".join(f"{name}={value}" if name.endswith(" invocations") else f"{name}={value:.2f}s"
+                        for name, value in sorted(timings.items()))
+    line = (f"Differential {config}: {elapsed:.2f}s wall, {workers} worker(s), "
+            f"{time.process_time() - cpu_started:.2f}s Python CPU. {details} (summed across workers).")
     print(line)
     if full_suite and step_summary:
         with Path(step_summary).open("a") as stream:
@@ -461,7 +474,7 @@ def run_selection(selected, definitions, config, binaries, references, forge, fo
 
 
 def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, output=OUTPUT,
-        forge=DEFAULT_FORGE, suite=SUITE, jobs=1, step_summary=None, record_tools=False):
+        forge=DEFAULT_FORGE, suite=SUITE, jobs=1, step_summary=None, record_tools=False, standalone_cmake=False):
     if config not in ("debug", "release") or (fixture is not None and not FIXTURE_ID.fullmatch(fixture)):
         raise ValueError("invalid configuration or fixture ID")
     if jobs < 1:
@@ -495,7 +508,8 @@ def run(config, fixture=None, *, binaries=BINARIES, references=REFERENCES, outpu
             selected = [m for m in catalog if fixture is None or m.case["id"] == fixture]
             if not selected:
                 raise ValueError(f"unknown fixture {fixture!r}")
-            run_selection(selected, cases, config, binaries, references, forge, folder, jobs, fixture is None, step_summary)
+            run_selection(selected, cases, config, binaries, references, forge, folder, jobs, fixture is None,
+                          step_summary, standalone_cmake)
             for manifest in selected:
                 name = manifest.case["id"]
                 result = read_json(folder / name / "result.json")

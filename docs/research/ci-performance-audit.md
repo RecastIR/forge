@@ -387,11 +387,113 @@ The [fixture guide](../../tests/differential/README.md#regression-ci-and-local-r
 documents configuration ownership, local reproduction, immutable artifacts,
 and the gate's failure and partial-rerun behavior.
 
+## CI.3a native differential builds
+
+The [CI.2 qualification run](https://github.com/RecastIR/forge/actions/runs/47203503572) passed all 14 jobs at `1ab855a`. Its Git tree matches `main` at `c33393f`. Dev CTest took 469.97 s and Sanitize CTest took 786.99 s. The differential stages took 398.82 s for Debug, 86.01 s for Release and 973.98 s for the 26 negative tests. Four positive workers accumulated the following seconds. Overlap between workers accounts for totals above wall time.
+
+| Hosted baseline phase | Debug | Release |
+| --- | ---: | ---: |
+| Configuration and generation | 107.33 | 32.55 |
+| Object target | 603.21 | 135.48 |
+| Executable target | 596.72 | 63.22 |
+| Analysis / lift | 31.13 / 13.80 | 9.80 / 3.80 |
+| Native execution | 1.56 | 1.22 |
+
+A complete positive stage required four configurations and 248 build commands for 124 executions. Both target commands entered the build system and evaluated dependencies. Most negative cases configured once per variant. On the local baseline the external-call-frame test took 161.4 s, including 78.8 s in Debug and 82.6 s in Release. Rebased lstrlen took 57.8 s, instrumented linking 30.9 s, and the runtime-entry test 29.8 s. Recompiling the runtime for fresh variant projects accounted for much of that cost. The original single-fixture summary omitted those build phases.
+
+### Matched native measurements
+
+The local host was a 12-core Apple M2 Max with 96 GiB RAM, macOS 26.7.3, Xcode 27.2 (27B52), SDK 27.2, Apple Clang 21.0.0, LLVM 23.1.6 and CMake 4.5.1. Both checkouts used clones of the same 160 validated PE/reference pairs and the same six Forge/helper binaries. Dev Forge was `acbbb4a4d0ee` and Sanitize Forge was `74b7a399c04b`. Debug used Sanitize Forge with the ordinary Xcode harness configuration. Release and negatives used Dev Forge. The pinned hosted LLVM is 23.1.5.
+
+| Local stage | Wall s | Python CPU s | CMake launches | C++ compilations | Link driver commands | Peak tree RSS MiB | Final stage footprint MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original Debug | 149.82 | 2.70 | 252 | 189 | 124 | 1,328 | 124.7 |
+| Optimized Debug | 113.89 | 2.39 | 128 | 189 | 124 | 1,398 | 126.0 |
+| Original Release | 52.35 | 2.33 | 252 | 65 | 124 | 856 | 59.6 |
+| Optimized Release | 32.90 | 1.65 | 128 | 65 | 124 | 373 | 32.5 |
+| Original negatives | 364.94 | 2.94 | 241 | 1,005 | 74 | 471 | 27.1 |
+| Optimized negatives | 70.59 | 2.01 | 99 | 71 | 74 | 433 | 4.3 |
+
+Wall and CPU cover the stage runner. The CPU column measures the Python process across its threads. CMake launches count configuration, target builds and diagnostic package lookups at the runner boundary. The C++ and link columns count commands in verbose target logs, including deliberately failing commands. Ninja echoes two failed link commands twice. Each contributes one invocation. Configure-time probes are outside those two columns. The existing CTest process-family sampler measured aggregate resident memory every 250 ms. This estimate can miss short-lived children and detached Xcode services. Footprint is the sum of retained file lengths after the stage, including the local build trees. Artifact transfers use the narrower CI upload selection.
+
+A second complete candidate run took 110.58 s Debug, 33.56 s Release and 69.67 s negative, using 2.51, 1.76 and 1.98 s of Python CPU respectively. Against the original run, these are wall reductions of 26%, 36% and 81%. Debug's measured peak RSS increased by about 5% in the first matched pair.
+
+The original negative suite configured 75 projects and issued 78 object builds plus 74 executable builds. The candidate configured seven projects and issued 78 combined builds. Four failed before linking, as intended. The seven configurations cover two reusable trees, four standalone variants in the explicit Makefiles/Xcode integration test and one Makefiles failure-isolation graph. Both suites also ran 14 CMake script-mode LLVM package lookups for independent diagnostic tests. In a separate measurement those lookups took 0.282 s total. Fourteen SDK, clang and linker lookups took 0.066, 0.114 and 0.109 s respectively.
+
+Of the 1,005 original negative C++ compilations, 928 compiled runtime sources, 75 compiled harnesses and two compiled Xcode-generated sources. Reuse cuts these to 58, 11 and two. The four positive workers compiled 58 runtime objects and seven harness objects per configuration. Xcode also compiled 124 generated sources. The negative suites each launched Forge 175 times and native harnesses 138 times, plus 19 recovery checks, 16 disassemblies and two lift checks.
+
+Each complete positive configuration issued 186 Forge commands and started 124 native harnesses. It retained 248 LLVM `opt` calls and 124 `llc` object generations by construction. Release verbose logs expose those commands directly. Xcode executes them inside generated custom build scripts. For Release the original target logs contained 1,752 recursive Make commands. The optimized target builds launched Ninja 124 times. Four configs plus 124 combined builds account for the 128 CMake launches in each optimized positive stage.
+
+### Hosted qualification
+
+The [first hosted measurement](https://github.com/RecastIR/forge/actions/runs/47242464093) exercised the optimized native code at `2b3b572`. The three macOS jobs passed on their first attempt. The timed differential runners reported the following wall times.
+
+| Mandatory stage | Cited CI.2 baseline | CI.3a | Change | CI.3a Python CPU |
+| --- | ---: | ---: | ---: | ---: |
+| Debug, four Xcode workers | 398.82 s | 330.20 s | 17.2% faster | 5.37 s |
+| Release, four workers | 86.01 s | 94.51 s | 9.9% slower | 3.44 s |
+| All 26 negatives, serial | 973.98 s | 174.09 s | 82.1% faster | 4.16 s |
+
+Total macOS runner time was 61m 01s (Dev 17m 15s, Sanitize 25m 32s and Presets 18m 14s), down from 76m 08s across the baseline's first three macOS jobs. The cited baseline subsequently repeated Sanitize for partial-rerun qualification, taking another 23m 43s. The totals use job start and completion times and exclude queues. Runner load and compiler-cache state varied across these runs. Release configuration accumulated 64.10 worker-seconds against 32.55 in the baseline. Cold configuration and repeated Xcode dependency evaluation still account for a substantial part of the native workload.
+
+Both native presets passed the same 45 named CTests. The producer archives supplied the three verified tool digests for each preset. All 160 executable fixtures and 320 raw reference streams matched across the producer uploads. All three stages in each run referenced the same immutable fixture artifact ID. The independent comparison verified all 160 case reports, 248 native variant outcomes and their IR digests, and all 524 saved output streams. The build and reference metadata recorded different local Docker image IDs in the two hosted runs.
+
+### Python and subprocess time
+
+In separate CPython 3.15 function profiles using `cProfile.Profile(time.thread_time)`, the entire single-worker Release runner used 2.65 CPU seconds in 112.97 s on the baseline and 2.50 CPU seconds in 71.90 s on the candidate. Baseline self CPU seconds included SHA-256 (0.508), process creation (0.406), file reads (0.153), JSON encoding (0.037) and decoding (0.029). Candidate figures were 0.477, 0.349, 0.144, 0.037 and 0.034. The extra input-identity checks increased stat self time from 0.011 to 0.060 s. Eight startup samples gave median wall times of 0.018 s for the interpreter alone, 0.093 s for positive runner help and 0.184 s for the negative unittest entry point.
+
+A separate profile of the external-call-frame and startup-readiness negative tests used 0.95 CPU seconds in 166.4 s originally and 0.49 in 21.0 s after reuse. Time inside process waits was 160.7 s and 16.5 s respectively. For the four-worker baseline Debug stage, waits on CMake accumulated 482 s across workers. CPU clocks exclude those waits. The low process CPU fraction bounds the potential saving from Python parsing, hashing or thread scheduling in this workload. The two-test profile spent 0.381 CPU seconds cleaning temporary directories on the baseline and 0.038 on the candidate. Catalog loading took 0.044 and 0.036 s, workspace creation 0.002 s in both, and fixture snapshotting 0.001 s in both. Exact GIL contention was not sampled. Keep the independent PE, reference and IR digest checks.
+
+### Generator and architecture experiment
+
+Use one generated Debug IR snapshot for each of `arithmetic/add_i64`, `frames/calculate`, and `imports/last_error`. Include baseline and O2, single-job builds, ARM64, an explicit SDK and a 26.0 deployment target. Configure the existing `FORGE_DIFFERENTIAL_CASES` graph in a fresh directory for each generator. Build the object and executable targets cold, rebuild the unchanged executable, then change only IR whitespace and time a single executable-target build. Repeat with reversed generator order. The entries below are seconds summed across the six variants, except for the single configure.
+
+| Generator | Configure | Cold object targets | Cold link targets | Unchanged target | Changed IR to linked executable |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Xcode 27.2 | 12.43–12.78 | 26.27–36.12 | 8.21–17.80 | 7.94–15.28 | 8.69–11.06 |
+| Unix Makefiles, GNU Make 3.81 | 2.03–3.61 | 15.66–16.76 | 1.64–1.91 | 1.32–1.36 | 1.61–1.66 |
+| Ninja 1.11.1.4 wheel | 2.00–3.81 | 15.35–24.48 | 0.37–0.60 | 0.09–0.13 | 0.72–1.11 |
+
+A separate end-to-end comparison ran the three selected cases through the ordinary Debug runner with the same Sanitize Forge binary, references, Apple clang/clang++ paths, ARM64 SDK, 26.0 deployment target, unsanitized harness, and explicit Debug flags (`-O0 -g -DDEBUG=1`). Each generator started from a fresh tree in each round. Six variants, including analysis, lifting, compilation, linking, execution and comparison, took 32.15 and 33.63 s on Xcode, 16.74 and 17.69 s on Makefiles, and 15.08 and 15.23 s on Ninja. All 36 comparisons passed.
+
+Separate instrumented generator trials sampled peak process-tree RSS at 415.0 MiB for Xcode, 208.0 MiB for Makefiles and 187.7 MiB for Ninja. In the Ninja and Makefiles trials, three harness compiles took 0.57 and 0.56 s, 29 runtime compiles took 12.47 and 12.43 s, and 12 link driver invocations took 0.48 s with each generator. Similar compiler and linker times alongside different unchanged-target times locate the extra cost in build-system startup and dependency evaluation.
+
+The disposable direct-tools prototype reused CMake's harness objects and archive, ran the same verification/O2/object commands, and replayed the generated Makefiles link command in its original working directory. Across six variants, verification took 0.13–0.14 s, O2 optimization 0.055–0.062 s, LLVM object generation 0.116–0.119 s and linking 0.262–0.278 s. The total was 0.56–0.60 s. Direct invocation saved a fraction of a second over one Ninja build per changed variant. Maintaining an independent replay mechanism for linker arguments, working directories and generator-specific behavior would add cost for that saving. All 36 representative executions across both rounds matched the reference streams and exit status.
+
+Ninja is the ordinary hosted generator for Release and negatives. Debug retains Xcode. On this host Xcode's default produced Mach-O minimum OS 26.7, while the Makefiles default produced 26.0. Comparing generators at a fixed deployment target alone would miss that difference. The matched stages retained their effective minimum versions, SDK, ARM64 architecture, dynamic library dependencies and exported Forge symbols across all three harnesses and both IR variants.
+
+### Build ownership and negative coverage
+
+```mermaid
+flowchart LR
+    P[Validate PE and Wine reference] --> L[Analyze and lift once]
+    L --> I[Private baseline or O2 IR]
+    C[Configure worker or serial negative project] --> H[CMake harness object and applicable runtime archive]
+    I --> O[Verify IR and generate LLVM object]
+    H --> M[Object target completion marker]
+    O --> M
+    M --> E[Link variant-owned executable]
+    E --> R[Fresh process and byte comparison]
+```
+
+One CMake build covers the object and link phases. Every attempt clears the previous variant outputs and phase marker. A failed target before the marker reports object compilation failure. A subsequent failure reports linking failure. Negative tests pass their actual modified IR to the build slot and keep completed intermediate evidence on link failure. Shared resources have a single owner, and no worker writes another worker's project. Source, settings, compiler, LLVM tool, SDK and product identities govern reuse within the invocation. The [testing guide](../../tests/differential/README.md#regression-ci-and-local-reproduction) describes local and hosted selection.
+
+| Contract | Mandatory negative methods, with the common `test_` prefix omitted |
+| --- | --- |
+| Startup recovery, edited PE and diagnostic attribution | `other_conventional_startup_blockers`, `conventional_startup_readiness`, `both_conventional_initializer_tables`, `mixed_import_and_guest_call_evidence`, `undefined_af_at_shared_entry_and_return`, `inferred_diagnostic_call_sites`, `real_unsupported_instruction_diagnostic`, `image_spill_selects_only_the_table` |
+| Harness behavior, fresh processes and repeatability | `calculate_driver`, `runtime_entry`, `mutable_state_in_a_fresh_process`, `weighted_repeatability`, `continuation_faults`, `harness_failure` |
+| Private changed PE, IR or call-frame inputs | `lstrlen_rebased_reference`, `bound_iat_and_external_call_frames`, `original_image_table`, `changed_return`, `signed_comparison_with_truncated_right_operand`, `stack_index_scale`, `word_sign_extension`, `nonterminating_lifted_loop` |
+| Compiler/linker failure and stale reference | `native_build_failures`, `stale_reference` |
+| Dedicated CMake state and generator behavior | `instrumented_harness_link` (Makefiles and Xcode), `suite_build_isolates_native_link_failures` (Makefiles shared graph) |
+
+The complete comparison reopened all 160 positive reports, 496 positive streams and 28 negative streams. All matched byte-for-byte or, for reports, as parsed JSON. Both configurations retained 62 passed, 16 reference-only and two blocked cases. The 26 mandatory negative names passed. Two isolated processes, each owning its outputs and using one inner compiler job, completed alternating halves of the inventory in 68.98 s and 77.23 s across two trials. Serial trials took 70.93 s and 76.09 s with the same outer timing. The ranges overlap, and process isolation duplicates runtime compilation. The negative stage remains serial.
+
+
 ## Next stages (projections, not measured gains)
 
 | Priority | Opportunity | Possible wall saving | Extra runner use | Isolation, evidence, complexity, risk |
 | --- | --- | --- | --- | --- |
-| 1 | Measure repeated harness configuration in the negative suite | Depends on how much configuration contributes to Dev's new critical path | Potentially less macOS runner time | Preserve private mutated IR, failure isolation, and both generator probes. |
+| 1 | Track differential costs after CI.3a | Compare matched runs against the measurements above | Track observed macOS minutes | Preserve the generator and negative evidence contracts. |
 | 2 | Reuse immutable validated build artifacts for preset checks | Up to several minutes of repeated compilation | Potentially less total runner time | Bind toolchain and source hashes to artifacts; never skip preset-specific configure or required CTests. Medium/high complexity; stale provenance is the key risk. |
 | 3 | Remove unnecessary dependencies after gate provenance review | Up to wait on a redundant predecessor | No added runner time | Audit each `needs` output and coverage gate input first. Low/medium complexity; missing evidence could false-pass. |
 | 4 | Parallelize independent preset validation | Part of the 16–20 min presets job | Additional macOS jobs, likely higher total runner minutes | Independent build directories, bounded compiler concurrency, separate tested configurations. Medium complexity; macOS queue and memory dominate. |

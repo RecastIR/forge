@@ -201,6 +201,27 @@ if(DEFINED FORGE_DIFFERENTIAL_IR OR DEFINED FORGE_DIFFERENTIAL_CASES)
   forge_llvm_tool(opt)
   forge_llvm_tool(llc)
 
+  if(DEFINED FORGE_DIFFERENTIAL_CASES)
+    # Record the actual tools and reusable products of this configured graph.
+    # Object locations differ between Makefiles, Ninja and multi-config Xcode.
+    execute_process(COMMAND xcrun --sdk "${executable_sdk}" --show-sdk-path
+      OUTPUT_VARIABLE sdk_path OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+    set(shared_inputs "${sdk_path}/SDKSettings.plist\n${CMAKE_AR}\n${CMAKE_RANLIB}\n${CMAKE_COMMAND}\n${CMAKE_CXX_COMPILER}\n${CMAKE_LINKER}\n${opt}\n${llc}")
+    foreach(tool clang ld)
+      execute_process(COMMAND xcrun --find ${tool}
+        OUTPUT_VARIABLE selected_tool OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+      string(APPEND shared_inputs "\n${selected_tool}")
+    endforeach()
+    if(IS_ABSOLUTE "${CMAKE_MAKE_PROGRAM}")
+      string(APPEND shared_inputs "\n${CMAKE_MAKE_PROGRAM}")
+    endif()
+    foreach(harness decimal_pairs calculate_pairs runtime_pairs)
+      string(APPEND shared_inputs "\n$<JOIN:$<TARGET_OBJECTS:${harness}>,\n>")
+    endforeach()
+    file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/native-inputs-$<CONFIG>.txt"
+      CONTENT "${shared_inputs}\n$<TARGET_FILE:forge_runtime>\n")
+  endif()
+
   function(add_differential_variant target harness ir variant output)
     set(object "${output}/tests/lifted.o")
     set(input_ir "${ir}")
@@ -222,7 +243,10 @@ if(DEFINED FORGE_DIFFERENTIAL_IR OR DEFINED FORGE_DIFFERENTIAL_CASES)
       COMMAND "${opt}" -passes=verify -disable-output "${input_ir}"
       COMMAND "${llc}" -filetype=obj "${input_ir}" -o "${object}"
       DEPENDS "${input_ir}" VERBATIM)
-    add_custom_target(${target}_objects DEPENDS "${object}")
+    # A single build can fail either before or after all object prerequisites finish.
+    add_custom_target(${target}_objects
+      COMMAND "${CMAKE_COMMAND}" -E touch "${output}/tests/objects.ready"
+      DEPENDS "${object}" VERBATIM)
     add_dependencies(${target}_objects ${harness})
     add_executable(${target} EXCLUDE_FROM_ALL $<TARGET_OBJECTS:${harness}>)
     if(XCODE)

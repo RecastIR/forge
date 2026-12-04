@@ -210,7 +210,11 @@ A validated `unsupported` diagnostic on exit 1 fails an enabled case with `unsup
 | Behavioral failure | The report lists every differing field. For stream differences it includes both lengths, the first differing byte offset and escaped byte context. For decimal-pair stdout it also identifies the operands for the first differing expected line. Extra bytes after the last line have no associated pair. For exit-code differences it includes both semantic values. |
 | Uncovered | The manifest has no enabled function-level case. Selecting only uncovered fixtures fails with zero executions. |
 
-A full run accepts `--jobs N` (default 1). Each worker configures its own fresh CMake tree for one PE configuration and compiles each selected harness object once. The two variant targets for each enabled fixture write their verified IR, objects and linked executables to fixture-specific directories. Results appear in catalog order regardless of worker completion order. Use `--fixture` to reproduce a single failure with an isolated build and the same CMake rules.
+A full run accepts `--jobs N` (default 1). Each worker exclusively owns one fresh CMake project. With multiple workers, each build has one compiler slot. A single-fixture reproduction uses one private project for both variants. CMake configuration has a 180-second deadline, and each variant has 360 seconds for the combined object and link build. The object target marks completion after the harness, IR verification, optional optimization and object generation have succeeded. That marker identifies the failing phase even when the same build command also drives linking.
+
+The negative suite runs serially. Ordinary behavioral and mutated-input cases borrow one configured CMake project per PE configuration and build environment. Its serial owner copies the exact test input into a short-lived build slot, clears variant outputs before each attempt, and transfers the object, optimized IR and executable into the test's own workspace. An executable becomes available after successful linking and transfer of the required intermediate files. A link failure still preserves its object, optimized IR when produced, and compiler diagnostic. The stage keeps configuration logs after disposing of temporary projects. Each observation starts a fresh process.
+
+The CMake graph owns compiler settings, SDK selection, target architecture, sanitizer flags, the three harness objects and the runtime archive. Source, tool and product file identities protect reuse during the invocation. A changed environment or tracked input selects a fresh negative project. After a configuration failure, the next negative attempt with the same settings starts with a fresh project. A successfully configured project remains eligible for reuse after an object or link failure. A positive worker reports a changed input during its suite. The instrumented Makefiles and Xcode tests retain independent standalone projects, and the multi-target link-failure regression exercises a separate Makefiles project.
 
 To add coverage, capture passing Debug and Release Wine references, identify the callable export and its declared signature, then add the contract to `cases.json`. Use the decimal-pairs harness when the invocation fits. Harnesses in `tests/support/` parse inputs and format observations. The linked Forge output performs the computation.
 
@@ -258,7 +262,7 @@ FORGE_DIFF_JOBS=4 ./tools/test-forge.sh --differential-release
 ./tools/test-forge.sh --differential
 ```
 
-Debug uses Sanitize Forge and Xcode. Release uses Dev Forge and defaults to Unix Makefiles. The negative suite runs once in the full command, uses Dev Forge with both contract helpers and guest fixture configurations, and includes explicit Xcode and Unix Makefiles probes. The full command gives all three stages one local run ID and reconciles their reports.
+Debug uses Sanitize Forge and Xcode. Hosted Release and ordinary negative tests use Dev Forge and the pinned Ninja generator. Local Release and negative stages respect `CMAKE_GENERATOR` and default to Unix Makefiles. The negative suite runs once in the full command, uses Dev Forge with both contract helpers and guest fixture configurations, and includes explicit Xcode and Unix Makefiles probes. The full command gives all three stages one local run ID and reconciles their reports.
 
 PRs into `main` and pushes to `main` start presets and the Linux fixture producer together. Dev and Sanitize become eligible for macOS 26 ARM64 runners when the fixture producer finishes. A newer commit cancels the superseded run for the same PR.
 
@@ -297,7 +301,7 @@ For a new enabled case, add its function contract to `cases.json` and add a matc
 
 Forge CI caps `macos-dev` at 55 minutes, `macos-presets` at 35, and `macos-sanitize` at 65. Within the native suite, CTest allows five minutes for `native_console` with ASan and UBSan enabled.
 
-Each stage artifact contains `stages.tsv` with elapsed time and exit status. The differential summary also gives cumulative worker time for reference validation, analysis, lifting, configuration, object compilation, linking, execution and comparison. Cumulative times overlap when workers run concurrently. See the [CI performance audit](../../docs/research/ci-performance-audit.md#ci2-differential-execution) for the workflow timing method.
+Each stage artifact contains `stages.tsv` with elapsed time and exit status. The differential summary also gives cumulative worker time for reference validation, analysis, lifting, configuration, the native target build, execution and comparison. It records configuration and build invocation counts and process CPU time. The negative runner prints each mandatory test duration and its suite CPU time. Cumulative times overlap when workers run concurrently. See the [CI performance audit](../../docs/research/ci-performance-audit.md#ci2-differential-execution) for the workflow timing method.
 
 | Hosted run, 29 Windows references and 19 enabled fixtures per configuration | Elapsed through gate | macOS runner time | Differential job |
 | --- | ---: | ---: | ---: |
