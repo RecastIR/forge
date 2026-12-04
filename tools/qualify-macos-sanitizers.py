@@ -10,7 +10,7 @@ def observe(executable, folder):
     with subprocess.Popen([executable], stdout=subprocess.PIPE, stderr=subprocess.PIPE) as process:
         try:
             stdout, stderr = process.communicate(timeout=20)
-            status = "passed" if process.returncode == 0 and stdout == b"entered main\n" else "failed"
+            status = "passed" if process.returncode == 0 and stdout == b"entered main\n" and not stderr else "failed"
         except subprocess.TimeoutExpired:
             status = "timeout"
             sample = folder / f"{executable.name}-sample.txt"
