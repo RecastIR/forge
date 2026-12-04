@@ -3,9 +3,11 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 
@@ -23,8 +25,10 @@ class StyleChecks(unittest.TestCase):
         self.env = dict(os.environ, LLVM_CONFIG=str(LLVM_BIN / 'llvm-config'), GIT_CONFIG_NOSYSTEM='1',
                         GIT_CONFIG_GLOBAL=os.devnull, CMAKE_BUILD_PARALLEL_LEVEL='1')
         for key in ('LLVM_DIR', 'FORGE_STYLE_BASE', 'CMAKE_ARGS', 'MAKEFLAGS', 'MFLAGS', 'MAKEOVERRIDES',
-                    'BUILD_DIR', 'BUILD_ROOT', 'PRESET', 'CONFIG', 'CMAKE_TOOLCHAIN_FILE'):
+                    'BUILD_DIR', 'BUILD_ROOT', 'PRESET', 'CONFIG', 'CMAKE_TOOLCHAIN_FILE',
+                    'FORGE_LINT_SCOPE', 'FORGE_LINT_EVIDENCE'):
             self.env.pop(key, None)
+        self.env['FORGE_LINT_JOBS'] = '1'
         for file in ('CMakeLists.txt', 'CMakePresets.json', 'Makefile', '.clang-format', '.clang-tidy', '.gitignore'):
             shutil.copyfile(SOURCE / file, self.root / file)
         shutil.copytree(SOURCE / 'cmake', self.root / 'cmake')
@@ -53,11 +57,110 @@ class StyleChecks(unittest.TestCase):
                  '-isystem', str(LLVM_BIN.parent / 'include')]
         if sys.platform == 'darwin':
             flags.extend(['-isysroot', self.run_command('xcrun', '--sdk', 'macosx', '--show-sdk-path').strip()])
+        elif sys.platform == 'linux':
+            flags.append('-stdlib=libc++')
         db = self.root / 'compile_commands.json'
         db.write_text(json.dumps([{'directory': str(self.root), 'file': str(path),
                                    'arguments': [*flags, '-c', str(path)]}
                                   for path in (self.file, self.caller)]))
         return ('make', 'lint', f'LINT_DATABASE={db}')
+
+    def test_parallel_preserves_independent_diagnostics(self):
+        command = self.fixture_lint_command()
+        self.header.write_text('#pragma once\n\ninline int value(int BadParameter) { return BadParameter; }\n')
+        self.file.write_text('int example(int value) {\n    if (value) ++value;\n    return value;\n}\n')
+        self.caller.write_text('#include "model.h"\n\n'
+                               '#ifdef __APPLE__\n'
+                               'int darwinOnly(int value) {\n    if (value) --value;\n    return value;\n}\n'
+                               '#endif\n\nint readValue() { return value(1); }\n')
+        serial = self.run_command(*command, success=False, env=dict(self.env, FORGE_LINT_JOBS='1'))
+        parallel = self.run_command(*command, success=False, env=dict(self.env, FORGE_LINT_JOBS='2'))
+        self.assertEqual(serial.replace('1 worker(s)', '2 worker(s)'), parallel)
+        self.assertIn('legacy.cpp:2:15: error: statement should be inside braces', serial)
+        self.assertIn("invalid case style for parameter 'BadParameter'", serial)
+        self.assertEqual('sample.cpp:5:' in serial, sys.platform == 'darwin')
+
+    def test_invalid_worker_count_and_compile_database(self):
+        command = self.fixture_lint_command()
+        for count in ('0', '01', '+1', '1.5', ' 1', '１', '9999999999'):
+            with self.subTest(count=count):
+                output = self.run_command(*command, success=False, env=dict(self.env, FORGE_LINT_JOBS=count))
+                self.assertIn('FORGE_LINT_JOBS must be a decimal integer', output)
+        db = self.root / 'compile_commands.json'
+        entries = json.loads(db.read_text())
+        entries[0]['invalid_key'] = 'example'
+        db.write_text(json.dumps(entries))
+        self.assertIn('Invalid compile command', self.run_command(*command, success=False))
+
+    def test_portable_ownership_and_header_drift(self):
+        (self.root / 'cmake/analysis-owners.json').write_text('{}')
+        command = (sys.executable, '-B', 'cmake/lint_scope.py')
+        self.assertIn('missing analysis ownership', self.run_command(*command, success=False))
+        probe = '''
+import json
+from pathlib import Path
+from lint_scope import analysis_definitions, first_party_units, input_fingerprint, owned_units
+from style import comparison_base
+
+units = first_party_units()
+portable = Path("compiler/src/sample.cpp")
+headers = ["compiler/src/model.h"]
+manifest = {str(unit): "unqualified" for unit in units}
+manifest[str(portable)] = dict(classification="portable", headers=headers,
+                               sha256=input_fingerprint(portable, headers, analysis_definitions()))
+path = Path("cmake/analysis-owners.json")
+path.write_text(json.dumps(manifest))
+base = comparison_base()
+assert owned_units(units, "Linux", base, {}) == {portable}
+Path(headers[0]).write_text("#pragma once\\n")
+assert owned_units(units, "Linux", base, {}) == set()
+assert owned_units(units, "Darwin", base, {}) == units
+'''
+        self.run_command(sys.executable, '-B', '-c', probe, env=dict(self.env, PYTHONPATH='cmake'))
+
+    def test_interrupted_worker_is_reaped_before_overlay_cleanup(self):
+        self.fixture_lint_command()
+        script = self.root / 'tool'
+        script.write_text('#!/usr/bin/env python3\n'
+                          'import json, os, subprocess, sys, time\n'
+                          'from pathlib import Path\n'
+                          'overlay = next(arg.split("=", 1)[1] for arg in sys.argv if arg.startswith("--vfsoverlay="))\n'
+                          'assert Path(overlay).is_file()\n'
+                          'with open("worker-pipe", "w") as pipe:\n'
+                          '    subprocess.Popen(["sleep", "60"], stdout=pipe)\n'
+                          '    Path("starting").write_text(json.dumps([overlay, os.getpid()]))\n'
+                          '    Path("starting").rename("started")\n'
+                          'time.sleep(60)\n')
+        script.chmod(0o755)
+        fifo = self.root / 'worker-pipe'
+        os.mkfifo(fifo)
+        pipe = os.open(fifo, os.O_RDONLY | os.O_NONBLOCK)
+        self.addCleanup(os.close, pipe)
+        output = self.root / 'evidence'
+        command = [sys.executable, '-B', 'cmake/lint.py', str(LLVM_BIN.parent / 'include'),
+                   str(script), '-p', str(self.root)]
+        with subprocess.Popen(command, env=dict(self.env, FORGE_LINT_EVIDENCE=str(output), FORGE_LINT_SCOPE='full'), cwd=self.root,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) as process:
+            try:
+                started = self.root / 'started'
+                deadline = time.monotonic() + 10
+                while time.monotonic() < deadline and not started.exists():
+                    time.sleep(0.05)
+                overlay, worker = json.loads(started.read_text())
+                with self.assertRaises(BlockingIOError):
+                    os.read(pipe, 1)
+                process.send_signal(signal.SIGTERM)
+                log, _ = process.communicate(timeout=10)
+                self.assertNotEqual(process.returncode, 0, log)
+                self.assertIn('analysis interrupted', log)
+                self.assertFalse(Path(overlay).exists())
+                self.assertFalse(json.loads((output / 'analysis.json').read_text())['complete'])
+                with self.assertRaises(ProcessLookupError):
+                    os.kill(worker, 0)
+                self.assertEqual(os.read(pipe, 1), b'')
+            finally:
+                if process.poll() is None:
+                    process.terminate()
 
     def test_whole_function_and_lifetime_advisories(self):
         command = self.fixture_lint_command()

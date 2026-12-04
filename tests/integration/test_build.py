@@ -427,15 +427,16 @@ class BuildConfig(BuildCase):
         tidy.write_text('#!/bin/sh\ncase "$1" in\n'
                         '  --version) echo "LLVM version 23.1.5" ;;\n'
                         '  *) for arg do case "$arg" in --checks=-readability-*) '
-                        'printf "%s\\n" "$@" > "$0.args";; esac; done ;;\n'
+                        'printf "%s\\n" "$@" ;; esac; done ;;\n'
                         'esac\n')
         tidy.chmod(0o755)
         command = ["make", "lint", f"LLVM_CONFIG={config}", f"LINT_DATABASE={database}"]
-        env = dict(self.env, FORGE_STYLE_BASE="HEAD")
-        subprocess.run(command, cwd=SOURCE, env=env, check=True)
-        args = (self.tmp / "clang-tidy.args").read_text().splitlines()
-        self.assertEqual(args[:2], ["-p", str(build)])
+        env = dict(self.env, FORGE_STYLE_BASE="HEAD", FORGE_LINT_JOBS="1")
+        completed = subprocess.run(command, cwd=SOURCE, env=env, check=True, capture_output=True, text=True)
+        args = completed.stdout.splitlines()
+        self.assertEqual(args.count("-p"), args.count(str(build)))
         expected = self.invoke(sys.executable, "-B", "cmake/style.py", "native-sources").splitlines()
+        self.assertEqual(args.count("-p"), len(expected))
         self.assertTrue(any(arg.startswith("--vfsoverlay=") for arg in args))
         self.assertCountEqual([arg for arg in args if arg.endswith((".cpp", ".c"))], expected)
         self.assertEqual(database.read_bytes(), contents)

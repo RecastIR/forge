@@ -17,8 +17,10 @@ class ForgeDependencies(ConanFile):
         self.folders.generators = "conan"
 
     def validate(self):
-        if self.settings.os != "Macos" or self.settings.arch != "armv8":
-            raise ConanInvalidConfiguration("Forge builds on macOS arm64.")
+        linux_lint = self.settings.os == "Linux" and self.settings.compiler == "clang" and (
+            self.conf.get("user.forge:preset", default="dev") == "lint")
+        if self.settings.arch != "armv8" or (self.settings.os != "Macos" and not linux_lint):
+            raise ConanInvalidConfiguration("Forge builds on macOS arm64. Linux arm64 supports the Clang lint preset.")
         if (self.settings.compiler not in ("apple-clang", "clang")
                 or self.settings.compiler.libcxx != "libc++" or self.settings.compiler.cppstd != "20"):
             raise ConanInvalidConfiguration("Forge requires Clang with libc++ and C++20.")
@@ -30,11 +32,13 @@ class ForgeDependencies(ConanFile):
         # Conan's Apple block force-writes the architecture and SDK even when a
         # developer explicitly selected them. Supply native defaults and let
         # Forge verify the effective selection after CMake identifies the tools.
-        toolchain.blocks.remove("apple_system")
-        toolchain.variables["CMAKE_OSX_ARCHITECTURES"] = "arm64"
-        toolchain.variables["CMAKE_OSX_SYSROOT"] = self.conf.get("tools.apple:sdk_path") or "macosx"
-        if self.settings.os.get_safe("version"):
-            toolchain.variables["CMAKE_OSX_DEPLOYMENT_TARGET"] = str(self.settings.os.version)
+        if self.settings.os == "Macos":
+            toolchain.blocks.remove("apple_system")
+            toolchain.variables["CMAKE_OSX_ARCHITECTURES"] = "arm64"
+            toolchain.variables["CMAKE_OSX_SYSROOT"] = self.conf.get("tools.apple:sdk_path") or "macosx"
+            if self.settings.os.get_safe("version"):
+                toolchain.variables["CMAKE_OSX_DEPLOYMENT_TARGET"] = str(self.settings.os.version)
+        toolchain.variables["FORGE_CONAN_OS"] = str(self.settings.os)
         toolchain.variables["FORGE_CONAN_DIRECTORY"] = "${CMAKE_CURRENT_LIST_DIR}"
         toolchain.variables["FORGE_CONAN_PRESET"] = self.conf.get("user.forge:preset", default="dev")
         toolchain.variables["FORGE_CONAN_PROFILE_ID"] = self.conf.get("user.forge:profile_id", default="")

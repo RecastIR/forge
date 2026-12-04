@@ -489,6 +489,91 @@ One CMake build covers the object and link phases. Every attempt clears the prev
 The complete comparison reopened all 160 positive reports, 496 positive streams and 28 negative streams. All matched byte-for-byte or, for reports, as parsed JSON. Both configurations retained 62 passed, 16 reference-only and two blocked cases. The 26 mandatory negative names passed. Two isolated processes, each owning its outputs and using one inner compiler job, completed alternating halves of the inventory in 68.98 s and 77.23 s across two trials. Serial trials took 70.93 s and 76.09 s with the same outer timing. The ranges overlap, and process isolation duplicates runtime compilation. The negative stage remains serial.
 
 
+## CI.3b platform-aware quality
+
+The [CI.3a qualification run](https://github.com/RecastIR/forge/actions/runs/47247929367)
+took 19m 12s with all 14 jobs successful. The three macOS jobs used
+45m 45s in total. `macos-presets` took 17m 43s and shared its runner between
+formatting, about eight minutes of clang-tidy, Release CTest, and Xcode
+Debug and Release verification. The new jobs have no dependency on native
+behavioral verification. The aggregate gate checks both quality results
+and lint inventories alongside the existing native and Windows evidence.
+
+```mermaid
+flowchart LR
+  WF[windows-fixtures] --> DEV[macos-dev · Release and negatives]
+  WF --> SAN[macos-sanitize · Debug]
+  WF --> WINI[windows-integer-reference]
+  DEV --> WINI & LEG[legacy-windows-capture] & WQ[wine-query-capture] & WINE[windows-executable-reference]
+  MATH[matherr-windows] --> WINE
+  TLSW[dynamic-tls-windows] --> TLSI[dynamic-tls-wine]
+  CSW[critical-section-windows] --> CSI[critical-section-wine]
+  WF & DEV & SAN & WINI & LEG & WQ & WINE & MATH & TLSW & TLSI & CSW & CSI --> GATE[regression-gate]
+  PRE[macos-presets · Release and Xcode] --> GATE
+  MQ[quality-macos · macOS analysis] --> GATE
+  LQ[quality-linux · whole-tree format and Linux analysis] --> GATE
+```
+
+### Policy, source inventory, and platform evidence
+
+The [style guide](../cpp-style.md#running-the-checks) defines blocking and
+advisory checks, the whole-function and changed-line phases, and the
+four exact LLVM operand-storage overlay annotations. The repository's
+targeted naming suppressions remain in the public ABI headers and selected
+test harnesses. The tooling verifies the pinned analyzer and configuration,
+uses actual compile commands, and resolves project-owned header spellings
+through the same VFS overlay on both hosts.
+
+The baseline source tree at `0d33cdf` has 218 files in the formatter scope
+(104 C++, 52 C, and 62 headers). The native database covers 101 first-party
+translation units and 107 compile commands on macOS. Each of the 58 native
+headers is reached by the native compiler's preprocessing inventory. Six
+sources have multiple compile commands for production and test uses or
+test-specific definitions. The generated CLI tool-settings unit is outside
+the first-party lint inventory. [Source classification](../../cmake/analysis-owners.json)
+
+| Component | Translation units | Native headers | Qualification |
+| --- | ---: | ---: | --- |
+| CLI | 10 | 7 | Linux qualifies parsing and the two report units. |
+| Compiler | 28 | 30 | Linux qualifies the diagnostic catalogue and integer lifting. PE parsing, discovery, recovery, IR generation, and native publication retain macOS coverage. |
+| Runtime | 30 | 19 | macOS retains Win32 compatibility, CRT services, runtime core, and the Darwin adapters. |
+| Native tests and harnesses | 33 | 2 | Linux qualifies the LLVM assembly-information unit. Five Darwin harness files have no Linux compile command. |
+
+The native Ubuntu 24.04 arm64 CMake database contained 96 first-party units
+and 102 compile commands. All 96 units passed the pinned analyzer and all 58
+native headers were reached. The Linux and macOS profiles use LLVM 23.1.5,
+libc++, the same C++20 and C11 target settings, and the same warning policy.
+The Darwin SDK and Linux libc expose different predefined macros and types.
+For example, `uint64_t` uses different underlying types in the two SDKs.
+The CRT stream code reported a different conversion diagnostic, and the
+Linux branch of the Darwin I/O adapter produced an extra signed-bitwise
+warning. The Darwin runtime console, write tests, and native publication
+also have relevant platform conditionals. The Linux probe did not qualify
+those sources for sole ownership.
+
+Six units matched first-party preprocessing and per-unit diagnostic messages
+after checkout-path normalization. The host-specific `ZSTD_MULTITHREAD`
+definition was present on macOS but did not change the preprocessed Forge
+code for those units. Both platforms emitted the same 129 whole-phase
+diagnostic and note records on the six units. A shared historical diff
+scheduled all six changed-line checks on both hosts. A changed-header fixture
+exercised the naming filter and a source fixture exercised a Darwin-only
+blocking diagnostic. Keep the remaining 95 units on macOS. Portable
+assignments are bound to the source contents, transitive first-party input
+contents, and the shared toolchain and analysis definitions. Drift restores
+macOS ownership without requiring the developer to refresh a stamp to run CI.
+
+### Local timing method
+
+The original serial `make lint` took 277.34 s on Apple Silicon with the
+existing provisioned dependencies and a fixed style base at `0d33cdf`.
+Whole-tree formatting took about 1 s. The existing monolithic macOS lint
+emitted 359 unique project diagnostics. The per-unit serial driver reproduced
+all 359 and recorded 1,279 occurrences, including repeated header findings.
+A two-worker Linux probe took 196.6 s and emitted 355 unique project
+diagnostics across its 96 units. Six qualified units produced matching
+diagnostic sets in both phases. [Reproduction commands](../testing.md#qualifying-static-analysis)
+
 ## Next stages (projections, not measured gains)
 
 | Priority | Opportunity | Possible wall saving | Extra runner use | Isolation, evidence, complexity, risk |

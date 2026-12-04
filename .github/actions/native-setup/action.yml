@@ -69,8 +69,10 @@ runs:
         echo "- Conan restore (cache hit: ${CACHE_HIT:-false}) took $((start - RESTORE_STARTED))s" >> "$GITHUB_STEP_SUMMARY"
         cache_only=1
         if [[ "$CACHE_HIT" != true ]]; then
-          # Both native suites exercise all presets with the network disabled.
-          PRESETS='dev release sanitize lint xcode'
+          # Dev and Sanitize exercise all presets with the network disabled.
+          if [[ "$PRESETS" == dev || "$PRESETS" == sanitize ]]; then
+            PRESETS='dev release sanitize lint xcode'
+          fi
           cache_only=0
         fi
         for preset in $PRESETS; do make provision PRESET="$preset" CACHE_ONLY="$cache_only"; done

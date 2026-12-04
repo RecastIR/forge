@@ -1,13 +1,22 @@
 name: Install Forge LLVM
-description: Verify and extract the pinned LLVM distribution on Apple Silicon
+description: Verify and extract the pinned LLVM distribution for native arm64
 runs:
   using: composite
   steps:
     - id: release
       shell: bash
       run: |
-        echo 'archive=LLVM-23.1.5-macOS-ARM64.tar.zst' >> "$GITHUB_OUTPUT"
-        echo 'sha256=503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b' >> "$GITHUB_OUTPUT"
+        case "$(uname -sm)" in
+          'Darwin arm64')
+            echo 'archive=LLVM-23.1.5-macOS-ARM64.tar.zst' >> "$GITHUB_OUTPUT"
+            echo 'sha256=503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b' >> "$GITHUB_OUTPUT"
+            ;;
+          'Linux aarch64')
+            echo 'archive=LLVM-23.1.5-Linux-ARM64.tar.zst' >> "$GITHUB_OUTPUT"
+            echo 'sha256=830ceb70edf63849ce66e97bf85310a3bf2bdd04c860a9f2fa4ef1560e290cef' >> "$GITHUB_OUTPUT"
+            ;;
+          *) echo "Unsupported LLVM host: $(uname -sm)" >&2; exit 1 ;;
+        esac
     - uses: actions/cache@v4
       with:
         path: ${{ runner.temp }}/forge-llvm-archive
@@ -18,7 +27,7 @@ runs:
         SHA256: ${{ steps.release.outputs.sha256 }}
       run: |
         set -euo pipefail
-        test "$(uname -sm)" = 'Darwin arm64'
+        start=$SECONDS
         mkdir -p "$RUNNER_TEMP/forge-llvm-archive"
         cd "$RUNNER_TEMP/forge-llvm-archive"
         if [[ ! -f "$ARCHIVE" ]]; then
@@ -27,14 +36,25 @@ runs:
         fi
         echo "$SHA256  $ARCHIVE" | shasum -a 256 -c -
         mkdir -p "$RUNNER_TEMP/forge-llvm"
-        zstd --long=30 -dc "$ARCHIVE" | tar -xf - --strip-components=1 -C "$RUNNER_TEMP/forge-llvm"
+        tar_args=(-xf - --strip-components=1 -C "$RUNNER_TEMP/forge-llvm")
+        tools=(clang clang++ clang-format clang-tidy)
+        if [[ $(uname -s) == Darwin ]]; then
+          tools+=(opt llc llvm-mc lld-link llvm-readobj)
+          test -x /usr/bin/xcrun
+        else
+          # Leave space on hosted runners. The LLVM CMake exports reference
+          # other LLVM executables, so retain all LLVM tools and libraries.
+          tar_args+=(--exclude='*/bin/flang*' --exclude='*/bin/mlir*' --exclude='*/bin/lldb*' --exclude='*/bin/bbc')
+        fi
+        zstd --long=30 -dc "$ARCHIVE" | tar "${tar_args[@]}"
         config="$RUNNER_TEMP/forge-llvm/bin/llvm-config"
         test "$("$config" --version)" = '23.1.5'
         bin="$("$config" --bindir)"
-        for tool in opt llc llvm-mc clang clang-format clang-tidy lld-link llvm-readobj; do
+        for tool in "${tools[@]}"; do
           version="$("$bin/$tool" --version)"
           grep -Eq '(^|[^0-9.])23\.1\.5([^0-9.]|$)' <<< "$version"
         done
-        test -x "$bin/llvm-dlltool"
+        if [[ $(uname -s) == Darwin ]]; then test -x "$bin/llvm-dlltool"; fi
         echo "LLVM_CONFIG=$config" >> "$GITHUB_ENV"
         echo "LLVM_DIR=$("$config" --cmakedir)" >> "$GITHUB_ENV"
+        echo "- Verify and provision $ARCHIVE took $((SECONDS - start))s" >> "$GITHUB_STEP_SUMMARY"

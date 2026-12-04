@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import re
 import shlex
 import shutil
@@ -192,8 +193,13 @@ def provision(action, name, generator, configs, directory, identity):
     if not shutil.which("conan") or output("conan", "--version") != f"Conan version {pin}":
         raise ValueError("Activate the build environment and run python -m pip install -r requirements-build.txt.")
     apple = PROFILES / "macos-arm64-appleclang"
-    host = PROFILES / "macos-arm64-llvm" if name == "lint" else apple
-    common = ["-pr:b", ENV.get("CONAN_BUILD_PROFILE") or apple, "-pr:h", ENV.get("CONAN_HOST_PROFILE") or host,
+    linux = platform.system() == "Linux"
+    if linux and (name != "lint" or platform.machine() != "aarch64"):
+        raise ValueError("Linux provisioning supports the native arm64 lint preset.")
+    build_profile = PROFILES / "linux-arm64-llvm" if linux else apple
+    host = PROFILES / "macos-arm64-llvm" if name == "lint" and not linux else build_profile
+    common = ["-pr:b", ENV.get("CONAN_BUILD_PROFILE") or build_profile,
+              "-pr:h", ENV.get("CONAN_HOST_PROFILE") or host,
               "-c:h", f"tools.cmake.cmaketoolchain:generator={generator}", "-c:h", f"user.forge:preset={name}"]
     cli = enabled(ENV.get("WITH_CLI") or identity.get("WITH_CLI", "ON"))
     if name == "lint" and not cli:
@@ -296,6 +302,7 @@ def main(action):
                          "for example make provision PRESET=dev followed by make configure PRESET=dev.")
     external_lint = action == "lint" and ENV.get("LINT_DATABASE")
     if external_lint:
+        ENV.setdefault("FORGE_LINT_SCOPE", "full")
         identity, cache = read_identity(directory) if exact else ({}, {})
         selection = selection or requested(action, identity.get("PRESET"), presets)
         validate_identity(directory, identity, cache, *selection)
