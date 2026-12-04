@@ -7,10 +7,11 @@
       "compiler/src/analysis/analysis.h",
       "compiler/src/analysis/exception_scope.h",
       "compiler/src/diagnostic.h",
+      "compiler/src/diagnostics.def",
       "compiler/src/pe/image.h",
       "compiler/src/pe/input.h"
     ],
-    "sha256": "812f864e3fc696a443462594820cd40655f17280103382a6598e02d0e88df576"
+    "sha256": "ff5eca35c9fbc78092aa494394e6e227071152f04fc277d0a3f9b37a0ac651bb"
   },
   "cli/src/commands/analyze.cpp": "unqualified",
   "cli/src/commands/inspect.cpp": "unqualified",
@@ -32,11 +33,12 @@
       "cli/src/report.h",
       "cli/src/tls_report.h",
       "compiler/src/diagnostic.h",
+      "compiler/src/diagnostics.def",
       "compiler/src/pe/dependencies.h",
       "compiler/src/pe/image.h",
       "compiler/src/pe/input.h"
     ],
-    "sha256": "95f07ca2fbb79899985f4700866afc34b9134dc66a56246a17bbc4a791476ee7"
+    "sha256": "4f8cd00d554372baafd9b1020eca81f8b006e23b6c441cd37e5f64db60dc3b37"
   },
   "compiler/src/analysis/analysis.cpp": "platform-sensitive",
   "compiler/src/analysis/exception_scope.cpp": "unqualified",
