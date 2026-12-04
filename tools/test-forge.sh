@@ -111,8 +111,6 @@ case "$1" in
     check_layout ;;
 --native-presets)
     require_native
-    stage formatting make format-check
-    stage lint make lint
     stage release make test PRESET=release CTEST_ARGS='-R ^cli$$'
     stage xcode_debug make test PRESET=xcode CONFIG=Debug CTEST_ARGS='-R ^cli$$'
     test -x "$BUILD_ROOT/xcode/Debug/forge"

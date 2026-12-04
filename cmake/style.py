@@ -47,9 +47,9 @@ def comparison_base():
                          'Fetch its Git history or set FORGE_STYLE_BASE to an available base commit.')
 
 
-def changed_sources():
+def changed_sources(base=None):
     """Return inclusive working-tree line ranges, or None for a whole new file."""
-    base = comparison_base()
+    base = base or comparison_base()
     fields = iter(git('diff', '--name-status', '-z', '--find-renames', '--no-ext-diff',
                       base, '--', *DIFF_ROOTS).split(b'\0'))
     changes = {}

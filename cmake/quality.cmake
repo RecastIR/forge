@@ -37,10 +37,6 @@ endif()
 
 execute_process(COMMAND "${executable}" --verify-config "--config-file=${root}/.clang-tidy"
   WORKING_DIRECTORY "${root}" COMMAND_ERROR_IS_FATAL ANY)
-execute_process(COMMAND "${python}" -B "${style}" native-sources
-  WORKING_DIRECTORY "${root}" OUTPUT_VARIABLE source_list OUTPUT_STRIP_TRAILING_WHITESPACE
-  COMMAND_ERROR_IS_FATAL ANY)
-string(REPLACE "\n" ";" sources "${source_list}")
 get_filename_component(database "${LINT_DATABASE}" ABSOLUTE)
 get_filename_component(directory "${database}" DIRECTORY)
 get_filename_component(filename "${database}" NAME)
@@ -48,23 +44,6 @@ set(regenerate "Regenerate with make configure CMAKE_ARGS=-DCMAKE_EXPORT_COMPILE
 if(NOT filename STREQUAL "compile_commands.json" OR NOT EXISTS "${database}")
   message(FATAL_ERROR "Expected compile_commands.json at ${database}. ${regenerate}")
 endif()
-# clang-tidy can infer a command for a missing file. Require a real command for each input.
-file(READ "${database}" commands)
-string(JSON count LENGTH "${commands}")
-set(missing ${sources})
-math(EXPR last "${count} - 1")
-if(count GREATER 0)
-  foreach(i RANGE 0 ${last})
-    string(JSON file GET "${commands}" ${i} file)
-    string(JSON cwd GET "${commands}" ${i} directory)
-    file(REAL_PATH "${file}" file BASE_DIRECTORY "${cwd}")
-    list(REMOVE_ITEM missing "${file}")
-  endforeach()
-endif()
-if(missing)
-  list(JOIN missing "\n  " names)
-  message(FATAL_ERROR "Missing first-party compile commands in ${database}:\n  ${names}\n${regenerate}")
-endif()
 forge_config_query(--includedir llvm_include)
 execute_process(COMMAND "${python}" -B "${CMAKE_CURRENT_LIST_DIR}/lint.py" "${llvm_include}"
-  "${executable}" -p "${directory}" ${sources} WORKING_DIRECTORY "${root}" COMMAND_ERROR_IS_FATAL ANY)
+  "${executable}" -p "${directory}" WORKING_DIRECTORY "${root}" COMMAND_ERROR_IS_FATAL ANY)

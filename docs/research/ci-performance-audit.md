@@ -489,6 +489,194 @@ One CMake build covers the object and link phases. Every attempt clears the prev
 The complete comparison reopened all 160 positive reports, 496 positive streams and 28 negative streams. All matched byte-for-byte or, for reports, as parsed JSON. Both configurations retained 62 passed, 16 reference-only and two blocked cases. The 26 mandatory negative names passed. Two isolated processes, each owning its outputs and using one inner compiler job, completed alternating halves of the inventory in 68.98 s and 77.23 s across two trials. Serial trials took 70.93 s and 76.09 s with the same outer timing. The ranges overlap, and process isolation duplicates runtime compilation. The negative stage remains serial.
 
 
+## CI.3b platform-aware quality
+
+The [CI.3a qualification run](https://github.com/RecastIR/forge/actions/runs/47247929367)
+took 19m 12s with all 14 jobs successful. The three macOS jobs used
+45m 45s in total. `macos-presets` took 17m 43s and shared its runner between
+formatting, 8m 12s of clang-tidy, Release CTest, and Xcode
+Debug and Release verification. The new jobs have no dependency on native
+behavioral verification. The aggregate gate checks both quality results
+and lint inventories alongside the existing native and Windows evidence.
+
+```mermaid
+flowchart LR
+  WF[windows-fixtures] --> DEV[macos-dev · Release and negatives]
+  WF --> SAN[macos-sanitize · Debug]
+  WF --> WINI[windows-integer-reference]
+  DEV --> WINI & LEG[legacy-windows-capture] & WQ[wine-query-capture] & WINE[windows-executable-reference]
+  MATH[matherr-windows] --> WINE
+  TLSW[dynamic-tls-windows] --> TLSI[dynamic-tls-wine]
+  CSW[critical-section-windows] --> CSI[critical-section-wine]
+  WF & DEV & SAN & WINI & LEG & WQ & WINE & MATH & TLSW & TLSI & CSW & CSI --> GATE[regression-gate]
+  PRE[macos-presets · Release and Xcode] --> GATE
+  MQ[quality-macos · macOS analysis] --> GATE
+  LQ[quality-linux · whole-tree format and Linux analysis] --> GATE
+```
+
+### Policy, source inventory, and platform evidence
+
+The [style guide](../cpp-style.md#running-the-checks) defines blocking and
+advisory checks, the whole-function and changed-line phases, and the
+four exact LLVM operand-storage overlay annotations. The repository's
+targeted naming suppressions remain in the public ABI headers and selected
+test harnesses. The tooling verifies the pinned analyzer and configuration,
+uses actual compile commands, and resolves project-owned header spellings
+through the same VFS overlay on both hosts.
+
+The baseline source tree at `0d33cdf` has 218 files in the formatter scope
+(104 C++, 52 C, and 62 headers). The native database covers 101 first-party
+translation units and 107 compile commands on macOS. Each of the 58 native
+headers is reached by the native compiler's preprocessing inventory. Six
+sources have multiple compile commands for production and test uses or
+test-specific definitions. The generated CLI tool-settings unit is outside
+the first-party lint inventory. [Source classification](../../cmake/analysis-owners.json)
+
+| Component | Translation units | Native headers | Qualification |
+| --- | ---: | ---: | --- |
+| CLI | 10 | 7 | Linux qualifies parsing and the two report units. |
+| Compiler | 28 | 30 | Linux qualifies the diagnostic catalogue and integer lifting. PE parsing, discovery, recovery, IR generation, and native publication retain macOS coverage. |
+| Runtime | 30 | 19 | macOS retains Win32 compatibility, CRT services, runtime core, and the Darwin adapters. |
+| Native tests and harnesses | 33 | 2 | Linux qualifies the LLVM assembly-information unit. Five Darwin harness files have no Linux compile command. |
+
+The native Ubuntu 24.04 arm64 CMake database contained 96 first-party units
+and 102 compile commands. All 96 units passed the pinned analyzer and all 58
+native headers were reached. The Linux and macOS profiles use LLVM 23.1.5,
+libc++, the same C++20 and C11 language requirements, and the same warning policy.
+The Darwin SDK and Linux libc expose different predefined macros and types.
+For example, `uint64_t` is `unsigned long long` on macOS and `unsigned long`
+on Linux. The runtime service-signature header exposes that distinction to
+several lifting units. The I/O adapter uses `sys/event.h` on macOS.
+The CRT stream code reported a different conversion diagnostic, and the
+Linux branch of the Darwin I/O adapter produced an extra signed-bitwise
+warning. The Darwin runtime console, write tests, and native publication
+also have relevant platform conditionals. The Linux probe did not qualify
+those sources for sole ownership.
+
+Six units matched first-party preprocessing and per-unit diagnostic messages
+after checkout-path normalization. The host-specific `ZSTD_MULTITHREAD`
+definition was present on macOS but did not change the preprocessed Forge
+code for those units. Both platforms emitted the same 129 whole-phase
+diagnostic and note records on the six units. A shared historical diff
+scheduled all six changed-line checks on both hosts. A changed-header fixture
+exercised the naming filter and a source fixture exercised a Darwin-only
+blocking diagnostic. Keep the remaining 95 units on macOS. Portable
+assignments are bound to the source contents, transitive first-party input
+contents, and the shared toolchain and analysis definitions. Drift restores
+macOS ownership without requiring the developer to refresh a stamp to run CI.
+
+After adding include-path inventory and compile-variant checks, a fresh
+comparison on Apple Silicon and Ubuntu ARM64 used style base `dfadbb84`.
+All six portable units matched on resolved first-party files and their
+preprocessed contents. Each host produced 129 whole-phase diagnostic and
+note records, identical per unit, and zero changed-line diagnostics across
+the six completed changed-line runs. The macOS database retained all 107
+commands, including both target variants for each of the six multi-target
+units. The portable assignment remains six units.
+
+### Local timing method
+
+The original serial `make lint` took 277.34 s on Apple Silicon with the
+existing provisioned dependencies and a fixed style base at `0d33cdf`.
+Whole-tree formatting took about 1 s. The existing monolithic macOS lint
+emitted 359 unique primary diagnostics. The per-unit serial driver reproduced
+all 359 and recorded 1,279 occurrences, including repeated header findings.
+A two-worker Linux probe took 196.6 s and emitted 355 unique primary
+diagnostics across its 96 units. Six qualified units produced matching
+diagnostic sets in both phases. [Reproduction commands](../testing.md#qualifying-static-analysis)
+
+| clang-tidy input | One worker | Two workers | Three workers |
+| --- | ---: | ---: | ---: |
+| Local Apple Silicon, 101 units | 321.7 / 326.8 s | 292.7 / 239.4 s | 113.3 / 115.3 s |
+| Local Ubuntu ARM64, 96-unit probe | 452.8 / 355.1 s | 196.6 / 261.9 s | 169.4 / 170.3 s |
+
+The trials kept the source, diagnostic policy, style base, and native database
+fixed within each workload. Other qualification builds shared the local
+machine. The spread in the two-worker runs limits timing comparisons across
+rounds. All six macOS trials emitted the same blocking and advisory
+diagnostics. One static analyzer note alternated between frame indices 7
+and 8 while identifying the same call and location. The raw logs retain both
+spellings. The longest units in the three-worker trials took about 18 s each,
+including compiler memory and execution checks. Each evidence file records
+the time and exit code of every unit.
+
+The six Linux-owned units were also tested under a four-CPU cgroup, matching
+the public Linux ARM64 runner's CPU allocation. The container used an 8 GiB
+memory limit. This table measures `make lint` wall time, including configuration.
+
+| Linux workers | Wall time | Highest sampled process-tree RSS |
+| ---: | ---: | ---: |
+| 1 | 25.9 / 29.1 s | 523 MiB |
+| 2 | 17.4 / 19.1 s | 820 MiB |
+| 3 | 14.1 / 14.1 s | 1,147 MiB |
+| 4 | 11.6 / 12.3 s | 1,378 MiB |
+
+Use three workers on macOS and four on Linux, capped by available CPU and
+memory. The two trials for the 95-unit post-merge macOS assignment took
+112.0 and 95.3 s at three workers. The measured peak in the second trial was
+1.84 GiB. Cache-only Linux Conan provisioning took 3.94 s. Process-tree RSS
+samples may count shared pages more than once. [Hosted runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+
+### Provisioning and runner placement
+
+An Ubuntu ARM64 prototype packaged LLVM, the compiler headers and tools,
+and the pinned Python requirements. Two fresh copies of the prototype
+at digest `sha256:49dd07b2738f11c938d4242a40602bedd38e3a8194181c41e4b7afed51e83dab` from
+a local OCI registry took 25.5 and 32.0 s for 2.72 GB of compressed blobs.
+Starting the loaded image and verifying the tool versions took 0.39 s.
+The official LLVM archive transferred 1.10 GB in 16.6 s from GitHub and
+took about 17 s to verify and unpack the supported tool subset. The
+loopback test excludes remote registry latency and image unpacking on a
+cold runner. The image's extra transfer and maintenance did not establish a
+hosted advantage. CI uses the checksum-verified LLVM archive cache and the
+existing dependency tools.
+
+The dedicated macOS analysis job lets presets start immediately and gives
+clang-tidy its own CPU and memory budget. On a shared three-CPU runner,
+Release and Xcode builds already take three compiler slots. Sharing would
+require either reducing both budgets during overlap or sequencing lint and
+the preset builds. The independent arrangement pays a second setup and job
+allocation while preserving immediate starts and independent failure evidence.
+
+### Hosted quality stages
+
+The [first hosted candidate](https://github.com/RecastIR/forge/actions/runs/47338380911)
+ran all 101 macOS units at three workers and the six Linux-owned units at
+two workers. Changes to the analysis policy intentionally kept the complete
+macOS inventory enabled for this revision.
+
+| Stage | CI.3a | CI.3b first candidate |
+| --- | ---: | ---: |
+| macOS clang-tidy | 492.3 s | 219.1 s |
+| macOS lint database configure | about 6 s | 6.2 s |
+| macOS presets job | 17m 43s | 9m 01s |
+| Independent macOS quality job | — | 4m 58s |
+| Independent Linux quality job | — | 1m 23s |
+| Linux LLVM provisioning | — | 35 s |
+| Linux dependency provisioning | — | 5 s |
+| Linux formatting | — | 1.36 s |
+| Linux lint database configure | — | 1.5 s |
+| Linux clang-tidy, six required units | — | 26.5 s |
+
+The macOS preset job and independent analysis job took 8 s each from job
+creation to runner start. The Linux quality job took 4 s. The CI.3a
+presets job started in 3 s.
+
+| Complete hosted workflow | CI.3a | CI.3b first candidate |
+| --- | ---: | ---: |
+| Passing jobs | 14 | 16 |
+| End-to-end elapsed | 19m 12s | 21m 53s |
+| macOS runner time | 45m 45s | 47m 13s |
+| Linux runner time | 8m 25s | 11m 04s |
+| Windows runner time | 2m 14s | 2m 27s |
+
+Runner time sums job execution intervals and excludes queue time. The
+combined macOS time for presets and quality fell by 3m 44s. Dev and
+Sanitize used 5m 12s more macOS time in this run, so overall macOS runner
+time increased by 1m 28s. End-to-end elapsed increased by 2m 41s. Both
+quality jobs finished before the native producers. This sample establishes
+the lint-stage improvement and leaves the end-to-end objective open.
+
 ## Next stages (projections, not measured gains)
 
 | Priority | Opportunity | Possible wall saving | Extra runner use | Isolation, evidence, complexity, risk |

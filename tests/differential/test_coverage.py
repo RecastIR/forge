@@ -36,6 +36,18 @@ class CoverageTests(ArtifactSetup):
         self.output = self.root / "out"
         self.negative = self.root / "negative"
         self.negative.mkdir()
+        self.quality = self.root / "quality"
+        self.style_base = "b" * 40
+        self.quality_plan = {}
+        for name, system in coverage.QUALITY_PLATFORMS.items():
+            units = {f"{name}.cpp"}
+            self.quality_plan[name] = {"phases": {"whole": units, "changed": set()}, "variants": {}}
+            folder = self.quality / name
+            folder.mkdir(parents=True)
+            diff.write_json(folder / "analysis.json", dict(
+                complete=True, scope="owned", base=self.style_base, platform=system,
+                run_id=self.run_id, revision=self.revision, commands=dict.fromkeys(units, 1), variants={},
+                phases={"whole": {unit: {"exit": 0} for unit in units}, "changed": {}}))
         self.negative_suite = self.negative / "suite.json"
         diff.write_json(self.negative_suite, dict(schema_version=1, stage="negative_tests", status="passed",
                         run_id=self.run_id, fixture_artifact_id=self.fixture_artifact,
@@ -82,10 +94,14 @@ class CoverageTests(ArtifactSetup):
         needs["macos-dev"]["outputs"]["query_requested"] = "false"
         for job in ("macos-dev", "windows-executable-reference"):
             needs[job]["outputs"]["executable_inputs_sha256"] = "f" * 64
+        needs["quality-macos"]["outputs"]["analysis_artifact_id"] = "304"
+        needs["quality-linux"]["outputs"].update(stages='{"formatting":"success","lint":"success"}',
+                                                  analysis_artifact_id="305")
         return needs
 
     def hosted(self, needs, current_run=None):
         return coverage.hosted_report(json.dumps(needs), current_run or self.run_id, self.revision,
+                                      quality_root=self.quality, quality_plan=(self.style_base, self.quality_plan),
                                       suite_root=self.suite, binaries=self.binaries,
                                       references=self.references, output=self.output, negative_output=self.negative)
 
@@ -190,11 +206,53 @@ class CoverageTests(ArtifactSetup):
                     self.assertEqual(report["gate"], "failed")
                     self.assertEqual(report["job_stages"][job][stage], "not_run")
         for outputs in (None, [], {}, {"stages": "invalid"}, {"stages": "[]"},
-                        {"stages": '{"lint":"skipped","lint":"success"}'}):
+                        {"stages": '{"release":"skipped","release":"success"}'}):
             with self.subTest(outputs=outputs):
                 needs = copy.deepcopy(valid)
                 needs["macos-presets"]["outputs"] = outputs
                 self.assertEqual(self.hosted(needs)["gate"], "failed")
+
+    def test_quality_requires_correct_and_complete_analysis_evidence(self):
+        valid = self.needs()
+        self.assertEqual(self.hosted(valid)["gate"], "passed")
+        for name in coverage.QUALITY_PLATFORMS:
+            with self.subTest(platform=name):
+                job = f"quality-{name}"
+                needs = copy.deepcopy(valid)
+                del needs[job]
+                self.assertEqual(self.hosted(needs)["gate"], "failed")
+                needs = copy.deepcopy(valid)
+                needs[job]["outputs"]["stages"] = '{"formatting":"success","lint":"skipped"}'
+                self.assertEqual(self.hosted(needs)["gate"], "failed")
+                needs = copy.deepcopy(valid)
+                needs[job]["outputs"]["analysis_artifact_id"] = self.fixture_artifact
+                self.assertEqual(self.hosted(needs)["gate"], "failed")
+                path = self.quality / name / "analysis.json"
+                report = diff.read_json(path)
+                path.unlink()
+                self.assertEqual(self.hosted(valid)["gate"], "failed")
+                for updates in (dict(complete=False), dict(platform="unexpected"), dict(base="old"),
+                                dict(run_id="999-1-" + self.revision), dict(commands={}),
+                                dict(phases={"whole": {}, "changed": {}}),
+                                dict(phases={"whole": {f"{name}.cpp": {"exit": 1}}, "changed": {}})):
+                    diff.write_json(path, dict(report, **updates))
+                    self.assertEqual(self.hosted(valid)["gate"], "failed")
+                diff.write_json(path, report)
+
+    def test_quality_requires_each_compile_variant(self):
+        path = self.quality / "macos/analysis.json"
+        report = diff.read_json(path)
+        unit = "macos.cpp"
+        targets = {"decimal_pairs": [], "calculate_pairs": ["FORGE_CALCULATE_PAIRS"]}
+        self.quality_plan["macos"]["variants"] = {unit: targets}
+        report.update(commands={unit: 2}, variants={unit: targets})
+        diff.write_json(path, report)
+        self.assertEqual(self.hosted(self.needs())["gate"], "passed")
+        for count, observed in ((1, {"decimal_pairs": []}), (2, {"decimal_pairs": []}),
+                                (2, dict(targets, calculate_pairs=[])), (3, targets)):
+            with self.subTest(count=count, observed=observed):
+                diff.write_json(path, dict(report, commands={unit: count}, variants={unit: observed}))
+                self.assertEqual(self.hosted(self.needs())["gate"], "failed")
 
     def test_wine_requires_the_native_tested_pe_inputs(self):
         valid = self.needs()

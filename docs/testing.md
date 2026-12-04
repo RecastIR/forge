@@ -43,6 +43,57 @@ environment active and Conan packages cached, run it explicitly with
 `FORGE_TEST_PROVISIONING=1 ctest --preset dev -R '^build_provisioning$' --output-on-failure`.
 The full native gate enables it automatically.
 
+## Qualifying static analysis
+
+Hosted formatting and static analysis start independently of native builds.
+The Release and Xcode checks run in `macos-presets`. The aggregate
+`regression-gate` checks quality step outcomes and matches fresh clang-tidy
+completion records to the source assignments and changed lines for the
+revision. Quality jobs retain worker logs, including partial results after
+failure. Use `FORGE_LINT_JOBS_MACOS` and `FORGE_LINT_JOBS_LINUX` as hosted
+repository variable overrides.
+
+The ownership fingerprint includes the sorted working-tree paths under the
+native source and include roots, including untracked, nonignored paths and
+symlink destinations. Adding a header can change an existing include's
+resolution. A path change sends all portable units back to macOS until
+requalification, even after the introducing change has merged. Content edits
+to an existing dependency invalidate the units that recorded it.
+
+For sources compiled into multiple targets, the ownership manifest records
+the CMake targets and their distinguishing preprocessor definitions. Hosted
+lint checks each expected command exactly once in the database and runs
+clang-tidy on the source with all its commands. The aggregate gate compares
+the reported command counts, targets, and definitions with the manifest.
+Local external databases may supply `arguments`, `command`, or both. When
+both are present, clang-tidy uses `arguments`.
+
+On macOS, use `make provision PRESET=lint` and `make lint` with the pinned
+LLVM installation. On Ubuntu 24.04 arm64, use the
+[official LLVM 23.1.5 Linux ARM64 archive](https://github.com/llvm/llvm-project/releases/expanded_assets/llvmorg-23.1.5)
+and its published SHA-256. Install a native C and C++ system toolchain, Git,
+GNU Make, CMake, Python 3, and the zlib and libxml2 development headers.
+Activate a Python virtual environment with `requirements-build.txt` installed.
+Set `LLVM_CONFIG` to the extracted `bin/llvm-config` and run from the repository
+root.
+
+```sh
+make provision PRESET=lint
+make format-check
+make lint
+FORGE_LINT_SCOPE=probe FORGE_LINT_JOBS=1 make lint
+python3 -B tools/lint-inventory.py build/lint/compile_commands.json
+```
+
+The Linux probe checks all first-party translation units with real Linux
+compile commands and reports missing units. It is used for qualification.
+Compare inventories from both platforms at the same revision and
+`FORGE_STYLE_BASE`. For profiling, set `FORGE_LINT_EVIDENCE` to a fresh
+directory and `FORGE_CI_TIMING_FILE` to a timing file. Repeat the same
+analysis with a fresh evidence directory for each worker count.
+The [performance audit](research/ci-performance-audit.md#ci3b-platform-aware-quality)
+records the evidence and scope of the comparison.
+
 ## Qualifying native CTest concurrency
 
 Activate the pinned build environment and provision the preset as described

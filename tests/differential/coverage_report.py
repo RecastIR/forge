@@ -18,11 +18,18 @@ from protocol import STREAM_LIMIT
 from run import verified_export
 from test_native_differential import OUTPUT as NEGATIVE_OUTPUT, mandatory_tests
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "cmake"))
+from lint_scope import (expected_variants, first_party_units, owned_units, ownership, phases,
+                        qualified_portable, verify_variants)
+from style import changed_sources, comparison_base
+
 STATUSES = ("passed", "failed", "error", "reference_only", "blocked")
 JOB_STAGES = {
     "macos-dev": ("debug", "dev_oracles"),
     "macos-sanitize": ("sanitize", "sanitize_oracles"),
-    "macos-presets": ("formatting", "lint", "release", "xcode_debug", "xcode_release_build", "xcode_release_ctest", "layout"),
+    "macos-presets": ("release", "xcode_debug", "xcode_release_build", "xcode_release_ctest", "layout"),
+    "quality-macos": ("lint",),
+    "quality-linux": ("formatting",),
     "windows-fixtures": ("build", "capture", "wine_tests"),
     "dynamic-tls-windows": ("oracle",),
     "dynamic-tls-wine": ("oracle",),
@@ -35,6 +42,7 @@ JOB_STAGES = {
 DIFFERENTIAL_PRODUCERS = {"debug": "macos-sanitize", "release": "macos-dev", "negative": "macos-dev"}
 RUN_ID = re.compile(r"([1-9][0-9]*)-([1-9][0-9]*)-([0-9a-f]{40})")
 INVALID = (ValueError, OSError, KeyError, TypeError)
+QUALITY_PLATFORMS = {"macos": "Darwin", "linux": "Linux"}
 
 
 @dataclass(frozen=True)
@@ -343,7 +351,44 @@ def markdown(report):
     return "\n".join(lines) + "\n"
 
 
-def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_OUTPUT, **paths):
+def verify_analysis(path, expected, platform, base, current, revision):
+    report = diff.read_json(path)
+    run_id = field(report, "run_id", str)
+    producer = RUN_ID.fullmatch(run_id)
+    require(current and producer and current[1] == producer[1] and int(producer[2]) <= int(current[2])
+            and current[3] == producer[3] == revision == report.get("revision"),
+            "stale analysis run or revision")
+    require(report.get("complete") is True and report.get("scope") == "owned"
+            and report.get("platform") == platform and report.get("base") == base,
+            "incomplete analysis, wrong platform, or wrong style base")
+    phase_inputs = expected["phases"]
+    verify_variants(phase_inputs["whole"], expected["variants"],
+                    field(report, "commands", dict), field(report, "variants", dict))
+    actual = field(report, "phases", dict)
+    require(actual.keys() == phase_inputs.keys(), "missing or unexpected analysis phases")
+    for phase, units in phase_inputs.items():
+        entries = field(actual, phase, dict)
+        require(entries.keys() == units, f"missing or unexpected {phase} analysis translation units")
+        require(all(field(result, "exit", int) == 0 for result in entries.values()),
+                f"failed {phase} analysis worker")
+
+
+def analysis_plan():
+    base = comparison_base()
+    changes = changed_sources(base)
+    owners = ownership(first_party_units())
+    portable = qualified_portable(owners)
+    plan = {}
+    for job, system in QUALITY_PLATFORMS.items():
+        units = owned_units(owners, portable, system, base, changes)
+        plan[job] = dict(phases={phase: {str(path) for path in inputs}
+                                 for phase, inputs in phases(units, changes).items()},
+                         variants=expected_variants(owners, units))
+    return base, plan
+
+
+def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_OUTPUT,
+                  quality_root=diff.BUILD / "quality", quality_plan=None, **paths):
     errors = []
     try:
         needs = json.loads(raw_needs, object_pairs_hook=unique_keys)
@@ -373,7 +418,15 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
             if outcome != "success":
                 errors.append(f"{job}: {name}={outcome}")
 
+    try:
+        base, expected_quality = quality_plan if quality_plan is not None else analysis_plan()
+    except (*INVALID, subprocess.CalledProcessError, SystemExit) as error:
+        errors.append(f"invalid quality analysis plan: {error}")
+        base, expected_quality = "", {key: {"phases": {"whole": set()}} for key in QUALITY_PLATFORMS}
+
     for job, expected in JOB_STAGES.items():
+        if job == "quality-linux" and expected_quality["linux"]["phases"]["whole"]:
+            expected += ("lint",)
         check_stages(job, expected)
 
     native_tools = {}
@@ -419,6 +472,22 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
     fixture_artifact = artifact_id("windows-fixtures", "fixture_artifact_id")
     seen_artifacts = {fixture_artifact}
     current = RUN_ID.fullmatch(current_run)
+    for name, system in QUALITY_PLATFORMS.items():
+        job = f"quality-{name}"
+        expected = expected_quality[name]
+        if not expected["phases"]["whole"]:
+            if name == "macos":
+                errors.append("macOS must retain mandatory analysis coverage")
+            continue
+        artifact = artifact_id(job, "analysis_artifact_id")
+        if artifact and artifact in seen_artifacts:
+            errors.append(f"{job}: duplicate artifact ID {artifact}")
+        seen_artifacts.add(artifact)
+        try:
+            verify_analysis(quality_root / name / "analysis.json", expected, system, base, current, revision)
+        except INVALID as error:
+            errors.append(f"{job}: {error}")
+
     producers = {}
     for stage, job in DIFFERENTIAL_PRODUCERS.items():
         stage_name = "negative_tests" if stage == "negative" else f"differential_{stage}"

@@ -1,0 +1,207 @@
+{
+  "cli/src/analysis_input.cpp": {
+    "classification": "unqualified",
+    "variants": {
+      "forge": [],
+      "lift_command": []
+    }
+  },
+  "cli/src/analysis_report.cpp": {
+    "classification": "portable",
+    "headers": [
+      "cli/src/report.h",
+      "compiler/src/analysis/analysis.h",
+      "compiler/src/analysis/exception_scope.h",
+      "compiler/src/diagnostic.h",
+      "compiler/src/diagnostics.def",
+      "compiler/src/pe/image.h",
+      "compiler/src/pe/input.h"
+    ],
+    "sha256": "cf3addfaec60f6ead2c3be00e275d5bc5370fe3f42e7b3879d965b6a7258b30c"
+  },
+  "cli/src/commands/analyze.cpp": "unqualified",
+  "cli/src/commands/inspect.cpp": "unqualified",
+  "cli/src/commands/lift.cpp": "unqualified",
+  "cli/src/commands/lift_execution.cpp": {
+    "classification": "unqualified",
+    "variants": {
+      "forge": [],
+      "lift_command": []
+    }
+  },
+  "cli/src/diagnostic.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "forge": [],
+      "lift_command": []
+    }
+  },
+  "cli/src/main.cpp": "unqualified",
+  "cli/src/parsing.cpp": {
+    "classification": "portable",
+    "headers": [
+      "cli/src/parsing.h",
+      "cli/src/report.h"
+    ],
+    "sha256": "7e3931662eb323658b05240e48e002049890a9b700506e45500d59003425ea8e"
+  },
+  "cli/src/report.cpp": {
+    "classification": "portable",
+    "headers": [
+      "cli/src/report.h",
+      "cli/src/tls_report.h",
+      "compiler/src/diagnostic.h",
+      "compiler/src/diagnostics.def",
+      "compiler/src/pe/dependencies.h",
+      "compiler/src/pe/image.h",
+      "compiler/src/pe/input.h"
+    ],
+    "sha256": "1b0aa5ed046905b733be11dc447cb3dc9a50174264a58566d3548be04650865b"
+  },
+  "compiler/src/analysis/analysis.cpp": "platform-sensitive",
+  "compiler/src/analysis/exception_scope.cpp": "unqualified",
+  "compiler/src/diagnostic.cpp": {
+    "classification": "portable",
+    "headers": [
+      "compiler/src/diagnostic.h",
+      "compiler/src/diagnostics.def"
+    ],
+    "sha256": "dd900ec8952e9cba06fbbab3a27c0b88620324940e0550a415732b542a193ffa"
+  },
+  "compiler/src/lift/address_fact.cpp": "platform-sensitive",
+  "compiler/src/lift/bounded_table.cpp": "platform-sensitive",
+  "compiler/src/lift/branch_proof.cpp": "platform-sensitive",
+  "compiler/src/lift/call_flow.cpp": "platform-sensitive",
+  "compiler/src/lift/call_inputs.cpp": "platform-sensitive",
+  "compiler/src/lift/cfg.cpp": "platform-sensitive",
+  "compiler/src/lift/executable.cpp": "platform-sensitive",
+  "compiler/src/lift/execution_checks.cpp": "platform-sensitive",
+  "compiler/src/lift/execution_context.cpp": "platform-sensitive",
+  "compiler/src/lift/group_analysis.cpp": "platform-sensitive",
+  "compiler/src/lift/guarded_call.cpp": "platform-sensitive",
+  "compiler/src/lift/image_memory.cpp": "platform-sensitive",
+  "compiler/src/lift/initializer_table.cpp": "platform-sensitive",
+  "compiler/src/lift/integer.cpp": {
+    "classification": "portable",
+    "headers": [
+      "compiler/src/lift/integer.h"
+    ],
+    "sha256": "5c906a8797fd14d1c764a6412cdd339739b4a2a90b2a292bdfeecaa73c62a6b9"
+  },
+  "compiler/src/lift/jump_table.cpp": "platform-sensitive",
+  "compiler/src/lift/leaf_recovery.cpp": "platform-sensitive",
+  "compiler/src/lift/lift.cpp": "platform-sensitive",
+  "compiler/src/lift/memory.cpp": "platform-sensitive",
+  "compiler/src/lift/operands.cpp": "platform-sensitive",
+  "compiler/src/lift/recovery.cpp": "platform-sensitive",
+  "compiler/src/output/executable.cpp": "platform-sensitive",
+  "compiler/src/output/publication.cpp": "platform-sensitive",
+  "compiler/src/pe/dependencies.cpp": "unqualified",
+  "compiler/src/pe/input.cpp": "platform-sensitive",
+  "compiler/src/pe/pe.cpp": "platform-sensitive",
+  "runtime/src/compat/crt/crt_parameters.cpp": "platform-sensitive",
+  "runtime/src/compat/crt/fatal.cpp": "platform-sensitive",
+  "runtime/src/compat/crt/format.cpp": "platform-sensitive",
+  "runtime/src/compat/crt/initterm.cpp": "platform-sensitive",
+  "runtime/src/compat/crt/math_error.cpp": "platform-sensitive",
+  "runtime/src/compat/crt/msvcrt.cpp": "platform-sensitive",
+  "runtime/src/compat/crt/process_heap.cpp": "platform-sensitive",
+  "runtime/src/compat/crt/standard_streams.cpp": "platform-sensitive",
+  "runtime/src/compat/crt/termination.cpp": "platform-sensitive",
+  "runtime/src/compat/process_state.cpp": "platform-sensitive",
+  "runtime/src/compat/win32/console.cpp": "platform-sensitive",
+  "runtime/src/compat/win32/critical_section.cpp": "platform-sensitive",
+  "runtime/src/compat/win32/dynamic_tls.cpp": "platform-sensitive",
+  "runtime/src/compat/win32/process_parameters.cpp": "platform-sensitive",
+  "runtime/src/compat/win32/services.cpp": "platform-sensitive",
+  "runtime/src/compat/win32/standard_handles.cpp": "platform-sensitive",
+  "runtime/src/compat/win32/startup_info.cpp": "platform-sensitive",
+  "runtime/src/compat/win32/virtual_protect.cpp": "platform-sensitive",
+  "runtime/src/compat/win32/virtual_query.cpp": "platform-sensitive",
+  "runtime/src/core/guest_memory.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "forge_runtime": [],
+      "runtime_transfer_probe": [
+        "FORGE_RUNTIME_TEST_TRANSFER",
+        "checkGuestAccess=forgeTestCheckGuestAccess",
+        "checkGuestWrite=forgeTestCheckGuestWrite",
+        "forge_rt_read_guest=forgeTestReadGuest",
+        "forge_rt_report_scalar_boundary=forgeTestReportScalarBoundary",
+        "forge_rt_resolve_process_scalar=forgeTestResolveProcessScalar",
+        "forge_rt_validate_guest=forgeTestValidateGuest",
+        "forge_rt_write_guest=forgeTestWriteGuest",
+        "prepareGuestWrites=forgeTestPrepareGuestWrites",
+        "probeGuestWritePages=forgeTestProbeGuestWritePages",
+        "publishGuestWrite=forgeTestPublishGuestWrite"
+      ]
+    }
+  },
+  "runtime/src/core/heap.cpp": "platform-sensitive",
+  "runtime/src/core/image_query.cpp": "platform-sensitive",
+  "runtime/src/core/page_protection.cpp": "platform-sensitive",
+  "runtime/src/core/process.cpp": "platform-sensitive",
+  "runtime/src/core/registration.cpp": "platform-sensitive",
+  "runtime/src/core/runtime.cpp": "platform-sensitive",
+  "runtime/src/managed_process.cpp": "platform-sensitive",
+  "runtime/src/platform/darwin/io.cpp": "Darwin-specific",
+  "runtime/src/platform/darwin/wait.cpp": {
+    "classification": "Darwin-specific",
+    "variants": {
+      "forge_runtime": [],
+      "runtime_sleep_adapter": [
+        "nanosleep=forgeTestNanosleep",
+        "pause=forgeTestPause",
+        "sched_yield=forgeTestYield"
+      ]
+    }
+  },
+  "runtime/src/startup.cpp": "platform-sensitive",
+  "tests/benchmarks/runtime_calls.cpp": "platform-sensitive",
+  "tests/benchmarks/runtime_direct.cpp": "platform-sensitive",
+  "tests/integration/runtime_ir_driver.c": "platform-sensitive",
+  "tests/integration/runtime_smoke.c": "platform-sensitive",
+  "tests/support/abi_services.cpp": "Darwin-specific",
+  "tests/support/checked_memory.cpp": "Darwin-specific",
+  "tests/support/decimal_pairs.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "calculate_pairs": [
+        "FORGE_CALCULATE_PAIRS"
+      ],
+      "decimal_pairs": []
+    }
+  },
+  "tests/support/invalid_artifact.c": "Darwin-specific",
+  "tests/support/native_harness.cpp": "platform-sensitive",
+  "tests/support/process.cpp": "Darwin-specific",
+  "tests/support/register_state.cpp": "platform-sensitive",
+  "tests/support/runtime_pairs.cpp": "platform-sensitive",
+  "tests/support/string_service.cpp": "Darwin-specific",
+  "tests/unit/asm_info.cpp": {
+    "classification": "portable",
+    "headers": [
+      "compiler/src/lift/asm_info.h"
+    ],
+    "sha256": "6721f5ba3419943adc0ded2ec01439983995ec274fc092b97958c6ec15812e77"
+  },
+  "tests/unit/executable.cpp": "unqualified",
+  "tests/unit/input.cpp": "platform-sensitive",
+  "tests/unit/integer.cpp": "platform-sensitive",
+  "tests/unit/lift.cpp": "platform-sensitive",
+  "tests/unit/lift_command.cpp": "unqualified",
+  "tests/unit/recovery.cpp": "platform-sensitive",
+  "tests/unit/runtime.cpp": "platform-sensitive",
+  "tests/unit/runtime_console_process.cpp": "platform-sensitive",
+  "tests/unit/runtime_critical_section.cpp": "platform-sensitive",
+  "tests/unit/runtime_dynamic_tls.cpp": "platform-sensitive",
+  "tests/unit/runtime_math_error.cpp": "platform-sensitive",
+  "tests/unit/runtime_memory.cpp": "platform-sensitive",
+  "tests/unit/runtime_memory_query.cpp": "platform-sensitive",
+  "tests/unit/runtime_page_protection.cpp": "platform-sensitive",
+  "tests/unit/runtime_process.cpp": "platform-sensitive",
+  "tests/unit/runtime_process_admission.cpp": "platform-sensitive",
+  "tests/unit/runtime_sleep_adapter.cpp": "platform-sensitive",
+  "tests/unit/runtime_startup_info.cpp": "platform-sensitive",
+  "tests/unit/runtime_write.cpp": "platform-sensitive"
+}

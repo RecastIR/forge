@@ -518,11 +518,9 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/native-setup
         with:
-          presets: release lint xcode
-      - name: Check formatting, lint, Release and Xcode presets offline
+          presets: release xcode
+      - name: Check Release and Xcode presets offline
         id: verify
-        env:
-          FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
             ./tools/test-forge.sh --native-presets
@@ -534,6 +532,124 @@ jobs:
           path: |
             build/*/Testing/Temporary/*.log
             build/*/CMakeFiles/CMakeConfigureLog.yaml
+          if-no-files-found: warn
+          retention-days: 7
+          overwrite: true
+
+  quality-macos:
+    runs-on: macos-26
+    timeout-minutes: 35
+    outputs:
+      stages: '{"lint": "${{ steps.lint.outcome }}"}'
+      analysis_artifact_id: ${{ steps.analysis.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/native-setup
+        with:
+          presets: lint
+      - name: Analyze macOS-owned sources offline
+        id: lint
+        env:
+          FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          FORGE_LINT_JOBS: ${{ vars.FORGE_LINT_JOBS_MACOS }}
+          FORGE_LINT_SCOPE: owned
+        run: |
+          export FORGE_LINT_EVIDENCE="$RUNNER_TEMP/quality/macos"
+          export FORGE_CI_TIMING_FILE="$RUNNER_TEMP/quality/macos-timings.tsv"
+          mkdir -p "$RUNNER_TEMP/quality"
+          /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
+            make lint 2>&1 | tee "$RUNNER_TEMP/quality/macos-lint.log"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        id: analysis
+        if: steps.lint.outcome == 'success'
+        with:
+          name: quality-analysis-macos
+          path: ${{ runner.temp }}/quality/macos/analysis.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: quality-diagnostics-macos
+          path: |
+            ${{ runner.temp }}/quality
+            build/lint/CMakeFiles/CMakeConfigureLog.yaml
+          if-no-files-found: warn
+          retention-days: 7
+          overwrite: true
+
+  quality-linux:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    outputs:
+      stages: '{"formatting": "${{ steps.formatting.outcome }}", "lint": "${{ steps.lint.outcome }}"}'
+      analysis_artifact_id: ${{ steps.analysis.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/llvm
+      - name: Check whole-tree formatting
+        id: formatting
+        run: |
+          mkdir -p "$RUNNER_TEMP/quality"
+          /usr/bin/time -p make format-check 2>&1 | tee "$RUNNER_TEMP/quality/linux-format.log"
+        shell: bash
+      - name: Determine whether Linux owns static analysis
+        if: ${{ !cancelled() }}
+        id: ownership
+        run: |
+          units=$(python3 -B cmake/lint_scope.py)
+          echo "units=$units" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        id: python
+        if: ${{ !cancelled() && steps.ownership.outcome == 'success' && steps.ownership.outputs.units != '0' }}
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+      - name: Provision Linux lint dependencies
+        id: provision
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        run: |
+          start=$SECONDS
+          python -m pip install --only-binary=unicorn -r requirements-build.txt
+          echo "CONAN_HOME=$RUNNER_TEMP/forge-conan" >> "$GITHUB_ENV"
+          CONAN_HOME="$RUNNER_TEMP/forge-conan" make provision PRESET=lint
+          echo "- Linux lint dependency provisioning took $((SECONDS - start))s" >> "$GITHUB_STEP_SUMMARY"
+      - name: Analyze Linux-owned sources
+        id: lint
+        if: ${{ !cancelled() && steps.provision.outcome == 'success' }}
+        env:
+          FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          FORGE_LINT_JOBS: ${{ vars.FORGE_LINT_JOBS_LINUX }}
+          FORGE_LINT_SCOPE: owned
+        run: |
+          export FORGE_LINT_EVIDENCE="$RUNNER_TEMP/quality/linux"
+          export FORGE_CI_TIMING_FILE="$RUNNER_TEMP/quality/linux-timings.tsv"
+          mkdir -p "$RUNNER_TEMP/quality"
+          make lint 2>&1 | tee "$RUNNER_TEMP/quality/linux-lint.log"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        id: analysis
+        if: steps.lint.outcome == 'success'
+        with:
+          name: quality-analysis-linux
+          path: ${{ runner.temp }}/quality/linux/analysis.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: quality-diagnostics-linux
+          path: |
+            ${{ runner.temp }}/quality
+            build/lint/CMakeFiles/CMakeConfigureLog.yaml
           if-no-files-found: warn
           retention-days: 7
           overwrite: true
@@ -771,10 +887,26 @@ jobs:
 
   regression-gate:
     if: ${{ always() }}
-    needs: [dynamic-tls-windows, dynamic-tls-wine, critical-section-windows, critical-section-wine, matherr-windows, macos-dev, macos-sanitize, macos-presets, windows-fixtures, windows-executable-reference, windows-integer-reference, legacy-windows-capture, wine-query-capture]
+    needs: [dynamic-tls-windows, dynamic-tls-wine, critical-section-windows, critical-section-wine, matherr-windows, macos-dev, macos-sanitize, macos-presets, quality-macos, quality-linux, windows-fixtures, windows-executable-reference, windows-integer-reference, legacy-windows-capture, wine-query-capture]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Download macOS analysis inventory
+        if: ${{ !cancelled() && needs.quality-macos.outputs.analysis_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.quality-macos.outputs.analysis_artifact_id }}
+          path: build/quality/macos
+          merge-multiple: true
+      - name: Download Linux analysis inventory
+        if: ${{ !cancelled() && needs.quality-linux.outputs.analysis_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.quality-linux.outputs.analysis_artifact_id }}
+          path: build/quality/linux
+          merge-multiple: true
       - uses: actions/download-artifact@v4
         if: ${{ !cancelled() && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '' }}
         with:
@@ -806,6 +938,7 @@ jobs:
         if: ${{ always() }}
         env:
           JOBS: ${{ toJSON(needs) }}
+          FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python3 -B tests/differential/coverage_report.py --jobs "$JOBS"
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}

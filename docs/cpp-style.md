@@ -146,7 +146,8 @@ make format         # Format all project-owned C, C++, and headers
 make format-check   # Check formatting and fixture braces across the tree
 make format-audit   # Run the same read-only whole-tree check
 make provision PRESET=lint
-make lint           # Run native safety, maintainability, and changed-line style checks
+make lint           # Run safety, maintainability, and changed-line style checks
+FORGE_LINT_JOBS=1 make lint   # Run the same analysis serially
 ```
 
 Lint requires Python 3. Its temporary clang-tidy overlay annotates four
@@ -154,6 +155,21 @@ upstream expressions used by LLVM’s co-allocated operand storage. LLVM
 allocates those operands before its C++ objects, which the bounds checker
 models as separate allocations. The overlay is limited to those expressions
 and that check.
+
+Lint uses one bounded translation-unit worker pool. The default uses up to
+three workers on macOS and four on Linux. The runner caps the count by its CPU
+allocation and budgets 1.5 GiB per worker within 75% of its memory limit.
+Set `FORGE_LINT_JOBS` to a positive decimal count within that limit. An
+explicit count outside the limit fails. Clang-tidy keeps all compile commands
+for each translation unit, and Forge emits output in phase and source order.
+Header diagnostics can repeat when several translation units include the
+same header. Both phases keep their existing filters and severities.
+
+Local macOS lint covers the full native inventory. Linux analyzes the current
+qualified subset by default. A checked-in analysis assignment records the
+evidence for each portable unit. Changes to its source, transitive dependencies
+or analysis configuration return it to macOS until it is requalified. See the
+[qualification commands](testing.md#qualifying-static-analysis).
 
 After configuring a build, `cmake --build --preset dev --target format` and `cmake --build --preset dev --target format-check` use the same commands as Make. In CLion or VS Code, select the release's clang-format binary and repository style for document formatting. For clangd or IDE linting, use the matching tools and `compile_commands.json` from the lint build. IDEs may display diagnostics throughout an open file.
 

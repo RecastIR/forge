@@ -142,8 +142,11 @@ workflows can run alongside the old files.
 
 `make lint` configures the `lint` preset with Unix Makefiles and refreshes
 `build/lint/compile_commands.json`. It uses the Clang and clang-tidy from the
-selected LLVM installation with the macOS SDK. It can run alongside an
-Xcode build. A runtime-only build has its own
+selected LLVM installation and the native platform's headers. On macOS it
+uses the macOS SDK and can run alongside an Xcode build. On Ubuntu 24.04 arm64
+the same preset provides analysis-only compilation commands for the Linux
+quality checks. The [testing guide](testing.md#qualifying-static-analysis)
+describes Linux provisioning and platform assignment. A runtime-only build has its own
 [formatter setup](../runtime/README.md#build-and-test).
 
 ```sh
