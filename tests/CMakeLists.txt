@@ -376,6 +376,12 @@ add_test(NAME fixtures COMMAND "${Python3_EXECUTABLE}" -B
   --mc "${llvm-mc}" --link "${lld-link}" --dlltool "${llvm-dlltool}" --clang "${clang}")
 set_tests_properties(fixtures PROPERTIES FIXTURES_SETUP pe_images)
 set_tests_properties(build_config PROPERTIES FIXTURES_REQUIRED pe_images)
+if(FORGE_CONAN_PRESET STREQUAL "dev")
+  # Keep the two slots needed by build_config available when its PE inputs
+  # finish. Otherwise one-slot jobs can defer the longest Dev test for minutes.
+  set_tests_properties(fixtures PROPERTIES COST 8 PROCESSORS "${nested_build_slots}")
+  set_tests_properties(build_config PROPERTIES COST 350)
+endif()
 add_test(NAME input_lifetime COMMAND input_lifetime "${fixtures}/minimal.exe")
 add_test(NAME recovery_contract COMMAND recovery_contract "${fixtures}/stack.exe" "${fixtures}/leaves.exe"
   "${fixtures}/jump.exe" "${fixtures}/indirect.exe" "${fixtures}/last-error.exe" "${fixtures}/executable-noreturn.exe"

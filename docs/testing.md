@@ -28,7 +28,10 @@ sets it to three. CTest's `PROCESSORS` property reserves slots in CTest's own
 scheduler. `build_config` reserves two slots. `build_provisioning` and
 `cpp_style` each reserve one. Each suite caps child builds at its reservation
 or the caller's lower positive build limit. Nested CTest runs serially.
-The fixture generator runs each PE link with one linker thread.
+The Dev fixture setup reserves two slots during generation so its two-slot
+dependent `build_config` can start as soon as the PEs are ready. Their CTest
+costs give that sequence priority in a fresh build directory. The fixture
+generator runs each PE link with one linker thread.
 
 The sanitizer preset runs Debug CTest with AddressSanitizer and
 UndefinedBehaviorSanitizer under `build/sanitize/`. Formatting and linting
