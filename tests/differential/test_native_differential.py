@@ -1,5 +1,7 @@
 """Native regression runs using the genuine PE, Wine publication, Forge and native build."""
 import argparse
+from collections import Counter
+from contextlib import contextmanager
 import fcntl
 import json
 import os
@@ -11,6 +13,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -27,10 +30,32 @@ OUTPUT = diff.OUTPUT.parent / "negative-tests"
 
 class NativeDifferentialTests(unittest.TestCase):
     forge = diff.DEFAULT_FORGE
+    configuration_logs = None
+
+    @classmethod
+    def setUpClass(cls):
+        root = diff.BUILD / "tmp"
+        root.mkdir(parents=True, exist_ok=True)
+        temporary = tempfile.TemporaryDirectory(dir=root)
+        cls.addClassCleanup(temporary.cleanup)
+        token = diff.native.negative_projects.set(diff.native.HarnessProjects(Path(temporary.name), cls.configuration_logs))
+        cls.addClassCleanup(diff.native.negative_projects.reset, token)
 
     def setUp(self):
+        self.slow_subtests = []
         self.tmp = diff.BUILD / "tmp"
         self.tmp.mkdir(parents=True, exist_ok=True)
+
+    @contextmanager
+    def subTest(self, *args, **params):
+        started = time.monotonic()
+        try:
+            with super().subTest(*args, **params):
+                yield
+        finally:
+            elapsed = time.monotonic() - started
+            if elapsed >= 1:
+                self.slow_subtests.append((params, elapsed))
 
     def check_startup_blocker(self, manifest, config, work, slot):
         report = startup.run_case(self.forge, manifest, config, work)
@@ -932,13 +957,26 @@ class NativeDifferentialTests(unittest.TestCase):
             with self.subTest(fixture=fixture, name=name):
                 report = self.modified_ir(fixture, name, "native_compilation_failure", mutate)
                 self.assertEqual(report["status"], "infrastructure_failure")
-                self.assertIn(f"native {phase} failed", report["diagnostic"])
+                for variant in diff.VARIANTS:
+                    evidence = report["variants"][variant]
+                    self.assertIn(f"native {phase} failed", evidence["diagnostic"])
+                    self.assertEqual(evidence["stages"], dict(native_compilation="failed", native_execution="not_run",
+                                                               comparison="not_run"))
+                    directory = OUTPUT / name / "debug" / fixture / variant
+                    self.assertFalse(list((directory / "native/bin").glob("differential_*")))
+                    if phase == "linking":
+                        self.assertGreater((directory / "native/tests/lifted.o").stat().st_size, 0)
+                        if variant == "o2":
+                            self.assertIn("@missing_wrapper(", (directory / diff.native.OPTIMIZED_IR).read_text())
                 if name == "missing-wrapper":
                     self.assertIn("_forge_lifted", report["diagnostic"])
                 self.assertEqual(report["stages"]["native_execution"], "not_run")
                 self.assertEqual(report["stages"]["comparison"], "not_run")
 
     def test_instrumented_harness_link(self):
+        # These subtests inspect standalone generator caches and link maps.
+        token = diff.native.negative_projects.set(None)
+        self.addCleanup(diff.native.negative_projects.reset, token)
         for generator in ("Unix Makefiles", "Xcode"):
             with self.subTest(generator=generator), tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
                 output = Path(tmp).resolve()
@@ -948,7 +986,8 @@ class NativeDifferentialTests(unittest.TestCase):
                 ldflags = f'{flags} -Xlinker -map -Xlinker "{link_map}"' if generator == "Xcode" else ""
                 with patch.dict(os.environ, CMAKE_GENERATOR=generator, CXXFLAGS=flags, LDFLAGS=ldflags,
                                 CMAKE_TOOLCHAIN_FILE=str(output / "unavailable-conan-toolchain.cmake")):
-                    self.assertEqual(diff.run("debug", WEIGHTED, output=output, forge=self.forge), 0)
+                    self.assertEqual(diff.run("debug", WEIGHTED, output=output, forge=self.forge,
+                                              standalone_cmake=True), 0)
                 for variant in diff.VARIANTS:
                     cache = (output / "debug" / WEIGHTED / variant / "native/CMakeCache.txt").read_text()
                     self.assertIn("FORGE_BUILD_CLI:BOOL=OFF", cache)
@@ -969,7 +1008,9 @@ class NativeDifferentialTests(unittest.TestCase):
                 self.assertIn("@forge_lifted(", source)
                 ir.write_text(source.replace("@forge_lifted(", "@missing_wrapper("))
 
-        with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+        # Keep the original multi-target Makefiles regression. The malformed
+        # wrapper cases exercise the ordinary generator through the same graph.
+        with patch.dict(os.environ, CMAKE_GENERATOR="Unix Makefiles"), tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
             output = Path(tmp).resolve()
             with patch.object(diff, "lift", broken_wrapper), patch.object(diff, "load_catalog", return_value=selected), \
                     patch.object(diff, "case_definitions", return_value=definitions):
@@ -1050,10 +1091,19 @@ class MandatoryResult(unittest.TextTestResult):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.records = []
+        self.durations = {}
 
     def startTest(self, test):
         super().startTest(test)
+        self.started = time.monotonic()
         self.records.append(dict(name=test.id().rsplit(".", 1)[-1], status="incomplete"))
+
+    def stopTest(self, test):
+        name = test.id().rsplit(".", 1)[-1]
+        self.durations[name] = time.monotonic() - self.started
+        for params, elapsed in getattr(test, "slow_subtests", ()):
+            print(f"Negative {name} {params}: {elapsed:.2f}s", file=self.stream)
+        super().stopTest(test)
 
     def addSuccess(self, test):
         super().addSuccess(test)
@@ -1090,10 +1140,22 @@ def run_mandatory(forge):
                   run_id=os.environ.get("FORGE_TEST_RUN_ID"))
     try:
         report.update(stage_inputs(forge))
+        started = time.process_time()
         names = mandatory_tests()
         suite = unittest.TestSuite(NativeDifferentialTests(name) for name in names)
-        result = unittest.TextTestRunner(resultclass=MandatoryResult).run(suite)
+        totals = Counter()
+        token = diff.native.current_timings.set(totals)
+        try:
+            result = unittest.TextTestRunner(resultclass=MandatoryResult).run(suite)
+        finally:
+            diff.native.current_timings.reset(token)
+        for phase in ("configuration", "native build"):
+            print(f"Negative {phase}: {totals[phase]:.2f}s in {totals[phase + ' invocations']} invocations",
+                  file=sys.stderr)
+        print(f"Negative suite Python CPU: {time.process_time() - started:.2f}s", file=sys.stderr)
         report["tests"] = result.records
+        for name, elapsed in sorted(result.durations.items(), key=lambda item: -item[1]):
+            print(f"Negative {name}: {elapsed:.2f}s", file=sys.stderr)
         expected = [dict(name=name, status="passed") for name in names]
         if names and result.wasSuccessful() and result.records == expected:
             report["status"] = "passed"
@@ -1118,6 +1180,7 @@ def main():
         if OUTPUT.is_symlink():
             raise ValueError(f"refusing symbolic link in output path: {OUTPUT}")
         if args.record_suite:
+            NativeDifferentialTests.configuration_logs = OUTPUT / "cmake-workers"
             return run_mandatory(NativeDifferentialTests.forge)
         (OUTPUT / "suite.json").unlink(missing_ok=True)
         unittest.main(argv=[sys.argv[0], *tests])

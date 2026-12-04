@@ -471,8 +471,14 @@ class ArtifactTests(ArtifactSetup):
         self.assertEqual(selected.read_bytes(), b"selected executable")
 
     def test_successful_commands_without_product_fail_compilation(self):
+        def configure_only(args, log):
+            if "-B" in args:
+                directory = args[args.index("-B") + 1] / "tests"
+                directory.mkdir()
+                (directory / "native-inputs-Debug.txt").write_text(str(self.forge) + "\n")
+
         with patch.object(diff, "analyze", return_value=self.selected), patch.object(diff, "lift", side_effect=self.lift_fixture), \
-                patch.object(diff.native, "command"), patch.object(diff.platform, "system", return_value="Darwin"), \
+                patch.object(diff.native, "command", configure_only), patch.object(diff.platform, "system", return_value="Darwin"), \
                 patch.object(diff.platform, "machine", return_value="arm64"):
             status, _ = self.invoke(self.case["fixture_id"])
         report = diff.read_json(self.root / "output/debug/unit/enabled/result.json")
@@ -889,6 +895,115 @@ with (work / 'ready').open('w') as locked:
             with self.subTest(args=args), self.assertRaises(ValueError):
                 worker.build(*args)
         self.assertFalse(tree.exists())
+
+    def test_failed_build_removes_previous_executable_and_phase_marker(self):
+        native = diff.native
+        work = self.work / "o2"
+        objects = work / "native/tests"
+        objects.mkdir(parents=True)
+        executable = work / "native/bin/differential_decimal_pairs"
+        executable.parent.mkdir()
+        for fail_link in (False, True):
+            ready = objects / "objects.ready"
+            ready.touch()
+            executable.touch()
+
+            def fail(*args):
+                self.assertFalse(executable.exists())
+                self.assertFalse(ready.exists())
+                if fail_link:
+                    ready.touch()
+                    executable.write_bytes(b"partial link")
+                raise ValueError("injected failure")
+
+            expected = "linking" if fail_link else "object compilation"
+            with patch.object(native, "command", fail), self.assertRaisesRegex(ValueError, f"native {expected} failed"):
+                native.build_targets(self.work, "target", self.work / "lifted.ll", "decimal_pairs", work, "debug", "o2")
+            self.assertFalse(executable.exists())
+
+    def test_link_failure_seals_new_shared_objects(self):
+        native = diff.native
+        folder = self.work / "outputs"
+        work = folder / "unit/entry/baseline"
+        work.mkdir(parents=True)
+        tree = self.work / "cmake"
+        tree.mkdir()
+        harness = tree / "harness.o"
+        project = native.SuiteBuild(tree, "debug", folder, [dict(fixture_id="unit/entry", harness="decimal_pairs")],
+                                    None, None)
+        project.configured = True
+        project.identities = {harness: None}
+        ir = work.parent / "generated/lifted.ll"
+
+        def fail_link(*args):
+            harness.write_bytes(b"compiled harness")
+            marker = work / "native/tests/objects.ready"
+            marker.parent.mkdir(parents=True)
+            marker.touch()
+            raise ValueError("injected link failure")
+
+        with patch.object(native, "build_targets", fail_link), self.assertRaisesRegex(ValueError, "link failure"):
+            project.build(ir, "decimal_pairs", work, "debug", "baseline")
+        self.assertIsNone(project.changed_input())
+        harness.write_bytes(b"another harness")
+        self.assertEqual(project.changed_input(), harness)
+
+    def test_missing_optimized_ir_withholds_executable(self):
+        native = diff.native
+        ir = self.work / "source.ll"
+        ir.write_bytes(b"IR")
+        executable = self.work / "native/bin/differential_decimal_pairs"
+
+        def incomplete(*args):
+            objects = self.work / "native/tests"
+            objects.mkdir(parents=True)
+            (objects / "objects.ready").touch()
+            (objects / "lifted.o").touch()
+            executable.parent.mkdir()
+            executable.touch(mode=0o700)
+
+        with patch.object(native, "command", incomplete), self.assertRaisesRegex(ValueError, "optimized.ll"):
+            native.build_targets(self.work, "target", ir, "decimal_pairs", self.work, "debug", "o2")
+        self.assertFalse(executable.exists())
+
+    def test_project_reuse_tracks_inputs_and_keeps_variant_outputs_private(self):
+        native = diff.native
+        projects = native.HarnessProjects(self.work / "shared")
+        tool = self.work / "compiler"
+        tool.write_text("first compiler")
+        calls = []
+
+        def build(project, source, harness, slot, config, variant, *, evidence):
+            calls.append(project)
+            project.identities[tool] = native.file_identity(tool)
+            self.assertEqual(source.read_bytes(), ir.read_bytes())
+            self.assertFalse((slot / "native/tests/lifted.o").exists())
+            self.assertFalse((slot / "native/bin/differential_decimal_pairs").exists())
+            for name in ("tests/lifted.o", "bin/differential_decimal_pairs"):
+                product = slot / "native" / name
+                product.parent.mkdir(parents=True, exist_ok=True)
+                product.write_bytes(source.read_bytes())
+            if variant == "o2":
+                (slot / native.OPTIMIZED_IR).write_bytes(b"optimized " + source.read_bytes())
+
+        ir = self.work / "lifted.ll"
+        with patch.object(native.SuiteBuild, "build", build):
+            for i, variant in enumerate(("baseline", "o2", "baseline", "baseline")):
+                work = self.work / str(i)
+                work.mkdir()
+                ir.write_text(str(i))
+                if i == 2:
+                    saved = tool.stat()
+                    tool.write_text("other compiler")
+                    os.utime(tool, ns=(saved.st_atime_ns, saved.st_mtime_ns))
+                with patch.dict(os.environ, CXXFLAGS="-fsanitize=undefined" if i == 3 else ""):
+                    executable, compiled = projects.build(ir, "decimal_pairs", work, "debug", variant)
+                self.assertEqual(executable.read_text(), str(i))
+                self.assertEqual(compiled.read_text(), "optimized 1" if variant == "o2" else str(i))
+        self.assertIs(calls[0], calls[1])
+        self.assertIsNot(calls[1], calls[2])
+        self.assertIsNot(calls[2], calls[3])
+        self.assertEqual((self.work / "0/native/bin/differential_decimal_pairs").read_bytes(), b"0")
 
     def test_cancelled_workers_reap_active_and_racing_launches(self):
         processes = diff.native.ActiveProcesses()

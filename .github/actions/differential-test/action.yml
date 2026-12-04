@@ -39,6 +39,10 @@ runs:
         FORGE_DIFF_TESTED_TOOLS: ${{ inputs.native-tools }}
       run: |
         unset CMAKE_ARGS CMAKE_GENERATOR CMAKE_TOOLCHAIN_FILE LDFLAGS
+        if [[ "$STAGE" != debug ]]; then
+          ninja --version
+          export CMAKE_GENERATOR=Ninja
+        fi
         export FORGE_CI_TIMING_FILE="$RUNNER_TEMP/differential-$STAGE.tsv"
         printf 'stage\tseconds\texit_code\n' > "$FORGE_CI_TIMING_FILE"
         ./tools/test-forge.sh "--differential-$STAGE"
