@@ -1,5 +1,5 @@
 """Run clang-tidy with LLVM 23's co-allocated IR operand storage annotated."""
-from collections import Counter
+from collections import defaultdict
 from contextlib import suppress
 from dataclasses import dataclass
 import json
@@ -7,13 +7,15 @@ import os
 from pathlib import Path
 import platform
 import re
+import shlex
 import signal
 import subprocess
 import sys
 import tempfile
 import time
 
-from lint_scope import first_party_units, owned_units, phases, unique_keys
+from lint_scope import (expected_variants, first_party_units, owned_units, ownership, phases,
+                        qualified_portable, unique_keys, verify_variants)
 from style import changed_sources, comparison_base, git, native, sources
 
 
@@ -78,7 +80,7 @@ def compile_commands(database):
     entries = json.loads(path.read_text(), object_pairs_hook=unique_keys)
     if not isinstance(entries, list):
         raise ValueError(f"Expected a compilation database array in {path}")
-    commands = Counter()
+    commands = defaultdict(list)
     for entry in entries:
         if not isinstance(entry, dict):
             raise ValueError(f"Invalid compile command in {path}")
@@ -93,20 +95,57 @@ def compile_commands(database):
                 and Path(directory).is_absolute()
                 and entry.keys() <= {"file", "directory", "arguments", "command", "output"}
                 and isinstance(entry.get("output", ""), str)
-                and ((valid_argv and "command" not in entry) or (valid_command and "arguments" not in entry))):
+                and (valid_argv or valid_command)
+                and ("arguments" not in entry or valid_argv) and ("command" not in entry or valid_command)):
             raise ValueError(f"Invalid compile command for {file!r} in {path}")
-        commands[(Path(directory) / file).resolve()] += 1
+        commands[(Path(directory) / file).resolve()].append(entry)
     return commands
 
 
-def analysis_units(system, scope, candidates, commands, base, changes):
+def compile_variant(entry, names):
+    # Inspect the argv clang-tidy consumes, including its actual object output.
+    args = iter(entry.get("arguments") or shlex.split(entry["command"]))
+    output = ""
+    definitions = {}
+    for arg in args:
+        if arg == "-o":
+            output = next(args, "")
+        elif arg.startswith(("-D", "-U")):
+            value = arg[2:] or next(args, "")
+            name = value.partition("=")[0]
+            if name in names:
+                if arg.startswith("-D"):
+                    definitions[name] = value
+                else:
+                    definitions.pop(name, None)
+    target = re.search(r"(?:^|/)CMakeFiles/([^/]+)\.dir/", output)
+    if not target:
+        raise ValueError(f"{entry['file']}: missing CMake target in compile command output {output!r}")
+    return target[1], sorted(definitions.values())
+
+
+def observed_variants(commands, expected):
+    observed = {}
+    for unit, targets in expected.items():
+        names = {d.partition("=")[0] for definitions in targets.values() for d in definitions}
+        variants = {}
+        for entry in commands[Path(unit).absolute()]:
+            target, definitions = compile_variant(entry, names)
+            if target in variants:
+                raise ValueError(f"{unit}: duplicate compile command for target {target}")
+            variants[target] = definitions
+        observed[unit] = variants
+    return observed
+
+
+def analysis_units(system, scope, candidates, commands, base, changes, owners):
     if scope == "probe" and system == "Linux":
         units = {path for path in candidates if commands[path.absolute()]}
         missing = sorted(candidates - units)
         if missing:
             print("Linux probe has no native compile entries for:", *(str(path) for path in missing), sep="\n  ")
     elif scope == "owned":
-        units = owned_units(candidates, system, base, changes)
+        units = owned_units(owners, qualified_portable(owners), system, base, changes)
     elif scope == "full":
         units = candidates
     else:
@@ -250,7 +289,15 @@ def main(include, tidy, database_flag, database, *translation_units):
     changes = changed_sources(base)
     candidates = {Path(path).absolute().relative_to(Path.cwd()) for path in translation_units}
     commands = compile_commands(database)
-    units = analysis_units(system, scope, candidates or first_party_units(), commands, base, changes)
+    candidates = candidates or first_party_units()
+    owners = ownership(candidates) if scope == "owned" else {}
+    units = analysis_units(system, scope, candidates, commands, base, changes, owners)
+    counts = {str(path): len(commands[path.absolute()]) for path in sorted(units)}
+    variants = {}
+    if scope == "owned":
+        expected = expected_variants(owners, units)
+        variants = observed_variants(commands, expected)
+        verify_variants({str(path) for path in units}, expected, counts, variants)
     plan = phases(units, changes)
     options = phase_options(changes)
     headers = [str(path.absolute()) for path in sources() if native(path) and path.suffix == ".h"]
@@ -278,7 +325,7 @@ def main(include, tidy, database_flag, database, *translation_units):
                 report = dict(platform=system, scope=scope, base=base, workers=limit, complete=complete,
                               revision=git("rev-parse", "HEAD").decode().strip(),
                               run_id=os.environ.get("FORGE_TEST_RUN_ID", ""),
-                              commands={str(path): commands[path.absolute()] for path in sorted(units)},
+                              commands=counts, variants=variants,
                               phases={phase: {str(path): item for path, item in results.items()}
                                       for phase, results in records.items()})
                 (logs / "analysis.json").write_text(json.dumps(report, indent=2) + "\n")

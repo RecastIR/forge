@@ -53,6 +53,21 @@ revision. Quality jobs retain worker logs, including partial results after
 failure. Use `FORGE_LINT_JOBS_MACOS` and `FORGE_LINT_JOBS_LINUX` as hosted
 repository variable overrides.
 
+The ownership fingerprint includes the sorted working-tree paths under the
+native source and include roots, including untracked, nonignored paths and
+symlink destinations. Adding a header can change an existing include's
+resolution. A path change sends all portable units back to macOS until
+requalification, even after the introducing change has merged. Content edits
+to an existing dependency invalidate the units that recorded it.
+
+For sources compiled into multiple targets, the ownership manifest records
+the CMake targets and their distinguishing preprocessor definitions. Hosted
+lint checks each expected command exactly once in the database and runs
+clang-tidy on the source with all its commands. The aggregate gate compares
+the reported command counts, targets, and definitions with the manifest.
+Local external databases may supply `arguments`, `command`, or both. When
+both are present, clang-tidy uses `arguments`.
+
 On macOS, use `make provision PRESET=lint` and `make lint` with the pinned
 LLVM installation. On Ubuntu 24.04 arm64, use the
 [official LLVM 23.1.5 Linux ARM64 archive](https://github.com/llvm/llvm-project/releases/expanded_assets/llvmorg-23.1.5)

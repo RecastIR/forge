@@ -41,12 +41,12 @@ class CoverageTests(ArtifactSetup):
         self.quality_plan = {}
         for name, system in coverage.QUALITY_PLATFORMS.items():
             units = {f"{name}.cpp"}
-            self.quality_plan[name] = {"whole": units, "changed": set()}
+            self.quality_plan[name] = {"phases": {"whole": units, "changed": set()}, "variants": {}}
             folder = self.quality / name
             folder.mkdir(parents=True)
             diff.write_json(folder / "analysis.json", dict(
                 complete=True, scope="owned", base=self.style_base, platform=system,
-                run_id=self.run_id, revision=self.revision, commands=dict.fromkeys(units, 1),
+                run_id=self.run_id, revision=self.revision, commands=dict.fromkeys(units, 1), variants={},
                 phases={"whole": {unit: {"exit": 0} for unit in units}, "changed": {}}))
         self.negative_suite = self.negative / "suite.json"
         diff.write_json(self.negative_suite, dict(schema_version=1, stage="negative_tests", status="passed",
@@ -238,6 +238,21 @@ class CoverageTests(ArtifactSetup):
                     diff.write_json(path, dict(report, **updates))
                     self.assertEqual(self.hosted(valid)["gate"], "failed")
                 diff.write_json(path, report)
+
+    def test_quality_requires_each_compile_variant(self):
+        path = self.quality / "macos/analysis.json"
+        report = diff.read_json(path)
+        unit = "macos.cpp"
+        targets = {"decimal_pairs": [], "calculate_pairs": ["FORGE_CALCULATE_PAIRS"]}
+        self.quality_plan["macos"]["variants"] = {unit: targets}
+        report.update(commands={unit: 2}, variants={unit: targets})
+        diff.write_json(path, report)
+        self.assertEqual(self.hosted(self.needs())["gate"], "passed")
+        for count, observed in ((1, {"decimal_pairs": []}), (2, {"decimal_pairs": []}),
+                                (2, dict(targets, calculate_pairs=[])), (3, targets)):
+            with self.subTest(count=count, observed=observed):
+                diff.write_json(path, dict(report, commands={unit: count}, variants={unit: observed}))
+                self.assertEqual(self.hosted(self.needs())["gate"], "failed")
 
     def test_wine_requires_the_native_tested_pe_inputs(self):
         valid = self.needs()

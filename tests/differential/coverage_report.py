@@ -19,7 +19,8 @@ from run import verified_export
 from test_native_differential import OUTPUT as NEGATIVE_OUTPUT, mandatory_tests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "cmake"))
-from lint_scope import first_party_units, owned_units, phases
+from lint_scope import (expected_variants, first_party_units, owned_units, ownership, phases,
+                        qualified_portable, verify_variants)
 from style import changed_sources, comparison_base
 
 STATUSES = ("passed", "failed", "error", "reference_only", "blocked")
@@ -360,13 +361,12 @@ def verify_analysis(path, expected, platform, base, current, revision):
     require(report.get("complete") is True and report.get("scope") == "owned"
             and report.get("platform") == platform and report.get("base") == base,
             "incomplete analysis, wrong platform, or wrong style base")
-    commands = field(report, "commands", dict)
-    require(commands.keys() == expected["whole"]
-            and all(type(count) is int and count > 0 for count in commands.values()),
-            "unexpected or missing analysis compile entries")
+    phase_inputs = expected["phases"]
+    verify_variants(phase_inputs["whole"], expected["variants"],
+                    field(report, "commands", dict), field(report, "variants", dict))
     actual = field(report, "phases", dict)
-    require(actual.keys() == expected.keys(), "missing or unexpected analysis phases")
-    for phase, units in expected.items():
+    require(actual.keys() == phase_inputs.keys(), "missing or unexpected analysis phases")
+    for phase, units in phase_inputs.items():
         entries = field(actual, phase, dict)
         require(entries.keys() == units, f"missing or unexpected {phase} analysis translation units")
         require(all(field(result, "exit", int) == 0 for result in entries.values()),
@@ -376,12 +376,15 @@ def verify_analysis(path, expected, platform, base, current, revision):
 def analysis_plan():
     base = comparison_base()
     changes = changed_sources(base)
-    units = first_party_units()
-    return base, {
-        job: {phase: {str(path) for path in inputs}
-              for phase, inputs in phases(owned_units(units, system, base, changes), changes).items()}
-        for job, system in QUALITY_PLATFORMS.items()
-    }
+    owners = ownership(first_party_units())
+    portable = qualified_portable(owners)
+    plan = {}
+    for job, system in QUALITY_PLATFORMS.items():
+        units = owned_units(owners, portable, system, base, changes)
+        plan[job] = dict(phases={phase: {str(path) for path in inputs}
+                                 for phase, inputs in phases(units, changes).items()},
+                         variants=expected_variants(owners, units))
+    return base, plan
 
 
 def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_OUTPUT,
@@ -419,10 +422,10 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
         base, expected_quality = quality_plan if quality_plan is not None else analysis_plan()
     except (*INVALID, subprocess.CalledProcessError, SystemExit) as error:
         errors.append(f"invalid quality analysis plan: {error}")
-        base, expected_quality = "", {key: {"whole": set()} for key in QUALITY_PLATFORMS}
+        base, expected_quality = "", {key: {"phases": {"whole": set()}} for key in QUALITY_PLATFORMS}
 
     for job, expected in JOB_STAGES.items():
-        if job == "quality-linux" and expected_quality["linux"]["whole"]:
+        if job == "quality-linux" and expected_quality["linux"]["phases"]["whole"]:
             expected += ("lint",)
         check_stages(job, expected)
 
@@ -472,7 +475,7 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
     for name, system in QUALITY_PLATFORMS.items():
         job = f"quality-{name}"
         expected = expected_quality[name]
-        if not expected["whole"]:
+        if not expected["phases"]["whole"]:
             if name == "macos":
                 errors.append("macOS must retain mandatory analysis coverage")
             continue

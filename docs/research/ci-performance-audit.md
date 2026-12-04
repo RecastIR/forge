@@ -565,6 +565,15 @@ assignments are bound to the source contents, transitive first-party input
 contents, and the shared toolchain and analysis definitions. Drift restores
 macOS ownership without requiring the developer to refresh a stamp to run CI.
 
+After adding include-path inventory and compile-variant checks, a fresh
+comparison on Apple Silicon and Ubuntu ARM64 used style base `dfadbb84`.
+All six portable units matched on resolved first-party files and their
+preprocessed contents. Each host produced 129 whole-phase diagnostic and
+note records, identical per unit, and zero changed-line diagnostics across
+the six completed changed-line runs. The macOS database retained all 107
+commands, including both target variants for each of the six multi-target
+units. The portable assignment remains six units.
+
 ### Local timing method
 
 The original serial `make lint` took 277.34 s on Apple Silicon with the
