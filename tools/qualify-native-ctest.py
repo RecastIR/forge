@@ -215,7 +215,7 @@ def reap_trial(process):
 def run_ctest(build, evidence, workers):
     result = evidence / "required-tests.xml"
     command = OFFLINE + ctest_command(build) + ["--parallel", str(workers), "--verbose", "--output-on-failure",
-                                               "--output-junit", str(result)]
+                                               "--test-output-size-passed", "1048576", "--output-junit", str(result)]
     measurements = {"command": command, "workers": workers, "process_samples": 0, "sample_errors": [],
                     "peak_rss": {"rss_kib": 0}, "timed_out": False}
     measurements["memory_before"] = record_memory(measurements)
@@ -279,7 +279,7 @@ def measure(build, evidence, round_id, order):
         write_json(trial / "build-identity.json", build_identity(build))
         try:
             observation = junit_evidence(trial / "required-tests.xml")
-        except (OSError, ElementTree.ParseError, KeyError) as error:
+        except (OSError, ElementTree.ParseError, KeyError, ValueError) as error:
             observation = {"junit_error": str(error)}
         observation["metadata"] = capture(OFFLINE + [str(build / "forge"), "inspect",
                                                       str(fixture_root / "metadata.exe"), "--strict"], timeout=30)

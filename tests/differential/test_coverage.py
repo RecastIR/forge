@@ -76,7 +76,9 @@ class CoverageTests(ArtifactSetup):
                 diff.write_json(folder / "inventory.json", {"tests": [{"name": n} for n in names]})
                 suite = ElementTree.Element("testsuite")
                 for name in names:
-                    ElementTree.SubElement(suite, "testcase", name=name, status="run")
+                    case = ElementTree.SubElement(suite, "testcase", name=name, status="run")
+                    if name in coverage.host_evidence.BEHAVIOR_TESTS:
+                        ElementTree.SubElement(case, "system-out").text = "complete output"
                 ElementTree.ElementTree(suite).write(folder / "required-tests.xml")
         for config in diff.CONFIGS:
             self.assertEqual(self.run_config(config), 0)
@@ -343,6 +345,12 @@ class CoverageTests(ArtifactSetup):
         diff.write_json(path, producer)
         junit = self.quality / "dev/required-tests.xml"
         suite = ElementTree.parse(junit)
+        stream = suite.find(".//testcase[@name='differential']/system-out")
+        for invalid in ("", "[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]"):
+            stream.text = invalid
+            suite.write(junit)
+            self.assertEqual(self.hosted(valid)["gate"], "failed")
+        stream.text = "complete output"
         suite.getroot().remove(suite.find(".//testcase[@name='cli']"))
         suite.write(junit)
         self.assertEqual(self.hosted(valid)["gate"], "failed")

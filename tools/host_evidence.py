@@ -9,7 +9,7 @@ import subprocess
 import sys
 from xml.etree import ElementTree
 
-from native_oracles import REQUIRED
+from native_oracles import BEHAVIOR_TESTS, REQUIRED, oracle_streams
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cmake"))
 from ci_host import LLVM_ARCHIVE_SHA256, LLVM_VERSION, output, validate_host
@@ -26,6 +26,10 @@ def native_tests(folder):
         cases = ElementTree.parse(folder / "required-tests.xml").findall(".//testcase")
     except ElementTree.ParseError as error:
         raise ValueError(f"Invalid native JUnit: {error}") from error
+    streams = oracle_streams(cases, "system-out")
+    oracle_streams(cases, "system-err")
+    if set(streams) != set(BEHAVIOR_TESTS) or not all(streams.values()):
+        raise ValueError("Incomplete deterministic CTest streams")
     if (not set(REQUIRED).issubset(configured) or len(configured) != len(set(configured))
             or sorted(c.get("name", "") for c in cases) != sorted(configured)
             or any(c.get("status") != "run" or any(c.find(k) is not None for k in ("skipped", "failure", "error"))

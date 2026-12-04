@@ -20,6 +20,15 @@ REQUIRED = (
 BEHAVIOR_TESTS = ("codegen", "native", "differential")
 
 
+def oracle_streams(cases, element):
+    streams = {test.attrib["name"]: test.findtext(element) for test in cases
+               if test.attrib["name"] in BEHAVIOR_TESTS and test.find(element) is not None}
+    for name, stream in streams.items():
+        if "[This part of the test output was removed since it exceeds the threshold of " in stream:
+            raise ValueError(f"{name}: truncated CTest {element}")
+    return streams
+
+
 def junit_evidence(path):
     cases = ElementTree.parse(path).findall(".//testcase")
     return {
@@ -27,10 +36,8 @@ def junit_evidence(path):
             test.attrib["name"], test.get("status"), test.find("failure") is not None,
             test.find("skipped") is not None, test.find("error") is not None,
         ] for test in cases), key=lambda case: case[0]),
-        "behavior": {test.attrib["name"]: test.findtext("system-out") for test in cases
-                     if test.attrib["name"] in BEHAVIOR_TESTS},
-        "stderr": {test.attrib["name"]: test.findtext("system-err") for test in cases
-                   if test.attrib["name"] in BEHAVIOR_TESTS and test.find("system-err") is not None},
+        "behavior": oracle_streams(cases, "system-out"),
+        "stderr": oracle_streams(cases, "system-err"),
         "missing_oracles": missing_oracles(cases),
     }
 

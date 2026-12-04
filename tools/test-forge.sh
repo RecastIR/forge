@@ -88,7 +88,7 @@ native_tests() (
     if test -f "$result"; then unlink "$result"; fi
     name=$preset
     if test "$name" = dev; then name=debug; fi
-    stage "$name" make test PRESET="$preset" BUILD_TESTING=ON CTEST_ARGS="--output-junit \"$result\""
+    stage "$name" make test PRESET="$preset" BUILD_TESTING=ON CTEST_ARGS="--test-output-size-passed 1048576 --output-junit \"$result\""
     stage "${preset}_oracles" python3 -B tools/native_oracles.py "$result"
 )
 
