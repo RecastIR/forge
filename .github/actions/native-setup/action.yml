@@ -28,7 +28,8 @@ runs:
     - name: Install the differential generator
       if: ${{ inputs.presets == 'dev' }}
       shell: bash
-      run: python -m pip install --only-binary=:all: ninja==1.11.1.4
+      run: |
+        python -m pip install --only-binary=:all: ninja==1.11.1.4
     - name: Identify the native toolchain
       id: toolchain
       shell: bash
