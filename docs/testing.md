@@ -31,7 +31,9 @@ or the caller's lower positive build limit. Nested CTest runs serially.
 The Dev fixture setup reserves two slots during generation so its two-slot
 dependent `build_config` can start as soon as the PEs are ready. Their CTest
 costs give that sequence priority in a fresh build directory. The fixture
-generator runs each PE link with one linker thread.
+generator runs each PE link with one linker thread. Sanitized `guest_image`
+reserves two slots to bound process contention during its image and fault
+checks.
 
 The sanitizer preset runs Debug CTest with AddressSanitizer and
 UndefinedBehaviorSanitizer under `build/sanitize/`. Formatting and linting

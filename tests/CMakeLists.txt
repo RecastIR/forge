@@ -461,6 +461,11 @@ if(APPLE)
       "${opt}" "${llc}" "$<TARGET_OBJECTS:forge_native_harness>" "$<TARGET_OBJECTS:register_state_harness>" ${harness_linker})
     set_tests_properties(guest_${memory_suite} PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 180)
   endforeach()
+  if(FORGE_ENABLE_SANITIZERS)
+    # Overlapping the image fault/launch loops with another sanitized suite
+    # exceeded its 180-second limit on the two-worker hosted runner.
+    set_tests_properties(guest_image PROPERTIES PROCESSORS 2)
+  endif()
   set_tests_properties(guest_stack guest_image guest_jump guest_indirect PROPERTIES ENVIRONMENT "FORGE_TEST_LIFT_CONTRACT=$<TARGET_FILE:lift_contract>")
   set_property(TEST guest_jump guest_indirect APPEND PROPERTY ENVIRONMENT "LLVM_DIR=${LLVM_DIR}")
   add_test(NAME guest_checked_memory COMMAND "${Python3_EXECUTABLE}" -B
