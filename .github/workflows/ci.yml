@@ -23,7 +23,6 @@ jobs:
   runners:
     runs-on: ubuntu-24.04-arm
     outputs:
-      linux_image: ${{ steps.select.outputs.linux_image }}
       dev: ${{ steps.select.outputs.dev }}
       sanitize: ${{ steps.select.outputs.sanitize }}
       presets: ${{ steps.select.outputs.presets }}
@@ -532,12 +531,13 @@ jobs:
           fixture-artifact-id: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
 
   macos-presets:
-    needs: runners
+    needs: [runners, quality-linux]
+    if: ${{ !cancelled() && needs.runners.result == 'success' }}
     runs-on: ${{ needs.runners.outputs.presets }}
     timeout-minutes: 40
     env:
       FORGE_LINT_JOBS: ${{ vars.FORGE_LINT_JOBS_MACOS }}
-      FORGE_LINUX_IMAGE: ${{ needs.runners.outputs.linux_image }}
+      FORGE_LINUX_IMAGE: ${{ needs.quality-linux.outputs.linux_image }}
       FORGE_MACOS_LABEL: ${{ needs.runners.outputs.presets }}
       FORGE_MACOS_ROLE: presets
       FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

@@ -693,6 +693,7 @@ failure in one runnable preset leaves the other preset's diagnostics available.
 ```mermaid
 flowchart LR
   R[Linux runner selection] --> D[macos-dev] & S[macos-sanitize] & P[macos-presets]
+  A[Linux formatting and portable lint] -->|analysis runner image| P
   F[Windows fixture and Wine reference production on Linux] --> D & S & I[Windows integer references]
   D --> L[Release and negatives on Dev]
   S --> B[Debug differential on Sanitize]
@@ -700,7 +701,7 @@ flowchart LR
   D --> I & C[Conditional Windows and Wine captures] & E[Executable references]
   M[Windows math oracle] --> E
   W[Windows TLS and critical-section oracles] --> V[Wine TLS and critical-section observations]
-  R & F & D & S & L & B & Q & X & I & C & E & M & W & V & A[Linux formatting and portable lint] --> G[regression-gate]
+  R & F & D & S & L & B & Q & X & I & C & E & M & W & V & A --> G[regression-gate]
 ```
 
 The [CI.3b implementation](https://github.com/RecastIR/forge/pull/35) merged

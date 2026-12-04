@@ -141,9 +141,10 @@ class CoverageTests(ArtifactSetup):
                                                   analysis_artifact_id="305")
         return needs
 
-    def hosted(self, needs, current_run=None):
+    def hosted(self, needs, current_run=None, *, use_host_plan=False):
         return coverage.hosted_report(json.dumps(needs), current_run or self.run_id, self.revision,
-                                      quality_root=self.quality, quality_plan=(self.style_base, self.quality_plan),
+                                      quality_root=self.quality,
+                                      quality_plan=None if use_host_plan else (self.style_base, self.quality_plan),
                                       suite_root=self.suite, binaries=self.binaries,
                                       references=self.references, output=self.output, negative_output=self.negative)
 
@@ -254,6 +255,40 @@ class CoverageTests(ArtifactSetup):
                 needs["macos-presets"]["outputs"] = outputs
                 self.assertEqual(self.hosted(needs)["gate"], "failed")
 
+    def test_quality_uses_analysis_producer_image(self):
+        self.host["image_version"] = "20261130.0538.1"
+        self.write_producer("presets")
+        needs = self.needs()
+        units = [Path(f"unit{i}.cpp") for i in range(101)]
+        portable = set(units[:6])
+        for image in (coverage.LINUX_ANALYSIS_IMAGE, "new-image", None):
+            with self.subTest(image=image):
+                qualified = image == coverage.LINUX_ANALYSIS_IMAGE
+                needs["runners"]["outputs"]["linux_image"] = "different" if qualified else coverage.LINUX_ANALYSIS_IMAGE
+                if image is None:
+                    del needs["quality-linux"]["outputs"]["linux_image"]
+                else:
+                    needs["quality-linux"]["outputs"]["linux_image"] = image
+                self.assertEqual(coverage.qualified_analysis_pair(self.host, image), qualified)
+                inventories = {"macos": set(units) - portable if qualified else set(units),
+                               "linux": portable if qualified else set()}
+                for name, inventory in inventories.items():
+                    path = self.quality / name / "analysis.json"
+                    record = diff.read_json(path)
+                    record["commands"] = {str(unit): 1 for unit in inventory}
+                    record["phases"]["whole"] = {str(unit): {"exit": 0} for unit in inventory}
+                    diff.write_json(path, record)
+                needs["quality-linux"]["outputs"]["stages"] = json.dumps(
+                    dict(formatting="success", lint="success" if qualified else "skipped"))
+                with patch.object(coverage, "comparison_base", return_value=self.style_base), \
+                        patch.object(coverage, "changed_sources", return_value={}), \
+                        patch.object(coverage, "first_party_units", return_value=set(units)), \
+                        patch.object(coverage, "ownership", return_value=dict.fromkeys(units, "unqualified")), \
+                        patch.object(coverage, "qualified_portable", return_value=portable), \
+                        patch("lint_scope.needs_full_macos", return_value=False):
+                    report = self.hosted(needs, use_host_plan=True)
+                self.assertEqual(report["gate"], "passed", report["errors"])
+
     def test_quality_requires_correct_and_complete_analysis_evidence(self):
         valid = self.needs()
         self.assertEqual(self.hosted(valid)["gate"], "passed")
@@ -311,6 +346,38 @@ class CoverageTests(ArtifactSetup):
                     self.assertEqual(report["gate"], "failed")
                     self.assertNotIn("executable_inputs_sha256", report)
                     self.assertTrue(any("standalone PE input checksums" in error for error in report["errors"]))
+
+    def test_compatibility_keeps_independent_roles_and_checks_cmake(self):
+        hosts = ["macos-15", "macos-26"]
+        full = ["dev", "sanitize", "presets"]
+        receipts = {host: dict(host=dict(self.host, cmake="cmake version 4.5.1\n" + host), products={})
+                    for host in hosts}
+        for roles, fixture, job, verified, mismatch in (
+                (full, "success", "success", full, False),
+                (full, "failure", "success", ["presets"], False),
+                (["dev"], "failure", "skipped", [], False),
+                (["presets"], "skipped", "success", ["presets"], False),
+                (["presets"], "skipped", "success", ["presets"], True)):
+            with self.subTest(roles=roles, fixture=fixture, mismatch=mismatch):
+                if mismatch:
+                    receipts["macos-26"]["host"]["cmake"] = "cmake version 3.27.9"
+                env = dict(FORGE_TEST_RUN_ID=self.run_id, HOSTS=json.dumps(hosts), ROLES=json.dumps(roles),
+                           FIXTURE_RESULT=fixture, FIXTURE_ID=self.fixture_artifact, JOB_RESULT=job)
+                with patch.dict(os.environ, env), patch.object(diff, "BUILD", self.root), \
+                        patch.object(compare_hosts, "check", side_effect=lambda host, *args: receipts[host]) as check, \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    failed = compare_hosts.main()
+                self.assertEqual(failed, fixture == "failure" or mismatch)
+                self.assertEqual([call.args[:2] for call in check.call_args_list],
+                                 [(host, role) for host in hosts for role in verified])
+                report = diff.read_json(self.root / "compatibility-report.json")
+                for host in hosts:
+                    self.assertEqual(set(report["hosts"][host]), set(verified))
+                    for role in set(roles) - set(verified):
+                        self.assertIn(f"{host}/{role}: blocked by fixture publication ({fixture})", report["errors"])
+                if mismatch:
+                    self.assertIn("presets: CMake mismatch: macos-15 uses cmake version 4.5.1, "
+                                  "macos-26 uses cmake version 3.27.9", report["errors"])
 
     def test_qualification_selects_actual_attempt_and_inspects_published_macho(self):
         for name in ("macos-15-native-timings-dev-a1", "macos-15-native-timings-dev-a3",

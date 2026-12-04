@@ -208,13 +208,13 @@ jobs:
 
   compatibility:
     needs: [selection, fixtures]
-    if: ${{ !cancelled() && inputs.mode == 'compatibility' && needs.selection.result == 'success' && (needs.fixtures.result == 'success' || inputs.workload == 'presets') }}
+    if: ${{ !cancelled() && inputs.mode == 'compatibility' && needs.selection.result == 'success' && (needs.fixtures.result == 'success' || contains(fromJSON(needs.selection.outputs.roles), 'presets')) }}
     strategy:
       fail-fast: false
       max-parallel: 1
       matrix:
         runner: ${{ fromJSON(needs.selection.outputs.runners) }}
-        role: ${{ fromJSON(needs.selection.outputs.roles) }}
+        role: ${{ fromJSON(needs.fixtures.result == 'success' && needs.selection.outputs.roles || '["presets"]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 75
     env:
@@ -267,23 +267,28 @@ jobs:
           artifact-ids: ${{ needs.fixtures.outputs.artifact }}
           merge-multiple: true
           path: build
-      - uses: actions/download-artifact@v4
+      - if: needs.fixtures.result == 'success'
+        uses: actions/download-artifact@v4
         with:
           pattern: macos-*-native-timings-*-a*
           path: build/compatibility
-      - uses: actions/download-artifact@v4
+      - if: ${{ !cancelled() && contains(fromJSON(needs.selection.outputs.roles), 'presets') }}
+        uses: actions/download-artifact@v4
         with:
           pattern: macos-*-quality-presets-a*
           path: build/compatibility
-      - uses: actions/download-artifact@v4
+      - if: needs.fixtures.result == 'success'
+        uses: actions/download-artifact@v4
         with:
           pattern: macos-*-macos-arm64-differential-*-a*
           path: build/compatibility
       - name: Compare host contracts and guest observations
+        if: ${{ !cancelled() && needs.selection.result == 'success' }}
         env:
           HOSTS: ${{ needs.selection.outputs.runners }}
           ROLES: ${{ needs.selection.outputs.roles }}
           FIXTURE_ID: ${{ needs.fixtures.outputs.artifact }}
+          FIXTURE_RESULT: ${{ needs.fixtures.result }}
           JOB_RESULT: ${{ needs.compatibility.result }}
         run: python3 -B tests/differential/compare_hosts.py
       - if: ${{ !cancelled() }}

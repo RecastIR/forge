@@ -78,8 +78,12 @@ Select `mode=inventory` to inspect the runner or `mode=compatibility` and
 `workload=full` for a promotion trial. Select `runner=both` to use one
 immutable guest fixture and reference publication for both hosts. The matrix
 allocates at most one Mac at once. Dev, Sanitize and presets can also be
-selected individually for diagnosis. The comparison artifact retains each
-independently verified role when a sibling fails. Matched native runs give
+selected individually for diagnosis. If fixture publication fails in a full
+trial, the matrix still runs presets and lint on each selected host. The
+comparison retains those results, reports Dev and Sanitize as blocked, and
+fails the trial. A Dev-only or Sanitize-only trial with failed fixtures
+requests no Mac. Presets-only trials skip fixture publication.
+For each role, matched hosts must report the same CMake version. Matched native runs give
 CTest cases without a declared timeout a 900-second default so a stalled
 case can fail and the other cases can still publish observations. The
 comparison checks the complete CTest oracle streams. It reopens both
@@ -101,7 +105,11 @@ failures for investigation. [Qualification and timing records](research/ci-perfo
 
 ## Qualifying static analysis
 
-Linux formatting and portable static analysis start independently of native builds.
+Linux formatting and portable static analysis start independently of Dev and
+Sanitize. The combined preset job waits for `quality-linux` to publish its
+runner image. The Mac producer and the gate use that same image to assign lint
+coverage. An unknown or missing Linux image sends all units to macOS. A Linux
+job failure still allows the preset checks to run and fails the final gate.
 The `macos-presets` runner provisions tools once, then verifies Release/Xcode
 and runs macOS lint sequentially. Each stage publishes its own outcome. The aggregate
 `regression-gate` checks quality step outcomes and matches fresh clang-tidy

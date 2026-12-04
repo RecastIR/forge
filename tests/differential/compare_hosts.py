@@ -84,6 +84,8 @@ def check(label, role, run, revision, attempt, fixture):
     product = host_evidence.read(folder / "producer.json")
     stages = dict.fromkeys(coverage.JOB_STAGES["macos-presets"], "success") if role == "presets" else None
     host = host_evidence.verify(folder, role, label, "matched", producer_run, revision, stages=stages)
+    if not coverage.field(host, "cmake", str).startswith("cmake version "):
+        raise ValueError("Missing CMake version line in host evidence")
     contracts = {k: {field: v[field] for field in ("arch", "minos", "sdk")} for k, v in product["products"].items()}
     result = dict(host=host, products=contracts, run_id=producer_run)
     if role == "presets":
@@ -110,10 +112,14 @@ def main():
     run = os.environ["FORGE_TEST_RUN_ID"]
     _, attempt, revision = run.split("-")
     roles = json.loads(os.environ["ROLES"])
+    fixture_result = os.environ["FIXTURE_RESULT"]
     results, errors = {}, []
     for label in json.loads(os.environ["HOSTS"]):
         results[label] = {}
         for role in roles:
+            if role != "presets" and fixture_result != "success":
+                errors.append(f"{label}/{role}: blocked by fixture publication ({fixture_result})")
+                continue
             try:
                 results[label][role] = check(label, role, run, revision, attempt, os.environ["FIXTURE_ID"])
             except (ValueError, KeyError, OSError, TypeError, struct.error) as error:
@@ -123,7 +129,11 @@ def main():
             errors.append(f"{label}: different image builds across producers")
     if len(results) == 2:
         for role in results["macos-15"].keys() & results["macos-26"].keys():
-            if comparable(results["macos-15"][role]) != comparable(results["macos-26"][role]):
+            older, newer = results["macos-15"][role], results["macos-26"][role]
+            cmake15, cmake26 = (r["host"]["cmake"].splitlines()[0] for r in (older, newer))
+            if cmake15 != cmake26:
+                errors.append(f"{role}: CMake mismatch: macos-15 uses {cmake15}, macos-26 uses {cmake26}")
+            if comparable(older) != comparable(newer):
                 errors.append(f"{role}: cross-host native contracts or guest observations differ")
     if os.environ["JOB_RESULT"] != "success":
         errors.append("A selected compatibility workload failed or did not run")

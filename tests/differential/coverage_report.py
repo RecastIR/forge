@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "cmake"))
 from lint_scope import (expected_variants, first_party_units, owned_units, ownership, phases,
                         qualified_portable, verify_variants)
 from style import changed_sources, comparison_base
-from ci_host import LINUX_ANALYSIS_IMAGE, PRODUCTION, qualified_mac_analysis
+from ci_host import LINUX_ANALYSIS_IMAGE, PRODUCTION, qualified_analysis_pair
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 import host_evidence
 
@@ -423,9 +423,10 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
     try:
         if quality_plan is None:
             host = host_evidence.read(quality_root / "macos" / "producer.json")["host"]
-            images = [needs.get(job, {}).get("outputs", {}).get("linux_image") for job in ("runners", "quality-linux")]
-            full = not qualified_mac_analysis(host) or any(image != LINUX_ANALYSIS_IMAGE for image in images)
-            base, expected_quality = analysis_plan(force_native=full, linux_qualified=images[1] == LINUX_ANALYSIS_IMAGE)
+            linux_outputs = field(field(needs, "quality-linux", dict), "outputs", dict)
+            linux_image = linux_outputs.get("linux_image")
+            base, expected_quality = analysis_plan(force_native=not qualified_analysis_pair(host, linux_image),
+                                                   linux_qualified=linux_image == LINUX_ANALYSIS_IMAGE)
         else:
             base, expected_quality = quality_plan
     except (*INVALID, subprocess.CalledProcessError, SystemExit) as error:

@@ -41,8 +41,9 @@ TOOLCHAINS = {
 LINUX_ANALYSIS_IMAGE = "20261129.199.1"
 
 
-def qualified_mac_analysis(host):
-    return (host.get("label") == "macos-26" and host.get("toolchain") == "baseline"
+def qualified_analysis_pair(host, linux_image):
+    return (linux_image == LINUX_ANALYSIS_IMAGE
+            and host.get("label") == "macos-26" and host.get("toolchain") == "baseline"
             and host.get("os_build") == "25G332" and host.get("image_version") == "20261130.0538.1"
             and host.get("sdk_build") == "25F70")
 
@@ -58,7 +59,6 @@ def publish(file, **items):
 
 
 def selection():
-    publish("GITHUB_OUTPUT", linux_image=os.environ["ImageVersion"])
     for role in ROLES:
         label = os.getenv(f"FORGE_MACOS_{role.upper()}_RUNNER") or DEFAULTS[role]
         if label not in PRODUCTION[role]:
@@ -104,7 +104,7 @@ def record():
     validate_host(host, label, toolchain)
     temp = Path(os.environ["RUNNER_TEMP"])
     (temp / "forge-host.json").write_text(json.dumps(host, sort_keys=True))
-    portable = qualified_mac_analysis(host) and os.getenv("FORGE_LINUX_IMAGE") == LINUX_ANALYSIS_IMAGE
+    portable = qualified_analysis_pair(host, os.getenv("FORGE_LINUX_IMAGE"))
     publish("GITHUB_ENV", DEVELOPER_DIR=developer, FORGE_APPLE_PROFILE=profile,
             FORGE_FULL_MACOS_LINT="0" if portable else "1")
     if toolchain == "matched":
