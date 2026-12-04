@@ -19,7 +19,7 @@ from style import changed_sources, comparison_base, git, native, sources
 
 CHANGED_LINE_CHECKS = ("readability-identifier-naming", "readability-avoid-nested-conditional-operator")
 WORKER_MEMORY = 1536 * 1024**2
-DEFAULT_WORKERS = {"Darwin": 3, "Linux": 2}
+DEFAULT_WORKERS = {"Darwin": 3, "Linux": 4}
 stop_requested = False
 
 # LLVM User::operator new reserves storage immediately before the object.

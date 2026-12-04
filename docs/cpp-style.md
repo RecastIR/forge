@@ -157,7 +157,7 @@ models as separate allocations. The overlay is limited to those expressions
 and that check.
 
 Lint uses one bounded translation-unit worker pool. The default uses up to
-three workers on macOS and two on Linux. The runner caps the count by its CPU
+three workers on macOS and four on Linux. The runner caps the count by its CPU
 allocation and budgets 1.5 GiB per worker within 75% of its memory limit.
 Set `FORGE_LINT_JOBS` to a positive decimal count within that limit. An
 explicit count outside the limit fails. Clang-tidy keeps all compile commands
