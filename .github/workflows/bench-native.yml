@@ -215,6 +215,7 @@ jobs:
     env:
       FORGE_ARTIFACT_PREFIX: ${{ matrix.runner }}-
       FORGE_MACOS_LABEL: ${{ matrix.runner }}
+      FORGE_LINT_JOBS: ${{ vars.FORGE_LINT_JOBS_MACOS }}
       FORGE_MACOS_TOOLCHAIN: matched
     steps:
       - uses: actions/checkout@v6

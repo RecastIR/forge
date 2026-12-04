@@ -33,7 +33,6 @@ runs:
       if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.setup.outputs.lint == 'success' }}
       shell: bash
       env:
-        FORGE_LINT_JOBS: ${{ vars.FORGE_LINT_JOBS_MACOS }}
         FORGE_LINT_SCOPE: owned
       run: |
         export FORGE_LINT_EVIDENCE="$RUNNER_TEMP/quality/macos"

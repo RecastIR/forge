@@ -46,89 +46,88 @@ def executable_contract(path):
     return contract
 
 
-def check(label, roles, run, revision, attempt, fixture):
+def native_result(label, role, root, folder, product, produced, run, producer_run, revision, fixture):
+    config = "release" if role == "dev" else "debug"
+    observation = junit_evidence(folder / "required-tests.xml")
+    streams = observation["behavior"]
+    if set(streams) != set(BEHAVIOR_TESTS) or not all(streams.values()):
+        raise ValueError("Incomplete deterministic CTest streams")
+    tools = {k: v["sha256"] for k, v in product["products"].items()}
+    output = root / label / role
+    output.mkdir(parents=True)
+    producers = {}
+    for stage in ([config, "negative"] if role == "dev" else [config]):
+        # Publish real directories for the production gate's artifact-path checks.
+        (root / f"{label}-macos-arm64-differential-{stage}-a{produced}").rename(output / stage)
+        producers[stage] = coverage.StageEvidence(producer_run, tools, fixture, "")
+    report = coverage.aggregate(run, revision, {}, producers=producers, configs=[config], output=output,
+                                negative_output=output / "negative" if role == "dev" else None)
+    if report["gate"] != "passed":
+        failures = [(row["fixture_id"], row.get("reason")) for row in report["cases"]
+                    if row["status"] in {"error", "failed"}]
+        raise ValueError(f"{report['errors']}, failed cases: {failures}")
+    binaries = {}
+    for row in report["cases"]:
+        if row["status"] != "passed":
+            continue
+        case = output / config / row["fixture_id"]
+        for variant in diff.VARIANTS:
+            executables = list((case / variant / "native/bin").glob("differential_*"))
+            if len(executables) != 1:
+                raise ValueError(f"{case}/{variant}: expected one native executable")
+            binaries[str(executables[0].relative_to(output))] = executable_contract(executables[0])
+    return dict(observation=observation, archives=product["archives"], coverage=report, binaries=binaries)
+
+
+def check(label, role, run, revision, attempt, fixture):
     root = diff.BUILD / "compatibility"
-    native = {}
-    hosts = {}
-    contracts = {}
-    configs = []
-    behavior, archives, stage_dirs = {}, {}, {}
-    for role in roles:
-        kind = "quality-presets" if role == "presets" else f"native-timings-{role}"
-        produced, folder = producer_artifact(root, label, kind, attempt)
-        producer_run = f"{run.split('-')[0]}-{produced}-{revision}"
-        product = host_evidence.read(folder / "producer.json")
-        stages = dict.fromkeys(coverage.JOB_STAGES["macos-presets"], "success") if role == "presets" else None
-        hosts[role] = host_evidence.verify(folder, role, label, "matched", producer_run, revision, stages=stages)
-        contracts[role] = {k: {field: v[field] for field in ("arch", "minos", "sdk")}
-                           for k, v in product["products"].items()}
-        if role == "presets":
-            # An unqualified matched environment always owns the full native inventory.
-            base, plan = coverage.analysis_plan(force_native=True)
-            coverage.verify_analysis(folder / "analysis.json", plan["macos"], "Darwin", base,
-                                     coverage.RUN_ID.fullmatch(run), revision, producer_run)
-        else:
-            config = "release" if role == "dev" else "debug"
-            configs.append(config)
-            observation = junit_evidence(folder / "required-tests.xml")
-            streams = observation["behavior"]
-            if set(streams) != set(BEHAVIOR_TESTS) or not all(streams.values()):
-                raise ValueError(f"{label}/{role}: incomplete deterministic CTest streams")
-            behavior[role] = dict(cases=observation["cases"], stdout=streams, stderr=observation["stderr"])
-            archives[role] = product["archives"]
-            tools = {k: v["sha256"] for k, v in product["products"].items()}
-            for stage in ([config, "negative"] if role == "dev" else [config]):
-                stage_dirs[stage] = root / f"{label}-macos-arm64-differential-{stage}-a{produced}"
-                native[stage] = coverage.StageEvidence(producer_run, tools, fixture, "")
-    if len({(h["xcode"], h["sdk_build"], h["compiler"], h["os_build"]) for h in hosts.values()}) != 1:
-        raise ValueError(f"{label}: inconsistent toolchains between producers")
-    results = {}
-    if configs:
-        # The production gate requires real directories for artifact paths.
-        output = root / label
-        output.mkdir()
-        for stage, folder in stage_dirs.items():
-            folder.rename(output / stage)
-        results = coverage.aggregate(run, revision, {}, producers=native, configs=configs, output=output,
-                                     negative_output=output / "negative" if "negative" in native else None)
-        if results["gate"] != "passed":
-            failures = [(row["fixture_id"], row.get("reason")) for row in results["cases"]
-                        if row["status"] in {"error", "failed"}]
-            raise ValueError(f"{label}: {results['errors']}, failed cases: {failures}")
-        for row in results["cases"]:
-            if row["status"] != "passed":
-                continue
-            case = output / row["config"] / row["fixture_id"]
-            for variant in diff.VARIANTS:
-                executables = list((case / variant / "native/bin").glob("differential_*"))
-                if len(executables) != 1:
-                    raise ValueError(f"{case}/{variant}: expected one native executable")
-                contracts[str(executables[0].relative_to(output))] = executable_contract(executables[0])
-    return dict(hosts=hosts, contracts=contracts, behavior=behavior, archives=archives, coverage=results)
+    kind = "quality-presets" if role == "presets" else f"native-timings-{role}"
+    produced, folder = producer_artifact(root, label, kind, attempt)
+    producer_run = f"{run.split('-')[0]}-{produced}-{revision}"
+    product = host_evidence.read(folder / "producer.json")
+    stages = dict.fromkeys(coverage.JOB_STAGES["macos-presets"], "success") if role == "presets" else None
+    host = host_evidence.verify(folder, role, label, "matched", producer_run, revision, stages=stages)
+    contracts = {k: {field: v[field] for field in ("arch", "minos", "sdk")} for k, v in product["products"].items()}
+    result = dict(host=host, products=contracts, run_id=producer_run)
+    if role == "presets":
+        base, plan = coverage.analysis_plan(force_native=True)
+        coverage.verify_analysis(folder / "analysis.json", plan["macos"], "Darwin", base,
+                                 coverage.RUN_ID.fullmatch(run), revision, producer_run)
+    else:
+        result.update(native_result(label, role, root, folder, product, produced, run, producer_run,
+                                    revision, fixture))
+    return result
 
 
 def comparable(result):
-    report = result["coverage"]
+    report = result.get("coverage", {})
     cases = [{k: v for k, v in row.items() if k != "forge_sha256"} for row in report.get("cases", [])]
-    envs = {k: {key: h[key] for key in ("xcode", "sdk_build", "profile_sha256", "deployment_target")}
-            for k, h in result["hosts"].items()}
-    for role, host in result["hosts"].items():
-        envs[role]["compiler"] = host["compiler"].splitlines()[0]
-    return envs, result["contracts"], result["behavior"], cases, report.get("negative_tests", {}).get("tests")
+    host = result["host"]
+    environment = {key: host[key] for key in ("xcode", "sdk_build", "profile_sha256", "deployment_target")}
+    environment["compiler"] = host["compiler"].splitlines()[0]
+    return (environment, result["products"], result.get("binaries"), result.get("observation"), cases,
+            report.get("negative_tests", {}).get("tests"))
 
 
 def main():
-    run, attempt, revision = os.environ["FORGE_TEST_RUN_ID"].split("-")
+    run = os.environ["FORGE_TEST_RUN_ID"]
+    _, attempt, revision = run.split("-")
     roles = json.loads(os.environ["ROLES"])
     results, errors = {}, []
     for label in json.loads(os.environ["HOSTS"]):
-        try:
-            results[label] = check(label, roles, os.environ["FORGE_TEST_RUN_ID"], revision, attempt,
-                                   os.environ["FIXTURE_ID"])
-        except (ValueError, KeyError, OSError, TypeError, struct.error) as error:
-            errors.append(f"{label}: {error}")
-    if len(results) == 2 and comparable(results["macos-15"]) != comparable(results["macos-26"]):
-        errors.append("Cross-host native contracts or guest observations differ")
+        results[label] = {}
+        for role in roles:
+            try:
+                results[label][role] = check(label, role, run, revision, attempt, os.environ["FIXTURE_ID"])
+            except (ValueError, KeyError, OSError, TypeError, struct.error) as error:
+                errors.append(f"{label}/{role}: {error}")
+        identities = {(r["host"]["os_build"], r["host"]["image_version"]) for r in results[label].values()}
+        if len(identities) > 1:
+            errors.append(f"{label}: different image builds across producers")
+    if len(results) == 2:
+        for role in results["macos-15"].keys() & results["macos-26"].keys():
+            if comparable(results["macos-15"][role]) != comparable(results["macos-26"][role]):
+                errors.append(f"{role}: cross-host native contracts or guest observations differ")
     if os.environ["JOB_RESULT"] != "success":
         errors.append("A selected compatibility workload failed or did not run")
     diff.write_json(diff.BUILD / "compatibility-report.json",

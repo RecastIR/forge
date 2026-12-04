@@ -536,6 +536,7 @@ jobs:
     runs-on: ${{ needs.runners.outputs.presets }}
     timeout-minutes: 40
     env:
+      FORGE_LINT_JOBS: ${{ vars.FORGE_LINT_JOBS_MACOS }}
       FORGE_LINUX_IMAGE: ${{ needs.runners.outputs.linux_image }}
       FORGE_MACOS_LABEL: ${{ needs.runners.outputs.presets }}
       FORGE_MACOS_ROLE: presets
