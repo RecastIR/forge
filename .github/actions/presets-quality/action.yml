@@ -1,0 +1,71 @@
+name: Verify native presets and macOS quality
+description: Run independent offline build and lint stages on one provisioned runner
+outputs:
+  stages:
+    description: Preset verification outcomes
+    value: ${{ toJSON(steps.verify.outputs) }}
+  lint:
+    description: macOS lint outcome
+    value: ${{ steps.lint.outcome }}
+  artifact-id:
+    description: Preset and analysis evidence
+    value: ${{ steps.evidence.outputs.artifact-id }}
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/native-setup
+      id: setup
+      with:
+        presets: release xcode lint
+    - name: Verify Release and Xcode presets offline
+      id: verify
+      if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+      shell: bash
+      env:
+        FORGE_RELEASE_PROVISION: ${{ steps.setup.outputs.release }}
+        FORGE_XCODE_PROVISION: ${{ steps.setup.outputs.xcode }}
+      run: |
+        export FORGE_CI_TIMING_FILE="$RUNNER_TEMP/presets.tsv"
+        /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
+          ./tools/test-forge.sh --native-presets
+    - name: Analyze macOS sources offline
+      id: lint
+      if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.setup.outputs.lint == 'success' }}
+      shell: bash
+      env:
+        FORGE_LINT_SCOPE: owned
+      run: |
+        export FORGE_LINT_EVIDENCE="$RUNNER_TEMP/quality/macos"
+        export FORGE_CI_TIMING_FILE="$RUNNER_TEMP/quality/macos-timings.tsv"
+        mkdir -p "$RUNNER_TEMP/quality"
+        /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
+          make lint 2>&1 | tee "$RUNNER_TEMP/quality/macos-lint.log"
+    - name: Record independent outcomes
+      if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+      shell: bash
+      env:
+        PRESET_STAGES: ${{ toJSON(steps.verify.outputs) }}
+        LINT_OUTCOME: ${{ steps.lint.outcome }}
+      run: |
+        python3 -B tools/host_evidence.py record presets "$RUNNER_TEMP/quality/macos"
+        test "$LINT_OUTCOME" = success
+    - uses: actions/upload-artifact@v4
+      id: evidence
+      if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+      with:
+        name: ${{ env.FORGE_ARTIFACT_PREFIX }}quality-presets-a${{ github.run_attempt }}
+        path: ${{ runner.temp }}/quality/macos/*.json
+        if-no-files-found: error
+        retention-days: 7
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: ${{ env.FORGE_ARTIFACT_PREFIX }}diagnostics-presets-a${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/quality
+          ${{ runner.temp }}/forge-host.json
+          ${{ runner.temp }}/presets.tsv
+          build/*/Testing/Temporary/*.log
+          build/*/CMakeFiles/CMakeConfigureLog.yaml
+        if-no-files-found: warn
+        retention-days: 7

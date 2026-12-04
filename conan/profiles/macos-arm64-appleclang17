@@ -1,0 +1,4 @@
+include(macos-arm64-appleclang)
+
+[settings]
+compiler.version=17

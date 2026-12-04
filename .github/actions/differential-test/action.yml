@@ -60,7 +60,7 @@ runs:
       if: ${{ !cancelled() && steps.layout.outcome == 'success' }}
       uses: actions/upload-artifact@v4
       with:
-        name: macos-arm64-differential-${{ inputs.stage }}-a${{ github.run_attempt }}
+        name: ${{ env.FORGE_ARTIFACT_PREFIX }}macos-arm64-differential-${{ inputs.stage }}-a${{ github.run_attempt }}
         path: |
           ${{ steps.layout.outputs.path }}/stages.tsv
           ${{ steps.layout.outputs.path }}/**/suite.json

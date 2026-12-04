@@ -43,10 +43,75 @@ environment active and Conan packages cached, run it explicitly with
 `FORGE_TEST_PROVISIONING=1 ctest --preset dev -R '^build_provisioning$' --output-on-failure`.
 The full native gate enables it automatically.
 
+## Hosted macOS runners
+
+Ordinary Forge CI budgets three standard Apple Silicon allocations per PR. GitHub
+documents a shared ceiling of five concurrent macOS jobs on Free, Pro and Team.
+Other workflows and PRs use the same capacity. A fourth mandatory allocation
+requires a measured justification in the CI performance audit. [GitHub Actions limits](https://docs.github.com/en/actions/reference/limits)
+
+| Repository variable | Workload | Production or dispatch default |
+|---|---|---|
+| `FORGE_MACOS_DEV_RUNNER` | Dev CTest, Release differential, negative suite | `macos-26` |
+| `FORGE_MACOS_SANITIZE_RUNNER` | Sanitize CTest, Debug differential | `macos-26` |
+| `FORGE_MACOS_PRESETS_RUNNER` | Release, Xcode Debug/Release and macOS lint | `macos-26` |
+| `FORGE_MACOS_QUALIFICATION_RUNNER` | Manual dispatch when `runner=configured` | `macos-26` |
+
+The Linux selector checks each production label against the reviewed role
+assignments before requesting a Mac. Each producer validates the observed OS,
+ARM64 architecture, selected Xcode, SDK, compiler, linker and Conan profile.
+The gate reopens the downloaded evidence, reconciles every mandatory CTest
+against its configured inventory and JUnit, and checks each producer against
+the checkout and its actual workflow attempt. Successful siblings can supply
+their original artifacts during a targeted rerun of the same workflow and SHA.
+A new Windows fixture publication requires corresponding differential evidence.
+
+All three production roles currently admit only `macos-26` with Xcode 26.6.
+The `macos-15` label is available for manual qualification. With the common
+Xcode 26.3 toolchain, the Sanitize build on both hosts requires LLVM C++
+type information absent from the pinned archive. On macOS 26.7.2, this
+Xcode's ASan runtime also stalls before entering `main`. See the
+[host qualification results](research/ci-performance-audit.md#host-inventory-and-production-decision).
+
+For qualification, dispatch `Native CTest qualification` on the feature ref.
+Select `mode=inventory` to inspect the runner or `mode=compatibility` and
+`workload=full` for a promotion trial. Select `runner=both` to use one
+immutable guest fixture and reference publication for both hosts. The matrix
+allocates at most one Mac at once. Dev, Sanitize and presets can also be
+selected individually for diagnosis. If fixture publication fails in a full
+trial, the matrix still runs presets and lint on each selected host. The
+comparison retains those results, reports Dev and Sanitize as blocked, and
+fails the trial. A Dev-only or Sanitize-only trial with failed fixtures
+requests no Mac. Presets-only trials skip fixture publication.
+For each role, matched hosts must report the same CMake version. Matched native runs give
+CTest cases without a declared timeout a 900-second default so a stalled
+case can fail and the other cases can still publish observations. The
+comparison checks the complete CTest oracle streams. It reopens both
+native variants of every enabled guest case and checks their output against
+the same reference bytes. Inventory mode records the outputs, exit status and
+timeout samples of plain, UBSan, ASan and combined runtime controls. The
+existing `mode=ctest` worker-count experiment remains available. Coordinate full trials around active PRs.
+Requalify on changes to Xcode, the SDK, LLVM packaging or the deployment
+contract. A periodic full run can be reconsidered after measuring its cost.
+
+Classify a job with no runner and no executed steps as an allocation failure.
+Use provisioning logs for package or download failures, preflight and loader
+diagnostics for unsupported environments, and stage timings and resource
+evidence for contention or timeout. Investigate differing native observations
+on the same fixture and compiler as compatibility or Forge regressions.
+A missing or inconsistent receipt fails verification independently. Retry an
+allocation failure on the originally selected image. Retain behavioral
+failures for investigation. [Qualification and timing records](research/ci-performance-audit.md#ci3e-macos-capacity-and-host-compatibility)
+
 ## Qualifying static analysis
 
-Hosted formatting and static analysis start independently of native builds.
-The Release and Xcode checks run in `macos-presets`. The aggregate
+Linux formatting and portable static analysis start independently of Dev and
+Sanitize. The combined preset job waits for `quality-linux` to publish its
+runner image. The Mac producer and the gate use that same image to assign lint
+coverage. An unknown or missing Linux image sends all units to macOS. A Linux
+job failure still allows the preset checks to run and fails the final gate.
+The `macos-presets` runner provisions tools once, then verifies Release/Xcode
+and runs macOS lint sequentially. Each stage publishes its own outcome. The aggregate
 `regression-gate` checks quality step outcomes and matches fresh clang-tidy
 completion records to the source assignments and changed lines for the
 revision. Quality jobs retain worker logs, including partial results after

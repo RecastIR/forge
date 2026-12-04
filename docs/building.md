@@ -28,6 +28,38 @@ neither set, discovery checks Homebrew and then `PATH` for stable LLVM 23.x.
 The native build uses Apple’s compiler, SDK, and linker. The Apple linker
 loads the selected LLVM package’s libLTO to read its ThinLTO bitcode.
 
+## Hosted Apple toolchains
+
+The established hosted build uses Xcode 26.6 (17F113), SDK 26.5 (25F70)
+and Apple Clang 21.0.0 on ARM64 macOS 26. The matched compatibility
+experiment uses Xcode 26.3 (17C529), SDK 26.2 (25C58), Apple Clang 17.0.0
+and an explicit macOS 15.0 deployment target on both hosts. This target
+describes the qualification binaries. Supported environments are listed in
+the [CI performance audit](research/ci-performance-audit.md#ci3e-macos-capacity-and-host-compatibility).
+
+For a matched local experiment with that Xcode installed, export
+`DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer`,
+`FORGE_APPLE_PROFILE=macos-arm64-appleclang17` and
+`MACOSX_DEPLOYMENT_TARGET=15.0` before provisioning fresh build directories.
+The reviewed profile supplies the Apple build and native host settings.
+The lint preset selects the pinned LLVM host profile. The normal developer
+default remains the Apple Clang 21 profile.
+
+The common Xcode's C++ sanitizer build requires LLVM type information that
+the pinned archive omits. Keep the full sanitizer flags and use the admitted
+Xcode 26.6 environment for that build. With Xcode 26.3 on macOS 26.7.2,
+the ASan runtime also stalled before entry into a standalone C program.
+The manual inventory separately
+exercises plain, UBSan, ASan and combined C programs, preserves the SDK and
+load commands, and samples any probe that times out. [Host qualification results](research/ci-performance-audit.md#ci3e-macos-capacity-and-host-compatibility)
+
+Hosted Conan and object caches incorporate the observed OS and image build,
+architecture, compiler, linker, Xcode/SDK, deployment policy and LLVM archive
+identity. Configuration, toolchain definitions, dependency locks and source
+inputs further constrain compiled-object reuse. The verified LLVM download
+can be reused across compatible ARM64 Macs by archive name and SHA-256.
+Runner-local ThinLTO and differential products stay with their producer.
+
 ## Python and Conan
 
 Use Python 3.12, as in CI, to install the pinned tool versions from

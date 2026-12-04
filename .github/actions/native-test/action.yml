@@ -8,6 +8,9 @@ outputs:
   stages:
     description: Required stage outcomes
     value: ${{ toJSON(steps.verify.outputs) }}
+  artifact-id:
+    description: CTest and host evidence for this producer
+    value: ${{ steps.timing.outputs.artifact-id }}
   native_tools:
     description: SHA-256 digests of the tested Forge binary and contract helpers
     value: ${{ steps.package.outputs.native_tools }}
@@ -28,17 +31,24 @@ runs:
         echo "- $PRESET CTest workers: $CTEST_PARALLEL_LEVEL" >> "$GITHUB_STEP_SUMMARY"
         /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
           ./tools/test-forge.sh "--native-$PRESET"
+    - name: Record tested native products and CTest inventory
+      shell: bash
+      env:
+        PRESET: ${{ inputs.preset }}
+      run: python3 -B tools/host_evidence.py record "$PRESET" "build/$PRESET"
     - name: Preserve native test timings
+      id: timing
       if: ${{ !cancelled() }}
       uses: actions/upload-artifact@v4
       with:
-        name: native-timings-${{ inputs.preset }}
+        name: ${{ env.FORGE_ARTIFACT_PREFIX }}native-timings-${{ inputs.preset }}-a${{ github.run_attempt }}
         path: |
           build/${{ inputs.preset }}/required-tests.xml
           build/${{ inputs.preset }}/stages.tsv
+          build/${{ inputs.preset }}/inventory.json
+          build/${{ inputs.preset }}/producer.json
         if-no-files-found: warn
         retention-days: 7
-        overwrite: true
     - name: Package the tested executable and contract helpers
       id: package
       env:
@@ -52,11 +62,10 @@ runs:
         echo "native_tools=$tools" >> "$GITHUB_OUTPUT"
     - uses: actions/upload-artifact@v4
       with:
-        name: tested-macos-arm64-${{ inputs.preset }}
+        name: ${{ env.FORGE_ARTIFACT_PREFIX }}tested-macos-arm64-${{ inputs.preset }}-a${{ github.run_attempt }}
         path: ${{ runner.temp }}/tested-${{ inputs.preset }}.tgz
         if-no-files-found: error
         retention-days: 7
-        overwrite: true
     - name: Summarize compiler cache usage
       if: ${{ !cancelled() && env.CCACHE_DIR }}
       shell: bash
@@ -65,11 +74,10 @@ runs:
       if: failure()
       uses: actions/upload-artifact@v4
       with:
-        name: native-diagnostics-${{ inputs.preset }}
+        name: ${{ env.FORGE_ARTIFACT_PREFIX }}native-diagnostics-${{ inputs.preset }}-a${{ github.run_attempt }}
         path: |
           build/*/required-tests.xml
           build/*/Testing/Temporary/*.log
           build/*/CMakeFiles/CMakeConfigureLog.yaml
         if-no-files-found: warn
         retention-days: 7
-        overwrite: true

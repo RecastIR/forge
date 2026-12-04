@@ -20,6 +20,21 @@ env:
   FORGE_TEST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
 
 jobs:
+  runners:
+    runs-on: ubuntu-24.04-arm
+    outputs:
+      dev: ${{ steps.select.outputs.dev }}
+      sanitize: ${{ steps.select.outputs.sanitize }}
+      presets: ${{ steps.select.outputs.presets }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: select
+        env:
+          FORGE_MACOS_DEV_RUNNER: ${{ vars.FORGE_MACOS_DEV_RUNNER }}
+          FORGE_MACOS_SANITIZE_RUNNER: ${{ vars.FORGE_MACOS_SANITIZE_RUNNER }}
+          FORGE_MACOS_PRESETS_RUNNER: ${{ vars.FORGE_MACOS_PRESETS_RUNNER }}
+        run: python3 -B cmake/ci_host.py select
+
   dynamic-tls-windows:
     runs-on: windows-2022
     outputs:
@@ -201,13 +216,17 @@ jobs:
           if-no-files-found: error
 
   macos-dev:
-    needs: windows-fixtures
-    if: ${{ !cancelled() }}
-    runs-on: macos-26
+    needs: [runners, windows-fixtures]
+    if: ${{ !cancelled() && needs.runners.result == 'success' }}
+    runs-on: ${{ needs.runners.outputs.dev }}
+    env:
+      FORGE_MACOS_LABEL: ${{ needs.runners.outputs.dev }}
+      FORGE_MACOS_ROLE: dev
     timeout-minutes: 55
     outputs:
       stages: ${{ steps.native.outputs.stages }}
       native_tools: ${{ steps.native.outputs.native_tools }}
+      native_artifact_id: ${{ steps.native.outputs.artifact-id }}
       evidence_run_id: ${{ env.FORGE_TEST_RUN_ID }}
       release_outcome: ${{ steps.release.outcome }}
       release_artifact_id: ${{ steps.release.outputs.artifact-id }}
@@ -472,13 +491,17 @@ jobs:
           overwrite: true
 
   macos-sanitize:
-    needs: windows-fixtures
-    if: ${{ !cancelled() }}
-    runs-on: macos-26
+    needs: [runners, windows-fixtures]
+    if: ${{ !cancelled() && needs.runners.result == 'success' }}
+    runs-on: ${{ needs.runners.outputs.sanitize }}
+    env:
+      FORGE_MACOS_LABEL: ${{ needs.runners.outputs.sanitize }}
+      FORGE_MACOS_ROLE: sanitize
     timeout-minutes: 65
     outputs:
       stages: ${{ steps.native.outputs.stages }}
       native_tools: ${{ steps.native.outputs.native_tools }}
+      native_artifact_id: ${{ steps.native.outputs.artifact-id }}
       evidence_run_id: ${{ env.FORGE_TEST_RUN_ID }}
       debug_outcome: ${{ steps.debug.outcome }}
       debug_artifact_id: ${{ steps.debug.outputs.artifact-id }}
@@ -508,84 +531,34 @@ jobs:
           fixture-artifact-id: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
 
   macos-presets:
-    runs-on: macos-26
-    timeout-minutes: 35
+    needs: [runners, quality-linux]
+    if: ${{ !cancelled() && needs.runners.result == 'success' }}
+    runs-on: ${{ needs.runners.outputs.presets }}
+    timeout-minutes: 40
+    env:
+      FORGE_LINT_JOBS: ${{ vars.FORGE_LINT_JOBS_MACOS }}
+      FORGE_LINUX_IMAGE: ${{ needs.quality-linux.outputs.linux_image }}
+      FORGE_MACOS_LABEL: ${{ needs.runners.outputs.presets }}
+      FORGE_MACOS_ROLE: presets
+      FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
     outputs:
-      stages: ${{ toJSON(steps.verify.outputs) }}
+      stages: ${{ steps.verify.outputs.stages }}
+      lint_outcome: ${{ steps.verify.outputs.lint }}
+      analysis_artifact_id: ${{ steps.verify.outputs.artifact-id }}
+      evidence_run_id: ${{ env.FORGE_TEST_RUN_ID }}
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: ./.github/actions/native-setup
-        with:
-          presets: release xcode
-      - name: Check Release and Xcode presets offline
-        id: verify
-        run: |
-          /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
-            ./tools/test-forge.sh --native-presets
-      - name: Preserve failed preset configuration and test logs
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: native-diagnostics-presets
-          path: |
-            build/*/Testing/Temporary/*.log
-            build/*/CMakeFiles/CMakeConfigureLog.yaml
-          if-no-files-found: warn
-          retention-days: 7
-          overwrite: true
-
-  quality-macos:
-    runs-on: macos-26
-    timeout-minutes: 35
-    outputs:
-      stages: '{"lint": "${{ steps.lint.outcome }}"}'
-      analysis_artifact_id: ${{ steps.analysis.outputs.artifact-id }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-      - uses: ./.github/actions/native-setup
-        with:
-          presets: lint
-      - name: Analyze macOS-owned sources offline
-        id: lint
-        env:
-          FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-          FORGE_LINT_JOBS: ${{ vars.FORGE_LINT_JOBS_MACOS }}
-          FORGE_LINT_SCOPE: owned
-        run: |
-          export FORGE_LINT_EVIDENCE="$RUNNER_TEMP/quality/macos"
-          export FORGE_CI_TIMING_FILE="$RUNNER_TEMP/quality/macos-timings.tsv"
-          mkdir -p "$RUNNER_TEMP/quality"
-          /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
-            make lint 2>&1 | tee "$RUNNER_TEMP/quality/macos-lint.log"
-        shell: bash
-      - uses: actions/upload-artifact@v4
-        id: analysis
-        if: steps.lint.outcome == 'success'
-        with:
-          name: quality-analysis-macos
-          path: ${{ runner.temp }}/quality/macos/analysis.json
-          if-no-files-found: error
-          retention-days: 7
-          overwrite: true
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: quality-diagnostics-macos
-          path: |
-            ${{ runner.temp }}/quality
-            build/lint/CMakeFiles/CMakeConfigureLog.yaml
-          if-no-files-found: warn
-          retention-days: 7
-          overwrite: true
+      - id: verify
+        uses: ./.github/actions/presets-quality
 
   quality-linux:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 35
     outputs:
+      evidence_run_id: ${{ env.FORGE_TEST_RUN_ID }}
+      linux_image: ${{ steps.ownership.outputs.image }}
       stages: '{"formatting": "${{ steps.formatting.outcome }}", "lint": "${{ steps.lint.outcome }}"}'
       analysis_artifact_id: ${{ steps.analysis.outputs.artifact-id }}
     steps:
@@ -603,7 +576,8 @@ jobs:
         if: ${{ !cancelled() }}
         id: ownership
         run: |
-          units=$(python3 -B cmake/lint_scope.py)
+          echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
+          units=$(python3 -B cmake/lint_scope.py --hosted-linux)
           echo "units=$units" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         id: python
@@ -887,17 +861,31 @@ jobs:
 
   regression-gate:
     if: ${{ always() }}
-    needs: [dynamic-tls-windows, dynamic-tls-wine, critical-section-windows, critical-section-wine, matherr-windows, macos-dev, macos-sanitize, macos-presets, quality-macos, quality-linux, windows-fixtures, windows-executable-reference, windows-integer-reference, legacy-windows-capture, wine-query-capture]
+    needs: [runners, dynamic-tls-windows, dynamic-tls-wine, critical-section-windows, critical-section-wine, matherr-windows, macos-dev, macos-sanitize, macos-presets, quality-linux, windows-fixtures, windows-executable-reference, windows-integer-reference, legacy-windows-capture, wine-query-capture]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - name: Download macOS analysis inventory
-        if: ${{ !cancelled() && needs.quality-macos.outputs.analysis_artifact_id != '' }}
+      - name: Download dev native evidence
+        if: ${{ !cancelled() && needs.macos-dev.outputs.native_artifact_id != '' }}
         uses: actions/download-artifact@v4
         with:
-          artifact-ids: ${{ needs.quality-macos.outputs.analysis_artifact_id }}
+          artifact-ids: ${{ needs.macos-dev.outputs.native_artifact_id }}
+          merge-multiple: true
+          path: build/quality/dev
+      - name: Download sanitize native evidence
+        if: ${{ !cancelled() && needs.macos-sanitize.outputs.native_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.macos-sanitize.outputs.native_artifact_id }}
+          merge-multiple: true
+          path: build/quality/sanitize
+      - name: Download macOS analysis inventory
+        if: ${{ !cancelled() && needs.macos-presets.outputs.analysis_artifact_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.macos-presets.outputs.analysis_artifact_id }}
           path: build/quality/macos
           merge-multiple: true
       - name: Download Linux analysis inventory

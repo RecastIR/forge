@@ -5,12 +5,41 @@ from xml.etree import ElementTree
 
 
 REQUIRED = (
-    "native", "differential", "guest_stack", "guest_image", "guest_jump", "guest_indirect", "guest_imports",
-    "guest_checked_memory", "guest_lstrlen", "guest_service_abi", "guest_process", "runtime_contract",
-    "runtime_process_admission", "runtime_sleep_adapter", "executable_contract", "executable_object",
-    "executable_readiness", "native_executable", "native_console", "runtime_c_smoke", "runtime_ir_smoke",
-    "build_provisioning",
+    "asm_info_lifetime", "build_config", "build_provisioning", "cli", "codegen", "cpp_style", "dependencies",
+    "differential", "differential_coverage", "discovery", "executable_contract", "executable_object",
+    "executable_readiness", "fixtures", "guest_checked_memory", "guest_image", "guest_imports",
+    "guest_indirect", "guest_jump", "guest_lstrlen", "guest_process", "guest_service_abi", "guest_stack",
+    "input_lifetime", "integer_semantics", "lift", "lift_command", "lift_contract", "malformed", "metadata",
+    "native", "native_console", "native_executable", "recovery_contract", "runtime_c_smoke", "runtime_contract",
+    "runtime_ir_smoke", "runtime_process_admission", "runtime_sleep_adapter", "windows_differential_runner",
+    "windows_fatal_reference", "windows_fixture_manifest_validation", "windows_fixture_manifests",
+    "windows_fixture_shape", "windows_reference_runner",
 )
+
+
+BEHAVIOR_TESTS = ("codegen", "native", "differential")
+
+
+def oracle_streams(cases, element):
+    streams = {test.attrib["name"]: test.findtext(element) for test in cases
+               if test.attrib["name"] in BEHAVIOR_TESTS and test.find(element) is not None}
+    for name, stream in streams.items():
+        if "[This part of the test output was removed since it exceeds the threshold of " in stream:
+            raise ValueError(f"{name}: truncated CTest {element}")
+    return streams
+
+
+def junit_evidence(path):
+    cases = ElementTree.parse(path).findall(".//testcase")
+    return {
+        "cases": sorted(([
+            test.attrib["name"], test.get("status"), test.find("failure") is not None,
+            test.find("skipped") is not None, test.find("error") is not None,
+        ] for test in cases), key=lambda case: case[0]),
+        "behavior": oracle_streams(cases, "system-out"),
+        "stderr": oracle_streams(cases, "system-err"),
+        "missing_oracles": missing_oracles(cases),
+    }
 
 
 def missing_oracles(cases):

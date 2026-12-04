@@ -677,6 +677,260 @@ time increased by 1m 28s. End-to-end elapsed increased by 2m 41s. Both
 quality jobs finished before the native producers. This sample establishes
 the lint-stage improvement and leaves the end-to-end objective open.
 
+## CI.3e macOS capacity and host compatibility
+
+CI.3b introduced a fourth macOS allocation. On its first complete run, the
+preset and quality jobs occupied 541 s and 298 s. Even their sum of 839 s
+was shorter than Sanitize alone at 1,067 s. This supports testing sequential
+co-location before introducing overlap on a three-vCPU, 7 GiB runner. A fourth runner gives quality its own rerun
+and CPU budget at the cost of another allocation and a second provisioning operation. The selected
+three-runner design uses one LLVM installation, Python environment and Conan home.
+Release and Xcode have their own build trees. Lint retains its own compilation
+database and independently checked analysis artifact. Retrying the combined
+producer reruns both workloads. A failed preset still permits lint, and a
+failure in one runnable preset leaves the other preset's diagnostics available.
+
+```mermaid
+flowchart LR
+  R[Linux runner selection] --> D[macos-dev] & S[macos-sanitize] & P[macos-presets]
+  A[Linux formatting and portable lint] -->|analysis runner image| P
+  F[Windows fixture and Wine reference production on Linux] --> D & S & I[Windows integer references]
+  D --> L[Release and negatives on Dev]
+  S --> B[Debug differential on Sanitize]
+  P --> Q[macOS lint inventory] & X[Release and Xcode checks]
+  D --> I & C[Conditional Windows and Wine captures] & E[Executable references]
+  M[Windows math oracle] --> E
+  W[Windows TLS and critical-section oracles] --> V[Wine TLS and critical-section observations]
+  R & F & D & S & L & B & Q & X & I & C & E & M & W & V & A --> G[regression-gate]
+```
+
+The [CI.3b implementation](https://github.com/RecastIR/forge/pull/35) merged
+as `956fa6d`. The following measurements use Actions job creation, runner
+start and completion timestamps. Peak concurrency counts overlapping allocated
+macOS job intervals. Exclude jobs without a runner or executed steps and
+count identical execution intervals carried forward on a rerun only once.
+
+| Four-allocation baseline | macOS allocation delays | Peak Macs | macOS runner time | Workflow elapsed |
+|---|---|---:|---:|---:|
+| [First complete CI.3b](https://github.com/RecastIR/forge/actions/runs/47338380911) | 3–8 s | 4 | 47m 13s | 21m 53s |
+| [Qualification with quality retry](https://github.com/RecastIR/forge/actions/runs/47343148902) | 1–19 s originally, 303 s on retry | 3 | 49m 19s | 37m 16s |
+| [Merged PR head](https://github.com/RecastIR/forge/actions/runs/47371630461) | 3 s for each allocated Mac | 3 | 54m 21s | 46m 16s |
+
+In the second run GitHub canceled quality before assignment. In the third,
+three initial jobs were canceled without a runner. The API supplies nominal
+start times even for these cancellations. They contribute to elapsed time
+and supply no execution interval. The records do not establish why GitHub
+could not allocate the runners.
+
+### Host inventory and production decision
+
+GitHub lists both labels as standard Apple Silicon M1 runners. Each measured
+runner exposed three vCPUs and 7 GiB of RAM. Both labels count against the
+same five-job macOS ceiling on Free, Pro and Team. Neither the published
+limits nor these experiments establish separate physical capacity pools.
+[Runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) · [Concurrency limits](https://docs.github.com/en/actions/reference/limits)
+
+| Installed environment | `macos-15` | `macos-26` |
+|---|---|---|
+| OS and build | 15.8.2 (24H232) | 26.7.2 (25G332) |
+| Runner image | 20261130.0572.1 | 20261130.0538.1 and 20261123.0526.1 observed |
+| Xcodes on the image | 16.0, 16.1, 16.2, 16.3, 16.4 (image default), 26.0.1, 26.1.1, 26.2, 26.3 | 26.0.1, 26.1.1, 26.2, 26.3, 26.4.1, 26.5, 26.6 (image default) |
+| macOS SDKs in the published image manifest | 15.0, 15.1, 15.2, 15.4, 15.5, 26.0, 26.1, 26.2 | 26.0, 26.1, 26.2, 26.4, 26.5 |
+| Matched compiler and linker | Xcode 26.3 (17C529), Apple Clang 17.0.0 (clang-1700.6.4.2), ld 1230.1 | Same |
+| Matched SDK and target | SDK 26.2 (25C58), macOS 15.0 | Same |
+| Production compiler and linker | Qualification only | Xcode 26.6 (17F113), Apple Clang 21.0.0 (clang-2100.1.1.101), ld 1267, SDK 26.5 (25F70) |
+
+The version lists describe the tested image generation. CI selects the
+versioned Xcode path and verifies the compiler, linker and SDK build on each
+allocation. GitHub updates these images in place.
+[macOS 15 image](https://github.com/actions/runner-images/blob/macos-15-arm64/20261130.0572/images/macos/macos-15-arm64-Readme.md) · [macOS 26 image](https://github.com/actions/runner-images/blob/macos-26-arm64/20261130.0538/images/macos/macos-26-arm64-Readme.md)
+
+The common environment uses CMake 4.5.1, Unix Makefiles for native
+single-configuration builds, Xcode for multi-configuration verification,
+and Ninja 1.11.1.4 for Release differential and ordinary negative tests.
+The combined runner and matched Dev producer used Python 3.12.10,
+Conan 2.34.0 and Unicorn 2.1.4. The recipe and lockfile pin CLI11
+2.7.2. The Apple profiles select the actual compiler major, ARM64,
+libc++ and C++20. Static analysis uses the same pinned LLVM 23.1.5 tools
+on both operating systems. The inspected LLVM tools carry a macOS 14.0
+minimum and SDK 14.5. The common-toolchain sanitizer smoke executable
+and all 124 matched Release differential variants on macOS 15 carry a
+macOS 15.0 minimum and SDK 26.2. On the baseline host, the observed Makefile
+Release executable carries minimum 26.0 and the two Xcode products carry
+minimum 26.5, all with SDK 26.5.
+
+With the common Xcode, the Sanitize link failed on both operating systems.
+The linker reported undefined C++ type information for
+LLVM classes including `llvm::raw_ostream` and `llvm::IRBuilderFolder`.
+The verified LLVM 23.1.5 archive reports `llvm-config --has-rtti` as
+`NO`, and its CMake package sets `LLVM_ENABLE_RTTI` to `OFF`. Its support
+archive defines the raw stream vtable without the required type information.
+The C sanitizer smoke probe exercises the Xcode runtimes independently of
+Forge's C++ LLVM dependencies. Full Sanitize CTest and the associated Debug
+differential require that link. [macOS 15 linker diagnostics](https://github.com/RecastIR/forge/actions/runs/47396065858/job/145263296921) · [macOS 26 linker diagnostics](https://github.com/RecastIR/forge/actions/runs/47396065858/job/145326251806)
+
+The standalone runtime controls found a second incompatibility with the
+common Xcode. On macOS 15, plain C, UBSan, ASan and ASan+UBSan all entered
+`main` and exited zero with empty stderr. On macOS 26.7.2, plain C and UBSan
+did the same. Both ASan variants timed out before entering `main`. Each
+one-second stack sample showed the main thread re-entering ASan initialization
+through the allocator while shadow-memory initialization inspected the dyld
+shared cache, then spinning in `StaticSpinMutex::LockSlow`. An earlier
+combined probe had remained alive for more than ten minutes. The focused
+20-second controls reproduced the stall and preserved both samples. The
+macOS 26 diagnostic acquired a runner on its third attempt. GitHub canceled
+the first two requests before allocation. [macOS 15 controls](https://github.com/RecastIR/forge/actions/runs/47399349892/job/145273308185) · [macOS 26 controls and stack samples](https://github.com/RecastIR/forge/actions/runs/47399349892/job/145300454565)
+
+The first matched macOS 26 Dev trial completed 43 of the 45 CTests. Its
+`build_config` case builds and executes a separate sanitized runtime.
+`build_provisioning` still needed two CTest slots. After 54 minutes the
+trial was stopped with a nested runtime IR smoke process still present.
+The Dev producer therefore could not publish fully tested tools for the
+matched Release and negative stages. The ensuing individual-role retries
+kept the original fixture publication. Matched-host CTest commands now
+supply a 900 s default for cases without their own timeout so an incompatible
+runtime can yield a failed case and diagnostics. In the bounded run,
+`build_config` timed out at 900.02 s and `build_provisioning` then passed in
+92.97 s. JUnit recorded all 45 outcomes, with 44 passes, one timeout and
+zero skips. The build completed in 135.9 s and CTest in 1,002.6 s. The
+failed configuration produced no tested Dev artifact. [Original 26 Dev log](https://github.com/RecastIR/forge/actions/runs/47396065858/job/145263296951) · [Bounded Dev diagnosis](https://github.com/RecastIR/forge/actions/runs/47413886317/job/145326882328)
+
+| Workload | macOS 15, matched Xcode 26.3 | macOS 26, matched Xcode 26.3 | macOS 26, production Xcode 26.6 |
+|---|---|---|---|
+| Dev CTest | 45/45 passed | 44/45 passed in bounded diagnosis | 45/45 passed |
+| Release differential and negatives | 62 enabled cases, both variants passed. 16 reference-only and two blocked. All 26 negatives passed. | Stopped at failed Dev prerequisite | All required cases passed with the same classifications |
+| Sanitize CTest and Debug differential | Link failed before CTest | Link failed before CTest | 45/45 and required Debug observations passed |
+| Release, Xcode Debug/Release, layout and macOS lint | Five preset/layout stages and all 101 native units passed | [Same-label preset and lint retry](https://github.com/RecastIR/forge/actions/runs/47396065858/attempts/4) | Five preset/layout stages and required native inventory passed |
+
+The matched trial used source `cfb7ffa` and fixture/reference artifact
+`15871259275`. Its Linux comparison checks each successful role even when
+another role lacks tested products. GitHub canceled the first individual
+macOS 26 preset request before assigning a runner. Attempt 4 requests
+that role on the same label with the same fixture publication. The bounded
+Dev diagnosis used its own workflow and fixtures. [Matched trial and comparison](https://github.com/RecastIR/forge/actions/runs/47396065858) · [Production gate](https://github.com/RecastIR/forge/actions/runs/47396039419/job/145292689081)
+
+Production therefore keeps Dev, Sanitize, and combined presets/quality on
+`macos-26` with Apple Clang 21. Retain the existing Linux ARM64 quality
+allocation. Repeat the matched qualification when a shared Xcode, SDK,
+LLVM distribution or deployment target changes. A periodic full run during
+a quiet window can detect hosted-image drift. Run it manually until the
+team has a capacity budget for a schedule. A separately built, RTTI-enabled LLVM package
+would have a new distribution identity and require its own dependency,
+behavioral and cache qualification.
+
+A local check of the six existing Linux-owned units used native Apple
+Silicon and Ubuntu ARM64, the pinned analyzer, and the CI.3b style base
+`dfadbb84` for both phases. All first-party preprocessing inputs and
+their contents matched. The six units produced 129 identical diagnostic
+and note records in the whole phase and zero in the changed-line phase.
+The source fingerprint includes the host policy and combined quality
+action. An unqualified macOS analysis environment runs the complete native
+inventory. [Testing and configuration](../testing.md#hosted-macos-runners)
+
+A supplemental comparison used the macOS 15 matched Dev bundle and the
+production macOS 26 Dev bundle. Their source trees were identical
+(`86664830286a966a613f41c7367af7670d419b9d`), with separately published
+fixture artifacts. All 80 Release PEs, 160 raw Wine reference streams,
+248 saved native streams, 80 classified fixture outcomes, 26 negative
+outcomes and the 45-test inventory with full oracle output matched.
+The independently built Wine images had different local image IDs. The
+selected compiler, SDK and deployment target also differed between the
+two hosts. [macOS 15 producer](https://github.com/RecastIR/forge/actions/runs/47396065858/job/145263296935) · [Production macOS 26 producer](https://github.com/RecastIR/forge/actions/runs/47396039419/job/145263492575)
+
+### Four allocations versus three
+
+| Stage (seconds) | Four, first CI.3b | Three, first CI.3e | Three, corrected CI.3e |
+|---|---:|---:| ---: |
+| Native setup, Dev / Sanitize | 66.4 / 66.3 | 78.8 / 87.3 | 68.2 / 64.7 |
+| Native setup for presets and macOS quality | 68 + 60 | 62 shared | 68 shared |
+| Release and Xcode preset verification | 455 | 464 | 442 |
+| macOS lint database / clang-tidy | 6.2 / 219.1 | 5.9 / 245.5 | 5.3 / 242.4 |
+| Linux lint database / clang-tidy | 1.5 / 26.5 | 1.5 / 13.2 | 0.8 / 14.6 |
+| Dev configure / build / CTest | 6.4 / 200.3 / 419.8 | 7.4 / 201.3 / 350.2 | 15.8 / 127.0 / 438.4 |
+| Sanitize configure / build / CTest | 11.1 / 143.4 / 628.5 | 7.7 / 208.2 / 914.0 | 5.8 / 176.5 / 755.0 |
+| Debug / Release / negative differential | 188 / 54 / 137 | 294 / 47 / 129 | 312 / 61 / 126 |
+| Allocated macOS seconds, presets plus quality | 839 | 799 | 781 |
+| Allocated macOS seconds, all roles | 2,833 | 3,206 | 3,013 |
+| Peak allocated macOS jobs | 4 | 3 | 3 |
+| Wall time through first gate | 21m 53s | 30m 26s | 25m 45s |
+| Wall time through passing gate | 21m 53s | 35m 13s | 31m 25s |
+
+These measurements use Actions step timestamps for provisioning and the
+published timing receipts for build, test and analysis. First candidate preset
+times were 175 s for Release, 181 s for Xcode Debug and 108 s for the
+Xcode Release build and CTest. Independent Linux quality analyzed six units.
+The combined runner used image `20261123.0526.1` with the same OS build as
+`20261130.0538.1`. Its native ownership safeguard analyzed all 101 units.
+The first CI.3b candidate also analyzed all 101. [Candidate jobs and receipts](https://github.com/RecastIR/forge/actions/runs/47389669430/attempts/1)
+
+Dev, Sanitize and presets waited 303, 4 and 2 s from job creation to start.
+The baseline's corresponding waits were 3, 3 and 8 s, with 8 s for the
+fourth quality allocation. Sequential co-location saved an allocation,
+66 s of provisioning and 40 s of allocated preset/quality time in this
+pair. Longer Sanitize execution accounted for much of the overall increase.
+In the baseline, Sanitize and Dev’s Wine reference consumer finished in
+the same second. In the candidate, fixture production, Sanitize including
+Debug differential, then the aggregate determined the first gate time.
+The 799 s combined job finished before either native job. Overlapping preset
+builds and three lint workers would share three vCPUs and 7 GiB without
+shortening this observed path. Retain the sequential arrangement.
+
+The first candidate gate rejected one failed Linux `crt_vfprintf` observation.
+Wine reported loader startup error `0x0000054f` before the capture parent
+reported the large vfprintf case. A targeted Linux rerun consumed the same
+verified inputs and passed. The second gate accepted the earlier native,
+preset, Linux quality and differential producer artifacts, with zero new
+macOS allocations. Keep the extra elapsed time separate from the cost of
+the original macOS work. [Passing partial rerun](https://github.com/RecastIR/forge/actions/runs/47389669430/attempts/2)
+
+The [corrected candidate](https://github.com/RecastIR/forge/actions/runs/47396039419/attempts/1)
+waited 4 s each for Dev and Sanitize and 303 s for presets. Fixtures,
+Sanitize and the gate again determined the critical path. Its separate
+Wine parent exited 1 before reporting CRT stream case 04, with empty
+stderr. The same producer and gate passed on a targeted replay. Both
+three-allocation samples used fewer preset/quality runner-seconds than
+the four-allocation baseline and more total macOS runner-seconds than
+the first CI.3b sample. The observations support the smaller capacity
+budget. They establish neither an end-to-end speedup nor improved
+availability from switching labels. [Corrected candidate partial rerun](https://github.com/RecastIR/forge/actions/runs/47396039419/attempts/2)
+
+A deliberate third attempt reran only `macos-presets` and its dependent
+gate. The combined runner waited 304 s, ran 764 s, and published five
+successful preset/layout outcomes and a successful lint receipt in
+`quality-presets-a3` (artifact `15879840942`). The gate reopened it with
+the first attempt’s Dev and Sanitize receipts (`15876632310` and
+`15873359218`), all three first-attempt differential suites, and the
+original Windows inputs (`15871909050`). The third gate passed. The
+table ends at the first passing gate and excludes this verification-only
+allocation. [Mixed-attempt gate](https://github.com/RecastIR/forge/actions/runs/47396039419/job/145292689081)
+
+### Verification and limitations
+
+Both full native configurations passed locally under the network-denying
+macOS sandbox, 45/45 each, with all three deterministic CTest streams equal.
+The recovered Unicorn stream was 1,169 bytes. The original CTest default had
+clipped it at 1,024 bytes. Native publication and aggregate verification now
+reject a clipped oracle. An earlier three-worker local run timed out in
+`guest_stack`. The same case passed in isolation and in both one-worker suites.
+The hosted worker budgets remain separately exercised. The 35 coverage tests,
+four worker-qualification tests, actionlint, formatting and native clang-tidy
+passed. Injecting a Release or Xcode Debug failure into the preset wrapper
+produced a failing exit and the remaining runnable stage outcomes. The
+focused independent review also replayed the old clipped receipt
+and independently inspected the 124 saved Release executables.
+
+The Dev inventories include guest stack and image memory, checked memory,
+indirect control flow, the service ABI, process and console tests, plus native
+publication and the Unicorn differential oracle. The executable and process
+tests exercise VirtualQuery, VirtualProtect, dynamic TLS, critical sections
+and CRT stream behavior. For enabled Release functions the cross-host checker
+reopens each baseline and O2 observation and compares exit status, stdout and
+stderr to the same verified PE/Wine reference. It checks the ARM64 header and
+`LC_BUILD_VERSION` in every published native variant. The two
+known blocked exit-status cases and reference-only cases retain their existing
+classifications. Producer receipts carry runtime archive and helper hashes
+for provenance. The binary hashes can differ across hosts.
+
 ## Next stages (projections, not measured gains)
 
 | Priority | Opportunity | Possible wall saving | Extra runner use | Isolation, evidence, complexity, risk |

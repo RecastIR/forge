@@ -14,7 +14,7 @@ MANIFEST = Path("cmake/analysis-owners.json")
 NATIVE_CLASSIFICATIONS = {"platform-sensitive", "Darwin-specific", "unqualified"}
 DEFINITION_PATHS = (".clang-tidy", "CMakePresets.json", "Makefile", "conanfile.py", "conan.lock", "requirements-build.txt",
                     ".github/workflows/ci.yml", ".github/actions/llvm/action.yml",
-                    ".github/actions/native-setup/action.yml", "cmake/lint.py", "cmake/lint_scope.py",
+                    ".github/actions/native-setup/action.yml", ".github/actions/presets-quality/action.yml", "cmake/ci_host.py", "cmake/lint.py", "cmake/lint_scope.py",
                     "cmake/style.py", "cmake/workflow.py")
 
 
@@ -173,4 +173,10 @@ def phases(units, changes):
 
 if __name__ == "__main__":
     # Used by the Linux job to provision the database only when it owns analysis.
-    print(len(qualified_portable(ownership(first_party_units()))))
+    import argparse
+    from ci_host import LINUX_ANALYSIS_IMAGE
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--hosted-linux", action="store_true")
+    hosted = parser.parse_args().hosted_linux
+    eligible = not hosted or os.getenv("ImageVersion") == LINUX_ANALYSIS_IMAGE
+    print(len(qualified_portable(ownership(first_party_units()))) if eligible else 0)

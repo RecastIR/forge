@@ -22,13 +22,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "cmake"))
 from lint_scope import (expected_variants, first_party_units, owned_units, ownership, phases,
                         qualified_portable, verify_variants)
 from style import changed_sources, comparison_base
+from ci_host import LINUX_ANALYSIS_IMAGE, PRODUCTION, qualified_analysis_pair
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+import host_evidence
 
 STATUSES = ("passed", "failed", "error", "reference_only", "blocked")
 JOB_STAGES = {
     "macos-dev": ("debug", "dev_oracles"),
     "macos-sanitize": ("sanitize", "sanitize_oracles"),
     "macos-presets": ("release", "xcode_debug", "xcode_release_build", "xcode_release_ctest", "layout"),
-    "quality-macos": ("lint",),
     "quality-linux": ("formatting",),
     "windows-fixtures": ("build", "capture", "wine_tests"),
     "dynamic-tls-windows": ("oracle",),
@@ -219,7 +221,7 @@ def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_fo
 
 def aggregate(run_id, revision, jobs, *, suite_root=diff.SUITE, binaries=diff.BINARIES,
               references=diff.REFERENCES, output=diff.OUTPUT, negative_output=None,
-              producers=None, prerequisite_errors=()):
+              producers=None, prerequisite_errors=(), configs=diff.CONFIGS):
     report = dict(schema_version=1, revision=revision, run_id=run_id, target=diff.TARGET, jobs=jobs,
                   fixture_count=0, enabled_case_count=0, gate="failed", configurations={}, cases=[],
                   errors=list(prerequisite_errors))
@@ -254,7 +256,7 @@ def aggregate(run_id, revision, jobs, *, suite_root=diff.SUITE, binaries=diff.BI
         errors.append(str(error))
 
     names = {m.case["id"] for m in catalog}
-    for config in diff.CONFIGS:
+    for config in configs:
         producer = producers[config] if producers is not None else None
         stage_run = producer.run_id if producer else run_id
         folder = output / config
@@ -351,11 +353,11 @@ def markdown(report):
     return "\n".join(lines) + "\n"
 
 
-def verify_analysis(path, expected, platform, base, current, revision):
+def verify_analysis(path, expected, platform, base, current, revision, expected_run):
     report = diff.read_json(path)
     run_id = field(report, "run_id", str)
     producer = RUN_ID.fullmatch(run_id)
-    require(current and producer and current[1] == producer[1] and int(producer[2]) <= int(current[2])
+    require(run_id == expected_run and current and producer and current[1] == producer[1] and int(producer[2]) <= int(current[2])
             and current[3] == producer[3] == revision == report.get("revision"),
             "stale analysis run or revision")
     require(report.get("complete") is True and report.get("scope") == "owned"
@@ -373,14 +375,14 @@ def verify_analysis(path, expected, platform, base, current, revision):
                 f"failed {phase} analysis worker")
 
 
-def analysis_plan():
+def analysis_plan(force_native=False, linux_qualified=True):
     base = comparison_base()
     changes = changed_sources(base)
     owners = ownership(first_party_units())
-    portable = qualified_portable(owners)
+    portable = qualified_portable(owners) if linux_qualified else set()
     plan = {}
     for job, system in QUALITY_PLATFORMS.items():
-        units = owned_units(owners, portable, system, base, changes)
+        units = owned_units(owners, set() if force_native and system == "Darwin" else portable, system, base, changes)
         plan[job] = dict(phases={phase: {str(path) for path in inputs}
                                  for phase, inputs in phases(units, changes).items()},
                          variants=expected_variants(owners, units))
@@ -419,7 +421,14 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
                 errors.append(f"{job}: {name}={outcome}")
 
     try:
-        base, expected_quality = quality_plan if quality_plan is not None else analysis_plan()
+        if quality_plan is None:
+            host = host_evidence.read(quality_root / "macos" / "producer.json")["host"]
+            linux_outputs = field(field(needs, "quality-linux", dict), "outputs", dict)
+            linux_image = linux_outputs.get("linux_image")
+            base, expected_quality = analysis_plan(force_native=not qualified_analysis_pair(host, linux_image),
+                                                   linux_qualified=linux_image == LINUX_ANALYSIS_IMAGE)
+        else:
+            base, expected_quality = quality_plan
     except (*INVALID, subprocess.CalledProcessError, SystemExit) as error:
         errors.append(f"invalid quality analysis plan: {error}")
         base, expected_quality = "", {key: {"phases": {"whole": set()}} for key in QUALITY_PLATFORMS}
@@ -472,8 +481,34 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
     fixture_artifact = artifact_id("windows-fixtures", "fixture_artifact_id")
     seen_artifacts = {fixture_artifact}
     current = RUN_ID.fullmatch(current_run)
+    labels = (needs.get("runners") or {}).get("outputs") or {}
+    hosts = {}
+    for role in PRODUCTION:
+        job = f"macos-{role}"
+        label = labels.get(role)
+        run_id = outputs[job].get("evidence_run_id", "")
+        producer = RUN_ID.fullmatch(run_id) if isinstance(run_id, str) else None
+        try:
+            require(needs["runners"]["result"] == "success" and label in PRODUCTION[role],
+                    f"unqualified {role} runner: {label}")
+            require(current and producer and current[1] == producer[1] and int(producer[2]) <= int(current[2])
+                    and current[3] == producer[3] == revision, "invalid host evidence run ID")
+            if role == "presets":
+                lint = outputs[job].get("lint_outcome")
+                require(lint == "success", f"lint={lint}")
+                folder = quality_root / "macos"
+            else:
+                artifact = artifact_id(job, "native_artifact_id")
+                require(artifact and artifact not in seen_artifacts, "invalid or duplicate native artifact ID")
+                seen_artifacts.add(artifact)
+                folder = quality_root / role
+            hosts[role] = host_evidence.verify(folder, role, label, PRODUCTION[role][label], run_id, revision,
+                                               tools=native_tools.get(job), stages=stages[job])
+        except INVALID as error:
+            errors.append(f"{job}: {error}")
+
     for name, system in QUALITY_PLATFORMS.items():
-        job = f"quality-{name}"
+        job = "macos-presets" if name == "macos" else "quality-linux"
         expected = expected_quality[name]
         if not expected["phases"]["whole"]:
             if name == "macos":
@@ -484,7 +519,8 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
             errors.append(f"{job}: duplicate artifact ID {artifact}")
         seen_artifacts.add(artifact)
         try:
-            verify_analysis(quality_root / name / "analysis.json", expected, system, base, current, revision)
+            verify_analysis(quality_root / name / "analysis.json", expected, system, base, current, revision,
+                            outputs[job].get("evidence_run_id"))
         except INVALID as error:
             errors.append(f"{job}: {error}")
 
@@ -510,6 +546,7 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
 
     report = aggregate(current_run, revision, jobs, negative_output=negative_output, producers=producers,
                        prerequisite_errors=errors, **paths)
+    report["hosts"] = hosts
     report["job_stages"] = stages
     if matching_inputs:
         report["executable_inputs_sha256"] = producer_inputs

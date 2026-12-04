@@ -88,7 +88,12 @@ native_tests() (
     if test -f "$result"; then unlink "$result"; fi
     name=$preset
     if test "$name" = dev; then name=debug; fi
-    stage "$name" make test PRESET="$preset" BUILD_TESTING=ON CTEST_ARGS="--output-junit \"$result\""
+    ctest_args="--test-output-size-passed 1048576 --output-junit \"$result\""
+    if test "${FORGE_MACOS_TOOLCHAIN:-}" = matched; then
+        # Preserve JUnit and continue other cases if a qualification runtime stalls.
+        ctest_args="$ctest_args --timeout 900"
+    fi
+    stage "$name" make test PRESET="$preset" BUILD_TESTING=ON CTEST_ARGS="$ctest_args"
     stage "${preset}_oracles" python3 -B tools/native_oracles.py "$result"
 )
 
@@ -111,14 +116,26 @@ case "$1" in
     check_layout ;;
 --native-presets)
     require_native
-    stage release make test PRESET=release CTEST_ARGS='-R ^cli$$'
-    stage xcode_debug make test PRESET=xcode CONFIG=Debug CTEST_ARGS='-R ^cli$$'
-    test -x "$BUILD_ROOT/xcode/Debug/forge"
-    # Both configurations use the tree configured by the Xcode Debug check.
-    stage xcode_release_build cmake --build "$BUILD_ROOT/xcode" --config Release
-    stage xcode_release_ctest ctest --test-dir "$BUILD_ROOT/xcode" --output-on-failure --no-tests=error -C Release -R '^cli$'
-    test -x "$BUILD_ROOT/xcode/Release/forge"
-    stage layout check_layout ;;
+    status=0
+    if test "${FORGE_RELEASE_PROVISION:-success}" = success; then
+        stage release make test PRESET=release CTEST_ARGS='-R ^cli$$' || status=1
+    else
+        status=1
+    fi
+    if test "${FORGE_XCODE_PROVISION:-success}" = success; then
+        stage xcode_debug make test PRESET=xcode CONFIG=Debug CTEST_ARGS='-R ^cli$$' || status=1
+        test -x "$BUILD_ROOT/xcode/Debug/forge" || status=1
+        if stage xcode_release_build cmake --build "$BUILD_ROOT/xcode" --config Release; then
+            stage xcode_release_ctest ctest --test-dir "$BUILD_ROOT/xcode" --output-on-failure --no-tests=error -C Release -R '^cli$' || status=1
+            test -x "$BUILD_ROOT/xcode/Release/forge" || status=1
+        else
+            status=1
+        fi
+    else
+        status=1
+    fi
+    stage layout check_layout || status=1
+    exit "$status" ;;
 --references)
     docker info >/dev/null || { echo "Start a Docker engine with Linux amd64 support for the pinned MinGW and Wine images." >&2; exit 1; }
     python3 -B "$suite/manifests.py"

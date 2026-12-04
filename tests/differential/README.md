@@ -264,12 +264,14 @@ FORGE_DIFF_JOBS=4 ./tools/test-forge.sh --differential-release
 
 Debug uses Sanitize Forge and Xcode. Hosted Release and ordinary negative tests use Dev Forge and the pinned Ninja generator. Local Release and negative stages respect `CMAKE_GENERATOR` and default to Unix Makefiles. The negative suite runs once in the full command, uses Dev Forge with both contract helpers and guest fixture configurations, and includes explicit Xcode and Unix Makefiles probes. The full command gives all three stages one local run ID and reconciles their reports.
 
-PRs into `main` and pushes to `main` start presets and the Linux fixture producer together. Dev and Sanitize become eligible for macOS 26 ARM64 runners when the fixture producer finishes. A newer commit cancels the superseded run for the same PR.
+PRs into `main` and pushes to `main` start runner selection, Linux quality and the Linux fixture producer independently. A validated runner selection releases presets. Dev and Sanitize become eligible after selection and the fixture job finish. A newer commit cancels the superseded run for the same PR.
 
 | Job | Produces or verifies |
 | --- | --- |
+| `runners` | On Ubuntu ARM64, validates the requested labels against each role’s admitted toolchains and records the image used for Linux ownership selection. |
+| `quality-linux` | Checks whole-tree formatting and runs clang-tidy for qualified Linux-owned units. |
 | `macos-dev` and `macos-sanitize` | Each runs its full CTest suite with outbound networking disabled, checks the mandatory JUnit oracles, and publishes the tested Forge executable and both contract helpers with their SHA-256 digests. Dev then runs Release and the negatives. Sanitize runs Debug independently. The differential stages reuse the tested tools and provisioned LLVM on their native runners. |
-| `macos-presets` | Runs formatting and clang-tidy, builds Release and both Xcode configurations, runs their CLI smoke tests with fixture setup, and checks the build layout. |
+| `macos-presets` | Runs macOS-owned clang-tidy, builds Release and both Xcode configurations, runs their CLI smoke tests with fixture setup, and checks the build layout. |
 | `windows-fixtures` | On Linux amd64, builds each Windows configuration twice, checks PE reproducibility, captures Wine behavior and tests the capture boundaries. Publishes the exports and references together. |
 | `windows-integer-reference` | On Windows Server 2022, runs the producer’s CMP16mi PE and the noninteractive legacy CRT application-type probes. Verifies the application-type PE hashes against the producer manifest and records the system CRT identity, exit status and stream bytes. |
 | `legacy-windows-capture` | macOS selects CRT and VirtualQuery captures before native tests, then packages each selected PE set even after a later native test failure. Independent Windows Server 2022 steps verify the producer digests, check the x64 SDK layout and upload available observations after comparison failures. |
@@ -281,7 +283,7 @@ PRs into `main` and pushes to `main` start presets and the Linux fixture produce
 
 The gate requires the Wine stages `matherr_wine`, `executable_reference`, `crt_abort`, `crt_streams`, and `crt_vfprintf` to succeed. It also requires the Windows math-error oracle stage `oracle`, the Windows `math_registration` stage, and the `amsg_exit` stage. The fatal CRT stage verifies the original executable probes and full error-ID sweep against the historical Windows summary and publishes only structured evidence. Retrieve `executable-reference-inputs` from the run to inspect the full PE set and its checksums.
 
-The gate uses each stage's artifact ID from the producer's job outputs. Every suite records the workflow run, producing attempt, checked-out revision, Windows input artifact ID and tool digests. Each positive case and native variant must match its own configuration's run ID. The gate checks the expected suite index against the result files, reopens both IR variants and their saved streams, and requires every discovered negative test to have one passing result. Reference-only and blocked cases still require validated inputs and their expected classification.
+The gate independently verifies the combined preset outcomes, macOS analysis inventory and native CTest producer receipts. The gate uses each stage's artifact ID from the producer's job outputs. Every suite records the workflow run, producing attempt, checked-out revision, Windows input artifact ID and tool digests. Each positive case and native variant must match its own configuration's run ID. The gate checks the expected suite index against the result files, reopens both IR variants and their saved streams, and requires every discovered negative test to have one passing result. Reference-only and blocked cases still require validated inputs and their expected classification.
 
 GitHub can reuse successful jobs from earlier attempts of the same run and revision. A gate-only rerun reopens those artifacts, and a Sanitize rerun pairs fresh Debug evidence with reused Release and negative evidence. Expired evidence fails the gate and requires rerunning its producer. If fixture production fails, native verification still runs. A Release failure still allows the negative suite and reference consumers with the required inputs to run. Dev's reference consumers can start when the entire Dev job finishes.
 
@@ -299,7 +301,7 @@ For a new enabled case, add its function contract to `cases.json` and add a matc
 
 ### CI timing and worker selection
 
-Forge CI caps `macos-dev` at 55 minutes, `macos-presets` at 35, and `macos-sanitize` at 65. Within the native suite, CTest allows five minutes for `native_console` with ASan and UBSan enabled.
+Forge CI caps `macos-dev` at 55 minutes, `macos-presets` at 40, and `macos-sanitize` at 65. Within the native suite, CTest allows five minutes for `native_console` with ASan and UBSan enabled.
 
 Each stage artifact contains `stages.tsv` with elapsed time and exit status. The differential summary also gives cumulative worker time for reference validation, analysis, lifting, configuration, the native target build, execution and comparison. It records configuration and build invocation counts and process CPU time. The negative runner prints each mandatory test duration and its suite CPU time. Cumulative times overlap when workers run concurrently. See the [CI performance audit](../../docs/research/ci-performance-audit.md#ci2-differential-execution) for the workflow timing method.
 

@@ -18,7 +18,7 @@ runs:
       if: ${{ !cancelled() }}
       uses: actions/upload-artifact@v4
       with:
-        name: ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-1
+        name: ${{ env.FORGE_ARTIFACT_PREFIX }}ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-1
         path: ${{ env.EVIDENCE_DIR }}/round-${{ inputs.round }}/jobs-1/
         if-no-files-found: warn
         retention-days: 30
@@ -26,7 +26,7 @@ runs:
       if: ${{ !cancelled() && contains(format(',{0},', env.WORKERS), ',2,') }}
       uses: actions/upload-artifact@v4
       with:
-        name: ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-2
+        name: ${{ env.FORGE_ARTIFACT_PREFIX }}ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-2
         path: ${{ env.EVIDENCE_DIR }}/round-${{ inputs.round }}/jobs-2/
         if-no-files-found: warn
         retention-days: 30
@@ -34,7 +34,7 @@ runs:
       if: ${{ !cancelled() && contains(format(',{0},', env.WORKERS), ',3,') }}
       uses: actions/upload-artifact@v4
       with:
-        name: ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-3
+        name: ${{ env.FORGE_ARTIFACT_PREFIX }}ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-3
         path: ${{ env.EVIDENCE_DIR }}/round-${{ inputs.round }}/jobs-3/
         if-no-files-found: warn
         retention-days: 30
@@ -42,7 +42,7 @@ runs:
       if: ${{ !cancelled() && contains(format(',{0},', env.WORKERS), ',4,') }}
       uses: actions/upload-artifact@v4
       with:
-        name: ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-4
+        name: ${{ env.FORGE_ARTIFACT_PREFIX }}ctest-${{ env.PRESET }}-round-${{ inputs.round }}-jobs-4
         path: ${{ env.EVIDENCE_DIR }}/round-${{ inputs.round }}/jobs-4/
         if-no-files-found: warn
         retention-days: 30

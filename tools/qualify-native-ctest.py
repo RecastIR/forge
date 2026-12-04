@@ -19,13 +19,12 @@ import threading
 import time
 from xml.etree import ElementTree
 
-from native_oracles import missing_oracles
+from native_oracles import BEHAVIOR_TESTS, junit_evidence
 
 
 ROOT = Path(__file__).resolve().parents[1]
 OFFLINE = ["/usr/bin/sandbox-exec", "-p", '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))']
 SANITIZER = re.compile(r"AddressSanitizer|UndefinedBehaviorSanitizer|LeakSanitizer|runtime error:", re.IGNORECASE)
-BEHAVIOR_TESTS = ("codegen", "native", "differential")
 TRIAL_TIMEOUT = 25 * 60
 OBSERVATION_ERRORS = (OSError, subprocess.SubprocessError, ValueError)
 MEASUREMENT_ERRORS = OBSERVATION_ERRORS + (RuntimeError,)
@@ -216,7 +215,7 @@ def reap_trial(process):
 def run_ctest(build, evidence, workers):
     result = evidence / "required-tests.xml"
     command = OFFLINE + ctest_command(build) + ["--parallel", str(workers), "--verbose", "--output-on-failure",
-                                               "--output-junit", str(result)]
+                                               "--test-output-size-passed", "1048576", "--output-junit", str(result)]
     measurements = {"command": command, "workers": workers, "process_samples": 0, "sample_errors": [],
                     "peak_rss": {"rss_kib": 0}, "timed_out": False}
     measurements["memory_before"] = record_memory(measurements)
@@ -253,19 +252,6 @@ def run_ctest(build, evidence, workers):
     return measurements
 
 
-def junit_evidence(path):
-    cases = ElementTree.parse(path).findall(".//testcase")
-    return {
-        "cases": sorted(([
-            test.attrib["name"], test.get("status"), test.find("failure") is not None,
-            test.find("skipped") is not None, test.find("error") is not None,
-        ] for test in cases), key=lambda case: case[0]),
-        "behavior": {test.attrib["name"]: test.findtext("system-out") for test in cases
-                     if test.attrib["name"] in BEHAVIOR_TESTS},
-        "missing_oracles": missing_oracles(cases),
-    }
-
-
 def trial_dir(evidence, round_id, workers):
     return evidence / f"round-{round_id}" / f"jobs-{workers}"
 
@@ -293,7 +279,7 @@ def measure(build, evidence, round_id, order):
         write_json(trial / "build-identity.json", build_identity(build))
         try:
             observation = junit_evidence(trial / "required-tests.xml")
-        except (OSError, ElementTree.ParseError, KeyError) as error:
+        except (OSError, ElementTree.ParseError, KeyError, ValueError) as error:
             observation = {"junit_error": str(error)}
         observation["metadata"] = capture(OFFLINE + [str(build / "forge"), "inspect",
                                                       str(fixture_root / "metadata.exe"), "--strict"], timeout=30)

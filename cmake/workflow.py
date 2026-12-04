@@ -192,7 +192,7 @@ def provision(action, name, generator, configs, directory, identity):
                if s.startswith("conan=="))
     if not shutil.which("conan") or output("conan", "--version") != f"Conan version {pin}":
         raise ValueError("Activate the build environment and run python -m pip install -r requirements-build.txt.")
-    apple = PROFILES / "macos-arm64-appleclang"
+    apple = PROFILES / (ENV.get("FORGE_APPLE_PROFILE") or "macos-arm64-appleclang")
     linux = platform.system() == "Linux"
     if linux and (name != "lint" or platform.machine() != "aarch64"):
         raise ValueError("Linux provisioning supports the native arm64 lint preset.")

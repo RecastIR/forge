@@ -17,7 +17,7 @@
       "compiler/src/pe/image.h",
       "compiler/src/pe/input.h"
     ],
-    "sha256": "cf3addfaec60f6ead2c3be00e275d5bc5370fe3f42e7b3879d965b6a7258b30c"
+    "sha256": "739d378ed098d00bdac596dbd06be688191b5c8832c14242b2ab4c249b456cd4"
   },
   "cli/src/commands/analyze.cpp": "unqualified",
   "cli/src/commands/inspect.cpp": "unqualified",
@@ -43,7 +43,7 @@
       "cli/src/parsing.h",
       "cli/src/report.h"
     ],
-    "sha256": "7e3931662eb323658b05240e48e002049890a9b700506e45500d59003425ea8e"
+    "sha256": "314e03e0005d2749f3477cc2e7a4e82856a60e73fc5bf1b4990506b19e940b99"
   },
   "cli/src/report.cpp": {
     "classification": "portable",
@@ -56,7 +56,7 @@
       "compiler/src/pe/image.h",
       "compiler/src/pe/input.h"
     ],
-    "sha256": "1b0aa5ed046905b733be11dc447cb3dc9a50174264a58566d3548be04650865b"
+    "sha256": "f4db6770784bcbd8f66c6ab2f82e79f379c0002109927a9dded760651b261081"
   },
   "compiler/src/analysis/analysis.cpp": "platform-sensitive",
   "compiler/src/analysis/exception_scope.cpp": "unqualified",
@@ -66,7 +66,7 @@
       "compiler/src/diagnostic.h",
       "compiler/src/diagnostics.def"
     ],
-    "sha256": "dd900ec8952e9cba06fbbab3a27c0b88620324940e0550a415732b542a193ffa"
+    "sha256": "06a7981dc89be3c6cfae8b16ee7eac032787c20e8cf488d4bd9faa4af5b8df5f"
   },
   "compiler/src/lift/address_fact.cpp": "platform-sensitive",
   "compiler/src/lift/bounded_table.cpp": "platform-sensitive",
@@ -86,7 +86,7 @@
     "headers": [
       "compiler/src/lift/integer.h"
     ],
-    "sha256": "5c906a8797fd14d1c764a6412cdd339739b4a2a90b2a292bdfeecaa73c62a6b9"
+    "sha256": "b0ccf74ea7796f3899f3d6d8444bf24b025b4fcf88e83dc4e02c4de3623eb4d9"
   },
   "compiler/src/lift/jump_table.cpp": "platform-sensitive",
   "compiler/src/lift/leaf_recovery.cpp": "platform-sensitive",
@@ -183,7 +183,7 @@
     "headers": [
       "compiler/src/lift/asm_info.h"
     ],
-    "sha256": "6721f5ba3419943adc0ded2ec01439983995ec274fc092b97958c6ec15812e77"
+    "sha256": "1a682d9c768a50a6e5697ea031c1aba1ea9962c60816cad7c22a97ba3cb9f358"
   },
   "tests/unit/executable.cpp": "unqualified",
   "tests/unit/input.cpp": "platform-sensitive",
