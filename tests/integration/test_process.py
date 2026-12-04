@@ -1,5 +1,4 @@
 """Run the single compiled process artifact against fresh, simultaneously registered instances."""
-import json
 from pathlib import Path
 import platform
 import struct
@@ -7,6 +6,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+
+from native_inputs import FixtureMetadata, verified_variants
 
 from pe_layout import Layout
 
@@ -19,6 +20,7 @@ ENTRY_RSP = STACK_END - 40
 READ, WRITE = 1, 2
 OVERFLOW, UNMAPPED, PERMISSION, STACK = 1, 2, 3, 4
 R6008 = expected_fatal_message(8)
+METADATA = FixtureMetadata(FIXTURES, FORGE)
 
 
 def run(*args):
@@ -33,7 +35,7 @@ class ProcessExecution(unittest.TestCase):
     def exercise(self, image, entry, cases, *, base=None, imports=(), probe=False, fail_get=False,
                  partial_store=False, probe_app_type=False, section_mode=None, expected_stderr=None):
         pe = (Path(FIXTURES) / image).with_suffix(".exe")
-        module = json.loads(run(FORGE, "inspect", pe, "--format", "json"))["modules"][0]
+        _, module = METADATA.read(pe)
         pe_entry = int(module["entry_point_rva"], 16)
         exports = {n: int(e["rva"], 16) for e in module.get("exports", []) for n in e["names"]}
         rva = pe_entry if entry is None else exports[entry]
@@ -55,11 +57,8 @@ class ProcessExecution(unittest.TestCase):
                 self.assertIn("call void @forge_rt_report_scalar_boundary(", ir)
                 ir = ir.replace("@forge_rt_report_scalar_boundary(", "@probe_stos_fault(")
             source.write_text(ir)
-            optimized = source.with_suffix(".o2.ll")
-            run(OPT, "-S", "-passes=default<O2>", source, "-o", optimized)
-            for variant in (source, optimized):
+            for variant in verified_variants(OPT, source):
                 with self.subTest(image=image, entry=entry, mode=variant.name):
-                    run(OPT, "-passes=verify", "-disable-output", variant)
                     obj, exe = variant.with_suffix(".o"), variant.with_suffix(".exe")
                     run(LLC, "-filetype=obj", variant, "-o", obj)
                     run(*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe)
@@ -116,7 +115,7 @@ class ProcessExecution(unittest.TestCase):
         self.exercise("add", None, [(23, 47, "return 70"), (0, 0, "return 0"),
                                     (-1, 0, f"return {2**64-1}")])
         pe = Path(FIXTURES) / "add.exe"
-        module = json.loads(run(FORGE, "inspect", pe, "--format", "json"))["modules"][0]
+        _, module = METADATA.read(pe)
         # Even an addition with no stack operations reserves the whole PE in managed mode.
         invalid = subprocess.run([LIFT, "--emit-process", pe, module["entry_point_rva"], "0x70000000"],
                                  capture_output=True, text=True, timeout=10)
@@ -130,7 +129,7 @@ class ProcessExecution(unittest.TestCase):
 
     def test_scalar_faults(self):
         pe = Path(FIXTURES) / "image.exe"
-        module = json.loads(run(FORGE, "inspect", pe, "--format", "json"))["modules"][0]
+        _, module = METADATA.read(pe)
         literal = next(s for s in module["sections"] if s["name"] == ".literal")
         start = int(module["image_base_va"], 16) + int(literal["rva"], 16)
         end = start + literal["virtual_size"]
@@ -167,7 +166,7 @@ class ProcessExecution(unittest.TestCase):
 
     def test_atomic_access_contract(self):
         pe = Path(FIXTURES) / "stack.exe"
-        module = json.loads(run(FORGE, "inspect", pe, "--format", "json"))["modules"][0]
+        _, module = METADATA.read(pe)
         section = next(section for section in module["sections"] if section["name"] == ".rdata")
         address = int(module["image_base_va"], 16) + int(section["rva"], 16)
         self.exercise("stack", "atomic_readonly", [(address, 1, memory(address, READ | WRITE, PERMISSION))])
@@ -175,7 +174,7 @@ class ProcessExecution(unittest.TestCase):
 
     def test_dynamic_memcpy(self):
         pe = Path(FIXTURES) / "crt-service-buffers.exe"
-        module = json.loads(run(FORGE, "inspect", pe, "--format", "json"))["modules"][0]
+        _, module = METADATA.read(pe)
         base = int(module["image_base_va"], 16)
         sections = {s["name"]: base + int(s["rva"], 16) for s in module["sections"]}
         src, dst = sections[".payload"], sections[".sink"]
@@ -188,7 +187,7 @@ class ProcessExecution(unittest.TestCase):
 
     def test_scalar_crosses_image_intervals(self):
         source = Path(FIXTURES) / "image.exe"
-        module = json.loads(run(FORGE, "inspect", source, "--format", "json"))["modules"][0]
+        _, module = METADATA.read(source)
         sections = {s["name"]: s for s in module["sections"]}
         left = int(sections[".literal"]["rva"], 16)
         right = int(sections[".mutable"]["rva"], 16)
@@ -259,7 +258,7 @@ class ProcessExecution(unittest.TestCase):
 
     def test_cmp16mi_read_boundaries(self):
         source = Path(FIXTURES) / "executable-cmp16mi.exe"
-        module = json.loads(run(FORGE, "inspect", source, "--format", "json"))["modules"][0]
+        _, module = METADATA.read(source)
         sections = {s["name"]: s for s in module["sections"]}
         left, right = (int(sections[name]["rva"], 16) for name in (".worda", ".wordb"))
         base = int(module["image_base_va"], 16)

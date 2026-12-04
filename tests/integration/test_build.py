@@ -42,9 +42,18 @@ class BuildCase(unittest.TestCase):
         for key in ("MAKEFLAGS", "MFLAGS", "MAKEOVERRIDES", "LLVM_DIR", "LLVM_CONFIG", "CMAKE_ARGS", "CONFIG",
                     "BUILD_TESTING", "SANITIZE", "BUILD_DIR", "BUILD_ROOT", "FORGE_PRESET",
                     "FORGE_BUILD_ROOT", "PRESET", "WITH_CLI", "CACHE_ONLY", "CMAKE_TOOLCHAIN_FILE",
-                    "CMAKE_GENERATOR_PLATFORM", "CMAKE_GENERATOR_TOOLSET"):
+                    "CMAKE_GENERATOR_PLATFORM", "CMAKE_GENERATOR_TOOLSET", "CMAKE_CXX_COMPILER_LAUNCHER",
+                    "CMAKE_C_COMPILER_LAUNCHER"):
             self.env.pop(key, None)
         self.env["PATH"] = str(CMAKE.parent) + os.pathsep + self.env["PATH"]
+
+    def build_environment(self, *, unmanaged=False):
+        env = self.env.copy()
+        if launcher := env.get("FORGE_TEST_CCACHE"):
+            env["CMAKE_CXX_COMPILER_LAUNCHER"] = launcher
+        if unmanaged and shutil.which("ninja", path=env["PATH"]):
+            env["CMAKE_GENERATOR"] = "Ninja"
+        return env
 
     def invoke(self, *command, cwd=SOURCE, env=None, success=True):
         p = subprocess.run(command, cwd=cwd, env=env or self.env, text=True,
@@ -58,9 +67,12 @@ class BuildCase(unittest.TestCase):
             shutil.copyfile(SOURCE / name, dest / name)
         shutil.copytree(SOURCE / "cmake", dest / "cmake")
 
-    def configured_tests(self, build, env=None):
+    def configured_inventory(self, build, env=None):
         result = self.invoke(CMAKE.parent / "ctest", "--test-dir", build, "--show-only=json-v1", env=env)
-        return {test["name"] for test in json.loads(result)["tests"]}
+        return {test["name"]: test for test in json.loads(result)["tests"]}
+
+    def configured_tests(self, build, env=None):
+        return set(self.configured_inventory(build, env))
 
 
 class BuildConfig(BuildCase):
@@ -115,11 +127,66 @@ class BuildConfig(BuildCase):
                 self.assertEqual(self.invoke(probe, env=env).strip(), f"{expected} 1")
                 self.assertEqual(self.invoke("make", "check", cwd=self.tmp, env=env).strip(), f"{expected} 1")
 
+    def test_fixture_metadata_isolation(self):
+        from unittest.mock import patch
+        from native_inputs import FixtureMetadata
+        fixture = self.tmp / "input.exe"
+        fixture.write_bytes(b"original")
+        metadata = FixtureMetadata(self.tmp, "producer")
+        report = json.dumps({"modules": [{"sections": [{"name": ".text"}]}]}).encode()
+        with patch("native_inputs.subprocess.check_output", return_value=report) as inspect:
+            data, header = metadata.read(fixture)
+            header["sections"].clear()
+            self.assertEqual(data, b"original")
+            self.assertEqual(metadata.read(fixture)[1]["sections"], [{"name": ".text"}])
+            self.assertEqual(inspect.call_count, 1)
+            fixture.write_bytes(b"changed!")
+            inspect.side_effect = subprocess.CalledProcessError(1, "inspect")
+            with self.assertRaises(subprocess.CalledProcessError):
+                metadata.read(fixture)
+            inspect.side_effect = None
+            self.assertEqual(metadata.read(fixture)[0], b"changed!")
+            scratch = self.tmp / "private" / fixture.name
+            scratch.parent.mkdir()
+            scratch.write_bytes(data)
+            metadata.read(scratch)
+            metadata.read(scratch)
+            self.assertEqual(inspect.call_count, 5)
+
+    @unittest.skipUnless(sys.platform == "darwin" and os.environ.get("FORGE_TEST_CCACHE"), "requires parent ccache")
+    def test_nested_compiler_cache_inputs(self):
+        cache = self.build_environment()["CMAKE_CXX_COMPILER_LAUNCHER"]
+        env = {key: value for key, value in self.env.items() if not key.startswith("CCACHE_")}
+        config = self.tmp / "ccache.conf"
+        config.touch()
+        env.update(CCACHE_DIR=str(self.tmp / "cache"), CCACHE_CONFIGPATH=str(config), CCACHE_COMPILERCHECK="content")
+        compiler = self.invoke("xcrun", "--find", "clang++").strip()
+        source, header, obj = (self.tmp / name for name in ("probe.cpp", "value.h", "probe.o"))
+        source.write_text('#include "value.h"\nint probe(int* p) { return *p + value; }\n')
+        header.write_text("constexpr int value = 1;\n")
+        command = (cache, compiler, "-c", source, "-o", obj)
+        self.invoke(*command, env=env)
+        original = obj.read_bytes()
+        obj.unlink()
+        self.invoke(*command, env=env)
+        self.assertEqual(obj.read_bytes(), original)
+        stats = dict(line.split() for line in self.invoke(cache, "--print-stats", env=env).splitlines())
+        self.assertGreater(int(stats["direct_cache_hit"]) + int(stats["preprocessed_cache_hit"]), 0)
+        header.write_text('#error "modified header"\n')
+        self.assertIn("modified header", self.invoke(*command, env=env, success=False))
+        header.write_text("constexpr int value = 2;\n")
+        self.invoke(*command, env=env)
+        self.assertNotEqual(obj.read_bytes(), original)
+        self.assertNotIn("___asan_init", self.invoke("nm", "-u", obj))
+        self.invoke(*command, "-fsanitize=address,undefined", env=env)
+        self.assertIn("___asan_init", self.invoke("nm", "-u", obj))
+
     def test_native_qualification_evidence(self):
         self.invoke(sys.executable, "-B", SOURCE / "tests/integration/test_qualify_native_ctest.py")
 
     @unittest.skipUnless(sys.platform == "darwin" and platform.machine() == "arm64", "requires native Apple Silicon")
     def test_runtime_benchmark_and_sleep_adapter_with_unity_and_ipo(self):
+        self.env = self.build_environment(unmanaged=True)
         build = self.tmp / "unity"
         self.invoke(CMAKE, "-S", SOURCE, "-B", build, "-DFORGE_RUNTIME_ONLY=ON",
                     "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_OSX_ARCHITECTURES=arm64",
@@ -136,7 +203,7 @@ class BuildConfig(BuildCase):
 
     def test_runtime_only_without_compiler_packages(self):
         build = self.tmp / "standalone runtime"
-        env = dict(self.env, LLVM_CONFIG=str(self.tmp / "missing llvm-config"))
+        env = dict(self.build_environment(unmanaged=True), LLVM_CONFIG=str(self.tmp / "missing llvm-config"))
         self.invoke(CMAKE, "-S", SOURCE, "-B", build, "-DFORGE_RUNTIME_ONLY=ON",
                     "-DCMAKE_DISABLE_FIND_PACKAGE_LLVM=TRUE", "-DCMAKE_DISABLE_FIND_PACKAGE_CLI11=TRUE",
                     "-DCMAKE_DISABLE_FIND_PACKAGE_Python3=TRUE", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
@@ -220,6 +287,7 @@ class BuildConfig(BuildCase):
         self.assertIn("Invalid LLVM_DIR", " ".join(failed.stderr.split()))
 
     def test_core_and_harness_without_cli(self):
+        self.env = self.build_environment()
         build = self.tmp / "core"
         self.invoke(CMAKE, "-S", SOURCE, "-B", build, f"-DLLVM_DIR={LLVM_DIR}", "-DBUILD_TESTING=ON",
                     "-DFORGE_BUILD_CLI=OFF", "-DCMAKE_DISABLE_FIND_PACKAGE_CLI11=TRUE")
@@ -312,13 +380,23 @@ class BuildConfig(BuildCase):
         self.assertIn("Missing required LLVM tool 'opt'", " ".join(failed.stderr.split()))
 
     def test_core_runtime_ir_uses_optional_tools_from_selected_package(self):
+        self.env = self.build_environment(unmanaged=True)
         package, tools = self.llvm_package_with_tools("llvm-mc", "lld-link", "llvm-dlltool", "clang")
         build = self.tmp / "core"
         env = dict(self.env, PATH=str(LLVM_BIN) + os.pathsep + self.env["PATH"])
         configure = (CMAKE, "-S", SOURCE, "-B", build, f"-DLLVM_DIR={package}",
                      "-DFORGE_BUILD_CLI=OFF", "-DBUILD_TESTING=ON")
+        # This is a valid launcher chain, including a last executable named ccache.
+        # Its arguments must never become separate environment entries in nested CTest.
+        launcher = self.tmp / "ccache"
+        launcher.symlink_to(shutil.which("env"))
+        env["CMAKE_CXX_COMPILER_LAUNCHER"] = f"{shutil.which('env')};{launcher}"
+        env["FORGE_TEST_CCACHE"] = str(self.tmp / "ambient launcher")
         self.invoke(*configure, env=env)
-        partial = self.configured_tests(build, env)
+        inventory = self.configured_inventory(build, env)
+        properties = {item["name"]: item["value"] for item in inventory["build_config"]["properties"]}
+        self.assertEqual(properties["ENVIRONMENT"], ["FORGE_TEST_CCACHE="])
+        partial = set(inventory)
         self.assertTrue({"lift_contract", "runtime_contract", "runtime_c_smoke", "executable_contract"} <= partial)
         self.assertFalse({"runtime_ir_smoke", "executable_object", "executable_readiness",
                           "native_executable", "native_console"} & partial)
@@ -378,6 +456,12 @@ class BuildConfig(BuildCase):
 
     @unittest.skipUnless(WITH_CLI == "1", "requires a provisioned CLI")
     def test_fresh_cli_and_external_database(self):
+        self.env = self.build_environment()
+        if self.env.get("CMAKE_CXX_COMPILER_LAUNCHER"):
+            # Always preprocess the decoy header search. The managed compiler is
+            # Clang and CMake passes absolute source names in these disposable trees.
+            self.env["CCACHE_NODIRECT"] = "1"
+            self.env["CXXFLAGS"] = (self.env.get("CXXFLAGS", "") + f' -fdebug-compilation-dir="{SOURCE}"').strip()
         # Model an LLVM installation that exports a shared include root containing another CLI11.
         package = self.tmp / "llvm package"
         headers = package / "include" / "CLI"

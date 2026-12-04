@@ -25,10 +25,9 @@ The gate writes `build/<preset>/stages.tsv` and
 
 `CMAKE_BUILD_PARALLEL_LEVEL` controls the top-level build separately. Hosted CI
 sets it to three. CTest's `PROCESSORS` property reserves slots in CTest's own
-scheduler. Child processes require their own limits. `build_config` and
-`build_provisioning` each reserve two slots, cap child builds at two jobs
-(or a lower positive `CMAKE_BUILD_PARALLEL_LEVEL`), and run nested CTest
-serially. `cpp_style` reserves one slot and caps child builds at one job.
+scheduler. `build_config` reserves two slots. `build_provisioning` and
+`cpp_style` each reserve one. Each suite caps child builds at its reservation
+or the caller's lower positive build limit. Nested CTest runs serially.
 The fixture generator runs each PE link with one linker thread.
 
 The sanitizer preset runs Debug CTest with AddressSanitizer and
@@ -190,6 +189,29 @@ links the durable measurements and documents the default selection.
 Reassess the defaults when runner capacity, the toolchain, the native test
 inventory, or nested workload budgets change materially, or if native jobs
 show recurring timeouts or memory pressure.
+
+### Profiling native integration tests
+
+Add `--profile-integration` to a local qualification run to write JSON Lines
+under each trial's `integration-profile/`. The observer records Python process
+and test CPU time, elapsed test and subtest time, synchronous child commands,
+temporary setup and cleanup, and file copies. Start times use the same host
+monotonic clock. Nested wrapper and fixture processes carry the calling test
+and subtest through their environment. Captured CMake build output contributes
+Make/Ninja object and link/archive counts. `ccache-stats.log` records launcher
+outcomes when the configured builds use ccache. Nested durations overlap.
+The qualifier also retains the CTest inventory, oracle streams and sampled
+process-tree memory for each worker count.
+
+CTest gives each build test a private tree. The eligible child builds can use
+the parent configuration's single absolute ccache executable. Compiler flags,
+headers, SDK and generated sources participate in its normal object lookup.
+The decoy CLI11 test preprocesses even on cache hits. Direct, unmanaged runtime
+and optional-tool builds use Ninja when available. Managed trees follow the
+Conan generator. The integration suites borrow parent harness objects, runtime
+archives and PE inputs read-only. Each test owns its mutations, translated
+objects, executables, diagnostics and processes. See the [CI.3c
+measurements](research/ci-performance-audit.md#ci3c-native-integration-and-nested-builds).
 
 ## SDK-free PE fixtures
 

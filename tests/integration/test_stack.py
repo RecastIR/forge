@@ -11,6 +11,8 @@ import sys
 import tempfile
 import unittest
 
+from native_inputs import verified_variants
+
 FORGE, IMAGE, OPT, LLC, HARNESS, STATE_HARNESS, *LINKER = sys.argv[1:]
 BASE = 0x70000000
 TOP = BASE + 4096
@@ -33,7 +35,7 @@ class GuestExecution(unittest.TestCase):
         cls.addClassCleanup(directory.cleanup)
         cls.work = Path(directory.name)
         report = json.loads(run(FORGE, "inspect", IMAGE, "--format", "json"))
-        module = report["modules"][0]
+        cls.module = module = report["modules"][0]
         cls.image_base = int(module["image_base_va"], 16)
         cls.exports = {name: int(row["rva"], 16) for row in module["exports"] for name in row["names"]}
 
@@ -66,11 +68,7 @@ class GuestExecution(unittest.TestCase):
         return self.compile_variants(ir, state)
 
     def compile_variants(self, ir, state=False):
-        optimized = ir.with_suffix(".o2.ll")
-        run(OPT, "-passes=verify", "-disable-output", ir)
-        run(OPT, "-S", "-passes=default<O2>", ir, "-o", optimized)
-        run(OPT, "-passes=verify", "-disable-output", optimized)
-        for source in (ir, optimized):
+        for source in verified_variants(OPT, ir):
             obj, exe = source.with_suffix(".o"), source.with_suffix(".exe")
             run(LLC, "-filetype=obj", source, "-o", obj)
             run(*LINKER, STATE_HARNESS if state else HARNESS, obj, "-o", exe)

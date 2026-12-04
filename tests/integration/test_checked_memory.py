@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 
+from native_inputs import verified_variants
+
 
 FORGE, IMAGE, OPT, LLC, HARNESS, RUNTIME, *LINKER = sys.argv[1:]
 
@@ -40,11 +42,7 @@ class CheckedMemory(unittest.TestCase):
 
         self.assertEqual(source.count("call i32 @forge_rt_get_last_error("), 1)
         ir.write_text(source.replace("@forge_rt_get_last_error(", f"@{getter}("))
-        optimized = ir.with_suffix(".o2.ll")
-        run(OPT, "-passes=verify", "-disable-output", ir)
-        run(OPT, "-S", "-passes=default<O2>", ir, "-o", optimized)
-        run(OPT, "-passes=verify", "-disable-output", optimized)
-        return ir, optimized
+        return verified_variants(OPT, ir)
 
     def check_guard(self, exe):
         for offset, status, markers in ((0, 0, b"G"), (8, -signal.SIGTRAP, b"")):

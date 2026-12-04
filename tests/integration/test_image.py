@@ -28,9 +28,8 @@ class ImageTests(ImageScaling, GuestExecution):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        module = json.loads(run(FORGE, "inspect", IMAGE, "--format", "json"))["modules"][0]
-        cls.base = int(module["image_base_va"], 16)
-        cls.sections = {s["name"]: s for s in module["sections"]}
+        cls.base = cls.image_base
+        cls.sections = {s["name"]: s for s in cls.module["sections"]}
 
     def va(self, section):
         return self.base + int(self.sections[section]["rva"], 16)

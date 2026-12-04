@@ -46,13 +46,15 @@ def generate(output, mc, link, dlltool, clang):
             definition.write_text("LIBRARY " + dll + "\nEXPORTS\n" + "\n".join(public) + "\n")
             run(dlltool, "-m", "i386:x86-64", "-d", definition, "-l", dll + ".lib")
 
-        def image(filename, assembly=stub, imports=(), delays=(), exports=(), link_flags=(), entry="entry"):
+        def assemble(assembly, imports=(), delays=()):
             assembly += helper if delays else ""
             for _, symbol in imports:
                 assembly += "\n.section .rdata,\"dr\"\n.quad __imp_" + symbol + "\n"
             source = work / "image.s"
             source.write_text(assembly)
             run(mc, "-triple=x86_64-pc-windows-msvc", "-filetype=obj", source, "-o", "image.obj")
+
+        def publish(filename, imports=(), delays=(), exports=(), link_flags=(), entry="entry"):
             flags = ["/entry:" + entry, "/subsystem:console"]
             if filename in definitions:
                 definition = work / "exports.def"
@@ -62,6 +64,10 @@ def generate(output, mc, link, dlltool, clang):
                 *dict.fromkeys(dll + ".lib" for dll, _ in imports),
                 *("/delayload:" + dll for dll in delays))
             (output / filename).write_bytes((work / filename).read_bytes())
+
+        def image(filename, assembly=stub, imports=(), delays=(), exports=(), link_flags=(), entry="entry"):
+            assemble(assembly, imports, delays)
+            publish(filename, imports, delays, exports, link_flags, entry)
 
         sources = Path(__file__).resolve().parent
         for name in ("executable-return", "executable-call", "executable-data", "executable-fault",
@@ -76,9 +82,10 @@ def generate(output, mc, link, dlltool, clang):
         for name in ("short", "sparse"):
             image(f"executable-virtual-query-{name}.exe", f"{name}_probe = 1\n" + query,
                   link_flags=memory_libraries)
+        assemble("header_probe = 1\n" + query)
         for name, file_alignment in (("headers", 8192), ("gap", 512)):
-            image(f"executable-virtual-query-{name}.exe", "header_probe = 1\n" + query,
-                  link_flags=[*memory_libraries, "/align:8192", f"/filealign:{file_alignment}"])
+            publish(f"executable-virtual-query-{name}.exe",
+                    link_flags=[*memory_libraries, "/align:8192", f"/filealign:{file_alignment}"])
         image("executable-virtual-query-transitions.exe", "transitions = 1\n" + query, link_flags=memory_libraries)
         image("executable-virtual-query-address.exe", """.text
 .globl entry
@@ -408,13 +415,14 @@ entry:
         (output / "executable-noreturn.exe").write_bytes((work / "executable-noreturn.exe").read_bytes())
         console_cases = (sources / "console-cases.s").read_text()
         console_imports += [("KERNEL32.dll", name) for name in ("GetLastError", "SetLastError")]
+        assemble(console_cases, console_imports)
         for entry in ("binary_stdout", "binary_stderr", "bad_handle", "stdin_write", "bad_selector",
                       "stdin_handle", "bad_buffer", "bad_count", "null_count", "overlapped",
                       "zero_length", "host_failure", "direct_exit", "nested_exit", "alternate_edge",
                       "isolation", "large_output", "limited_file", "stderr_failure",
                       "zero_stdout_failure", "zero_stderr_failure", "call_at_end", "branch_past_call",
                       "recursive_return", "recursive_exit"):
-            image(f"console-{entry}.exe", console_cases, console_imports, entry=entry)
+            publish(f"console-{entry}.exe", console_imports, entry=entry)
         # Remap debug paths so builds in different source directories produce identical PEs.
         for name in ("add", "inlined"):
             run(clang, "--target=x86_64-windows-msvc", "-O2", "-fwrapv", "-gdwarf-4", "-g",
@@ -433,8 +441,9 @@ entry:
               exports=["entry", "two_tables", "table_budget", "width_paths", "table_caller", "case_caller"])
         image("jump-dvrt.exe", (sources / "jump-dvrt.s").read_text(), exports=["entry", "direct_only"])
         image_assembly = (sources / "image.s").read_text()
-        image("image.exe", image_assembly)
-        image("image-fixed.exe", image_assembly, link_flags=["/fixed"])
+        assemble(image_assembly)
+        publish("image.exe")
+        publish("image-fixed.exe", link_flags=["/fixed"])
         ranges = (sources / "image-ranges.s").read_text()
         for fields in (8, 64, 512):
             image(f"image-ranges-{fields}.exe", f".set fields, {fields}\n" + ranges,

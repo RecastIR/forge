@@ -931,6 +931,100 @@ known blocked exit-status cases and reference-only cases retain their existing
 classifications. Producer receipts carry runtime archive and helper hashes
 for provenance. The binary hashes can differ across hosts.
 
+## CI.3c native integration and nested builds
+
+### Starting point
+
+The CI.3e run at `e742c9f` passed all 45 tests on both producers. The
+merged baseline for controlled trials is `e9e4618`. Times below are elapsed
+seconds per CTest. Several suites ran concurrently. [Dev job](https://github.com/RecastIR/forge/actions/runs/47419413847/job/145345896380) · [Sanitize job](https://github.com/RecastIR/forge/actions/runs/47419413847/job/145345896256)
+
+| CTest | Dev | Sanitize |
+| --- | ---: | ---: |
+| build_config | 350.57 | 334.76 |
+| build_provisioning | 109.55 | 104.44 |
+| native_console | 84.78 | 197.22 |
+| guest_image | 54.24 | 150.98 |
+| guest_stack | 40.47 | 122.70 |
+| native_executable | 33.73 | 72.93 |
+| guest_process | 20.78 | 56.85 |
+| cpp_style | 57.19 | 44.93 |
+| Complete CTest | 472.95 | 914.90 |
+
+The last two Sanitize suites occupied 439.20 consecutive seconds. Dev,
+Sanitize and presets occupied 953, 1,445 and 860 runner-seconds, respectively.
+The three jobs consumed 3,258 allocated macOS seconds. The Windows integer
+reference was the last predecessor to finish before the passing gate.
+Queue time and downstream consumers therefore matter even when a change
+shortens Sanitize CTest. [Hosted job graph](https://github.com/RecastIR/forge/actions/runs/47419413847)
+
+### Nested test contracts
+
+Each row describes the existing methods in `BuildConfig` or `Provisioning`.
+Every method owns its temporary directory. A sequence in one row uses the
+same directory only for the transitions the method exercises.
+
+| Test or subtest group | Required operation and independent state |
+| --- | --- |
+| Native gate worker validation, nested worker environment, qualification evidence | Run every gate mode and valid/invalid worker input, direct and Make child probes, and synthetic qualification success/failure cases. Private sentinels and evidence. |
+| Runtime unity and IPO | Fresh unmanaged Release/arm64 unity and IPO configure. Build the real benchmark and sleep adapter, run both and inspect call instructions. |
+| Runtime-only without compiler packages | Fresh standalone configure with LLVM, CLI11 and Python disabled. Build default targets, run all registered tests and closed-descriptor controls. Reconfigure the same tree for partial IR tools, then ASan/UBSan. Rebuild, inspect flags and rerun. |
+| In-source Make/CMake, reserved container, unprovisioned CLI, runtime-only named preset | Separate rejected directories, source copies and decoy CLI11 package. Verify diagnostics and preserved Makefile/cache. |
+| LLVM selector, invalid/unsupported package, conflicting selectors, unrelated tool, missing differential tool | Real configuration and Make entry points with private package/tool aliases. The valid-to-invalid selector pair exercises the previous cache. |
+| Core and harness without CLI | Fresh real core graph, target inventory, build three selected targets, run nested fixture and command/object/contract tests. Check that runtime archive and CLI-only tests are absent. |
+| Managed CLI selection conflicts | Fresh directories for each forbidden CLI/runtime selection with the matching parent toolchain and generator. |
+| Core optional IR tool discovery | Private wrapper package. Configure partial tools with competing PATH, add selected tools and reconfigure. Build and execute the optional target. |
+| Fresh CLI, external database and four output layouts | Fresh managed default build with a decoy header and excluded test targets. Check real compiler/link flags, lint invocation, six missing database entries, Xcode layout where selected. Each layout reconfigures and links the CLI, executes a translated guest, removes each archive and proves the expected failure. |
+| Cache-only missing package | Private empty Conan home, then locked recipe only. Both real installs must fail offline for the correct reason. |
+| Empty cache core | Different empty home, CLI disabled. Provision and configure under a custom root, inspect targets and reject a conflicting CLI request. |
+| First configure and repair | Failed Sanitize preset, unowned integration sentinel, cache-only provision, rejection of every conflicting override, bare CMake recovery, missing-toolchain repair and clean of an absent directory. |
+| Cached LLVM/build type | Provision Release under an oddly named directory. Check selection, pinned tool replacement, incompatible requests and preserved poisoned cache/toolchain on every rejected action. |
+| Named clean checkout | Create and stage a clean checkout. Provision and configure each of five real presets. Preserve user presets, remove one Xcode integration and verify rejection, exercise skip/missing-Conan paths and legacy root. Build both harness objects, reject copied-tree cleanup, clean Dev and retain Release. |
+
+### Work removed and ownership
+
+- The native setup action previously generated all five preset integrations
+  on a cold Dev or Sanitize package cache. The lock contains one CLI11
+  header-only recipe with a common binary ID. The job now provisions its own
+  preset. The offline clean-checkout test still performs all five provisions,
+  including all four Xcode configuration installs, in its own directories.
+- Selected nested CMake tests can borrow the parent's pinned ccache executable.
+  Each configure still detects its own toolchain and each build performs its
+  own dependency checks, archive creation and links. The fresh CLI test
+  preprocesses the actual header search and fixes Clang's debug compilation
+  directory to the real source root. Generated sources and changed include
+  content still participate in object selection. Makefiles continue to verify
+  target help and the sanitizer link command. Unmanaged runtime and optional
+  IR builds can use Ninja.
+- Fixture generation assembles the common console input once for 25 distinct
+  entry-point links. Two header-alignment images and the preferred/fixed
+  image pair also share their assembled input within the generator's private
+  directory. Every PE is linked with its original options. All 257 generated
+  files matched the baseline SHA-256 manifest.
+- The integration drivers already received CMake-built harness objects and
+  startup/runtime archives. Shared preparation now covers root PE header and
+  export metadata within one suite, bound to its Forge producer and the input
+  bytes. Private edited PEs are inspected on each use. Callers receive private
+  decoded metadata. Each LLVM module passes the verifier before and after O2
+  in one process. Both serialized variants are compiled, linked and executed.
+  Determinism probes still emit twice. Published executables and guest results
+  have no cross-case cache.
+- Provisioning's only explicit native builds compile one harness object in
+  each of two trees. Its one-slot reservation also caps child builds at one.
+  The two-slot reservation for `build_config`, serial child CTest, and ordinary
+  three-worker Dev/two-worker Sanitize settings continue to bound concurrency.
+
+A disposable LLVM 23.1.5 probe ran eight equivalent verification/optimization
+pipelines per sample, alternating their order for three rounds. Three-process
+batches took 0.228–0.240 s and fused batches took 0.076–0.082 s. The emitted
+IR matched byte for byte. A separate same-object linker experiment compared
+the existing SDK-selecting xcrun command with an explicit sysroot. Median
+Dev link times were 39.5–40.8 ms and Sanitize medians were 38.0–41.6 ms.
+The executable digests matched and the timings overlapped. The integration
+drivers retain their existing linker invocation. Sharing mutable CMake trees
+across methods would invalidate the cache-poisoning and recovery controls.
+Reusing final executables would bypass publication and sanitizer execution.
+
 ## Next stages (projections, not measured gains)
 
 | Priority | Opportunity | Possible wall saving | Extra runner use | Isolation, evidence, complexity, risk |
