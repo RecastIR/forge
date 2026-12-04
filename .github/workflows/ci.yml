@@ -87,16 +87,19 @@ jobs:
           path: dynamic-tls
       - run: make provision-fixtures
       - id: capture
+        shell: bash
         env:
           DYNAMIC_TLS_SHA256: ${{ needs.dynamic-tls-windows.outputs.sha256 }}
         run: |
           image=$(python3 -B tests/differential/fixture_images.py --id reference)
           install -d -m 1777 "$RUNNER_TEMP/dynamic-tls-wine"
+          log="$RUNNER_TEMP/dynamic-tls-wine/capture.log"
+          printf 'PE SHA-256 %s\nWine image %s\n' "$DYNAMIC_TLS_SHA256" "$image" > "$log"
           docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
             --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e DYNAMIC_TLS_SHA256 \
             -e FORGE_REFERENCE_IMAGE="$image" -v "$PWD/dynamic-tls:/input:ro" \
             -v "$PWD/tests/differential/reference:/suite:ro" -v "$RUNNER_TEMP/dynamic-tls-wine:/out" \
-            --entrypoint /bin/sh "$image" -ec '/usr/lib/wine/wineserver64 -p; "$FORGE_WINE" cmd /c ver >/dev/null; python3 -B /suite/dynamic_tls.py /input/oracle.exe /out'
+            --entrypoint /bin/sh "$image" -ec '/usr/lib/wine/wineserver64 -p; "$FORGE_WINE" cmd /c ver >/dev/null; python3 -B /suite/dynamic_tls.py /input/oracle.exe /out' 2>&1 | tee -a "$log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

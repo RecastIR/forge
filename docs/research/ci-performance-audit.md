@@ -424,6 +424,20 @@ Of the 1,005 original negative C++ compilations, 928 compiled runtime sources, 7
 
 Each complete positive configuration issued 186 Forge commands and started 124 native harnesses. It retained 248 LLVM `opt` calls and 124 `llc` object generations by construction. Release verbose logs expose those commands directly. Xcode executes them inside generated custom build scripts. For Release the original target logs contained 1,752 recursive Make commands. The optimized target builds launched Ninja 124 times. Four configs plus 124 combined builds account for the 128 CMake launches in each optimized positive stage.
 
+### Hosted qualification
+
+The [first hosted measurement](https://github.com/RecastIR/forge/actions/runs/47242464093) exercised the optimized native code at `2b3b572`. The three macOS jobs passed on their first attempt. The timed differential runners reported the following wall times.
+
+| Mandatory stage | Cited CI.2 baseline | CI.3a | Change | CI.3a Python CPU |
+| --- | ---: | ---: | ---: | ---: |
+| Debug, four Xcode workers | 398.82 s | 330.20 s | 17.2% faster | 5.37 s |
+| Release, four workers | 86.01 s | 94.51 s | 9.9% slower | 3.44 s |
+| All 26 negatives, serial | 973.98 s | 174.09 s | 82.1% faster | 4.16 s |
+
+Total macOS runner time was 61m 01s (Dev 17m 15s, Sanitize 25m 32s and Presets 18m 14s), down from 76m 08s across the baseline's first three macOS jobs. The cited baseline subsequently repeated Sanitize for partial-rerun qualification, taking another 23m 43s. The totals use job start and completion times and exclude queues. Runner load and compiler-cache state varied across these runs. Release configuration accumulated 64.10 worker-seconds against 32.55 in the baseline. Cold configuration and repeated Xcode dependency evaluation still account for a substantial part of the native workload.
+
+Both native presets passed the same 45 named CTests. The producer archives supplied the three verified tool digests for each preset. All 160 executable fixtures and 320 raw reference streams matched across the producer uploads. All three stages in each run referenced the same immutable fixture artifact ID. The independent comparison verified all 160 case reports, 248 native variant outcomes and their IR digests, and all 524 saved output streams. The build and reference metadata recorded different local Docker image IDs in the two hosted runs.
+
 ### Python and subprocess time
 
 In separate CPython 3.15 function profiles using `cProfile.Profile(time.thread_time)`, the entire single-worker Release runner used 2.65 CPU seconds in 112.97 s on the baseline and 2.50 CPU seconds in 71.90 s on the candidate. Baseline self CPU seconds included SHA-256 (0.508), process creation (0.406), file reads (0.153), JSON encoding (0.037) and decoding (0.029). Candidate figures were 0.477, 0.349, 0.144, 0.037 and 0.034. The extra input-identity checks increased stat self time from 0.011 to 0.060 s. Eight startup samples gave median wall times of 0.018 s for the interpreter alone, 0.093 s for positive runner help and 0.184 s for the negative unittest entry point.
