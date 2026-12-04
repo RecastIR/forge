@@ -2,6 +2,7 @@
 import contextlib
 import copy
 import io
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 import coverage_report as coverage
 import differential as diff
@@ -56,8 +58,37 @@ class CoverageTests(ArtifactSetup):
         self.baseline = self.suite / "coverage-baseline.json"
         self.required = [dict(id=self.case["fixture_id"], config=c, target=diff.TARGET) for c in diff.CONFIGS]
         diff.write_json(self.baseline, dict(schema_version=1, required_cases=self.required))
+        self.host = dict(label="macos-26", architecture="arm64", system="Darwin", os="26.7.2",
+                         xcode="Xcode 26.6\nBuild version 17F113", sdk="26.5", toolchain="baseline",
+                         profile="macos-arm64-appleclang", compiler="Apple clang version 21.0.0",
+                         profile_sha256=hashlib.sha256(
+                             (Path(__file__).resolve().parents[2] / "conan/profiles/macos-arm64-appleclang").read_bytes()).hexdigest(),
+                         os_build="25G332", sdk_build="25F70", linker="ld", image="macos26", image_version="1",
+                         deployment_target="generator-default", cmake="4")
+        for role in ("dev", "sanitize", "presets"):
+            folder = self.quality / ("macos" if role == "presets" else role)
+            folder.mkdir(exist_ok=True)
+            self.write_producer(role)
+            if role != "presets":
+                names = coverage.host_evidence.REQUIRED
+                diff.write_json(folder / "inventory.json", {"tests": [{"name": n} for n in names]})
+                suite = ElementTree.Element("testsuite")
+                for name in names:
+                    ElementTree.SubElement(suite, "testcase", name=name, status="run")
+                ElementTree.ElementTree(suite).write(folder / "required-tests.xml")
         for config in diff.CONFIGS:
             self.assertEqual(self.run_config(config), 0)
+
+    def write_producer(self, role, run_id=None, tools=None):
+        folder = self.quality / ("macos" if role == "presets" else role)
+        digests = tools or native_tools(self.forge)
+        if role == "presets":
+            digests = dict.fromkeys(coverage.host_evidence.PRESET_PRODUCTS, digests["forge"])
+        diff.write_json(folder / "producer.json", dict(host=self.host, role=role, run_id=run_id or self.run_id,
+            revision=self.revision, llvm="503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b",
+            llvm_version="23.1.5", products={k: dict(arch="arm64", minos="26.0", sdk="26.5", sha256=v)
+                                             for k, v in digests.items()}, lint="success",
+            stages=dict.fromkeys(coverage.JOB_STAGES["macos-presets"], "success")))
 
     def run_config(self, config, *, build=None, execute=None, lift=None, failure=None, run_id=None):
         with contextlib.ExitStack() as stack:
@@ -94,7 +125,12 @@ class CoverageTests(ArtifactSetup):
         needs["macos-dev"]["outputs"]["query_requested"] = "false"
         for job in ("macos-dev", "windows-executable-reference"):
             needs[job]["outputs"]["executable_inputs_sha256"] = "f" * 64
-        needs["quality-macos"]["outputs"]["analysis_artifact_id"] = "304"
+        needs["runners"] = {"result": "success", "outputs": dict.fromkeys(coverage.PRODUCTION, "macos-26")}
+        needs["macos-dev"]["outputs"]["native_artifact_id"] = "306"
+        needs["macos-sanitize"]["outputs"]["native_artifact_id"] = "307"
+        needs["macos-presets"]["outputs"].update(analysis_artifact_id="304", evidence_run_id=self.run_id,
+                                                lint_outcome="success")
+        needs["quality-linux"]["outputs"]["evidence_run_id"] = self.run_id
         needs["quality-linux"]["outputs"].update(stages='{"formatting":"success","lint":"success"}',
                                                   analysis_artifact_id="305")
         return needs
@@ -217,7 +253,7 @@ class CoverageTests(ArtifactSetup):
         self.assertEqual(self.hosted(valid)["gate"], "passed")
         for name in coverage.QUALITY_PLATFORMS:
             with self.subTest(platform=name):
-                job = f"quality-{name}"
+                job = "macos-presets" if name == "macos" else "quality-linux"
                 needs = copy.deepcopy(valid)
                 del needs[job]
                 self.assertEqual(self.hosted(needs)["gate"], "failed")
@@ -292,6 +328,7 @@ class CoverageTests(ArtifactSetup):
         self.forge.write_bytes(b"sanitized Forge")
         self.assertEqual(self.run_config("debug"), 0)
         needs["macos-sanitize"]["outputs"]["native_tools"] = json.dumps(native_tools(self.forge))
+        self.write_producer("sanitize")
         self.assertEqual(self.hosted(needs)["gate"], "passed")
         dev = needs["macos-dev"]["outputs"]
         sanitize = needs["macos-sanitize"]["outputs"]
@@ -320,6 +357,7 @@ class CoverageTests(ArtifactSetup):
         self.assertEqual(self.hosted(valid, "42-2-" + "b" * 40)["gate"], "failed")
         self.assertEqual(self.run_config("debug", run_id=current), 0)
         valid["macos-sanitize"]["outputs"].update(evidence_run_id=current, debug_artifact_id="312")
+        self.write_producer("sanitize", current)
         report = self.hosted(valid, current)
         self.assertEqual(report["gate"], "passed", report["errors"])
         self.assertEqual(report["producers"]["debug"]["run_id"], current)

@@ -145,7 +145,10 @@ def analysis_units(system, scope, candidates, commands, base, changes, owners):
         if missing:
             print("Linux probe has no native compile entries for:", *(str(path) for path in missing), sep="\n  ")
     elif scope == "owned":
-        units = owned_units(owners, qualified_portable(owners), system, base, changes)
+        portable = qualified_portable(owners)
+        if system == "Darwin" and os.getenv("FORGE_FULL_MACOS_LINT") == "1":
+            portable = set()
+        units = owned_units(owners, portable, system, base, changes)
     elif scope == "full":
         units = candidates
     else:

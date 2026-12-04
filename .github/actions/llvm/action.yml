@@ -55,6 +55,7 @@ runs:
           grep -Eq '(^|[^0-9.])23\.1\.5([^0-9.]|$)' <<< "$version"
         done
         if [[ $(uname -s) == Darwin ]]; then test -x "$bin/llvm-dlltool"; fi
+        echo "FORGE_LLVM_SHA256=$SHA256" >> "$GITHUB_ENV"
         echo "LLVM_CONFIG=$config" >> "$GITHUB_ENV"
         echo "LLVM_DIR=$("$config" --cmakedir)" >> "$GITHUB_ENV"
         echo "- Verify and provision $ARCHIVE took $((SECONDS - start))s" >> "$GITHUB_STEP_SUMMARY"

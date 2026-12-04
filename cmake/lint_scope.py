@@ -14,7 +14,7 @@ MANIFEST = Path("cmake/analysis-owners.json")
 NATIVE_CLASSIFICATIONS = {"platform-sensitive", "Darwin-specific", "unqualified"}
 DEFINITION_PATHS = (".clang-tidy", "CMakePresets.json", "Makefile", "conanfile.py", "conan.lock", "requirements-build.txt",
                     ".github/workflows/ci.yml", ".github/actions/llvm/action.yml",
-                    ".github/actions/native-setup/action.yml", "cmake/lint.py", "cmake/lint_scope.py",
+                    ".github/actions/native-setup/action.yml", ".github/actions/presets-quality/action.yml", "cmake/ci_host.py", "cmake/lint.py", "cmake/lint_scope.py",
                     "cmake/style.py", "cmake/workflow.py")
 
 

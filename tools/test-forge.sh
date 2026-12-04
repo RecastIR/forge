@@ -111,14 +111,26 @@ case "$1" in
     check_layout ;;
 --native-presets)
     require_native
-    stage release make test PRESET=release CTEST_ARGS='-R ^cli$$'
-    stage xcode_debug make test PRESET=xcode CONFIG=Debug CTEST_ARGS='-R ^cli$$'
-    test -x "$BUILD_ROOT/xcode/Debug/forge"
-    # Both configurations use the tree configured by the Xcode Debug check.
-    stage xcode_release_build cmake --build "$BUILD_ROOT/xcode" --config Release
-    stage xcode_release_ctest ctest --test-dir "$BUILD_ROOT/xcode" --output-on-failure --no-tests=error -C Release -R '^cli$'
-    test -x "$BUILD_ROOT/xcode/Release/forge"
-    stage layout check_layout ;;
+    status=0
+    if test "${FORGE_RELEASE_PROVISION:-success}" = success; then
+        stage release make test PRESET=release CTEST_ARGS='-R ^cli$$' || status=1
+    else
+        status=1
+    fi
+    if test "${FORGE_XCODE_PROVISION:-success}" = success; then
+        stage xcode_debug make test PRESET=xcode CONFIG=Debug CTEST_ARGS='-R ^cli$$' || status=1
+        test -x "$BUILD_ROOT/xcode/Debug/forge" || status=1
+        if stage xcode_release_build cmake --build "$BUILD_ROOT/xcode" --config Release; then
+            stage xcode_release_ctest ctest --test-dir "$BUILD_ROOT/xcode" --output-on-failure --no-tests=error -C Release -R '^cli$' || status=1
+            test -x "$BUILD_ROOT/xcode/Release/forge" || status=1
+        else
+            status=1
+        fi
+    else
+        status=1
+    fi
+    stage layout check_layout || status=1
+    exit "$status" ;;
 --references)
     docker info >/dev/null || { echo "Start a Docker engine with Linux amd64 support for the pinned MinGW and Wine images." >&2; exit 1; }
     python3 -B "$suite/manifests.py"

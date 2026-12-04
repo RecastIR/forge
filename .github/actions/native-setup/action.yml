@@ -7,9 +7,22 @@ inputs:
   compiler-cache:
     description: Enable the bounded object cache for this compilation
     default: 'false'
+outputs:
+  release:
+    description: Release integration generated
+    value: ${{ steps.provision.outputs.release }}
+  xcode:
+    description: Xcode integration generated
+    value: ${{ steps.provision.outputs.xcode }}
+  lint:
+    description: Lint integration generated
+    value: ${{ steps.provision.outputs.lint }}
 runs:
   using: composite
   steps:
+    - name: Validate the selected macOS toolchain
+      shell: bash
+      run: python3 -B cmake/ci_host.py record
     - uses: ./.github/actions/llvm
     - uses: actions/setup-python@v5
       with:
@@ -35,6 +48,9 @@ runs:
       shell: bash
       run: |
         {
+          cat "$RUNNER_TEMP/forge-host.json"
+          echo "$FORGE_LLVM_SHA256"
+          python --version
           uname -sm
           sw_vers -buildVersion
           xcodebuild -version
@@ -52,7 +68,7 @@ runs:
       uses: actions/cache/restore@v4
       with:
         path: ${{ runner.temp }}/forge-packages.tgz
-        key: forge-conan-v2-${{ runner.arch }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('conanfile.py', 'conan.lock', 'conan/profiles/**', 'requirements-build.txt', 'CMakePresets.json', 'cmake/workflow.py', '.github/actions/llvm/action.yml', '.github/actions/native-setup/action.yml') }}
+        key: forge-conan-v3-${{ inputs.presets }}-${{ runner.arch }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('conanfile.py', 'conan.lock', 'conan/profiles/**', 'requirements-build.txt', 'CMakePresets.json', 'cmake/workflow.py', '.github/actions/llvm/action.yml', '.github/actions/native-setup/action.yml') }}
     - name: Unpack the locked Conan packages
       if: steps.packages.outputs.cache-hit == 'true'
       shell: bash
@@ -75,16 +91,28 @@ runs:
           fi
           cache_only=0
         fi
-        for preset in $PRESETS; do make provision PRESET="$preset" CACHE_ONLY="$cache_only"; done
+        complete=true
+        for preset in $PRESETS; do
+          if make provision PRESET="$preset" CACHE_ONLY="$cache_only"; then
+            echo "$preset=success" >> "$GITHUB_OUTPUT"
+          elif [[ "$PRESETS" == 'release xcode lint' ]]; then
+            echo "::error::Conan provisioning failed for $preset"
+            echo "$preset=failure" >> "$GITHUB_OUTPUT"
+            complete=false
+          else
+            exit 1
+          fi
+        done
+        echo "complete=$complete" >> "$GITHUB_OUTPUT"
         end=$(date +%s)
         echo "- Conan provision ($PRESETS) took $((end - start))s" >> "$GITHUB_STEP_SUMMARY"
         echo "save_started=$end" >> "$GITHUB_OUTPUT"
     - name: Archive the locked Conan packages
-      if: steps.packages.outputs.cache-hit != 'true'
+      if: steps.packages.outputs.cache-hit != 'true' && steps.provision.outputs.complete == 'true'
       shell: bash
       run: conan cache save '*:*' --no-source --file "$RUNNER_TEMP/forge-packages.tgz"
     - name: Save the locked Conan archive
-      if: steps.packages.outputs.cache-hit != 'true'
+      if: steps.packages.outputs.cache-hit != 'true' && steps.provision.outputs.complete == 'true'
       uses: actions/cache/save@v4
       with:
         path: ${{ runner.temp }}/forge-packages.tgz
@@ -124,9 +152,9 @@ runs:
       uses: actions/cache@v4
       with:
         path: ${{ runner.temp }}/forge-ccache
-        key: forge-ccache-v1-${{ inputs.presets }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('.github/actions/native-setup/action.yml', '.github/actions/llvm/action.yml', 'conan.lock', 'conanfile.py', 'conan/profiles/**', 'CMakePresets.json') }}-${{ hashFiles('cli/src/**','compiler/src/**','runtime/src/**','runtime/include/**','tests/unit/**','tests/support/**','tests/integration/*.c','**/CMakeLists.txt','cmake/**') }}
+        key: forge-ccache-v2-${{ inputs.presets }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('.github/actions/native-setup/action.yml', '.github/actions/llvm/action.yml', 'conan.lock', 'conanfile.py', 'conan/profiles/**', 'CMakePresets.json') }}-${{ hashFiles('cli/src/**','compiler/src/**','runtime/src/**','runtime/include/**','tests/unit/**','tests/support/**','tests/integration/*.c','**/CMakeLists.txt','cmake/**') }}
         restore-keys: |
-          forge-ccache-v1-${{ inputs.presets }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('.github/actions/native-setup/action.yml', '.github/actions/llvm/action.yml', 'conan.lock', 'conanfile.py', 'conan/profiles/**', 'CMakePresets.json') }}-
+          forge-ccache-v2-${{ inputs.presets }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('.github/actions/native-setup/action.yml', '.github/actions/llvm/action.yml', 'conan.lock', 'conanfile.py', 'conan/profiles/**', 'CMakePresets.json') }}-
     - name: Reset counters for this build
       if: inputs.compiler-cache == 'true'
       shell: bash
