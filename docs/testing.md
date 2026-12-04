@@ -50,7 +50,7 @@ documents a shared ceiling of five concurrent macOS jobs on Free, Pro and Team.
 Other workflows and PRs use the same capacity. A fourth mandatory allocation
 requires a measured justification in the CI performance audit. [GitHub Actions limits](https://docs.github.com/en/actions/reference/limits)
 
-| Repository variable | Workload | Initial default |
+| Repository variable | Workload | Production or dispatch default |
 |---|---|---|
 | `FORGE_MACOS_DEV_RUNNER` | Dev CTest, Release differential, negative suite | `macos-26` |
 | `FORGE_MACOS_SANITIZE_RUNNER` | Sanitize CTest, Debug differential | `macos-26` |
@@ -66,13 +66,27 @@ the checkout and its actual workflow attempt. Successful siblings can supply
 their original artifacts during a targeted rerun of the same workflow and SHA.
 A new Windows fixture publication requires corresponding differential evidence.
 
+All three production roles currently admit only `macos-26` with Xcode 26.6.
+The `macos-15` label is available for manual qualification. With the common
+Xcode 26.3 toolchain, the Sanitize build on both hosts requires LLVM C++
+type information absent from the pinned archive. On macOS 26.7.2, this
+Xcode's ASan runtime also stalls before entering `main`. See the
+[host qualification results](research/ci-performance-audit.md#host-inventory-and-production-decision).
+
 For qualification, dispatch `Native CTest qualification` on the feature ref.
 Select `mode=inventory` to inspect the runner or `mode=compatibility` and
 `workload=full` for a promotion trial. Select `runner=both` to use one
 immutable guest fixture and reference publication for both hosts. The matrix
 allocates at most one Mac at once. Dev, Sanitize and presets can also be
-selected individually for diagnosis. The existing `mode=ctest` worker-count
-experiment remains available. Coordinate full trials around active PRs.
+selected individually for diagnosis. The comparison artifact retains each
+independently verified role when a sibling fails. Matched native runs give
+CTest cases without a declared timeout a 900-second default so a stalled
+case can fail and the other cases can still publish observations. The
+comparison checks the complete CTest oracle streams. It reopens both
+native variants of every enabled guest case and checks their output against
+the same reference bytes. Inventory mode records the outputs, exit status and
+timeout samples of plain, UBSan, ASan and combined runtime controls. The
+existing `mode=ctest` worker-count experiment remains available. Coordinate full trials around active PRs.
 Requalify on changes to Xcode, the SDK, LLVM packaging or the deployment
 contract. A periodic full run can be reconsidered after measuring its cost.
 
@@ -88,7 +102,8 @@ failures for investigation. [Qualification and timing records](research/ci-perfo
 ## Qualifying static analysis
 
 Linux formatting and portable static analysis start independently of native builds.
-The `macos-presets` runner provisions tools once, then verifies Release/Xcode and runs macOS lint sequentially. Each stage publishes its own outcome. The aggregate
+The `macos-presets` runner provisions tools once, then verifies Release/Xcode
+and runs macOS lint sequentially. Each stage publishes its own outcome. The aggregate
 `regression-gate` checks quality step outcomes and matches fresh clang-tidy
 completion records to the source assignments and changed lines for the
 revision. Quality jobs retain worker logs, including partial results after

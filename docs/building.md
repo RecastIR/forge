@@ -45,6 +45,14 @@ The reviewed profile supplies the Apple build and native host settings.
 The lint preset selects the pinned LLVM host profile. The normal developer
 default remains the Apple Clang 21 profile.
 
+The common Xcode's C++ sanitizer build requires LLVM type information that
+the pinned archive omits. Keep the full sanitizer flags and use the admitted
+Xcode 26.6 environment for that build. With Xcode 26.3 on macOS 26.7.2,
+the ASan runtime also stalled before entry into a standalone C program.
+The manual inventory separately
+exercises plain, UBSan, ASan and combined C programs, preserves the SDK and
+load commands, and samples any probe that times out. [Host qualification results](research/ci-performance-audit.md#ci3e-macos-capacity-and-host-compatibility)
+
 Hosted Conan and object caches incorporate the observed OS and image build,
 architecture, compiler, linker, Xcode/SDK, deployment policy and LLVM archive
 identity. Configuration, toolchain definitions, dependency locks and source
