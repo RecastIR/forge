@@ -67,6 +67,7 @@ jobs:
     if: inputs.mode == 'inventory'
     needs: selection
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -91,7 +92,8 @@ jobs:
           cmake --version
           cmake --help
       - uses: ./.github/actions/llvm
-      - name: Inspect and execute native LLVM and sanitizer products
+      - name: Inspect the native LLVM load commands
+        timeout-minutes: 3
         if: ${{ !cancelled() }}
         shell: bash
         run: |
@@ -100,6 +102,12 @@ jobs:
             xcrun vtool -show-build "$bin/$tool"
             otool -L "$bin/$tool"
           done | tee "$RUNNER_TEMP/llvm-load-commands.txt"
+      - name: Compile and execute the sanitizer probe
+        if: ${{ !cancelled() }}
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -x
           echo 'int main(void) { return 0; }' > "$RUNNER_TEMP/probe.c"
           xcrun clang -mmacosx-version-min=15.0 -fsanitize=address,undefined "$RUNNER_TEMP/probe.c" -o "$RUNNER_TEMP/probe"
           xcrun vtool -show-build "$RUNNER_TEMP/probe"
