@@ -102,16 +102,11 @@ jobs:
             xcrun vtool -show-build "$bin/$tool"
             otool -L "$bin/$tool"
           done | tee "$RUNNER_TEMP/llvm-load-commands.txt"
-      - name: Compile and execute the sanitizer probe
+      - name: Compile and execute the sanitizer runtime controls
         if: ${{ !cancelled() }}
-        timeout-minutes: 2
+        timeout-minutes: 6
         shell: bash
-        run: |
-          set -x
-          echo 'int main(void) { return 0; }' > "$RUNNER_TEMP/probe.c"
-          xcrun clang -mmacosx-version-min=15.0 -fsanitize=address,undefined "$RUNNER_TEMP/probe.c" -o "$RUNNER_TEMP/probe"
-          xcrun vtool -show-build "$RUNNER_TEMP/probe"
-          "$RUNNER_TEMP/probe"
+        run: python3 -B tools/qualify-macos-sanitizers.py "$RUNNER_TEMP/sanitizer-probes"
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
@@ -119,6 +114,8 @@ jobs:
           path: |
             ${{ runner.temp }}/host.txt
             ${{ runner.temp }}/llvm-load-commands.txt
+            ${{ runner.temp }}/sanitizer-probes/*.json
+            ${{ runner.temp }}/sanitizer-probes/*.txt
 
   qualify:
     if: inputs.mode == 'ctest'
