@@ -70,10 +70,11 @@ def check(label, roles, run, revision, attempt, fixture):
         else:
             config = "release" if role == "dev" else "debug"
             configs.append(config)
-            observation = junit_evidence(folder / "required-tests.xml")["behavior"]
-            if set(observation) != set(BEHAVIOR_TESTS) or not all(observation.values()):
+            observation = junit_evidence(folder / "required-tests.xml")
+            streams = observation["behavior"]
+            if set(streams) != set(BEHAVIOR_TESTS) or not all(streams.values()):
                 raise ValueError(f"{label}/{role}: incomplete deterministic CTest streams")
-            behavior[role] = observation
+            behavior[role] = dict(cases=observation["cases"], stdout=streams, stderr=observation["stderr"])
             archives[role] = product["archives"]
             tools = {k: v["sha256"] for k, v in product["products"].items()}
             for stage in ([config, "negative"] if role == "dev" else [config]):
@@ -91,7 +92,9 @@ def check(label, roles, run, revision, attempt, fixture):
         results = coverage.aggregate(run, revision, {}, producers=native, configs=configs, output=output,
                                      negative_output=output / "negative" if "negative" in native else None)
         if results["gate"] != "passed":
-            raise ValueError(f"{label}: {results['errors']}")
+            failures = [(row["fixture_id"], row.get("reason")) for row in results["cases"]
+                        if row["status"] in {"error", "failed"}]
+            raise ValueError(f"{label}: {results['errors']}, failed cases: {failures}")
         for row in results["cases"]:
             if row["status"] != "passed":
                 continue

@@ -29,6 +29,8 @@ def junit_evidence(path):
         ] for test in cases), key=lambda case: case[0]),
         "behavior": {test.attrib["name"]: test.findtext("system-out") for test in cases
                      if test.attrib["name"] in BEHAVIOR_TESTS},
+        "stderr": {test.attrib["name"]: test.findtext("system-err") for test in cases
+                   if test.attrib["name"] in BEHAVIOR_TESTS and test.find("system-err") is not None},
         "missing_oracles": missing_oracles(cases),
     }
 
