@@ -471,7 +471,7 @@ class ArtifactTests(ArtifactSetup):
         self.assertEqual(selected.read_bytes(), b"selected executable")
 
     def test_successful_commands_without_product_fail_compilation(self):
-        def configure_only(args, log):
+        def configure_only(args, log, *, timeout):
             if "-B" in args:
                 directory = args[args.index("-B") + 1] / "tests"
                 directory.mkdir()
@@ -896,7 +896,7 @@ with (work / 'ready').open('w') as locked:
                 worker.build(*args)
         self.assertFalse(tree.exists())
 
-    def test_failed_build_removes_previous_executable_and_phase_marker(self):
+    def test_build_timeout_removes_previous_executable_and_phase_marker(self):
         native = diff.native
         work = self.work / "o2"
         objects = work / "native/tests"
@@ -908,16 +908,18 @@ with (work / 'ready').open('w') as locked:
             ready.touch()
             executable.touch()
 
-            def fail(*args):
+            def timeout_build(args, stdout, stderr, *, timeout):
+                self.assertEqual(timeout, 360)
                 self.assertFalse(executable.exists())
                 self.assertFalse(ready.exists())
                 if fail_link:
                     ready.touch()
-                    executable.write_bytes(b"partial link")
-                raise ValueError("injected failure")
+                executable.write_bytes(b"partial product")
+                raise subprocess.TimeoutExpired(args, timeout)
 
             expected = "linking" if fail_link else "object compilation"
-            with patch.object(native, "command", fail), self.assertRaisesRegex(ValueError, f"native {expected} failed"):
+            with patch.object(native, "command_status", timeout_build), \
+                    self.assertRaisesRegex(ValueError, f"native {expected} failed: .* timed out after 360 seconds"):
                 native.build_targets(self.work, "target", self.work / "lifted.ll", "decimal_pairs", work, "debug", "o2")
             self.assertFalse(executable.exists())
 
@@ -954,7 +956,7 @@ with (work / 'ready').open('w') as locked:
         ir.write_bytes(b"IR")
         executable = self.work / "native/bin/differential_decimal_pairs"
 
-        def incomplete(*args):
+        def incomplete(args, log, *, timeout):
             objects = self.work / "native/tests"
             objects.mkdir(parents=True)
             (objects / "objects.ready").touch()
@@ -975,6 +977,7 @@ with (work / 'ready').open('w') as locked:
 
         def build(project, source, harness, slot, config, variant, *, evidence):
             calls.append(project)
+            project.configured = True
             project.identities[tool] = native.file_identity(tool)
             self.assertEqual(source.read_bytes(), ir.read_bytes())
             self.assertFalse((slot / "native/tests/lifted.o").exists())
@@ -1004,6 +1007,69 @@ with (work / 'ready').open('w') as locked:
         self.assertIsNot(calls[1], calls[2])
         self.assertIsNot(calls[2], calls[3])
         self.assertEqual((self.work / "0/native/bin/differential_decimal_pairs").read_bytes(), b"0")
+
+    def test_negative_projects_retry_configuration_and_reuse_after_link_failure(self):
+        native = diff.native
+        logs = self.work / "logs"
+        projects = native.HarnessProjects(self.work / "shared", logs)
+        ir = self.work / "lifted.ll"
+        ir.touch()
+        configurations = []
+        builds = []
+
+        def configure_status(args, stdout, stderr, *, timeout):
+            self.assertEqual(timeout, 180)
+            tree = args[args.index("-B") + 1]
+            config = next(arg.partition("=")[2] for arg in map(str, args) if arg.startswith("-DCMAKE_BUILD_TYPE="))
+            configurations.append(tree)
+            if len(configurations) == 1:
+                stderr.write(b"transient configuration failure\n")
+                return 1
+            (tree / "tests").mkdir()
+            (tree / "tests" / f"native-inputs-{config}.txt").touch()
+            return 0
+
+        def build(tree, target, source, harness, work, config, variant, timings, parallel, log):
+            builds.append(tree)
+            objects = work / "native/tests"
+            objects.mkdir(parents=True, exist_ok=True)
+            (objects / "objects.ready").touch()
+            (objects / "lifted.o").write_bytes(b"compiled object")
+            if config == "release" and variant == "baseline":
+                raise ValueError("native linking failed")
+            if variant == "o2":
+                (work / native.OPTIMIZED_IR).touch()
+            executable = work / "native/bin/differential_decimal_pairs"
+            executable.parent.mkdir(parents=True, exist_ok=True)
+            executable.touch(mode=0o700)
+            return executable, source
+
+        with patch.object(native.platform, "system", return_value="Darwin"), \
+                patch.object(native.platform, "machine", return_value="arm64"), \
+                patch.object(native, "command_status", configure_status), \
+                patch.object(native, "build_targets", build):
+            for label, config, variant, diagnostic in (
+                    ("configure-failure", "debug", "baseline", "transient configuration failure"),
+                    ("retry", "debug", "o2", None),
+                    ("reuse", "debug", "baseline", None),
+                    ("link-failure", "release", "baseline", "native linking failed"),
+                    ("reuse-after-link-failure", "release", "o2", None)):
+                with self.subTest(label=label):
+                    work = self.work / label
+                    work.mkdir()
+                    if diagnostic:
+                        with self.assertRaisesRegex(ValueError, diagnostic):
+                            projects.build(ir, "decimal_pairs", work, config, variant)
+                        self.assertFalse((work / "native/bin/differential_decimal_pairs").exists())
+                    else:
+                        executable, _ = projects.build(ir, "decimal_pairs", work, config, variant)
+                        self.assertTrue(executable.is_file())
+
+        self.assertEqual(len(configurations), 3)
+        self.assertNotEqual(configurations[0], configurations[1])
+        self.assertEqual(builds, [configurations[1], configurations[1], configurations[2], configurations[2]])
+        self.assertIn("transient configuration failure", (logs / "1/configuration.log").read_text())
+        self.assertEqual((self.work / "link-failure/native/tests/lifted.o").read_bytes(), b"compiled object")
 
     def test_cancelled_workers_reap_active_and_racing_launches(self):
         processes = diff.native.ActiveProcesses()

@@ -25,6 +25,9 @@ current_timings = ContextVar("differential_timings", default=None)
 negative_projects = ContextVar("negative_harness_projects", default=None)
 
 OPTIMIZED_IR = Path("native/tests/optimized.ll")
+COMMAND_TIMEOUT = 180
+# The shared deadline covers the former object-compilation and link commands.
+NATIVE_BUILD_TIMEOUT = 2 * COMMAND_TIMEOUT
 
 
 class ExecutionFailure(ValueError):
@@ -89,12 +92,12 @@ def supervised(args, **options):
             process.wait()
 
 
-def command_status(args, stdout, stderr, *, timeout=180):
+def command_status(args, stdout, stderr, *, timeout=COMMAND_TIMEOUT):
     with supervised(args, stdout=stdout, stderr=stderr) as process:
         return process.wait(timeout=timeout)
 
 
-def command(args, log, stdout=None, *, timeout=180):
+def command(args, log, stdout=None, *, timeout=COMMAND_TIMEOUT):
     with log.open("ab") as errors, (stdout.open("wb") if stdout else nullcontext(errors)) as output:
         status = command_status(args, output, errors, timeout=timeout)
     if status:
@@ -112,14 +115,14 @@ def configure(tree, config, args):
             "-DBUILD_TESTING=OFF", "-DFORGE_BUILD_CLI=OFF", f"-DCMAKE_BUILD_TYPE={config.capitalize()}", *args]
 
 
-def phase(name, args, log, timings=None, *, objects_ready=None):
+def phase(name, args, log, timings=None, *, objects_ready=None, timeout=COMMAND_TIMEOUT):
     if timings is None:
         timings = current_timings.get()
     with log.open("a") as stream:
         print(f"\n--- {name} ---", file=stream)
     started = time.monotonic()
     try:
-        command(args, log)
+        command(args, log, timeout=timeout)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         failed = name
         if objects_ready is not None:
@@ -251,14 +254,15 @@ class HarnessProjects:
         # CMake initializes its cache from the environment, including compiler
         # selection, flags, SDK, deployment target, generators and tool selectors.
         key = (config, tuple(sorted(os.environ.items())))
-        if key not in self.projects or self.projects[key].changed_input():
+        project = self.projects.get(key)
+        if project is None or project.changed_input():
+            self.projects.pop(key, None)
             self.generations += 1
             folder = self.root / str(self.generations)
             cases = [dict(fixture_id="harness/" + name, harness=name) for name in self.harnesses]
             log = self.logs / folder.name / "configuration.log" if self.logs else None
-            self.projects[key] = SuiteBuild(folder / "cmake", config, folder, cases, None, None, configuration_log=log)
+            project = SuiteBuild(folder / "cmake", config, folder, cases, None, None, configuration_log=log)
 
-        project = self.projects[key]
         slot = project.folder / "harness" / harness
         source = slot / "generated/lifted.ll"
         source.parent.mkdir(parents=True, exist_ok=True)
@@ -294,6 +298,9 @@ class HarnessProjects:
                 (work / relative).parent.mkdir(parents=True, exist_ok=True)
                 (scratch / relative).replace(work / relative)
         finally:
+            # A failed variant can still leave a usable configured graph.
+            if project.configured:
+                self.projects[key] = project
             source.unlink(missing_ok=True)
             (scratch / executable).unlink(missing_ok=True)
         return work / executable, work / OPTIMIZED_IR if variant == "o2" else ir
@@ -326,7 +333,7 @@ def build_targets(tree, target, ir, harness, work, config, variant, timings=None
     products = (executable.relative_to(work), ready.relative_to(work), Path("native/tests/lifted.o"), OPTIMIZED_IR)
     clear_products(work, products, ir)
     try:
-        phase("native build", command_line, log, timings, objects_ready=ready)
+        phase("native build", command_line, log, timings, objects_ready=ready, timeout=NATIVE_BUILD_TIMEOUT)
         if executable.is_symlink() or not executable.is_file() or not os.access(executable, os.X_OK):
             raise ValueError(f"native linking did not produce an executable harness: {executable} ({log.name})")
         required = [ready, objects / "lifted.o"]
