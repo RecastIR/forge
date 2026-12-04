@@ -17,6 +17,22 @@ REQUIRED = (
 )
 
 
+BEHAVIOR_TESTS = ("codegen", "native", "differential")
+
+
+def junit_evidence(path):
+    cases = ElementTree.parse(path).findall(".//testcase")
+    return {
+        "cases": sorted(([
+            test.attrib["name"], test.get("status"), test.find("failure") is not None,
+            test.find("skipped") is not None, test.find("error") is not None,
+        ] for test in cases), key=lambda case: case[0]),
+        "behavior": {test.attrib["name"]: test.findtext("system-out") for test in cases
+                     if test.attrib["name"] in BEHAVIOR_TESTS},
+        "missing_oracles": missing_oracles(cases),
+    }
+
+
 def missing_oracles(cases):
     missing = []
     for name in REQUIRED:

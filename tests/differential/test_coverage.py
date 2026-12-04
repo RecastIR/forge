@@ -7,12 +7,14 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree
 
+import compare_hosts
 import coverage_report as coverage
 import differential as diff
 from evidence import native_tools
@@ -60,10 +62,10 @@ class CoverageTests(ArtifactSetup):
         diff.write_json(self.baseline, dict(schema_version=1, required_cases=self.required))
         self.host = dict(label="macos-26", architecture="arm64", system="Darwin", os="26.7.2",
                          xcode="Xcode 26.6\nBuild version 17F113", sdk="26.5", toolchain="baseline",
-                         profile="macos-arm64-appleclang", compiler="Apple clang version 21.0.0",
+                         profile="macos-arm64-appleclang", compiler="Apple clang version 21.0.0 (clang-2100.1.1.101)",
                          profile_sha256=hashlib.sha256(
                              (Path(__file__).resolve().parents[2] / "conan/profiles/macos-arm64-appleclang").read_bytes()).hexdigest(),
-                         os_build="25G332", sdk_build="25F70", linker="ld", image="macos26", image_version="1",
+                         os_build="25G332", sdk_build="25F70", linker=json.dumps(dict(version="1267", architectures=["arm64"])), image="macos26", image_version="1",
                          deployment_target="generator-default", cmake="4")
         for role in ("dev", "sanitize", "presets"):
             folder = self.quality / ("macos" if role == "presets" else role)
@@ -86,6 +88,8 @@ class CoverageTests(ArtifactSetup):
             digests = dict.fromkeys(coverage.host_evidence.PRESET_PRODUCTS, digests["forge"])
         diff.write_json(folder / "producer.json", dict(host=self.host, role=role, run_id=run_id or self.run_id,
             revision=self.revision, llvm="503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b",
+            build_tools=dict(python="3.12.16", conan="2.34.0", unicorn="2.1.4", ninja="1.11.1.4"),
+            archives=dict.fromkeys(("libforge_runtime.a", "libforge_startup.a"), "a" * 64),
             llvm_version="23.1.5", products={k: dict(arch="arm64", minos="26.0", sdk="26.5", sha256=v)
                                              for k, v in digests.items()}, lint="success",
             stages=dict.fromkeys(coverage.JOB_STAGES["macos-presets"], "success")))
@@ -305,6 +309,62 @@ class CoverageTests(ArtifactSetup):
                     self.assertEqual(report["gate"], "failed")
                     self.assertNotIn("executable_inputs_sha256", report)
                     self.assertTrue(any("standalone PE input checksums" in error for error in report["errors"]))
+
+    def test_qualification_selects_actual_attempt_and_inspects_published_macho(self):
+        for name in ("macos-15-native-timings-dev-a1", "macos-15-native-timings-dev-a3",
+                     "macos-26-native-timings-dev-a2"):
+            (self.root / name).mkdir()
+        attempt, _ = compare_hosts.producer_artifact(self.root, "macos-15", "native-timings-dev", 2)
+        self.assertEqual(attempt, 1)
+        exe = self.root / "translated"
+        header = struct.pack("<8I", 0xfeedfacf, 0x0100000c, 0, 2, 1, 24, 0, 0)
+        def binary(minos, sdk):
+            return header + struct.pack("<6I", 0x32, 24, 1, minos, sdk, 0)
+        exe.write_bytes(binary(15 << 16, 26 << 16 | 2 << 8))
+        self.assertEqual(compare_hosts.executable_contract(exe)[2], 15 << 16)
+        for invalid in (binary(26 << 16, 26 << 16 | 2 << 8), binary(15 << 16, 25 << 16), header):
+            exe.write_bytes(invalid)
+            with self.assertRaises((ValueError, struct.error)):
+                compare_hosts.executable_contract(exe)
+
+    def test_native_producer_identity_and_inventory(self):
+        valid = self.needs()
+        path = self.quality / "dev/producer.json"
+        producer = diff.read_json(path)
+        for change in (dict(compiler="Apple clang version 21.wrong-build"), dict(linker="{}"),
+                       dict(sdk_build="another SDK"), dict(deployment_target="90.0"), dict(architecture="x86_64")):
+            with self.subTest(change=change):
+                diff.write_json(path, dict(producer, host=dict(self.host, **change)))
+                self.assertEqual(self.hosted(valid)["gate"], "failed")
+        diff.write_json(path, producer)
+        for field, value in (("archives", {}), ("build_tools", {"python": "3.13.2"}), ("llvm", "0" * 64)):
+            diff.write_json(path, dict(producer, **{field: value}))
+            self.assertEqual(self.hosted(valid)["gate"], "failed")
+        diff.write_json(path, producer)
+        junit = self.quality / "dev/required-tests.xml"
+        suite = ElementTree.parse(junit)
+        suite.getroot().remove(suite.find(".//testcase[@name='cli']"))
+        suite.write(junit)
+        self.assertEqual(self.hosted(valid)["gate"], "failed")
+        manifest = self.quality / "dev/inventory.json"
+        diff.write_json(manifest, {"tests": [t for t in diff.read_json(manifest)["tests"] if t["name"] != "cli"]})
+        self.assertEqual(self.hosted(valid)["gate"], "failed")
+
+    def test_combined_job_requires_both_outcomes_from_its_producing_attempt(self):
+        valid = self.needs()
+        for outcome in ("skipped", "failure", ""):
+            needs = copy.deepcopy(valid)
+            needs["macos-presets"]["outputs"]["lint_outcome"] = outcome
+            self.assertEqual(self.hosted(needs)["gate"], "failed")
+        current = "42-2-" + self.revision
+        valid["macos-presets"]["outputs"]["evidence_run_id"] = current
+        self.write_producer("presets", current)
+        self.assertEqual(self.hosted(valid, current)["gate"], "failed")
+        report = self.quality / "macos/analysis.json"
+        diff.write_json(report, dict(diff.read_json(report), run_id=current))
+        self.assertEqual(self.hosted(valid, current)["gate"], "passed")
+        valid["runners"]["outputs"]["presets"] = "macos-unknown"
+        self.assertEqual(self.hosted(valid, current)["gate"], "failed")
 
     def test_both_tested_binaries_are_required(self):
         for config, job in (("debug", "macos-sanitize"), ("release", "macos-dev")):

@@ -263,7 +263,15 @@ jobs:
           path: build
       - uses: actions/download-artifact@v4
         with:
-          pattern: macos-*-a${{ github.run_attempt }}
+          pattern: macos-*-native-timings-*-a*
+          path: build/compatibility
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: macos-*-quality-presets-a*
+          path: build/compatibility
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: macos-*-macos-arm64-differential-*-a*
           path: build/compatibility
       - name: Compare host contracts and guest observations
         env:

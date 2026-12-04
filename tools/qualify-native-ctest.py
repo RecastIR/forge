@@ -19,13 +19,12 @@ import threading
 import time
 from xml.etree import ElementTree
 
-from native_oracles import missing_oracles
+from native_oracles import BEHAVIOR_TESTS, junit_evidence
 
 
 ROOT = Path(__file__).resolve().parents[1]
 OFFLINE = ["/usr/bin/sandbox-exec", "-p", '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))']
 SANITIZER = re.compile(r"AddressSanitizer|UndefinedBehaviorSanitizer|LeakSanitizer|runtime error:", re.IGNORECASE)
-BEHAVIOR_TESTS = ("codegen", "native", "differential")
 TRIAL_TIMEOUT = 25 * 60
 OBSERVATION_ERRORS = (OSError, subprocess.SubprocessError, ValueError)
 MEASUREMENT_ERRORS = OBSERVATION_ERRORS + (RuntimeError,)
@@ -251,19 +250,6 @@ def run_ctest(build, evidence, workers):
     measurements["memory_after"] = record_memory(measurements)
     write_json(evidence / "resources.json", measurements)
     return measurements
-
-
-def junit_evidence(path):
-    cases = ElementTree.parse(path).findall(".//testcase")
-    return {
-        "cases": sorted(([
-            test.attrib["name"], test.get("status"), test.find("failure") is not None,
-            test.find("skipped") is not None, test.find("error") is not None,
-        ] for test in cases), key=lambda case: case[0]),
-        "behavior": {test.attrib["name"]: test.findtext("system-out") for test in cases
-                     if test.attrib["name"] in BEHAVIOR_TESTS},
-        "missing_oracles": missing_oracles(cases),
-    }
 
 
 def trial_dir(evidence, round_id, workers):

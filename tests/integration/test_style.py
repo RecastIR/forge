@@ -30,7 +30,7 @@ class StyleChecks(unittest.TestCase):
                         GIT_CONFIG_GLOBAL=os.devnull, CMAKE_BUILD_PARALLEL_LEVEL='1')
         for key in ('LLVM_DIR', 'FORGE_STYLE_BASE', 'CMAKE_ARGS', 'MAKEFLAGS', 'MFLAGS', 'MAKEOVERRIDES',
                     'BUILD_DIR', 'BUILD_ROOT', 'PRESET', 'CONFIG', 'CMAKE_TOOLCHAIN_FILE',
-                    'FORGE_LINT_SCOPE', 'FORGE_LINT_EVIDENCE'):
+                    'FORGE_LINT_SCOPE', 'FORGE_LINT_EVIDENCE', 'FORGE_FULL_MACOS_LINT'):
             self.env.pop(key, None)
         self.env['FORGE_LINT_JOBS'] = '1'
         for file in ('CMakeLists.txt', 'CMakePresets.json', 'Makefile', '.clang-format', '.clang-tidy', '.gitignore'):

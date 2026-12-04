@@ -269,7 +269,7 @@ PRs into `main` and pushes to `main` start presets and the Linux fixture produce
 | Job | Produces or verifies |
 | --- | --- |
 | `macos-dev` and `macos-sanitize` | Each runs its full CTest suite with outbound networking disabled, checks the mandatory JUnit oracles, and publishes the tested Forge executable and both contract helpers with their SHA-256 digests. Dev then runs Release and the negatives. Sanitize runs Debug independently. The differential stages reuse the tested tools and provisioned LLVM on their native runners. |
-| `macos-presets` | Runs formatting and clang-tidy, builds Release and both Xcode configurations, runs their CLI smoke tests with fixture setup, and checks the build layout. |
+| `macos-presets` | Runs macOS-owned clang-tidy, builds Release and both Xcode configurations, runs their CLI smoke tests with fixture setup, and checks the build layout. |
 | `windows-fixtures` | On Linux amd64, builds each Windows configuration twice, checks PE reproducibility, captures Wine behavior and tests the capture boundaries. Publishes the exports and references together. |
 | `windows-integer-reference` | On Windows Server 2022, runs the producer’s CMP16mi PE and the noninteractive legacy CRT application-type probes. Verifies the application-type PE hashes against the producer manifest and records the system CRT identity, exit status and stream bytes. |
 | `legacy-windows-capture` | macOS selects CRT and VirtualQuery captures before native tests, then packages each selected PE set even after a later native test failure. Independent Windows Server 2022 steps verify the producer digests, check the x64 SDK layout and upload available observations after comparison failures. |
@@ -299,7 +299,7 @@ For a new enabled case, add its function contract to `cases.json` and add a matc
 
 ### CI timing and worker selection
 
-Forge CI caps `macos-dev` at 55 minutes, `macos-presets` at 35, and `macos-sanitize` at 65. Within the native suite, CTest allows five minutes for `native_console` with ASan and UBSan enabled.
+Forge CI caps `macos-dev` at 55 minutes, `macos-presets` at 40, and `macos-sanitize` at 65. Within the native suite, CTest allows five minutes for `native_console` with ASan and UBSan enabled.
 
 Each stage artifact contains `stages.tsv` with elapsed time and exit status. The differential summary also gives cumulative worker time for reference validation, analysis, lifting, configuration, the native target build, execution and comparison. It records configuration and build invocation counts and process CPU time. The negative runner prints each mandatory test duration and its suite CPU time. Cumulative times overlap when workers run concurrently. See the [CI performance audit](../../docs/research/ci-performance-audit.md#ci2-differential-execution) for the workflow timing method.
 

@@ -222,7 +222,7 @@ jobs:
     runs-on: ${{ needs.runners.outputs.dev }}
     env:
       FORGE_MACOS_LABEL: ${{ needs.runners.outputs.dev }}
-      FORGE_MACOS_TOOLCHAIN: ${{ needs.runners.outputs.dev == 'macos-15' && 'matched' || 'baseline' }}
+      FORGE_MACOS_ROLE: dev
     timeout-minutes: 55
     outputs:
       stages: ${{ steps.native.outputs.stages }}
@@ -497,7 +497,7 @@ jobs:
     runs-on: ${{ needs.runners.outputs.sanitize }}
     env:
       FORGE_MACOS_LABEL: ${{ needs.runners.outputs.sanitize }}
-      FORGE_MACOS_TOOLCHAIN: ${{ needs.runners.outputs.sanitize == 'macos-15' && 'matched' || 'baseline' }}
+      FORGE_MACOS_ROLE: sanitize
     timeout-minutes: 65
     outputs:
       stages: ${{ steps.native.outputs.stages }}
@@ -538,7 +538,7 @@ jobs:
     env:
       FORGE_LINUX_IMAGE: ${{ needs.runners.outputs.linux_image }}
       FORGE_MACOS_LABEL: ${{ needs.runners.outputs.presets }}
-      FORGE_MACOS_TOOLCHAIN: ${{ needs.runners.outputs.presets == 'macos-15' && 'matched' || 'baseline' }}
+      FORGE_MACOS_ROLE: presets
       FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
     outputs:
       stages: ${{ steps.verify.outputs.stages }}
@@ -576,7 +576,7 @@ jobs:
         id: ownership
         run: |
           echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
-          units=$(python3 -B cmake/lint_scope.py)
+          units=$(python3 -B cmake/lint_scope.py --hosted-linux)
           echo "units=$units" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         id: python

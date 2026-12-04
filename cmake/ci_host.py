@@ -1,10 +1,10 @@
 """Select and verify the macOS environments used by hosted Forge workflows."""
+from dataclasses import dataclass
 import hashlib
 import json
 import os
 from pathlib import Path
 import platform
-import re
 import subprocess
 import sys
 
@@ -13,9 +13,27 @@ ROLES = ("dev", "sanitize", "presets")
 # Promotion requires a successful full compatibility trial on this configuration.
 DEFAULTS = dict.fromkeys(ROLES, "macos-26")
 PRODUCTION = {role: {"macos-26": "baseline"} for role in ROLES}
+LLVM_VERSION = "23.1.5"
+LLVM_ARCHIVE_SHA256 = "503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b"
+
+
+@dataclass(frozen=True)
+class Toolchain:
+    xcode: str
+    build: str
+    sdk: str
+    sdk_build: str
+    compiler: str
+    linker: str
+    profile: str
+    deployment: str
+
+
 TOOLCHAINS = {
-    "baseline": ("26.6", "17F113", "26.5", 21, "macos-arm64-appleclang"),
-    "matched": ("26.3", "17C529", "26.2", 17, "macos-arm64-appleclang17"),
+    "baseline": Toolchain("26.6", "17F113", "26.5", "25F70", "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+                          "1267", "macos-arm64-appleclang", "generator-default"),
+    "matched": Toolchain("26.3", "17C529", "26.2", "25C58", "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+                         "1230.1", "macos-arm64-appleclang17", "15.0"),
 }
 
 
@@ -49,27 +67,30 @@ def selection():
 
 
 def validate_host(host, label, toolchain):
-    xcode, build, sdk, major, profile = TOOLCHAINS[toolchain]
-    expected = dict(label=label, architecture="arm64", system="Darwin", xcode=f"Xcode {xcode}\nBuild version {build}",
-                    sdk=sdk, profile=profile, toolchain=toolchain)
-    if (label not in {"macos-15", "macos-26"} or not host["os"].startswith(label[6:] + ".")
+    spec = TOOLCHAINS[toolchain]
+    expected = dict(label=label, architecture="arm64", system="Darwin", xcode=f"Xcode {spec.xcode}\nBuild version {spec.build}",
+                    sdk=spec.sdk, sdk_build=spec.sdk_build, profile=spec.profile, toolchain=toolchain,
+                    image=f"macos{label[6:]}", deployment_target=spec.deployment)
+    linker = json.loads(host["linker"])
+    if (not isinstance(linker, dict) or label not in {"macos-15", "macos-26"} or not host["os"].startswith(label[6:] + ".")
             or any(host.get(key) != value for key, value in expected.items())
-            or not re.match(rf"Apple clang version {major}\.", host["compiler"])
-            or not all(host.get(key) for key in ("os_build", "sdk_build", "linker", "image", "image_version",
-                                                 "deployment_target", "cmake", "profile_sha256"))):
+            or host["compiler"].splitlines()[:1] != [spec.compiler] or linker.get("version") != spec.linker
+            or "arm64" not in linker.get("architectures", [])
+            or not all(host.get(key) for key in ("os_build", "image_version", "cmake", "profile_sha256"))):
         raise ValueError(f"Unsupported host/toolchain for {label}/{toolchain}: {host}")
-    path = ROOT / "conan/profiles" / profile
+    path = ROOT / "conan/profiles" / spec.profile
     if host["profile_sha256"] != hashlib.sha256(path.read_bytes()).hexdigest():
-        raise ValueError(f"Conan profile differs from the checked-out {profile}")
+        raise ValueError(f"Conan profile differs from the checked-out {spec.profile}")
 
 
 def record():
     label = os.environ["FORGE_MACOS_LABEL"]
-    toolchain = os.environ["FORGE_MACOS_TOOLCHAIN"]
-    xcode, _, _, _, profile = TOOLCHAINS[toolchain]
-    developer = f"/Applications/Xcode_{xcode}.app/Contents/Developer"
+    toolchain = os.getenv("FORGE_MACOS_TOOLCHAIN") or PRODUCTION[os.environ["FORGE_MACOS_ROLE"]][label]
+    spec = TOOLCHAINS[toolchain]
+    profile = spec.profile
+    developer = f"/Applications/Xcode_{spec.xcode}.app/Contents/Developer"
     os.environ["DEVELOPER_DIR"] = developer
-    deployment = "15.0" if toolchain == "matched" else "generator-default"
+    deployment = spec.deployment
     host = dict(label=label, toolchain=toolchain, system=platform.system(), architecture=platform.machine(),
                 os=output("sw_vers", "-productVersion"), os_build=output("sw_vers", "-buildVersion"),
                 cpu=int(output("sysctl", "-n", "hw.ncpu")), memory=int(output("sysctl", "-n", "hw.memsize")),

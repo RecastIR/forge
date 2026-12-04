@@ -9,7 +9,7 @@ runs:
         case "$(uname -sm)" in
           'Darwin arm64')
             echo 'archive=LLVM-23.1.5-macOS-ARM64.tar.zst' >> "$GITHUB_OUTPUT"
-            echo 'sha256=503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b' >> "$GITHUB_OUTPUT"
+            python3 -B -c 'from cmake.ci_host import LLVM_ARCHIVE_SHA256; print("sha256=" + LLVM_ARCHIVE_SHA256)' >> "$GITHUB_OUTPUT"
             ;;
           'Linux aarch64')
             echo 'archive=LLVM-23.1.5-Linux-ARM64.tar.zst' >> "$GITHUB_OUTPUT"

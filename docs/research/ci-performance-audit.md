@@ -677,6 +677,67 @@ time increased by 1m 28s. End-to-end elapsed increased by 2m 41s. Both
 quality jobs finished before the native producers. This sample establishes
 the lint-stage improvement and leaves the end-to-end objective open.
 
+## CI.3e macOS capacity and host compatibility
+
+CI.3b introduced a fourth macOS allocation. On its first complete run, the
+preset and quality jobs occupied 541 s and 298 s. Even their sum of 839 s
+was shorter than Sanitize alone at 1,067 s. This supports testing sequential
+co-location before introducing overlap on a three-vCPU, 7 GiB runner. The
+candidate uses one LLVM installation, Python environment and Conan home.
+Release and Xcode have their own build trees. Lint retains its own compilation
+database and independently checked analysis artifact.
+
+```mermaid
+flowchart LR
+  R[Linux runner selection] --> D[macos-dev] & S[macos-sanitize] & P[macos-presets]
+  F[Windows fixture and Wine reference production on Linux] --> D & S & I[Windows integer references]
+  D --> L[Release and negatives on Dev]
+  S --> B[Debug differential on Sanitize]
+  P --> Q[macOS lint inventory] & X[Release and Xcode checks]
+  D --> I & C[Conditional Windows and Wine captures] & E[Executable references]
+  M[Windows math oracle] --> E
+  W[Windows TLS and critical-section oracles] --> V[Wine TLS and critical-section observations]
+  R & F & D & S & L & B & Q & X & I & C & E & M & W & V & A[Linux formatting and portable lint] --> G[regression-gate]
+```
+
+The [CI.3b implementation](https://github.com/RecastIR/forge/pull/35) merged
+as `956fa6d`. The following measurements use Actions job creation, runner
+start and completion timestamps. Peak concurrency counts overlapping allocated
+macOS job intervals. Exclude jobs without a runner or executed steps and
+count identical execution intervals carried forward on a rerun only once.
+
+| Four-allocation baseline | macOS allocation delays | Peak Macs | macOS runner time | Workflow elapsed |
+|---|---|---:|---:|---:|
+| [First complete CI.3b](https://github.com/RecastIR/forge/actions/runs/47338380911) | 3–8 s | 4 | 47m 13s | 21m 53s |
+| [Qualification with quality retry](https://github.com/RecastIR/forge/actions/runs/47343148902) | 1–19 s originally, 303 s on retry | 3 | 49m 19s | 37m 16s |
+| [Merged PR head](https://github.com/RecastIR/forge/actions/runs/47371630461) | 3 s for each allocated Mac | 3 | 54m 21s | 46m 16s |
+
+In the second run GitHub canceled quality before assignment. In the third,
+three initial jobs were canceled without a runner. The API supplies nominal
+start times even for these cancellations. They contribute to elapsed time
+and supply no execution interval. The records do not establish why GitHub
+could not allocate the runners.
+
+The [serial inventory](https://github.com/RecastIR/forge/actions/runs/47384061615)
+selected the shared Xcode 26.3 and SDK 26.2. On macOS 15.8.2 (24H232),
+image `20261130.0572.1`, it measured 3 CPUs, 7 GiB, Apple Clang
+17.0.0 (clang-1700.6.4.2), linker 1230.1 and SDK build 25C58. The
+checksum-verified LLVM 23.1.5 executables recorded minimum macOS 14.0
+and SDK 14.5. A native ASan/UBSan probe targeting macOS 15.0 executed.
+The production baseline used macOS 26.7.2 (25G332), image
+`20261130.0538.1`, Xcode 26.6 (17F113), SDK 26.5 (25F70), Apple
+Clang 21.0.0 (clang-2100.1.1.101) and linker 1267. Both toolchains
+use the repository's LLVM distribution. [CI.3b preset job](https://github.com/RecastIR/forge/actions/runs/47371630461/job/145194057675)
+
+A local check of the six existing Linux-owned units used native Apple
+Silicon and Ubuntu ARM64, the pinned analyzer, and the CI.3b style base
+`dfadbb84` for both phases. All first-party preprocessing inputs and
+their contents matched. The six units produced 129 identical diagnostic
+and note records in the whole phase and zero in the changed-line phase.
+The source fingerprint includes the host policy and combined quality
+action. An unqualified macOS analysis environment runs the complete native
+inventory. [Testing and configuration](../testing.md#hosted-macos-runners)
+
 ## Next stages (projections, not measured gains)
 
 | Priority | Opportunity | Possible wall saving | Extra runner use | Isolation, evidence, complexity, risk |

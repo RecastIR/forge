@@ -173,4 +173,10 @@ def phases(units, changes):
 
 if __name__ == "__main__":
     # Used by the Linux job to provision the database only when it owns analysis.
-    print(len(qualified_portable(ownership(first_party_units()))))
+    import argparse
+    from ci_host import LINUX_ANALYSIS_IMAGE
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--hosted-linux", action="store_true")
+    hosted = parser.parse_args().hosted_linux
+    eligible = not hosted or os.getenv("ImageVersion") == LINUX_ANALYSIS_IMAGE
+    print(len(qualified_portable(ownership(first_party_units()))) if eligible else 0)

@@ -375,11 +375,11 @@ def verify_analysis(path, expected, platform, base, current, revision, expected_
                 f"failed {phase} analysis worker")
 
 
-def analysis_plan(force_native=False):
+def analysis_plan(force_native=False, linux_qualified=True):
     base = comparison_base()
     changes = changed_sources(base)
     owners = ownership(first_party_units())
-    portable = qualified_portable(owners)
+    portable = qualified_portable(owners) if linux_qualified else set()
     plan = {}
     for job, system in QUALITY_PLATFORMS.items():
         units = owned_units(owners, set() if force_native and system == "Darwin" else portable, system, base, changes)
@@ -425,7 +425,7 @@ def hosted_report(raw_needs, current_run, revision, *, negative_output=NEGATIVE_
             host = host_evidence.read(quality_root / "macos" / "producer.json")["host"]
             images = [needs.get(job, {}).get("outputs", {}).get("linux_image") for job in ("runners", "quality-linux")]
             full = not qualified_mac_analysis(host) or any(image != LINUX_ANALYSIS_IMAGE for image in images)
-            base, expected_quality = analysis_plan(force_native=full)
+            base, expected_quality = analysis_plan(force_native=full, linux_qualified=images[1] == LINUX_ANALYSIS_IMAGE)
         else:
             base, expected_quality = quality_plan
     except (*INVALID, subprocess.CalledProcessError, SystemExit) as error:
