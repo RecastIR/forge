@@ -72,7 +72,7 @@ def observe(directory):
         words = [os.fsdecode(a) for a in argv] if isinstance(argv, (tuple, list)) else [os.fsdecode(argv)]
         name = Path(words[0]).name
         if name == "cmake":
-            label = next((arg for arg in ("--build", "--list-presets", "-P") if arg in words), "configure")
+            label = next((arg for arg in ("--build", "--list-presets", "-P", "-E", "--version", "--help") if arg in words), "configure")
         elif name in ("conan", "forge", "make"):
             label = " ".join(words[1:3] if name == "conan" else words[1:2])
         elif name == "opt":
@@ -84,18 +84,25 @@ def observe(directory):
             kwargs["env"] = dict(os.environ if env is None else env,
                                  FORGE_CTEST_PROFILE_CASE=case, FORGE_CTEST_PROFILE_SUBTEST=context)
         before = time.monotonic()
-        builds = {}
+        completed = None
         try:
-            result = run_command(*args, **kwargs)
-            if name == "cmake" and label == "--build" and result.stdout:
-                output = result.stdout
+            completed = run_command(*args, **kwargs)
+            return completed
+        except subprocess.CalledProcessError as error:
+            completed = error
+            raise
+        finally:
+            fields = {"exit": completed.returncode if completed is not None else None}
+            if completed is not None and completed.stdout and name in ("cmake", "make"):
+                output = completed.stdout
                 if isinstance(output, bytes):
                     output = output.decode(errors="replace")
-                builds = dict(compile_edges=len(re.findall(r"Building (?:C|CXX) object ", output)),
-                              link_edges=len(re.findall(r"Linking (?:C|CXX) (?:executable|.*library) ", output)))
-            return result
-        finally:
-            record("command", " ".join(filter(None, (name, label))), before, **builds)
+                fields.update(configured=output.count("-- Configuring done"),
+                              generated=output.count("-- Generating done"),
+                              compile_edges=len(re.findall(r"Building (?:C|CXX) object ", output)),
+                              link_edges=len(re.findall(r"Linking (?:C|CXX) (?:executable|shared library) ", output)),
+                              archives=len(re.findall(r"Linking (?:C|CXX) static library ", output)))
+            record("command", " ".join(filter(None, (name, label))), before, **fields)
 
     def measured_copy(*args, **kwargs):
         before = time.monotonic()
