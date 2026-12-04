@@ -88,7 +88,12 @@ native_tests() (
     if test -f "$result"; then unlink "$result"; fi
     name=$preset
     if test "$name" = dev; then name=debug; fi
-    stage "$name" make test PRESET="$preset" BUILD_TESTING=ON CTEST_ARGS="--test-output-size-passed 1048576 --output-junit \"$result\""
+    ctest_args="--test-output-size-passed 1048576 --output-junit \"$result\""
+    if test "${FORGE_MACOS_TOOLCHAIN:-}" = matched; then
+        # Preserve JUnit and continue other cases if a qualification runtime stalls.
+        ctest_args="$ctest_args --timeout 900"
+    fi
+    stage "$name" make test PRESET="$preset" BUILD_TESTING=ON CTEST_ARGS="$ctest_args"
     stage "${preset}_oracles" python3 -B tools/native_oracles.py "$result"
 )
 
