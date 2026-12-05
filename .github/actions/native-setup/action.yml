@@ -162,7 +162,7 @@ runs:
       uses: actions/cache@v4
       with:
         path: ${{ runner.temp }}/forge-ccache
-        key: forge-ccache-v2-${{ inputs.presets }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('.github/actions/native-setup/action.yml', '.github/actions/llvm/action.yml', 'conan.lock', 'conanfile.py', 'conan/profiles/**', 'CMakePresets.json') }}-${{ hashFiles('cli/src/**','compiler/src/**','runtime/src/**','runtime/include/**','tests/unit/**','tests/support/**','tests/integration/*.c','tests/integration/test_build.py','tests/differential/fixtures/startup/amsg-exit/forge-stderr.json','**/CMakeLists.txt','cmake/**') }}${{ inputs.compiler-cache == 'optional' && format('-{0}', hashFiles('.github/actions/presets-quality/action.yml')) || '' }}
+        key: forge-ccache-v2-${{ inputs.presets }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('.github/actions/native-setup/action.yml', '.github/actions/llvm/action.yml', 'conan.lock', 'conanfile.py', 'conan/profiles/**', 'CMakePresets.json') }}-${{ hashFiles('cli/src/**','compiler/src/**','runtime/src/**','runtime/include/**','tests/unit/**','tests/support/**','tests/integration/*.c','tests/integration/test_build.py','tests/differential/fixtures/startup/amsg-exit/forge-stderr.json','**/CMakeLists.txt','cmake/**') }}${{ inputs.compiler-cache == 'optional' && format('-{0}', hashFiles('.github/actions/presets-quality/action.yml', 'tools/test-forge.sh')) || '' }}
         restore-keys: |
           forge-ccache-v2-${{ inputs.presets }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('.github/actions/native-setup/action.yml', '.github/actions/llvm/action.yml', 'conan.lock', 'conanfile.py', 'conan/profiles/**', 'CMakePresets.json') }}-
     - name: Reset counters for this build
