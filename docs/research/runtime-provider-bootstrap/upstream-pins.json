@@ -1,0 +1,87 @@
+[
+  {
+    "repo": "llvm/llvm-project",
+    "ref": "llvmorg-21.1.3",
+    "sha": "450f52eec88f728c89a9efd667dbeaf2dad93826",
+    "date": "2025-10-07T12:53:22Z",
+    "url": "https://github.com/llvm/llvm-project/commit/450f52eec88f728c89a9efd667dbeaf2dad93826",
+    "message": "Bump version to 21.1.3."
+  },
+  {
+    "repo": "wine-mirror/wine",
+    "ref": "wine-8.0",
+    "sha": "6677c044abb711f423fadfb61f2c9a37da6ff686",
+    "date": "2023-01-24T15:06:25Z",
+    "url": "https://github.com/wine-mirror/wine/commit/6677c044abb711f423fadfb61f2c9a37da6ff686",
+    "message": "Release 8.0."
+  },
+  {
+    "repo": "mingw-w64/mingw-w64",
+    "ref": "v12.0.0",
+    "sha": "819a6ec2ea87c19814b287e21d65e0dc7f05abba",
+    "date": "2024-05-22T07:07:14Z",
+    "url": "https://github.com/mingw-w64/mingw-w64/commit/819a6ec2ea87c19814b287e21d65e0dc7f05abba",
+    "message": "crt: Avoid warnings about ucrt _scprintf/_snprintf/_snscanf missing a prototype"
+  },
+  {
+    "repo": "reactos/reactos",
+    "ref": "0.4.15-release",
+    "sha": "22fb3bb2c1d8196cf501edbb49b3814739f7b016",
+    "date": "2025-03-19T14:35:54Z",
+    "url": "https://github.com/reactos/reactos/commit/22fb3bb2c1d8196cf501edbb49b3814739f7b016",
+    "message": "[0.4.15][USBCCGP][USBPORT] USB stack improvements"
+  },
+  {
+    "repo": "ptitSeb/box64",
+    "ref": "v0.3.6",
+    "sha": "03d220b1d297a9e5be81760833b014edf9dfe7ab",
+    "date": "2025-06-06T13:31:49Z",
+    "url": "https://github.com/ptitSeb/box64/commit/03d220b1d297a9e5be81760833b014edf9dfe7ab",
+    "message": "Bumped version to v0.3.6"
+  },
+  {
+    "repo": "ptitSeb/box86",
+    "ref": "v0.3.8",
+    "sha": "ec278bd7843252d7bfc6e5e91d7074f9c0310de7",
+    "date": "2024-12-06T14:04:39Z",
+    "url": "https://github.com/ptitSeb/box86/commit/ec278bd7843252d7bfc6e5e91d7074f9c0310de7",
+    "message": "Bumped version to v0.3.8"
+  },
+  {
+    "repo": "FEX-Emu/FEX",
+    "ref": "FEX-2501",
+    "sha": "da069571f349ef035de1054b4a6da9d521b6dccf",
+    "date": "2025-01-07T21:07:46Z",
+    "url": "https://github.com/FEX-Emu/FEX/commit/da069571f349ef035de1054b4a6da9d521b6dccf",
+    "message": "Docs: Update for release FEX-2501"
+  },
+  {
+    "repo": "AndreRH/hangover",
+    "ref": "hangover-11.16",
+    "sha": "56e385b7ff490edd281b288f420677093563560b",
+    "date": "2026-08-28T18:13:32Z",
+    "url": "https://github.com/AndreRH/hangover/commit/56e385b7ff490edd281b288f420677093563560b",
+    "message": ".github: Replace upload-release-asset@v1 with gh release upload"
+  },
+  {
+    "repo": "qemu/qemu",
+    "ref": "v10.1.0",
+    "sha": "f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
+    "date": "2025-08-26T15:23:27Z",
+    "url": "https://github.com/qemu/qemu/commit/f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
+    "message": "Update version for the v10.1.0 release"
+  },
+  {
+    "repo": "jart/cosmopolitan",
+    "ref": "3.9.2",
+    "sha": "4a7dd31567a5dea14d2ba8902f3e40d3a14f7fd8",
+    "date": "2024-09-22T08:40:51Z",
+    "url": "https://github.com/jart/cosmopolitan/commit/4a7dd31567a5dea14d2ba8902f3e40d3a14f7fd8",
+    "message": "Release Cosmopolitan v3.9.2"
+  },
+  {
+    "repo": "ifduyue/musl",
+    "sha": "0784374d561435f7c787a555aeab8ede699ed298",
+    "ref": "v1.2.5"
+  }
+]

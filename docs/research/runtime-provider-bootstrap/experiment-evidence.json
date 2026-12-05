@@ -1,0 +1,338 @@
+{
+  "provenance": {
+    "musl_revision": "0784374d561435f7c787a555aeab8ede699ed298",
+    "mingw_revision": "819a6ec2ea87c19814b287e21d65e0dc7f05abba",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "clang": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: <LLVM_MINGW_ROOT>/bin\n",
+    "source_sha256": {
+      "src/string/memcmp.c": "826b1b5e84d3c0fb68be827c051f6dc0d67da17ee3a444e94be0e5360586916f",
+      "src/string/strcmp.c": "3e1793ea2dd358e5c884c4dd232083605d0f6775f7ebe19d03d64fe97068a78f",
+      "src/math/fabs.c": "99880a7802d67077fa54a2bbb5d3388cf42b00c96d3e2b1c16d63f2918157754",
+      "src/math/fmax.c": "70d8ee2a5c78bf10a45a5e39ab346a9527867cfc16246d162e07c39d29e77c1f",
+      "mingw-w64-crt/misc/onexit_table.c": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02"
+    },
+    "toolchain_release": "https://github.com/mstorsjo/llvm-mingw/releases/tag/20240619",
+    "toolchain_archive_sha256": "27d33157cc252c29ad6f777a96a0d94176fea1b534ff09b5071485def143b90e",
+    "toolchain_mingw_commit": "7c9cfe6708cafc83c14a2654308b2db62b126eae"
+  },
+  "stateless": {
+    "memcmp_cases": 65928,
+    "memcmp_sign_mismatches": 0,
+    "memcmp_exact_mismatches": 0,
+    "strcmp_cases": 65536,
+    "strcmp_sign_mismatches": 0,
+    "strcmp_exact_mismatches": 0,
+    "fabs_cases": 10,
+    "fabs_observation_mismatches": 0,
+    "fmax_differences": [
+      {
+        "x": "0000000000000000",
+        "y": "8000000000000000",
+        "source": "0000000000000000",
+        "host": "8000000000000000",
+        "source_fenv": 0,
+        "host_fenv": 0,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "0000000000000000",
+        "y": "7ff0000000000001",
+        "source": "0000000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "8000000000000000",
+        "y": "7ff0000000000001",
+        "source": "8000000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "3ff0000000000000",
+        "y": "7ff0000000000001",
+        "source": "3ff0000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "bff0000000000000",
+        "y": "7ff0000000000001",
+        "source": "bff0000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff0000000000000",
+        "y": "7ff0000000000001",
+        "source": "7ff0000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "fff0000000000000",
+        "y": "7ff0000000000001",
+        "source": "fff0000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "0000000000000001",
+        "y": "7ff0000000000001",
+        "source": "0000000000000001",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "8000000000000001",
+        "y": "7ff0000000000001",
+        "source": "8000000000000001",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff800000000002a",
+        "y": "7ff0000000000001",
+        "source": "7ff0000000000001",
+        "host": "7ff800000000002a",
+        "source_fenv": 0,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff0000000000001",
+        "y": "0000000000000000",
+        "source": "0000000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff0000000000001",
+        "y": "8000000000000000",
+        "source": "8000000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff0000000000001",
+        "y": "3ff0000000000000",
+        "source": "3ff0000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff0000000000001",
+        "y": "bff0000000000000",
+        "source": "bff0000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff0000000000001",
+        "y": "7ff0000000000000",
+        "source": "7ff0000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff0000000000001",
+        "y": "fff0000000000000",
+        "source": "fff0000000000000",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff0000000000001",
+        "y": "0000000000000001",
+        "source": "0000000000000001",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff0000000000001",
+        "y": "8000000000000001",
+        "source": "8000000000000001",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff0000000000001",
+        "y": "7ff800000000002a",
+        "source": "7ff800000000002a",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      },
+      {
+        "x": "7ff0000000000001",
+        "y": "7ff0000000000001",
+        "source": "7ff0000000000001",
+        "host": "7ff8000000000001",
+        "source_fenv": 1,
+        "host_fenv": 1,
+        "source_errno": 73,
+        "host_errno": 73
+      }
+    ],
+    "fmax_cases": 100,
+    "fmax_observation_mismatches": 20,
+    "strcmp_a_z_source": -25,
+    "strcmp_a_z_host": -25
+  },
+  "stateful": {
+    "scenarios_passed": 9,
+    "growth_capacity": 64,
+    "callback_registration_first_pass": 41,
+    "callback_registration_second_pass": 3,
+    "live_allocations": 0
+  },
+  "dll_metrics": {
+    "all": {
+      "file_bytes": 3072,
+      "text_virtual_bytes": 614,
+      "code_raw_bytes": 1024,
+      "export_count": 7,
+      "import_count": 5,
+      "import_libraries": [
+        "msvcrt.dll"
+      ],
+      "entry_rva": "0x0",
+      "exception_directory_size": 24,
+      "tls_directory_size": 0,
+      "unwind_entries": 2
+    },
+    "leaf_noref": {
+      "file_bytes": 4096,
+      "text_virtual_bytes": 614,
+      "code_raw_bytes": 1024,
+      "export_count": 4,
+      "import_count": 5,
+      "import_libraries": [
+        "msvcrt.dll"
+      ],
+      "entry_rva": "0x0",
+      "exception_directory_size": 24,
+      "tls_directory_size": 0,
+      "unwind_entries": 2
+    },
+    "leaf_gc": {
+      "file_bytes": 2048,
+      "text_virtual_bytes": 224,
+      "code_raw_bytes": 512,
+      "export_count": 4,
+      "import_count": 0,
+      "import_libraries": [],
+      "entry_rva": "0x0",
+      "exception_directory_size": 0,
+      "tls_directory_size": 0,
+      "unwind_entries": 0
+    },
+    "leaf_source": {
+      "file_bytes": 2048,
+      "text_virtual_bytes": 224,
+      "code_raw_bytes": 512,
+      "export_count": 4,
+      "import_count": 0,
+      "import_libraries": [],
+      "entry_rva": "0x0",
+      "exception_directory_size": 0,
+      "tls_directory_size": 0,
+      "unwind_entries": 0
+    },
+    "leaf_data_root": {
+      "file_bytes": 3584,
+      "text_virtual_bytes": 454,
+      "code_raw_bytes": 512,
+      "export_count": 5,
+      "import_count": 4,
+      "import_libraries": [
+        "msvcrt.dll"
+      ],
+      "entry_rva": "0x0",
+      "exception_directory_size": 12,
+      "tls_directory_size": 0,
+      "unwind_entries": 1
+    }
+  },
+  "artifact_sha256": {
+    "all.dll": "43fe19c73ffa5a932649c737f03b5f5754fe92eb7d806200e8d62782c521cd87",
+    "leaf_data_root.dll": "67c364e483e749f92184641df9ae41ed9ac4d2ed9c02d4cba96571d144827d93",
+    "leaf_gc.dll": "25d563e8e6afba16d1b6513a1ed452231cf0414e3e5115248d051ecf3474f0b1",
+    "leaf_noref.dll": "86d73f91511789f098b5452c98b6da6fff6b11635e8182007df63229a341db30",
+    "leaf_source.dll": "51d053d5f798e11ead1f5ad3b448a588a4de6d9c5fbcf839eb121720001e628c"
+  },
+  "artifact_bytes": {
+    "all.dll": 3072,
+    "leaf_data_root.dll": 3584,
+    "leaf_gc.dll": 2048,
+    "leaf_noref.dll": 4096,
+    "leaf_source.dll": 2048
+  },
+  "static_archive_bytes": 2680,
+  "qualification": {
+    "windows_execution": "not run: no Windows reference environment exposed",
+    "darwin_execution": "not run: Linux x86_64 host",
+    "forge_translation": "not run: Forge CLI/build dependencies absent; source admission gate rejects DLL input",
+    "repeated_clean_output_directory": "identical native observations, PE metrics and artifact SHA256 hashes",
+    "performance": "not measured",
+    "scope": "selected upstream component profiles; not complete CRT or Wine reduction",
+    "upstream_source_modifications": 0
+  }
+}

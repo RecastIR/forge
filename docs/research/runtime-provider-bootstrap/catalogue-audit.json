@@ -1,0 +1,32 @@
+{
+  "tree_head": "0f5c3459935a69b7bf609a48b7413ff116f83263",
+  "catalogue_sha256": "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1",
+  "wine_inventory_sha256": "0621e2a8e502d24dda51752b661108f267be8da3dd86940c67afdc8ec35908c7",
+  "function_bindings": 43,
+  "by_library": {
+    "kernel32.dll": 22,
+    "msvcrt.dll": 21
+  },
+  "ordinary_wine_imports": 153,
+  "matching_names": [
+    "kernel32.dll!DeleteCriticalSection",
+    "kernel32.dll!EnterCriticalSection",
+    "kernel32.dll!ExitProcess",
+    "kernel32.dll!GetCommandLineA",
+    "kernel32.dll!GetCommandLineW",
+    "kernel32.dll!GetStartupInfoA",
+    "kernel32.dll!GetStdHandle",
+    "kernel32.dll!InitializeCriticalSection",
+    "kernel32.dll!LeaveCriticalSection",
+    "kernel32.dll!Sleep",
+    "kernel32.dll!TlsAlloc",
+    "kernel32.dll!TlsFree",
+    "kernel32.dll!TlsGetValue",
+    "kernel32.dll!TlsSetValue",
+    "kernel32.dll!VirtualProtect",
+    "kernel32.dll!WriteFile"
+  ],
+  "matching_count": 16,
+  "unmatched_count": 137,
+  "qualification": "Name intersection only; no ABI or behavior qualification"
+}

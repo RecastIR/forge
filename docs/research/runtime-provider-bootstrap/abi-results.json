@@ -1,0 +1,99 @@
+{
+  "tool": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)",
+  "source_sha256": "f3953d0b7b0a842440dc728c00005b5be23ebe9e87f89f85f46074a85fa8e5a6",
+  "field_order": [
+    "long_bytes",
+    "wchar_bytes",
+    "pointer_bytes",
+    "long_double_bytes",
+    "pointer_field_offset",
+    "record_bytes",
+    "va_list_bytes"
+  ],
+  "targets": [
+    {
+      "name": "win-gnu",
+      "triple": "x86_64-w64-windows-gnu",
+      "flags": [
+        "--target=x86_64-w64-windows-gnu",
+        "-O1",
+        "-S",
+        "-emit-llvm",
+        "-ffreestanding",
+        "-fno-builtin",
+        "probe.c",
+        "-o",
+        "win-gnu.ll"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "data_layout": "e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "layout_fields": [
+        4,
+        2,
+        8,
+        16,
+        8,
+        16,
+        8
+      ],
+      "ir_sha256": "f62978a8728a2bc2b4be155f8732f6eedc987290823874dc76389c4ef001860e"
+    },
+    {
+      "name": "win-msvc",
+      "triple": "x86_64-pc-windows-msvc",
+      "flags": [
+        "--target=x86_64-pc-windows-msvc",
+        "-O1",
+        "-S",
+        "-emit-llvm",
+        "-ffreestanding",
+        "-fno-builtin",
+        "probe.c",
+        "-o",
+        "win-msvc.ll"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "data_layout": "e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "layout_fields": [
+        4,
+        2,
+        8,
+        8,
+        8,
+        16,
+        8
+      ],
+      "ir_sha256": "83c3944c43e64da97ef154628fcc841d419ad7c1fb9fdeb22fbc9cf31251cd75"
+    },
+    {
+      "name": "darwin-arm64",
+      "triple": "arm64-apple-macosx11.0.0",
+      "flags": [
+        "--target=arm64-apple-macosx11.0.0",
+        "-O1",
+        "-S",
+        "-emit-llvm",
+        "-ffreestanding",
+        "-fno-builtin",
+        "probe.c",
+        "-o",
+        "darwin-arm64.ll"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "data_layout": "e-m:o-i64:64-i128:128-n32:64-S128",
+      "layout_fields": [
+        8,
+        4,
+        8,
+        8,
+        16,
+        24,
+        8
+      ],
+      "ir_sha256": "0b1786f0984c83c042e230a6bc4dc02d7bb9cb1bef999d8ad5ab53ddade173f1"
+    }
+  ]
+}
