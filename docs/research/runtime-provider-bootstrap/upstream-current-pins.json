@@ -1,0 +1,28 @@
+[
+  {
+    "repo": "llvm/llvm-project",
+    "ref": "llvmorg-23.1.5",
+    "sha": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117"
+  },
+  {
+    "repo": "FEX-Emu/FEX",
+    "ref": "FEX-2612",
+    "sha": "76adaa0f69d5534cd4d6978983d3a165ae39242c",
+    "date": "2026-12-04T22:23:25Z",
+    "url": "https://github.com/FEX-Emu/FEX/commit/76adaa0f69d5534cd4d6978983d3a165ae39242c"
+  },
+  {
+    "repo": "ptitSeb/box64",
+    "ref": "v0.4.4",
+    "sha": "2f130fab1d6e1a4ee8a71dc60cfdfcc839ad192a",
+    "date": "2026-08-02T09:31:59Z",
+    "url": "https://github.com/ptitSeb/box64/commit/2f130fab1d6e1a4ee8a71dc60cfdfcc839ad192a"
+  },
+  {
+    "repo": "reactos/reactos",
+    "ref": "0.4.16-release",
+    "sha": "822e8647792a2c43f033e3e00ed273d59f163c7b",
+    "date": "2026-08-29T04:18:44Z",
+    "url": "https://github.com/reactos/reactos/commit/822e8647792a2c43f033e3e00ed273d59f163c7b"
+  }
+]
