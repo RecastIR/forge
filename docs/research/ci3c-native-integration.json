@@ -1,0 +1,1776 @@
+{
+  "baseline": "e9e4618e81eebc9327de5603ba06d1940fe0228a",
+  "candidate": "dd8af67d2655c13a10fe5fc0ba1ca1ddff3ebc97",
+  "method": "R1 unprofiled, R2 profiled. Elapsed and CPU times are seconds. Peak is sampled process-tree RSS in MiB. Counts describe Python-launched commands and captured build edges. Profiles select the production worker count.",
+  "profiles": {
+    "base/dev/round-2/jobs-3": {
+      "build_config": {
+        "archive_edges": 22,
+        "commands": {
+          "cmake --build": 11,
+          "cmake configure": 24,
+          "ctest": 11,
+          "forge lift": 12,
+          "make check": 4,
+          "make configure": 1,
+          "make format-check": 1,
+          "make lint": 7,
+          "xcrun": 1
+        },
+        "compilation_edges": 244,
+        "configuration_completions": 13,
+        "ctest_calls_including_inventory": 11,
+        "direct_calls": 187,
+        "direct_subprocess_s": 159.803,
+        "generation_completions": 13,
+        "link_edges": 20,
+        "method_seconds": {
+          "test_cli_selection_follows_the_toolchain": 1.715,
+          "test_config_selector_and_invalid_explicit_package": 1.221,
+          "test_conflicting_selectors": 0.552,
+          "test_container_directory_is_rejected": 0.017,
+          "test_core_and_harness_without_cli": 36.849,
+          "test_core_runtime_ir_uses_optional_tools_from_selected_package": 8.54,
+          "test_fresh_cli_and_external_database": 70.425,
+          "test_in_source_configure_preserves_makefile": 0.081,
+          "test_missing_differential_tool_ignores_path": 1.26,
+          "test_native_gate_worker_validation": 1.223,
+          "test_native_qualification_evidence": 0.149,
+          "test_nested_worker_environment": 0.284,
+          "test_rejects_unrelated_explicit_tool": 1.332,
+          "test_rejects_unsupported_package": 0.534,
+          "test_runtime_benchmark_and_sleep_adapter_with_unity_and_ipo": 4.607,
+          "test_runtime_only_rejects_named_preset_before_provisioning": 0.014,
+          "test_runtime_only_without_compiler_packages": 30.247,
+          "test_unprovisioned_cli_ignores_global_package": 1.02
+        },
+        "process_s": 160.076,
+        "python_cpu_s": 0.448,
+        "shutil_copy_s": 0.006,
+        "shutil_file_copies": 36,
+        "slow_subtests": [
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=bin', '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=<temporary tree>']}",
+            7.007
+          ],
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-UCMAKE_RUNTIME_OUTPUT_DIRECTORY*', '-UCMAKE_ARCHIVE_OUTPUT_DIRECTORY*', '-DEXECUTABLE_OUTPUT_PATH=legacy/bin/$<CONFIG>', '-DLIBRARY_OUTPUT_PATH=legacy/lib/$<C",
+            6.94
+          ],
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG=config-bin', '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY_DEBUG=config-lib']}",
+            6.875
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.203
+      },
+      "build_provisioning": {
+        "commands": {
+          "cmake --build": 3,
+          "cmake --list-presets": 1,
+          "cmake configure": 5,
+          "conan cache restore": 1,
+          "conan cache save": 1,
+          "ctest": 4,
+          "make clean": 5,
+          "make configure": 25,
+          "make provision": 14,
+          "make sanitize": 1
+        },
+        "compilation_edges": 2,
+        "configuration_completions": 13,
+        "ctest_calls_including_inventory": 4,
+        "direct_calls": 65,
+        "direct_subprocess_s": 36.096,
+        "generation_completions": 13,
+        "method_seconds": {
+          "test_cache_only_rejects_missing_package": 1.515,
+          "test_cached_llvm_and_build_type": 4.372,
+          "test_empty_cache_can_provision_core": 2.59,
+          "test_named_configurations_in_clean_checkout": 22.83,
+          "test_provision_repairs_first_configure_and_respects_exact_directory": 5.418
+        },
+        "process_s": 36.73,
+        "python_cpu_s": 0.697,
+        "shutil_copy_s": 0.154,
+        "shutil_file_copies": 1028,
+        "slow_subtests": [
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'xcode'}",
+            10.135
+          ],
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'sanitize'}",
+            2.476
+          ],
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'lint'}",
+            2.437
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.349
+      },
+      "cpp_style": {
+        "commands": {
+          "cmake --build": 8,
+          "cmake -P": 1,
+          "cmake configure": 2,
+          "make format": 11,
+          "make format-audit": 1,
+          "make format-check": 12,
+          "make lint": 30,
+          "xcrun": 11
+        },
+        "configuration_completions": 2,
+        "direct_calls": 190,
+        "direct_subprocess_s": 22.956,
+        "generation_completions": 2,
+        "method_seconds": {
+          "test_external_compile_command_forms": 2.039,
+          "test_whole_function_and_lifetime_advisories": 2.109,
+          "test_whole_tree_formatting_and_entry_points": 6.655
+        },
+        "process_s": 23.856,
+        "python_cpu_s": 0.554,
+        "shutil_copy_s": 0.077,
+        "shutil_file_copies": 432,
+        "slow_subtests": [
+          [
+            "test_whole_tree_formatting_and_entry_points",
+            "{'command': ('cmake', '--build', 'build/dev', '--target')}",
+            2.861
+          ],
+          [
+            "test_whole_tree_formatting_and_entry_points",
+            "{'command': ('make',)}",
+            2.384
+          ],
+          [
+            "test_external_compile_command_forms",
+            "{'fields': ['arguments']}",
+            0.334
+          ]
+        ],
+        "test_setup_and_cleanup_s": 1.316
+      },
+      "fixture_generator_processes": 2,
+      "fixtures": {
+        "commands": {
+          "clang": 12,
+          "lld-link": 257,
+          "llvm-mc": 248
+        },
+        "direct_calls": 537,
+        "direct_subprocess_s": 4.303,
+        "method_seconds": {},
+        "process_s": 4.496,
+        "python_cpu_s": 0.561,
+        "slow_subtests": []
+      },
+      "guest_image": {
+        "commands": {
+          "forge inspect": 13,
+          "forge lift": 133,
+          "llc": 254,
+          "opt -passes=default<O2>": 127,
+          "opt -passes=verify": 254,
+          "xcrun": 259
+        },
+        "direct_calls": 1586,
+        "direct_subprocess_s": 69.227,
+        "method_seconds": {
+          "test_guard_slots": 4.306,
+          "test_provenance_keeps_runtime_bounds": 4.763,
+          "test_rebased_alias": 5.152
+        },
+        "process_s": 69.789,
+        "python_cpu_s": 2.483,
+        "slow_subtests": [
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.exe', 'host_first': True}",
+            0.201
+          ],
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.o2.exe', 'host_first': True}",
+            0.182
+          ],
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.o2.exe', 'host_first': False}",
+            0.179
+          ]
+        ]
+      },
+      "guest_process": {
+        "commands": {
+          "forge inspect": 56,
+          "llc": 100,
+          "opt -passes=default<O2>": 50,
+          "opt -passes=verify": 100,
+          "xcrun": 100
+        },
+        "direct_calls": 557,
+        "direct_subprocess_s": 39.641,
+        "method_seconds": {
+          "test_app_type_fatal_routes": 3.531,
+          "test_scalar_crosses_image_intervals": 4.354,
+          "test_tail_transfers": 3.58
+        },
+        "process_s": 39.851,
+        "python_cpu_s": 0.796,
+        "slow_subtests": [
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'gui-unknown'}",
+            0.955
+          ],
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'gui'}",
+            0.885
+          ],
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'conflict'}",
+            0.863
+          ]
+        ]
+      },
+      "guest_stack": {
+        "commands": {
+          "forge inspect": 1,
+          "forge lift": 104,
+          "llc": 204,
+          "opt -passes=default<O2>": 102,
+          "opt -passes=verify": 204,
+          "xcrun": 204
+        },
+        "direct_calls": 1406,
+        "direct_subprocess_s": 64.952,
+        "method_seconds": {
+          "test_register_state": 7.796,
+          "test_return_slot_integrity": 11.419,
+          "test_stack_instructions": 6.979
+        },
+        "process_s": 65.306,
+        "python_cpu_s": 1.666,
+        "slow_subtests": [
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_nine'}",
+            0.937
+          ],
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_eight'}",
+            0.879
+          ],
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_caller'}",
+            0.845
+          ]
+        ]
+      },
+      "native_console": {
+        "commands": {
+          "cmake -P": 38,
+          "forge inspect": 22,
+          "forge lift": 225,
+          "llc": 8,
+          "xcrun": 13
+        },
+        "direct_calls": 862,
+        "direct_subprocess_s": 89.054,
+        "method_seconds": {
+          "test_crt_vfprintf": 12.285,
+          "test_virtual_protect": 5.52,
+          "test_virtual_query": 5.364
+        },
+        "process_s": 89.906,
+        "python_cpu_s": 1.884,
+        "slow_subtests": [
+          [
+            "test_import_tail",
+            "{'image': 'import-tail'}",
+            1.111
+          ],
+          [
+            "test_import_tail",
+            "{'image': 'import-tail-callback-exit'}",
+            1.11
+          ],
+          [
+            "test_import_tail",
+            "{'image': 'import-tail-terminal'}",
+            1.058
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.028
+      },
+      "native_executable": {
+        "commands": {
+          "forge inspect": 2,
+          "forge lift": 104,
+          "llc": 1,
+          "xcrun": 15
+        },
+        "direct_calls": 336,
+        "direct_subprocess_s": 48.417,
+        "method_seconds": {
+          "test_compiled_programs": 4.305,
+          "test_dynamic_tls": 4.108,
+          "test_initializer_outcomes": 8.26
+        },
+        "process_s": 48.614,
+        "python_cpu_s": 0.697,
+        "shutil_copy_s": 0.006,
+        "shutil_file_copies": 18,
+        "slow_subtests": [
+          [
+            "test_dynamic_tls",
+            "{'image': 'dynamic-tls-abi'}",
+            2.119
+          ],
+          [
+            "test_dynamic_tls",
+            "{'image': 'dynamic-tls'}",
+            1.988
+          ],
+          [
+            "test_header_reads_and_rebase",
+            "{'guest_base': '0x190000000'}",
+            0.901
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.02
+      },
+      "wrapper_commands": {
+        "cmake --build": 1,
+        "cmake -P": 38,
+        "cmake configure": 12,
+        "conan --version": 11,
+        "conan install .": 14,
+        "conan profile show": 11
+      }
+    },
+    "base/sanitize/round-2/jobs-2": {
+      "build_config": {
+        "archive_edges": 22,
+        "commands": {
+          "cmake --build": 11,
+          "cmake configure": 25,
+          "ctest": 11,
+          "forge lift": 12,
+          "make check": 4,
+          "make configure": 1,
+          "make format-check": 1,
+          "make lint": 7,
+          "xcrun": 1
+        },
+        "compilation_edges": 244,
+        "configuration_completions": 13,
+        "ctest_calls_including_inventory": 11,
+        "direct_calls": 188,
+        "direct_subprocess_s": 159.267,
+        "generation_completions": 13,
+        "link_edges": 20,
+        "method_seconds": {
+          "test_cli_selection_follows_the_toolchain": 1.688,
+          "test_config_selector_and_invalid_explicit_package": 1.186,
+          "test_conflicting_selectors": 0.548,
+          "test_container_directory_is_rejected": 0.019,
+          "test_core_and_harness_without_cli": 35.403,
+          "test_core_runtime_ir_uses_optional_tools_from_selected_package": 8.178,
+          "test_fresh_cli_and_external_database": 74.893,
+          "test_in_source_configure_preserves_makefile": 0.081,
+          "test_missing_differential_tool_ignores_path": 1.246,
+          "test_native_gate_worker_validation": 1.086,
+          "test_native_qualification_evidence": 0.148,
+          "test_nested_worker_environment": 0.244,
+          "test_rejects_unrelated_explicit_tool": 1.279,
+          "test_rejects_unsupported_package": 0.521,
+          "test_runtime_benchmark_and_sleep_adapter_with_unity_and_ipo": 4.296,
+          "test_runtime_only_rejects_named_preset_before_provisioning": 0.014,
+          "test_runtime_only_without_compiler_packages": 27.787,
+          "test_unprovisioned_cli_ignores_global_package": 0.999
+        },
+        "process_s": 159.622,
+        "python_cpu_s": 0.461,
+        "shutil_copy_s": 0.006,
+        "shutil_file_copies": 36,
+        "slow_subtests": [
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-UCMAKE_RUNTIME_OUTPUT_DIRECTORY*', '-UCMAKE_ARCHIVE_OUTPUT_DIRECTORY*', '-DEXECUTABLE_OUTPUT_PATH=legacy/bin/$<CONFIG>', '-DLIBRARY_OUTPUT_PATH=legacy/lib/$<C",
+            7.104
+          ],
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=bin', '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=<temporary tree>']}",
+            7.085
+          ],
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG=config-bin', '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY_DEBUG=config-lib']}",
+            6.964
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.287
+      },
+      "build_provisioning": {
+        "commands": {
+          "cmake --build": 3,
+          "cmake --list-presets": 1,
+          "cmake configure": 5,
+          "conan cache restore": 1,
+          "conan cache save": 1,
+          "ctest": 4,
+          "make clean": 5,
+          "make configure": 25,
+          "make provision": 14,
+          "make sanitize": 1
+        },
+        "compilation_edges": 2,
+        "configuration_completions": 13,
+        "ctest_calls_including_inventory": 4,
+        "direct_calls": 65,
+        "direct_subprocess_s": 35.443,
+        "generation_completions": 13,
+        "method_seconds": {
+          "test_cache_only_rejects_missing_package": 1.459,
+          "test_cached_llvm_and_build_type": 4.23,
+          "test_empty_cache_can_provision_core": 2.524,
+          "test_named_configurations_in_clean_checkout": 22.366,
+          "test_provision_repairs_first_configure_and_respects_exact_directory": 5.472
+        },
+        "process_s": 36.058,
+        "python_cpu_s": 0.676,
+        "shutil_copy_s": 0.148,
+        "shutil_file_copies": 1028,
+        "slow_subtests": [
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'xcode'}",
+            9.97
+          ],
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'sanitize'}",
+            2.418
+          ],
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'release'}",
+            2.406
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.343
+      },
+      "cpp_style": {
+        "commands": {
+          "cmake --build": 8,
+          "cmake -P": 1,
+          "cmake configure": 2,
+          "make format": 11,
+          "make format-audit": 1,
+          "make format-check": 12,
+          "make lint": 30,
+          "xcrun": 11
+        },
+        "configuration_completions": 2,
+        "direct_calls": 190,
+        "direct_subprocess_s": 22.516,
+        "generation_completions": 2,
+        "method_seconds": {
+          "test_external_compile_command_forms": 1.992,
+          "test_whole_function_and_lifetime_advisories": 1.912,
+          "test_whole_tree_formatting_and_entry_points": 6.592
+        },
+        "process_s": 23.242,
+        "python_cpu_s": 0.548,
+        "shutil_copy_s": 0.075,
+        "shutil_file_copies": 432,
+        "slow_subtests": [
+          [
+            "test_whole_tree_formatting_and_entry_points",
+            "{'command': ('cmake', '--build', 'build/dev', '--target')}",
+            2.634
+          ],
+          [
+            "test_whole_tree_formatting_and_entry_points",
+            "{'command': ('make',)}",
+            2.324
+          ],
+          [
+            "test_external_compile_command_forms",
+            "{'fields': ['command', 'arguments']}",
+            0.329
+          ]
+        ],
+        "test_setup_and_cleanup_s": 1.36
+      },
+      "fixture_generator_processes": 2,
+      "fixtures": {
+        "commands": {
+          "clang": 12,
+          "lld-link": 257,
+          "llvm-mc": 248
+        },
+        "direct_calls": 537,
+        "direct_subprocess_s": 4.756,
+        "method_seconds": {},
+        "process_s": 5.049,
+        "python_cpu_s": 0.663,
+        "slow_subtests": []
+      },
+      "guest_image": {
+        "commands": {
+          "forge inspect": 13,
+          "forge lift": 133,
+          "llc": 254,
+          "opt -passes=default<O2>": 127,
+          "opt -passes=verify": 254,
+          "xcrun": 259
+        },
+        "direct_calls": 1586,
+        "direct_subprocess_s": 83.412,
+        "method_seconds": {
+          "test_continuation_image_ranges": 5.355,
+          "test_guard_slots": 6.338,
+          "test_rebased_alias": 5.81
+        },
+        "process_s": 83.904,
+        "python_cpu_s": 2.139,
+        "slow_subtests": [
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.o2.exe', 'host_first': False}",
+            0.304
+          ],
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.exe', 'host_first': False}",
+            0.283
+          ],
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.o2.exe', 'host_first': True}",
+            0.196
+          ]
+        ]
+      },
+      "guest_process": {
+        "commands": {
+          "forge inspect": 56,
+          "llc": 100,
+          "opt -passes=default<O2>": 50,
+          "opt -passes=verify": 100,
+          "xcrun": 100
+        },
+        "direct_calls": 557,
+        "direct_subprocess_s": 33.322,
+        "method_seconds": {
+          "test_app_type_fatal_routes": 2.573,
+          "test_scalar_crosses_image_intervals": 3.167,
+          "test_tail_transfers": 3.762
+        },
+        "process_s": 33.526,
+        "python_cpu_s": 0.737,
+        "slow_subtests": [
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'gui-newline'}",
+            0.675
+          ],
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'conflict'}",
+            0.635
+          ],
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'gui-unknown'}",
+            0.633
+          ]
+        ]
+      },
+      "guest_stack": {
+        "commands": {
+          "forge inspect": 1,
+          "forge lift": 104,
+          "llc": 204,
+          "opt -passes=default<O2>": 102,
+          "opt -passes=verify": 204,
+          "xcrun": 204
+        },
+        "direct_calls": 1406,
+        "direct_subprocess_s": 71.66,
+        "method_seconds": {
+          "test_nonvolatile_restoration": 7.701,
+          "test_register_state": 10.592,
+          "test_return_slot_integrity": 8.909
+        },
+        "process_s": 72.049,
+        "python_cpu_s": 1.648,
+        "slow_subtests": [
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_eight'}",
+            0.68
+          ],
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_caller'}",
+            0.642
+          ],
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_nine'}",
+            0.623
+          ]
+        ]
+      },
+      "native_console": {
+        "commands": {
+          "cmake -P": 38,
+          "forge inspect": 22,
+          "forge lift": 225,
+          "llc": 8,
+          "xcrun": 13
+        },
+        "direct_calls": 862,
+        "direct_subprocess_s": 115.403,
+        "method_seconds": {
+          "test_crt_puts": 6.966,
+          "test_crt_vfprintf": 16.813,
+          "test_virtual_protect": 6.934
+        },
+        "process_s": 116.557,
+        "python_cpu_s": 1.914,
+        "slow_subtests": [
+          [
+            "test_import_tail",
+            "{'image': 'import-tail'}",
+            1.274
+          ],
+          [
+            "test_virtual_query",
+            "{'pe': 'executable-virtual-query.exe', 'base': '0x140000000'}",
+            1.161
+          ],
+          [
+            "test_import_tail",
+            "{'image': 'import-tail-callback-exit'}",
+            1.09
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.034
+      },
+      "native_executable": {
+        "commands": {
+          "forge inspect": 2,
+          "forge lift": 104,
+          "llc": 1,
+          "xcrun": 15
+        },
+        "direct_calls": 336,
+        "direct_subprocess_s": 45.008,
+        "method_seconds": {
+          "test_dynamic_buffers": 4.835,
+          "test_dynamic_tls": 4.039,
+          "test_initializer_outcomes": 5.953
+        },
+        "process_s": 45.199,
+        "python_cpu_s": 0.7,
+        "shutil_copy_s": 0.008,
+        "shutil_file_copies": 18,
+        "slow_subtests": [
+          [
+            "test_dynamic_tls",
+            "{'image': 'dynamic-tls-abi'}",
+            2.036
+          ],
+          [
+            "test_dynamic_tls",
+            "{'image': 'dynamic-tls'}",
+            2.002
+          ],
+          [
+            "test_dynamic_tls",
+            "{'guest_base': '0x170000000'}",
+            0.633
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.021
+      },
+      "wrapper_commands": {
+        "cmake --build": 1,
+        "cmake -P": 38,
+        "cmake configure": 12,
+        "conan --version": 11,
+        "conan install .": 14,
+        "conan profile show": 11
+      }
+    },
+    "candidate/dev/round-2/jobs-3": {
+      "build_config": {
+        "archive_edges": 22,
+        "commands": {
+          "cmake --build": 11,
+          "cmake configure": 24,
+          "ctest": 11,
+          "forge lift": 12,
+          "make check": 4,
+          "make configure": 1,
+          "make format-check": 1,
+          "make lint": 7,
+          "xcrun": 2
+        },
+        "compilation_edges": 244,
+        "configuration_completions": 13,
+        "ctest_calls_including_inventory": 11,
+        "direct_calls": 196,
+        "direct_subprocess_s": 143.121,
+        "generation_completions": 13,
+        "link_edges": 20,
+        "method_seconds": {
+          "test_cli_selection_follows_the_toolchain": 2.146,
+          "test_config_selector_and_invalid_explicit_package": 1.475,
+          "test_conflicting_selectors": 0.683,
+          "test_container_directory_is_rejected": 0.022,
+          "test_core_and_harness_without_cli": 26.607,
+          "test_core_runtime_ir_uses_optional_tools_from_selected_package": 9.393,
+          "test_fixture_metadata_isolation": 0.071,
+          "test_fresh_cli_and_external_database": 54.866,
+          "test_in_source_configure_preserves_makefile": 0.091,
+          "test_missing_differential_tool_ignores_path": 1.695,
+          "test_native_gate_worker_validation": 1.421,
+          "test_native_qualification_evidence": 0.173,
+          "test_nested_compiler_cache_inputs": 0.27,
+          "test_nested_worker_environment": 0.31,
+          "test_rejects_unrelated_explicit_tool": 1.472,
+          "test_rejects_unsupported_package": 0.589,
+          "test_runtime_benchmark_and_sleep_adapter_with_unity_and_ipo": 4.123,
+          "test_runtime_only_rejects_named_preset_before_provisioning": 0.016,
+          "test_runtime_only_without_compiler_packages": 36.95,
+          "test_unprovisioned_cli_ignores_global_package": 1.087
+        },
+        "process_s": 143.468,
+        "python_cpu_s": 0.551,
+        "shutil_copy_s": 0.009,
+        "shutil_file_copies": 36,
+        "slow_subtests": [
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=bin', '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=<temporary tree>']}",
+            7.908
+          ],
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG=config-bin', '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY_DEBUG=config-lib']}",
+            7.764
+          ],
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-UCMAKE_RUNTIME_OUTPUT_DIRECTORY*', '-UCMAKE_ARCHIVE_OUTPUT_DIRECTORY*', '-DEXECUTABLE_OUTPUT_PATH=legacy/bin/$<CONFIG>', '-DLIBRARY_OUTPUT_PATH=legacy/lib/$<C",
+            7.755
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.191
+      },
+      "build_provisioning": {
+        "commands": {
+          "cmake --build": 3,
+          "cmake --list-presets": 1,
+          "cmake configure": 5,
+          "conan cache restore": 1,
+          "conan cache save": 1,
+          "ctest": 4,
+          "make clean": 5,
+          "make configure": 25,
+          "make provision": 14,
+          "make sanitize": 1
+        },
+        "compilation_edges": 2,
+        "configuration_completions": 13,
+        "ctest_calls_including_inventory": 4,
+        "direct_calls": 65,
+        "direct_subprocess_s": 51.303,
+        "generation_completions": 13,
+        "method_seconds": {
+          "test_cache_only_rejects_missing_package": 2.089,
+          "test_cached_llvm_and_build_type": 5.394,
+          "test_empty_cache_can_provision_core": 3.072,
+          "test_named_configurations_in_clean_checkout": 33.196,
+          "test_provision_repairs_first_configure_and_respects_exact_directory": 8.281
+        },
+        "process_s": 52.039,
+        "python_cpu_s": 0.794,
+        "shutil_copy_s": 0.201,
+        "shutil_file_copies": 1029,
+        "slow_subtests": [
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'xcode'}",
+            12.172
+          ],
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'release'}",
+            4.601
+          ],
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'lint'}",
+            4.501
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.375
+      },
+      "cpp_style": {
+        "commands": {
+          "cmake --build": 8,
+          "cmake -P": 1,
+          "cmake configure": 2,
+          "make format": 11,
+          "make format-audit": 1,
+          "make format-check": 12,
+          "make lint": 30,
+          "xcrun": 11
+        },
+        "configuration_completions": 2,
+        "direct_calls": 190,
+        "direct_subprocess_s": 22.726,
+        "generation_completions": 2,
+        "method_seconds": {
+          "test_external_compile_command_forms": 2.092,
+          "test_whole_function_and_lifetime_advisories": 2.048,
+          "test_whole_tree_formatting_and_entry_points": 6.404
+        },
+        "process_s": 23.535,
+        "python_cpu_s": 0.512,
+        "shutil_copy_s": 0.075,
+        "shutil_file_copies": 432,
+        "slow_subtests": [
+          [
+            "test_whole_tree_formatting_and_entry_points",
+            "{'command': ('cmake', '--build', 'build/dev', '--target')}",
+            2.707
+          ],
+          [
+            "test_whole_tree_formatting_and_entry_points",
+            "{'command': ('make',)}",
+            2.322
+          ],
+          [
+            "test_external_compile_command_forms",
+            "{'fields': ['command', 'arguments']}",
+            0.354
+          ]
+        ],
+        "test_setup_and_cleanup_s": 1.218
+      },
+      "fixture_generator_processes": 2,
+      "fixtures": {
+        "commands": {
+          "clang": 12,
+          "lld-link": 257,
+          "llvm-mc": 222
+        },
+        "direct_calls": 511,
+        "direct_subprocess_s": 5.602,
+        "method_seconds": {},
+        "process_s": 5.901,
+        "python_cpu_s": 0.754,
+        "slow_subtests": []
+      },
+      "guest_image": {
+        "commands": {
+          "forge inspect": 12,
+          "forge lift": 133,
+          "llc": 254,
+          "opt -passes=verify,default<O2>,verify": 127,
+          "xcrun": 259
+        },
+        "direct_calls": 1331,
+        "direct_subprocess_s": 99.928,
+        "method_seconds": {
+          "test_guard_slots": 7.809,
+          "test_import_thunk_virtual_extent": 6.612,
+          "test_rebased_alias": 7.475
+        },
+        "process_s": 100.328,
+        "python_cpu_s": 1.747,
+        "slow_subtests": [
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.exe', 'host_first': False}",
+            0.408
+          ],
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.o2.exe', 'host_first': False}",
+            0.404
+          ],
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.o2.exe', 'host_first': True}",
+            0.368
+          ]
+        ]
+      },
+      "guest_process": {
+        "commands": {
+          "forge inspect": 27,
+          "llc": 100,
+          "opt -passes=verify,default<O2>,verify": 50,
+          "xcrun": 100
+        },
+        "direct_calls": 428,
+        "direct_subprocess_s": 37.716,
+        "method_seconds": {
+          "test_app_type_fatal_routes": 3.271,
+          "test_scalar_crosses_image_intervals": 4.198,
+          "test_tail_transfers": 3.539
+        },
+        "process_s": 37.902,
+        "python_cpu_s": 0.632,
+        "slow_subtests": [
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'conflict'}",
+            0.824
+          ],
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'gui-unknown'}",
+            0.82
+          ],
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'gui'}",
+            0.818
+          ]
+        ]
+      },
+      "guest_stack": {
+        "commands": {
+          "forge inspect": 1,
+          "forge lift": 104,
+          "llc": 204,
+          "opt -passes=verify,default<O2>,verify": 102,
+          "xcrun": 204
+        },
+        "direct_calls": 1202,
+        "direct_subprocess_s": 86.666,
+        "method_seconds": {
+          "test_nonvolatile_restoration": 7.783,
+          "test_register_state": 15.293,
+          "test_return_slot_integrity": 11.522
+        },
+        "process_s": 86.98,
+        "python_cpu_s": 1.445,
+        "slow_subtests": [
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_caller'}",
+            0.842
+          ],
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_nine'}",
+            0.832
+          ],
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_eight'}",
+            0.828
+          ]
+        ]
+      },
+      "native_console": {
+        "commands": {
+          "cmake -P": 38,
+          "forge inspect": 13,
+          "forge lift": 225,
+          "llc": 8,
+          "xcrun": 13
+        },
+        "direct_calls": 853,
+        "direct_subprocess_s": 99.191,
+        "method_seconds": {
+          "test_call_input_paths": 7.182,
+          "test_crt_puts": 6.352,
+          "test_crt_vfprintf": 14.259
+        },
+        "process_s": 100.169,
+        "python_cpu_s": 2.052,
+        "slow_subtests": [
+          [
+            "test_virtual_query",
+            "{'pe': 'executable-virtual-query.exe', 'base': '0x140000000'}",
+            1.029
+          ],
+          [
+            "test_import_tail",
+            "{'image': 'import-tail'}",
+            0.924
+          ],
+          [
+            "test_import_tail",
+            "{'image': 'import-tail-callback-exit'}",
+            0.922
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.035
+      },
+      "native_executable": {
+        "commands": {
+          "forge inspect": 2,
+          "forge lift": 104,
+          "llc": 1,
+          "xcrun": 15
+        },
+        "direct_calls": 336,
+        "direct_subprocess_s": 54.93,
+        "method_seconds": {
+          "test_dynamic_tls": 4.155,
+          "test_initializer_outcomes": 7.795,
+          "test_service_buffer_image_selection": 4.631
+        },
+        "process_s": 55.108,
+        "python_cpu_s": 0.665,
+        "shutil_copy_s": 0.007,
+        "shutil_file_copies": 18,
+        "slow_subtests": [
+          [
+            "test_dynamic_tls",
+            "{'image': 'dynamic-tls-abi'}",
+            2.092
+          ],
+          [
+            "test_dynamic_tls",
+            "{'image': 'dynamic-tls'}",
+            2.061
+          ],
+          [
+            "test_header_reads_and_rebase",
+            "{'guest_base': '0x190000000'}",
+            0.842
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.019
+      },
+      "wrapper_commands": {
+        "cmake --build": 1,
+        "cmake -P": 38,
+        "cmake configure": 12,
+        "conan --version": 11,
+        "conan install .": 14,
+        "conan profile show": 11
+      }
+    },
+    "candidate/sanitize/round-2/jobs-2": {
+      "build_config": {
+        "archive_edges": 22,
+        "commands": {
+          "cmake --build": 11,
+          "cmake configure": 25,
+          "ctest": 11,
+          "forge lift": 12,
+          "make check": 4,
+          "make configure": 1,
+          "make format-check": 1,
+          "make lint": 7,
+          "xcrun": 2
+        },
+        "compilation_edges": 244,
+        "configuration_completions": 13,
+        "ctest_calls_including_inventory": 11,
+        "direct_calls": 197,
+        "direct_subprocess_s": 131.095,
+        "generation_completions": 13,
+        "link_edges": 20,
+        "method_seconds": {
+          "test_cli_selection_follows_the_toolchain": 1.815,
+          "test_config_selector_and_invalid_explicit_package": 1.372,
+          "test_conflicting_selectors": 0.578,
+          "test_container_directory_is_rejected": 0.017,
+          "test_core_and_harness_without_cli": 18.765,
+          "test_core_runtime_ir_uses_optional_tools_from_selected_package": 8.342,
+          "test_fixture_metadata_isolation": 0.06,
+          "test_fresh_cli_and_external_database": 54.4,
+          "test_in_source_configure_preserves_makefile": 0.085,
+          "test_missing_differential_tool_ignores_path": 1.443,
+          "test_native_gate_worker_validation": 1.14,
+          "test_native_qualification_evidence": 0.145,
+          "test_nested_compiler_cache_inputs": 0.243,
+          "test_nested_worker_environment": 0.25,
+          "test_rejects_unrelated_explicit_tool": 1.383,
+          "test_rejects_unsupported_package": 0.621,
+          "test_runtime_benchmark_and_sleep_adapter_with_unity_and_ipo": 4.113,
+          "test_runtime_only_rejects_named_preset_before_provisioning": 0.016,
+          "test_runtime_only_without_compiler_packages": 35.556,
+          "test_unprovisioned_cli_ignores_global_package": 1.037
+        },
+        "process_s": 131.388,
+        "python_cpu_s": 0.509,
+        "shutil_copy_s": 0.006,
+        "shutil_file_copies": 36,
+        "slow_subtests": [
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-UCMAKE_RUNTIME_OUTPUT_DIRECTORY*', '-UCMAKE_ARCHIVE_OUTPUT_DIRECTORY*', '-DEXECUTABLE_OUTPUT_PATH=legacy/bin/$<CONFIG>', '-DLIBRARY_OUTPUT_PATH=legacy/lib/$<C",
+            8.68
+          ],
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG=$<LOWER_CASE:$<CONFIG>>', '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY_DEBUG=libraries/$<CONFIG>']}",
+            8.199
+          ],
+          [
+            "test_fresh_cli_and_external_database",
+            "{'output_options': ['-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=bin', '-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=<temporary tree>']}",
+            7.967
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.155
+      },
+      "build_provisioning": {
+        "commands": {
+          "cmake --build": 3,
+          "cmake --list-presets": 1,
+          "cmake configure": 5,
+          "conan cache restore": 1,
+          "conan cache save": 1,
+          "ctest": 4,
+          "make clean": 5,
+          "make configure": 25,
+          "make provision": 14,
+          "make sanitize": 1
+        },
+        "compilation_edges": 2,
+        "configuration_completions": 13,
+        "ctest_calls_including_inventory": 4,
+        "direct_calls": 65,
+        "direct_subprocess_s": 39.854,
+        "generation_completions": 13,
+        "method_seconds": {
+          "test_cache_only_rejects_missing_package": 1.603,
+          "test_cached_llvm_and_build_type": 4.978,
+          "test_empty_cache_can_provision_core": 2.807,
+          "test_named_configurations_in_clean_checkout": 25.176,
+          "test_provision_repairs_first_configure_and_respects_exact_directory": 5.991
+        },
+        "process_s": 40.562,
+        "python_cpu_s": 0.749,
+        "shutil_copy_s": 0.184,
+        "shutil_file_copies": 1029,
+        "slow_subtests": [
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'xcode'}",
+            10.958
+          ],
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'sanitize'}",
+            2.749
+          ],
+          [
+            "test_named_configurations_in_clean_checkout",
+            "{'preset': 'dev'}",
+            2.558
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.377
+      },
+      "cpp_style": {
+        "commands": {
+          "cmake --build": 8,
+          "cmake -P": 1,
+          "cmake configure": 2,
+          "make format": 11,
+          "make format-audit": 1,
+          "make format-check": 12,
+          "make lint": 30,
+          "xcrun": 11
+        },
+        "configuration_completions": 2,
+        "direct_calls": 190,
+        "direct_subprocess_s": 21.328,
+        "generation_completions": 2,
+        "method_seconds": {
+          "test_external_compile_command_forms": 2.05,
+          "test_whole_function_and_lifetime_advisories": 1.834,
+          "test_whole_tree_formatting_and_entry_points": 6.245
+        },
+        "process_s": 21.948,
+        "python_cpu_s": 0.508,
+        "shutil_copy_s": 0.071,
+        "shutil_file_copies": 432,
+        "slow_subtests": [
+          [
+            "test_whole_tree_formatting_and_entry_points",
+            "{'command': ('cmake', '--build', 'build/dev', '--target')}",
+            2.64
+          ],
+          [
+            "test_whole_tree_formatting_and_entry_points",
+            "{'command': ('make',)}",
+            2.265
+          ],
+          [
+            "test_external_compile_command_forms",
+            "{'fields': ['arguments']}",
+            0.364
+          ]
+        ],
+        "test_setup_and_cleanup_s": 1.194
+      },
+      "fixture_generator_processes": 2,
+      "fixtures": {
+        "commands": {
+          "clang": 12,
+          "lld-link": 257,
+          "llvm-mc": 222
+        },
+        "direct_calls": 511,
+        "direct_subprocess_s": 4.429,
+        "method_seconds": {},
+        "process_s": 4.641,
+        "python_cpu_s": 0.598,
+        "slow_subtests": []
+      },
+      "guest_image": {
+        "commands": {
+          "forge inspect": 12,
+          "forge lift": 133,
+          "llc": 254,
+          "opt -passes=verify,default<O2>,verify": 127,
+          "xcrun": 259
+        },
+        "direct_calls": 1331,
+        "direct_subprocess_s": 74.074,
+        "method_seconds": {
+          "test_continuation_image_ranges": 4.807,
+          "test_guard_slots": 5.107,
+          "test_rebased_alias": 5.23
+        },
+        "process_s": 74.533,
+        "python_cpu_s": 1.826,
+        "slow_subtests": [
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.exe', 'host_first': True}",
+            0.218
+          ],
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.o2.exe', 'host_first': False}",
+            0.206
+          ],
+          [
+            "test_ctor_order",
+            "{'variant': 'increment_counter.exe', 'host_first': False}",
+            0.198
+          ]
+        ]
+      },
+      "guest_process": {
+        "commands": {
+          "forge inspect": 27,
+          "llc": 100,
+          "opt -passes=verify,default<O2>,verify": 50,
+          "xcrun": 100
+        },
+        "direct_calls": 428,
+        "direct_subprocess_s": 34.922,
+        "method_seconds": {
+          "test_app_type_fatal_routes": 2.999,
+          "test_scalar_crosses_image_intervals": 3.371,
+          "test_tail_transfers": 3.957
+        },
+        "process_s": 35.12,
+        "python_cpu_s": 0.64,
+        "slow_subtests": [
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'conflict'}",
+            0.951
+          ],
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'gui'}",
+            0.701
+          ],
+          [
+            "test_app_type_fatal_routes",
+            "{'variant': 'gui-newline'}",
+            0.68
+          ]
+        ]
+      },
+      "guest_stack": {
+        "commands": {
+          "forge inspect": 1,
+          "forge lift": 104,
+          "llc": 204,
+          "opt -passes=verify,default<O2>,verify": 102,
+          "xcrun": 204
+        },
+        "direct_calls": 1202,
+        "direct_subprocess_s": 68.38,
+        "method_seconds": {
+          "test_nested_call_boundaries": 6.182,
+          "test_register_state": 10.23,
+          "test_return_slot_integrity": 8.569
+        },
+        "process_s": 68.712,
+        "python_cpu_s": 1.5,
+        "slow_subtests": [
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_nine'}",
+            0.658
+          ],
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_caller'}",
+            0.627
+          ],
+          [
+            "test_tail_continuation",
+            "{'name': 'tail_eight'}",
+            0.616
+          ]
+        ]
+      },
+      "native_console": {
+        "commands": {
+          "cmake -P": 38,
+          "forge inspect": 13,
+          "forge lift": 225,
+          "llc": 8,
+          "xcrun": 13
+        },
+        "direct_calls": 853,
+        "direct_subprocess_s": 114.555,
+        "method_seconds": {
+          "test_crt_vfprintf": 17.116,
+          "test_virtual_protect": 7.036,
+          "test_virtual_query": 6.863
+        },
+        "process_s": 115.656,
+        "python_cpu_s": 1.905,
+        "slow_subtests": [
+          [
+            "test_virtual_query",
+            "{'pe': 'executable-virtual-query.exe', 'base': '0x140000000'}",
+            1.232
+          ],
+          [
+            "test_import_tail",
+            "{'image': 'import-tail-callback-exit'}",
+            1.067
+          ],
+          [
+            "test_import_tail",
+            "{'image': 'import-tail'}",
+            1.067
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.033
+      },
+      "native_executable": {
+        "commands": {
+          "forge inspect": 2,
+          "forge lift": 104,
+          "llc": 1,
+          "xcrun": 15
+        },
+        "direct_calls": 336,
+        "direct_subprocess_s": 44.548,
+        "method_seconds": {
+          "test_dynamic_tls": 3.791,
+          "test_initializer_outcomes": 6.29,
+          "test_service_buffer_image_selection": 3.721
+        },
+        "process_s": 44.743,
+        "python_cpu_s": 0.702,
+        "shutil_copy_s": 0.007,
+        "shutil_file_copies": 18,
+        "slow_subtests": [
+          [
+            "test_dynamic_tls",
+            "{'image': 'dynamic-tls-abi'}",
+            1.952
+          ],
+          [
+            "test_dynamic_tls",
+            "{'image': 'dynamic-tls'}",
+            1.837
+          ],
+          [
+            "test_header_reads_and_rebase",
+            "{'guest_base': '0x190000000'}",
+            0.619
+          ]
+        ],
+        "test_setup_and_cleanup_s": 0.023
+      },
+      "wrapper_commands": {
+        "cmake --build": 1,
+        "cmake -P": 38,
+        "cmake configure": 12,
+        "conan --version": 11,
+        "conan install .": 14,
+        "conan profile show": 11
+      }
+    }
+  },
+  "schema_version": 1,
+  "trials": {
+    "base/dev/round-1/jobs-1": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 169.711,
+        "build_provisioning": 39.0238,
+        "cpp_style": 21.3036,
+        "fixtures": 4.92543,
+        "guest_image": 62.7572,
+        "guest_process": 27.4476,
+        "guest_stack": 51.3219,
+        "native_console": 90.9421,
+        "native_executable": 36.5244
+      },
+      "elapsed_s": 586.542,
+      "peak_rss_mib": 753.4,
+      "sample_errors": 0,
+      "samples": 1969
+    },
+    "base/dev/round-1/jobs-3": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 185.204,
+        "build_provisioning": 39.7094,
+        "cpp_style": 22.8825,
+        "fixtures": 4.64312,
+        "guest_image": 79.1246,
+        "guest_process": 41.0268,
+        "guest_stack": 65.1699,
+        "native_console": 99.919,
+        "native_executable": 49.1403
+      },
+      "elapsed_s": 310.103,
+      "peak_rss_mib": 851.4,
+      "sample_errors": 0,
+      "samples": 1024
+    },
+    "base/dev/round-2/jobs-1": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 167.903,
+        "build_provisioning": 38.5946,
+        "cpp_style": 23.5158,
+        "fixtures": 4.8386,
+        "guest_image": 64.1187,
+        "guest_process": 27.5467,
+        "guest_stack": 51.6741,
+        "native_console": 92.7582,
+        "native_executable": 36.2447
+      },
+      "elapsed_s": 587.787,
+      "peak_rss_mib": 779.8,
+      "sample_errors": 0,
+      "samples": 1974
+    },
+    "base/dev/round-2/jobs-3": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 160.131,
+        "build_provisioning": 36.7877,
+        "cpp_style": 23.917,
+        "fixtures": 4.55319,
+        "guest_image": 69.8461,
+        "guest_process": 39.9097,
+        "guest_stack": 65.362,
+        "native_console": 89.9634,
+        "native_executable": 48.6737
+      },
+      "elapsed_s": 276.965,
+      "peak_rss_mib": 850.5,
+      "sample_errors": 0,
+      "samples": 919
+    },
+    "base/sanitize/round-1/jobs-1": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 178.555,
+        "build_provisioning": 42.9727,
+        "cpp_style": 22.8079,
+        "fixtures": 4.86116,
+        "guest_image": 77.7769,
+        "guest_process": 34.7387,
+        "guest_stack": 64.5855,
+        "native_console": 117.893,
+        "native_executable": 46.1388
+      },
+      "elapsed_s": 710.099,
+      "peak_rss_mib": 1030.1,
+      "sample_errors": 0,
+      "samples": 2377
+    },
+    "base/sanitize/round-1/jobs-2": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 195.628,
+        "build_provisioning": 36.2885,
+        "cpp_style": 23.4904,
+        "fixtures": 4.76468,
+        "guest_image": 161.229,
+        "guest_process": 43.0816,
+        "guest_stack": 122.291,
+        "native_console": 216.678,
+        "native_executable": 81.5382
+      },
+      "elapsed_s": 622.011,
+      "peak_rss_mib": 1042.3,
+      "sample_errors": 0,
+      "samples": 1966
+    },
+    "base/sanitize/round-2/jobs-1": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 161.571,
+        "build_provisioning": 36.0858,
+        "cpp_style": 21.4718,
+        "fixtures": 4.47641,
+        "guest_image": 71.3507,
+        "guest_process": 33.2995,
+        "guest_stack": 57.9395,
+        "native_console": 114.336,
+        "native_executable": 45.6791
+      },
+      "elapsed_s": 648.721,
+      "peak_rss_mib": 1028.3,
+      "sample_errors": 0,
+      "samples": 2169
+    },
+    "base/sanitize/round-2/jobs-2": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 159.685,
+        "build_provisioning": 36.1108,
+        "cpp_style": 23.3055,
+        "fixtures": 5.10809,
+        "guest_image": 83.9699,
+        "guest_process": 33.5831,
+        "guest_stack": 72.1039,
+        "native_console": 116.618,
+        "native_executable": 45.2553
+      },
+      "elapsed_s": 440.423,
+      "peak_rss_mib": 1019.8,
+      "sample_errors": 0,
+      "samples": 1481
+    },
+    "candidate/dev/round-1/jobs-1": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 187.128,
+        "build_provisioning": 35.6715,
+        "cpp_style": 19.9388,
+        "fixtures": 4.72611,
+        "guest_image": 63.0623,
+        "guest_process": 26.2002,
+        "guest_stack": 50.5077,
+        "native_console": 93.35,
+        "native_executable": 36.5778
+      },
+      "elapsed_s": 598.525,
+      "peak_rss_mib": 758.4,
+      "sample_errors": 0,
+      "samples": 1993
+    },
+    "candidate/dev/round-1/jobs-3": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 132.89,
+        "build_provisioning": 44.4267,
+        "cpp_style": 23.1505,
+        "fixtures": 4.33297,
+        "guest_image": 99.1733,
+        "guest_process": 35.7905,
+        "guest_stack": 86.0189,
+        "native_console": 95.0537,
+        "native_executable": 56.2542
+      },
+      "elapsed_s": 267.819,
+      "peak_rss_mib": 856.4,
+      "sample_errors": 0,
+      "samples": 896
+    },
+    "candidate/dev/round-2/jobs-1": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 155.092,
+        "build_provisioning": 44.4309,
+        "cpp_style": 24.0342,
+        "fixtures": 4.98503,
+        "guest_image": 62.2918,
+        "guest_process": 26.7393,
+        "guest_stack": 51.1434,
+        "native_console": 116.777,
+        "native_executable": 46.053
+      },
+      "elapsed_s": 610.254,
+      "peak_rss_mib": 751.0,
+      "sample_errors": 0,
+      "samples": 2019
+    },
+    "candidate/dev/round-2/jobs-3": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 143.535,
+        "build_provisioning": 52.1056,
+        "cpp_style": 23.5941,
+        "fixtures": 5.96744,
+        "guest_image": 100.389,
+        "guest_process": 37.9606,
+        "guest_stack": 87.0409,
+        "native_console": 100.244,
+        "native_executable": 55.1681
+      },
+      "elapsed_s": 283.406,
+      "peak_rss_mib": 849.8,
+      "sample_errors": 0,
+      "samples": 942
+    },
+    "candidate/sanitize/round-1/jobs-1": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 202.651,
+        "build_provisioning": 41.855,
+        "cpp_style": 21.5199,
+        "fixtures": 4.2668,
+        "guest_image": 72.4494,
+        "guest_process": 32.6535,
+        "guest_stack": 58.5975,
+        "native_console": 115.698,
+        "native_executable": 45.4124
+      },
+      "elapsed_s": 700.33,
+      "peak_rss_mib": 1068.1,
+      "sample_errors": 0,
+      "samples": 2353
+    },
+    "candidate/sanitize/round-1/jobs-2": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 139.314,
+        "build_provisioning": 47.9562,
+        "cpp_style": 23.1581,
+        "fixtures": 4.69239,
+        "guest_image": 75.7167,
+        "guest_process": 35.6872,
+        "guest_stack": 83.4614,
+        "native_console": 144.225,
+        "native_executable": 48.083
+      },
+      "elapsed_s": 468.21,
+      "peak_rss_mib": 859.2,
+      "sample_errors": 0,
+      "samples": 1550
+    },
+    "candidate/sanitize/round-2/jobs-1": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 131.077,
+        "build_provisioning": 37.7382,
+        "cpp_style": 20.5758,
+        "fixtures": 5.41445,
+        "guest_image": 72.2094,
+        "guest_process": 32.4753,
+        "guest_stack": 59.2841,
+        "native_console": 116.962,
+        "native_executable": 44.5168
+      },
+      "elapsed_s": 629.155,
+      "peak_rss_mib": 882.1,
+      "sample_errors": 0,
+      "samples": 2109
+    },
+    "candidate/sanitize/round-2/jobs-2": {
+      "cases": 45,
+      "cleanup_survivors": 0,
+      "ctest_exit": 0,
+      "ctest_s": {
+        "build_config": 131.447,
+        "build_provisioning": 40.6189,
+        "cpp_style": 22.0087,
+        "fixtures": 4.69893,
+        "guest_image": 74.6156,
+        "guest_process": 35.1814,
+        "guest_stack": 68.7727,
+        "native_console": 115.718,
+        "native_executable": 44.8042
+      },
+      "elapsed_s": 425.282,
+      "peak_rss_mib": 832.4,
+      "sample_errors": 0,
+      "samples": 1428
+    }
+  },
+  "validated_receipt_sha256": {
+    "dev": {
+      "behavior": "562571023ad795b7a8c4a78ab3bd6f121a477517f1f4dfa0b7717e4f541035a9",
+      "build-identity": "1d07c1aa19550273e26df6916f01c2a32437edc29cace13d4d1a9c1eb32d6ad2",
+      "fixtures": "aa917c49e3bab9a0017b3dda6b5b4e40f1abdb8cf592324648a8d15dcd810cc0"
+    },
+    "sanitize": {
+      "behavior": "77ca0083b3593896ecc1ea59a0c2b9c0c134e1551ace369c51fd50aec7688f33",
+      "build-identity": "b801949ac26bb41af6f0e9c0506a3b346125413924eb73403336d64df7c505b2",
+      "fixtures": "aa917c49e3bab9a0017b3dda6b5b4e40f1abdb8cf592324648a8d15dcd810cc0"
+    }
+  }
+}
