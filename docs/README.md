@@ -33,6 +33,8 @@ the user guides above for current support.
 - [Conventional MinGW startup and reference results](../tests/differential/fixtures/startup/README.md)
 - [CRT provider feasibility](crt-provider-feasibility.md)
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)
+- [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
 - [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
 - [CI performance and test isolation audit](research/ci-performance-audit.md)
 - [Historical function verification and fastgron probe](research/early-lifting-verification.md)
+
