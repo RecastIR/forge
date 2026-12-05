@@ -80,7 +80,7 @@ LLVM lowers a guest-to-guest jump to a `musttail` body invocation followed by an
 
 Recorded AMD64 function discovery can select one edge of an in-function signed `JLE` before either successor enters the worklist. Starting at the branch, it examines up to 32 contiguous preceding instructions in the same straight-line region. This local proof starts with unknown inputs and mutable memory. Calls, block entries and other transfers bound its window. The evaluator accepts 32- and 64-bit integer moves, copies, subtraction and comparison, RIP-relative address formation, and validated RIP-relative qword pointer loads. Narrow writes discard the affected register fact. Unsupported instructions conservatively discard register and flag facts. An absent definition, an unsupported predicate or exhausted evidence retains both successors. [Evaluator](../compiler/src/lift/branch_proof.cpp)
 
-Image-address facts carry a symbolic guest base. Full-width subtraction of two such addresses cancels that base. Integer arithmetic wraps at operand width, and a dword destination zero-extends. Signed comparison uses the operand width of the flag-producing CMP, including when its subtraction overflows. Pointer fields require one exact DIR64 fixup, stable private immutable data and exclusion of loader-written or conflicting ranges. The PE parser excludes overlapping section ranges, and the runtime permits protection changes only on eligible writable pages. The proof also requires stable instruction bytes and excludes dynamic relocations. Loads, address checks, stores, flags and calls preceding the branch follow their ordinary lowering and fault contracts. [Pointer validation](../compiler/src/lift/guarded_call.cpp) · [Managed page protections](runtime-architecture.md#managed-guest-page-protection)
+Image-address facts carry a symbolic guest base. Full-width subtraction of two such addresses cancels that base. Integer arithmetic wraps at operand width, and a dword destination zero-extends. Signed comparison uses the operand width of the flag-producing CMP, including when its subtraction overflows. Pointer fields require one exact DIR64 fixup, stable private immutable data and exclusion of loader-written or conflicting ranges. The PE parser excludes overlapping section ranges, and the runtime permits protection changes only on eligible writable pages, which preserves the [sealed-image contract](guest-memory-architecture.md#sealed-image-contract). The proof also requires stable instruction bytes and excludes dynamic relocations. Loads, address checks, stores, flags and calls preceding the branch follow their ordinary lowering and fault contracts. [Pointer validation](../compiler/src/lift/guarded_call.cpp) · [Managed page protections](runtime-architecture.md#managed-guest-page-protection)
 
 The original decoded Jcc owns its proof and operand-definition RVAs. An admitted edge into the sequence after its first required definition revokes the proof. Discovery queues the omitted successor even when the newly discovered predecessor enters code already decoded. Return continuations and table targets take part in the same check. The graph grows until discovery settles, then partitioning, return analysis, calls, memory selection, readiness and emission consume the effective successors. Independently admitted callees and lifecycle roots retain their own reachability.
 
@@ -261,6 +261,8 @@ For provenance, the durable anchor is the input image, function RVA, instruction
 
 ## Guest invocation and memory
 
+This section describes the current lowering. The [guest virtual memory architecture](guest-memory-architecture.md) defines the target address-space model, access strategies and stack contracts, and identifies which rules below are current limits.
+
 ### Guest stack memory
 
 #### Invocation adapters
@@ -308,7 +310,9 @@ An invocation using stack storage starts with a downward-growing 4 KiB guest sta
 `[0x70000000, 0x70001000)`. Entry RSP is `0x70000fd8` (8 modulo 16). The eight bytes
 at that address are reserved for the synthetic return slot. The next 32 bytes are the
 caller-provided shadow space and are available for guest stores. Only the protected
-return slot starts initialized, with an internal return marker.
+return slot starts initialized, with an internal return marker. This fixed geometry is the
+current contract. PE-sized stacks with guard growth are [planned for
+MEM.3](guest-memory-architecture.md#target-stack-contract).
 
 Stack memory operands use 64-bit guest addresses. Base and index must be defined GPRs
 when present. Index scales are 1, 2, 4 or 8 and displacement is signed.
@@ -321,7 +325,9 @@ Each executed stack load or store must fit entirely in the mapped range and avoi
 outer synthetic slot. Unaligned accesses use x86 little-endian byte order. A store
 initializes exactly its bytes, and a read requires every requested byte to have been
 written earlier on that execution path. Re-entering a guest block retains its memory.
-Starting a new invocation resets validity. An access below live RSP uses the same
+Starting a new invocation resets validity. These rules form the current strict profile,
+which does not distinguish [machine-defined from application-initialized
+bytes](guest-memory-architecture.md#byte-state-dimensions). An access below live RSP uses the same
 bounds and validity rules. Windows considers this area volatile during asynchronous
 activity. [Windows x64 stack
 usage](https://learn.microsoft.com/en-us/cpp/build/stack-usage?view=msvc-170)
@@ -407,7 +413,8 @@ registration](runtime-architecture.md#12f--process-lifecycle-integration).
 
 #### Address selection
 
-A fixed immutable load embeds its requested bytes. For a computed access, Forge can
+A fixed immutable load embeds its requested bytes under the [sealed-image
+contract](guest-memory-architecture.md#sealed-image-contract). For a computed access, Forge can
 select the immutable byte spans or writable sections reached by up to eight proven
 guest addresses. It tracks address copies, constant offsets, small masked indices,
 conditional selections, and complete pointer values saved to known stack slots. It
@@ -455,7 +462,8 @@ At execution, a binary search finds the last mapped interval starting at or belo
 guest address. The complete access must fit that interval and have the required
 permission before the resolver returns a native pointer. Protected holes split
 intervals even within a shared backing. Lookup takes logarithmic time in the number
-of intervals.
+of intervals. The guest memory architecture [classifies this resolver and the runtime
+path](guest-memory-architecture.md#how-the-current-paths-classify) among its access strategies.
 
 Proven and implicit stack accesses use the checked invocation stack. Other accesses
 dispatch by guest address across sorted, disjoint intervals. Read-modify-write
@@ -551,6 +559,7 @@ guest and macOS output triples.
 | Give each process exclusive writable backing and one execution context. | A module-global backing retains writes across hosts. Per-process allocation lets independently running instances share the compiled translation and its immutable bytes. The runtime publishes each image transactionally and retires its borrows on close. [Process lifecycle](runtime-architecture.md#12f--process-lifecycle-integration) |
 | Keep one group per selected entry for now. | Decoding every eligible function eagerly would make an unrelated unsupported body affect a working entry. Linking independently generated modules to share mutable state would duplicate backing and initialization. A future multi-entry request must specify the image instance and entry contracts first. |
 | Keep the existing lifter and conservative call-boundary proofs. | The earlier evaluation found that a replacement engine still leaves PE recovery, state policy and ABI transitions to Forge. Whole-program alias analysis would add complexity before a failing fixture establishes a need. Retain the LLVM MC path and the checked resolver. [Prior evaluation](binary-lifting-evaluation.md#decision-and-integration-boundaries) |
+| Specify guest memory as one process-owned address space with independent page state, explicit backing and scoped access proofs. | A rewrite, a single host arena covering the guest address space and hypervisor-based mapping were rejected. The established, proposed and open decisions are recorded with the specification. [Guest memory decisions](guest-memory-architecture.md#decision-log) |
 | Validate transformations in the existing differential harness first. | A production registry would have no current client. A mandatory instruction map after O2 would imply precision the optimizer can erase. The current harness already retains canonical IR, both compiler inputs and independent observations. [Artifact checks](../tests/differential/coverage_report.py) |
 
 ## Migration Plan
@@ -569,4 +578,5 @@ The recovery contract test exercises call-site order, fallthrough continuations,
 
 - **Additional platforms.** Evaluate PE32 x86 to a 64-bit target, other executable formats, and other native targets against representative binaries when independent reference execution is available.
 - **Full executable and OS compatibility.** Multiple external entries, cross-module calls, broader indirect dispatch, loader startup, TLS execution, unwinding, Windows API implementations and application packaging each need a concrete consumer and end-to-end observations. The current DLL inspection report remains useful input to that work.
+- **General guest virtual memory.** Reservation, commitment, page-state runs, PE-sized managed stacks and concurrent access follow the [guest memory roadmap](guest-memory-architecture.md#migration-roadmap).
 - **Broad transformations.** A custom semantic IR, pass registry, plugin framework, ML/LLM integration and automated modernization remain future decisions. Revisit them when a specific transformation, its required facts, and its success and failure criteria can be named.
