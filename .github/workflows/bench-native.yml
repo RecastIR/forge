@@ -86,11 +86,12 @@ jobs:
           import host_evidence
           receipt, folder = map(Path, sys.argv[1:])
           suite = host_evidence.read(folder / "suite.json")
-          run = suite["run_id"]
-          if not run.startswith("47459200577-1-") or suite["fixture_artifact_id"] != "15906623131":
+          revision = "2c7b6c09a76455d259a4222836ea43819d819707"
+          run = f"47459200577-1-{revision}"
+          if suite["run_id"] != run or suite["fixture_artifact_id"] != "15906623131":
               raise ValueError("wrong baseline fixture or run provenance")
           host_evidence.verify(receipt, "sanitize", "macos-26", "baseline",
-                               run, run.split("-", 2)[2], tools=suite["native_tools"])
+                               run, revision, tools=suite["native_tools"])
           PY
           python -B tools/qualify-native-builds.py differential --output "$BUILD_TRIAL/differential" \
             --inputs "$prefix/windows-x64-inputs" --baseline "$suite" --forge "$tools/build/sanitize/forge"

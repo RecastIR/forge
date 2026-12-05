@@ -53,7 +53,8 @@ def mach(path):
     fields["dylibs"] = [line.strip() for line in output("otool", "-L", path).splitlines()[1:]]
     fields["forge_symbols"] = sorted(
         symbol for symbol in output("nm", "-gjU", path).splitlines() if symbol.startswith("_forge_"))
-    if "_forge_lifted" not in fields["forge_symbols"]:
+    entry = "_forge_lifted_with_runtime" if path.name == "differential_runtime_pairs" else "_forge_lifted"
+    if entry not in fields["forge_symbols"]:
         raise ValueError(f"missing harness entry point: {path}")
     return fields
 
@@ -105,6 +106,22 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
+def record_flags(folder, path):
+    with path.open("w") as stream:
+        for case in ("arithmetic/add_i64", "frames/calculate", "imports/last_error"):
+            log = folder / "debug" / case / "baseline/compilation.log"
+            contents = log.read_text()
+            print(contents, file=stream)
+            for line in contents.splitlines():
+                if ".resp" not in line or " -c " not in line:
+                    continue
+                for arg in shlex.split(line):
+                    if arg.startswith("@") and arg.endswith(".resp"):
+                        response = Path(arg[1:])
+                        if response.is_file():
+                            print(response, response.read_text(), file=stream)
+
+
 def differential(options, env):
     reference = options.baseline.resolve()
     inputs = options.inputs.resolve()
@@ -122,7 +139,9 @@ def differential(options, env):
     for key in ("CMAKE_ARGS", "CMAKE_TOOLCHAIN_FILE", "CMAKE_CXX_COMPILER_LAUNCHER", "LDFLAGS"):
         env.pop(key, None)
     results = {}
-    observations = None
+    expected = ("arm64", options.deployment, sdk)
+    observations = inventory(reference, expected)
+    write(options.output / "published-contract.json", observations)
     for index, generator in enumerate(("Xcode", "Ninja", "Ninja", "Xcode"), 1):
         label = f"{index}-{generator}"
         folder = options.output / label
@@ -135,15 +154,14 @@ def differential(options, env):
                        executable_bytes=sum(path.stat().st_size for path in folder.glob("debug/*/*/*/native/bin/*")))
         results[label] = metrics
         print(label, json.dumps(metrics), flush=True)
-        current = inventory(folder / "debug", ("arm64", options.deployment, sdk))
+        record_flags(folder, options.output / f"{label}-flags.log")
+        current = inventory(folder / "debug", expected)
         write(options.output / f"{label}-contract.json", current)
         write(options.output / "differential.json", results)
-        if observations is None:
-            observations = current
-        else:
-            changed = [name for name in observations if current[name] != observations[name]]
-            if changed:
-                raise ValueError(f"{label}: different contracts or observations for {changed}")
+        changed = [name for name in observations.keys() | current.keys()
+                   if current.get(name) != observations.get(name)]
+        if changed:
+            raise ValueError(f"{label}: different contracts or observations for {changed}")
 
 
 def presets(options, env):
@@ -170,6 +188,10 @@ def presets(options, env):
                              f"-DCMAKE_XCODE_ATTRIBUTE_C_COMPILER_LAUNCHER={launcher}"]
         preset_env = dict(env, CMAKE_ARGS=shlex.join(base_args + options_cache), VERBOSE="1",
                           FORGE_CI_TIMING_FILE=str(options.output / f"{name}-presets.tsv"))
+        if preset_env.get("LDFLAGS", "").startswith("-Wl,-cache_path_lto,"):
+            lto = options.output / f"{name}-lto"
+            lto.mkdir()
+            preset_env["LDFLAGS"] = f"-Wl,-cache_path_lto,{lto}"
         args = ["./tools/test-forge.sh", "--native-presets"]
         if env.get("GITHUB_ACTIONS") == "true":
             args[:0] = ["/usr/bin/sandbox-exec", "-p", '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))']
@@ -199,7 +221,7 @@ def main():
     parser.add_argument("--deployment", default="26.5")
     options = parser.parse_args()
     options.output = options.output.resolve()
-    options.output.mkdir(parents=True, exist_ok=True)
+    options.output.mkdir(parents=True)
     env = dict(os.environ)
     env.pop("GITHUB_OUTPUT", None)
     env.pop("GITHUB_STEP_SUMMARY", None)
