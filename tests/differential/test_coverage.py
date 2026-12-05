@@ -758,6 +758,38 @@ class CoverageTests(ArtifactSetup):
 
 
 class StageOrchestrationTests(unittest.TestCase):
+    def test_preset_launcher_scope(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            tools = repo / "tools"
+            tools.mkdir()
+            script = tools / "test-forge.sh"
+            shutil.copy2(diff.SUITE.parents[1] / "tools/test-forge.sh", script)
+            for name, command in (
+                    ("uname", "echo 'Darwin arm64'"), ("git", ":"), ("cmake", ":"), ("ctest", ":"),
+                    ("make", 'printf "%s|%s\\n" "$2" "$CMAKE_ARGS"')):
+                path = tools / name
+                path.write_text(f"#!/bin/sh\n{command}\n")
+                path.chmod(0o755)
+            for configuration in ("Debug", "Release"):
+                binary = repo / "build" / "xcode" / configuration / "forge"
+                binary.parent.mkdir(parents=True)
+                binary.touch(mode=0o755)
+            base = "-DPython3_EXECUTABLE=/bin/python3"
+            launcher = str(tools / "pinned cache")
+            env = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}", BUILD_ROOT="build",
+                       FORGE_TEST_RUN_ID="preset-launcher", CMAKE_ARGS=base, FORGE_CI_TIMING_FILE="",
+                       GITHUB_OUTPUT="", GITHUB_STEP_SUMMARY="", FORGE_RELEASE_PROVISION="success",
+                       FORGE_XCODE_PROVISION="success")
+            for path in ("", launcher):
+                with self.subTest(path=path):
+                    result = subprocess.run([script, "--native-presets"], check=True, text=True,
+                                            capture_output=True, env=dict(env, FORGE_PRESET_CCACHE=path))
+                    release = f' -DCMAKE_CXX_COMPILER_LAUNCHER="{path}"' if path else ""
+                    xcode = f' -DCMAKE_XCODE_ATTRIBUTE_C_COMPILER_LAUNCHER="{path}"' if path else ""
+                    self.assertEqual(result.stdout.splitlines(), [f"PRESET=release|{base}{release}",
+                                                                  f"PRESET=xcode|{base}{xcode}"])
+
     def test_full_and_individual_stage_commands(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
@@ -782,6 +814,7 @@ printf 'python|%s|%s\n' "${CMAKE_GENERATOR:-}" "$*" >> "$TRACE"
                        BUILD_ROOT="build", TRACE=str(trace), FORGE_DIFF_JOBS="4", GITHUB_ACTIONS="false",
                        GITHUB_OUTPUT="", GITHUB_STEP_SUMMARY="", FORGE_CI_TIMING_FILE="")
             env.pop("CMAKE_GENERATOR", None)
+            env.pop("FORGE_DIFF_DEBUG_GENERATOR", None)
 
             def invoke(*modes, expected=0, **variables):
                 trace.write_text("")
@@ -798,6 +831,10 @@ printf 'python|%s|%s\n' "${CMAKE_GENERATOR:-}" "$*" >> "$TRACE"
             ])
             self.assertEqual(invoke("--differential"),
                              separate + ["python||-B tests/differential/coverage_report.py --comparison success"])
+            self.assertEqual(invoke("--differential", FORGE_DIFF_DEBUG_GENERATOR="Ninja"),
+                             [separate[0].replace("|Xcode|", "|Ninja|"), *separate[1:],
+                              "python||-B tests/differential/coverage_report.py --comparison success"])
+            self.assertEqual(invoke("--differential-debug", expected=2, FORGE_DIFF_DEBUG_GENERATOR="invalid"), [])
             self.assertEqual(invoke("--differential", expected=1, FAIL_DEBUG="yes"),
                              separate + ["python||-B tests/differential/coverage_report.py --comparison failure"])
 

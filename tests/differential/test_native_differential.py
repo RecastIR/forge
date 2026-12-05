@@ -1008,23 +1008,27 @@ class NativeDifferentialTests(unittest.TestCase):
                 self.assertIn("@forge_lifted(", source)
                 ir.write_text(source.replace("@forge_lifted(", "@missing_wrapper("))
 
-        # Keep the original multi-target Makefiles regression. The malformed
-        # wrapper cases exercise the ordinary generator through the same graph.
-        with patch.dict(os.environ, CMAKE_GENERATOR="Unix Makefiles"), tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
-            output = Path(tmp).resolve()
-            with patch.object(diff, "lift", broken_wrapper), patch.object(diff, "load_catalog", return_value=selected), \
-                    patch.object(diff, "case_definitions", return_value=definitions):
-                self.assertEqual(diff.run("release", output=output, forge=self.forge), 1)
-            suite = diff.read_json(output / "release/suite.json")
-            self.assertEqual((suite["passed"], suite["executed"]), (1, 1))
-            folder = output / "release"
-            failed = diff.read_json(folder / CASE / "result.json")
-            passed = diff.read_json(folder / WEIGHTED / "result.json")
-            self.assertEqual(set(failed["variants"]), set(diff.VARIANTS))
-            for variant in diff.VARIANTS:
-                self.assertIn("native linking failed", failed["variants"][variant]["diagnostic"])
-                self.assertEqual(passed["variants"][variant]["status"], "passed")
-            self.assertEqual(len(list((folder / "cmake-workers").rglob("CMakeCache.txt"))), 1)
+        # Exercise the Xcode Debug worker graph and its generated link source.
+        for generator, config in (("Unix Makefiles", "release"), ("Xcode", "debug")):
+            with self.subTest(generator=generator), patch.dict(os.environ, CMAKE_GENERATOR=generator), \
+                    tempfile.TemporaryDirectory(dir=self.tmp) as tmp:
+                output = Path(tmp).resolve()
+                with patch.object(diff, "lift", broken_wrapper), patch.object(diff, "load_catalog", return_value=selected), \
+                        patch.object(diff, "case_definitions", return_value=definitions):
+                    self.assertEqual(diff.run(config, output=output, forge=self.forge), 1)
+                folder = output / config
+                suite = diff.read_json(folder / "suite.json")
+                self.assertEqual((suite["passed"], suite["executed"]), (1, 1))
+                failed = diff.read_json(folder / CASE / "result.json")
+                passed = diff.read_json(folder / WEIGHTED / "result.json")
+                self.assertEqual(set(failed["variants"]), set(diff.VARIANTS))
+                for variant in diff.VARIANTS:
+                    self.assertIn("native linking failed", failed["variants"][variant]["diagnostic"])
+                    self.assertFalse(list((folder / CASE / variant / "native/bin").glob("differential_*")))
+                    self.assertEqual(passed["variants"][variant]["status"], "passed")
+                caches = list((folder / "cmake-workers").rglob("CMakeCache.txt"))
+                self.assertEqual(len(caches), 1)
+                self.assertIn(f"CMAKE_GENERATOR:INTERNAL={generator}", caches[0].read_text())
 
     def test_weighted_repeatability(self):
         with tempfile.TemporaryDirectory(dir=self.tmp) as tmp:

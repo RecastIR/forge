@@ -27,11 +27,13 @@ class Toolchain:
     linker: str
     profile: str
     deployment: str
+    debug_differential_deployment: str = ""
 
 
 TOOLCHAINS = {
     "baseline": Toolchain("26.6", "17F113", "26.5", "25F70", "Apple clang version 21.0.0 (clang-2100.1.1.101)",
-                          "1267", "macos-arm64-appleclang", "generator-default"),
+                          "1267", "macos-arm64-appleclang", "generator-default",
+                          debug_differential_deployment="26.5"),
     "matched": Toolchain("26.3", "17C529", "26.2", "25C58", "Apple clang version 17.0.0 (clang-1700.6.4.2)",
                          "1230.1", "macos-arm64-appleclang17", "15.0"),
 }
@@ -109,6 +111,8 @@ def record():
             FORGE_FULL_MACOS_LINT="0" if portable else "1")
     if toolchain == "matched":
         publish("GITHUB_ENV", MACOSX_DEPLOYMENT_TARGET=deployment)
+    if os.getenv("FORGE_MACOS_ROLE") == "sanitize" and spec.debug_differential_deployment:
+        publish("GITHUB_ENV", FORGE_DIFF_DEBUG_DEPLOYMENT_TARGET=spec.debug_differential_deployment)
 
 
 if __name__ == "__main__":

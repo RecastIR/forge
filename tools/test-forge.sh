@@ -55,7 +55,12 @@ stage() (
 run_differential_stage() {
     case "$1" in
         debug)
-            CMAKE_GENERATOR=Xcode stage debug ./tools/run-differential.sh --all --record-tools \
+            generator=${FORGE_DIFF_DEBUG_GENERATOR:-Xcode}
+            case "$generator" in
+                Xcode | Ninja) ;;
+                *) echo "Debug differential generator must be Xcode or Ninja." >&2; return 2 ;;
+            esac
+            CMAKE_GENERATOR="$generator" stage debug ./tools/run-differential.sh --all --record-tools \
                 --jobs "${FORGE_DIFF_JOBS:-1}" --config debug --forge "$BUILD_ROOT/sanitize/forge" ;;
         release)
             CMAKE_GENERATOR="${CMAKE_GENERATOR:-Unix Makefiles}" stage release ./tools/run-differential.sh --all --record-tools \
@@ -117,13 +122,19 @@ case "$1" in
 --native-presets)
     require_native
     status=0
+    release_args=${CMAKE_ARGS:-}
+    xcode_args=$release_args
+    if test -n "${FORGE_PRESET_CCACHE:-}"; then
+        release_args="$release_args -DCMAKE_CXX_COMPILER_LAUNCHER=\"$FORGE_PRESET_CCACHE\""
+        xcode_args="$xcode_args -DCMAKE_XCODE_ATTRIBUTE_C_COMPILER_LAUNCHER=\"$FORGE_PRESET_CCACHE\""
+    fi
     if test "${FORGE_RELEASE_PROVISION:-success}" = success; then
-        stage release make test PRESET=release CTEST_ARGS='-R ^cli$$' || status=1
+        CMAKE_ARGS="$release_args" stage release make test PRESET=release CTEST_ARGS='-R ^cli$$' || status=1
     else
         status=1
     fi
     if test "${FORGE_XCODE_PROVISION:-success}" = success; then
-        stage xcode_debug make test PRESET=xcode CONFIG=Debug CTEST_ARGS='-R ^cli$$' || status=1
+        CMAKE_ARGS="$xcode_args" stage xcode_debug make test PRESET=xcode CONFIG=Debug CTEST_ARGS='-R ^cli$$' || status=1
         test -x "$BUILD_ROOT/xcode/Debug/forge" || status=1
         if stage xcode_release_build cmake --build "$BUILD_ROOT/xcode" --config Release; then
             stage xcode_release_ctest ctest --test-dir "$BUILD_ROOT/xcode" --output-on-failure --no-tests=error -C Release -R '^cli$' || status=1

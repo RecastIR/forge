@@ -5,7 +5,7 @@ inputs:
     description: Space-separated Forge presets
     required: true
   compiler-cache:
-    description: Enable the bounded object cache for this compilation
+    description: Enable the bounded object cache (true, false, or optional)
     default: 'false'
 outputs:
   release:
@@ -17,6 +17,9 @@ outputs:
   lint:
     description: Lint integration generated
     value: ${{ steps.provision.outputs.lint }}
+  ccache:
+    description: Verified compiler launcher path when available
+    value: ${{ steps.cache_ready.outputs.path }}
 runs:
   using: composite
   steps:
@@ -129,8 +132,12 @@ runs:
         mkdir -p "$RUNNER_TEMP/forge-lto"
         echo "LDFLAGS=-Wl,-cache_path_lto,$RUNNER_TEMP/forge-lto" >> "$GITHUB_ENV"
     - name: Install pinned ccache
-      if: inputs.compiler-cache == 'true'
+      id: ccache
+      if: inputs.compiler-cache == 'true' || inputs.compiler-cache == 'optional'
+      continue-on-error: ${{ inputs.compiler-cache == 'optional' }}
       shell: bash
+      env:
+        CACHE_MODE: ${{ inputs.compiler-cache }}
       run: |
         cd "$RUNNER_TEMP"
         archive=ccache-4.14.2-darwin.tar.gz
@@ -141,19 +148,30 @@ runs:
         tool="$RUNNER_TEMP/ccache-4.14.2-darwin/ccache"
         "$tool" --version
         echo "$RUNNER_TEMP/ccache-4.14.2-darwin" >> "$GITHUB_PATH"
-        echo "CMAKE_ARGS=$CMAKE_ARGS -DCMAKE_CXX_COMPILER_LAUNCHER=$tool" >> "$GITHUB_ENV"
+        if [[ "$CACHE_MODE" == true ]]; then
+          echo "CMAKE_ARGS=$CMAKE_ARGS -DCMAKE_CXX_COMPILER_LAUNCHER=$tool" >> "$GITHUB_ENV"
+        fi
         echo "CCACHE_DIR=$RUNNER_TEMP/forge-ccache" >> "$GITHUB_ENV"
         echo 'CCACHE_MAXSIZE=256M' >> "$GITHUB_ENV"
         echo 'CCACHE_COMPILERCHECK=content' >> "$GITHUB_ENV"
+        echo "path=$tool" >> "$GITHUB_OUTPUT"
     - name: Restore compiled objects
-      if: inputs.compiler-cache == 'true'
+      id: objects
+      if: steps.ccache.outcome == 'success'
+      continue-on-error: ${{ inputs.compiler-cache == 'optional' }}
       uses: actions/cache@v4
       with:
         path: ${{ runner.temp }}/forge-ccache
-        key: forge-ccache-v2-${{ inputs.presets }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('.github/actions/native-setup/action.yml', '.github/actions/llvm/action.yml', 'conan.lock', 'conanfile.py', 'conan/profiles/**', 'CMakePresets.json') }}-${{ hashFiles('cli/src/**','compiler/src/**','runtime/src/**','runtime/include/**','tests/unit/**','tests/support/**','tests/integration/*.c','**/CMakeLists.txt','cmake/**') }}
+        key: forge-ccache-v2-${{ inputs.presets }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('.github/actions/native-setup/action.yml', '.github/actions/llvm/action.yml', 'conan.lock', 'conanfile.py', 'conan/profiles/**', 'CMakePresets.json') }}-${{ hashFiles('cli/src/**','compiler/src/**','runtime/src/**','runtime/include/**','tests/unit/**','tests/support/**','tests/integration/*.c','tests/integration/test_build.py','tests/differential/fixtures/startup/amsg-exit/forge-stderr.json','**/CMakeLists.txt','cmake/**') }}${{ inputs.compiler-cache == 'optional' && format('-{0}', hashFiles('.github/actions/presets-quality/action.yml', 'tools/test-forge.sh')) || '' }}
         restore-keys: |
           forge-ccache-v2-${{ inputs.presets }}-${{ steps.toolchain.outputs.id }}-${{ hashFiles('.github/actions/native-setup/action.yml', '.github/actions/llvm/action.yml', 'conan.lock', 'conanfile.py', 'conan/profiles/**', 'CMakePresets.json') }}-
     - name: Reset counters for this build
-      if: inputs.compiler-cache == 'true'
+      id: cache_ready
+      if: steps.objects.outcome == 'success'
+      continue-on-error: ${{ inputs.compiler-cache == 'optional' }}
       shell: bash
-      run: ccache --zero-stats
+      env:
+        CACHE_LAUNCHER: ${{ steps.ccache.outputs.path }}
+      run: |
+        "$CACHE_LAUNCHER" --zero-stats
+        echo "path=$CACHE_LAUNCHER" >> "$GITHUB_OUTPUT"
