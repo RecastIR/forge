@@ -17,6 +17,7 @@ for Apple Silicon.
 
 - [Program architecture](program-architecture.md) describes pipeline stages, recovery, guest memory, and compiler interfaces.
 - [Runtime architecture](runtime-architecture.md) describes guest process ownership, the native C ABI, and compatibility services.
+- [Guest virtual memory architecture](guest-memory-architecture.md) specifies the guest address space, memory access strategies, compiler/runtime memory contracts and managed stacks.
 - [Runtime build and embedding](../runtime/README.md) shows how to build and link the runtime independently.
 - [Component design guide](design-guide.md) maps the repository and shows where to extend each stage.
 - [C++ style guide](cpp-style.md) covers coding and review conventions.
@@ -35,6 +36,7 @@ the user guides above for current support.
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
 - [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
+- [Guest virtual memory investigation](research/guest-memory-investigation.md)
 - [CI performance and test isolation audit](research/ci-performance-audit.md)
 - [Historical function verification and fastgron probe](research/early-lifting-verification.md)
 
