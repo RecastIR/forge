@@ -1,10 +1,12 @@
 # Guest virtual memory architecture
 
-This document specifies how Forge represents and accesses the memory of a translated Windows guest. It defines one authoritative guest address space, the state it holds, who owns that state, how generated code and runtime services may access it, and how the compiler and runtime agree on what an optimization may assume. It is the contract for the MEM milestones: experiments (MEM.1b), the common foundation (MEM.2a and MEM.2b), managed stacks (MEM.3) and stack-balanced startup recovery (MEM.4). [Research input](research/guest-memory-investigation.md) · [Program architecture](program-architecture.md#guest-invocation-and-memory) · [Runtime architecture](runtime-architecture.md#guest-process-and-address-space)
+This document specifies how Forge represents and accesses the memory of a translated Windows guest. It defines one authoritative guest address space, the state it holds, who owns that state, how generated code and runtime services may access it, and how the compiler and runtime agree on what an optimization may assume. It is the contract for the MEM milestones: experiments (MEM.1b), the common foundation (MEM.2a and MEM.2b), managed stacks (MEM.3) and stack-balanced startup recovery (MEM.4). [Research input](research/guest-memory-investigation.md) · [Concurrency research (CONC.1)](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md) · [Program architecture](program-architecture.md#guest-invocation-and-memory) · [Runtime architecture](runtime-architecture.md#guest-process-and-address-space)
 
 ## Status and scope
 
 **Status.** MEM.1a, architecture and semantic contracts. This revision of the document changes no compiler or runtime behavior. It was written against Forge `cf96dde`, the revision audited by the research report and still the head of `main` when this specification was written, and it re-audits the runtime and compiler sources at that revision. [Reconciliation with the research](#reconciliation-with-the-research)
+
+This revision also incorporates the bounded memory requirements of the concurrent-execution investigation (CONC.1). It separates access resolution and authority from memory-event semantics, scopes direct-access proofs to their observers, and states the interoperability, conformance and stack-metadata obligations that future concurrency must meet. It does not enable concurrent execution or select a shared-memory implementation. [Reconciliation with CONC.1](#reconciliation-with-conc1)
 
 Every contract below carries one of four labels.
 
@@ -79,14 +81,16 @@ The portable baseline must not require any of the following. A future concrete u
 | Host mapping | A backend-owned native VM range with its host protection and release mechanism. | Guest allocation or commitment |
 | Host residency | Whether host physical pages back a range. The host OS manages it and it is never guest-visible. | Commitment |
 | Effective access run | **Derived.** A maximal contiguous guest range with one access class, contiguous canonical native bytes and one lifetime. | An allocation |
+| Mapping revision | A version of the address space's view and permission state, recorded by derived caches and proofs so that a mapping change makes them unusable. | Backing identity or stack incarnation, which a mapping change does not alter |
 | Execution-safety metadata | Forge guarantees that are not OS page state: stack identity and incarnation, protected return slots, byte origin marks and callback stack ceilings. | Page protection |
 | Machine-defined byte | A byte whose value machine or OS semantics define, such as a byte of a newly committed zero page. | An application-initialized byte |
 | Application-initialized byte | A byte that guest instructions or a service on the guest's behalf have written. It is a diagnostic dimension. | A machine-defined byte |
 | Opaque origin | The identity of an incoming nonvolatile register byte (marks 1–64) whose value Forge deliberately withholds. | An uninitialized byte |
 | Proof | Compile-time or side-effect-free runtime evidence that a span satisfies every access obligation for a stated scope. | Resolution |
 | Resolution | Effectful processing of one access at its original instruction, which may fault or change state. | A proof |
+| Memory event | One guest-visible read, write or indivisible read-modify-write of a guest range, with its width, ordering and fault rule. One instruction can perform several. See the [access contract](#guest-memory-access-contract). | A guest instruction, or a runtime helper call |
 | Borrow | A scoped native pointer to contiguous canonical bytes with a declared extent, access and lifetime. | A guest VA |
-| Lease | **Deferred.** A bounded execution scope holding the mapping authority for direct and cached accesses under concurrent execution. | A borrow |
+| Lease | **Deferred.** A bounded execution scope holding the mapping authority for direct and cached accesses under concurrent execution. It covers authority and lifetime, not the ordering of guest data events or stack metadata. | A borrow, or a shared-memory protocol |
 
 ## Memory model
 
@@ -287,12 +291,27 @@ Generated code may access canonical bytes directly when the compiler, or a scope
 | Range and arithmetic | Every accessed byte lies in one effective access run. Address arithmetic is evaluated at the guest width, including wrap-around. | Address facts, loop induction ranges evaluated at guest width |
 | Permission | The access kind is permitted for every byte, including modifiers. | A sealed immutable contract, or a runtime span proof |
 | Backing stability and contiguity | The canonical bytes are contiguous and are not remapped, forked or redirected. | Sealed image, stack context, stable per-allocation backing |
-| Lifetime | The backing outlives the scope. | Single managed execution today. A lease in future. |
+| Lifetime | The backing outlives the scope. | Single managed execution today. In future, a qualified authority scope such as the [lease candidate](#bounded-execution-leases-conceptual-evaluation). |
 | Alignment | The access satisfies any instruction alignment rule, evaluated on the guest address. | Backing congruence plus guest address facts |
-| Memory ordering | No other agent can write the bytes concurrently, or the lowering provides the required ordering. | Single managed execution today. A shared-access contract in future. |
+| Observers and ordering | The transformation preserves every observation that a relevant observer can make during the scope, or the access uses a qualified shared-memory representation whose permitted transformations are compatible with it. | Single managed execution and program-order aliases today. A privacy proof or a qualified shared-access contract in future. See [proof scope and observers](#proof-scope-and-observers). |
 | Execution-safety metadata | No protected return byte, callback ceiling or origin rule is violated, or the inline checks remain. | Stack marks checked inline |
 
 If a proof cannot be established, the original checked code runs. A failed proof never raises a guest fault itself, and a proof never commits, grows a stack, forks a copy-on-write page or records a dirty write. [Invariant 8](#invariants)
+
+#### Proof scope and observers
+
+The evidence a direct access needs depends on the access and on the transformation applied to it. Relevant observers are other guest threads, other guest mappings of the same backing, runtime helpers and compatibility services, native callbacks and, where admitted, retained external operations. [CONC.1 §3.5](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#35-what-establishes-privacy)
+
+- The absence of another writer can support read-side reasoning, such as reusing a loaded value. It does not justify deleting, merging, delaying, widening or splitting a store that another observer may read.
+- Stack-derived provenance does not establish permanent privacy. A stack slot is private only until its address escapes.
+- A pointer can escape through guest memory, through integer representations and arithmetic, or across a service boundary.
+- A mapping proof establishes range, permission and backing stability. It does not establish that the contents stay unchanged.
+- Hoisting address or permission validation does not by itself authorize hoisting a load whose value another observer can change.
+- Calls, callbacks, publication of an address to another observer and mapping changes can end a proof scope.
+
+Direct optimization remains available for genuinely private memory, for immutable shared memory under the [sealed-image contract](#sealed-image-contract), and for separately qualified shared accesses. The existence of another observer does not by itself prohibit direct access. The proof shows that the transformation preserves every relevant observation for its scope, or the access uses a qualified shared-memory representation with compatible transformations.
+
+**Current:** single managed execution leaves no concurrent observer. Aliases, services and callbacks observe guest memory in program order, and services and callbacks run only at calls. No cross-instruction direct-access proof exists apart from the sealed-image contract. **Deferred:** privacy proofs and shared representations for concurrent execution.
 
 ### B. Cached access
 
@@ -340,6 +359,24 @@ It runs in program order and may perform effects, such as clearing a guard, grow
 
 Within its supported contract, every strategy produces the same guest-visible outcome as the general path: loaded values, register and flag effects, memory contents, side effects, fault address, access and reason, fault order and unsupported results. An optimized strategy may decline and fall back. It may never succeed where the general path faults, fault where the general path succeeds, or fault at a different point.
 
+This exact comparison applies to deterministic traces, where the contract defines one result: single managed execution, and controlled schedules where a test fixes the interleaving. The existing deterministic conformance strategy stays unchanged.
+
+**Concurrent conformance (Deferred).** Under future concurrent execution, an uncontrolled run need not reproduce one observed reference result. Correctness requires that every admitted execution fits the behavior the selected guest model permits, and that it preserves the required memory events, faults, partial effects, safety guarantees and supported progress. Tests compare observations against the permitted histories and invariants. A conservative serialized reference can exhibit fewer outcomes than the guest model permits. It remains useful as a semantic control, but its observed outcomes do not enumerate the allowed behavior. Consequently, a different permitted outcome is not a mismatch, matching one reference outcome does not establish concurrency correctness, and failing to observe an allowed outcome does not prove that it is forbidden.
+
+### Interoperability across access routes
+
+The compiler may choose a resolution strategy for each access. The shared-memory implementation behind those accesses is a separate obligation. Once agents can access the same bytes concurrently, **accesses to overlapping canonical backing bytes must use compatible semantics across every admitted access route**: generated native accesses, checked helpers, aliases, callbacks, runtime and compatibility services, and retained users. Compatibility is classified by canonical backing bytes, not by guest VA. [CONC.1 §3.7](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#37-fastslow-interoperability-is-an-enablement-gate)
+
+A mutex taken only inside an exceptional helper, such as one for an unaligned compare-exchange, excludes only other holders of that mutex. A generated native load, store or atomic on the same bytes does not take it, so the helper's read-modify-write can interleave with that access or tear against it. The same holds today for checked copies: the instance mutex they hold does not serialize direct translated accesses. [Current guarantees](#current-guarantees)
+
+CONC.1 considered three coherent arrangements. This document selects none of them.
+
+1. **Fully coordinated checked population.** Every access to the relevant bytes uses the reference event protocol.
+2. **Qualified compatible native population.** Every route touching the bytes uses separately qualified, mutually compatible accesses. An uncommon form is rejected unless it has a compatible path.
+3. **Qualified exclusive episode.** An exceptional operation closes execution admission, drains old authority, performs its event with the required ordering and resumes execution.
+
+A transition between incompatible access modes accounts for in-flight accesses before it publishes the new mode. This document prescribes no global mutex, rendezvous implementation, cache policy or per-region synchronization mechanism. Those are qualification and implementation decisions. **Current:** one guest thread runs, so no two routes access the same bytes at the same time. **Deferred:** the arrangement, selected by concurrency qualification.
+
 ### How the current paths classify
 
 | Current path | Strategy | Limits |
@@ -354,9 +391,49 @@ There is therefore no complete instruction-level general path yet. The semantic 
 
 ## Compiler and runtime contracts
 
+### Guest memory access contract
+
+Address resolution, access authority, backing lifetime, memory-event semantics and execution-safety metadata are related parts of a correct guest memory access, and each needs its own justification. A resolved native pointer establishes only the first. [CONC.1 §3.2](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#32-memory-event-interface)
+
+| Part | Question | Authoritative source | Not established by |
+| --- | --- | --- | --- |
+| Resolution | Which canonical backing bytes does this guest range address? | Allocations and backing views in the address space | A guest VA alone, or a native pointer derived for another scope |
+| Authority | May this access intent proceed on these bytes now, within this scope? | Page state, through a proof, cache entry, borrow or resolution. In future, a qualified authority scope. | A native pointer that was valid earlier, or retained backing |
+| Lifetime | Do the backing and the identities the access relies on stay valid through the access? | Backing ownership, borrows and retained handles | A current page-state entry without an owner reference |
+| Event semantics | Which reads and writes occur, with what width, indivisibility, ordering, fault and progress rules? | The instruction's semantics, with the general path as reference | Authority or lifetime |
+| Execution safety | Which stack checks and metadata updates accompany the access? | The stack context and its incarnation | Page permission or the mapping revision |
+
+The conceptual contract for one access can express:
+
+- the address space and the guest instruction identity;
+- the guest range and the access intent;
+- the width, the relevant alignment facts and the admitted memory class;
+- the required indivisibility and ordering;
+- the fault behavior and any architecturally defined partial progress;
+- the resolved backing identity and incarnation, where applicable;
+- the scope of the mapping authority;
+- the execution-safety obligations.
+
+These are semantic responsibilities. They do not define an exported ABI, a concrete event structure, a per-access allocation or a mandatory runtime helper call. A compile-time proof can discharge any of them, and each specialization names the facts that justify it and the changes that invalidate it. The admitted memory class is ordinary cached write-back guest memory. Non-temporal, uncached, write-combining, device and persistence semantics need separate contracts and are **Deferred**.
+
+**Current:** every guest access uses a checked route or the [sealed-image contract](#sealed-image-contract). A memory fault carries address, access and reason, but no general guest instruction address or progress state (G11). Aligned 64-bit `LOCK CMPXCHG` and `XCHG` lower to sequentially consistent operations. With one guest thread, no other agent's event can fall between an instruction's events. **Planned (MEM.2b):** the general path takes each part explicitly for single managed execution. **Deferred:** indivisibility and ordering relative to other guest threads, and the authority scope that concurrent execution needs.
+
+#### Instruction scope and event atomicity
+
+A guest instruction can perform several memory events. Instruction scope, meaning the identity, target, authority and fault attribution of one instruction, is distinct from event atomicity, meaning which of its events are indivisible.
+
+- An unlocked memory read-modify-write, such as `ADD [m], r`, performs a read event and a write event. Another agent's event may fall between them. Both events address the same target incarnation, so reuse of the guest VA between them never redirects the write to a different allocation.
+- A locked read-modify-write, or a memory `XCHG`, which is implicitly locked, is one indivisible event with locked ordering and write intent. A compare-exchange whose comparison fails still requires write permission.
+- A multi-event instruction, such as a string instruction or an access split across backing segments, keeps its target identity and its architecturally defined progress across its admitted scope. Each event commits once. Guard growth, retry or callback resumption revalidates but never replays a committed store.
+- Instruction semantics remain distinct from service-transfer semantics. Whole-buffer preflight is a service contract, not a universal instruction fault model. See [general checked access](#c-general-checked-access).
+
+#### Optimization remains permitted
+
+The contract preserves required observable events and effects. It does not keep every guest memory instruction as a runtime event. The compiler may eliminate, merge, hoist or specialize accesses when it proves that the transformation preserves the admitted guest behavior for its scope: values, faults and their order, partial effects, safety checks, and every event that a relevant observer can see. See [proof scope and observers](#proof-scope-and-observers) and the required-access rule in the [LLVM assumptions](#llvm-pointer-aliasing-and-memory-model-assumptions). Without that proof, the event stays.
+
 ### Address provenance
 
-**Current:** an address fact carries up to eight concrete VAs, up to eight symbolic return continuations, an optional frame displacement relative to entry RSP, and a process-storage offset with allocation size for `malloc` and `calloc` results and CRT data-import pointers. More alternatives, unknown inputs or recursion widen the fact to unknown. [Address facts](../compiler/src/lift/address_fact.h) · [Address selection](program-architecture.md#address-selection) Provenance selects routes and the image bytes to materialize. On its own it never proves permission, lifetime or ordering. **Planned:** richer range facts feed span proofs.
+**Current:** an address fact carries up to eight concrete VAs, up to eight symbolic return continuations, an optional frame displacement relative to entry RSP, and a process-storage offset with allocation size for `malloc` and `calloc` results and CRT data-import pointers. More alternatives, unknown inputs or recursion widen the fact to unknown. [Address facts](../compiler/src/lift/address_fact.h) · [Address selection](program-architecture.md#address-selection) Provenance selects routes and the image bytes to materialize. On its own it never proves permission, lifetime or ordering. Provenance is not privacy either: a frame-relative fact says where an address points, not which observers can reach those bytes. See [proof scope and observers](#proof-scope-and-observers). **Planned:** richer range facts feed span proofs.
 
 ### Proofs, resolution and borrows
 
@@ -377,6 +454,7 @@ The following names describe responsibilities. They are not proposed exported sy
 - Validation and lifetime admission form one operation: validate under an execution scope already held, or revalidate after acquiring it. A successful proof followed by an unsynchronized pin leaves a validation-to-dereference race.
 - The current runtime scalar resolver records private writes and must never be used as a proof.
 - A borrow never escapes its scope. A pointer that a host library retains needs an explicit retained handle or a service-owned copy.
+- A borrow supplies resolution, authority and lifetime for its scope. It does not define event semantics: an access through it to memory that another agent can observe still needs a qualified shared-memory representation. See the [access contract](#guest-memory-access-contract).
 
 ### Service memory effects
 
@@ -391,7 +469,8 @@ Service memory effects are declared with the binding in the [shared service cata
 - A pure span proof in the preheader selects an optimized loop version. If the proof fails, the original checked loop runs.
 - Hoisting never raises a fault early. If iteration 80 touches a guard page after 79 iterations with writes or calls, the fault and any stack growth happen at iteration 80, after those effects.
 - A hoisted proof never grows a stack, forks a copy-on-write page or marks pages dirty merely because an access is possible.
-- Revalidate after any mutation-capable call, callback or scope boundary. Under future concurrency, a loop of unbounded duration needs bounded chunks with safe points.
+- A hoisted span proof covers range, permission and lifetime. It does not by itself authorize hoisting or caching a value load that another observer can change, or sinking a store that another observer can read. That needs the [observer proof](#proof-scope-and-observers) or a qualified shared representation.
+- Revalidate after any mutation-capable call, callback, publication of an address that ends a privacy proof, or scope boundary. Under future concurrency, a loop of unbounded duration needs bounded chunks with safe points.
 - Guest arithmetic wraps at its defined width unless separately proven not to.
 - Vectorization must not introduce accesses on untaken paths, across denied pages or beyond a valid tail.
 
@@ -415,12 +494,14 @@ LLVM attributes and metadata are promises, not optimization requests. Forge emit
 | `noalias` | Never derived from distinct guest ranges, because two guest ranges can view the same backing. Only for Forge-private storage with proven isolation. | Not emitted |
 | `dereferenceable`, `nonnull` | Only with a lifetime and permission proof for the scope | Not emitted |
 | `invariant.load`, constant globals | Only for content under the sealed-image contract | Immutable templates are constant globals in v5 artifacts and function modules |
-| Ordinary non-atomic loads and stores | Only where single execution or proven isolation excludes races. Shared memory needs deliberate lowering, because a racing non-atomic LLVM load can yield `undef`. | Plain `Align(1)` accesses under single execution |
+| Ordinary non-atomic loads and stores | Only where single execution or proven isolation excludes races. Proven isolation means the [observer proof](#proof-scope-and-observers) for the scope. Shared memory needs deliberate lowering, because a racing non-atomic LLVM load can yield `undef`. | Plain `Align(1)` accesses under single execution |
 | Atomics | `LOCK CMPXCHG` and `XCHG` on aligned 64-bit operands use sequentially consistent operations | [Atomic lowering](../compiler/src/lift/memory.cpp) |
-| `volatile` | Never a substitute for ordering or for preserving guest accesses | Not emitted |
+| `volatile` | `volatile` alone does not establish the guest access contract. It constrains elimination and reordering of volatile accesses, but it supplies no atomicity, inter-thread ordering, mapping authority or lifetime, guest fault semantics, helper interoperability or execution-safety coordination. Volatile atomic IR is a candidate representation for shared accesses, to be qualified by CONC.2a. It is neither required nor ruled out. | Not emitted |
 | Required accesses | LLVM must not delete a guest access whose fault, guard, dirty or realization effect is observable. An identity read-modify-write is still a write. | Each guest access goes through a checked route |
 
 Guest x86 ordering is a separate obligation from address translation. Aligned ARM64 loads and stores do not by themselves preserve every guest ordering, and shared accesses need an explicit contract covering scalar, vector, floating-point, string, locked and non-temporal cases. **Deferred** with concurrent execution. [Research §8.5](research/guest-memory-investigation.md#85-shared-access-and-x86-ordering)
+
+The LLVM semantics behind any shared-access representation are a separate correctness boundary. CONC.1 inspected the LLVM 23.1.0 language reference. Forge provisions LLVM 23.1.5, and qualification of that exact version's semantics and optimized lowering is **Needs evidence** (CONC.2a). This document performs no such qualification. [CONC.1 §3.4](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#34-llvm-is-a-separate-correctness-boundary)
 
 ### When native pointers may exist
 
@@ -512,8 +593,33 @@ The initial VM milestones keep Forge's single managed execution model. These **c
 | Cache invalidation | Old cache entries are unusable before a revoking mutation completes. Process-wide invalidation is acceptable first. Finer invalidation needs measurements. |
 | Blocking calls and callbacks | Release scopes before blocking, waiting on guest synchronization or entering uncontrolled native code. Callbacks re-enter through admission. |
 | External I/O and device users | Asynchronous users retain a backing range with its own completion. A guest VA reused for new storage must never redirect an outstanding operation. |
+| Shared-access semantics | Each admitted shared access class has a reviewed guest, LLVM and ARM64 contract, and accesses to overlapping canonical bytes are compatible across routes. See [interoperability](#interoperability-across-access-routes). |
+| Execution-safety metadata | Stack bytes and their protected-return and origin metadata are coordinated, or an enforced restriction excludes cross-thread stack access on every route. See [stack bytes and metadata](#stack-bytes-and-metadata-under-concurrency). |
 
-Permission revocation and backing lifetime are separate obligations. Keeping old storage alive prevents use-after-free, but it does not stop a stale write that a completed protection change should have denied. Track mapping authority, backing liveness, reuse eligibility and mutation completion separately. [Research §7.2](research/guest-memory-investigation.md#72-the-validation-to-dereference-race)
+Permission revocation and backing lifetime are separate obligations. Keeping old storage alive prevents use-after-free, but it does not stop a stale write that a completed protection change should have denied. Retaining an owner reference therefore never retains access permission. Track mapping authority, backing liveness, reuse eligibility and mutation completion separately. [Research §7.2](research/guest-memory-investigation.md#72-the-validation-to-dereference-race) · [CONC.1 §5.1](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#51-four-independent-obligations)
+
+Three identities stay distinct. A backing ID that is never recycled while anything can observe it is the backing's incarnation, so non-stack backing needs no separate incarnation field. A [mapping revision](#terminology) versions view and permission state and changes without changing backing identity. A stack incarnation identifies one use of a stack context and its safety metadata. Reusing a guest VA is likewise distinct from reusing the bytes behind it. A VA can be reused with new backing while an external user still retains the old backing, but the old bytes and their execution-safety identity are reused only after every reference to them ends.
+
+The mapping revocation and mutation completion rows are an explicit Forge contract. Windows documents the guest-visible effects of `VirtualProtect` and `VirtualFree`, but no protocol for accesses already in flight on other threads. Forge adopts the stronger completion rule deliberately and does not attribute it to Windows.
+
+These rows cover memory. CONC.1 lists the other gates for enabling concurrency, including guest-thread state, waits and diagnostics for unsupported forms, which are outside this document. [CONC.1 enablement gates](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#before-enabling-concurrent-execution)
+
+### Coverage of CONC.1 memory requirements
+
+CONC.1 names eight requirements that current memory work must preserve without implementing concurrency. Each maps to existing contracts below. *Covered* means the contract already stated it. *Clarified* means this revision made it explicit. [CONC.1 requirements](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#requirements-current-mem-work-should-preserve)
+
+| ID | Requirement | Authoritative contract | Coverage | Later responsibility |
+| --- | --- | --- | --- | --- |
+| MEM-C1 | Address-space owner independent of invocation and host thread. Guest VA independent of native pointer. | [P1, P2](#architectural-principles), [state owners](#state-categories-and-owners), [native pointers](#when-native-pointers-may-exist) | Covered. **Current** for managed processes. | Multiple guest threads: CONC.4a, CONC.5 |
+| MEM-C2 | Backing ownership and identity, aliases, guest permissions and mapping revision | [State owners](#state-categories-and-owners), [required distinctions](#required-distinctions), [cache invalidation](#b-cached-access), [identities](#requirements-for-future-concurrent-execution) | Covered. Clarified: backing ID as incarnation, distinct from mapping revision. | Backing IDs: **Planned (MEM.2a)**. Concurrent page state and reclamation: CONC.3a, CONC.3b |
+| MEM-C3 | Semantic access boundary. Explicitly scoped native pointers. | [Access contract](#guest-memory-access-contract), [proofs and borrows](#proofs-resolution-and-borrows), [native pointers](#when-native-pointers-may-exist) | Clarified | General path: **Planned (MEM.2b)**. Shared lowering: CONC.2a–CONC.2c |
+| MEM-C4 | Separate authority, lifetime, reuse eligibility and mutation completion | [Invariants 5 and 6](#invariants), [future requirements](#requirements-for-future-concurrent-execution) | Covered. Clarified: VA reuse versus byte reuse, and completion as a Forge contract. | Rendezvous and retirement: CONC.3a, CONC.3b |
+| MEM-C5 | Identifiable mutation and invalidation boundaries. Borrows relinquished before mutation. | [Mapping-changing operations](#mapping-changing-operations), [cache invalidation](#b-cached-access), [service effects](#service-memory-effects), [forward progress](#deadlock-and-forward-progress-rules) | Covered | Service summaries: **Planned (MEM.2b)**. Safe points and leases: CONC.3a, CONC.3b |
+| MEM-C6 | Short access borrows distinct from retained ownership across callbacks, blocking and external operations | [Proofs and borrows](#proofs-resolution-and-borrows), [calls and callbacks](#calls-and-callbacks), [future requirements](#requirements-for-future-concurrent-execution), [difficult cases](#difficult-cases) | Covered | Scoped borrows: **Planned (MEM.2b)**. Foreign callbacks and asynchronous I/O: **Deferred** |
+| MEM-C7 | Stack identity and incarnation, independent safety metadata, scoped privacy proofs | [Target stack contract](#target-stack-contract), [stack bytes and metadata](#stack-bytes-and-metadata-under-concurrency), [proof scope](#proof-scope-and-observers) | Clarified | Stack identity: **Planned (MEM.3)**. Shared-stack policy: CONC.4c |
+| MEM-C8 | Existing managed admission restriction and embedding obligations | [Current guarantees](#current-guarantees), [runtime concurrency boundary](runtime-architecture.md#guest-memory-concurrency-boundary), [native C ABI](runtime-architecture.md#native-c-abi-v1) | Covered. **Current.** | Lifting the restriction: CONC.5 |
+
+No requirement is left without an owning contract. The remaining gaps are implementation gaps: the **Planned** items in the last column do not exist yet, and the column names the milestone that adds each one.
 
 ### Bounded execution leases (conceptual evaluation)
 
@@ -530,7 +636,7 @@ The research proposes bounded execution leases. This document evaluates them as 
 | Strengths | It makes validation-to-dereference safety, revocation completion and retirement explicit, and it composes with caches whose validity is tied to the lease. A process-wide rendezvous is a simple first form. |
 | Costs and risks | Safe-point polls in loops, pauses proportional to the slowest thread, invalidation of unrelated caches under a global rendezvous, and code-size growth. |
 | Unresolved | Lease and chunk duration, global versus per-region leases, the interaction with blocking services, and the shared-memory ordering contract. These are **Needs evidence**. |
-| Limits | An internal rendezvous cannot pause external shared writers, other guest processes, unrelated host code or a GPU. Those need a separate access and coherence contract. |
+| Limits | An internal rendezvous cannot pause external shared writers, other guest processes, unrelated host code or a GPU. Those need a separate access and coherence contract. A lease covers mapping authority and backing lifetime only. It does not order guest data events between holders, and it does not coordinate stack bytes with their safety metadata. |
 
 ### Deadlock and forward-progress rules
 
@@ -597,12 +703,28 @@ The program architecture defines the current behavior in detail. [Stack layout a
 | Guard and growth | An access to the managed stack guard commits the next page or run, moves the guard, updates the bounds and the guest-visible TIB fields consistently, and then completes the instruction. An access that skips the guard into reserved space faults, never silently committing a hole. A generic `PAGE_GUARD` on other memory is a one-shot alarm, not a growth request. The growth mechanism's delivery to core is [Q4](#questions-for-maintainers). |
 | Windows geometry | Initial guard placement, `StackLimit`, any overflow reserve and failure ordering are **Needs evidence** from Windows probes for the admitted configuration. |
 | Exhaustion | When growth cannot proceed, a structured stack-exhaustion fault or unsupported result. Delivering `STATUS_STACK_OVERFLOW` through SEH is **Deferred**. |
-| Thread association and identity | One stack context per guest thread. Allocation ownership alone does not forbid a legitimate pointer from another thread to an accessible stack buffer, which still needs lifetime and safety enforcement. |
+| Thread association and identity | One stack context per guest thread. Allocation ownership alone does not forbid a legitimate pointer from another thread to an accessible stack buffer, which still needs lifetime and safety enforcement. See [stack bytes and metadata](#stack-bytes-and-metadata-under-concurrency). |
 | Entry and callback frames | The startup adapter builds the initial frame, alignment, shadow space and synthetic outer continuation inside the committed area. Callback frames are created on the same stack and respect current commitment. |
 | Protected return slots | Protection belongs to the stack backing and incarnation, so no alias can bypass it. The initial milestone rejects aliases of stack backing. |
 | Incoming-register provenance | Opaque origins 1–64 keep their current rules. A probe or other access never turns opaque saved-register bytes into a concrete value. |
 | TIB and TEB | The stack context stays authoritative for memory safety. TIB and TEB fields are a guest-visible view of current bounds. Guest writes to them never become authority for deriving host pointers. Fibers and stack switching must update both, and are **Deferred**. |
 | Lifetime and reuse | A stack's backing is retired after its thread and every scope using it finish. A reused stack range starts with reset safety metadata. Reused accessible stack memory keeps its previous bytes unless a decommit and recommit resets them. Function entry does not zero old bytes. |
+
+#### Stack bytes and metadata under concurrency
+
+Stack identity and safety metadata are already separate from page state. The concurrency consequence is that **a mapping lease or a valid mapping revision does not coordinate concurrent changes to stack bytes and their protected-return or origin metadata**. Mapping authority covers permission and lifetime. It says nothing about two admitted agents changing bytes and metadata within a mapping that stays valid. [CONC.1 §5.6](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#56-execution-metadata-needs-its-own-contract)
+
+If another agent can access a stack:
+
+- CALL installs the return value and its protection as one coherent operation relative to competing writes.
+- A store that passed a protection check never overwrites a slot that became protected after the check. A recheck after the store cannot undo it.
+- RET validates the return slot and captures the continuation coherently before retiring its protection, so a later write cannot redirect the captured continuation.
+- Origin marks and their bytes are observed and updated under one consistent contract. Making each mark individually atomic is not such a contract.
+- An alias resolves metadata by canonical backing and stack incarnation, so another guest VA sees the same protection.
+
+Two future policies remain open, both **Deferred** to concurrency qualification (CONC.4c). Forge can qualify coordinated access to shared stack bytes and their metadata, or it can enforce an explicitly restricted initial concurrency profile through every route, including generated code, helpers, aliases and retained host operations. A restriction on cross-thread stack access excludes some valid guest programs that publish stack addresses to other threads. It is a Forge compatibility restriction, not Windows behavior.
+
+**MEM.3 remains responsible for stack ownership, incarnation and metadata boundaries under the supported execution model. It does not implement a concurrent stack protocol.**
 
 ### Byte state dimensions
 
@@ -686,7 +808,7 @@ Every memory implementation shares one conformance strategy. It extends the exis
 | --- | --- |
 | Independent reference model | A deliberately simple model using byte arrays, per-page state and a linear scan, sharing no index or resolution code with the implementation it checks. **Planned (MEM.2a).** |
 | Operation traces | A versioned trace format covering reserve, commit, protect, decommit, release, alias, scalar and string access with width and kind, and service transfers. Each trace states the required values, bytes, fault address, access and reason, progress, status and any permitted platform variation. The same trace runs on the reference model, the checked runtime, each host backend, and generated baseline and O2 code. |
-| Checked and optimized equivalence | Proven, cached and general paths produce identical outcomes on every shared trace. See the [equivalence requirement](#equivalence-requirement). |
+| Checked and optimized equivalence | Proven, cached and general paths produce identical outcomes on every shared trace. Shared traces are deterministic: single execution or a controlled schedule. See the [equivalence requirement](#equivalence-requirement). |
 | Forced access-path selection | Test builds force each strategy, including cache hits, misses, specialized loops and crossing slow paths. Counters show that the intended path ran, so a test cannot pass because every candidate fell back to the same path. |
 | Deterministic boundary and failure tests | Address arithmetic at zero length, the final representable byte, policy-rejected addresses and sparse gaps. Every VM transition. Queries independent of host layout and residency. Alias and copy-on-write behavior. Width, alignment and boundary sweeps with flags and first fault. Stack geometry, guard sequence, skipped guard, exhaustion, callbacks, reuse and return integrity. Lifetime under validation, protection, release and reuse. [Research §13.2](research/guest-memory-investigation.md#132-required-deterministic-tests) |
 | Property-based state transitions | Generated valid and invalid operation sequences checked against the reference model, with recorded seeds, shrinking and addresses biased toward boundaries rather than uniformly random faults. |
@@ -696,7 +818,7 @@ Every memory implementation shares one conformance strategy. It extends the exis
 | Windows differential verification | Windows Server 2022 is the primary OS-behavior oracle, recorded with OS build, producer toolchain, options, hashes and raw observations through the existing reference workflows. [Wine and Windows workflows](testing.md#wine-and-windows-reference-workflows) |
 | Pinned Wine | Wine 8 is a supplementary oracle, with each difference from Windows recorded rather than adopted. |
 | Instruction-level verification | The existing function-level `differential` CTest and Intel architectural references distinguish instruction behavior from OS API behavior. [Function-level verification](testing.md#function-level-verification) |
-| Controlled concurrency and lifetime tests | **Deferred** with concurrency. Schedule barriers after validation and before publication, extending the existing transfer-race probe, plus ordering litmus tests, progress tests under spin loops and a thread sanitizer where practical. |
+| Controlled concurrency and lifetime tests | **Deferred** with concurrency. Schedule barriers after validation and before publication, extending the existing transfer-race probe, plus ordering litmus tests, progress tests under spin loops and a thread sanitizer where practical. Uncontrolled concurrent outcomes are classified against the selected guest model's permitted histories and invariants, not against one reference run. Native Windows runs can expose a counterexample but cannot enumerate the allowed outcomes. See [concurrent conformance](#equivalence-requirement). |
 | Sanitizers | Run `make sanitize` on the runtime and compiler paths that change. Report which components were both instrumented and exercised. Sanitizers do not prove guest permissions, ordering, alias coherence or fault attribution. |
 
 ### Outcome classification
@@ -712,7 +834,7 @@ Every test outcome uses the existing representations. No new result kinds are ne
 | Unsupported behavior | Result kind `FORGE_RT_UNSUPPORTED`, with an `FORGE_RT_UNSUPPORTED_*` status when a service supplies one |
 | Host or runtime failure | Result kind `FORGE_RT_RUNTIME_FAILURE` with a runtime status such as `FORGE_RT_RESOURCE_EXHAUSTED` or `FORGE_RT_INTERNAL_ERROR` |
 | Timeout | The harness timeout, recorded separately from every result above |
-| Semantic mismatch | A completed comparison whose observations differ from the reference |
+| Semantic mismatch | A completed comparison whose observations differ from the reference. For a concurrent case, an observation outside the permitted set or a violated invariant. |
 
 An unsupported result or host failure is never recorded as a guest fault, and the reverse. An enabled case that becomes unsupported is a regression. A skipped stage is reported as not run.
 
@@ -723,6 +845,8 @@ Performance measurements never gate semantic correctness, and a correctness gate
 ## MEM.1b investigation scope
 
 MEM.1b measures access-strategy candidates against the contracts above and selects the simplest strategy on the measured correctness and performance frontier. It does not change the production default until a later milestone adopts the result.
+
+Measurements apply to a named semantic and execution profile. MEM.1b measures single managed execution. Its results can inform the initial resolver and backing strategy, but they do not qualify future shared-memory behavior or establish its performance. Shared-access qualification is a separate track, starting with CONC.2a when capacity permits. **CONC.2a is not a prerequisite for MEM.1b, MEM.2a, MEM.2b or the single-execution managed-stack work in MEM.3.**
 
 ### Questions
 
@@ -803,6 +927,10 @@ These follow from the task's principles, the research evidence and the current s
 | The outcome taxonomy maps onto existing result kinds and statuses. MEM.1a adds no ABI. | New kinds before a consumer would be speculative. |
 | Native backing is congruent to guest addresses modulo at least 16 bytes. | Otherwise a host allocation detail could turn an aligned guest atomic into an unsupported result. |
 | Keep the sorted registration vector until MEM.1b measurements justify another index. | Choosing a tree or radix index now has no measured live-region or mutation profile behind it. |
+| A guest memory access has separately justified resolution, authority, lifetime, event-semantics and execution-safety parts. The [access contract](#guest-memory-access-contract) states them as semantic responsibilities without an ABI. | Treating a resolved pointer as the whole contract loses indivisibility, ordering, fault progress and safety obligations. A concrete event structure or mandatory helper call now would add per-access cost and constrain shared-access qualification without a consumer. |
+| A direct-access proof preserves every relevant observation for its scope, or the access uses a qualified shared representation. | A no-concurrent-writer rule admits store transformations that another reader can observe. Forbidding direct access whenever another observer exists would also forbid immutable and qualified shared accesses. |
+| Accesses to overlapping canonical bytes use compatible semantics across every admitted route. Qualification selects the arrangement. | A mutex private to an exceptional helper does not exclude generated accesses to the same bytes. Selecting a global mutex, rendezvous or per-region mechanism now has no qualification behind it. |
+| Deterministic traces keep exact comparison. Future concurrent conformance compares against the guest model's permitted histories and invariants. | Exact comparison of uncontrolled concurrent runs would reject permitted outcomes, and agreement with one reference run would not establish correctness. |
 
 ### Proposed decisions
 
@@ -846,7 +974,9 @@ These depend on MEM.1b evidence or on Windows reference probes. They are listed 
 - Process-wide versus per-region invalidation.
 - Break-even for hoisted span validation.
 - Cost of runtime stack bounds and of a machine-defined mark state.
-- The maximum lease or chunk duration, once concurrency is in scope.
+### Questions for concurrency qualification
+
+Shared-access lowering, execution leases and their duration, shared-stack policy, thread carriers and wait coordination are not MEM.1b questions. They belong to the concurrency qualification plan, which runs independently of MEM.1b through MEM.4 and does not reorder them. [CONC.1 staged plan](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#11-staged-follow-up-plan)
 
 ### Questions for Windows reference probes
 
@@ -865,13 +995,13 @@ These depend on MEM.1b evidence or on Windows reference probes. They are listed 
 | Milestone | Responsibility | Scope | Exit evidence |
 | --- | --- | --- | --- |
 | **MEM.1a** | Architecture and semantic contracts | This document, the committed research input and links from existing architecture documents | Reviewed decisions, explicit unsupported cases, trace and test schema |
-| **MEM.1b** | Performance experiments and access-strategy selection | Standalone research harness for the candidates above on an ordinary 16 KiB host | Reproducible measurements and the simplest justified initial strategy. The native 4 KiB mode may remain unqualified. |
+| **MEM.1b** | Performance experiments and access-strategy selection | Standalone research harness for the candidates above on an ordinary 16 KiB host, under single managed execution | Reproducible measurements and the simplest justified initial strategy for that profile. The native 4 KiB mode may remain unqualified. |
 | **MEM.2a** | Common address space, page state and backing foundation | Allocation identity and type, sparse page-state runs, explicit backing objects with congruence, commit budget, transactional publication, reference model and traces. The single-run lifetime model and existing descriptors stay. | Existing tests preserved. Model, transaction, alias and rollback tests. |
 | **MEM.2b** | Unified access resolution and minimal VM operations | One general path for service and scalar access, supported crossing loads, scoped borrows, core reserve, commit, decommit and release with only the adapters a consumer needs | Checked and optimized equivalence, Windows reference cases and mixed-subpage tests |
 | **MEM.3** | Managed guest stacks and guard growth | PE stack geometry, runtime-selected bounds, sparse commitment, guard growth, separated byte-state dimensions, native recursion limit | Fixtures with already recoverable probe instructions, exhaustion and callback tests at several guest bases, return and origin guarantees preserved |
 | **MEM.4** | General stack-balanced recovery and startup verification | Recovery of stack-balanced functions without unwind metadata, ordinary probe lowering, rerun of the original startup inputs | The exact new boundary for each startup input, with independent native receipts where reached. Stack support alone is not claimed to finish startup. |
 
-Later milestones, each with its own consumer and evidence: qualified concurrency with a shared-access contract and bounded leases or rendezvous; shared, file-backed and copy-on-write backing with subpage copy-on-write; device leases and dirty tracking for graphics; and optional native 4 KiB or fault-assisted backends.
+Later milestones, each with its own consumer and evidence: qualified concurrency, following the [CONC.1 staged plan](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#11-staged-follow-up-plan) with a shared-access contract, an authority protocol such as bounded leases or rendezvous, and a bounded two-thread profile no earlier than MEM.4; shared, file-backed and copy-on-write backing with subpage copy-on-write; device leases and dirty tracking for graphics; and optional native 4 KiB or fault-assisted backends. Shared-access qualification, starting with CONC.2a, may run in parallel when capacity permits. It is not a prerequisite for any MEM milestone, and concurrency implementation follows the memory and stack work.
 
 MEM.2 needs enough generic mechanism that the stack is not another disconnected allocator. It does not need every Win32 flag, remote-process VM APIs or general exception delivery. MEM.3 validates stack memory effects with fixtures whose recovery is already supported, and MEM.4 then qualifies the unmodified GCC helper and the original startup binaries. After MEM.4, conventional startup work resumes. Speculative future requirements do not expand the first implementation. [Startup comparison results](../tests/differential/fixtures/startup/README.md#startup-comparison-results)
 
@@ -916,9 +1046,31 @@ Corrections, qualifications and omissions:
 13. **Tooling preference.** The research cites a project preference for Go. The repository has no Go code and documents no such preference. The task sets Go as the MEM.1b default, which is D-P4.
 14. **Bounded Win32 adapters in MEM.2b.** The research schedules them, but no current input needs them. See Q6.
 
+## Reconciliation with CONC.1
+
+The concurrent-execution investigation (CONC.1) is [PR 40](https://github.com/RecastIR/forge/pull/40), reviewed at `9af9fed`. It audited the same Forge revision, `cf96dde`, and took the guest memory research report as its input, not this specification. The report is not on this branch, so links to it are pinned to that commit rather than relative. Its content and evidence labels are not modified here. [CONC.1](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md)
+
+CONC.1's labels map onto this document's labels: *Source-observed* facts are **Current**, *Requires validation* is **Needs evidence**, and *Proposed* mechanisms stay **Deferred** unless a MEM milestone already plans them. Its *mapping generation* is a [mapping revision](#terminology), and a backing *incarnation* is a backing ID that is never recycled while observable. Stack incarnation keeps its name.
+
+Adopted as contract clarifications:
+
+1. **Memory-event interface (§3.2).** The [access contract](#guest-memory-access-contract), with instruction scope, event atomicity and permitted optimization.
+2. **Privacy (§3.5).** The observers row and [proof scope](#proof-scope-and-observers) for direct access, with matching rules for address provenance and loop hoisting.
+3. **Fast and slow interoperability (§3.7).** [Interoperability across access routes](#interoperability-across-access-routes) and the shared-access row of the [future requirements](#requirements-for-future-concurrent-execution).
+4. **LLVM boundary (§3.4).** The `volatile` row and the pinned-LLVM evidence boundary in the [LLVM assumptions](#llvm-pointer-aliasing-and-memory-model-assumptions).
+5. **Independent obligations and completion (§5.1).** The identity paragraph and the statement that revocation completion is a Forge contract.
+6. **Execution metadata (§5.6).** [Stack bytes and metadata under concurrency](#stack-bytes-and-metadata-under-concurrency).
+7. **Conformance (§3.1 and §9).** Concurrent conformance in the [equivalence requirement](#equivalence-requirement) and the verification rows.
+8. **MEM-C1 to MEM-C8.** The [coverage table](#coverage-of-conc1-memory-requirements).
+
+Not selected here: the per-process event mutex as reference implementation, bounded leases with rendezvous, snapshot or epoch machinery, the one-to-one host carrier, the initial native scalar population, the shared-stack policy and wait coordination. They remain CONC.1 proposals, to be decided by its qualification plan.
+
+CONC.1 ran no qualification experiments, and this revision runs none. Documentation checks and ordinary repository CI on this change are not evidence that concurrent guest execution is correct.
+
 ## Sources
 
 - [Guest virtual memory investigation](research/guest-memory-investigation.md): the research input, its pinned revisions and its [primary source ledger](research/guest-memory-investigation.md#163-primary-sources).
+- [Concurrent guest execution and shared-memory semantics](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md): the CONC.1 research input, pinned to its reviewed commit, with its [evidence ledger](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#8-evidence-ledger).
 - Forge source at the reviewed revision: [core instance](../runtime/src/core/instance.h), [registration](../runtime/src/core/registration.cpp), [guest memory](../runtime/src/core/guest_memory.cpp), [process image](../runtime/src/core/process_image.h), [page protection](../runtime/src/core/page_protection.h), [image query](../runtime/src/core/image_query.cpp), [heap](../runtime/src/core/heap.cpp), [process ABI](../runtime/include/forge/process.h), [runtime ABI](../runtime/include/forge/runtime.h), [memory lowering](../compiler/src/lift/memory.cpp), [execution checks](../compiler/src/lift/execution_checks.cpp), [image planning](../compiler/src/lift/image_memory.cpp), [address facts](../compiler/src/lift/address_fact.h).
 - Windows behavior: [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc), [VirtualFree](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualfree), [guard pages](https://learn.microsoft.com/en-us/windows/win32/memory/creating-guard-pages), [thread stack size](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-stack-size), [allocation granularity](https://learn.microsoft.com/en-us/windows/win32/memory/comparing-memory-allocation-methods).
 - Instruction behavior: [Intel SDM volume 3A](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf).
