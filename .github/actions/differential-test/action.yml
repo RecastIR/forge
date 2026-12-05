@@ -42,6 +42,14 @@ runs:
         if [[ "$STAGE" != debug ]]; then
           ninja --version
           export CMAKE_GENERATOR=Ninja
+        elif [[ "${FORGE_DIFF_DEBUG_GENERATOR:-Xcode}" == Ninja ]]; then
+          # Preserve the admitted Xcode Debug harness's effective Mach-O contract.
+          ninja --version
+          export MACOSX_DEPLOYMENT_TARGET="${FORGE_DIFF_DEBUG_DEPLOYMENT_TARGET:?Missing qualified Debug deployment target}"
+          sdk=$(xcrun --sdk macosx --show-sdk-path)
+          cc=$(xcrun --find clang)
+          cxx=$(xcrun --find clang++)
+          export SDKROOT="$sdk" CC="$cc" CXX="$cxx" CXXFLAGS="-O0 -g -DDEBUG=1"
         fi
         export FORGE_CI_TIMING_FILE="$RUNNER_TEMP/differential-$STAGE.tsv"
         printf 'stage\tseconds\texit_code\n' > "$FORGE_CI_TIMING_FILE"

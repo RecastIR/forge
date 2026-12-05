@@ -214,7 +214,7 @@ A full run accepts `--jobs N` (default 1). Each worker exclusively owns one fres
 
 The negative suite runs serially. Ordinary behavioral and mutated-input cases borrow one configured CMake project per PE configuration and build environment. Its serial owner copies the exact test input into a short-lived build slot, clears variant outputs before each attempt, and transfers the object, optimized IR and executable into the test's own workspace. An executable becomes available after successful linking and transfer of the required intermediate files. A link failure still preserves its object, optimized IR when produced, and compiler diagnostic. The stage keeps configuration logs after disposing of temporary projects. Each observation starts a fresh process.
 
-The CMake graph owns compiler settings, SDK selection, target architecture, sanitizer flags, the three harness objects and the runtime archive. Source, tool and product file identities protect reuse during the invocation. A changed environment or tracked input selects a fresh negative project. After a configuration failure, the next negative attempt with the same settings starts with a fresh project. A successfully configured project remains eligible for reuse after an object or link failure. A positive worker reports a changed input during its suite. The instrumented Makefiles and Xcode tests retain independent standalone projects, and the multi-target link-failure regression exercises a separate Makefiles project.
+The CMake graph owns compiler settings, SDK selection, target architecture, sanitizer flags, the three harness objects and the runtime archive. Source, tool and product file identities protect reuse during the invocation. A changed environment or tracked input selects a fresh negative project. After a configuration failure, the next negative attempt with the same settings starts with a fresh project. A successfully configured project remains eligible for reuse after an object or link failure. A positive worker reports a changed input during its suite. The instrumented Makefiles and Xcode tests retain independent standalone projects. The multi-target link-failure regression exercises Makefiles Release and the Xcode Debug worker graph, including its generated link source.
 
 To add coverage, capture passing Debug and Release Wine references, identify the callable export and its declared signature, then add the contract to `cases.json`. Use the decimal-pairs harness when the invocation fits. Harnesses in `tests/support/` parse inputs and format observations. The linked Forge output performs the computation.
 
@@ -262,7 +262,30 @@ FORGE_DIFF_JOBS=4 ./tools/test-forge.sh --differential-release
 ./tools/test-forge.sh --differential
 ```
 
-Debug uses Sanitize Forge and Xcode. Hosted Release and ordinary negative tests use Dev Forge and the pinned Ninja generator. Local Release and negative stages respect `CMAKE_GENERATOR` and default to Unix Makefiles. The negative suite runs once in the full command, uses Dev Forge with both contract helpers and guest fixture configurations, and includes explicit Xcode and Unix Makefiles probes. The full command gives all three stages one local run ID and reconciles their reports.
+Debug uses Sanitize Forge. Ordinary hosted Debug uses the pinned Ninja
+generator and the admitted Xcode 26.6 compiler and SDK 26.5. It sets the
+same 26.5 Mach-O deployment target as the qualified Xcode harnesses. Local
+Debug defaults to Xcode and accepts `FORGE_DIFF_DEBUG_GENERATOR=Ninja` when
+reproducing that hosted setup with the selected SDK, deployment target,
+and Debug flags. The matched host-qualification workflow uses Xcode.
+
+With the admitted Xcode selected by `DEVELOPER_DIR`, reproduce the hosted
+generator settings after provisioning the tools and inputs.
+
+```sh
+SDKROOT="$(xcrun --sdk macosx --show-sdk-path)" \
+  MACOSX_DEPLOYMENT_TARGET=26.5 CXXFLAGS='-O0 -g -DDEBUG=1' \
+  FORGE_DIFF_DEBUG_GENERATOR=Ninja FORGE_DIFF_JOBS=4 \
+  ./tools/test-forge.sh --differential-debug
+```
+
+Hosted Release and ordinary negative tests use Dev Forge and the pinned
+Ninja generator. Local Release and negative stages respect
+`CMAKE_GENERATOR` and default to Unix Makefiles. The negative suite runs
+once in the full command, uses Dev Forge with both contract helpers and
+guest fixture configurations, and includes explicit Xcode and Unix
+Makefiles probes. The full command gives all three stages one local run ID
+and reconciles their reports.
 
 PRs into `main` and pushes to `main` start runner selection, Linux quality and the Linux fixture producer independently. A validated runner selection releases presets. Dev and Sanitize become eligible after selection and the fixture job finish. A newer commit cancels the superseded run for the same PR.
 
@@ -315,6 +338,13 @@ Before the change, per-variant CMake configuration took 11m14s across 76 positiv
 
 CI uses four fixture workers per positive stage. In an earlier single-runner experiment on identical inputs, both full positive suites took 257s with one worker, 150s with two, and 118s with four. Including setup, all negative integrations, transfers and gate reconciliation, one four-worker runner took 4m39s from job start. Splitting the fixtures over two four-worker runners took 6m44s and consumed 9m55s of macOS runner time versus 4m25s. All comparisons produced matching fixture evidence. [Hosted worker and sharding experiment](https://github.com/RecastIR/forge/actions/runs/43548398069) · [Production measurements](https://github.com/RecastIR/forge/pull/11)
 
-Native builds use three compilation jobs, a runner-local ThinLTO cache and a bounded ccache for the two Makefile test configurations. In a separate Debug trial, a fresh runner restored an 11.8 MB compiler cache and built in 65.8s versus 90.2s cold. Editing one translation unit caused one miss and 26 hits. The rebuilt object contained the changed symbol. A profile edit changed the Conan key and regenerated the same locked package identity. [Compiler-cache trial](https://github.com/RecastIR/forge/actions/runs/43546000884) · [Cold toolchain validation](https://github.com/RecastIR/forge/actions/runs/43546114845) · [Conan invalidation trial](https://github.com/RecastIR/forge/actions/runs/43547833484)
+Native builds use three compilation jobs and a runner-local ThinLTO cache.
+Hosted Dev, Sanitize, and preset verification use the bounded
+[compiler object cache](../../docs/building.md#hosted-apple-toolchains).
+In an earlier Debug trial, a fresh runner restored an 11.8 MB compiler
+cache and built in 65.8s versus 90.2s cold. Editing one translation unit
+caused one miss and 26 hits. The rebuilt object contained the changed
+symbol. A profile edit changed the Conan key and regenerated the same
+locked package identity. [Compiler-cache trial](https://github.com/RecastIR/forge/actions/runs/43546000884) · [Cold toolchain validation](https://github.com/RecastIR/forge/actions/runs/43546114845) · [Conan invalidation trial](https://github.com/RecastIR/forge/actions/runs/43547833484)
 
 Repository administrators should require the GitHub Actions check `regression-gate` on `main`, require pull requests and code-owner review, and retain other required checks. The baseline and ownership file designate `@ziflex`. Add a second owner with write access before enforcing owner reviews on baseline changes authored by `@ziflex`. Verify the status check after the first hosted run.

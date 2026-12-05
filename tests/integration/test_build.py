@@ -3,6 +3,8 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -47,10 +49,15 @@ class BuildCase(unittest.TestCase):
             self.env.pop(key, None)
         self.env["PATH"] = str(CMAKE.parent) + os.pathsep + self.env["PATH"]
 
-    def build_environment(self, *, unmanaged=False):
+    def build_environment(self, *, unmanaged=False, stable_debug_directory=False):
         env = self.env.copy()
         if launcher := env.get("FORGE_TEST_CCACHE"):
             env["CMAKE_CXX_COMPILER_LAUNCHER"] = launcher
+            if stable_debug_directory:
+                # These builds compile source files by absolute path. Keep the
+                # debug compilation directory meaningful across disposable trees.
+                flag = shlex.quote(f"-fdebug-compilation-dir={SOURCE}")
+                env["CXXFLAGS"] = (env.get("CXXFLAGS", "") + f" {flag}").strip()
         if unmanaged and shutil.which("ninja", path=env["PATH"]):
             env["CMAKE_GENERATOR"] = "Ninja"
         return env
@@ -164,12 +171,16 @@ class BuildConfig(BuildCase):
         source, header, obj = (self.tmp / name for name in ("probe.cpp", "value.h", "probe.o"))
         source.write_text('#include "value.h"\nint probe(int* p) { return *p + value; }\n')
         header.write_text("constexpr int value = 1;\n")
-        command = (cache, compiler, "-c", source, "-o", obj)
+        command = (cache, compiler, "-g", f"-fdebug-compilation-dir={self.tmp}", "-c", source, "-o", obj)
         self.invoke(*command, env=env)
         original = obj.read_bytes()
         obj.unlink()
-        self.invoke(*command, env=env)
+        second_tree = self.tmp / "second tree"
+        second_tree.mkdir()
+        self.invoke(*command, cwd=second_tree, env=env)
         self.assertEqual(obj.read_bytes(), original)
+        dwarf = self.invoke("xcrun", "dwarfdump", "--debug-info", obj)
+        self.assertRegex(dwarf, rf'DW_AT_comp_dir\s+\("{re.escape(str(self.tmp))}"\)')
         stats = dict(line.split() for line in self.invoke(cache, "--print-stats", env=env).splitlines())
         self.assertGreater(int(stats["direct_cache_hit"]) + int(stats["preprocessed_cache_hit"]), 0)
         header.write_text('#error "modified header"\n')
@@ -180,6 +191,25 @@ class BuildConfig(BuildCase):
         self.assertNotIn("___asan_init", self.invoke("nm", "-u", obj))
         self.invoke(*command, "-fsanitize=address,undefined", env=env)
         self.assertIn("___asan_init", self.invoke("nm", "-u", obj))
+
+        source.write_text('int probe(int* p) { return *p + 42; }\n')
+        for minimum in ("11.0", "12.0"):
+            self.invoke(*command, "-arch", "arm64", f"-mmacosx-version-min={minimum}", env=env)
+            self.assertRegex(self.invoke("xcrun", "vtool", "-show-build", obj), rf"\bminos\s+{re.escape(minimum)}\b")
+
+        source.write_text('#include <forge_cache_probe.h>\nint probe(int* p) { return *p + sdkValue; }\n')
+        objects = []
+        for value in (1, 2):
+            sysroot = self.tmp / f"sdk{value}"
+            include = sysroot / "usr/include"
+            include.mkdir(parents=True)
+            (include / "forge_cache_probe.h").write_text(f"constexpr int sdkValue = {value};\n")
+            self.invoke(*command, "-isysroot", sysroot, env=env)
+            objects.append(obj.read_bytes())
+        self.assertNotEqual(objects[0], objects[1])
+        source.write_text('#include <forge_cache_probe.h>\nint probe(int* p) { return *p + sdkValue + 1; }\n')
+        self.invoke(*command, "-isysroot", sysroot, env=env)
+        self.assertNotEqual(obj.read_bytes(), objects[-1])
 
     def test_native_qualification_evidence(self):
         self.invoke(sys.executable, "-B", SOURCE / "tests/integration/test_qualify_native_ctest.py")
@@ -203,7 +233,8 @@ class BuildConfig(BuildCase):
 
     def test_runtime_only_without_compiler_packages(self):
         build = self.tmp / "standalone runtime"
-        env = dict(self.build_environment(unmanaged=True), LLVM_CONFIG=str(self.tmp / "missing llvm-config"))
+        env = dict(self.build_environment(unmanaged=True, stable_debug_directory=sys.platform == "darwin"),
+                   LLVM_CONFIG=str(self.tmp / "missing llvm-config"))
         self.invoke(CMAKE, "-S", SOURCE, "-B", build, "-DFORGE_RUNTIME_ONLY=ON",
                     "-DCMAKE_DISABLE_FIND_PACKAGE_LLVM=TRUE", "-DCMAKE_DISABLE_FIND_PACKAGE_CLI11=TRUE",
                     "-DCMAKE_DISABLE_FIND_PACKAGE_Python3=TRUE", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
@@ -456,12 +487,10 @@ class BuildConfig(BuildCase):
 
     @unittest.skipUnless(WITH_CLI == "1", "requires a provisioned CLI")
     def test_fresh_cli_and_external_database(self):
-        self.env = self.build_environment()
+        self.env = self.build_environment(stable_debug_directory=True)
         if self.env.get("CMAKE_CXX_COMPILER_LAUNCHER"):
-            # Always preprocess the decoy header search. The managed compiler is
-            # Clang and CMake passes absolute source names in these disposable trees.
+            # Always preprocess the decoy header search.
             self.env["CCACHE_NODIRECT"] = "1"
-            self.env["CXXFLAGS"] = (self.env.get("CXXFLAGS", "") + f' -fdebug-compilation-dir="{SOURCE}"').strip()
         # Model an LLVM installation that exports a shared include root containing another CLI11.
         package = self.tmp / "llvm package"
         headers = package / "include" / "CLI"

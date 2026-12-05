@@ -1,5 +1,9 @@
 name: Verify native presets and macOS quality
 description: Run independent offline build and lint stages on one provisioned runner
+inputs:
+  compiler-cache:
+    description: Use the optional compiler cache for the admitted production presets
+    default: 'false'
 outputs:
   stages:
     description: Preset verification outcomes
@@ -17,6 +21,7 @@ runs:
       id: setup
       with:
         presets: release xcode lint
+        compiler-cache: ${{ inputs.compiler-cache == 'true' && 'optional' || 'false' }}
     - name: Verify Release and Xcode presets offline
       id: verify
       if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
@@ -24,10 +29,19 @@ runs:
       env:
         FORGE_RELEASE_PROVISION: ${{ steps.setup.outputs.release }}
         FORGE_XCODE_PROVISION: ${{ steps.setup.outputs.xcode }}
+        FORGE_PRESET_CCACHE: ${{ steps.setup.outputs.ccache }}
       run: |
         export FORGE_CI_TIMING_FILE="$RUNNER_TEMP/presets.tsv"
+        if [[ -n "$FORGE_PRESET_CCACHE" ]]; then
+          export CCACHE_STATSLOG="$RUNNER_TEMP/presets-ccache.log"
+        fi
         /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' \
           ./tools/test-forge.sh --native-presets
+    - name: Summarize preset compiler cache
+      if: ${{ !cancelled() && steps.setup.outputs.ccache != '' }}
+      continue-on-error: true
+      shell: bash
+      run: ccache --show-stats | tee -a "$GITHUB_STEP_SUMMARY"
     - name: Analyze macOS sources offline
       id: lint
       if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.setup.outputs.lint == 'success' }}
@@ -65,6 +79,7 @@ runs:
           ${{ runner.temp }}/quality
           ${{ runner.temp }}/forge-host.json
           ${{ runner.temp }}/presets.tsv
+          ${{ runner.temp }}/presets-ccache.log
           build/*/Testing/Temporary/*.log
           build/*/CMakeFiles/CMakeConfigureLog.yaml
         if-no-files-found: warn
