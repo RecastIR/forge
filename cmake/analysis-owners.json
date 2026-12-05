@@ -157,6 +157,87 @@
     }
   },
   "runtime/src/startup.cpp": "platform-sensitive",
+  "tests/benchmarks/region_cache/address_space.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    }
+  },
+  "tests/benchmarks/region_cache/candidates.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    }
+  },
+  "tests/benchmarks/region_cache/fast_paths.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    }
+  },
+  "tests/benchmarks/region_cache/main.cpp": {
+    "classification": "Darwin-specific",
+    "variants": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    }
+  },
+  "tests/benchmarks/region_cache/oracle.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    }
+  },
+  "tests/benchmarks/region_cache/production.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    }
+  },
+  "tests/benchmarks/region_cache/timing.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    }
+  },
+  "tests/benchmarks/region_cache/traces.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    }
+  },
+  "tests/benchmarks/region_cache/verify.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    }
+  },
   "tests/benchmarks/runtime_calls.cpp": "platform-sensitive",
   "tests/benchmarks/runtime_direct.cpp": "platform-sensitive",
   "tests/integration/runtime_ir_driver.c": "platform-sensitive",
