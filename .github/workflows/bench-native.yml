@@ -6,7 +6,7 @@ on:
       mode:
         description: Qualification experiment
         type: choice
-        options: [ctest, inventory, compatibility]
+        options: [ctest, inventory, compatibility, native-builds]
         default: ctest
       runner:
         description: Apple Silicon runner selection
@@ -41,7 +41,78 @@ env:
   FORGE_TEST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
 
 jobs:
+  native-builds:
+    if: inputs.mode == 'native-builds'
+    runs-on: macos-26
+    timeout-minutes: 55
+    permissions:
+      actions: read
+      contents: read
+    env:
+      FORGE_MACOS_LABEL: macos-26
+      FORGE_MACOS_ROLE: presets
+      BUILD_TRIAL: ${{ github.workspace }}/build/tmp/ci3d
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/native-setup
+        id: setup
+        with:
+          presets: release xcode lint
+          compiler-cache: 'true'
+      - name: Install the pinned Ninja generator
+        run: |
+          python -m pip install --only-binary=:all: ninja==1.11.1.4
+      - uses: actions/download-artifact@v4
+        id: inputs
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47459200577
+          artifact-ids: 15906623131,15905738890,15907300286,15905484416
+          path: ${{ env.BUILD_TRIAL }}/baseline
+      - name: Verify and compare Debug generators
+        if: steps.inputs.outcome == 'success'
+        run: |
+          prefix="$BUILD_TRIAL/baseline"
+          tools="$prefix/tested-macos-arm64-sanitize-a1"
+          tar -xzf "$tools/tested-sanitize.tgz" -C "$tools"
+          receipt="$prefix/native-timings-sanitize-a1"
+          suite="$prefix/macos-arm64-differential-debug-a1"
+          python -B - "$receipt" "$suite" <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "tools")
+          import host_evidence
+          receipt, folder = map(Path, sys.argv[1:])
+          suite = host_evidence.read(folder / "suite.json")
+          run = suite["run_id"]
+          if not run.startswith("47459200577-1-") or suite["fixture_artifact_id"] != "15906623131":
+              raise ValueError("wrong baseline fixture or run provenance")
+          host_evidence.verify(receipt, "sanitize", "macos-26", "baseline",
+                               run, run.split("-", 2)[2], tools=suite["native_tools"])
+          PY
+          python -B tools/qualify-native-builds.py differential --output "$BUILD_TRIAL/differential" \
+            --inputs "$prefix/windows-x64-inputs" --baseline "$suite" --forge "$tools/build/sanitize/forge"
+      - name: Compare cold and warm preset builds
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: python -B tools/qualify-native-builds.py presets --output "$BUILD_TRIAL/presets"
+      - name: Preserve matched trial evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-builds-a${{ github.run_attempt }}
+          path: |
+            ${{ env.BUILD_TRIAL }}/differential/*.json
+            ${{ env.BUILD_TRIAL }}/differential/*.log
+            ${{ env.BUILD_TRIAL }}/presets/*.json
+            ${{ env.BUILD_TRIAL }}/presets/*.tsv
+            ${{ env.BUILD_TRIAL }}/presets/*.log
+            ${{ runner.temp }}/forge-host.json
+          retention-days: 14
+
   selection:
+    if: inputs.mode != 'native-builds'
     runs-on: ubuntu-24.04
     outputs:
       roles: ${{ steps.select.outputs.roles }}
