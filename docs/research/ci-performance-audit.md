@@ -931,6 +931,338 @@ known blocked exit-status cases and reference-only cases retain their existing
 classifications. Producer receipts carry runtime archive and helper hashes
 for provenance. The binary hashes can differ across hosts.
 
+## CI.3c native integration and nested builds
+
+### Starting point
+
+The CI.3e pull request head `e742c9f` was tested at merge SHA `b5b644e`.
+Both producers passed all 45 tests. The
+merged baseline for controlled trials is `e9e4618`. The hosted comparison
+below lists elapsed CTest suite seconds. Concurrent suite times overlap.
+[Dev baseline](https://github.com/RecastIR/forge/actions/runs/47419413847/job/145345896380) · [Sanitize baseline](https://github.com/RecastIR/forge/actions/runs/47419413847/job/145345896256)
+
+The last two Sanitize suites occupied 439.20 consecutive seconds. Dev,
+Sanitize and presets occupied 953, 1,445 and 860 runner-seconds, respectively.
+The three jobs consumed 3,258 allocated macOS seconds. The Windows executable reference was the last
+predecessor before the first gate, which failed after the integer reference
+failed. Rerunning the integer reference and gate consumed zero further Mac
+allocations. First job start to first gate completion was 29m 06s, and to
+passing gate completion was 30m 33s. [First attempt](https://github.com/RecastIR/forge/actions/runs/47419413847/attempts/1) · [Passing rerun](https://github.com/RecastIR/forge/actions/runs/47419413847/attempts/2)
+
+### Nested test contracts
+
+Each row describes the existing methods in `BuildConfig` or `Provisioning`.
+Every method owns its temporary directory. A sequence in one row uses the
+same directory only for the transitions the method exercises.
+
+| Test or subtest group | Required operation and independent state |
+| --- | --- |
+| Native gate worker validation, nested worker environment, qualification evidence | Run every gate mode and valid/invalid worker input, direct and Make child probes, and synthetic qualification success/failure cases. Private sentinels and evidence. |
+| Fixture metadata and compiler-cache controls | Change bytes at the same path, inject failure, mutate caller-owned metadata and inspect private PEs twice. With a configured ccache, compile a real object again, change its header, reject a failed compile, and check the ASan link reference after an instrumentation change. |
+| Runtime unity and IPO | Fresh unmanaged Release/arm64 unity and IPO configure. Build the real benchmark and sleep adapter, run both and inspect call instructions. |
+| Runtime-only without compiler packages | Fresh standalone configure with LLVM, CLI11 and Python disabled. Build default targets, run all registered tests and closed-descriptor controls. Reconfigure the same tree for partial IR tools, then ASan/UBSan. Rebuild, inspect flags and rerun. |
+| In-source Make/CMake, reserved container, unprovisioned CLI, runtime-only named preset | Separate rejected directories, source copies and decoy CLI11 package. Verify diagnostics and preserved Makefile/cache. |
+| LLVM selector, invalid/unsupported package, conflicting selectors, unrelated tool, missing differential tool | Real configuration and Make entry points with private package/tool aliases. The valid-to-invalid selector pair exercises the previous cache. |
+| Core and harness without CLI | Fresh real core graph, target inventory, build three selected targets, run nested fixture and command/object/contract tests. Check that runtime archive and CLI-only tests are absent. |
+| Managed CLI selection conflicts | Fresh directories for each forbidden CLI/runtime selection with the matching parent toolchain and generator. |
+| Core optional IR tool discovery | Private wrapper package. Configure partial tools with competing PATH, add selected tools and reconfigure. Build and execute the optional target. |
+| Fresh CLI, external database and four output layouts | Fresh managed default build with a decoy header and excluded test targets. Check real compiler/link flags, lint invocation, six missing database entries, Xcode layout where selected. Each layout reconfigures and links the CLI, executes a translated guest, removes each archive and proves the expected failure. |
+| Cache-only missing package | Private empty Conan home, then locked recipe only. Both real installs must fail offline for the correct reason. |
+| Empty cache core | Different empty home, CLI disabled. Provision and configure under a custom root, inspect targets and reject a conflicting CLI request. |
+| First configure and repair | Failed Sanitize preset, unowned integration sentinel, cache-only provision, rejection of every conflicting override, bare CMake recovery, missing-toolchain repair and clean of an absent directory. |
+| Cached LLVM/build type | Provision Release under an oddly named directory. Check selection, pinned tool replacement, incompatible requests and preserved poisoned cache/toolchain on every rejected action. |
+| Named clean checkout | Create and stage a clean checkout. Provision and configure each of five real presets. Preserve user presets, remove one Xcode integration and verify rejection, exercise skip/missing-Conan paths and legacy root. Build both harness objects, reject copied-tree cleanup, clean Dev and retain Release. |
+
+The complete build suite calls nested CTest eleven times on this host. The
+method traces and command sites identify five executions (IPO, standalone
+runtime before and after sanitizer reconfiguration, core/harness, and the
+optional IR target) and six inventory queries. Provisioning makes two
+inventory queries during repair and runs its nested skip and missing-Conan
+controls once each. These nested executions remain serial.
+
+### Work removed and ownership
+
+- The native setup action previously generated all five preset integrations
+  on a cold Dev or Sanitize package cache. The lock contains one CLI11
+  header-only recipe with a common binary ID. The job now provisions its own
+  preset. The offline clean-checkout test still performs all five provisions,
+  including all four Xcode configuration installs, in its own directories.
+- Selected nested CMake tests can borrow the parent's pinned ccache executable.
+  Each configure still detects its own toolchain and each build performs its
+  own dependency checks, archive creation and links. The fresh CLI test
+  preprocesses the actual header search and fixes Clang's debug compilation
+  directory to the real source root. Generated sources and changed include
+  content still participate in object selection. Makefiles continue to verify
+  target help and the sanitizer link command. Unmanaged runtime and optional
+  IR builds can use Ninja.
+- Fixture generation assembles the common console input once for 25 distinct
+  entry-point links. Two header-alignment images and the preferred/fixed
+  image pair also share their assembled input within the generator's private
+  directory. Every PE is linked with its original options. All 257 generated
+  files matched the baseline SHA-256 manifest.
+- The integration drivers already received CMake-built harness objects and
+  startup/runtime archives. Shared preparation now covers root PE header and
+  export metadata within one suite, bound to its Forge producer and the input
+  bytes. Private edited PEs are inspected on each use. Callers receive private
+  decoded metadata. Each LLVM module passes the verifier before and after O2
+  in one process. Both serialized variants are compiled, linked and executed.
+  Determinism probes still emit twice. Published executables and guest results
+  have no cross-case cache.
+- Provisioning's only explicit native builds compile one harness object in
+  each of two trees. Its one-slot reservation also caps child builds at one.
+  The two-slot reservation for `build_config`, serial child CTest, and ordinary
+  three-worker Dev/two-worker Sanitize settings continue to bound concurrency.
+
+A disposable LLVM 23.1.5 probe ran eight equivalent verification/optimization
+pipelines per sample, alternating their order for three rounds. Three-process
+batches took 0.228–0.240 s and fused batches took 0.076–0.082 s. The emitted
+IR matched byte for byte. A separate same-object linker experiment compared
+the existing SDK-selecting xcrun command with an explicit sysroot. Median
+Dev link times were 39.5–40.8 ms and Sanitize medians were 38.0–41.6 ms.
+The executable digests matched and the timings overlapped. The integration
+drivers retain their existing linker invocation. Sharing mutable CMake trees
+across methods would invalidate the cache-poisoning and recovery controls.
+Reusing final executables would bypass publication and sanitizer execution.
+
+A matched offline provisioning trial started each policy in a separate Conan
+home restored from the same locked package archive. In two opposite-order
+passes, generating all five integrations took 8.21 and 14.12 s. Dev alone
+took 1.32 and 1.15 s, and Sanitize alone took 2.14 and 3.16 s. Each producer
+went from five version/profile queries and eight installs to one query of
+each kind and one install. These measurements cover preset generation with
+the package present. Hosted package download and archive transfer vary
+independently.
+
+### Cold hosted trial and scheduling correction
+
+The first implementation (`905b7b4`) ran with cold Conan and object caches.
+Dev passed 45/45 in 656.88 s. Provisioning started at +9 s and occupied one
+slot for 184.07 s. Two slots became available for `build_config` at +253 s.
+It ran for 404.27 s and finished last. The Dev compiler launcher recorded
+2 hits in 315 requests across the producer and its eligible children. CI.3e
+had restored its object cache and recorded 100 hits in 100 producer requests.
+The initial candidate and CI.3e had different nested cache participation.
+[Trial Dev](https://github.com/RecastIR/forge/actions/runs/47441986825/job/145423058435)
+
+In Sanitize, `guest_image` overlapped the end of `native_console` and later
+behavioral suites. It exceeded its 180-second timeout at 180.07 s. CTest
+finished with 44 passes in 1,117.06 s. The aggregate rejected the missing
+Debug differential stage. This failed trial occupied 3,330 macOS seconds
+and reached the failing gate 1,636 s after workflow creation.
+[Trial Sanitize](https://github.com/RecastIR/forge/actions/runs/47441986825/job/145423058449) · [Rejecting gate](https://github.com/RecastIR/forge/actions/runs/47441986825/job/145434803245)
+
+A cold CTest scheduling probe used the 45 registrations and replaced the
+commands with short sleeps proportional to the CI.3e suite times. In two
+Dev repetitions the one-slot provisioning policy admitted `build_config`
+last. Reserving two slots for its fixture and prioritizing the pair admitted
+it tenth or eleventh. This probe measures admission order. The corrected
+Dev registration reserves two slots for PE generation and gives
+`build_config` a cost of 350. Each PE link continues to use one thread.
+Sanitize reserves two slots for `guest_image`. Its first local baseline took
+77.78 s serially and 161.23 s with two CTest workers. The reservation
+prevents that overlap at the hosted two-worker default. All image checks and
+the 180-second timeout remain active.
+
+### Hosted results with both scheduling corrections
+
+| CTest (s) | CI.3e Dev | CI.3c Dev | CI.3e Sanitize | CI.3c Sanitize |
+| --- | ---: | ---: | ---: | ---: |
+| build_config | 350.56 | 230.62 | 334.76 | 355.71 |
+| build_provisioning | 109.55 | 108.62 | 104.44 | 92.00 |
+| native_console | 84.78 | 99.81 | 197.22 | 147.17 |
+| guest_image | 54.24 | 56.00 | 150.98 | 86.54 |
+| guest_stack | 40.47 | 45.28 | 122.70 | 86.63 |
+| native_executable | 33.73 | 34.24 | 72.93 | 60.88 |
+| guest_process | 20.78 | 20.27 | 56.85 | 50.84 |
+| cpp_style | 57.19 | 45.10 | 44.93 | 44.61 |
+| Complete CTest | 472.95 | 339.05 | 914.90 | 836.33 |
+
+Both producers passed 45/45 for PR head `dd8af67` (tested merge SHA
+`6b561f6`). Dev started `build_config`
+9 s after fixture setup began. The suite fell 34.2% and complete Dev CTest
+fell 28.3%. Sanitize ran the image suite alone in 86.54 s and complete CTest
+fell 8.6%. Dev restored the previous trial's bounded object cache and
+recorded 214 hits in 315 requests. Sanitize had a cold object cache and
+recorded 3 hits in 321 requests. Both restored the locked Conan package.
+CI.3e restored its producer object caches on both hosts. Timings include
+cache state, host variation and scheduling. [Dev job](https://github.com/RecastIR/forge/actions/runs/47446212580/job/145437530379) · [Sanitize job](https://github.com/RecastIR/forge/actions/runs/47446212580/job/145437530392)
+
+Dev, Sanitize and presets occupied 790, 1,421 and 799 seconds on the three
+macOS runners. The total fell from 3,258 s to 3,010 s (7.6%). Sanitize was
+the last predecessor on the first attempt. The gate finished 1,664 s after
+workflow creation and correctly rejected a missing Wine CRT stream
+observation. The capture parent exited 1 without reporting case 19 or
+writing stderr. [Wine log](https://github.com/RecastIR/forge/actions/runs/47446212580/job/145443511437) · [First-attempt gate](https://github.com/RecastIR/forge/actions/runs/47446212580/job/145448381711)
+
+A targeted retry of `windows-executable-reference` passed on the same SHA. Only it
+and the gate ran again. The successful gate finished 1,901 s after workflow
+creation, compared with 1,835 s including the CI.3e retry. It reopened
+first-attempt Debug, Release and negative differential receipts
+(`15900968242`, `15900193952`, `15900372423`).
+[Wine retry](https://github.com/RecastIR/forge/actions/runs/47446212580/job/145449107440) · [Passing gate](https://github.com/RecastIR/forge/actions/runs/47446212580/job/145450059426)
+
+The quality gate reopened `quality-presets-a1` (artifact `15901453403`).
+The combined macOS job completed native clang-tidy, Release, Xcode and
+output-layout checks. Linux completed formatting. The ownership check selected zero Linux translation units, so the Linux
+clang-tidy step was skipped. The separate
+`wine-query-capture` result came from the first attempt.
+
+Across these two workflows, all 160 PE hashes, captured reference exit
+statuses and 320 reference streams matched. Each configuration validated 80
+references, ran 62 enabled cases at baseline and O2, and retained 16
+reference-only and two blocked cases. All 248 native variant outcomes,
+canonical/compiler IR digests and 496 native stdout/stderr streams matched.
+All 26 negative tests passed and their 28 saved streams matched. Both
+45-test native inventories produced the same codegen, native and Unicorn
+oracle output. The rebuilt container images have different local image
+IDs. Each gate checked its own reference receipt hashes. Comparing the
+published PEs, exit statuses and stream bytes across runs accounts for the
+changed image provenance.
+
+### Matched local qualification
+
+The alternating comparison used one Apple Silicon machine (Mac14,6, 12
+cores, 96 GiB), one checkout path, macOS 26.7.3, Xcode 27.2, Apple Clang
+21.0.0, LLVM 23.1.5, CMake 4.5.1, Conan 2.34.0 and Python 3.12.16.
+Both presets used the same pinned LLVM distribution and locked CLI11
+package. The baseline and candidate had separate object caches, initially
+cloned from the same producer build per preset. The parent Forge binary,
+three archives and native test binaries had identical hashes in each
+baseline/candidate pair. CTest regenerated the fixtures on every run.
+
+The order was baseline R1, candidate R1 and R2, baseline R2. Each first round
+ran serially then with the production count. Each second round reversed
+that order. The second rounds used the same Python observer on both revisions
+and restored each revision's own earlier CTest cost history. All trials used
+the qualification tool's network-denying sandbox and process sampler. The
+local machine differs from the three-core, 7 GiB hosted runners. Wall time
+includes waiting for children. Sampled RSS is the sum of resident process
+sizes and can count shared pages more than once.
+
+All 16 trials passed 45/45. The 257 fixture hashes, 17 native product
+hashes per preset, metadata and three deterministic oracle streams matched
+across revisions. Every process sampler completed, sanitizer logs were clean
+and no trial left child processes. [Round measurements and method profiles](ci3c-native-integration.json)
+
+| Preset | Workers | Baseline R1 / R2 (s) | Candidate R1 / R2 (s) | Median change | Peak MiB, baseline / candidate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dev | 1 | 586.5 / 587.8 | 598.5 / 610.3 | +2.9% | 779.8 / 758.4 |
+| Dev | 3 | 310.1 / 277.0 | 267.8 / 283.4 | -6.1% | 851.4 / 856.4 |
+| Sanitize | 1 | 710.1 / 648.7 | 700.3 / 629.2 | -2.2% | 1030.1 / 1068.1 |
+| Sanitize | 2 | 622.0 / 440.4 | 468.2 / 425.3 | -15.9% | 1042.3 / 859.2 |
+
+| CTest | Dev median, baseline → candidate (s) | Change | Sanitize median, baseline → candidate (s) | Change |
+| --- | ---: | ---: | ---: | ---: |
+| build_config | 172.7 → 138.2 | -20.0% | 177.7 → 135.4 | -23.8% |
+| build_provisioning | 38.2 → 48.3 | +26.2% | 36.2 → 44.3 | +22.3% |
+| native_console | 94.9 → 97.6 | +2.9% | 166.6 → 130.0 | -22.0% |
+| guest_image | 74.5 → 99.8 | +34.0% | 122.6 → 75.2 | -38.7% |
+| guest_stack | 65.3 → 86.5 | +32.6% | 97.2 → 76.1 | -21.7% |
+| native_executable | 48.9 → 55.7 | +13.9% | 63.4 → 46.4 | -26.7% |
+| guest_process | 40.5 → 36.9 | -8.9% | 38.3 → 35.4 | -7.6% |
+| cpp_style | 23.4 → 23.4 | -0.1% | 23.4 → 22.6 | -3.5% |
+| fixtures | 4.6 → 5.2 | +12.0% | 4.9 → 4.7 | -4.9% |
+
+Median production-worker CTest time fell 6.1% in Dev and 15.9% in Sanitize.
+Dev's profiled candidate round was 6.4 s slower than its matching baseline.
+Sanitize improved in both rounds, with a substantially smaller gain in the
+second. The build-config median fell 20.0% in Dev and 23.8% in Sanitize.
+The 30% nested-suite target was reached in the warm hosted Dev build-config
+sample. Controlled build-config medians fell short and local provisioning
+rose 26.2% and 22.3%. Its held-independent clean checkout and package
+recovery dominate this suite. Overlap changes its elapsed time.
+
+With the combined changes, the Sanitize image production-worker median
+fell 38.7%. Sanitized console, stack and native executable medians fell
+22.0%, 21.7% and 26.7%. Dev image and stack took longer under their new
+overlap schedule. The production defaults remain three Dev and two Sanitize workers.
+
+#### What the Dev production-worker trace measured
+
+| Operation or contract | Baseline | Candidate |
+| --- | ---: | ---: |
+| Build-config direct configure attempts / build invocations | 24 / 11 | 24 / 11 |
+| Build-config captured completed configurations / generations | 13 / 13 | 13 / 13 |
+| Build-config scheduled object / executable-link / archive edges | 244 / 20 / 22 | 244 / 20 / 22 |
+| Provisioning Make provision / configure calls | 14 / 25 | 14 / 25 |
+| Provisioning completed configurations / native object edges | 13 / 2 | 13 / 2 |
+| Top-level fixture assembly / PE links | 248 / 257 | 222 / 257 |
+| Stack optimizer / object-emitter calls | 306 / 204 | 102 / 204 |
+| Image optimizer / object-emitter calls | 381 / 254 | 127 / 254 |
+| Process optimizer / object-emitter calls | 150 / 100 | 50 / 100 |
+| Process / console fixture inspections | 56 / 22 | 27 / 13 |
+| Console / native-executable Forge lifts | 225 / 104 | 225 / 104 |
+
+The direct counts describe synchronous commands launched by the suite
+driver. Make/Ninja edges come from captured build output and include object
+requests served by ccache. Outer Make commands also capture work performed
+by their wrappers. The compiler/linker children launched internally by a
+Forge executable publication are outside these Python counts. Both
+revisions ran the fixture generator twice, once for CTest and once inside
+the independent CLI-disabled core build.
+
+The fresh CLI/database method fell from 70.43 to 54.87 s and the core/harness
+method from 36.85 to 26.61 s. The standalone runtime method rose from 30.25
+to 36.95 s in this pair. The candidate spent 7.91 s on one custom output
+layout and 12.17 s on the Xcode subtest of the clean checkout. The clean
+checkout as a whole took 22.83 s before and 33.20 s after. The provisioning
+contract still performed 14 Conan install attempts, 11 profile queries and
+11 version queries per full driver set.
+
+The Dev build-config driver used 0.45/0.55 s of Python CPU and
+159.80/143.12 s in synchronous children (baseline/candidate). For
+provisioning those pairs were 0.70/0.79 s and 36.10/51.30 s. Its tracked
+file copies took 0.15/0.20 s and per-method setup and cleanup took 0.35/0.38 s.
+The console driver's 1.88/2.05 s of Python CPU and 89.05/99.19 s of child
+wall time place the cost in actual translation, publication and execution.
+Selected candidate methods took 15.29 s for stack register state, 14.26 s
+for console vfprintf and 7.80 s for native initializer outcomes. Further
+per-method and subtest timings are recorded in the qualification data.
+
+In the instrumented production-worker local trials, ccache recorded
+41 direct and 73 preprocessed hits from 215 eligible child requests in Dev.
+Sanitize recorded 41 direct and 74 preprocessed hits from 221 requests.
+All 56 eligible compiler-source requests and all 13 CLI-source requests
+hit in each preset. Runtime-source requests had 32 hits and 64 misses in
+each. Further runtime reuse would require proving compatibility across the
+standalone, unity/IPO, normal and instrumented builds.
+
+### Sanitizer cost controls
+
+On the local Apple Silicon host (macOS 26.7.3, Xcode 27.2), the minimal
+write-and-return control used the native producer's deployment target. Each
+mode had three compiles and links and 30 successful executions. Median
+process wall time was 2.74 ms plain, 6.75 ms with UBSan, 14.87 ms with ASan,
+and 15.04 ms with both. Compile medians were 31.2–32.0 ms and link medians
+were 40.2–43.5 ms for this single source.
+
+Using the same PE fixture, median Dev/Sanitize wall time was 18.3/35.1 ms
+for Forge help, 18.5/35.6 ms for inspection, 88.6/122.8 ms for native
+translation and linking, and 4.5/16.7 ms to run the translated guest. These
+short controls include process launch and exit and do not estimate the cost
+of a complex guest. The CTest suite still exercises the instrumented Forge,
+contract helpers, native harnesses and runtime under the original flags.
+Whole-executable tests exercise their own production link/publication path.
+
+Local verification also passed whole-tree `make format-check`, `make lint`
+(Darwin full mode, 101 translation units), actionlint, all 37 coverage
+verifier tests, all 51 differential runner tests and all four native
+qualification tests. An independent reviewer checked the diff, cache and
+metadata isolation, generated fixture digests, scheduling and evidence
+attribution. The review led to an explicit empty launcher for unsupported
+launcher chains and tighter attribution of nested profile records.
+
+### Remaining work
+
+Profile the remaining runtime object misses by compiler flags and generated
+sources before broadening cache eligibility. Investigate Xcode configure
+startup inside the independent clean checkout. Preserve its first-use and
+repair assertions. For console and image tests, the remaining costs include
+real links, sanitizer startup, process termination and guest execution.
+Additional process reuse would need evidence that each case retains its
+required fresh process state. Track the Wine capture parent separately using
+its published diagnostics and the failed case number.
+
 ## Next stages (projections, not measured gains)
 
 | Priority | Opportunity | Possible wall saving | Extra runner use | Isolation, evidence, complexity, risk |

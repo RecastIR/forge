@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 
+from native_inputs import verified_variants
+
 
 FORGE, PE, OPT, LLC, LIFT, DRIVER, ADAPTERS, RUNTIME, *LINKER = sys.argv[1:]
 
@@ -30,10 +32,7 @@ class ServiceAbi(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "module.ll"
             source.write_bytes(run(*self.command(entry, checked)))
-            optimized = source.with_suffix(".o2.ll")
-            run(OPT, "-S", "-passes=default<O2>", source, "-o", optimized)
-            for ir in (source, optimized):
-                run(OPT, "-passes=verify", "-disable-output", ir)
+            for ir in verified_variants(OPT, source):
                 obj, exe = ir.with_suffix(".o"), ir.with_suffix(".exe")
                 run(LLC, "-filetype=obj", ir, "-o", obj)
                 run(*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe)

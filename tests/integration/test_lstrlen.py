@@ -9,6 +9,8 @@ import sys
 import tempfile
 import unittest
 
+from native_inputs import verified_variants
+
 from pe_layout import Layout
 
 FORGE, IMAGE, OPT, LLC, HARNESS, RUNTIME, CONTRACT, *LINKER = sys.argv[1:]
@@ -19,15 +21,18 @@ def run(*args):
 
 
 class StringService(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        module = json.loads(run(FORGE, "inspect", IMAGE, "--format", "json"))["modules"][0]
+        cls.exports = {name: int(e["rva"], 16) for e in module["exports"] for name in e["names"]}
+        cls.base = int(module["image_base_va"], 16)
+        cls.original = Path(IMAGE).read_bytes()
+        cls.layout = Layout(cls.original)
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.work = Path(self.tmp.name)
-        self.module = json.loads(run(FORGE, "inspect", IMAGE, "--format", "json"))["modules"][0]
-        self.exports = {name: int(e["rva"], 16) for e in self.module["exports"] for name in e["names"]}
-        self.base = int(self.module["image_base_va"], 16)
-        self.original = Path(IMAGE).read_bytes()
-        self.layout = Layout(self.original)
 
     def lift(self, image=IMAGE, *, entry="string_length", checked=True, reason=None):
         ir = self.work / "lifted.ll"
@@ -48,10 +53,7 @@ class StringService(unittest.TestCase):
         return ir
 
     def variants(self, ir):
-        optimized = ir.with_suffix(".o2.ll")
-        run(OPT, "-passes=default<O2>", "-S", ir, "-o", optimized)
-        for source in (ir, optimized):
-            run(OPT, "-passes=verify", "-disable-output", source)
+        for source in verified_variants(OPT, ir):
             obj, exe = source.with_suffix(".o"), source.with_suffix(".exe")
             run(LLC, "-filetype=obj", source, "-o", obj)
             run(*LINKER, HARNESS, obj, RUNTIME, "-o", exe)

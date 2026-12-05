@@ -109,6 +109,8 @@ def setup(build, evidence, preset, schedule):
             "sdk": ["xcrun", "--sdk", "macosx", "--show-sdk-build-version"],
             "apple_clang": ["xcrun", "clang++", "--version"],
         }.items()},
+        "ninja": {"path": shutil.which("ninja"), "version": checked_output(["ninja", "--version"])}
+                 if shutil.which("ninja") else None,
         "python": sys.version,
         "unicorn": version("unicorn"),
         "build_workers": env["CMAKE_BUILD_PARALLEL_LEVEL"],
@@ -212,7 +214,7 @@ def reap_trial(process):
     return process.wait(timeout=5)
 
 
-def run_ctest(build, evidence, workers):
+def run_ctest(build, evidence, workers, profile=False):
     result = evidence / "required-tests.xml"
     command = OFFLINE + ctest_command(build) + ["--parallel", str(workers), "--verbose", "--output-on-failure",
                                                "--test-output-size-passed", "1048576", "--output-junit", str(result)]
@@ -222,6 +224,12 @@ def run_ctest(build, evidence, workers):
     known = {}
     done = threading.Event()
     env = os.environ | {"CTEST_PARALLEL_LEVEL": str(workers), "FORGE_TEST_PROVISIONING": "1"}
+    if profile:
+        directory = evidence / "integration-profile"
+        directory.mkdir()
+        env["FORGE_CTEST_PROFILE_DIR"] = str(directory)
+        env["CCACHE_STATSLOG"] = str(evidence / "ccache-stats.log")
+        env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(ROOT / "tools/ctest_profile"), env.get("PYTHONPATH"))))
     with (evidence / "ctest.log").open("wb") as log:
         started = time.monotonic()
         subprocess_args = dict(cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
@@ -256,7 +264,7 @@ def trial_dir(evidence, round_id, workers):
     return evidence / f"round-{round_id}" / f"jobs-{workers}"
 
 
-def measure(build, evidence, round_id, order):
+def measure(build, evidence, round_id, order, profile=False):
     fixture_root = build / "fixtures" / "Debug"
     if fixture_root.resolve() != fixture_root:
         raise ValueError(f"Qualification requires a fixture directory without symlinks: {fixture_root}")
@@ -269,7 +277,7 @@ def measure(build, evidence, round_id, order):
         for log in ctest_logs.glob("Last*.log"):
             log.unlink()
 
-        measurements = run_ctest(build, trial, workers)
+        measurements = run_ctest(build, trial, workers, profile)
         for log in ctest_logs.glob("Last*.log"):
             shutil.copyfile(log, trial / log.name)
         with (trial / "ctest.log").open(encoding="utf-8", errors="replace") as log:
@@ -429,6 +437,7 @@ def main():
     parser.add_argument("preset", choices=("dev", "sanitize"))
     parser.add_argument("--workers", type=worker_counts)
     parser.add_argument("--repetitions", type=int, default=1)
+    parser.add_argument("--profile-integration", action="store_true", help="record per-process integration timings during measurement")
     parser.add_argument("--evidence-dir", type=Path, required=True)
     parser.add_argument("--phase", choices=("validate", "setup", "measure", "compare"), help=argparse.SUPPRESS)
     parser.add_argument("--round", type=int, help=argparse.SUPPRESS)
@@ -456,11 +465,11 @@ def main():
         if args.phase == "measure":
             if args.round is None or not 1 <= args.round <= len(plan["rounds"]):
                 parser.error("select a round from the recorded plan")
-            measure(build, evidence, args.round, plan["rounds"][args.round - 1])
+            measure(build, evidence, args.round, plan["rounds"][args.round - 1], args.profile_integration)
         if args.phase is None:
             try:
                 for round_id, order in enumerate(plan["rounds"], 1):
-                    measure(build, evidence, round_id, order)
+                    measure(build, evidence, round_id, order, args.profile_integration)
             except MEASUREMENT_ERRORS as error:
                 print(f"Qualification interrupted: {error}", file=sys.stderr)
                 compare(evidence, plan)

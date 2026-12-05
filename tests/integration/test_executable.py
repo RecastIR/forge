@@ -13,6 +13,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
+from native_inputs import FixtureMetadata
 from pe_layout import Layout
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential/reference"))
@@ -29,6 +30,8 @@ elif MODE == "readiness":
 elif MODE in NATIVE_SUITES:
     FORGE, CONTRACT, OPT, LLC, READOBJ, INVALID_ARTIFACT, PROCESS_HARNESS, *LINK = tools
 FIXTURES = Path(fixture_dir)
+if MODE == "readiness" or MODE in NATIVE_SUITES:
+    METADATA = FixtureMetadata(FIXTURES, FORGE)
 NAMES = ("return", "call", "data", "fault", "last-error")
 GREETING = b"Hello from Windows!\n"
 BINARY = b"A\x00\xff\n"
@@ -2327,9 +2330,9 @@ class WindowsAppType(unittest.TestCase):
 def bounded_fixture(pe=None):
     if pe is None:
         pe = image("bounded-call")
-    module = json.loads(run(FORGE, "inspect", pe, "--format", "json", check=True).stdout)["modules"][0]
+    data, module = METADATA.read(pe)
     symbols = {n: int(e["rva"], 16) for e in module["exports"] for n in e["names"]}
-    return pe.read_bytes(), symbols
+    return data, symbols
 
 
 def null_walk(data, layout, site):

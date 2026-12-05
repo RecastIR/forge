@@ -346,14 +346,25 @@ set(nested_build_slots 2)
 set(build_test_args
   "${PROJECT_SOURCE_DIR}" "${CMAKE_COMMAND}" "${LLVM_DIR}" "${llvm_bin}" "${FORGE_BUILD_ROOT}/tmp"
   "$<BOOL:${FORGE_BUILD_CLI}>" "$<1:${build_test_toolchain}>" "$<CONFIG>" "${CMAKE_GENERATOR}"
-  "$<TARGET_EXISTS:runtime_ir_smoke>" "${PROJECT_BINARY_DIR}/fixtures/$<CONFIG>" "${nested_build_slots}")
+  "$<TARGET_EXISTS:runtime_ir_smoke>" "${PROJECT_BINARY_DIR}/fixtures/$<CONFIG>")
 add_test(NAME build_config COMMAND "${Python3_EXECUTABLE}" -B
-  "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_build.py" build ${build_test_args})
+  "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_build.py" build ${build_test_args} "${nested_build_slots}")
 set_tests_properties(build_config PROPERTIES PROCESSORS "${nested_build_slots}")
+# Pass only the configured ccache executable. The child deliberately clears
+# arbitrary parent CMAKE_ARGS and owns its generator, flags, tools and outputs.
+set(build_test_ccache "")
+list(LENGTH CMAKE_CXX_COMPILER_LAUNCHER launcher_length)
+if(launcher_length EQUAL 1 AND IS_ABSOLUTE "${CMAKE_CXX_COMPILER_LAUNCHER}" AND
+   CMAKE_CXX_COMPILER_LAUNCHER MATCHES "/ccache$")
+  set(build_test_ccache "${CMAKE_CXX_COMPILER_LAUNCHER}")
+endif()
+set_property(TEST build_config APPEND PROPERTY ENVIRONMENT "FORGE_TEST_CCACHE=${build_test_ccache}")
 if(FORGE_BUILD_CLI)
+  # Provisioning is serial except for two single-object clean probes. Bound
+  # child builds to the single CTest slot this suite reserves.
   add_test(NAME build_provisioning COMMAND "${Python3_EXECUTABLE}" -B
-    "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_build.py" provisioning ${build_test_args})
-  set_tests_properties(build_provisioning PROPERTIES SKIP_RETURN_CODE 77 PROCESSORS "${nested_build_slots}")
+    "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_build.py" provisioning ${build_test_args} "1")
+  set_tests_properties(build_provisioning PROPERTIES SKIP_RETURN_CODE 77 PROCESSORS 1)
 endif()
 if(llvm_version STREQUAL "23.1.5" AND EXISTS "${llvm_bin}/clang-format" AND EXISTS "${llvm_bin}/clang-tidy")
   add_test(NAME cpp_style COMMAND "${Python3_EXECUTABLE}" -B
@@ -365,6 +376,12 @@ add_test(NAME fixtures COMMAND "${Python3_EXECUTABLE}" -B
   --mc "${llvm-mc}" --link "${lld-link}" --dlltool "${llvm-dlltool}" --clang "${clang}")
 set_tests_properties(fixtures PROPERTIES FIXTURES_SETUP pe_images)
 set_tests_properties(build_config PROPERTIES FIXTURES_REQUIRED pe_images)
+if(FORGE_CONAN_PRESET STREQUAL "dev")
+  # Keep the two slots needed by build_config available when its PE inputs
+  # finish. Otherwise one-slot jobs can defer the longest Dev test for minutes.
+  set_tests_properties(fixtures PROPERTIES COST 8 PROCESSORS "${nested_build_slots}")
+  set_tests_properties(build_config PROPERTIES COST 350)
+endif()
 add_test(NAME input_lifetime COMMAND input_lifetime "${fixtures}/minimal.exe")
 add_test(NAME recovery_contract COMMAND recovery_contract "${fixtures}/stack.exe" "${fixtures}/leaves.exe"
   "${fixtures}/jump.exe" "${fixtures}/indirect.exe" "${fixtures}/last-error.exe" "${fixtures}/executable-noreturn.exe"
@@ -444,6 +461,11 @@ if(APPLE)
       "${opt}" "${llc}" "$<TARGET_OBJECTS:forge_native_harness>" "$<TARGET_OBJECTS:register_state_harness>" ${harness_linker})
     set_tests_properties(guest_${memory_suite} PROPERTIES FIXTURES_REQUIRED pe_images SKIP_RETURN_CODE 77 TIMEOUT 180)
   endforeach()
+  if(FORGE_ENABLE_SANITIZERS)
+    # Overlapping the image fault/launch loops with another sanitized suite
+    # exceeded its 180-second limit on the two-worker hosted runner.
+    set_tests_properties(guest_image PROPERTIES PROCESSORS 2)
+  endif()
   set_tests_properties(guest_stack guest_image guest_jump guest_indirect PROPERTIES ENVIRONMENT "FORGE_TEST_LIFT_CONTRACT=$<TARGET_FILE:lift_contract>")
   set_property(TEST guest_jump guest_indirect APPEND PROPERTY ENVIRONMENT "LLVM_DIR=${LLVM_DIR}")
   add_test(NAME guest_checked_memory COMMAND "${Python3_EXECUTABLE}" -B
