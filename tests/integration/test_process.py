@@ -21,6 +21,15 @@ READ, WRITE = 1, 2
 OVERFLOW, UNMAPPED, PERMISSION, STACK = 1, 2, 3, 4
 R6008 = expected_fatal_message(8)
 METADATA = FixtureMetadata(FIXTURES, FORGE)
+EXECUTION_FAULT, GUEST_FAULT, MEMORY_FAULT = 2, 9, 1
+FRESH = (0, 0)
+CONCRETE = 0xffffffffffffffff
+RETURN_SLOT = (0x4652474552455401, 0xfefefefefefefefe)
+PATTERN = 0x123456789abcdef0
+# Fault/effect observation: one call before generated initialization records the entry view.
+ENTRY = "define internal void @forge_process_entry(ptr %0) {\nentry:\n"
+OBSERVED_CALLS = ("call void @probe_scalar_boundary(", "call ptr @probe_resolve_scalar(",
+                  "call void @probe_process_view(")
 
 
 def run(*args):
@@ -31,9 +40,31 @@ def memory(address, access, reason):
     return f"memory {address} {access} {reason}"
 
 
+def stack(below=FRESH, home1=FRESH, home2=FRESH):
+    """Qwords at ENTRY_RSP-8, the outer return slot and the first two home slots."""
+    slots = (below, RETURN_SLOT, home1, home2)
+    return "stack " + " ".join(f"{value:x}/{marks:x}" for value, marks in slots)
+
+
+def progress(rcx, rdi, df):
+    return f" rcx {rcx} rdi {rdi} df {df}"
+
+
+def edge(producer, request, fault, window):
+    """Producer arguments, its published result and memory at the checked failure edge."""
+    address, access, reason = fault
+    result = f"result {EXECUTION_FAULT} {GUEST_FAULT} 0 {MEMORY_FAULT} {address} {access} {reason}"
+    return f"edge {producer} {' '.join(map(str, request))} {result} {window} "
+
+
+def retired(window):
+    """Retained storage after the run left its invocation and before close."""
+    return f"retired invocation 0 routing 0 stacks 0 {window} "
+
+
 class ProcessExecution(unittest.TestCase):
     def exercise(self, image, entry, cases, *, base=None, imports=(), probe=False, fail_get=False,
-                 partial_store=False, probe_app_type=False, section_mode=None, expected_stderr=None):
+                 observe=None, probe_app_type=False, section_mode=None, expected_stderr=None):
         pe = (Path(FIXTURES) / image).with_suffix(".exe")
         _, module = METADATA.read(pe)
         pe_entry = int(module["entry_point_rva"], 16)
@@ -53,17 +84,29 @@ class ProcessExecution(unittest.TestCase):
             if probe_app_type:
                 self.assertIn("call i32 @forge_rt_msvcrt_set_app_type(", ir)
                 ir = ir.replace("@forge_rt_msvcrt_set_app_type(", "@probe_process_set_app_type(")
-            if partial_store:
+            if observe:
+                # Failure producers report at the checked edge after publishing their results.
                 self.assertIn("call void @forge_rt_report_scalar_boundary(", ir)
-                ir = ir.replace("@forge_rt_report_scalar_boundary(", "@probe_stos_fault(")
+                self.assertIn("call ptr @forge_rt_resolve_process_scalar(", ir)
+                self.assertEqual(ir.count(ENTRY), 1)
+                ir = ir.replace("@forge_rt_report_scalar_boundary(", "@probe_scalar_boundary(")
+                ir = ir.replace("@forge_rt_resolve_process_scalar(", "@probe_resolve_scalar(")
+                ir = ir.replace(ENTRY, ENTRY + "  call void @probe_process_view(ptr %0)\n")
+                ir += "\ndeclare void @probe_process_view(ptr)\n"
             source.write_text(ir)
+            mode = section_mode or ("fail-get" if fail_get else f"observe-{observe}" if observe else "run")
             for variant in verified_variants(OPT, source):
                 with self.subTest(image=image, entry=entry, mode=variant.name):
+                    if observe:
+                        # Each variant must keep the observed failure edges and the entry capture.
+                        optimized = variant.read_text()
+                        for call in OBSERVED_CALLS:
+                            self.assertIn(call, optimized)
                     obj, exe = variant.with_suffix(".o"), variant.with_suffix(".exe")
                     run(LLC, "-filetype=obj", variant, "-o", obj)
                     run(*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe)
                     args = [str(v) for a, b, _ in cases for v in (a, b)]
-                    command = [exe, section_mode or ("fail-get" if fail_get else "run"), *args]
+                    command = [exe, mode, *args]
                     if expected_stderr is None:
                         lines = run(*command).splitlines()
                     else:
@@ -160,9 +203,41 @@ class ProcessExecution(unittest.TestCase):
             cases.append((boundary - 1, 2, memory(boundary - 1, READ, STACK)))
         self.exercise("stack", "scalar_boundary_prefix", cases)
 
+    def test_store_then_faulting_load(self):
+        # The home-slot store precedes the load; the sentinel stores the loaded value. A load
+        # denied by access policy cannot be constructed: every mapped process row is readable.
+        value = 0x211223344  # Distinct low bytes within the harness operand bound.
+        stored = (value, CONCRETE)
+        frame = stack(home1=stored)
+        cases = [
+            # A successful load lets the sentinel store reach retained storage.
+            (ENTRY_RSP + 8, value, retired(stack(home1=stored, home2=stored)) + f"return {value}"),
+            # The runtime resolver finds no mapping.
+            (1, value, edge("resolve", (1, 8, READ, 0), (1, READ, UNMAPPED), frame)
+             + retired(frame) + memory(1, READ, UNMAPPED)),
+            # The generated boundary helper refuses the protected outer return slot.
+            (ENTRY_RSP, value, edge("boundary", (ENTRY_RSP, 8, READ, 1), (ENTRY_RSP, READ, STACK), frame)
+             + retired(frame) + memory(ENTRY_RSP, READ, STACK)),
+            # The inline mark check refuses an uninitialized home slot without a runtime edge.
+            (ENTRY_RSP + 24, value, retired(frame) + memory(ENTRY_RSP + 24, READ, STACK)),
+        ]
+        self.exercise("stack", "store_then_load", cases, observe="store")
+
     def test_repeated_store_partial_fault(self):
-        self.exercise("stack", "repeat_to_address",
-                      [(ENTRY_RSP - 8, 3, memory(ENTRY_RSP, WRITE, STACK))], partial_store=True)
+        # Completed iterations keep their qwords; RDI and RCX name the pending iteration.
+        pattern = (PATTERN, CONCRETE)
+        for entry, start, window in (
+                ("repeat_to_address", ENTRY_RSP - 8, stack(below=pattern) + progress(2, ENTRY_RSP, 0)),
+                ("repeat_down_to_address", ENTRY_RSP + 16,
+                 stack(home1=pattern, home2=pattern) + progress(1, ENTRY_RSP, 1))):
+            fault = edge("boundary", (ENTRY_RSP, 8, WRITE, 1), (ENTRY_RSP, WRITE, STACK), window)
+            line = fault + retired(window) + memory(ENTRY_RSP, WRITE, STACK)
+            self.exercise("stack", entry, [(start, 3, line)], observe="repeat")
+
+    def test_repeated_store_zero_count(self):
+        # A zero count performs no access in either direction, even with an unmapped RDI.
+        for entry in ("repeat_to_address", "repeat_down_to_address"):
+            self.exercise("stack", entry, [(1, 0, f"return {PATTERN}")])
 
     def test_atomic_access_contract(self):
         pe = Path(FIXTURES) / "stack.exe"

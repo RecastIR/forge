@@ -899,3 +899,25 @@ tail_wrapper_\n:
     jmp tail_reader
     .seh_endproc
 .endr
+
+# Store to an admitted home slot, load from RCX, then store the loaded value.
+# A faulting load must leave the first store and suppress the second.
+probe store_then_load
+    movq %rdx, 8(%rsp)
+    movq (%rcx), %rax
+    movq %rax, 16(%rsp)
+    ret
+    .seh_endproc
+
+# The DF=1 counterpart of repeat_to_address.
+probe repeat_down_to_address
+    movq %rdi, %r11
+    movq %rcx, %rdi
+    movq %rdx, %rcx
+    movabsq $0x123456789abcdef0, %rax
+    std
+    rep stosq
+    cld
+    movq %r11, %rdi
+    ret
+    .seh_endproc
