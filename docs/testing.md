@@ -114,9 +114,11 @@ Sanitize. The combined preset job waits for `quality-linux` to publish its
 runner image. The Mac producer and the gate use that same image to assign lint
 coverage. An unknown or missing Linux image sends all units to macOS. A Linux
 job failure still allows the preset checks to run and fails the final gate.
-The `macos-presets` runner provisions tools once, then verifies Release/Xcode
-and runs macOS lint sequentially. Each stage publishes its own outcome. The aggregate
-`regression-gate` checks quality step outcomes and matches fresh clang-tidy
+The `macos-presets` runner provisions tools once and configures one Xcode
+project for both Debug and Release. Each preset check builds and links its
+own outputs and runs the CLI CTest with fresh fixtures. The runner completes
+preset verification before running macOS lint. Each stage publishes its own
+outcome. The aggregate `regression-gate` checks quality step outcomes and matches fresh clang-tidy
 completion records to the source assignments and changed lines for the
 revision. Quality jobs retain worker logs, including partial results after
 failure. Use `FORGE_LINT_JOBS_MACOS` and `FORGE_LINT_JOBS_LINUX` as hosted

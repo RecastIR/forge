@@ -60,6 +60,13 @@ inputs further constrain compiled-object reuse. The verified LLVM download
 can be reused across compatible ARM64 Macs by archive name and SHA-256.
 Runner-local ThinLTO and differential products stay with their producer.
 
+Hosted Dev, Sanitize, and preset verification use the pinned ccache with a
+256 MB limit per job. Release uses CMake's C++ compiler launcher. Xcode uses
+its compiler-launcher build setting for Debug and Release. Preset checks can
+run uncached when cache setup fails. A fresh preset tree still configures,
+submits its own compile requests, creates its archives and executables, and
+runs CTest. The clang-tidy stage uses its own toolchain and compilation database.
+
 ## Python and Conan
 
 Use Python 3.12, as in CI, to install the pinned tool versions from

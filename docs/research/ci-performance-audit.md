@@ -1263,7 +1263,184 @@ Additional process reuse would need evidence that each case retains its
 required fresh process state. Track the Wine capture parent separately using
 its published diagnostics and the failed case number.
 
-## Next stages (projections, not measured gains)
+## CI.3d Debug generator and preset build costs
+
+The [CI.3c baseline](https://github.com/RecastIR/forge/actions/runs/47459200577/attempts/1)
+passed all 16 jobs in 19m 04s. Dev, Sanitize, and presets occupied 605,
+961, and 733 runner-seconds, respectively. Debug differential took 199.08s
+wall time. Its four fresh projects accounted for 101.43 worker-seconds of
+configuration and generation, and 124 native builds accounted for another
+547.26 worker-seconds. Worker times overlap. The archived Xcode logs list
+189 compile tasks, including 124 compilations of the generated Xcode link
+source, and 124 executable link tasks. All 124 published binaries were
+ARM64 with Mach-O minimum macOS 26.5 and SDK 26.5.
+
+### Controlled Debug comparison
+
+The [matched macOS trial](https://github.com/RecastIR/forge/actions/runs/47464003676)
+ran Xcode and Ninja in both orders on one admitted `macos-26` host. Both
+used four workers with one build slot each and fresh CMake trees. The
+trial verified the published PE and Wine inputs, native CTest receipt,
+and the digests of the original Sanitize Forge and both helpers.
+It explicitly selected the same SDK, 26.5 deployment target, Apple
+Clang executables, and `-O0 -g -DDEBUG=1` flags. The existing sanitizer
+boundary instruments Forge and its helpers and leaves these harnesses
+plain. Both variants execute in every enabled case.
+
+| Generator and run order | Debug wall (s) | Configure and generate (worker-s) | Build (worker-s) | Peak process-tree RSS (GiB) |
+| --- | ---: | ---: | ---: | ---: |
+| Xcode, first | 340.74 | 336.34 | 795.67 | 2.05 |
+| Ninja, second | 55.91 | 16.03 | 91.36 | 0.40 |
+| Ninja, third | 52.34 | 18.56 | 84.77 | 0.36 |
+| Xcode, fourth | 320.32 | 187.70 | 858.72 | 1.15 |
+
+Each run configured four fresh projects and linked all 124 executables.
+Ninja ran 65 C++ compile commands versus 189 Xcode compile tasks. Xcode
+also logged 620 build-system tool probes per run. The complete Debug
+output tree occupied 83.35 MB under Ninja and 137.25–138.34 MB under
+Xcode. The executable payloads occupied 6.56 and 8.93 MB, respectively.
+Sampled RSS excludes detached build services. These Xcode samples were
+slower than the separate CI.3c workflow baseline. The order reversal
+still gave a large and consistent wall-time reduction on one host.
+
+Every trial matched the archived Xcode case classifications, canonical and
+compiler IR digests, guest streams and exits, ARM64 Mach-O versions,
+dynamic dependencies and Forge symbol sets. The runtime harness also
+exported its distinct `forge_lifted_with_runtime` entry. Ordinary hosted
+Debug therefore uses Ninja with the measured 26.5 minimum. The SDK and
+deployment setting are scoped to the admitted Sanitize differential
+workload. The focused
+negative suite retained Makefiles Release and added the equivalent
+Xcode Debug two-case shared worker project. It exercises the generated link
+source and verifies that a failed link leaves no executable while its
+neighbor runs successfully in both variants. Independent instrumented
+Makefiles and Xcode probes remain part of the negative suite.
+
+### Preset build scope
+
+The combined job already restored one locked Conan package archive, installed
+tools once, and reused its Xcode project for Debug and Release. The baseline
+spent 6.2s configuring Release and 46.3s configuring Xcode. Their build
+times were about 161s for Release, 101s for Xcode Debug, and 82s for Xcode
+Release. Each preset still configures its default target graph, links real
+outputs in its own layout, and runs the CLI test and fixture setup. The three
+fixture setup runs took 9.81s, 8.88s, and 8.71s. Sharing the fixture corpus
+would save under 19s even before staging and validation. Separate fixture
+generation avoids coupling each preset's CLI test to a sibling's result.
+Xcode configuration continues to validate the locked integrations for all
+four generated configurations. Building only the CLI would omit the
+current default-target build contract, so the checks retain the full graph.
+[Baseline preset log](https://github.com/RecastIR/forge/actions/runs/47459200577/job/145480576990)
+
+The same hosted trial ran all three preset checks with ccache disabled,
+with an empty object cache, and with the resulting warm cache. Each sample
+used a fresh build tree at the same path and a fresh ThinLTO directory.
+Preset configuration, archives, links, fixture generation, and CLI tests
+executed in all three samples.
+
+| Hosted preset stage (s) | Uncached | Cold ccache | Warm ccache |
+| --- | ---: | ---: | ---: |
+| Release | 207 | 225 | 106 |
+| Xcode Debug | 154 | 140 | 73 |
+| Xcode Release build and CTest | 111 | 98 | 28 |
+| Complete preset verification | 472.35 | 463.24 | 207.62 |
+
+The cold sample recorded 8/312 hits and the warm sample recorded 312/312.
+The cache occupied 18.48% of its cap. Peak sampled process-tree RSS ranged
+from 1.47 to 1.50 GiB. The savings justify the optional preset cache on
+the admitted production host. The first full workflow after changing
+the setup definitions repopulates the cache keys, so hosted cold and
+warm qualification times should be reported separately from workflow totals.
+
+Local Apple Silicon trials used macOS 26.7.3, Xcode and SDK 27.2, LLVM
+23.1.5, and ccache 4.14.2. Each sample started from a clean build tree at
+the same path. The warm sample reused only the cold sample's object cache.
+Times include fresh fixture generation and CLI execution. Peak sampled
+process-tree RSS remained between 2.37 and 2.49 GiB. This estimate excludes
+detached Xcode services.
+
+| Preset stage (s) | Uncached | Cold ccache | Warm ccache |
+| --- | ---: | ---: | ---: |
+| Release | 65 | 68 | 36 |
+| Xcode Debug | 74 | 75 | 46 |
+| Xcode Release build and CTest | 67 | 73 | 36 |
+| Complete preset verification | 206.33 | 215.97 | 118.57 |
+
+The local cold sample recorded eight hits and 304 misses, and the warm
+sample hit all 312 eligible requests. The cache occupied 18.7% of its
+256 MB limit and reported zero cleanups. The local compressed archive was
+46.7 MB. Compression and extraction took 1.47s and 0.56s respectively,
+excluding network transfer. Explicit Xcode launcher configuration exercised Apple's
+build setting with the actual Apple Clang commands. The Release Makefiles
+build used the ordinary CMake C++ launcher.
+
+### Compiler-cache misses and ownership
+
+CI.3c restored exact Dev and Sanitize cache keys in ~2.4s apiece and skipped
+the save. Dev hit 214 of 315 eligible requests and used 44.9% of the cap.
+Sanitize hit 215 of 321 and used 48.5%. The existing CI.3c child trace
+attributed 64 misses in each preset to runtime sources. Different sanitizer
+flags, unity sources, IPO flags, SDK and deployment inputs are valid reasons
+for misses. The recorded hosted totals provide no evidence that capacity was
+limiting those samples.
+
+An isolated ccache control compiled the same runtime source in two working
+directories. With ordinary debug flags both were misses. Setting Clang's
+debug compilation directory to the real checkout converted the second
+request into a direct hit and preserved the recorded source location.
+Switching instrumentation or deployment target still caused misses.
+Independent sysroot headers and an edited generated source also missed.
+The regression checks cross-directory reuse, DWARF compilation directory,
+failed compilation, changed headers and generated source, distinct SDK
+inputs and Mach-O minimums, and the ASan symbol boundary.
+
+The standalone runtime contract used a fresh Ninja tree for each invocation,
+built and executed the plain and instrumented targets, and verified the same
+CTest inventories. Normalizing its debug directory improved the local warm
+run from 32.99s with 1/92 hits to 10.82s with 89/92 hits. Cold times were
+34.04s and 32.52s, with 0/92 hits in both. The three remaining normalized
+misses came from a generated CMake sanitizer probe and two builds of a
+source that includes the tree-local generated `fatal_messages.h`. The
+sample recorded zero cleanups and zero unsupported compiler invocations.
+The change applies to the existing ccache-enabled standalone test. It
+preserves its isolated CMake trees, plain and sanitized flags, test execution,
+and independent configuration probes.
+
+A separate local Ninja Debug probe used the published Dev tools and all
+62 enabled cases to isolate the harness build cost. The uncached, cold,
+and warm runs took 32.47s, 34.69s, and 20.41s. The cold run hit seven of
+69 eligible requests and the warm run hit all 69. The published Sanitize
+tools require the admitted Xcode 26.6 ASan runtime. This local probe used
+a different toolchain and is supplementary. Retain runner-local CMake
+reuse for these harnesses. A roughly 12s warm saving placed persistent
+harness caching below the priority of the other measured changes.
+
+Cache lookup still checks compiler contents and actual compilation inputs.
+Hosted storage remains bounded at 256 MB per job. A preset archive is scoped
+to its own producer, admitted toolchain, provisioning definitions and
+dependency locks. A change to launcher policy or generated inputs can
+publish a fresh archive. The optional preset accelerator falls back to
+normal compilation if setup fails. Clang-tidy and the manual matched-host
+qualification use their existing build settings. CMake projects, archives,
+generated IR, linked executables, and all diagnostic and correctness
+results belong to their producing invocation.
+
+### Stopping point
+
+| Remaining cost | Classification and disposition |
+| --- | --- |
+| Sanitize CTest and native guest publication, linking, and process startup | Essential verification. The Sanitize CTest baseline was 597.97s, making it the main remaining critical-path cost. Keep both complete native inventories and their independent oracles. |
+| Xcode configuration and per-preset links, fixtures, and lint | Essential verification. Keep the multi-configuration project and stage receipts. |
+| Runner placement, cache transfer variability, Wine capture timing | Infrastructure variability. Track queue delay separately from job time and retry failed reference jobs through the existing attempt-aware gate. |
+| Shared fixture publication and persistent Ninja harness caching | Low-value optimization at current timings. Review again if the corpus or compile graph grows substantially. |
+| Cache occupancy and growth in the number of fixture workers | Future scalability. Review live occupancy, evictions, and memory before increasing a cap or worker count. |
+
+Current measurements leave no separate material inefficiency that warrants
+extending this CI optimization series. Requalify the generator settings
+on an admitted toolchain or SDK change and monitor total macOS usage, queue
+delay, and Sanitize time as coverage grows.
+
+## Earlier optimization projections
 
 | Priority | Opportunity | Possible wall saving | Extra runner use | Isolation, evidence, complexity, risk |
 | --- | --- | --- | --- | --- |

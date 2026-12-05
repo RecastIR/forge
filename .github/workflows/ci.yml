@@ -525,6 +525,8 @@ jobs:
         id: debug
         if: ${{ !cancelled() && steps.differential_inputs.outcome == 'success' }}
         uses: ./.github/actions/differential-test
+        env:
+          FORGE_DIFF_DEBUG_GENERATOR: Ninja
         with:
           stage: debug
           native-tools: ${{ steps.native.outputs.native_tools }}
@@ -552,6 +554,8 @@ jobs:
           fetch-depth: 0
       - id: verify
         uses: ./.github/actions/presets-quality
+        with:
+          compiler-cache: 'true'
 
   quality-linux:
     runs-on: ubuntu-24.04-arm
