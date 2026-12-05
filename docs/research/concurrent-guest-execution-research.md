@@ -460,6 +460,8 @@ mutate(request):
 
 ### 5.4 Safe-point and progress obligations
 
+**Follow-up research:** [EXEC.1](guest-execution-state-research.md#3-four-different-execution-point-categories) distinguishes memory quiescence, cooperative guest safe points, synchronous faults and arbitrary native interruption. It proposes the state-publication and cleanup contracts for CONC.3/CONC.4 while preserving this report's qualification gates and current managed-execution restriction.
+
 **Proposed.** Polling must cover every reachable execution cycle, including code without runtime calls, expanded string operations, runtime helper loops, and generated atomic retry loops. AOT analysis may prove some regions finite and omit polls there; the proof must include the emitted work and remain valid after optimization.
 
 A poll is an effectful contract. LLVM must not delete or hoist it out of a loop based on misleading progress or memory attributes. The saved state at a poll must identify completed guest events, pending results, and the precise continuation.

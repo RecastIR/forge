@@ -484,6 +484,8 @@ Protect, decommit, release, remap and copy-on-write establishment are mapping mu
 
 A guest fault belongs to its original instruction in program order. Effects of earlier instructions remain, and later instructions do not run. A fault descriptor carries the guest instruction address, the effective VA of the first failing byte, the width, the read, write or execute intent, the architectural reason and, for instructions that permit partial effects, the progress made. Guest fault, unsupported instruction or semantic case, host resource failure and invalid runtime use stay distinguishable. **Current:** `forge_rt_memory_fault` carries address, access and reason, and bounded table calls add the instruction RVA and table origin. A general guest RIP and progress state are not carried. [Failure domains](runtime-architecture.md#checked-guest-buffers) **Planned:** extend the descriptor through a versioned interface when a consumer needs it.
 
+[EXEC.1](research/guest-execution-state-research.md#9-requirements-by-consumer) investigates the state, instruction-effect and cleanup boundaries that MEM.2b and MEM.3 must preserve. Its proposed transition contracts distinguish terminal diagnostics, memory quiescence and resumable guest context without changing this milestone sequence or enabling exception dispatch.
+
 ### LLVM pointer, aliasing and memory-model assumptions
 
 LLVM attributes and metadata are promises, not optimization requests. Forge emits them only when it has proved the promise.
