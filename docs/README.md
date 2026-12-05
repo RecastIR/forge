@@ -36,6 +36,7 @@ the user guides above for current support.
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
+- [Managed fault and effect boundary qualification](research/managed-fault-effect-qualification.md)
 - [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
 - [Guest virtual memory investigation](research/guest-memory-investigation.md)
 - [CI performance and test isolation audit](research/ci-performance-audit.md)

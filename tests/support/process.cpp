@@ -4,6 +4,7 @@
 #include <forge/msvcrt_process.h>
 #include <forge/process.h>
 
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -20,6 +21,17 @@ namespace {
     // The occurrence whose math-error registration the current run reached.
     forge_rt_instance *mathErrorInstance = nullptr;
     using Process = std::unique_ptr<forge_rt_process, decltype(&forge_rt_process_destroy)>;
+
+    // Fault/effect observation records memory; progress adds the REP STOSQ registers.
+    bool observeMemory = false;
+    bool observeProgress = false;
+    // The entry view of the current run. Its process handle owns the view, stack bytes and
+    // marks until close, so main may read them after the run and clears this before close.
+    forge_rt_execution *observedView = nullptr;
+    // Qwords below the entry RSP, in the outer return slot and in the first two home slots.
+    constexpr size_t stackWindow = FORGE_RT_ENTRY_RSP - FORGE_RT_STACK_BASE - sizeof(uint64_t);
+    constexpr size_t stackWindowSlots = 4;
+    constexpr size_t rcxSlot = 1, rdiSlot = 11;
 
     void require(bool passed, const char *operation) {
         if (!passed) {
@@ -71,6 +83,70 @@ namespace {
             require(false, "unexpected outcome");
         }
     }
+
+    // Each slot prints its bytes and marks as little-endian qwords.
+    void printStack(const forge_rt_execution &view) {
+        std::printf("stack");
+
+        for (size_t slot = 0; slot < stackWindowSlots; ++slot) {
+            const auto offset = stackWindow + slot * sizeof(uint64_t);
+            uint64_t value = 0, marks = 0;
+            std::memcpy(&value, view.stackBytes + offset, sizeof(value));
+            std::memcpy(&marks, view.stackMarks + offset, sizeof(marks));
+            std::printf(" %" PRIx64 "/%" PRIx64, value, marks);
+        }
+    }
+
+    void printProgress(const forge_rt_execution &view) {
+        std::printf(" rcx %" PRIu64 " rdi %" PRIu64 " df %u", view.registers[rcxSlot],
+                    view.registers[rdiSlot], static_cast<unsigned>(view.directionFlag));
+    }
+
+    // Called by a failure producer after it published the tagged result and before the
+    // generated caller propagates it. The view is the producer's live argument.
+    void printEdge(const char *producer, const forge_rt_execution &view, uint64_t address,
+                   uint32_t size, uint32_t access, uint32_t stack) {
+        const auto &result = view.result;
+        std::printf("edge %s %" PRIu64 " %u %u %u result %u %u %" PRIu64 " %u %" PRIu64 " %u %u ",
+                    producer, address, size, access, stack, result.kind, result.status,
+                    result.value, result.fault, result.memory.address, result.memory.access,
+                    result.memory.reason);
+        printStack(view);
+
+        if (observeProgress) {
+            printProgress(view);
+        }
+
+        std::putchar(' ');
+    }
+
+    // Called after the run left its invocation and before close retires the occurrence.
+    // Retained storage is observed here; it confers no access to the faulted process.
+    void printRetired(const forge_rt_process_result &result) {
+        require(observedView != nullptr, "captured entry view");
+        const auto &view = *observedView;
+        auto &instance = *view.instance;
+        const std::lock_guard lock(instance.mutex);
+
+        const auto thread = instance.threads.find(view.thread);
+        require(instance.managedExecution == &view && thread != instance.threads.end(),
+                "retained execution");
+
+        const auto stacks =
+            std::ranges::count_if(instance.reservations, [](const auto &reservation) {
+                return reservation.stackOwner != nullptr;
+            });
+        std::printf("retired invocation %" PRIu64 " routing %" PRIu64 " stacks %td ",
+                    thread->second.invocation, forge::runtime::executingInvocation, stacks);
+        printStack(view);
+
+        // Progress is meaningful only where a fault stopped the instruction.
+        if (observeProgress && result.kind == FORGE_RT_EXECUTION_FAULT) {
+            printProgress(view);
+        }
+
+        std::putchar(' ');
+    }
 } // namespace
 
 // NOLINTNEXTLINE(readability-identifier-naming)
@@ -121,19 +197,25 @@ extern "C" forge_rt_status probe_process_setusermatherr(forge_rt_instance *insta
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
-extern "C" void probe_stos_fault(forge_rt_execution *view, uint64_t address, uint32_t size,
-                                 uint32_t access, uint32_t stack) {
-    constexpr size_t boundary = FORGE_RT_ENTRY_RSP - FORGE_RT_STACK_BASE;
-    uint64_t stored = 0, protectedSlot = 0;
-    std::memcpy(&stored, view->stackBytes + boundary - 8, sizeof(stored));
-    std::memcpy(&protectedSlot, view->stackBytes + boundary, sizeof(protectedSlot));
-    require(address == FORGE_RT_ENTRY_RSP && size == 8 && access == FORGE_RT_WRITE && stack,
-            "repeated store faulting qword");
-    require(stored == UINT64_C(0x123456789abcdef0) && protectedSlot == FORGE_RT_RETURN_MARKER,
-            "repeated store commits only preceding qword");
-    require(view->registers[1] == 2 && view->registers[11] == address,
-            "repeated store restart RCX and RDI");
+extern "C" void probe_process_view(forge_rt_execution *view) { observedView = view; }
+
+// NOLINTNEXTLINE(readability-identifier-naming)
+extern "C" void probe_scalar_boundary(forge_rt_execution *view, uint64_t address, uint32_t size,
+                                      uint32_t access, uint32_t stack) {
     forge_rt_report_scalar_boundary(view, address, size, access, stack);
+    printEdge("boundary", *view, address, size, access, stack);
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
+extern "C" void *probe_resolve_scalar(forge_rt_execution *view, uint64_t address, uint32_t size,
+                                      uint32_t access) {
+    auto *bytes = forge_rt_resolve_process_scalar(view, address, size, access);
+
+    if (!bytes) {
+        printEdge("resolve", *view, address, size, access, 0);
+    }
+
+    return bytes;
 }
 
 int main(int argc, char **argv) {
@@ -142,6 +224,8 @@ int main(int argc, char **argv) {
     simulateContention = std::string_view(argv[1]) == "section-contention";
     const bool console = std::string_view(argv[1]) == "console";
     const bool guestArgs = std::string_view(argv[1]) == "argv";
+    observeProgress = std::string_view(argv[1]) == "observe-repeat";
+    observeMemory = observeProgress || std::string_view(argv[1]) == "observe-store";
     const auto *artifact = forge_lifted_artifact();
     require(artifact && artifact == forge_lifted_artifact(), "stable artifact");
     std::printf("entry %" PRIu64 " %" PRIu64 " %" PRIu64 "\n", artifact->base, artifact->entryRva,
@@ -184,6 +268,11 @@ int main(int argc, char **argv) {
         require(forge_rt_process_get_state(processes[i].get(), &state) == FORGE_RT_OK &&
                     state == terminal,
                 "terminal state");
+
+        if (observeMemory) {
+            printRetired(result);
+        }
+
         report(result);
 
         // Observe the managed CRT state after guest execution and before close retires it.
@@ -194,6 +283,7 @@ int main(int argc, char **argv) {
             mathErrorInstance = nullptr;
         }
 
+        observedView = nullptr;
         require(forge_rt_process_close(processes[i].get()) == FORGE_RT_OK, "close");
         processes[i].reset();
 
