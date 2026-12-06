@@ -123,3 +123,30 @@ leaf partial_join
     movzwl %ax, %eax
     ret
     .seh_endproc
+
+# LLVM's ten-byte padding NOP, nopw %cs:0x0(%rax,%rax,1). Explicit bytes keep an
+# assembler from choosing another padding encoding.
+.macro cs_nopw
+    .byte 0x66, 0x2e, 0x0f, 0x1f, 0x84, 0x00, 0x00, 0x00, 0x00, 0x00
+.endm
+
+# Each path executes the NOP. RAX is undefined at the first one and later forms an
+# unmapped decorative address. Its upper bits, CMP's flags and each full-length
+# fallthrough survive. The jump makes the NOP and JL a separate block.
+leaf prefixed_nop
+    cs_nopw
+    movabsq $0x7ff0000000000000, %rax
+    addq %rcx, %rax
+    cmpq %rdx, %rcx
+    jmp 1f
+1:
+    cs_nopw
+    jl 2f
+    cs_nopw
+    subq %rdx, %rax
+    ret
+2:
+    cs_nopw
+    xorq %rdx, %rax
+    ret
+    .seh_endproc

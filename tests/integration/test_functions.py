@@ -552,6 +552,50 @@ class Lift(Case):
             with self.subTest(code=code):
                 lift(code, failure)
 
+        # Only 66 2E 0F 1F /0 is admitted among segment-overridden NOPs. The CS-relative
+        # operand is not read, so undefined RAX and an absolute address 8 are both accepted.
+        cs_nop = "66 2e 0f 1f 84 00 00 00 00 00"
+        for code in (cs_nop + " 48 89 c8 c3", "66 2e 0f 1f 04 25 08 00 00 00 48 89 c8 c3",
+                     "66 2e 0f 1f 44 00 00 48 89 c8 c3", "90 48 89 c8 c3", "0f 1f 00 48 89 c8 c3",
+                     "66 0f 1f 44 00 00 48 89 c8 c3", "0f 1f 84 00 00 00 00 00 48 89 c8 c3"):
+            with self.subTest(code=code):
+                lift(code)
+        prefix, invalid = "LIFT_UNSUPPORTED_PREFIX", "LIFT_INVALID_ENCODING"
+        for code, failure, opcode, encoded in (
+                ("66 2e", prefix, "CS_PREFIX", "662e"),
+                ("66 2e 0f", invalid, "", "662e0f"),
+                ("66 2e 0f 1f", invalid, "", "662e0f1f"),
+                ("66 2e 0f 1f 84", invalid, "", "662e0f1f84"),
+                ("66 2e 0f 1f 84 00 00 00", invalid, "", "662e0f1f84000000"),
+                # Fifteen bytes is the architectural limit. Repeated prefixes are not qualified.
+                ("66" * 7 + cs_nop[2:] + " c3", invalid, "", "666666666666662e0f1f8400000000"),
+                ("66" * 6 + cs_nop[2:] + " c3", prefix, "NOOPW", "6666666666662e0f1f840000000000"),
+                ("f0 0f 1f 00 c3", prefix, "LOCK_PREFIX", "f0"),
+                ("f0 " + cs_nop + " c3", prefix, "LOCK_PREFIX", "f0"),
+                ("2e 66 0f 1f 84 00 00 00 00 00 c3", prefix, "NOOPW", "2e660f1f840000000000"),
+                ("66 66 2e 0f 1f 84 00 00 00 00 00 c3", prefix, "NOOPW", "66662e0f1f840000000000"),
+                ("66 3e 0f 1f 84 00 00 00 00 00 c3", prefix, "NOOPW", "663e0f1f840000000000"),
+                ("66 2e 41 0f 1f 84 00 00 00 00 00 c3", prefix, "NOOPW", "662e410f1f840000000000"),
+                ("2e 0f 1f 00 c3", prefix, "NOOPL", "2e0f1f00"),
+                ("66 2e 0f 1f c0 c3", prefix, "NOOPWr", "662e0f1fc0"),
+                ("66 2e 0f 1f 8c 00 00 00 00 00 c3", prefix, "NOOPW", "662e0f1f8c0000000000"),
+                # The same prefixes on real memory operations remain unsupported.
+                ("66 2e 89 01 c3", prefix, "MOV16mr", "662e8901"),
+                ("2e 48 8b 01 c3", prefix, "MOV64rm", "2e488b01"),
+                ("48 8b 04 25 08 00 00 00 c3", "LIFT_UNSUPPORTED_INSTRUCTION", "MOV64rm", "488b042508000000"),
+                # PAUSE and the REX-prefixed 90 forms keep their own decoded identities.
+                ("f3 90 c3", prefix, "PAUSE", "f390"),
+                ("66 90 c3", prefix, "NOOP", "6690"),
+                ("41 90 c3", "LIFT_UNSUPPORTED_INSTRUCTION", "XCHG32ar", "4190"),
+                ("48 90 c3", "LIFT_UNSUPPORTED_INSTRUCTION", "NOOP", "4890")):
+            with self.subTest(code=code):
+                category = "invalid_input" if failure == invalid else "unsupported"
+                context = lift(code, failure, category=category)
+                self.assertEqual((context["instruction_rva"], context.get("opcode", ""), context["bytes"]),
+                                 (hex(entry), opcode, encoded))
+        context = lift("39 d1 74 01 " + cs_nop + " 48 89 c8 c3", "LIFT_UNSUPPORTED_CONTROL_FLOW")
+        self.assertEqual((context["instruction_rva"], context["branch_target"]), (hex(entry + 2), entry + 5))
+
         # LEA defines R8. MOVSX defines AX and MOVZX supplies the full RAX for ADC.
         lift("39 d1 4c 8d 04 11 eb 00 66 0f be c2 eb 00 0f b7 c0 4c 11 c0 c3")
         # INC, DEC and NOT preserve CMP's CF through CMOV and into the next block.
@@ -903,6 +947,14 @@ class Lift(Case):
         nop = bytes.fromhex("0f 1f 00")
         lift([start], [(start, nop*4095 + b"\xc3")])
         lift([start], [(start, nop*4096 + b"\xc3")], "instruction budget")
+        # Inferred-leaf recovery applies the same admission and full instruction extent.
+        cs_nop = bytes.fromhex("66 2e 0f 1f 84 00 00 00 00 00")
+        lift([start], [(start, cs_nop + bytes.fromhex("48 89 c8 c3"))])
+        context = lift([start, start + 1], [(start, cs_nop + b"\xc3")], "enters decoded instruction",
+                       "LIFT_INVALID_CALL_TARGET")
+        self.assertEqual(context["branch_target"], start + 1)
+        context = lift([start], [(start, b"\xf0" + cs_nop + b"\xc3")], "prefix", "LIFT_UNSUPPORTED_PREFIX")
+        self.assertEqual((context["instruction_rva"], context["bytes"]), (hex(start), "f0"))
         for distance in (65535, 65536):
             jump = b"\xe9" + struct.pack("<i", distance - 5)
             lift([start], [(start, jump), (start + distance, b"\xc3")],

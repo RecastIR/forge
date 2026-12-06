@@ -38,6 +38,8 @@ BINARY = b"A\x00\xff\n"
 # SETO and LAHF byte pairs for the five memory comparisons in the linked PE.
 IMPORT_TAIL = {"import-tail": (42, b"WC", b""), "import-tail-terminal": (57, b"W", b""),
                "import-tail-callback-exit": (57, b"W", b"")}
+# LLVM's ten-byte padding NOP, nopw %cs:0x0(%rax,%rax,1).
+CS_NOP = bytes.fromhex("66 2e 0f 1f 84 00 00 00 00 00")
 CMP16MI = (42, bytes.fromhex("00 46 01 12 01 87 00 12 00 86"), b"")
 DYNAMIC_TLS = ("dynamic-tls", "dynamic-tls-abi")
 # Pairs of (GetLastError, *_errno()) captured after six returning setter calls.
@@ -900,6 +902,17 @@ class Readiness(Workspace):
         diagnostic = self.compile(source, success=False)
         self.assertEqual(self.output.read_bytes(), b"previous output")
         return diagnostic
+
+    def test_prefixed_nop_rejection(self):
+        # LOCK, a valid NOP and a six-byte NOP keep the patched instruction stream aligned.
+        data = bytearray(image("prefixed-nop").read_bytes())
+        site = data.index(CS_NOP)
+        data[site:site + len(CS_NOP)] = bytes.fromhex("f0 0f 1f 00 66 0f 1f 44 00 00")
+        diagnostic = self.reject(data)
+        self.assertEqual((diagnostic["code"], diagnostic["context"]["opcode"], diagnostic["context"]["bytes"]),
+                         ("LIFT_UNSUPPORTED_PREFIX", "LOCK_PREFIX", "f0"))
+        self.assertEqual(diagnostic["context"]["file_offset"], site)
+        self.assertFalse(list(self.dir.glob("*.tmp-*")))
 
     def test_cursor_image_boundaries(self):
         original, names = bounded_fixture(image("cursor-call"))
@@ -2131,6 +2144,7 @@ class Reference(Workspace):
             image("import-register").name: (42, b"", b""),
             image("noreturn").name: (42, b"", b""),
             image("tib").name: (42, b"", b""),
+            image("prefixed-nop").name: (42, b"", b""),
             image("top-level-filter").name: (42, b"", b""),
             console_image("hello").name: (0, GREETING, b""),
             console_image("binary_stdout").name: (len(BINARY), BINARY, b""),
@@ -2257,6 +2271,11 @@ class WindowsGuestBuffers(WindowsExecutable):
 class WindowsCriticalSection(WindowsExecutable):
     def test_lifecycle(self):
         self.check_image(FIXTURES / "critical-section.exe")
+
+
+class WindowsPrefixedNop(WindowsExecutable):
+    def test_prefixed_nop(self):
+        self.check_image(image("prefixed-nop"))
 
 
 class WindowsDynamicTLS(WindowsExecutable):
@@ -3819,6 +3838,21 @@ class Console(Workspace):
 
 
 class Native(Workspace):
+    def test_prefixed_nop(self):
+        pe = image("prefixed-nop")
+        data = pe.read_bytes()
+        # One NOP in the entry, three in the inferred leaf and two in the recorded function.
+        self.assertEqual(data.count(CS_NOP), 6)
+        self.compile(pe)
+        result = self.program()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (42, b"", b""))
+
+        preferred, = struct.unpack_from("<Q", data, Layout(data).opt + 24)
+        run(CONTRACT, "--guest-base", hex(preferred + 0x30000000), pe, self.output,
+            OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+        rebased = self.program()
+        self.assertEqual((rebased.returncode, rebased.stdout, rebased.stderr), (42, b"", b""))
+
     def test_dynamic_tls(self):
         _, runtime, sdk, *flags = LINK
         for name in DYNAMIC_TLS:
@@ -4596,6 +4630,7 @@ if __name__ == "__main__":
               "readiness": ("Readiness",), **NATIVE_SUITES, "reference": ("Reference",),
               "windows-guest-buffers": ("WindowsGuestBuffers",),
               "windows-cmp16mi": ("WindowsComparison",), "windows-app-type": ("WindowsAppType",),
+              "windows-prefixed-nop": ("WindowsPrefixedNop",),
               "windows-bounded-call": ("WindowsBoundedCall",), "windows-tail-jump": ("WindowsTailJump",), "windows-startup": ("WindowsStartup",),
               "windows-critical-section": ("WindowsCriticalSection",), "windows-dynamic-tls": ("WindowsDynamicTLS",),
               "windows-matherr": ("WindowsMathErr",)}

@@ -210,6 +210,13 @@
     "harness": "decimal_pairs"
   },
   {
+    "fixture_id": "control_flow/prefixed_nop",
+    "scope": "function",
+    "export": "cfg_prefixed_nop",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
     "fixture_id": "runner/exit_nonzero",
     "blocked_reason": "The function harness treats nonzero termination as a harness failure."
   },

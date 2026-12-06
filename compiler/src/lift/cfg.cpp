@@ -63,8 +63,21 @@ namespace forge::x86 {
             }
         }
 
+        // LLVM's ten-byte padding writes NOPW with one operand-size prefix and then one
+        // CS override, in that order. NOP performs no data access, so the segment and
+        // address operand have no effect. Other orders, repeats, REX bytes, segments
+        // and reserved ModRM.reg hints remain unqualified. The decoded opcode excludes
+        // the register form.
+        bool segmentOverrideNop(const Step &s) {
+            constexpr llvm::StringLiteral encoding("\x66\x2e\x0f\x1f");
+            constexpr uint8_t modrmReg = 0x38;
+
+            return s.opcode == "NOOPW" && s.bytes.size() > encoding.size() &&
+                   s.bytes.starts_with(encoding) && !(uint8_t(s.bytes[encoding.size()]) & modrmReg);
+        }
+
         void checkPrefix(const Step &s) {
-            if (s.isRepeatedQwordStore()) {
+            if (s.isRepeatedQwordStore() || segmentOverrideNop(s)) {
                 return;
             }
 
