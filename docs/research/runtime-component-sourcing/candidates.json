@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "record_kind": "research inventory; not a production provider schema",
+  "forge_revision": "11f12a049d34cc0cc1fdca556bdd47ca418baeb3",
+  "scope": {
+    "shortlist_count": 8,
+    "deep_primaries": ["ros-strcmp", "mingw-onexit"],
+    "direct_alternatives": ["musl-strcmp"],
+    "default_sourcing_policy": "qualified open-source implementations",
+    "new_production_qualification": false,
+    "unknown_representation": "null with an adjacent reason; not an empty supported set"
+  },
+  "candidates": [
+    {
+      "id": "ros-strcmp",
+      "role": "primary_algorithm",
+      "component": "ReactOS narrow scalar strcmp",
+      "forge_consumer": "Existing crtStrcmp service boundary and its guest byte-read semantics",
+      "source_and_license_authority": "provenance-leaf.json",
+      "technical_evidence": ["leaf-evidence.json", "leaf.md"],
+      "behavioral_qualification": {
+        "official_forge": false,
+        "windows_runtime": null,
+        "unknown_reason": "No new Windows reference or Forge/Darwin execution; configured char signedness changes observed ordering"
+      },
+      "license_assessment": {
+        "status": "component provenance and exception applicability unresolved",
+        "authority": "provenance-leaf.json",
+        "distribution_clearance": null
+      },
+      "decision": "defer",
+      "decision_reason": "Retain as comparison evidence; resolve component provenance/runtime-linking exception and exact configuration before default adoption",
+      "prerequisites": ["file/provenance review", "named Windows behavioral profile", "guest-memory/call qualification"],
+      "follow_up": "RTP.2a",
+      "comparison_alternative": "musl-strcmp"
+    },
+    {
+      "id": "mingw-onexit",
+      "role": "primary_stateful",
+      "component": "MinGW-w64 initialization, registration and execution of an onexit table",
+      "forge_consumer": "Bounded coherent runtime-table/lifecycle qualification; distinct from existing legacy _onexit/_cexit imports",
+      "source_and_license_authority": "provenance-stateful.json",
+      "technical_evidence": ["stateful-evidence.json", "stateful.md"],
+      "behavioral_qualification": {
+        "official_forge": false,
+        "windows_runtime": null,
+        "unknown_reason": "Host table behavior is measured; intended Windows table family/layout and native/guest callback integration remain unqualified"
+      },
+      "license_assessment": {
+        "status": "file-level grants/notice conditions recorded; actual artifact closure is not blanket public domain",
+        "authority": "provenance-stateful.json",
+        "distribution_clearance": null
+      },
+      "decision": "qualify_next",
+      "decision_reason": "Complete useful state boundary; production substitution deferred pending exact contract, source/compiler assumptions and one owner for all operations",
+      "prerequisites": ["explicit runtime table contract/layout", "allocator/lock/error ownership", "admitted callback/terminal semantics", "guest image support for PE route"],
+      "follow_up": "RTP.2b",
+      "comparison_alternative": null
+    },
+    {
+      "id": "musl-strcmp",
+      "role": "direct_alternative",
+      "alternative_to": "ros-strcmp",
+      "component": "musl scalar strcmp",
+      "forge_consumer": "Existing crtStrcmp service boundary; source reuse comparison",
+      "source_and_license_authority": "provenance-leaf.json",
+      "technical_evidence": ["leaf-evidence.json", "leaf.md"],
+      "behavioral_qualification": {
+        "official_forge": false,
+        "windows_runtime": null,
+        "unknown_reason": "Host oracle agreement does not establish exact Windows result bits or guest fault/access behavior"
+      },
+      "license_assessment": {
+        "status": "MIT grant and notices recorded for selected closure",
+        "authority": "provenance-leaf.json",
+        "distribution_clearance": null
+      },
+      "decision": "qualify_next",
+      "decision_reason": "Explicit unsigned-byte semantics and simpler source/provenance closure; retain current adapter pending qualification",
+      "prerequisites": ["exact Windows sign/integer/access/error comparison", "qualified native memory bridge or admitted guest route"],
+      "follow_up": "RTP.2a"
+    },
+    {
+      "id": "ros-dllonexit",
+      "role": "shortlist_only",
+      "component": "ReactOS __dllonexit append helper",
+      "forge_consumer": "CRT callback registration and termination ownership",
+      "source_roots": ["https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/lib/crt/stdlib/atexit.c"],
+      "source_observation": "Wine-attributed realloc/append helper, no complete table initialization/dispatch/free lifecycle in this file",
+      "license_assessment": null,
+      "unknown_reason": "Shortlist inspection only; full header/origin/license closure not audited",
+      "behavioral_qualification": null,
+      "decision": "unsuitable_for_examined_role",
+      "decision_reason": "A registration-only helper is insufficient evidence for coherent stateful reuse",
+      "prerequisites": ["whole termination ownership closure and exact source provenance"],
+      "follow_up": null
+    },
+    {
+      "id": "ros-argv",
+      "role": "shortlist_only",
+      "component": "ReactOS argument/environment/bootstrap component",
+      "forge_consumer": "__getmainargs, command-line/environment snapshots and exported mutable cells",
+      "source_roots": [
+        "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/lib/crt/misc/getargs.c",
+        "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/lib/crt/misc/environ.c",
+        "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/lib/crt/misc/crt_init.c"
+      ],
+      "source_observation": "Shared argv/environment/command-line cells, wildcard file enumeration, module identity, allocation and process initialization dependencies",
+      "license_assessment": null,
+      "unknown_reason": "Full source/header/generated/dependency closure and behavior not audited",
+      "behavioral_qualification": null,
+      "decision": "defer",
+      "decision_reason": "Larger encoding/process/state closure than the bounded table comparison",
+      "prerequisites": ["concrete argv/environment profile", "coherent mutable cell/allocation/rollback owner", "file-level provenance audit"],
+      "follow_up": "RTP.2b only if the selected table investigation demonstrates a need"
+    },
+    {
+      "id": "ros-rtl-unicode",
+      "role": "shortlist_only",
+      "component": "ReactOS RTL Unicode comparison and NLS helpers",
+      "forge_consumer": "Future NT provider dependencies and non-ASCII Windows inputs; no current ntdll service consumer",
+      "source_roots": [
+        "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/lib/rtl/unicode.c",
+        "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/lib/rtl/nls.c"
+      ],
+      "source_observation": "Byte-counted UNICODE_STRING with 16-bit elements; case-insensitive path uses NlsUnicodeUpcaseTable through RtlpUpcaseUnicodeChar",
+      "license_assessment": null,
+      "unknown_reason": "NLS data/generator and full source/header provenance not audited",
+      "behavioral_qualification": null,
+      "decision": "defer",
+      "decision_reason": "No current consumer justifies a table/version-sensitive closure",
+      "prerequisites": ["actual NT helper consumer", "NLS data/version/provenance", "guest UTF-16 layout and access contract"],
+      "follow_up": null
+    },
+    {
+      "id": "ros-stdio",
+      "role": "shortlist_only",
+      "component": "ReactOS Wine-derived CRT stdio/file subsystem",
+      "forge_consumer": "Broader FILE/fd buffering and stream semantics beyond current qualified subset",
+      "source_roots": ["https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/lib/crt/stdio/file.c"],
+      "source_observation": "Wine provenance and ReactOS changes; _iob/__pioinfo, descriptor/text/Unicode flags, locks and allocations are coupled",
+      "license_assessment": {
+        "confirmed_file_grant": "LGPL-2.1-or-later",
+        "complete_closure": null,
+        "unknown_reason": "This file's grant is not an artifact classification; dependencies and imported/generated material unexamined"
+      },
+      "behavioral_qualification": null,
+      "decision": "defer",
+      "decision_reason": "Requires coherent FILE/fd/heap/lock/data layout and distribution route, not independent function forwarding",
+      "prerequisites": ["actual stream component profile", "full closure and Windows reference comparison", "state/data/guest-memory integration"],
+      "follow_up": null
+    },
+    {
+      "id": "wine-msvcrt",
+      "role": "shortlist_historical",
+      "component": "Debian Wine 8.0~repack-4 MSVCRT provider",
+      "forge_consumer": "Original conventional C startup",
+      "source_and_license_authority": "../../crt-provider-feasibility.md",
+      "technical_evidence": ["../runtime-provider-bootstrap-research.md", "../../crt-provider-feasibility.md"],
+      "license_assessment": {
+        "status": "Historical source/package findings; no new closure audit or distribution clearance",
+        "authority": "../../crt-provider-feasibility.md"
+      },
+      "behavioral_qualification": null,
+      "unknown_reason": "Historical Windows/Wine differences and unmatched platform/execution requirements remain; name counts are not qualification",
+      "decision": "defer",
+      "decision_reason": "Already demonstrated multi-image/loader/static TLS/TEB/PEB/heap/layout/callback/unwind prerequisites",
+      "prerequisites": ["existing RTP.4a and memory/execution prerequisites", "qualified complete platform/state closure", "applicable LGPL distribution route"],
+      "follow_up": "Existing RTP roadmap; no new full-Wine audit in RTP.1a"
+    }
+  ],
+  "unexamined": [
+    "Complete ReactOS header and build graph",
+    "Full argv/environment mutation and bootstrap rollback",
+    "ReactOS DLL unload and termination dispatcher closure",
+    "Unicode/NLS tables and generators",
+    "Full stdio, locale and heap implementation",
+    "Kernel libraries and current-master API changes",
+    "Whole Wine provider requalification",
+    "C++/Rust/Go bootstrap (retained RTP.1 scope)"
+  ]
+}

@@ -1,0 +1,908 @@
+{
+  "schema_version": 1,
+  "probe": "RTP.1a-A",
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "python": "3.12.16"
+  },
+  "tools": {
+    "native_cc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "native_linker": "GNU ld (GNU Binutils for Debian) 2.44",
+    "clang": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)",
+    "linker": "LLD 18.1.8",
+    "readobj": "LLVM (http://llvm.org/):\n  LLVM version 18.1.8\n  Optimized build."
+  },
+  "generated_headers": {
+    "tchar.h": "919be506d84fd036103258d5fce0af937f0331129748d000900527c6ac818d52",
+    "string.h": "8f21215c67aff05ebefe4393e590c06683a93fa199ee70976cc07f4d734d6d11"
+  },
+  "sources": [
+    {
+      "source": "reactos",
+      "path": "sdk/lib/crt/string/strcmp.c",
+      "sha256": "00d99c4a3aae2a4b3383b391ac93d48753b2daaea5f79be4f263c5d475d1502d"
+    },
+    {
+      "source": "reactos",
+      "path": "sdk/lib/crt/string/tcscmp.h",
+      "sha256": "742bc7dd5e3cea34b044fc73f1b011a3791b3d1b6d32af4ee9debe8dbb5aa59a"
+    },
+    {
+      "source": "musl",
+      "path": "src/string/strcmp.c",
+      "sha256": "3e1793ea2dd358e5c884c4dd232083605d0f6775f7ebe19d03d64fe97068a78f"
+    }
+  ],
+  "variants": {
+    "reactos_signed": {
+      "character_flag": "-fsigned-char",
+      "host_observations": {
+        "cases": 65590,
+        "sign_mismatches": 32786,
+        "exact_mismatches": 32786,
+        "single_byte_cases": 65536,
+        "single_byte_sign_mismatches": 32768,
+        "single_byte_exact_mismatches": 32768,
+        "mismatch_examples": [
+          {
+            "left_hex": "0000",
+            "right_hex": "8000",
+            "actual": 128,
+            "unsigned_difference": -128
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "8100",
+            "actual": 127,
+            "unsigned_difference": -129
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "8200",
+            "actual": 126,
+            "unsigned_difference": -130
+          }
+        ],
+        "a_z_result": -25
+      },
+      "host_guard_observations": {
+        "valid_strings_at_guard_page": 17,
+        "passed": true
+      },
+      "host_needed_libraries": [],
+      "host_undefined_symbols": [],
+      "preprocessor_dependencies": {
+        "linux": "strcmp.o: \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/string.h \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/tcscmp.h \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/tchar.h\n",
+        "windows": "strcmp.o: \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/string.h \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/tcscmp.h \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/tchar.h\n",
+        "darwin": "strcmp.o: \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/string.h \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/tcscmp.h \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/tchar.h\n"
+      },
+      "pe": {
+        "sha256": "8e2bf00e0004b97ed1e1e29d49769ebc3d761f067b736839ff9b0dee016ae1c0",
+        "bytes": 2048,
+        "exports": [
+          "strcmp"
+        ],
+        "import_count": 0,
+        "entry_rva": 0,
+        "unwind_entries": 0,
+        "text_virtual_bytes": 67
+      },
+      "native_elf_sha256": "7447ed36480bc6a527930636d44a20110ddc1a639f0e3f71e04c2b949c48bdf0",
+      "darwin_object_sha256": "9f54c5555932e3aefe9a44c3843d15a55dcf3e1e9f87dec9d9ca9bba449ddc69"
+    },
+    "reactos_unsigned": {
+      "character_flag": "-funsigned-char",
+      "host_observations": {
+        "cases": 65590,
+        "sign_mismatches": 0,
+        "exact_mismatches": 0,
+        "single_byte_cases": 65536,
+        "single_byte_sign_mismatches": 0,
+        "single_byte_exact_mismatches": 0,
+        "mismatch_examples": [],
+        "a_z_result": -25
+      },
+      "host_guard_observations": {
+        "valid_strings_at_guard_page": 17,
+        "passed": true
+      },
+      "host_needed_libraries": [],
+      "host_undefined_symbols": [],
+      "preprocessor_dependencies": {
+        "linux": "strcmp.o: \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/string.h \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/tcscmp.h \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/tchar.h\n",
+        "windows": "strcmp.o: \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/string.h \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/tcscmp.h \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/tchar.h\n",
+        "darwin": "strcmp.o: \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/string.h \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/tcscmp.h \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/tchar.h\n"
+      },
+      "pe": {
+        "sha256": "b19e85f0db2110cfc21664d8186c3b3d55625ecf013c63ce0dfc11dcbf99ceba",
+        "bytes": 2048,
+        "exports": [
+          "strcmp"
+        ],
+        "import_count": 0,
+        "entry_rva": 0,
+        "unwind_entries": 0,
+        "text_virtual_bytes": 67
+      },
+      "native_elf_sha256": "bbc758b75dc3e95312cb6a5d43018a70648eb7e14bb6cf91050909fe46cacfec",
+      "darwin_object_sha256": "8f303561c1053dc3e293f84c061619707a3626eda0b928a5bc3d49c1377f80cd"
+    },
+    "musl": {
+      "character_flag": "-fsigned-char",
+      "host_observations": {
+        "cases": 65590,
+        "sign_mismatches": 0,
+        "exact_mismatches": 0,
+        "single_byte_cases": 65536,
+        "single_byte_sign_mismatches": 0,
+        "single_byte_exact_mismatches": 0,
+        "mismatch_examples": [],
+        "a_z_result": -25
+      },
+      "host_guard_observations": {
+        "valid_strings_at_guard_page": 17,
+        "passed": true
+      },
+      "host_needed_libraries": [],
+      "host_undefined_symbols": [],
+      "preprocessor_dependencies": {
+        "linux": "strcmp.o: \\\n /workspace/scratch/bd8d0796f083/rtp-work/experiments/musl/src/string/strcmp.c \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/string.h\n",
+        "windows": "strcmp.o: \\\n  /workspace/scratch/bd8d0796f083/rtp-work/experiments/musl/src/string/strcmp.c \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/string.h\n",
+        "darwin": "strcmp.o: \\\n  /workspace/scratch/bd8d0796f083/rtp-work/experiments/musl/src/string/strcmp.c \\\n  /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers/string.h\n"
+      },
+      "pe": {
+        "sha256": "01929d3988b7b497764a063405dec02cbda0fefe53fd60f4888ff69b12b78941",
+        "bytes": 2048,
+        "exports": [
+          "strcmp"
+        ],
+        "import_count": 0,
+        "entry_rva": 0,
+        "unwind_entries": 0,
+        "text_virtual_bytes": 64
+      },
+      "native_elf_sha256": "2ceca1d73783002c5e8ebc422619a5d764ba78d436abc3d4d959faf349b513db",
+      "darwin_object_sha256": "b31052d45eeabeeeb100a946845ad9fe56bcddcd2d6495b1b8ff6b5f812d71ba"
+    }
+  },
+  "stages": {
+    "source_inspection": "passed",
+    "host_compilation": "passed",
+    "host_execution": "passed",
+    "windows_pe_compilation": "passed",
+    "pe_inspection": "passed",
+    "darwin_object_compilation": "passed",
+    "windows_reference_execution": "not_run",
+    "wine_reference_execution": "not_run",
+    "forge_translation": "blocked",
+    "darwin_link_and_execution": "not_run"
+  },
+  "contradictory_artifact": {
+    "filename": "musl-arm64.dll",
+    "machine": "IMAGE_FILE_MACHINE_ARM64",
+    "sha256": "959e6c45ed6a02c1016d16ce284be6bda999f782467200dc8e0024aa11e31f92",
+    "bytes": 2048,
+    "expected_resolution": "reject: requested guest contract is Windows x64",
+    "resolver_execution": "not_run: no provider resolver exists"
+  },
+  "replay": {
+    "output": "build/tmp/rtp1a/leaf-replay",
+    "result": "passed",
+    "compared": [
+      "all host observations",
+      "guard-page observations",
+      "all PE bytes/metrics/SHA256",
+      "all native ELF SHA256",
+      "all Darwin object SHA256",
+      "ARM64 contradictory PE SHA256"
+    ]
+  },
+  "semantic_outcomes": {
+    "reactos_signed": "failed_unsigned_byte_order_for_selected_configuration",
+    "reactos_unsigned": "passed_host_corpus_only",
+    "musl": "passed_host_corpus_only"
+  },
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-print-prog-name=ld"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "3b6cb8ae51045d062a7c7de7cc488ad8785144cfbc0a7fc9546ed52429e0d97f",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "4dc9a4e32fd9e06d42fb307688c59d6d889f0ff90ce034cbefed21b0d451fd81",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ld",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "cfff299abc32f737f1cb856667d31ff328f3755d06d98bc093a3ed8e98d4339e",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "8300370d02a3bc596f9298ad127baffb8121da9469b5ab0d0d342c978db5dc67",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/lld-link",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "be094e324485bafe8d4e496ebf3ae6c2347214f7d7e85ea36ee651e5afc03751",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "2537221bfa01500cd35f374fc019d107774a9ec20d495f8379d4f1a9cddf9478",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-Dstrcmp=rtp_compare",
+        "-fPIC",
+        "-shared",
+        "-nostdlib",
+        "-Wl,--build-id=none",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_signed.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--needed-libs",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_signed.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "75e8f5d6aef6799c0858c5221a7a17a74146664aa3592ac53bb43811f36c1df5",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-nm",
+        "--undefined-only",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_signed.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-Dstrcmp=rtp_compare",
+        "-M",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "34134058b0969d915a365628379941733be3ad72bc87dd85c40d9d327dc94637",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/a8890735f97d/forge/docs/research/runtime-component-sourcing/leaf_probe.py",
+        "--guard-check",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_signed.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e45a6ecd690b11602b847fa781b62ffed3bd09be090687a02fed5bd37764655a",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=x86_64-w64-windows-gnu",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-funwind-tables",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_signed.obj"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=x86_64-w64-windows-gnu",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-M",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "75dda47a530f800ced0368c0b669afd0ed9d4a913a8c9abd0a5944f103cc2d66",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/lld-link",
+        "/lldmingw",
+        "/dll",
+        "/noentry",
+        "/nodefaultlib",
+        "/timestamp:0",
+        "/opt:ref",
+        "/machine:x64",
+        "/export:strcmp",
+        "/out:/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_signed.dll",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_signed.obj"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--file-headers",
+        "--sections",
+        "--coff-imports",
+        "--coff-exports",
+        "--coff-tls-directory",
+        "--unwind",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_signed.dll"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "2eff6a6afc63a9da18602a5ba158f0dbf01259c5d9adcea276abf4e3da48590b",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=arm64-apple-macosx11.0.0",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_signed-darwin.o"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=arm64-apple-macosx11.0.0",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-M",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "75dda47a530f800ced0368c0b669afd0ed9d4a913a8c9abd0a5944f103cc2d66",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--file-headers",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_signed-darwin.o"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "1a7a04c7323682ae08b6effcea02eebd6f2c24efbc454798f4a7f4bd28dffd39",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-funsigned-char",
+        "-Dstrcmp=rtp_compare",
+        "-fPIC",
+        "-shared",
+        "-nostdlib",
+        "-Wl,--build-id=none",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_unsigned.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--needed-libs",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_unsigned.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "36d7658998921bcd3c32964b9b20481ce7436ae3d586d11fb4a41dc74d74a97f",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-nm",
+        "--undefined-only",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_unsigned.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-funsigned-char",
+        "-Dstrcmp=rtp_compare",
+        "-M",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "34134058b0969d915a365628379941733be3ad72bc87dd85c40d9d327dc94637",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/a8890735f97d/forge/docs/research/runtime-component-sourcing/leaf_probe.py",
+        "--guard-check",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_unsigned.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e45a6ecd690b11602b847fa781b62ffed3bd09be090687a02fed5bd37764655a",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=x86_64-w64-windows-gnu",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-funsigned-char",
+        "-funwind-tables",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_unsigned.obj"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=x86_64-w64-windows-gnu",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-funsigned-char",
+        "-M",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "75dda47a530f800ced0368c0b669afd0ed9d4a913a8c9abd0a5944f103cc2d66",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/lld-link",
+        "/lldmingw",
+        "/dll",
+        "/noentry",
+        "/nodefaultlib",
+        "/timestamp:0",
+        "/opt:ref",
+        "/machine:x64",
+        "/export:strcmp",
+        "/out:/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_unsigned.dll",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_unsigned.obj"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--file-headers",
+        "--sections",
+        "--coff-imports",
+        "--coff-exports",
+        "--coff-tls-directory",
+        "--unwind",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_unsigned.dll"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "740ee36f99e7df9e78ba22feff858d5619a7e7c34b73b0cda8f4a83289e1268a",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=arm64-apple-macosx11.0.0",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-funsigned-char",
+        "-c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_unsigned-darwin.o"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=arm64-apple-macosx11.0.0",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-funsigned-char",
+        "-M",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-inputs/reactos/sdk/lib/crt/string/strcmp.c"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "75dda47a530f800ced0368c0b669afd0ed9d4a913a8c9abd0a5944f103cc2d66",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--file-headers",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_unsigned-darwin.o"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "4e7326e8a23813ae8c9258b86550dbf39d6186c03ac24c16cded5a1b29b86e11",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-Dstrcmp=rtp_compare",
+        "-fPIC",
+        "-shared",
+        "-nostdlib",
+        "-Wl,--build-id=none",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/musl/src/string/strcmp.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--needed-libs",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "8b9e3cde2a78e05fdf176eaa6b523ae68adc7f2ef8a11f58664aa25ad9406faf",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-nm",
+        "--undefined-only",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-Dstrcmp=rtp_compare",
+        "-M",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/musl/src/string/strcmp.c"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "5d8393219a02aea41e555278c6dfd95f014399f8c6af6241a0a233b408a03a19",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/a8890735f97d/forge/docs/research/runtime-component-sourcing/leaf_probe.py",
+        "--guard-check",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl.so"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e45a6ecd690b11602b847fa781b62ffed3bd09be090687a02fed5bd37764655a",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=x86_64-w64-windows-gnu",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-funwind-tables",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-c",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/musl/src/string/strcmp.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl.obj"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=x86_64-w64-windows-gnu",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-M",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/musl/src/string/strcmp.c"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "42d12c193e124dcd10efd7849376a16f2a711d7d42d2bba5cfcba39e73bb5229",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/lld-link",
+        "/lldmingw",
+        "/dll",
+        "/noentry",
+        "/nodefaultlib",
+        "/timestamp:0",
+        "/opt:ref",
+        "/machine:x64",
+        "/export:strcmp",
+        "/out:/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl.dll",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl.obj"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--file-headers",
+        "--sections",
+        "--coff-imports",
+        "--coff-exports",
+        "--coff-tls-directory",
+        "--unwind",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl.dll"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e89ffae7253978949194370f75440dc3921144f88b63e947292d1a4b17315840",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=arm64-apple-macosx11.0.0",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-c",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/musl/src/string/strcmp.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl-darwin.o"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=arm64-apple-macosx11.0.0",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-M",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/musl/src/string/strcmp.c"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "42d12c193e124dcd10efd7849376a16f2a711d7d42d2bba5cfcba39e73bb5229",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--file-headers",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl-darwin.o"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "286973c1526188fda80041fb359749c49cd4c99f03d31b53e85e3db4946b5091",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/clang",
+        "--target=aarch64-w64-windows-gnu",
+        "-O2",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/headers",
+        "-fsigned-char",
+        "-c",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/musl/src/string/strcmp.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl-arm64.obj"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/lld-link",
+        "/dll",
+        "/noentry",
+        "/nodefaultlib",
+        "/timestamp:0",
+        "/machine:arm64",
+        "/export:strcmp",
+        "/out:/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl-arm64.dll",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl-arm64.obj"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--file-headers",
+        "--coff-imports",
+        "--coff-exports",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl-arm64.dll"
+      ],
+      "returncode": 0,
+      "stdout_sha256": "0c363bd4b08fe8724cb4ec2b25ecdc37a34e798489cad9f73c3acd02d454f82c",
+      "stderr": ""
+    }
+  ],
+  "producer": {
+    "script": "leaf_probe.py",
+    "script_sha256": "8c54c18d3415c8554a821fd18aa47330fa950760eabdc3b711bff26635c48b53",
+    "source_manifest": "provenance-leaf.json"
+  },
+  "limitations": [
+    "No Windows or Wine runtime execution",
+    "No Forge CLI available; source-confirmed DLL lifting gate independently blocks these provider DLLs",
+    "No Darwin link or execution and no Apple SDK",
+    "No sanitizers used on native leaf providers",
+    "Guard-page checks are host-buffer evidence only; no guest VA passed to native code",
+    "ReactOS signed/unsigned results describe configured extraction, not a stock RosBE release"
+  ]
+}

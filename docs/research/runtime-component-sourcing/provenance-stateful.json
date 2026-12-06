@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "candidate_id": "mingw-onexit",
+  "scope": "Selected table-only provider objects and PE; host test harness runtime dependencies separately recorded. No upstream source or binary is distributed in this PR.",
+  "upstream_implementation": {
+    "repository": "https://github.com/mingw-w64/mingw-w64",
+    "revision": "819a6ec2ea87c19814b287e21d65e0dc7f05abba",
+    "path": "mingw-w64-crt/misc/onexit_table.c",
+    "sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+    "license": "LicenseRef-Public-Domain-Mingw",
+    "evidence": "File header declares public domain and refers to DISCLAIMER.PD; no copyright assigned."
+  },
+  "source_patches": [],
+  "guest_compilation_files": [
+    {
+      "path": "mingw-w64-crt/misc/onexit_table.c",
+      "origin": "implementation",
+      "sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "implementation file header and DISCLAIMER.PD",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/819a6ec2ea87c19814b287e21d65e0dc7f05abba/mingw-w64-crt/misc/onexit_table.c"
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/process.h",
+      "origin": "toolchain-header",
+      "sha256": "d2861db5d6488cb5c5c3ff87655438a5850044513cfa8d9c19c745a6bed5c154",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/process.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "d2861db5d6488cb5c5c3ff87655438a5850044513cfa8d9c19c745a6bed5c154",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/process.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/crtdefs.h",
+      "origin": "toolchain-header",
+      "sha256": "c42926e8ce132a3152121c0cf1a379e0053c18ae8d6b13f9471134c63abd76ed",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/crtdefs.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "c42926e8ce132a3152121c0cf1a379e0053c18ae8d6b13f9471134c63abd76ed",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/crtdefs.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/corecrt.h",
+      "origin": "toolchain-header",
+      "sha256": "154517b9e9780eaa02f8708c43806446202f1c36124ee65050627199832b46c1",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/corecrt.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "154517b9e9780eaa02f8708c43806446202f1c36124ee65050627199832b46c1",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/corecrt.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/_mingw.h",
+      "origin": "toolchain-header",
+      "sha256": "ff25ddae72c1432cc59322c3e5afa3d0802a9672220a3e861daf01818b688c7e",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/_mingw.h.in",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "3505cee21af120fc6b2434be37d032d1a669d9b384e2dc72da1f9a0fd05362a3",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/_mingw.h.in",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": [
+        {
+          "replace": "@DEFAULT_MSVCRT_VERSION@",
+          "with": "0xE00"
+        },
+        {
+          "replace": "@DEFAULT_WIN32_WINNT@",
+          "with": "0x601"
+        }
+      ]
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/_mingw_mac.h",
+      "origin": "toolchain-header",
+      "sha256": "18a76e75154b3214f923fef21883a10ca412cda3df7776cc0f503d8dbe5b37af",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/_mingw_mac.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "18a76e75154b3214f923fef21883a10ca412cda3df7776cc0f503d8dbe5b37af",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/_mingw_mac.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/_mingw_secapi.h",
+      "origin": "toolchain-header",
+      "sha256": "f7c73504b479a86e9323056d7785d7ebfdd224f2136a18c5388b100daa6484e9",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/_mingw_secapi.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "f7c73504b479a86e9323056d7785d7ebfdd224f2136a18c5388b100daa6484e9",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/_mingw_secapi.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "lib/clang/18/include/vadefs.h",
+      "origin": "toolchain-header",
+      "sha256": "e338a8bbdbc40a9662d76a0a395313cf17a9541a0fadf3cf8bfa6ee6fa3db4ec",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "license_evidence": "SPDX and license header in installed file; LLVM license text",
+      "url": "https://github.com/llvm/llvm-project/blob/3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff/clang/lib/Headers/vadefs.h",
+      "source_revision": "3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff",
+      "upstream_content_matches_ignoring_trailing_newlines": true
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/vadefs.h",
+      "origin": "toolchain-header",
+      "sha256": "abbcc279d0a64730caa533f2df975f4fa10ce9768783b6d98c420e48d8820458",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/vadefs.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "abbcc279d0a64730caa533f2df975f4fa10ce9768783b6d98c420e48d8820458",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/vadefs.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/sdks/_mingw_ddk.h",
+      "origin": "toolchain-header",
+      "sha256": "f3365feacebf2edb0d3b023b3ad2db1d2a16cba1cb650f5cfca69a7411b3ce50",
+      "license": "ZPL-2.1",
+      "license_evidence": "No file notice; project COPYING default explicitly excludes only prominently marked alternatives",
+      "source_path": "mingw-w64-headers/crt/sdks/_mingw_ddk.h.in",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "1a4c25335c5828f51ffca8c526b00da1e9493bb85985123f32e312f909e9f687",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/sdks/_mingw_ddk.h.in",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": [
+        {
+          "replace": "MINGW_HAS_DDK at end of line",
+          "with": "1"
+        }
+      ]
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/corecrt_startup.h",
+      "origin": "toolchain-header",
+      "sha256": "3667fb7faf27b3cda30230378df2b743a71a96118c0d4110d450113c5c07e2c2",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/corecrt_startup.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "3667fb7faf27b3cda30230378df2b743a71a96118c0d4110d450113c5c07e2c2",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/corecrt_startup.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/sys/types.h",
+      "origin": "toolchain-header",
+      "sha256": "777a20747cbc1c916f451857008219f322fff7a4264f32d0167b55b85cca7693",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/sys/types.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "777a20747cbc1c916f451857008219f322fff7a4264f32d0167b55b85cca7693",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/sys/types.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/_mingw_off_t.h",
+      "origin": "toolchain-header",
+      "sha256": "0ae087e3067d7b9ab832cc6026dd75351696b56603bc59545eda419c814c45d2",
+      "license": "ZPL-2.1",
+      "license_evidence": "No file notice; project COPYING default explicitly excludes only prominently marked alternatives",
+      "source_path": "mingw-w64-headers/crt/_mingw_off_t.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "0ae087e3067d7b9ab832cc6026dd75351696b56603bc59545eda419c814c45d2",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/_mingw_off_t.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/stdlib.h",
+      "origin": "toolchain-header",
+      "sha256": "a2f5c47e26da6b0fe8df64640f592e19366be72b17fd96b074ee4e7a69a8ffea",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/stdlib.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "a2f5c47e26da6b0fe8df64640f592e19366be72b17fd96b074ee4e7a69a8ffea",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/stdlib.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/corecrt_wstdlib.h",
+      "origin": "toolchain-header",
+      "sha256": "e6824692c1c75a618d9bebe09c8e68958a93c904e37cabe79bee01176020c3a6",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/corecrt_wstdlib.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "e6824692c1c75a618d9bebe09c8e68958a93c904e37cabe79bee01176020c3a6",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/corecrt_wstdlib.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "lib/clang/18/include/limits.h",
+      "origin": "toolchain-header",
+      "sha256": "de837ee8c890eb2f23b2e7b8753a62648dbeaa3d93c1c936a0fe93177a1943fa",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "license_evidence": "SPDX and license header in installed file; LLVM license text",
+      "url": "https://github.com/llvm/llvm-project/blob/3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff/clang/lib/Headers/limits.h",
+      "source_revision": "3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff",
+      "upstream_content_matches_ignoring_trailing_newlines": true
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/limits.h",
+      "origin": "toolchain-header",
+      "sha256": "709fc2afa7b6b3cd25c095b8e32d98e17772ad6f2f04eba1a486363079f1fa75",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/limits.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "709fc2afa7b6b3cd25c095b8e32d98e17772ad6f2f04eba1a486363079f1fa75",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/limits.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/sec_api/stdlib_s.h",
+      "origin": "toolchain-header",
+      "sha256": "5351888d266e9df004c9090686115a7ddbe588857197e81783d16d1417f2bcd3",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/sec_api/stdlib_s.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "5351888d266e9df004c9090686115a7ddbe588857197e81783d16d1417f2bcd3",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/sec_api/stdlib_s.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "x86_64-w64-mingw32/include/malloc.h",
+      "origin": "toolchain-header",
+      "sha256": "5eaf30f481e2b60d7434d7ac4490d3f8586dc8664bbc3b5ec52a7cfcfb8bcc44",
+      "license": "LicenseRef-Public-Domain-Mingw",
+      "license_evidence": "Explicit file header and DISCLAIMER.PD",
+      "source_path": "mingw-w64-headers/crt/malloc.h",
+      "source_revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "source_sha256": "5eaf30f481e2b60d7434d7ac4490d3f8586dc8664bbc3b5ec52a7cfcfb8bcc44",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/crt/malloc.h",
+      "installed_matches_source_with_recorded_substitutions": true,
+      "generation": []
+    },
+    {
+      "path": "lib/clang/18/include/mm_malloc.h",
+      "origin": "toolchain-header",
+      "sha256": "5cd8a3d288d469c9e5a2fc8a8ee624f50889dbcd06dea1262ef7aaf510a204af",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "license_evidence": "SPDX and license header in installed file; LLVM license text",
+      "url": "https://github.com/llvm/llvm-project/blob/3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff/clang/lib/Headers/mm_malloc.h",
+      "source_revision": "3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff",
+      "upstream_content_matches_ignoring_trailing_newlines": true
+    }
+  ],
+  "native_provider_files": [
+    {
+      "path": "mingw-w64-crt/misc/onexit_table.c",
+      "same_as": "upstream_implementation"
+    },
+    {
+      "path": "shim/process.h",
+      "sha256": "0eac0dad3f0517a002ba2ca4965c22c1d6f7896d0c060d33a558829d752a8be1",
+      "origin": "Forge RTP.1 original declaration shim",
+      "license": "Apache-2.0 WITH LLVM-exception (original Forge research shim)",
+      "generated_by": "stateful_probe.py; process.h reuses RTP.1 STATE_HEADER; stdlib.h uses compiler size_t builtin and declarations only"
+    },
+    {
+      "path": "shim/stdlib.h",
+      "sha256": "553a916620232eba39eb3d621e9403463d1deee8dfa9dcb4345fe1b37d35682d",
+      "origin": "Forge RTP.1a original declaration shim",
+      "license": "Apache-2.0 WITH LLVM-exception (original Forge research shim)",
+      "generated_by": "stateful_probe.py; process.h reuses RTP.1 STATE_HEADER; stdlib.h uses compiler size_t builtin and declarations only"
+    }
+  ],
+  "license_texts": [
+    {
+      "path": "COPYING",
+      "revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/COPYING"
+    },
+    {
+      "path": "DISCLAIMER.PD",
+      "revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "sha256": "87f33608570312a0f2a9745edcb2527275df813b13982e8c3b3f893d88a4141a",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/DISCLAIMER.PD"
+    },
+    {
+      "path": "LICENSE.TXT",
+      "project": "LLVM toolchain",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "url": "https://github.com/llvm/llvm-project/blob/3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff/llvm/LICENSE.TXT"
+    }
+  ],
+  "generated_build_inputs": [
+    {
+      "path": "mingw-w64-crt/lib-common/msvcrt.def.in",
+      "revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "sha256": "4b98c1124a0b07bf40f34b3e0e000b3ea5aedecef6bc59ec937c7d3da69690fa",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-crt/lib-common/msvcrt.def.in",
+      "license": "ZPL-2.1 (project default; no alternate file notice)",
+      "role": "Import archive export-description closure; only five named import records retained"
+    },
+    {
+      "path": "mingw-w64-crt/def-include/crt-aliases.def.in",
+      "revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "sha256": "aba2b0f42ed165de1e43e23aa3f66215116a1c54da3d66ad49613e281dd4877c",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-crt/def-include/crt-aliases.def.in",
+      "license": "ZPL-2.1 (project default; no alternate file notice)",
+      "role": "Import archive export-description closure; only five named import records retained"
+    },
+    {
+      "path": "mingw-w64-crt/def-include/func.def.in",
+      "revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "sha256": "7c3345b4ac0aaeddc75514e702f1acebc7eed648677bb96e342bf5ee640002c1",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-crt/def-include/func.def.in",
+      "license": "ZPL-2.1 (project default; no alternate file notice)",
+      "role": "Import archive export-description closure; only five named import records retained"
+    },
+    {
+      "path": "mingw-w64-crt/lib-common/msvcrt-os.mri",
+      "revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "sha256": "27123d828ca7e9d1b087a13e69e06b50d029c6dd6990da59c8939316f9417683",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-crt/lib-common/msvcrt-os.mri",
+      "license": "ZPL-2.1 (project default)",
+      "role": "Archive composition recipe; includes other members not retained by selected link",
+      "build_only": true
+    },
+    {
+      "path": "mingw-w64-crt/Makefile.am",
+      "revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "sha256": "a0cbd3bce15002e9f402ec14c548673fc3f3e9d947b08c123942e25a643628fc",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-crt/Makefile.am",
+      "license": "ZPL-2.1 (project default)",
+      "role": "Preprocess .def with -DDEF_X64; import archive/build rules",
+      "build_only": true
+    },
+    {
+      "path": "mingw-w64-headers/Makefile.am",
+      "revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "sha256": "609c85a74eac33e0354a09df38f4accae9fac06fbc0b867ed93cd0a04bfdf1d2",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/Makefile.am",
+      "license": "ZPL-2.1 (project default)",
+      "role": "Header copy and _mingw_ddk generation rules",
+      "build_only": true
+    },
+    {
+      "path": "mingw-w64-headers/configure.ac",
+      "revision": "7c9cfe6708cafc83c14a2654308b2db62b126eae",
+      "sha256": "82d0fd57fa4870e6c6fa3b7ace5ce1ae171c38cf5c8ebc0581f40f9c1557fda9",
+      "url": "https://github.com/mingw-w64/mingw-w64/blob/7c9cfe6708cafc83c14a2654308b2db62b126eae/mingw-w64-headers/configure.ac",
+      "license": "ZPL-2.1 (project default)",
+      "role": "Header configuration substitutions",
+      "build_only": true
+    }
+  ],
+  "remaining_unknowns": [
+    "Packaged libmsvcrt-os.a was not regenerated from exact upstream build transcript; source templates and retained records identify plausible source/generator provenance, not a byte-reproducible rebuild of that archive.",
+    "No Windows reference has established the selected table behavior/opaque ABI for any Microsoft runtime binary version.",
+    "Public-domain dedication recognition and applicability of notices to trivial declarations/generated stubs are legal questions; retain supplied notices conservatively.",
+    "No runtime implementation for the five MSVCRT imports is incorporated or qualified by this build. An open-source complete distribution must supply and qualify that dependency closure too."
+  ],
+  "guest_link_input": {
+    "path": "x86_64-w64-mingw32/lib/libmsvcrt-os.a",
+    "sha256": "23bcaab07cefe366e77437572d7826269b2acd87a712b0a23f053286992f5a0a",
+    "retained_short_import_members": [
+      {
+        "symbol": "_lock",
+        "dll": "msvcrt.dll",
+        "member_sha256": "c3e12af1eed0dfafd4d0d815b5fd567b1a12412d860bd8e8adf0c663a96c4c3e",
+        "member_bytes": 37,
+        "machine": "0x8664",
+        "kind": "COFF short import; not runtime implementation code"
+      },
+      {
+        "symbol": "_unlock",
+        "dll": "msvcrt.dll",
+        "member_sha256": "6b0f036a442208768a03ee1b9dd4323203fff2f268dd97f6af27e9b46e2df1f4",
+        "member_bytes": 39,
+        "machine": "0x8664",
+        "kind": "COFF short import; not runtime implementation code"
+      },
+      {
+        "symbol": "calloc",
+        "dll": "msvcrt.dll",
+        "member_sha256": "bc9423d09320d84b78420bf0925eee6814d744d1937328ab90643c9ff113a580",
+        "member_bytes": 38,
+        "machine": "0x8664",
+        "kind": "COFF short import; not runtime implementation code"
+      },
+      {
+        "symbol": "free",
+        "dll": "msvcrt.dll",
+        "member_sha256": "217f96f3b3bb8a41290d87eee6bcee95c5f161a2b9b6454e4c160c8735def57f",
+        "member_bytes": 36,
+        "machine": "0x8664",
+        "kind": "COFF short import; not runtime implementation code"
+      },
+      {
+        "symbol": "realloc",
+        "dll": "msvcrt.dll",
+        "member_sha256": "110cd385c4248578eea382e6df6b8b701bccf5b3b2553ca89dc84b2c78aed9db",
+        "member_bytes": 39,
+        "machine": "0x8664",
+        "kind": "COFF short import; not runtime implementation code"
+      }
+    ],
+    "other_crt_implementation_objects_retained": false,
+    "evidence": "lld verbose log plus only five PE imports and retained short-import members; no default libraries or entrypoint",
+    "external_runtime_dependency": "msvcrt.dll supplying allocator and lock operations; not obtained, executed or redistributed",
+    "generator": "Toolchain build uses LLVM dlltool/ar from LLVM-mingw 20240619; packaged archive is hashed, not rebuilt in this probe. Exact package build command log unavailable."
+  },
+  "host_test_artifact": {
+    "provider_object_includes": "Only upstream C and the two recorded original shim headers under -nostdinc",
+    "harness": "Original Forge RTP.1 baseline + stateful-lifecycle.c; host-owned pointers and pthread mutex",
+    "runtime": "Host glibc 2.41 dynamically supplies calloc/realloc/free, printf/assert and pthread APIs; GCC CRT/link support and sanitizer runtime are test infrastructure, not parts of a proposed Windows/native provider distribution",
+    "license_assessment": "No host test executable is distributed. Shipping it or embedding system headers/runtime code would require its own artifact notice/source audit. Provider object does not inline host headers or link host runtime."
+  },
+  "build_tools": [
+    {
+      "name": "GCC",
+      "version": "14.2.0 Debian 14.2.0-19",
+      "role": "Compile Linux provider objects and host harnesses; sanitizer instrumentation",
+      "license": "GPL-3.0-or-later; compiler use does not license arbitrary output. Runtime support has its own terms. No GNU compiler/tool binary is distributed."
+    },
+    {
+      "name": "Clang / LLD / llvm-readobj / LLVM dlltool",
+      "version": "18.1.8; LLVM-mingw 20240619 UCRT Linux x86_64",
+      "revision": "3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff",
+      "role": "Windows COFF compilation, PE link, import generation (packaged toolchain), PE inspection",
+      "license": "Apache-2.0 WITH LLVM-exception; embedded header notices separately inventoried",
+      "archive_sha256": "27d33157cc252c29ad6f777a96a0d94176fea1b534ff09b5071485def143b90e",
+      "archive_digest_evidence": "RTP.1 acquisition receipt; current probe independently hashes linked archive and individual headers"
+    },
+    {
+      "name": "Python",
+      "version": "3.12.16",
+      "role": "Original probe/generation orchestration",
+      "license": "PSF; no Python runtime is incorporated into provider artifacts"
+    }
+  ]
+}

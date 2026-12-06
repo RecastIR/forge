@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "candidate_ids": [
+    "ros-strcmp",
+    "musl-strcmp"
+  ],
+  "scope": "Complete incorporated upstream source closure for the specifically configured header-isolated probe, not a stock ReactOS, musl or MinGW CRT build.",
+  "upstreams": {
+    "reactos": {
+      "repository": "https://github.com/reactos/reactos",
+      "revision": "22fb3bb2c1d8196cf501edbb49b3814739f7b016",
+      "original_algorithm_upstream": null,
+      "original_algorithm_provenance_status": "No independent upstream identified in examined source/header or bounded history. ReactOS CRT README reports mixed Wine provenance globally, which is insufficient to classify this function.",
+      "bounded_history": [
+        {
+          "commit": "375959c2062dddb103222ff4a7fa29afc853ca74",
+          "finding": "tcscmp.h moved from reactos/lib/sdk/crt/include/internal/tcscmp.h to string/tcscmp.h; no license header in current file"
+        },
+        {
+          "commit": "17dd2f5904692aa457b303108c18935046249895",
+          "finding": "Earlier path first history entry says add missing files; no independent original upstream established by bounded traversal"
+        }
+      ],
+      "root_license_statement": "README.md expressly describes ReactOS code as GPL 2.0 and links COPYING. COPYing final paragraph adds runtime-linking permission. Those texts are acknowledged, not replaced with an assertion that all no-header files are unlicensed."
+    },
+    "musl": {
+      "repository": "https://git.musl-libc.org/cgit/musl",
+      "acquisition_mirror": "https://github.com/ifduyue/musl",
+      "revision": "0784374d561435f7c787a555aeab8ede699ed298",
+      "release": "v1.2.5",
+      "original_algorithm_provenance_status": "COPYRIGHT explicitly covers original no-header files; src/string/strcmp.c has no third-party exception."
+    }
+  },
+  "incorporated_upstream_files": [
+    {
+      "source": "reactos",
+      "path": "sdk/lib/crt/string/strcmp.c",
+      "sha256": "00d99c4a3aae2a4b3383b391ac93d48753b2daaea5f79be4f263c5d475d1502d",
+      "role": "translation_unit",
+      "confirmed_license_identifier": null,
+      "assessment": "No file-level copyright/license notice; root GPLv2 text and special runtime-linking paragraph are present, but sufficient component-specific permission for proposed Forge embedding has not been established."
+    },
+    {
+      "source": "reactos",
+      "path": "sdk/lib/crt/string/tcscmp.h",
+      "sha256": "742bc7dd5e3cea34b044fc73f1b011a3791b3d1b6d32af4ee9debe8dbb5aa59a",
+      "role": "included_algorithm_body",
+      "confirmed_license_identifier": null,
+      "assessment": "Same unresolved file-level grant/origin as strcmp.c; body uses _TCHAR subtraction without explicit unsigned conversion."
+    },
+    {
+      "source": "musl",
+      "path": "src/string/strcmp.c",
+      "sha256": "3e1793ea2dd358e5c884c4dd232083605d0f6775f7ebe19d03d64fe97068a78f",
+      "role": "translation_unit",
+      "confirmed_license_identifier": "MIT",
+      "assessment": "Repository COPYRIGHT explicitly applies standard MIT license and attribution to original files without individual notices."
+    }
+  ],
+  "generated_incorporated_files": [
+    {
+      "path": "headers/string.h",
+      "generator": "leaf_probe.py::STRING_HEADER",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "origin": "Original investigation code",
+      "contents_role": "Only int strcmp(const char *, const char *) declaration; no SDK implementation or inline body"
+    },
+    {
+      "path": "headers/tchar.h",
+      "generator": "leaf_probe.py::TCHAR_HEADER",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "origin": "Original investigation code",
+      "contents_role": "Narrow _TCHAR=char and _tcscmp=strcmp configuration; does not incorporate upstream tchar.h"
+    }
+  ],
+  "implementation_edits": [],
+  "build_adaptations": [
+    "-nostdinc and original minimal declaration headers replace upstream/platform headers",
+    "Explicit -fsigned-char or -funsigned-char selects the probe profile; changes to configuration are not silently represented as a stock upstream build",
+    "Native symbol renamed with -Dstrcmp=rtp_compare for isolated host loading",
+    "Windows component explicitly exports only strcmp, has no automatic entry or lifecycle, and links with /nodefaultlib",
+    "Darwin object compilation uses no Apple SDK and does not link or execute",
+    "No generated tables, assembly, compiler-rt or libgcc implementation is included in the configured leaf artifacts"
+  ],
+  "source_inspected_excluded_files": [
+    {
+      "source": "reactos",
+      "path": "COPYING",
+      "sha256": "5dd08524bb37f07b4a6f548439ffcd8ec0444bc0ae92e0fe929ea70185cdbc62",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/COPYING",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "reactos",
+      "path": "COPYING.LIB",
+      "sha256": "42a43212349af1e133ee4d6c5324f474e79f4214d1a382135a5d78b90c8e88ea",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/COPYING.LIB",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "reactos",
+      "path": "README.md",
+      "sha256": "2bf404b0a4cbb89e1adaad60dceb483901321efe3afa9a45e872e71bfef9d5bd",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/README.md",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "reactos",
+      "path": "sdk/lib/crt/README.txt",
+      "sha256": "3118dcb5e22fce5ed4006988715d8c1db7d1e999352e19c495c6ff73ca4f5646",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/lib/crt/README.txt",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "reactos",
+      "path": "sdk/lib/crt/string/string.cmake",
+      "sha256": "3ec3c3a8fdb64dae980a892e955681edb2a199047c64ea495177c2f09e0ddb09",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/lib/crt/string/string.cmake",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "reactos",
+      "path": "sdk/lib/crt/crt.cmake",
+      "sha256": "d87d2b267c745d1e3fedfeebebdb27e7f7c9ab383a5e78f48b3c5b921d95d242",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/lib/crt/crt.cmake",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "reactos",
+      "path": "sdk/include/crt/tchar.h",
+      "sha256": "40ff1d30bb9fade0068a326e9f4baf891a56e628e6297842c29840a0af02a38a",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/include/crt/tchar.h",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "reactos",
+      "path": "sdk/include/crt/string.h",
+      "sha256": "5af20cc06587f24c07fd350d53eee46c3cd22c3063102eaac5d664fe1a4b6e40",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/include/crt/string.h",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "reactos",
+      "path": "sdk/cmake/gcc.cmake",
+      "sha256": "0cd9d222edde4fcb2eb9fcb4a9898cde14662e7017bb60ac419d58c96cc8fbe9",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/cmake/gcc.cmake",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "reactos",
+      "path": "sdk/cmake/msvc.cmake",
+      "sha256": "f6969c576465b8b1d235a79c5adfab3f83b8e9ab7a2795214df363566f73c832",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/sdk/cmake/msvc.cmake",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "reactos",
+      "path": "toolchain-gcc.cmake",
+      "sha256": "de00cfd1cb5d72f721500f462f6a1c4ac5b9222a5ca53e49e0edba90f9126c7a",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/toolchain-gcc.cmake",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "reactos",
+      "path": "toolchain-clang.cmake",
+      "sha256": "099cd1ce3c4bac04266b6dda624bdac2be71a997936197f00d47ed9c3dc5f9b3",
+      "url": "https://github.com/reactos/reactos/blob/22fb3bb2c1d8196cf501edbb49b3814739f7b016/toolchain-clang.cmake",
+      "role": "build/provenance evidence only; not incorporated in probe"
+    },
+    {
+      "source": "musl",
+      "path": "COPYRIGHT",
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "url": "https://github.com/ifduyue/musl/blob/0784374d561435f7c787a555aeab8ede699ed298/COPYRIGHT",
+      "role": "license evidence and required notice source; not implementation"
+    }
+  ],
+  "link_dependencies": {
+    "windows_provider": [],
+    "darwin_object": [],
+    "native_provider": [],
+    "harness_only": "CPython/ctypes, Linux mmap/mprotect and process host runtime; not incorporated into provider. Native dependencies and undefined symbols are inspected."
+  },
+  "tools": [
+    {
+      "name": "LLVM-mingw",
+      "version": "20240619-ucrt-ubuntu-20.04-x86_64",
+      "archive_sha256": "27d33157cc252c29ad6f777a96a0d94176fea1b534ff09b5071485def143b90e",
+      "role": "Clang 18.1.8, LLD and llvm-readobj; build/inspection only",
+      "terms": "LLVM tools Apache-2.0 WITH LLVM-exception; no bundled MinGW source headers or import/runtime archives incorporated by this header-isolated probe",
+      "output_conditions": "Using a compiler does not grant upstream input-code rights; any injected runtime/code would require a new closure assessment. None is linked in these leaf builds."
+    },
+    {
+      "name": "GCC",
+      "version": "Debian 14.2.0-19",
+      "role": "Native Linux shared-object compiler; build only",
+      "terms": "GPLv3 family; runtime library exception applies to covered runtime files, not an umbrella license for inputs",
+      "output_conditions": "-nostdlib excludes runtime/startup archives; no GCC runtime routines appear in native provider undefined-symbol inspection."
+    },
+    {
+      "name": "GNU ld",
+      "version": "GNU Binutils for Debian 2.44",
+      "role": "GCC native ELF linker; build only",
+      "terms": "GPLv3 family",
+      "output_conditions": "No linker/runtime code intentionally incorporated; native provider has no DT_NEEDED libraries."
+    },
+    {
+      "name": "CPython",
+      "version": "3.12.16",
+      "role": "Research orchestration and independent unsigned-byte oracle; host only",
+      "terms": "PSF-2.0 and distribution notices",
+      "output_conditions": "No Python code/runtime incorporated in provider artifacts."
+    },
+    {
+      "name": "GNU assembler",
+      "version": "GNU Binutils for Debian 2.44",
+      "role": "GCC native assembler; build only",
+      "terms": "GPLv3-or-later",
+      "output_conditions": "No external code linked by assembling generated leaf instructions; provider symbol/dependency inspection still required."
+    }
+  ],
+  "legal_assessment": {
+    "ros-strcmp": {
+      "confirmed_text": [
+        "COPYING contains GPL version 2 text and a final ReactOS runtime-linking exception paragraph",
+        "Both incorporated implementation files lack explicit individual grants/notices",
+        "COPYING.LIB exists but does not itself designate these files LGPL"
+      ],
+      "engineering_assessment": "Do not promote the configured ReactOS component into Forge distribution under the current evidence. The runtime-linking exception is not automatically a permission to relicense or statically AOT-fuse arbitrary extracted code.",
+      "project_policy": "Defer this sourcing route pending component-level origin/grant and integration-form review, independently of semantic qualification.",
+      "requires_legal_advice": [
+        "Scope of the ReactOS exception for extraction, separate native libraries and AOT-derived combinations",
+        "Applicable grant/version for files without individual notices and any historical authorship"
+      ]
+    },
+    "musl-strcmp": {
+      "confirmed_text": [
+        "COPYRIGHT grants MIT terms for the library and explicitly addresses files without individual notices"
+      ],
+      "engineering_assessment": "Retain the source copyright, permission and warranty notices in source and distributed substantial copies; no corresponding-source/relink requirement in this MIT grant.",
+      "project_policy": "First leaf to qualify for a defined Windows strcmp guest contract. Existing adapter stays until native/guest memory effects and exact reference behavior pass.",
+      "requires_legal_advice": [
+        "Only if the final combined port or its other dependencies introduce separate rights questions; this record is not legal certification."
+      ]
+    }
+  },
+  "evidence_links": [
+    "leaf-evidence.json",
+    "leaf.md",
+    "leaf_probe.py"
+  ]
+}
