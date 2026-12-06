@@ -80,6 +80,48 @@ artifact hashes are meaningful across clean builds with the same declared
 configuration. Absolute output paths and runtime addresses are not deterministic
 artifact properties.
 
+## Fresh Windows reference
+
+The bounded [reference script](windows_reference.py) ran successfully in
+[run 47585960386](https://github.com/RecastIR/forge/actions/runs/47585960386),
+job [145880907825](https://github.com/RecastIR/forge/actions/runs/47585960386/job/145880907825),
+against source head `974bdc9dc90e5314474dc10bf013d503d69b3f58`. Its temporary PR
+workflow used Windows Server 2022 and Python 3.12.10. The workflow entry is removed
+from the final `.github` diff; its exact [opt-in recipe](windows-reference-workflow.yml)
+remains here. The capture did not alter Forge CI, reference fixtures or gates.
+
+[windows-reference.json](windows-reference.json) retains the complete textual
+receipt extracted from the job's `RTP1A_WINDOWS_JSON=` line. The uploaded artifact
+is [15960123379](https://github.com/RecastIR/forge/actions/runs/47585960386/artifacts/15960123379),
+with ZIP SHA-256 `d00fc8554276b37335ccb2feb28fef80885969077140c4b27d355012bd57b65f`.
+Only JSON was uploaded; no proprietary DLL or implementation bytes were retained.
+The script verified the actual loaded System32 module path/hash, its file version,
+the resolved export RVA, the OS edition/build and the actual source head.
+
+The script's recorded input hash is for the Windows CRLF worktree. The committed
+LF source has SHA-256 `176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e`;
+its explicitly reconstructed CRLF form has the captured SHA-256
+`72caaf5d9fcf11b8313204b8989cb7ca12df335386cb46796dcea787cf9f9bc3`.
+No semantic code change or output normalization was used to reconcile them.
+
+To compare already built Linux source variants with the retained Windows receipt:
+
+```sh
+python3 -B docs/research/runtime-component-sourcing/compare_windows.py \
+  --artifacts build/tmp/rtp1a/reproduce-leaf \
+  --windows-reference docs/research/runtime-component-sourcing/windows-reference.json \
+  --output build/tmp/rtp1a/reproduce-windows-comparison.json
+```
+
+The [comparison receipt](windows-comparison.json) verifies the source-input vector,
+the entire recorded Windows result digest and every ELF identity before loading
+the source variants. Raw musl and unsigned ReactOS differ from the Windows return
+values on 64,797 cases; explicitly sign-normalized results match the complete
+recorded vector. This is a bounded algorithm/result finding. Faults, errno, last
+error, provider Windows execution, other CRT families and Forge/Darwin integration
+remain unqualified. The original local leaf receipt keeps its original stage
+statuses; this new Windows receipt is separate evidence.
+
 ## Observations and verification
 
 | Check | Result and scope |
@@ -88,6 +130,7 @@ artifact properties.
 | Probe B and clean replay | Passed for both pinned implementation revisions; ordinary/failure/lifecycle observations and provider object/PE hashes match. |
 | ASan/UBSan | Passed for the provider source and both table host harnesses with LSan disabled; earlier LSan fatal attempt retained. |
 | External-artifact replay | Passed; copied digests, actual machines/exports and architectural outcomes match. A mislabeled x64 file supplied under the ARM64 control name is rejected by the research input validator. This is not a production resolver test. |
+| Windows legacy `strcmp` capture and source comparison | Passed; 65,590 valid-string observations, exact system/runtime/source identity, raw result differences retained, complete sign-normalized vector agreement for musl and unsigned ReactOS. |
 | JSON, Python syntax, local links and whitespace | Checked before publication; exact final results are reported with the PR head. |
 | `make format-check` | Blocked locally: `cmake` is unavailable (`make` exits 2 after command error 127). |
 | `make lint` | Blocked locally: the required `build/lint` environment is not provisioned; workflow prints the exact `make provision PRESET=lint` prerequisite. |
@@ -97,8 +140,9 @@ The ordinary hosted Forge workflow runs its existing Windows/Wine/macOS/quality
 checks. It does **not** automatically execute these opt-in research scripts.
 Report its final-head results separately from this probe coverage. A passing
 ordinary Windows job is not a fresh reference receipt for the new source
-components. New research reference captures, if present, identify their own
-producing head, environment and run.
+components. The dedicated research reference above identifies its own producing
+head, environment and run. Its original script and recipe are unchanged at the
+final head; the final ordinary CI run does not repeat that opt-in capture.
 
 ## Review and scope
 

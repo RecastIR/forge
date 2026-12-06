@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "probe": "RTP.1a source-to-Windows vector comparison",
+  "status": "passed",
+  "producer": {
+    "script": "/workspace/scratch/a8890735f97d/forge/docs/research/runtime-component-sourcing/compare_windows.py",
+    "script_sha256": "ddee48bde368c8a38b553a9c0e9223b3dd36126324c7cf79b30d7600b2fc3982",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "docs/research/runtime-component-sourcing/compare_windows.py",
+      "--artifacts",
+      "build/tmp/rtp1a/leaf-final",
+      "--windows-reference",
+      "docs/research/runtime-component-sourcing/windows-reference.json",
+      "--output",
+      "build/tmp/rtp1a/windows-comparison-final.json"
+    ],
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "reference": {
+    "path": "/workspace/scratch/a8890735f97d/forge/docs/research/runtime-component-sourcing/windows-reference.json",
+    "sha256": "2779c58088443e4ce681447688b7d9883e05f1f96a96d6349cde856477c5ca35",
+    "run_id": "47585960386",
+    "source_commit": "974bdc9dc90e5314474dc10bf013d503d69b3f58",
+    "script_byte_forms": {
+      "local_bytes": "176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e",
+      "crlf_checkout_of_local_lf_source": "72caaf5d9fcf11b8313204b8989cb7ca12df335386cb46796dcea787cf9f9bc3"
+    },
+    "matched_script_byte_forms": [
+      "crlf_checkout_of_local_lf_source"
+    ],
+    "line_ending_rule": "Exact bytes or the explicitly recorded LF-to-CRLF checkout representation; original receipt preserved"
+  },
+  "leaf_evidence": {
+    "path": "/workspace/scratch/a8890735f97d/forge/docs/research/runtime-component-sourcing/leaf-evidence.json",
+    "sha256": "566e68c197f22a86a7f959d4bd01bd9ead5a9157338d5b6ed21981d3043cdbea"
+  },
+  "reference_reconstruction": {
+    "cases": 65590,
+    "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+    "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+    "rule": "sign of first unequal unsigned-byte difference",
+    "captured_windows_vector_digest_matches": true
+  },
+  "variants": {
+    "musl": {
+      "artifact": {
+        "path": "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/musl.so",
+        "sha256": "2ceca1d73783002c5e8ebc422619a5d764ba78d436abc3d4d959faf349b513db"
+      },
+      "raw": {
+        "cases": 65590,
+        "single_byte_cases": 65536,
+        "sign_mismatches": 0,
+        "exact_mismatches": 0,
+        "mismatch_examples": [],
+        "representative_values": {
+          "a_vs_z": -25,
+          "z_vs_a": 25,
+          "empty_vs_0x80": -128,
+          "0x80_vs_empty": 128,
+          "0xff_vs_0x01": 254,
+          "identical": 0
+        },
+        "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+        "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+        "unsigned_difference_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+        "input_digest_encoding": "For each ordered pair: LE uint32 byte length then bytes, left then right",
+        "result_digest_encoding": "65,590 ordered LE int32 return values; representative calls excluded",
+        "comparison_rule": "Sign and exact unsigned-byte difference reported separately; exact nonzero magnitude is not assumed by the documented sign contract"
+      },
+      "sign_normalized": {
+        "cases": 65590,
+        "single_byte_cases": 65536,
+        "sign_mismatches": 0,
+        "exact_mismatches": 64797,
+        "mismatch_examples": [
+          {
+            "left_hex": "0000",
+            "right_hex": "0200",
+            "actual": -1,
+            "unsigned_difference": -2
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "0300",
+            "actual": -1,
+            "unsigned_difference": -3
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "0400",
+            "actual": -1,
+            "unsigned_difference": -4
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "0500",
+            "actual": -1,
+            "unsigned_difference": -5
+          }
+        ],
+        "representative_values": {
+          "a_vs_z": -1,
+          "z_vs_a": 1,
+          "empty_vs_0x80": -1,
+          "0x80_vs_empty": 1,
+          "0xff_vs_0x01": 1,
+          "identical": 0
+        },
+        "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+        "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+        "unsigned_difference_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+        "input_digest_encoding": "For each ordered pair: LE uint32 byte length then bytes, left then right",
+        "result_digest_encoding": "65,590 ordered LE int32 return values; representative calls excluded",
+        "comparison_rule": "Sign and exact unsigned-byte difference reported separately; exact nonzero magnitude is not assumed by the documented sign contract"
+      },
+      "raw_exact_mismatches_with_windows": 64797,
+      "normalized_exact_mismatches_with_windows": 0,
+      "raw_vector_matches_windows": false,
+      "normalized_vector_matches_windows": true
+    },
+    "reactos_unsigned": {
+      "artifact": {
+        "path": "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_unsigned.so",
+        "sha256": "bbc758b75dc3e95312cb6a5d43018a70648eb7e14bb6cf91050909fe46cacfec"
+      },
+      "raw": {
+        "cases": 65590,
+        "single_byte_cases": 65536,
+        "sign_mismatches": 0,
+        "exact_mismatches": 0,
+        "mismatch_examples": [],
+        "representative_values": {
+          "a_vs_z": -25,
+          "z_vs_a": 25,
+          "empty_vs_0x80": -128,
+          "0x80_vs_empty": 128,
+          "0xff_vs_0x01": 254,
+          "identical": 0
+        },
+        "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+        "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+        "unsigned_difference_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+        "input_digest_encoding": "For each ordered pair: LE uint32 byte length then bytes, left then right",
+        "result_digest_encoding": "65,590 ordered LE int32 return values; representative calls excluded",
+        "comparison_rule": "Sign and exact unsigned-byte difference reported separately; exact nonzero magnitude is not assumed by the documented sign contract"
+      },
+      "sign_normalized": {
+        "cases": 65590,
+        "single_byte_cases": 65536,
+        "sign_mismatches": 0,
+        "exact_mismatches": 64797,
+        "mismatch_examples": [
+          {
+            "left_hex": "0000",
+            "right_hex": "0200",
+            "actual": -1,
+            "unsigned_difference": -2
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "0300",
+            "actual": -1,
+            "unsigned_difference": -3
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "0400",
+            "actual": -1,
+            "unsigned_difference": -4
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "0500",
+            "actual": -1,
+            "unsigned_difference": -5
+          }
+        ],
+        "representative_values": {
+          "a_vs_z": -1,
+          "z_vs_a": 1,
+          "empty_vs_0x80": -1,
+          "0x80_vs_empty": 1,
+          "0xff_vs_0x01": 1,
+          "identical": 0
+        },
+        "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+        "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+        "unsigned_difference_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+        "input_digest_encoding": "For each ordered pair: LE uint32 byte length then bytes, left then right",
+        "result_digest_encoding": "65,590 ordered LE int32 return values; representative calls excluded",
+        "comparison_rule": "Sign and exact unsigned-byte difference reported separately; exact nonzero magnitude is not assumed by the documented sign contract"
+      },
+      "raw_exact_mismatches_with_windows": 64797,
+      "normalized_exact_mismatches_with_windows": 0,
+      "raw_vector_matches_windows": false,
+      "normalized_vector_matches_windows": true
+    },
+    "reactos_signed": {
+      "artifact": {
+        "path": "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/leaf-final/reactos_signed.so",
+        "sha256": "7447ed36480bc6a527930636d44a20110ddc1a639f0e3f71e04c2b949c48bdf0"
+      },
+      "raw": {
+        "cases": 65590,
+        "single_byte_cases": 65536,
+        "sign_mismatches": 32786,
+        "exact_mismatches": 32786,
+        "mismatch_examples": [
+          {
+            "left_hex": "0000",
+            "right_hex": "8000",
+            "actual": 128,
+            "unsigned_difference": -128
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "8100",
+            "actual": 127,
+            "unsigned_difference": -129
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "8200",
+            "actual": 126,
+            "unsigned_difference": -130
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "8300",
+            "actual": 125,
+            "unsigned_difference": -131
+          }
+        ],
+        "representative_values": {
+          "a_vs_z": -25,
+          "z_vs_a": 25,
+          "empty_vs_0x80": 128,
+          "0x80_vs_empty": -128,
+          "0xff_vs_0x01": -2,
+          "identical": 0
+        },
+        "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+        "result_vector_sha256": "644af8ae8ae665bf704f1bdb8964a9a3fe0cddbae7025632f9fb095a5b502f17",
+        "unsigned_difference_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+        "input_digest_encoding": "For each ordered pair: LE uint32 byte length then bytes, left then right",
+        "result_digest_encoding": "65,590 ordered LE int32 return values; representative calls excluded",
+        "comparison_rule": "Sign and exact unsigned-byte difference reported separately; exact nonzero magnitude is not assumed by the documented sign contract"
+      },
+      "sign_normalized": {
+        "cases": 65590,
+        "single_byte_cases": 65536,
+        "sign_mismatches": 32786,
+        "exact_mismatches": 64808,
+        "mismatch_examples": [
+          {
+            "left_hex": "0000",
+            "right_hex": "0200",
+            "actual": -1,
+            "unsigned_difference": -2
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "0300",
+            "actual": -1,
+            "unsigned_difference": -3
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "0400",
+            "actual": -1,
+            "unsigned_difference": -4
+          },
+          {
+            "left_hex": "0000",
+            "right_hex": "0500",
+            "actual": -1,
+            "unsigned_difference": -5
+          }
+        ],
+        "representative_values": {
+          "a_vs_z": -1,
+          "z_vs_a": 1,
+          "empty_vs_0x80": 1,
+          "0x80_vs_empty": -1,
+          "0xff_vs_0x01": -1,
+          "identical": 0
+        },
+        "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+        "result_vector_sha256": "6818d01cc20f2469972124dea334620182767ec3430d5c566a730a60d8999917",
+        "unsigned_difference_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+        "input_digest_encoding": "For each ordered pair: LE uint32 byte length then bytes, left then right",
+        "result_digest_encoding": "65,590 ordered LE int32 return values; representative calls excluded",
+        "comparison_rule": "Sign and exact unsigned-byte difference reported separately; exact nonzero magnitude is not assumed by the documented sign contract"
+      },
+      "raw_exact_mismatches_with_windows": 64808,
+      "normalized_exact_mismatches_with_windows": 32786,
+      "raw_vector_matches_windows": false,
+      "normalized_vector_matches_windows": false
+    }
+  },
+  "limits": [
+    "Native ELF functions executed on Linux host buffers only",
+    "No provider DLL executed on Windows or through Forge",
+    "Per-case Windows sequence reconstructed only after exact captured-vector digest equality",
+    "Normalization is a tested result adapter, not a committed production replacement",
+    "Return-value corpus only; no guest faults, errno, last error, Darwin or concurrent-memory qualification"
+  ]
+}

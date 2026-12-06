@@ -30,7 +30,7 @@ build configurations remain in [leaf evidence](leaf-evidence.json).
 | Selection input | A future qualified composition chooses its locked artifact | An explicit path and expected digest choose one artifact before defaults are considered |
 | Observed artifact | Windows AMD64 PE32+ component exporting `strcmp` | Separately inspected Windows AMD64 PE32+ component exporting `strcmp` |
 | Ownership | No allocator, FILE, locale, callback registry or mutable CRT data claimed by this leaf | Same bounded absence of state; adding exports/dependencies requires another closure assessment |
-| Compatibility | Would require exact return-value, access/fault and reference-platform qualification | Unverified behavior remains visible, including signedness and exact-return questions |
+| Compatibility | Requires the measured legacy return normalization plus remaining access/fault/error qualification | Unverified behavior remains visible, including configured signedness and the measured raw exact-return mismatch |
 | Licensing | Link to source-closure notices and reviewed distribution route | Link to the external artifact's provenance; ReactOS notice/exception questions remain unresolved |
 | Present execution | Blocked: no provider selection/multi-image execution, and qualification is unfinished | Blocked by the same execution capabilities, independently of provenance/qualification status |
 

@@ -60,6 +60,7 @@ shortlist-only; no complete licensing or dependency audit is claimed for them.
 | --- | --- |
 | [Leaf closure and provenance](runtime-component-sourcing/provenance-leaf.json) | Exact ReactOS/musl files, notices, experimental headers/configurations and build-only inputs |
 | [Leaf evidence](runtime-component-sourcing/leaf-evidence.json) and [reproducer](runtime-component-sourcing/leaf_probe.py) | New Probe A compilation, host observations and PE/Mach-O inspection |
+| [Windows reference](runtime-component-sourcing/windows-reference.json) and [comparison](runtime-component-sourcing/windows-comparison.json) | Fresh legacy MSVCRT return values and the matching source corpus; the component DLLs were not executed on Windows |
 | [Stateful closure and provenance](runtime-component-sourcing/provenance-stateful.json) | Exact implementation, actual included headers, import archive, upstream-update comparison and terms |
 | [Stateful evidence](runtime-component-sourcing/stateful-evidence.json) and [reproducer](runtime-component-sourcing/stateful_probe.py) | New Probe B lifecycle/build observations and attempts |
 | [External evidence](runtime-component-sourcing/external-evidence.json) and [reproducer](runtime-component-sourcing/external_probe.py) | Copies of actual artifacts and independent PE inspection; no provider resolver |
@@ -145,6 +146,19 @@ preserved error state and fault behavior are observable. The chosen scalar
 comparison has no Unicode, codepage or locale-table dependency; that conclusion
 does not extend to case-insensitive or wide-character helpers.
 
+**Fresh Windows reference:** the same 65,590 valid-string cases were run against
+the actual loaded system MSVCRT on the repository's Windows Server 2022 runner.
+The Windows results agree in sign with musl and unsigned ReactOS, but differ in
+exact magnitude from the unsigned-subtraction oracle on **64,797 cases**.
+For example, Windows returns `-1` for `"a"` versus `"z"`, while those source
+implementations return `-25`. This supports the existing Forge normalization for
+this corpus and makes **raw source substitution unsuitable for this exact legacy
+result profile**. Sign normalization is a candidate adaptation, subject to the
+remaining memory/fault/error qualification. No original source expectation or
+production implementation was changed to obtain agreement.
+[Reference run](https://github.com/RecastIR/forge/actions/runs/47585960386)
+and [source comparison](runtime-component-sourcing/windows-comparison.json)
+
 **Native source route:** use authorized host-owned data or an explicitly qualified
 guest-memory bridge. Casting a guest VA to `char *` is invalid. Copying both full
 strings before comparing is also not automatically faithful: it can touch bytes
@@ -216,8 +230,9 @@ are observable. [Legacy references](../../tests/differential/fixtures/startup/te
 The linked receipts contain source hashes, toolchain identities, commands, flags,
 inputs, artifact sizes/digests and execution environments. The experimental PE
 producer is LLVM-mingw 20240619 / Clang 18.1.8, distinct from Forge's required
-LLVM 23.1.5. Native observations come from Linux x86_64. Compilation for a target
-does not constitute running on that target.
+LLVM 23.1.5. Source-provider execution observations come from Linux x86_64;
+the supplementary reference calls the installed legacy DLL on Windows x64.
+Compilation for a target does not constitute running on that target.
 
 | Stage | Probe A: leaf closure | Probe B: table closure |
 | --- | --- | --- |
@@ -225,7 +240,8 @@ does not constitute running on that target.
 | Native host execution | **Passed as a comparison experiment**: musl and unsigned ReactOS agree with the independent oracle; signed ReactOS yields recorded counterexamples | **Passed** for ordinary/failure/lifecycle/independent-table scenarios; additional provider-specific reentry behavior characterized |
 | Windows x64 component build and PE inspection | **Passed**: separate single-export DLLs, no imports or automatic initialization roots | **Passed**: complete three-operation DLL with five retained MSVCRT imports and unwind records |
 | Additional target | Darwin ARM64 object compilation/inspection and a Windows ARM64 wrong-machine control **passed** | No additional execution platform qualified |
-| New Windows or Wine reference execution | **Not run**: no local reference execution environment | **Not run**: historical legacy references and current API documentation are separate evidence |
+| New Windows reference execution | **Passed capture/comparison**: loaded legacy MSVCRT, exact DLL/OS/source identities and 65,590 valid-string cases. Source-return differences retained; no component DLL executed | **Not run**: historical legacy references and current table API documentation are separate evidence |
+| New Wine reference execution | **Not run** | **Not run** |
 | Forge translation | **Blocked/not run**: no local built CLI; source also rejects DLL lifting | **Blocked/not run** for the same reason, plus state/callback/import qualification remains |
 | Native macOS ARM64 execution | **Not run**: this is a Linux host | **Not run** |
 
@@ -267,8 +283,10 @@ interchangeable version numbers. A Wine version-reporting override would not
 establish a matching Windows behavioral implementation.
 
 For `strcmp`, unsigned byte ordering and NUL termination are a stable comparison
-target for the bounded contract. Exact nonzero integers, over-reads/fault order,
-target optimizations and implementation selection still need qualification. One
+target for the bounded contract. The new legacy Windows corpus establishes
+specific normalized return values; exact behavior outside that corpus,
+over-reads/fault order, target optimizations and other runtime implementations
+still need qualification. One
 source implementation could serve several profiles only after those observable
 requirements are shown compatible. The signedness result is a **provider build
 configuration** difference, not a Windows-generation difference. Wide strings,
@@ -284,16 +302,19 @@ be pinned; its behavior cannot be assigned to every legacy or modern CRT.
 The existing initial Windows oracle remains the repository's recorded **Windows
 Server 2022 build 20348**, system MSVCRT **7.0.20348.5756**, DLL SHA-256
 `dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e`.
-Those are historical legacy termination/stream observations, not new tests of
-the selected source components. The exact environment and producer identities
-remain in the [existing termination archive](../../tests/differential/fixtures/startup/termination/README.md)
+The new `strcmp` capture observes that same DLL digest/version on runner image
+`20261129.381.1`, OS revision `20348.5870`, using Python 3.12.10 at source commit
+`974bdc9dc90e5314474dc10bf013d503d69b3f58`. This is new reference execution;
+the earlier termination/stream observations remain historical. Their exact
+environment and producer identities remain in the
+[existing termination archive](../../tests/differential/fixtures/startup/termination/README.md)
 and [Windows metadata](../../tests/differential/fixtures/startup/amsg-exit/windows-observations.json).
 Wine 8 observations remain separately identified.
 
 A modern table-contract comparison would justify one additional exact runtime
-environment because it addresses a concrete family/layout/lifecycle question.
-No such environment was available here. Do not turn that absence into a Windows
-generation support claim or broaden the immediate task into an OS matrix.
+environment once RTP.2b chooses its target family/layout and reference driver.
+That comparison was not performed; the fresh legacy `strcmp` capture does not
+qualify the table APIs. No additional OS generation or runtime family is claimed.
 
 ## Licensing: findings, routes and unresolved questions
 
@@ -373,7 +394,7 @@ or eliminate upstream-update review. [Update evidence and limits](runtime-compon
 
 | Existing task | Consumer, prerequisite and smallest reviewable scope | Acceptance / recommended model |
 | --- | --- | --- |
-| **RTP.2a — comparative leaf qualification** | Use `musl-strcmp` against the existing `crtStrcmp` boundary. Prepare Windows/Wine/source cases now; optimize native borrowing only after MEM.2b. Keep the separate FP comparison already required by RTP.1. | Exact integers versus sign, high bytes, first-difference/NUL boundaries, faults/access order, error preservation and negative substitutions; independent receipts. Decide source reuse, retain adapter or defer. **GPT-6.2 Sol, high** for fixtures; **Astra, high** for semantic review. |
+| **RTP.2a — comparative leaf qualification** | Use `musl-strcmp` against the existing `crtStrcmp` boundary, carrying forward the new Windows return corpus and required normalization. Extend memory/fault/error and independent Wine evidence; optimize native borrowing only after MEM.2b. Keep the separate FP comparison already required by RTP.1. | Exact integers versus sign, high bytes, first-difference/NUL boundaries, faults/access order, error preservation and negative substitutions; independent receipts. Decide source reuse, retain adapter or defer. **GPT-6.2 Sol, high** for fixtures; **Astra, high** for semantic review. |
 | **RTP.2b — stateful qualification** | Use `mingw-onexit` as one complete named table contract. First settle the intended CRT/export/layout profile and source/compiler assumptions; reuse existing legacy references as a contrast. Host/source/reference work can start now; guest execution waits for admitted callbacks and required image support. | Initialization/reinitialization, allocation failure/rollback, reentry, terminal callback effects and distinct instances; explicitly reject mixed owners. Do not replace legacy cleanup based on similar names. **GPT-6.2 Astra, high**. |
 | **RTP.2c — reproducible provider build** | Consumer is an accepted RTP.2a/b candidate. Turn this opt-in recipe/closure into a locked build only after its behavioral and rights disposition is established. | Two clean artifact builds, source/config/toolchain digests, imports/exports/data/init roots, notices, dependency provenance and an update rehearsal; no ordinary-build downloads. **GPT-6.2 Sol, high**. |
 | **RTP.3 — provider architecture specification** | Consume the two real routes and external-artifact walkthrough plus stable MEM ownership contracts. Specify the smallest metadata and binding/lifecycle boundary. | Existing signature authority reused; distinct runtime occurrences, data/function identity, explicit selection conflicts/failures, separate technical/behavior/rights status, no silent fallback. Documentation PR, no registry/loader implementation. **GPT-6.2 Astra, high**. |
@@ -391,6 +412,9 @@ fixtures own and release their host mappings. No guest address is dereferenced
 by native source. Linux guard pages exercise selected host over-read boundaries,
 not Forge's guest resolver or Darwin VM behavior. Native source is trusted host
 code and is not sandboxed by this investigation.
+The Windows reference likewise borrows valid host-owned buffers and holds the
+verified system module live across its calls; it exercises return values only,
+without guard faults, error-state, concurrency or guest execution claims.
 
 Stateful probes give each table one allocator/release authority and track active
 and detached allocations across callbacks. Callbacks borrow that host state;
