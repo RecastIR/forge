@@ -3,6 +3,7 @@
 
 #include "model.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -42,6 +43,10 @@ namespace forge::research {
         // The parts of [first, first + count) that are present, and the parts that are absent.
         std::vector<PageRun> present(uint64_t first, uint64_t count) const;
         std::vector<PageRun> absent(uint64_t first, uint64_t count) const;
+        // Calls visit once for each part that present would return, in the same order. It
+        // allocates nothing, so a transaction can use it after it has begun to change state.
+        template <typename Visit>
+        void forEachPresent(uint64_t first, uint64_t count, Visit &&visit) const;
 
         std::span<const Run> all() const { return runs; }
 
@@ -56,6 +61,33 @@ namespace forge::research {
 
         std::vector<Run> runs;
     };
+
+    // Runs with different values can touch, so adjacent pieces are merged before visiting.
+    template <typename Visit>
+    void PageRuns::forEachPresent(uint64_t first, uint64_t count, Visit &&visit) const {
+        const uint64_t end = first + count;
+        PageRun pending{first, 0};
+
+        for (auto run = firstEndingAfter(first); run != runs.end() && run->first < end; ++run) {
+            const uint64_t from = std::max(run->first, first);
+            const uint64_t to = std::min(run->end(), end);
+
+            if (pending.count != 0 && pending.first + pending.count == from) {
+                pending.count += to - from;
+                continue;
+            }
+
+            if (pending.count != 0) {
+                visit(pending);
+            }
+
+            pending = {from, to - from};
+        }
+
+        if (pending.count != 0) {
+            visit(pending);
+        }
+    }
 } // namespace forge::research
 
 #endif

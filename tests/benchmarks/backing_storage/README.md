@@ -18,6 +18,7 @@ It is informational. `backing_storage_bench` is `EXCLUDE_FROM_ALL`, is not regis
 | `chunk_store.*`, `arena_store.*`, `range_store.*` | The candidates |
 | `candidates.*` | Candidate catalog and construction |
 | `host_memory.*` | The only code that allocates, maps, protects, advises or reads host statistics; also failure injection and sanitizer poisoning |
+| `allocation_failure.*` | Replaced global allocation functions that let verification fail ordinary allocations, such as bookkeeping growth, deterministically |
 | `reference_model.*` | Independent per-page reference with its own byte arrays |
 | `traces.*` | Scripted conformance scenarios, seeded traces and rebasing |
 | `verify.*` | Lockstep comparison, properties, failure injection and negative controls |
@@ -42,7 +43,7 @@ Reclamation modes are `retain`, `madv-free`, `madv-free-reusable` and `madv-dont
 
 ## Conformance
 
-`--verify` replays every scripted and seeded trace on every candidate in lockstep with the reference model. Each replay also checks native congruence, the store's accounting and that no native acquisition outlives the store. Separate properties cover a sparse reservation, injected commit and reservation failures, a mapping the host cannot satisfy and guest pages that share a host page. It also replays the traces on five verification-only variants of the mapped candidates, named `<candidate>+<mode>`, so each reclamation mode is checked for correctness and not only observed.
+`--verify` replays every scripted and seeded trace on every candidate in lockstep with the reference model. Each replay also checks native congruence, the store's accounting and that no native acquisition outlives the store. Separate properties cover a sparse reservation, injected commit, recommit and reservation failures, a mapping the host cannot satisfy and guest pages that share a host page. Allocation-failure properties fail every ordinary allocation of a reservation, a commit, a recommit of decommitted pages and a decommit in turn, and require each to change nothing. It also replays the traces on five verification-only variants of the mapped candidates, named `<candidate>+<mode>`, so each reclamation mode is checked for correctness and not only observed.
 
 Six negative controls each plant one defect and must be detected: stale bytes after recommit, access that follows retained storage, a recycled identity, a span that ignores placement, partial publication after a failed commit, and host advice on a host page that still holds a committed guest page.
 

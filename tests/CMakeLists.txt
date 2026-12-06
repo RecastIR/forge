@@ -96,6 +96,7 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   # by default or registered with CTest. Stores stay in their own translation units without
   # LTO, so every candidate is reached through the same out-of-line store interface.
   add_executable(backing_storage_bench EXCLUDE_FROM_ALL
+    benchmarks/backing_storage/allocation_failure.cpp
     benchmarks/backing_storage/arena_store.cpp benchmarks/backing_storage/candidates.cpp
     benchmarks/backing_storage/chunk_store.cpp benchmarks/backing_storage/guest_space.cpp
     benchmarks/backing_storage/host_memory.cpp benchmarks/backing_storage/main.cpp

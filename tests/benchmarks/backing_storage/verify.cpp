@@ -1,6 +1,7 @@
 #include "verify.h"
 
 #include "../research/json_line.h"
+#include "allocation_failure.h"
 #include "candidates.h"
 #include "guest_space.h"
 #include "reference_model.h"
@@ -9,6 +10,7 @@
 #include <cstring>
 #include <map>
 #include <memory>
+#include <new>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -565,20 +567,78 @@ namespace forge::research {
             return finding.passed;
         }
 
-        // The state before a multi-page commit over a partly committed range.
-        constexpr uint64_t transactionPages = 1024;
-        constexpr uint64_t targetPages = 600;
+        // --- Failed transactions ----------------------------------------------------------
 
-        void prepareTransaction(Subject &subject, ReferenceModel &reference, Finding &finding) {
-            const std::vector<Op> setup{
-                {OpKind::Reserve, lowBase, transactionPages * guestPage},
+        // One mutation to fail, and the operations that set up the state before it.
+        struct Transaction {
+            std::string_view name;
+            std::vector<Op> setup;
+            Op target;
+        };
+
+        // A multi-page commit over a partly committed range. Three disjoint runs need backing.
+        Transaction partialCommit() {
+            constexpr uint64_t reservedPages = 1024;
+            constexpr uint64_t targetPages = 600;
+            std::vector<Op> setup{
+                {OpKind::Reserve, lowBase, reservedPages * guestPage},
                 {OpKind::Commit, lowBase + 4 * guestPage, 4 * guestPage, readWrite},
                 {OpKind::Store, lowBase + 4 * guestPage, 0, 0, 8, 0x0102030405060708ULL},
                 {OpKind::Store, lowBase + 8 * guestPage - 8, 0, 0, 8, 0x1112131415161718ULL},
                 {OpKind::Commit, lowBase + 20 * guestPage, 2 * guestPage, readAccess},
             };
+            const Op target{OpKind::Commit, lowBase, targetPages * guestPage, readWrite};
+            return {"commit", std::move(setup), target};
+        }
 
-            for (const Op &op : setup) {
+        // Every page of [0, 64) committed and marked at both ends, then decommitted in four
+        // disjoint holes, with [56, 64) made read-only. With a host page of four guest pages,
+        // the holes at 9 and 21 share host pages with committed neighbors and the holes at 16
+        // and 40 cover whole host pages.
+        std::vector<Op> holedSetup() {
+            std::vector<Op> setup{
+                {OpKind::Reserve, lowBase, 128 * guestPage},
+                {OpKind::Commit, lowBase, 64 * guestPage, readWrite},
+            };
+
+            for (uint64_t page = 0; page < 64; ++page) {
+                const uint64_t address = lowBase + page * guestPage;
+                setup.push_back({OpKind::Store, address, 0, 0, 8, 0xa500000000000000ULL | page});
+                setup.push_back({OpKind::Store, address + guestPage - 8, 0, 0, 8,
+                                 0x5a00000000000000ULL | page});
+            }
+
+            for (const PageRun hole :
+                 {PageRun{9, 2}, PageRun{16, 4}, PageRun{21, 2}, PageRun{40, 8}}) {
+                setup.push_back(
+                    {OpKind::Decommit, lowBase + hole.first * guestPage, hole.count * guestPage});
+            }
+
+            setup.push_back({OpKind::Protect, lowBase + 56 * guestPage, 8 * guestPage, readAccess});
+            return setup;
+        }
+
+        // Recommit the four holes in one commit over [8, 52). The recommitted pages must read
+        // zero, and the committed pages around them keep their bytes and permissions.
+        Transaction recommit() {
+            const Op target{OpKind::Commit, lowBase + 8 * guestPage, 44 * guestPage, readWrite};
+            return {"recommit", holedSetup(), target};
+        }
+
+        // Decommit [8, 52) around the holes, which retires five disjoint committed runs.
+        Transaction holedDecommit() {
+            const Op target{OpKind::Decommit, lowBase + 8 * guestPage, 44 * guestPage};
+            return {"decommit", holedSetup(), target};
+        }
+
+        Transaction reservation() {
+            const Op target{OpKind::Reserve, lowBase, 128 * guestPage};
+            return {"reserve", {}, target};
+        }
+
+        void prepare(const Transaction &transaction, Subject &subject, ReferenceModel &reference,
+                     Finding &finding) {
+            for (const Op &op : transaction.setup) {
                 const Outcome actual = subject.apply(op, reference, finding);
 
                 if (!(actual == applyReference(reference, op))) {
@@ -608,50 +668,97 @@ namespace forge::research {
             return result;
         }
 
-        // Fail the commit at one fallible step. Nothing may be published, nothing staged may
-        // remain, and the same commit must then succeed.
-        Finding injectFailure(std::string_view candidate, Defect defect, uint64_t failAt) {
+        // A fallible host step, or an ordinary allocation such as bookkeeping growth.
+        enum class Injection : uint8_t { HostStep, Allocation };
+
+        void inject(Subject &subject, Injection injection, uint64_t failAt) {
+            if (injection == Injection::HostStep) {
+                subject.host.failAfter(failAt);
+            } else {
+                failAllocationAfter(failAt);
+            }
+        }
+
+        void stopInjecting(Subject &subject) {
+            subject.host.neverFail();
+            neverFailAllocation();
+        }
+
+        // The target under injection. An allocation failure that escapes the guest space is
+        // reported as an outcome no operation returns.
+        Outcome applyInjected(Subject &subject, const Transaction &transaction,
+                              const ReferenceModel &reference, Finding &finding,
+                              Injection injection, uint64_t failAt) {
+            Outcome outcome = statusOnly(Status::Fault);
+            inject(subject, injection, failAt);
+
+            try {
+                outcome = subject.apply(transaction.target, reference, finding);
+            } catch (const std::bad_alloc &) {
+                // Recording the finding allocates, so the injection stops first.
+                stopInjecting(subject);
+                finding.fail("an allocation failure escaped the guest space");
+            }
+
+            stopInjecting(subject);
+            return outcome;
+        }
+
+        // Fail the target at one fallible step. Nothing may be published, nothing staged may
+        // remain, and the same target must then succeed.
+        Finding injectFailure(std::string_view candidate, Defect defect,
+                              const Transaction &transaction, Injection injection,
+                              uint64_t failAt) {
             Finding finding;
             ReferenceModel reference;
             Subject subject(candidate, defect, StoreDefect::None);
-            const Op target{OpKind::Commit, lowBase, targetPages * guestPage, readWrite};
-            prepareTransaction(subject, reference, finding);
+            prepare(transaction, subject, reference, finding);
             const Snapshot before = snapshot(subject);
-            subject.host.failAfter(failAt);
-            const Status status = subject.space->commit(target.address, target.size, readWrite);
-            subject.host.neverFail();
+            const Outcome failed =
+                applyInjected(subject, transaction, reference, finding, injection, failAt);
 
-            if (status != Status::HostFailure) {
-                finding.fail("the commit did not report the injected host failure");
+            if (!(failed == statusOnly(Status::HostFailure))) {
+                finding.fail("the " + std::string(transaction.name) +
+                             " did not report the injected failure");
             }
 
             if (!(snapshot(subject) == before)) {
-                finding.fail("accounting changed across a failed commit");
+                finding.fail("accounting changed across a failed " + std::string(transaction.name));
             }
 
             subject.compareState(reference, finding);
             subject.checkAccounting(reference, finding);
-            const Outcome retried = subject.apply(target, reference, finding);
+            const Outcome retried = subject.apply(transaction.target, reference, finding);
 
-            if (!(retried == applyReference(reference, target))) {
-                finding.fail("the commit did not succeed after the failure was removed");
+            if (!(retried == applyReference(reference, transaction.target))) {
+                finding.fail("the " + std::string(transaction.name) +
+                             " did not succeed after the failure was removed");
             }
 
             subject.compareState(reference, finding);
+            subject.checkAccounting(reference, finding);
             subject.tearDown(finding);
             return finding;
         }
 
-        // How many fallible host steps the target commit takes for this candidate.
-        uint64_t fallibleSteps(std::string_view candidate) {
+        // How many fallible steps of one kind the target takes for this candidate.
+        uint64_t fallibleSteps(std::string_view candidate, const Transaction &transaction,
+                               Injection injection) {
             Finding finding;
             ReferenceModel reference;
             Subject subject(candidate, Defect::None, StoreDefect::None);
-            prepareTransaction(subject, reference, finding);
+            prepare(transaction, subject, reference, finding);
             const uint64_t before = subject.host.counters().fallibleSteps;
+            const Outcome outcome =
+                applyInjected(subject, transaction, reference, finding, injection, UINT64_MAX);
+            const uint64_t allocations = allocationsSinceArmed();
 
-            if (subject.space->commit(lowBase, targetPages * guestPage, readWrite) != Status::Ok) {
-                throw std::logic_error("the transaction target does not commit");
+            if (!finding.passed || !(outcome == applyReference(reference, transaction.target))) {
+                throw std::logic_error("the transaction target does not succeed");
+            }
+
+            if (injection == Injection::Allocation) {
+                return allocations;
             }
 
             return subject.host.counters().fallibleSteps - before;
@@ -678,8 +785,31 @@ namespace forge::research {
             return finding;
         }
 
+        // Fail the first, middle and last fallible host step of the target.
+        bool hostStepFailures(const CandidateSpec &spec, const Transaction &transaction,
+                              std::string_view property, uint64_t steps) {
+            bool passed = true;
+            uint64_t previous = UINT64_MAX;
+
+            for (const uint64_t failAt : {UINT64_C(0), steps / 2, steps - 1}) {
+                if (failAt == previous) {
+                    continue;
+                }
+
+                previous = failAt;
+                const Finding finding = injectFailure(spec.name, Defect::None, transaction,
+                                                      Injection::HostStep, failAt);
+                emitProperty(property, spec.name, finding.passed ? "passed" : "failed",
+                             finding.detail, failAt, steps);
+                passed = passed && finding.passed;
+            }
+
+            return passed;
+        }
+
         bool transactionFailure(const CandidateSpec &spec) {
-            const uint64_t steps = fallibleSteps(spec.name);
+            const Transaction transaction = partialCommit();
+            const uint64_t steps = fallibleSteps(spec.name, transaction, Injection::HostStep);
 
             // A candidate that should acquire at commit and took no fallible step would skip
             // the injection below without having been tested.
@@ -700,19 +830,59 @@ namespace forge::research {
                 return reservation.passed;
             }
 
-            bool passed = true;
-            uint64_t previous = UINT64_MAX;
+            return hostStepFailures(spec, transaction, "failed-commit", steps);
+        }
 
-            for (const uint64_t failAt : {UINT64_C(0), steps / 2, steps - 1}) {
-                if (failAt == previous) {
-                    continue;
+        // Recommit can need host access again. Candidates that kept everything it needs have
+        // no host step to fail.
+        bool recommitFailure(const CandidateSpec &spec) {
+            const Transaction transaction = recommit();
+            const uint64_t steps = fallibleSteps(spec.name, transaction, Injection::HostStep);
+
+            if (steps == 0) {
+                emitProperty("failed-recommit", spec.name, "not constructible",
+                             "recommit acquires no host resource for this candidate");
+                return true;
+            }
+
+            return hostStepFailures(spec, transaction, "failed-recommit", steps);
+        }
+
+        // Fail the target at each of its allocations in turn. Every failure must be reported as
+        // a host failure that changed nothing, and the target must then succeed.
+        bool allocationFailures(const CandidateSpec &spec, const Transaction &transaction) {
+            const std::string property = "allocation-failure-" + std::string(transaction.name);
+            const uint64_t allocations =
+                fallibleSteps(spec.name, transaction, Injection::Allocation);
+
+            if (allocations == 0) {
+                emitProperty(property, spec.name, "not constructible",
+                             "the operation makes no allocation");
+                return true;
+            }
+
+            Finding combined;
+
+            for (uint64_t failAt = 0; failAt < allocations; ++failAt) {
+                const Finding finding = injectFailure(spec.name, Defect::None, transaction,
+                                                      Injection::Allocation, failAt);
+
+                if (!finding.passed) {
+                    combined.fail("allocation " + std::to_string(failAt) + ": " + finding.detail);
                 }
+            }
 
-                previous = failAt;
-                const Finding finding = injectFailure(spec.name, Defect::None, failAt);
-                emitProperty("failed-commit", spec.name, finding.passed ? "passed" : "failed",
-                             finding.detail, failAt, steps);
-                passed = passed && finding.passed;
+            emitProperty(property, spec.name, combined.passed ? "passed" : "failed",
+                         combined.detail, allocations);
+            return combined.passed;
+        }
+
+        bool bookkeepingFailures(const CandidateSpec &spec) {
+            bool passed = true;
+
+            for (const Transaction &transaction :
+                 {reservation(), partialCommit(), recommit(), holedDecommit()}) {
+                passed = allocationFailures(spec, transaction) && passed;
             }
 
             return passed;
@@ -782,7 +952,8 @@ namespace forge::research {
             std::string how;
 
             try {
-                const Finding finding = injectFailure(candidate, Defect::PartialPublication, 0);
+                const Finding finding = injectFailure(candidate, Defect::PartialPublication,
+                                                      partialCommit(), Injection::HostStep, 0);
                 how = finding.passed ? "" : finding.detail;
             } catch (const std::logic_error &error) {
                 how = std::string("invariant violation: ") + error.what();
@@ -876,6 +1047,8 @@ namespace forge::research {
             passed = verifyCandidate(spec, suite, tally) && passed;
             passed = sparseReservation(spec) && passed;
             passed = transactionFailure(spec) && passed;
+            passed = recommitFailure(spec) && passed;
+            passed = bookkeepingFailures(spec) && passed;
             passed = unsatisfiableMapping(spec) && passed;
         }
 

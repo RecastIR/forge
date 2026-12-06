@@ -16,6 +16,7 @@ It is a research experiment. It changes no production runtime, compiler, ABI, de
 - **Measured revision:** [`e5f94aca21477e74b1ac968c4a8a23263eee83e8`](https://github.com/RecastIR/forge/commit/e5f94aca21477e74b1ac968c4a8a23263eee83e8) applies the findings of the [independent review](#independent-review).
   - Every result below was observed at this commit.
   - The following commit adds this report, the result file and documentation links only.
+- **Follow-up revision:** corrections to the harness and this report after a review of [`523fe3b`](https://github.com/RecastIR/forge/commit/523fe3b8b8dedb3d011d7c7bc979ad6402d0b5a9). See [Follow-up corrections](#follow-up-corrections). It changes no recorded measurement.
 - **Accepted inputs:**
   - the [guest memory model](../guest-memory-architecture.md#memory-model) and its terms *backing object*, *canonical host byte view*, *backing congruence* and *effective access run*;
   - [mixed page granularity](../guest-memory-architecture.md#mixed-page-granularity);
@@ -137,7 +138,8 @@ flowchart TB
 | What invalidates a resolution | Decommit, protect, release, and a commit that changes a committed page's permission. Each raises the allocation's revision. | Same | Same |
 | When retired storage may be reused | After the last borrow of that backing ends. Then the chunk goes back to the allocator. | After the last borrow ends. Then another allocation may take the slot. | A decommitted page is reused only by its own allocation, after zeroing. The range returns to the host at release, after the last borrow ends. |
 | Retained ownership after guest release | None, unless a borrow is open. Then the store keeps the chunks until it ends. | The arena stays while any slot in it is live, and one empty arena is kept | None, unless a borrow is open |
-| Future concurrency | Storage can disappear at any decommit, so a concurrent reader needs protection against every decommit | Same, and a recycled slot can hold another allocation's bytes, so a late reader sees foreign data rather than a fault | Storage disappears only at release, so only release needs protection. Nothing ever moves. |
+| Future concurrency: physical reclamation | Native storage can be freed at any decommit, so reclamation must also wait for admitted readers at every decommit | Same, and a recycled slot can hold another allocation's bytes, so access through stale authority would reach foreign data rather than a fault | Native storage is reclaimed only at release. Nothing ever moves. |
+| Future concurrency: access revocation | Protection narrowing, decommit and release revoke authority before they report success | Same | Same. Retained storage does not remove this obligation. |
 
 No candidate relocates live backing. The arena candidate adds arenas and never grows one, so it does not have the relocation problem the task warns about.
 
@@ -147,6 +149,8 @@ The research keeps four things apart, as the [access contract](../guest-memory-a
 2. **Backing lifetime** is the store's unit. It may outlive authority.
 3. **Reuse eligibility** begins when the last borrow ends, never at decommit itself.
 4. **Mutation completion** is the publication point of a commit, after every acquisition succeeded.
+
+The candidates differ in backing lifetime and reuse, not in access authority. Stable contiguous backing simplifies physical retirement and reclamation because ordinary decommit does not release native storage. It does not eliminate the need to revoke old access authority, invalidate derived access state, and coordinate mapping mutations. Every revoking operation remains subject to the established CONC.1 and EXEC.1 contracts. The [memory specification](../guest-memory-architecture.md#requirements-for-future-concurrent-execution) states both obligations for each operation.
 
 A commit into a backing whose decommitted pages a borrower still holds returns `Busy`. Serving it would need second storage for the same guest pages, which a model with one canonical view per backing does not have. Production needs a deliberate answer here: refuse, wait for the borrow or give the page a new backing identity.
 
@@ -308,7 +312,7 @@ The harness injects a failure at the first, the middle and the last host acquisi
 
 A real `mmap` failure is also provoked with a request the host cannot satisfy, for both mapped candidates. It leaves no unit and no mapping: **passed**.
 
-**Not run:** failure of the harness's own bookkeeping allocations (`std::bad_alloc` from a metadata vector). The stores reserve metadata capacity before they change anything, but no test forces that path.
+**Not run at the measured revision:** failure of the harness's own bookkeeping allocations (`std::bad_alloc` from a metadata vector). The stores reserve metadata capacity before they change anything, but no test forced that path. The claim did not hold for `RangeStore`: its recommit allocated after it had begun to change state. [Follow-up corrections](#follow-up-corrections) fixes that and adds deterministic allocation-failure injection.
 
 ### Negative controls
 
@@ -680,7 +684,7 @@ The operations of the [semantic profile](#semantic-profile) held for every candi
 - storage that a borrow still covers is retired only after the last borrow ends;
 - a page that held contents is cleared before it is committed again.
 
-The backing choice decides how much lifetime there is to guard. With one range per allocation the backing lifetime is the allocation lifetime, and storage disappears at one point, release. With chunks or arenas it disappears or changes owner at every decommit.
+The backing choice decides how often native storage is physically reclaimed, not how often access must be revoked. With one range per allocation the backing lifetime is the allocation lifetime, and storage is reclaimed at one point, release. With chunks or arenas it is freed or changes owner at every decommit. Under every candidate, protection narrowing, decommit and release revoke access authority and invalidate derived access state, and recommit coordinates initialization, publication and new admission.
 
 ## Recommendation
 
@@ -688,22 +692,22 @@ The backing choice decides how much lifetime there is to guard. With one range p
 
 | Decision | Recommendation | Measured justification |
 | --- | --- | --- |
-| **Initial backing mechanism** | One backing object per guest allocation, holding one contiguous native range. A sparse reservation takes its range from an anonymous private `mmap` and returns it with `munmap` (`vm-mmap`). An allocation that is committed in full when created, such as an image section or a heap block, keeps ordinary allocation. | Keeps the contiguous region that the resolver, service borrows and cache candidates assume. One span per page-state run, 21 to 24 ns per dependent load against 45 to 59 for chunks, and recommit 3.2 to 4.3 times cheaper than chunks. Small fully committed allocations cost 1.5 to 2.1 times less through ordinary allocation in `churn-mixed` and `dense-64x256k`. |
-| **Backing granularity** | The allocation. No chunk size and no pool. Native addresses are congruent to guest addresses modulo the host page, which the conformance suite checked at guest bases that are not host-page aligned. | No chunk size removes span boundaries or per-resolution lookups. 64 KiB is the fallback if chunks are ever needed. |
+| **Initial backing mechanism** | An ordinary private anonymous allocation initially uses one backing object holding one contiguous native range that covers its reservation. This is an initial policy for that allocation class, not a cardinality rule between allocations and backing objects (D-P5). A sparse reservation takes its range from an anonymous private `mmap` and returns it with `munmap` (`vm-mmap`). An allocation that is committed in full when created, such as an image section or a heap block, keeps ordinary allocation. | Keeps the contiguous region that the resolver, service borrows and cache candidates assume. One span per page-state run, 21 to 24 ns per dependent load against 45 to 59 for chunks, and recommit 3.2 to 4.3 times cheaper than chunks. Small fully committed allocations cost 1.5 to 2.1 times less through ordinary allocation in `churn-mixed` and `dense-64x256k`. |
+| **Backing granularity** | The reservation of an ordinary private anonymous allocation. No chunk size and no pool. Native addresses are congruent to guest addresses modulo the host page, which the conformance suite checked at guest bases that are not host-page aligned. | No chunk size removes span boundaries or per-resolution lookups. 64 KiB is the fallback if chunks are ever needed. |
 | **Sparse representation** | Sparse sorted page-state runs in core for commitment and permission. The host materializes storage on first touch. Commitment is never read from residency. | An 8 GiB reservation costs 216 bytes and no resident memory. Metadata follows page-state runs: 73,816 bytes for 1,024 isolated pages, the same for every candidate. |
 | **Contiguity** | A resolved span ends at a page-state run or at the allocation end. Storage never bounds it. | 1 span for 16 MiB against 256 to 4,096 for chunks. Unaffected by commit order, unlike the arena. |
-| **Reclamation** | Decommit removes access and retains storage. A page that held contents is cleared when committed again. Storage returns to the host at release, after the last borrow ends. No `madvise` and no `mprotect` initially. | No advice mode discarded contents or reduced residency, and none can act on a host page with a committed neighbor. Retention made recommit 3.9 times cheaper than the managed variant. |
+| **Reclamation** | Decommit removes access and retains storage. Retained storage grants no access. A page that held contents is cleared when committed again. Storage returns to the host at release, after the last owner or borrower that still references it finishes. No `madvise` and no `mprotect` initially. | No advice mode discarded contents or reduced residency, and none can act on a host page with a committed neighbor. Retention made recommit 3.9 times cheaper than the managed variant. |
 | **Ownership** | Core owns the backing object and its identities. The host backend creates and destroys the range and decides nothing about guest state. A view borrows bytes and validates by allocation identity, backing identity and revision. | Conformance, failure injection and six negative controls on this exact shape. |
 | **Mixed-page handling** | Software state per 4 KiB guest page. A host page stays read-write and backed while any guest page in it is committed. Host operations, if added later, apply to whole idle host pages only. | 39 of 39 mixed-page replays. Cost: 16 MiB held for 12 MiB committed in `mixed-state`, and 16.2 MiB resident for 4 MiB of isolated pages. |
 | **Native VM dependency** | **Not required now.** MEM.2a needs no VM call. **Required with the first sparse reservation** under this recommendation, and then only `mmap` and `munmap`. `madvise` is **optional later**. `mprotect`, Mach VM calls and fixed-address mappings are **unjustified** by this evidence. | Question 4. |
-| **Extension strategy** | **Stacks:** one reservation per stack with downward commitment, guard pages as page state. **Aliases:** a second guest range that refers to the same backing object and the same native range, never a second native mapping (D-P2). **File mappings:** a later backing-object type whose range the host backend fills or maps, with the same one-range shape. **Concurrency:** storage disappears only at release and never moves, so a future revocation protocol guards release and the recommit clear, not every decommit. | `stack-down-16x1m` gives 16 spans of 1 MiB. Aliases, file mappings and concurrency were **not run**. |
+| **Extension strategy** | **Stacks:** one reservation per stack with downward commitment, guard pages as page state. **Aliases:** a second guest range that refers to the same backing object and the same native range, never a second native mapping (D-P2). **File mappings and shared memory:** later backing-object types with their own qualified ownership and coherence contracts, which may relate allocations and backing objects differently, for example several views of one backing. **Concurrency:** native storage is reclaimed only at release and never moves, so physical reclamation is coordinated at release. Access revocation is not reduced: protection narrowing, decommit and release still revoke old authority and invalidate derived access state, and recommit coordinates initialization, publication and new admission, under the CONC.1 and EXEC.1 contracts. | `stack-down-16x1m` gives 16 spans of 1 MiB. Aliases, file mappings and concurrency were **not run**. |
 
 **Relation to the established baseline.** The [decision log](../guest-memory-architecture.md#established-decisions) establishes ordinary native macOS allocation as the baseline and treats newer platform facilities as optional. Anonymous `mmap` is available to every macOS process, needs no entitlement and no fixed address, and leaves the guest address envelope alone. It is still a host VM call that production does not make today. D-P6 therefore asks maintainers to decide whether it belongs inside that baseline for sparse reservations. If it does not, the `chunk-64k` fallback below applies.
 
 **Why not the candidate that looked fastest.** `arena-1m` had the best warm dense numbers and `chunk-4k` or the arena the smallest footprint for isolated pages. Neither is chosen:
 
 - The arena's advantage is reuse of resident memory in a repeated synthetic case, and a retained range has it too.
-- Both end spans at storage boundaries and release or re-lend storage at decommit, which adds lifetime events that every later milestone would have to guard.
+- Both end spans at storage boundaries and release or re-lend storage at decommit, which adds a physical reclamation event to every decommit. The revocation that decommit needs is the same for every candidate.
 - The task asks for the simplest candidate that meets the contract and the measured resource needs. One range per allocation has the least state: no chunk table, no extent table, no slot map.
 
 **Where the recommendation is weakest.** A guest that commits many isolated pages across a very large reservation pays for it with a mapped range: 1.6 to 2.7 times more to bring each page into use, about 4 times the resident memory, and milliseconds to release. No input is known to do this, and the synthetic cases do not show how common it is. If one appears, 4 KiB placement in arenas is the measured answer for that allocation type.
@@ -732,7 +736,7 @@ The backing choice decides how much lifetime there is to guard. With one range p
 - **`mincore` after release** is **unavailable**, because the range no longer exists.
 - **One arena configuration,** 1 MiB with first fit.
 - **Not evaluated:** `mmap(MAP_FIXED)`, partial `munmap`, Mach VM calls, the native 4 KiB process mode, guard pages, copy-on-write, aliases, file mappings and stacks with guard growth.
-- **Not run:** bookkeeping allocation failure (`std::bad_alloc`), `whole-vector` on 8 GiB reservations, and any case above 256 MiB of committed memory.
+- **Not run:** `whole-vector` on 8 GiB reservations, and any case above 256 MiB of committed memory. Bookkeeping allocation failure was not run at the measured revision. The [follow-up](#follow-up-corrections) adds it, with the limits stated there.
 - **One host.** One M2 Max, one macOS build, 16 KiB host pages. A 4 KiB host page would make the mixed-page property not constructible, and the harness reports that case as such.
 - **Host-compiled stand-in.** Native C++ stands in for generated code and for the production runtime, which has no commit path to measure.
 
@@ -780,6 +784,79 @@ It reported **no defect** in lifetime handling, rollback or mixed-page behavior.
 
 The fixes were not reviewed by a second reviewer. The reruns in the [verification record](#verification-record) cover them.
 
+## Follow-up corrections
+
+A review of this report at [`523fe3b8b8dedb3d011d7c7bc979ad6402d0b5a9`](https://github.com/RecastIR/forge/commit/523fe3b8b8dedb3d011d7c7bc979ad6402d0b5a9) raised three findings. This section records how each was resolved. **Every timing, resource and reclamation result above still belongs to the measured revision `e5f94ac`.** None was rerun on the measurement host, and none describes the corrected harness.
+
+| Finding | Resolution |
+| --- | --- |
+| The report said that a contiguous range needs concurrency coordination only at release and recommit, not at every decommit. That conflated backing lifetime with access authority. | Corrected in the [candidate comparison](#candidate-designs), [Question 6](#question-6-which-operations-and-lifetime-guarantees-become-the-foundation), the [recommendation](#recommendation) and D-P5. A contiguous range reduces how often storage is physically reclaimed. Protection narrowing, decommit and release still revoke access authority under every candidate. The [memory specification](../guest-memory-architecture.md#requirements-for-future-concurrent-execution) now states both obligations per operation. No concurrency protocol is introduced, and single managed execution is unchanged. |
+| `RangeStore::refill()` is `noexcept` but allocated, so the commit's claim that nothing after acquisition can fail was false | Corrected in the harness, with new evidence. See below. |
+| D-P5 read as one backing object per guest allocation for every allocation | D-P5 is now the initial policy for ordinary private anonymous allocations. Allocations, backing objects and backing views keep their separate roles, and other allocation classes may relate to backing objects differently under their own qualified contracts. D-P6 and D-P7 are unchanged in substance. All three remain proposed. |
+
+### Range-store commit path
+
+The commit of a range store has these steps. A step that can fail must come before every step that cannot be undone.
+
+| Step | Kind | Fallible | Phase after the correction |
+| --- | --- | --- | --- |
+| Reserve room in the backed, stale and advised run tables | Bookkeeping allocation | Yes | Preparation |
+| List the host pages that serve nothing (managed kind only) | Bookkeeping allocation | Yes | Preparation |
+| Enable host access to those pages (managed kind only) | Host protection change | Yes, and it takes back its own grants | Acquisition |
+| Announce reuse of advised host pages (`madv-free-reusable` only) | Host advice | No | Publication |
+| Clear pages that held contents | Explicit content initialization | No | Publication |
+| Erase advised and stale records, record the run as backed | Backing-state change within reserved capacity | No | Publication |
+| `GuestSpace` assigns the page state | Logical page-state publication within reserved capacity | No | After the store commit |
+
+**Defect.** At `523fe3b`, `refill()` built two `std::vector` results with `PageRuns::present()` for every run. For the managed kind that allocation came after host access had been widened. For every kind, the allocation for a later run came after earlier runs had been cleared and recorded as backed. Because `refill()` is `noexcept`, an allocation failure there called `std::terminate`. Removing `noexcept` would only have exchanged that for a partial commit.
+
+**Correction.** `PageRuns::forEachPresent()` visits the same merged pieces without allocating, and `present()` is now built on it, so there is one traversal. `refill()` uses it, and `commit()` is written as preparation, acquisition and publication. `noexcept` stays, and no exception is caught after a change.
+
+**Adjacent paths inspected.** `decommit()` reserves all capacity before it changes anything, and the idle host pages it lists stay within the capacity it reserved, at most one entry per run. `release()`, `dispose()` and the rollback inside `enable()` do not allocate. `reserve()` acquires the range before it adds the unit, and a failure to add returns the range before rethrowing. The chunk and arena stores reserve before they change anything. The same failure pattern was found nowhere else.
+
+### Qualification
+
+`allocation_failure.cpp` replaces the global allocation functions in the harness. Verification can make every throwing allocation after a chosen number of successes throw `std::bad_alloc`, until it stops the injection, just as `Host::failAfter` does for native steps. Without an injection, an allocation costs one extra comparison.
+
+A new transaction exercises the corrected path. Pages 0 to 63 of a 128-page reservation are committed and marked at both ends of every page. Four disjoint holes are decommitted: pages 9–10 and 21–22 share host pages with committed neighbors on a 16 KiB host, and pages 16–19 and 40–47 cover whole host pages. Pages 56–63 become read-only. One commit over pages 8 to 51 then recommits all four holes.
+
+| Property | What it checks | Candidates |
+| --- | --- | --- |
+| `failed-recommit` | Host failure at the first, middle and last fallible step of the recommit | Every candidate whose recommit acquires anything. The others report **not constructible**. |
+| `allocation-failure-reserve` | Allocation failure at every allocation of a reservation, including the one after a range is mapped | All |
+| `allocation-failure-commit` | The same for the existing commit over three disjoint unbacked runs | All |
+| `allocation-failure-recommit` | The same for the recommit above | All |
+| `allocation-failure-decommit` | The same for a decommit of pages 8 to 51, which retires five disjoint runs around the holes | All |
+
+Each injected run must report a host failure, leave the guest state, the store's accounting, live acquisitions and host access unchanged, match the reference model, and then succeed when retried. Comparison against the reference covers zero-filled recommitted pages and the bytes and permissions of every neighbor. Every subject is then torn down and must leave no native acquisition behind.
+
+**Regression evidence.** With the new properties and the original `range_store.cpp`, verification ended in `std::terminate` from `std::bad_alloc` in the first range candidate's `allocation-failure-recommit` run. The existing `allocation-failure-commit` run passed there, because only a recommit of retained pages makes `refill()` look up stale and advised runs.
+
+### Follow-up verification
+
+No macOS host was available. The checks below ran on Linux x86-64 with a stand-in for `host_memory.cpp` kept outside the repository. The stand-in uses the same calls where Linux has them and maps `MADV_FREE_REUSABLE` to `MADV_FREE`. With `SHIM_HOST_PAGE=16384`, it reports a 16 KiB host page and aligns each mapping to it, so the mixed-page logic and the advice control run as they do on Apple Silicon. Resource statistics are unavailable there, and Darwin host behavior is not exercised.
+
+| Check | Result |
+| --- | --- |
+| `--verify`, GCC 13.3 with ASan and UBSan, emulated 16 KiB host page | Passed: 571 comparisons, 68 properties passed, 8 not constructible, 6 of 6 controls detected, no sanitizer report |
+| The same with the native 4 KiB host page | 571 comparisons and 68 properties passed. `host-page-group` is not constructible and the `advice-on-shared-host-page` control is undetected, as at the starting revision, because no host page holds two guest pages. |
+| `--verify`, Clang 18 with `-O1` and the project's warning flags, emulated 16 KiB host page | No warnings. All new properties passed. `whole-calloc` failed the three untouched 8 GiB reservations and `sparse-reservation`, because this machine cannot allocate 8 GiB. The starting revision fails the same four checks there. |
+| The new properties against the original `range_store.cpp` | `std::terminate`, as described above |
+| Focused timing cross-check: `dense-16m`, `recommit-single` and `recommit-runs` for `vm-mmap`, `vm-mmap-managed`, `chunk-64k` and `arena-1m`, three processes of 15 samples each, before and after | Median recommit and retouch time per page changed by a factor of 0.91 to 1.02. The range candidates were 7 to 9% faster in `recommit-single`, and the chunk and arena controls were unchanged within the noise. This machine is not the measurement host, and these numbers are not part of the result file. |
+| `cmake/style.py format-check` with clang-format 23.1.5 | Passed |
+| clang-tidy 23.1.6 with `.clang-tidy` on the changed translation units | No new findings: the same 13 advisories as at the starting revision, all on unchanged functions. 23.1.5 was not available. |
+| Analysis ownership manifest | Consistent, with `allocation_failure.cpp` classified as platform-sensitive |
+| Hosted CI, the `sanitize` preset on macOS, `make lint` and a measurement rerun on the M2 Max | **Not run** for this follow-up |
+
+**Measurement impact.** The correction changes measured code in two ways. `refill()` no longer builds two temporary vectors per recommitted run in the range candidates and their reclamation variants, and every candidate pays one comparison per allocation for the injection hook. The local cross-check suggests neither changes the recommendation. That remains a **hypothesis** until the focused cases are rerun on the measurement host.
+
+**Remaining limits.**
+
+- Only reservation, the two commits and the decommit above are swept. Protect and release allocate nothing in the stores, and release is `noexcept`.
+- Over-aligned allocation forms are not replaced. Memory the C++ runtime obtains without `operator new`, such as exception objects, is not injected.
+- Real host memory exhaustion was not provoked.
+- The [MEM.2a transaction contract](../guest-memory-architecture.md#commitment-accounting-and-resource-failure) requires every fallible step, bookkeeping included, to come before publication. The harness evidence does not establish that for production code.
+
 ## Memory and Resource Safety
 
 The harness owns and frees native memory, so this section covers its own lifetimes. No production lifetime or access guarantee changes.
@@ -788,7 +865,8 @@ The harness owns and frees native memory, so this section covers its own lifetim
 | --- | --- | --- | --- |
 | Native storage of every candidate | The store owns each chunk, arena or range and takes it only through the `Host` shim. `GuestSpace` refers to it by backing identity. A view borrows native bytes. | Every acquisition has one release: at decommit for a chunk or an empty arena, at release for a range, and in the store's destructor for anything left. The shim counts both sides. | Every replay requires that no acquisition outlives the store. Timing does the same after every run. Under ASan a double free or a use after free would be reported. |
 | Borrows across decommit and release | `GuestSpace` owns the pin for each open borrow. The store keeps the storage. | Guest access ends at decommit or release. Storage that a borrow still covers is retired only when the last borrow ends, and retirement happens before the pin is forgotten, so a store that fails leaves the borrow open. | `borrow-retirement` at three bases reads through a held view after the guest page is gone, then ends the borrow. Under ASan, storage that is retired is poisoned, so a read through a view that should be dead is reported. |
-| Staged commit | The store owns staged storage until `publish`. `abandon` returns it. | A commit publishes logical state only after every acquisition succeeded. A failure returns the staged storage and changes no logical state. | Failure injection at the first, middle and last acquisition for every candidate whose commit acquires anything. Bookkeeping `std::bad_alloc` paths are **not run**. |
+| Staged commit | The store owns staged storage until `publish`. `abandon` returns it. | A commit publishes logical state only after every acquisition succeeded. A failure returns the staged storage and changes no logical state. | Failure injection at the first, middle and last acquisition for every candidate whose commit acquires anything. Bookkeeping `std::bad_alloc` paths were **not run** at the measured revision. The [follow-up](#follow-up-corrections) found and fixed an allocation after the start of a `RangeStore` recommit and injects every allocation of four transactions. |
+| Bookkeeping allocation inside transactions (follow-up) | Each store and `GuestSpace` own their run tables and unit tables. `allocation_failure.cpp` owns only its injection counters, and every block it hands out is freed by the matching replaced `operator delete` with `free`. | At `523fe3b`, `RangeStore::refill()` allocated after a commit had begun to change host access and earlier runs, under `noexcept`. It now traverses runs without allocating, and every allocation of a range-store commit precedes its first change. | `allocation-failure-*` and `failed-recommit` for every candidate, under ASan and UBSan, on the Linux stand-in only. The original code terminates under the same properties. The macOS `sanitize` preset was **not run** for the follow-up. |
 | Views and identities | A view holds a native pointer, an extent, the allocation identity, the backing identity and the revision. | A view is used only after it validates. Identities are never reused, and every change of authority raises the revision. | `allocation-replacement`, `backing-reuse` and the `recycled-identity` control. |
 | Guest pages that share a host page | `RangeStore` owns the mapping and the record of which guest pages are backed. | Host protection and host advice apply only to a host page with no committed guest page. Zero on recommit comes from an explicit clear of the 4 KiB guest page, never from the host. | `mixed-page-group` on all candidates and reclamation variants, the `advice-on-shared-host-page` control, and the kept-neighbor check in every `interior` reclamation run. |
 | Bounds and arithmetic | Callers pass guest addresses and sizes. `GuestSpace` validates them. | A request must be page-aligned, nonempty, inside the 47-bit guest range and inside one allocation. Offsets are computed after validation. | `rejected-requests` at three bases: unaligned, empty, overlapping, cross-allocation and out-of-range requests. UBSan reported nothing. |

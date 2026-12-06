@@ -105,20 +105,8 @@ namespace forge::research {
     }
 
     std::vector<PageRun> PageRuns::present(uint64_t first, uint64_t count) const {
-        const uint64_t end = first + count;
         std::vector<PageRun> result;
-
-        for (auto run = firstEndingAfter(first); run != runs.end() && run->first < end; ++run) {
-            const uint64_t from = std::max(run->first, first);
-            const uint64_t to = std::min(run->end(), end);
-
-            if (!result.empty() && result.back().first + result.back().count == from) {
-                result.back().count += to - from;
-            } else {
-                result.push_back({from, to - from});
-            }
-        }
-
+        forEachPresent(first, count, [&result](const PageRun &piece) { result.push_back(piece); });
         return result;
     }
 

@@ -157,6 +157,7 @@
     }
   },
   "runtime/src/startup.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/allocation_failure.cpp": "platform-sensitive",
   "tests/benchmarks/backing_storage/arena_store.cpp": "platform-sensitive",
   "tests/benchmarks/backing_storage/candidates.cpp": "platform-sensitive",
   "tests/benchmarks/backing_storage/chunk_store.cpp": "platform-sensitive",

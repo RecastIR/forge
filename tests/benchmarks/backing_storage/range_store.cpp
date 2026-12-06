@@ -140,28 +140,30 @@ namespace forge::research {
     }
 
     // Back one run. Pages that held contents before are zeroed, because neither a retained
-    // host page nor host advice promises zeros.
+    // host page nor host advice promises zeros. It runs after commit has begun to change host
+    // access and earlier runs, so it must not fail: the traversals allocate nothing and the
+    // updates stay within the capacity commit reserved.
     void RangeStore::refill(Unit &unit, const PageRun &run) noexcept {
         const uint64_t firstHost = run.first / pagesPerHostPage;
         const uint64_t hostCount = (run.first + run.count - 1) / pagesPerHostPage - firstHost + 1;
 
         if (reclaim == Reclaim::FreeReusable) {
-            for (const PageRun &advised : unit.advised.present(firstHost, hostCount)) {
+            unit.advised.forEachPresent(firstHost, hostCount, [&](const PageRun &advised) {
                 host.reuse(bytesAt(unit, advised.first * pagesPerHostPage),
                            advised.count * host.pageSize());
-            }
+            });
         }
 
         unit.advised.erase(firstHost, hostCount);
 
-        for (const PageRun &stale : unit.stale.present(run.first, run.count)) {
+        unit.stale.forEachPresent(run.first, run.count, [&](const PageRun &stale) {
             uint8_t *bytes = bytesAt(unit, stale.first);
             host.revive(bytes, stale.count * guestPage);
 
             if (defect != Defect::SkipRecommitZero) {
                 host.zero(bytes, stale.count * guestPage);
             }
-        }
+        });
 
         unit.stale.erase(run.first, run.count);
         unit.backed.assign(run.first, run.count, 1);
@@ -169,21 +171,25 @@ namespace forge::research {
 
     bool RangeStore::commit(uint64_t backing, std::span<const PageRun> runs) {
         Unit &unit = units.require(backing);
+
+        // Prepare. Every allocation the commit makes happens here, before anything changes, so
+        // a failure leaves the store as it was. Each run makes one update to each record.
         unit.backed.reserveForUpdates(runs.size());
         unit.stale.reserveForUpdates(runs.size());
         unit.advised.reserveForUpdates(runs.size());
+        std::vector<PageRun> idle;
 
-        // Only the managed kind acquires anything here: access to host pages that served
-        // nothing. Everything after it works within reserved capacity and cannot fail.
         if (kind == RangeKind::Managed) {
-            std::vector<PageRun> idle;
             appendIdleHostPages(unit.backed, runs, idle);
-
-            if (!enable(unit, idle)) {
-                return false;
-            }
         }
 
+        // Acquire. Only the managed kind acquires anything: access to host pages that served
+        // nothing. A refusal takes back what this call granted.
+        if (!enable(unit, idle)) {
+            return false;
+        }
+
+        // Publish. refill cannot fail, so every run is backed once acquisition succeeds.
         for (const PageRun &run : runs) {
             refill(unit, run);
         }
