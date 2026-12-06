@@ -1,0 +1,1307 @@
+{
+  "schema": "rtp2b-research-composition-v1",
+  "scope": "metadata validation only; no production resolver or provider execution",
+  "positive_capabilities": "hypothetical supplied model, not audited Forge capabilities",
+  "layout_scope": "selected modeled AMD64 profile; not universal CRT layout proof",
+  "transfer_contract_scope": "none; distinct domains cannot share owners in this model",
+  "script_sha256": "a36c44344039bd340c7679b7be85044eb767af5bd7e5ba556f5541a8e87ad9a6",
+  "cases": [
+    {
+      "case": "shared-instance-callers",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-A"
+          }
+        ]
+      },
+      "expected": "accepted-research-metadata",
+      "actual": "accepted-research-metadata",
+      "passed": true
+    },
+    {
+      "case": "independent-instances-same-code",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          },
+          {
+            "id": "runtime-B",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-B",
+            "allocation_domain": "heap-runtime-B",
+            "lock_domain": "lock-runtime-B",
+            "error_state": "errno-runtime-B",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          },
+          {
+            "id": "table-B",
+            "runtime_instance": "runtime-B",
+            "guest_storage": 131072,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-B"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-B",
+              "register": "provider-runtime-B",
+              "execute": "provider-runtime-B"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-B",
+              "grow": "heap-runtime-B",
+              "release": "heap-runtime-B"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-B"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-B"
+          }
+        ]
+      },
+      "expected": "accepted-research-metadata",
+      "actual": "accepted-research-metadata",
+      "passed": true
+    },
+    {
+      "case": "independent-tables-compatible-domain",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          },
+          {
+            "id": "table-B",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 131072,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-B"
+          }
+        ]
+      },
+      "expected": "accepted-research-metadata",
+      "actual": "accepted-research-metadata",
+      "passed": true
+    },
+    {
+      "case": "mixed-legacy-drain",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "forge-legacy-live-stack"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-A"
+          }
+        ]
+      },
+      "expected": "mixed-table-family",
+      "actual": "mixed-table-family",
+      "passed": true
+    },
+    {
+      "case": "mixed-release-domain",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "incompatible-heap"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-A"
+          }
+        ]
+      },
+      "expected": "incompatible-allocation-domain",
+      "actual": "incompatible-allocation-domain",
+      "passed": true
+    },
+    {
+      "case": "mixed-reallocation-domain",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "incompatible-heap",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-A"
+          }
+        ]
+      },
+      "expected": "incompatible-allocation-domain",
+      "actual": "incompatible-allocation-domain",
+      "passed": true
+    },
+    {
+      "case": "two-state-owners",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A",
+              "another-provider"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-A"
+          }
+        ]
+      },
+      "expected": "competing-table-owners",
+      "actual": "competing-table-owners",
+      "passed": true
+    },
+    {
+      "case": "unadmitted-callback",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": false,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-A"
+          }
+        ]
+      },
+      "expected": "callback-identity-not-admitted",
+      "actual": "callback-identity-not-admitted",
+      "passed": true
+    },
+    {
+      "case": "wrong-table-width",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 32,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-A"
+          }
+        ]
+      },
+      "expected": "incompatible-table-abi",
+      "actual": "incompatible-table-abi",
+      "passed": true
+    },
+    {
+      "case": "host-pointers-as-guest-state",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "host-pointer-mirror"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-A"
+          }
+        ]
+      },
+      "expected": "incompatible-table-abi",
+      "actual": "incompatible-table-abi",
+      "passed": true
+    },
+    {
+      "case": "explicit-selection-unavailable",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-A"
+          }
+        ]
+      },
+      "expected": "explicit-provider-capability-unavailable",
+      "actual": "explicit-provider-capability-unavailable",
+      "passed": true
+    },
+    {
+      "case": "independent-error-state-conflated",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          },
+          {
+            "id": "runtime-B",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-B",
+            "allocation_domain": "heap-runtime-B",
+            "lock_domain": "lock-runtime-B",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          },
+          {
+            "id": "table-B",
+            "runtime_instance": "runtime-B",
+            "guest_storage": 131072,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-B"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-B",
+              "register": "provider-runtime-B",
+              "execute": "provider-runtime-B"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-B",
+              "grow": "heap-runtime-B",
+              "release": "heap-runtime-B"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-B"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-B"
+          }
+        ]
+      },
+      "expected": "independent-runtime-state-aliased",
+      "actual": "independent-runtime-state-aliased",
+      "passed": true
+    },
+    {
+      "case": "independent-table-storage-conflated",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          },
+          {
+            "id": "runtime-B",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-B",
+            "allocation_domain": "heap-runtime-B",
+            "lock_domain": "lock-runtime-B",
+            "error_state": "errno-runtime-B",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-A"
+              }
+            ]
+          },
+          {
+            "id": "table-B",
+            "runtime_instance": "runtime-B",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-B"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-B",
+              "register": "provider-runtime-B",
+              "execute": "provider-runtime-B"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-B",
+              "grow": "heap-runtime-B",
+              "release": "heap-runtime-B"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-B"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-B"
+          }
+        ]
+      },
+      "expected": "independent-table-storage-aliased",
+      "actual": "independent-table-storage-aliased",
+      "passed": true
+    },
+    {
+      "case": "callback-from-wrong-instance",
+      "input": {
+        "instances": [
+          {
+            "id": "runtime-A",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-A",
+            "allocation_domain": "heap-runtime-A",
+            "lock_domain": "lock-runtime-A",
+            "error_state": "errno-runtime-A",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          },
+          {
+            "id": "runtime-B",
+            "process": "process-1",
+            "implementation": "mingw-v12-adapted",
+            "provider": "provider-runtime-B",
+            "allocation_domain": "heap-runtime-B",
+            "lock_domain": "lock-runtime-B",
+            "error_state": "errno-runtime-B",
+            "available_capabilities": [
+              "admitted-callback",
+              "coherent-reallocation",
+              "crt-lock-domain",
+              "guest-table-access",
+              "terminal-result-propagation"
+            ],
+            "admitted_images": [
+              "application-image"
+            ]
+          }
+        ],
+        "tables": [
+          {
+            "id": "table-A",
+            "runtime_instance": "runtime-A",
+            "guest_storage": 65536,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-A"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-A",
+              "register": "provider-runtime-A",
+              "execute": "provider-runtime-A"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-A",
+              "grow": "heap-runtime-A",
+              "release": "heap-runtime-A"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-B"
+              }
+            ]
+          },
+          {
+            "id": "table-B",
+            "runtime_instance": "runtime-B",
+            "guest_storage": 131072,
+            "contract": "ucrt-onexit-table-amd64-int-callback",
+            "layout": {
+              "bytes": 24,
+              "alignment": 8,
+              "pointer_bits": 64,
+              "representation": "canonical-guest"
+            },
+            "state_owner_claims": [
+              "provider-runtime-B"
+            ],
+            "operations": {
+              "initialize": "provider-runtime-B",
+              "register": "provider-runtime-B",
+              "execute": "provider-runtime-B"
+            },
+            "allocation_operations": {
+              "allocate": "heap-runtime-B",
+              "grow": "heap-runtime-B",
+              "release": "heap-runtime-B"
+            },
+            "callbacks": [
+              {
+                "guest_va": 5368713216,
+                "image": "application-image",
+                "signature": "windows-x64:int(void)",
+                "admitted": true,
+                "runtime_instance": "runtime-B"
+              }
+            ]
+          }
+        ],
+        "callers": [
+          {
+            "id": "caller-1",
+            "table": "table-A"
+          },
+          {
+            "id": "caller-2",
+            "table": "table-B"
+          }
+        ]
+      },
+      "expected": "callback-identity-not-admitted",
+      "actual": "callback-identity-not-admitted",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

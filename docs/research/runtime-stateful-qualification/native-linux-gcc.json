@@ -1,0 +1,1252 @@
+{
+  "schema_version": 1,
+  "kind": "host-owned source qualification",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "python": "3.12.16",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "variants": {
+    "v12-original": {
+      "source_revision": "819a6ec2ea87c19814b287e21d65e0dc7f05abba",
+      "source_sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+      "builds": {
+        "O0": {
+          "object_sha256": "4af57207f87682e2b39cd5998780ee0a747f96e95f00e4786f2b05de1a374070",
+          "executable_sha256": "94502eae29313f36b696dbccf765c5877509afab78c88593773bf69593df860a",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        },
+        "O2": {
+          "object_sha256": "a2ed48644077240b05c6aec766cdbf72ed3b381dfe9fccb5ee9f3d529224829f",
+          "executable_sha256": "23c79ba026a48c204dea6ea99280b901a866950148db015a452da9684b8048ce",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        },
+        "O3": {
+          "object_sha256": "69fb338af5ee1f1c62e96e58d601edb4f5b166685fb2e87fce7d1a16285ac9ee",
+          "executable_sha256": "4f9f064a91b418e9a312f8d6a7f9c2a7e6998dbf0c3152153be98d4158cec06a",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        }
+      }
+    },
+    "v12-adapted": {
+      "source_revision": "819a6ec2ea87c19814b287e21d65e0dc7f05abba",
+      "source_sha256": "b562993a110fa713883b7ef3396f6f09ebeef1d671993d54adaded8b2db6fce0",
+      "builds": {
+        "O0": {
+          "object_sha256": "2016cb019b605a8689dd82540e99b80bf79648e1faddc3ecfca64d498c2f2dd4",
+          "executable_sha256": "e1661b79136f675f9451c74819fe145f68f57b7158e3868e685169d0385bd3d9",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        },
+        "O2": {
+          "object_sha256": "d4847a4c9d8ce2c106d180626680dd348a5961e60f44aff99cbb2d88d6ce4eb3",
+          "executable_sha256": "9f70d5ea67591f5fb266afc44b96485f40f108ea499d950326d45f0e7b1cec57",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        },
+        "O3": {
+          "object_sha256": "db32adcf591df15f02ae47a35f08d2690293fbb91000ee2fd96e493389eb3f30",
+          "executable_sha256": "0af8bf52d14dadddaf14c5559cfe99f706432b12aaed483c798200ddcac17dea",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        }
+      }
+    },
+    "v13-original": {
+      "source_revision": "de62c283f3383bd825c98518cb0a42ba071d4ac2",
+      "source_sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+      "builds": {
+        "O0": {
+          "object_sha256": "4af57207f87682e2b39cd5998780ee0a747f96e95f00e4786f2b05de1a374070",
+          "executable_sha256": "94502eae29313f36b696dbccf765c5877509afab78c88593773bf69593df860a",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        },
+        "O2": {
+          "object_sha256": "a2ed48644077240b05c6aec766cdbf72ed3b381dfe9fccb5ee9f3d529224829f",
+          "executable_sha256": "23c79ba026a48c204dea6ea99280b901a866950148db015a452da9684b8048ce",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        },
+        "O3": {
+          "object_sha256": "69fb338af5ee1f1c62e96e58d601edb4f5b166685fb2e87fce7d1a16285ac9ee",
+          "executable_sha256": "4f9f064a91b418e9a312f8d6a7f9c2a7e6998dbf0c3152153be98d4158cec06a",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        }
+      }
+    },
+    "v13-adapted": {
+      "source_revision": "de62c283f3383bd825c98518cb0a42ba071d4ac2",
+      "source_sha256": "b562993a110fa713883b7ef3396f6f09ebeef1d671993d54adaded8b2db6fce0",
+      "builds": {
+        "O0": {
+          "object_sha256": "2016cb019b605a8689dd82540e99b80bf79648e1faddc3ecfca64d498c2f2dd4",
+          "executable_sha256": "e1661b79136f675f9451c74819fe145f68f57b7158e3868e685169d0385bd3d9",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        },
+        "O2": {
+          "object_sha256": "d4847a4c9d8ce2c106d180626680dd348a5961e60f44aff99cbb2d88d6ce4eb3",
+          "executable_sha256": "9f70d5ea67591f5fb266afc44b96485f40f108ea499d950326d45f0e7b1cec57",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        },
+        "O3": {
+          "object_sha256": "db32adcf591df15f02ae47a35f08d2690293fbb91000ee2fd96e493389eb3f30",
+          "executable_sha256": "0af8bf52d14dadddaf14c5559cfe99f706432b12aaed483c798200ddcac17dea",
+          "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+          "observation_count": 18
+        }
+      }
+    }
+  },
+  "producer_sources": {
+    "native-probe.py": "c25551d719ae8fc6d936e2ee35c9ac1e384749c810e255950b400144bf980ebc",
+    "native-harness.c": "a085206e09350c66a8fe052033cefdeda99d651d7bc86f785ee5dc86e31d4fe5",
+    "native-boundary.c": "0727b35ffc422ac4efe4ed44ec2d55e39cda20dd5f5ced0a52f1e93a7741f0c3",
+    "adaptation.patch": "90c7a029cf2e14d44502ca662f9bbf6b3273bfbf2a604f260f15858376948dfb"
+  },
+  "authoritative_provenance": "../runtime-component-sourcing/provenance-stateful.json",
+  "shims": {
+    "stdlib.h": "553a916620232eba39eb3d621e9403463d1deee8dfa9dcb4345fe1b37d35682d",
+    "stdint.h": "97d39fabdc856f6e8cdf473c623a777125cd8a4ca1b6e1b363db4aba8750c60a",
+    "process.h": "0eac0dad3f0517a002ba2ca4965c22c1d6f7896d0c060d33a558829d752a8be1"
+  },
+  "all_normal_observations_equal": true,
+  "patch_applies_to_both_pins_without_fuzz": true,
+  "adapted_sources_identical": true,
+  "arithmetic_models": [
+    {
+      "integer_bits": 32,
+      "callback_slot_bytes": 4,
+      "capacity": 536870910,
+      "maximum": 1073741823,
+      "adapted_admits": true,
+      "mathematical_requested_bytes": 4294967280,
+      "original_unsigned_requested_bytes": 4294967280,
+      "scope": "integer model; no synthetic pointers or large allocations"
+    },
+    {
+      "integer_bits": 32,
+      "callback_slot_bytes": 4,
+      "capacity": 536870911,
+      "maximum": 1073741823,
+      "adapted_admits": true,
+      "mathematical_requested_bytes": 4294967288,
+      "original_unsigned_requested_bytes": 4294967288,
+      "scope": "integer model; no synthetic pointers or large allocations"
+    },
+    {
+      "integer_bits": 32,
+      "callback_slot_bytes": 4,
+      "capacity": 536870912,
+      "maximum": 1073741823,
+      "adapted_admits": false,
+      "mathematical_requested_bytes": 4294967296,
+      "original_unsigned_requested_bytes": 0,
+      "scope": "integer model; no synthetic pointers or large allocations"
+    },
+    {
+      "integer_bits": 32,
+      "callback_slot_bytes": 4,
+      "capacity": 1073741823,
+      "maximum": 1073741823,
+      "adapted_admits": false,
+      "mathematical_requested_bytes": 8589934584,
+      "original_unsigned_requested_bytes": 4294967288,
+      "scope": "integer model; no synthetic pointers or large allocations"
+    },
+    {
+      "integer_bits": 64,
+      "callback_slot_bytes": 8,
+      "capacity": 1152921504606846974,
+      "maximum": 2305843009213693951,
+      "adapted_admits": true,
+      "mathematical_requested_bytes": 18446744073709551584,
+      "original_unsigned_requested_bytes": 18446744073709551584,
+      "scope": "integer model; no synthetic pointers or large allocations"
+    },
+    {
+      "integer_bits": 64,
+      "callback_slot_bytes": 8,
+      "capacity": 1152921504606846975,
+      "maximum": 2305843009213693951,
+      "adapted_admits": true,
+      "mathematical_requested_bytes": 18446744073709551600,
+      "original_unsigned_requested_bytes": 18446744073709551600,
+      "scope": "integer model; no synthetic pointers or large allocations"
+    },
+    {
+      "integer_bits": 64,
+      "callback_slot_bytes": 8,
+      "capacity": 1152921504606846976,
+      "maximum": 2305843009213693951,
+      "adapted_admits": false,
+      "mathematical_requested_bytes": 18446744073709551616,
+      "original_unsigned_requested_bytes": 0,
+      "scope": "integer model; no synthetic pointers or large allocations"
+    },
+    {
+      "integer_bits": 64,
+      "callback_slot_bytes": 8,
+      "capacity": 2305843009213693951,
+      "maximum": 2305843009213693951,
+      "adapted_admits": false,
+      "mathematical_requested_bytes": 36893488147419103216,
+      "original_unsigned_requested_bytes": 18446744073709551600,
+      "scope": "integer model; no synthetic pointers or large allocations"
+    }
+  ],
+  "growth_boundaries": {
+    "size_bound": {
+      "test_only_definitions": [
+        "-DRTP_TEST_SIZE_MAX=511"
+      ],
+      "observations": {
+        "growth_rejected_before_allocator": true,
+        "preserved_callbacks": 32,
+        "allocations": 1,
+        "reallocations": 0,
+        "releases": 1,
+        "held": 0
+      },
+      "scope": "lowered arithmetic limits; actual source branch; valid 32-element allocation"
+    },
+    "ptrdiff_bound": {
+      "test_only_definitions": [
+        "-DRTP_TEST_PTRDIFF_MAX=63"
+      ],
+      "observations": {
+        "growth_rejected_before_allocator": true,
+        "preserved_callbacks": 32,
+        "allocations": 1,
+        "reallocations": 0,
+        "releases": 1,
+        "held": 0
+      },
+      "scope": "lowered arithmetic limits; actual source branch; valid 32-element allocation"
+    }
+  },
+  "sanitizers": {
+    "original-detect-leaks-1": {
+      "status": "failed",
+      "returncode": 1,
+      "stderr": "==184==LeakSanitizer has encountered a fatal error.\n==184==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==184==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "instrumented": [
+        "provider body",
+        "host harness"
+      ],
+      "not_instrumented": [
+        "host libc internals",
+        "Forge",
+        "guest execution"
+      ],
+      "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+      "observation_count": 18,
+      "matches_common_observations": true,
+      "stdout_sha256": "fcd99613d5fb65c908ea899330a01cd8eb79e898381eb16a50050d1577d2d33d"
+    },
+    "original-detect-leaks-0": {
+      "status": "passed",
+      "returncode": 0,
+      "stderr": "",
+      "instrumented": [
+        "provider body",
+        "host harness"
+      ],
+      "not_instrumented": [
+        "host libc internals",
+        "Forge",
+        "guest execution"
+      ],
+      "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+      "observation_count": 18,
+      "matches_common_observations": true,
+      "stdout_sha256": "fcd99613d5fb65c908ea899330a01cd8eb79e898381eb16a50050d1577d2d33d"
+    },
+    "adapted-detect-leaks-1": {
+      "status": "failed",
+      "returncode": 1,
+      "stderr": "==195==LeakSanitizer has encountered a fatal error.\n==195==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==195==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "instrumented": [
+        "provider body",
+        "host harness"
+      ],
+      "not_instrumented": [
+        "host libc internals",
+        "Forge",
+        "guest execution"
+      ],
+      "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+      "observation_count": 18,
+      "matches_common_observations": true,
+      "stdout_sha256": "fcd99613d5fb65c908ea899330a01cd8eb79e898381eb16a50050d1577d2d33d"
+    },
+    "adapted-detect-leaks-0": {
+      "status": "passed",
+      "returncode": 0,
+      "stderr": "",
+      "instrumented": [
+        "provider body",
+        "host harness"
+      ],
+      "not_instrumented": [
+        "host libc internals",
+        "Forge",
+        "guest execution"
+      ],
+      "observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+      "observation_count": 18,
+      "matches_common_observations": true,
+      "stdout_sha256": "fcd99613d5fb65c908ea899330a01cd8eb79e898381eb16a50050d1577d2d33d"
+    }
+  },
+  "function_type_checks": {
+    "original": {
+      "status": "unsupported by compiler/linker",
+      "executed": false,
+      "diagnostic": "gcc: error: unrecognized argument to \u2018-fsanitize=\u2019 option: \u2018function\u2019\ngcc: error: unrecognized argument to \u2018-fsanitize-trap=\u2019 option: \u2018function\u2019\n"
+    },
+    "adapted": {
+      "status": "unsupported by compiler/linker",
+      "executed": false,
+      "diagnostic": "gcc: error: unrecognized argument to \u2018-fsanitize=\u2019 option: \u2018function\u2019\ngcc: error: unrecognized argument to \u2018-fsanitize-trap=\u2019 option: \u2018function\u2019\n"
+    }
+  },
+  "negative_controls": {
+    "wrong_callback_order": {
+      "detected": true,
+      "returncode": -6,
+      "diagnostic": "mutant-wrong_callback_order: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-wrong_callback_order.c:240: main: Assertion `!strcmp(domains[0].trace, \"211\")' failed.\n",
+      "scope": "disposable mutated source/test double; production unchanged"
+    },
+    "lost_reentry_registration": {
+      "detected": true,
+      "returncode": -6,
+      "diagnostic": "mutant-lost_reentry_registration: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-lost_reentry_registration.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "scope": "disposable mutated source/test double; production unchanged"
+    },
+    "failed_growth_loses_registrations": {
+      "detected": true,
+      "returncode": -6,
+      "diagnostic": "mutant-failed_growth_loses_registrations: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-failed_growth_loses_registrations.c:264: main: Assertion `table._first == before._first && table._last == before._last' failed.\n",
+      "scope": "disposable mutated source/test double; production unchanged"
+    },
+    "missing_batch_release": {
+      "detected": true,
+      "returncode": -6,
+      "diagnostic": "mutant-missing_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-missing_batch_release.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "scope": "disposable mutated source/test double; production unchanged"
+    },
+    "duplicate_batch_release": {
+      "detected": true,
+      "returncode": -6,
+      "diagnostic": "mutant-duplicate_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-duplicate_batch_release.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "scope": "disposable mutated source/test double; production unchanged"
+    },
+    "wrong_detached_owner": {
+      "detected": true,
+      "returncode": -6,
+      "diagnostic": "mutant-wrong_detached_owner: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-wrong_detached_owner.c:106: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "scope": "disposable mutated source/test double; production unchanged"
+    },
+    "merged_runtime_domains": {
+      "detected": true,
+      "returncode": -6,
+      "diagnostic": "mutant-merged_runtime_domains: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-merged_runtime_domains.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "scope": "disposable mutated source/test double; production unchanged"
+    }
+  },
+  "callback_identity": {
+    "registration_type": "int (*)(void)",
+    "storage_type": "void (*)(void)",
+    "adapted_invocation_type": "int (*)(void)",
+    "identity": "named host functions in native-harness.c",
+    "domains": "explicit test context 0/1; no guest/runtime provider resolver",
+    "convention": "native compiler C calling convention",
+    "result": "ignored int",
+    "normal_vs_terminal": "all return normally; terminal signal model intentionally continues"
+  },
+  "limitations": [
+    "No guest pointer or callback conversion; all memory and callable identities are host owned.",
+    "Lock instrumentation checks sequential ownership, not Windows CRT recursion or contention.",
+    "Lowered numeric bounds are deterministic test models, not actual huge allocations.",
+    "Failed ordinary/sanitizer processes are recorded; successful counters are not a LeakSanitizer pass.",
+    "Passing original-source observations does not resolve its ISO C undefined behavior."
+  ],
+  "common_observations": [
+    {
+      "case": "empty",
+      "classification": "documented lifecycle",
+      "trace": [
+        "",
+        ""
+      ],
+      "calls": [
+        0,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        0,
+        0
+      ],
+      "allocations": [
+        0,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        0,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "lifo_duplicate_ignored_return",
+      "classification": "documented lifecycle",
+      "trace": [
+        "211",
+        ""
+      ],
+      "calls": [
+        3,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        1,
+        0
+      ],
+      "allocations": [
+        1,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        1,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "growth_moving_reallocation",
+      "classification": "instrumented allocator",
+      "trace": [
+        "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        ""
+      ],
+      "calls": [
+        129,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        1,
+        0
+      ],
+      "allocations": [
+        1,
+        0
+      ],
+      "reallocations": [
+        3,
+        0
+      ],
+      "releases": [
+        1,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "initial_allocation_failure",
+      "classification": "instrumented allocator",
+      "trace": [
+        "",
+        ""
+      ],
+      "calls": [
+        0,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        0,
+        0
+      ],
+      "allocations": [
+        0,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        0,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        12,
+        0
+      ]
+    },
+    {
+      "case": "failed_growth_preserves_registrations",
+      "classification": "instrumented allocator",
+      "trace": [
+        "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        ""
+      ],
+      "calls": [
+        32,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        1,
+        0
+      ],
+      "allocations": [
+        1,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        1,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        12,
+        0
+      ]
+    },
+    {
+      "case": "reentry_detaches_batch",
+      "classification": "MinGW implementation characterization",
+      "trace": [
+        "41",
+        ""
+      ],
+      "calls": [
+        2,
+        0
+      ],
+      "live": [
+        1,
+        0
+      ],
+      "peak": [
+        2,
+        0
+      ],
+      "allocations": [
+        2,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        1,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "reentry_later_batch",
+      "classification": "MinGW implementation characterization",
+      "trace": [
+        "413",
+        ""
+      ],
+      "calls": [
+        3,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        2,
+        0
+      ],
+      "allocations": [
+        2,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        2,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "nested_same_empty",
+      "classification": "MinGW implementation characterization",
+      "trace": [
+        "51",
+        ""
+      ],
+      "calls": [
+        2,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        1,
+        0
+      ],
+      "allocations": [
+        1,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        1,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "nested_same_new_batch",
+      "classification": "MinGW implementation characterization",
+      "trace": [
+        "631",
+        ""
+      ],
+      "calls": [
+        3,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        2,
+        0
+      ],
+      "allocations": [
+        2,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        2,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "reentry_allocation_failure",
+      "classification": "MinGW implementation characterization",
+      "trace": [
+        "A1",
+        ""
+      ],
+      "calls": [
+        2,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        1,
+        0
+      ],
+      "allocations": [
+        1,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        1,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        12,
+        0
+      ]
+    },
+    {
+      "case": "reinitialize_detached_empty",
+      "classification": "MinGW implementation characterization",
+      "trace": [
+        "91",
+        ""
+      ],
+      "calls": [
+        2,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        1,
+        0
+      ],
+      "allocations": [
+        1,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        1,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "cross_table_registration_shared_allocator",
+      "classification": "MinGW implementation characterization",
+      "trace": [
+        "713",
+        ""
+      ],
+      "calls": [
+        3,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        2,
+        0
+      ],
+      "allocations": [
+        2,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        2,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "nested_other_table",
+      "classification": "MinGW implementation characterization",
+      "trace": [
+        "B31",
+        ""
+      ],
+      "calls": [
+        3,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        2,
+        0
+      ],
+      "allocations": [
+        2,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        2,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "independent_domains_same_code",
+      "classification": "test domain adapter; not CRT errno qualification",
+      "trace": [
+        "81",
+        "2"
+      ],
+      "calls": [
+        2,
+        1
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        1,
+        1
+      ],
+      "allocations": [
+        1,
+        1
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        1,
+        1
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        12
+      ]
+    },
+    {
+      "case": "shared_instance_alias",
+      "classification": "documented lifecycle",
+      "trace": [
+        "21",
+        ""
+      ],
+      "calls": [
+        2,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        1,
+        0
+      ],
+      "allocations": [
+        1,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        1,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "explicit_reinitialization",
+      "classification": "documented lifecycle",
+      "trace": [
+        "213",
+        ""
+      ],
+      "calls": [
+        3,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        1,
+        0
+      ],
+      "allocations": [
+        2,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        2,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "owner_retirement_without_callbacks",
+      "classification": "test owner teardown; no upstream retirement API",
+      "trace": [
+        "",
+        ""
+      ],
+      "calls": [
+        0,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        1,
+        0
+      ],
+      "allocations": [
+        1,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        1,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "returning_terminal_signal_does_not_stop_dispatch",
+      "classification": "negative terminal model; no nonlocal transfer executed",
+      "trace": [
+        "T1",
+        ""
+      ],
+      "calls": [
+        2,
+        0
+      ],
+      "live": [
+        0,
+        0
+      ],
+      "peak": [
+        1,
+        0
+      ],
+      "allocations": [
+        1,
+        0
+      ],
+      "reallocations": [
+        0,
+        0
+      ],
+      "releases": [
+        1,
+        0
+      ],
+      "locks": [
+        0,
+        0
+      ],
+      "test_error_slots": [
+        0,
+        0
+      ]
+    }
+  ],
+  "common_observations_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+  "failed_command_receipts": [
+    {
+      "argv": [
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/original-sanitized"
+      ],
+      "returncode": 1,
+      "stderr": "==184==LeakSanitizer has encountered a fatal error.\n==184==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==184==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "stdout_sha256": "fcd99613d5fb65c908ea899330a01cd8eb79e898381eb16a50050d1577d2d33d"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/adapted-sanitized"
+      ],
+      "returncode": 1,
+      "stderr": "==195==LeakSanitizer has encountered a fatal error.\n==195==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==195==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "stdout_sha256": "fcd99613d5fb65c908ea899330a01cd8eb79e898381eb16a50050d1577d2d33d"
+    },
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-O2",
+        "-fsanitize=function",
+        "-fsanitize-trap=function",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-source-inputs/mingw-v12/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/original-function-type.o"
+      ],
+      "returncode": 1,
+      "stderr": "gcc: error: unrecognized argument to \u2018-fsanitize=\u2019 option: \u2018function\u2019\ngcc: error: unrecognized argument to \u2018-fsanitize-trap=\u2019 option: \u2018function\u2019\n",
+      "environment_overrides": {},
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-O2",
+        "-fsanitize=function",
+        "-fsanitize-trap=function",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/v12/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/adapted-function-type.o"
+      ],
+      "returncode": 1,
+      "stderr": "gcc: error: unrecognized argument to \u2018-fsanitize=\u2019 option: \u2018function\u2019\ngcc: error: unrecognized argument to \u2018-fsanitize-trap=\u2019 option: \u2018function\u2019\n",
+      "environment_overrides": {},
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-wrong_callback_order"
+      ],
+      "returncode": -6,
+      "stderr": "mutant-wrong_callback_order: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-wrong_callback_order.c:240: main: Assertion `!strcmp(domains[0].trace, \"211\")' failed.\n",
+      "environment_overrides": {},
+      "stdout_sha256": "8808157d9feb08309c2e6b27e0d5819e43c5a5486e7988e5bc0c97ba02946c8d"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-lost_reentry_registration"
+      ],
+      "returncode": -6,
+      "stderr": "mutant-lost_reentry_registration: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-lost_reentry_registration.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "environment_overrides": {},
+      "stdout_sha256": "6fa2af28b05270a4491da403cb3050495fe12c547b685cd4ff9d2bb111181733"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-failed_growth_loses_registrations"
+      ],
+      "returncode": -6,
+      "stderr": "mutant-failed_growth_loses_registrations: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-failed_growth_loses_registrations.c:264: main: Assertion `table._first == before._first && table._last == before._last' failed.\n",
+      "environment_overrides": {},
+      "stdout_sha256": "a5459450e011e1dfff0defa9fd6c835b505e721e99fbae75adb838c4ddaab9dc"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-missing_batch_release"
+      ],
+      "returncode": -6,
+      "stderr": "mutant-missing_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-missing_batch_release.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "environment_overrides": {},
+      "stdout_sha256": "7fadd356f34a37a06a0cc7724238e9a9ea39c666899dce525d70654944c8407d"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-duplicate_batch_release"
+      ],
+      "returncode": -6,
+      "stderr": "mutant-duplicate_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-duplicate_batch_release.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "environment_overrides": {},
+      "stdout_sha256": "8808157d9feb08309c2e6b27e0d5819e43c5a5486e7988e5bc0c97ba02946c8d"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-wrong_detached_owner"
+      ],
+      "returncode": -6,
+      "stderr": "mutant-wrong_detached_owner: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-wrong_detached_owner.c:106: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "environment_overrides": {},
+      "stdout_sha256": "8808157d9feb08309c2e6b27e0d5819e43c5a5486e7988e5bc0c97ba02946c8d"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-merged_runtime_domains"
+      ],
+      "returncode": -6,
+      "stderr": "mutant-merged_runtime_domains: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-merged_runtime_domains.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "environment_overrides": {},
+      "stdout_sha256": "4a012be28ea027569ef650dd853fd96f638db4611dfbba7ddf0e15d95b5765d1"
+    }
+  ],
+  "clean_replay": {
+    "same_producers": true,
+    "all_normal_observations_equal": true,
+    "all_normal_objects_identical": true,
+    "all_normal_executables_identical": true,
+    "sanitizer_statuses_equal": true,
+    "negative_controls_detected": true
+  }
+}
