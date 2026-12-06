@@ -254,7 +254,18 @@ def capture(args):
                 events = [json.loads(line) for line in child.stdout.decode("utf-8").splitlines()]
                 row = {"classification": "primary" if case in PRIMARY else "characterization",
                        "exit_code": child.returncode, "stderr": child.stderr.decode("utf-8", "backslashreplace"),
-                       "events": events, "observation_sha256": digest(project(events))}
+                       "stdout_bytes": len(child.stdout),
+                       "stdout_sha256": hashlib.sha256(child.stdout).hexdigest(),
+                       "events": events, "observation_sha256": digest(project(events)),
+                       "complete": bool(events and events[-1]["kind"] == "complete")}
+                if case == "terminal" and child.returncode == 37:
+                    row["outcome"] = "expected_process_exit"
+                elif child.returncode == 0 and row["complete"]:
+                    row["outcome"] = "normal_return"
+                else:
+                    row["outcome"] = "abnormal_exit"
+                row["expected_exit_code"] = 37 if case == "terminal" else 0
+                row["expected_exit_observed"] = child.returncode == row["expected_exit_code"]
                 receipt["cases"][key] = row
                 # Write incrementally so a later environmental failure keeps evidence.
                 for event in events:
@@ -268,14 +279,16 @@ def capture(args):
                             raise ValueError("runtime identity changed during capture")
                         receipt["runtime_files"][path] = file
                 args.output.write_text(json.dumps(receipt, indent=2) + "\n")
-                expected_exit = 37 if case == "terminal" else 0
-                if child.returncode != expected_exit:
-                    raise ValueError(f"{key}: incomplete or unavailable reference (exit {child.returncode})")
                 kinds = [event["kind"] for event in events]
                 if kinds.count("contract") != 1 or kinds.count("function") != 4:
                     raise ValueError(f"{key}: missing contract/function identity")
-                if case != "terminal" and (not events or events[-1]["kind"] != "complete"):
-                    raise ValueError(f"{key}: missing completion")
+                if case in PRIMARY and (child.returncode != 0 or not row["complete"]):
+                    raise ValueError(f"{key}: primary reference did not complete (exit {child.returncode})")
+                if child.returncode == 0 and not row["complete"]:
+                    raise ValueError(f"{key}: zero-exit child lacks a complete capture")
+                # Each characterization has its own process. Its fault/terminal
+                # outcome is evidence, never a successful API conformance result.
+                # Keep capturing other cases after such an isolated abnormal exit.
     comparisons = []
     for route in ("ucrtbase", "api-set"):
         for case in (*PRIMARY, *CHARACTERIZATION):
@@ -285,9 +298,12 @@ def capture(args):
                     left["observation_sha256"] == right["observation_sha256"])
             comparisons.append({"route": route, "case": case, "O0_O2_equal": same})
     receipt["optimization_comparisons"] = comparisons
+    args.output.write_text(json.dumps(receipt, indent=2) + "\n")
     if not all(row["O0_O2_equal"] for row in comparisons):
         raise ValueError("baseline and optimized reference observations differ")
-    receipt["status"] = "observed"
+    abnormal = [name for name, row in receipt["cases"].items() if row["outcome"] == "abnormal_exit"]
+    receipt["abnormal_characterizations"] = abnormal
+    receipt["status"] = "observed_with_abnormal_characterizations" if abnormal else "observed"
     receipt["observation_sha256"] = digest({key: project(value["events"])
                                               for key, value in receipt["cases"].items()})
     receipt["limits"] = ["Windows-owned/host-owned table and callbacks, no Forge execution",
@@ -295,7 +311,8 @@ def capture(args):
                          "Reentry and terminal cases are implementation characterization, not API guarantees",
                          "No forced Windows allocation failures or opaque table-field inspection",
                          "No production provider resolver, concurrent execution, exception or nonlocal transfer",
-                         "Reference success establishes observations, not MinGW equivalence"]
+                         "Reference success establishes observations, not MinGW equivalence",
+                         "Isolated characterization faults retain exact status and are not semantic passes"]
     return receipt
 
 
