@@ -178,6 +178,7 @@ def main():
     parser.add_argument("--musl", type=Path, required=True)
     parser.add_argument("--cc", default="cc")
     parser.add_argument("--toolchain", type=Path)
+    parser.add_argument("--objdump", type=Path, help="Explicit disassembler; failures are fatal")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--sanitize", action="store_true")
     args = parser.parse_args()
@@ -232,17 +233,30 @@ def main():
                    "No Forge integrated execution or DLL-provider qualification by this script",
                    "Optional PE fixture is an ordinary independent executable, not a disguised provider DLL"],
     }
+    sdk_flags = []
+    if platform.system() == "Darwin":
+        sdk_path = run(["xcrun", "--sdk", "macosx", "--show-sdk-path"]).strip()
+        if not Path(sdk_path).is_dir():
+            raise ValueError("xcrun did not identify an existing macOS SDK")
+        sdk_flags = ["-isysroot", sdk_path]
+        receipt["sdk"] = {"path": sdk_path,
+                          "version": run(["xcrun", "--sdk", "macosx", "--show-sdk-version"]).strip(),
+                          "build": run(["xcrun", "--sdk", "macosx", "--show-sdk-build-version"]).strip()}
     suffix = ".dylib" if platform.system() == "Darwin" else ".so"
     link_shared = "-dynamiclib" if platform.system() == "Darwin" else "-shared"
     dl = [] if platform.system() == "Darwin" else ["-ldl"]
     inspect = shutil.which("objdump")
     if args.toolchain:
         inspect = str(args.toolchain.resolve() / "bin/llvm-objdump")
+    if args.objdump:
+        inspect = str(args.objdump.resolve())
+    receipt["instruction_inspection_tool"] = ({"path": inspect, "version": run([inspect, "--version"])}
+                                              if inspect else {"status": "not available"})
     for optimization in ["O0", "O2"]:
         obj = output / f"musl-{optimization}.o"
         shared = output / f"strcmp-{optimization}{suffix}"
         executable = output / f"strcmp-{optimization}"
-        flags = [f"-{optimization}", "-fno-builtin", "-fno-lto", "-fPIC"]
+        flags = [f"-{optimization}", "-fno-builtin", "-fno-lto", "-fPIC", *sdk_flags]
         run([args.cc, *flags, "-nostdinc", "-I", headers, "-Dstrcmp=rtp_musl_strcmp",
              "-c", source, "-o", obj])
         run([args.cc, *flags, "-std=c11", "-Wall", "-Wextra", "-Werror", link_shared,
@@ -259,7 +273,8 @@ def main():
             for label, path in [("musl", obj), ("adapter", shared)]:
                 text = run([inspect, "-d", path], f"{label}-{optimization}.disassembly.txt")
                 inspections[label] = {"file": f"{label}-{optimization}.disassembly.txt",
-                                      "sha256": hashlib.sha256(text.encode()).hexdigest()}
+                                      "sha256": hashlib.sha256(text.encode()).hexdigest(),
+                                      "scope": "Probe source object or original adapter; not host-library implementation disassembly"}
         result = {"flags": flags, "vectors": vectors, "native_symbol": native,
                   "artifacts": {path.name: sha(path) for path in [obj, shared, executable]},
                   "guard_cases": len(rows), "guards": guards, "negative_controls": negative,

@@ -182,6 +182,14 @@ def main():
     windows = sys.platform == "win32" or args.cross_windows
     common = ["-std=c11", "-fno-builtin", "-fno-fast-math"]
     common += ["-ffp-model=strict"] if is_clang else ["-frounding-math", "-ftrapping-math", "-fexcess-precision=standard"]
+    if sys.platform == "darwin":
+        sdk = run(["xcrun", "--sdk", "macosx", "--show-sdk-path"], log).strip()
+        if not Path(sdk).is_dir():
+            raise ValueError("selected macOS SDK directory does not exist")
+        common += ["-isysroot", sdk]
+        report["sdk"] = {"path": sdk,
+                         "version": run(["xcrun", "--sdk", "macosx", "--show-sdk-version"], log).strip(),
+                         "build": run(["xcrun", "--sdk", "macosx", "--show-sdk-build-version"], log).strip()}
     if args.sanitize:
         common += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
     report["builds"] = {}

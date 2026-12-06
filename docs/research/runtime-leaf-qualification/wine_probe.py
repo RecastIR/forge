@@ -58,6 +58,45 @@ def module_identity(windows_path):
             "limitation": "Wine module file identity; Wine loader/native support dependencies remain part of the pinned image"}
 
 
+def boundary_observation(outcome, kind, left_gap, right_gap):
+    observation = {"kind": kind, "left_gap": left_gap, "right_gap": right_gap,
+                   "domain": "valid-string" if kind < 5 else "invalid-input-characterization",
+                   "host_returncode": outcome["returncode"], "timeout": outcome["timeout"]}
+    stdout = outcome["stdout"].decode(errors="replace")
+    stderr = outcome["stderr"].decode(errors="replace")
+    try:
+        value = json.loads(stdout)
+    except (ValueError, TypeError):
+        value = None
+    if (outcome["returncode"] == 0 and not outcome["timeout"] and isinstance(value, dict)
+            and value.get("kind") == kind and value.get("left_gap") == left_gap
+            and value.get("right_gap") == right_gap and "value" in value):
+        observation.update(value)
+        observation["completion"] = "fixture-returned-result"
+        return observation, True
+
+    fault_lines = [line for line in (stdout + "\n" + stderr).splitlines()
+                   if "Unhandled exception: page fault on read access" in line
+                   or "Unhandled page fault on read access" in line]
+    observation["diagnosed_read_page_fault"] = bool(fault_lines)
+    observation["fault_diagnostic_lines"] = fault_lines
+    observation["stdout_sha256"] = hashlib.sha256(outcome["stdout"]).hexdigest()
+    observation["stderr_sha256"] = hashlib.sha256(outcome["stderr"]).hexdigest()
+    observation["guest_exception_code"] = None
+    observation["host_exit_status_is_guest_status"] = False
+    if outcome["timeout"]:
+        observation["completion"] = "timeout-after-fault-diagnostic" if fault_lines else "timeout-unclassified"
+        return observation, False
+    if fault_lines:
+        # The pinned Wine debugger can exit zero after the guest faulted. A
+        # captured diagnostic, not that wrapper status, identifies this path.
+        observation["completion"] = "wine-diagnosed-read-page-fault"
+        return observation, kind >= 5
+    observation["completion"] = "unclassified-no-fixture-result"
+    observation["diagnostic"] = (stdout + "\n" + stderr)[-4000:]
+    return observation, False
+
+
 def run_fp(args, output, commands):
     source = args.windows / "fp"
     windows = json.loads((source / "fp-results.json").read_text())
@@ -142,15 +181,9 @@ def run_strings(args, output, commands):
                                                (3, 0, 0), (4, 0, 0), (5, 0, 0), (6, 0, 0), (9, 0, 0)]:
                 outcome = execute([args.wine, binary, variant, "boundary", kind, left_gap, right_gap], timeout=20)
                 commands.append(text_log(outcome))
-                observation = {"kind": kind, "left_gap": left_gap, "right_gap": right_gap,
-                               "domain": "valid-string" if kind < 5 else "invalid-input-characterization",
-                               "host_returncode": outcome["returncode"], "timeout": outcome["timeout"]}
-                if outcome["returncode"] == 0:
-                    observation.update(json.loads(outcome["stdout"]))
-                else:
-                    observation["diagnostic"] = outcome["stderr"].decode(errors="replace")[-4000:]
-                    if kind < 5:
-                        failures.append(f"valid Wine boundary failed: {optimization}/{variant}/{kind}")
+                observation, classified = boundary_observation(outcome, kind, left_gap, right_gap)
+                if not classified:
+                    failures.append(f"Wine boundary lacks a qualified outcome: {optimization}/{variant}/{kind}: {observation['completion']}")
                 summary["boundary"].append(observation)
             build["variants"].append(summary)
         report["builds"].append(build)

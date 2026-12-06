@@ -29,10 +29,13 @@ def load(directory):
     return report, data
 
 
-def compare(reference, candidate):
+def compare(reference, candidate, mxcsr=False):
     totals = dict(cases=0, exact_bits_differ=0, numerical_class_differ=0,
                   nan_class_differ=0, nan_payload_or_sign_differ=0, signed_zero_differ=0,
                   flags_differ=0, runtime_errno_differ=0)
+    hardware = dict(initial_status_differ=0, added_status_differ=0,
+                    invalid_added_differ=0, denormal_added_differ=0,
+                    lost_status_differ=0, candidate_control_changes=0) if mxcsr else None
     examples = []
     for key, row in candidate.items():
         expected = reference[key[:4] + ("runtime",)]
@@ -41,7 +44,10 @@ def compare(reference, candidate):
             "exact_bits_differ": row["result"] != expected["result"],
             "numerical_class_differ": not numerical_equal(row["result"], expected["result"]),
             "nan_class_differ": a != b and ("nan" in a or "nan" in b),
-            "nan_payload_or_sign_differ": "nan" in a and "nan" in b and row["result"] != expected["result"],
+            # Exclude the quiet/signaling bit, which has its own class metric.
+            "nan_payload_or_sign_differ": "nan" in a and "nan" in b and
+                ((int(row["result"], 16) ^ int(expected["result"], 16)) &
+                 ((1 << 63) | ((1 << 51) - 1))) != 0,
             "signed_zero_differ": a == b == "zero" and row["result"] != expected["result"],
             "flags_differ": row["flags_after"] != expected["flags_after"],
             "runtime_errno_differ": row["runtime_errno"] != expected["runtime_errno"],
@@ -49,6 +55,19 @@ def compare(reference, candidate):
         totals["cases"] += 1
         for metric, mismatch in metrics.items():
             totals[metric] += mismatch
+        if hardware is not None:
+            before = int(row["control_before"], 16)
+            after = int(row["control_after"], 16)
+            reference_before = int(expected["control_before"], 16)
+            reference_after = int(expected["control_after"], 16)
+            added = (after & ~before) & 63
+            reference_added = (reference_after & ~reference_before) & 63
+            hardware["initial_status_differ"] += (before & 63) != (reference_before & 63)
+            hardware["added_status_differ"] += added != reference_added
+            hardware["invalid_added_differ"] += (added & 1) != (reference_added & 1)
+            hardware["denormal_added_differ"] += (added & 2) != (reference_added & 2)
+            hardware["lost_status_differ"] += (before & ~after & 63) != (reference_before & ~reference_after & 63)
+            hardware["candidate_control_changes"] += (before & ~63) != (after & ~63)
         if any(metrics.values()) and len(examples) < 12:
             examples.append({"round": key[0], "seed": key[1], "x": key[2], "y": key[3],
                              "candidate": row["result"], "windows": expected["result"],
@@ -56,7 +75,10 @@ def compare(reference, candidate):
                              "differences": [metric for metric, mismatch in metrics.items() if mismatch]})
     if totals["cases"] != 3200:
         raise ValueError("incomplete comparison")
-    return {**totals, "examples": examples}
+    return {**totals, "mxcsr_status_deltas": hardware,
+            "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches" if mxcsr else
+                          "Not compared: candidate is not x64; portable fenv flags do not qualify missing x86 denormal/control effects",
+            "examples": examples}
 
 
 def main():
@@ -86,7 +108,8 @@ def main():
                 "identity": report["builds"][build]["identity"],
                 "vector_sha256": report["builds"][build]["result_vector_sha256"],
                 "variants": {variant: compare(reference[build], {key: row for key, row in vectors[build].items()
-                                                                  if key[-1] == variant})
+                                                                  if key[-1] == variant},
+                                               report["machine"].lower() in {"amd64", "x86_64"})
                              for variant in ("runtime", "musl", "ordinary-max-negative")},
             }
         result["candidates"].append(candidate)

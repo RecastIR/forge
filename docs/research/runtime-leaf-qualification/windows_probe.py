@@ -54,6 +54,13 @@ def main():
     commands = []
     prior = old_reference()
     retained = json.loads((PRIOR / "windows-reference.json").read_text())
+    producer = (PRIOR / "windows_reference.py").read_bytes().replace(b"\r\n", b"\n")
+    producer_forms = [hashlib.sha256(producer).hexdigest(),
+                      hashlib.sha256(producer.replace(b"\n", b"\r\n")).hexdigest()]
+    if (retained["status"] != "passed" or
+            retained["source"]["expected_sha"] != retained["source"]["checked_out_sha"] or
+            retained["source"]["script_sha256"] not in producer_forms):
+        raise ValueError("retained Windows producer identity mismatch")
     source_head = run(["git", "rev-parse", "HEAD"], commands).stdout.strip()
     if args.expected_source_sha and args.expected_source_sha != source_head:
         raise ValueError("unexpected source HEAD")
@@ -106,12 +113,16 @@ def main():
             flags = ["-std=c11", opt, "-fno-builtin", "-fno-lto", "-fno-fast-math"]
             run([args.cc, *flags, "-I", shim, "-Dstrcmp=rtp2a_musl_strcmp", "-c", musl, "-o", obj], commands)
             run([args.cc, *flags, HERE / "windows_strcmp.c", obj, "-o", binary, "-lkernel32"], commands)
+            child_identity = json.loads(run([binary, "msvcrt", "identity"], commands).stdout)
+            if (Path(child_identity["path"]).resolve(strict=True) != actual_path or
+                    child_identity["strcmp_rva"] != identity["resolved_rva"]):
+                raise ValueError("native child resolved a different strcmp module/export")
             disassembler = Path(args.cc).with_name("llvm-objdump.exe")
             if disassembler.is_file():
                 assembly = run([disassembler, "-d", binary], commands).stdout
                 (output / f"windows-strcmp-{opt[1:]}.disassembly.txt").write_text(assembly)
             build = {"optimization": opt, "flags": flags, "binary_sha256": digest(binary),
-                     "object_sha256": digest(obj), "variants": []}
+                     "object_sha256": digest(obj), "child_identity": child_identity, "variants": []}
             for target in ["msvcrt", "musl", "normalized", "staged-negative"]:
                 values_path = output / f"{opt[1:]}-{target}.bin"
                 result = run([binary, target, "corpus", corpus_path, values_path], commands)
@@ -134,11 +145,35 @@ def main():
                                    "termination_code_hex": f"0x{result.returncode & 0xffffffff:08x}"}
                     if result.returncode == 0:
                         observation.update(json.loads(result.stdout))
+                        expected_value = -254 if kind == 1 else (120 if kind == 4 else 0)
+                        if kind < 5:
+                            observed_sign = (observation["value"] > 0) - (observation["value"] < 0)
+                            expected_sign = (expected_value > 0) - (expected_value < 0)
+                            if observed_sign != expected_sign:
+                                raise ValueError(f"valid boundary result differs: {observation}")
+                            if target in ["normalized", "staged-negative"] and observation["value"] != expected_sign:
+                                raise ValueError("normalized boundary value differs")
+                            if target == "musl" and observation["value"] != expected_value:
+                                raise ValueError("raw scalar boundary value differs")
                     elif kind < 5 or result.returncode & 0xffffffff != 0xc0000005:
                         raise ValueError(f"unexpected boundary process outcome: {observation}")
                     summary["boundary"].append(observation)
                 build["variants"].append(summary)
+            variants = {row["name"]: row for row in build["variants"]}
+            if variants["musl"]["exact_mismatches"] == 0 or variants["musl"]["sign_mismatches"]:
+                raise ValueError("raw/sign negative control did not distinguish the retained profile")
+            if variants["normalized"]["exact_mismatches"]:
+                raise ValueError("explicit normalization differs from retained profile")
+            for kind in [5, 9]:
+                direct = next(row for row in variants["normalized"]["boundary"] if row["kind"] == kind)
+                staged = next(row for row in variants["staged-negative"]["boundary"] if row["kind"] == kind)
+                if direct["returncode"] != 0 or staged["termination_code_hex"] != "0xc0000005":
+                    raise ValueError("staging negative control did not expose additional reads")
+            build["negative_controls"] = {"raw_vs_exact": "detected", "sign_vs_exact": "detected",
+                                          "additional_staging_reads": "detected-on-two-invalid-input-cases"}
             receipt["builds"].append(build)
+        if digest(actual_path) != identity["sha256"]:
+            raise ValueError("system runtime changed during capture")
         receipt["limitations"] = ["Invalid strings characterize this implementation, not the C contract.",
                                     "No instruction-level access trace; guard outcomes constrain only faulting accesses.",
                                     "Host pointers are owned by the harness, not borrowed from a Forge address space."]

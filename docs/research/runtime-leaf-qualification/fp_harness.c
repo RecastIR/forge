@@ -173,7 +173,11 @@ int main(int argc, char **argv) {
         fprintf(stderr, "%s\n", dlerror());
         return 3;
     }
-    *(void **)(&host) = dlsym(module, "fmax");
+    void *resolved = dlsym(module, "fmax");
+    if (sizeof(host) != sizeof(resolved)) {
+        return 3;
+    }
+    memcpy(&host, &resolved, sizeof(host));
     Dl_info info;
     if (!host || !dladdr((void *)host, &info) || !info.dli_fname) {
         return 3;

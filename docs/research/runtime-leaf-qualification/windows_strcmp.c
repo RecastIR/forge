@@ -15,6 +15,8 @@ extern int rtp2a_musl_strcmp(const char *, const char *);
 
 static Compare volatile selected;
 static int *legacy_errno;
+static HMODULE selected_module;
+static Compare system_compare;
 static const int errno_sentinel = 173;
 static const DWORD error_sentinel = 0x6a09e667;
 
@@ -47,12 +49,13 @@ static int initialize(const char *name) {
     if (!module) {
         return 0;
     }
-    Compare system_compare = (Compare)(void *)GetProcAddress(module, "strcmp");
+    system_compare = (Compare)(void *)GetProcAddress(module, "strcmp");
     ErrnoAddress get_errno = (ErrnoAddress)(void *)GetProcAddress(module, "_errno");
     if (!system_compare || !get_errno) {
         return 0;
     }
     legacy_errno = get_errno();
+    selected_module = module;
     if (!strcmp(name, "msvcrt")) {
         selected = system_compare;
     } else if (!strcmp(name, "musl")) {
@@ -96,6 +99,7 @@ static int corpus(const char *input_path, const char *output_path) {
         return 3;
     }
     unsigned count = 0, state_changes = 0;
+    unsigned legacy_changes = 0, caller_changes = 0, last_error_changes = 0;
     for (;;) {
         uint32_t left_size = 0, right_size = 0;
         char left[2048], right[2048];
@@ -117,6 +121,9 @@ static int corpus(const char *input_path, const char *output_path) {
         state_changes += result.legacy_errno != errno_sentinel ||
                          result.caller_errno != errno_sentinel ||
                          result.last_error != error_sentinel;
+        legacy_changes += result.legacy_errno != errno_sentinel;
+        caller_changes += result.caller_errno != errno_sentinel;
+        last_error_changes += result.last_error != error_sentinel;
         int32_t value = (int32_t)result.value;
         if (fwrite(&value, sizeof(value), 1, output) != 1) {
             return 6;
@@ -126,7 +133,9 @@ static int corpus(const char *input_path, const char *output_path) {
     if (fclose(input) || fclose(output)) {
         return 7;
     }
-    printf("{\"cases\":%u,\"state_changes\":%u}\n", count, state_changes);
+    printf("{\"cases\":%u,\"state_changes\":%u,\"legacy_errno_changes\":%u,"
+           "\"caller_errno_changes\":%u,\"last_error_changes\":%u}\n",
+           count, state_changes, legacy_changes, caller_changes, last_error_changes);
     return 0;
 }
 
@@ -205,6 +214,24 @@ int main(int argc, char **argv) {
     }
     if (!strcmp(argv[2], "corpus") && argc == 5) {
         return corpus(argv[3], argv[4]);
+    }
+    if (!strcmp(argv[2], "identity") && argc == 3) {
+        char path[MAX_PATH];
+        DWORD size = GetModuleFileNameA(selected_module, path, MAX_PATH);
+        if (!size || size >= MAX_PATH) {
+            return 12;
+        }
+        printf("{\"path\":\"");
+        for (DWORD i = 0; i < size; ++i) {
+            if (path[i] == '\\' || path[i] == '"') {
+                putchar('\\');
+            }
+            putchar(path[i]);
+        }
+        printf("\",\"strcmp_rva\":%llu}\n",
+               (unsigned long long)((uintptr_t)(void *)system_compare -
+                                    (uintptr_t)selected_module));
+        return 0;
     }
     if (!strcmp(argv[2], "boundary") && argc == 6) {
         return boundary((unsigned)strtoul(argv[3], NULL, 10),

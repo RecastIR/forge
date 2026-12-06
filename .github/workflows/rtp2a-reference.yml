@@ -2,6 +2,7 @@ name: RTP.2a leaf qualification
 
 # Temporary opt-in capture. Retained recipe lives with the research; remove this
 # entry after collecting immutable receipts. Ordinary Forge CI is unchanged.
+# Capture revision 2 adds child-module checks and removes an aliasing ambiguity.
 on:
   pull_request:
     paths:
@@ -61,9 +62,14 @@ jobs:
           --musl "$env:RUNNER_TEMP/musl"
           --toolchain "$env:RUNNER_TEMP/llvm-mingw/llvm-mingw-20240619-ucrt-x86_64"
           --output "$env:RUNNER_TEMP/rtp2a/windows/guest"
-      - name: Preserve musl notice with research binaries
+      - name: Preserve applicable input notices with research binaries
         if: always()
-        run: Copy-Item "$env:RUNNER_TEMP/musl/COPYRIGHT" "$env:RUNNER_TEMP/rtp2a/windows/musl-COPYRIGHT"
+        run: |
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP/rtp2a/windows/notices"
+          Copy-Item LICENSE "$env:RUNNER_TEMP/rtp2a/windows/notices/Forge-LICENSE"
+          Copy-Item "$env:RUNNER_TEMP/musl/COPYRIGHT" "$env:RUNNER_TEMP/rtp2a/windows/notices/musl-COPYRIGHT"
+          Copy-Item "$env:RUNNER_TEMP/llvm-mingw/llvm-mingw-20240619-ucrt-x86_64/LICENSE.TXT" "$env:RUNNER_TEMP/rtp2a/windows/notices/LLVM-mingw-LICENSE.TXT"
+          Copy-Item "$env:RUNNER_TEMP/llvm-mingw/llvm-mingw-20240619-ucrt-x86_64/x86_64-w64-mingw32/share/mingw32/COPYING*" "$env:RUNNER_TEMP/rtp2a/windows/notices/"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -94,6 +100,8 @@ jobs:
         with:
           presets: dev
           compiler-cache: optional
+      - name: Select the qualified macOS SDK for standalone research compiles
+        run: echo "SDKROOT=$(xcrun --sdk macosx --show-sdk-path)" >> "$GITHUB_ENV"
       - name: Acquire pinned scalar source
         run: |
           git -c core.autocrlf=false clone --depth 1 --branch v1.2.5 https://github.com/ifduyue/musl.git "$RUNNER_TEMP/musl"
@@ -102,6 +110,7 @@ jobs:
         run: >-
           python3 -B docs/research/runtime-leaf-qualification/strcmp_probe.py
           --musl "$RUNNER_TEMP/musl" --cc "$(xcrun --find clang)"
+          --objdump "$(xcrun --find llvm-objdump)"
           --output "$RUNNER_TEMP/rtp2a-darwin/strcmp" --sanitize
       - name: Execute Darwin source and host fmax
         if: ${{ !cancelled() }}

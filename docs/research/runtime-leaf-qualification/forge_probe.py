@@ -120,6 +120,21 @@ def main():
         raise FileNotFoundError(args.cxx)
     variants = {}
     flags = ["-std=c++20", "-fno-builtin", "-fno-lto", "-pthread"]
+    cmake_platform = []
+    sdk = None
+    if platform.system() == "Darwin":
+        sdk_path = run(["xcrun", "--sdk", "macosx", "--show-sdk-path"]).strip()
+        if not Path(sdk_path).is_dir():
+            raise FileNotFoundError(f"selected macOS SDK does not exist: {sdk_path}")
+        sdk = {
+            "path": sdk_path,
+            "version": run(["xcrun", "--sdk", "macosx", "--show-sdk-version"]).strip(),
+            "build_version": run(["xcrun", "--sdk", "macosx", "--show-sdk-build-version"]).strip(),
+        }
+        # An absolute Apple clang++ driver does not necessarily infer the SDK.
+        # Keep CMake's runtime compilation and this direct harness link coherent.
+        flags.extend(["-isysroot", sdk_path])
+        cmake_platform.append(f"-DCMAKE_OSX_SYSROOT={sdk_path}")
     sanitizer = ["-fsanitize=address,undefined", "-fno-sanitize-recover=all",
                  "-fno-omit-frame-pointer"] if args.sanitize else []
     for optimization in ["O0", "O2"]:
@@ -132,7 +147,8 @@ def main():
                  "-DBUILD_TESTING=OFF", "-DCMAKE_BUILD_TYPE=Debug",
                  f"-DCMAKE_CXX_COMPILER={cxx}",
                  f"-DCMAKE_CXX_FLAGS_DEBUG=-{optimization} -g -fno-lto",
-                 f"-DFORGE_ENABLE_SANITIZERS={'ON' if args.sanitize else 'OFF'}"])
+                 f"-DFORGE_ENABLE_SANITIZERS={'ON' if args.sanitize else 'OFF'}",
+                 *cmake_platform])
             run([cmake, "--build", build, "--target", "forge_runtime", "--parallel", "2"])
             archives = list(build.rglob("libforge_runtime.a"))
             if len(archives) != 1:
@@ -167,7 +183,7 @@ def main():
         "schema_version": 1, "probe": "RTP.2a actual Forge checked strcmp service",
         "status": "passed", "source_commit": run(["git", "rev-parse", "HEAD"]).strip(),
         "host": {"platform": platform.platform(), "machine": platform.machine(),
-                 "python": platform.python_version(), "compiler": compiler},
+                 "python": platform.python_version(), "compiler": compiler, "sdk": sdk},
         "build_route": "CMake FORGE_RUNTIME_ONLY" if cmake else "direct canonical runtime target source list",
         "sanitizers": {"enabled": args.sanitize,
                        "ASAN_OPTIONS": os.getenv("ASAN_OPTIONS"),

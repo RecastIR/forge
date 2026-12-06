@@ -41,7 +41,8 @@ def main():
     report = {"schema_version": 1, "platform": platform.platform(), "machine": platform.machine(),
               "source_head": run(["git", "-C", ROOT, "rev-parse", "HEAD"]).stdout.strip(),
               "scope": "Independent single-image executable containing scalar body; not DLL-provider execution",
-              "fixture_sha256": digest(HERE / "strcmp_guest.c"), "builds": {}}
+              "fixture_sha256": digest(HERE / "strcmp_guest.c"),
+              "producer_sha256": digest(Path(__file__)), "status": "incomplete", "builds": {}}
     try:
         if args.mode == "build":
             if not args.toolchain or not args.musl:
@@ -86,11 +87,19 @@ def main():
                 raise ValueError("integrated translation observation requires Darwin ARM64")
             report["forge_sha256"] = digest(args.forge)
             reference = json.loads((args.windows / "guest-results.json").read_text())
-            if reference["fixture_sha256"] != report["fixture_sha256"]:
-                raise ValueError("fixture source mismatch")
+            provenance = json.loads((HERE.parent / "runtime-component-sourcing/provenance-leaf.json").read_text())
+            expected_musl = next(row["sha256"] for row in provenance["incorporated_upstream_files"]
+                                 if row["source"] == "musl" and row["path"] == "src/string/strcmp.c")
+            if (reference.get("status") != "completed" or set(reference.get("builds", {})) != {"O0", "O2"} or
+                    reference["fixture_sha256"] != report["fixture_sha256"] or
+                    reference.get("producer_sha256") != report["producer_sha256"] or
+                    reference.get("musl_sha256") != expected_musl):
+                raise ValueError("incomplete or mismatched Windows fixture/producer/source identity")
+            report["windows_producer_head"] = reference["source_head"]
             for opt, previous in reference["builds"].items():
                 pe = args.windows / previous["binary"]
-                if digest(pe) != previous["sha256"] or previous.get("exit") != 42:
+                if (digest(pe) != previous["sha256"] or previous.get("exit") != 42 or
+                        previous.get("stage") != "actual-Windows-independent-EXE-execution"):
                     raise ValueError("Windows reference identity/status mismatch")
                 native = output / f"strcmp-native-{opt}"
                 lifted = run([args.forge.resolve(), "lift", pe.resolve(), "--executable", "--output", native,
@@ -110,6 +119,9 @@ def main():
                     if not row["matches_windows"]:
                         raise ValueError("translated independent body differs from Windows")
                 report["builds"][opt] = row
+        if set(report["builds"]) != {"O0", "O2"}:
+            raise ValueError("both optimization stages are required")
+        report["status"] = "completed"
     finally:
         (output / "commands.json").write_text(json.dumps(commands, indent=2) + "\n")
         (output / "guest-results.json").write_text(json.dumps(report, indent=2) + "\n")
