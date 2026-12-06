@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "probe": "RTP.2b UCRT table reference",
+  "backend": "windows",
+  "source_sha": "9e119270a90bcdc38989eda3b5f7fe06b02d1228",
+  "source_revision_verification": "verified by local git rev-parse",
+  "inputs": {
+    "reference.py": "16885a0e2fdcb6d2fafd32034567805042e78421a02cd85dbf1434d0e6d053e2",
+    "reference-fixture.c": "7fa10dc5dceaa5a64a284a551a99ba067c8ab5d661ec1801b8883f809d0e245d"
+  },
+  "workflow": {
+    "GITHUB_RUN_ID": "47597538267",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_SHA": "af44ea8a8b4bc02ea07fa72b929a9f1d769265d5",
+    "GITHUB_EVENT_NAME": "pull_request"
+  },
+  "environment": {
+    "major": 10,
+    "minor": 0,
+    "build": 20348,
+    "product_type": 3,
+    "edition_registry": {
+      "ProductName": "Windows Server 2022 Datacenter",
+      "EditionID": "ServerDatacenter",
+      "InstallationType": "Server",
+      "CurrentBuildNumber": "20348",
+      "UBR": 5870
+    },
+    "runner_image": "win22",
+    "runner_image_version": "20261129.381.1"
+  },
+  "runtime_inventory": {
+    "msvcrt.dll": {
+      "status": "present",
+      "sha256": "dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e",
+      "exports": {
+        "_errno": {
+          "ordinal": 272,
+          "rva": 32784
+        }
+      },
+      "load_status": "loaded",
+      "loaded_path": "C:\\Windows\\System32\\msvcrt.dll",
+      "resolved": {
+        "_initialize_onexit_table": {
+          "status": "not_exported"
+        },
+        "_register_onexit_function": {
+          "status": "not_exported"
+        },
+        "_execute_onexit_table": {
+          "status": "not_exported"
+        },
+        "_errno": {
+          "status": "resolved",
+          "module": "C:\\Windows\\System32\\msvcrt.dll",
+          "rva": 32784
+        }
+      }
+    },
+    "msvcr80.dll": {
+      "status": "not_present_at_system32"
+    },
+    "msvcr90.dll": {
+      "status": "not_present_at_system32"
+    },
+    "msvcr100.dll": {
+      "status": "not_present_at_system32"
+    },
+    "msvcr110.dll": {
+      "status": "not_present_at_system32"
+    },
+    "msvcr120.dll": {
+      "status": "present",
+      "sha256": "d28c7ab34842b6149609bd4e6b566ddab8b891f0d5062480a253ef20a6a2caaa",
+      "exports": {
+        "_errno": {
+          "ordinal": 592,
+          "rva": 159840
+        }
+      },
+      "load_status": "loaded",
+      "loaded_path": "C:\\Windows\\System32\\msvcr120.dll",
+      "resolved": {
+        "_initialize_onexit_table": {
+          "status": "not_exported"
+        },
+        "_register_onexit_function": {
+          "status": "not_exported"
+        },
+        "_execute_onexit_table": {
+          "status": "not_exported"
+        },
+        "_errno": {
+          "status": "resolved",
+          "module": "C:\\Windows\\System32\\msvcr120.dll",
+          "rva": 159840
+        }
+      }
+    },
+    "ucrtbase.dll": {
+      "status": "present",
+      "sha256": "d06d0a421398fb663c6c49586e09774143460fdb1dce489aa9844846b9398555",
+      "exports": {
+        "_errno": {
+          "ordinal": 231,
+          "rva": 99952
+        },
+        "_execute_onexit_table": {
+          "ordinal": 237,
+          "rva": 113744
+        },
+        "_initialize_onexit_table": {
+          "ordinal": 375,
+          "rva": 142384
+        },
+        "_register_onexit_function": {
+          "ordinal": 1755,
+          "rva": 61552
+        }
+      },
+      "load_status": "loaded",
+      "loaded_path": "C:\\Windows\\System32\\ucrtbase.dll",
+      "resolved": {
+        "_initialize_onexit_table": {
+          "status": "resolved",
+          "module": "C:\\Windows\\System32\\ucrtbase.dll",
+          "rva": 142384
+        },
+        "_register_onexit_function": {
+          "status": "resolved",
+          "module": "C:\\Windows\\System32\\ucrtbase.dll",
+          "rva": 61552
+        },
+        "_execute_onexit_table": {
+          "status": "resolved",
+          "module": "C:\\Windows\\System32\\ucrtbase.dll",
+          "rva": 113744
+        },
+        "_errno": {
+          "status": "resolved",
+          "module": "C:\\Windows\\System32\\ucrtbase.dll",
+          "rva": 99952
+        }
+      }
+    }
+  },
+  "cases": {},
+  "runtime_files": {},
+  "error_type": "RuntimeError",
+  "error": "command failed (2): ['C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.44.35207\\\\bin\\\\HostX64\\\\x64\\\\cl.EXE', '/nologo', '/W4', '/WX', '/TC', '/std:c11', '/MT', '/Od', 'D:\\\\a\\\\forge\\\\forge\\\\docs\\\\research\\\\runtime-stateful-qualification\\\\reference-fixture.c', '/Fe:D:\\\\a\\\\_temp\\\\rtp2b-windows\\\\reference-build\\\\reference-O0.exe', '/Fo:D:\\\\a\\\\_temp\\\\rtp2b-windows\\\\reference-build\\\\O0.obj', '/link', '/Brepro', 'version.lib']\nreference-fixture.c\nD:\\a\\forge\\forge\\docs\\research\\runtime-stateful-qualification\\reference-fixture.c(73): error C2220: the following warning is treated as an error\nD:\\a\\forge\\forge\\docs\\research\\runtime-stateful-qualification\\reference-fixture.c(73): warning C4127: conditional expression is constant\n\n",
+  "capture_location": {
+    "run_id": 47597538267,
+    "job_id": 145917955970,
+    "url": "https://github.com/RecastIR/forge/actions/runs/47597538267/job/145917955970"
+  }
+}

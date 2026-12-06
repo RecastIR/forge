@@ -1,0 +1,2648 @@
+{
+  "schema_version": 1,
+  "scope": "matched native nonterminal reference corpus",
+  "source_revision": "8a91898f8aa9d21b978fc384895e096d82fcf1af",
+  "source_revision_note": "input hashes identify any uncommitted research additions",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "compiler_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+  "upstream_revision": "819a6ec2ea87c19814b287e21d65e0dc7f05abba",
+  "inputs": {
+    "native-reference-probe.py": "a8a61d7f97179b693a69a7343b4c660b4ec6eeaf6056fc405fa16f36266858d2",
+    "native-reference-adapter.c": "2026fb9ddca086df5e5b9d2ba822a2ec0e352cd95b7805cf69e497ae3f25700a",
+    "native-harness.c": "a085206e09350c66a8fe052033cefdeda99d651d7bc86f785ee5dc86e31d4fe5",
+    "reference.py": "7af2fca800f9ccad7f2549c2ca8697fd1ea6c3e8df5285238efc66a77e4f14e7",
+    "reference-fixture.c": "fb79b37837f6544cbc8bb96f259eedc9213d55cce42f5f2792733991f5beda99",
+    "adaptation.patch": "90c7a029cf2e14d44502ca662f9bbf6b3273bfbf2a604f260f15858376948dfb"
+  },
+  "corpus_slice_sha256": "b075f2e66c8c3e30dd75e7da4de2b978d16742d3c44e2873640e9f456995c128",
+  "slice_markers": {
+    "start_inclusive": "static void initialize(_onexit_table_t *table, const char *name) {",
+    "end_exclusive": "\nint main(int argc, char **argv) {"
+  },
+  "primary": [
+    "empty",
+    "single",
+    "order",
+    "duplicate",
+    "growth",
+    "independent",
+    "shared",
+    "reinitialize"
+  ],
+  "characterization": [
+    "register_during",
+    "cross_register",
+    "nested_same",
+    "nested_registered",
+    "nested_other"
+  ],
+  "excluded": {
+    "terminal": "Windows ExitProcess is not a native returning callback contract",
+    "errno_last_error": "backend-specific state retained in reference evidence, not compared to host test allocator"
+  },
+  "builds": {
+    "original-O0": {
+      "source_sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+      "object_sha256": "4af57207f87682e2b39cd5998780ee0a747f96e95f00e4786f2b05de1a374070",
+      "executable_sha256": "d346bf1b83ab0c61d7e890a51810a0ee5b94f147a010ee5a32212e8682180147",
+      "compile": [
+        "/usr/bin/gcc",
+        "-O0",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-source-inputs/mingw-v12/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/original-O0.o"
+      ],
+      "link": [
+        "/usr/bin/gcc",
+        "-O0",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/harness-include",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay",
+        "/workspace/scratch/900aad66d896/forge/docs/research/runtime-stateful-qualification/native-reference-adapter.c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/original-O0.o",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/original-O0"
+      ],
+      "case_receipts": {
+        "empty": {
+          "exit_code": 0,
+          "observation_sha256": "c9e509cb94a53b77cbe32c3148b96033b81c2758fec1b33c579cbe07b1fc8e64",
+          "native_resources_sha256": "cae7e21cd651cbe9ff924bf73fcc6400d3293f44662ef18d8015ed3a7bbf9c21"
+        },
+        "single": {
+          "exit_code": 0,
+          "observation_sha256": "5a6f2da926ff7bfb17d46a76b5e6bda683f200e935d5d8f4da18fb578cb8d96c",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "order": {
+          "exit_code": 0,
+          "observation_sha256": "67338fea9885c7623b09e52b86a194ba3279dec22248257e4eb9a42589a5e370",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "duplicate": {
+          "exit_code": 0,
+          "observation_sha256": "dba7cbf35c1664cd2b05b7c473e4199132bdf720cb0e74e1317a0bedf0c40755",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "growth": {
+          "exit_code": 0,
+          "observation_sha256": "271a0f8a71c7c4c9d9ce09e34316410c78bc6a4fc12341f33bddb1877116663d",
+          "native_resources_sha256": "3ca74627a31d9ec87072dd99ea9fe06563ecd8180cf299e0c479723753587d35"
+        },
+        "independent": {
+          "exit_code": 0,
+          "observation_sha256": "f5f3fd75ed96701a11ebbad442a2213046dd195c8322a4eb8513b711fac3e72b",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "shared": {
+          "exit_code": 0,
+          "observation_sha256": "d6712ef9b667976488518cf29c64ff42e55e8a9bdb9441fe85ef835c7bb79364",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "reinitialize": {
+          "exit_code": 0,
+          "observation_sha256": "7c1ad46b970ec2e94f5d74639477cf145907398c1a771410fa62f8cdfad352e0",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "register_during": {
+          "exit_code": 0,
+          "observation_sha256": "5bec0377c6d53e6a88fe5d779566bed52f9e6df8897deab995860bf1a679c423",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "cross_register": {
+          "exit_code": 0,
+          "observation_sha256": "9f60956a57928dcc73d8de806216811251958422c90ebcdbff4698be11ddd736",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "nested_same": {
+          "exit_code": 0,
+          "observation_sha256": "1826bb9df74d451e037fb1e6a649cf987e42f6cb62426f2250b98a24bbdfb30c",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "nested_registered": {
+          "exit_code": 0,
+          "observation_sha256": "075bbf27ce5c3bad0530ec41264625fcdb5f3b422c8a483719eddf9038ac88fd",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "nested_other": {
+          "exit_code": 0,
+          "observation_sha256": "69a90f6ac451f8c7d31839c75521f8f86cb5efdb328884aaa3c125a1af624ab0",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        }
+      }
+    },
+    "original-O2": {
+      "source_sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+      "object_sha256": "a2ed48644077240b05c6aec766cdbf72ed3b381dfe9fccb5ee9f3d529224829f",
+      "executable_sha256": "5989def586243cb8329ba27f2272ce6ca5f9dffd3c9440b44ee8c0e8c72995eb",
+      "compile": [
+        "/usr/bin/gcc",
+        "-O2",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-source-inputs/mingw-v12/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/original-O2.o"
+      ],
+      "link": [
+        "/usr/bin/gcc",
+        "-O2",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/harness-include",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay",
+        "/workspace/scratch/900aad66d896/forge/docs/research/runtime-stateful-qualification/native-reference-adapter.c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/original-O2.o",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/original-O2"
+      ],
+      "case_receipts": {
+        "empty": {
+          "exit_code": 0,
+          "observation_sha256": "c9e509cb94a53b77cbe32c3148b96033b81c2758fec1b33c579cbe07b1fc8e64",
+          "native_resources_sha256": "cae7e21cd651cbe9ff924bf73fcc6400d3293f44662ef18d8015ed3a7bbf9c21"
+        },
+        "single": {
+          "exit_code": 0,
+          "observation_sha256": "5a6f2da926ff7bfb17d46a76b5e6bda683f200e935d5d8f4da18fb578cb8d96c",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "order": {
+          "exit_code": 0,
+          "observation_sha256": "67338fea9885c7623b09e52b86a194ba3279dec22248257e4eb9a42589a5e370",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "duplicate": {
+          "exit_code": 0,
+          "observation_sha256": "dba7cbf35c1664cd2b05b7c473e4199132bdf720cb0e74e1317a0bedf0c40755",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "growth": {
+          "exit_code": 0,
+          "observation_sha256": "271a0f8a71c7c4c9d9ce09e34316410c78bc6a4fc12341f33bddb1877116663d",
+          "native_resources_sha256": "3ca74627a31d9ec87072dd99ea9fe06563ecd8180cf299e0c479723753587d35"
+        },
+        "independent": {
+          "exit_code": 0,
+          "observation_sha256": "f5f3fd75ed96701a11ebbad442a2213046dd195c8322a4eb8513b711fac3e72b",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "shared": {
+          "exit_code": 0,
+          "observation_sha256": "d6712ef9b667976488518cf29c64ff42e55e8a9bdb9441fe85ef835c7bb79364",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "reinitialize": {
+          "exit_code": 0,
+          "observation_sha256": "7c1ad46b970ec2e94f5d74639477cf145907398c1a771410fa62f8cdfad352e0",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "register_during": {
+          "exit_code": 0,
+          "observation_sha256": "5bec0377c6d53e6a88fe5d779566bed52f9e6df8897deab995860bf1a679c423",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "cross_register": {
+          "exit_code": 0,
+          "observation_sha256": "9f60956a57928dcc73d8de806216811251958422c90ebcdbff4698be11ddd736",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "nested_same": {
+          "exit_code": 0,
+          "observation_sha256": "1826bb9df74d451e037fb1e6a649cf987e42f6cb62426f2250b98a24bbdfb30c",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "nested_registered": {
+          "exit_code": 0,
+          "observation_sha256": "075bbf27ce5c3bad0530ec41264625fcdb5f3b422c8a483719eddf9038ac88fd",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "nested_other": {
+          "exit_code": 0,
+          "observation_sha256": "69a90f6ac451f8c7d31839c75521f8f86cb5efdb328884aaa3c125a1af624ab0",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        }
+      }
+    },
+    "adapted-O0": {
+      "source_sha256": "b562993a110fa713883b7ef3396f6f09ebeef1d671993d54adaded8b2db6fce0",
+      "object_sha256": "2016cb019b605a8689dd82540e99b80bf79648e1faddc3ecfca64d498c2f2dd4",
+      "executable_sha256": "9070d71202cd639f2b7f45342dbccc368bc7423188ab6e019d2c4477e2a4224d",
+      "compile": [
+        "/usr/bin/gcc",
+        "-O0",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/adapted/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/adapted-O0.o"
+      ],
+      "link": [
+        "/usr/bin/gcc",
+        "-O0",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/harness-include",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay",
+        "/workspace/scratch/900aad66d896/forge/docs/research/runtime-stateful-qualification/native-reference-adapter.c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/adapted-O0.o",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/adapted-O0"
+      ],
+      "case_receipts": {
+        "empty": {
+          "exit_code": 0,
+          "observation_sha256": "c9e509cb94a53b77cbe32c3148b96033b81c2758fec1b33c579cbe07b1fc8e64",
+          "native_resources_sha256": "cae7e21cd651cbe9ff924bf73fcc6400d3293f44662ef18d8015ed3a7bbf9c21"
+        },
+        "single": {
+          "exit_code": 0,
+          "observation_sha256": "5a6f2da926ff7bfb17d46a76b5e6bda683f200e935d5d8f4da18fb578cb8d96c",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "order": {
+          "exit_code": 0,
+          "observation_sha256": "67338fea9885c7623b09e52b86a194ba3279dec22248257e4eb9a42589a5e370",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "duplicate": {
+          "exit_code": 0,
+          "observation_sha256": "dba7cbf35c1664cd2b05b7c473e4199132bdf720cb0e74e1317a0bedf0c40755",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "growth": {
+          "exit_code": 0,
+          "observation_sha256": "271a0f8a71c7c4c9d9ce09e34316410c78bc6a4fc12341f33bddb1877116663d",
+          "native_resources_sha256": "3ca74627a31d9ec87072dd99ea9fe06563ecd8180cf299e0c479723753587d35"
+        },
+        "independent": {
+          "exit_code": 0,
+          "observation_sha256": "f5f3fd75ed96701a11ebbad442a2213046dd195c8322a4eb8513b711fac3e72b",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "shared": {
+          "exit_code": 0,
+          "observation_sha256": "d6712ef9b667976488518cf29c64ff42e55e8a9bdb9441fe85ef835c7bb79364",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "reinitialize": {
+          "exit_code": 0,
+          "observation_sha256": "7c1ad46b970ec2e94f5d74639477cf145907398c1a771410fa62f8cdfad352e0",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "register_during": {
+          "exit_code": 0,
+          "observation_sha256": "5bec0377c6d53e6a88fe5d779566bed52f9e6df8897deab995860bf1a679c423",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "cross_register": {
+          "exit_code": 0,
+          "observation_sha256": "9f60956a57928dcc73d8de806216811251958422c90ebcdbff4698be11ddd736",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "nested_same": {
+          "exit_code": 0,
+          "observation_sha256": "1826bb9df74d451e037fb1e6a649cf987e42f6cb62426f2250b98a24bbdfb30c",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "nested_registered": {
+          "exit_code": 0,
+          "observation_sha256": "075bbf27ce5c3bad0530ec41264625fcdb5f3b422c8a483719eddf9038ac88fd",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "nested_other": {
+          "exit_code": 0,
+          "observation_sha256": "69a90f6ac451f8c7d31839c75521f8f86cb5efdb328884aaa3c125a1af624ab0",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        }
+      }
+    },
+    "adapted-O2": {
+      "source_sha256": "b562993a110fa713883b7ef3396f6f09ebeef1d671993d54adaded8b2db6fce0",
+      "object_sha256": "d4847a4c9d8ce2c106d180626680dd348a5961e60f44aff99cbb2d88d6ce4eb3",
+      "executable_sha256": "37d249248dd534381afda231ee772a31ee86b2b75740cd2c00c428f4b4ac2c10",
+      "compile": [
+        "/usr/bin/gcc",
+        "-O2",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/adapted/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/adapted-O2.o"
+      ],
+      "link": [
+        "/usr/bin/gcc",
+        "-O2",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/harness-include",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay",
+        "/workspace/scratch/900aad66d896/forge/docs/research/runtime-stateful-qualification/native-reference-adapter.c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/adapted-O2.o",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/adapted-O2"
+      ],
+      "case_receipts": {
+        "empty": {
+          "exit_code": 0,
+          "observation_sha256": "c9e509cb94a53b77cbe32c3148b96033b81c2758fec1b33c579cbe07b1fc8e64",
+          "native_resources_sha256": "cae7e21cd651cbe9ff924bf73fcc6400d3293f44662ef18d8015ed3a7bbf9c21"
+        },
+        "single": {
+          "exit_code": 0,
+          "observation_sha256": "5a6f2da926ff7bfb17d46a76b5e6bda683f200e935d5d8f4da18fb578cb8d96c",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "order": {
+          "exit_code": 0,
+          "observation_sha256": "67338fea9885c7623b09e52b86a194ba3279dec22248257e4eb9a42589a5e370",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "duplicate": {
+          "exit_code": 0,
+          "observation_sha256": "dba7cbf35c1664cd2b05b7c473e4199132bdf720cb0e74e1317a0bedf0c40755",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "growth": {
+          "exit_code": 0,
+          "observation_sha256": "271a0f8a71c7c4c9d9ce09e34316410c78bc6a4fc12341f33bddb1877116663d",
+          "native_resources_sha256": "3ca74627a31d9ec87072dd99ea9fe06563ecd8180cf299e0c479723753587d35"
+        },
+        "independent": {
+          "exit_code": 0,
+          "observation_sha256": "f5f3fd75ed96701a11ebbad442a2213046dd195c8322a4eb8513b711fac3e72b",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "shared": {
+          "exit_code": 0,
+          "observation_sha256": "d6712ef9b667976488518cf29c64ff42e55e8a9bdb9441fe85ef835c7bb79364",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "reinitialize": {
+          "exit_code": 0,
+          "observation_sha256": "7c1ad46b970ec2e94f5d74639477cf145907398c1a771410fa62f8cdfad352e0",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "register_during": {
+          "exit_code": 0,
+          "observation_sha256": "5bec0377c6d53e6a88fe5d779566bed52f9e6df8897deab995860bf1a679c423",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "cross_register": {
+          "exit_code": 0,
+          "observation_sha256": "9f60956a57928dcc73d8de806216811251958422c90ebcdbff4698be11ddd736",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "nested_same": {
+          "exit_code": 0,
+          "observation_sha256": "1826bb9df74d451e037fb1e6a649cf987e42f6cb62426f2250b98a24bbdfb30c",
+          "native_resources_sha256": "ca213686fd747d5b162a0cec62d3a30b8117fa7ddd739a1730f927f7470ae6f1"
+        },
+        "nested_registered": {
+          "exit_code": 0,
+          "observation_sha256": "075bbf27ce5c3bad0530ec41264625fcdb5f3b422c8a483719eddf9038ac88fd",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        },
+        "nested_other": {
+          "exit_code": 0,
+          "observation_sha256": "69a90f6ac451f8c7d31839c75521f8f86cb5efdb328884aaa3c125a1af624ab0",
+          "native_resources_sha256": "bb2402a2cfa240d71513b2fc0e77166cd3c0c8b6349ebd7d64b8d9c331181412"
+        }
+      }
+    }
+  },
+  "common_cases": {
+    "empty": {
+      "classification": "primary",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "complete",
+          "callback_count": 0
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 0,
+        "reallocations": 0,
+        "releases": 0,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "c9e509cb94a53b77cbe32c3148b96033b81c2758fec1b33c579cbe07b1fc8e64"
+    },
+    "single": {
+      "classification": "primary",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "complete",
+          "callback_count": 1
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 1,
+        "reallocations": 0,
+        "releases": 1,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "5a6f2da926ff7bfb17d46a76b5e6bda683f200e935d5d8f4da18fb578cb8d96c"
+    },
+    "order": {
+      "classification": "primary",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 3
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "complete",
+          "callback_count": 3
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 1,
+        "reallocations": 0,
+        "releases": 1,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "67338fea9885c7623b09e52b86a194ba3279dec22248257e4eb9a42589a5e370"
+    },
+    "duplicate": {
+      "classification": "primary",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "complete",
+          "callback_count": 3
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 1,
+        "reallocations": 0,
+        "releases": 1,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "dba7cbf35c1664cd2b05b7c473e4199132bdf720cb0e74e1317a0bedf0c40755"
+    },
+    "growth": {
+      "classification": "primary",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "complete",
+          "callback_count": 130
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 1,
+        "reallocations": 3,
+        "releases": 1,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "271a0f8a71c7c4c9d9ce09e34316410c78bc6a4fc12341f33bddb1877116663d"
+    },
+    "independent": {
+      "classification": "primary",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "B",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "B",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "phase",
+          "name": "after_A"
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "B",
+          "rc": 0
+        },
+        {
+          "kind": "complete",
+          "callback_count": 2
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 2,
+        "reallocations": 0,
+        "releases": 2,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "f5f3fd75ed96701a11ebbad442a2213046dd195c8322a4eb8513b711fac3e72b"
+    },
+    "shared": {
+      "classification": "primary",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "complete",
+          "callback_count": 2
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 1,
+        "reallocations": 0,
+        "releases": 1,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "d6712ef9b667976488518cf29c64ff42e55e8a9bdb9441fe85ef835c7bb79364"
+    },
+    "reinitialize": {
+      "classification": "primary",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "complete",
+          "callback_count": 2
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 2,
+        "reallocations": 0,
+        "releases": 2,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "7c1ad46b970ec2e94f5d74639477cf145907398c1a771410fa62f8cdfad352e0"
+    },
+    "register_during": {
+      "classification": "characterization",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 4
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "phase",
+          "name": "after_first_execute"
+        },
+        {
+          "kind": "callback",
+          "id": 3
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "complete",
+          "callback_count": 3
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 2,
+        "reallocations": 0,
+        "releases": 2,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "5bec0377c6d53e6a88fe5d779566bed52f9e6df8897deab995860bf1a679c423"
+    },
+    "cross_register": {
+      "classification": "characterization",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "B",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "B",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 5
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "B",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "phase",
+          "name": "after_A"
+        },
+        {
+          "kind": "callback",
+          "id": 3
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "B",
+          "rc": 0
+        },
+        {
+          "kind": "complete",
+          "callback_count": 4
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 2,
+        "reallocations": 0,
+        "releases": 2,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "9f60956a57928dcc73d8de806216811251958422c90ebcdbff4698be11ddd736"
+    },
+    "nested_same": {
+      "classification": "characterization",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 6
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 7
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "phase",
+          "name": "after_first_execute"
+        },
+        {
+          "kind": "complete",
+          "callback_count": 3
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 1,
+        "reallocations": 0,
+        "releases": 1,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "1826bb9df74d451e037fb1e6a649cf987e42f6cb62426f2250b98a24bbdfb30c"
+    },
+    "nested_registered": {
+      "classification": "characterization",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 8
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 3
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 9
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "phase",
+          "name": "after_first_execute"
+        },
+        {
+          "kind": "complete",
+          "callback_count": 4
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 2,
+        "reallocations": 0,
+        "releases": 2,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "075bbf27ce5c3bad0530ec41264625fcdb5f3b422c8a483719eddf9038ac88fd"
+    },
+    "nested_other": {
+      "classification": "characterization",
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "B",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "B",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 10
+        },
+        {
+          "kind": "callback",
+          "id": 2
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "B",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 11
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "phase",
+          "name": "after_A"
+        },
+        {
+          "kind": "complete",
+          "callback_count": 4
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 2,
+        "reallocations": 0,
+        "releases": 2,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "69a90f6ac451f8c7d31839c75521f8f86cb5efdb328884aaa3c125a1af624ab0"
+    }
+  },
+  "all_variants_equal": true,
+  "negative_controls": {
+    "leak_free_discard_of_callback_created_batch": {
+      "detected": true,
+      "detection": "changed callback/phase/return/completion event sequence",
+      "case": "register_during",
+      "optimization": "O2",
+      "exit_code": 0,
+      "source_sha256": "3bc79722ae2568b6f05882e1eba52ad5bcad067eb64e109935756cc5032ec317",
+      "object_sha256": "e2835e427263c7a34d571bdd11b7589054518077f65eaddb8b6b8cf963ddeba0",
+      "executable_sha256": "0c9d309e35f35cd81a485c9e896fb9c66990a335ec45f09511e335a592d57539",
+      "compile": [
+        "/usr/bin/gcc",
+        "-O2",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/mutant-discard-new-batch.c",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/mutant-discard-new-batch.o"
+      ],
+      "link": [
+        "/usr/bin/gcc",
+        "-O2",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/harness-include",
+        "-I",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay",
+        "/workspace/scratch/900aad66d896/forge/docs/research/runtime-stateful-qualification/native-reference-adapter.c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/mutant-discard-new-batch.o",
+        "-o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-matched-native-negative-replay/mutant-discard-new-batch"
+      ],
+      "events": [
+        {
+          "kind": "result",
+          "operation": "initialize",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 4
+        },
+        {
+          "kind": "result",
+          "operation": "register",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "callback",
+          "id": 1
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "phase",
+          "name": "after_first_execute"
+        },
+        {
+          "kind": "result",
+          "operation": "execute",
+          "table": "A",
+          "rc": 0
+        },
+        {
+          "kind": "complete",
+          "callback_count": 2
+        }
+      ],
+      "native_resources": {
+        "kind": "native_resources",
+        "allocations": 2,
+        "reallocations": 0,
+        "releases": 2,
+        "live": 0,
+        "held_locks": 0
+      },
+      "observation_sha256": "ef91bdd6f47977867a12270b94c3c0f673ad1e72023596dc8faa798e0ac13b13",
+      "stdout_sha256": "8ee008b4427c85be670f23f688663650a75d3d2ffb82b8d50d264541e0e84dc2",
+      "baseline_observation_sha256": "5bec0377c6d53e6a88fe5d779566bed52f9e6df8897deab995860bf1a679c423",
+      "lost_callback_ids": [
+        3
+      ],
+      "scope": "safe isolated mutant; resource checks pass, semantic comparison rejects"
+    }
+  },
+  "clean_replay": {
+    "same_input_hashes": true,
+    "same_observations": true,
+    "objects_identical": true,
+    "executables_identical": true,
+    "negative_control_observations_and_artifacts_identical": true
+  }
+}

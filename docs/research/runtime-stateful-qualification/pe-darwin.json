@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "stage": "PE compilation and inspection",
+  "host": "macOS-26.7.2-arm64-arm-64bit",
+  "source_revision": "819a6ec2ea87c19814b287e21d65e0dc7f05abba",
+  "source_sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+  "script_sha256": "37ac648d5e4db21ec0810b21960db4210fb53e65a116606bb730a9f9ecdfd65f",
+  "build_mode": "LLVM-with-original-research-declarations-and-generated-import-records",
+  "tools": {
+    "clang": "clang version 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Users/runner/work/_temp/forge-llvm/bin\n",
+    "lld-link": "LLD 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\n",
+    "llvm-readobj": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n"
+  },
+  "closure": {
+    "declaration_shim_origin": "RTP.1 original STATE_HEADER; local original allocator declarations",
+    "process_h_sha256": "0eac0dad3f0517a002ba2ca4965c22c1d6f7896d0c060d33a558829d752a8be1",
+    "stdlib_h_sha256": "814a9710690615276d8935ba79d0a5646031c2345da4de49b82246aa330fcd12",
+    "import_definition_sha256": "6f24ac77a19f337de1d8888c2934f9dd2720ed147740eb3b302de045427e6dde",
+    "import_archive_sha256": "f00bea3954373bb18d2d2a04e13f57a2231079deb0d9049cf11de65a62e84eb0",
+    "imports_are_runtime_implementations": false,
+    "compatibility_scope": "machine artifact/admission only, no Windows layout or behavior qualification"
+  },
+  "preprocessor_dependencies": "onexit_table.o: \\\n  /Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/inputs/v12/mingw-w64-crt/misc/onexit_table.c \\\n  /Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/shim/process.h \\\n  /Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/shim/stdlib.h\n",
+  "object_sha256": "643f4b87f81f63e6f2ea62e3e55889344b37c27037f52143f5290fb5473717c4",
+  "pe": {
+    "sha256": "4735bcc27931ccd7644138c1b5be1549eb9a8136bac5dcf4285653761bdf3e21",
+    "bytes": 2560,
+    "exports": [
+      {
+        "name": "_execute_onexit_table",
+        "rva": "0x10D0"
+      },
+      {
+        "name": "_initialize_onexit_table",
+        "rva": "0x1000"
+      },
+      {
+        "name": "_register_onexit_function",
+        "rva": "0x1020"
+      }
+    ],
+    "imports": [
+      "_lock",
+      "_unlock",
+      "calloc",
+      "free",
+      "realloc"
+    ],
+    "unwind_entries": 2,
+    "entry_rva": "0x0",
+    "tls_rva": "0x0"
+  },
+  "windows_execution": "not attempted by this probe",
+  "wine_execution": "not attempted by this probe",
+  "forge_translation": {
+    "attempts": [
+      {
+        "argv": [
+          "/Users/runner/work/forge/forge/build/dev/forge",
+          "lift",
+          "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+          "--rva",
+          "0x10D0",
+          "--output",
+          "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/_execute_onexit_table.ll",
+          "--diagnostics-format",
+          "json"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "{\"category\":\"unsupported\",\"code\":\"ENTRY_DLL\",\"context\":{\"entry_rva\":\"0x10d0\",\"input\":\"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\",\"signature\":\"register-state\"},\"message\":\"0x10d0: DLL lifting is unsupported\",\"schema_version\":1,\"stage\":\"entry\"}\n",
+        "export": "_execute_onexit_table",
+        "output_exists": false,
+        "expected_admission_block": true
+      },
+      {
+        "argv": [
+          "/Users/runner/work/forge/forge/build/dev/forge",
+          "lift",
+          "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+          "--rva",
+          "0x1000",
+          "--output",
+          "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/_initialize_onexit_table.ll",
+          "--diagnostics-format",
+          "json"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "{\"category\":\"unsupported\",\"code\":\"ENTRY_DLL\",\"context\":{\"entry_rva\":\"0x1000\",\"input\":\"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\",\"signature\":\"register-state\"},\"message\":\"0x1000: DLL lifting is unsupported\",\"schema_version\":1,\"stage\":\"entry\"}\n",
+        "export": "_initialize_onexit_table",
+        "output_exists": false,
+        "expected_admission_block": true
+      },
+      {
+        "argv": [
+          "/Users/runner/work/forge/forge/build/dev/forge",
+          "lift",
+          "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+          "--rva",
+          "0x1020",
+          "--output",
+          "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/_register_onexit_function.ll",
+          "--diagnostics-format",
+          "json"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "{\"category\":\"unsupported\",\"code\":\"ENTRY_DLL\",\"context\":{\"entry_rva\":\"0x1020\",\"input\":\"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\",\"signature\":\"register-state\"},\"message\":\"0x1020: DLL lifting is unsupported\",\"schema_version\":1,\"stage\":\"entry\"}\n",
+        "export": "_register_onexit_function",
+        "output_exists": false,
+        "expected_admission_block": true
+      }
+    ],
+    "classification": "blocked at DLL admission"
+  },
+  "native_linkage": "not run: no admitted translation",
+  "native_execution": "not run: no admitted translation",
+  "forge_sha256": "7fb5b6aa00dc5a9089d03717c4501fe74865f0efce12b20c215e0ee064c3fbd0",
+  "forge_inspect": {
+    "argv": [
+      "/Users/runner/work/forge/forge/build/dev/forge",
+      "inspect",
+      "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+      "--format",
+      "json"
+    ],
+    "returncode": 0,
+    "stdout": "{\n  \"dependencies\": [\n    {\n      \"import_index\": 0,\n      \"importer\": 0,\n      \"importer_directory\": \"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe\",\n      \"kind\": \"unknown\",\n      \"load_type\": \"direct\",\n      \"name\": \"msvcrt.dll\",\n      \"normalized_name\": \"msvcrt.dll\",\n      \"required\": true,\n      \"searched_paths\": [\n        \"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe\"\n      ],\n      \"status\": \"missing\"\n    }\n  ],\n  \"diagnostics\": [\n    {\n      \"code\": \"DLL_NOT_FOUND\",\n      \"dependency\": 0,\n      \"message\": \"no matching DLL in the configured search directories\"\n    }\n  ],\n  \"inspection\": {\n    \"root_module\": 0,\n    \"status\": \"completed\"\n  },\n  \"modules\": [\n    {\n      \"entry_point_rva\": \"0x0\",\n      \"exceptions\": {\n        \"directory_rva\": \"0x3000\",\n        \"functions\": [\n          {\n            \"begin_rva\": \"0x1020\",\n            \"end_rva\": \"0x10c5\",\n            \"unwind_info_rva\": \"0x2184\"\n          },\n          {\n            \"begin_rva\": \"0x10d0\",\n            \"end_rva\": \"0x1135\",\n            \"unwind_info_rva\": \"0x2190\"\n          }\n        ],\n        \"size\": 24\n      },\n      \"exports\": [\n        {\n          \"names\": [\n            \"_execute_onexit_table\"\n          ],\n          \"ordinal\": 1,\n          \"rva\": \"0x10d0\"\n        },\n        {\n          \"names\": [\n            \"_initialize_onexit_table\"\n          ],\n          \"ordinal\": 2,\n          \"rva\": \"0x1000\"\n        },\n        {\n          \"names\": [\n            \"_register_onexit_function\"\n          ],\n          \"ordinal\": 3,\n          \"rva\": \"0x1020\"\n        }\n      ],\n      \"image_base_va\": \"0x180000000\",\n      \"image_kind\": \"dll\",\n      \"imports\": [\n        {\n          \"load_type\": \"direct\",\n          \"name\": \"msvcrt.dll\",\n          \"normalized_name\": \"msvcrt.dll\",\n          \"symbols\": [\n            {\n              \"name\": \"_lock\"\n            },\n            {\n              \"name\": \"_unlock\"\n            },\n            {\n              \"name\": \"calloc\"\n            },\n            {\n              \"name\": \"free\"\n            },\n            {\n              \"name\": \"realloc\"\n            }\n          ]\n        }\n      ],\n      \"machine\": \"AMD64\",\n      \"path\": \"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\",\n      \"pe_type\": \"PE32+\",\n      \"relocations\": [],\n      \"sections\": [\n        {\n          \"file_offset\": 1024,\n          \"name\": \".text\",\n          \"permissions\": \"r-x\",\n          \"raw_size\": 512,\n          \"rva\": \"0x1000\",\n          \"virtual_size\": 390\n        },\n        {\n          \"file_offset\": 1536,\n          \"name\": \".rdata\",\n          \"permissions\": \"r--\",\n          \"raw_size\": 512,\n          \"rva\": \"0x2000\",\n          \"virtual_size\": 412\n        },\n        {\n          \"file_offset\": 2048,\n          \"name\": \".pdata\",\n          \"permissions\": \"r--\",\n          \"raw_size\": 512,\n          \"rva\": \"0x3000\",\n          \"virtual_size\": 24\n        }\n      ],\n      \"tls\": null\n    }\n  ],\n  \"schema_version\": 1,\n  \"summary\": {\n    \"missing\": 1\n  }\n}\n",
+    "stderr": "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll: DLL_NOT_FOUND: msvcrt.dll: no matching DLL in the configured search directories\n"
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/inputs/v12",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "819a6ec2ea87c19814b287e21d65e0dc7f05abba\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/inputs/v12",
+        "status",
+        "--porcelain"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llvm-dlltool",
+        "-m",
+        "i386:x86-64",
+        "-d",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/msvcrt.def",
+        "-l",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/msvcrt.lib"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/clang",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "clang version 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Users/runner/work/_temp/forge-llvm/bin\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/lld-link",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "LLD 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llvm-readobj",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/clang",
+        "--target=x86_64-w64-windows-gnu",
+        "-O2",
+        "-fno-builtin",
+        "-funwind-tables",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-nostdinc",
+        "-I",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/shim",
+        "-M",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/inputs/v12/mingw-w64-crt/misc/onexit_table.c"
+      ],
+      "returncode": 0,
+      "stdout": "onexit_table.o: \\\n  /Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/inputs/v12/mingw-w64-crt/misc/onexit_table.c \\\n  /Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/shim/process.h \\\n  /Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/shim/stdlib.h\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/clang",
+        "--target=x86_64-w64-windows-gnu",
+        "-O2",
+        "-fno-builtin",
+        "-funwind-tables",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-nostdinc",
+        "-I",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/shim",
+        "-c",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/inputs/v12/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/onexit.obj"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "In file included from /Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/inputs/v12/mingw-w64-crt/misc/onexit_table.c:7:\n/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/shim/process.h:4:9: warning: '__cdecl' macro redefined [-Wmacro-redefined]\n    4 | #define __cdecl\n      |         ^\n<built-in>:413:9: note: previous definition is here\n  413 | #define __cdecl __attribute__((__cdecl__))\n      |         ^\n1 warning generated.\n"
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/lld-link",
+        "/lldmingw",
+        "/dll",
+        "/noentry",
+        "/nodefaultlib",
+        "/machine:x64",
+        "/timestamp:0",
+        "/opt:ref",
+        "/opt:noicf",
+        "/def:/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.def",
+        "/out:/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/onexit.obj",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/msvcrt.lib"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llvm-readobj",
+        "--file-headers",
+        "--sections",
+        "--coff-imports",
+        "--coff-exports",
+        "--unwind",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll"
+      ],
+      "returncode": 0,
+      "stdout": "\nFile: /Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\nFormat: COFF-x86-64\nArch: x86_64\nAddressSize: 64bit\nImageFileHeader {\n  Machine: IMAGE_FILE_MACHINE_AMD64 (0x8664)\n  SectionCount: 3\n  TimeDateStamp: 1970-01-01 00:00:00 (0x0)\n  PointerToSymbolTable: 0x0\n  SymbolCount: 0\n  StringTableSize: 0\n  OptionalHeaderSize: 240\n  Characteristics [ (0x2022)\n    IMAGE_FILE_DLL (0x2000)\n    IMAGE_FILE_EXECUTABLE_IMAGE (0x2)\n    IMAGE_FILE_LARGE_ADDRESS_AWARE (0x20)\n  ]\n}\nImageOptionalHeader {\n  Magic: 0x20B\n  MajorLinkerVersion: 14\n  MinorLinkerVersion: 0\n  SizeOfCode: 512\n  SizeOfInitializedData: 1024\n  SizeOfUninitializedData: 0\n  AddressOfEntryPoint: 0x0\n  BaseOfCode: 0x1000\n  ImageBase: 0x180000000\n  SectionAlignment: 4096\n  FileAlignment: 512\n  MajorOperatingSystemVersion: 6\n  MinorOperatingSystemVersion: 0\n  MajorImageVersion: 0\n  MinorImageVersion: 0\n  MajorSubsystemVersion: 6\n  MinorSubsystemVersion: 0\n  SizeOfImage: 16384\n  SizeOfHeaders: 1024\n  CheckSum: 0x0\n  Subsystem: IMAGE_SUBSYSTEM_WINDOWS_GUI (0x2)\n  Characteristics [ (0x160)\n    IMAGE_DLL_CHARACTERISTICS_DYNAMIC_BASE (0x40)\n    IMAGE_DLL_CHARACTERISTICS_HIGH_ENTROPY_VA (0x20)\n    IMAGE_DLL_CHARACTERISTICS_NX_COMPAT (0x100)\n  ]\n  SizeOfStackReserve: 1048576\n  SizeOfStackCommit: 4096\n  SizeOfHeapReserve: 1048576\n  SizeOfHeapCommit: 4096\n  NumberOfRvaAndSize: 16\n  DataDirectory {\n    ExportTableRVA: 0x2020\n    ExportTableSize: 0x99\n    ImportTableRVA: 0x20BC\n    ImportTableSize: 0x28\n    ResourceTableRVA: 0x0\n    ResourceTableSize: 0x0\n    ExceptionTableRVA: 0x3000\n    ExceptionTableSize: 0x18\n    CertificateTableRVA: 0x0\n    CertificateTableSize: 0x0\n    BaseRelocationTableRVA: 0x0\n    BaseRelocationTableSize: 0x0\n    DebugRVA: 0x0\n    DebugSize: 0x0\n    ArchitectureRVA: 0x0\n    ArchitectureSize: 0x0\n    GlobalPtrRVA: 0x0\n    GlobalPtrSize: 0x0\n    TLSTableRVA: 0x0\n    TLSTableSize: 0x0\n    LoadConfigTableRVA: 0x0\n    LoadConfigTableSize: 0x0\n    BoundImportRVA: 0x0\n    BoundImportSize: 0x0\n    IATRVA: 0x2118\n    IATSize: 0x30\n    DelayImportDescriptorRVA: 0x0\n    DelayImportDescriptorSize: 0x0\n    CLRRuntimeHeaderRVA: 0x0\n    CLRRuntimeHeaderSize: 0x0\n    ReservedRVA: 0x0\n    ReservedSize: 0x0\n  }\n}\nDOSHeader {\n  Magic: MZ\n  UsedBytesInTheLastPage: 120\n  FileSizeInPages: 1\n  NumberOfRelocationItems: 0\n  HeaderSizeInParagraphs: 4\n  MinimumExtraParagraphs: 0\n  MaximumExtraParagraphs: 0\n  InitialRelativeSS: 0\n  InitialSP: 0\n  Checksum: 0\n  InitialIP: 0\n  InitialRelativeCS: 0\n  AddressOfRelocationTable: 64\n  OverlayNumber: 0\n  OEMid: 0\n  OEMinfo: 0\n  AddressOfNewExeHeader: 120\n}\nSections [\n  Section {\n    Number: 1\n    Name: .text (2E 74 65 78 74 00 00 00)\n    VirtualSize: 0x186\n    VirtualAddress: 0x1000\n    RawDataSize: 512\n    PointerToRawData: 0x400\n    PointerToRelocations: 0x0\n    PointerToLineNumbers: 0x0\n    RelocationCount: 0\n    LineNumberCount: 0\n    Characteristics [ (0x60000020)\n      IMAGE_SCN_CNT_CODE (0x20)\n      IMAGE_SCN_MEM_EXECUTE (0x20000000)\n      IMAGE_SCN_MEM_READ (0x40000000)\n    ]\n  }\n  Section {\n    Number: 2\n    Name: .rdata (2E 72 64 61 74 61 00 00)\n    VirtualSize: 0x19C\n    VirtualAddress: 0x2000\n    RawDataSize: 512\n    PointerToRawData: 0x600\n    PointerToRelocations: 0x0\n    PointerToLineNumbers: 0x0\n    RelocationCount: 0\n    LineNumberCount: 0\n    Characteristics [ (0x40000040)\n      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)\n      IMAGE_SCN_MEM_READ (0x40000000)\n    ]\n  }\n  Section {\n    Number: 3\n    Name: .pdata (2E 70 64 61 74 61 00 00)\n    VirtualSize: 0x18\n    VirtualAddress: 0x3000\n    RawDataSize: 512\n    PointerToRawData: 0x800\n    PointerToRelocations: 0x0\n    PointerToLineNumbers: 0x0\n    RelocationCount: 0\n    LineNumberCount: 0\n    Characteristics [ (0x40000040)\n      IMAGE_SCN_CNT_INITIALIZED_DATA (0x40)\n      IMAGE_SCN_MEM_READ (0x40000000)\n    ]\n  }\n]\nUnwindInformation [\n  RuntimeFunction {\n    StartAddress: (0x180001020)\n    EndAddress: (0x1800010C5)\n    UnwindInfoAddress: (0x180002184)\n    UnwindInfo {\n      Version: 1\n      Flags [ (0x0)\n      ]\n      PrologSize: 7\n      FrameRegister: -\n      FrameOffset: -\n      UnwindCodeCount: 4\n      UnwindCodes [\n        0x07: ALLOC_SMALL size=32\n        0x03: PUSH_NONVOL reg=RBX\n        0x02: PUSH_NONVOL reg=RDI\n        0x01: PUSH_NONVOL reg=RSI\n      ]\n    }\n  }\n  RuntimeFunction {\n    StartAddress: (0x1800010D0)\n    EndAddress: (0x180001135)\n    UnwindInfoAddress: (0x180002190)\n    UnwindInfo {\n      Version: 1\n      Flags [ (0x0)\n      ]\n      PrologSize: 7\n      FrameRegister: -\n      FrameOffset: -\n      UnwindCodeCount: 4\n      UnwindCodes [\n        0x07: ALLOC_SMALL size=32\n        0x03: PUSH_NONVOL reg=RBX\n        0x02: PUSH_NONVOL reg=RDI\n        0x01: PUSH_NONVOL reg=RSI\n      ]\n    }\n  }\n]\nImport {\n  Name: msvcrt.dll\n  ImportLookupTableRVA: 0x20E8\n  ImportAddressTableRVA: 0x2118\n  Symbol: _lock (0)\n  Symbol: _unlock (0)\n  Symbol: calloc (0)\n  Symbol: free (0)\n  Symbol: realloc (0)\n}\nExport {\n  Ordinal: 1\n  Name: _execute_onexit_table\n  RVA: 0x10D0\n}\nExport {\n  Ordinal: 2\n  Name: _initialize_onexit_table\n  RVA: 0x1000\n}\nExport {\n  Ordinal: 3\n  Name: _register_onexit_function\n  RVA: 0x1020\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/runner/work/forge/forge/build/dev/forge",
+        "inspect",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"dependencies\": [\n    {\n      \"import_index\": 0,\n      \"importer\": 0,\n      \"importer_directory\": \"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe\",\n      \"kind\": \"unknown\",\n      \"load_type\": \"direct\",\n      \"name\": \"msvcrt.dll\",\n      \"normalized_name\": \"msvcrt.dll\",\n      \"required\": true,\n      \"searched_paths\": [\n        \"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe\"\n      ],\n      \"status\": \"missing\"\n    }\n  ],\n  \"diagnostics\": [\n    {\n      \"code\": \"DLL_NOT_FOUND\",\n      \"dependency\": 0,\n      \"message\": \"no matching DLL in the configured search directories\"\n    }\n  ],\n  \"inspection\": {\n    \"root_module\": 0,\n    \"status\": \"completed\"\n  },\n  \"modules\": [\n    {\n      \"entry_point_rva\": \"0x0\",\n      \"exceptions\": {\n        \"directory_rva\": \"0x3000\",\n        \"functions\": [\n          {\n            \"begin_rva\": \"0x1020\",\n            \"end_rva\": \"0x10c5\",\n            \"unwind_info_rva\": \"0x2184\"\n          },\n          {\n            \"begin_rva\": \"0x10d0\",\n            \"end_rva\": \"0x1135\",\n            \"unwind_info_rva\": \"0x2190\"\n          }\n        ],\n        \"size\": 24\n      },\n      \"exports\": [\n        {\n          \"names\": [\n            \"_execute_onexit_table\"\n          ],\n          \"ordinal\": 1,\n          \"rva\": \"0x10d0\"\n        },\n        {\n          \"names\": [\n            \"_initialize_onexit_table\"\n          ],\n          \"ordinal\": 2,\n          \"rva\": \"0x1000\"\n        },\n        {\n          \"names\": [\n            \"_register_onexit_function\"\n          ],\n          \"ordinal\": 3,\n          \"rva\": \"0x1020\"\n        }\n      ],\n      \"image_base_va\": \"0x180000000\",\n      \"image_kind\": \"dll\",\n      \"imports\": [\n        {\n          \"load_type\": \"direct\",\n          \"name\": \"msvcrt.dll\",\n          \"normalized_name\": \"msvcrt.dll\",\n          \"symbols\": [\n            {\n              \"name\": \"_lock\"\n            },\n            {\n              \"name\": \"_unlock\"\n            },\n            {\n              \"name\": \"calloc\"\n            },\n            {\n              \"name\": \"free\"\n            },\n            {\n              \"name\": \"realloc\"\n            }\n          ]\n        }\n      ],\n      \"machine\": \"AMD64\",\n      \"path\": \"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\",\n      \"pe_type\": \"PE32+\",\n      \"relocations\": [],\n      \"sections\": [\n        {\n          \"file_offset\": 1024,\n          \"name\": \".text\",\n          \"permissions\": \"r-x\",\n          \"raw_size\": 512,\n          \"rva\": \"0x1000\",\n          \"virtual_size\": 390\n        },\n        {\n          \"file_offset\": 1536,\n          \"name\": \".rdata\",\n          \"permissions\": \"r--\",\n          \"raw_size\": 512,\n          \"rva\": \"0x2000\",\n          \"virtual_size\": 412\n        },\n        {\n          \"file_offset\": 2048,\n          \"name\": \".pdata\",\n          \"permissions\": \"r--\",\n          \"raw_size\": 512,\n          \"rva\": \"0x3000\",\n          \"virtual_size\": 24\n        }\n      ],\n      \"tls\": null\n    }\n  ],\n  \"schema_version\": 1,\n  \"summary\": {\n    \"missing\": 1\n  }\n}\n",
+      "stderr": "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll: DLL_NOT_FOUND: msvcrt.dll: no matching DLL in the configured search directories\n"
+    },
+    {
+      "argv": [
+        "/Users/runner/work/forge/forge/build/dev/forge",
+        "lift",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+        "--rva",
+        "0x10D0",
+        "--output",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/_execute_onexit_table.ll",
+        "--diagnostics-format",
+        "json"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "{\"category\":\"unsupported\",\"code\":\"ENTRY_DLL\",\"context\":{\"entry_rva\":\"0x10d0\",\"input\":\"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\",\"signature\":\"register-state\"},\"message\":\"0x10d0: DLL lifting is unsupported\",\"schema_version\":1,\"stage\":\"entry\"}\n",
+      "export": "_execute_onexit_table",
+      "output_exists": false,
+      "expected_admission_block": true
+    },
+    {
+      "argv": [
+        "/Users/runner/work/forge/forge/build/dev/forge",
+        "lift",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+        "--rva",
+        "0x1000",
+        "--output",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/_initialize_onexit_table.ll",
+        "--diagnostics-format",
+        "json"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "{\"category\":\"unsupported\",\"code\":\"ENTRY_DLL\",\"context\":{\"entry_rva\":\"0x1000\",\"input\":\"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\",\"signature\":\"register-state\"},\"message\":\"0x1000: DLL lifting is unsupported\",\"schema_version\":1,\"stage\":\"entry\"}\n",
+      "export": "_initialize_onexit_table",
+      "output_exists": false,
+      "expected_admission_block": true
+    },
+    {
+      "argv": [
+        "/Users/runner/work/forge/forge/build/dev/forge",
+        "lift",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+        "--rva",
+        "0x1020",
+        "--output",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/_register_onexit_function.ll",
+        "--diagnostics-format",
+        "json"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "{\"category\":\"unsupported\",\"code\":\"ENTRY_DLL\",\"context\":{\"entry_rva\":\"0x1020\",\"input\":\"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\",\"signature\":\"register-state\"},\"message\":\"0x1020: DLL lifting is unsupported\",\"schema_version\":1,\"stage\":\"entry\"}\n",
+      "export": "_register_onexit_function",
+      "output_exists": false,
+      "expected_admission_block": true
+    }
+  ]
+}

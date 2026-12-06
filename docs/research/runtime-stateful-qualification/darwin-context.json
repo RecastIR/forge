@@ -1,0 +1,11 @@
+{
+  "host": "macOS-26.7.2-arm64-arm-64bit",
+  "uname": "Darwin arm64",
+  "macos": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.2\nBuildVersion:\t\t25G332\n",
+  "actual_checkout": "d109ed731f01e4ac514765c4003fc4db48917045",
+  "expected_pr_head": "8ffda98dc8715ab0584240111007908d02b2ab48",
+  "run_id": "47600736964",
+  "run_attempt": "1",
+  "forge_sha256": "7fb5b6aa00dc5a9089d03717c4501fe74865f0efce12b20c215e0ee064c3fbd0",
+  "llvm_archive_sha256": "503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b"
+}

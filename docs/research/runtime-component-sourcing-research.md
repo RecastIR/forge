@@ -2,8 +2,8 @@
 
 Follow-up: [RTP.2a leaf qualification](runtime-leaf-qualification.md) reuses the
 musl provenance and retained Windows corpus below, and adds exact result,
-memory/fault/error and floating-point comparisons. RTP.2b's stateful qualification
-remains independently actionable.
+memory/fault/error and floating-point comparisons. The independent RTP.2b
+[stateful qualification](runtime-stateful-qualification.md) has also completed.
 
 **RTP.1a — bounded source audit and feasibility investigation.** Audited Forge
 `main`: [`11f12a049d34cc0cc1fdca556bdd47ca418baeb3`](https://github.com/RecastIR/forge/commit/11f12a049d34cc0cc1fdca556bdd47ca418baeb3),
@@ -34,6 +34,11 @@ from Forge's existing legacy MSVCRT `_onexit/_cexit` owner. Its source also has
 compiler/ABI assumptions requiring explicit review. Select it for a bounded
 contract comparison; do not present it as a replacement legacy termination
 implementation. [Stateful findings](runtime-component-sourcing/stateful.md)
+
+The subsequent [RTP.2b qualification](runtime-stateful-qualification.md) selects
+the UCRT table contract, resolves the bounded source concerns and records fresh
+ownership, lifecycle and independent reference evidence. The observations below
+retain their original RTP.1a scope and provenance.
 
 User-supplied alternatives remain representable independently of an official
 qualification label. The proposed contract distinguishes technical admission,
