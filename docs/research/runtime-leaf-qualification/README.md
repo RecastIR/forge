@@ -24,6 +24,7 @@ are the authorities, not a new provider inventory.
 | [Windows strings](strcmp-windows.json), [Wine strings](strcmp-wine.json) | Fresh native Windows reference and separate execution of the same PE under pinned Wine; invalid-domain faults stay distinct. |
 | [Linux actual runtime](forge-linux-evidence.json), [Darwin actual runtime](forge-darwin-evidence.json), [instrumented Darwin runtime](forge-darwin-sanitize-evidence.json) | Real unchanged checked service in a managed invocation; complete corpus and fourteen standalone checked-memory cases at O0/O2. |
 | [Windows guest fixture](guest-windows.json), [Darwin guest stages](guest-darwin.json) | Windows PE execution, actual Forge lifting/publication/execution for O0, and O2 rejection without publication. |
+| [Prefixed NOP follow-up](#prefixed-nop-follow-up) | After the NOP admission fix, the same O0/O2 PEs execute freshly on Windows and through Forge on Darwin ARM64. |
 | [FP findings](fp-findings.md), [Windows comparison](fp-windows-comparison.json) | Selected UCRT contract, exact result/state comparisons and compiler/helper closure. |
 | [Linux](fp-linux-vectors.json), [Windows](fp-windows-vectors.json), [Darwin](fp-darwin-vectors.json), [Wine](fp-wine-vectors.json) FP dictionaries | Lossless complete result vectors, including all five variants, calibration controls and original receipt bytes. |
 | [Hosted evidence ledger](hosted-evidence.json) | Capture commits, workflow/job/artifact identities, unsuccessful attempts, retained file digests and exact execution stages. |
@@ -255,6 +256,40 @@ These recipes are dormant research files and do not add a fourth ordinary
 macOS allocation, implicit dependency download or default qualification gate.
 Re-enabling a recipe is an explicit opt-in reference capture and should bind the
 chosen Windows artifact and producer revision afresh.
+
+## Prefixed NOP follow-up
+
+The O2 rejection recorded above was LLVM's ten-byte alignment padding
+`66 2E 0F 1F 84 00 00 00 00 00` at RVA `0x1056`. Forge now admits that NOP form
+(`66 2E 0F 1F /0`) and no other spelling. Its operand is not a data access.
+[Admitted contract and excluded neighbours](../../lifting.md#supported-x86-64-forms)
+· [Function and leaf regressions](../../../tests/integration/test_functions.py)
+· [Executable regression](../../../tests/fixtures/executable-prefixed-nop.s)
+· [Differential leaf](../../../tests/differential/fixtures/control_flow/cfg_cases.S)
+
+The historical receipts above are unchanged. The follow-up observations are kept
+separately under [`prefixed-nop/`](prefixed-nop/capture.json). The
+[recipe](reference-workflow-prefixed-nop.yml) ran the unchanged `guest_probe.py`
+in run [47656620765](https://github.com/RecastIR/forge/actions/runs/47656620765).
+The Windows build used the same pinned musl and LLVM-mingw inputs, and both PEs
+matched the retained digests exactly (`bf677f70…` and `7ac5d691…`). Windows
+Server 2022 returned 42 for each. Forge at `f7ec588` published both PEs on
+macOS 26.7.2 ARM64, and both translations exited 42 with empty streams.
+
+`guest_probe.py` reports `completed` even when lifting fails, so that status is
+not evidence of success. The strict check requires the retained PE identity,
+compiler exit 0, publication, native exit 42 and empty streams for both levels:
+
+```sh
+python3 -B docs/research/runtime-leaf-qualification/check_guest_success.py \
+  windows docs/research/runtime-leaf-qualification/prefixed-nop/guest-windows.json
+python3 -B docs/research/runtime-leaf-qualification/check_guest_success.py \
+  darwin docs/research/runtime-leaf-qualification/prefixed-nop/guest-darwin.json
+```
+
+Applied to the historical [Darwin receipt](guest-darwin.json), the check fails
+on O2. This result covers an independent single-image EXE only. It does not
+qualify a runtime provider.
 
 ## Verification
 

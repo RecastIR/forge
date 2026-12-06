@@ -1,9 +1,10 @@
 name: RTP.2a prefixed NOP consumer
 
-# Temporary opt-in capture. It rebuilds the retained RTP.2a guest PEs from pinned
-# inputs, executes them on Windows and runs Forge's translations on Darwin ARM64.
-# Remove this entry after collecting receipts. The exact recipe remains under
-# docs/research/runtime-leaf-qualification/. Ordinary Forge CI is unchanged.
+# Dormant recipe. Run 47656620765 used it as .github/workflows/rtp2a-prefixed-nop.yml.
+# It rebuilds the retained RTP.2a guest PEs from pinned inputs, executes them on
+# Windows and runs Forge's translations on Darwin ARM64. To capture again, copy it
+# back to that path on a disposable PR branch and bind the new run afresh.
+# Ordinary Forge CI does not run it.
 on:
   pull_request:
     paths:
