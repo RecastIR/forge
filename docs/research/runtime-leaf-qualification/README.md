@@ -28,7 +28,7 @@ are the authorities, not a new provider inventory.
 | [FP findings](fp-findings.md), [Windows comparison](fp-windows-comparison.json) | Selected UCRT contract, exact result/state comparisons and compiler/helper closure. |
 | [Linux](fp-linux-vectors.json), [Windows](fp-windows-vectors.json), [Darwin](fp-darwin-vectors.json), [Wine](fp-wine-vectors.json) FP dictionaries | Lossless complete result vectors, including all five variants, calibration controls and original receipt bytes. |
 | [Hosted evidence ledger](hosted-evidence.json) | Capture commits, workflow/job/artifact identities, unsuccessful attempts, retained file digests and exact execution stages. |
-| [Evidence validator](validate_evidence.py) | Offline identity/completeness checks and corruption negative controls without upstream downloads. |
+| [Evidence validator](validate_evidence.py) | Offline historical integrity, current applicability and corruption negative controls without upstream downloads. [Method](../evidence-revisions.md) |
 
 The raw Unix guard records are retained as `strcmp-{linux,darwin}-guards-O0.jsonl`
 and `-O2.jsonl`. Their hashes are checked against the corresponding receipts.
@@ -320,18 +320,85 @@ termination, and ordinary max/result-only FP substitution from UCRT result and
 state effects. Missing/truncated/corrupt evidence is rejected rather than
 treated as an empty passing comparison.
 
-The durable offline check uses no native binaries or network access:
+The durable offline checks use no native binaries or network access. They
+separate [three questions](../evidence-revisions.md) about this evidence.
+
+**Historical integrity** asks whether the retained records are consistent and
+bound to the revisions they record:
 
 ```sh
 python3 -B docs/research/runtime-leaf-qualification/validate_evidence.py \
-  --require-final --self-check
+  historical --require-final --self-check
 ```
 
-It requires the audited commit object in the checkout to verify historical
-source blobs. It separately requires unchanged current production sources,
-matching captured fixture hashes, complete platforms/optimization axes and
-exact reconstructed observations. The self-check corrupts in-memory copies;
-it does not edit the retained evidence.
+Production sources, `runtime.h` and the provenance authorities are read from the
+Git objects of the recorded revisions, never from the working tree:
+
+- The audited files come from audited main `fe170b5`.
+- Receipt sources come from each capture revision: `0162114` for local Linux,
+  `4f9a483` for Windows and Wine, and `3208f7d` for Darwin.
+- The follow-up comes from `f7ec588`.
+
+Later development, such as MEM.1b.1's edit to `tests/CMakeLists.txt`, therefore no
+longer fails this check. Producers, harnesses and fixtures in this directory are
+retained evidence and must keep the digests their receipts state.
+
+Each receipt's revision must be the head of the ledger run that produced it. The
+local Linux receipts must share `fp-linux.json`'s revision. Every capture must
+descend from audited main. The check also validates the
+[prefixed-NOP follow-up](#prefixed-nop-follow-up):
+
+- Its receipt digests and its binding to capture `f7ec588`, which contains fix
+  `201b06c`.
+- The unchanged PE identities.
+- Translated execution at both optimization levels.
+- The historical Darwin receipt must still record the O2 `LIFT_UNSUPPORTED_PREFIX`
+  rejection that `capture.json` names.
+
+The self-check corrupts in-memory copies and does not edit the retained evidence.
+A bare invocation without `historical` runs the same check.
+
+**Applicability** asks whether those observations' sources still match a
+revision. It first repeats the historical check:
+
+```sh
+python3 -B docs/research/runtime-leaf-qualification/validate_evidence.py \
+  applicability --revision HEAD
+```
+
+It reports the source audit and each checked-runtime receipt by their recorded
+file digests. Guest translation records no file digests, so it is compared over
+the Forge implementation directories (`cli`, `compiler`, `runtime`, `cmake` and
+the root build files). Host-library observations do not depend on Forge sources
+and are not assessed. At `8a4d8a1` (#48) the results are:
+
+| Observation | Status |
+| --- | --- |
+| Source audit | `changed`: `tests/CMakeLists.txt`, `docs/guest-memory-architecture.md` and two research reports |
+| Checked runtime service, three receipts | `unchanged` |
+| Guest translation: O0 executed, O2 rejected at `3208f7d` | `requalified` by the follow-up at `f7ec588`, whose implementation scope is unchanged |
+
+A `changed` status does not invalidate an observation, and neither `unchanged`
+nor `requalified` establishes current qualification. Requalification needs a
+new retained observation.
+
+**Exit status and history.** Exit status 2 means a recorded revision or record
+is missing. Exit status 1 means the evidence is contradictory or corrupted. The
+capture commits exist only on the PR #46 and #48 heads. In a shallow or
+single-branch clone, fetch them first:
+
+```sh
+git fetch --unshallow origin main refs/pull/46/head:refs/remotes/origin/rtp2a \
+  refs/pull/48/head:refs/remotes/origin/prefixed-nop
+```
+
+Omit `--unshallow` in a clone that is already complete. Alternatively, pass
+`--history` with a complete clone. The validator never
+substitutes current files. Hosted artifacts in the ledger expire. They are
+neither downloaded nor rehashed, and a passing check makes no claim about them.
+[Mechanism tests](../test_evidence_revisions.py) run in CTest as
+`research_evidence`. Without these revisions, they skip the retained-evidence
+mutations and say why.
 
 `strcmp-windows.json` and `guest-windows.json` retain their captured CRLF line
 endings so their original byte digests remain valid. A plain `git diff --check`

@@ -36,6 +36,7 @@ the user guides above for current support.
 - [Runtime reuse, specialization and bootstrap architecture](research/runtime-provider-bootstrap-research.md)
 - [Open-source runtime components, licensing and custom providers](research/runtime-component-sourcing-research.md)
 - [Comparative qualification of reusable leaf runtime components](research/runtime-leaf-qualification.md)
+- [Historical evidence integrity and current applicability](research/evidence-revisions.md)
 - [Stateful runtime component qualification](research/runtime-stateful-qualification.md)
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
