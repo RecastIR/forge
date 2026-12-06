@@ -16,6 +16,7 @@ It asks whether a region cache is worth implementing later. It changes no produc
 - **Measured revision:** [`8f2e36b12ebae68ca0acf5cf9eea44ac0656c2a9`](https://github.com/RecastIR/forge/commit/8f2e36b12ebae68ca0acf5cf9eea44ac0656c2a9) adds the Go orchestrator.
   - Every result below was observed at this commit, with a clean tree.
   - The following commit adds this report, the result files and documentation links only.
+  - A later commit corrects the interpretation of two results (component attribution in question 1 and invalidation overhead in questions 2 and 4). It is a documentation correction, not a new measurement run. Every recorded value is unchanged and still comes from this revision.
 - **Accepted inputs:**
   - [Access strategies](../guest-memory-architecture.md#access-strategies), especially the [cached-access contract](../guest-memory-architecture.md#b-cached-access) and [current path classification](../guest-memory-architecture.md#how-the-current-paths-classify);
   - the [MEM.1b scope](../guest-memory-architecture.md#mem1b-investigation-scope);
@@ -313,27 +314,23 @@ The native loops are scalar, with one `ldr` or `str` per qword and no vectorizat
 
 ### Question 1: lookup versus other required work
 
-**Measured.** For one live working region (`seq-read-r1-32k`), production costs 14.70 ns per access. The ladder rungs measure 1.98, 2.76, 5.00 and 10.88 ns. That apportions the cost as follows:
+**Measured.** For one live working region (`seq-read-r1-32k`), production costs 14.70 ns per access. The ladder rungs measure 1.98 (lookup), 2.76 (checked), 5.00 (+scope) and 10.88 ns (+lock). These are separate observations of separately compiled programs.
 
-| Component | ns | Share of 14.70 |
-| --- | ---: | ---: |
-| Binary search and call | 1.98 | 13% |
-| Width, range and permission checks | 0.78 | 5% |
-| Scope-shaped validation | 2.24 | 15% |
-| Uncontended lock and exception boundary | 5.88 | 40% |
-| Residual | 3.82 | 26% |
+**Estimate.** The research ladder suggests that synchronization and scope validation can be substantial costs at low region counts. Between adjacent rungs, adding the checks costs about 0.78 ns, the scope-shaped validation about 2.24 ns, and the uncontended lock with its exception boundary about 5.88 ns. Its incremental timings are estimates from substitute implementations, not a profile or additive decomposition of the production resolver. The production measurement and each research-variant timing remain separate observations, so this report assigns no share of production's time to any component.
 
-**Hypothesis.** The residual is production's second lookup level, segment construction and its additional state checks.
+**Hypothesis.** Production costs about 3.8 ns more than the +lock rung. This experiment does not attribute that difference. It may come from production's second lookup level, segment construction and additional state checks, or from differences between the substitute rungs and production's code.
 
 **Measured.** Lookup cost grows with live regions:
 - From 8 to 512 live regions, production rises from 20.17 to 28.38 ns and sorted checked from 4.90 to 12.85 ns, about 1.3 ns per doubling for each.
-- At 512 live regions, lookup is the largest single component.
+- At 512 live regions, the lookup rung is the largest increment in the research ladder.
+
+**Hypothesis.** Lookup is a correspondingly larger part of production's cost at high region counts. The experiment does not profile production, so this is not established.
 
 **Measured.** On protected image rows, production writes cost 18.80 ns against 14.70 ns on heap blocks. Sorted checked shows no difference (2.80 against 2.83).
 
 **Hypothesis.** The 4.1 ns difference is production's `deniedWrite` check and `recordWrite` realization.
 
-**Conclusion.** With few regions, most of the production cost is not lookup. It is the per-access lock, scope validation and call path. Lookup becomes significant as live regions grow.
+**Conclusion.** With few regions, production costs several times the research lookup path (14.70 against 1.98–2.76 ns). The ladder suggests that synchronization and scope validation can be substantial at low region counts, and lookup cost grows with live regions in both production and the ladder. This experiment does not establish which component dominates production's time.
 
 ### Question 2: one-entry cache under strong locality
 
@@ -346,7 +343,7 @@ The native loops are scalar, with one `ldr` or `str` per qword and no vectorizat
 
 **Measured.** With 32 MiB working sets, memory latency dominates: `chase-r1-32m` is 27.89 ns for last-run, 27.27 ns native and 32.33 ns production.
 
-**Measured.** Last-run stays within 0.02 ns of its `seq-read-r8-32k` cost under mapping changes every 4096 accesses (1.22 against 1.20).
+**Measured.** At one mapping change per 4,096 accesses, the mutation workload's measured medians were within noise of the corresponding no-mutation workload (last-run: 1.22 ns in `mutate-replace-r8`, 1.21 ns in `mutate-protect-r8`, against 1.20 ns in `seq-read-r8-32k`). The experiment found no resolved slowdown at that rate. It does not establish an upper bound on invalidation overhead, isolate the cost of revision handling, or determine behavior at higher mutation rates.
 
 **Conclusion.** A one-entry cache removes most per-access overhead when consecutive accesses stay in one region.
 
@@ -390,7 +387,8 @@ The 16-entry miss costs about 10 ns more than the general path alone.
 
 **Measured invalidation.**
 - With a process-wide revision, a mapping change costs the change itself plus one refill per region used afterwards: 6.7 ns per protect pair, or 78.2 ns per research replacement including a 4 KiB re-initialization.
-- In `mutate-*` this added at most 0.02 ns per access (1.22 against 1.20 for last-run). At that change rate, per-region revisions have no measured case to improve.
+- At one mapping change per 4,096 accesses, the mutation workload's measured medians were within noise of the corresponding no-mutation workload. The experiment found no resolved slowdown at that rate. It does not establish an upper bound on invalidation overhead, isolate the cost of revision handling, or determine behavior at higher mutation rates. The timed `mutate-*` workload includes the mapping changes and the subsequent refills, not only the revision check.
+- This experiment provides no measured justification for adding per-region invalidation to the initial design.
 - Production's own replacement (`free` and `malloc`) costs 272.7 ns. It does not involve a cache.
 
 **Measured correctness.** The cache never admitted:
@@ -416,7 +414,7 @@ The negative controls confirm that the suite detects each of those defects.
    - Assoc-8 and assoc-16 add code size, and their adverse cases are 2.3–2.7 times the general path. **Do not pursue 8 or 16 entries** on this evidence.
 3. **Additional measurement.** Replay access traces from representative translated programs (MEM.1b question 5) to measure how often consecutive scalar accesses alternate between 2–4 effective runs. Synthetic layouts cannot decide this. Choose one or four entries from that distribution.
 4. **Keep the sorted general path.** The sorted vector remains the miss handler and the semantic control for every cache test. Index scaling needs real live-region counts first (MEM.1b question 5).
-5. **Hypothesis.** Much of production's per-access cost (lock and scope validation) is the kind of work a cache entry valid "within the current execution scope" may take off the hit path. Today this is safe only because single managed execution leaves no concurrent mutator. The miss path must keep production's full checks. The cache must not hide write realization: a writable entry over protection-tracked image pages needs "special handling pending", for example by sending the first write per page to the general path. This run measured realization only on production, so that design is open.
+5. **Hypothesis.** The ladder suggests that work like production's lock and scope validation can be substantial. That is the kind of work a cache entry valid "within the current execution scope" may take off the hit path. Today this is safe only because single managed execution leaves no concurrent mutator. The miss path must keep production's full checks. The cache must not hide write realization: a writable entry over protection-tracked image pages needs "special handling pending", for example by sending the first write per page to the general path. This run measured realization only on production, so that design is open.
 
 None of this changes a production default. Adoption, the hit-path ABI and how realization interacts with entries belong to a later milestone (MEM.2b's unified access resolution).
 
@@ -430,7 +428,7 @@ MEM.1b.1 does not answer:
 - direct-mapped and set-associative page TLBs, and mixed 4 KiB/16 KiB page state (question 2);
 - break-even for compiler-hoisted span validation, including code growth (question 4);
 - runtime-selected stack bounds and machine-defined mark state (question 7);
-- per-region invalidation under higher mutation rates than measured here (question 8);
+- the isolated cost of revision handling, and per-region invalidation under higher mutation rates than measured here (question 8);
 - the generated image resolver, widths above 8 bytes, crossing accesses, RMW and atomics;
 - write realization in a cache design.
 
@@ -438,7 +436,8 @@ MEM.1b.1 does not answer:
 
 - **Single managed execution only.** Nothing here qualifies shared-memory behavior, concurrency or cache invalidation under concurrent mutation.
 - **Synthetic workloads.** Region counts, sizes and orders are chosen, not observed.
-- **Approximate ladder.** The ladder measures component shapes, not production's code. Its attribution of the residual is a hypothesis.
+- **Approximate ladder.** The ladder uses substitute implementations shaped like production's components, not production's code. Its increments are estimates, not a profile or additive decomposition of production, and the difference between production and the top rung is not attributed.
+- **Mutation resolution.** The `mutate-*` comparison resolves no slowdown at one change per 4,096 accesses. It sets no upper bound on invalidation overhead and does not isolate revision handling.
 - **Host-compiled stand-in.** Host-compiled C++ (Apple clang, `-O3`) stands in for generated code. Call shapes match: an inline probe, out-of-line misses and a direct call to the production resolver. Instruction selection inside generated code may differ.
 - **No hardware counters.** Without PMU counters, the explanations for chase-latency effects are hypotheses.
 - **One host.** All results come from one M2 Max with ordinary desktop background load. Results on other Apple Silicon generations, macOS versions or efficiency-core placement are **not run**.
@@ -455,6 +454,7 @@ MEM.1b.1 does not answer:
 | `make format-check`, `make lint` (`LLVM_DIR=$PWD/build/tools/llvm-23.1.5/lib/cmake/llvm`) | Working tree of `7e71c8c` | Passed |
 | `gofmt -l`, `go vet ./...`, `go test ./...` in `tools/region-cache` | `8f2e36b` | Passed |
 | Full measurement, `go -C tools/region-cache run . -root ../..` | `8f2e36b`, clean tree | Completed, all 86 disassembly assertions held |
+| Interpretation correction (documentation only, no rerun): `git diff --check` and a search of this report and the pull request description for production shares and invalidation upper bounds | Correction commit after `d1d5a4e` | Passed. Recorded values, result files and code unchanged. |
 | Hosted CI | — | Reported in the pull request |
 
 `make lint` leaves these advisories on the harness:
