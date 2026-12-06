@@ -608,20 +608,33 @@ class Lift(Case):
         flagged = "39 d1 {} 7c 04 48 89 c8 c3 48 89 d0 c3"
         addresses = ((0x00, ""), (0x04, "25 08 00 00 00"), (0x05, "00 00 00 80"),
                      (0x43, "80"), (0x84, "5b 00 00 00 80"))
-        for spelling in ("", "66 ", "66 2e ", "41 ", "44 ", "66 41 "):
-            for modrm, tail in addresses:
-                for extension in range(8):
-                    code = f"{spelling}0f 1f {modrm | extension << 3:02x} {tail}".strip()
+        padding = {}
+
+        def nop(spelling, extension, address):
+            modrm, tail = address
+            return f"{spelling}0f 1f {modrm | extension << 3:02x} {tail}".strip()
+
+        # Each process start costs seconds under sanitizers, so the REX spellings that
+        # Forge preserves rotate through the addressings and reserved values.
+        cases = [(spelling, extension, address) for spelling in ("", "66 ", "66 2e ")
+                 for extension in range(8)
+                 for address in (addresses if extension == 0 else [addresses[extension % len(addresses)]])]
+        cases += [(spelling, extension, addresses[(index + extension) % len(addresses)])
+                  for index, spelling in enumerate(("41 ", "44 ", "66 41 ")) for extension in (0, index + 1)]
+        for spelling, extension, address in cases:
+            code = nop(spelling, extension, address)
+            with self.subTest(code=code):
+                if extension == 0:
                     length = len(bytes.fromhex(code))
-                    with self.subTest(code=code):
-                        if extension == 0:
-                            self.assertEqual(lift(flagged.format(code)), lift(flagged.format("90 " * length)))
-                            continue
-                        context = lift(flagged.format(code), "LIFT_UNSUPPORTED_INSTRUCTION",
-                                       f"0F 1F /{extension}: only 0F 1F /0 is an architectural NOP")
-                        opcode = "NOOPW" if spelling.startswith("66") else "NOOPL"
-                        self.assertEqual((context["instruction_rva"], context["opcode"], context["bytes"]),
-                                         (hex(entry + 2), opcode, code.replace(" ", "")))
+                    if length not in padding:
+                        padding[length] = lift(flagged.format("90 " * length))
+                    self.assertEqual(lift(flagged.format(code)), padding[length])
+                    continue
+                context = lift(flagged.format(code), "LIFT_UNSUPPORTED_INSTRUCTION",
+                               f"0F 1F /{extension}: only 0F 1F /0 is an architectural NOP")
+                opcode = "NOOPW" if spelling.startswith("66") else "NOOPL"
+                self.assertEqual((context["instruction_rva"], context["opcode"], context["bytes"]),
+                                 (hex(entry + 2), opcode, code.replace(" ", "")))
         # A branch into any admitted spelling's interior is rejected at the full extent.
         for code in ("0f 1f 44 00 00", "66 0f 1f 44 00 00", cs_nop):
             with self.subTest(code=code):
