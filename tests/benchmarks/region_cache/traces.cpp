@@ -44,14 +44,6 @@ namespace forge::research {
         }
     } // namespace
 
-    uint64_t SplitMix::next() {
-        state += 0x9e3779b97f4a7c15ULL;
-        uint64_t mixed = state;
-        mixed = (mixed ^ (mixed >> 30U)) * 0xbf58476d1ce4e5b9ULL;
-        mixed = (mixed ^ (mixed >> 27U)) * 0x94d049bb133111ebULL;
-        return mixed ^ (mixed >> 31U);
-    }
-
     std::vector<uint8_t> fillBytes(uint64_t tag, uint64_t size) {
         std::vector<uint8_t> bytes(size);
         SplitMix random(tag * 0x2545f4914f6cdd1dULL);

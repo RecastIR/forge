@@ -1,4 +1,4 @@
-package main
+package research
 
 import (
 	"math"
@@ -20,7 +20,8 @@ type Summary struct {
 	RelativeMAD float64 `json:"relativeMad"`
 }
 
-func quantile(sorted []float64, q float64) float64 {
+// Quantile interpolates the q-quantile of an ascending slice.
+func Quantile(sorted []float64, q float64) float64 {
 	if len(sorted) == 0 {
 		return math.NaN()
 	}
@@ -31,7 +32,8 @@ func quantile(sorted []float64, q float64) float64 {
 	return sorted[lower]*(1-weight) + sorted[upper]*weight
 }
 
-func summarize(values []float64) Summary {
+// Summarize computes the distribution summary of values in any order.
+func Summarize(values []float64) Summary {
 	if len(values) == 0 {
 		return Summary{}
 	}
@@ -41,13 +43,13 @@ func summarize(values []float64) Summary {
 	for _, value := range sorted {
 		sum += value
 	}
-	median := quantile(sorted, 0.5)
+	median := Quantile(sorted, 0.5)
 	deviations := make([]float64, len(sorted))
 	for i, value := range sorted {
 		deviations[i] = math.Abs(value - median)
 	}
 	sort.Float64s(deviations)
-	mad := quantile(deviations, 0.5)
+	mad := Quantile(deviations, 0.5)
 	relative := 0.0
 	if median != 0 {
 		relative = mad / median
@@ -58,17 +60,17 @@ func summarize(values []float64) Summary {
 		Mean:        sum / float64(len(sorted)),
 		Min:         sorted[0],
 		Max:         sorted[len(sorted)-1],
-		P10:         quantile(sorted, 0.1),
-		P90:         quantile(sorted, 0.9),
+		P10:         Quantile(sorted, 0.1),
+		P90:         Quantile(sorted, 0.9),
 		MAD:         mad,
 		RelativeMAD: relative,
 	}
 }
 
-// relativeSpread is (max - min) / median over per-process medians: how far independent
+// RelativeSpread is (max - min) / median over per-process medians: how far independent
 // processes disagree about the same candidate.
-func relativeSpread(values []float64) float64 {
-	summary := summarize(values)
+func RelativeSpread(values []float64) float64 {
+	summary := Summarize(values)
 	if summary.Count == 0 || summary.Median == 0 {
 		return 0
 	}

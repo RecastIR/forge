@@ -232,7 +232,7 @@ These quantities are distinct even when they happen to be equal on one machine.
 | Guest page | Guest platform policy | 4 KiB for Windows x64. **Current:** `FORGE_RT_GUEST_PAGE_SIZE` (`process.h:22`). |
 | Guest allocation granularity | Guest platform policy | 64 KiB for Windows x64. **Current:** literals only. |
 | Host page and remap granularity | Host backend, discovered at launch | Typically 16 KiB on Apple Silicon. Never assumed. |
-| Backing chunk size | Host backend choice | **Needs evidence (MEM.1b).** |
+| Backing chunk size | Host backend choice | **Measured by [MEM.1b.2](research/backing-storage-measurements.md).** Chunks of 4 KiB, one host page and 64 KiB all satisfy the contract. The recommendation is no chunking: one backing object spans its allocation. It awaits acceptance ([D-P5](#proposed-decisions)). |
 | Cache line | Performance only | Never a semantic unit. |
 | Device alignment | Future device backend | **Deferred.** |
 
@@ -259,7 +259,17 @@ A 4 KiB guest page must stay meaningful on a 16 KiB host. Four problems follow. 
 
 The runtime boundary already requires core to stay independent of Win32 and CRT. The guest policy therefore cannot be a core call into Win32. **Proposed, pending maintainer approval ([D-P1](#proposed-decisions)):** managed process composition selects the guest platform policy and gives core an immutable typed value of enforcement parameters: page size, allocation granularity, valid VA range and stack reserve, commit and guard geometry. Core applies transitions and stack growth mechanically from those parameters. Win32 keeps API flag translation, rounding, errors and query coalescing. If maintainers prefer no policy type before a second guest exists ([Q5](#questions-for-maintainers)), the minimum is to consolidate the Windows constants in one core header.
 
-The baseline backend uses ordinary native allocation. Whether MEM.2 needs host VM facilities such as `mmap` or `mach_vm_allocate` for lazy commit, large sparse reservations or stable addresses is **Needs evidence (MEM.1b)**. Avoid destructive fixed host mappings as an address-collision workaround: guest VAs stay stable while host bytes live at any safe address. [Research §5.1](research/guest-memory-investigation.md#51-native-process-mechanisms)
+The baseline backend uses ordinary native allocation. Whether MEM.2 needs host VM facilities such as `mmap` or `mach_vm_allocate` for lazy commit, large sparse reservations or stable addresses was a MEM.1b question.
+
+**Measured by [MEM.1b.2](research/backing-storage-measurements.md):**
+
+- Host VM facilities are not needed for correctness. Ordinary chunks and bounded arenas pass the same conformance checks as a mapped range.
+- Ordinary chunks and arenas hold a multi-gigabyte reservation without allocating anything. They do it by splitting an allocation's bytes into separately allocated pieces.
+- Keeping one contiguous canonical range for a sparse reservation needs storage that the host materializes on first use. An anonymous `mmap` provides that directly.
+
+**Proposed, pending maintainer approval ([D-P5 to D-P7](#proposed-decisions)):** one contiguous range per allocation, taken with anonymous private `mmap` when a reservation is sparse and returned with `munmap`. `mprotect`, `madvise` and Mach VM calls are not adopted. MEM.2a itself needs no VM call, because it introduces no sparse reservation.
+
+Avoid destructive fixed host mappings as an address-collision workaround: guest VAs stay stable while host bytes live at any safe address. [Research §5.1](research/guest-memory-investigation.md#51-native-process-mechanisms)
 
 ## Access strategies
 
@@ -848,7 +858,11 @@ Performance measurements never gate semantic correctness, and a correctness gate
 
 MEM.1b measures access-strategy candidates against the contracts above and selects the simplest strategy on the measured correctness and performance frontier. It does not change the production default until a later milestone adopts the result.
 
-**Evidence so far.** [MEM.1b.1](research/region-cache-measurements.md) compared the production scalar resolver, a sorted-region ladder, a last-run cache and 4-, 8- and 16-entry associative caches, all qualified against an independent oracle and production traces. It answers the cache questions for the current single-execution, nonstack scalar profile on synthetic workloads. Every other question below remains open, and MEM.1b is not complete.
+**Evidence so far.** [MEM.1b.1](research/region-cache-measurements.md) compared the production scalar resolver, a sorted-region ladder, a last-run cache and 4-, 8- and 16-entry associative caches, all qualified against an independent oracle and production traces. It answers the cache questions for the current single-execution, nonstack scalar profile on synthetic workloads.
+
+[MEM.1b.2](research/backing-storage-measurements.md) ran ordinary chunks of three sizes, bounded arenas, one mapped range per allocation and two whole-allocation controls under one logical layer, all qualified against an independent reference model. It answers the backing questions below for single managed execution on synthetic workloads. Its recommendations are [D-P5 to D-P7](#proposed-decisions) and await acceptance.
+
+The index, invalidation-scope, hoisting, stack-bounds and mark-state questions remain open, and MEM.1b is not complete.
 
 Measurements apply to a named semantic and execution profile. MEM.1b measures single managed execution. Its results can inform the initial resolver and backing strategy, but they do not qualify future shared-memory behavior or establish its performance. Shared-access qualification is a separate track, starting with CONC.2a when capacity permits. **CONC.2a is not a prerequisite for MEM.1b, MEM.2a, MEM.2b or the single-execution managed-stack work in MEM.3.**
 
@@ -907,7 +921,7 @@ Choose the simplest candidate on the measured correctness and performance fronti
 
 ### Tooling
 
-New orchestration tooling for MEM.1b uses Go by default unless a concrete technical requirement justifies another language. The repository's other tools are Python and shell, so MEM.1b must justify the new toolchain, pin its version, keep it out of default builds and CI until justified, and reuse the existing Python infrastructure rather than rewriting it. MEM.1b.1 adds [`tools/region-cache`](../tools/region-cache/README.md). It pins `go1.27.4`, uses only the standard library and is outside every build and CI job. It drives the existing CMake build and C++ harness and replaces no Python tooling. Approval is [Q9](#questions-for-maintainers).
+New orchestration tooling for MEM.1b uses Go by default unless a concrete technical requirement justifies another language. The repository's other tools are Python and shell, so MEM.1b must justify the new toolchain, pin its version, keep it out of default builds and CI until justified, and reuse the existing Python infrastructure rather than rewriting it. MEM.1b.1 adds [`tools/region-cache`](../tools/region-cache/README.md). It pins `go1.27.4`, uses only the standard library and is outside every build and CI job. It drives the existing CMake build and C++ harness and replaces no Python tooling. MEM.1b.2 adds [`tools/backing-storage`](../tools/backing-storage/README.md) under the same constraints. Both tools share one module, [`tools/go.mod`](../tools/go.mod), and the [`internal/research`](../tools/internal/research/) package. Approval is [Q9](#questions-for-maintainers).
 
 ## Decision log
 
@@ -946,6 +960,9 @@ These are recommendations pending maintainer approval. They are not adopted cont
 | **D-P2.** One canonical host byte view per backing identity is required ([Q8](#questions-for-maintainers)). | Distinct native aliases of one backing would need an optimizer-aware coherence contract. |
 | **D-P3.** PE stack reserve and commit sizes travel in a new artifact version, and generated code reads stack bounds from the execution context ([Q3](#questions-for-maintainers)). | Keeping compile-time stack constants cannot express PE-sized or per-thread stacks. Selecting bounds only in the runtime without compiler cooperation leaves the compiler's stack recognition wrong. |
 | **D-P4.** Go for MEM.1b orchestration ([Q9](#questions-for-maintainers)). | The task sets Go as the default. The repository has no Go toolchain, so the cost of adding one needs approval. |
+| **D-P5.** One backing object per guest allocation holds one contiguous canonical native range for the whole reservation. Commitment and permission stay sparse page-state runs in core. Backing is neither chunked nor pooled ([Q12](#questions-for-maintainers)). | Chunks of 4 KiB, one host page or 64 KiB and bounded arenas pass the same conformance checks. They end every effective access run at a storage boundary, add a table per allocation and free storage at decommit, which a later concurrency design would have to guard at every decommit instead of at release only. [MEM.1b.2 recommendation](research/backing-storage-measurements.md#recommendation) |
+| **D-P6.** The host backend takes the range of a sparse reservation with anonymous private `mmap` and returns it with `munmap`. Allocations that are committed in full when created keep ordinary allocation. `mprotect`, `madvise`, fixed-address mappings and Mach VM calls are not adopted ([Q13](#questions-for-maintainers)). | Ordinary allocation of a whole reservation either zero-fills it eagerly or depends on allocator behavior that Forge does not control. Host protection adds system calls without a semantic gain while 4 KiB state is enforced in software. Production makes no host VM call today, so accepting this decides that anonymous `mmap` belongs inside the established ordinary-allocation baseline for sparse reservations. 64 KiB chunks are the measured fallback if it does not. [MEM.1b.2 recommendation](research/backing-storage-measurements.md#recommendation) |
+| **D-P7.** Decommit removes guest access at once and keeps the storage. A page that held contents is zeroed explicitly when it is committed again. Storage returns to the host at release, after the last borrow ends. Host reclamation of decommitted pages waits for a measured footprint need. | Host advice cannot zero a guest page that shares a host page with a committed neighbor, and no advice mode guarantees zero contents on this host. [MEM.1b.2 reclamation](research/backing-storage-measurements.md#host-reclamation) |
 
 ### Open decisions
 
@@ -968,13 +985,15 @@ These depend on MEM.1b evidence or on Windows reference probes. They are listed 
 | Q9 | May MEM.1b add a pinned Go toolchain? | Yes, scoped to research tooling and outside default builds. |
 | Q10 | Should `PageProtections` ownership move from `ProcessImage` to the address space, and realization state from guest VA to backing? | Yes, in MEM.2a. |
 | Q11 | Should a fully accessible cross-row scalar load change from unsupported to success in MEM.2b? | Yes for loads after the general path exists, with existing boundary tests updated as an explicit contract change. Stores wait for evidence. |
+| Q12 | Is one contiguous native range per allocation, neither chunked nor pooled, the backing object that MEM.2a introduces? | Yes (D-P5). |
+| Q13 | May the Darwin host backend use anonymous `mmap` and `munmap` when MEM.2b admits the first sparse reservation, with decommitted storage retained until release? | Yes, limited to those two calls (D-P6, D-P7). |
 
 ### Questions for MEM.1b
 
 - Sorted vector, interval tree or radix index for allocations and runs.
 - Last-run cache, small associative cache or page TLB, including code size and register pressure.
-- Per-allocation backing, bounded arenas and backing chunk size.
-- Whether MEM.2 needs host VM facilities.
+- Per-allocation backing, bounded arenas and backing chunk size. Measured by [MEM.1b.2](research/backing-storage-measurements.md). D-P5 awaits acceptance.
+- Whether MEM.2 needs host VM facilities. Measured by [MEM.1b.2](research/backing-storage-measurements.md). D-P6 and D-P7 await acceptance.
 - Process-wide versus per-region invalidation.
 - Break-even for hoisted span validation.
 - Cost of runtime stack bounds and of a machine-defined mark state.

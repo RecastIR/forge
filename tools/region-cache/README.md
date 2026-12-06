@@ -9,7 +9,7 @@ This research tool drives the C++ harness in [`tests/benchmarks/region_cache`](.
 5. **Inspect code.** Disassembles the timing build with the provisioned `llvm-objdump` and checks that each timed loop still performs its accesses and calls.
 6. **Write results.** Writes one JSON result file and the inspected disassembly.
 
-The tool is outside every default build and CI job, and it uses only the Go standard library. `go.mod` pins the toolchain to `go1.27.4`.
+The tool is outside every default build and CI job, and it uses only the Go standard library. [`tools/go.mod`](../go.mod) pins the toolchain to `go1.27.4`. The child-process runner, the correctness gate, run identity capture and sample statistics live in the shared [`internal/research`](../internal/research/) package, which the other MEM.1b orchestrators also use.
 
 ```bash
 go -C tools/region-cache run . -root ../..
