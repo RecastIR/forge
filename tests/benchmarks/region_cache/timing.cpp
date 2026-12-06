@@ -1,8 +1,8 @@
 #include "timing.h"
 
+#include "../research/json_line.h"
 #include "address_space.h"
 #include "candidates.h"
-#include "json_line.h"
 #include "loops.h"
 #include "production.h"
 #include "traces.h"

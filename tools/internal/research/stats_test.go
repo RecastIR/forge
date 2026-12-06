@@ -1,4 +1,4 @@
-package main
+package research
 
 import (
 	"math"
@@ -8,7 +8,7 @@ import (
 func near(a, b float64) bool { return math.Abs(a-b) < 1e-9 }
 
 func TestSummarizeOddCount(t *testing.T) {
-	s := summarize([]float64{5, 1, 3, 9, 7})
+	s := Summarize([]float64{5, 1, 3, 9, 7})
 	if s.Count != 5 || !near(s.Median, 5) || !near(s.Min, 1) || !near(s.Max, 9) || !near(s.Mean, 5) {
 		t.Fatalf("unexpected summary %+v", s)
 	}
@@ -23,20 +23,20 @@ func TestSummarizeOddCount(t *testing.T) {
 }
 
 func TestSummarizeEvenCountInterpolates(t *testing.T) {
-	s := summarize([]float64{4, 1, 2, 3})
+	s := Summarize([]float64{4, 1, 2, 3})
 	if !near(s.Median, 2.5) {
 		t.Fatalf("median %v", s.Median)
 	}
 }
 
 func TestSummarizeEmpty(t *testing.T) {
-	if s := summarize(nil); s.Count != 0 {
+	if s := Summarize(nil); s.Count != 0 {
 		t.Fatalf("expected empty summary, got %+v", s)
 	}
 }
 
 func TestRelativeSpread(t *testing.T) {
-	if got := relativeSpread([]float64{9, 10, 11}); !near(got, 0.2) {
+	if got := RelativeSpread([]float64{9, 10, 11}); !near(got, 0.2) {
 		t.Fatalf("spread %v", got)
 	}
 }

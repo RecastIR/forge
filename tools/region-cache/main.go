@@ -16,6 +16,8 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+	"github.com/RecastIR/forge/tools/internal/research"
 )
 
 type options struct {
@@ -47,6 +49,9 @@ func parseOptions() options {
 	return o
 }
 
+// The harness has three last-run negative controls, and each must be detected.
+const negativeControls = 3
+
 func run(name string, args ...string) error {
 	command := exec.Command(name, args...)
 	command.Stdout = os.Stderr
@@ -66,7 +71,7 @@ func build(o options) error {
 
 type CaseResult struct {
 	Case         string            `json:"case"`
-	Definition   Record            `json:"definition"`
+	Definition   research.Record   `json:"definition"`
 	SetupNs      []float64         `json:"setupNsPerProcess"`
 	Candidates   []CandidateResult `json:"candidates"`
 	MutationCost []MutationResult  `json:"mutationCost,omitempty"`
@@ -75,44 +80,44 @@ type CaseResult struct {
 type CandidateResult struct {
 	Candidate string `json:"candidate"`
 	// NsPerAccess[p] holds process p's samples in sample order.
-	NsPerAccess     [][]float64 `json:"nsPerAccess"`
-	OrderPositions  [][]float64 `json:"orderPositions"`
-	WarmupNs        []float64   `json:"warmupNsPerAccess"`
-	ProcessMedians  []float64   `json:"processMedians"`
-	Pooled          Summary     `json:"pooled"`
-	ProcessSpread   float64     `json:"processSpread"`
-	RelativeToProd  *float64    `json:"medianRelativeToProduction,omitempty"`
-	RelativeToCheck *float64    `json:"medianRelativeToSortedChecked,omitempty"`
+	NsPerAccess     [][]float64      `json:"nsPerAccess"`
+	OrderPositions  [][]float64      `json:"orderPositions"`
+	WarmupNs        []float64        `json:"warmupNsPerAccess"`
+	ProcessMedians  []float64        `json:"processMedians"`
+	Pooled          research.Summary `json:"pooled"`
+	ProcessSpread   float64          `json:"processSpread"`
+	RelativeToProd  *float64         `json:"medianRelativeToProduction,omitempty"`
+	RelativeToCheck *float64         `json:"medianRelativeToSortedChecked,omitempty"`
 }
 
 type MutationResult struct {
-	Candidate  string      `json:"candidate"`
-	NsPerEvent [][]float64 `json:"nsPerMutationPerProcess"`
-	Pooled     Summary     `json:"pooled"`
+	Candidate  string           `json:"candidate"`
+	NsPerEvent [][]float64      `json:"nsPerMutationPerProcess"`
+	Pooled     research.Summary `json:"pooled"`
 }
 
 type Result struct {
-	Schema        string                `json:"schema"`
-	Generated     string                `json:"generated"`
-	Configuration map[string]any        `json:"configuration"`
-	Identity      Identity              `json:"identity"`
-	Verification  []VerificationSummary `json:"verification"`
-	Stats         []Record              `json:"stats"`
-	Cases         []CaseResult          `json:"cases"`
-	CodeSize      []Function            `json:"codeSize"`
-	Assertions    []Assertion           `json:"disassemblyAssertions"`
-	Limitations   []string              `json:"limitations"`
+	Schema        string                         `json:"schema"`
+	Generated     string                         `json:"generated"`
+	Configuration map[string]any                 `json:"configuration"`
+	Identity      research.Identity              `json:"identity"`
+	Verification  []research.VerificationSummary `json:"verification"`
+	Stats         []research.Record              `json:"stats"`
+	Cases         []CaseResult                   `json:"cases"`
+	CodeSize      []Function                     `json:"codeSize"`
+	Assertions    []Assertion                    `json:"disassemblyAssertions"`
+	Limitations   []string                       `json:"limitations"`
 }
 
-func selectCases(o options, definitions []Record) ([]Record, error) {
+func selectCases(o options, definitions []research.Record) ([]research.Record, error) {
 	if o.cases == "" {
 		return definitions, nil
 	}
-	byName := map[string]Record{}
+	byName := map[string]research.Record{}
 	for _, definition := range definitions {
-		byName[definition.str("case")] = definition
+		byName[definition.Str("case")] = definition
 	}
-	var selected []Record
+	var selected []research.Record
 	for _, name := range strings.Split(o.cases, ",") {
 		definition, ok := byName[name]
 		if !ok {
@@ -125,19 +130,19 @@ func selectCases(o options, definitions []Record) ([]Record, error) {
 
 // timeCases runs each case in o.processes independent processes. Case order reverses in
 // odd rounds, and the harness rotates candidate order inside each process.
-func timeCases(o options, binary string, cases []Record) (map[string][]Record, error) {
-	records := map[string][]Record{}
+func timeCases(o options, binary string, cases []research.Record) (map[string][]research.Record, error) {
+	records := map[string][]research.Record{}
 	for process := 0; process < o.processes; process++ {
-		order := append([]Record(nil), cases...)
+		order := append([]research.Record(nil), cases...)
 		if process%2 == 1 {
 			for i, j := 0, len(order)-1; i < j; i, j = i+1, j-1 {
 				order[i], order[j] = order[j], order[i]
 			}
 		}
 		for _, definition := range order {
-			name := definition.str("case")
+			name := definition.Str("case")
 			fmt.Fprintf(os.Stderr, "timing %s process %d\n", name, process)
-			lines, err := runHarness(binary, "--time", name, "--process", fmt.Sprint(process),
+			lines, err := research.RunHarness(binary, "--time", name, "--process", fmt.Sprint(process),
 				"--samples", fmt.Sprint(o.samples))
 			if err != nil {
 				return nil, err
@@ -149,34 +154,34 @@ func timeCases(o options, binary string, cases []Record) (map[string][]Record, e
 	return records, nil
 }
 
-func aggregateCase(definition Record, records []Record, processes int) CaseResult {
-	result := CaseResult{Case: definition.str("case"), Definition: definition}
+func aggregateCase(definition research.Record, records []research.Record, processes int) CaseResult {
+	result := CaseResult{Case: definition.Str("case"), Definition: definition}
 	candidates := map[string]*CandidateResult{}
 	mutations := map[string]*MutationResult{}
 	var order, mutationOrder []string
 	for _, record := range records {
-		switch record.str("type") {
+		switch record.Str("type") {
 		case "case":
-			result.SetupNs = append(result.SetupNs, record.num("setupNs"))
+			result.SetupNs = append(result.SetupNs, record.Num("setupNs"))
 		case "samples":
-			name := record.str("candidate")
+			name := record.Str("candidate")
 			if candidates[name] == nil {
 				candidates[name] = &CandidateResult{Candidate: name}
 				order = append(order, name)
 			}
 			c := candidates[name]
-			samples := record.floats("nsPerAccess")
+			samples := record.Floats("nsPerAccess")
 			c.NsPerAccess = append(c.NsPerAccess, samples)
-			c.OrderPositions = append(c.OrderPositions, record.floats("orderPositions"))
-			c.WarmupNs = append(c.WarmupNs, record.num("warmupNsPerAccess"))
-			c.ProcessMedians = append(c.ProcessMedians, summarize(samples).Median)
+			c.OrderPositions = append(c.OrderPositions, record.Floats("orderPositions"))
+			c.WarmupNs = append(c.WarmupNs, record.Num("warmupNsPerAccess"))
+			c.ProcessMedians = append(c.ProcessMedians, research.Summarize(samples).Median)
 		case "mutation-cost":
-			name := record.str("candidate")
+			name := record.Str("candidate")
 			if mutations[name] == nil {
 				mutations[name] = &MutationResult{Candidate: name}
 				mutationOrder = append(mutationOrder, name)
 			}
-			mutations[name].NsPerEvent = append(mutations[name].NsPerEvent, record.floats("samples"))
+			mutations[name].NsPerEvent = append(mutations[name].NsPerEvent, record.Floats("samples"))
 		}
 	}
 	for _, name := range order {
@@ -185,8 +190,8 @@ func aggregateCase(definition Record, records []Record, processes int) CaseResul
 		for _, samples := range c.NsPerAccess {
 			pooled = append(pooled, samples...)
 		}
-		c.Pooled = summarize(pooled)
-		c.ProcessSpread = relativeSpread(c.ProcessMedians)
+		c.Pooled = research.Summarize(pooled)
+		c.ProcessSpread = research.RelativeSpread(c.ProcessMedians)
 		result.Candidates = append(result.Candidates, *c)
 	}
 	relativeTo := func(reference string) map[string]float64 {
@@ -214,7 +219,7 @@ func aggregateCase(definition Record, records []Record, processes int) CaseResul
 		for _, samples := range m.NsPerEvent {
 			pooled = append(pooled, samples...)
 		}
-		m.Pooled = summarize(pooled)
+		m.Pooled = research.Summarize(pooled)
 		result.MutationCost = append(result.MutationCost, *m)
 	}
 	return result
@@ -240,7 +245,7 @@ func measure(o options) error {
 	if !filepath.IsAbs(o.buildDir) {
 		o.buildDir = filepath.Join(root, o.buildDir)
 	}
-	status := commandOutput("git", "-C", root, "status", "--porcelain")
+	status := research.CommandOutput("git", "-C", root, "status", "--porcelain")
 	if status != "" && !o.allowDirty {
 		return errors.New("the working tree has uncommitted changes; commit them or pass -allow-dirty")
 	}
@@ -252,29 +257,29 @@ func measure(o options) error {
 	timing := filepath.Join(o.buildDir, "tests", "region_cache_bench")
 	stats := filepath.Join(o.buildDir, "tests", "region_cache_stats")
 	objdump := filepath.Join(root, "build", "tools", "llvm-23.1.5", "bin", "llvm-objdump")
-	identity, err := collectIdentity(root, o.buildDir, objdump, map[string]string{
+	identity, err := research.CollectIdentity(root, o.buildDir, objdump, map[string]string{
 		"region_cache_bench": timing, "region_cache_stats": stats})
 	if err != nil {
 		return err
 	}
 
 	// Correctness first. Any failed comparison or missed negative control stops the run.
-	var verification []VerificationSummary
+	var verification []research.VerificationSummary
 	for _, binary := range []struct{ name, path string }{{"timing", timing}, {"stats", stats}} {
-		summary, err := verify(binary.name, binary.path)
+		summary, err := research.Verify(binary.name, binary.path, negativeControls)
 		verification = append(verification, summary)
 		if err != nil {
 			return err
 		}
 	}
 
-	definitions, err := runHarness(timing, "--list-cases")
+	definitions, err := research.RunHarness(timing, "--list-cases")
 	if err != nil {
 		return err
 	}
-	var caseDefinitions []Record
+	var caseDefinitions []research.Record
 	for _, record := range definitions {
-		if record.str("type") == "case-definition" {
+		if record.Str("type") == "case-definition" {
 			caseDefinitions = append(caseDefinitions, record)
 		}
 	}
@@ -283,14 +288,14 @@ func measure(o options) error {
 		return err
 	}
 
-	var statistics []Record
+	var statistics []research.Record
 	for _, definition := range cases {
-		lines, err := runHarness(stats, "--stats", definition.str("case"))
+		lines, err := research.RunHarness(stats, "--stats", definition.Str("case"))
 		if err != nil {
 			return err
 		}
 		for _, line := range lines {
-			if line.str("type") == "stats" {
+			if line.Str("type") == "stats" {
 				statistics = append(statistics, line)
 			}
 		}
@@ -300,7 +305,7 @@ func measure(o options) error {
 	if err != nil {
 		return err
 	}
-	after := hostConditions()
+	after := research.HostConditions()
 	identity.After = &after
 
 	functions, err := disassemble(objdump, timing)
@@ -338,7 +343,7 @@ func measure(o options) error {
 		},
 	}
 	for _, definition := range cases {
-		result.Cases = append(result.Cases, aggregateCase(definition, timed[definition.str("case")], o.processes))
+		result.Cases = append(result.Cases, aggregateCase(definition, timed[definition.Str("case")], o.processes))
 	}
 	encoded, err := json.MarshalIndent(result, "", " ")
 	if err != nil {

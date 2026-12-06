@@ -20,4 +20,6 @@ It is informational. `region_cache_bench` (timing) and `region_cache_stats` (cou
 | `loops.h`, `timing.*` | Timed workloads and case catalog |
 | `fast_paths.cpp` | Code-size probes |
 
+The JSON-lines writer and the seeded generator are shared with the other research harnesses in [`tests/benchmarks/research`](../research/).
+
 The candidates share one declared semantic profile. The [MEM.1b.1 report](../../../docs/research/region-cache-measurements.md) defines it, records how to reproduce every result and states its limits. The [orchestrator](../../../tools/region-cache/README.md) builds, verifies and times the harness.
