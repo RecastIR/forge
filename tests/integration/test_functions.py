@@ -578,7 +578,9 @@ class Lift(Case):
                 ("66 2e 41 0f 1f 84 00 00 00 00 00 c3", prefix, "NOOPW", "662e410f1f840000000000"),
                 ("2e 0f 1f 00 c3", prefix, "NOOPL", "2e0f1f00"),
                 ("66 2e 0f 1f c0 c3", prefix, "NOOPWr", "662e0f1fc0"),
-                ("66 2e 0f 1f 8c 00 00 00 00 00 c3", prefix, "NOOPW", "662e0f1f8c0000000000"),
+                # REX.W and register forms stay unsupported. Reserved hints are checked below.
+                ("48 0f 1f 00 c3", "LIFT_UNSUPPORTED_INSTRUCTION", "NOOPQ", "480f1f00"),
+                ("0f 1f c0 c3", "LIFT_UNSUPPORTED_INSTRUCTION", "NOOPLr", "0f1fc0"),
                 # The same prefixes on real memory operations remain unsupported.
                 ("66 2e 89 01 c3", prefix, "MOV16mr", "662e8901"),
                 ("2e 48 8b 01 c3", prefix, "MOV64rm", "2e488b01"),
@@ -595,6 +597,36 @@ class Lift(Case):
                                  (hex(entry), opcode, encoded))
         context = lift("39 d1 74 01 " + cs_nop + " 48 89 c8 c3", "LIFT_UNSUPPORTED_CONTROL_FLOW")
         self.assertEqual((context["instruction_rva"], context["branch_target"]), (hex(entry + 2), entry + 5))
+
+        # Multibyte NOP admission contract (docs/lifting.md#multibyte-nop-admission). LLVM
+        # names every 0F 1F ModRM.reg value NOOPL or NOOPW, but only /0 is an architectural
+        # NOP. An admitted NOP lifts exactly like single-byte padding of the same length
+        # between CMP and JL: it reads no decorative register or address and keeps the flags.
+        # Undefined RBX and R11, absolute address 8 and a far RIP-relative address show that
+        # the operand needs no definition or mapping. Every reserved hint reports the same
+        # diagnostic for each admitted spelling, including the CS form.
+        flagged = "39 d1 {} 7c 04 48 89 c8 c3 48 89 d0 c3"
+        addresses = ((0x00, ""), (0x04, "25 08 00 00 00"), (0x05, "00 00 00 80"),
+                     (0x43, "80"), (0x84, "5b 00 00 00 80"))
+        for spelling in ("", "66 ", "66 2e ", "41 ", "44 ", "66 41 "):
+            for modrm, tail in addresses:
+                for extension in range(8):
+                    code = f"{spelling}0f 1f {modrm | extension << 3:02x} {tail}".strip()
+                    length = len(bytes.fromhex(code))
+                    with self.subTest(code=code):
+                        if extension == 0:
+                            self.assertEqual(lift(flagged.format(code)), lift(flagged.format("90 " * length)))
+                            continue
+                        context = lift(flagged.format(code), "LIFT_UNSUPPORTED_INSTRUCTION",
+                                       f"0F 1F /{extension}: only 0F 1F /0 is an architectural NOP")
+                        opcode = "NOOPW" if spelling.startswith("66") else "NOOPL"
+                        self.assertEqual((context["instruction_rva"], context["opcode"], context["bytes"]),
+                                         (hex(entry + 2), opcode, code.replace(" ", "")))
+        # A branch into any admitted spelling's interior is rejected at the full extent.
+        for code in ("0f 1f 44 00 00", "66 0f 1f 44 00 00", cs_nop):
+            with self.subTest(code=code):
+                context = lift(f"39 d1 74 01 {code} 48 89 c8 c3", "LIFT_UNSUPPORTED_CONTROL_FLOW")
+                self.assertEqual((context["instruction_rva"], context["branch_target"]), (hex(entry + 2), entry + 5))
 
         # LEA defines R8. MOVSX defines AX and MOVZX supplies the full RAX for ADC.
         lift("39 d1 4c 8d 04 11 eb 00 66 0f be c2 eb 00 0f b7 c0 4c 11 c0 c3")
@@ -955,6 +987,14 @@ class Lift(Case):
         self.assertEqual(context["branch_target"], start + 1)
         context = lift([start], [(start, b"\xf0" + cs_nop + b"\xc3")], "prefix", "LIFT_UNSUPPORTED_PREFIX")
         self.assertEqual((context["instruction_rva"], context["bytes"]), (hex(start), "f0"))
+        lift([start], [(start, bytes.fromhex("66 0f 1f 44 00 00 48 89 c8 c3"))])
+        for code, opcode in (("0f 1f 08", "NOOPL"), ("66 0f 1f 7c 00 00", "NOOPW"),
+                             ("66 2e 0f 1f 8c 00 00 00 00 00", "NOOPW")):
+            with self.subTest(code=code):
+                context = lift([start], [(start, bytes.fromhex(code + " 48 89 c8 c3"))],
+                               "reserved multibyte NOP encoding", "LIFT_UNSUPPORTED_INSTRUCTION")
+                self.assertEqual((context["instruction_rva"], context["opcode"], context["bytes"]),
+                                 (hex(start), opcode, code.replace(" ", "")))
         for distance in (65535, 65536):
             jump = b"\xe9" + struct.pack("<i", distance - 5)
             lift([start], [(start, jump), (start + distance, b"\xc3")],

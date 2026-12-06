@@ -165,7 +165,9 @@ def call_padding(asm, raw):
     body = raw.removeprefix(b"\x66")
     if body and 0x40 <= body[0] <= 0x47:
         body = body[1:]
-    return len(body) >= 3 and body.startswith(b"\x0f\x1f") and body[2] < 0xc0
+    # A memory-form 0F 1F /0, as Forge admits it. Objdump also prints reserved /1-/7 hints
+    # as NOP. docs/lifting.md#multibyte-nop-admission
+    return len(body) >= 3 and body.startswith(b"\x0f\x1f") and body[2] < 0xc0 and not body[2] & 0x38
 
 
 def register_call_targets(graph, decode, *, encoding=None, forward_call=None):

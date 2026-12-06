@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "control_flow/multibyte_nop",
+  "description": "Execute each admitted 0F 1F /0 spelling with decorative operands that are never read or mapped, preserving registers and CMP flags.",
+  "source": "fixtures/arithmetic/integer_driver.c",
+  "binary": "cfg_multibyte_nop.exe",
+  "args": [
+    "1",
+    "2",
+    "5",
+    "3",
+    "3",
+    "3",
+    "-1",
+    "0",
+    "4294967296",
+    "-4294967296",
+    "-9999999999",
+    "9999999999",
+    "9999999999",
+    "-9999999999"
+  ],
+  "expected": {
+    "exit_code": 0,
+    "stdout": "4663\n4662\n4660\n4659\n8589939252\n-12854\n20000004658\n",
+    "stderr": ""
+  }
+}

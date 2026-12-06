@@ -38,6 +38,8 @@ namespace forge::x86 {
     std::optional<StackOp> stackInstruction(llvm::StringRef opcode);
     std::optional<uint8_t> shiftCount(const Step &s, Form form);
 
+    // Classifies admitted steps by opcode. CFG discovery has already rejected the reserved
+    // 0F 1F /1 through /7 encodings that LLVM also names NOOPW and NOOPL.
     inline bool isNoop(const Step &step) {
         return step.opcode == "NOOPW" || step.opcode == "NOOPL" ||
                (step.opcode == "NOOP" && step.bytes == "\x90");

@@ -81,6 +81,13 @@ def cases(work):
         return value ^ b if signed(a) < signed(b) else value - b
     yield "CS-prefixed NOP", cfg_image, cfg_exports["cfg_prefixed_nop"], prefixed_nop
 
+    # Each admitted 0F 1F /0 spelling has a decorative operand built from undefined
+    # registers or unmapped addresses. CMP's flags cross six NOPs to JL.
+    def multibyte_nop(a, b):
+        value = (a + 0x1234) & MASK
+        return value ^ b if signed(a) < signed(b) else value - b
+    yield "multibyte NOP spellings", cfg_image, cfg_exports["cfg_multibyte_nop"], multibyte_nop
+
     # Each branch returns distinct constants even when the compared operands are equal.
     original = image.read_bytes()
     layout = Layout(original)
