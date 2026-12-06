@@ -91,6 +91,7 @@ def main():
     if "windows" not in windows or windows["windows"]["runtime"]["path"].lower().split("\\")[-1] != "ucrtbase.dll":
         raise ValueError("reference is not an identified Windows UCRT capture")
     result = {"windows_identity": windows["windows"], "input_sha256": windows["input_sha256"],
+              "identity_path_rule": "Only repository-reference path separators are canonicalized from Windows backslashes to slashes; source hashes, revisions, fixture bytes and every result/state value remain exact",
               "windows_vector_sha256": {build: windows["builds"][build]["result_vector_sha256"]
                                         for build in ("O0", "O2")}, "candidates": []}
     for directory in args.candidate:
@@ -99,7 +100,11 @@ def main():
             raise ValueError("different input corpus")
         if report["fixture_sha256"] != windows["fixture_sha256"]:
             raise ValueError("different original fixture source")
-        if report["upstream"] != windows["upstream"]:
+        candidate_upstream = dict(report["upstream"])
+        windows_upstream = dict(windows["upstream"])
+        for upstream in [candidate_upstream, windows_upstream]:
+            upstream["provenance_record"] = upstream["provenance_record"].replace("\\", "/")
+        if candidate_upstream != windows_upstream:
             raise ValueError("different upstream source identity")
         candidate = {"platform": report["platform"], "machine": report["machine"],
                      "compiler": report["compiler"], "source_sha": report["source_sha"], "builds": {}}
