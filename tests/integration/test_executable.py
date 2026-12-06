@@ -914,6 +914,27 @@ class Readiness(Workspace):
         self.assertEqual(diagnostic["context"]["file_offset"], site)
         self.assertFalse(list(self.dir.glob("*.tmp-*")))
 
+    def test_reserved_nop_rejection(self):
+        # Executable recovery applies the function-lifting NOP admission in the inferred
+        # leaf, the recorded function and the entry. Each same-length replacement holds one
+        # reserved 0F 1F hint, padded with 90 where shorter, under a different spelling.
+        original = image("prefixed-nop").read_bytes()
+        sites = [offset for offset in range(len(original)) if original.startswith(CS_NOP, offset)]
+        self.assertEqual(len(sites), 6)
+        for index, code, opcode in ((0, "66 2e 0f 1f 8c 00 00 00 00 00", "NOOPW"),
+                                    (3, "66 0f 1f bc 00 00 00 00 00", "NOOPW"),
+                                    (5, "0f 1f a4 00 00 00 00 00", "NOOPL")):
+            with self.subTest(code=code):
+                data = bytearray(original)
+                site, replacement = sites[index], bytes.fromhex(code)
+                data[site:site + len(CS_NOP)] = replacement.ljust(len(CS_NOP), b"\x90")
+                diagnostic = self.reject(data)
+                self.assertEqual((diagnostic["code"], diagnostic["context"]["opcode"], diagnostic["context"]["bytes"]),
+                                 ("LIFT_UNSUPPORTED_INSTRUCTION", opcode, replacement.hex()))
+                self.assertIn("reserved multibyte NOP encoding", diagnostic["message"])
+                self.assertEqual(diagnostic["context"]["file_offset"], site)
+                self.assertFalse(list(self.dir.glob("*.tmp-*")))
+
     def test_cursor_image_boundaries(self):
         original, names = bounded_fixture(image("cursor-call"))
         layout = Layout(original)

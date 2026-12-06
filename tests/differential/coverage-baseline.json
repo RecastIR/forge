@@ -312,6 +312,16 @@
       "target": "macos-arm64"
     },
     {
+      "id": "control_flow/multibyte_nop",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "control_flow/multibyte_nop",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
       "id": "memory/roundtrip",
       "config": "debug",
       "target": "macos-arm64"

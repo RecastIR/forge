@@ -42,6 +42,7 @@ the user guides above for current support.
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
 - [Managed fault and effect boundary qualification](research/managed-fault-effect-qualification.md)
 - [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
+- [Multibyte NOP admission audit](research/multibyte-nop-admission.md)
 - [Guest virtual memory investigation](research/guest-memory-investigation.md)
 - [Resolver and region-cache measurements (MEM.1b.1)](research/region-cache-measurements.md)
 - [CI performance and test isolation audit](research/ci-performance-audit.md)
