@@ -71,7 +71,7 @@ input or output error.
 | CALL rel32, resolved CALL r64, RET | A validated call enters an eligible unwind-backed function or a validated inferred leaf in the same executable. Plain RET returns to the matching guest caller. The [guest stack contract](program-architecture.md#guest-stack-memory) describes the call frame, ABI checks and return-address protection. |
 | CALL qword ptr [RIP + disp32] | In an eligible caller, an exact ordinary IAT slot can call a validated native binding. The [runtime bridge](runtime-architecture.md#12e--windows-x64-abi-bridge) describes function-level and process services and the requirements for checked guest pointers. |
 | PUSH, POP, LEAVE | Register pushes and pops transfer eight bytes. Immediate pushes sign-extend the encoded byte or doubleword. PUSH RSP stores its old value. POP RSP installs the popped value. LEAVE sets RSP to RBP and pops the previous RBP. These instructions preserve flags. |
-| Memory arithmetic and conversions | ADD and SUB support register or immediate updates to 8-, 16-, 32- and 64-bit memory destinations and register destinations with a memory source. INC and DEC update memory at the same four widths and preserve CF. Supported comparisons include a 16-bit memory operand with a full 16-bit immediate (`66 81 /7 iw`), 32- and 64-bit memory operands with a sign-extended byte immediate, and `cmp r32, dword ptr [mem]`. XOR also supports a 32-bit register destination with a memory source. A read-modify-write reads the original bytes before storing the wrapped result. CMP only sets flags. CWDE sign-extends AX into EAX and CDQE sign-extends EAX into RAX. The unprefixed one-byte NOP and decoded word- and doubleword-sized alignment NOPs have no operand or flag effects. |
+| Memory arithmetic and conversions | ADD and SUB support register or immediate updates to 8-, 16-, 32- and 64-bit memory destinations and register destinations with a memory source. INC and DEC update memory at the same four widths and preserve CF. Supported comparisons include a 16-bit memory operand with a full 16-bit immediate (`66 81 /7 iw`), 32- and 64-bit memory operands with a sign-extended byte immediate, and `cmp r32, dword ptr [mem]`. XOR also supports a 32-bit register destination with a memory source. A read-modify-write reads the original bytes before storing the wrapped result. CMP only sets flags. CWDE sign-extends AX into EAX and CDQE sign-extends EAX into RAX. The unprefixed one-byte NOP and the [admitted multibyte NOPs](#multibyte-nop-admission) have no operand or flag effects. |
 | Bounded table CALL | A forward loop may load an aligned slot into a register, skip NULL, and call the loaded value. A persistent-cursor walk reloads a writable cursor cell after each call and ends at the first NULL slot. Reverse constructor loops read the live slot at the call. Each site dispatches only to its recovered targets. [Pointer-table call contract](program-architecture.md#bounded-indirect-calls-through-pointer-tables) |
 | Bounded table JMP | In an unwind-backed function, an unsigned range check, RIP-relative base, indexed signed dword load and ADD can prove the destinations of a register JMP. The out-of-range edge and duplicate table entries retain their guest semantics. [Jump-table contract](program-architecture.md#bounded-indirect-branches) |
 | LEA, direct JMP/Jcc, plain RET | LEA accepts a 64-bit base/index expression and a 32/64-bit destination. Short and near jumps can target any reachable instruction boundary in the selected function, including its entry. Loops, shared continuations, and multiple return sites use explicit LLVM terminators. |
@@ -90,19 +90,7 @@ for joins, shifts, and conditional moves.
 The operand-size prefix selects verified 16-bit forms. REP and LOCK are accepted
 for the string store and compare-exchange forms listed above.
 
-LLVM's ten-byte alignment padding, `66 2E 0F 1F 84 00 00 00 00 00`
-(`nopw %cs:0x0(%rax,%rax,1)`), is also accepted. More generally, Forge admits any
-decoded memory-form `NOPW` encoded as exactly `66 2E 0F 1F /0`, followed by ModRM,
-SIB and displacement. A multibyte NOP's operand is not a data access. The NOP reads
-no guest memory or register, requires no mapping and preserves all registers and
-flags. Forge decodes the complete instruction and keeps its full extent, so a
-branch into its interior is still rejected. Other spellings stay unqualified and
-report `LIFT_UNSUPPORTED_PREFIX`: `2E 66`, repeated `66`, a REX byte, another
-segment override, a nonzero ModRM.reg hint, a CS-only `NOPL`, the register form
-and LOCK. PAUSE (`F3 90`),
-`66 90` and REX forms of `90` keep their own decoded identities and outcomes.
-LLVM rejects candidates longer than 15 bytes as invalid encodings. [NOP
-regressions](../tests/integration/test_functions.py)
+Multibyte NOPs follow the [admission contract](#multibyte-nop-admission) below.
 
 Unsupported forms
 include other prefixed string and atomic updates, memory-operand and 16-bit
@@ -113,6 +101,41 @@ SIMD. [Called leaf recovery
 rules](program-architecture.md#recovering-a-called-leaf-without-unwind-metadata) ·
 [Intel instruction
 reference](https://cdrdv2-public.intel.com/671110/325383-sdm-vol-2abcd.pdf)
+
+### Multibyte NOP admission
+
+LLVM MC decodes every ModRM.reg value of `0F 1F` as `NOOPL` or `NOOPW` because its
+NOP definitions ignore that field. The decoded opcode therefore does not establish
+an architectural NOP. The SDM specifies the multibyte NOP as `0F 1F /0`. The other
+ModRM.reg values are reserved hint-NOP space, which later extensions have partly
+reassigned. Execution on one processor does not qualify such an encoding.
+
+CFG discovery applies this contract to every decoded instruction. Function lifting,
+inferred-leaf recovery and executable recovery therefore agree. Prefix admission runs
+first, so a reserved form under an unsupported prefix reports the prefix.
+
+| Encoding | Decoded as | Outcome |
+| --- | --- | --- |
+| `90` | `NOOP` | Admitted |
+| `0F 1F /0`, memory form | `NOOPL` | Admitted |
+| `66 0F 1F /0`, memory form | `NOOPW` | Admitted |
+| `66 2E 0F 1F /0`, memory form, in that prefix order | `NOOPW` | Admitted. LLVM's ten-byte padding is `66 2E 0F 1F 84 00 00 00 00 00`. In 64-bit mode the CS override has no effect. |
+| One REX byte with W=0 (`40`–`47`) directly before the unprefixed or `66` form | `NOOPL`, `NOOPW` | Admitted, as before this contract. REX.B and REX.X select only decorative registers. REX.R does not extend a ModRM.reg opcode extension. |
+| `0F 1F /1` through `/7` under any admitted spelling | `NOOPL`, `NOOPW` | `LIFT_UNSUPPORTED_INSTRUCTION`, reserved multibyte NOP encoding |
+| REX.W (`48`–`4F`) | `NOOPQ` | `LIFT_UNSUPPORTED_INSTRUCTION` |
+| Register form (ModRM.mod 11) | `NOOPLr`, `NOOPWr` | `LIFT_UNSUPPORTED_INSTRUCTION`, or `LIFT_UNSUPPORTED_PREFIX` after `66` |
+| `2E 66`, repeated `66`, another segment override, a CS-only form, REX after `2E`, `67`, `F2`, `F3` or LOCK | Various | `LIFT_UNSUPPORTED_PREFIX` |
+| `66 90`, PAUSE (`F3 90`) and REX forms of `90` | Their own identities | Rejected with their existing diagnostics |
+| Truncated within the opcode or operand bytes, or longer than 15 bytes | None | `LIFT_INVALID_ENCODING` |
+
+An admitted NOP's operand is not a data access. The NOP reads no guest memory or
+register, requires no mapping or defined register value, and preserves all registers
+and flags. Forge keeps its full decoded extent, so a branch into its interior is
+rejected. Before this contract, Forge also admitted `0F 1F /1` through `/7` without a
+CS override. The reserved CS form already failed, with `LIFT_UNSUPPORTED_PREFIX`.
+[Encoding matrix and sources](research/multibyte-nop-admission.md) ·
+[NOP regressions](../tests/integration/test_functions.py) ·
+[Differential fixture](../tests/differential/fixtures/control_flow/cfg_cases.S)
 
 ## Standalone executables
 

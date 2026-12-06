@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from build import check_call_group, check_frame, check_global_leaf, check_image_leaf, check_leaf, check_nested_exits, leaf_instructions, register_call_targets
+from build import call_padding, check_call_group, check_frame, check_global_leaf, check_image_leaf, check_leaf, check_nested_exits, leaf_instructions, register_call_targets
 from lstrlen_shape import check_listing as check_string_listing
 
 
@@ -65,6 +65,16 @@ class FixtureShapeTests(unittest.TestCase):
         bypass = {0xfe: ("je 107", 0x100), **code}
         with self.assertRaisesRegex(ValueError, "unproven"):
             register_call_targets({0xfe: [0x107, 0x100], **graph}, bypass.__getitem__)
+
+    def test_call_padding_requires_admitted_nop_encoding(self):
+        # Objdump prints reserved 0F 1F hints as NOP. Only Forge's admitted /0 spellings pad.
+        text = "nop DWORD PTR [rax+rax*1+0x0]"
+        for raw in ("0f1f440000", "660f1f440000", "410f1f440000", "66410f1f440000"):
+            with self.subTest(raw=raw):
+                self.assertTrue(call_padding(text, bytes.fromhex(raw)))
+        for raw in ("0f1f4c0000", "660f1f7c0000", "410f1f640000", "480f1f440000", "f30f1f440000", "0f1fc0"):
+            with self.subTest(raw=raw):
+                self.assertFalse(call_padding(text, bytes.fromhex(raw)))
 
     def test_lookup_requires_a_reachable_load_through_the_table_base(self):
         sections = "  0 .literal 00000020 00002000 00002000\n  CONTENTS, ALLOC, LOAD, READONLY, DATA"

@@ -64,16 +64,15 @@ namespace forge::x86 {
         }
 
         // LLVM's ten-byte padding writes NOPW with one operand-size prefix and then one
-        // CS override, in that order. NOP performs no data access, so the segment and
-        // address operand have no effect. Other orders, repeats, REX bytes, segments
-        // and reserved ModRM.reg hints remain unqualified. The decoded opcode excludes
-        // the register form.
+        // CS override, in that order. In 64-bit mode the CS override has no effect, and NOP
+        // performs no data access. Other orders, repeats, REX bytes and segments remain
+        // unqualified. The decoded opcode excludes the register form. checkMultibyteNop()
+        // applies the ModRM.reg requirement shared by every admitted spelling.
         bool segmentOverrideNop(const Step &s) {
             constexpr llvm::StringLiteral encoding("\x66\x2e\x0f\x1f");
-            constexpr uint8_t modrmReg = 0x38;
 
             return s.opcode == "NOOPW" && s.bytes.size() > encoding.size() &&
-                   s.bytes.starts_with(encoding) && !(uint8_t(s.bytes[encoding.size()]) & modrmReg);
+                   s.bytes.starts_with(encoding);
         }
 
         void checkPrefix(const Step &s) {
@@ -111,6 +110,34 @@ namespace forge::x86 {
             if (encoding.empty() || legacyPrefix(encoding.front()) ||
                 (encoding.front() & 0xf0U) == 0x40) {
                 s.reject(FailureCode::UnsupportedPrefix, "unsupported instruction prefix");
+            }
+        }
+
+        // LLVM decodes 0F 1F with any ModRM.reg as the memory-form NOOPW or NOOPL because
+        // its NOP definitions ignore that field. The SDM specifies only 0F 1F /0 as NOP.
+        // The other values lie in reserved hint-NOP space, parts of which later extensions
+        // have reassigned. Reject them after prefix admission so each admitted spelling
+        // reports the same diagnostic and isNoop() only classifies qualified encodings.
+        void checkMultibyteNop(const Step &s) {
+            if (s.opcode != "NOOPW" && s.opcode != "NOOPL") {
+                return;
+            }
+
+            // No legacy or REX prefix byte is 0F, so the first 0F is the opcode escape.
+            const auto escape = s.bytes.find('\x0f');
+            if (escape == StringRef::npos || s.bytes.size() - escape < 3 ||
+                uint8_t(s.bytes[escape + 1]) != 0x1f) {
+                s.reject(FailureCode::UnsupportedInstruction,
+                         "unrecognized multibyte NOP encoding");
+            }
+
+            // REX.R does not extend ModRM.reg when that field is an opcode extension.
+            const unsigned modrm = uint8_t(s.bytes[escape + 2]);
+            const unsigned extension = (modrm >> 3U) & 7U;
+            if (extension != 0) {
+                s.reject(FailureCode::UnsupportedInstruction,
+                         "reserved multibyte NOP encoding 0F 1F /" + Twine(extension) +
+                             ": only 0F 1F /0 is an architectural NOP");
             }
         }
 
@@ -632,6 +659,7 @@ namespace forge::x86 {
                 }
 
                 checkPrefix(s);
+                checkMultibyteNop(s);
                 s.flow = control(s, info, tables != nullptr);
 
                 if (validateLeaf) {

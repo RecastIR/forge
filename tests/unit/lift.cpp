@@ -504,23 +504,23 @@ namespace {
         check(usesCarry && usesZero, "successor must consume both carry and zero PHIs");
     }
 
-    void checkPrefixedNop(const llvm::Function &body, const llvm::BasicBlock &first) {
-        // The fixture's first block ends at JMP. Its successor holds only the CS NOP and JL.
+    void checkNopBlock(const llvm::Function &body, const llvm::BasicBlock &first) {
+        // Each NOP fixture's first block ends at JMP. Its successor holds only NOPs and JL.
         const auto *jump = llvm::dyn_cast<llvm::UncondBrInst>(first.getTerminator());
-        check(jump != nullptr, "prefixed NOP fixture lost its block-splitting jump");
+        check(jump != nullptr, "NOP fixture lost its block-splitting jump");
         const auto &nop = *jump->getSuccessor();
         check(llvm::isa<llvm::CondBrInst>(nop.getTerminator()),
-              "JL after the prefixed NOP must consume preserved flags");
+              "JL after the NOPs must consume preserved flags");
 
         for (const auto &inst : nop) {
-            check(!inst.mayReadOrWriteMemory(), "prefixed NOP introduced a memory operation");
+            check(!inst.mayReadOrWriteMemory(), "NOP introduced a memory operation");
         }
 
         // Only intrinsic flag helpers may be called. A resolver call would be a data access.
         for (const auto &inst : llvm::instructions(body)) {
             if (const auto *call = llvm::dyn_cast<llvm::CallBase>(&inst)) {
                 check(call->getIntrinsicID() != llvm::Intrinsic::not_intrinsic,
-                      "prefixed NOP leaf called a guest-memory helper");
+                      "NOP leaf called a guest-memory helper");
             }
         }
     }
@@ -531,8 +531,9 @@ namespace {
             DebugInfo::Omit);
         llvm::LLVMContext context;
 
-        for (std::string_view name : {"cfg_entry_backedge", "cfg_identical_successors",
-                                      "cfg_partial_join", "cfg_prefixed_nop"}) {
+        for (std::string_view name :
+             {"cfg_entry_backedge", "cfg_identical_successors", "cfg_partial_join",
+              "cfg_prefixed_nop", "cfg_multibyte_nop"}) {
             const auto &exports = analysis.module().exports;
             const auto symbol = llvm::find_if(
                 exports, [&](const Export &item) { return llvm::is_contained(item.names, name); });
@@ -550,8 +551,8 @@ namespace {
                 checkEntryBackedge(entry, *start->getSuccessor());
             } else if (name == "cfg_identical_successors") {
                 checkIdenticalSuccessors(*start->getSuccessor());
-            } else if (name == "cfg_prefixed_nop") {
-                checkPrefixedNop(*body, *start->getSuccessor());
+            } else if (name == "cfg_prefixed_nop" || name == "cfg_multibyte_nop") {
+                checkNopBlock(*body, *start->getSuccessor());
             } else {
                 const auto *branch =
                     llvm::dyn_cast<llvm::CondBrInst>(start->getSuccessor()->getTerminator());

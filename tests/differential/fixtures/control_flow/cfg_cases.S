@@ -150,3 +150,30 @@ leaf prefixed_nop
     xorq %rdx, %rax
     ret
     .seh_endproc
+
+# Every admitted 0F 1F /0 spelling, including the REX forms that Forge preserves. The
+# decorative operands use undefined RBX, R11 and R12, an absolute address, a far
+# RIP-relative address and the live result, so a NOP that read a register or mapped an
+# address would fail. CMP's flags cross six NOPs to JL. The jump makes those NOPs and JL
+# a separate block. Explicit bytes keep an assembler from choosing other encodings.
+leaf multibyte_nop
+    .byte 0x0f, 0x1f, 0x84, 0x5b, 0x00, 0x00, 0x00, 0x80        # nopl -0x80000000(%rbx,%rbx,2)
+    leaq 0x1234(%rcx), %rax
+    cmpq %rdx, %rcx
+    .byte 0x66, 0x0f, 0x1f, 0x44, 0x1b, 0x80                    # nopw -0x80(%rbx,%rbx,1)
+    jmp 1f
+1:
+    .byte 0x41, 0x0f, 0x1f, 0x43, 0x7f                          # nopl 0x7f(%r11)
+    .byte 0x0f, 0x1f, 0x05, 0x00, 0x00, 0x00, 0x80              # nopl -0x80000000(%rip)
+    .byte 0x66, 0x42, 0x0f, 0x1f, 0x04, 0x25, 0x08, 0x00, 0x00, 0x00  # nopw 0x8(,%r12,1)
+    .byte 0x66, 0x2e, 0x0f, 0x1f, 0x04, 0x1b                    # nopw %cs:(%rbx,%rbx,1)
+    .byte 0x0f, 0x1f, 0x40, 0x00                                # nopl 0x0(%rax)
+    jl 2f
+    subq %rdx, %rax
+    .byte 0x0f, 0x1f, 0x00                                      # nopl (%rax)
+    ret
+2:
+    xorq %rdx, %rax
+    .byte 0x66, 0x0f, 0x1f, 0x84, 0x00, 0x00, 0x00, 0x00, 0x00  # nopw 0x0(%rax,%rax,1)
+    ret
+    .seh_endproc
