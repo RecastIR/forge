@@ -18,6 +18,7 @@ for Apple Silicon.
 - [Program architecture](program-architecture.md) describes pipeline stages, recovery, guest memory, and compiler interfaces.
 - [Runtime architecture](runtime-architecture.md) describes guest process ownership, the native C ABI, and compatibility services.
 - [Guest virtual memory architecture](guest-memory-architecture.md) specifies the guest address space, memory access strategies, compiler/runtime memory contracts and managed stacks.
+- [Runtime provider architecture](runtime-provider-architecture.md) specifies how independently sourced runtime implementations compose with a translated application: identities, selection and binding contracts, state ownership, lifecycle and the first multi-image implementation boundary. It is a specification and enables no new execution.
 - [Runtime build and embedding](../runtime/README.md) shows how to build and link the runtime independently.
 - [Component design guide](design-guide.md) maps the repository and shows where to extend each stage.
 - [C++ style guide](cpp-style.md) covers coding and review conventions.

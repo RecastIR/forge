@@ -5,6 +5,10 @@ This is **proposed architecture for RTP.3**, grounded in the source audit in
 an implemented CLI, or an executed resolver. No candidate in this investigation
 has a new Forge compatibility qualification.
 
+Follow-up: the canonical specification is the
+[runtime provider architecture](../../runtime-provider-architecture.md). This
+walkthrough remains the original RTP.1a proposal and its recorded evidence.
+
 ## The same guest requirement, two selections
 
 Use one bounded requirement: the `msvcrt.dll!strcmp` import of a particular guest

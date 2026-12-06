@@ -19,6 +19,10 @@ and sourcing recommendations do not replace the historical evidence below.
 the selected UCRT contract, ownership closure, narrow MinGW adaptation and
 independent reference comparisons. The RTP.1 evidence below remains historical.
 
+[RTP.3 — runtime provider architecture](../runtime-provider-architecture.md) is
+the canonical specification that consumes these findings. The proposals below
+keep their original status and are not amended by it.
+
 ## Executive summary
 
 **Forge can make runtime preservation and reuse its architectural direction,
