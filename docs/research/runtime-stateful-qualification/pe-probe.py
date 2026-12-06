@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import platform
 import re
+import shlex
 import subprocess
 import sys
 
@@ -115,6 +116,15 @@ def main():
     obj, dll = out / "onexit.obj", out / "table.dll"
     compile_flags = ["-O2", "-fno-builtin", "-funwind-tables", "-ffunction-sections", "-fdata-sections", *flags]
     dependencies = run([*cc, *compile_flags, "-M", source])["stdout"]
+    if args.toolchain:
+        observed_inputs = {Path(item).resolve() for item in
+                           shlex.split(dependencies.replace("\\\n", " ").split(":", 1)[1])}
+        expected_inputs = {source.resolve()} | {
+            (toolchain / item["path"]).resolve() for item in provenance["guest_compilation_files"]
+            if item["origin"] == "toolchain-header"}
+        if observed_inputs != expected_inputs:
+            raise RuntimeError("actual preprocessor closure differs from verified RTP.1a inputs")
+        closure["actual_dependency_set_verified"] = True
     run([*cc, *compile_flags, "-c", source, "-o", obj])
     run([tool / "lld-link", "/lldmingw", "/dll", "/noentry", "/nodefaultlib", "/machine:x64",
          "/timestamp:0", "/opt:ref", "/opt:noicf", f"/def:{definition}", f"/out:{dll}", obj, library])

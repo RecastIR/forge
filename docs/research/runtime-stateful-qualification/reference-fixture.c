@@ -16,6 +16,11 @@ typedef int (__cdecl *table_fn)(_onexit_table_t *);
 typedef int (__cdecl *register_fn)(_onexit_table_t *, _onexit_t);
 typedef int *(__cdecl *errno_fn)(void);
 
+_Static_assert(sizeof(FARPROC) == sizeof(uintptr_t),
+               "Windows x64 function pointer must fit its recorded address");
+_Static_assert(sizeof(FARPROC) == sizeof(LPCWSTR),
+               "Windows FROM_ADDRESS must accept the function address representation");
+
 static table_fn initialize_table;
 static register_fn register_function;
 static table_fn execute_table;
@@ -70,7 +75,6 @@ static int module_identity(const char *name, FARPROC address) {
     wchar_t path[32768];
     uintptr_t bits = 0;
     LPCWSTR location = NULL;
-    if (sizeof(address) != sizeof(bits) || sizeof(address) != sizeof(location)) return 0;
     memcpy(&bits, &address, sizeof(bits));
     memcpy(&location, &address, sizeof(location));
     if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
