@@ -302,10 +302,10 @@ jobs:
           git clone --depth 1 --branch v13.0.0 https://github.com/mingw-w64/mingw-w64.git "$rtp_root/inputs/v13"
           python3 -B docs/research/runtime-stateful-qualification/native-probe.py \
             --mingw "$rtp_root/inputs/v12" --update-mingw "$rtp_root/inputs/v13" \
-            --cc "$(xcrun -f clang)" --output "$rtp_root/native-1"
+            --cc "$(xcrun -f clang)" --cc-arg=-isysroot --cc-arg="$(xcrun --show-sdk-path)" --output "$rtp_root/native-1"
           python3 -B docs/research/runtime-stateful-qualification/native-probe.py \
             --mingw "$rtp_root/inputs/v12" --update-mingw "$rtp_root/inputs/v13" \
-            --cc "$(xcrun -f clang)" --output "$rtp_root/native-2"
+            --cc "$(xcrun -f clang)" --cc-arg=-isysroot --cc-arg="$(xcrun --show-sdk-path)" --output "$rtp_root/native-2"
           python3 -B docs/research/runtime-stateful-qualification/source-record.py \
             "$rtp_root/native-1" --replay "$rtp_root/native-2" > "$rtp_root/native-darwin.json"
           python3 -B docs/research/runtime-stateful-qualification/pe-probe.py \
