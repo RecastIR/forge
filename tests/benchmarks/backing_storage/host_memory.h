@@ -27,6 +27,9 @@ namespace forge::research {
             uint64_t zeroedBytes = 0;
             // Successful steps that could have failed: acquisitions and enabling protects.
             uint64_t fallibleSteps = 0;
+            // Bytes given host access by enable and taken back by disable.
+            uint64_t enabledBytes = 0;
+            uint64_t disabledBytes = 0;
 
             bool operator==(const Counters &) const = default;
         };

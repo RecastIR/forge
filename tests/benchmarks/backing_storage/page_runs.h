@@ -24,7 +24,7 @@ namespace forge::research {
 
         // Room for the runs that `updates` assign or erase calls can add. After it those calls
         // cannot throw, which lets a caller acquire resources between the two steps.
-        void reserveForUpdates(size_t updates) { runs.reserve(runs.size() + 2 * updates); }
+        void reserveForUpdates(size_t updates) { reserveExtra(runs, 2 * updates); }
 
         void assign(uint64_t first, uint64_t count, uint32_t value);
         void erase(uint64_t first, uint64_t count);

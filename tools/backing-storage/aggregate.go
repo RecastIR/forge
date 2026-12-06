@@ -14,10 +14,12 @@ type PhaseResult struct {
 	// Nanoseconds[p] holds process p's samples in sample order. Each sample is the time of
 	// every operation of the phase in one run.
 	Nanoseconds    [][]float64      `json:"nanoseconds"`
-	ColdNs         []float64        `json:"coldNanoseconds"`
 	ProcessMedians []float64        `json:"processMedians"`
 	Pooled         research.Summary `json:"pooled"`
 	ProcessSpread  float64          `json:"processSpread"`
+	// ColdNs[p] is process p's first run, before any sample. Cold summarizes them.
+	ColdNs []float64        `json:"coldNanoseconds"`
+	Cold   research.Summary `json:"cold"`
 }
 
 // CandidateResult holds one candidate's timing and resource records for one case.
@@ -71,6 +73,7 @@ func (p *PhaseResult) summarize() {
 	}
 	p.Pooled = research.Summarize(pooled)
 	p.ProcessSpread = research.RelativeSpread(p.ProcessMedians)
+	p.Cold = research.Summarize(p.ColdNs)
 }
 
 // addTotals appends, for one process, the per-run sum over every phase.

@@ -4,7 +4,10 @@
 #include <forge/process.h>
 #include <forge/runtime.h>
 
+#include <algorithm>
+#include <cstddef>
 #include <cstdint>
+#include <vector>
 
 // Shared vocabulary for the MEM.1b.2 research harness. Guest state is expressed in 4 KiB guest
 // pages and never in host pages or backing chunks.
@@ -40,6 +43,16 @@ namespace forge::research {
     constexpr Outcome statusOnly(Status status) { return {status, FaultReason::None, 0, 0}; }
 
     // Guest pages [first, first + count), numbered by guest address / guestPage.
+    // Make room for `extra` more elements without failing later, growing geometrically. Asking
+    // for the exact size on every operation would reallocate on every operation.
+    template <typename T> void reserveExtra(std::vector<T> &items, size_t extra) {
+        const size_t needed = items.size() + extra;
+
+        if (needed > items.capacity()) {
+            items.reserve(std::max(needed, items.capacity() * 2));
+        }
+    }
+
     struct PageRun {
         uint64_t first;
         uint64_t count;

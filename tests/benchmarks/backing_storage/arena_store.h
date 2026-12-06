@@ -66,6 +66,7 @@ namespace forge::research {
         void give(uint32_t arena, uint64_t slot, uint64_t count) noexcept;
         bool stage(std::span<const PageRun> runs, std::vector<Extent> &staged,
                    std::vector<uint32_t> &opened);
+        static bool continues(const Extent &left, const Extent &right) noexcept;
         void publish(Unit &unit, const std::vector<Extent> &staged);
         uint8_t *slotBytes(uint32_t arena, uint64_t slot) const noexcept;
 

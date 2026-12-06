@@ -40,4 +40,10 @@ Run one candidate per process. Allocator and VM state would otherwise carry from
 
 Reclamation modes are `retain`, `madv-free`, `madv-free-reusable` and `madv-dontneed`.
 
+## Conformance
+
+`--verify` replays every scripted and seeded trace on every candidate in lockstep with the reference model. Each replay also checks native congruence, the store's accounting and that no native acquisition outlives the store. Separate properties cover a sparse reservation, injected commit and reservation failures, a mapping the host cannot satisfy and guest pages that share a host page. It also replays the traces on five verification-only variants of the mapped candidates, named `<candidate>+<mode>`, so each reclamation mode is checked for correctness and not only observed.
+
+Six negative controls each plant one defect and must be detected: stale bytes after recommit, access that follows retained storage, a recycled identity, a span that ignores placement, partial publication after a failed commit, and host advice on a host page that still holds a committed guest page.
+
 The [MEM.1b.2 report](../../../docs/research/backing-storage-measurements.md) defines the semantic profile, records how to reproduce every result and states its limits. The [orchestrator](../../../tools/backing-storage/README.md) builds, verifies and measures the harness.

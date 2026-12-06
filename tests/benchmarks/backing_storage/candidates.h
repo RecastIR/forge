@@ -16,15 +16,21 @@ namespace forge::research {
         std::string_view mechanism; // One line for result records.
         bool control;               // Shown for contrast. Not a candidate for recommendation.
         bool eager;                 // Materializes the whole reservation when it is reserved.
+        bool commitAcquires;        // A commit takes at least one host step that can fail.
     };
 
     std::span<const CandidateSpec> candidates();
     const CandidateSpec *findCandidate(std::string_view name);
 
-    // A store defect for negative controls. Only some candidates can express it.
-    enum class StoreDefect : uint8_t { None, SkipRecommitZero };
+    // Mapped candidates under the other host reclamation modes, named `candidate+mode`. They
+    // run the conformance traces but are not measured cases.
+    std::span<const std::string_view> reclaimVariants();
 
-    // The store borrows the host, which must outlive it. Throws for an unknown name.
+    // A store defect for negative controls. Only some candidates can express it.
+    enum class StoreDefect : uint8_t { None, SkipRecommitZero, AdviseSharedHostPage };
+
+    // The store borrows the host, which must outlive it. Accepts a catalog name or a reclaim
+    // variant. Throws for an unknown name.
     std::unique_ptr<BackingStore> makeStore(std::string_view name, Host &host,
                                             StoreDefect defect = StoreDefect::None);
     // The native VM candidate with a chosen reclamation mode, for reclamation observations.

@@ -88,7 +88,7 @@ namespace forge::research {
         const std::vector<uint64_t> missing = missingChunks(unit, runs);
         std::vector<Chunk> staged;
         staged.reserve(missing.size());
-        unit.chunks.reserve(unit.chunks.size() + missing.size());
+        reserveExtra(unit.chunks, missing.size());
 
         // Stage every missing chunk before anything is published. Nothing above this point
         // changed the store, and a failed acquisition returns what was staged.
@@ -138,8 +138,15 @@ namespace forge::research {
             }
         }
 
-        const auto empty =
-            std::remove_if(unit.chunks.begin(), unit.chunks.end(), [this](Chunk &chunk) {
+        // Free the chunks this call emptied. Only a chunk that a run touches can be one.
+        const auto byNumber = [](const Chunk &item, uint64_t value) { return item.number < value; };
+
+        for (const PageRun &run : runs) {
+            const uint64_t endNumber = (run.first + run.count - 1) / chunkPages + 1;
+            const auto first = std::lower_bound(unit.chunks.begin(), unit.chunks.end(),
+                                                run.first / chunkPages, byNumber);
+            const auto last = std::lower_bound(first, unit.chunks.end(), endNumber, byNumber);
+            const auto empty = std::remove_if(first, last, [this](Chunk &chunk) {
                 if (chunk.live != 0) {
                     return false;
                 }
@@ -147,7 +154,8 @@ namespace forge::research {
                 freeChunk(chunk);
                 return true;
             });
-        unit.chunks.erase(empty, unit.chunks.end());
+            unit.chunks.erase(empty, last);
+        }
     }
 
     void ChunkStore::release(uint64_t backing) noexcept {
@@ -188,6 +196,7 @@ namespace forge::research {
         result.virtualBytes = result.capacityBytes;
         result.backedBytes = backedPages * guestPage;
         result.retainedBytes = retainedPages * guestPage;
+        result.claimedBytes = result.backedBytes;
         result.metadataBytes = units.metadataBytes();
 
         for (const Unit &unit : units.all()) {

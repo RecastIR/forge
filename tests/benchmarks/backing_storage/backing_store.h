@@ -25,6 +25,9 @@ namespace forge::research {
         uint64_t virtualBytes = 0;  // Native address space the store holds.
         uint64_t backedBytes = 0;   // Storage serving pages the store was asked to back.
         uint64_t retainedBytes = 0; // Decommitted contents still held and not advised away.
+        // Storage claimed for a page right now, staged or published. Outside a commit it equals
+        // backedBytes, so a rollback that forgot a staged claim shows up here.
+        uint64_t claimedBytes = 0;
         uint64_t metadataBytes = 0;
 
         bool operator==(const Accounting &) const = default;
@@ -60,6 +63,10 @@ namespace forge::research {
 
         virtual Placement locate(uint64_t backing, uint64_t page) const noexcept = 0;
         virtual Accounting accounting() const = 0;
+
+        // Guest pages for which the store can see its own bookkeeping contradict itself. Zero
+        // for a sound store. Verification asks after every mutation.
+        virtual uint64_t inconsistencies() const { return 0; }
     };
 
     // Per-backing records sorted by identity. Identities only grow, so a new record appends.
@@ -72,7 +79,7 @@ namespace forge::research {
                 throw std::logic_error("backing identities must increase");
             }
 
-            units.reserve(units.size() + 1);
+            reserveExtra(units, 1);
             units.push_back(std::move(unit));
             return units.back();
         }

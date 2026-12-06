@@ -161,6 +161,7 @@ namespace forge::research {
 
         ++counts.protects;
         ++counts.fallibleSteps;
+        counts.enabledBytes += size;
         return true;
     }
 
@@ -171,6 +172,7 @@ namespace forge::research {
         }
 
         ++counts.protects;
+        counts.disabledBytes += size;
     }
 
     void Host::advise(uint8_t *bytes, size_t size, Reclaim mode) noexcept {

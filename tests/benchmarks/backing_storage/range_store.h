@@ -26,8 +26,9 @@ namespace forge::research {
     // so a host page stays at least as permissive as any guest page inside it.
     class RangeStore final : public BackingStore {
       public:
-        // The defect keeps stale bytes on recommit. It exists only for a negative control.
-        enum class Defect : uint8_t { None, SkipRecommitZero };
+        // Defects exist only for negative controls. One keeps stale bytes on recommit. The
+        // other advises away host pages that still serve a committed neighbor.
+        enum class Defect : uint8_t { None, SkipRecommitZero, AdviseSharedHostPage };
 
         RangeStore(Host &host, RangeKind kind, Reclaim reclaim, std::string name,
                    Defect defect = Defect::None);
@@ -43,6 +44,8 @@ namespace forge::research {
         void release(uint64_t backing) noexcept override;
         Placement locate(uint64_t backing, uint64_t page) const noexcept override;
         Accounting accounting() const override;
+        // Backed guest pages that lie on a host page recorded as advised away.
+        uint64_t inconsistencies() const override;
 
         // The native bytes of one page, whatever its guest state. Reclamation observations
         // read retained storage through it. It grants no guest access.
@@ -65,10 +68,10 @@ namespace forge::research {
         bool acquire(Unit &unit);
         void dispose(Unit &unit) noexcept;
         uint8_t *bytesAt(const Unit &unit, uint64_t page) const noexcept;
-        // Whole host pages, as host page numbers, that overlap the runs and serve no page of
-        // `backed`. Adjacent results are merged.
-        std::vector<PageRun> idleHostPages(const PageRuns &backed,
-                                           std::span<const PageRun> runs) const;
+        // Appends the whole host pages, as host page numbers, that overlap the runs and serve
+        // no page of `backed`. Adjacent results are merged, so each run adds at most one entry.
+        void appendIdleHostPages(const PageRuns &backed, std::span<const PageRun> runs,
+                                 std::vector<PageRun> &idle) const;
         bool enable(const Unit &unit, const std::vector<PageRun> &hostRuns) noexcept;
         void refill(Unit &unit, const PageRun &run) noexcept;
 

@@ -261,6 +261,11 @@ namespace forge::research {
                 finding.fail("store backs " + std::to_string(backed) + " bytes for " +
                              std::to_string(logical.committedBytes) + " committed");
             }
+
+            if (const uint64_t pages = store->inconsistencies(); pages != 0) {
+                finding.fail("the store's own records contradict each other for " +
+                             std::to_string(pages) + " backed pages");
+            }
         }
 
         // Every committed reference page must be accessible with the same permission, bytes and
@@ -435,7 +440,20 @@ namespace forge::research {
             line.emit();
         }
 
-        bool verifyCandidate(const CandidateSpec &spec, const Suite &suite) {
+        // How the traces that put several guest states inside one host page fared.
+        struct MixedPageTally {
+            uint64_t passed = 0;
+            uint64_t failed = 0;
+
+            void count(const Trace &trace, bool tracePassed) {
+                if (trace.name.rfind("mixed-page-group", 0) == 0) {
+                    passed += tracePassed ? 1 : 0;
+                    failed += tracePassed ? 0 : 1;
+                }
+            }
+        };
+
+        bool verifyCandidate(const CandidateSpec &spec, const Suite &suite, MixedPageTally &tally) {
             bool passed = true;
 
             for (const Trace &trace : suite.all) {
@@ -450,6 +468,7 @@ namespace forge::research {
 
                 const Finding finding = runTrace(trace, spec.name, Defect::None, StoreDefect::None);
                 emitVerify(trace, spec.name, finding.passed ? "passed" : "failed", finding.detail);
+                tally.count(trace, finding.passed);
                 passed = passed && finding.passed;
             }
 
@@ -573,15 +592,17 @@ namespace forge::research {
         // that spare capacity. It holds no guest state and no native storage.
         struct Snapshot {
             LogicalAccounting logical;
-            Accounting store;
+            Accounting store; // Includes claimed storage, so a forgotten staged claim shows.
             uint64_t live;
+            uint64_t hostAccess; // Net bytes the store enabled, modulo 2^64.
 
             bool operator==(const Snapshot &) const = default;
         };
 
         Snapshot snapshot(const Subject &subject) {
+            const Host::Counters &counters = subject.host.counters();
             Snapshot result{subject.space->accounting(), subject.store->accounting(),
-                            subject.host.live()};
+                            subject.host.live(), counters.enabledBytes - counters.disabledBytes};
             result.logical.metadataBytes = 0;
             result.store.metadataBytes = 0;
             return result;
@@ -628,7 +649,11 @@ namespace forge::research {
             Subject subject(candidate, Defect::None, StoreDefect::None);
             prepareTransaction(subject, reference, finding);
             const uint64_t before = subject.host.counters().fallibleSteps;
-            subject.space->commit(lowBase, targetPages * guestPage, readWrite);
+
+            if (subject.space->commit(lowBase, targetPages * guestPage, readWrite) != Status::Ok) {
+                throw std::logic_error("the transaction target does not commit");
+            }
+
             return subject.host.counters().fallibleSteps - before;
         }
 
@@ -655,6 +680,14 @@ namespace forge::research {
 
         bool transactionFailure(const CandidateSpec &spec) {
             const uint64_t steps = fallibleSteps(spec.name);
+
+            // A candidate that should acquire at commit and took no fallible step would skip
+            // the injection below without having been tested.
+            if (steps == 0 && spec.commitAcquires) {
+                emitProperty("failed-commit", spec.name, "failed",
+                             "the commit took no fallible host step");
+                return false;
+            }
 
             // Candidates that acquire the whole range at reservation have nothing to fail at
             // commit. Their fallible step is the reservation itself.
@@ -773,18 +806,55 @@ namespace forge::research {
             const bool span = traceControl("span-ignores-placement", "arena-1m",
                                            Defect::SpanIgnoresPlacement, StoreDefect::None, suite);
             const bool partial = publicationControl("chunk-4k");
-            return stale && follows && recycled && span && partial;
+            // Advice is lazy, so no guest read shows it. The store's self-check must.
+            const bool advice =
+                traceControl("advice-on-shared-host-page", "vm-mmap+madv-free", Defect::None,
+                             StoreDefect::AdviseSharedHostPage, suite);
+            return stale && follows && recycled && span && partial && advice;
         }
 
-        // The mixed-page trace exercises adjacent guest pages inside one host page only when
-        // the discovered host page is larger than the guest page.
-        void emitHostPageGroup() {
+        // The mixed-page traces exercise adjacent guest pages inside one host page only when
+        // the discovered host page is larger than the guest page. The result is theirs.
+        void emitHostPageGroup(const MixedPageTally &tally) {
             const Host host;
             const uint64_t perHostPage = host.pageSize() / guestPage;
-            emitProperty("host-page-group", "all", perHostPage > 1 ? "passed" : "not constructible",
-                         perHostPage > 1 ? "mixed-page-group covers guest pages sharing a host page"
-                                         : "the host page equals the guest page",
+
+            if (perHostPage == 1) {
+                emitProperty("host-page-group", "all", "not constructible",
+                             "the host page equals the guest page", host.pageSize(), perHostPage);
+                return;
+            }
+
+            const bool passed = tally.failed == 0 && tally.passed != 0;
+            const std::string detail = std::to_string(tally.passed) + " of " +
+                                       std::to_string(tally.passed + tally.failed) +
+                                       " mixed-page-group runs passed";
+            emitProperty("host-page-group", "all", passed ? "passed" : "failed", detail,
                          host.pageSize(), perHostPage);
+        }
+
+        // The mapped candidates under every other host reclamation mode. Advice changes no
+        // guest-visible state, so each variant must pass the same traces.
+        bool verifyVariants(const Suite &suite, MixedPageTally &tally) {
+            bool passed = true;
+
+            for (const std::string_view variant : reclaimVariants()) {
+                for (const Trace &trace : suite.all) {
+                    // The large untouched reservation says nothing about advice.
+                    if (trace.name.rfind("untouched-reservation", 0) == 0) {
+                        continue;
+                    }
+
+                    const Finding finding =
+                        runTrace(trace, variant, Defect::None, StoreDefect::None);
+                    emitVerify(trace, variant, finding.passed ? "passed" : "failed",
+                               finding.detail);
+                    tally.count(trace, finding.passed);
+                    passed = passed && finding.passed;
+                }
+            }
+
+            return passed;
         }
     } // namespace
 
@@ -800,14 +870,17 @@ namespace forge::research {
             .string("result", suite.rebasing ? "passed" : "failed")
             .emit();
 
+        MixedPageTally tally;
+
         for (const CandidateSpec &spec : candidates()) {
-            passed = verifyCandidate(spec, suite) && passed;
+            passed = verifyCandidate(spec, suite, tally) && passed;
             passed = sparseReservation(spec) && passed;
             passed = transactionFailure(spec) && passed;
             passed = unsatisfiableMapping(spec) && passed;
         }
 
-        emitHostPageGroup();
+        passed = verifyVariants(suite, tally) && passed;
+        emitHostPageGroup(tally);
         return runControls(suite) && passed;
     }
 } // namespace forge::research

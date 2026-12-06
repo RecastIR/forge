@@ -84,6 +84,9 @@ func TestAggregateCaseGroupsByCandidateAndPhase(t *testing.T) {
 	if !reflect.DeepEqual(first.Total.ColdNs, []float64{99, 88}) {
 		t.Errorf("cold totals: %v", first.Total.ColdNs)
 	}
+	if first.Total.Cold.Count != 2 || first.Total.Cold.Median != 93.5 || commit.Cold.Median != 8.5 {
+		t.Errorf("cold summaries: total %+v commit %+v", first.Total.Cold, commit.Cold)
+	}
 	if !reflect.DeepEqual(first.Total.ProcessMedians, []float64{22, 44}) {
 		t.Errorf("total medians: %v", first.Total.ProcessMedians)
 	}

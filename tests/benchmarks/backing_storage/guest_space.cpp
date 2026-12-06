@@ -103,7 +103,7 @@ namespace forge::research {
         const auto index = next - allocations.begin();
 
         try {
-            allocations.reserve(allocations.size() + 1);
+            reserveExtra(allocations, 1);
 
             if (!backingStore.reserve(nextBacking, first, pages)) {
                 return Status::HostFailure;
@@ -436,25 +436,24 @@ namespace forge::research {
             throw std::logic_error("no borrow is open on this backing");
         }
 
-        if (--pin->borrows != 0) {
+        if (pin->borrows > 1) {
+            --pin->borrows;
             return;
         }
 
-        // The last borrower finished. Retire what the guest already gave up.
-        Pin finished = std::move(*pin);
-        pins.erase(pins.begin() + (pin - pins.data()));
-
-        if (finished.released) {
-            backingStore.release(finished.backing);
-            return;
-        }
-
-        if (!finished.decommits.empty()) {
+        // The last borrower finished. Retire what the guest already gave up. The pin stays
+        // until that succeeded: if the store cannot retire now, the borrow is still open and
+        // nothing is lost.
+        if (pin->released) {
+            backingStore.release(pin->backing);
+        } else if (!pin->decommits.empty()) {
             std::sort(
-                finished.decommits.begin(), finished.decommits.end(),
+                pin->decommits.begin(), pin->decommits.end(),
                 [](const PageRun &left, const PageRun &right) { return left.first < right.first; });
-            backingStore.decommit(finished.backing, finished.decommits);
+            backingStore.decommit(pin->backing, pin->decommits);
         }
+
+        pins.erase(pins.begin() + (pin - pins.data()));
     }
 
     LogicalAccounting GuestSpace::accounting() const {

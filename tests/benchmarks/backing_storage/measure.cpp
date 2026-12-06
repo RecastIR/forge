@@ -19,6 +19,7 @@ namespace forge::research {
         using Clock = std::chrono::steady_clock;
 
         constexpr uint64_t megabyte = UINT64_C(1) << 20U;
+        constexpr std::string_view teardownPhase = "teardown";
         constexpr uint64_t observationBase = UINT64_C(0x10000000);
 
         double nanosecondsSince(Clock::time_point start) {
@@ -215,10 +216,24 @@ namespace forge::research {
                     phase = phases.end() - 1;
                 }
 
-                phase->operations += step.kind == Step::Kind::Operations ? step.ops.size() : 1;
+                // A chase is counted in loads. A sweep is one operation over its pages.
+                if (step.kind == Step::Kind::Operations) {
+                    phase->operations += step.ops.size();
+                } else if (step.kind == Step::Kind::Chase) {
+                    phase->operations += step.hops;
+                } else {
+                    phase->operations += 1;
+                }
+
                 phase->pages += step.pages;
             }
 
+            // Destroying the guest space and the store returns whatever a store kept after the
+            // guest released everything, such as an idle arena.
+            Phase teardown;
+            teardown.name = teardownPhase;
+            teardown.operations = 1;
+            phases.push_back(std::move(teardown));
             return phases;
         }
 
@@ -241,8 +256,10 @@ namespace forge::research {
                     runStep(*instance.space, step, nullptr);
             }
 
+            const Clock::time_point start = Clock::now();
             instance.space.reset();
             instance.store.reset();
+            elapsed.back() = nanosecondsSince(start);
 
             if (instance.host.live() != 0) {
                 throw std::runtime_error("a timing run leaked native storage");
@@ -335,6 +352,10 @@ namespace forge::research {
             uint64_t stale = 0;
             uint64_t zero = 0;
             uint64_t other = 0;
+            // Neighbors the interior scenario kept committed, and how many still hold their
+            // pattern when read through the guest.
+            uint64_t kept = 0;
+            uint64_t keptIntact = 0;
 
             void add(uint64_t value) {
                 stale += value == reclaimPattern ? 1 : 0;
@@ -370,6 +391,7 @@ namespace forge::research {
                 return keepsOne && index % perHostPage == 0;
             }
 
+            void addKept(uint64_t index, Contents &contents) const;
             [[nodiscard]] uint64_t accessiblePages() const;
 
             Reclaim mode;
@@ -418,6 +440,7 @@ namespace forge::research {
 
             for (uint64_t index = 0; index < reclaimPages; ++index) {
                 if (kept(index)) {
+                    addKept(index, contents);
                     continue;
                 }
 
@@ -429,16 +452,26 @@ namespace forge::research {
             return contents;
         }
 
+        // A kept neighbor shares its host page with decommitted pages. It must stay
+        // accessible and keep its contents whatever the host was told about that page.
+        void ReclaimRun::addKept(uint64_t index, Contents &contents) const {
+            const Outcome value = space.load(observationBase + index * guestPage, 8);
+            ++contents.kept;
+            contents.keptIntact += value.status == Status::Ok && value.value == reclaimPattern;
+        }
+
         Contents ReclaimRun::loadRecommitted() const {
             Contents contents;
 
             for (uint64_t index = 0; index < reclaimPages; ++index) {
+                if (kept(index)) {
+                    addKept(index, contents);
+                    continue;
+                }
+
                 const Outcome value = space.load(observationBase + index * guestPage, 8);
                 require(value.status == Status::Ok, "recommitted page is inaccessible");
-
-                if (!kept(index)) {
-                    contents.add(value.value);
-                }
+                contents.add(value.value);
             }
 
             return contents;
@@ -488,7 +521,9 @@ namespace forge::research {
             if (contents != nullptr) {
                 line.count("staleGuestPages", contents->stale)
                     .count("zeroGuestPages", contents->zero)
-                    .count("otherGuestPages", contents->other);
+                    .count("otherGuestPages", contents->other)
+                    .count("keptGuestPages", contents->kept)
+                    .count("keptGuestPagesIntact", contents->keptIntact);
             }
 
             line.emit();
@@ -598,6 +633,7 @@ namespace forge::research {
 
         const Contents retained = run.peekRetained();
         run.emit("peeked", &retained);
+        require(retained.keptIntact == retained.kept, "a committed neighbor lost its contents");
 
         // Recommit. Whatever the host kept, the guest must read zeros.
         run.commitAll();
@@ -605,6 +641,8 @@ namespace forge::research {
         run.emit("recommitted", &recommitted);
         require(recommitted.stale == 0 && recommitted.other == 0,
                 "a recommitted page did not read as zero");
+        require(recommitted.keptIntact == recommitted.kept,
+                "a committed neighbor lost its contents");
 
         run.release();
         run.emit("released", nullptr);

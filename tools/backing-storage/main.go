@@ -47,8 +47,8 @@ func parseOptions() options {
 	return o
 }
 
-// The harness has five negative controls, and each must be detected.
-const negativeControls = 5
+// The harness has six negative controls, and each must be detected.
+const negativeControls = 6
 
 const target = "backing_storage_bench"
 

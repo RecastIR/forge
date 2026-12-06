@@ -166,6 +166,12 @@ namespace forge::research {
         return true;
     }
 
+    // True when `right` follows `left` both in guest pages and in slots of the same arena.
+    bool ArenaStore::continues(const Extent &left, const Extent &right) noexcept {
+        return left.firstPage + left.count == right.firstPage && left.arena == right.arena &&
+               left.slot + left.count == right.slot;
+    }
+
     void ArenaStore::publish(Unit &unit, const std::vector<Extent> &staged) {
         for (const Extent &extent : staged) {
             Arena &arena = arenas[extent.arena];
@@ -182,16 +188,21 @@ namespace forge::research {
             const auto next = std::lower_bound(
                 unit.extents.begin(), unit.extents.end(), extent.firstPage,
                 [](const Extent &item, uint64_t page) { return item.firstPage < page; });
-            const bool joins = next != unit.extents.begin() &&
-                               (next - 1)->firstPage + (next - 1)->count == extent.firstPage &&
-                               (next - 1)->arena == extent.arena &&
-                               (next - 1)->slot + (next - 1)->count == extent.slot;
+            auto placed = next;
 
-            // Storage that continues the previous extent in both spaces is one native span.
-            if (joins) {
-                (next - 1)->count += extent.count;
+            // Storage that continues a neighboring extent in both spaces is one native span.
+            if (next != unit.extents.begin() && continues(*(next - 1), extent)) {
+                placed = next - 1;
+                placed->count += extent.count;
             } else {
-                unit.extents.insert(next, extent);
+                placed = unit.extents.insert(next, extent);
+            }
+
+            const auto following = placed + 1;
+
+            if (following != unit.extents.end() && continues(*placed, *following)) {
+                placed->count += following->count;
+                unit.extents.erase(following);
             }
         }
     }
@@ -208,8 +219,8 @@ namespace forge::research {
         std::vector<uint32_t> opened;
         staged.reserve(pieces);
         opened.reserve(pieces);
-        unit.extents.reserve(unit.extents.size() + pieces);
-        arenas.reserve(arenas.size() + pieces);
+        reserveExtra(unit.extents, pieces);
+        reserveExtra(arenas, pieces);
 
         // Staging takes slots and may open arenas. A failure returns both, so the store is as
         // it was. openArena can also throw while sizing a bitmap, before it acquires anything.
@@ -239,11 +250,34 @@ namespace forge::research {
 
     void ArenaStore::decommit(uint64_t backing, std::span<const PageRun> runs) {
         Unit &unit = units.require(backing);
+
+        if (runs.empty()) {
+            return;
+        }
+
+        // Sized before any change, so the changes below cannot fail part way. A run splits at
+        // most one extent in two.
+        reserveExtra(unit.extents, runs.size());
+
+        // Only the extents that overlap the runs change, and they are consecutive.
+        const uint64_t endPage = runs.back().first + runs.back().count;
+        auto low = std::upper_bound(
+            unit.extents.begin(), unit.extents.end(), runs.front().first,
+            [](uint64_t page, const Extent &item) { return page < item.firstPage; });
+
+        if (low != unit.extents.begin()) {
+            --low;
+        }
+
+        const auto high = std::lower_bound(
+            low, unit.extents.end(), endPage,
+            [](const Extent &item, uint64_t page) { return item.firstPage < page; });
         std::vector<Extent> kept;
-        kept.reserve(unit.extents.size() + runs.size());
+        kept.reserve(static_cast<size_t>(high - low) + runs.size());
         size_t firstRun = 0;
 
-        for (const Extent &extent : unit.extents) {
+        for (auto current = low; current != high; ++current) {
+            const Extent &extent = *current;
             const uint64_t end = extent.firstPage + extent.count;
             uint64_t cursor = extent.firstPage;
             const auto piece = [&extent](uint64_t from, uint64_t to) {
@@ -277,7 +311,9 @@ namespace forge::research {
             }
         }
 
-        unit.extents.swap(kept);
+        // Replace the affected extents. The capacity is reserved, so this cannot fail.
+        const auto position = unit.extents.erase(low, high);
+        unit.extents.insert(position, kept.begin(), kept.end());
 
         // Keep one empty arena and return the others.
         for (uint32_t index = 0; index < arenas.size() && emptyArenas > 1; ++index) {
@@ -345,6 +381,7 @@ namespace forge::research {
         result.metadataBytes = units.metadataBytes() + arenas.capacity() * sizeof(Arena);
 
         for (const Arena &arena : arenas) {
+            result.claimedBytes += arena.base == nullptr ? 0 : arena.live * guestPage;
             result.metadataBytes += (arena.used.capacity() + arena.held.capacity()) * 8;
         }
 

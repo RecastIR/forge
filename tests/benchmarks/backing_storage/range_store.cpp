@@ -94,10 +94,8 @@ namespace forge::research {
         return true;
     }
 
-    std::vector<PageRun> RangeStore::idleHostPages(const PageRuns &backed,
-                                                   std::span<const PageRun> runs) const {
-        std::vector<PageRun> idle;
-
+    void RangeStore::appendIdleHostPages(const PageRuns &backed, std::span<const PageRun> runs,
+                                         std::vector<PageRun> &idle) const {
         for (const PageRun &run : runs) {
             const uint64_t lastHost = (run.first + run.count - 1) / pagesPerHostPage;
 
@@ -117,8 +115,6 @@ namespace forge::research {
                 }
             }
         }
-
-        return idle;
     }
 
     bool RangeStore::enable(const Unit &unit, const std::vector<PageRun> &hostRuns) noexcept {
@@ -179,8 +175,13 @@ namespace forge::research {
 
         // Only the managed kind acquires anything here: access to host pages that served
         // nothing. Everything after it works within reserved capacity and cannot fail.
-        if (kind == RangeKind::Managed && !enable(unit, idleHostPages(unit.backed, runs))) {
-            return false;
+        if (kind == RangeKind::Managed) {
+            std::vector<PageRun> idle;
+            appendIdleHostPages(unit.backed, runs, idle);
+
+            if (!enable(unit, idle)) {
+                return false;
+            }
         }
 
         for (const PageRun &run : runs) {
@@ -192,26 +193,31 @@ namespace forge::research {
 
     void RangeStore::decommit(uint64_t backing, std::span<const PageRun> runs) {
         Unit &unit = units.require(backing);
-        unit.backed.reserveForUpdates(runs.size());
-        unit.stale.reserveForUpdates(runs.size());
+        // Host pages are advised or lose access only when they are wholly idle, and only some
+        // configurations do either. The others have no use for the idle set.
+        const bool reclaims =
+            mapped() && (reclaim != Reclaim::Retain || kind == RangeKind::Managed);
         std::vector<PageRun> idle;
 
-        if (mapped()) {
-            // Sized before any change, so the changes below cannot fail part way.
-            PageRuns after = unit.backed;
+        // Sized before any change, so the changes below cannot fail part way.
+        unit.backed.reserveForUpdates(runs.size());
+        unit.stale.reserveForUpdates(runs.size());
 
-            for (const PageRun &run : runs) {
-                after.erase(run.first, run.count);
-            }
-
-            idle = idleHostPages(after, runs);
-            unit.advised.reserveForUpdates(idle.size());
+        if (reclaims) {
+            idle.reserve(runs.size());
+            unit.advised.reserveForUpdates(runs.size());
         }
 
         for (const PageRun &run : runs) {
             unit.backed.erase(run.first, run.count);
             unit.stale.assign(run.first, run.count, 1);
             host.retire(bytesAt(unit, run.first), run.count * guestPage);
+        }
+
+        if (reclaims) {
+            const PageRuns nothing;
+            const bool ignoreNeighbors = defect == Defect::AdviseSharedHostPage;
+            appendIdleHostPages(ignoreNeighbors ? nothing : unit.backed, runs, idle);
         }
 
         for (const PageRun &hostRun : idle) {
@@ -287,11 +293,29 @@ namespace forge::research {
             result.virtualBytes += unit.bytes;
             result.capacityBytes += mapped() ? servingHostPages * host.pageSize() : unit.bytes;
             result.backedBytes += unit.backed.pages() * guestPage;
+            result.claimedBytes += unit.backed.pages() * guestPage;
             result.retainedBytes += (unit.stale.pages() - advisedStale) * guestPage;
             result.metadataBytes += unit.backed.metadataBytes() + unit.stale.metadataBytes() +
                                     unit.advised.metadataBytes();
         }
 
         return result;
+    }
+
+    uint64_t RangeStore::inconsistencies() const {
+        uint64_t pages = 0;
+
+        for (const Unit &unit : units.all()) {
+            for (const PageRuns::Run &run : unit.advised.all()) {
+                const auto served =
+                    unit.backed.present(run.first * pagesPerHostPage, run.count * pagesPerHostPage);
+
+                for (const PageRun &piece : served) {
+                    pages += piece.count;
+                }
+            }
+        }
+
+        return pages;
     }
 } // namespace forge::research
