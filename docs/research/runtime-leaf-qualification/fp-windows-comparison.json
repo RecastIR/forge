@@ -1,0 +1,3800 @@
+{
+  "windows_identity": {
+    "os": {
+      "major": 10,
+      "minor": 0,
+      "build": 20348,
+      "product_type": 3,
+      "edition_registry": {
+        "ProductName": "Windows Server 2022 Datacenter",
+        "EditionID": "ServerDatacenter",
+        "InstallationType": "Server",
+        "CurrentBuildNumber": "20348",
+        "UBR": 5870
+      },
+      "runner_image": "win22",
+      "runner_image_version": "20261129.381.1"
+    },
+    "runtime": {
+      "path": "C:\\Windows\\System32\\ucrtbase.dll",
+      "sha256": "d06d0a421398fb663c6c49586e09774143460fdb1dce489aa9844846b9398555",
+      "bytes": 1149616,
+      "machine": "IMAGE_FILE_MACHINE_AMD64",
+      "size_of_image": 1114112,
+      "version": [
+        10,
+        0,
+        20348,
+        5756
+      ]
+    }
+  },
+  "input_sha256": "9ee28ac4a828cc5c446a5e38196a5f4b1eb360c8fdb5120a5c42f71f58817735",
+  "identity_path_rule": "Only repository-reference path separators are canonicalized from Windows backslashes to slashes; source hashes, revisions, fixture bytes and every result/state value remain exact",
+  "windows_vector_sha256": {
+    "O0": "405e9dfb248cdf08a3de179548aa638c6145b933af3d2f950ae7394b46924a6f",
+    "O2": "405e9dfb248cdf08a3de179548aa638c6145b933af3d2f950ae7394b46924a6f"
+  },
+  "candidates": [
+    {
+      "stage": "native-host-owned-harness",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "machine": "AMD64",
+      "compiler": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: D:/a/_temp/llvm-mingw/llvm-mingw-20240619-ucrt-x86_64/bin\n",
+      "source_sha": "4f9a4838dce24fb40eddad5dd710de7f9a42a9dc",
+      "builds": {
+        "O0": {
+          "identity": {
+            "runtime_path": "C:\\Windows\\System32\\ucrtbase.dll",
+            "export": "fmax",
+            "symbol_offset": "540a0",
+            "legacy_msvcrt_fmax_export": 0,
+            "errno_same_owner": true,
+            "patterns": 20,
+            "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+            "runtime_sha256": "d06d0a421398fb663c6c49586e09774143460fdb1dce489aa9844846b9398555"
+          },
+          "vector_sha256": "405e9dfb248cdf08a3de179548aa638c6145b933af3d2f950ae7394b46924a6f",
+          "variants": {
+            "runtime": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 0,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 0,
+                "invalid_added_differ": 0,
+                "denormal_added_differ": 0,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": []
+            },
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 1088,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 576,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                }
+              ]
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 520,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 512,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 8,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 640,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 128,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "O2": {
+          "identity": {
+            "runtime_path": "C:\\Windows\\System32\\ucrtbase.dll",
+            "export": "fmax",
+            "symbol_offset": "540a0",
+            "legacy_msvcrt_fmax_export": 0,
+            "errno_same_owner": true,
+            "patterns": 20,
+            "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+            "runtime_sha256": "d06d0a421398fb663c6c49586e09774143460fdb1dce489aa9844846b9398555"
+          },
+          "vector_sha256": "405e9dfb248cdf08a3de179548aa638c6145b933af3d2f950ae7394b46924a6f",
+          "variants": {
+            "runtime": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 0,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 0,
+                "invalid_added_differ": 0,
+                "denormal_added_differ": 0,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": []
+            },
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 1088,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 576,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                }
+              ]
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 520,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 512,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 8,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 640,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 128,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "native-host-owned-harness",
+      "platform": "macOS-26.7.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "source_sha": "3208f7dc577832e926859eddbbc4d194c8906471",
+      "builds": {
+        "O0": {
+          "identity": {
+            "runtime_path": "/usr/lib/system/libsystem_m.dylib",
+            "export": "fmax",
+            "symbol_offset": "6a80",
+            "legacy_msvcrt_fmax_export": -1,
+            "errno_same_owner": true,
+            "patterns": 20,
+            "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+            "runtime_sha256": null,
+            "runtime_hash_limit": "resolved image is not a standalone readable file (Darwin dyld cache); OS build and resolved image path recorded"
+          },
+          "vector_sha256": "dafaf70a7ce4cfc798e04ee21b9f8c307da419331dd35b17149e3fcd23e75935",
+          "variants": {
+            "runtime": {
+              "cases": 3200,
+              "exact_bits_differ": 608,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 576,
+              "nan_payload_or_sign_differ": 48,
+              "signed_zero_differ": 0,
+              "flags_differ": 32,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": null,
+              "mxcsr_rule": "Not compared: candidate is not x64; portable fenv flags do not qualify missing x86 denormal/control effects",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            },
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 0,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": null,
+              "mxcsr_rule": "Not compared: candidate is not x64; portable fenv flags do not qualify missing x86 denormal/control effects",
+              "examples": []
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 520,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 512,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 8,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": null,
+              "mxcsr_rule": "Not compared: candidate is not x64; portable fenv flags do not qualify missing x86 denormal/control effects",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "O2": {
+          "identity": {
+            "runtime_path": "/usr/lib/system/libsystem_m.dylib",
+            "export": "fmax",
+            "symbol_offset": "6a80",
+            "legacy_msvcrt_fmax_export": -1,
+            "errno_same_owner": true,
+            "patterns": 20,
+            "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+            "runtime_sha256": null,
+            "runtime_hash_limit": "resolved image is not a standalone readable file (Darwin dyld cache); OS build and resolved image path recorded"
+          },
+          "vector_sha256": "dafaf70a7ce4cfc798e04ee21b9f8c307da419331dd35b17149e3fcd23e75935",
+          "variants": {
+            "runtime": {
+              "cases": 3200,
+              "exact_bits_differ": 608,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 576,
+              "nan_payload_or_sign_differ": 48,
+              "signed_zero_differ": 0,
+              "flags_differ": 32,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": null,
+              "mxcsr_rule": "Not compared: candidate is not x64; portable fenv flags do not qualify missing x86 denormal/control effects",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            },
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 0,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": null,
+              "mxcsr_rule": "Not compared: candidate is not x64; portable fenv flags do not qualify missing x86 denormal/control effects",
+              "examples": []
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 520,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 512,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 8,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": null,
+              "mxcsr_rule": "Not compared: candidate is not x64; portable fenv flags do not qualify missing x86 denormal/control effects",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "Wine-host-owned-harness-not-Windows-or-Forge",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.36",
+      "machine": "x86_64",
+      "compiler": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: D:/a/_temp/llvm-mingw/llvm-mingw-20240619-ucrt-x86_64/bin\n",
+      "source_sha": "4f9a4838dce24fb40eddad5dd710de7f9a42a9dc",
+      "builds": {
+        "O0": {
+          "identity": {
+            "runtime_path": "C:\\windows\\system32\\ucrtbase.dll",
+            "export": "fmax",
+            "symbol_offset": "471c0",
+            "legacy_msvcrt_fmax_export": 0,
+            "errno_same_owner": true,
+            "patterns": 20,
+            "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+            "wine_module": {
+              "resolved_windows_path": "C:\\windows\\system32\\ucrtbase.dll",
+              "host_path": "/home/runner/prefix/drive_c/windows/system32/ucrtbase.dll",
+              "file_sha256": "bc4fa8aa2bdc0d970355e410c418b4122cc878d231cab379f7bce6da1657e585",
+              "bytes": 4109373,
+              "limitation": "Wine module file identity; Wine loader/native support dependencies remain part of the pinned image"
+            }
+          },
+          "vector_sha256": "36ca05b89e9fd6b87c04e4473ba6b67ff668a3f6afa2dff1730c415a7e4e1856",
+          "variants": {
+            "runtime": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 640,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 128,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                }
+              ]
+            },
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 1088,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 576,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                }
+              ]
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 520,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 512,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 8,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 640,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 128,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "O2": {
+          "identity": {
+            "runtime_path": "C:\\windows\\system32\\ucrtbase.dll",
+            "export": "fmax",
+            "symbol_offset": "471c0",
+            "legacy_msvcrt_fmax_export": 0,
+            "errno_same_owner": true,
+            "patterns": 20,
+            "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+            "wine_module": {
+              "resolved_windows_path": "C:\\windows\\system32\\ucrtbase.dll",
+              "host_path": "/home/runner/prefix/drive_c/windows/system32/ucrtbase.dll",
+              "file_sha256": "bc4fa8aa2bdc0d970355e410c418b4122cc878d231cab379f7bce6da1657e585",
+              "bytes": 4109373,
+              "limitation": "Wine module file identity; Wine loader/native support dependencies remain part of the pinned image"
+            }
+          },
+          "vector_sha256": "36ca05b89e9fd6b87c04e4473ba6b67ff668a3f6afa2dff1730c415a7e4e1856",
+          "variants": {
+            "runtime": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 640,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 128,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                }
+              ]
+            },
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 1088,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 576,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "0000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "8000000000000000",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff0000000000000",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "bff0000000000000",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff8000000000000",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "4008000000000000",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 1,
+                  "differences": [
+                    "flags_differ"
+                  ]
+                }
+              ]
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 520,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 512,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 8,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 0,
+                "added_status_differ": 640,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 128,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "stage": "native-host-owned-harness",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "machine": "x86_64",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "source_sha": "01621140a4d6a30aeb546656389457ddf51ca5d1",
+      "builds": {
+        "O0": {
+          "identity": {
+            "runtime_path": "/lib/x86_64-linux-gnu/libm.so.6",
+            "export": "fmax",
+            "symbol_offset": "4ec60",
+            "legacy_msvcrt_fmax_export": -1,
+            "errno_same_owner": true,
+            "patterns": 20,
+            "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+            "runtime_sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+          },
+          "vector_sha256": "99d7619624f0f9e34c26619047511519ec590fe42412534f5255e3315621596d",
+          "variants": {
+            "runtime": {
+              "cases": 3200,
+              "exact_bits_differ": 616,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 576,
+              "nan_payload_or_sign_differ": 64,
+              "signed_zero_differ": 8,
+              "flags_differ": 32,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 1600,
+                "added_status_differ": 160,
+                "invalid_added_differ": 32,
+                "denormal_added_differ": 128,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            },
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 0,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 1600,
+                "added_status_differ": 0,
+                "invalid_added_differ": 0,
+                "denormal_added_differ": 0,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": []
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 520,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 512,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 8,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 1600,
+                "added_status_differ": 640,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 128,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "O2": {
+          "identity": {
+            "runtime_path": "/lib/x86_64-linux-gnu/libm.so.6",
+            "export": "fmax",
+            "symbol_offset": "4ec60",
+            "legacy_msvcrt_fmax_export": -1,
+            "errno_same_owner": true,
+            "patterns": 20,
+            "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+            "runtime_sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+          },
+          "vector_sha256": "99d7619624f0f9e34c26619047511519ec590fe42412534f5255e3315621596d",
+          "variants": {
+            "runtime": {
+              "cases": 3200,
+              "exact_bits_differ": 616,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 576,
+              "nan_payload_or_sign_differ": 64,
+              "signed_zero_differ": 8,
+              "flags_differ": 32,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 1600,
+                "added_status_differ": 160,
+                "invalid_added_differ": 32,
+                "denormal_added_differ": 128,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "bff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff8000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "4008000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            },
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 0,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 1600,
+                "added_status_differ": 0,
+                "invalid_added_differ": 0,
+                "denormal_added_differ": 0,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": []
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 520,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 512,
+              "nan_payload_or_sign_differ": 0,
+              "signed_zero_differ": 8,
+              "flags_differ": 576,
+              "runtime_errno_differ": 0,
+              "mxcsr_status_deltas": {
+                "initial_status_differ": 1600,
+                "added_status_differ": 640,
+                "invalid_added_differ": 576,
+                "denormal_added_differ": 128,
+                "lost_status_differ": 0,
+                "candidate_control_changes": 0
+              },
+              "mxcsr_rule": "Compare added/lost low-six status bits against each call's baseline; initial status differences are harness setup observations, not function mismatches",
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 0,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "0000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "windows": "8000000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "windows": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "windows_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

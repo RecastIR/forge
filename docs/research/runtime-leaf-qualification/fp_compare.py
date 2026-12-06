@@ -106,7 +106,7 @@ def main():
             upstream["provenance_record"] = upstream["provenance_record"].replace("\\", "/")
         if candidate_upstream != windows_upstream:
             raise ValueError("different upstream source identity")
-        candidate = {"platform": report["platform"], "machine": report["machine"],
+        candidate = {"stage": report["stage"], "platform": report["platform"], "machine": report["machine"],
                      "compiler": report["compiler"], "source_sha": report["source_sha"], "builds": {}}
         for build in ("O0", "O2"):
             candidate["builds"][build] = {

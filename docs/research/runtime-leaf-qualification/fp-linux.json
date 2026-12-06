@@ -1,0 +1,1077 @@
+{
+  "schema_version": 1,
+  "audited_production_main": "fe170b53061a9e11847d7a3ac0a47d42e629b26b",
+  "scope": "Host-owned native Linux experiment and Windows PE cross-build only; no Windows, Wine, Darwin, Forge or provider execution claimed by this file. Research fixture hashes identify the actual working-tree inputs, including changes not yet committed at source_sha.",
+  "native": {
+    "stage": "native-host-owned-harness",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "patterns": {
+      "positive-zero": "0000000000000000",
+      "negative-zero": "8000000000000000",
+      "one": "3ff0000000000000",
+      "negative-one": "bff0000000000000",
+      "one-and-half": "3ff8000000000000",
+      "three": "4008000000000000",
+      "max-finite": "7fefffffffffffff",
+      "negative-max-finite": "ffefffffffffffff",
+      "positive-infinity": "7ff0000000000000",
+      "negative-infinity": "fff0000000000000",
+      "min-normal": "0010000000000000",
+      "negative-min-normal": "8010000000000000",
+      "min-subnormal": "0000000000000001",
+      "negative-min-subnormal": "8000000000000001",
+      "max-subnormal": "000fffffffffffff",
+      "negative-max-subnormal": "800fffffffffffff",
+      "positive-qnan": "7ff8000000000123",
+      "negative-qnan": "fff8000000000456",
+      "positive-snan": "7ff0000000000123",
+      "negative-snan": "fff0000000000456"
+    },
+    "instrumentation": {
+      "asan_ubsan": false,
+      "ASAN_OPTIONS": null,
+      "LSAN_OPTIONS": null
+    },
+    "source_sha": "01621140a4d6a30aeb546656389457ddf51ca5d1",
+    "upstream": {
+      "provenance_record": "docs/research/runtime-provider-bootstrap/experiment-evidence.json",
+      "revision": "0784374d561435f7c787a555aeab8ede699ed298",
+      "source_sha256": "70d8ee2a5c78bf10a45a5e39ab346a9527867cfc16246d162e07c39d29e77c1f",
+      "modification": "-Dfmax=rtp_musl_fmax only"
+    },
+    "input_sha256": "9ee28ac4a828cc5c446a5e38196a5f4b1eb360c8fdb5120a5c42f71f58817735",
+    "fixture_sha256": {
+      "fp_harness.c": "7e3ea5f5d2ddc261ced175ab46ec39c2d116f6f6afeb0b5eb86e6297cc0f2469",
+      "fp_probe.py": "b307d5a9027f354d449c4c1a20df481de870fbb3560d0d4618635005885b68df"
+    },
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "builds": {
+      "O0": {
+        "executable_sha256": "84b202599bf3617e116abe385157003f468dd5eb9b131f36bb293a2af6230f30",
+        "object_sha256": "03aa2b1b34bf69399ff70c3027b39e5f4e347a66551b182d7689a10d9805a862",
+        "disassembly_sha256": "82c5003c9befd02b4ee2b9938bb00c7adbb78ec45d0208a1b0d28dceb225fd15",
+        "call_path_inspection": "Disassembly retained; inspect invoke and rtp_musl_fmax separately from successful build",
+        "identity": {
+          "runtime_path": "/lib/x86_64-linux-gnu/libm.so.6",
+          "export": "fmax",
+          "symbol_offset": "4ec60",
+          "legacy_msvcrt_fmax_export": -1,
+          "errno_same_owner": true,
+          "patterns": 20,
+          "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+          "runtime_sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+        },
+        "result_vector_sha256": "99d7619624f0f9e34c26619047511519ec590fe42412534f5255e3315621596d",
+        "summary": {
+          "records": 16000,
+          "comparisons": {
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 616,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 576,
+              "signed_zero_differ": 8,
+              "flags_differ": 32,
+              "runtime_errno_differ": 0,
+              "last_error_differ": 0,
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "0000000000000000",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 0,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "0000000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "0000000000000000",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "8000000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "8000000000000000",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff0000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff0000000000000",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "bff0000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "bff0000000000000",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff8000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff8000000000000",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "4008000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 864,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 832,
+              "signed_zero_differ": 0,
+              "flags_differ": 544,
+              "runtime_errno_differ": 0,
+              "last_error_differ": 0,
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            }
+          },
+          "sentinels": {
+            "runtime": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": null
+            },
+            "musl": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": null
+            },
+            "ordinary-max-negative": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": null
+            },
+            "left-identity": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": null
+            },
+            "right-identity": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": null
+            }
+          },
+          "abi_identity_control_mismatches": 0,
+          "abi_identity_control_examples": []
+        }
+      },
+      "O2": {
+        "executable_sha256": "54828d08afba9e4a0ebfdd96c9a9c2212804148f37d7ec29383dd78a760a748a",
+        "object_sha256": "d93df317b6a6118f97575efeddd9826dd86eb1351af1904343b63725bd0b0b3a",
+        "disassembly_sha256": "641d2baa7870784fb521833f4116bb7ef5f3d72416af46b09f7ada024085dc58",
+        "call_path_inspection": "Disassembly retained; inspect invoke and rtp_musl_fmax separately from successful build",
+        "identity": {
+          "runtime_path": "/lib/x86_64-linux-gnu/libm.so.6",
+          "export": "fmax",
+          "symbol_offset": "4ec60",
+          "legacy_msvcrt_fmax_export": -1,
+          "errno_same_owner": true,
+          "patterns": 20,
+          "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+          "runtime_sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+        },
+        "result_vector_sha256": "99d7619624f0f9e34c26619047511519ec590fe42412534f5255e3315621596d",
+        "summary": {
+          "records": 16000,
+          "comparisons": {
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 616,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 576,
+              "signed_zero_differ": 8,
+              "flags_differ": 32,
+              "runtime_errno_differ": 0,
+              "last_error_differ": 0,
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "0000000000000000",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 0,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "0000000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "0000000000000000",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "8000000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "8000000000000000",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff0000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff0000000000000",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "bff0000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "bff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "bff0000000000000",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "3ff8000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff8000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "3ff8000000000000",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "4008000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "4008000000000000",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 864,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 832,
+              "signed_zero_differ": 0,
+              "flags_differ": 544,
+              "runtime_errno_differ": 0,
+              "last_error_differ": 0,
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "7ff8000000000123",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "runtime": "fff8000000000456",
+                  "candidate_flags": 1,
+                  "runtime_flags": 1,
+                  "differences": [
+                    "exact_bits_differ",
+                    "nan_class_differ"
+                  ]
+                }
+              ]
+            }
+          },
+          "sentinels": {
+            "runtime": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": null
+            },
+            "musl": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": null
+            },
+            "ordinary-max-negative": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": null
+            },
+            "left-identity": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": null
+            },
+            "right-identity": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": null
+            }
+          },
+          "abi_identity_control_mismatches": 0,
+          "abi_identity_control_examples": []
+        }
+      }
+    },
+    "optimization_record_differences": 0
+  },
+  "clean_replay": {
+    "identity_equal": {
+      "O0": {
+        "executable_sha256": true,
+        "object_sha256": true,
+        "result_vector_sha256": true
+      },
+      "O2": {
+        "executable_sha256": true,
+        "object_sha256": true,
+        "result_vector_sha256": true
+      }
+    },
+    "report_sha256": "c42814d7fce3d3c05651a93609c5be033d872d3158ed0f05fd1b4ae19202738e"
+  },
+  "sanitizer": {
+    "stage": "passed-ASan-UBSan-LSan-explicitly-disabled",
+    "instrumented_and_exercised": [
+      "original FP C harness",
+      "macro-renamed musl fmax body"
+    ],
+    "not_instrumented": [
+      "glibc/libm",
+      "guest execution",
+      "Windows/Darwin runtimes"
+    ],
+    "same_summary_as_native": true,
+    "earlier_default_failure": {
+      "fixture_sha256": {
+        "fp_harness.c": "9e38bb191cb99ec401fbb53267f8053ad750474767f5f3ffdc8151295baab257",
+        "fp_probe.py": "319730300dede2bea04732bdc350439e1b20777b7d74b6d0519ad05ae89bac3d"
+      },
+      "returncode": 1,
+      "stderr": "==18==LeakSanitizer has encountered a fatal error.\n==18==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==18==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "root_cause": "not established; observed LeakSanitizer fatal error retained, not reported as a leak-detection pass"
+    },
+    "environment": {
+      "asan_ubsan": true,
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "LSAN_OPTIONS": null
+    },
+    "fixture_sha256": {
+      "fp_harness.c": "7e3ea5f5d2ddc261ced175ab46ec39c2d116f6f6afeb0b5eb86e6297cc0f2469",
+      "fp_probe.py": "b307d5a9027f354d449c4c1a20df481de870fbb3560d0d4618635005885b68df"
+    },
+    "builds": {
+      "O0": {
+        "executable_sha256": "227db46260b9f2f90fe85cfa0f1ea14f72c9cfc2a51f10acb32269c51544cbb1",
+        "object_sha256": "813fddbd2d11771710e37149de5e7763329be791af4bc9ac68d114e5a7275df5",
+        "result_vector_sha256": "99d7619624f0f9e34c26619047511519ec590fe42412534f5255e3315621596d"
+      },
+      "O2": {
+        "executable_sha256": "b22502aed430f88bb95968de806d9c225f2422c34a61a7ae3574be1135014f45",
+        "object_sha256": "1750a0295498a44ff1d39e93165ada22c523409dc9a2ef77eba58a22c4bc9b0a",
+        "result_vector_sha256": "99d7619624f0f9e34c26619047511519ec590fe42412534f5255e3315621596d"
+      }
+    },
+    "optimization_record_differences": 0
+  },
+  "windows_cross_compilation": {
+    "stage": "native-host-owned-harness",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "patterns": {
+      "positive-zero": "0000000000000000",
+      "negative-zero": "8000000000000000",
+      "one": "3ff0000000000000",
+      "negative-one": "bff0000000000000",
+      "one-and-half": "3ff8000000000000",
+      "three": "4008000000000000",
+      "max-finite": "7fefffffffffffff",
+      "negative-max-finite": "ffefffffffffffff",
+      "positive-infinity": "7ff0000000000000",
+      "negative-infinity": "fff0000000000000",
+      "min-normal": "0010000000000000",
+      "negative-min-normal": "8010000000000000",
+      "min-subnormal": "0000000000000001",
+      "negative-min-subnormal": "8000000000000001",
+      "max-subnormal": "000fffffffffffff",
+      "negative-max-subnormal": "800fffffffffffff",
+      "positive-qnan": "7ff8000000000123",
+      "negative-qnan": "fff8000000000456",
+      "positive-snan": "7ff0000000000123",
+      "negative-snan": "fff0000000000456"
+    },
+    "instrumentation": {
+      "asan_ubsan": false,
+      "ASAN_OPTIONS": null,
+      "LSAN_OPTIONS": null
+    },
+    "source_sha": "01621140a4d6a30aeb546656389457ddf51ca5d1",
+    "upstream": {
+      "provenance_record": "docs/research/runtime-provider-bootstrap/experiment-evidence.json",
+      "revision": "0784374d561435f7c787a555aeab8ede699ed298",
+      "source_sha256": "70d8ee2a5c78bf10a45a5e39ab346a9527867cfc16246d162e07c39d29e77c1f",
+      "modification": "-Dfmax=rtp_musl_fmax only"
+    },
+    "input_sha256": "9ee28ac4a828cc5c446a5e38196a5f4b1eb360c8fdb5120a5c42f71f58817735",
+    "fixture_sha256": {
+      "fp_harness.c": "7e3ea5f5d2ddc261ced175ab46ec39c2d116f6f6afeb0b5eb86e6297cc0f2469",
+      "fp_probe.py": "b307d5a9027f354d449c4c1a20df481de870fbb3560d0d4618635005885b68df"
+    },
+    "compiler": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin\n",
+    "builds": {
+      "O0": {
+        "executable_sha256": "f0365e3dccb818cea497c49c92892ba4614c70c8b9eb7f5ec43c842f97f3e403",
+        "object_sha256": "06b6376db45d923fc02d73de2fb6e61f54cacdb01231827d9766687b55342301",
+        "disassembly_sha256": "e64edd87a9728c6185e27dd5c80df19e327efc1813ea8f646e70f768aa9a7b5b",
+        "call_path_inspection": "Disassembly retained; inspect invoke and rtp_musl_fmax separately from successful build",
+        "stage": "PE-cross-compilation-not-executed"
+      },
+      "O2": {
+        "executable_sha256": "cb86f5678d8c06a5baaf65a09996541cecc2d4d2d6aabd8fe92399dd284c64f8",
+        "object_sha256": "39b1facdb3e11ec6329dbca559db017e2aa071238a3feb9838a38219a86ee8cf",
+        "disassembly_sha256": "8fd7b407a71bf53618687a14ccadc5a69f57d549b419a0acf33d852e161226a0",
+        "call_path_inspection": "Disassembly retained; inspect invoke and rtp_musl_fmax separately from successful build",
+        "stage": "PE-cross-compilation-not-executed"
+      }
+    }
+  },
+  "object_undefined_symbols": {
+    "Linux-GCC": {
+      "O0": [],
+      "O2": []
+    },
+    "Windows-LLVM-mingw-cross": {
+      "O0": [
+        "         U __isnan",
+        "         U __signbit"
+      ],
+      "O2": []
+    }
+  },
+  "instruction_review": {
+    "Linux-GCC-O2": "invoke moves integer input bits to xmm0/xmm1, calls the selected pointer indirectly, and moves xmm0 result bits to an integer; no floating conversion or call after selected operation. Source uses ucomisd NaN tests, movmskpd sign tests, and maxsd only after NaN and sign branches.",
+    "Windows-LLVM-mingw-O2": "Selected source implements NaN tests using integer bit classification and uses comisd for ordered comparison; source has XMM instructions. O0 depends on toolchain __isnan and __signbit helpers; O2 has no undefined object symbols. This is inspection, not execution.",
+    "limitations": "No instruction trace or proprietary runtime implementation disassembly; no proof of arbitrary compiler equivalence or unmasked exceptions."
+  }
+}

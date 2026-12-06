@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "audit_commit": "fe170b53061a9e11847d7a3ac0a47d42e629b26b",
+  "source_stage": "inspected at audited main; execution has separate linked receipt",
+  "files": {
+    "runtime/include/forge/service_signature.h": "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1",
+    "runtime/include/forge/service_memory.h": "ac03f079b8253bf0c8e146616a47b43641dac080176108c77c6660c5efd33384",
+    "runtime/include/forge/guest_range.h": "3b7a7986ad6d3c90e817a6524868db58a176bed78aa1f283ffe2b3569459b259",
+    "runtime/include/forge/runtime.h": "55ec57a82e7c2994019fe9d1ccc85278294c0e27b16a15362902e02897d5fb52",
+    "runtime/include/forge/process.h": "af98dc08563f1ec4ee1822921cb150608471ac566e6fc395ce15791ff78e2c32",
+    "runtime/src/compat/crt/msvcrt.cpp": "a3e2d969c4ae0936cc9b7e1a99d9c7c565b0f311c9a5feac643f4305eaa4d321",
+    "runtime/src/compat/string_scan.h": "03c269126bd257cb06b0ce1ace05be2dad6801992fb39243f2b997dc7ad92422",
+    "runtime/src/core/guest_memory.cpp": "c4fde2aa27e0753e6969b025eeabc9acc041041b091c11e91f393321dbf74f05",
+    "runtime/src/core/registration.cpp": "f269b273bff22f7f09ceb4ca199fa8fd410d4ba501b48232af3f2d2e4ebedd2b",
+    "runtime/src/core/instance.h": "b5563805e98408bddfe1aed9ee1617d9f3c203e62585aa63c8cb1530a32119b9",
+    "runtime/src/core/process.cpp": "536d7ad32201aa963bc13e5b86454884b6484d0cc7bd981d93c8445442dab50a",
+    "runtime/src/core/process_image.h": "b9786087ef40ab8f84585a424be5fab8a18c7907a394024be04bf718d9fb0010",
+    "runtime/src/managed_process.cpp": "531edcc5cb3aa69571ef7e6bd8e5dec0680955bb7ce28e9275635c12c875e863",
+    "runtime/src/compat/process_state.h": "ab52616dccf660dd17719fa3e397bbf70deb3869092d9a876c2f2ab1ae4f13bd",
+    "runtime/src/compat/process_state.cpp": "c5cb53c6bf0f02ab0a52be363904efe6eb4edfbe0c7114a1237fed4f75041de5",
+    "runtime/src/compat/crt/math_error.cpp": "fa72f6622fdd40351d3b49293fda693d5da2b6e29af0d5ce0fcc2151f5d0a20e",
+    "runtime/src/compat/crt/process_heap.cpp": "a667c22c7377a06da587fb41534934fbf8f560aa442a0bcf8daca75270cd5b4c",
+    "compiler/src/lift/execution_context.h": "b8e723f13d3957595383b818b5a5cd5f8b60525e2946f70a094a5fc77b137f20",
+    "compiler/src/lift/execution_context.cpp": "030c551250e963d16ef898a2b8523424cfbc6162c3ce01cbe519858a1d098f83",
+    "compiler/src/lift/service_location.h": "52d64d2544ef6fb838f8d089317752b4c10b4de6e669247c9d61490fd95ed0bd",
+    "compiler/src/lift/recovery.cpp": "d5be2a88c785b1a70fc87f542783a51ac34e318462212c4a1d8ac86c32efb10a",
+    "runtime/CMakeLists.txt": "d4e2d8b912f14845a698aedbe266c3e025e25952f9f4b321cecee1e5be39d0c6",
+    "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+    "tests/CMakeLists.txt": "7f251a9bbc7cfae27e18d65c0bf25ccda491d0403344cc833ed5a920ccbd005c",
+    "docs/guest-memory-architecture.md": "c69b70d5da9490e3cedb3fbecc8f86cab88b083d4d7fe1b6aabd6c4c9ea72d78",
+    "docs/runtime-architecture.md": "9c6709942e9bfae9bee11df41ce650b360b210fd769b13e3f9880ae353665606",
+    "docs/program-architecture.md": "a7130965c5d4bb884e01a56338fa77db95934caef0c22a05aaca91b792d077d2",
+    "docs/research/guest-execution-state-research.md": "0253a54c3a09b3052ff3573019f610aa9eb0b4d98c19cd3f9b0ead90175d6467",
+    "docs/research/concurrent-guest-execution-research.md": "d880c155a8aa4c9456824bead30ab750b45be69ed162684f9ba6c439dc47c81c",
+    "docs/research/managed-fault-effect-qualification.md": "41d90dbaf4682706255b28ff217a8f0333db5bf880f356f63f0ec3cdc3cb9d0d",
+    "docs/research/runtime-provider-bootstrap-research.md": "4ada6d6fb8bc717eeac72efae73f7e0f0e96cd0aa095bce2f01c1a38321d9efa",
+    "docs/research/runtime-component-sourcing-research.md": "4b76e489b42eaf9eaca41634121def00f2fcb05a928606250efe7e5991d30adc",
+    "docs/licensing.md": "7b4a9b968b178be67fb9a2b5279037ab209d1c9f5f095a26c8d8787606b721b3",
+    "LICENSE": "225105920d56adc0fbdd8d9d625b63d9e8244eab4979b644a7cee1ed78921d37"
+  },
+  "contracts": {
+    "strcmp": {
+      "authority": "runtime/include/forge/service_signature.h::crtStrcmp",
+      "identity": "msvcrt.dll!strcmp",
+      "arguments": [
+        "RCX guest VA",
+        "RDX guest VA"
+      ],
+      "result": "signed int32, exact -1/0/1",
+      "reads": "left uint8 then right uint8 at each offset; stop after decisive pair",
+      "memory_authority": "GuestBuffer -> forge_rt_read_guest -> accessGuest under instance mutex",
+      "overflow": "GuestBuffer::locate checks start+offset; GuestRange independently checks transfer extent",
+      "error_state": "Thread::lastError and WindowsProcessState::crtErrno are separate guest objects",
+      "direct_native_borrow": "not implemented for services; MEM.2b planned"
+    },
+    "fmax": {
+      "binding": "absent",
+      "float_service_arguments": "unsupportedType(Value::Float) rejects; requires XMM lowering",
+      "guest_fp_state": "No XMM/x87/MXCSR guest representation in forge_rt_execution",
+      "host_environment": "not an authoritative guest state contract"
+    },
+    "guest_provider": {
+      "dll_lifting": "rejected in validateEntry",
+      "independent_exe_body": "allowed only through existing EXE/function/instruction admission; no DLL-provider claim"
+    }
+  },
+  "executed_runtime_receipt": "forge-linux-evidence.json",
+  "ctest": {
+    "command": [
+      "cmake -S . -B build/tmp/rtp2a-forge-linux/O0/build -DBUILD_TESTING=ON",
+      "cmake --build build/tmp/rtp2a-forge-linux/O0/build --parallel 2",
+      "ctest --test-dir build/tmp/rtp2a-forge-linux/O0/build --output-on-failure"
+    ],
+    "cmake": "3.31.6",
+    "compiler": "GCC 14.2.0",
+    "host": "Linux x86_64",
+    "status": "passed",
+    "tests": {
+      "runtime_contract": "passed",
+      "runtime_process_admission": "passed",
+      "runtime_sleep_adapter": "passed",
+      "runtime_c_smoke": "passed"
+    },
+    "last_test_log_sha256": "d0f006dc49a96fcfef00e77ad2c63cd02ebb635ac765f2469598804fc2d3aa56",
+    "scope": "ordinary runtime-only tests; distinct from new research corpus coverage"
+  },
+  "local_sanitizer_attempt": {
+    "status": "build_failed",
+    "execution": "not run",
+    "command": "ASAN_OPTIONS=detect_leaks=1 python3 -B docs/research/runtime-leaf-qualification/forge_probe.py --output build/tmp/rtp2a-forge-linux-sanitize --cxx g++ --cmake <CMake 3.31.6 path> --sanitize",
+    "instrumentation_requested": [
+      "address",
+      "undefined"
+    ],
+    "leak_detection_requested": true,
+    "compiler": "GCC 14.2.0",
+    "failure_file": "runtime/src/compat/win32/critical_section.cpp",
+    "failure_line": 118,
+    "failure_expression": "if constexpr (&service == &win64::initializeCriticalSection)",
+    "diagnostic": "comparison is not a constant expression for enter/leave/delete binding instantiations",
+    "transcript_sha256": "a5319872526aca867148f88cda38ea0cc3ad73ada6cf95196264c9d9d9375e26",
+    "production_workaround": "none",
+    "claim": "No local ASan/UBSan/LSan execution pass"
+  },
+  "provenance_authorities": [
+    "../runtime-component-sourcing/provenance-leaf.json",
+    "../runtime-provider-bootstrap/upstream-pins.json",
+    "../runtime-provider-bootstrap/experiment-evidence.json"
+  ]
+}

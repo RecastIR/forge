@@ -1,5 +1,10 @@
 # Runtime reuse, specialization and bootstrap architecture
 
+Follow-up: [RTP.2a leaf qualification](runtime-leaf-qualification.md) compares the
+selected string/FP algorithms with exact Windows contracts and the current Forge
+memory/execution boundary. Its decisions and measurements are revision-specific;
+this report remains the original architecture investigation.
+
 **RTP.1 — investigation and proposed direction.** Audited `main`:
 [`0f5c3459935a69b7bf609a48b7413ff116f83263`](https://github.com/RecastIR/forge/commit/0f5c3459935a69b7bf609a48b7413ff116f83263),
 December 5, 2026. This includes MEM.1a, CONC.1, EXEC.1 and EXEC.2a. This
