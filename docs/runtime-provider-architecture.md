@@ -9,10 +9,11 @@
 **The answer in brief.**
 
 1. Composition is decided before execution. Selection produces one immutable [resolved compilation plan](#resolved-compilation-plan). The runtime instantiates that plan and never selects a provider.
-2. Every guest requirement resolves to exactly one of four [call and data dispositions](#how-a-guest-call-is-classified). An unresolved requirement blocks publication.
-3. Every mutable object and release obligation has one [state owner](#state-ownership-matrix). Operations that share a state domain are selected together.
+2. Every imported requirement resolves to exactly one target. A callable requirement has four possible [callable targets](#callable-targets). A data requirement has three possible [data targets](#data-targets). An unsupported or unresolved requirement blocks publication.
+3. Every mutable object and release obligation has one [state owner](#state-ownership-matrix). Operations that share a state domain are selected together. Selecting an implementation never changes which guest objects share state.
 4. Provider code runs under contracts that already exist. Guest code is translated under ordinary admission. Native code sits behind the [service catalogue](../runtime/include/forge/service_signature.h). All of it uses one guest address space and one execution authority.
-5. Nothing is built ahead of a consumer. Existing Forge services need no manifest, wrapper or provider object.
+5. A published terminal result ends guest execution. Guest-visible termination procedures run before it and never after. [Termination responsibilities](#termination-responsibilities)
+6. Nothing is built ahead of a consumer. Existing Forge services need no manifest, wrapper or provider object.
 
 Every contract below carries one of these labels.
 
@@ -67,11 +68,11 @@ The architecture does not assume that every runtime component is interchangeable
 | --- | --- | --- |
 | [`Module`, `Import`, `Symbol`, `Export`](../compiler/src/pe/image.h) | Observed PE facts: machine, DLL spelling and normalized name, symbols and ordinals, exports and forwarder strings, relocations, TLS, exception records. | **Retain.** They are the observed guest requirement and the observed provider offer. |
 | [`Report`, `Dependency`](../compiler/src/pe/dependencies.h) | Static dependency edges and their status: `resolved`, `external_api`, `unresolved_contract`, `missing`, `ambiguous`, `incompatible`, `inaccessible`. [Dependency resolution](inspection.md#dependency-resolution) | **Retain** as the inspection authority. Provider resolution consumes it and does not replace its search policy. |
-| [`ImportBindings`, `ImportSlot`](../compiler/src/pe/image.h) | IAT slot ownership, lookup identity and stability under relocation and loader writes. | **Retain.** The slot is the binding site for every disposition. |
+| [`ImportBindings`, `ImportSlot`](../compiler/src/pe/image.h) | IAT slot ownership, lookup identity and stability under relocation and loader writes. | **Retain.** The slot is the binding site for every imported callable or data target. |
 | [`ServiceBinding` and `services`](../runtime/include/forge/service_signature.h) | Native service contracts: DLL and export, native symbol, argument types, pointer direction and extent, last-error policy, process requirement, control flow, callback kind. 43 bindings: 22 `kernel32.dll`, 21 `msvcrt.dll`. | **Retain as the only native signature authority.** Extend it only for a concrete native adapter. |
 | [`crtDataExport`](../compiler/src/lift/executable.cpp) | The four legacy MSVCRT data cells `_acmdln`, `__initenv`, `_fmode`, `_commode`. | **Retain.** It is the current data-export binding for form A. General data exports arrive with guest images. |
 | [`validateEagerImports`, `validateReachableHandlers`](../compiler/src/lift/executable.cpp) | Publication gates: every eager import is satisfied, and no reachable function declares an unsupported handler. | **Retain unchanged.** Provider resolution adds ways to satisfy an import. It never waives the gate. |
-| [`ExecutableReadiness`](../compiler/src/lift/lift.h) | Owned facts about recovery progress, imports, slots, tables and failures. [Readiness report](diagnostics.md#executable-readiness) | **Extend** with binding dispositions and provenance when the first non-native disposition exists. |
+| [`ExecutableReadiness`](../compiler/src/lift/lift.h) | Owned facts about recovery progress, imports, slots, tables and failures. [Readiness report](diagnostics.md#executable-readiness) | **Extend** with resolved targets and their provenance when the first target outside the catalogue and the CRT cells exists. |
 | [`forge_rt_artifact` versions 1–8](../runtime/include/forge/process.h) | The resolved execution data of one recovered group at a fixed guest load base. | **Extend through a new version** when a composition has more than one image. [Interface evolution](guest-memory-architecture.md#interface-evolution) |
 | [`LoadedProcess`](../runtime/src/managed_process.cpp) | One managed occurrence: a `ProcessImage` and a `WindowsProcessState`, staged and published together. | **Extend.** It stays the only process owner. No competing owner is introduced. |
 | [`WindowsProcessState`](../runtime/src/compat/process_state.h) | One native legacy MSVCRT runtime occurrence and the Win32 process state. | **Retain.** Split its CRT members per occurrence only when a second native occurrence exists. |
@@ -100,7 +101,8 @@ The architecture does not assume that every runtime component is interchangeable
 | Floating-point, vector, aggregate and general callback service signatures | **Current rejection** by the catalogue's `unsupportedType`. |
 | Allocation identity, backing objects, unified access, scoped borrows, managed stacks | **Planned (MEM.2a–MEM.4).** MEM.1b is not complete. MEM.1b.1 is merged. [Roadmap](guest-memory-architecture.md#migration-roadmap) |
 | Service summaries for mapping mutation, callbacks, blocking and retained borrows | **Planned (MEM.2b).** [Service memory effects](guest-memory-architecture.md#service-memory-effects) |
-| Multi-image composition, export and data binding, provider selection | **Proposed here**, first implemented by RTP.4a. |
+| Multi-image composition, guest function and guest-image data binding | **Proposed here**, first implemented by RTP.4a. |
+| Provider selection, behavioral assessment and acceptance | **Proposed here, Deferred** to Blueprint integration. |
 | Platform profiles, Blueprint input, lockfile | **Proposed here, Deferred.** Each waits for its first consumer. |
 | Concurrent guest execution, exception dispatch, unwinding, nonlocal transfer, dynamic loading | **Deferred.** [Concurrency boundary](runtime-architecture.md#guest-memory-concurrency-boundary) |
 
@@ -139,7 +141,7 @@ These boundaries are the existing ones. [Runtime component boundaries](runtime-a
 
 ## Identity model
 
-Nine identities are distinct. Most already have a representation.
+Ten identities are distinct. Most already have a representation.
 
 | Identity | Meaning | Representation | Where it must exist |
 | --- | --- | --- | --- |
@@ -147,11 +149,14 @@ Nine identities are distinct. Most already have a representation.
 | **Platform profile** | Guest Windows capabilities and observable platform semantics. | **Current:** implicit. One unnamed profile is compiled into the catalogue and Win32 services. **Proposed:** a named value when a second profile exists. | Plan, once named. Never the live process as a lookup key. |
 | **Runtime family** | Legacy MSVCRT, a versioned MSVC runtime, UCRT, or another ecosystem. | **Current:** implicit in the catalogue's `msvcrt.dll` rows. | Plan, as a property of a guest contract. |
 | **Provider implementation** | The implementation selected to satisfy a contract. | **Current:** implicit. Forge's native adapters are the only implementation. | Plan and provenance metadata. |
-| **Provider artifact** | Exact bytes, or a reproducible source and build identity. | **Current:** the application's snapshot digest and physical file identity. [PE snapshot](program-architecture.md#pe-snapshot-and-stage-policies) | Plan, provenance metadata and a future lockfile. |
-| **Image occurrence** | One loaded guest image in one process: its reservation, base and private writable backing. | **Current:** `ProcessImage`, one per process. Claim words bind writable backing to one occurrence. | Plan, artifact and live process. |
-| **Runtime occurrence** | One instance of runtime-specific state. | **Current:** the CRT members of `WindowsProcessState`, exactly one. For embedded guest runtimes, the guest bytes of the image that contains them. | Plan. The live process holds its state. An identifier appears only when two native occurrences coexist. |
-| **State or allocation domain** | The authority for a coherent family of related resources. | **Current:** implicit. One CRT heap policy, one errno cell, one termination registry. | Plan, as an assignment. Live only when two domains of one kind coexist. |
+| **Provider artifact** | Exact bytes, or a reproducible source and build identity, of what a provider is supplied as. | **Current:** none besides the linked runtime archives. | Plan, provenance metadata and a future lockfile. |
+| **Image content** | The immutable bytes of one PE image. | **Current:** the snapshot digest and captured physical file identity. [PE snapshot](program-architecture.md#pe-snapshot-and-stage-policies) | Plan, provenance metadata and a future lockfile. |
+| **Image occurrence** | One loaded instance of an image content in one process: its guest base, reservation, private writable backing, guest-visible addresses, and initialization and retirement obligations. | **Current:** `ProcessImage`, one per process. Claim words bind writable backing to one occurrence. | Plan, artifact and live process. |
+| **Runtime occurrence** | One instance of runtime-specific state. | **Current:** the CRT members of `WindowsProcessState`, exactly one. Runtime code embedded in a guest image keeps its state in that image occurrence's guest memory. No identifier exists. | Plan, where the composition needs it. Materialized further only when a consumer needs it to preserve binding, sharing or lifecycle semantics. |
+| **State or allocation domain** | The authority for a coherent family of related resources. | **Current:** implicit. One CRT heap policy, one errno cell, one termination registry. | Plan, as an assignment. Live only when a consumer must tell two domains of one kind apart. |
 | **Qualification record** | Evidence supporting specific compatibility claims. | **Current:** retained research receipts and differential references. | Provenance metadata. Never the artifact or the live process. |
+
+**Configuration selection scope** is not an identity. It states which requirements a configured choice applies to. It is independent of every row above. In particular it does not decide which guest objects share state. [Precedence and scope](#precedence-and-scope)
 
 ```mermaid
 flowchart LR
@@ -159,7 +164,8 @@ flowchart LR
     GC -->|belongs to| RF["Runtime family"]
     GC -->|satisfied by exactly one| PI["Provider implementation"]
     PI -->|built or supplied as| PA["Provider artifact"]
-    PA -->|guest forms instantiate| IO["Image occurrence"]
+    PA -->|guest forms supply| IC["Image content"]
+    IC -->|instantiated as one or more| IO["Image occurrence"]
     PI -->|state lives in| RO["Runtime occurrence"]
     IO -.->|may contain or share| RO
     RO -->|owns| SD["State and allocation domains"]
@@ -172,10 +178,20 @@ flowchart LR
 
 - A guest contract is satisfied by exactly one binding in a plan.
 - A provider implementation can have several artifacts. An artifact can be instantiated in many processes.
-- A guest image form creates an image occurrence. A native form creates none.
+- A guest image form supplies an image content. A native form supplies none.
+- An image content can have more than one occurrence. Each occurrence is separate even when the bytes are identical.
 - A runtime occurrence is served by one provider implementation. Several image occurrences can share one runtime occurrence. One image occurrence can contain a runtime occurrence that no other image sees.
+- Which guest objects share a runtime occurrence is a property of the original composition. Neither the provider implementation nor a configured selection decides it. [Sharing and isolation](#sharing-and-isolation-come-from-the-guest)
 - Each state domain belongs to exactly one runtime occurrence, or to platform compatibility, or to core.
 - A qualification record supports a combination of contract, artifact, profile and environment. It is not a property of an upstream project name.
+
+### Image content and image occurrence
+
+A snapshot digest identifies immutable image content. It does not identify an image occurrence. Two occurrences can use identical input bytes and still own distinct guest load bases, writable image backing, runtime state, initialization and retirement obligations, and guest-visible addresses.
+
+An image-qualified function or data identity is therefore an image occurrence and an RVA, or an equivalent unambiguous representation. A digest and an RVA are sufficient only while a composition has one occurrence of that content, which is the case for the single image the compiler handles today. [Ownership and platform boundaries](program-architecture.md#ownership-and-platform-boundaries)
+
+No production identifier hierarchy is introduced. How an occurrence is named inside the compiler and the artifact is RTP.4a specification work.
 
 ### What must not be assumed
 
@@ -186,17 +202,20 @@ flowchart LR
 | One runtime occurrence corresponds to one PE image. | Forge's native MSVCRT occurrence has no PE image. Its state is `WindowsProcessState` plus guest cells in the parameter mapping. An EXE and a DLL that both import `msvcrt.dll` share one occurrence on Windows. |
 | One Windows version determines the application CRT. | Windows Server 2022 build 20348 carries both system MSVCRT 7.0.20348.5756 and UCRT 10.0.20348.5756. `fmax` is exported by the second and absent from the first. [Contract B](research/runtime-leaf-qualification.md#contract-b-ucrt-binary64-fmax) |
 | Identical implementation bytes imply shared mutable state. | Two images that statically embed the same runtime object code each get private writable backing. Their heaps, errno and exit tables are independent. Immutable bytes can still be shared. [Process mappings](runtime-architecture.md#process-mappings-and-lifecycle) |
+| Identical image bytes identify one occurrence. | Two occurrences of one image content have different bases and different writable backing. A function address in one is not a function address in the other. |
 | Aliased exports imply interchangeable ownership. | `KERNEL32.dll!lstrlenA` and `msvcrt.dll!strlen` share a checked NUL scan. They keep separate bindings, result types, null handling, scan limits and guest addresses. [Imported function addresses](runtime-architecture.md#imported-function-addresses) |
+| A configured selection defines a runtime occurrence. | Selecting a provider for one importer of `msvcrt.dll` does not give that importer a private CRT. The importers that shared one occurrence still share one. |
 
 ### What stays implicit
 
 Identities are materialized when a consumer needs to tell two values apart.
 
-- **Compilation plan.** The first multi-image composition needs image occurrences, per-slot dispositions and artifact identities. Profile, family and domain identities can be single implied values until a second one exists.
+- **Compilation plan.** The first multi-image composition needs image contents, image occurrences, per-requirement targets and artifact identities. Profile, family and domain identities can be single implied values until a second one exists.
 - **Generated artifact.** It carries resolved execution data: image extents and backings, slot targets, initialization order and the native services the linker resolved. It carries no provider names, digests or qualification.
-- **Live process.** It holds image occurrences and state. A runtime occurrence identifier and a domain identifier are not introduced while a process has one native CRT occurrence.
+- **Live process.** It holds image occurrences and state. No runtime occurrence or domain identifier is introduced while a process has one native CRT occurrence.
+- **Guest-owned state.** A runtime embedded in a guest image keeps its state in that occurrence's memory. Ordinary image and memory identity are sufficient for it while nothing else must refer to it.
 
-No identifier hierarchy is introduced. An image is identified by its snapshot digest in the compiler and by its reservation in the runtime. A function is identified by its image and start RVA. [Ownership and platform boundaries](program-architecture.md#ownership-and-platform-boundaries)
+Additional identity is materialized only when it is necessary to preserve binding, sharing or lifecycle semantics. That applies to native and guest-owned occurrences alike. A guest-owned runtime occurrence can need an explicit identity, for example when two image occurrences must share it or when it carries a loader-controlled initialization or termination obligation. A native occurrence can stay implicit, as today's single one does.
 
 ## Windows compatibility profiles
 
@@ -239,7 +258,7 @@ Six forms are represented. They do not all need implementing. Forms A and B exis
 | --- | --- | --- | --- | --- | --- | --- |
 | **A. Forge compatibility service** | A catalogue row and its native C adapter. | The slot binds by normalized DLL and exact export name. The guest-visible function address comes from the catalogue index. Data cells bind through `crtDataExport`. | State lives in `WindowsProcessState` or core. Registration constructs it from the imports the artifact declares. Close retires it without guest code. | Catalogue validation of types, extents and callback kinds. Publication gates. | **Current.** No external manifest or package is needed, and none is introduced. | None for existing behavior. |
 | **B. Preserved embedded guest code** | The application image itself. | Calls resolve as same-image guest targets. No contract is recorded for an internal call. | State is ordinary guest memory in the image's writable backing. It follows the image occurrence. | Ordinary instruction, control-flow and ABI admission. | **Current** for admissible instructions. | Wider instruction and startup coverage. Stack probes and unwind-free recovery arrive with MEM.3 and MEM.4. |
-| **C. Guest runtime image** | A Windows x64 PE32+ DLL: exact bytes and digest. | The image occupies its own reservation. Function exports bind to the export's guest address. Data exports bind to the exporting image's storage. | The image occurrence owns its writable backing. Its initialization and termination roots belong to the composition lifecycle. | The same guest admission and memory contracts as the application, applied to all reachable provider code. | **Not supported.** `ENTRY_DLL`. | RTP.4a. |
+| **C. Guest runtime image** | A Windows x64 PE32+ DLL: exact bytes and digest. | The image occupies its own reservation. Function exports bind as guest functions of that occurrence. Data exports bind to that occurrence's storage. | The image occurrence owns its writable backing. Its initialization and termination roots belong to the composition lifecycle. | The same guest admission and memory contracts as the application, applied to all reachable provider code. | **Not supported.** `ENTRY_DLL`. | RTP.4a. |
 | **D. Native implementation or adapter** | Native code, a catalogue of `ServiceBinding` rows for its adapters, and an explicit trust decision if it is externally supplied. | As form A, through an explicitly supplied catalogue. | As form A. The adapter states where its state lives and how it retires. | Catalogue validation. Trust is a separate decision. Native code has host-process privileges and is not sandboxed by guest-memory checks. | **Partly current.** `generateIR` accepts an explicit catalogue for function-level hosts that link their own adapters. Managed executables use only the built-in catalogue. [Compiler interface](../compiler/src/lift/lift.h) | A consumer. Then a way to compose an external catalogue into a managed process. No generic plugin loader. |
 | **E. Source-build recipe** | Pinned source, dependencies, patches, configuration and toolchain. | None of its own. It yields a form C or form D artifact. | Those of the produced form. | Those of the produced form, applied to the produced artifact. | **Not supported.** Research reproducers only. | RTP.2c, only for an accepted provider that needs reproducible packaging. |
 | **F. Guest-aware LLVM IR** | Provider IR with explicit guest layout, pointers and globals. | Not specified. | Not specified. | Must not assume arbitrary upstream IR can be retargeted while preserving guest ABI, pointer, memory, exception and optimization semantics. | **Not supported. Experimental route.** | RTP.5, optional. |
@@ -263,14 +282,23 @@ Three consequences follow.
 
 **The selection rule. Proposed.** A composition is valid only if, for every state domain, every operation in the composition that touches that domain within one runtime occurrence resolves to the same provider implementation and the same occurrence.
 
-The rule has four corollaries.
+The rule has three corollaries.
 
 1. **No provider object per stateless function.** Forge's native services are catalogue rows. In a plan they share one implied provider. Nothing is constructed for them.
-2. **Independent occurrences stay independent.** Where the guest expects separate state, the composition keeps separate domains, even when the implementation bytes are identical.
-3. **Legitimately shared state stays shared.** Importers that would share one DLL instance on Windows share one runtime occurrence.
-4. **Mixed ownership is prohibited** unless an explicit, qualified transfer contract establishes compatibility. Copying a value across is not a transfer. Passing an object to another domain's `free` is.
+2. **Mixed ownership is prohibited** unless an explicit, qualified transfer contract establishes compatibility. Copying a value across is not a transfer. Passing an object to another domain's `free` is.
+3. **A partial override of a guest image is mixed ownership by default.** Binding some exports of a guest image to a different provider is admissible only for operations that meet the stateless test above. [U6](#tradeoffs-and-recommended-resolutions)
 
-Binding some exports of a guest image to a different provider is mixed ownership by default. It is admissible only for operations that meet the stateless test above.
+### Sharing and isolation come from the guest
+
+**Proposed.** The runtime-occurrence structure of a composition is established from the original guest composition. It is not chosen by configuration.
+
+- **Evidence.** Which importers share an occurrence follows from which module each importer resolves to under the selected profile's loader semantics, and from what state each image holds in its own memory. Inspection already resolves each import per importing directory and reports ambiguity. [Dependency resolution](inspection.md#dependency-resolution)
+- **Legitimately shared state stays shared.** An EXE and a DLL that share one CRT instance can exchange allocations, FILE objects, runtime-specific handles and other state. They keep one runtime occurrence.
+- **Independent occurrences stay independent.** Where the guest expects separate state, the composition keeps separate domains, even when the implementation bytes are identical.
+- **A selection requests an implementation.** It applies to a runtime occurrence as the original composition defines it. It never determines which guest objects share state.
+- **Splitting is not implied.** Creating separate runtime occurrences where the original shares one requires evidence that the original guest semantics permit independent occurrences, or a separately supported and qualified compatibility transformation. No such transformation is specified, and none is in the implementation scope.
+- **Merging is not implied.** Independently owned runtime domains are never merged because one implementation serves both.
+- **Conflict, not duplication.** Where two explicit selections would split a required shared runtime occurrence, the composition is rejected as a conflict. State is never silently duplicated.
 
 ### State ownership matrix
 
@@ -297,39 +325,64 @@ Binding some exports of a guest image to a different provider is mixed ownership
 | Locate | Imports and search paths. | Dependency edges with status. | **Current.** Dependency inspection. |
 | Resolve names | An import's module name and symbol. | The guest contract it denotes, after API-set and forwarder resolution under the selected profile. | **Proposed.** Not implemented. Unresolved names stay unresolved. |
 | Select | Guest contracts, explicit selections, defaults. | One provider per contract and one occurrence per domain. | **Proposed.** [Selection policy](#provider-selection-and-blueprint-integration) |
-| Bind | Selected providers. | One disposition per slot. | **Current** for native services and the four data cells. **Proposed** for guest exports. |
+| Bind | Selected providers. | One target per callable requirement and one per data requirement. | **Current** for native services and the four data cells. **Proposed** for guest exports. |
 | Close | Bindings and roots. | The transitive closure of code, data, initialization, TLS and callback targets. | **Current** within one image. **Proposed** across images. |
 
-### How a guest call is classified
+### Callable targets
 
-Every recovered call site and every bound slot has exactly one disposition.
+Every recovered call site and every imported callable requirement resolves to exactly one callable target.
 
-| Disposition | Evidence required | Lowering | Guest-visible slot value |
+| Callable target | Evidence required | Lowering | Import slot |
 | --- | --- | --- | --- |
-| **Translated body in the current image** | A validated function start in the same snapshot. | Direct call to the translated body with the shared guest context. **Current.** | Not applicable. |
-| **Translated body in another admitted image** | An export of an admitted image occurrence, resolved by name or ordinal, with a validated function start at its RVA. | Direct call to the translated body, with the same guest context and ABI. No native signature is invented for a guest export. **Proposed (RTP.4a).** | The export's real guest address: the exporting occurrence's base plus the export RVA. |
-| **Qualified native compatibility service** | A `ServiceBinding` matching the resolved guest contract. | The existing ABI bridge. **Current.** | An opaque address in the reserved function-address range, derived from the catalogue index. **Current.** |
-| **Unsupported or unresolved target** | None of the above. | No code is emitted. Recovery reports the site, slot and import identity. **Current.** | Not applicable. Nothing is published. |
+| **Admitted guest function in the same image occurrence** | A validated function start in that image. | Direct call to the translated body with the shared guest context. **Current.** | None is needed. A direct same-image call has no associated import slot. |
+| **Admitted guest function in another image occurrence** | An export of an admitted image occurrence, resolved by name or ordinal. The body at that occurrence and RVA is recovered and admitted under the same instruction, control-flow and ABI checks as any guest function. | Direct call to the translated body, with the same guest context. No native signature is invented for a translated guest export. **Proposed (RTP.4a).** | The target's guest address: the exporting occurrence's base plus the export RVA. |
+| **Native compatibility service** | A `ServiceBinding` matching the resolved guest contract. | The existing ABI bridge. **Current.** | An opaque guest address in the reserved function-address range. **Current.** |
+| **Unsupported or unresolved callable requirement** | None of the above. | No code is emitted. Recovery reports the site, slot and import identity. **Current.** | Nothing is published. |
 
-`ServiceBinding` remains the authority for native service interfaces. Provider metadata references a binding. It does not redefine one. A guest export has no catalogue row, because its ABI is the machine code's.
+`ServiceBinding` remains the sole authority for native service signatures. Provider metadata references a binding. It does not redefine one. A guest export has no catalogue row, because its ABI is the machine code's.
 
-### Function-pointer identity and IAT values
+Complete guest ABI compatibility is never inferred from a PE machine field or an export name. A cross-image target is admitted on the evidence of its recovered body and of the call site, as a same-image target is.
 
-- A function address the guest can observe is a guest value. It is never a native function pointer. [When native pointers may exist](guest-memory-architecture.md#when-native-pointers-may-exist)
-- Two slots bound to the same target hold equal values throughout a run. Slots bound to different targets hold different values. **Current** for native services.
-- A slot bound to a guest export holds an address inside the exporting image's reservation. Reading that address as data follows the section's permissions. Calling it requires a compiler-proved target. **Proposed.**
-- An export alias has the address of the code it names. A forwarder has the address of its final target. Two import names that the profile resolves to one guest contract therefore hold one value. **Proposed.** For native services this requires name resolution to precede the catalogue lookup, because the current identity is the catalogue index. No current input depends on it.
+### Data targets
+
+Every imported data requirement resolves to exactly one data target.
+
+| Data target | Evidence required | Authoritative storage | Import slot |
+| --- | --- | --- | --- |
+| **Guest-image storage** | A data export of an admitted image occurrence, resolved by name or ordinal, at an RVA inside that occurrence's mapped data. | The bytes at that occurrence and RVA, in the occurrence's backing. **Proposed (RTP.4a).** | That storage's guest address. |
+| **Provider-owned guest-visible storage** | A recognized data export of a provider whose state is not a guest image. **Current:** `crtDataExport` recognizes `_acmdln`, `__initenv`, `_fmode` and `_commode` of `msvcrt.dll`. | A process-owned guest cell that the provider's runtime occurrence owns. **Current:** the `CrtParameters` cells in the parameter mapping. | That cell's guest address. **Current.** |
+| **Unsupported or unresolved data requirement** | Neither of the above. | None. | Nothing is published. **Current.** |
+
+The existing `crtDataExport` behavior is unchanged. It is the second row, not a special case outside the model.
+
+### Rules common to both
+
+- **PE identities are preserved.** A requirement is the importer's module spelling, normalized name, symbol or ordinal, and slot. An offer is an export's ordinal, RVA, names and forwarder string. Neither is rewritten.
+- **Slot validation is unchanged.** Slot ownership, lookup identity and stability under relocation and loader writes are checked for every target kind before a value is published. [Imported call recovery](program-architecture.md#imported-call-recovery)
+- **Unsatisfied eager imports block publication**, whether callable or data, and whether or not the recovered group uses them.
+- **Callable and data identities are image-qualified.** A guest target is an image occurrence and an RVA.
+- **No production variant, enumeration, ABI structure or catalogue extension follows from these tables.** They are conceptual. Their representation is RTP.4a specification work.
+
+### Slot values and function-pointer identity
+
+- An IAT slot contains a guest-visible address appropriate to its resolved target kind: a code address inside another image occurrence, an opaque service address, or the address of data storage.
+- An address the guest can observe is a guest value. It is never a native pointer. [When native pointers may exist](guest-memory-architecture.md#when-native-pointers-may-exist)
+- **Function-pointer equality follows the resolved guest target identity.** Two observable function addresses are equal when they resolve to the same target and differ when they resolve to different targets. Distinct import names can legitimately refer to one target through aliasing or forwarding. They then hold one value.
+- **Current** for native services: two slots for the same catalogue service compare equal throughout a run, and different services have distinct addresses. No current input observes an alias across catalogue rows.
+- Guest-observable equality is preserved where the resolved target identity and the selected contract require it. API-set, forwarder and native alias resolution are not implemented, and this rule does not specify them. [U3](#tradeoffs-and-recommended-resolutions)
+- A slot bound to a guest function holds an address inside the exporting occurrence's reservation. Reading that address as data follows the section's permissions. Calling it requires a compiler-proved target. **Proposed.**
 - An indirect call through a guest value is admitted only against a proved finite target set, as bounded table calls and retained callbacks are today. A value outside the set produces a control fault or a tagged unsupported result. A cross-image target set needs image-qualified targets.
 
 ### Exported data and mutable storage
 
-The authoritative representation of an exported datum is one range of guest bytes with one owner.
+Exported mutable data has one authoritative guest storage identity: one range of guest bytes with one owner.
 
-- For a guest image, it is the bytes at the export's RVA in the exporting occurrence's backing.
-- For a native provider, it is a process-owned guest cell that the provider's runtime occurrence owns, as the four MSVCRT cells are today.
+- For guest-image storage, it is the bytes at the export's RVA in the exporting occurrence's backing.
+- For provider-owned storage, it is a process-owned guest cell that the provider's runtime occurrence owns, as the four MSVCRT cells are today.
 - Every importer's slot holds that storage's guest address. An alias holds the same address.
 - A provider alias never creates a second independently mutable copy. A native adapter that needs the value reads the guest cell through checked access. It does not cache a mirror.
 - An accessor function does not replace a directly readable cell.
+- Pointers to the storage that the image itself contains are relocated with the image. They refer to the same storage as the importers' slots.
 
 ### Dependency closure
 
@@ -367,8 +420,11 @@ An input that needs no override passes through steps 4 and 5 with nothing to do.
 
 ### Precedence and scope
 
+- A selection requests an implementation for a requirement. Its scope states which requirements it covers. It decides nothing else.
+- Selection scope is independent of runtime occurrence. The occurrence a requirement belongs to comes from the original composition. A selection applies to that occurrence as a whole. [Sharing and isolation](#sharing-and-isolation-come-from-the-guest)
 - An explicit selection takes precedence over a default for its declared scope.
-- The default scope of a selection is the module occurrence: every importer of that module name shares the selected provider and one runtime occurrence, as the Windows loader would share one DLL instance. A per-importer scope is expressed explicitly and creates separate occurrences.
+- Selections that would give one required shared runtime occurrence two implementations are a composition conflict. Forge neither duplicates the state nor merges domains to make them fit.
+- Selecting an artifact does not establish what behavior the application requires. An ambiguous semantic requirement stays ambiguous until evidence, or an explicit and recorded statement of the required contract, resolves it.
 - An override cannot change an observed guest ABI. It cannot discard a required dependency.
 - An explicit selection that cannot satisfy its requirement is reported as a conflict. Forge does not substitute another implementation.
 - A default never conflicts silently with an explicit state owner. The conflict is reported.
@@ -380,29 +436,33 @@ An input that needs no override passes through steps 4 and 5 with nothing to do.
 | Several compatible providers exist | Policy names at most one qualified default per guest contract and profile. Other providers are used only when selected explicitly. Two defaults for one contract are a policy defect and are reported as ambiguous. Search order never decides. |
 | No qualified default exists | The requirement stays unresolved. The existing unsupported-import diagnostic identifies the module, symbol and slot. Nothing is published. |
 | Multiple selections claim the same state | Conflict. Both selections and the contested domain are reported. |
-| The required behavior cannot be inferred | The requirement is reported as ambiguous with the candidates and the evidence that would decide. An explicit selection resolves it. |
+| Selections would split a shared runtime occurrence | Conflict. The occurrence, its importers and the competing selections are reported. No state is duplicated. |
+| The required behavior cannot be inferred | The requirement is reported as ambiguous with the candidates and the evidence that would decide. Selecting an artifact does not resolve it. A recorded statement of the required contract, or evidence, does. |
 | A provider requires an unavailable capability | Unsupported capability. The diagnostic names the provider and the capability. The explicit choice is preserved in the report. |
 | Explicit configuration contradicts observed PE evidence | Conflict. The observed fact and the override are both shown. The observation is not overwritten. |
-| Behavior is technically admissible but unqualified | The selection is admitted only with an explicit policy acceptance. The plan and the provenance metadata record it as unqualified. No qualification record is issued. |
+| The provider's behavior is unqualified for the required contract | The selection is admitted only under an explicit acceptance. The plan and the provenance metadata record it as unqualified. No qualification record is issued. [Acceptance policy](#acceptance-of-unqualified-behavior) |
+| Evidence shows the provider is incompatible with the required contract | Rejected for that contract. An acceptance of unqualified behavior does not apply. [Behavioral assessment](#behavioral-assessment) |
 
 ### Illustrative configuration
 
-The following is an illustration of the information an explicit selection carries. It is not a Blueprint schema, a file format or a CLI input.
+The following illustrates the information an explicit selection carries. It is not a Blueprint schema, a file format or a CLI input.
 
 ```text
 # Illustrative only.
 application   App.exe                     sha256:<application digest>
 
-select        module      strings.dll                      # as the importer spells it
-              provider    guest-image
-              artifact    providers/musl.dll  sha256:01929d39…b78941
-              scope       module-occurrence                # the default
-              behavior    accept-unqualified               # explicit and recorded
+select        requirement  strings.dll                     # the module, as its importers spell it
+              provider     guest-image
+              artifact     providers/musl.dll  sha256:01929d39…b78941
+              contract     strcmp: sign-only result        # a recorded statement of what the application requires
+              accept       unqualified-behavior            # explicit and recorded
 
-platform      profile     <named profile>                  # only when a choice exists
+platform      profile      <named profile>                 # only when a choice exists
 ```
 
-A Blueprint expresses application-specific choices and requirements: which artifact satisfies which requirement, at what scope, with which accepted exclusions. It never restates an ABI, a service signature or a platform definition. Those stay in the catalogue and the profile.
+The selection names a requirement, an implementation and an artifact. It does not name a runtime occurrence, and it cannot create one. `accept` covers missing evidence only. It cannot accept a demonstrated incompatibility. `contract` records a requirement the binary does not decide. It is a user statement and is kept distinct from observed facts.
+
+A Blueprint expresses application-specific choices and requirements: which artifact satisfies which requirement, with which accepted exclusions. It never restates an ABI, a service signature or a platform definition. Those stay in the catalogue and the profile.
 
 ## Resolved compilation plan
 
@@ -410,16 +470,16 @@ The plan is the single output of selection. **Proposed.** It is an immutable val
 
 | Fact | Authoritative representation |
 | --- | --- |
-| Application and dependency identities: snapshot digests, roles, module names as referenced | **Plan.** Copied to provenance metadata and a future lockfile. |
+| Image contents of the application and its dependencies: snapshot digests, roles, module names as referenced | **Plan.** Copied to provenance metadata and a future lockfile. |
 | Selected platform profile and revision | **Plan.** Lockfile. Not the artifact, unless a service reads a profile parameter at registration. |
 | Selected providers and exact artifact identities | **Plan.** Provenance metadata. Lockfile. |
-| Image occurrences: guest base, extents, form | **Plan**, then the **artifact descriptor**. The live process realizes them. |
-| Module to runtime-occurrence relationships | **Plan.** The artifact carries only what registration must construct. |
-| Function and data binding decisions per slot, with provenance (observed, inferred, default, explicit) | **Plan.** The artifact carries the slot and its resolved target. Provenance goes to diagnostics. |
+| Image occurrences: which content, guest base, extents, form | **Plan**, then the **artifact descriptor**. The live process realizes them. |
+| Runtime-occurrence structure: which importers share an occurrence, and the evidence for it | **Plan.** It is derived from the original composition and never from a selection. The artifact carries only what registration must construct. |
+| The callable target or data target of each imported requirement, with its image-qualified identity and its provenance (observed, inferred, default, explicit) | **Plan.** The artifact carries the slot and its resolved target. Provenance goes to diagnostics. |
 | State-domain assignments | **Plan.** Live state only when two domains of one kind coexist. |
 | Required capabilities and how each is satisfied | **Plan.** Diagnostics on failure. |
 | Dependency closure and initialization order | **Plan**, then the **artifact** as ordered resolved roots. |
-| Qualification evidence and exclusions | **Provenance metadata**, referenced from the plan. Never the artifact. |
+| Behavioral assessment of each selected provider for each contract, any acceptance of unqualified behavior, qualification evidence and exclusions | **Provenance metadata**, referenced from the plan. Never the artifact. |
 | Trust and licensing disposition | **Provenance metadata**, referenced from the plan. |
 | Explicit overrides and where each came from | **Plan** and **diagnostics**. |
 | Mutable runtime state | **Live runtime occurrence** only. |
@@ -432,7 +492,7 @@ The plan is the single output of selection. **Proposed.** It is an immutable val
 - Byte-identical output across unqualified toolchain or host changes is not promised.
 - A lockfile or equivalent reproducibility record is **Deferred** to Blueprint integration. Until then the plan's identity is its inputs.
 
-**Proposed, with an open alternative.** One resolved composition yields one artifact, and one process registers one artifact, as today. A multi-image composition extends the artifact with an image table in a new descriptor version. The alternative, registering several artifacts in one process, is recorded in [P10](#proposed-decisions).
+**Proposed.** One resolved composition yields one native artifact, and one process registers one artifact, as today. A multi-image composition extends the artifact through a new descriptor version. The exact representation and versioning are RTP.4a specification work. Reusing compilation results across compositions later is a caching question. It does not require several independently registered runtime artifacts. [P10](#proposed-decisions) · [U1](#tradeoffs-and-recommended-resolutions)
 
 ## Memory, allocation and storage contracts
 
@@ -509,6 +569,7 @@ A native provider that invokes guest callbacks therefore obeys the contract Forg
 3. After each callback returns, inspect the execution result. If a result is pending, **stop dispatching**.
 4. Release or transfer the resources the provider still owns, such as a detached batch, exactly once.
 5. Return through ordinary native returns. The first terminal result is preserved and propagated by the generated callers.
+6. Never dispatch guest code once a result is published. A provider has no exception to [the publication rule](#termination-responsibilities).
 
 [`initterm.cpp`](../runtime/src/compat/crt/initterm.cpp) and [`termination.cpp`](../runtime/src/compat/crt/termination.cpp) are the current instances: both test `result.kind` after each dispatch and break. Unmodified upstream source that cannot do this is not admissible as a native provider. It needs an effect-aware adaptation, or it runs as guest code where the propagation is the translated code's own.
 
@@ -523,24 +584,88 @@ No new control-transfer mechanism is introduced. The existing result types and i
 | 1 | Resolve and validate the compilation plan. | Compile time: recovery, admission and publication gates. | Selection and composition validation join this phase. Nothing later can fail for a selection reason. |
 | 2 | Construct process-owned resources. | `forge_rt_process_register` stages a `LoadedProcess` under the lifecycle lock. | Unchanged. |
 | 3 | Establish image occurrences and backing. | `ProcessImage::prepare` materializes private storage and registers the image. | Every image occurrence is reserved before any is bound, so overlap checks see all of them. |
-| 4 | Apply admitted relocations and binding. | Fragments carry relocated bytes. `bindImports` stages every slot, checks overlaps and aliases, then patches. | Guest-export slot values join the same staged, all-or-nothing patch. |
+| 4 | Apply admitted relocations and binding. | Fragments carry relocated bytes. `bindImports` stages every slot, checks overlaps and aliases, then patches. | Slot values for guest functions and guest-image storage join the same staged, all-or-nothing patch. |
 | 5 | Establish required platform and runtime state. | Import-driven selection of handles, parameters, CRT cells and streams. | Each native runtime occurrence is constructed here, from the plan's resolved data. |
-| — | Publish. | `Ready` is published only after all bindings succeed. | Unchanged. |
-| 6 | Execute admitted initialization roots in the required order. | None run by Forge. Guest startup code calls `_initterm` itself. | Guest initialization roots of provider images. See below. |
+| — | Publish the process as ready. | `Ready` is published only after all bindings succeed. | Unchanged. |
+| 6 | Execute admitted initialization roots in the required order. | None run by Forge. Guest startup code calls `_initterm` itself. | Guest initialization roots of provider images. **Deferred** to the second RTP.4a slice. |
 | 7 | Enter the original application startup path. | The artifact's entry thunk at the original PE entry. | Unchanged. The original entry is never replaced by a direct call into the application. |
-| 8 | Execute normally or produce a terminal result. | Tagged result. | Unchanged. |
-| 9 | Perform applicable guest-visible termination procedures. | CRT cleanup inside guest execution. The legacy stream drain after a returned or exited run. | Guest termination roots of provider images, only where the terminal outcome permits. |
-| 10 | Retire host and guest resources. | Invocation and stack retire. Descriptors are released. Close runs `ProcessImage::retire`, then destroys owners. | Unchanged order, extended over every occurrence. |
+| 8 | Execute until a guest termination request or another terminal condition. | Guest code runs under one admitted invocation. | Unchanged. |
+| 9 | Perform applicable guest-visible termination procedures, before the final result is published. | CRT `exit` and `_cexit` dispatch registered handlers under the pending invocation. Nothing else does. | Future loader-controlled procedures belong here, under an explicitly admitted contract. **Deferred.** |
+| 10 | Publish the final terminal result, propagate it and retire the invocation. | The entry or a terminal service publishes one tagged result. Generated and native frames propagate it. `leaveInvocation` retires the invocation and stack. | Unchanged. No new execution-result type. |
+| 11 | Retire host resources. | The native stream drain, descriptor release, state publication. Close runs `ProcessImage::retire`, then destroys owners. | The same order, extended over every occurrence. No guest code. |
 
 This is a conceptual sequence. The constraints below are what the contracts require.
+
+### Termination responsibilities
+
+Six responsibilities are distinct.
+
+| # | Responsibility | Owner | Current behavior |
+| --- | --- | --- | --- |
+| 1 | **A guest termination request.** | Guest code, through a service or by returning from the original entry. | `ExitProcess`, CRT `exit`, `abort`, `_amsg_exit`, or a return from the entry. |
+| 2 | **Applicable guest-visible termination procedures.** | The runtime or platform semantics that define them. | CRT `exit` and `_cexit` dispatch registered handlers. No other procedure exists. |
+| 3 | **Publication of the final terminal execution result.** | Core, through the entry or a terminal service. | One result per run. `publishTerminalResult` succeeds only while the execution has no result. |
+| 4 | **Propagation through existing execution boundaries.** | Generated code and native adapters. | Each checks the result before a guest continuation, a later callback or a later effect. |
+| 5 | **Invocation retirement.** | Core. | `leaveInvocation` after the entry thunk returns. |
+| 6 | **Host resource retirement.** | Managed process composition and each resource owner. | Native stream drain, descriptor release, state publication, then close. |
+
+These are responsibilities. They are not a universally prescribed Windows event sequence. Which procedures a request triggers, and in what order, belongs to the selected Windows and runtime semantics.
+
+**A published terminal result ends guest execution.** Once Forge publishes a terminal execution result:
+
+- Guest continuations stop.
+- The result propagates through the enclosing translated and native frames.
+- The admitted invocation is retired.
+- Host resource cleanup may continue.
+- Retained guest state does not grant permission to resume execution.
+
+This is the established EXEC contract, and this specification introduces no exception to it. [Cleanup and continuation admission](research/guest-execution-state-research.md#7-cleanup-and-continuation-admission) It is enforced today: every service that dispatches a guest callback or publishes a result first validates a pending execution through `checkPendingExecution`, which fails once a result exists. [Core execution](../runtime/src/core/process.cpp)
+
+Guest-visible termination procedures therefore run **before** final publication, or not at all. The existing operations divide as follows, and none of them changes.
+
+| Operation | Guest-visible procedures | Publication |
+| --- | --- | --- |
+| `ExitProcess` | None. | Publishes `FORGE_RT_EXIT_PROCESS` with the DWORD at the call. |
+| CRT `exit` | Registered handlers, newest first, each under the pending invocation. | Publishes `FORGE_RT_EXIT_PROCESS` after the last handler returns normally. |
+| `_cexit` | The same handlers. | None. It returns to the guest. |
+| A returning guest callback | The callback itself. | None. The dispatcher validates the return and the service continues. |
+| A terminal guest callback | The callback's own terminal action. | The result that action published stands. The dispatch loop stops. `exit` publishes no second result. |
+| Return from the original entry | None. | The entry publishes `FORGE_RT_RETURNED` with RAX. |
+| `abort`, `_amsg_exit` | None. Registered handlers are skipped. | Each publishes its exit code. |
+| A guest fault or unsupported outcome | None. | The fault or unsupported result. Earlier effects remain. Later ones do not run. |
+
+Two host operations follow publication and are not guest execution.
+
+- **Native stream cleanup.** After the invocation is retired, for a returned or exited run, the runtime writes pending legacy stream bytes natively and then releases the captured descriptors. It executes no guest code. It does not establish a mechanism for executing guest code after a result. [Managed run](../runtime/src/managed_process.cpp)
+- **Process close and resource retirement.** Close releases the occurrence. Stored registrations are released, not delivered.
+
+**Future loader-controlled termination procedures. Proposed, Deferred.** Where the selected Windows semantics require a loader-controlled termination procedure, such as a provider image's termination root, it executes under an explicitly admitted execution contract before the final terminal result is published. It is reached from the path that handles the termination request, as CRT `exit` reaches its handlers today. Which requests trigger such procedures, in which order, and what a failure inside one means are **Needs evidence** and belong to the reference-qualified second RTP.4a slice.
 
 ### Ordering constraints
 
 - **No guest code runs during registration.** Registration holds the lifecycle lock and has no admitted invocation. **Current.**
-- **Guest initialization roots run inside the admitted run.** They run on the primary guest thread, before the original entry, under the same checked memory and tagged-result propagation as any guest code. **Proposed.** The roots and their order are resolved in the plan and emitted in the artifact's entry path. No runtime dispatcher enumerates providers.
-- **Dependencies initialize before their dependents.** The exact order, the position of TLS callbacks relative to a DLL entry, and the result of a failed attach are loader semantics of the selected profile. **Needs evidence:** a Windows reference before any such root is admitted.
-- **Guest termination runs only where guest execution may continue.** After a normal return or a guest-requested exit, applicable guest-visible termination procedures run. After a fault, an unsupported result or a runtime failure, none run. The current stream drain already follows this rule. [Managed run](../runtime/src/managed_process.cpp)
+- **Guest initialization roots run inside the admitted run.** They run on the primary guest thread, before the original entry, under the same checked memory and tagged-result propagation as any guest code. **Proposed, Deferred.** The roots and their order are resolved in the plan and emitted in the artifact's entry path. No runtime dispatcher enumerates providers.
+- **Dependencies initialize before their dependents.** The exact order and the position of TLS callbacks relative to a DLL entry are loader semantics of the selected profile. **Needs evidence:** a Windows reference before any such root is admitted.
+- **Guest-visible termination procedures precede final publication.** **Current** for CRT `exit`.
+- **No guest execution follows publication.** **Current.** No exception is introduced.
+- **Invocation retirement precedes host resource retirement.** **Current.**
 - **Mappings retire before backing.** Close clears reservations and thread records, and drops the instance borrows, while storage is still live. **Current.**
+
+### Initialization outcomes
+
+Five outcomes are distinct. Only the first is a host rollback.
+
+| Outcome | Classification | Rule |
+| --- | --- | --- |
+| **Host registration or construction failure** | A native status. The process stays `Created` and retryable. | Host acquisition rollback: the staged candidate is destroyed with its registrations and captured descriptors. No guest code has run, so nothing guest-visible exists to undo. **Current.** |
+| **A DLL initialization routine reports failure through its normal ABI** | A normally returning guest call that returns a failure value. | It is not a guest fault and is never classified as one automatically. What follows is guest-visible loader semantics: whether process start fails, which routines are then called, and what the process result is. **Needs evidence.** Second RTP.4a slice. |
+| **A guest fault during initialization** | The existing fault result. | Published and propagated as any fault. No later root and no original entry runs. |
+| **An unsupported execution outcome** | The existing unsupported result. | Published and propagated. It is not converted to a fault or to success. |
+| **A guest-requested process termination during initialization** | The existing result of the terminal service the guest called. | That service's existing behavior applies. The original entry is not entered. |
+
+No new execution-result type is introduced. How a reported attach failure maps onto the existing result kinds is decided with its Windows reference.
+
+**Host acquisition rollback is not guest-visible loader cleanup.** Destroying host resources cannot undo guest initialization effects: writes to shared guest memory, registrations in another runtime occurrence, output already written, or platform state already changed. Where the selected semantics require cleanup after a failed attach, for example notifying images that were already initialized, that cleanup is a guest-visible procedure. It needs an admitted execution contract and runs before final publication. The exact Windows attach-failure, detach and loader cleanup semantics are left to the reference-qualified second RTP.4a slice.
 
 ### Distinct events
 
@@ -551,9 +676,10 @@ This is a conceptual sequence. The constraints below are what the contracts requ
 | TLS callbacks | Guest | Separate roots with their own signature and admission. **Deferred.** Static TLS is rejected today. |
 | CRT startup | Guest | Ordinary translated code of the application or provider image. It is not a Forge lifecycle step. |
 | Runtime-specific registration | Guest call into a provider | `_onexit` and similar. State belongs to the runtime occurrence. |
-| Normal guest termination | Guest | `exit`, `_cexit` and return from the entry are different operations with different effects. |
-| Failure before process publication | Host | The staged candidate is destroyed with its registrations and captured descriptors. The process stays `Created` and retryable. **Current.** |
-| Failure during initialization | Guest outcome | A terminal result of the run. Guest effects already made remain. Host retirement proceeds as for any terminal result. It is not a host rollback. |
+| Guest termination request | Guest | `ExitProcess`, `exit`, `abort`, `_amsg_exit` and a return from the entry are different operations with different procedures. `_cexit` runs procedures and is not a termination request. |
+| Failure before process publication | Host | Host acquisition rollback. The process stays `Created` and retryable. **Current.** |
+| Outcome during initialization | Guest | One of the four guest [initialization outcomes](#initialization-outcomes). Never a host rollback. |
+| Final result publication | Core | Ends guest execution for the run. |
 | Host-side retirement | Host | Releases storage and registrations. Calls no guest code. |
 
 ### Obligations for partially initialized compositions
@@ -562,6 +688,7 @@ This is a conceptual sequence. The constraints below are what the contracts requ
 - A native runtime occurrence releases its own state in its destructor without invoking guest code. Stored registrations are released, not delivered. **Current** for `TerminationRegistry`.
 - **A host cleanup obligation must remain fulfillable when guest execution cannot safely continue.** A provider must therefore be able to release every resource it owns, including detached batches and active tables, without running a guest callback. A component whose only release path executes guest callbacks is not admissible as a native provider.
 - Host destruction never invokes arbitrary guest cleanup code.
+- A partially initialized guest composition is not repaired by the host. Its guest-visible state is what the guest code made it, and the run ends with one of the outcomes above.
 
 ### Quiescence
 
@@ -577,11 +704,43 @@ Five assessments stay distinct. Each has its own evidence and its own statuses.
 | --- | --- | --- | --- |
 | **1. Artifact identity and integrity** | Are these the exact bytes, or the exact source and build inputs? | Digests, source revision, ordered patches, configuration, toolchain identity. | Anything about behavior. |
 | **2. Technical admission** | Can Forge represent, translate and compose it under the existing contracts? | Compiler admission and composition validation. | Behavioral compatibility. |
-| **3. Behavioral qualification** | Does it match the selected contract, for the effects compared? | Retained observations bound to exact revisions and configurations. | Permission to distribute. |
+| **3. Behavioral assessment** | Does it match the required contract, for the effects compared? | Retained observations bound to exact revisions and configurations. | Permission to distribute. |
 | **4. Native-code trust** | May this native code run with host-process privileges? | An explicit decision naming the artifact. | Technical admission or qualification. |
 | **5. Licensing and distribution rights** | May this artifact be used, transformed or distributed in the intended way? | File-level notices, dependency licenses and a disposition per intended activity. | Any technical property. |
 
 An artifact can be technically representable without being officially qualified. A behaviorally matching artifact is not necessarily authorized for distribution.
+
+### Behavioral assessment
+
+A behavioral assessment is made for a provider artifact against one required contract, its effects and its scope. It has three outcomes.
+
+| Assessment | Meaning | Consequence |
+| --- | --- | --- |
+| **Qualified** | Sufficient supporting evidence for the declared contract, effects and scope. | Eligible as a default for that contract and scope. |
+| **Unqualified** | The available evidence is insufficient to establish compatibility. Nothing contradicts it. | Not a default. Selectable only under an explicit acceptance. |
+| **Incompatible** | The available evidence establishes a relevant contradiction with the required contract. | Rejected for that contract. No acceptance applies. |
+
+- The assessment is per contract. A provider that is incompatible with one contract can be unqualified or qualified for another whose requirements are established independently.
+- Unknown and contradicted are different states. Missing evidence is never recorded as a contradiction, and a contradiction is never recorded as missing evidence.
+- A contradiction is relevant when it concerns an effect the required contract includes. RTP.2a's raw musl `strcmp` contradicts the measured exact-return legacy MSVCRT profile. It does not contradict a contract that requires only the sign of the result.
+- Establishing which contract the application requires is a separate question from selecting an artifact. Where the binary and the evidence do not decide, the requirement is ambiguous until an explicit statement of the required contract is recorded.
+
+### Acceptance of unqualified behavior
+
+**Proposed.** A technically admissible but unqualified user-supplied provider remains selectable through an explicit acceptance. The acceptance names the provider artifact and the contract, and it is recorded in the plan and in provenance metadata. It accepts incomplete evidence. It establishes nothing else.
+
+An acceptance must not:
+
+- Override technical admission.
+- Conceal a missing capability.
+- Merge incompatible ownership domains, or split a shared one.
+- Disregard native-code trust requirements.
+- Convert a known semantic incompatibility into qualification.
+- Establish licensing or distribution permission.
+
+A provider demonstrated to be incompatible with a required contract is rejected for that contract. A deliberate semantic override, or an experimental compatibility transformation that changes the contract an application receives, would need its own policy and an explicit description of the changed contract. That capability is not introduced.
+
+### Sourcing and rights
 
 **Sourcing.** Qualified open-source implementations are the supported default route (A3). Explicitly supplied alternatives stay representable (A6), including original proprietary runtime binaries where the user has the necessary rights. This document neither certifies nor categorically prohibits Microsoft runtime translation. [Microsoft-specific route](research/runtime-component-sourcing/provider-walkthrough.md#microsoft-specific-route-stays-open) · [Distribution policy](licensing.md#third-party-runtime-source-and-distribution)
 
@@ -596,13 +755,16 @@ An artifact can be technically representable without being officially qualified.
 
 Translation does not erase an input's license. Generated code is traced back to its source closure. [Generated artifacts](licensing.md#generated-artifacts)
 
-**Evidence.** Provider qualification uses the existing model and adds no framework. [Evidence model](research/evidence-revisions.md)
+### Evidence
+
+Provider qualification uses the existing model and adds no framework. [Evidence model](research/evidence-revisions.md) Six questions stay separate: historical evidence integrity, current applicability, behavioral assessment, technical admission, native-code trust, and rights. An answer to one is never an answer to another.
 
 - Bind each observation to exact revisions and configurations, including source, dependency, compiler and build configuration identities.
 - Preserve historical receipts. Never rewrite one to satisfy a later check.
-- Identify source changes that affect applicability. `unchanged` and `requalified` are necessary for applying an observation and are not sufficient for current qualification.
+- Identify source changes that affect applicability. `unchanged` and `requalified` are identity comparisons. They are necessary for applying an observation and are not new behavioral evidence.
 - Require a new observation for requalification.
 - Record unexecuted stages and unsupported behavior as such.
+- State which effects an observation compared. An effect that was not compared is unqualified, not qualified.
 - Keep Windows, Wine and Darwin observations distinct. Translating Wine preserves Wine's behavior.
 
 ## Composition walkthroughs
@@ -618,12 +780,15 @@ These are specification exercises over real repository mechanisms and retained e
 | Import identity | The PE reader relates each IAT slot to `msvcrt.dll` and its symbol. | Guest contracts in the legacy MSVCRT family. |
 | Selection | `findService` matches the normalized DLL and exact name against `services`. | The only provider is Forge's native runtime. There is nothing to choose. |
 | Admission | `validateEagerImports` accepts each slot because a binding exists. Recovery proves each `_onexit` argument and its registration origin. | Technical admission. |
-| Binding | Call sites lower to `forge_rt_msvcrt_onexit`, `forge_rt_msvcrt_exit` and the generated dispatcher. | Disposition: qualified native service. |
+| Binding | Call sites lower to `forge_rt_msvcrt_onexit`, `forge_rt_msvcrt_exit` and the generated dispatcher. | Callable target: native compatibility service. |
 | State | Registration stores `{site, target}` in `WindowsProcessState::termination`. | One runtime occurrence. One termination domain. No image occurrence for the provider. |
-| Execution | `exit` pops and dispatches each handler, tests the result after each, then publishes `FORGE_RT_EXIT_PROCESS`. | The terminal-outcome contract above. |
-| Retirement | Close destroys the occurrence. Stored registrations are released without guest calls. | Host retirement. |
+| Termination request | The guest calls `exit`. | A guest termination request. |
+| Termination procedures | `exit` pops and dispatches each handler under the pending invocation and tests the result after each. | Guest-visible termination procedures, before publication. |
+| Publication | After the last handler returns, `exit` publishes `FORGE_RT_EXIT_PROCESS`. Generated callers propagate it and the invocation is retired. | The final terminal result. No guest code runs after it. |
+| Retirement | Descriptors are released and the state is published. Close destroys the occurrence. Stored registrations are released without guest calls. | Host resource retirement. |
 
 **Implemented validation:** every step. [Executable tests](../tests/integration/test_executable.py) · [Termination references](../tests/differential/fixtures/startup/termination/README.md)
+**Data.** This input imports no CRT data cell. An input that does, such as `crt-argument-heap.exe` with `_acmdln`, `__initenv`, `_fmode` and `_commode`, binds each as provider-owned guest-visible storage through `crtDataExport`. [Fixture generator](../tests/fixtures/generate.py)
 **Proposed behavior:** none. The architecture adds only names for what exists. No indirection, manifest or behavior change is introduced.
 
 ### Composition B — Preserved embedded runtime code
@@ -646,7 +811,7 @@ The musl body is reached by a direct call inside the image. Recovery validates i
 | Coherent ownership boundary | The three functions plus one allocation domain, one lock domain, the callback contract and a retirement contract. Selecting by symbol cannot establish this. |
 | Dependencies | `calloc`, `realloc`, `free`, `_lock`, `_unlock`. The catalogue binds `calloc` and `free`. It has no `realloc`, `_lock` or `_unlock`, and none of the three table functions. An equal name does not establish the required allocation policy. |
 | Guest storage requirements | The caller allocates `_onexit_table_t` under its producer ABI and may take its address. Canonical guest storage is authoritative unless every admitted caller is shown to use only the API bridge. |
-| Callback and terminal effects | Callbacks have the exact type `int (__cdecl *)(void)`. A terminal callback outcome must stop dispatch and release the detached batch once. The source loop cannot. |
+| Callback and terminal effects | Callbacks have the exact type `int (__cdecl *)(void)`. A terminal callback outcome is a published result: dispatch must stop, no further guest callback may run, and the detached batch is released once. The source loop cannot do this. |
 | Why unrestricted substitution is rejected | Windows executes registrations made during dispatch in the current drain. MinGW and Wine defer them. Two same-table nested cases fault on the measured Windows runtime and return normally in MinGW and Wine. |
 | Remaining prerequisites for a narrower integration | A concrete consumer and its profile. An admitted retained callback identity for table callbacks. A domain-qualified allocate, grow and release path. A lock-domain decision. An effect-aware dispatch adaptation. A release path that runs no guest code. A decision on guest versus native-private table storage. |
 
@@ -660,41 +825,55 @@ The musl body is reached by a direct call inside the image. Recovery validates i
 | Concern | Occurrence R1: native legacy MSVCRT | Occurrence R2: runtime embedded in `Plugin.dll` |
 | --- | --- | --- |
 | Implementation | Forge's native adapters (form A). | Translated guest code of the plugin image (form B inside form C). |
+| Why it is a separate occurrence | The original composition: `App.exe` resolves `msvcrt.dll`. | The original composition: the plugin carries its own runtime code and data. |
+| Identity needed | None beyond today's single implied occurrence. | The plugin's image occurrence and its memory. An explicit identity is needed only if something must refer to R2 as a unit, such as a loader-controlled termination obligation. |
 | Allocation | CRT policy and `heapUsage`. Core heap blocks. | The embedded allocator's own structures in guest memory, over whatever platform services it calls. |
 | Error state | The `crtErrno` cell returned by `_errno`. | A location inside the plugin's own data or TLS. |
-| Lifecycle | `TerminationRegistry`, drained by `exit` or `_cexit`. | The embedded runtime's own tables, drained by the plugin's termination root. |
+| Termination procedures | `TerminationRegistry`, dispatched by `exit` or `_cexit` before publication. | The embedded runtime's own tables. Draining them at process exit is a loader-controlled termination procedure. It would run before final publication under an admitted contract. It is not admitted today. |
 | Windows last error | Shared platform thread cell. | The same cell. |
 
-- **Implementation sharing differs from state sharing.** If a second plugin embedded the same runtime bytes, the two image occurrences would share immutable bytes and nothing else. Each has private writable backing, so each has its own heap, errno and exit table. No mechanism is needed to keep them apart. A mechanism would be needed to merge them, and none is offered.
-- **Allocation isolation.** A block from R1 passed to R2's `free` is a cross-domain release. It is a defect of the guest program on Windows too. Forge neither repairs nor creates it. Forge must not manufacture the defect either: recognizing the plugin's embedded `malloc` and rebinding it to R1's would merge two domains the guest keeps apart.
-- **Legitimate sharing.** If `Plugin.dll` instead imported `msvcrt.dll`, it would share R1 with the application, and one allocation domain would be correct.
-- **Two native occurrences.** If two modules required different native runtime families, `WindowsProcessState` would need its CRT members once per occurrence. No consumer exists. The split is not made now.
+- **Implementation sharing differs from state sharing.** If a second plugin embedded the same runtime bytes, the two image occurrences would share immutable bytes and nothing else. Each has private writable backing, so each has its own heap, errno and exit table. Identical image content does not make them one occurrence.
+- **Allocation isolation.** A block from R1 passed to R2's `free` is a cross-domain release. It is a defect of the guest program on Windows too. Forge neither repairs nor creates it.
+- **No merge.** Recognizing the plugin's embedded `malloc` and rebinding it to R1's would merge two runtime domains the guest keeps apart. It is not done, whichever implementation is selected for R1.
+- **Legitimate sharing.** If `Plugin.dll` instead imported `msvcrt.dll`, the original composition would give it and the application one CRT instance. They would share R1, and one allocation domain would be correct. Blocks, FILE objects and runtime handles can then cross between the two images.
+- **No split by selection.** In that shared case, a configuration that selects one provider for `App.exe`'s `msvcrt.dll` imports and another for `Plugin.dll`'s would split R1. It is rejected as a composition conflict. Neither importer receives a private copy of the state.
+- **Two native occurrences.** If the original composition required two native runtime families, `WindowsProcessState` would need its CRT members once per occurrence. No consumer exists. The split is not made now.
 
 **Implemented validation:** exclusive writable backing per occurrence, for one image.
-**Proposed behavior:** domain assignment in the plan and rejection of mixed ownership.
-**Current blockers:** `ENTRY_DLL`. No multi-image composition. No DLL initialization or termination roots. No platform heap or virtual-memory allocation services for an embedded allocator to call.
+**Proposed behavior:** occurrence structure derived from the original composition, domain assignment in the plan, and rejection of mixed ownership, of merges and of selection-induced splits.
+**Current blockers:** `ENTRY_DLL`. No multi-image composition. No DLL initialization roots or loader-controlled termination procedures. No platform heap or virtual-memory allocation services for an embedded allocator to call.
 
 ### Composition E — Explicit external provider
 
-**Model.** A user selects the pinned musl `strcmp` component DLL of RTP.1a for a module the application imports, using the [illustrative configuration](#illustrative-configuration). The artifact is real: Windows AMD64 PE32+, SHA-256 `01929d3988b7b497764a063405dec02cbda0fefe53fd60f4888ff69b12b78941`, one export `strcmp`, no imports, no automatic initialization roots. [External evidence](research/runtime-component-sourcing/external-evidence.json)
+**Model.** A user supplies the pinned musl `strcmp` component DLL of RTP.1a through the [illustrative configuration](#illustrative-configuration). The artifact is real: Windows AMD64 PE32+, SHA-256 `01929d3988b7b497764a063405dec02cbda0fefe53fd60f4888ff69b12b78941`, one export `strcmp`, no imports, no automatic initialization roots. [External evidence](research/runtime-component-sourcing/external-evidence.json)
+
+The structural checks are the same whichever requirement the artifact is selected for.
 
 | Check | What is compared | Result for this artifact |
 | --- | --- | --- |
 | Artifact identity | The supplied bytes against the selection's digest. | Must match. A mismatch is a conflict, not a search for another file. |
-| Module identity | The module name the importer spells against the selection's scope. | Explicit: the selection names the module. |
-| Guest architecture | Observed machine and format against the application's. | AMD64 PE32+. Compatible. |
-| Exports | Each imported symbol or ordinal against the artifact's export table, with function or data kind. | `strcmp` is present. Any other symbol imported from that module is a missing export. |
+| Module identity | The module name the importers spell against the selection's requirement. | Explicit: the selection names the module. |
+| Guest architecture | Observed machine and format against the application's. | AMD64 PE32+. Compatible. This is not evidence of the export's calling convention. |
+| Exports | Each imported symbol or ordinal against the artifact's export table, with function or data kind. | `strcmp` is present as a function. Any other symbol imported from that module is a missing export. |
 | Dependencies | The artifact's own imports, resolved recursively. | None. |
 | Roots | Entry point, TLS directory, exception records. | No initialization roots. |
-| Capabilities | Multi-image binding. Instruction and control-flow admission of the reachable body. Any callbacks, FP state or loader events it needs. | Needs multi-image binding only. |
-| Ownership | The state domains the exports touch. | None. A stateless leaf that declares that limited scope. |
-| Behavioral qualification | The selected contract's compared effects. | Not qualified. Raw musl differs from the legacy MSVCRT result profile. It is admissible only with an explicit acceptance, and stays recorded as unqualified. |
+| Capabilities | Multi-image binding. Instruction, control-flow and ABI admission of the reachable body. Any callbacks, FP state or loader events it needs. | Needs multi-image binding only. |
+| Runtime occurrence and ownership | The occurrence the requirement belongs to in the original composition, and the state domains the exports touch. | A stateless leaf that declares that limited scope. It owns no domain, so it neither splits nor merges an occurrence. |
 | Rights | Notices and disposition for the intended activity. | The musl notice is recorded. Distribution is assessed separately. |
 
-Had the user selected this artifact for `msvcrt.dll` at module scope, validation would fail: the application's other `msvcrt.dll` imports have no export in a one-export DLL. A per-symbol override would have to pass the stateless test and the behavioral acceptance above.
+The behavioral assessment depends on the requirement. Selecting the artifact does not decide what the application requires.
 
-**Implemented validation:** PE inspection of machine, imports and exports through `forge inspect`. Search-order and ambiguity reporting.
-**Proposed behavior:** every check in the table as a composition validation.
+| Requirement | What the application requires | Assessment of this artifact | Outcome |
+| --- | --- | --- | --- |
+| `msvcrt.dll!strcmp` of the measured legacy runtime | The exact-return profile of RTP.2a's Contract A: the result is −1, 0 or 1. | **Incompatible.** The raw result differs from the Windows result in 64,797 of 65,590 retained cases. [RTP.2a decision](research/runtime-leaf-qualification.md#decision) | Rejected for this contract. An acceptance of unqualified behavior does not apply, because the evidence is a contradiction and not a gap. |
+| `strings.dll!strcmp`, an application-private module, where the required contract is not yet established | Unknown. It is not inherited from the MSVCRT conclusion. The original `strings.dll`, where available, is the reference. Otherwise an explicit statement of the required contract is recorded. | None can be made. | Reported as an ambiguous requirement. Selecting the artifact does not resolve it. |
+| `strings.dll!strcmp`, with a recorded sign-only contract | The sign of the unsigned-byte comparison of two NUL-terminated strings. | **Unqualified.** The source's sign agreement comes from host and source-level comparisons. As a provider image the artifact has not been executed through Forge, and its access order and fault behavior there are unobserved. | Admissible only with an explicit acceptance. Recorded as unqualified. |
+| `strings.dll!strcmp`, with a recorded exact-return contract | The result is −1, 0 or 1. | **Incompatible**, by the same evidence as the first row. | Rejected for this contract. |
+
+Two structural points apply to the first row as well. Selected for all of `msvcrt.dll`, the artifact fails on missing exports: the application's other `msvcrt.dll` imports have no export in a one-export DLL. Selected for `strcmp` alone, it would be a per-symbol override, which is deferred. [U6](#tradeoffs-and-recommended-resolutions)
+
+**Implemented validation:** PE inspection of machine, imports and exports through `forge inspect`. Search-order and ambiguity reporting. The behavioral evidence is retained research, not a Forge admission result.
+**Proposed behavior:** every check in the first table as a composition validation, and the three-way behavioral assessment.
 **Exact current execution blockers:** `validateEntry` rejects a DLL with `ENTRY_DLL`. A recovered group borrows one analyzed image. The artifact describes one image at one base. Registration accepts one artifact per process. No provider selection input exists. Import slots bind only to the catalogue or the four CRT cells.
 
 ### Composition F — Contradictory selection
@@ -704,53 +883,99 @@ Each row is a deterministic rejection before publication. None triggers a fallba
 | Contradiction | Rejection | Implemented or proposed |
 | --- | --- | --- |
 | Wrong guest architecture | The artifact's machine differs from the requirement's. The real ARM64 PE that exports `strcmp` (SHA-256 `959e6c45ed6a02c1016d16ce284be6bda999f782467200dc8e0024aa11e31f92`) cannot satisfy an x64 requirement. | **Implemented** as inspection: an incompatible file in the winning directory is reported as `incompatible`. **Proposed** as a provider rejection. |
-| Missing export | A required symbol or ordinal is absent from the selected artifact. | **Proposed.** Inspection reads exports. It does not bind them. |
-| Incompatible ABI | The required function or data kind, calling convention or layout differs from what the provider offers. | **Implemented** for native adapters: the catalogue rejects unsupported value types and conventions. **Proposed** for guest exports. |
+| Missing export | A required symbol or ordinal is absent from the selected artifact, or it is present with the wrong kind: a function where data is required, or the reverse. | **Proposed.** Inspection reads exports. It does not bind them. |
+| Incompatible ABI | The required calling convention or layout differs from what the provider offers. A matching machine field and export name do not settle this. | **Implemented** for native adapters: the catalogue rejects unsupported value types and conventions. **Proposed** for guest exports. |
 | Conflicting state owners | Two selections claim one domain, or one family is split across owners. | **Proposed.** RTP.2b's metadata validator models the rule. It is research material, not a resolver. [Modeled cases](research/runtime-stateful-qualification/composition-results.json) |
+| Selections that split a shared runtime occurrence | Two importers share one occurrence in the original composition, and the configuration selects a different provider for each. | **Proposed.** Composition conflict. No state is duplicated. |
 | Unsatisfied required capability | The provider needs a capability Forge lacks: DLL lifting, a callback signature, FP state, a loader event. | **Implemented** for each individual gate, for example `ENTRY_DLL` and `unsupportedType`. **Proposed** as a composition diagnostic that names provider and capability together. |
+| Demonstrated behavioral incompatibility | Retained evidence contradicts the required contract. Raw musl `strcmp` selected for the exact-return legacy MSVCRT profile is the example. | **Proposed.** Rejected for that contract. An acceptance of unqualified behavior cannot override it. |
+| Unqualified behavior without acceptance | The evidence is insufficient and the configuration records no acceptance. | **Proposed.** Rejected, with the missing evidence named. |
 | Explicit selection cannot satisfy the observed contract | The selected provider fails any check above. | **Proposed.** The conflict is reported with the observed requirement and the selection. No other implementation is tried. |
-| Untrusted native adapter | Externally supplied native code without an explicit trust decision for that artifact. | **Proposed.** No external native adapter can be composed into a managed process today. |
+| Untrusted native adapter | Externally supplied native code without an explicit trust decision for that artifact. An acceptance of unqualified behavior is not a trust decision. | **Proposed.** No external native adapter can be composed into a managed process today. |
 
 ## Initial implementation boundary
 
-**Proposed.** The smallest useful production slice is one application image plus one bounded additional guest image, with explicit function and data bindings between them. It is the scope of RTP.4a.
+**Proposed.** The smallest useful production slice is one application image plus one bounded additional guest image, with explicit function and data bindings between them: one process, one authoritative address space, two image occurrences. It is the scope of RTP.4a, and it stays dependent on the existing foundational prerequisites, including MEM.4.
 
 The sequence follows the order the evidence supports.
 
 1. Preserve the native service catalogue and every current behavior. Existing fixtures and references are the regression baseline.
-2. Introduce only the identity and composition concepts this consumer needs: image occurrence, per-slot disposition, and artifact identity in the plan. Profile, family and domain identities stay implicit.
+2. Introduce only the identity and composition concepts this consumer needs: image content, image occurrence, the callable or data target of each imported requirement, and artifact identity in the plan. Profile, family, runtime occurrence and domain identities stay implicit.
 3. Enable one bounded additional guest image.
 4. Support explicitly required function and data bindings. No ordinal-only, forwarder or API-set resolution.
 5. Preserve process, image and runtime ownership. One `LoadedProcess`, one artifact, one registration.
-6. Qualify establishment, failure rollback and retirement for the admitted subset.
+6. Qualify establishment, host acquisition rollback and retirement for the admitted subset.
 7. Execute the original application entry path against the composition.
 
 ### The first additional image
 
 The first image should be a small original, purpose-built, permissively licensed test provider, not a CRT. A CRT brings initialization, TLS, heap, locale and stream dependencies that would hide the binding and identity defects this slice exists to expose. The RTP.2 candidates are rejected or deferred and are not used to justify a framework.
 
-**Proposed fixture: `provider-pair`.** Two SDK-free assembly sources under `tests/fixtures/`, Forge-authored under the project license, built by the existing generator, which already links DLLs with `lld-link`. [Fixture generator](../tests/fixtures/generate.py)
+**Proposed fixture: `provider-pair`.** Two SDK-free assembly sources under `tests/fixtures/`, Forge-authored under the project license, built by the existing generator, which already links DLLs with `lld-link`. [Fixture generator](../tests/fixtures/generate.py) The fixture is a proposal. It is not authored in this change.
 
-| Element | Content | Defect it exposes |
+| Element | Content |
+| --- | --- |
+| `ForgeProvider.dll` | No entry point. No imports. Preferred base equal to the application's. |
+| `provider_total` | A writable exported DWORD in provider data. |
+| `provider_total_ref` | An initialized eight-byte pointer in provider data whose value is the address of `provider_total`. It is not formed by code. It requires one genuine `IMAGE_REL_BASED_DIR64` base relocation. |
+| `provider_add(value)` | Loads the pointer from `provider_total_ref`, adds `value` through it and returns the sum. The provider's write therefore depends on the relocated pointer. |
+| `provider_ref()` | Returns the pointer value loaded from `provider_total_ref`. |
+| `provider_self()` | Returns the address of `provider_add`, formed RIP-relative. |
+| `provider-app.exe` | Linked at the shared preferred base and not relocatable. Imports the three functions and the data export. |
+
+The application performs these steps and exits through `ExitProcess`. Each failed check exits with its own nonzero code. The expected successful exit status is 42.
+
+1. Compare `provider_ref()` with the value in its `provider_total` import slot. The relocated pointer and the slot must name the same storage.
+2. Compare the value in its `provider_add` import slot with `provider_self()`.
+3. Report the three observed addresses through the existing standard-output service, so a harness can record them.
+4. Store 40 to `provider_total` directly through the data slot.
+5. Call `provider_add(2)` and require the returned sum to be 42.
+6. Read `provider_total` directly through the data slot and require 42.
+7. Exit with the value read.
+
+The address checks precede the first write, so an unrelocated pointer is detected before anything is written through it.
+
+| Defect | How the fixture exposes it |
+| --- | --- |
+| **State duplication** | A provider copy and an importer copy of `provider_total` yield 40 or 2 at steps 5 and 6, not 42. |
+| **Missing relocation** | `provider_total_ref` still holds the preferred-base address. Step 1 fails. |
+| **Incorrect relocation** | The pointer holds another address. Step 1 fails. |
+| **Duplicate relocation** | The delta is applied twice. Step 1 fails. |
+| **Unrelocated or misplaced code** | RIP-relative code alone would pass at any base. It does not establish relocation processing. Steps 1 and 5 depend on the relocated data pointer instead. |
+| **Missing image-qualified targets, wrong guest context across images** | The cross-image call at step 5. |
+| **Fabricated or native-derived function address** | Step 2. |
+
+### What the reference and Forge tests must establish
+
+| Requirement | Windows and Wine reference | Forge |
 | --- | --- | --- |
-| `ForgeProvider.dll` | No entry point. No imports. One writable exported DWORD `provider_total`. A function `provider_add(value)` that adds to `provider_total` and returns the sum. A function `provider_self()` that returns the address of `provider_add`. | — |
-| `provider-app.exe` | Imports the two functions and the data export. Stores 40 to `provider_total` through its data slot. Calls `provider_add(2)`. Reads `provider_total` through the slot. Compares its IAT value for `provider_add` with `provider_self()`. Exits through `ExitProcess` with the value read, or a distinct code per failed check. Expected exit status 42. | — |
-| Shared mutable exported object | The application writes it directly. The provider updates it. The application reads it directly. | **State duplication.** A provider copy and an importer copy would yield 40 or 2, not 42. |
-| Cross-image call | Windows x64 call through an IAT slot into another image. | Missing image-qualified targets. Wrong guest context across images. |
-| Function address identity | IAT value against the provider's own RIP-relative address. | A fabricated or native-derived function address. |
-| Rebasing | Both images share one preferred base, so the provider must be placed elsewhere. | Unapplied relocations. Base-dependent code specialized to the wrong base. |
+| **A deterministic requirement to rebase** | Both PE headers carry the same preferred base, their image ranges overlap, and the application is not relocatable. The provider therefore cannot load at its preferred base under any loader. Checked from the PE headers before the run. | The same header check. The plan must place the provider at a disjoint guest base. |
+| **The actual selected guest bases** | The harness subtracts each export's RVA, read from the provider PE, from the addresses the application reports. All three must give one base that differs from the preferred base. The receipt records it. Bases are recorded per environment and are not compared across environments. | The plan's selected bases appear in diagnostics. The reported addresses must equal the selected provider base plus each RVA. |
+| **Presence of the relocation** | PE inspection of the provider: a `IMAGE_REL_BASED_DIR64` entry at the RVA of `provider_total_ref`, whose file value is the preferred base plus the RVA of `provider_total`. | The same inspection, through `forge inspect`. |
+| **Application of the relocation, exactly once** | Step 1 passes. | Step 1 passes at baseline and at O2. |
+| **Correct relocated pointer identity** | The reported pointer equals the reported address of `provider_total`. | The same, and both equal the selected base plus the export RVA. |
+| **Shared mutable storage** | Steps 4 to 6: a direct write, an update through the relocated pointer, a direct read. | The same. |
+| **Correct observable execution results** | Exit status 42 and the reported addresses, with separate Windows and Wine receipts, following the [whole-executable test design](../tests/differential/README.md). | Exit status 42 and matching relations between reported addresses, at baseline and at O2. |
 
-**Reference.** The pair runs unmodified on Windows and under the pinned Wine, with separate receipts, following the [whole-executable test design](../tests/differential/README.md).
+**Negative controls.**
 
-**Negative controls.** A provider without the required export. A provider with stripped relocations at the conflicting base. An ARM64 provider. A provider with an entry point, a TLS directory or an import, which this slice does not admit. A slot whose backing a writable guest mapping aliases. A late registration failure followed by a successful retry on the same process handle. Each must fail before publication or leave the process `Created`, with a diagnostic that identifies the image and slot.
+- A conflicting-base provider with stripped relocations. It cannot be placed. Forge must reject the composition before publication. The references record the loader's refusal.
+- A sensitivity control: a provider whose `provider_total_ref` refers to a private decoy object. It must fail step 1 with that step's exit code on Windows, on Wine and through Forge. This shows the pointer check discriminates.
+- A provider without a required export.
+- An ARM64 provider.
+- A provider with an entry point, a TLS directory or an import, none of which the first slice admits.
+- A slot whose backing a writable guest mapping aliases.
+- A late registration failure followed by a successful retry on the same process handle.
 
-**Excluded from the first slice.** DLL entry points and attach or detach roots. TLS. Provider imports and transitive providers. Cross-image callbacks and indirect cross-image calls. Forwarders, ordinal-only imports and API sets. Any CRT. Any provider selection input: the pair is located by the existing dependency inspection.
+Each Forge negative control must fail before publication, or leave the process `Created`, with a diagnostic that identifies the image and slot.
 
-A second slice adds one DLL entry root with a success and a failure variant. It waits for the Windows reference on attach order and failure results.
+**Excluded from the first slice.** DLL entry points and attach or detach roots. Loader-controlled termination procedures. TLS. Provider imports and transitive providers. Cross-image callbacks and indirect cross-image calls. Forwarders, ordinal-only imports and API sets. Any CRT. Any provider selection input: the pair is located by the existing dependency inspection.
+
+A second slice qualifies DLL initialization and termination separately. It waits for the Windows reference on attach order, attach failure, detach and loader cleanup. [Initialization outcomes](#initialization-outcomes)
 
 ### Interfaces that stay internal
 
-These stay private to the compiler or to managed process composition until a second genuine consumer establishes their generality: the plan's in-memory representation, the image-qualified function identity used by recovery, the per-slot disposition record, the image table of the new artifact version beyond what the runtime must read, and any occurrence or domain identifier. No public provider API, manifest format or registration entry point is part of this slice.
+These stay private to the compiler or to managed process composition until a second genuine consumer establishes their generality: the plan's in-memory representation, the image-qualified function and data identity used by recovery, the per-requirement target record, the image table of the new artifact version beyond what the runtime must read, and any occurrence or domain identifier. No public provider API, manifest format or registration entry point is part of this slice.
 
 ## Architectural decision register
 
@@ -760,45 +985,45 @@ A1–A11 in [accepted direction](#accepted-direction) are not proposals of this 
 
 ### Proposed decisions
 
-Every decision below **requires maintainer approval**. None is an adopted contract.
+Every decision below **requires maintainer approval**. None is an adopted contract, and none is marked accepted by this document.
 
 **P1. Provider selection granularity.**
-- *Direction:* the state domain is the unit of selection. A single operation is selectable only if it passes the stateless test. A guest image is selected whole.
+- *Direction:* the state domain is the unit of selection. A single operation is selectable only if it passes the stateless test. A guest image is selected whole. A selection applies to a runtime occurrence as the original composition defines it.
 - *Evidence:* RTP.2b's ownership closure. RTP.2a's retained `crtStrcmp`.
-- *Alternatives:* selection per import name. Selection per whole library only.
-- *Why not:* per-name selection splits allocator and table families across owners. Whole-library-only selection forbids keeping a Forge leaf where reuse has no benefit (A5).
-- *Consequences:* a composition validator must know each operation's domains. For native services that knowledge sits beside the catalogue rows when the first second provider exists.
+- *Alternatives:* selection per import name. Selection per whole library only. Selection per importer.
+- *Why not:* per-name selection splits allocator and table families across owners. Whole-library-only selection forbids keeping a Forge leaf where reuse has no benefit (A5). Per-importer selection would let configuration split state that importers share.
+- *Consequences:* a composition validator must know each operation's domains and each occurrence's importers.
 
 **P2. Runtime occurrence identity.**
-- *Direction:* a runtime occurrence is a plan-level identity. It is materialized in the live process only when two native occurrences coexist. Embedded guest runtimes never receive one.
+- *Direction:* runtime occurrence identity is independent of provider implementation, provider artifact, image content, image occurrence, state domain and selection scope. The occurrence structure is derived from the original composition. An explicit identifier is materialized only when a concrete consumer needs it to preserve binding, sharing or lifecycle semantics. Guest-owned state stays implicit where ordinary image and memory identity are sufficient. The rule is the same for native and guest-owned occurrences.
 - *Evidence:* `WindowsProcessState` holds exactly one CRT occurrence. Composition D.
-- *Alternatives:* introduce occurrence identifiers in the runtime now. Key state by DLL name.
-- *Why not:* an identifier with one value has no consumer. DLL names do not identify state owners.
-- *Consequences:* the first input with two native runtime families forces a split of `WindowsProcessState`'s CRT members.
+- *Alternatives:* introduce occurrence identifiers in the runtime now. Key state by DLL name. Restrict identifiers to native providers.
+- *Why not:* an identifier with one value has no consumer. DLL names do not identify state owners. A categorical restriction would fail the first guest-owned occurrence that two images share or that carries a loader obligation.
+- *Consequences:* the first composition that needs to tell two occurrences apart introduces the identifier, in whichever form that consumer requires.
 
 **P3. State and allocation-domain ownership.**
-- *Direction:* one authoritative owner per mutable object and release obligation. Core owns backing and mappings. A runtime occurrence owns policy and objects. Mixed ownership needs a qualified transfer contract.
+- *Direction:* one authoritative owner per mutable object and release obligation. Core owns backing and mappings. A runtime occurrence owns policy and objects. Mixed ownership needs a qualified transfer contract. State is never silently duplicated, and independently owned domains are never merged.
 - *Evidence:* the current CRT heap split. RTP.2b's allocation-domain finding.
-- *Alternatives:* a core-level domain registry. A process-wide shared CRT heap for all providers.
-- *Why not:* a registry is speculative before MEM.2a. A shared heap merges domains the guest keeps apart.
-- *Consequences:* MEM.2a must allow allocations whose policy owner is outside core. It already plans to.
+- *Alternatives:* a core-level domain registry. A process-wide shared CRT heap for all providers. Private state per importer on request.
+- *Why not:* a registry is speculative before MEM.2a. A shared heap merges domains the guest keeps apart. Private state per importer splits domains the guest shares.
+- *Consequences:* MEM.2a must allow allocations whose policy owner is outside core. It already plans to. Splitting a shared occurrence would be a compatibility transformation with its own qualification. None is specified.
 
 **P4. Binding authority.**
-- *Direction:* `ServiceBinding` stays the only native signature authority. Guest exports bind by admitted image and RVA with no native signature. Every slot has exactly one of four dispositions.
-- *Evidence:* the runtime architecture's rule against a second signature registry. The explicit-catalogue overload that already serves external native adapters at function level.
-- *Alternatives:* a provider manifest that carries signatures. A native signature for every guest export.
-- *Why not:* both create a second source of truth for an ABI.
-- *Consequences:* recovery needs image-qualified call targets.
+- *Direction:* every imported callable requirement resolves to one of four callable targets, and every imported data requirement to one of three data targets. `ServiceBinding` stays the sole native service signature authority. A translated guest export binds by image occurrence and RVA with no invented native signature. PE import and export identities, slot ownership and stability validation, and the eager-import publication gate are unchanged.
+- *Evidence:* the runtime architecture's rule against a second signature registry. The existing separate treatment of function slots and CRT data slots. The explicit-catalogue overload that already serves external native adapters at function level.
+- *Alternatives:* one target list for functions and data. A provider manifest that carries signatures. A native signature for every guest export.
+- *Why not:* a data requirement has no callable target, and the existing CRT cells already fall outside a callable-only list. The other two create a second source of truth for an ABI.
+- *Consequences:* recovery needs image-qualified callable and data identities. No production variant, enumeration, ABI structure or catalogue extension is required until RTP.4a specifies one.
 
 **P5. Guest-visible data identity.**
-- *Direction:* an exported datum is one range of guest bytes with one owner. Every importer's slot and every alias hold its address. No native mirror.
+- *Direction:* exported mutable data has one authoritative guest storage identity. It is either guest-image storage at an image occurrence and RVA, or provider-owned guest-visible storage such as the existing CRT cells. Every importer's slot, every alias and every relocated pointer inside the image refer to that storage. No native mirror. `crtDataExport` behavior is unchanged.
 - *Evidence:* the four MSVCRT cells. RTP.1's mutable-cell root rule.
 - *Alternatives:* accessor functions in place of cells. Per-importer copies synchronized at call boundaries.
 - *Why not:* direct guest reads and writes bypass both.
-- *Consequences:* the `provider-pair` fixture tests exactly this.
+- *Consequences:* the `provider-pair` fixture tests this through three access paths: an importer's slot, a relocated pointer and a direct read.
 
 **P6. Native adapter trust.**
-- *Direction:* externally supplied native code needs an explicit trust decision that names the artifact. Trust is independent of admission and qualification. No generic plugin loader.
+- *Direction:* externally supplied native code needs an explicit trust decision that names the artifact. Trust is independent of admission and of behavioral assessment. No generic plugin loader.
 - *Evidence:* native adapters execute with host-process privileges. Guest-memory checks do not sandbox them.
 - *Alternatives:* treat a catalogue-valid adapter as trusted. Sandbox native adapters.
 - *Why not:* a valid signature says nothing about what the code does. Sandboxing is a separate project with no consumer.
@@ -812,57 +1037,69 @@ Every decision below **requires maintainer approval**. None is an adopted contra
 - *Consequences:* no version catalogue is created now. API-set resolution waits for an input that needs it.
 
 **P8. Explicit external-provider selection.**
-- *Direction:* an explicit selection names a requirement, an artifact by digest and a scope. It takes precedence within its scope. It cannot change an observed ABI or drop a dependency. Failure is reported and never falls back. Unqualified behavior needs an explicit acceptance and stays labeled.
-- *Evidence:* A6 and A7. RTP.1a's provider walkthrough.
-- *Alternatives:* search-order selection. Fallback to a default when an explicit choice fails.
-- *Why not:* both make the result depend on something the user did not state.
-- *Consequences:* the configuration input is specified with Blueprint integration, not here.
+- *Direction:* an explicit selection names a requirement and an artifact by digest. It requests an implementation and takes precedence within its scope. It cannot change an observed ABI, drop a dependency, split a shared runtime occurrence or merge independent ones. It does not establish what behavior the application requires. Failure is reported and never falls back. Unqualified behavior needs an explicit acceptance and stays labeled. Demonstrated incompatibility is rejected and cannot be accepted.
+- *Evidence:* A6 and A7. RTP.1a's provider walkthrough. RTP.2a's `strcmp` result.
+- *Alternatives:* search-order selection. Fallback to a default when an explicit choice fails. A per-importer scope that creates private occurrences. An acceptance that covers any behavioral status.
+- *Why not:* the first two make the result depend on something the user did not state. The third changes the application's state-sharing semantics on the strength of an implementation preference. The fourth turns a known contradiction into an apparent equivalence.
+- *Consequences:* the configuration input is specified with Blueprint integration, not here. Conflicting selections are reported as composition conflicts.
 
-**P9. Initialization and retirement.**
-- *Direction:* no guest code during registration. Guest initialization roots run inside the admitted run, before the original entry, in plan-resolved order. Guest termination runs only where guest execution may continue. Host retirement runs no guest code. No generic lifecycle dispatcher.
-- *Evidence:* the current registration and close contracts. The existing rule for the legacy stream drain. RTP.2b's retirement finding.
-- *Alternatives:* run DLL initialization during registration. A runtime dispatcher that enumerates providers.
-- *Why not:* registration has no admitted invocation and holds the lifecycle lock. A dispatcher duplicates what the plan already resolved.
-- *Consequences:* attach order and attach-failure results need a Windows reference before the second slice.
+**P9. Initialization, termination and retirement.**
+- *Direction:* no guest code during registration. Guest initialization roots run inside the admitted run, before the original entry, in plan-resolved order. Guest-visible termination procedures, including future loader-controlled ones, run under an admitted contract before the final terminal result is published. A published terminal result ends guest execution, with no exception. Host resource retirement runs no guest code. A reported initialization failure is distinct from a host rollback, a guest fault, an unsupported outcome and a guest-requested termination. No generic lifecycle dispatcher and no new execution-result type.
+- *Evidence:* the current registration and close contracts. `checkPendingExecution`. CRT `exit` dispatching its handlers before it publishes. EXEC.1's transition matrix. RTP.2b's retirement finding.
+- *Alternatives:* run DLL initialization during registration. Run guest termination procedures after a returned or exited result. Classify every initialization failure as a fault. A runtime dispatcher that enumerates providers.
+- *Why not:* registration has no admitted invocation and holds the lifecycle lock. Guest execution after publication contradicts the EXEC contract. A routine that returns a failure value has not faulted. A dispatcher duplicates what the plan already resolved.
+- *Consequences:* attach order, attach failure, detach and loader cleanup need a Windows reference before the second RTP.4a slice. The native stream drain stays host cleanup and is not a precedent for guest execution.
 
 **P10. Compilation-plan representation.**
-- *Direction:* one immutable plan per compilation. One composition yields one artifact, and one process registers one artifact. Multi-image data arrives in a new artifact version. Each fact has one authoritative home among plan, artifact, provenance metadata, lockfile and live state.
+- *Direction:* one immutable plan per compilation. One resolved composition yields one native artifact, and one process registers one artifact. Multi-image data arrives in a new artifact version. Each fact has one authoritative home among plan, artifact, provenance metadata, lockfile and live state.
 - *Evidence:* the current one-artifact registration with all-or-nothing rollback. The versioned descriptor rule.
 - *Alternatives:* register one artifact per image in a process.
-- *Why not, provisionally:* several registrations need cross-artifact binding at run time, a partial-registration state and a shared base assignment that no single artifact owns. It is not rejected outright: it would allow one provider translation to be reused across applications. RTP.4a's specification should confirm the choice.
-- *Consequences:* a provider image is retranslated per composition. Reuse of translations is a later optimization with its own evidence.
+- *Why not:* several registrations need cross-artifact binding at run time, a partial-registration state and a base assignment that no single artifact owns. The reuse it might offer does not depend on it: separately cached compilation results can feed one composed artifact.
+- *Consequences:* the exact artifact representation and versioning are RTP.4a specification work. Compilation caching is a later optimization with its own evidence.
 
 **P11. Qualification and provenance.**
-- *Direction:* five separate assessments. A rights disposition with activity, disposition, basis and scope. The existing evidence model with no competing framework. A qualification record states the effects it compared.
-- *Evidence:* RTP.2a's `fmax` counterexample. The #51 model. The audited applicability result for the musl specimen.
-- *Alternatives:* a single "qualified" flag per provider. A provider-specific evidence format.
-- *Why not:* one flag conflates five questions. A second format divides the evidence.
-- *Consequences:* a provider's qualification is tied to exact revisions and goes stale visibly.
+- *Direction:* five separate assessments. Behavioral assessment has three outcomes per contract: qualified, unqualified and incompatible. An acceptance covers unqualified behavior only. A rights disposition has activity, disposition, basis and scope. The existing evidence model applies with no competing framework. A qualification record states the effects it compared.
+- *Evidence:* RTP.2a's `fmax` and `strcmp` counterexamples. The #51 model. The audited applicability result for the musl specimen.
+- *Alternatives:* a single "qualified" flag per provider. Two outcomes, qualified and unqualified. A provider-specific evidence format.
+- *Why not:* one flag conflates five questions. Two outcomes cannot tell missing evidence from contradicting evidence. A second format divides the evidence.
+- *Consequences:* a provider's qualification is tied to exact revisions and goes stale visibly. Historical integrity, applicability, behavioral assessment, admission, trust and rights are reported separately.
 
 **P12. Initial implementation scope.**
-- *Direction:* RTP.4a implements one EXE plus one purpose-built provider image with function and data bindings, using the `provider-pair` fixture. No CRT, no selection input, no initialization roots in the first slice.
+- *Direction:* RTP.4a implements one EXE plus one purpose-built provider image with function and data bindings, using the `provider-pair` fixture. The fixture contains a relocation-dependent pointer and a deterministic need to rebase. No CRT, no selection input, and no initialization roots or loader-controlled termination in the first slice. The implementation keeps its foundational prerequisites, including MEM.4.
 - *Evidence:* RTP.2a and RTP.2b produced no adoptable candidate. The existing generator already builds DLL fixtures.
-- *Alternatives:* start with the MinGW table family. Start with a complete open-source CRT. Start with a selection framework.
-- *Why not:* the first is deferred by its own qualification. The second hides binding defects behind unrelated dependencies. The third has no consumer.
-- *Consequences:* the first slice proves identity and ownership and deliberately proves little compatibility.
+- *Alternatives:* start with the MinGW table family. Start with a complete open-source CRT. Start with a selection framework. A fixture with RIP-relative code only.
+- *Why not:* the first is deferred by its own qualification. The second hides binding defects behind unrelated dependencies. The third has no consumer. The fourth passes without any base-relocation processing.
+- *Consequences:* the first slice proves identity, relocation and ownership and deliberately proves little compatibility.
 
-### Unresolved tradeoffs
+### Tradeoffs and recommended resolutions
 
-These are not decided here.
+Each row records a recommended resolution for maintainer review. None is approved by this document.
 
-| # | Question | Recommendation |
-| --- | --- | --- |
-| U1 | One multi-image artifact, or several artifacts per process? | One, per P10. Confirm in RTP.4a's specification. |
-| U2 | How is a failed guest initialization root classified in the process result, and does it leave the process `Exited` or `Faulted`? | Decide from a Windows reference in the second slice. |
-| U3 | Should two import names that resolve to one native service hold one guest function address? | Yes, by resolving names before the catalogue lookup. No input needs it yet. |
-| U4 | Is an explicitly selected, unqualified provider publishable with an acceptance, or only usable for local experiments? | Publishable with a recorded acceptance. The label must survive into provenance metadata. |
-| U5 | May `provider-pair` authoring and its Windows and Wine reference capture precede MEM.4? | It changes no production behavior and would shorten RTP.4a. RTP.4a's implementation prerequisites, including MEM.4, are unchanged. Maintainers decide. |
-| U6 | Is a per-symbol native override of a guest image's export ever needed? | Not until a consumer shows it. It stays prohibited except for stateless operations. |
-| U7 | Where does the domain knowledge for native services live when a second provider first appears? | Beside the catalogue rows, as part of the same authority. Decide with that consumer. |
+| # | Question | Recommended resolution | Status |
+| --- | --- | --- | --- |
+| U1 | One artifact, or several artifacts per process? | One resolved composition produces one native artifact and one process registration. This is the initial implementation direction. Separately cached compilation results remain possible later and do not require several independently registered runtime artifacts. | Recommended. The exact artifact representation and versioning remain RTP.4a specification work. |
+| U2 | How is a failed guest initialization classified, and what cleanup follows? | Apply the [initialization outcomes](#initialization-outcomes): a reported failure is not a fault, and host rollback is not loader cleanup. The exact guest-visible attach-failure and cleanup behavior depends on Windows reference evidence. | Deferred to the reference-qualified second RTP.4a slice. |
+| U3 | When must two function addresses be equal? | Preserve guest-observable equality where the resolved target identity and the selected contract require it. | Recommended as a rule. API-set, forwarder and native alias resolution are not implemented or specified until an input needs them. |
+| U4 | May an unqualified provider be used? | Keep an explicit acceptance route for insufficiently qualified alternatives, within the [acceptance limits](#acceptance-of-unqualified-behavior). Demonstrated incompatibility stays distinct and is rejected. Distribution rights need their own assessment. | Recommended. |
+| U5 | May the `provider-pair` fixture and its references be prepared before MEM.4 completes? | Yes, as a separate reference-only task. It changes no production compiler or runtime capability, does not enable DLL lifting, does not weaken an admission gate and does not change RTP.4a's implementation prerequisites. | Recommended. Maintainers decide. |
+| U6 | Is a per-symbol override of a guest image's export supported? | No production implementation until a concrete consumer demonstrates the need. Any future override must preserve the complete semantic and state-ownership closure. | Deferred. |
+| U7 | Where does domain knowledge for native services live? | Alongside the existing binding authority, when an actual consumer requires it. No second service catalogue and no unused metadata structure. | Deferred to that consumer. |
 
 ## Staged implementation roadmap
 
 The foundational sequence is preserved: **MEM.1b → MEM.2a → MEM.2b → MEM.3 → MEM.4.** At the audited revision MEM.1a is the accepted specification and MEM.1b.1 is merged. The rest of MEM.1b and MEM.2a through MEM.4 are pending. EXEC.1 and EXEC.2a are complete as research and qualification. CONC.1 is complete as research. No provider requirement reorders these or expands the memory roadmap.
+
+**Proposed provider sequence.**
+
+1. Finalize and approve RTP.3.
+2. Prepare the `provider-pair` fixture and capture independent Windows and Wine references. Reference-only.
+3. Complete the existing memory prerequisites.
+4. Specify the bounded RTP.4a implementation.
+5. Implement and qualify the first EXE-plus-DLL composition.
+6. Qualify a separate DLL initialization and termination slice.
+7. Proceed toward actual runtime preservation.
+
+Step 2 can proceed alongside step 3 if maintainers accept [U5](#tradeoffs-and-recommended-resolutions). Steps 4 to 6 keep their prerequisites, including MEM.4. RTP.2c remains conditional on an accepted provider that requires reproducible packaging.
 
 ### Provider requirements mapped to existing work
 
@@ -871,18 +1108,23 @@ The foundational sequence is preserved: **MEM.1b → MEM.2a → MEM.2b → MEM.3
 | MEM.2a | Several image-typed allocations per address space. Allocations whose policy owner is outside core. |
 | MEM.2b | Service summaries for callback, mapping mutation, blocking and retention. Scoped borrows that end before re-entry and do not exceed the semantic read extent. |
 | MEM.3, MEM.4 | Stack probes and unwind-free recovery through ordinary instruction recovery, so preserved embedded startup code translates. No stack assumption that a later runtime cannot meet. |
-| EXEC | Terminal propagation unchanged. An image-qualified site identity through a versioned diagnostic. An XMM and FP state boundary only for a justified FP consumer. |
+| EXEC | Terminal publication and propagation unchanged: no guest execution after a published result. An image-qualified site identity through a versioned diagnostic. An XMM and FP state boundary only for a justified FP consumer. No new execution-result type. |
 | CONC qualification | Guest-thread-scoped runtime state. Retirement while another thread runs a provider callback. Lock-domain identity. All later. |
 
 ### Follow-up tasks
 
+Task identifiers that do not already exist are proposals.
+
 | Task | Concrete consumer | Prerequisites | Smallest reviewable scope | Acceptance criteria | Negative controls | Architectural risk | Intentionally excluded |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **RTP.4a — Multi-image binding and root qualification** | The `provider-pair` composition. | MEM.4, RTP.3 approval. | A specification PR for the artifact version, image-qualified recovery and registration changes. Then an implementation PR for slice one. Then slice two with one DLL entry root. | The original entry executes. Exit status matches Windows and Wine receipts at baseline and O2. One shared `provider_total`. Equal function addresses. Rebased provider. Registration rollback and retry. Existing suites unchanged. | Missing export. Stripped relocations at a conflicting base. Wrong machine. Unadmitted entry point, TLS or imports. Writable alias of a slot. Late registration failure. | Duplicate state. Missing roots. Stale callable addresses. Image-ambiguous diagnostics. | Selection input. CRT providers. Cross-image callbacks. Forwarders, ordinals, API sets. Dynamic loading. |
-| **RTP.4b — Original runtime preservation** | One licensed application whose runtime is embedded or app-local. | For an embedded runtime: MEM.4 and the instruction coverage the input needs. For an app-local runtime image: RTP.4a. In both cases the platform, callback and exception capabilities that application needs, and a rights disposition for the fixture. | Embedded runtime first, since it needs no multi-image support. An app-local runtime image second. | The same original startup and observations as the reference. Heap, data and TLS ownership preserved. Per-stage receipts with the first concrete blocker. | A build with a recognized routine rebound, to show the mixed-ownership rejection. | Broadening into unbounded Windows compatibility. Inheriting Wine differences silently. | Any substitution of the original runtime. Distribution. |
-| **RTP.2c — Conditional provider build reproducibility** | An accepted provider that requires reproducible packaging. **None exists.** | Such a provider, with its behavioral and rights disposition established. | Not scheduled. | Two clean builds with explained differences. Import, export, data and root inventories. Notices. An update rehearsal. No downloads in ordinary builds. | A changed toolchain or header input must change the artifact identity. | Presenting a leaf subset as a full runtime. | Packaging a rejected or deferred RTP.2 candidate. |
+| **Provider-pair fixture and references** (reference-only; proposed as RTP.4a.0) | RTP.4a. | Approval of P12 and U5. | The two fixture sources and their generator entries. PE-inspection assertions for the shared preferred base and the `DIR64` relocation. Windows and Wine receipts. An assertion that Forge still rejects the provider with `ENTRY_DLL` and does not publish the application. | Exit status 42 and consistent reported addresses on Windows and on Wine, with separate receipts. The stripped-relocation and decoy-pointer controls behave as specified on both. No production compiler or runtime file changes. Existing suites and gates unchanged. | Stripped relocations at the conflicting base. Decoy `provider_total_ref`. | A fixture encoding that the later implementation cannot meet. | DLL lifting. Any admission, publication or runtime change. Any change to RTP.4a's prerequisites. |
+| **RTP.4a — specification** | The `provider-pair` composition. | RTP.3 approval. Stable MEM.2a ownership contracts. | A specification PR for the artifact version, image-qualified recovery, callable and data target representation, and registration changes. | Each fact in the [resolved plan](#resolved-compilation-plan) has one representation. One artifact, one registration. Existing descriptor versions unaffected. | — | A representation that cannot express two occurrences of one image content. | Implementation. Initialization roots. |
+| **RTP.4a — first EXE-plus-DLL composition** | The `provider-pair` composition. | MEM.4. The RTP.4a specification. | The implementation of slice one. | The original entry executes. Every row of the [test requirements](#what-the-reference-and-forge-tests-must-establish) holds at baseline and O2. Host acquisition rollback and retry on registration failure. Existing suites unchanged. | All fixture negative controls. | Duplicate state. Missing or doubled relocation. Stale callable addresses. Image-ambiguous diagnostics. | Selection input. CRT providers. Cross-image callbacks. Forwarders, ordinals, API sets. Dynamic loading. Initialization roots and loader-controlled termination. |
+| **RTP.4a — DLL initialization and termination slice** | A `provider-pair` variant with a DLL entry. | The first composition. A Windows reference for attach order, attach failure, detach and loader cleanup. | One DLL entry root with success and reported-failure variants, and the loader-controlled termination procedure the reference requires. | Each [initialization outcome](#initialization-outcomes) is observed and classified as specified. Termination procedures run before final publication. No guest code runs after a published result. | A routine that faults. A routine that requests process termination. A routine that returns failure. A termination procedure reached after a fault must not run. | Running guest code after publication. Treating host rollback as loader cleanup. | TLS callbacks. Thread attach and detach. Dynamic loading. General loader support. A generic lifecycle dispatcher. New execution-result types. |
+| **RTP.4b — Original runtime preservation** | One licensed application whose runtime is embedded or app-local. | For an embedded runtime: MEM.4 and the instruction coverage the input needs. For an app-local runtime image: RTP.4a. In both cases the platform, callback and exception capabilities that application needs, and a rights disposition for the fixture. | Embedded runtime first, since it needs no multi-image support. An app-local runtime image second. | The same original startup and observations as the reference. Heap, data and TLS ownership preserved. The original sharing and isolation between images preserved. Per-stage receipts with the first concrete blocker. | A build with a recognized routine rebound, to show the mixed-ownership rejection. | Broadening into unbounded Windows compatibility. Inheriting Wine differences silently. | Any substitution of the original runtime. Distribution. |
+| **RTP.2c — Conditional provider build reproducibility** | An accepted provider that requires reproducible packaging. **None exists.** | Such a provider, with its behavioral assessment and rights disposition established. | Not scheduled. | Two clean builds with explained differences. Import, export, data and root inventories. Notices. An update rehearsal. No downloads in ordinary builds. | A changed toolchain or header input must change the artifact identity. | Presenting a leaf subset as a full runtime. | Packaging a rejected or deferred RTP.2 candidate. |
 | **RTP.5 — Optional guest-aware IR feasibility** | The same small component as native source, PE and guest-aware IR. | A precise access and effect contract after MEM.2b. | A comparison experiment. | An identified benefit over PE translation, or a recorded rejection. Baseline and O2 evidence. | Unsupported intrinsics, exception handling and undefined-behavior assumptions are rejected. | Optimizer assumptions that invalidate guest semantics. | A production IR frontend. |
-| **Blueprint integration** | The first application that needs an explicit selection or exclusion. | RTP.4a. A CLI design under the design guide. | A specification of the input and lockfile, then the parser and its conflict diagnostics. | Every row of [difficult cases](#behavior-in-difficult-cases) has a test. Inputs that need no override still need no Blueprint. | Contradictory selections. Digest mismatch. Unqualified provider without acceptance. | Duplicating ABI or platform definitions in configuration. | A registry, downloader or package manager. |
+| **Blueprint integration** | The first application that needs an explicit selection or exclusion. | RTP.4a. A CLI design under the design guide. | A specification of the input and lockfile, then the parser and its conflict diagnostics. | Every row of [difficult cases](#behavior-in-difficult-cases) has a test. Inputs that need no override still need no Blueprint. | Contradictory selections. Selections that split a shared occurrence. Digest mismatch. Unqualified provider without acceptance. Acceptance of a demonstrated incompatibility. | Duplicating ABI or platform definitions in configuration. Letting scope define state sharing. | A registry, downloader or package manager. Semantic overrides. |
 | **Platform profile introduction** | The first input that imports through an API set, or needs a second behavior of one service. | That input and a Windows reference for the difference. | One named profile value and one resolution table or variant. | The plan records the profile and the resolution's provenance. Existing inputs are unaffected. | An API-set name with no mapping stays `unresolved_contract`. | A version catalogue without consumers. | Version reporting beyond what the input reads. |
 
 No other task is justified by this specification. No RTP.2c work is manufactured.
@@ -893,10 +1135,10 @@ This document changes no memory, lifetime or access behavior. The following stat
 
 | Area | Owner and borrowers | Why the architecture is sound | Evidence and limits |
 | --- | --- | --- | --- |
-| **Ownership** | Core owns reservations, backing lifetimes and mappings. Each image occurrence owns its writable backing. Each runtime occurrence owns its policy and objects. | The selection rule gives every mutable object and release obligation one owner. Providers get no mapping registry. Exported data has one storage identity. | Current for one image and one native CRT occurrence. Multi-image ownership is proposed and unexercised. |
+| **Ownership** | Core owns reservations, backing lifetimes and mappings. Each image occurrence owns its writable backing. Each runtime occurrence owns its policy and objects. | The selection rule gives every mutable object and release obligation one owner. A selection cannot split a shared occurrence or merge independent ones. Providers get no mapping registry. Exported data has one storage identity. | Current for one image and one native CRT occurrence. Multi-image ownership is proposed and unexercised. |
 | **Borrow lifetimes** | Services borrow guest memory through checked copies and the instruction-scoped resolver. | A provider uses only the existing access authority. A retained guest address is a value with no authority. A native pointer never outlives its scope. | Scoped contiguous borrows are planned for MEM.2b and are not relied on here. |
 | **Callback transitions** | A callback borrows the current managed invocation. The dispatcher belongs to the compiled call site. | Borrows and low-level locks end before guest entry. The callback reacquires the current view. Targets are matched against proved sets. | Current for same-image initializer and termination callbacks. Cross-image and arbitrary-signature callbacks are excluded. |
-| **Failure rollback** | The staged occurrence owns every registration-time acquisition. | Composition validation completes at compile time. Registration stays all-or-nothing, and a failed candidate is destroyed whole. A failed guest initialization is a terminal outcome, not a host rollback. | Current for registration. The retry-after-late-failure path is tested for one image and is a required negative control for RTP.4a. |
-| **Retirement** | Close retires mappings and thread records before owners destroy storage. | Host retirement runs no guest code. A provider must be able to release everything it owns without a guest callback. Terminal outcomes stop provider dispatch and release detached resources once. | Current for the legacy termination registry. Retirement with an outstanding detached batch, and under concurrency, is unqualified. |
+| **Failure rollback** | The staged occurrence owns every registration-time acquisition. | Composition validation completes at compile time. Registration stays all-or-nothing, and a failed candidate is destroyed whole. That is host acquisition rollback. It is distinct from guest-visible loader cleanup, and it cannot undo guest initialization effects. A reported initialization failure, a guest fault, an unsupported outcome and a guest-requested termination are separate guest outcomes. | Current for registration. The retry-after-late-failure path is tested for one image and is a required negative control for RTP.4a. Guest initialization outcomes are unexercised and wait for a Windows reference. |
+| **Termination and retirement** | Core publishes one terminal result and retires the invocation. Close retires mappings and thread records before owners destroy storage. | Guest-visible termination procedures run before the final result is published. No guest code runs after it: publication ends guest execution, the invocation is retired, and only host cleanup continues. Host retirement runs no guest code. A provider must be able to release everything it owns without a guest callback. | Current for `ExitProcess`, CRT `exit`, `_cexit`, faults, the native stream drain and close. Loader-controlled termination procedures, retirement with an outstanding detached batch, and retirement under concurrency are unqualified. |
 
 No guest address is converted to a native pointer by anything specified here, no production source changes, and no admission or publication gate is weakened.
