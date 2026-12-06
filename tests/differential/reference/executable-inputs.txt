@@ -99,6 +99,7 @@ executable-import-tail-callback-exit.exe
 executable-import-tail-terminal.exe
 executable-import-tail.exe
 executable-noreturn.exe
+executable-prefixed-nop.exe
 executable-startup-info-a.exe
 executable-startup-info-aw.exe
 executable-startup-info-fields.exe

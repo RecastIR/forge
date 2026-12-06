@@ -725,6 +725,8 @@ jobs:
         run: |
           python -B tests/integration/test_executable.py windows-cmp16mi executables
           echo "cmp16mi=success" >> "$GITHUB_OUTPUT"
+          python -B tests/integration/test_executable.py windows-prefixed-nop executables
+          echo "prefixed_nop=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-app-type executables
           echo "app_type=success" >> "$GITHUB_OUTPUT"
           python -B tests/differential/reference/amsg_exit.py verify-windows executables amsg-observer/capture.exe "$AMSG_OBSERVER_SHA256" windows-crt-evidence/amsg-windows-observations.json

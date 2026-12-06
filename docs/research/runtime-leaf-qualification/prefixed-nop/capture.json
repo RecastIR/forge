@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "purpose": "Execute the unchanged RTP.2a guest PEs after admitting the 66 2E 0F 1F /0 NOP; not a runtime-provider qualification",
+  "fix_commit": "201b06c1ec80319f66cbe53f87746c676b4471e2",
+  "capture_commit": "f7ec58865cad3f25041d1421a034e3ed77d4c001",
+  "historical_failure": {
+    "receipt": "../guest-darwin.json",
+    "instruction_rva": "0x1056",
+    "opcode": "NOOPW",
+    "bytes": "662e0f1f840000000000",
+    "code": "LIFT_UNSUPPORTED_PREFIX"
+  },
+  "run": {
+    "id": 47656620765,
+    "url": "https://github.com/RecastIR/forge/actions/runs/47656620765",
+    "event": "pull_request",
+    "recipe": "../reference-workflow-prefixed-nop.yml",
+    "jobs": {
+      "windows": {"id": 146104417456, "runner": "windows-2022", "conclusion": "success"},
+      "darwin": {"id": 146104576001, "runner": "macos-26", "conclusion": "success"}
+    },
+    "artifacts": {
+      "rtp2a-nop-windows": {"id": 15990308060, "bytes": 11674,
+                            "zip_sha256": "f128f4d4a23f7d3b3fcdd208f442c4f0e9db6d434f7f84b05c46f6145e6f30cd"},
+      "rtp2a-nop-darwin": {"id": 15990079004, "bytes": 459862,
+                           "zip_sha256": "5528e1700331e81d2bf92ed5059ff628ee6dcd365fa6facec9f5b9dda85d2f47"}
+    }
+  },
+  "inputs": {
+    "musl": {"tag": "v1.2.5", "commit": "0784374d561435f7c787a555aeab8ede699ed298"},
+    "windows_toolchain": {"name": "llvm-mingw-20240619-ucrt-x86_64", "clang": "18.1.8",
+                          "zip_sha256": "810703594a7e3eea03385b5329c7ea3bd65f5e496b44cf1b68c17ff436d265e7"},
+    "forge_llvm": "stable LLVM 23.x selected by the dev preset",
+    "producer_sha256": "b5f6c8239f8c0b43c1c2f75b5bfdd46fdba514dc01826c8f4ac9e59f1214ffe1"
+  },
+  "hosts": {
+    "windows": "Windows-2022Server-10.0.20348-SP0, AMD64",
+    "darwin": "macOS 26.7.2 (25G332), Darwin 25.6.0 arm64, Xcode 26.6 (17F113)"
+  },
+  "identities": {
+    "O0": {"pe_sha256": "bf677f7043ae8c12ffa811b104055b1159987ad4e61f033c8854ef2a13739715",
+           "native_sha256": "26ac714d31c9555120e26c4bacd71ea8595c27b49d10fe2abaeb40457c9cb9a1"},
+    "O2": {"pe_sha256": "7ac5d691a8ea91739093370a472313468ba7340b163df5d79e6cc22a7b38f330",
+           "native_sha256": "1625a498bd9495d95356b188a644c81070a46a6a653bc72775cd8344883c72d6",
+           "nop_file_offset": 1110}
+  },
+  "receipts": {
+    "guest-windows.json": "7563ce3819fba43d5540c35f7e65542b00e1dba7bf5e559776c8c46c3c55f68a",
+    "guest-darwin.json": "bc2a2cc21993e3a59a13ecbe84731ae0ca576d6b5e43e33ea02ebdb393487abe"
+  },
+  "outcome": {
+    "windows": {"O0": 42, "O2": 42},
+    "darwin": {"O0": {"compiler_exit": 0, "published": true, "exit": 42, "stdout": "", "stderr": ""},
+               "O2": {"compiler_exit": 0, "published": true, "exit": 42, "stdout": "", "stderr": ""}},
+    "check": "check_guest_success.py windows|darwin passed on the runner and offline"
+  }
+}

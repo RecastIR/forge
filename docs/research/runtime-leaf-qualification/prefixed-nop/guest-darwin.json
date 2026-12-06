@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "platform": "macOS-26.7.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "source_head": "f7ec58865cad3f25041d1421a034e3ed77d4c001",
+  "scope": "Independent single-image executable containing scalar body; not DLL-provider execution",
+  "fixture_sha256": "4b7456207c205f79808cb359fb13423bfcbadacb6940e03f4348b40c6e87ecf0",
+  "producer_sha256": "b5f6c8239f8c0b43c1c2f75b5bfdd46fdba514dc01826c8f4ac9e59f1214ffe1",
+  "status": "completed",
+  "builds": {
+    "O0": {
+      "pe_sha256": "bf677f7043ae8c12ffa811b104055b1159987ad4e61f033c8854ef2a13739715",
+      "windows_exit": 42,
+      "compiler_exit": 0,
+      "compiler_stdout": "",
+      "compiler_stderr": "{\"category\":\"success\",\"code\":\"EXECUTABLE_READY\",\"context\":{\"architecture\":\"AMD64\",\"calls\":[{\"caller_rva\":\"0x1000\",\"instruction_rva\":\"0x1012\",\"target_rva\":\"0x1080\"}],\"entry_recovered\":true,\"entry_rva\":\"0x1000\",\"execution_imports\":[{\"dll\":\"kernel32.dll\",\"name\":\"ExitProcess\"}],\"imports\":[{\"dll\":\"kernel32.dll\",\"name\":\"ExitProcess\"}],\"input\":\"/Users/runner/work/_temp/rtp2a-nop-windows/guest/strcmp-windows-O0.exe\",\"load_imports\":[{\"bound\":false,\"delayed\":false,\"descriptor_rva\":\"0x2020\",\"dll\":\"KERNEL32.dll\",\"symbols\":[{\"catalogued_data_export\":false,\"catalogued_service\":true,\"iat_slot_rva\":\"0x2058\",\"name\":\"ExitProcess\"}]}],\"output\":\"/Users/runner/work/_temp/rtp2a-nop-darwin/guest/strcmp-native-O0\",\"recovery_complete\":true,\"tail_transfers\":[],\"unresolved_calls\":[]},\"message\":\"Published native ARM64 Mach-O executable\",\"schema_version\":1,\"stage\":\"publication\"}\n",
+      "published": true,
+      "stage": "translated-Darwin-execution",
+      "native_sha256": "26ac714d31c9555120e26c4bacd71ea8595c27b49d10fe2abaeb40457c9cb9a1",
+      "exit": 42,
+      "stdout": "",
+      "stderr": "",
+      "matches_windows": true
+    },
+    "O2": {
+      "pe_sha256": "7ac5d691a8ea91739093370a472313468ba7340b163df5d79e6cc22a7b38f330",
+      "windows_exit": 42,
+      "compiler_exit": 0,
+      "compiler_stdout": "",
+      "compiler_stderr": "{\"category\":\"success\",\"code\":\"EXECUTABLE_READY\",\"context\":{\"architecture\":\"AMD64\",\"calls\":[{\"caller_rva\":\"0x1000\",\"instruction_rva\":\"0x1012\",\"target_rva\":\"0x1040\"}],\"entry_recovered\":true,\"entry_rva\":\"0x1000\",\"execution_imports\":[{\"dll\":\"kernel32.dll\",\"name\":\"ExitProcess\"}],\"imports\":[{\"dll\":\"kernel32.dll\",\"name\":\"ExitProcess\"}],\"input\":\"/Users/runner/work/_temp/rtp2a-nop-windows/guest/strcmp-windows-O2.exe\",\"load_imports\":[{\"bound\":false,\"delayed\":false,\"descriptor_rva\":\"0x2020\",\"dll\":\"KERNEL32.dll\",\"symbols\":[{\"catalogued_data_export\":false,\"catalogued_service\":true,\"iat_slot_rva\":\"0x2058\",\"name\":\"ExitProcess\"}]}],\"output\":\"/Users/runner/work/_temp/rtp2a-nop-darwin/guest/strcmp-native-O2\",\"recovery_complete\":true,\"tail_transfers\":[{\"caller_rva\":\"0x1000\",\"iat_slot_rva\":\"0x2058\",\"import_dll\":\"KERNEL32.dll\",\"import_symbol\":\"ExitProcess\",\"instruction_rva\":\"0x102b\",\"target_rva\":null}],\"unresolved_calls\":[]},\"message\":\"Published native ARM64 Mach-O executable\",\"schema_version\":1,\"stage\":\"publication\"}\n",
+      "published": true,
+      "stage": "translated-Darwin-execution",
+      "native_sha256": "1625a498bd9495d95356b188a644c81070a46a6a653bc72775cd8344883c72d6",
+      "exit": 42,
+      "stdout": "",
+      "stderr": "",
+      "matches_windows": true
+    }
+  },
+  "forge_sha256": "bff46abf9f2ecd86796d1a18936d4d42818adb6b98c44a0348c4ebdc0afca33b",
+  "windows_producer_head": "f7ec58865cad3f25041d1421a034e3ed77d4c001"
+}

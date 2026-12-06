@@ -88,7 +88,23 @@ consuming instruction’s RVA, opcode, and bytes. See the
 for joins, shifts, and conditional moves.
 
 The operand-size prefix selects verified 16-bit forms. REP and LOCK are accepted
-for the string store and compare-exchange forms listed above. Unsupported forms
+for the string store and compare-exchange forms listed above.
+
+LLVM's ten-byte alignment padding, `66 2E 0F 1F 84 00 00 00 00 00`
+(`nopw %cs:0x0(%rax,%rax,1)`), is also accepted. More generally, Forge admits any
+decoded memory-form `NOPW` encoded as exactly `66 2E 0F 1F /0`, followed by ModRM,
+SIB and displacement. A multibyte NOP's operand is not a data access. The NOP reads
+no guest memory or register, requires no mapping and preserves all registers and
+flags. Forge decodes the complete instruction and keeps its full extent, so a
+branch into its interior is still rejected. Other spellings stay unqualified and
+report `LIFT_UNSUPPORTED_PREFIX`: `2E 66`, repeated `66`, a REX byte, another
+segment override, a nonzero ModRM.reg hint, a CS-only `NOPL`, the register form
+and LOCK. PAUSE (`F3 90`),
+`66 90` and REX forms of `90` keep their own decoded identities and outcomes.
+LLVM rejects candidates longer than 15 bytes as invalid encodings. [NOP
+regressions](../tests/integration/test_functions.py)
+
+Unsupported forms
 include other prefixed string and atomic updates, memory-operand and 16-bit
 PUSH/POP, writable executable sections, unmanaged heap access, other
 memory-indirect calls, virtual dispatch, other indirect branches, indirect and
