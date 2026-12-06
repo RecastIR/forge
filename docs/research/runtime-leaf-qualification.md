@@ -1,5 +1,9 @@
 # Comparative qualification of reusable leaf runtime components
 
+Follow-up: [RTP.3 — runtime provider architecture](../runtime-provider-architecture.md)
+is the canonical specification that consumes these findings. The decisions and
+measurements below remain revision-specific and are not amended by it.
+
 **RTP.2a.** Audited `main`:
 [`fe170b53061a9e11847d7a3ac0a47d42e629b26b`](https://github.com/RecastIR/forge/commit/fe170b53061a9e11847d7a3ac0a47d42e629b26b),
 December 5, 2026. [RTP.1, PR #43](https://github.com/RecastIR/forge/pull/43) and
