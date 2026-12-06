@@ -43,6 +43,7 @@ the user guides above for current support.
 - [Managed fault and effect boundary qualification](research/managed-fault-effect-qualification.md)
 - [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
 - [Guest virtual memory investigation](research/guest-memory-investigation.md)
+- [Resolver and region-cache measurements (MEM.1b.1)](research/region-cache-measurements.md)
 - [CI performance and test isolation audit](research/ci-performance-audit.md)
 - [Historical function verification and fastgron probe](research/early-lifting-verification.md)
 

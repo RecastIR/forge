@@ -338,7 +338,7 @@ An entry never grants access beyond its range, permission, backing lifetime or e
 | End of execution scope, service call or callback that may mutate mappings | Entries derived in the scope expire. |
 | Widening protection | No invalidation is required for correctness. Entries may be refreshed. |
 
-**Current:** no cache exists. **Needs evidence (MEM.1b):** whether to add one, and its form. This document selects no size, associativity or page-TLB design.
+**Current:** no cache exists. **Needs evidence (MEM.1b):** whether to add one, and its form. This document selects no size, associativity or page-TLB design. [MEM.1b.1](research/region-cache-measurements.md) measured region caches under single managed execution. On its synthetic workloads it recommends pursuing a one-entry last-run cache, not 8 or 16 entries, and leaves the choice between one and four entries to real access traces. It adopts nothing.
 
 ### C. General checked access
 
@@ -848,6 +848,8 @@ Performance measurements never gate semantic correctness, and a correctness gate
 
 MEM.1b measures access-strategy candidates against the contracts above and selects the simplest strategy on the measured correctness and performance frontier. It does not change the production default until a later milestone adopts the result.
 
+**Evidence so far.** [MEM.1b.1](research/region-cache-measurements.md) compared the production scalar resolver, a sorted-region ladder, a last-run cache and 4-, 8- and 16-entry associative caches, all qualified against an independent oracle and production traces. It answers the cache questions for the current single-execution, nonstack scalar profile on synthetic workloads. Every other question below remains open, and MEM.1b is not complete.
+
 Measurements apply to a named semantic and execution profile. MEM.1b measures single managed execution. Its results can inform the initial resolver and backing strategy, but they do not qualify future shared-memory behavior or establish its performance. Shared-access qualification is a separate track, starting with CONC.2a when capacity permits. **CONC.2a is not a prerequisite for MEM.1b, MEM.2a, MEM.2b or the single-execution managed-stack work in MEM.3.**
 
 ### Questions
@@ -905,7 +907,7 @@ Choose the simplest candidate on the measured correctness and performance fronti
 
 ### Tooling
 
-New orchestration tooling for MEM.1b uses Go by default unless a concrete technical requirement justifies another language. The repository has no Go code today and its tools are Python and shell, so MEM.1b must justify the new toolchain, pin its version, keep it out of default builds and CI until justified, and reuse the existing Python infrastructure rather than rewriting it. Approval is [Q9](#questions-for-maintainers).
+New orchestration tooling for MEM.1b uses Go by default unless a concrete technical requirement justifies another language. The repository's other tools are Python and shell, so MEM.1b must justify the new toolchain, pin its version, keep it out of default builds and CI until justified, and reuse the existing Python infrastructure rather than rewriting it. MEM.1b.1 adds [`tools/region-cache`](../tools/region-cache/README.md). It pins `go1.27.4`, uses only the standard library and is outside every build and CI job. It drives the existing CMake build and C++ harness and replaces no Python tooling. Approval is [Q9](#questions-for-maintainers).
 
 ## Decision log
 

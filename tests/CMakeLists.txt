@@ -68,6 +68,30 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
     set_property(TARGET runtime_benchmark PROPERTY INTERPROCEDURAL_OPTIMIZATION_${upper_config} OFF)
   endforeach()
 
+  # MEM.1b.1 resolver and region-cache research harness. It is informational: neither target
+  # is built by default or registered with CTest. The statistics build counts cache events,
+  # and the timing build compiles the counters out. Miss paths stay in their own translation
+  # unit without LTO, so timed loops reach them through an ordinary call.
+  set(region_cache_sources benchmarks/region_cache/address_space.cpp
+    benchmarks/region_cache/candidates.cpp benchmarks/region_cache/fast_paths.cpp
+    benchmarks/region_cache/main.cpp benchmarks/region_cache/oracle.cpp
+    benchmarks/region_cache/production.cpp benchmarks/region_cache/timing.cpp
+    benchmarks/region_cache/traces.cpp benchmarks/region_cache/verify.cpp)
+  foreach(target region_cache_bench region_cache_stats)
+    add_executable(${target} EXCLUDE_FROM_ALL ${region_cache_sources})
+    target_link_libraries(${target} PRIVATE forge_runtime)
+    configure_forge_cxx(${target})
+    # Hidden visibility keeps weak template instantiations unexported, so out-of-line calls are
+    # direct branches like the call to the statically linked production resolver, not stubs.
+    set_target_properties(${target} PROPERTIES UNITY_BUILD OFF INTERPROCEDURAL_OPTIMIZATION OFF
+      CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
+    foreach(config IN LISTS CMAKE_CONFIGURATION_TYPES CMAKE_BUILD_TYPE)
+      string(TOUPPER "${config}" upper_config)
+      set_property(TARGET ${target} PROPERTY INTERPROCEDURAL_OPTIMIZATION_${upper_config} OFF)
+    endforeach()
+  endforeach()
+  target_compile_definitions(region_cache_stats PRIVATE FORGE_REGION_CACHE_STATS)
+
   if(BUILD_TESTING)
     add_test(NAME runtime_contract COMMAND runtime_contract)
     add_test(NAME runtime_process_admission COMMAND runtime_process_admission)
