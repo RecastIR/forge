@@ -131,7 +131,7 @@ is converted into a native function pointer.
 | Corpus | Cases | Meaning |
 | --- | --- | --- |
 | Primary | Empty, single, three-callback order, duplicate callback, 130 registrations, independent tables, legitimate same-table sharing, explicit reinitialization after completion. | Obeys documented initialize/use/reinitialize sequence. Observes successful returns, callback trace and API effects. Growth is exercised behaviorally; private capacity is not inspected. |
-| Characterization | Registration during callback, cross-table registration, nested same table, nested registration/execution, nested other table. | Captures implementation-specific reentry. A second execute without reinitialization is used only in the explicitly labeled registration-during case to observe a retained detached batch. No such behavior becomes a public precondition guarantee. |
+| Characterization | Registration during callback, cross-table registration, nested same table, nested registration/execution, nested other table. | Captures implementation-specific reentry. A second execute without reinitialization is used only in the explicitly labeled registration-during case to observe retained callback-created active registrations. No such behavior becomes a public precondition guarantee. |
 | Terminal characterization | A callback records its marker then invokes Windows `ExitProcess(37)`. | Captures an actual process-terminal Windows/Wine outcome. It cannot prove that detached native resources were released, or that Forge can safely propagate termination through native callback frames. |
 
 For each operation the fixture seeds the selected runtime's `_errno` value and

@@ -188,8 +188,9 @@ composition. A future validator must reject before mutation or guest entry:
 | Instance retired with a live detached batch | Empty active table does not mean quiescent owner. Complete/defer retirement until the batch owner has released its obligation. |
 | Callers claim distinct instances but alias one mutable table | Instance isolation is false. Either declare legitimate sharing or reject the inconsistent ownership claim. |
 
-The original [metadata validator](composition-validator.py) executes these
-bounded rules over structured fixtures. Its [receipt](composition-results.json)
+The original [metadata validator](composition-validator.py) executes the bounded
+composition subset described below over structured fixtures. Retirement with a
+live detached batch remains analyzed only. Its [receipt](composition-results.json)
 contains every input, expected classification and observed classification.
 Positive fixtures cover shared-instance callers, independent tables with a
 compatible allocation domain, and independent runtime occurrences using the
