@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "probe": "RTP.2a strcmp host/source qualification",
+  "status": "passed",
+  "stage": "Linux x86_64 host-owned harness execution",
+  "source_commit": "01621140a4d6a30aeb546656389457ddf51ca5d1",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0"
+  },
+  "source": {
+    "provenance_record": "docs/research/runtime-component-sourcing/provenance-leaf.json",
+    "provenance_sha256": "2f884912ee46259f28d92b7c8face36fba89e563fdd58e95f8724268f0cfa52a",
+    "upstream_path": "src/string/strcmp.c",
+    "sha256": "3e1793ea2dd358e5c884c4dd232083605d0f6775f7ebe19d03d64fe97068a78f",
+    "implementation_edits": [],
+    "build_configuration": "Header-isolated scalar source, renamed by -Dstrcmp=rtp_musl_strcmp, -fno-builtin, no LTO"
+  },
+  "harnesses": {
+    "strcmp_probe.py": "9be693a68ff005e9725081ea5e99bdb441a2b2c6e133bc2ee6ba85bae4848a3b",
+    "strcmp_native.c": "f2f90f6b65249027b49845bbc52c8923b285ab3ea5180e245b0aec2548aeafd7",
+    "strcmp_guest.c": "4b7456207c205f79808cb359fb13423bfcbadacb6940e03f4348b40c6e87ecf0"
+  },
+  "reference": {
+    "receipt": "docs/research/runtime-component-sourcing/windows-reference.json",
+    "receipt_sha256": "2779c58088443e4ce681447688b7d9883e05f1f96a96d6349cde856477c5ca35",
+    "source_commit": "974bdc9dc90e5314474dc10bf013d503d69b3f58",
+    "producer_script_forms": {
+      "local": "176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e",
+      "explicit_lf_to_crlf": "72caaf5d9fcf11b8313204b8989cb7ca12df335386cb46796dcea787cf9f9bc3"
+    },
+    "captured_script_sha256": "72caaf5d9fcf11b8313204b8989cb7ca12df335386cb46796dcea787cf9f9bc3",
+    "cases": 65590,
+    "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+    "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+    "reconstruction_rule": "Sign of first unequal unsigned-byte subtraction; used only after full captured result-vector digest equality",
+    "runtime": {
+      "path": "C:\\Windows\\System32\\msvcrt.dll",
+      "sha256": "dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e",
+      "bytes": 691128,
+      "machine": "IMAGE_FILE_MACHINE_AMD64",
+      "size_of_image": 667648,
+      "requested_absolute_path": "C:\\Windows\\System32\\msvcrt.dll",
+      "loaded_absolute_path": "C:\\Windows\\System32\\msvcrt.dll",
+      "file_version": [
+        7,
+        0,
+        20348,
+        5756
+      ],
+      "family": "legacy MSVCRT",
+      "export": "strcmp",
+      "export_rva": 395264,
+      "call_abi": "Windows x64 C; (const char *, const char *) -> int32"
+    }
+  },
+  "builds": {
+    "O0": {
+      "flags": [
+        "-O0",
+        "-fno-builtin",
+        "-fno-lto",
+        "-fPIC"
+      ],
+      "vectors": {
+        "musl_raw": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 64797,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": [
+            {
+              "left_hex": "0000",
+              "right_hex": "0200",
+              "actual": -2,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0300",
+              "actual": -3,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0400",
+              "actual": -4,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0500",
+              "actual": -5,
+              "windows": -1
+            }
+          ]
+        },
+        "musl_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        },
+        "host_raw": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 64797,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": [
+            {
+              "left_hex": "0000",
+              "right_hex": "0200",
+              "actual": -2,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0300",
+              "actual": -3,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0400",
+              "actual": -4,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0500",
+              "actual": -5,
+              "windows": -1
+            }
+          ]
+        },
+        "host_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        },
+        "staged_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        }
+      },
+      "native_symbol": {
+        "resolved_image": "/lib/x86_64-linux-gnu/libc.so.6",
+        "dispatch": "dlsym(RTLD_DEFAULT, strcmp), indirect function-pointer call",
+        "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+      },
+      "artifacts": {
+        "musl-O0.o": "0f17be30e4f1828f7243c4b439bc55969f51a4e54020f99973fecbe7af84d84b",
+        "strcmp-O0.so": "9d4592a0be8ad3b5ffdbcefb33d72f3ce7780317f0ce46e765199f4c66270470",
+        "strcmp-O0": "2010273c26cc49d486c8767108cd88521401e04b90b90fe02b2b9f8b64da3cee"
+      },
+      "guard_cases": 435,
+      "guards": {
+        "musl_raw": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "11": 2
+          },
+          "errno_changes": 0
+        },
+        "musl_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "11": 2
+          },
+          "errno_changes": 0
+        },
+        "host_raw": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "11": 2
+          },
+          "errno_changes": 0
+        },
+        "host_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "11": 2
+          },
+          "errno_changes": 0
+        },
+        "staged_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 0,
+          "invalid_signals": {
+            "11": 4
+          },
+          "errno_changes": 0
+        }
+      },
+      "negative_controls": {
+        "difference_at_guard": {
+          "incremental": {
+            "case": "difference_at_guard",
+            "variant": "musl_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 1,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "returned",
+            "result": -1,
+            "unsigned_difference": -25,
+            "errno_after": 12345
+          },
+          "full_string_staging": {
+            "case": "difference_at_guard",
+            "variant": "staged_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 1,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "signal",
+            "signal": 11
+          },
+          "scope": "Deliberately invalid C strings; demonstrates different access/fault effects, not a universal Windows obligation"
+        },
+        "difference_before_later_guard": {
+          "incremental": {
+            "case": "difference_before_later_guard",
+            "variant": "musl_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 64,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "returned",
+            "result": -1,
+            "unsigned_difference": -25,
+            "errno_after": 12345
+          },
+          "full_string_staging": {
+            "case": "difference_before_later_guard",
+            "variant": "staged_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 64,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "signal",
+            "signal": 11
+          },
+          "scope": "Deliberately invalid C strings; demonstrates different access/fault effects, not a universal Windows obligation"
+        }
+      },
+      "guard_record": {
+        "file": "guards-O0.jsonl",
+        "sha256": "2c206f83e0b80a0a43cb907dbb5cbfb6133e8d89375165158d8704387fbb3852",
+        "committed_file": "strcmp-linux-guards-O0.jsonl"
+      },
+      "instruction_inspection": {
+        "musl": {
+          "file": "musl-O0.disassembly.txt",
+          "sha256": "f27f86e3869eb52ca0bfb224dad8c756e4d59a892fea881208979ca16246627a",
+          "scope": "Probe source object or original adapter; not host-library implementation disassembly"
+        },
+        "adapter": {
+          "file": "adapter-O0.disassembly.txt",
+          "sha256": "64fad2314f765313d8a57016b0a19cf4dff7640935f48de428fb56beb96066cd",
+          "scope": "Probe source object or original adapter; not host-library implementation disassembly"
+        }
+      },
+      "sanitizer": {
+        "observations": [
+          {
+            "variant": "musl_raw",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "musl_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "host_raw",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "host_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "staged_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          }
+        ],
+        "instrumentation": "musl scalar source and original host harness; host libc not instrumented",
+        "scope": "65,536 valid byte-pair cases per variant; no guard faults or Forge execution",
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "UBSAN_OPTIONS": "halt_on_error=1",
+        "artifact_sha256": "263db6056ec81791927dcca9d221db9afb0495d288e10cf5762a0d6e71a1d2ac"
+      },
+      "windows_body_fixture": {
+        "file": "strcmp-windows-O0.exe",
+        "sha256": "bf677f7043ae8c12ffa811b104055b1159987ad4e61f033c8854ef2a13739715",
+        "object_sha256": "998890ce93ac0bedf07ed83f2de957893d019ec3066daec24cbf624a8e5f0526",
+        "producer": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)",
+        "flags": [
+          "-O0",
+          "-fno-builtin",
+          "-fno-lto",
+          "-fno-stack-protector"
+        ],
+        "inspection": "\nFile: /workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-string/sdk-reviewed/strcmp-windows-O0.exe\nFormat: COFF-x86-64\nArch: x86_64\nAddressSize: 64bit\nImageFileHeader {\n  Machine: IMAGE_FILE_MACHINE_AMD64 (0x8664)\n  SectionCount: 5\n  TimeDateStamp: 1970-01-01 00:00:00 (0x0)\n  PointerToSymbolTable: 0xE00\n  SymbolCount: 5\n  StringTableSize: 38\n  OptionalHeaderSize: 240\n  Characteristics [ (0x22)\n    IMAGE_FILE_EXECUTABLE_IMAGE (0x2)\n    IMAGE_FILE_LARGE_ADDRESS_AWARE (0x20)\n  ]\n}\nImageOptionalHeader {\n  Magic: 0x20B\n  MajorLinkerVersion: 14\n  MinorLinkerVersion: 0\n  SizeOfCode: 512\n  SizeOfInitializedData: 2048\n  SizeOfUninitializedData: 0\n  AddressOfEntryPoint: 0x1000\n  BaseOfCode: 0x1000\n  ImageBase: 0x140000000\n  SectionAlignment: 4096\n  FileAlignment: 512\n  MajorOperatingSystemVersion: 6\n  MinorOperatingSystemVersion: 0\n  MajorImageVersion: 0\n  MinorImageVersion: 0\n  MajorSubsystemVersion: 6\n  MinorSubsystemVersion: 0\n  SizeOfImage: 24576\n  SizeOfHeaders: 1024\n  CheckSum: 0x0\n  Subsystem: IMAGE_SUBSYSTEM_WINDOWS_CUI (0x3)\n  Characteristics [ (0x8160)\n    IMAGE_DLL_CHARACTERISTICS_DYNAMIC_BASE (0x40)\n    IMAGE_DLL_CHARACTERISTICS_HIGH_ENTROPY_VA (0x20)\n    IMAGE_DLL_CHARACTERISTICS_NX_COMPAT (0x100)\n    IMAGE_DLL_CHARACTERISTICS_TERMINAL_SERVER_AWARE (0x8000)\n  ]\n  SizeOfStackReserve: 1048576\n  SizeOfStackCommit: 4096\n  SizeOfHeapReserve: 1048576\n  SizeOfHeapCommit: 4096\n  NumberOfRvaAndSize: 16\n  DataDirectory {\n    ExportTableRVA: 0x0\n    ExportTableSize: 0x0\n    ImportTableRVA: 0x2020\n    ImportTableSize: 0x28\n    ResourceTableRVA: 0x0\n    ResourceTableSize: 0x0\n    ExceptionTableRVA: 0x5000\n    ExceptionTableSize: 0x18\n    CertificateTableRVA: 0x0\n    CertificateTableSize: 0x0\n    BaseRelocationTableRVA: 0x0\n    BaseRelocationTableSize: 0x0\n    DebugRVA: 0x3000\n    DebugSize: 0x1C\n    ArchitectureRVA: 0x0\n    ArchitectureSize: 0x0\n    GlobalPtrRVA: 0x0\n    GlobalPtrSize: 0x0\n    TLSTableRVA: 0x0\n    TLSTableSize: 0x0\n    LoadConfigTableRVA: 0x0\n    LoadConfigTableSize: 0x0\n    BoundImportRVA: 0x0\n    BoundImportSize: 0x0\n    IATRVA: 0x2058\n    IATSize: 0x10\n    DelayImportDescriptorRVA: 0x0\n    DelayImportDescriptorSize: 0x0\n    CLRRuntimeHeaderRVA: 0x0\n    CLRRuntimeHeaderSize: 0x0\n    ReservedRVA: 0x0\n    ReservedSize: 0x0\n  }\n}\nDOSHeader {\n  Magic: MZ\n  UsedBytesInTheLastPage: 120\n  FileSizeInPages: 1\n  NumberOfRelocationItems: 0\n  HeaderSizeInParagraphs: 4\n  MinimumExtraParagraphs: 0\n  MaximumExtraParagraphs: 0\n  InitialRelativeSS: 0\n  InitialSP: 0\n  Checksum: 0\n  InitialIP: 0\n  InitialRelativeCS: 0\n  AddressOfRelocationTable: 64\n  OverlayNumber: 0\n  OEMid: 0\n  OEMinfo: 0\n  AddressOfNewExeHeader: 120\n}\nImport {\n  Name: KERNEL32.dll\n  ImportLookupTableRVA: 0x2048\n  ImportAddressTableRVA: 0x2058\n  Symbol: ExitProcess (0)\n}\n",
+        "disassembly_sha256": "56860d75c28977bf7a56620d86cb513779503079dc5e779ff301bd8eb30fca8d",
+        "stage": "cross-built and inspected only",
+        "expected_exit": 42,
+        "contract": "Independent PE executable embeds exact musl scalar body and calls kernel32 ExitProcess; no provider/DLL admission"
+      }
+    },
+    "O2": {
+      "flags": [
+        "-O2",
+        "-fno-builtin",
+        "-fno-lto",
+        "-fPIC"
+      ],
+      "vectors": {
+        "musl_raw": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 64797,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": [
+            {
+              "left_hex": "0000",
+              "right_hex": "0200",
+              "actual": -2,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0300",
+              "actual": -3,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0400",
+              "actual": -4,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0500",
+              "actual": -5,
+              "windows": -1
+            }
+          ]
+        },
+        "musl_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        },
+        "host_raw": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 64797,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": [
+            {
+              "left_hex": "0000",
+              "right_hex": "0200",
+              "actual": -2,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0300",
+              "actual": -3,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0400",
+              "actual": -4,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0500",
+              "actual": -5,
+              "windows": -1
+            }
+          ]
+        },
+        "host_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        },
+        "staged_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        }
+      },
+      "native_symbol": {
+        "resolved_image": "/lib/x86_64-linux-gnu/libc.so.6",
+        "dispatch": "dlsym(RTLD_DEFAULT, strcmp), indirect function-pointer call",
+        "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+      },
+      "artifacts": {
+        "musl-O2.o": "54efa5c3e8058d0bfb2035df6bf399777068866b6a4f5ce1ca4b6db83444fb07",
+        "strcmp-O2.so": "6adcf90e6f952ed1a86d039b0eed0fd194887e6f52a8fbd21d5ca43768d6bc14",
+        "strcmp-O2": "a4a1db475f9e80a99bc46e3b0a1ac0c44a8c2ade55449accbf7ba3ac2591a1ec"
+      },
+      "guard_cases": 435,
+      "guards": {
+        "musl_raw": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "11": 2
+          },
+          "errno_changes": 0
+        },
+        "musl_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "11": 2
+          },
+          "errno_changes": 0
+        },
+        "host_raw": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "11": 2
+          },
+          "errno_changes": 0
+        },
+        "host_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "11": 2
+          },
+          "errno_changes": 0
+        },
+        "staged_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 0,
+          "invalid_signals": {
+            "11": 4
+          },
+          "errno_changes": 0
+        }
+      },
+      "negative_controls": {
+        "difference_at_guard": {
+          "incremental": {
+            "case": "difference_at_guard",
+            "variant": "musl_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 1,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "returned",
+            "result": -1,
+            "unsigned_difference": -25,
+            "errno_after": 12345
+          },
+          "full_string_staging": {
+            "case": "difference_at_guard",
+            "variant": "staged_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 1,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "signal",
+            "signal": 11
+          },
+          "scope": "Deliberately invalid C strings; demonstrates different access/fault effects, not a universal Windows obligation"
+        },
+        "difference_before_later_guard": {
+          "incremental": {
+            "case": "difference_before_later_guard",
+            "variant": "musl_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 64,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "returned",
+            "result": -1,
+            "unsigned_difference": -25,
+            "errno_after": 12345
+          },
+          "full_string_staging": {
+            "case": "difference_before_later_guard",
+            "variant": "staged_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 64,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "signal",
+            "signal": 11
+          },
+          "scope": "Deliberately invalid C strings; demonstrates different access/fault effects, not a universal Windows obligation"
+        }
+      },
+      "guard_record": {
+        "file": "guards-O2.jsonl",
+        "sha256": "2c206f83e0b80a0a43cb907dbb5cbfb6133e8d89375165158d8704387fbb3852",
+        "committed_file": "strcmp-linux-guards-O2.jsonl"
+      },
+      "instruction_inspection": {
+        "musl": {
+          "file": "musl-O2.disassembly.txt",
+          "sha256": "8c205293e9b79c2d006b3edf9771d4d52e582cc16e6d6d8eb4ebc1bdf4bdc156",
+          "scope": "Probe source object or original adapter; not host-library implementation disassembly"
+        },
+        "adapter": {
+          "file": "adapter-O2.disassembly.txt",
+          "sha256": "0df7ac73726ef1f48f75927258cebcef92c2371816c98e7dd736b452569dbb2f",
+          "scope": "Probe source object or original adapter; not host-library implementation disassembly"
+        }
+      },
+      "sanitizer": {
+        "observations": [
+          {
+            "variant": "musl_raw",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "musl_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "host_raw",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "host_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "staged_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          }
+        ],
+        "instrumentation": "musl scalar source and original host harness; host libc not instrumented",
+        "scope": "65,536 valid byte-pair cases per variant; no guard faults or Forge execution",
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "UBSAN_OPTIONS": "halt_on_error=1",
+        "artifact_sha256": "eec1dc01532a69b3751039438bd0efc23eaec0cc35aaaaadbe4ff197e391569a"
+      },
+      "windows_body_fixture": {
+        "file": "strcmp-windows-O2.exe",
+        "sha256": "7ac5d691a8ea91739093370a472313468ba7340b163df5d79e6cc22a7b38f330",
+        "object_sha256": "f16312756df21775fd1ed3bfb010e64bba90f7f4d956f8d521afed3010abcb29",
+        "producer": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)",
+        "flags": [
+          "-O2",
+          "-fno-builtin",
+          "-fno-lto",
+          "-fno-stack-protector"
+        ],
+        "inspection": "\nFile: /workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-string/sdk-reviewed/strcmp-windows-O2.exe\nFormat: COFF-x86-64\nArch: x86_64\nAddressSize: 64bit\nImageFileHeader {\n  Machine: IMAGE_FILE_MACHINE_AMD64 (0x8664)\n  SectionCount: 5\n  TimeDateStamp: 1970-01-01 00:00:00 (0x0)\n  PointerToSymbolTable: 0xE00\n  SymbolCount: 5\n  StringTableSize: 38\n  OptionalHeaderSize: 240\n  Characteristics [ (0x22)\n    IMAGE_FILE_EXECUTABLE_IMAGE (0x2)\n    IMAGE_FILE_LARGE_ADDRESS_AWARE (0x20)\n  ]\n}\nImageOptionalHeader {\n  Magic: 0x20B\n  MajorLinkerVersion: 14\n  MinorLinkerVersion: 0\n  SizeOfCode: 512\n  SizeOfInitializedData: 2048\n  SizeOfUninitializedData: 0\n  AddressOfEntryPoint: 0x1000\n  BaseOfCode: 0x1000\n  ImageBase: 0x140000000\n  SectionAlignment: 4096\n  FileAlignment: 512\n  MajorOperatingSystemVersion: 6\n  MinorOperatingSystemVersion: 0\n  MajorImageVersion: 0\n  MinorImageVersion: 0\n  MajorSubsystemVersion: 6\n  MinorSubsystemVersion: 0\n  SizeOfImage: 24576\n  SizeOfHeaders: 1024\n  CheckSum: 0x0\n  Subsystem: IMAGE_SUBSYSTEM_WINDOWS_CUI (0x3)\n  Characteristics [ (0x8160)\n    IMAGE_DLL_CHARACTERISTICS_DYNAMIC_BASE (0x40)\n    IMAGE_DLL_CHARACTERISTICS_HIGH_ENTROPY_VA (0x20)\n    IMAGE_DLL_CHARACTERISTICS_NX_COMPAT (0x100)\n    IMAGE_DLL_CHARACTERISTICS_TERMINAL_SERVER_AWARE (0x8000)\n  ]\n  SizeOfStackReserve: 1048576\n  SizeOfStackCommit: 4096\n  SizeOfHeapReserve: 1048576\n  SizeOfHeapCommit: 4096\n  NumberOfRvaAndSize: 16\n  DataDirectory {\n    ExportTableRVA: 0x0\n    ExportTableSize: 0x0\n    ImportTableRVA: 0x2020\n    ImportTableSize: 0x28\n    ResourceTableRVA: 0x0\n    ResourceTableSize: 0x0\n    ExceptionTableRVA: 0x5000\n    ExceptionTableSize: 0xC\n    CertificateTableRVA: 0x0\n    CertificateTableSize: 0x0\n    BaseRelocationTableRVA: 0x0\n    BaseRelocationTableSize: 0x0\n    DebugRVA: 0x3000\n    DebugSize: 0x1C\n    ArchitectureRVA: 0x0\n    ArchitectureSize: 0x0\n    GlobalPtrRVA: 0x0\n    GlobalPtrSize: 0x0\n    TLSTableRVA: 0x0\n    TLSTableSize: 0x0\n    LoadConfigTableRVA: 0x0\n    LoadConfigTableSize: 0x0\n    BoundImportRVA: 0x0\n    BoundImportSize: 0x0\n    IATRVA: 0x2058\n    IATSize: 0x10\n    DelayImportDescriptorRVA: 0x0\n    DelayImportDescriptorSize: 0x0\n    CLRRuntimeHeaderRVA: 0x0\n    CLRRuntimeHeaderSize: 0x0\n    ReservedRVA: 0x0\n    ReservedSize: 0x0\n  }\n}\nDOSHeader {\n  Magic: MZ\n  UsedBytesInTheLastPage: 120\n  FileSizeInPages: 1\n  NumberOfRelocationItems: 0\n  HeaderSizeInParagraphs: 4\n  MinimumExtraParagraphs: 0\n  MaximumExtraParagraphs: 0\n  InitialRelativeSS: 0\n  InitialSP: 0\n  Checksum: 0\n  InitialIP: 0\n  InitialRelativeCS: 0\n  AddressOfRelocationTable: 64\n  OverlayNumber: 0\n  OEMid: 0\n  OEMinfo: 0\n  AddressOfNewExeHeader: 120\n}\nImport {\n  Name: KERNEL32.dll\n  ImportLookupTableRVA: 0x2048\n  ImportAddressTableRVA: 0x2058\n  Symbol: ExitProcess (0)\n}\n",
+        "disassembly_sha256": "e2d8a3331c58442f4a14a8a0aba66f0e9c99b14bb8af97fb358458fc7c1c48b8",
+        "stage": "cross-built and inspected only",
+        "expected_exit": 42,
+        "contract": "Independent PE executable embeds exact musl scalar body and calls kernel32 ExitProcess; no provider/DLL admission"
+      }
+    }
+  },
+  "limits": [
+    "Host-owned buffers and anonymous mappings only; no guest VA/native casts",
+    "Host errno is measured, not Forge guest errno or Windows last error",
+    "Guard observations do not reveal same-page widened reads or exact instruction access ordering",
+    "Faulting nonterminated inputs are deliberate invalid-input characterization",
+    "No Forge integrated execution or DLL-provider qualification by this script",
+    "Optional PE fixture is an ordinary independent executable, not a disguised provider DLL"
+  ],
+  "instruction_inspection_tool": {
+    "path": "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-objdump",
+    "version": "LLVM (http://llvm.org/):\n  LLVM version 18.1.8\n  Optimized build.\n\n\n  Registered Targets:\n    aarch64    - AArch64 (little endian)\n    aarch64_32 - AArch64 (little endian ILP32)\n    aarch64_be - AArch64 (big endian)\n    arm        - ARM\n    arm64      - ARM64 (little endian)\n    arm64_32   - ARM64 (little endian ILP32)\n    armeb      - ARM (big endian)\n    nvptx      - NVIDIA PTX 32-bit\n    nvptx64    - NVIDIA PTX 64-bit\n    thumb      - Thumb\n    thumbeb    - Thumb (big endian)\n    x86        - 32-bit X86: Pentium-Pro and above\n    x86-64     - 64-bit X86: EM64T and AMD64\n"
+  },
+  "clean_replay": {
+    "O0": {
+      "complete_result_vectors_equal": true,
+      "guard_observations_equal": true,
+      "native_artifact_hashes_equal": true,
+      "windows_fixture_hashes_equal": true
+    },
+    "O2": {
+      "complete_result_vectors_equal": true,
+      "guard_observations_equal": true,
+      "native_artifact_hashes_equal": true,
+      "windows_fixture_hashes_equal": true
+    }
+  },
+  "earlier_leak_sanitizer_attempt": {
+    "ASAN_OPTIONS": "detect_leaks=1",
+    "UBSAN_OPTIONS": "halt_on_error=1",
+    "argv": [
+      "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-string/replay-sanitized/strcmp-O0-sanitized",
+      "--valid"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "==468==LeakSanitizer has encountered a fatal error.\n==468==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==468==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+    "interpretation": "LeakSanitizer failed in this environment; no root cause asserted and no leak-sanitizer pass claimed. ASan/UBSan completed separately with leak detection disabled."
+  },
+  "explicit_inspector_failure_control": {
+    "command": [
+      "python3",
+      "-B",
+      "docs/research/runtime-leaf-qualification/strcmp_probe.py",
+      "--musl",
+      "/workspace/scratch/bd8d0796f083/rtp-work/experiments/musl",
+      "--cc",
+      "gcc",
+      "--objdump",
+      "/bin/false",
+      "--output",
+      "build/tmp/rtp2a-string/reviewed-invalid-inspector"
+    ],
+    "returncode": 1,
+    "successful_receipt_published": false,
+    "result": "Explicit failing disassembler rejected; no successful instruction-inspection receipt produced"
+  }
+}

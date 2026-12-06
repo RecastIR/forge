@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "probe": "RTP.2a actual Forge checked strcmp service",
+  "status": "passed",
+  "source_commit": "01621140a4d6a30aeb546656389457ddf51ca5d1",
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "sdk": null
+  },
+  "build_route": "CMake FORGE_RUNTIME_ONLY",
+  "sanitizers": {
+    "enabled": false,
+    "ASAN_OPTIONS": null,
+    "scope": "all Forge runtime translation units and this harness; not host libc"
+  },
+  "source_sha256": {
+    "runtime/CMakeLists.txt": "d4e2d8b912f14845a698aedbe266c3e025e25952f9f4b321cecee1e5be39d0c6",
+    "docs/research/runtime-leaf-qualification/forge_probe.cpp": "b94a7af91dfd65bba6f874f8fc2d5a17bcb3444fbe8f63a33608314cb43fb0f1",
+    "docs/research/runtime-leaf-qualification/forge_probe.py": "ac596f514b048ecb2f4307652ace4ecd3310987f107f21aff45a1eef221066d9",
+    "runtime/src/core/runtime.cpp": "9ed9cb312d7cf33f6097e08aa17f6706d9af6d662d3dfd585eaa93ebbb46785f",
+    "runtime/src/core/registration.cpp": "f269b273bff22f7f09ceb4ca199fa8fd410d4ba501b48232af3f2d2e4ebedd2b",
+    "runtime/src/core/guest_memory.cpp": "c4fde2aa27e0753e6969b025eeabc9acc041041b091c11e91f393321dbf74f05",
+    "runtime/src/core/page_protection.cpp": "1caedeeb0bce629e2af9088712c1a7bdaff93de27babc4b79065b2e6c8f7bbff",
+    "runtime/src/core/image_query.cpp": "f76056568864d0fc49151e620bd8b720d1ddf9ed3b2490d2ac93e4c6eeedb707",
+    "runtime/src/compat/win32/critical_section.cpp": "ad23c1e5325ad13996369bee7172b50f17c8faf3979843dcc198050f1eb66ccc",
+    "runtime/src/compat/win32/dynamic_tls.cpp": "372b7f4083a4312a01c21669271b095bdd52633e1f7b2c49df58d60e3e9bf699",
+    "runtime/src/compat/win32/virtual_query.cpp": "8cf3e70cc60093284413b6b495950f9e82e862004b332c7865bb61b06eaaaa54",
+    "runtime/src/compat/win32/virtual_protect.cpp": "60ce96d6970572d95c8daa7da330f877387200f3ded666d5b00f1c436c720a88",
+    "runtime/src/core/heap.cpp": "2cadb6a78894c9d4eaf5e2ffa80ea52f863472e5fea03b1093aa9bdea422495e",
+    "runtime/src/compat/process_state.cpp": "c5cb53c6bf0f02ab0a52be363904efe6eb4edfbe0c7114a1237fed4f75041de5",
+    "runtime/src/compat/crt/standard_streams.cpp": "2443482cb691cdd5c0c9c7c0f090a00cedfa831d0b2e9c3fc23dfe62a5966623",
+    "runtime/src/compat/crt/format.cpp": "66c8c66d47caeb560897e7c5e0f4cf740d3ddaf6cf4a30ff56c910a3abcb671a",
+    "runtime/src/compat/crt/fatal.cpp": "5a4579bd1ebb46767eff2dd5bbb2c0ba4061271ac165ce3b46a66d4a160c1aa6",
+    "runtime/src/compat/crt/initterm.cpp": "95e8b4b73a771d3a0dfaee5a0a973f4a683ce6f4d6f58c0a9993fb674a65d7b5",
+    "runtime/src/compat/crt/termination.cpp": "754c0919bdaeb67556563814c9a3be5bf07ca1c7b22eff1596ba4890ddbf56e6",
+    "runtime/src/compat/crt/msvcrt.cpp": "a3e2d969c4ae0936cc9b7e1a99d9c7c565b0f311c9a5feac643f4305eaa4d321",
+    "runtime/src/compat/crt/math_error.cpp": "fa72f6622fdd40351d3b49293fda693d5da2b6e29af0d5ce0fcc2151f5d0a20e",
+    "runtime/src/compat/crt/process_heap.cpp": "a667c22c7377a06da587fb41534934fbf8f560aa442a0bcf8daca75270cd5b4c",
+    "runtime/src/compat/crt/crt_parameters.cpp": "d123fb49a93f5bfaa4e2814847fc123664d1e71d244ff0351ed0d8aab0ac7ca3",
+    "runtime/src/compat/win32/startup_info.cpp": "1af73a23a540e58a64f833e02c694442f5a5d2b0ba5de544a26c5e869552cc5b",
+    "runtime/src/compat/win32/services.cpp": "08a533c0e2bbec9a6e80e5f55a933777646dcec66c7f745e2b824d31641f79cd",
+    "runtime/src/compat/win32/console.cpp": "76ab543dffa2cfe4fba7d517be8b066b42201e6c3a71400f506c6f2b36d5afaf",
+    "runtime/src/compat/win32/standard_handles.cpp": "201e3cb043ef66aac3e1538312c09a6af8cb8a94e1ea7b31de2ddfcc191dbeaa",
+    "runtime/src/platform/darwin/io.cpp": "a6942e74b0358eb2b9e00bf465066ae909249761e39d856d34bdd7bf6b1b580b",
+    "runtime/src/platform/darwin/wait.cpp": "9591586b3a844456d3b400269fc440643633d818146df533cbcac52a78aab122",
+    "runtime/src/managed_process.cpp": "531edcc5cb3aa69571ef7e6bd8e5dec0680955bb7ce28e9275635c12c875e863",
+    "runtime/src/core/process.cpp": "536d7ad32201aa963bc13e5b86454884b6484d0cc7bd981d93c8445442dab50a",
+    "runtime/src/compat/win32/process_parameters.cpp": "c1cf8877c25b50e2d276fb6772926fe2b559cf610e45085d9a39c49f85ed0470",
+    "runtime/include/forge/guest_range.h": "3b7a7986ad6d3c90e817a6524868db58a176bed78aa1f283ffe2b3569459b259",
+    "runtime/include/forge/msvcrt_process.h": "0f48e3d4ece53702e528b8f5204e2263f0b15e4c22e031ce9bc20d2b489737ad",
+    "runtime/include/forge/process.h": "af98dc08563f1ec4ee1822921cb150608471ac566e6fc395ce15791ff78e2c32",
+    "runtime/include/forge/runtime.h": "55ec57a82e7c2994019fe9d1ccc85278294c0e27b16a15362902e02897d5fb52",
+    "runtime/include/forge/service_memory.h": "ac03f079b8253bf0c8e146616a47b43641dac080176108c77c6660c5efd33384",
+    "runtime/include/forge/service_signature.h": "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1",
+    "runtime/src/compat/crt/crt_parameters.h": "d588edd551f2fb411c5d61963e4f8d73d17805ad4149434dd226e27047561d41",
+    "runtime/src/compat/crt/format.h": "57efb03b9bbf8a611f0b296e9b2e009291888be43d29db5426b26352a340beaf",
+    "runtime/src/compat/crt/standard_streams.h": "1abbce9ed1b7c6b6b67eab7bd1a0dfaab0397b59a2499e6180dfc6a0b5a6585e",
+    "runtime/src/compat/process_state.h": "ab52616dccf660dd17719fa3e397bbf70deb3869092d9a876c2f2ab1ae4f13bd",
+    "runtime/src/compat/string_scan.h": "03c269126bd257cb06b0ce1ace05be2dad6801992fb39243f2b997dc7ad92422",
+    "runtime/src/compat/win32/process_parameters.h": "5cf20128ad8da6a899cf3d4224ac75cd36633963878c10598262ccd2bd6ef6bc",
+    "runtime/src/compat/win32/standard_handles.h": "eab6543ac873af9c6008f02581b95633182ec73cceff072b03534f5e523d089a",
+    "runtime/src/compat/win32/virtual_memory.h": "088e945593ce15f93e5daa728fc80f8edf22c420e87783a4a94deb93c1987632",
+    "runtime/src/core/instance.h": "b5563805e98408bddfe1aed9ee1617d9f3c203e62585aa63c8cb1530a32119b9",
+    "runtime/src/core/page_protection.h": "1d0e4ef23c17d17a5efcf7d1ebb53bb768bca4c38018837f221b8e1b238bc812",
+    "runtime/src/core/process_image.h": "b9786087ef40ab8f84585a424be5fab8a18c7907a394024be04bf718d9fb0010",
+    "runtime/src/platform/darwin/io.h": "76c6ab89399aeb075079aaf8fb8912340368cc12055149b99a8bc5aa35d4781c",
+    "runtime/src/platform/darwin/wait.h": "4aae9e7972b5dfcf700bcabdd99a21f9974f1e10f0a4afb8ec65bca96ad99c5a"
+  },
+  "reference": {
+    "record": "docs/research/runtime-component-sourcing/windows-reference.json",
+    "record_sha256": "2779c58088443e4ce681447688b7d9883e05f1f96a96d6349cde856477c5ca35",
+    "source_commit": "974bdc9dc90e5314474dc10bf013d503d69b3f58",
+    "producer_source_forms": {
+      "lf": "176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e",
+      "crlf": "72caaf5d9fcf11b8313204b8989cb7ca12df335386cb46796dcea787cf9f9bc3"
+    },
+    "captured_producer_sha256": "72caaf5d9fcf11b8313204b8989cb7ca12df335386cb46796dcea787cf9f9bc3",
+    "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+    "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+    "reconstruction": "sign of first unequal unsigned-byte difference; used only after full captured-vector digest equality"
+  },
+  "variants": {
+    "O0": {
+      "status": "passed",
+      "executable_sha256": "429ced50f00a2e90978840e0075454f22ba2b98c9139ab2e28b62b4085c8a29e",
+      "cases": 65590,
+      "exact_mismatches_with_windows": 0,
+      "sign_mismatches_with_windows": 0,
+      "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+      "state": {
+        "managed_corpus_cases": 65590,
+        "guest_errno_changes": 0,
+        "guest_last_error_changes": 0,
+        "host_errno_changes": 0
+      },
+      "boundary_cases": [
+        {
+          "name": "nul_at_mapping_end",
+          "domain": "valid",
+          "status": 0,
+          "result": 0,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "prefix_across_distinct_backings",
+          "domain": "valid",
+          "status": 0,
+          "result": -1,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "identical_pointer",
+          "domain": "valid",
+          "status": 0,
+          "result": 0,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "unaligned_overlapping_read_only",
+          "domain": "valid",
+          "status": 0,
+          "result": 1,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "nul_at_uint64_max",
+          "domain": "synthetic_guest_valid",
+          "status": 0,
+          "result": 0,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "difference_before_inaccessible_tail",
+          "domain": "invalid_C_characterization",
+          "status": 0,
+          "result": -1,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "first_left_fault",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 8192,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "first_right_fault",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 12288,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "prefix_then_left_hole",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 8192,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "identical_unterminated_pointer",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 8192,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "null_left",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 0,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "null_right_after_left_nul",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 0,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "address_addition_overflow",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 18446744073709551614,
+          "fault_access": 1,
+          "fault_reason": 1,
+          "last_error": 4275878552
+        },
+        {
+          "name": "execute_only_read_denied",
+          "domain": "Forge_safety_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 4096,
+          "fault_access": 1,
+          "fault_reason": 3,
+          "last_error": 4275878552
+        }
+      ]
+    },
+    "O2": {
+      "status": "passed",
+      "executable_sha256": "6422338467f33978fa2835d184af07c50fa3a265466a4273659026f5266a075f",
+      "cases": 65590,
+      "exact_mismatches_with_windows": 0,
+      "sign_mismatches_with_windows": 0,
+      "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+      "state": {
+        "managed_corpus_cases": 65590,
+        "guest_errno_changes": 0,
+        "guest_last_error_changes": 0,
+        "host_errno_changes": 0
+      },
+      "boundary_cases": [
+        {
+          "name": "nul_at_mapping_end",
+          "domain": "valid",
+          "status": 0,
+          "result": 0,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "prefix_across_distinct_backings",
+          "domain": "valid",
+          "status": 0,
+          "result": -1,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "identical_pointer",
+          "domain": "valid",
+          "status": 0,
+          "result": 0,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "unaligned_overlapping_read_only",
+          "domain": "valid",
+          "status": 0,
+          "result": 1,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "nul_at_uint64_max",
+          "domain": "synthetic_guest_valid",
+          "status": 0,
+          "result": 0,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "difference_before_inaccessible_tail",
+          "domain": "invalid_C_characterization",
+          "status": 0,
+          "result": -1,
+          "fault_address": 11,
+          "fault_access": 12,
+          "fault_reason": 13,
+          "last_error": 4275878552
+        },
+        {
+          "name": "first_left_fault",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 8192,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "first_right_fault",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 12288,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "prefix_then_left_hole",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 8192,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "identical_unterminated_pointer",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 8192,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "null_left",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 0,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "null_right_after_left_nul",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 0,
+          "fault_access": 1,
+          "fault_reason": 2,
+          "last_error": 4275878552
+        },
+        {
+          "name": "address_addition_overflow",
+          "domain": "invalid_C_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 18446744073709551614,
+          "fault_access": 1,
+          "fault_reason": 1,
+          "last_error": 4275878552
+        },
+        {
+          "name": "execute_only_read_denied",
+          "domain": "Forge_safety_characterization",
+          "status": 9,
+          "result": 19088743,
+          "fault_address": 4096,
+          "fault_access": 1,
+          "fault_reason": 3,
+          "last_error": 4275878552
+        }
+      ]
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "exit": 0,
+      "transcript_sha256": "5f6798e87440f1e8b88bf6822c33bebe434f83374640a7f8ba967902ee1ea098"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-tools/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/4ac3d590ae36/forge",
+        "-B",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O0/build",
+        "-DFORGE_RUNTIME_ONLY=ON",
+        "-DBUILD_TESTING=OFF",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++",
+        "-DCMAKE_CXX_FLAGS_DEBUG=-O0 -g -fno-lto",
+        "-DFORGE_ENABLE_SANITIZERS=OFF"
+      ],
+      "exit": 0,
+      "transcript_sha256": "034d3dc0ee419e2c2be3cb4424cd4d72c4fb2d720a40e619718254c388742bba"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O0/build",
+        "--target",
+        "forge_runtime",
+        "--parallel",
+        "2"
+      ],
+      "exit": 0,
+      "transcript_sha256": "6dd597d913e637a7bc8156a782408c5ccdc2499c47bfeadab00ce46610287b0d"
+    },
+    {
+      "argv": [
+        "/usr/bin/g++",
+        "-std=c++20",
+        "-fno-builtin",
+        "-fno-lto",
+        "-pthread",
+        "-O0",
+        "-I",
+        "/workspace/scratch/4ac3d590ae36/forge/runtime/include",
+        "-I",
+        "/workspace/scratch/4ac3d590ae36/forge",
+        "/workspace/scratch/4ac3d590ae36/forge/docs/research/runtime-leaf-qualification/forge_probe.cpp",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O0/build/libforge_runtime.a",
+        "-o",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O0/forge-probe"
+      ],
+      "exit": 0,
+      "transcript_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O0/forge-probe",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/corpus.bin",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O0/result.bin"
+      ],
+      "exit": 0,
+      "transcript_sha256": "dde8a469c5ba86dc24da9e810a58f2a1a5b44dae5a6ba425be71a1be70eae11d"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-tools/cmake/data/bin/cmake",
+        "-S",
+        "/workspace/scratch/4ac3d590ae36/forge",
+        "-B",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O2/build",
+        "-DFORGE_RUNTIME_ONLY=ON",
+        "-DBUILD_TESTING=OFF",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++",
+        "-DCMAKE_CXX_FLAGS_DEBUG=-O2 -g -fno-lto",
+        "-DFORGE_ENABLE_SANITIZERS=OFF"
+      ],
+      "exit": 0,
+      "transcript_sha256": "b2c55a16b5f46482d7cf220d2a3816a77102ef61c944bb6f1257429605927a97"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-tools/cmake/data/bin/cmake",
+        "--build",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O2/build",
+        "--target",
+        "forge_runtime",
+        "--parallel",
+        "2"
+      ],
+      "exit": 0,
+      "transcript_sha256": "9c83feb5a8b8c3f0459f9bab5c5f2ab0658bf1e4fb385f6917ab4cb32845f30d"
+    },
+    {
+      "argv": [
+        "/usr/bin/g++",
+        "-std=c++20",
+        "-fno-builtin",
+        "-fno-lto",
+        "-pthread",
+        "-O2",
+        "-I",
+        "/workspace/scratch/4ac3d590ae36/forge/runtime/include",
+        "-I",
+        "/workspace/scratch/4ac3d590ae36/forge",
+        "/workspace/scratch/4ac3d590ae36/forge/docs/research/runtime-leaf-qualification/forge_probe.cpp",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O2/build/libforge_runtime.a",
+        "-o",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O2/forge-probe"
+      ],
+      "exit": 0,
+      "transcript_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O2/forge-probe",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/corpus.bin",
+        "/workspace/scratch/4ac3d590ae36/forge/build/tmp/rtp2a-forge-linux-sdk-replay/O2/result.bin"
+      ],
+      "exit": 0,
+      "transcript_sha256": "dde8a469c5ba86dc24da9e810a58f2a1a5b44dae5a6ba425be71a1be70eae11d"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "transcript_sha256": "45b8d97eee9b3cf02ab4383b0b184e33518b5a018527139f538d43e459c7f993"
+    }
+  ],
+  "scope": [
+    "Native harness invokes the unchanged C adapter during a real managed process invocation",
+    "The complete corpus compares checked guest addresses backed by immutable host storage",
+    "Guest errno sentinel uses test-private managed Windows state; guest last error uses its public API",
+    "Boundary cases use standalone registered mappings, including discontiguous host backing",
+    "No PE translation, generated guest ABI, upstream provider, DLL admission, or concurrency is exercised",
+    "Linux results are Linux-host runtime-service results, not Darwin qualification"
+  ]
+}

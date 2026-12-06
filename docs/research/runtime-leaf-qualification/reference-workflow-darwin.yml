@@ -1,0 +1,101 @@
+name: RTP.2a Darwin evidence completion
+
+# Targeted receipt completion, reusing the identified Windows capture unchanged.
+# This temporary entry is removed after evidence collection; the exact recipe
+# remains under docs/research/runtime-leaf-qualification/.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/rtp2a-reference.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  darwin:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      FORGE_MACOS_LABEL: macos-26
+      FORGE_MACOS_ROLE: dev
+      CMAKE_BUILD_PARALLEL_LEVEL: '3'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: rtp2a-windows
+          run-id: 47597271948
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/rtp2a-windows
+      - uses: ./.github/actions/native-setup
+        with:
+          presets: dev
+          compiler-cache: optional
+      - name: Select the qualified macOS SDK for standalone research compiles
+        run: echo "SDKROOT=$(xcrun --sdk macosx --show-sdk-path)" >> "$GITHUB_ENV"
+      - name: Acquire pinned scalar source
+        run: |
+          git -c core.autocrlf=false clone --depth 1 --branch v1.2.5 https://github.com/ifduyue/musl.git "$RUNNER_TEMP/musl"
+          test "$(git -C "$RUNNER_TEMP/musl" rev-parse HEAD)" = '0784374d561435f7c787a555aeab8ede699ed298'
+      - name: Execute Darwin source and host strcmp
+        run: >-
+          python3 -B docs/research/runtime-leaf-qualification/strcmp_probe.py
+          --musl "$RUNNER_TEMP/musl" --cc "$(xcrun --find clang)"
+          --objdump "$(xcrun --find llvm-objdump)"
+          --output "$RUNNER_TEMP/rtp2a-darwin/strcmp" --sanitize
+      - name: Execute Darwin source and host fmax
+        if: ${{ !cancelled() }}
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          python3 -B docs/research/runtime-leaf-qualification/fp_probe.py
+          --musl "$RUNNER_TEMP/musl" --cc "$(xcrun --find clang)"
+          --objdump "$(xcrun --find llvm-objdump)"
+          --output "$RUNNER_TEMP/rtp2a-darwin/fp"
+          --expected-source-sha "$EXPECTED_SOURCE_SHA"
+      - name: Execute actual Forge checked service
+        if: ${{ !cancelled() }}
+        run: >-
+          python3 -B docs/research/runtime-leaf-qualification/forge_probe.py
+          --cxx "$(xcrun --find clang++)" --cmake cmake
+          --output "$RUNNER_TEMP/rtp2a-darwin/forge"
+      - name: Instrument and execute actual Forge checked service
+        if: ${{ !cancelled() }}
+        run: >-
+          python3 -B docs/research/runtime-leaf-qualification/forge_probe.py
+          --cxx "$(xcrun --find clang++)" --cmake cmake --sanitize
+          --output "$RUNNER_TEMP/rtp2a-darwin/forge-sanitize"
+      - name: Build existing Forge executable target
+        if: ${{ !cancelled() }}
+        run: |
+          cmake --preset dev
+          cmake --build --preset dev --target forge forge_runtime forge_startup --parallel 3
+      - name: Attempt admitted independent guest body execution
+        if: ${{ !cancelled() }}
+        run: >-
+          python3 -B docs/research/runtime-leaf-qualification/guest_probe.py forge
+          --forge build/dev/forge --windows "$RUNNER_TEMP/rtp2a-windows/guest"
+          --output "$RUNNER_TEMP/rtp2a-darwin/guest"
+      - name: Compare exact FP vectors with Windows
+        if: ${{ !cancelled() }}
+        run: >-
+          python3 -B docs/research/runtime-leaf-qualification/fp_compare.py
+          --windows "$RUNNER_TEMP/rtp2a-windows/fp"
+          --candidate "$RUNNER_TEMP/rtp2a-darwin/fp"
+          --output "$RUNNER_TEMP/rtp2a-darwin/windows-fp-comparison.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: rtp2a-darwin
+          path: |
+            ${{ runner.temp }}/rtp2a-darwin/**/*.json
+            ${{ runner.temp }}/rtp2a-darwin/**/*.jsonl
+            ${{ runner.temp }}/rtp2a-darwin/**/*.txt
+            ${{ runner.temp }}/rtp2a-darwin/**/*.asm
+            ${{ runner.temp }}/forge-host.json
+          retention-days: 7
+          if-no-files-found: error

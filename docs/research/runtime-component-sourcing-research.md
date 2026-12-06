@@ -1,5 +1,10 @@
 # Open-source runtime components, licensing and custom providers
 
+Follow-up: [RTP.2a leaf qualification](runtime-leaf-qualification.md) reuses the
+musl provenance and retained Windows corpus below, and adds exact result,
+memory/fault/error and floating-point comparisons. The independent RTP.2b
+[stateful qualification](runtime-stateful-qualification.md) has also completed.
+
 **RTP.1a — bounded source audit and feasibility investigation.** Audited Forge
 `main`: [`11f12a049d34cc0cc1fdca556bdd47ca418baeb3`](https://github.com/RecastIR/forge/commit/11f12a049d34cc0cc1fdca556bdd47ca418baeb3),
 December 5, 2026. This includes the merged [RTP.1 investigation](runtime-provider-bootstrap-research.md).

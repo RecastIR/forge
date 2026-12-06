@@ -1,0 +1,624 @@
+{
+  "schema_version": 1,
+  "probe": "RTP.2a strcmp host/source qualification",
+  "status": "passed",
+  "stage": "Darwin arm64 host-owned harness execution",
+  "source_commit": "3208f7dc577832e926859eddbbc4d194c8906471",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "release": "25.6.0",
+    "platform": "macOS-26.7.2-arm64-arm-64bit",
+    "python": "3.12.10",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "source": {
+    "provenance_record": "docs/research/runtime-component-sourcing/provenance-leaf.json",
+    "provenance_sha256": "2f884912ee46259f28d92b7c8face36fba89e563fdd58e95f8724268f0cfa52a",
+    "upstream_path": "src/string/strcmp.c",
+    "sha256": "3e1793ea2dd358e5c884c4dd232083605d0f6775f7ebe19d03d64fe97068a78f",
+    "implementation_edits": [],
+    "build_configuration": "Header-isolated scalar source, renamed by -Dstrcmp=rtp_musl_strcmp, -fno-builtin, no LTO"
+  },
+  "harnesses": {
+    "strcmp_probe.py": "9be693a68ff005e9725081ea5e99bdb441a2b2c6e133bc2ee6ba85bae4848a3b",
+    "strcmp_native.c": "f2f90f6b65249027b49845bbc52c8923b285ab3ea5180e245b0aec2548aeafd7",
+    "strcmp_guest.c": "4b7456207c205f79808cb359fb13423bfcbadacb6940e03f4348b40c6e87ecf0"
+  },
+  "reference": {
+    "receipt": "docs/research/runtime-component-sourcing/windows-reference.json",
+    "receipt_sha256": "2779c58088443e4ce681447688b7d9883e05f1f96a96d6349cde856477c5ca35",
+    "source_commit": "974bdc9dc90e5314474dc10bf013d503d69b3f58",
+    "producer_script_forms": {
+      "local": "176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e",
+      "explicit_lf_to_crlf": "72caaf5d9fcf11b8313204b8989cb7ca12df335386cb46796dcea787cf9f9bc3"
+    },
+    "captured_script_sha256": "72caaf5d9fcf11b8313204b8989cb7ca12df335386cb46796dcea787cf9f9bc3",
+    "cases": 65590,
+    "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+    "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+    "reconstruction_rule": "Sign of first unequal unsigned-byte subtraction; used only after full captured result-vector digest equality",
+    "runtime": {
+      "path": "C:\\Windows\\System32\\msvcrt.dll",
+      "sha256": "dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e",
+      "bytes": 691128,
+      "machine": "IMAGE_FILE_MACHINE_AMD64",
+      "size_of_image": 667648,
+      "requested_absolute_path": "C:\\Windows\\System32\\msvcrt.dll",
+      "loaded_absolute_path": "C:\\Windows\\System32\\msvcrt.dll",
+      "file_version": [
+        7,
+        0,
+        20348,
+        5756
+      ],
+      "family": "legacy MSVCRT",
+      "export": "strcmp",
+      "export_rva": 395264,
+      "call_abi": "Windows x64 C; (const char *, const char *) -> int32"
+    }
+  },
+  "builds": {
+    "O0": {
+      "flags": [
+        "-O0",
+        "-fno-builtin",
+        "-fno-lto",
+        "-fPIC",
+        "-isysroot",
+        "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk"
+      ],
+      "vectors": {
+        "musl_raw": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 64797,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": [
+            {
+              "left_hex": "0000",
+              "right_hex": "0200",
+              "actual": -2,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0300",
+              "actual": -3,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0400",
+              "actual": -4,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0500",
+              "actual": -5,
+              "windows": -1
+            }
+          ]
+        },
+        "musl_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        },
+        "host_raw": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 64797,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": [
+            {
+              "left_hex": "0000",
+              "right_hex": "0200",
+              "actual": -2,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0300",
+              "actual": -3,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0400",
+              "actual": -4,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0500",
+              "actual": -5,
+              "windows": -1
+            }
+          ]
+        },
+        "host_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        },
+        "staged_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        }
+      },
+      "native_symbol": {
+        "resolved_image": "/usr/lib/system/libsystem_platform.dylib",
+        "dispatch": "dlsym(RTLD_DEFAULT, strcmp), indirect function-pointer call",
+        "sha256": "1468b4750e0fe21a79a9ac35dd33b7157b213e27fa4540b2d9b9356130b48566"
+      },
+      "artifacts": {
+        "musl-O0.o": "c752b6dc4073e298bbc09bee6c6cf04ebc21cd26ed44931475531ec62d8baa73",
+        "strcmp-O0.dylib": "aaf90002a5c2f652ef68d86580adb81b83347cf279509f2b4e287f924468c007",
+        "strcmp-O0": "85d3d3d893b94bea99e997691a4b14501fcad757212eb10cb04e330972d12d31"
+      },
+      "guard_cases": 435,
+      "guards": {
+        "musl_raw": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "10": 2
+          },
+          "errno_changes": 0
+        },
+        "musl_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "10": 2
+          },
+          "errno_changes": 0
+        },
+        "host_raw": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "10": 2
+          },
+          "errno_changes": 0
+        },
+        "host_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "10": 2
+          },
+          "errno_changes": 0
+        },
+        "staged_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 0,
+          "invalid_signals": {
+            "10": 4
+          },
+          "errno_changes": 0
+        }
+      },
+      "negative_controls": {
+        "difference_at_guard": {
+          "incremental": {
+            "case": "difference_at_guard",
+            "variant": "musl_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 1,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "returned",
+            "result": -1,
+            "unsigned_difference": -25,
+            "errno_after": 12345
+          },
+          "full_string_staging": {
+            "case": "difference_at_guard",
+            "variant": "staged_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 1,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "signal",
+            "signal": 10
+          },
+          "scope": "Deliberately invalid C strings; demonstrates different access/fault effects, not a universal Windows obligation"
+        },
+        "difference_before_later_guard": {
+          "incremental": {
+            "case": "difference_before_later_guard",
+            "variant": "musl_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 64,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "returned",
+            "result": -1,
+            "unsigned_difference": -25,
+            "errno_after": 12345
+          },
+          "full_string_staging": {
+            "case": "difference_before_later_guard",
+            "variant": "staged_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 64,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "signal",
+            "signal": 10
+          },
+          "scope": "Deliberately invalid C strings; demonstrates different access/fault effects, not a universal Windows obligation"
+        }
+      },
+      "guard_record": {
+        "file": "guards-O0.jsonl",
+        "sha256": "7211c24d97d09fbd8a9d871324608025a6897849019eb8eb439f127aa8abe98b"
+      },
+      "instruction_inspection": {
+        "musl": {
+          "file": "musl-O0.disassembly.txt",
+          "sha256": "82431bfe07fe49c74b43882e5715330327f72692c0a6940c8b284736e0775fca",
+          "scope": "Probe source object or original adapter; not host-library implementation disassembly"
+        },
+        "adapter": {
+          "file": "adapter-O0.disassembly.txt",
+          "sha256": "6f44ac1aaebf5eee9ab5edec9be077791a9f8e1e69319fefdfd943704d02031b",
+          "scope": "Probe source object or original adapter; not host-library implementation disassembly"
+        }
+      },
+      "sanitizer": {
+        "observations": [
+          {
+            "variant": "musl_raw",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "musl_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "host_raw",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "host_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "staged_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          }
+        ],
+        "instrumentation": "musl scalar source and original host harness; host libc not instrumented",
+        "scope": "65,536 valid byte-pair cases per variant; no guard faults or Forge execution",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null,
+        "artifact_sha256": "347db2c325e4b51e03f142b90223dab9a5b5dff6c7c393fb433c1fdcc111e265"
+      }
+    },
+    "O2": {
+      "flags": [
+        "-O2",
+        "-fno-builtin",
+        "-fno-lto",
+        "-fPIC",
+        "-isysroot",
+        "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk"
+      ],
+      "vectors": {
+        "musl_raw": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 64797,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": [
+            {
+              "left_hex": "0000",
+              "right_hex": "0200",
+              "actual": -2,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0300",
+              "actual": -3,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0400",
+              "actual": -4,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0500",
+              "actual": -5,
+              "windows": -1
+            }
+          ]
+        },
+        "musl_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        },
+        "host_raw": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 64797,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": [
+            {
+              "left_hex": "0000",
+              "right_hex": "0200",
+              "actual": -2,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0300",
+              "actual": -3,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0400",
+              "actual": -4,
+              "windows": -1
+            },
+            {
+              "left_hex": "0000",
+              "right_hex": "0500",
+              "actual": -5,
+              "windows": -1
+            }
+          ]
+        },
+        "host_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        },
+        "staged_normalized": {
+          "cases": 65590,
+          "exact_mismatches_with_windows": 0,
+          "sign_mismatches_with_windows": 0,
+          "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "sign_normalized_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+          "errno_sentinel": 12345,
+          "errno_changes": 0,
+          "exact_mismatch_examples": []
+        }
+      },
+      "native_symbol": {
+        "resolved_image": "/usr/lib/system/libsystem_platform.dylib",
+        "dispatch": "dlsym(RTLD_DEFAULT, strcmp), indirect function-pointer call",
+        "sha256": "1468b4750e0fe21a79a9ac35dd33b7157b213e27fa4540b2d9b9356130b48566"
+      },
+      "artifacts": {
+        "musl-O2.o": "3a7e5bc8cfbad26cb12ab00f10996c6a5f214ad18d320c5d74e282f9ade5a54d",
+        "strcmp-O2.dylib": "6ce2692a9fe004623a3b9e4d51d6b1238e7ea242b2869da62f37cfad1eb482c8",
+        "strcmp-O2": "087bcd12514e8ccad37ce0671e5533894cd3713681e9013aa31d3a1ac4223048"
+      },
+      "guard_cases": 435,
+      "guards": {
+        "musl_raw": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "10": 2
+          },
+          "errno_changes": 0
+        },
+        "musl_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "10": 2
+          },
+          "errno_changes": 0
+        },
+        "host_raw": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "10": 2
+          },
+          "errno_changes": 0
+        },
+        "host_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 2,
+          "invalid_signals": {
+            "10": 2
+          },
+          "errno_changes": 0
+        },
+        "staged_normalized": {
+          "valid_returned": 83,
+          "invalid_returned": 0,
+          "invalid_signals": {
+            "10": 4
+          },
+          "errno_changes": 0
+        }
+      },
+      "negative_controls": {
+        "difference_at_guard": {
+          "incremental": {
+            "case": "difference_at_guard",
+            "variant": "musl_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 1,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "returned",
+            "result": -1,
+            "unsigned_difference": -25,
+            "errno_after": 12345
+          },
+          "full_string_staging": {
+            "case": "difference_at_guard",
+            "variant": "staged_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 1,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "signal",
+            "signal": 10
+          },
+          "scope": "Deliberately invalid C strings; demonstrates different access/fault effects, not a universal Windows obligation"
+        },
+        "difference_before_later_guard": {
+          "incremental": {
+            "case": "difference_before_later_guard",
+            "variant": "musl_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 64,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "returned",
+            "result": -1,
+            "unsigned_difference": -25,
+            "errno_after": 12345
+          },
+          "full_string_staging": {
+            "case": "difference_before_later_guard",
+            "variant": "staged_normalized",
+            "input_domain": "invalid_fault_characterization",
+            "prefix_length": 64,
+            "left_gap": 0,
+            "right_gap": 0,
+            "outcome": "signal",
+            "signal": 10
+          },
+          "scope": "Deliberately invalid C strings; demonstrates different access/fault effects, not a universal Windows obligation"
+        }
+      },
+      "guard_record": {
+        "file": "guards-O2.jsonl",
+        "sha256": "7211c24d97d09fbd8a9d871324608025a6897849019eb8eb439f127aa8abe98b"
+      },
+      "instruction_inspection": {
+        "musl": {
+          "file": "musl-O2.disassembly.txt",
+          "sha256": "148147ee43aaacc01374b7a38882fad2373fcf0c1c9e44626739e1674a7901b6",
+          "scope": "Probe source object or original adapter; not host-library implementation disassembly"
+        },
+        "adapter": {
+          "file": "adapter-O2.disassembly.txt",
+          "sha256": "bd82d1abc6f1fb22c6194094dfd9bda923c4f7c9d15e1a3f48c6f928dd509cc3",
+          "scope": "Probe source object or original adapter; not host-library implementation disassembly"
+        }
+      },
+      "sanitizer": {
+        "observations": [
+          {
+            "variant": "musl_raw",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "musl_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "host_raw",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "host_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          },
+          {
+            "variant": "staged_normalized",
+            "valid_cases": 65536,
+            "semantic_mismatches": 0,
+            "errno_changes": 0
+          }
+        ],
+        "instrumentation": "musl scalar source and original host harness; host libc not instrumented",
+        "scope": "65,536 valid byte-pair cases per variant; no guard faults or Forge execution",
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null,
+        "artifact_sha256": "5e85188c3e794869028046a27540eef2399f03d6b1dc392596102ef344fc8458"
+      }
+    }
+  },
+  "limits": [
+    "Host-owned buffers and anonymous mappings only; no guest VA/native casts",
+    "Host errno is measured, not Forge guest errno or Windows last error",
+    "Guard observations do not reveal same-page widened reads or exact instruction access ordering",
+    "Faulting nonterminated inputs are deliberate invalid-input characterization",
+    "No Forge integrated execution or DLL-provider qualification by this script",
+    "Optional PE fixture is an ordinary independent executable, not a disguised provider DLL"
+  ],
+  "sdk": {
+    "path": "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+    "version": "26.5",
+    "build": "25F70"
+  },
+  "instruction_inspection_tool": {
+    "path": "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/llvm-objdump",
+    "version": "Apple LLVM version 21.0.0\n  Optimized build.\n\n\n  Registered Targets:\n    aarch64    - AArch64 (little endian)\n    aarch64_32 - AArch64 (little endian ILP32)\n    aarch64_be - AArch64 (big endian)\n    arm        - ARM\n    arm64      - ARM64 (little endian)\n    arm64_32   - ARM64 (little endian ILP32)\n    armeb      - ARM (big endian)\n    thumb      - Thumb\n    thumbeb    - Thumb (big endian)\n    x86        - 32-bit X86: Pentium-Pro and above\n    x86-64     - 64-bit X86: EM64T and AMD64\n"
+  }
+}

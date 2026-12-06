@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "machine": "AMD64",
+  "source_head": "4f9a4838dce24fb40eddad5dd710de7f9a42a9dc",
+  "scope": "Independent single-image executable containing scalar body; not DLL-provider execution",
+  "fixture_sha256": "4b7456207c205f79808cb359fb13423bfcbadacb6940e03f4348b40c6e87ecf0",
+  "producer_sha256": "b5f6c8239f8c0b43c1c2f75b5bfdd46fdba514dc01826c8f4ac9e59f1214ffe1",
+  "status": "completed",
+  "builds": {
+    "O0": {
+      "binary": "strcmp-windows-O0.exe",
+      "sha256": "bf677f7043ae8c12ffa811b104055b1159987ad4e61f033c8854ef2a13739715",
+      "object_sha256": "998890ce93ac0bedf07ed83f2de957893d019ec3066daec24cbf624a8e5f0526",
+      "flags": [
+        "-O0",
+        "-fno-builtin",
+        "-fno-lto",
+        "-fno-stack-protector"
+      ],
+      "stage": "actual-Windows-independent-EXE-execution",
+      "expected_exit": 42,
+      "exit": 42
+    },
+    "O2": {
+      "binary": "strcmp-windows-O2.exe",
+      "sha256": "7ac5d691a8ea91739093370a472313468ba7340b163df5d79e6cc22a7b38f330",
+      "object_sha256": "f16312756df21775fd1ed3bfb010e64bba90f7f4d956f8d521afed3010abcb29",
+      "flags": [
+        "-O2",
+        "-fno-builtin",
+        "-fno-lto",
+        "-fno-stack-protector"
+      ],
+      "stage": "actual-Windows-independent-EXE-execution",
+      "expected_exit": 42,
+      "exit": 42
+    }
+  },
+  "compiler": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: D:/a/_temp/llvm-mingw/llvm-mingw-20240619-ucrt-x86_64/bin\n",
+  "musl_sha256": "3e1793ea2dd358e5c884c4dd232083605d0f6775f7ebe19d03d64fe97068a78f"
+}

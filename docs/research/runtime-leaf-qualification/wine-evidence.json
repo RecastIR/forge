@@ -1,0 +1,1810 @@
+{
+  "stage": "Wine-reference-separate-from-Windows",
+  "wine_version": "wine-8.0 (Debian 8.0~repack-4)",
+  "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.36",
+  "wineprefix": "/home/runner/prefix",
+  "image_identity": "sha256:2e4f86fc501687235689be009200b71035bfb295dbda4aff4e876a4695f6e699",
+  "environment": {
+    "WINEARCH": "win64",
+    "WINEDEBUG": "-all",
+    "WINEDLLOVERRIDES": "mscoree,mshtml="
+  },
+  "failures": [],
+  "fp": {
+    "source_sha": "4f9a4838dce24fb40eddad5dd710de7f9a42a9dc",
+    "compiler": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: D:/a/_temp/llvm-mingw/llvm-mingw-20240619-ucrt-x86_64/bin\n",
+    "patterns": {
+      "positive-zero": "0000000000000000",
+      "negative-zero": "8000000000000000",
+      "one": "3ff0000000000000",
+      "negative-one": "bff0000000000000",
+      "one-and-half": "3ff8000000000000",
+      "three": "4008000000000000",
+      "max-finite": "7fefffffffffffff",
+      "negative-max-finite": "ffefffffffffffff",
+      "positive-infinity": "7ff0000000000000",
+      "negative-infinity": "fff0000000000000",
+      "min-normal": "0010000000000000",
+      "negative-min-normal": "8010000000000000",
+      "min-subnormal": "0000000000000001",
+      "negative-min-subnormal": "8000000000000001",
+      "max-subnormal": "000fffffffffffff",
+      "negative-max-subnormal": "800fffffffffffff",
+      "positive-qnan": "7ff8000000000123",
+      "negative-qnan": "fff8000000000456",
+      "positive-snan": "7ff0000000000123",
+      "negative-snan": "fff0000000000456"
+    },
+    "upstream": {
+      "provenance_record": "docs\\research\\runtime-provider-bootstrap\\experiment-evidence.json",
+      "revision": "0784374d561435f7c787a555aeab8ede699ed298",
+      "source_sha256": "70d8ee2a5c78bf10a45a5e39ab346a9527867cfc16246d162e07c39d29e77c1f",
+      "modification": "-Dfmax=rtp_musl_fmax only"
+    },
+    "fixture_sha256": {
+      "fp_harness.c": "7e3ea5f5d2ddc261ced175ab46ec39c2d116f6f6afeb0b5eb86e6297cc0f2469",
+      "fp_probe.py": "b307d5a9027f354d449c4c1a20df481de870fbb3560d0d4618635005885b68df"
+    },
+    "input_sha256": "9ee28ac4a828cc5c446a5e38196a5f4b1eb360c8fdb5120a5c42f71f58817735",
+    "stage": "Wine-host-owned-harness-not-Windows-or-Forge",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.36",
+    "machine": "x86_64",
+    "producer_windows_receipt_sha256": "ffa988c03009201dd2de0de0f24f8d408b795062e69785faafaa7f11ccf248f6",
+    "builds": {
+      "O0": {
+        "executable_sha256": "ee1f36d5762eff55ac4e26d6aa11a21dc4d39fbe23c9e843b4c35ad394461137",
+        "result_vector_sha256": "36ca05b89e9fd6b87c04e4473ba6b67ff668a3f6afa2dff1730c415a7e4e1856",
+        "returncode": 0,
+        "timeout": false,
+        "identity": {
+          "runtime_path": "C:\\windows\\system32\\ucrtbase.dll",
+          "export": "fmax",
+          "symbol_offset": "471c0",
+          "legacy_msvcrt_fmax_export": 0,
+          "errno_same_owner": true,
+          "patterns": 20,
+          "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+          "wine_module": {
+            "resolved_windows_path": "C:\\windows\\system32\\ucrtbase.dll",
+            "host_path": "/home/runner/prefix/drive_c/windows/system32/ucrtbase.dll",
+            "file_sha256": "bc4fa8aa2bdc0d970355e410c418b4122cc878d231cab379f7bce6da1657e585",
+            "bytes": 4109373,
+            "limitation": "Wine module file identity; Wine loader/native support dependencies remain part of the pinned image"
+          }
+        },
+        "summary": {
+          "records": 16000,
+          "comparisons": {
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 0,
+              "runtime_errno_differ": 0,
+              "last_error_differ": 0,
+              "examples": []
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 520,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 512,
+              "signed_zero_differ": 8,
+              "flags_differ": 1152,
+              "runtime_errno_differ": 0,
+              "last_error_differ": 0,
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 0,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                }
+              ]
+            }
+          },
+          "sentinels": {
+            "runtime": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": 0
+            },
+            "musl": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": 0
+            },
+            "ordinary-max-negative": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": 0
+            },
+            "left-identity": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": 0
+            },
+            "right-identity": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": 0
+            }
+          },
+          "abi_identity_control_mismatches": 0,
+          "abi_identity_control_examples": []
+        }
+      },
+      "O2": {
+        "executable_sha256": "f10df6aba9d8c96b386aece8ba1a9f6b8232dd8a6f09a08127493508daa8fcdd",
+        "result_vector_sha256": "36ca05b89e9fd6b87c04e4473ba6b67ff668a3f6afa2dff1730c415a7e4e1856",
+        "returncode": 0,
+        "timeout": false,
+        "identity": {
+          "runtime_path": "C:\\windows\\system32\\ucrtbase.dll",
+          "export": "fmax",
+          "symbol_offset": "471c0",
+          "legacy_msvcrt_fmax_export": 0,
+          "errno_same_owner": true,
+          "patterns": 20,
+          "flags_encoding": "invalid=1,divbyzero=2,overflow=4,underflow=8,inexact=16",
+          "wine_module": {
+            "resolved_windows_path": "C:\\windows\\system32\\ucrtbase.dll",
+            "host_path": "/home/runner/prefix/drive_c/windows/system32/ucrtbase.dll",
+            "file_sha256": "bc4fa8aa2bdc0d970355e410c418b4122cc878d231cab379f7bce6da1657e585",
+            "bytes": 4109373,
+            "limitation": "Wine module file identity; Wine loader/native support dependencies remain part of the pinned image"
+          }
+        },
+        "summary": {
+          "records": 16000,
+          "comparisons": {
+            "musl": {
+              "cases": 3200,
+              "exact_bits_differ": 0,
+              "numerical_class_differ": 0,
+              "nan_class_differ": 0,
+              "signed_zero_differ": 0,
+              "flags_differ": 0,
+              "runtime_errno_differ": 0,
+              "last_error_differ": 0,
+              "examples": []
+            },
+            "ordinary-max-negative": {
+              "cases": 3200,
+              "exact_bits_differ": 520,
+              "numerical_class_differ": 512,
+              "nan_class_differ": 512,
+              "signed_zero_differ": 8,
+              "flags_differ": 1152,
+              "runtime_errno_differ": 0,
+              "last_error_differ": 0,
+              "examples": [
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "8000000000000000",
+                  "candidate": "8000000000000000",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 0,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "signed_zero_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "0000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "runtime": "0000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "8000000000000000",
+                  "y": "fff0000000000456",
+                  "candidate": "fff0000000000456",
+                  "runtime": "8000000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff8000000000123",
+                  "candidate": "7ff8000000000123",
+                  "runtime": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "fff8000000000456",
+                  "candidate": "fff8000000000456",
+                  "runtime": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                },
+                {
+                  "round": "nearest",
+                  "seed": 0,
+                  "x": "3ff0000000000000",
+                  "y": "7ff0000000000123",
+                  "candidate": "7ff0000000000123",
+                  "runtime": "3ff0000000000000",
+                  "candidate_flags": 1,
+                  "runtime_flags": 0,
+                  "differences": [
+                    "exact_bits_differ",
+                    "numerical_class_differ",
+                    "nan_class_differ",
+                    "flags_differ"
+                  ]
+                }
+              ]
+            }
+          },
+          "sentinels": {
+            "runtime": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": 0
+            },
+            "musl": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": 0
+            },
+            "ordinary-max-negative": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": 0
+            },
+            "left-identity": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": 0
+            },
+            "right-identity": {
+              "runtime_errno_changes": 0,
+              "harness_errno_changes": 0,
+              "lost_seed_flags": 0,
+              "last_error_changes": 0
+            }
+          },
+          "abi_identity_control_mismatches": 0,
+          "abi_identity_control_examples": []
+        }
+      }
+    },
+    "optimization_record_differences": 0
+  },
+  "strcmp": {
+    "stage": "Wine-native-reference-not-Windows-or-Forge",
+    "producer_windows_receipt_sha256": "264e24ad9b4e43f28c9a3e008fabe765b8a9dac6d5042162b9e5abad927cd3a1",
+    "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+    "source_head": "4f9a4838dce24fb40eddad5dd710de7f9a42a9dc",
+    "compiler": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: D:/a/_temp/llvm-mingw/llvm-mingw-20240619-ucrt-x86_64/bin\n",
+    "builds": [
+      {
+        "optimization": "O0",
+        "binary_sha256": "006d091d179fd62d6360d66702c563022de693059f171b51c05e6d30cdcf4402",
+        "variants": [
+          {
+            "name": "msvcrt",
+            "returncode": 0,
+            "timeout": false,
+            "cases": 65590,
+            "state_changes": 0,
+            "legacy_errno_changes": 0,
+            "caller_errno_changes": 0,
+            "last_error_changes": 0,
+            "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+            "exact_windows_mismatches": 0,
+            "sign_windows_mismatches": 0,
+            "boundary": [
+              {
+                "kind": 0,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 0,
+                "left_gap": 1,
+                "right_gap": 63,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 1,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 2,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 3,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 4,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 5,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 6,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x000002282d5220).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 00000002282D5220 (thread 015c), starting debugger..."
+                ],
+                "stdout_sha256": "9e1ff8d92821dfc443ba96d639ba6d0bacf23e23b11c76d0206d2f07d898b168",
+                "stderr_sha256": "415c0a3c12a67f927e4605584e6fd7823b995604eb6dfb50e9acfb1993d44d71",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              },
+              {
+                "kind": 9,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              }
+            ]
+          },
+          {
+            "name": "musl",
+            "returncode": 0,
+            "timeout": false,
+            "cases": 65590,
+            "state_changes": 0,
+            "legacy_errno_changes": 0,
+            "caller_errno_changes": 0,
+            "last_error_changes": 0,
+            "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+            "exact_windows_mismatches": 64797,
+            "sign_windows_mismatches": 0,
+            "boundary": [
+              {
+                "kind": 0,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 0,
+                "left_gap": 1,
+                "right_gap": 63,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 1,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -254,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 2,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 3,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 4,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 120,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 5,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -25,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 6,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x00000140002353).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 0000000140002353 (thread 01b8), starting debugger..."
+                ],
+                "stdout_sha256": "037e143a8419367b900ff60a8133e7b8e8f3634b3ae4bd7e661a8491fd58043b",
+                "stderr_sha256": "699175da819d2bafa1245b03dce87da25b6cb0b9201b29c49767d831ab5008fe",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              },
+              {
+                "kind": 9,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -25,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              }
+            ]
+          },
+          {
+            "name": "normalized",
+            "returncode": 0,
+            "timeout": false,
+            "cases": 65590,
+            "state_changes": 0,
+            "legacy_errno_changes": 0,
+            "caller_errno_changes": 0,
+            "last_error_changes": 0,
+            "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+            "exact_windows_mismatches": 0,
+            "sign_windows_mismatches": 0,
+            "boundary": [
+              {
+                "kind": 0,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 0,
+                "left_gap": 1,
+                "right_gap": 63,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 1,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 2,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 3,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 4,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 5,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 6,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x00000140002353).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 0000000140002353 (thread 0214), starting debugger..."
+                ],
+                "stdout_sha256": "c6f852c9556607d000acd1bec77601dd5e99b4e26644768d1501b88e7b09d110",
+                "stderr_sha256": "2c0de4f64e89fab20d97e8d4591a27c38eef118c5c2caf039b1b5a0aa4c441e8",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              },
+              {
+                "kind": 9,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              }
+            ]
+          },
+          {
+            "name": "staged-negative",
+            "returncode": 0,
+            "timeout": false,
+            "cases": 65590,
+            "state_changes": 0,
+            "legacy_errno_changes": 0,
+            "caller_errno_changes": 0,
+            "last_error_changes": 0,
+            "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+            "exact_windows_mismatches": 0,
+            "sign_windows_mismatches": 0,
+            "boundary": [
+              {
+                "kind": 0,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 0,
+                "left_gap": 1,
+                "right_gap": 63,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 1,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 2,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 3,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 4,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 5,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x00000140002247).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 0000000140002247 (thread 0268), starting debugger..."
+                ],
+                "stdout_sha256": "d221301ffa5f39ee727ae33d330a8537b3d64d8c058e5e51735657f6414d07a5",
+                "stderr_sha256": "a691f2a6e8db03f9b5cd629dfdf579b7ddf6cf8091e5b047dacd5cc0c22dbdc3",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              },
+              {
+                "kind": 6,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x00000140002247).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 0000000140002247 (thread 027c), starting debugger..."
+                ],
+                "stdout_sha256": "7a779c63fb555a4028ccae8f5820d2334aef0823fcc4783f33046a584f09c953",
+                "stderr_sha256": "0246fafb1d6de6a967125d9b81892a335c2e1d11225766ab19245a109075f9b6",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              },
+              {
+                "kind": 9,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x00000140002247).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 0000000140002247 (thread 0290), starting debugger..."
+                ],
+                "stdout_sha256": "43b2a517c90635f94296405cce8bd0a7e740fd6851ac645aa3cbcc124b49595b",
+                "stderr_sha256": "0fcfc6233fb012b5da650bf81258e652ed6f0a1c37106a17c80910c61744ace7",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "optimization": "O2",
+        "binary_sha256": "1d24aa6ab6b86daf045a2b7531f2cb4af95dceef08201cfeaa8d543cba4cb171",
+        "variants": [
+          {
+            "name": "msvcrt",
+            "returncode": 0,
+            "timeout": false,
+            "cases": 65590,
+            "state_changes": 0,
+            "legacy_errno_changes": 0,
+            "caller_errno_changes": 0,
+            "last_error_changes": 0,
+            "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+            "exact_windows_mismatches": 0,
+            "sign_windows_mismatches": 0,
+            "boundary": [
+              {
+                "kind": 0,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 0,
+                "left_gap": 1,
+                "right_gap": 63,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 1,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 2,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 3,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 4,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 5,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 6,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x000002282d5220).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 00000002282D5220 (thread 02e4), starting debugger..."
+                ],
+                "stdout_sha256": "748bc95313e30bc3925e2dd135a95d3882dbf7926c1ea98e919a1c624dd4ae0d",
+                "stderr_sha256": "780c7f75cfd12d2b634e5eb9efb7c8fe290eb204e688cbc942d1640863cc5cbe",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              },
+              {
+                "kind": 9,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              }
+            ]
+          },
+          {
+            "name": "musl",
+            "returncode": 0,
+            "timeout": false,
+            "cases": 65590,
+            "state_changes": 0,
+            "legacy_errno_changes": 0,
+            "caller_errno_changes": 0,
+            "last_error_changes": 0,
+            "result_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+            "exact_windows_mismatches": 64797,
+            "sign_windows_mismatches": 0,
+            "boundary": [
+              {
+                "kind": 0,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 0,
+                "left_gap": 1,
+                "right_gap": 63,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 1,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -254,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 2,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 3,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 4,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 120,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 5,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -25,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 6,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x00000140001e10).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 0000000140001E10 (thread 0340), starting debugger..."
+                ],
+                "stdout_sha256": "2395f56e63298dd9c3cbdfbef48f94ca478107cbcc7111682c26ddc52ec6a792",
+                "stderr_sha256": "a95ea0fabe5b4e07270acd52867ccc6e24d37f71f6f7670f8c642c35ef8923e5",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              },
+              {
+                "kind": 9,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -25,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              }
+            ]
+          },
+          {
+            "name": "normalized",
+            "returncode": 0,
+            "timeout": false,
+            "cases": 65590,
+            "state_changes": 0,
+            "legacy_errno_changes": 0,
+            "caller_errno_changes": 0,
+            "last_error_changes": 0,
+            "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+            "exact_windows_mismatches": 0,
+            "sign_windows_mismatches": 0,
+            "boundary": [
+              {
+                "kind": 0,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 0,
+                "left_gap": 1,
+                "right_gap": 63,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 1,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 2,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 3,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 4,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 5,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 6,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x00000140001e10).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 0000000140001E10 (thread 039c), starting debugger..."
+                ],
+                "stdout_sha256": "ec69ca367e0cbb42c75de98a9b48c987b11d1952784b2b7d88a2d4064b961fed",
+                "stderr_sha256": "1111dd28524675492a1c8ed270865ace7a8fba20fbd8380d4b8d7889bd7e8f0e",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              },
+              {
+                "kind": 9,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              }
+            ]
+          },
+          {
+            "name": "staged-negative",
+            "returncode": 0,
+            "timeout": false,
+            "cases": 65590,
+            "state_changes": 0,
+            "legacy_errno_changes": 0,
+            "caller_errno_changes": 0,
+            "last_error_changes": 0,
+            "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+            "exact_windows_mismatches": 0,
+            "sign_windows_mismatches": 0,
+            "boundary": [
+              {
+                "kind": 0,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 0,
+                "left_gap": 1,
+                "right_gap": 63,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 1,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": -1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 2,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 3,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 0,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 4,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "valid-string",
+                "host_returncode": 0,
+                "timeout": false,
+                "page_size": 4096,
+                "value": 1,
+                "legacy_errno": 173,
+                "caller_errno": 173,
+                "last_error": 1779033703,
+                "completion": "fixture-returned-result"
+              },
+              {
+                "kind": 5,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x00000140001db0).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 0000000140001DB0 (thread 03f0), starting debugger..."
+                ],
+                "stdout_sha256": "a1df6aab1db0d695f92326405659410177238a5b68dbae464fd2079ca747ac8a",
+                "stderr_sha256": "3601fddfcf43910eca94a3116fc88f1e5e10a4375e63f2a521fa933e987953d6",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              },
+              {
+                "kind": 6,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x00000140001db0).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 0000000140001DB0 (thread 0404), starting debugger..."
+                ],
+                "stdout_sha256": "356bebb7bf33a02d0cae43944c875d8e68c1611ad176e17255ca73add34c12a6",
+                "stderr_sha256": "4718f1cae0d3c366a529900dbade3b09839e448bfe0ed1016b2ce90a0a640ec6",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              },
+              {
+                "kind": 9,
+                "left_gap": 0,
+                "right_gap": 0,
+                "domain": "invalid-input-characterization",
+                "host_returncode": 0,
+                "timeout": false,
+                "diagnosed_read_page_fault": true,
+                "fault_diagnostic_lines": [
+                  "Unhandled exception: page fault on read access to 0x00000000013a2000 in 64-bit code (0x00000140001db0).",
+                  "wine: Unhandled page fault on read access to 00000000013A2000 at address 0000000140001DB0 (thread 0418), starting debugger..."
+                ],
+                "stdout_sha256": "b2592899b95a6835e54b9edd435a426154d98512ce2b7aa282ceedf5c4784871",
+                "stderr_sha256": "220acdaad52d60b7907c5c738a0117a17aa892495fd8a76143424279c7f0a592",
+                "guest_exception_code": null,
+                "host_exit_status_is_guest_status": false,
+                "completion": "wine-diagnosed-read-page-fault"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "runtime_module": {
+      "resolved_windows_path": "C:\\windows\\system32\\msvcrt.dll",
+      "host_path": "/home/runner/prefix/drive_c/windows/system32/msvcrt.dll",
+      "file_sha256": "3e11c9af5a4b04da3e6b6626f181233a583ce173ce74910da4aad9742fcb585f",
+      "bytes": 3555311,
+      "limitation": "Wine module file identity; Wine loader/native support dependencies remain part of the pinned image"
+    }
+  },
+  "complete": true
+}

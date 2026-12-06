@@ -1,0 +1,604 @@
+{
+  "schema_version": 1,
+  "title": "RTP.2a hosted reference capture and evidence ledger",
+  "audited_main": "fe170b53061a9e11847d7a3ac0a47d42e629b26b",
+  "repository": "RecastIR/forge",
+  "capture_runs": [
+    {
+      "name": "initial exploratory capture",
+      "head_sha": "01621140a4d6a30aeb546656389457ddf51ca5d1",
+      "run_id": 47596627488,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47596627488",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "job_id": 145915009708,
+          "name": "windows",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Run git config --global core.autocrlf false",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "conclusion": "success"
+            },
+            {
+              "name": "Acquire explicitly pinned research inputs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Capture legacy MSVCRT strcmp",
+              "conclusion": "success"
+            },
+            {
+              "name": "Capture UCRT binary64 fmax",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute independent Windows musl-body fixtures",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve musl notice with research binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 145915178193,
+          "name": "wine",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run make provision-fixtures",
+              "conclusion": "success"
+            },
+            {
+              "name": "Observe same binaries under the existing pinned Wine image",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 145915178222,
+          "name": "darwin",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run ./.github/actions/native-setup",
+              "conclusion": "success"
+            },
+            {
+              "name": "Acquire pinned scalar source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute Darwin source and host strcmp",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Execute Darwin source and host fmax",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Execute actual Forge checked service",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Instrument and execute actual Forge checked service",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Build existing Forge executable target",
+              "conclusion": "success"
+            },
+            {
+              "name": "Attempt admitted independent guest body execution",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compare exact FP vectors with Windows",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "classification": [
+        "Windows produced actual reference execution; superseded by strengthened child-module and producer completeness checks",
+        "Darwin independent O0 guest body executed; O2 rejection published no output",
+        "Standalone Darwin probes failed because direct absolute compiler calls omitted the selected SDK; no native-source or checked-service execution pass claimed for failed steps",
+        "Wine FP execution completed; invalid-string parser failed on wrapper-exit-zero debugger page-fault output; no complete Wine qualification claimed for this attempt"
+      ],
+      "artifacts": [
+        {
+          "id": 15965106671,
+          "name": "rtp2a-windows",
+          "zip_sha256": "408a485f73f83183b02b03c4e71ca123be8d9562bcede940f211c057d566756d"
+        },
+        {
+          "id": 15964584601,
+          "name": "rtp2a-wine",
+          "zip_sha256": "970e959c617dc8dfe539c57e6b94949c41a05d4a7d86345c96b2f9c1a7dc5bd6"
+        },
+        {
+          "id": 15964574662,
+          "name": "rtp2a-darwin",
+          "zip_sha256": "215856df6616ca6f3cf3f42827d5a93d6f3d033dbb306614888ae56ec342f361"
+        }
+      ]
+    },
+    {
+      "name": "corrected Windows, Wine and Darwin capture",
+      "head_sha": "4f9a4838dce24fb40eddad5dd710de7f9a42a9dc",
+      "run_id": 47597271948,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47597271948",
+      "conclusion": "failure",
+      "workflow_recipe": "reference-workflow-windows-wine.yml",
+      "jobs": [
+        {
+          "job_id": 145917093712,
+          "name": "windows",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Run git config --global core.autocrlf false",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "conclusion": "success"
+            },
+            {
+              "name": "Acquire explicitly pinned research inputs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Capture legacy MSVCRT strcmp",
+              "conclusion": "success"
+            },
+            {
+              "name": "Capture UCRT binary64 fmax",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute independent Windows musl-body fixtures",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve applicable input notices with research binaries",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 145917281827,
+          "name": "darwin",
+          "status": "completed",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run ./.github/actions/native-setup",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select the qualified macOS SDK for standalone research compiles",
+              "conclusion": "success"
+            },
+            {
+              "name": "Acquire pinned scalar source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute Darwin source and host strcmp",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute Darwin source and host fmax",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute actual Forge checked service",
+              "conclusion": "success"
+            },
+            {
+              "name": "Instrument and execute actual Forge checked service",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build existing Forge executable target",
+              "conclusion": "success"
+            },
+            {
+              "name": "Attempt admitted independent guest body execution",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compare exact FP vectors with Windows",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "job_id": 145917281829,
+          "name": "wine",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run make provision-fixtures",
+              "conclusion": "success"
+            },
+            {
+              "name": "Observe same binaries under the existing pinned Wine image",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "classification": [
+        "Authoritative fresh Windows and Wine captures: both jobs completed successfully",
+        "All Darwin native source/library, real checked-service, instrumented real checked-service and independent guest-body experiments executed",
+        "Darwin final comparison failed with ValueError: different upstream source identity; only descriptive repository provenance path separators differed",
+        "Darwin artifact selection omitted forge-evidence.json; transcripts established passing calls but did not preserve full binary/source receipts. Targeted completion below retains those receipts"
+      ],
+      "artifacts": [
+        {
+          "id": 15964734978,
+          "name": "rtp2a-windows",
+          "bytes": 1335655,
+          "zip_sha256": "63a02b3136fec3a8df305d6ce56341fa2be448644578261ee2c20460e7935dbd"
+        },
+        {
+          "id": 15964784931,
+          "name": "rtp2a-wine",
+          "bytes": 221456,
+          "zip_sha256": "b468a4f22ac127f26d7540ae7ddf0476167ccb9fec29db64e422a11fafc177c7"
+        },
+        {
+          "id": 15965326983,
+          "name": "rtp2a-darwin",
+          "bytes": 236183,
+          "zip_sha256": "3cb8f7482ecebac86dde28e62a6be222dc4aff46dfdeb8077fbc27b9f00d2c74"
+        }
+      ]
+    },
+    {
+      "name": "targeted Darwin evidence completion",
+      "head_sha": "3208f7dc577832e926859eddbbc4d194c8906471",
+      "run_id": 47597745294,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47597745294",
+      "conclusion": "success",
+      "workflow_recipe": "reference-workflow-darwin.yml",
+      "reused_windows_artifact": {
+        "run_id": 47597271948,
+        "artifact_id": 15964734978,
+        "zip_sha256": "63a02b3136fec3a8df305d6ce56341fa2be448644578261ee2c20460e7935dbd"
+      },
+      "jobs": [
+        {
+          "job_id": 145918604671,
+          "name": "darwin",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run ./.github/actions/native-setup",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select the qualified macOS SDK for standalone research compiles",
+              "conclusion": "success"
+            },
+            {
+              "name": "Acquire pinned scalar source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute Darwin source and host strcmp",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute Darwin source and host fmax",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute actual Forge checked service",
+              "conclusion": "success"
+            },
+            {
+              "name": "Instrument and execute actual Forge checked service",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build existing Forge executable target",
+              "conclusion": "success"
+            },
+            {
+              "name": "Attempt admitted independent guest body execution",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compare exact FP vectors with Windows",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "classification": [
+        "All original Darwin experiments completed; full checked-runtime normal and sanitizer receipts retained",
+        "Cross-platform FP comparison passed after canonicalizing only descriptive repository path separators",
+        "Independent guest O0 translated and executed with exit42; O2 remains an observed unsupported-prefix rejection, not an execution pass",
+        "No Windows or Wine fixture/reference was replaced for this targeted completion"
+      ],
+      "artifacts": [
+        {
+          "id": 15965732004,
+          "name": "rtp2a-darwin",
+          "bytes": 278302,
+          "zip_sha256": "d5eeaada30f92867fa69000c409e21d8cfcf51bb12233c548ea7badecbf3de60"
+        }
+      ]
+    }
+  ],
+  "input_acquisition": {
+    "musl": "Existing RTP.1/RTP.1a source authorities; exact file hashes are validated by producers, not a duplicate inventory",
+    "native_windows_toolchain": {
+      "archive": "llvm-mingw-20240619-ucrt-x86_64.zip",
+      "sha256": "810703594a7e3eea03385b5329c7ea3bd65f5e496b44cf1b68c17ff436d265e7",
+      "compiler": "LLVM-mingw Clang 18.1.8",
+      "acquisition": "Explicit opt-in workflow, verified before extraction"
+    },
+    "notices": "Windows artifact includes Forge LICENSE, musl COPYRIGHT, LLVM-mingw LICENSE.TXT and bundled MinGW COPYING* alongside original research binaries",
+    "ordinary_build_download_changes": "none"
+  },
+  "retained_files": {
+    "strcmp-windows.json": {
+      "sha256": "264e24ad9b4e43f28c9a3e008fabe765b8a9dac6d5042162b9e5abad927cd3a1",
+      "bytes": 137032
+    },
+    "strcmp-wine.json": {
+      "sha256": "6e62ac1cadb89d0c8ac15a9d5e25128b0d30fb414d8ff143929f200a3e4a9d18",
+      "bytes": 43812
+    },
+    "guest-windows.json": {
+      "sha256": "25ef38bf6ef9cf593b40161f0fc74becd04f43354dd87679dc7534a6ce119c78",
+      "bytes": 1766
+    },
+    "wine-evidence.json": {
+      "sha256": "6661732cc3e547bdefef2f6df3e682023b1dfeb60b9bafad21376af2aadbda21",
+      "bytes": 68908
+    },
+    "strcmp-darwin.json": {
+      "sha256": "953ecf4e2a6f3d4239f2bf346077aab10851bf88b1879eeefa2baaf39a966d90",
+      "bytes": 23059
+    },
+    "strcmp-darwin-guards-O0.jsonl": {
+      "sha256": "7211c24d97d09fbd8a9d871324608025a6897849019eb8eb439f127aa8abe98b",
+      "bytes": 102650
+    },
+    "strcmp-darwin-guards-O2.jsonl": {
+      "sha256": "7211c24d97d09fbd8a9d871324608025a6897849019eb8eb439f127aa8abe98b",
+      "bytes": 102650
+    },
+    "forge-darwin-evidence.json": {
+      "sha256": "35713bf9d89d13dd2ec7437f941127dd1b14282e4a515470a5a739d70bb9f285",
+      "bytes": 23209
+    },
+    "forge-darwin-sanitize-evidence.json": {
+      "sha256": "07155b0ca2d5c5d92f461bbdf52d41392bd7c68ffad9a681258f0ea280e2f158",
+      "bytes": 23556
+    },
+    "guest-darwin.json": {
+      "sha256": "7b0384bf73b2844b0ab22ddce93a78c70392bb0ed50e22672a58d19bfef34466",
+      "bytes": 3761
+    },
+    "darwin-host.json": {
+      "sha256": "1e37e2468f7b63ad434dd476a291f40d9de2c04e17779896d57a12c9369c06f2",
+      "bytes": 1391
+    },
+    "reference-workflow-windows-wine.yml": {
+      "sha256": "2e23acba0a45df2846211f7048986084d5b2e23589aec35763d7da1113555830",
+      "bytes": 10161
+    },
+    "reference-workflow-darwin.yml": {
+      "sha256": "94ab3540b458a9db79891743ae04cf98b0ee4213f02ce0a2a40f3ed30963daab",
+      "bytes": 4382
+    },
+    "fp-windows-comparison.json": {
+      "sha256": "1c450ff0eb2b32dacb8190a450f7005f2d32653993e845d7b2e509208e22ffad",
+      "bytes": 142116
+    },
+    "fp_pack.py": {
+      "sha256": "92762fbd264a947d4417f4387e90756145b38cd5453b1667341acc36765d6a1b",
+      "bytes": 9300
+    },
+    "fp_compare.py": {
+      "sha256": "9312ac1cdae97edb607ea752ab61199cce672f521c754ca5c432240856feace0",
+      "bytes": 7492
+    },
+    "fp-linux-vectors.json": {
+      "sha256": "78bbb309f56a1854190bf6cd69ae1d420f3868828ba6756a06884bdc620d1eea",
+      "bytes": 164007,
+      "original_receipt_sha256": "899d14ce42826b289125ecaf6773c669a82bcba268b522d4e6103de6322e8e5d",
+      "vectors_sha256": {
+        "O0": "99d7619624f0f9e34c26619047511519ec590fe42412534f5255e3315621596d",
+        "O2": "99d7619624f0f9e34c26619047511519ec590fe42412534f5255e3315621596d"
+      },
+      "source_sha": "01621140a4d6a30aeb546656389457ddf51ca5d1"
+    },
+    "fp-windows-vectors.json": {
+      "sha256": "feb2914dcbf211f385a744238da82a1231a5c493074db0dd15112a53066c33c2",
+      "bytes": 165735,
+      "original_receipt_sha256": "ffa988c03009201dd2de0de0f24f8d408b795062e69785faafaa7f11ccf248f6",
+      "vectors_sha256": {
+        "O0": "405e9dfb248cdf08a3de179548aa638c6145b933af3d2f950ae7394b46924a6f",
+        "O2": "405e9dfb248cdf08a3de179548aa638c6145b933af3d2f950ae7394b46924a6f"
+      },
+      "source_sha": "4f9a4838dce24fb40eddad5dd710de7f9a42a9dc"
+    },
+    "fp-darwin-vectors.json": {
+      "sha256": "9e62b969ac1118ca9e6210e0fe677db9e53ef42268ce1b2b7c2976acdf57c009",
+      "bytes": 152175,
+      "original_receipt_sha256": "cf00d74039faabfc987ca9e98859ad7a452a5be41f73d5030e0f0202344634dc",
+      "vectors_sha256": {
+        "O0": "dafaf70a7ce4cfc798e04ee21b9f8c307da419331dd35b17149e3fcd23e75935",
+        "O2": "dafaf70a7ce4cfc798e04ee21b9f8c307da419331dd35b17149e3fcd23e75935"
+      },
+      "source_sha": "3208f7dc577832e926859eddbbc4d194c8906471"
+    },
+    "fp-wine-vectors.json": {
+      "sha256": "ee3da9119d920e3c8946790bc25a7559372750570f18c795539e0a0db88c9944",
+      "bytes": 151321,
+      "original_receipt_sha256": "ed225c84b7f0cc0002666e57687577fb9aef68098a8352556472551cdf5beaba",
+      "vectors_sha256": {
+        "O0": "36ca05b89e9fd6b87c04e4473ba6b67ff668a3f6afa2dff1730c415a7e4e1856",
+        "O2": "36ca05b89e9fd6b87c04e4473ba6b67ff668a3f6afa2dff1730c415a7e4e1856"
+      },
+      "source_sha": "4f9a4838dce24fb40eddad5dd710de7f9a42a9dc"
+    }
+  },
+  "retained_file_origins": {
+    "strcmp-windows.json": "run47597271948 / artifact15964734978 / strcmp/windows-strcmp.json; byte-exact",
+    "guest-windows.json": "run47597271948 / artifact15964734978 / guest/guest-results.json; byte-exact",
+    "strcmp-wine.json": "run47597271948 / artifact15964784931 / strcmp/wine-strcmp.json; byte-exact",
+    "wine-evidence.json": "run47597271948 / artifact15964784931 / wine-results.json; byte-exact",
+    "strcmp-darwin.json": "run47597745294 / artifact15965732004 / rtp2a-darwin/strcmp/receipt.json; byte-exact",
+    "strcmp-darwin-guards-O0.jsonl": "run47597745294 / artifact15965732004 / rtp2a-darwin/strcmp/guards-O0.jsonl; byte-exact",
+    "strcmp-darwin-guards-O2.jsonl": "run47597745294 / artifact15965732004 / rtp2a-darwin/strcmp/guards-O2.jsonl; byte-exact",
+    "forge-darwin-evidence.json": "run47597745294 / artifact15965732004 / rtp2a-darwin/forge/forge-evidence.json; byte-exact",
+    "forge-darwin-sanitize-evidence.json": "run47597745294 / artifact15965732004 / rtp2a-darwin/forge-sanitize/forge-evidence.json; byte-exact",
+    "guest-darwin.json": "run47597745294 / artifact15965732004 / rtp2a-darwin/guest/guest-results.json; byte-exact",
+    "darwin-host.json": "run47597745294 / artifact15965732004 / forge-host.json; byte-exact",
+    "fp-windows-vectors.json": "Lossless projection of run47597271948 artifact15964734978 fp/fp-results.json and fp/fp-O0.jsonl, fp/fp-O2.jsonl",
+    "fp-wine-vectors.json": "Lossless projection of run47597271948 artifact15964784931 fp/fp-results.json and fp/fp-O0.jsonl, fp/fp-O2.jsonl",
+    "fp-darwin-vectors.json": "Lossless projection of run47597745294 artifact15965732004 rtp2a-darwin/fp/fp-results.json and both FP JSONL files",
+    "fp-linux-vectors.json": "Lossless projection of final local Linux capture, as identified by fp-linux.json",
+    "fp-windows-comparison.json": "Offline recomputation from all four final lossless projections; comparator digest in retained_files"
+  },
+  "coverage": {
+    "windows": "Actual Windows x64, identified System32 MSVCRT/UCRT, native runtime calls, child-isolated invalid pointers; independent guest-body EXEs. Not Forge.",
+    "wine": "Same identified Windows PE fixtures, pinned Wine image, separate module identities and wrapper/exception outcomes. Not actual Windows or Forge.",
+    "darwin_native": "Actual ARM64 source and dynamically resolved host-library execution, guarded host-owned buffers, source/harness ASan/UBSan.",
+    "darwin_forge": "Actual unchanged runtime adapter during managed invocation, 65590 comparisons and14 standalone checked cases at O0/O2; separate all-runtime ASan/UBSan builds; independent guest O0 translation/native execution; O2 rejection/no publication.",
+    "fp_state": "Exact bit patterns, four rounding modes, two flag seeds, both identity controls, portable flags and raw host controls; MXCSR added/lost deltas on x64. No authoritative Forge guest FP state or unmasked trap/flush/x87 qualification.",
+    "concurrency": "None; existing single managed execution and publication gates unchanged."
+  },
+  "local_checks": {
+    "runtime_ctest": "4/4 passed; source-audit.json is the exact command/transcript authority",
+    "format_check": {
+      "command": "PATH=<disposable CMake3.31.6 bin>:$PATH make format-check",
+      "status": "blocked",
+      "reason": "Required stable LLVM23.x is not provisioned; LLVM_DIR/LLVM_CONFIG unavailable"
+    },
+    "lint": {
+      "command": "PATH=<disposable CMake3.31.6 bin>:$PATH make lint",
+      "status": "blocked",
+      "reason": "Provisioned build/lint directory absent"
+    },
+    "test": {
+      "command": "PATH=<disposable CMake3.31.6 bin>:$PATH make test CONFIG=Debug",
+      "status": "blocked",
+      "reason": "Provisioned build/dev directory absent"
+    },
+    "runtime_sanitizer": "Linux GCC attempt failed before execution in unchanged critical_section.cpp; source-audit.json records exact error and transcript hash",
+    "source_sanitizers": "Linux ASan/UBSan source/harness succeeded with detect_leaks=0 after retained LeakSanitizer diagnostic; no LSan pass claimed",
+    "offline_validation": {
+      "command": "python3 -B docs/research/runtime-leaf-qualification/validate_evidence.py --require-final --self-check",
+      "scope": "Identity, complete axes/stages, exact lossless vector reconstruction and negative corruption controls; no re-execution of hosted binaries"
+    }
+  },
+  "ordinary_ci": {
+    "workflow": ".github/workflows/ci.yml",
+    "scope": "Existing format, analysis, native, sanitizer, Windows/Wine and differential/regression gates; separate from the opt-in qualification capture",
+    "final_head_result": "Reported in focused PR46 and completion response after the final evidence commit; not inferred from research job conclusions"
+  },
+  "resource_policy": {
+    "binaries_in_pr": false,
+    "proprietary_runtime_artifacts_in_pr": false,
+    "upstream_checkouts_in_pr": false,
+    "temporary_active_research_workflow_in_final_diff": false,
+    "preserved_recipes": "Dormant files under docs/research/runtime-leaf-qualification; no change to ordinary macOS allocation or safety/regression gates"
+  }
+}
