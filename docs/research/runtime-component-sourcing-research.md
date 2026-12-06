@@ -30,6 +30,11 @@ compiler/ABI assumptions requiring explicit review. Select it for a bounded
 contract comparison; do not present it as a replacement legacy termination
 implementation. [Stateful findings](runtime-component-sourcing/stateful.md)
 
+The subsequent [RTP.2b qualification](runtime-stateful-qualification.md) selects
+the UCRT table contract, resolves the bounded source concerns and records fresh
+ownership, lifecycle and independent reference evidence. The observations below
+retain their original RTP.1a scope and provenance.
+
 User-supplied alternatives remain representable independently of an official
 qualification label. The proposed contract distinguishes technical admission,
 behavioral evidence and licensing. An explicit selection must not silently fall

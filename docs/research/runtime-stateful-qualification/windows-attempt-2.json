@@ -151,2816 +151,154 @@
       "classification": "primary",
       "exit_code": 0,
       "stderr": "",
-      "events": [
-        {
-          "kind": "contract",
-          "requested": "ucrtbase",
-          "case": "empty",
-          "table_bytes": 24,
-          "table_alignment": 8,
-          "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
-        },
-        {
-          "kind": "function",
-          "name": "_initialize_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 142384,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_register_onexit_function",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 61552,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_execute_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 113744,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_errno",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 99952,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "complete",
-          "callback_count": 0
-        }
-      ],
+      "events": {
+        "sequence_refs": [
+          "bc047eb52db995955366c82862bd1f302768371051eea45eb7da6806c133c43b",
+          "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125",
+          "73afb250eaf6283ae9f657e6317b37f53026bffae5aa96ef5cb97dd72a955bab"
+        ],
+        "sha256": "f9461ad8fdb889b1472ebcd826b0371a26bee9a2c165310cf5e6ee1686653c6d"
+      },
       "observation_sha256": "73afb250eaf6283ae9f657e6317b37f53026bffae5aa96ef5cb97dd72a955bab"
     },
     "O0/ucrtbase/single": {
       "classification": "primary",
       "exit_code": 0,
       "stderr": "",
-      "events": [
-        {
-          "kind": "contract",
-          "requested": "ucrtbase",
-          "case": "single",
-          "table_bytes": 24,
-          "table_alignment": 8,
-          "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
-        },
-        {
-          "kind": "function",
-          "name": "_initialize_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 142384,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_register_onexit_function",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 61552,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_execute_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 113744,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_errno",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 99952,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "complete",
-          "callback_count": 1
-        }
-      ],
+      "events": {
+        "sequence_refs": [
+          "b92b208999bd3938dfe7cdbfe33d61e3b339e1384471bc99a745d24ec250f2c3",
+          "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125",
+          "1c5c70b061ac0ff116cade81dd9018e3179e3c16b6e43dd5ff80b635af172a7c"
+        ],
+        "sha256": "57f1a7e3596288276a2660b8bbed54133ff4eae561be1d74941dc17caa995278"
+      },
       "observation_sha256": "1c5c70b061ac0ff116cade81dd9018e3179e3c16b6e43dd5ff80b635af172a7c"
     },
     "O0/ucrtbase/order": {
       "classification": "primary",
       "exit_code": 0,
       "stderr": "",
-      "events": [
-        {
-          "kind": "contract",
-          "requested": "ucrtbase",
-          "case": "order",
-          "table_bytes": 24,
-          "table_alignment": 8,
-          "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
-        },
-        {
-          "kind": "function",
-          "name": "_initialize_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 142384,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_register_onexit_function",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 61552,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_execute_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 113744,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_errno",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 99952,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 3
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "complete",
-          "callback_count": 3
-        }
-      ],
+      "events": {
+        "sequence_refs": [
+          "3a03bdb02bfaf7b5cc12fc5d0269fb128f270cafde466ef131f799b5f0c1ae5d",
+          "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125",
+          "db86fee34a3379f91f76a33263985b65ab5764e53c7b0ce8144798bbc37c3a67"
+        ],
+        "sha256": "79536b1e6a57ecde75642d28f84451f62e082fce0089967b031632327a4382f7"
+      },
       "observation_sha256": "db86fee34a3379f91f76a33263985b65ab5764e53c7b0ce8144798bbc37c3a67"
     },
     "O0/ucrtbase/duplicate": {
       "classification": "primary",
       "exit_code": 0,
       "stderr": "",
-      "events": [
-        {
-          "kind": "contract",
-          "requested": "ucrtbase",
-          "case": "duplicate",
-          "table_bytes": 24,
-          "table_alignment": 8,
-          "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
-        },
-        {
-          "kind": "function",
-          "name": "_initialize_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 142384,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_register_onexit_function",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 61552,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_execute_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 113744,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_errno",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 99952,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "complete",
-          "callback_count": 3
-        }
-      ],
+      "events": {
+        "sequence_refs": [
+          "8116a9000f7487f46107ef4f51f3c384cc288680ff8d80ebba42b3f2ea7a5a24",
+          "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125",
+          "b674d9e1a92a25ab92b8f956a8f46a074476f744f34f4394658708ef99fc6641"
+        ],
+        "sha256": "1e8f9b078d44f8135cf0e1c4be347db41a952169bd14cc75f21c4f681eabf871"
+      },
       "observation_sha256": "b674d9e1a92a25ab92b8f956a8f46a074476f744f34f4394658708ef99fc6641"
     },
     "O0/ucrtbase/growth": {
       "classification": "primary",
       "exit_code": 0,
       "stderr": "",
-      "events": [
-        {
-          "kind": "contract",
-          "requested": "ucrtbase",
-          "case": "growth",
-          "table_bytes": 24,
-          "table_alignment": 8,
-          "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
-        },
-        {
-          "kind": "function",
-          "name": "_initialize_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 142384,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_register_onexit_function",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 61552,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_execute_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 113744,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_errno",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 99952,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "complete",
-          "callback_count": 130
-        }
-      ],
+      "events": {
+        "sequence_refs": [
+          "8056a6089d92c0fcf529e36082857e95922078b2bd864a75a41b93a8a7d33f5f",
+          "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125",
+          "331de3e9315f4ef4f0f63999e4fc81d0eea8d448dc4fd73fe38ce94288a6662f"
+        ],
+        "sha256": "f66dfc8c59f3206ef78a651d57f6fd10638072a24d6e62618880d89ab6a31830"
+      },
       "observation_sha256": "331de3e9315f4ef4f0f63999e4fc81d0eea8d448dc4fd73fe38ce94288a6662f"
     },
     "O0/ucrtbase/independent": {
       "classification": "primary",
       "exit_code": 0,
       "stderr": "",
-      "events": [
-        {
-          "kind": "contract",
-          "requested": "ucrtbase",
-          "case": "independent",
-          "table_bytes": 24,
-          "table_alignment": 8,
-          "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
-        },
-        {
-          "kind": "function",
-          "name": "_initialize_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 142384,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_register_onexit_function",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 61552,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_execute_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 113744,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_errno",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 99952,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "B",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "B",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "phase",
-          "name": "after_A"
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "B",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "complete",
-          "callback_count": 2
-        }
-      ],
+      "events": {
+        "sequence_refs": [
+          "d41535e79a12e68503382d5dda90dcaddbc36af483576e014e1fbde0de788e20",
+          "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125",
+          "07f3210fe798eaca2e4a1e7c2df3d8967cb426a699c58e788f942fc066a207a2"
+        ],
+        "sha256": "9cf25173e7a70e63ccfffe38626f12bea1189bbee5e82844f3f66b76860cc2ba"
+      },
       "observation_sha256": "07f3210fe798eaca2e4a1e7c2df3d8967cb426a699c58e788f942fc066a207a2"
     },
     "O0/ucrtbase/shared": {
       "classification": "primary",
       "exit_code": 0,
       "stderr": "",
-      "events": [
-        {
-          "kind": "contract",
-          "requested": "ucrtbase",
-          "case": "shared",
-          "table_bytes": 24,
-          "table_alignment": 8,
-          "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
-        },
-        {
-          "kind": "function",
-          "name": "_initialize_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 142384,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_register_onexit_function",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 61552,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_execute_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 113744,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_errno",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 99952,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "complete",
-          "callback_count": 2
-        }
-      ],
+      "events": {
+        "sequence_refs": [
+          "b02f70a206d02b4ee0b27ec04ae0308d6f8e37ed0ef9e01a53aecbd40bc805ea",
+          "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125",
+          "c901b8dea2b26e1da18a15b7c9624136fa7bdce6763a2d2935502e73aaebf18e"
+        ],
+        "sha256": "c87205c7b79253251f28f64da4604d2d24fe2648ac571c6b697a736a43e52093"
+      },
       "observation_sha256": "c901b8dea2b26e1da18a15b7c9624136fa7bdce6763a2d2935502e73aaebf18e"
     },
     "O0/ucrtbase/reinitialize": {
       "classification": "primary",
       "exit_code": 0,
       "stderr": "",
-      "events": [
-        {
-          "kind": "contract",
-          "requested": "ucrtbase",
-          "case": "reinitialize",
-          "table_bytes": 24,
-          "table_alignment": 8,
-          "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
-        },
-        {
-          "kind": "function",
-          "name": "_initialize_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 142384,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_register_onexit_function",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 61552,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_execute_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 113744,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_errno",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 99952,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "complete",
-          "callback_count": 2
-        }
-      ],
+      "events": {
+        "sequence_refs": [
+          "0bfbb1a82febbb30402e16f9a28c52de6861edf67e82e6c2dff31d7195c573ab",
+          "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125",
+          "5508af4d15a0f59ca0f1442e7e2e820c35a467b0e14b44fc0b27929be4aecaae"
+        ],
+        "sha256": "79f54581692722ddda72356e2a94e1ca209c4144508aa1d7accf725e087c97c3"
+      },
       "observation_sha256": "5508af4d15a0f59ca0f1442e7e2e820c35a467b0e14b44fc0b27929be4aecaae"
     },
     "O0/ucrtbase/register_during": {
       "classification": "characterization",
       "exit_code": 0,
       "stderr": "",
-      "events": [
-        {
-          "kind": "contract",
-          "requested": "ucrtbase",
-          "case": "register_during",
-          "table_bytes": 24,
-          "table_alignment": 8,
-          "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
-        },
-        {
-          "kind": "function",
-          "name": "_initialize_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 142384,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_register_onexit_function",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 61552,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_execute_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 113744,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_errno",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 99952,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 4
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 3
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "phase",
-          "name": "after_first_execute"
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "complete",
-          "callback_count": 3
-        }
-      ],
+      "events": {
+        "sequence_refs": [
+          "f6a1e3db48b68a851c87dc8b7e97ce4efc518ea4ead0d8c8cc670ef1e1bf8513",
+          "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125",
+          "98a22f6cc9b17614e185b2069e499c7c1f9aa9ff2dc051b6966d2c2ec01f160c"
+        ],
+        "sha256": "7a1583d91b896abaf7c9252c75a5e2a0f12e258e2ebf04f16b9094dd9956900a"
+      },
       "observation_sha256": "98a22f6cc9b17614e185b2069e499c7c1f9aa9ff2dc051b6966d2c2ec01f160c"
     },
     "O0/ucrtbase/cross_register": {
       "classification": "characterization",
       "exit_code": 0,
       "stderr": "",
-      "events": [
-        {
-          "kind": "contract",
-          "requested": "ucrtbase",
-          "case": "cross_register",
-          "table_bytes": 24,
-          "table_alignment": 8,
-          "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
-        },
-        {
-          "kind": "function",
-          "name": "_initialize_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 142384,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_register_onexit_function",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 61552,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_execute_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 113744,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_errno",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 99952,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "B",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "B",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 5
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "B",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "phase",
-          "name": "after_A"
-        },
-        {
-          "kind": "callback",
-          "id": 3
-        },
-        {
-          "kind": "callback",
-          "id": 2
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "B",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "complete",
-          "callback_count": 4
-        }
-      ],
+      "events": {
+        "sequence_refs": [
+          "cd516b1d3ac4f432ddf5de94e1f80cd27c5e2bea39496a78db3227c3a0f827d5",
+          "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125",
+          "8e377ea18c1ab2ce95074b72ee1d51a3d20e9c17b4f5767bad005fa55cc5bbd5"
+        ],
+        "sha256": "50ba5841307342535b7557d7ca32edfac9e8a48f1599131567fe3ba03ecd69ac"
+      },
       "observation_sha256": "8e377ea18c1ab2ce95074b72ee1d51a3d20e9c17b4f5767bad005fa55cc5bbd5"
     },
     "O0/ucrtbase/nested_same": {
       "classification": "characterization",
       "exit_code": 3221225477,
       "stderr": "",
-      "events": [
-        {
-          "kind": "contract",
-          "requested": "ucrtbase",
-          "case": "nested_same",
-          "table_bytes": 24,
-          "table_alignment": 8,
-          "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
-        },
-        {
-          "kind": "function",
-          "name": "_initialize_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 142384,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_register_onexit_function",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 61552,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_execute_onexit_table",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 113744,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "function",
-          "name": "_errno",
-          "module": "C:\\Windows\\System32\\ucrtbase.dll",
-          "rva": 99952,
-          "file_version": [
-            6,
-            2,
-            20348,
-            5756
-          ]
-        },
-        {
-          "kind": "result",
-          "operation": "initialize",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "result",
-          "operation": "register",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 6
-        },
-        {
-          "kind": "callback",
-          "id": 1
-        },
-        {
-          "kind": "result",
-          "operation": "execute",
-          "table": "A",
-          "rc": 0,
-          "errno": 123,
-          "last_error": 23063
-        },
-        {
-          "kind": "callback",
-          "id": 7
-        }
-      ],
+      "events": {
+        "sequence_refs": [
+          "c3ad4f6f7d82810a4123f6fdbc019ab969c1f7780afbc66de8505f8c6d26ea19",
+          "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125",
+          "5873d006df176484bd9c82a5f5c40b2075097cc9b5fe449549213417f485cd78"
+        ],
+        "sha256": "fb1af87b06eb9a89664db5b28a0cda12892ecfe602662cdd7a6e912def5b723f"
+      },
       "observation_sha256": "5873d006df176484bd9c82a5f5c40b2075097cc9b5fe449549213417f485cd78"
     }
   },
@@ -3061,5 +399,2311 @@
     "run_id": 47597739063,
     "job_id": 145918584885,
     "url": "https://github.com/RecastIR/forge/actions/runs/47597739063/job/145918584885"
+  },
+  "record_encoding": {
+    "name": "rtp2b-interned-event-sequences-v1",
+    "original_file_sha256": "4448cb4f959d0e3f32fb6f2f661b0ea50c88c8b3d33ddfa3ed696549fa9cb2c0",
+    "original_file_bytes": 71047,
+    "original_json_sha256": "94c18fa507ffb7b9808066622c8074a9e47ad69c4655eb62fb9c1d0175965a59",
+    "original_rendering": "indent2-trailing-newline",
+    "hash_encoding": "SHA-256 of UTF-8 JSON with sorted keys and separators comma/colon",
+    "retained": "all original fields and ordered events; only repeated event sequences are interned",
+    "stdout_note": "producer raw stdout hashes/lengths are retained when present; parsed-event hashes never replace missing raw stdout hashes"
+  },
+  "event_sequence_pool": {
+    "bc047eb52db995955366c82862bd1f302768371051eea45eb7da6806c133c43b": [
+      {
+        "kind": "contract",
+        "requested": "ucrtbase",
+        "case": "empty",
+        "table_bytes": 24,
+        "table_alignment": 8,
+        "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
+      }
+    ],
+    "10e942bef7a6f65106c05ab095f7428aa0c7260c5c9d22d9cb6168ab40801125": [
+      {
+        "kind": "function",
+        "name": "_initialize_onexit_table",
+        "module": "C:\\Windows\\System32\\ucrtbase.dll",
+        "rva": 142384,
+        "file_version": [
+          6,
+          2,
+          20348,
+          5756
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "_register_onexit_function",
+        "module": "C:\\Windows\\System32\\ucrtbase.dll",
+        "rva": 61552,
+        "file_version": [
+          6,
+          2,
+          20348,
+          5756
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "_execute_onexit_table",
+        "module": "C:\\Windows\\System32\\ucrtbase.dll",
+        "rva": 113744,
+        "file_version": [
+          6,
+          2,
+          20348,
+          5756
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "_errno",
+        "module": "C:\\Windows\\System32\\ucrtbase.dll",
+        "rva": 99952,
+        "file_version": [
+          6,
+          2,
+          20348,
+          5756
+        ]
+      }
+    ],
+    "73afb250eaf6283ae9f657e6317b37f53026bffae5aa96ef5cb97dd72a955bab": [
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "complete",
+        "callback_count": 0
+      }
+    ],
+    "b92b208999bd3938dfe7cdbfe33d61e3b339e1384471bc99a745d24ec250f2c3": [
+      {
+        "kind": "contract",
+        "requested": "ucrtbase",
+        "case": "single",
+        "table_bytes": 24,
+        "table_alignment": 8,
+        "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
+      }
+    ],
+    "1c5c70b061ac0ff116cade81dd9018e3179e3c16b6e43dd5ff80b635af172a7c": [
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "complete",
+        "callback_count": 1
+      }
+    ],
+    "3a03bdb02bfaf7b5cc12fc5d0269fb128f270cafde466ef131f799b5f0c1ae5d": [
+      {
+        "kind": "contract",
+        "requested": "ucrtbase",
+        "case": "order",
+        "table_bytes": 24,
+        "table_alignment": 8,
+        "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
+      }
+    ],
+    "db86fee34a3379f91f76a33263985b65ab5764e53c7b0ce8144798bbc37c3a67": [
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 3
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "complete",
+        "callback_count": 3
+      }
+    ],
+    "8116a9000f7487f46107ef4f51f3c384cc288680ff8d80ebba42b3f2ea7a5a24": [
+      {
+        "kind": "contract",
+        "requested": "ucrtbase",
+        "case": "duplicate",
+        "table_bytes": 24,
+        "table_alignment": 8,
+        "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
+      }
+    ],
+    "b674d9e1a92a25ab92b8f956a8f46a074476f744f34f4394658708ef99fc6641": [
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "complete",
+        "callback_count": 3
+      }
+    ],
+    "8056a6089d92c0fcf529e36082857e95922078b2bd864a75a41b93a8a7d33f5f": [
+      {
+        "kind": "contract",
+        "requested": "ucrtbase",
+        "case": "growth",
+        "table_bytes": 24,
+        "table_alignment": 8,
+        "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
+      }
+    ],
+    "331de3e9315f4ef4f0f63999e4fc81d0eea8d448dc4fd73fe38ce94288a6662f": [
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "complete",
+        "callback_count": 130
+      }
+    ],
+    "d41535e79a12e68503382d5dda90dcaddbc36af483576e014e1fbde0de788e20": [
+      {
+        "kind": "contract",
+        "requested": "ucrtbase",
+        "case": "independent",
+        "table_bytes": 24,
+        "table_alignment": 8,
+        "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
+      }
+    ],
+    "07f3210fe798eaca2e4a1e7c2df3d8967cb426a699c58e788f942fc066a207a2": [
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "B",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "B",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "phase",
+        "name": "after_A"
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "B",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "complete",
+        "callback_count": 2
+      }
+    ],
+    "b02f70a206d02b4ee0b27ec04ae0308d6f8e37ed0ef9e01a53aecbd40bc805ea": [
+      {
+        "kind": "contract",
+        "requested": "ucrtbase",
+        "case": "shared",
+        "table_bytes": 24,
+        "table_alignment": 8,
+        "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
+      }
+    ],
+    "c901b8dea2b26e1da18a15b7c9624136fa7bdce6763a2d2935502e73aaebf18e": [
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "complete",
+        "callback_count": 2
+      }
+    ],
+    "0bfbb1a82febbb30402e16f9a28c52de6861edf67e82e6c2dff31d7195c573ab": [
+      {
+        "kind": "contract",
+        "requested": "ucrtbase",
+        "case": "reinitialize",
+        "table_bytes": 24,
+        "table_alignment": 8,
+        "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
+      }
+    ],
+    "5508af4d15a0f59ca0f1442e7e2e820c35a467b0e14b44fc0b27929be4aecaae": [
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "complete",
+        "callback_count": 2
+      }
+    ],
+    "f6a1e3db48b68a851c87dc8b7e97ce4efc518ea4ead0d8c8cc670ef1e1bf8513": [
+      {
+        "kind": "contract",
+        "requested": "ucrtbase",
+        "case": "register_during",
+        "table_bytes": 24,
+        "table_alignment": 8,
+        "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
+      }
+    ],
+    "98a22f6cc9b17614e185b2069e499c7c1f9aa9ff2dc051b6966d2c2ec01f160c": [
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 4
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 3
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "phase",
+        "name": "after_first_execute"
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "complete",
+        "callback_count": 3
+      }
+    ],
+    "cd516b1d3ac4f432ddf5de94e1f80cd27c5e2bea39496a78db3227c3a0f827d5": [
+      {
+        "kind": "contract",
+        "requested": "ucrtbase",
+        "case": "cross_register",
+        "table_bytes": 24,
+        "table_alignment": 8,
+        "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
+      }
+    ],
+    "8e377ea18c1ab2ce95074b72ee1d51a3d20e9c17b4f5767bad005fa55cc5bbd5": [
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "B",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "B",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 5
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "B",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "phase",
+        "name": "after_A"
+      },
+      {
+        "kind": "callback",
+        "id": 3
+      },
+      {
+        "kind": "callback",
+        "id": 2
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "B",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "complete",
+        "callback_count": 4
+      }
+    ],
+    "c3ad4f6f7d82810a4123f6fdbc019ab969c1f7780afbc66de8505f8c6d26ea19": [
+      {
+        "kind": "contract",
+        "requested": "ucrtbase",
+        "case": "nested_same",
+        "table_bytes": 24,
+        "table_alignment": 8,
+        "loaded_module": "C:\\Windows\\System32\\ucrtbase.dll"
+      }
+    ],
+    "5873d006df176484bd9c82a5f5c40b2075097cc9b5fe449549213417f485cd78": [
+      {
+        "kind": "result",
+        "operation": "initialize",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "result",
+        "operation": "register",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 6
+      },
+      {
+        "kind": "callback",
+        "id": 1
+      },
+      {
+        "kind": "result",
+        "operation": "execute",
+        "table": "A",
+        "rc": 0,
+        "errno": 123,
+        "last_error": 23063
+      },
+      {
+        "kind": "callback",
+        "id": 7
+      }
+    ]
   }
 }

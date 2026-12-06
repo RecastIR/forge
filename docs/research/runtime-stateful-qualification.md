@@ -9,12 +9,21 @@ execution permission is changed.
 
 ## Decision and scope
 
-**Defer production integration of the MinGW onexit-table family. Retain Forge's
-existing legacy termination owner.** The candidate demonstrates meaningful reuse
-of registration, growth and detached-batch policy, but its source repairs do not
-supply a guest-memory bridge, admitted retained callback identity, allocation
-domain, terminal-result propagation or provider lifecycle. A successful host
-port cannot establish those boundaries.
+**Reject the candidate as an unrestricted substitute for the observed UCRT
+reentry profile; defer production integration even for the narrower documented
+table lifecycle. Retain Forge's existing legacy termination owner.** All eight
+primary cases agree, but Windows executes registrations made during dispatch in
+the current drain, while MinGW and Wine defer them. Two same-table nested cases
+fault in the measured Windows runtime and return normally in MinGW and Wine.
+These are characterization differences, not newly asserted public API guarantees.
+
+The candidate delegates meaningful registration, growth and detached-batch
+policy. Its three source repairs do not supply a guest-memory bridge, admitted
+retained callback identity, allocation domain, terminal-result propagation or
+provider lifecycle. Forge can retain authoritative memory and execution control
+in a coherent composition in principle; this experiment identifies its minimum
+obligations but does not qualify such an integration. A successful host port
+cannot establish those boundaries.
 
 The selected comparison is the **Windows x64 UCRT table contract**, comprising
 `_initialize_onexit_table`, `_register_onexit_function` and
@@ -44,8 +53,10 @@ They are not relabeled as fresh Windows or Forge results.
 | [Current source and ownership](runtime-stateful-qualification/ownership.md) | Existing Forge authorities, complete ownership closure, transitions, terminal effects and MEM/EXEC/CONC dependencies |
 | [Contract and references](runtime-stateful-qualification/reference-contract.md) | Exact selected runtime/API, documented preconditions, actual loaded module and independent Windows/Wine evidence |
 | [Source safety](runtime-stateful-qualification/source-safety.md) | Three concerns, minimal adaptation, arithmetic preconditions and compiler evidence |
+| [Callback identities and effects](runtime-stateful-qualification/callback-contract.md) | Exact host function/signature maps, runtime domains, continuation markers and resource obligations |
 | [Native reproducer](runtime-stateful-qualification/native-probe.py) | Pinned original/adapted native builds, fault injection, resources, reentry and mutation controls |
 | [Reference reproducer](runtime-stateful-qualification/reference.py) | Independent child processes and module/producer/fixture identity; primary cases separated from characterization |
+| [Differential comparison](runtime-stateful-qualification/reference-comparison.json) | Exact Windows/Wine comparison and a declared projection against the verbatim native corpus |
 | [PE/admission reproducer](runtime-stateful-qualification/pe-probe.py) | Original provider rebuild, a separately identified shim build, PE facts and actual admitted Forge attempts |
 | [Reproduction and receipts](runtime-stateful-qualification/README.md) | Commands, environments, stage status, immutable hosted run references and clean replay |
 
@@ -90,6 +101,107 @@ does not infer implementation identity from an import library or header. A
 resolved API-set call is identified by its actual function-owning module, export
 RVA, module version and SHA-256. The complete reference records carry the OS,
 producer, SDK, source, fixture and observation identities.
+
+## Independent reference and native results
+
+The Windows capture used **Windows Server 2022 Datacenter, build 20348.5870**.
+Both request routes resolved the three selected functions to
+`C:\Windows\System32\ucrtbase.dll`, file version `6.2.20348.5756`, SHA-256
+`d06d0a421398fb663c6c49586e09774143460fdb1dce489aa9844846b9398555`.
+The fixture verifies each actual containing module and resolved RVA against its
+export table. MSVC 19.44.35230, SDK/UCRT headers 10.0.26100.0, `/MT`, `/Od` and
+`/O2` identify the producer; dynamic resolution identifies the implementation
+under test independently of that static fixture CRT. The [Windows
+receipt](runtime-stateful-qualification/windows-reference.json) retains runtime
+file version, exact export RVAs, opaque-storage size/alignment and every result.
+
+The separate [Wine receipt](runtime-stateful-qualification/wine-reference.json)
+uses the existing pinned Debian reference image and Wine 8.0. Both request routes
+resolve to Wine's `ucrtbase.dll`, SHA-256
+`bc4fa8aa2bdc0d970355e410c418b4122cc878d231cab379f7bce6da1657e585`.
+Wine's reported Windows/file versions do not identify a Microsoft implementation.
+No expectation was changed to make these independently measured results agree.
+
+These Windows/Wine calls execute their actual selected UCRT implementations.
+They do not execute the experimental MinGW provider DLL. The native corpus
+executes the pinned MinGW body through a host-owned adapter; the separate PE
+probe qualifies compilation, inspection and existing Forge admission only.
+The candidate DLL's Windows/Wine execution is not claimed by these receipts.
+
+Each backend ran **56 fresh children**: two optimization levels × two request
+routes × eight primary and six characterization cases. All 32 primary child
+runs completed successfully on each backend. Each backend's O0/O2 comparison
+agreed, including the Windows faults; an abnormal characterization is retained
+as an abnormal outcome, not counted as a conformance pass.
+
+A second clean hosted capture reproduces all 56 child records per backend,
+including raw stdout hashes, runtime identities and optimized/baseline fixture
+hashes. Windows environment metadata is unchanged. Wine's hosted kernel and
+rebuilt container image ID differ; its package, compiler, fixture and runtime
+bytes remain the same. These differences are preserved in the separate
+[Windows](runtime-stateful-qualification/windows-reference-replay.json) and
+[Wine](runtime-stateful-qualification/wine-reference-replay.json) replay records.
+
+| Case or group | Windows UCRT observation | Wine and original/adapted MinGW observation | Meaning |
+| --- | --- | --- | --- |
+| Eight primary cases | Empty, single, reverse order, duplicates, growth, independent tables, shared callers and explicit reinitialization complete | Same callback/phase/API-result observations | Finite documented-lifecycle agreement; not whole-runtime equivalence |
+| Register during dispatch | `4,3,1`, then phase boundary | `4,1`, phase boundary, then `3` in the later execution | Current-drain versus detached-batch policy differs |
+| Nested execute, same table | `6,1,7`, then `0xC0000005`; no completion | `6,7,1`, then phase and completion | Characterization mismatch; do not advertise unsupported reentry as safe Windows usage |
+| Register then nested execute | `8,3,1,9`, then `0xC0000005`; no completion | `8,3,9,1`, then phase and completion | Characterization mismatch with a new active registration |
+| Cross-table registration; nested other table | Normal completion and matching order/phases | Same | Table identity matters; another table is a distinct lifecycle |
+| Terminal callback | Process exits with the intended status 37; later callbacks do not run | Wine observes the same process exit; native matched corpus excludes this case | Does not establish Forge native-frame or detached-storage cleanup |
+
+The numeric traces contain callback events. `7`, `9` and `11` are continuation
+markers within the respective nested callback, not additional registered
+functions. The [callback map](runtime-stateful-qualification/callback-contract.md)
+records actual identities, signatures, domains and effects.
+
+The [matched native experiment](runtime-stateful-qualification/native-reference-results.json)
+extracts the C case body verbatim from the reference fixture; four native builds
+(original/adapted × O0/O2) run its thirteen returning cases. Against each native
+variant, Windows matches **32/32 primary and 8/20 nonterminal characterization**
+child projections; Wine matches **32/32 and 20/20**. The projection excludes only
+Windows `errno`/last-error slots from result events, and excludes the process-exit
+case entirely. It retains order, phases, API return values, exit status and
+completion. The independent full Windows/Wine comparison retains error slots and
+stderr as well. [Comparison rules and results](runtime-stateful-qualification/reference-contract.md)
+
+The broader [native source corpus](runtime-stateful-qualification/source-safety.md)
+adds deterministic initial/growth failure, moving reallocation, reentry failure,
+ownership, retirement and terminal-signal tests that were **not injected into the
+Windows runtime**. Each Linux compiler ran twelve normal source/configuration
+builds with eighteen observation records. Clean replays reproduce the ordinary
+observations and artifact hashes. GCC ASan/UBSan passes with leak detection
+disabled; its leak-enabled attempts fail with an unresolved fatal LSan diagnostic.
+The packaged Clang lacks Linux ASan runtime archives. Its separate function-type
+trap detects the original invocation and passes the adapted source. Allocation
+ledgers ending at zero do not change these sanitizer classifications.
+
+The completed [Darwin capture](runtime-stateful-qualification/darwin-capture.json)
+ran on **macOS 26.7.2 ARM64, build 25G332**, using Apple Clang 21.0.0 and an
+explicit Xcode 26.6 SDK sysroot. Two clean directories each completed the twelve
+ordinary builds, two finite growth-guard cases and seven lifecycle/resource
+mutants. The [native receipt](runtime-stateful-qualification/native-darwin.json)
+records equal producer inputs, ordinary observations and provider object hashes
+across replay. **Native executable hashes differ**; the cause is unproven, and
+this is not a bit-reproducible Darwin packaging result.
+
+Darwin ASan/UBSan completes all eighteen observations for both original and
+adapted source with leak detection disabled. Both leak-enabled attempts abort
+before the corpus with an explicit unsupported-platform diagnostic. Apple Clang
+accepts the function-type sanitizer flags but **does not detect the original
+invalid invocation**; that negative control retains `expectation_met: false`.
+The adapted invocation completes. This detector limitation does not overturn
+the C source analysis or the independent Linux Clang trap result.
+
+The separately identified [Darwin PE/Forge probe](runtime-stateful-qualification/pe-darwin.json)
+builds and inspects a 2,560-byte LLVM/research-shim DLL with the same three-export,
+five-import, two-unwind-entry shape. Each actual export lift fails with
+**`ENTRY_DLL`**, exit status 1, and no IR publication. Native linkage and guest
+execution remain unrun after that admission barrier. The [context receipt](runtime-stateful-qualification/darwin-context.json)
+records the actual CI merge checkout separately from the producing PR head,
+along with the Forge executable and LLVM archive hashes. Host-source success
+and rejected guest-provider admission remain separate evidence stages.
 
 ## Ownership closure and lifecycle
 
@@ -187,15 +299,25 @@ with deterministic allocation instrumentation. Small actual allocations with
 lowered test-only numeric limits exercise the real overflow-rejection branch;
 no enormous or fabricated pointer allocation is attempted. Original and adapted
 normal observations agree on the finite corpus. That agreement is distinct from
-source-language validity: a function-type trap experiment detects the original
-incompatible call and completes with the typed adaptation.
+source-language validity: the Linux Clang function-type trap detects the original
+incompatible call and completes with the typed adaptation; Apple Clang's missed
+negative control is retained separately.
 
-Seven isolated mutants test incorrect order, lost reentry registration, lost
+Seven isolated mutants test incorrect order, lost reentry ownership, lost
 registrations after failed growth, missing/duplicate release, wrong detached
 owner and merged runtime domains. The ledger rejects duplicate/foreign release
 before calling the real allocator. Separate metadata composition controls reject
 all six task-required unsafe compositions; they are executed research validators,
 not evidence of a production resolver.
+
+Independent review identified a narrower sensitivity gap: the first reentry
+mutant loses an allocation as well as registrations, so its detection alone does
+not establish detection of leak-free registration loss. An additional matched
+corpus mutant frees and discards the new active batch. It returns normally with
+two allocations, two releases and zero live allocations/held locks, but loses
+callback `3`. The exact semantic comparison detects the missing callback and
+completion count. Clean replay reproduces that negative result without changing
+the frozen broad source harness or reference fixtures.
 
 The pinned PE rebuild reproduces RTP.1a's SHA-256
 `a6d8685f57fb9cca36462e6ec0e36949be600decd9469aba0c7e7fbc9b975599`,
@@ -211,26 +333,37 @@ attempts existing Forge paths without changing DLL admission.
 The matrix is an engineering assessment grounded in the separately recorded
 observations. It is not a numerical maintenance or performance ranking.
 
-| Criterion | A. Existing Forge legacy owner | B/E. Adapted native source with Forge mechanisms | C. Specialized guest PE | D. Forge-owned table component |
-| --- | --- | --- | --- | --- |
-| Exact Windows table fidelity | Different contract; no UCRT equivalence claim | Primary/reference comparison plus explicit characterization limits; not production-qualified | Same upstream policy; compiled machine behavior needs actual guest qualification | Could target the measured contract; no implementation or qualification here |
-| ABI/storage | Existing legacy registration representation | Needs admitted opaque bridge or canonical guest-storage access; typed callback adapter | Retains Windows source layout but requires image-qualified table/data identity | Needs the same ABI decision and checked accesses |
-| Allocation/state | Existing process-scoped legacy owner | One CRT domain for active and detached arrays; current names alone insufficient | Five dependency imports must resolve to one compatible domain | Forge retains all policy and release obligations |
-| Lifecycle/reentry | Live stack; retained separately | Detached batches; source repairs preserve this policy | Detached compiled body; no automatic provider entry/TLS | Explicit policy must follow the selected profile |
-| Fault/terminal effects | Bounded tagged outcomes already implemented | Missing stop-and-release terminal bridge; exceptions/nonlocal transfer deferred | Requires admitted cross-image callbacks and terminal lowering | Can use existing effect model, but is unimplemented for this API |
-| Synchronization | Current managed execution; bounded existing mechanisms | Instance-qualified lock/allocator ordering required; no global conflation | Imported lock identity and implementation remain dependencies | Explicit CRT lock-domain mapping still required |
-| Memory/source safety | Existing checked paths | Narrow C defects repaired for declared preconditions; guest borrow safety unqualified | Host C UB is not retroactively assigned to compiled bytes; machine accesses still require admission | Must independently establish arithmetic/lifetime correctness |
-| Actual reuse | No upstream table policy | Registration, growth and detached-batch algorithm retained; significant bridge remains | Most table machine implementation retained | None of the stateful algorithm is delegated |
-| Maintenance | Retain tested legacy code | Small patch plus adapters, qualification and update review | Build/provenance plus loader/import/callback qualification | Small algorithm, but complete lifecycle maintenance remains Forge's |
-| Licensing | Existing Forge terms | Exact upstream/adaptation/header closure | Exact source plus incorporated import/compiler records and dependency implementations | Forge-authored code plus any actual copied material |
-| Near-term disposition | **Retain for legacy contracts** | **Defer integration; keep source evidence** | **Defer behind existing foundations and RTP.4a** | **Comparison only; no new implementation task justified** |
+| Criterion | A. Existing Forge legacy owner | B. Adapted native component | C. Specialized guest PE | D. Forge-owned table component | E. Hybrid table policy and Forge mechanisms |
+| --- | --- | --- | --- | --- | --- |
+| Windows semantic fidelity | Legacy contract retained; no UCRT claim | Primary corpus agrees; three UCRT reentry cases differ | Same source policy; no actual guest execution qualification | Could target selected profile; unimplemented | Same policy differences until deliberately changed; unimplemented |
+| ABI fidelity | Existing retained-registration representation | Host-owned tables measured; guest/private bridge unqualified | Windows x64 layout retained; image/data identity still required | Exact storage/signature contract still needed | Canonical guest state or explicitly admitted opaque bridge required |
+| Allocation ownership | Current process-scoped legacy policy | Native domain complete in harness; no guest allocator admission | Five imports need compatible allocator/lock closure | All allocation policy remains Forge's | CRT policy can delegate to domain-qualified core-backed mechanisms |
+| State ownership | One legacy registry | Native active table and detached owners measured | Guest table and batches require authoritative mappings | Forge owns all table/batch state | Upstream policy mutates one authoritative state; no mutable mirror |
+| Lifecycle fidelity | Live-stack cleanup, separate contract | Detached batches; no upstream retirement API | Same compiled policy, plus loader lifecycle | Must implement and qualify chosen profile | Explicit release/retirement bridge remains necessary |
+| Reentry | Existing bounded legacy dispatch | Native reentry measured; broad Windows match rejected | Guest transitions unqualified | Can follow measured profile; no implementation | Actual tagged guest transition absent; host model only |
+| Fault and terminal effects | Existing bounded tagged outcomes | Returning terminal signal wrongly permits later callbacks | Cross-image effects and callback lowering absent | Could use current effect model; unimplemented | Needs stop-and-release handling; no exception/nonlocal shortcut |
+| Synchronization | Current managed chain and distinct platform locks | Sequential domain instrumentation; real lock identity unqualified | Imported CRT lock is a dependency, not a platform alias | CRT lock-domain decision remains | Instance-qualified lock service and allocator ordering required |
+| Guest memory safety | Existing checked paths | No unchanged source call may receive raw guest pointers | Machine accesses need admitted instrumentation | Checked storage access still required | Existing memory authority retained; callback-spanning borrows prohibited |
+| Source safety | Existing production implementation unchanged | Three narrow C concerns repaired under valid-table/type preconditions | Compiled bytes need machine qualification; fresh native C rules are separate | New implementation would need its own proof | Repairs remain, plus all mechanism adapters require review |
+| Actual upstream reuse | None for this table API | Append/growth/detach/reverse dispatch retained in host harness | Most table machine implementation retained | None | Could retain table policy while supplying memory/allocation/lock/callback mechanisms |
+| Maintainability | Existing tested legacy code | Small patch plus nontrivial ABI/effect bridge | Toolchain/provenance plus loader/import/root qualification | Small algorithm but all policy maintenance retained | Mechanism hooks may approach a rewrite; no measured savings |
+| Licensing | Existing Forge terms | Exact upstream, shims, headers and adaptation closure | Incorporated source/import/compiler closure and runtime rights | Forge-authored code plus any copied material | Upstream plus adapter closure; no rights inferred from linkage |
+| Near-term feasibility | **Retain for legacy contracts** | **Defer integration; reject unrestricted observed UCRT profile** | **Defer behind foundations and RTP.4a** | **Comparison only; no implementation authorized** | **Architecturally plausible, not integration-qualified** |
 
-Route E is the concrete composition of B, rather than a newly invented generic
-provider architecture: upstream owns table policy; Forge supplies only the
-specific admitted storage, allocation, locking and callback operations required
-by this component. If those adapters must reimplement dispatch and ownership
-policy extensively, the reuse benefit may disappear. No measured savings justify
-choosing it over D today.
+B measures a bounded native source port using host-owned state and callbacks.
+E separately asks whether the algorithm can consume Forge's admitted storage,
+allocation, locking and execution mechanisms. Its minimum needs are five concrete
+operations: validate/update authoritative table storage; domain-qualified
+allocate/grow/free; enter/leave the selected CRT lock; invoke an admitted callback
+and return its execution effect; retire active/detached owners after quiescence.
+These requirements are derived from the component, not a generic provider API.
+
+A native-private bridge under B is possible only for a proven API-only caller
+closure. E can instead retain canonical guest storage, but adapting direct C
+field/array access and dispatch would add work beyond the three safety repairs.
+Neither route has an actual native-to-guest execution experiment. If those
+adapters must reproduce dispatch and ownership policy extensively, the reuse
+benefit may disappear; no measured savings justify choosing E over D today.
 
 ## Maintainability and licensing
 
@@ -280,6 +413,13 @@ The experiment demonstrates these specific requirements:
 | Capability and composition validation | Explicit unavailable providers fail visibly; no silent fallback. Modeled rejection rules remain proposals until a real resolver exists. |
 | Separate evidence/provenance/rights | Contract/profile, CRT family/occurrence, implementation, exact artifact, behavioral qualification and distribution status are independent facts. |
 
+Qualified open-source implementations remain the default sourcing route.
+RTP.3 must also permit an explicitly supplied alternative to declare the same
+contract, occurrence, artifact and capability facts. Explicit selection must
+report an unavailable required capability without silently choosing another
+provider. Behavioral qualification and distribution permission remain separate
+from technical admission and from the user's implementation preference.
+
 The UCRT post-execution initialization rule, exact producer table storage and
 MinGW detached policy are component/profile-specific. Ownership identity,
 single memory authority and explicit effects generalize. Cross-thread retirement,
@@ -325,6 +465,11 @@ identify one domain, preserve original allocations on failed growth, force moves
 on successful growth, track simultaneous active/detached batches and check release
 before reaching the real allocator. Named callbacks borrow the active test
 context; the counters do not replace a successful leak-enabled sanitizer run.
+
+The retirement fixture exercises release of outstanding **active registrations**
+without invoking callbacks. Retirement while a detached batch is outstanding is
+an analyzed, blocked lifecycle case; no executed teardown experiment qualifies
+it. Empty active storage cannot prove that every detached owner has finished.
 
 Lock instrumentation checks ownership at allocation, registration, detach,
 invocation and release. It is sequential test instrumentation, not Windows lock

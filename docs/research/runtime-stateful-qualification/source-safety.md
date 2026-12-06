@@ -192,6 +192,25 @@ The separate composition validator covers the proposed provider-selection
 rejections. Intentionally incorrect sources remain generated in disposable
 directories; they do not enter the ordinary build or guest execution path.
 
+Independent review identified a limit of the lost-reentry control above: it
+detects a dropped active pointer through the resulting allocation leak. A faulty
+implementation that releases the new buffer without running its callbacks can
+finish with balanced resource counters. The original harness conditionally
+executes a second pass when a new active buffer remains, so that leak-free
+discard requires an independent semantic check.
+
+The [matched reference-corpus producer](native-reference-probe.py) now includes
+one additional O2 negative control: it releases and resets callback-created
+active storage before releasing the older detached batch. The mutated child
+returns normally, makes two allocations and two releases, and ends with zero
+live allocations and held locks. Its ordered events nevertheless omit callback
+`3`: `4, 1, after_first_execute` and completion count 2 replace the unmodified
+`4, 1, after_first_execute, 3` and count 3. The comparison rejects that measured
+semantic difference without relying on a crash or leak. The
+[matched-native receipt](native-reference-results.json) retains both event
+digests, the actual mutated event stream and artifact identities. A second clean
+replay reproduces the control's observations and all three mutated artifacts.
+
 ## Sanitizers and reproduction
 
 GCC 14.2 ASan/UBSan instrumented and exercised both the provider body and host
@@ -203,9 +222,66 @@ failed LSan runs even though the custom allocation ledger ends at zero.
 The pinned LLVM-mingw Clang 18.1.8 package can compile and link ordinary native
 Linux fixtures, but its ASan link fails because Linux `libclang_rt.asan` archives
 are absent. The separate function-type trap experiment is executable because it
-requires no sanitizer runtime. Darwin observations, if obtained by the parent
-investigation, are separate platform records; this Linux evidence does not stand
-in for them.
+requires no sanitizer runtime. Linux observations do not establish the same
+detector behavior on Darwin.
+
+The [partial second Darwin ARM64 attempt](darwin-attempt-2.json), using Apple
+Clang 21, accepted and linked the function-type trap flags but the original body
+returned normally with all 18 observations. Its internal cause is unproven.
+This is a **missed negative-control expectation**, not evidence that the original
+C invocation is valid. That attempt separately completed 12 ordinary native
+executions and two arithmetic-boundary cases. Both leak-disabled ASan/UBSan
+runs completed; both leak-enabled attempts aborted with an explicit unsupported
+platform diagnostic. The record identifies the stages not reached and is not a
+complete Darwin qualification or a successful LeakSanitizer run.
+
+The recorder now preserves original normal completion as
+`expected source defect not detected` with `expectation_met: false`, then
+continues independent experiments. A SIGILL/SIGTRAP from the original
+function-type control remains a recorded detection; other failures are classified
+separately. The adapted function-type build must still return normally or the
+reproducer fails. Compiler/linker rejection remains unsupported. This records a
+detector limitation without changing the source-safety conclusion or a production
+gate. Refreshed GCC/Clang Linux runs and clean replays retain their prior outcomes.
+
+### Final Darwin ARM64 source execution
+
+The [completed Darwin source record](native-darwin.json) and
+[host context](darwin-context.json) come from hosted run `47600736964`, job
+`145928904784`, on macOS 26.7.2 build 25G332. The producer is Apple Clang 21.0.0
+(`clang-2100.1.1.101`), targeting ARM64 with the explicitly selected macOS SDK
+under Xcode 26.6. The expected PR head was
+`8ffda98dc8715ab0584240111007908d02b2ab48`; the checked-out GitHub test-merge
+commit was `d109ed731f01e4ac514765c4003fc4db48917045`. Source-file hashes bind the
+record to the same frozen fixtures and patch as the Linux records.
+
+Both clean Darwin runs completed all 12 original/adapted v12/v13 O0/O2/O3
+executions, with the same 18 observation records per build, both finite growth
+guard cases and all seven original lifecycle/resource negative controls.
+Independent inspection of each run's 84 command receipts confirms those
+executions and the following sanitizer outcomes:
+
+| Darwin check | Observed result in both clean runs |
+| --- | --- |
+| Original/adapted ASan/UBSan with `detect_leaks=0` | Both return 0 and emit all 18 observations; provider and host fixture are instrumented. |
+| Original/adapted with `detect_leaks=1` | Both abort with return code -6 and no observation records; the diagnostic says leak detection is unsupported on this platform. These are failed attempts, not leak checks that passed. |
+| Original function-type trap control | Returns 0 with all 18 observations; `expected source defect not detected`, `expectation_met: false`. The source-language defect remains unresolved in the original implementation despite the detector miss. |
+| Adapted function-type control | Returns 0 with all 18 observations; `expectation_met: true`. This does not establish that the platform's detector could recognize every wrong callback type. |
+
+The clean replay confirms identical producer inputs, normal semantic
+observations and provider-object hashes. It explicitly records
+`all_normal_executables_identical: false`. The reason for the executable-byte
+difference is unproven; neither byte-reproducible native executables nor a guessed
+linker explanation is claimed. The compact receipt retains first-run executable
+identities and the replay comparison result, without inventing second-run hashes.
+
+These are native, host-owned source experiments. The separately recorded
+[Darwin PE/Forge attempt](pe-darwin.json) uses a different declared build closure
+and records `ENTRY_DLL` rejection for each exported table operation, with no
+published translated output. Native source success does not qualify guest
+memory, guest callbacks, cross-image execution or a production provider.
+
+### Reproduce native source experiments
 
 ```sh
 python3 docs/research/runtime-stateful-qualification/native-probe.py \
@@ -231,8 +307,10 @@ ordinary observations and all 12 ordinary object/executable hashes for each
 compiler. This does not promise reproducibility across compiler/host versions;
 sanitizer diagnostics may include process IDs and temporary paths.
 
-Use `--cc clang` on a native Clang host, or a compiler path plus
-`--cc-arg=--target=x86_64-linux-gnu` for the recorded LLVM-mingw Linux compiler.
+On Darwin, use `--cc "$(xcrun -f clang)" --cc-arg=-isysroot
+--cc-arg="$(xcrun --show-sdk-path)"` to identify the SDK explicitly. On Linux,
+use a compiler path plus `--cc-arg=--target=x86_64-linux-gnu` for the recorded
+LLVM-mingw compiler.
 Sanitizer failures are retained and classified rather than suppressed. Assertions
 remain enabled in optimized fixture builds. No production safety gate changes.
 

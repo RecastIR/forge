@@ -1,0 +1,820 @@
+{
+  "schema_version": 1,
+  "scope": "offline RTP.2b source and receipt integrity verification",
+  "status": "passed",
+  "checks": [
+    {
+      "check": "JSON and Python syntax",
+      "status": "passed",
+      "details": {
+        "parsed_files": [
+          "composition-results.json",
+          "current-source-audit.json",
+          "darwin-attempt-1.json",
+          "darwin-attempt-2.json",
+          "darwin-capture.json",
+          "darwin-context.json",
+          "local-verification.json",
+          "native-darwin.json",
+          "native-linux-clang.json",
+          "native-linux-gcc.json",
+          "native-reference-results.json",
+          "pe-darwin.json",
+          "pe-original.json",
+          "reference-comparison.json",
+          "reference-source-audit.json",
+          "verification.json",
+          "windows-attempt-1.json",
+          "windows-attempt-2.json",
+          "windows-reference-replay.json",
+          "windows-reference.json",
+          "wine-reference-replay.json",
+          "wine-reference.json",
+          "compare-references.py",
+          "composition-validator.py",
+          "native-probe.py",
+          "native-reference-probe.py",
+          "pe-probe.py",
+          "reference-record.py",
+          "reference.py",
+          "source-record.py",
+          "verify-records.py"
+        ]
+      }
+    },
+    {
+      "check": "audited main source identities",
+      "status": "passed",
+      "details": {
+        "audited_main": "fe170b53061a9e11847d7a3ac0a47d42e629b26b",
+        "verified_source_files": 26,
+        "method": "git cat-file blob at audited main; current files are not substituted"
+      }
+    },
+    {
+      "check": "native-linux-gcc.json",
+      "status": "passed",
+      "details": {
+        "file": "native-linux-gcc.json",
+        "producers": [
+          {
+            "file": "native-probe.py",
+            "recorded_sha256": "b3ff63d017cb4ba026a8519d29a5b7c391ce82aeb248efd9e2349b5fcc9d1046",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "native-harness.c",
+            "recorded_sha256": "a085206e09350c66a8fe052033cefdeda99d651d7bc86f785ee5dc86e31d4fe5",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "native-boundary.c",
+            "recorded_sha256": "0727b35ffc422ac4efe4ed44ec2d55e39cda20dd5f5ced0a52f1e93a7741f0c3",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "adaptation.patch",
+            "recorded_sha256": "90c7a029cf2e14d44502ca662f9bbf6b3273bfbf2a604f260f15858376948dfb",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          }
+        ],
+        "configurations": 12,
+        "common_observations": 18,
+        "observation_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+        "sanitizer_statuses": {
+          "original-detect-leaks-1": "failed",
+          "original-detect-leaks-0": "passed",
+          "adapted-detect-leaks-1": "failed",
+          "adapted-detect-leaks-0": "passed"
+        },
+        "function_type_detector_outcomes": {
+          "original": {
+            "status": "unsupported by compiler/linker",
+            "executed": false
+          },
+          "adapted": {
+            "status": "unsupported by compiler/linker",
+            "executed": false
+          }
+        },
+        "recorded_clean_replay": {
+          "same_producers": true,
+          "all_normal_observations_equal": true,
+          "all_normal_objects_identical": true,
+          "all_normal_executables_identical": true,
+          "sanitizer_statuses_equal": true,
+          "negative_controls_detected": true
+        },
+        "generated_object_executable_bytes_rehashed": false,
+        "scope": "producer and retained-observation integrity; replay booleans are retained claims, native binaries are not rebuilt or re-executed"
+      }
+    },
+    {
+      "check": "native-linux-clang.json",
+      "status": "passed",
+      "details": {
+        "file": "native-linux-clang.json",
+        "producers": [
+          {
+            "file": "native-probe.py",
+            "recorded_sha256": "b3ff63d017cb4ba026a8519d29a5b7c391ce82aeb248efd9e2349b5fcc9d1046",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "native-harness.c",
+            "recorded_sha256": "a085206e09350c66a8fe052033cefdeda99d651d7bc86f785ee5dc86e31d4fe5",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "native-boundary.c",
+            "recorded_sha256": "0727b35ffc422ac4efe4ed44ec2d55e39cda20dd5f5ced0a52f1e93a7741f0c3",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "adaptation.patch",
+            "recorded_sha256": "90c7a029cf2e14d44502ca662f9bbf6b3273bfbf2a604f260f15858376948dfb",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          }
+        ],
+        "configurations": 12,
+        "common_observations": 18,
+        "observation_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+        "sanitizer_statuses": {
+          "original-detect-leaks-1": "blocked compilation/linkage",
+          "original-detect-leaks-0": "blocked compilation/linkage",
+          "adapted-detect-leaks-1": "blocked compilation/linkage",
+          "adapted-detect-leaks-0": "blocked compilation/linkage"
+        },
+        "function_type_detector_outcomes": {
+          "original": {
+            "status": "trapped",
+            "expectation_met": true,
+            "returncode": -4
+          },
+          "adapted": {
+            "status": "passed",
+            "expectation_met": true,
+            "returncode": 0
+          }
+        },
+        "recorded_clean_replay": {
+          "same_producers": true,
+          "all_normal_observations_equal": true,
+          "all_normal_objects_identical": true,
+          "all_normal_executables_identical": true,
+          "sanitizer_statuses_equal": true,
+          "negative_controls_detected": true
+        },
+        "generated_object_executable_bytes_rehashed": false,
+        "scope": "producer and retained-observation integrity; replay booleans are retained claims, native binaries are not rebuilt or re-executed"
+      }
+    },
+    {
+      "check": "matched native corpus and negative control",
+      "status": "passed",
+      "details": {
+        "producers": [
+          {
+            "file": "native-reference-probe.py",
+            "recorded_sha256": "a8a61d7f97179b693a69a7343b4c660b4ec6eeaf6056fc405fa16f36266858d2",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "native-reference-adapter.c",
+            "recorded_sha256": "2026fb9ddca086df5e5b9d2ba822a2ec0e352cd95b7805cf69e497ae3f25700a",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "native-harness.c",
+            "recorded_sha256": "a085206e09350c66a8fe052033cefdeda99d651d7bc86f785ee5dc86e31d4fe5",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "reference.py",
+            "recorded_sha256": "7af2fca800f9ccad7f2549c2ca8697fd1ea6c3e8df5285238efc66a77e4f14e7",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "reference-fixture.c",
+            "recorded_sha256": "fb79b37837f6544cbc8bb96f259eedc9213d55cce42f5f2792733991f5beda99",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "adaptation.patch",
+            "recorded_sha256": "90c7a029cf2e14d44502ca662f9bbf6b3273bfbf2a604f260f15858376948dfb",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          }
+        ],
+        "configurations": 4,
+        "cases_per_configuration": 13,
+        "corpus_slice_sha256": "b075f2e66c8c3e30dd75e7da4de2b978d16742d3c44e2873640e9f456995c128",
+        "leak_free_negative_control": "event mismatch independently verified with normal exit and zero live resources"
+      }
+    },
+    {
+      "check": "original PE identity",
+      "status": "passed",
+      "details": {
+        "file": "pe-original.json",
+        "producer": {
+          "file": "pe-probe.py",
+          "recorded_sha256": "37ac648d5e4db21ec0810b21960db4210fb53e65a116606bb730a9f9ecdfd65f",
+          "source_revision": null,
+          "verified_byte_form": "exact_source_bytes",
+          "current_source_equal": true
+        },
+        "artifact_sha256": "a6d8685f57fb9cca36462e6ec0e36949be600decd9469aba0c7e7fbc9b975599",
+        "build_mode": "RTP.1a-pinned-LLVM-mingw-header-and-import-closure",
+        "forge_translation": "not run: --forge not supplied",
+        "scope": "producer and existing-authority identity consistency; PE artifact bytes are not rebuilt or redistributed"
+      }
+    },
+    {
+      "check": "windows-attempt-1.json",
+      "status": "passed",
+      "details": {
+        "file": "windows-attempt-1.json",
+        "source_revision": "9e119270a90bcdc38989eda3b5f7fe06b02d1228",
+        "status": "failed",
+        "children": 0,
+        "producers": [
+          {
+            "file": "reference.py",
+            "recorded_sha256": "16885a0e2fdcb6d2fafd32034567805042e78421a02cd85dbf1434d0e6d053e2",
+            "source_revision": "9e119270a90bcdc38989eda3b5f7fe06b02d1228",
+            "verified_byte_form": "Windows_checkout_LF_to_CRLF",
+            "current_source_equal": false
+          },
+          {
+            "file": "reference-fixture.c",
+            "recorded_sha256": "7fa10dc5dceaa5a64a284a551a99ba067c8ab5d661ec1801b8883f809d0e245d",
+            "source_revision": "9e119270a90bcdc38989eda3b5f7fe06b02d1228",
+            "verified_byte_form": "Windows_checkout_LF_to_CRLF",
+            "current_source_equal": false
+          }
+        ],
+        "original_file_sha256": null,
+        "scope": "historical inputs verified at their recorded commit; final inputs also match current sources"
+      }
+    },
+    {
+      "check": "windows-attempt-2.json",
+      "status": "passed",
+      "details": {
+        "file": "windows-attempt-2.json",
+        "source_revision": "0da1c32e067d2d1edc3f7267947cf10611c5fd79",
+        "status": "failed",
+        "children": 11,
+        "producers": [
+          {
+            "file": "reference.py",
+            "recorded_sha256": "16885a0e2fdcb6d2fafd32034567805042e78421a02cd85dbf1434d0e6d053e2",
+            "source_revision": "0da1c32e067d2d1edc3f7267947cf10611c5fd79",
+            "verified_byte_form": "Windows_checkout_LF_to_CRLF",
+            "current_source_equal": false
+          },
+          {
+            "file": "reference-fixture.c",
+            "recorded_sha256": "f98f2a621e630ec8bccc68a72c903703e90907d006e7548dc255e25b56e39e17",
+            "source_revision": "0da1c32e067d2d1edc3f7267947cf10611c5fd79",
+            "verified_byte_form": "Windows_checkout_LF_to_CRLF",
+            "current_source_equal": false
+          }
+        ],
+        "original_file_sha256": "4448cb4f959d0e3f32fb6f2f661b0ea50c88c8b3d33ddfa3ed696549fa9cb2c0",
+        "scope": "historical inputs verified at their recorded commit; final inputs also match current sources"
+      }
+    },
+    {
+      "check": "windows-reference.json",
+      "status": "passed",
+      "details": {
+        "file": "windows-reference.json",
+        "source_revision": "8a91898f8aa9d21b978fc384895e096d82fcf1af",
+        "status": "observed_with_abnormal_characterizations",
+        "children": 56,
+        "producers": [
+          {
+            "file": "reference.py",
+            "recorded_sha256": "d38c3db33a7f857aa4a9935d691d08497e0d827d7a370ca8444bf2a6d19b2a2c",
+            "source_revision": "8a91898f8aa9d21b978fc384895e096d82fcf1af",
+            "verified_byte_form": "Windows_checkout_LF_to_CRLF",
+            "current_source_equal": true
+          },
+          {
+            "file": "reference-fixture.c",
+            "recorded_sha256": "f98f2a621e630ec8bccc68a72c903703e90907d006e7548dc255e25b56e39e17",
+            "source_revision": "8a91898f8aa9d21b978fc384895e096d82fcf1af",
+            "verified_byte_form": "Windows_checkout_LF_to_CRLF",
+            "current_source_equal": true
+          }
+        ],
+        "original_file_sha256": "31af8d2d307576175e9ab01867a04d667165341ad62a7e8c87e8dd980b704e94",
+        "scope": "historical inputs verified at their recorded commit; final inputs also match current sources"
+      }
+    },
+    {
+      "check": "wine-reference.json",
+      "status": "passed",
+      "details": {
+        "file": "wine-reference.json",
+        "source_revision": "8a91898f8aa9d21b978fc384895e096d82fcf1af",
+        "status": "observed",
+        "children": 56,
+        "producers": [
+          {
+            "file": "reference.py",
+            "recorded_sha256": "7af2fca800f9ccad7f2549c2ca8697fd1ea6c3e8df5285238efc66a77e4f14e7",
+            "source_revision": "8a91898f8aa9d21b978fc384895e096d82fcf1af",
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "reference-fixture.c",
+            "recorded_sha256": "fb79b37837f6544cbc8bb96f259eedc9213d55cce42f5f2792733991f5beda99",
+            "source_revision": "8a91898f8aa9d21b978fc384895e096d82fcf1af",
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          }
+        ],
+        "original_file_sha256": "31834fb1d58a4b6bd906944721c9c8a1b3c288d37de3b9f14dafb166909536c5",
+        "scope": "historical inputs verified at their recorded commit; final inputs also match current sources"
+      }
+    },
+    {
+      "check": "partial Windows independent-job replay",
+      "status": "passed",
+      "details": {
+        "run_ids": [
+          "47597739063",
+          "47597969371"
+        ],
+        "matched_children": 11,
+        "children": {
+          "O0/ucrtbase/empty": {
+            "classification": "primary",
+            "exit_code": 0,
+            "complete": true,
+            "semantic_sha256": "73afb250eaf6283ae9f657e6317b37f53026bffae5aa96ef5cb97dd72a955bab"
+          },
+          "O0/ucrtbase/single": {
+            "classification": "primary",
+            "exit_code": 0,
+            "complete": true,
+            "semantic_sha256": "1c5c70b061ac0ff116cade81dd9018e3179e3c16b6e43dd5ff80b635af172a7c"
+          },
+          "O0/ucrtbase/order": {
+            "classification": "primary",
+            "exit_code": 0,
+            "complete": true,
+            "semantic_sha256": "db86fee34a3379f91f76a33263985b65ab5764e53c7b0ce8144798bbc37c3a67"
+          },
+          "O0/ucrtbase/duplicate": {
+            "classification": "primary",
+            "exit_code": 0,
+            "complete": true,
+            "semantic_sha256": "b674d9e1a92a25ab92b8f956a8f46a074476f744f34f4394658708ef99fc6641"
+          },
+          "O0/ucrtbase/growth": {
+            "classification": "primary",
+            "exit_code": 0,
+            "complete": true,
+            "semantic_sha256": "331de3e9315f4ef4f0f63999e4fc81d0eea8d448dc4fd73fe38ce94288a6662f"
+          },
+          "O0/ucrtbase/independent": {
+            "classification": "primary",
+            "exit_code": 0,
+            "complete": true,
+            "semantic_sha256": "07f3210fe798eaca2e4a1e7c2df3d8967cb426a699c58e788f942fc066a207a2"
+          },
+          "O0/ucrtbase/shared": {
+            "classification": "primary",
+            "exit_code": 0,
+            "complete": true,
+            "semantic_sha256": "c901b8dea2b26e1da18a15b7c9624136fa7bdce6763a2d2935502e73aaebf18e"
+          },
+          "O0/ucrtbase/reinitialize": {
+            "classification": "primary",
+            "exit_code": 0,
+            "complete": true,
+            "semantic_sha256": "5508af4d15a0f59ca0f1442e7e2e820c35a467b0e14b44fc0b27929be4aecaae"
+          },
+          "O0/ucrtbase/register_during": {
+            "classification": "characterization",
+            "exit_code": 0,
+            "complete": true,
+            "semantic_sha256": "98a22f6cc9b17614e185b2069e499c7c1f9aa9ff2dc051b6966d2c2ec01f160c"
+          },
+          "O0/ucrtbase/cross_register": {
+            "classification": "characterization",
+            "exit_code": 0,
+            "complete": true,
+            "semantic_sha256": "8e377ea18c1ab2ce95074b72ee1d51a3d20e9c17b4f5767bad005fa55cc5bbd5"
+          },
+          "O0/ucrtbase/nested_same": {
+            "classification": "characterization",
+            "exit_code": 3221225477,
+            "complete": false,
+            "semantic_sha256": "5873d006df176484bd9c82a5f5c40b2075097cc9b5fe449549213417f485cd78"
+          }
+        },
+        "fixture_source_sha256": "f98f2a621e630ec8bccc68a72c903703e90907d006e7548dc255e25b56e39e17",
+        "fixture_artifacts": {
+          "O0": {
+            "sha256": "bb070ddb7ff87283373432b24a52a2f35639f93f6ea6e2a7dbd92a20c70f7658",
+            "bytes": 150528
+          },
+          "O2": {
+            "sha256": "36feafa9d7a32373d01c8e0cdcf2d04b861af8c9e0fe78f07a49e9f5406d30c2",
+            "bytes": 151040
+          }
+        },
+        "runtime_files": {
+          "C:\\Windows\\System32\\ucrtbase.dll": {
+            "path": "C:\\Windows\\System32\\ucrtbase.dll",
+            "sha256": "d06d0a421398fb663c6c49586e09774143460fdb1dce489aa9844846b9398555",
+            "bytes": 1149616,
+            "exports": {
+              "_errno": {
+                "ordinal": 231,
+                "rva": 99952
+              },
+              "_execute_onexit_table": {
+                "ordinal": 237,
+                "rva": 113744
+              },
+              "_initialize_onexit_table": {
+                "ordinal": 375,
+                "rva": 142384
+              },
+              "_register_onexit_function": {
+                "ordinal": 1755,
+                "rva": 61552
+              }
+            }
+          }
+        },
+        "scope": "eleven overlapping children from independent jobs, with identical identity/semantic events, exit status and stderr; a partial replay, not a second full 56-child capture or the separate O0/O2 comparison"
+      }
+    },
+    {
+      "check": "windows-reference-replay.json",
+      "status": "passed",
+      "details": {
+        "file": "windows-reference-replay.json",
+        "source_revision": "f48315c33ba0a0eb7814673743b9250df59ffc67",
+        "status": "observed_with_abnormal_characterizations",
+        "children": 56,
+        "producers": [
+          {
+            "file": "reference.py",
+            "recorded_sha256": "d38c3db33a7f857aa4a9935d691d08497e0d827d7a370ca8444bf2a6d19b2a2c",
+            "source_revision": "f48315c33ba0a0eb7814673743b9250df59ffc67",
+            "verified_byte_form": "Windows_checkout_LF_to_CRLF",
+            "current_source_equal": true
+          },
+          {
+            "file": "reference-fixture.c",
+            "recorded_sha256": "f98f2a621e630ec8bccc68a72c903703e90907d006e7548dc255e25b56e39e17",
+            "source_revision": "f48315c33ba0a0eb7814673743b9250df59ffc67",
+            "verified_byte_form": "Windows_checkout_LF_to_CRLF",
+            "current_source_equal": true
+          }
+        ],
+        "original_file_sha256": "fe4ece392a02e27e56b64039b9a30f2e92361027703b127b1fd6152434fbcc5a",
+        "scope": "historical inputs verified at their recorded commit; final inputs also match current sources"
+      }
+    },
+    {
+      "check": "full windows independent-job replay",
+      "status": "passed",
+      "details": {
+        "backend": "windows",
+        "run_ids": [
+          "47597969371",
+          "47599468026"
+        ],
+        "source_revisions": [
+          "8a91898f8aa9d21b978fc384895e096d82fcf1af",
+          "f48315c33ba0a0eb7814673743b9250df59ffc67"
+        ],
+        "capture_status": "observed_with_abnormal_characterizations",
+        "matched_children": 56,
+        "full_child_records_sha256": "214a855427d76a5ff35c6ae163f0fab7b00cdc6d7921425150f68b5b0ee566ba",
+        "compiler_headers_builds_sha256": "119d3832489355c6cefabf344aec62bdb554f563d895c70db97e5b54c4b7c8af",
+        "runtime_files_sha256": "c12297486a3dc7cf7a1f9deaeb3009d16a138f704cddd5bc09abc37a36ad8052",
+        "environment_equal": true,
+        "environment_changes": {},
+        "scope": "full independent-job replay of all 56 child records, including raw stdout identity, all events, exact exit/completion/outcome and stderr; fixture/compiler/header/build/runtime artifacts match, environment differences are listed separately, O0/O2 comparisons are a separate check"
+      }
+    },
+    {
+      "check": "wine-reference-replay.json",
+      "status": "passed",
+      "details": {
+        "file": "wine-reference-replay.json",
+        "source_revision": "f48315c33ba0a0eb7814673743b9250df59ffc67",
+        "status": "observed",
+        "children": 56,
+        "producers": [
+          {
+            "file": "reference.py",
+            "recorded_sha256": "7af2fca800f9ccad7f2549c2ca8697fd1ea6c3e8df5285238efc66a77e4f14e7",
+            "source_revision": "f48315c33ba0a0eb7814673743b9250df59ffc67",
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "reference-fixture.c",
+            "recorded_sha256": "fb79b37837f6544cbc8bb96f259eedc9213d55cce42f5f2792733991f5beda99",
+            "source_revision": "f48315c33ba0a0eb7814673743b9250df59ffc67",
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          }
+        ],
+        "original_file_sha256": "f0358289dec4bd9c317b67c2db6fd98de001fcc4728b2a4f5dd3b4b56d27b2eb",
+        "scope": "historical inputs verified at their recorded commit; final inputs also match current sources"
+      }
+    },
+    {
+      "check": "full wine independent-job replay",
+      "status": "passed",
+      "details": {
+        "backend": "wine",
+        "run_ids": [
+          "47597969371",
+          "47599468026"
+        ],
+        "source_revisions": [
+          "8a91898f8aa9d21b978fc384895e096d82fcf1af",
+          "f48315c33ba0a0eb7814673743b9250df59ffc67"
+        ],
+        "capture_status": "observed",
+        "matched_children": 56,
+        "full_child_records_sha256": "ff1dfd44be3aab10c125734936e9aba41994831471b888f3f42b2f677872d69c",
+        "compiler_headers_builds_sha256": "95e3b8690cdfb4dd92cfeb54181b1812b9ef99ac60f5274ebfdc41dcc7691e71",
+        "runtime_files_sha256": "270e29c117a6927b6d94a85b333ebafb6d2c8fb546783c8c696bfaaf42390487",
+        "environment_equal": false,
+        "environment_changes": {
+          "host": {
+            "first": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.36",
+            "replay": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.36"
+          },
+          "reference_image": {
+            "first": "sha256:2b2144db678e2bec9fe7a1bfc5de8c874d7b8b2977109726159e6817a08e600f",
+            "replay": "sha256:1ec3fb10089774b92d9cac4c5919bc297b927b1f4f207beca3b936ee62d360d9"
+          }
+        },
+        "scope": "full independent-job replay of all 56 child records, including raw stdout identity, all events, exact exit/completion/outcome and stderr; fixture/compiler/header/build/runtime artifacts match, environment differences are listed separately, O0/O2 comparisons are a separate check"
+      }
+    },
+    {
+      "check": "composition metadata replay",
+      "status": "passed",
+      "details": {
+        "producer": {
+          "file": "composition-validator.py",
+          "recorded_sha256": "a36c44344039bd340c7679b7be85044eb767af5bd7e5ba556f5541a8e87ad9a6",
+          "source_revision": null,
+          "verified_byte_form": "exact_source_bytes",
+          "current_source_equal": true
+        },
+        "replay": "byte-identical",
+        "cases": 14
+      }
+    },
+    {
+      "check": "final semantic comparison replay",
+      "status": "passed",
+      "details": {
+        "replay": "byte-identical",
+        "pool_entries": 30
+      }
+    },
+    {
+      "check": "Darwin native record",
+      "status": "passed",
+      "details": {
+        "file": "native-darwin.json",
+        "producers": [
+          {
+            "file": "native-probe.py",
+            "recorded_sha256": "b3ff63d017cb4ba026a8519d29a5b7c391ce82aeb248efd9e2349b5fcc9d1046",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "native-harness.c",
+            "recorded_sha256": "a085206e09350c66a8fe052033cefdeda99d651d7bc86f785ee5dc86e31d4fe5",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "native-boundary.c",
+            "recorded_sha256": "0727b35ffc422ac4efe4ed44ec2d55e39cda20dd5f5ced0a52f1e93a7741f0c3",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          },
+          {
+            "file": "adaptation.patch",
+            "recorded_sha256": "90c7a029cf2e14d44502ca662f9bbf6b3273bfbf2a604f260f15858376948dfb",
+            "source_revision": null,
+            "verified_byte_form": "exact_source_bytes",
+            "current_source_equal": true
+          }
+        ],
+        "configurations": 12,
+        "common_observations": 18,
+        "observation_sha256": "dce87ca4c4958bf65402fcbcb0cd6163fe876f445fb6d0c28d2622d28dc22e4a",
+        "sanitizer_statuses": {
+          "original-detect-leaks-1": "failed",
+          "original-detect-leaks-0": "passed",
+          "adapted-detect-leaks-1": "failed",
+          "adapted-detect-leaks-0": "passed"
+        },
+        "function_type_detector_outcomes": {
+          "original": {
+            "status": "expected source defect not detected",
+            "expectation_met": false,
+            "returncode": 0
+          },
+          "adapted": {
+            "status": "passed",
+            "expectation_met": true,
+            "returncode": 0
+          }
+        },
+        "recorded_clean_replay": {
+          "same_producers": true,
+          "all_normal_observations_equal": true,
+          "all_normal_objects_identical": true,
+          "all_normal_executables_identical": false,
+          "sanitizer_statuses_equal": true,
+          "negative_controls_detected": true
+        },
+        "generated_object_executable_bytes_rehashed": false,
+        "scope": "producer and retained-observation integrity; replay booleans are retained claims, native binaries are not rebuilt or re-executed"
+      }
+    },
+    {
+      "check": "Darwin PE record",
+      "status": "passed",
+      "details": {
+        "file": "pe-darwin.json",
+        "producer": {
+          "file": "pe-probe.py",
+          "recorded_sha256": "37ac648d5e4db21ec0810b21960db4210fb53e65a116606bb730a9f9ecdfd65f",
+          "source_revision": null,
+          "verified_byte_form": "exact_source_bytes",
+          "current_source_equal": true
+        },
+        "artifact_sha256": "4735bcc27931ccd7644138c1b5be1549eb9a8136bac5dcf4285653761bdf3e21",
+        "build_mode": "LLVM-with-original-research-declarations-and-generated-import-records",
+        "forge_translation": {
+          "attempts": [
+            {
+              "argv": [
+                "/Users/runner/work/forge/forge/build/dev/forge",
+                "lift",
+                "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+                "--rva",
+                "0x10D0",
+                "--output",
+                "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/_execute_onexit_table.ll",
+                "--diagnostics-format",
+                "json"
+              ],
+              "returncode": 1,
+              "stdout": "",
+              "stderr": "{\"category\":\"unsupported\",\"code\":\"ENTRY_DLL\",\"context\":{\"entry_rva\":\"0x10d0\",\"input\":\"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\",\"signature\":\"register-state\"},\"message\":\"0x10d0: DLL lifting is unsupported\",\"schema_version\":1,\"stage\":\"entry\"}\n",
+              "export": "_execute_onexit_table",
+              "output_exists": false,
+              "expected_admission_block": true
+            },
+            {
+              "argv": [
+                "/Users/runner/work/forge/forge/build/dev/forge",
+                "lift",
+                "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+                "--rva",
+                "0x1000",
+                "--output",
+                "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/_initialize_onexit_table.ll",
+                "--diagnostics-format",
+                "json"
+              ],
+              "returncode": 1,
+              "stdout": "",
+              "stderr": "{\"category\":\"unsupported\",\"code\":\"ENTRY_DLL\",\"context\":{\"entry_rva\":\"0x1000\",\"input\":\"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\",\"signature\":\"register-state\"},\"message\":\"0x1000: DLL lifting is unsupported\",\"schema_version\":1,\"stage\":\"entry\"}\n",
+              "export": "_initialize_onexit_table",
+              "output_exists": false,
+              "expected_admission_block": true
+            },
+            {
+              "argv": [
+                "/Users/runner/work/forge/forge/build/dev/forge",
+                "lift",
+                "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll",
+                "--rva",
+                "0x1020",
+                "--output",
+                "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/_register_onexit_function.ll",
+                "--diagnostics-format",
+                "json"
+              ],
+              "returncode": 1,
+              "stdout": "",
+              "stderr": "{\"category\":\"unsupported\",\"code\":\"ENTRY_DLL\",\"context\":{\"entry_rva\":\"0x1020\",\"input\":\"/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/pe/table.dll\",\"signature\":\"register-state\"},\"message\":\"0x1020: DLL lifting is unsupported\",\"schema_version\":1,\"stage\":\"entry\"}\n",
+              "export": "_register_onexit_function",
+              "output_exists": false,
+              "expected_admission_block": true
+            }
+          ],
+          "classification": "blocked at DLL admission"
+        },
+        "scope": "producer and existing-authority identity consistency; PE artifact bytes are not rebuilt or redistributed"
+      }
+    },
+    {
+      "check": "Darwin host context syntax",
+      "status": "passed",
+      "details": {
+        "fields": [
+          "host",
+          "uname",
+          "macos",
+          "actual_checkout",
+          "expected_pr_head",
+          "run_id",
+          "run_attempt",
+          "forge_sha256",
+          "llvm_archive_sha256"
+        ],
+        "sha256": "dfa20e6bcd9f75d45806c8abae7067db45296dbc63cf00d67028918ef4306393",
+        "scope": "context parsed only; native/PE producer integrity is checked independently"
+      }
+    },
+    {
+      "check": "optional pinned upstream source",
+      "status": "passed",
+      "details": {
+        "revision": "819a6ec2ea87c19814b287e21d65e0dc7f05abba",
+        "additional_contract_source_files": 4,
+        "implementation_sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+        "downloads": false
+      }
+    }
+  ],
+  "optional_records": [
+    {
+      "record": "native-darwin.json",
+      "status": "checked_as_listed_above"
+    },
+    {
+      "record": "pe-darwin.json",
+      "status": "checked_as_listed_above"
+    },
+    {
+      "record": "darwin-context.json",
+      "status": "checked_as_listed_above"
+    }
+  ],
+  "limits": [
+    "does not rebuild or execute native/PE providers or rerun Windows/Wine/Darwin experiments",
+    "proprietary runtime and omitted generated artifact bytes are not present for local rehashing",
+    "external upstream source records remain under their authoritative RTP.1a provenance",
+    "sanitizer failures/blocked stages remain reported outcomes, not converted into passes",
+    "verification does not establish production guest-provider qualification"
+  ]
+}
