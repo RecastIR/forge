@@ -1,0 +1,313 @@
+{
+  "schema": "rtp2b-current-source-audit-v1",
+  "audited_main": "fe170b53061a9e11847d7a3ac0a47d42e629b26b",
+  "evidence_kind": "source-inspected and script-counted; not runtime-provider execution",
+  "historical_authorities": {
+    "rtp1": "docs/research/runtime-provider-bootstrap-research.md",
+    "rtp1a": "docs/research/runtime-component-sourcing-research.md",
+    "component_provenance": "docs/research/runtime-component-sourcing/provenance-stateful.json",
+    "component_receipts": "docs/research/runtime-component-sourcing/stateful-evidence.json",
+    "catalogue_inventory": "docs/research/runtime-provider-bootstrap/catalogue-audit.json",
+    "legacy_windows_wine": "tests/differential/fixtures/startup/termination/README.md"
+  },
+  "catalogue_recheck": {
+    "command": "python3 docs/research/runtime-provider-bootstrap/audit_catalogue.py",
+    "function_binding_count": 43,
+    "by_dll": {
+      "kernel32.dll": 22,
+      "msvcrt.dll": 21
+    },
+    "file_sha256": "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1",
+    "qualification": "Name and source presence only; allocator-domain compatibility is unqualified",
+    "candidate_imports": [
+      {
+        "dll": "msvcrt.dll",
+        "symbol": "_lock",
+        "binding_exists": false
+      },
+      {
+        "dll": "msvcrt.dll",
+        "symbol": "_unlock",
+        "binding_exists": false
+      },
+      {
+        "dll": "msvcrt.dll",
+        "symbol": "calloc",
+        "binding_exists": true
+      },
+      {
+        "dll": "msvcrt.dll",
+        "symbol": "realloc",
+        "binding_exists": false
+      },
+      {
+        "dll": "msvcrt.dll",
+        "symbol": "free",
+        "binding_exists": true
+      }
+    ],
+    "candidate_table_bindings_exist": false
+  },
+  "history_reconciliation": {
+    "pr43_commit": "11f12a049d34cc0cc1fdca556bdd47ca418baeb3",
+    "pr45_commit": "fe170b53061a9e11847d7a3ac0a47d42e629b26b",
+    "pr42_commit": "0f5c3459935a69b7bf609a48b7413ff116f83263",
+    "runtime_compiler_changes_since_pr42": [],
+    "interpretation": "RTP.1/RTP.1a research does not add production provider or execution support; EXEC.2a added qualification tests, not production runtime/compiler changes"
+  },
+  "capabilities": {
+    "same_image_bounded_legacy_callbacks": "implemented; origin plus guest VA and tagged terminal propagation",
+    "general_provider_registry": "absent",
+    "multiple_crt_domains_in_one_process": "absent",
+    "crt_realloc_binding": "absent",
+    "crt_lock_unlock_binding": "absent",
+    "dll_lifting": "source gate rejects with ENTRY_DLL; not an executed rejection in this audit",
+    "MEM.2a": "planned",
+    "MEM.2b": "planned",
+    "MEM.3": "planned",
+    "MEM.4": "planned",
+    "general_nonlocal_transfer": "unsupported",
+    "concurrent_managed_execution": "unsupported"
+  },
+  "source_files": [
+    {
+      "path": "runtime/src/managed_process.cpp",
+      "sha256": "531edcc5cb3aa69571ef7e6bd8e5dec0680955bb7ce28e9275635c12c875e863",
+      "symbols_or_sections": [
+        "LoadedProcess",
+        "forge_rt_process",
+        "forge_rt_process_run",
+        "forge_rt_process_close"
+      ]
+    },
+    {
+      "path": "runtime/src/core/instance.h",
+      "sha256": "b5563805e98408bddfe1aed9ee1617d9f3c203e62585aa63c8cb1530a32119b9",
+      "symbols_or_sections": [
+        "Thread",
+        "Reservation",
+        "HeapBlock",
+        "forge_rt_instance",
+        "dispatchGuestCallback"
+      ]
+    },
+    {
+      "path": "runtime/src/core/process_image.h",
+      "sha256": "b9786087ef40ab8f84585a424be5fab8a18c7907a394024be04bf718d9fb0010",
+      "symbols_or_sections": [
+        "ExecutionContext",
+        "ProcessImage"
+      ]
+    },
+    {
+      "path": "runtime/src/core/process.cpp",
+      "sha256": "536d7ad32201aa963bc13e5b86454884b6484d0cc7bd981d93c8445442dab50a",
+      "symbols_or_sections": [
+        "ProcessImage::run",
+        "ProcessImage::retire",
+        "checkManagedInvocation",
+        "checkPendingExecution",
+        "publishTerminalResult"
+      ]
+    },
+    {
+      "path": "runtime/src/core/registration.cpp",
+      "sha256": "f269b273bff22f7f09ceb4ca199fa8fd410d4ba501b48232af3f2d2e4ebedd2b",
+      "symbols_or_sections": [
+        "enterInvocation",
+        "leaveInvocation",
+        "publishOwnedImage"
+      ]
+    },
+    {
+      "path": "runtime/src/core/heap.cpp",
+      "sha256": "2cadb6a78894c9d4eaf5e2ffa80ea52f863472e5fea03b1093aa9bdea422495e",
+      "symbols_or_sections": [
+        "allocateHeapBlock",
+        "freeHeapBlock"
+      ]
+    },
+    {
+      "path": "runtime/src/core/guest_memory.cpp",
+      "sha256": "c4fde2aa27e0753e6969b025eeabc9acc041041b091c11e91f393321dbf74f05",
+      "symbols_or_sections": [
+        "forge_rt_resolve_process_scalar",
+        "forge_rt_read_guest",
+        "forge_rt_write_guest"
+      ]
+    },
+    {
+      "path": "runtime/src/compat/process_state.h",
+      "sha256": "ab52616dccf660dd17719fa3e397bbf70deb3869092d9a876c2f2ab1ae4f13bd",
+      "symbols_or_sections": [
+        "WindowsProcessState",
+        "TerminationRegistry",
+        "CriticalSection",
+        "DynamicTls"
+      ]
+    },
+    {
+      "path": "runtime/src/compat/crt/process_heap.cpp",
+      "sha256": "a667c22c7377a06da587fb41534934fbf8f560aa442a0bcf8daca75270cd5b4c",
+      "symbols_or_sections": [
+        "forge_rt_msvcrt_calloc",
+        "forge_rt_msvcrt_free",
+        "forge_rt_msvcrt_errno"
+      ]
+    },
+    {
+      "path": "runtime/src/compat/crt/termination.cpp",
+      "sha256": "754c0919bdaeb67556563814c9a3be5bf07ca1c7b22eff1596ba4890ddbf56e6",
+      "symbols_or_sections": [
+        "TerminationRegistry::append",
+        "cleanup",
+        "forge_rt_msvcrt_onexit",
+        "forge_rt_msvcrt_cexit",
+        "forge_rt_msvcrt_exit"
+      ]
+    },
+    {
+      "path": "runtime/src/compat/crt/initterm.cpp",
+      "sha256": "95e8b4b73a771d3a0dfaee5a0a973f4a683ce6f4d6f58c0a9993fb674a65d7b5",
+      "symbols_or_sections": [
+        "forge_rt_msvcrt_initterm"
+      ]
+    },
+    {
+      "path": "runtime/src/compat/win32/critical_section.cpp",
+      "sha256": "ad23c1e5325ad13996369bee7172b50f17c8faf3979843dcc198050f1eb66ccc",
+      "symbols_or_sections": [
+        "initializeSection",
+        "enterSection",
+        "leaveSection"
+      ]
+    },
+    {
+      "path": "runtime/include/forge/service_signature.h",
+      "sha256": "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1",
+      "symbols_or_sections": [
+        "ServiceBinding",
+        "services"
+      ]
+    },
+    {
+      "path": "runtime/include/forge/service_memory.h",
+      "sha256": "ac03f079b8253bf0c8e146616a47b43641dac080176108c77c6660c5efd33384",
+      "symbols_or_sections": [
+        "ServiceInvocation",
+        "GuestBuffer"
+      ]
+    },
+    {
+      "path": "runtime/include/forge/process.h",
+      "sha256": "af98dc08563f1ec4ee1822921cb150608471ac566e6fc395ce15791ff78e2c32",
+      "symbols_or_sections": [
+        "forge_rt_execution",
+        "forge_rt_process_result"
+      ]
+    },
+    {
+      "path": "compiler/src/lift/recovery.cpp",
+      "sha256": "d5be2a88c785b1a70fc87f542783a51ac34e318462212c4a1d8ac86c32efb10a",
+      "symbols_or_sections": [
+        "validateEntry",
+        "terminationTarget"
+      ]
+    },
+    {
+      "path": "compiler/src/lift/recovery.h",
+      "sha256": "c95a42c507b965d5ff6810710d9ecfebf5521711206db906f56ff0f1a77be7ec",
+      "symbols_or_sections": [
+        "TerminationRegistration",
+        "RecoveredFunctionGroup"
+      ]
+    },
+    {
+      "path": "compiler/src/lift/execution_context.cpp",
+      "sha256": "030c551250e963d16ef898a2b8523424cfbc6162c3ce01cbe519858a1d098f83",
+      "symbols_or_sections": [
+        "emitInitializerThunk"
+      ]
+    },
+    {
+      "path": "compiler/src/lift/lift.cpp",
+      "sha256": "1e6c32db2991f2e73dcb570787b6aa8dff64f636fa60f1937b068e280e54959c",
+      "symbols_or_sections": [
+        "emitTerminationDispatch"
+      ]
+    },
+    {
+      "path": "compiler/src/diagnostics.def",
+      "sha256": "69277165e984ab2aa3c93d8a8e66e31be4abd957e68d4e1212ca44945b3f78df",
+      "symbols_or_sections": [
+        "ENTRY_DLL"
+      ]
+    },
+    {
+      "path": "docs/guest-memory-architecture.md",
+      "sha256": "c69b70d5da9490e3cedb3fbecc8f86cab88b083d4d7fe1b6aabd6c4c9ea72d78",
+      "symbols_or_sections": [
+        "Migration roadmap"
+      ]
+    },
+    {
+      "path": "docs/research/guest-execution-state-research.md",
+      "sha256": "0253a54c3a09b3052ff3573019f610aa9eb0b4d98c19cd3f9b0ead90175d6467",
+      "symbols_or_sections": [
+        "Cleanup and continuation admission"
+      ]
+    },
+    {
+      "path": "docs/research/managed-fault-effect-qualification.md",
+      "sha256": "41d90dbaf4682706255b28ff217a8f0333db5bf880f356f63f0ec3cdc3cb9d0d",
+      "symbols_or_sections": [
+        "Status and scope"
+      ]
+    },
+    {
+      "path": "docs/research/concurrent-guest-execution-research.md",
+      "sha256": "d880c155a8aa4c9456824bead30ab750b45be69ed162684f9ba6c439dc47c81c",
+      "symbols_or_sections": [
+        "Staged follow-up plan"
+      ]
+    },
+    {
+      "path": "tests/unit/runtime_process.cpp",
+      "sha256": "5aec10e2e72cf8bd39f54b7311da6ececf9aded756b7f8b6099bcef19e87d7f9",
+      "symbols_or_sections": [
+        "checkTerminationRegistry"
+      ]
+    },
+    {
+      "path": "tests/integration/test_executable.py",
+      "sha256": "cf9937f43fd7e5c3765dd7aee538b159b7610e18a226ec5fe1c7a9916c3339e3",
+      "symbols_or_sections": [
+        "test_termination",
+        "test_termination_matches_windows"
+      ]
+    }
+  ],
+  "additional_source_inspection": [
+    {
+      "repository": "wine-mirror/wine",
+      "revision": "6677c044abb711f423fadfb61f2c9a37da6ff686",
+      "path": "dlls/msvcrt/mtdll.h",
+      "git_blob_sha": "87eebd97dd4de1e658d02088c99bf715821176c8",
+      "finding": "lock key 8 is _CONIO_LOCK; _EXIT_LOCK1 is 13"
+    },
+    {
+      "repository": "wine-mirror/wine",
+      "revision": "6677c044abb711f423fadfb61f2c9a37da6ff686",
+      "path": "dlls/msvcrt/lock.c",
+      "git_blob_sha": "216d3d715044ebb8908b87388bab95c89862652a",
+      "finding": "static CRT lock_table with CRITICAL_SECTION entries; lazy creation and matching release"
+    },
+    {
+      "repository": "wine-mirror/wine",
+      "revision": "6677c044abb711f423fadfb61f2c9a37da6ff686",
+      "path": "dlls/msvcrt/exit.c",
+      "git_blob_sha": "6427b15bece1697fe0a616e076807a3f95e71d6d",
+      "finding": "table functions use separate MSVCRT_onexit_cs; source-only observation, not Windows lock qualification"
+    }
+  ]
+}

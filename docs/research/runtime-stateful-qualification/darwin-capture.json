@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "scope": "Capture transport and identity for exact unmodified Darwin JSON payloads",
+  "run_id": 47600736964,
+  "job_id": 145928904784,
+  "job_url": "https://github.com/RecastIR/forge/actions/runs/47600736964/job/145928904784",
+  "producing_head": "8ffda98dc8715ab0584240111007908d02b2ab48",
+  "artifact_id": 15966944204,
+  "artifact_sha256": "eca026ffd4f85b175c7ff704a6e360223ac93ad72fe578cff77d3166e712609e",
+  "files_sha256": {
+    "darwin-context.json": "dfa20e6bcd9f75d45806c8abae7067db45296dbc63cf00d67028918ef4306393",
+    "native-darwin.json": "bd5385ad5e29cecd1b71e55ddf6ad947181afdc7ef6f7d77d25496b43348c842",
+    "pe-darwin.json": "8434b91fb9d8504a40f40f8971c438c98288e433927c86751491d1888c744ee8"
+  },
+  "limits": [
+    "Context identifies the actual CI merge checkout separately from the PR head.",
+    "Native host executable hashes differed across clean output directories; the record does not claim bit-reproducible native packaging.",
+    "Only JSON research artifacts were uploaded; generated binaries were not included."
+  ]
+}

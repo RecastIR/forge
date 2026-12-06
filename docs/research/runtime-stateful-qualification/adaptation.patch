@@ -1,0 +1,50 @@
+--- a/mingw-w64-crt/misc/onexit_table.c
++++ b/mingw-w64-crt/misc/onexit_table.c
+@@ -6,6 +6,9 @@
+ 
+ #include <process.h>
+ #include <stdlib.h>
++#include <stdint.h>
++
++/* Forge RTP.2b research adaptation, 2026-12-05: bounded growth and typed dispatch. */
+ 
+ #define _EXIT_LOCK1 8
+ 
+@@ -26,7 +29,7 @@
+     _lock(_EXIT_LOCK1);
+ 
+     if (!table->_first) {
+-        table->_first = calloc(32, sizeof(void*));
++        table->_first = calloc(32, sizeof *table->_first);
+         if (!table->_first) {
+             _unlock(_EXIT_LOCK1);
+             return -1;
+@@ -37,7 +40,13 @@
+ 
+     if (table->_last == table->_end) {
+         size_t len = table->_end - table->_first;
+-        _PVFV *new_buf = realloc(table->_first, len * sizeof(void*) * 2);
++        size_t maximum = SIZE_MAX / sizeof *table->_first;
++        if (maximum > PTRDIFF_MAX) maximum = PTRDIFF_MAX;
++        if (len > maximum / 2) {
++            _unlock(_EXIT_LOCK1);
++            return -1;
++        }
++        _PVFV *new_buf = realloc(table->_first, len * 2 * sizeof *table->_first);
+         if (!new_buf) {
+             _unlock(_EXIT_LOCK1);
+             return -1;
+@@ -64,9 +73,11 @@
+ 
+     if (!first) return 0;
+ 
+-    while (--last >= first)
++    while (last != first) {
++        --last;
+         if (*last)
+-            (**last)();
++            ((_onexit_t)*last)();
++    }
+ 
+     free(first);
+     return 0;

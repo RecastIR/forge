@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "scope": "Local ordinary repository checks; separate from opt-in source/reference evidence",
+  "audited_main": "fe170b53061a9e11847d7a3ac0a47d42e629b26b",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "format-check"
+      ],
+      "exit_code": 2,
+      "status": "blocked by local prerequisites",
+      "stdout": "",
+      "stderr": "make: cmake: No such file or directory\nmake: *** [Makefile:15: format-check] Error 127\n"
+    },
+    {
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "exit_code": 2,
+      "status": "blocked by local prerequisites",
+      "stdout": "",
+      "stderr": "Forge: Run make provision PRESET=lint BUILD_DIR=/workspace/scratch/900aad66d896/forge/build/lint first.\nmake: *** [Makefile:9: lint] Error 1\n"
+    },
+    {
+      "argv": [
+        "make",
+        "test",
+        "CONFIG=Debug"
+      ],
+      "exit_code": 2,
+      "status": "blocked by local prerequisites",
+      "stdout": "",
+      "stderr": "Forge: Run make provision PRESET=dev BUILD_DIR=/workspace/scratch/900aad66d896/forge/build/dev first.\nmake: *** [Makefile:9: test] Error 1\n"
+    }
+  ],
+  "limits": [
+    "CMake and provisioned native build configurations are unavailable in this Linux scratch environment.",
+    "Hosted ordinary CI is reported independently at the final PR head.",
+    "No local blocked command is counted as a test pass."
+  ]
+}

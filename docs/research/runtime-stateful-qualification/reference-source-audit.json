@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scope": "Additional contract/build consumer evidence; candidate provenance remains RTP.1a authoritative",
+  "candidate_provenance": "../runtime-component-sourcing/provenance-stateful.json",
+  "source_commit": "819a6ec2ea87c19814b287e21d65e0dc7f05abba",
+  "files": {
+    "mingw-w64-crt/Makefile.am": "cdc62fa0fc39b4bfed193af4f7ba0e367219fb7342dcd1a4ac84e08764974740",
+    "mingw-w64-crt/crt/crtdll.c": "209abe5e93456667a3e08512d49fa3662af3f1b2ef4fe0ff8fc1cf6a9cf07bea",
+    "mingw-w64-crt/lib-common/ucrtbase.def.in": "99021a4e89093baa8fb29307befc820a41299cea7b5df513cd07c95772a582fd",
+    "mingw-w64-crt/lib-common/api-ms-win-crt-runtime-l1-1-0.def.in": "4ef74a8fd9250cbe102f778d4391824449a1d1f26e7d4ab8084c263d8c137b5d"
+  },
+  "findings": [
+    {
+      "kind": "source_supported",
+      "claim": "onexit_table.c is in src_msvcrt_common compatibility extras, not src_ucrtbase"
+    },
+    {
+      "kind": "source_supported",
+      "claim": "ucrtbase and api-ms-win-crt-runtime-l1-1-0 import descriptions declare all three selected table functions"
+    },
+    {
+      "kind": "source_supported",
+      "claim": "Pinned MinGW crtdll.c owns a static table and calls its APIs without direct member access"
+    },
+    {
+      "kind": "boundary",
+      "claim": "Import descriptions do not identify the actual loaded runtime implementation; reference.py records that independently"
+    }
+  ]
+}

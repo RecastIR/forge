@@ -10,6 +10,10 @@ Follow-up: [RTP.1a — component sourcing, licensing and custom providers](runti
 evaluates concrete ReactOS, musl and MinGW source closures. Its new measurements
 and sourcing recommendations do not replace the historical evidence below.
 
+[RTP.2b — stateful qualification](runtime-stateful-qualification.md) now records
+the selected UCRT contract, ownership closure, narrow MinGW adaptation and
+independent reference comparisons. The RTP.1 evidence below remains historical.
+
 ## Executive summary
 
 **Forge can make runtime preservation and reuse its architectural direction,

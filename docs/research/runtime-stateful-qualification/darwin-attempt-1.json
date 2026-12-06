@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "status": "blocked harness compilation",
+  "producing_head": "8a91898f8aa9d21b978fc384895e096d82fcf1af",
+  "run_id": 47597969368,
+  "job_id": 145920299053,
+  "job_url": "https://github.com/RecastIR/forge/actions/runs/47597969368/job/145920299053",
+  "artifact_id": 15965942978,
+  "artifact_sha256": "5f40c9c136a0fffa8781477faaefff7e55eef6604f15a50d8981d97abb914d15",
+  "commands_sha256": "d4239a4f394e1ca2740b255a60831a6dd0fc20edaf87d3ee3f1fb6187311e4f5",
+  "commands": [
+    {
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": "",
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/inputs/v12",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "819a6ec2ea87c19814b287e21d65e0dc7f05abba\n",
+      "stderr": "",
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/inputs/v12",
+        "status",
+        "--porcelain"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "patch",
+        "--batch",
+        "--fuzz=0",
+        "-p1",
+        "-d",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/native-1/v12",
+        "-i",
+        "/Users/runner/work/forge/forge/docs/research/runtime-stateful-qualification/adaptation.patch"
+      ],
+      "returncode": 0,
+      "stdout": "patching file 'mingw-w64-crt/misc/onexit_table.c'\n",
+      "stderr": "",
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-O0",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/native-1/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-c",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/inputs/v12/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/native-1/v12-original-O0.o"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-O0",
+        "-std=gnu11",
+        "-fno-builtin",
+        "-I",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/native-1/harness-include",
+        "/Users/runner/work/forge/forge/docs/research/runtime-stateful-qualification/native-harness.c",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/native-1/v12-original-O0.o",
+        "-o",
+        "/Users/runner/work/forge/forge/build/tmp/rtp2b-hosted/native-1/v12-original-O0"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "/Users/runner/work/forge/forge/docs/research/runtime-stateful-qualification/native-harness.c:5:10: fatal error: 'assert.h' file not found\n    5 | #include <assert.h>\n      |          ^~~~~~~~~~\n1 error generated.\n",
+      "environment_overrides": {}
+    }
+  ],
+  "source_inputs": {
+    "native-probe.py": "c25551d719ae8fc6d936e2ee35c9ac1e384749c810e255950b400144bf980ebc",
+    "native-harness.c": "a085206e09350c66a8fe052033cefdeda99d651d7bc86f785ee5dc86e31d4fe5",
+    "adaptation.patch": "90c7a029cf2e14d44502ca662f9bbf6b3273bfbf2a604f260f15858376948dfb",
+    "darwin-ci-steps.yml": "03d0fc8cc5fffda33c883d59844cdff21dbaef18d92b6a9f1263d09f56747334"
+  },
+  "scope": "Native provider body compiled at O0; first host harness compilation failed before execution. Later configurations, sanitizer runs and PE/admission probe were not reached.",
+  "diagnosis": "Direct Apple Clang invocation did not receive an explicit SDK sysroot; assert.h was unavailable in this invocation.",
+  "follow_up": "Supply -isysroot with xcrun --show-sdk-path through existing --cc-arg options. No provider source or assertion change."
+}
