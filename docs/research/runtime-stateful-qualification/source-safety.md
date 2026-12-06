@@ -139,8 +139,8 @@ The upstream numeric lock key is 8. The shim checks that exact dependency and
 that callbacks occur outside it. It does not establish the key's Windows CRT
 meaning, a recursive mutex, thread identity or contention semantics. In
 particular, an identifier named `_EXIT_LOCK1` in this source must not be equated
-to another CRT's similarly named constant. No host or guest threads run in this
-fixture. Cross-domain use changes explicit test context only while no lock is
+to another CRT's similarly named constant. This host fixture creates no additional
+threads and executes no guest code. Cross-domain use changes explicit test context only while no lock is
 held and restores it before returning to the caller's detached batch.
 
 ## New measured corpus
