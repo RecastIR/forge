@@ -71,7 +71,8 @@ def cases(work):
     yield ("locked compare and exchange", stack_image, stack_exports["atomic_lock"],
            lambda a, b: b + (0x123456789abcdef0 if a == b else b) + 0x42 + int(a < b) + 2 * (a == b))
 
-    # Every path executes the CS-prefixed NOP with an unmapped decorative address.
+    # Every path executes the CS-prefixed NOP. Its decorative address is derived from
+    # the input operand and is never accessed.
     cfg_image = root / "cfg.exe"
     cfg_exports = {name: int(e["rva"], 16) for e in report(cfg_image)["exports"] for name in e["names"]}
 
