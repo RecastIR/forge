@@ -1,0 +1,746 @@
+{
+  "schema_version": 1,
+  "candidate_id": "mingw-onexit",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "python": "3.12.16",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "clang": "clang version 18.1.8 (https://github.com/llvm/llvm-project.git 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin\n",
+  "ld": "LLD 18.1.8\n",
+  "llvm_readobj": "LLVM (http://llvm.org/):\n  LLVM version 18.1.8\n  Optimized build.\n",
+  "source_revisions": {
+    "baseline": "819a6ec2ea87c19814b287e21d65e0dc7f05abba",
+    "update": "de62c283f3383bd825c98518cb0a42ba071d4ac2",
+    "toolchain_headers": "7c9cfe6708cafc83c14a2654308b2db62b126eae"
+  },
+  "source_patches": [],
+  "variants": {
+    "v12": {
+      "source_sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+      "native_provider_object_sha256": "a2ed48644077240b05c6aec766cdbf72ed3b381dfe9fccb5ee9f3d529224829f",
+      "native_provider_preprocessor_dependencies": "onexit_table.o: \\\n /workspace/scratch/bd8d0796f083/rtp-work/experiments/mingw-w64/mingw-w64-crt/misc/onexit_table.c \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/shim/process.h \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/shim/stdlib.h\n",
+      "native_provider_undefined": [
+        "                 U _lock",
+        "                 U _unlock",
+        "                 U rtp_calloc",
+        "                 U rtp_free",
+        "                 U rtp_realloc"
+      ],
+      "observations": {
+        "baseline": {
+          "scenarios_passed": 9,
+          "growth_capacity": 64,
+          "callback_registration_first_pass": 41,
+          "callback_registration_second_pass": 3,
+          "live_allocations": 0
+        },
+        "lifecycle": {
+          "scenario_groups": 5,
+          "recursive_empty_trace": 41,
+          "recursive_new_batch_trace": 431,
+          "recursive_peak_allocations": 2,
+          "registration_failure_trace": 41,
+          "cross_table_trace": 513,
+          "documented_reinitialization_sequence_passed": true,
+          "final_live_allocations": 0,
+          "final_lock_held": 0
+        }
+      },
+      "guest_object_sha256": "3001cb126b22c89836db7978db89d13d5648d72888bda29d41168f266229d365",
+      "guest_undefined": [
+        "         U _lock",
+        "         U _unlock",
+        "         U calloc",
+        "         U free",
+        "         U realloc"
+      ],
+      "import_library_sha256": "23bcaab07cefe366e77437572d7826269b2acd87a712b0a23f053286992f5a0a",
+      "pe": {
+        "sha256": "a6d8685f57fb9cca36462e6ec0e36949be600decd9469aba0c7e7fbc9b975599",
+        "file_bytes": 2560,
+        "text_virtual_bytes": 390,
+        "exports": [
+          "_execute_onexit_table",
+          "_initialize_onexit_table",
+          "_register_onexit_function"
+        ],
+        "imports": [
+          "_lock",
+          "_unlock",
+          "calloc",
+          "free",
+          "realloc"
+        ],
+        "unwind_entries": 2,
+        "entry_rva": "0x0",
+        "tls_rva": "0x0"
+      },
+      "guest_source_closure_ref": "provenance-stateful.json#/guest_compilation_files"
+    },
+    "v13": {
+      "source_sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+      "native_provider_object_sha256": "a2ed48644077240b05c6aec766cdbf72ed3b381dfe9fccb5ee9f3d529224829f",
+      "native_provider_preprocessor_dependencies": "onexit_table.o: \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-inputs/mingw-v13/mingw-w64-crt/misc/onexit_table.c \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/shim/process.h \\\n /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/shim/stdlib.h\n",
+      "native_provider_undefined": [
+        "                 U _lock",
+        "                 U _unlock",
+        "                 U rtp_calloc",
+        "                 U rtp_free",
+        "                 U rtp_realloc"
+      ],
+      "observations": {
+        "baseline": {
+          "scenarios_passed": 9,
+          "growth_capacity": 64,
+          "callback_registration_first_pass": 41,
+          "callback_registration_second_pass": 3,
+          "live_allocations": 0
+        },
+        "lifecycle": {
+          "scenario_groups": 5,
+          "recursive_empty_trace": 41,
+          "recursive_new_batch_trace": 431,
+          "recursive_peak_allocations": 2,
+          "registration_failure_trace": 41,
+          "cross_table_trace": 513,
+          "documented_reinitialization_sequence_passed": true,
+          "final_live_allocations": 0,
+          "final_lock_held": 0
+        }
+      },
+      "guest_object_sha256": "3001cb126b22c89836db7978db89d13d5648d72888bda29d41168f266229d365",
+      "guest_undefined": [
+        "         U _lock",
+        "         U _unlock",
+        "         U calloc",
+        "         U free",
+        "         U realloc"
+      ],
+      "import_library_sha256": "23bcaab07cefe366e77437572d7826269b2acd87a712b0a23f053286992f5a0a",
+      "pe": {
+        "sha256": "a6d8685f57fb9cca36462e6ec0e36949be600decd9469aba0c7e7fbc9b975599",
+        "file_bytes": 2560,
+        "text_virtual_bytes": 390,
+        "exports": [
+          "_execute_onexit_table",
+          "_initialize_onexit_table",
+          "_register_onexit_function"
+        ],
+        "imports": [
+          "_lock",
+          "_unlock",
+          "calloc",
+          "free",
+          "realloc"
+        ],
+        "unwind_entries": 2,
+        "entry_rva": "0x0",
+        "tls_rva": "0x0"
+      },
+      "guest_source_closure_ref": "provenance-stateful.json#/guest_compilation_files"
+    }
+  },
+  "producer_sources": {
+    "stateful_probe.py": "1afabb314d4cfb9d931fe8c8fb1f7f33968cf3bae29b51c5051a996e634f41cc",
+    "stateful-lifecycle.c": "74adbea6bcd8113e58eabf82539fa77b01822188b6aab9ed9b06cd2202224212",
+    "rtp1_runtime_provider_probe.py": "d6d20ae326eb8b2a69be8c68523e9063aca2ec03d7b99a6524addf15d7e42c0f"
+  },
+  "sanitized_v12_observations": {
+    "baseline": {
+      "scenarios_passed": 9,
+      "growth_capacity": 64,
+      "callback_registration_first_pass": 41,
+      "callback_registration_second_pass": 3,
+      "live_allocations": 0
+    },
+    "lifecycle": {
+      "scenario_groups": 5,
+      "recursive_empty_trace": 41,
+      "recursive_new_batch_trace": 431,
+      "recursive_peak_allocations": 2,
+      "registration_failure_trace": 41,
+      "cross_table_trace": 513,
+      "documented_reinitialization_sequence_passed": true,
+      "final_live_allocations": 0,
+      "final_lock_held": 0
+    }
+  },
+  "sanitizer_leak_detection_enabled": false,
+  "update_file_comparison": [
+    {
+      "path": "mingw-w64-crt/misc/onexit_table.c",
+      "baseline_sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+      "update_sha256": "cede5ae3d6f4725146ff0762223873cf5097ae8ade0662cf63d19f48527b9b02",
+      "identical": true
+    },
+    {
+      "path": "mingw-w64-headers/crt/corecrt_startup.h",
+      "baseline_sha256": "3667fb7faf27b3cda30230378df2b743a71a96118c0d4110d450113c5c07e2c2",
+      "update_sha256": "bff6b333c21121d2e39d71316c72fbce25f826549cda7fcf925ba0c282be09ef",
+      "identical": false
+    },
+    {
+      "path": "mingw-w64-headers/crt/process.h",
+      "baseline_sha256": "d2861db5d6488cb5c5c3ff87655438a5850044513cfa8d9c19c745a6bed5c154",
+      "update_sha256": "d2861db5d6488cb5c5c3ff87655438a5850044513cfa8d9c19c745a6bed5c154",
+      "identical": true
+    },
+    {
+      "path": "mingw-w64-crt/crt/crtdll.c",
+      "baseline_sha256": "209abe5e93456667a3e08512d49fa3662af3f1b2ef4fe0ff8fc1cf6a9cf07bea",
+      "update_sha256": "d15dc2402b477f74e074091170b345b456ea12543ff2320d1a445c62e06ec312",
+      "identical": false
+    },
+    {
+      "path": "COPYING",
+      "baseline_sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+      "update_sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+      "identical": true
+    },
+    {
+      "path": "DISCLAIMER.PD",
+      "baseline_sha256": "87f33608570312a0f2a9745edcb2527275df813b13982e8c3b3f893d88a4141a",
+      "update_sha256": "87f33608570312a0f2a9745edcb2527275df813b13982e8c3b3f893d88a4141a",
+      "identical": true
+    }
+  ],
+  "update_source_identical": true,
+  "update_guest_dll_identical": true,
+  "stages": {
+    "source_inspection": "passed",
+    "linux_provider_compilation": "passed",
+    "linux_host_harness_execution": "passed",
+    "gcc_asan_ubsan_host_execution": "passed",
+    "windows_x64_component_build": "passed",
+    "pe_inspection": "passed",
+    "windows_reference_execution": "not run: Windows host unavailable",
+    "wine_reference_execution": "not run: pinned Wine host unavailable",
+    "forge_translation": "blocked: no built Forge CLI; source-confirmed ENTRY_DLL admission gate",
+    "macos_arm64_native_execution": "not run: Darwin host unavailable"
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/mingw-w64",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/mingw-w64",
+        "status",
+        "--porcelain"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-inputs/mingw-v13",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-inputs/mingw-v13",
+        "status",
+        "--porcelain"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/x86_64-w64-mingw32-clang",
+        "--version"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/lld-link",
+        "--version"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--version"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-M",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/mingw-w64/mingw-w64-crt/misc/onexit_table.c"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-c",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/mingw-w64/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v12.o"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/baseline.c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v12.o",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v12-baseline"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v12-baseline"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/lifecycle.c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v12.o",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v12-lifecycle"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v12-lifecycle"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/x86_64-w64-mingw32-clang",
+        "-O2",
+        "-fno-builtin",
+        "-funwind-tables",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-D_CRTBLD",
+        "-D__LIBMSVCRT__",
+        "-M",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/mingw-w64/mingw-w64-crt/misc/onexit_table.c"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/x86_64-w64-mingw32-clang",
+        "-O2",
+        "-fno-builtin",
+        "-funwind-tables",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-D_CRTBLD",
+        "-D__LIBMSVCRT__",
+        "-c",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/mingw-w64/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v12/onexit.obj"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-nm",
+        "--undefined-only",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v12/onexit.obj"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/lld-link",
+        "/lldmingw",
+        "/dll",
+        "/noentry",
+        "/nodefaultlib",
+        "/machine:x64",
+        "/timestamp:0",
+        "/opt:ref",
+        "/opt:noicf",
+        "/verbose",
+        "/map:/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v12/table.map",
+        "/def:/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v12/table.def",
+        "/out:/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v12/table.dll",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v12/onexit.obj",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/x86_64-w64-mingw32/lib/libmsvcrt-os.a"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--file-headers",
+        "--sections",
+        "--coff-imports",
+        "--coff-exports",
+        "--unwind",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v12/table.dll"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "nm",
+        "--undefined-only",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v12.o"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-M",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-inputs/mingw-v13/mingw-w64-crt/misc/onexit_table.c"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-inputs/mingw-v13/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v13.o"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/baseline.c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v13.o",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v13-baseline"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v13-baseline"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O2",
+        "-fno-builtin",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/lifecycle.c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v13.o",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v13-lifecycle"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v13-lifecycle"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/x86_64-w64-mingw32-clang",
+        "-O2",
+        "-fno-builtin",
+        "-funwind-tables",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-D_CRTBLD",
+        "-D__LIBMSVCRT__",
+        "-M",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-inputs/mingw-v13/mingw-w64-crt/misc/onexit_table.c"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/x86_64-w64-mingw32-clang",
+        "-O2",
+        "-fno-builtin",
+        "-funwind-tables",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-D_CRTBLD",
+        "-D__LIBMSVCRT__",
+        "-c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-inputs/mingw-v13/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v13/onexit.obj"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-nm",
+        "--undefined-only",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v13/onexit.obj"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/lld-link",
+        "/lldmingw",
+        "/dll",
+        "/noentry",
+        "/nodefaultlib",
+        "/machine:x64",
+        "/timestamp:0",
+        "/opt:ref",
+        "/opt:noicf",
+        "/verbose",
+        "/map:/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v13/table.map",
+        "/def:/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v13/table.def",
+        "/out:/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v13/table.dll",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v13/onexit.obj",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/x86_64-w64-mingw32/lib/libmsvcrt-os.a"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/bin/llvm-readobj",
+        "--file-headers",
+        "--sections",
+        "--coff-imports",
+        "--coff-exports",
+        "--unwind",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v13/table.dll"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "nm",
+        "--undefined-only",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/v13.o"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fno-builtin",
+        "-nostdinc",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/shim",
+        "-Dcalloc=rtp_calloc",
+        "-Drealloc=rtp_realloc",
+        "-Dfree=rtp_free",
+        "-c",
+        "/workspace/scratch/bd8d0796f083/rtp-work/experiments/mingw-w64/mingw-w64-crt/misc/onexit_table.c",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/sanitized.o"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/baseline.c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/sanitized.o",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/sanitized-baseline"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/sanitized-baseline"
+      ],
+      "returncode": 0,
+      "environment_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=0"
+      }
+    },
+    {
+      "argv": [
+        "gcc",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-I",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/lifecycle.c",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/sanitized.o",
+        "-pthread",
+        "-o",
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/sanitized-lifecycle"
+      ],
+      "returncode": 0,
+      "environment_overrides": {}
+    },
+    {
+      "argv": [
+        "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/native/sanitized-lifecycle"
+      ],
+      "returncode": 0,
+      "environment_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=0"
+      }
+    }
+  ],
+  "link_observation": "lld-link: Reading /workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-final-1/v12/onexit.obj\nlld-link: Reading /workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/x86_64-w64-mingw32/lib/libmsvcrt-os.a\nlld-link: Reading msvcrt.dll\nlld-link: Reading msvcrt.dll\nlld-link: Reading msvcrt.dll\nlld-link: Reading msvcrt.dll\nlld-link: Reading msvcrt.dll\nlld-link: Discarded __imp__initialize_onexit_table\nlld-link: Discarded __imp__register_onexit_function\nlld-link: Discarded __imp__execute_onexit_table\n",
+  "earlier_leak_sanitizer_failure": {
+    "argv": [
+      "/workspace/scratch/a8890735f97d/forge/build/tmp/rtp1a/stateful-run-2/native/sanitized-baseline"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "==147==LeakSanitizer has encountered a fatal error.\n==147==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==147==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n"
+  },
+  "interpretation_of_sanitizer_failure": "LSan emitted a fatal error and a ptrace unsupported hint. Later ASan/UBSan run with detect_leaks=0 passed; that does not establish the cause of the original failure and is not a successful LSan run.",
+  "clean_replay": {
+    "second_output": "build/tmp/rtp1a/stateful-final-2",
+    "identical_checks": {
+      "v12": {
+        "observations": true,
+        "pe": true,
+        "guest_object_sha256": true,
+        "native_provider_object_sha256": true
+      },
+      "v13": {
+        "observations": true,
+        "pe": true,
+        "guest_object_sha256": true,
+        "native_provider_object_sha256": true
+      }
+    },
+    "sanitizer_observations_equal": true
+  },
+  "native_provider_closure_ref": "provenance-stateful.json#/native_provider_files"
+}

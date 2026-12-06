@@ -6,6 +6,10 @@ December 5, 2026. This includes MEM.1a, CONC.1, EXEC.1 and EXEC.2a. This
 report adds research and disposable reproducers, not a provider API, new service,
 execution mode, admission exception or compatibility claim.
 
+Follow-up: [RTP.1a — component sourcing, licensing and custom providers](runtime-component-sourcing-research.md)
+evaluates concrete ReactOS, musl and MinGW source closures. Its new measurements
+and sourcing recommendations do not replace the historical evidence below.
+
 ## Executive summary
 
 **Forge can make runtime preservation and reuse its architectural direction,

@@ -1,0 +1,42 @@
+# Research recipe: temporarily copied to .github/workflows/rtp1a-reference.yml
+# for this investigation, then removed after its immutable receipt is captured.
+# This does not replace or alter Forge CI or the regression-gate contract.
+name: RTP.1a Windows reference
+
+on:
+  pull_request:
+    paths:
+      - 'docs/research/runtime-component-sourcing/**'
+      - '.github/workflows/rtp1a-reference.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  legacy-msvcrt-strcmp:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          # Verified x64 Windows asset: actions/python-versions 3.12.10-14343898437.
+          python-version: '3.12.10'
+          architecture: 'x64'
+      - name: Capture loaded legacy MSVCRT comparison behavior
+        shell: pwsh
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          python -B docs/research/runtime-component-sourcing/windows_reference.py
+          --expected-source-sha "$env:EXPECTED_SOURCE_SHA"
+          --output "$env:RUNNER_TEMP/rtp1a-windows-reference/windows-reference.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: rtp1a-windows-reference
+          path: ${{ runner.temp }}/rtp1a-windows-reference/windows-reference.json
+          if-no-files-found: error

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "probe": "RTP.1a Windows legacy strcmp reference",
+  "status": "passed",
+  "source": {
+    "checked_out_sha": "974bdc9dc90e5314474dc10bf013d503d69b3f58",
+    "expected_sha": "974bdc9dc90e5314474dc10bf013d503d69b3f58",
+    "script_sha256": "72caaf5d9fcf11b8313204b8989cb7ca12df335386cb46796dcea787cf9f9bc3"
+  },
+  "workflow": {
+    "run_id": "47585960386",
+    "run_attempt": "1",
+    "event_sha": "7f7236d84f0936f86cfcdbd8271a4aab38363070",
+    "event": "pull_request",
+    "repository": "RecastIR/forge"
+  },
+  "windows": {
+    "major": 10,
+    "minor": 0,
+    "build": 20348,
+    "product_type": 3,
+    "edition_registry": {
+      "ProductName": "Windows Server 2022 Datacenter",
+      "EditionID": "ServerDatacenter",
+      "InstallationType": "Server",
+      "CurrentBuildNumber": "20348",
+      "UBR": 5870
+    },
+    "runner_image": "win22",
+    "runner_image_version": "20261129.381.1"
+  },
+  "python": {
+    "version": "3.12.10",
+    "machine": "AMD64",
+    "pointer_bits": 64,
+    "executable": {
+      "path": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+      "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+      "bytes": 104952,
+      "machine": "IMAGE_FILE_MACHINE_AMD64",
+      "size_of_image": 106496
+    }
+  },
+  "runtime": {
+    "path": "C:\\Windows\\System32\\msvcrt.dll",
+    "sha256": "dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e",
+    "bytes": 691128,
+    "machine": "IMAGE_FILE_MACHINE_AMD64",
+    "size_of_image": 667648,
+    "requested_absolute_path": "C:\\Windows\\System32\\msvcrt.dll",
+    "loaded_absolute_path": "C:\\Windows\\System32\\msvcrt.dll",
+    "file_version": [
+      7,
+      0,
+      20348,
+      5756
+    ],
+    "family": "legacy MSVCRT",
+    "export": "strcmp",
+    "export_rva": 395264,
+    "call_abi": "Windows x64 C; (const char *, const char *) -> int32"
+  },
+  "observations": {
+    "cases": 65590,
+    "single_byte_cases": 65536,
+    "sign_mismatches": 0,
+    "exact_mismatches": 64797,
+    "mismatch_examples": [
+      {
+        "left_hex": "0000",
+        "right_hex": "0200",
+        "actual": -1,
+        "unsigned_difference": -2
+      },
+      {
+        "left_hex": "0000",
+        "right_hex": "0300",
+        "actual": -1,
+        "unsigned_difference": -3
+      },
+      {
+        "left_hex": "0000",
+        "right_hex": "0400",
+        "actual": -1,
+        "unsigned_difference": -4
+      },
+      {
+        "left_hex": "0000",
+        "right_hex": "0500",
+        "actual": -1,
+        "unsigned_difference": -5
+      }
+    ],
+    "representative_values": {
+      "a_vs_z": -1,
+      "z_vs_a": 1,
+      "empty_vs_0x80": -1,
+      "0x80_vs_empty": 1,
+      "0xff_vs_0x01": 1,
+      "identical": 0
+    },
+    "input_vector_sha256": "8667acf32e6ea4920eefa81610598dc5c5d61220cba301f516f4ba75bf27174e",
+    "result_vector_sha256": "a91667dc5b42f4182ccaf37defbe6bab5f82f7287bb8b8e16c06e3edfad6a101",
+    "unsigned_difference_vector_sha256": "1436da26423f44d0e39cb708e3a697ad468f1e2988a2354091cfc9a759920095",
+    "input_digest_encoding": "For each ordered pair: LE uint32 byte length then bytes, left then right",
+    "result_digest_encoding": "65,590 ordered LE int32 return values; representative calls excluded",
+    "comparison_rule": "Sign and exact unsigned-byte difference reported separately; exact nonzero magnitude is not assumed by the documented sign contract"
+  },
+  "limits": [
+    "host-owned valid byte strings only",
+    "no Forge execution or guest provider admission",
+    "no Darwin execution",
+    "no UCRT or versioned CRT observation",
+    "errno, last error, faults, guard pages and concurrency unmeasured",
+    "no proprietary runtime file or implementation bytes retained"
+  ]
+}

@@ -34,6 +34,7 @@ the user guides above for current support.
 - [Conventional MinGW startup and reference results](../tests/differential/fixtures/startup/README.md)
 - [CRT provider feasibility](crt-provider-feasibility.md)
 - [Runtime reuse, specialization and bootstrap architecture](research/runtime-provider-bootstrap-research.md)
+- [Open-source runtime components, licensing and custom providers](research/runtime-component-sourcing-research.md)
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
