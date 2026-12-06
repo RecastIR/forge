@@ -157,6 +157,19 @@
     }
   },
   "runtime/src/startup.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/arena_store.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/candidates.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/chunk_store.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/guest_space.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/host_memory.cpp": "Darwin-specific",
+  "tests/benchmarks/backing_storage/main.cpp": "Darwin-specific",
+  "tests/benchmarks/backing_storage/measure.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/page_runs.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/range_store.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/reference_model.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/traces.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/verify.cpp": "platform-sensitive",
+  "tests/benchmarks/backing_storage/workloads.cpp": "platform-sensitive",
   "tests/benchmarks/region_cache/address_space.cpp": {
     "classification": "platform-sensitive",
     "variants": {

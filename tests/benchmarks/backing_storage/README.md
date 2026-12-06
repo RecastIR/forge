@@ -1,0 +1,43 @@
+# Backing-storage research harness (MEM.1b.2)
+
+This harness runs one logical guest-memory model over interchangeable backing stores, so that the stores differ only in how they hold bytes:
+
+- ordinary owned chunks of 4 KiB, one host page and 64 KiB;
+- bounded 1 MiB arenas with 4 KiB slots;
+- one anonymous private `mmap` per allocation, with and without host protection and `madvise`;
+- whole-allocation controls (`calloc` and a zero-filled `std::vector`, production's shape today).
+
+It is informational. `backing_storage_bench` is `EXCLUDE_FROM_ALL`, is not registered with CTest and changes no production code.
+
+| File | Responsibility |
+| --- | --- |
+| `model.h` | Guest page size, access bits, statuses and outcomes shared by every part |
+| `page_runs.*` | Sparse sorted page runs used for commitment, permissions and store bookkeeping |
+| `guest_space.*` | Logical guest state: reservations, commitment, permissions, identities, views and borrows |
+| `backing_store.h` | The candidate interface and the per-backing unit table |
+| `chunk_store.*`, `arena_store.*`, `range_store.*` | The candidates |
+| `candidates.*` | Candidate catalog and construction |
+| `host_memory.*` | The only code that allocates, maps, protects, advises or reads host statistics; also failure injection and sanitizer poisoning |
+| `reference_model.*` | Independent per-page reference with its own byte arrays |
+| `traces.*` | Scripted conformance scenarios, seeded traces and rebasing |
+| `verify.*` | Lockstep comparison, properties, failure injection and negative controls |
+| `workloads.*` | The measured case catalog |
+| `measure.*` | Timing, resource observation and host reclamation observation |
+
+The JSON-lines writer and the seeded generator are shared with the other research harnesses in [`tests/benchmarks/research`](../research/).
+
+## Modes
+
+| Invocation | Result |
+| --- | --- |
+| `--verify` | Conformance against the reference model. Exit status 1 on any mismatch or missed negative control. |
+| `--list-cases` | Case and candidate definitions |
+| `--time <case> --candidate <name> --process <k> [--samples <n>]` | One cold run and `n` further runs, each on a fresh store, reported per lifecycle phase |
+| `--observe <case> --candidate <name>` | Guest, store and host resources at each checkpoint, span statistics and peaks |
+| `--reclaim <mode> --scenario <full\|interior>` | What a host reclamation mode does to a decommitted mapped range, and whether recommit reads zeros |
+
+Run one candidate per process. Allocator and VM state would otherwise carry from one candidate into the next.
+
+Reclamation modes are `retain`, `madv-free`, `madv-free-reusable` and `madv-dontneed`.
+
+The [MEM.1b.2 report](../../../docs/research/backing-storage-measurements.md) defines the semantic profile, records how to reproduce every result and states its limits. The [orchestrator](../../../tools/backing-storage/README.md) builds, verifies and measures the harness.

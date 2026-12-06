@@ -92,6 +92,27 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   endforeach()
   target_compile_definitions(region_cache_stats PRIVATE FORGE_REGION_CACHE_STATS)
 
+  # MEM.1b.2 backing-storage research harness. It is informational: the target is not built
+  # by default or registered with CTest. Stores stay in their own translation units without
+  # LTO, so every candidate is reached through the same out-of-line store interface.
+  add_executable(backing_storage_bench EXCLUDE_FROM_ALL
+    benchmarks/backing_storage/arena_store.cpp benchmarks/backing_storage/candidates.cpp
+    benchmarks/backing_storage/chunk_store.cpp benchmarks/backing_storage/guest_space.cpp
+    benchmarks/backing_storage/host_memory.cpp benchmarks/backing_storage/main.cpp
+    benchmarks/backing_storage/measure.cpp benchmarks/backing_storage/page_runs.cpp
+    benchmarks/backing_storage/range_store.cpp benchmarks/backing_storage/reference_model.cpp
+    benchmarks/backing_storage/traces.cpp benchmarks/backing_storage/verify.cpp
+    benchmarks/backing_storage/workloads.cpp)
+  target_link_libraries(backing_storage_bench PRIVATE forge_runtime)
+  configure_forge_cxx(backing_storage_bench)
+  set_target_properties(backing_storage_bench PROPERTIES UNITY_BUILD OFF
+    INTERPROCEDURAL_OPTIMIZATION OFF)
+  foreach(config IN LISTS CMAKE_CONFIGURATION_TYPES CMAKE_BUILD_TYPE)
+    string(TOUPPER "${config}" upper_config)
+    set_property(TARGET backing_storage_bench
+      PROPERTY INTERPROCEDURAL_OPTIMIZATION_${upper_config} OFF)
+  endforeach()
+
   if(BUILD_TESTING)
     add_test(NAME runtime_contract COMMAND runtime_contract)
     add_test(NAME runtime_process_admission COMMAND runtime_process_admission)
