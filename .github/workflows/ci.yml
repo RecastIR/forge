@@ -286,6 +286,18 @@ jobs:
         uses: ./.github/actions/native-test
         with:
           preset: dev
+      # TEMPORARY RTP.4a.0 capture of the current Forge boundary. Removed before publication.
+      - name: Capture the provider-pair Forge boundary
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        run: >-
+          python3 -B tests/integration/test_provider_pair.py capture build/dev/forge
+          build/dev/fixtures/Debug "$RUNNER_TEMP/provider-pair-forge.json"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        with:
+          name: provider-pair-forge-boundary
+          path: ${{ runner.temp }}/provider-pair-forge.json
+          if-no-files-found: error
       - name: Package native executable reference inputs
         if: ${{ !cancelled() }}
         id: executables
@@ -753,6 +765,8 @@ jobs:
           echo "virtual_protect=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-startup build/fixtures/windows-x64
           echo "startup=success" >> "$GITHUB_OUTPUT"
+          python -B tests/differential/reference/provider_pair.py executables windows-crt-evidence/provider-pair
+          echo "provider_pair=success" >> "$GITHUB_OUTPUT"
         env:
           PE_MANIFEST_SHA256: ${{ needs.macos-dev.outputs.executable_inputs_sha256 }}
           AMSG_OBSERVER_SHA256: ${{ needs.windows-fixtures.outputs.amsg_observer_sha256 }}
@@ -837,11 +851,11 @@ jobs:
           install -d -m 1777 "$RUNNER_TEMP/stream-observations"
           status=0
           ./tools/test-forge.sh --executable-reference || status=1
-          for suite in crt_abort crt_streams crt_vfprintf; do
+          for suite in crt_abort crt_streams crt_vfprintf provider_pair; do
             outcome=success
             docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
               --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e PE_MANIFEST_SHA256 \
-              -e FORGE_REFERENCE_IMAGE="$image" -e GITHUB_RUN_ID \
+              -e FORGE_REFERENCE_IMAGE="$image" -e GITHUB_RUN_ID -e GITHUB_SHA \
               -v "$PWD/build/dev/fixtures/Debug:/input:ro" -v "$PWD/tests/differential/reference:/suite:ro" \
               -v "$RUNNER_TEMP/stream-observations:/observations" \
               --entrypoint /bin/sh "$image" -ec '
@@ -863,6 +877,7 @@ jobs:
             ${{ runner.temp }}/stream-observations/puts-*
             ${{ runner.temp }}/stream-observations/vfprintf-*
             ${{ runner.temp }}/stream-observations/abort-observations
+            ${{ runner.temp }}/stream-observations/provider-pair-*
           if-no-files-found: warn
 
   regression-gate:

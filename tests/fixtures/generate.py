@@ -2,10 +2,13 @@
 import argparse
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
+import provider_pair
 
-def generate(output, mc, link, dlltool, clang):
+
+def generate(output, mc, link, dlltool, clang, readobj):
     output.mkdir(parents=True, exist_ok=True)
     metadata = Path(__file__).with_name("metadata.s").read_text()
     stub = ".text\n.globl entry\nentry:\n  retq\n"
@@ -494,11 +497,17 @@ entry:
         image("Late.dll", imports=[("Bridge.dll", "Bridge"), ("MissingLeaf.dll", "Leaf")])
         image("graph.exe", imports=[("Bridge.dll", "Bridge"), ("Late.dll", "Later")], delays=["Late.dll"])
         image("optional.exe", imports=[("Late.dll", "Later")], delays=["Late.dll"])
+        provider_pair.build(work, output, run, link_image, mc)
         (work / "x86.s").write_text(".text\n.globl _entry\n_entry:\n  retl\n")
         run(mc, "-triple=i686-pc-windows-msvc", "-filetype=obj", "x86.s", "-o", "x86.obj")
         link_image("/machine:x86", "/safeseh:no", "/nodefaultlib", "/entry:entry",
             "/subsystem:console", "/timestamp:0", "/out:i386.exe", "x86.obj")
         (output / "i386.exe").write_bytes((work / "i386.exe").read_bytes())
+    # A toolchain change that alters the provider-pair contract fails here, before any consumer.
+    try:
+        provider_pair.write_facts(output, readobj, (mc, link))
+    except provider_pair.ShapeError as error:
+        sys.exit(f"provider-pair fixture shape is invalid:\n{error}")
 
 
 if __name__ == "__main__":
@@ -508,5 +517,6 @@ if __name__ == "__main__":
     parser.add_argument("--link", default="lld-link")
     parser.add_argument("--dlltool", default="llvm-dlltool")
     parser.add_argument("--clang", default="clang")
+    parser.add_argument("--readobj", default="llvm-readobj")
     args = parser.parse_args()
-    generate(args.output, args.mc, args.link, args.dlltool, args.clang)
+    generate(args.output, args.mc, args.link, args.dlltool, args.clang, args.readobj)
