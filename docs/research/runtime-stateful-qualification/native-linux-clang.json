@@ -108,7 +108,7 @@
     }
   },
   "producer_sources": {
-    "native-probe.py": "c25551d719ae8fc6d936e2ee35c9ac1e384749c810e255950b400144bf980ebc",
+    "native-probe.py": "b3ff63d017cb4ba026a8519d29a5b7c391ce82aeb248efd9e2349b5fcc9d1046",
     "native-harness.c": "a085206e09350c66a8fe052033cefdeda99d651d7bc86f785ee5dc86e31d4fe5",
     "native-boundary.c": "0727b35ffc422ac4efe4ed44ec2d55e39cda20dd5f5ced0a52f1e93a7741f0c3",
     "adaptation.patch": "90c7a029cf2e14d44502ca662f9bbf6b3273bfbf2a604f260f15858376948dfb"
@@ -255,6 +255,7 @@
   "function_type_checks": {
     "original": {
       "status": "trapped",
+      "expectation_met": true,
       "returncode": -4,
       "stderr": "",
       "expected": "trap on incompatible original invocation",
@@ -262,6 +263,7 @@
     },
     "adapted": {
       "status": "passed",
+      "expectation_met": true,
       "returncode": 0,
       "stderr": "",
       "expected": "normal completion",
@@ -272,43 +274,43 @@
     "wrong_callback_order": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-wrong_callback_order: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-wrong_callback_order.c:240: int main(void): Assertion `!strcmp(domains[0].trace, \"211\")' failed.\n",
+      "diagnostic": "mutant-wrong_callback_order: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-wrong_callback_order.c:240: int main(void): Assertion `!strcmp(domains[0].trace, \"211\")' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "lost_reentry_registration": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-lost_reentry_registration: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-lost_reentry_registration.c:186: void reset(void): Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "diagnostic": "mutant-lost_reentry_registration: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-lost_reentry_registration.c:186: void reset(void): Assertion `!domains[0].live && !domains[1].live' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "failed_growth_loses_registrations": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-failed_growth_loses_registrations: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-failed_growth_loses_registrations.c:264: int main(void): Assertion `table._first == before._first && table._last == before._last' failed.\n",
+      "diagnostic": "mutant-failed_growth_loses_registrations: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-failed_growth_loses_registrations.c:264: int main(void): Assertion `table._first == before._first && table._last == before._last' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "missing_batch_release": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-missing_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-missing_batch_release.c:186: void reset(void): Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "diagnostic": "mutant-missing_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-missing_batch_release.c:186: void reset(void): Assertion `!domains[0].live && !domains[1].live' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "duplicate_batch_release": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-duplicate_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-duplicate_batch_release.c:105: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "diagnostic": "mutant-duplicate_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-duplicate_batch_release.c:105: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "wrong_detached_owner": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-wrong_detached_owner: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-wrong_detached_owner.c:106: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "diagnostic": "mutant-wrong_detached_owner: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-wrong_detached_owner.c:106: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "merged_runtime_domains": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-merged_runtime_domains: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-merged_runtime_domains.c:105: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "diagnostic": "mutant-merged_runtime_domains: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-merged_runtime_domains.c:105: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     }
   },
@@ -1063,11 +1065,11 @@
         "-fno-sanitize-recover=all",
         "-fno-omit-frame-pointer",
         "-I",
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-include",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-include",
         "/workspace/scratch/900aad66d896/forge/docs/research/runtime-stateful-qualification/native-harness.c",
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/original-sanitized.o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/original-sanitized.o",
         "-o",
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/original-sanitized"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/original-sanitized"
       ],
       "returncode": 1,
       "stderr": "/usr/bin/x86_64-linux-gnu-ld: cannot find /workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/lib/clang/18/lib/linux/libclang_rt.asan_static-x86_64.a: No such file or directory\n/usr/bin/x86_64-linux-gnu-ld: cannot find /workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/lib/clang/18/lib/linux/libclang_rt.asan-x86_64.a: No such file or directory\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n",
@@ -1084,11 +1086,11 @@
         "-fno-sanitize-recover=all",
         "-fno-omit-frame-pointer",
         "-I",
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-include",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-include",
         "/workspace/scratch/900aad66d896/forge/docs/research/runtime-stateful-qualification/native-harness.c",
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/adapted-sanitized.o",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/adapted-sanitized.o",
         "-o",
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/adapted-sanitized"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/adapted-sanitized"
       ],
       "returncode": 1,
       "stderr": "/usr/bin/x86_64-linux-gnu-ld: cannot find /workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/lib/clang/18/lib/linux/libclang_rt.asan_static-x86_64.a: No such file or directory\n/usr/bin/x86_64-linux-gnu-ld: cannot find /workspace/scratch/bd8d0796f083/rtp-work/experiments/llvm-mingw-20240619-ucrt-ubuntu-20.04-x86_64/lib/clang/18/lib/linux/libclang_rt.asan-x86_64.a: No such file or directory\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n",
@@ -1097,7 +1099,7 @@
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/original-function-type"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/original-function-type"
       ],
       "returncode": -4,
       "stderr": "",
@@ -1106,64 +1108,64 @@
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/mutant-wrong_callback_order"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/mutant-wrong_callback_order"
       ],
       "returncode": -6,
-      "stderr": "mutant-wrong_callback_order: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-wrong_callback_order.c:240: int main(void): Assertion `!strcmp(domains[0].trace, \"211\")' failed.\n",
+      "stderr": "mutant-wrong_callback_order: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-wrong_callback_order.c:240: int main(void): Assertion `!strcmp(domains[0].trace, \"211\")' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "8808157d9feb08309c2e6b27e0d5819e43c5a5486e7988e5bc0c97ba02946c8d"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/mutant-lost_reentry_registration"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/mutant-lost_reentry_registration"
       ],
       "returncode": -6,
-      "stderr": "mutant-lost_reentry_registration: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-lost_reentry_registration.c:186: void reset(void): Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "stderr": "mutant-lost_reentry_registration: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-lost_reentry_registration.c:186: void reset(void): Assertion `!domains[0].live && !domains[1].live' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "6fa2af28b05270a4491da403cb3050495fe12c547b685cd4ff9d2bb111181733"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/mutant-failed_growth_loses_registrations"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/mutant-failed_growth_loses_registrations"
       ],
       "returncode": -6,
-      "stderr": "mutant-failed_growth_loses_registrations: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-failed_growth_loses_registrations.c:264: int main(void): Assertion `table._first == before._first && table._last == before._last' failed.\n",
+      "stderr": "mutant-failed_growth_loses_registrations: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-failed_growth_loses_registrations.c:264: int main(void): Assertion `table._first == before._first && table._last == before._last' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "a5459450e011e1dfff0defa9fd6c835b505e721e99fbae75adb838c4ddaab9dc"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/mutant-missing_batch_release"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/mutant-missing_batch_release"
       ],
       "returncode": -6,
-      "stderr": "mutant-missing_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-missing_batch_release.c:186: void reset(void): Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "stderr": "mutant-missing_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-missing_batch_release.c:186: void reset(void): Assertion `!domains[0].live && !domains[1].live' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "7fadd356f34a37a06a0cc7724238e9a9ea39c666899dce525d70654944c8407d"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/mutant-duplicate_batch_release"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/mutant-duplicate_batch_release"
       ],
       "returncode": -6,
-      "stderr": "mutant-duplicate_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-duplicate_batch_release.c:105: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "stderr": "mutant-duplicate_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-duplicate_batch_release.c:105: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "8808157d9feb08309c2e6b27e0d5819e43c5a5486e7988e5bc0c97ba02946c8d"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/mutant-wrong_detached_owner"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/mutant-wrong_detached_owner"
       ],
       "returncode": -6,
-      "stderr": "mutant-wrong_detached_owner: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-wrong_detached_owner.c:106: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "stderr": "mutant-wrong_detached_owner: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-wrong_detached_owner.c:106: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "8808157d9feb08309c2e6b27e0d5819e43c5a5486e7988e5bc0c97ba02946c8d"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/mutant-merged_runtime_domains"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/mutant-merged_runtime_domains"
       ],
       "returncode": -6,
-      "stderr": "mutant-merged_runtime_domains: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-clang-final/harness-merged_runtime_domains.c:105: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "stderr": "mutant-merged_runtime_domains: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-clang-first/harness-merged_runtime_domains.c:105: void rtp_free(void *): Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "4a012be28ea027569ef650dd853fd96f638db4611dfbba7ddf0e15d95b5765d1"
     }

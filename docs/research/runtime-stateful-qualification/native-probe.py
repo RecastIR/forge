@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import signal
 import shutil
 import subprocess
 import sys
@@ -190,12 +191,28 @@ def main():
                 "diagnostic": compilation.stderr if compilation.returncode else linkage.stderr}
             continue
         observation = run([executable], required=False)
+        if variant == "original":
+            expectation_met = observation.returncode in (-signal.SIGILL, -signal.SIGTRAP)
+            if expectation_met:
+                status = "trapped"
+            elif observation.returncode == 0:
+                status = "expected source defect not detected"
+            else:
+                status = "unexpected failure instead of function-type trap"
+        else:
+            expectation_met = observation.returncode == 0
+            status = "passed" if expectation_met else "failed"
         results["function_type_checks"][variant] = {
-            "status": "passed" if not observation.returncode else "trapped",
+            "status": status, "expectation_met": expectation_met,
             "returncode": observation.returncode, "stdout": observation.stdout,
             "stderr": observation.stderr,
             "expected": "trap on incompatible original invocation" if variant == "original" else "normal completion"}
-        assert observation.returncode != 0 if variant == "original" else observation.returncode == 0
+        # A missed negative control is evidence about this compiler/platform,
+        # not a pass and not permission to call through incompatible C types.
+        # Preserve that failed expectation and continue independent experiments.
+        # The adapted implementation must still execute normally.
+        if variant == "adapted":
+            assert expectation_met
 
     adapted = sources["v12"]["adapted"].read_text()
     harness = (HERE / "native-harness.c").read_text()

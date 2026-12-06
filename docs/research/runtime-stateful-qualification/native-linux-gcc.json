@@ -108,7 +108,7 @@
     }
   },
   "producer_sources": {
-    "native-probe.py": "c25551d719ae8fc6d936e2ee35c9ac1e384749c810e255950b400144bf980ebc",
+    "native-probe.py": "b3ff63d017cb4ba026a8519d29a5b7c391ce82aeb248efd9e2349b5fcc9d1046",
     "native-harness.c": "a085206e09350c66a8fe052033cefdeda99d651d7bc86f785ee5dc86e31d4fe5",
     "native-boundary.c": "0727b35ffc422ac4efe4ed44ec2d55e39cda20dd5f5ced0a52f1e93a7741f0c3",
     "adaptation.patch": "90c7a029cf2e14d44502ca662f9bbf6b3273bfbf2a604f260f15858376948dfb"
@@ -238,7 +238,7 @@
     "original-detect-leaks-1": {
       "status": "failed",
       "returncode": 1,
-      "stderr": "==184==LeakSanitizer has encountered a fatal error.\n==184==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==184==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "stderr": "==173==LeakSanitizer has encountered a fatal error.\n==173==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==173==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
       "instrumented": [
         "provider body",
         "host harness"
@@ -274,7 +274,7 @@
     "adapted-detect-leaks-1": {
       "status": "failed",
       "returncode": 1,
-      "stderr": "==195==LeakSanitizer has encountered a fatal error.\n==195==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==195==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "stderr": "==184==LeakSanitizer has encountered a fatal error.\n==184==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==184==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
       "instrumented": [
         "provider body",
         "host harness"
@@ -324,43 +324,43 @@
     "wrong_callback_order": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-wrong_callback_order: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-wrong_callback_order.c:240: main: Assertion `!strcmp(domains[0].trace, \"211\")' failed.\n",
+      "diagnostic": "mutant-wrong_callback_order: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-wrong_callback_order.c:240: main: Assertion `!strcmp(domains[0].trace, \"211\")' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "lost_reentry_registration": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-lost_reentry_registration: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-lost_reentry_registration.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "diagnostic": "mutant-lost_reentry_registration: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-lost_reentry_registration.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "failed_growth_loses_registrations": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-failed_growth_loses_registrations: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-failed_growth_loses_registrations.c:264: main: Assertion `table._first == before._first && table._last == before._last' failed.\n",
+      "diagnostic": "mutant-failed_growth_loses_registrations: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-failed_growth_loses_registrations.c:264: main: Assertion `table._first == before._first && table._last == before._last' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "missing_batch_release": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-missing_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-missing_batch_release.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "diagnostic": "mutant-missing_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-missing_batch_release.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "duplicate_batch_release": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-duplicate_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-duplicate_batch_release.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "diagnostic": "mutant-duplicate_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-duplicate_batch_release.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "wrong_detached_owner": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-wrong_detached_owner: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-wrong_detached_owner.c:106: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "diagnostic": "mutant-wrong_detached_owner: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-wrong_detached_owner.c:106: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     },
     "merged_runtime_domains": {
       "detected": true,
       "returncode": -6,
-      "diagnostic": "mutant-merged_runtime_domains: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-merged_runtime_domains.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "diagnostic": "mutant-merged_runtime_domains: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-merged_runtime_domains.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "scope": "disposable mutated source/test double; production unchanged"
     }
   },
@@ -1107,7 +1107,19 @@
   "failed_command_receipts": [
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/original-sanitized"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/original-sanitized"
+      ],
+      "returncode": 1,
+      "stderr": "==173==LeakSanitizer has encountered a fatal error.\n==173==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==173==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "environment_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "stdout_sha256": "fcd99613d5fb65c908ea899330a01cd8eb79e898381eb16a50050d1577d2d33d"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/adapted-sanitized"
       ],
       "returncode": 1,
       "stderr": "==184==LeakSanitizer has encountered a fatal error.\n==184==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==184==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
@@ -1119,18 +1131,6 @@
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/adapted-sanitized"
-      ],
-      "returncode": 1,
-      "stderr": "==195==LeakSanitizer has encountered a fatal error.\n==195==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==195==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
-      "environment_overrides": {
-        "ASAN_OPTIONS": "detect_leaks=1",
-        "UBSAN_OPTIONS": "halt_on_error=1"
-      },
-      "stdout_sha256": "fcd99613d5fb65c908ea899330a01cd8eb79e898381eb16a50050d1577d2d33d"
-    },
-    {
-      "argv": [
         "/usr/bin/gcc",
         "-O2",
         "-fsanitize=function",
@@ -1139,14 +1139,14 @@
         "-fno-builtin",
         "-nostdinc",
         "-I",
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/shim",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/shim",
         "-Dcalloc=rtp_calloc",
         "-Drealloc=rtp_realloc",
         "-Dfree=rtp_free",
         "-c",
         "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-source-inputs/mingw-v12/mingw-w64-crt/misc/onexit_table.c",
         "-o",
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/original-function-type.o"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/original-function-type.o"
       ],
       "returncode": 1,
       "stderr": "gcc: error: unrecognized argument to \u2018-fsanitize=\u2019 option: \u2018function\u2019\ngcc: error: unrecognized argument to \u2018-fsanitize-trap=\u2019 option: \u2018function\u2019\n",
@@ -1163,14 +1163,14 @@
         "-fno-builtin",
         "-nostdinc",
         "-I",
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/shim",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/shim",
         "-Dcalloc=rtp_calloc",
         "-Drealloc=rtp_realloc",
         "-Dfree=rtp_free",
         "-c",
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/v12/mingw-w64-crt/misc/onexit_table.c",
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/v12/mingw-w64-crt/misc/onexit_table.c",
         "-o",
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/adapted-function-type.o"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/adapted-function-type.o"
       ],
       "returncode": 1,
       "stderr": "gcc: error: unrecognized argument to \u2018-fsanitize=\u2019 option: \u2018function\u2019\ngcc: error: unrecognized argument to \u2018-fsanitize-trap=\u2019 option: \u2018function\u2019\n",
@@ -1179,64 +1179,64 @@
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-wrong_callback_order"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/mutant-wrong_callback_order"
       ],
       "returncode": -6,
-      "stderr": "mutant-wrong_callback_order: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-wrong_callback_order.c:240: main: Assertion `!strcmp(domains[0].trace, \"211\")' failed.\n",
+      "stderr": "mutant-wrong_callback_order: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-wrong_callback_order.c:240: main: Assertion `!strcmp(domains[0].trace, \"211\")' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "8808157d9feb08309c2e6b27e0d5819e43c5a5486e7988e5bc0c97ba02946c8d"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-lost_reentry_registration"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/mutant-lost_reentry_registration"
       ],
       "returncode": -6,
-      "stderr": "mutant-lost_reentry_registration: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-lost_reentry_registration.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "stderr": "mutant-lost_reentry_registration: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-lost_reentry_registration.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "6fa2af28b05270a4491da403cb3050495fe12c547b685cd4ff9d2bb111181733"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-failed_growth_loses_registrations"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/mutant-failed_growth_loses_registrations"
       ],
       "returncode": -6,
-      "stderr": "mutant-failed_growth_loses_registrations: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-failed_growth_loses_registrations.c:264: main: Assertion `table._first == before._first && table._last == before._last' failed.\n",
+      "stderr": "mutant-failed_growth_loses_registrations: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-failed_growth_loses_registrations.c:264: main: Assertion `table._first == before._first && table._last == before._last' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "a5459450e011e1dfff0defa9fd6c835b505e721e99fbae75adb838c4ddaab9dc"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-missing_batch_release"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/mutant-missing_batch_release"
       ],
       "returncode": -6,
-      "stderr": "mutant-missing_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-missing_batch_release.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
+      "stderr": "mutant-missing_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-missing_batch_release.c:186: reset: Assertion `!domains[0].live && !domains[1].live' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "7fadd356f34a37a06a0cc7724238e9a9ea39c666899dce525d70654944c8407d"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-duplicate_batch_release"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/mutant-duplicate_batch_release"
       ],
       "returncode": -6,
-      "stderr": "mutant-duplicate_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-duplicate_batch_release.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "stderr": "mutant-duplicate_batch_release: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-duplicate_batch_release.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "8808157d9feb08309c2e6b27e0d5819e43c5a5486e7988e5bc0c97ba02946c8d"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-wrong_detached_owner"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/mutant-wrong_detached_owner"
       ],
       "returncode": -6,
-      "stderr": "mutant-wrong_detached_owner: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-wrong_detached_owner.c:106: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "stderr": "mutant-wrong_detached_owner: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-wrong_detached_owner.c:106: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "8808157d9feb08309c2e6b27e0d5819e43c5a5486e7988e5bc0c97ba02946c8d"
     },
     {
       "argv": [
-        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/mutant-merged_runtime_domains"
+        "/workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/mutant-merged_runtime_domains"
       ],
       "returncode": -6,
-      "stderr": "mutant-merged_runtime_domains: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-native-gcc-final/harness-merged_runtime_domains.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
+      "stderr": "mutant-merged_runtime_domains: /workspace/scratch/900aad66d896/forge/build/tmp/rtp2b-recorder-fix-gcc-first/harness-merged_runtime_domains.c:105: rtp_free: Assertion `pointer && entry && entry->domain == domain && !domains[domain].held' failed.\n",
       "environment_overrides": {},
       "stdout_sha256": "4a012be28ea027569ef650dd853fd96f638db4611dfbba7ddf0e15d95b5765d1"
     }
