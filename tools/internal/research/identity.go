@@ -1,4 +1,4 @@
-package main
+package research
 
 import (
 	"bufio"
@@ -12,9 +12,9 @@ import (
 	"strings"
 )
 
-// commandOutput returns trimmed stdout, or "unavailable: <error>" so a missing tool is
+// CommandOutput returns trimmed stdout, or "unavailable: <error>" so a missing tool is
 // recorded as unavailable instead of silently omitted.
-func commandOutput(name string, args ...string) string {
+func CommandOutput(name string, args ...string) string {
 	out, err := exec.Command(name, args...).Output()
 	if err != nil {
 		return "unavailable: " + err.Error()
@@ -22,7 +22,8 @@ func commandOutput(name string, args ...string) string {
 	return strings.TrimSpace(string(out))
 }
 
-func fileSHA256(path string) (string, error) {
+// FileSHA256 returns the hex SHA-256 of a file.
+func FileSHA256(path string) (string, error) {
 	file, err := os.Open(path)
 	if err != nil {
 		return "", err
@@ -35,8 +36,8 @@ func fileSHA256(path string) (string, error) {
 	return hex.EncodeToString(hash.Sum(nil)), nil
 }
 
-// cmakeCache reads selected entries from a CMakeCache.txt.
-func cmakeCache(buildDir string, keys ...string) map[string]string {
+// CMakeCache reads selected entries from a CMakeCache.txt.
+func CMakeCache(buildDir string, keys ...string) map[string]string {
 	values := map[string]string{}
 	file, err := os.Open(filepath.Join(buildDir, "CMakeCache.txt"))
 	if err != nil {
@@ -62,7 +63,7 @@ func cmakeCache(buildDir string, keys ...string) map[string]string {
 	return values
 }
 
-// Host conditions that can change between the start and end of a run.
+// Conditions are host conditions that can change between the start and end of a run.
 type Conditions struct {
 	LoadAverage string `json:"loadAverage"`
 	Battery     string `json:"battery"`
@@ -70,21 +71,23 @@ type Conditions struct {
 	LowPower    string `json:"lowPowerMode"`
 }
 
-func hostConditions() Conditions {
+// HostConditions samples load, power and thermal state.
+func HostConditions() Conditions {
 	lowPower := "unavailable"
-	for _, line := range strings.Split(commandOutput("pmset", "-g"), "\n") {
+	for _, line := range strings.Split(CommandOutput("pmset", "-g"), "\n") {
 		if strings.Contains(line, "lowpowermode") {
 			lowPower = strings.TrimSpace(line)
 		}
 	}
 	return Conditions{
-		LoadAverage: commandOutput("sysctl", "-n", "vm.loadavg"),
-		Battery:     commandOutput("pmset", "-g", "batt"),
-		Thermal:     commandOutput("pmset", "-g", "therm"),
+		LoadAverage: CommandOutput("sysctl", "-n", "vm.loadavg"),
+		Battery:     CommandOutput("pmset", "-g", "batt"),
+		Thermal:     CommandOutput("pmset", "-g", "therm"),
 		LowPower:    lowPower,
 	}
 }
 
+// Identity is everything needed to name what was measured and where.
 type Identity struct {
 	Revision    string            `json:"revision"`
 	TreeStatus  string            `json:"treeStatus"`
@@ -102,7 +105,7 @@ type Identity struct {
 	SDK         string            `json:"sdk"`
 	SDKPath     string            `json:"sdkPath"`
 	Go          string            `json:"go"`
-	ObjdumpPath string            `json:"objdump"`
+	ObjdumpPath string            `json:"objdump,omitempty"`
 	BuildCache  map[string]string `json:"buildCache"`
 	Binaries    map[string]string `json:"binarySha256"`
 	Before      Conditions        `json:"conditionsBefore"`
@@ -111,8 +114,10 @@ type Identity struct {
 	Notes       []string          `json:"notes"`
 }
 
-func collectIdentity(root, buildDir, objdump string, binaries map[string]string) (Identity, error) {
-	cache := cmakeCache(buildDir, "CMAKE_BUILD_TYPE", "CMAKE_CXX_COMPILER", "CMAKE_CXX_FLAGS",
+// CollectIdentity records the revision, host, toolchain and binary identities of one run.
+// objdump may be empty when the experiment inspects no disassembly.
+func CollectIdentity(root, buildDir, objdump string, binaries map[string]string) (Identity, error) {
+	cache := CMakeCache(buildDir, "CMAKE_BUILD_TYPE", "CMAKE_CXX_COMPILER", "CMAKE_CXX_FLAGS",
 		"CMAKE_CXX_FLAGS_RELEASE", "CMAKE_INTERPROCEDURAL_OPTIMIZATION", "CMAKE_OSX_SYSROOT",
 		"FORGE_RUNTIME_ONLY", "FORGE_ENABLE_SANITIZERS")
 	compiler := cache["CMAKE_CXX_COMPILER"]
@@ -121,7 +126,7 @@ func collectIdentity(root, buildDir, objdump string, binaries map[string]string)
 	}
 	hashes := map[string]string{}
 	for name, path := range binaries {
-		hash, err := fileSHA256(path)
+		hash, err := FileSHA256(path)
 		if err != nil {
 			return Identity{}, err
 		}
@@ -132,26 +137,26 @@ func collectIdentity(root, buildDir, objdump string, binaries map[string]string)
 		return line
 	}
 	return Identity{
-		Revision:    commandOutput("git", "-C", root, "rev-parse", "HEAD"),
-		TreeStatus:  commandOutput("git", "-C", root, "status", "--porcelain"),
-		ProductName: commandOutput("sw_vers", "-productName"),
-		OSVersion:   commandOutput("sw_vers", "-productVersion"),
-		OSBuild:     commandOutput("sw_vers", "-buildVersion"),
-		Machine:     commandOutput("uname", "-m"),
-		Model:       commandOutput("sysctl", "-n", "hw.model"),
-		CPU:         commandOutput("sysctl", "-n", "machdep.cpu.brand_string"),
-		Performance: commandOutput("sysctl", "-n", "hw.perflevel0.physicalcpu"),
-		Efficiency:  commandOutput("sysctl", "-n", "hw.perflevel1.physicalcpu"),
-		PageSize:    commandOutput("sysctl", "-n", "hw.pagesize"),
-		Compiler:    firstLine(commandOutput(compiler, "--version")),
-		CMake:       firstLine(commandOutput("cmake", "--version")),
-		SDK:         commandOutput("xcrun", "--show-sdk-version"),
-		SDKPath:     commandOutput("xcrun", "--show-sdk-path"),
+		Revision:    CommandOutput("git", "-C", root, "rev-parse", "HEAD"),
+		TreeStatus:  CommandOutput("git", "-C", root, "status", "--porcelain"),
+		ProductName: CommandOutput("sw_vers", "-productName"),
+		OSVersion:   CommandOutput("sw_vers", "-productVersion"),
+		OSBuild:     CommandOutput("sw_vers", "-buildVersion"),
+		Machine:     CommandOutput("uname", "-m"),
+		Model:       CommandOutput("sysctl", "-n", "hw.model"),
+		CPU:         CommandOutput("sysctl", "-n", "machdep.cpu.brand_string"),
+		Performance: CommandOutput("sysctl", "-n", "hw.perflevel0.physicalcpu"),
+		Efficiency:  CommandOutput("sysctl", "-n", "hw.perflevel1.physicalcpu"),
+		PageSize:    CommandOutput("sysctl", "-n", "hw.pagesize"),
+		Compiler:    firstLine(CommandOutput(compiler, "--version")),
+		CMake:       firstLine(CommandOutput("cmake", "--version")),
+		SDK:         CommandOutput("xcrun", "--show-sdk-version"),
+		SDKPath:     CommandOutput("xcrun", "--show-sdk-path"),
 		Go:          runtime.Version(),
 		ObjdumpPath: objdump,
 		BuildCache:  cache,
 		Binaries:    hashes,
-		Before:      hostConditions(),
+		Before:      HostConditions(),
 		Unavailable: []string{
 			"hardware performance counters: macOS exposes no unprivileged PMU access to this harness",
 			"core pinning: macOS has no affinity API; the harness requests QOS_CLASS_USER_INTERACTIVE only",

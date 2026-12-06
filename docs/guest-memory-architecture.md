@@ -221,6 +221,7 @@ Windows separates reserving address space from committing charge and guarantees 
 - **Planned (MEM.2a):** each process has an explicit guest commit budget charged on commit and released on decommit or release, independent of host residency.
 - **Current** budgets are different limits and remain so. The compiler limits emitted artifacts to 32 MiB of embedded initialized bytes, 32 MiB of immutable extent, 256 MiB of writable virtual extent and 8 MiB per executable section mapped as data (`image_memory.cpp:18-20`). The CRT limits its heap to 64 MiB including a 256-byte charge per allocation (`process_heap.cpp:11-13`). Neither is a guest commit budget. Planned: the CRT budget stays CRT policy and is also charged against the commit budget, and the image budgets stay compiler limits.
 - A host allocation failure during commit or publication is a runtime status (`FORGE_RT_RESOURCE_EXHAUSTED`), or a Windows API error where the guest policy defines one and Win32 maps it. Resources are staged before publication, so failure leaves no partial state.
+- **Planned (MEM.2a):** every fallible step of a transaction happens before publication. That includes bookkeeping allocation and capacity reservation as well as native acquisition and host protection changes. Publication and rollback neither allocate nor fail. A step that can fail after publication begins cannot be rolled back without loss, because earlier steps may already have cleared contents or published state. [MEM.1b.2 follow-up](research/backing-storage-measurements.md#follow-up-corrections)
 - Darwin's overcommit and memory-pressure behavior does not reproduce Windows commit accounting. Forge does not claim precise Windows out-of-memory behavior, and host termination under extreme memory pressure is outside what the runtime can guarantee.
 
 ### Mixed page granularity
@@ -232,7 +233,7 @@ These quantities are distinct even when they happen to be equal on one machine.
 | Guest page | Guest platform policy | 4 KiB for Windows x64. **Current:** `FORGE_RT_GUEST_PAGE_SIZE` (`process.h:22`). |
 | Guest allocation granularity | Guest platform policy | 64 KiB for Windows x64. **Current:** literals only. |
 | Host page and remap granularity | Host backend, discovered at launch | Typically 16 KiB on Apple Silicon. Never assumed. |
-| Backing chunk size | Host backend choice | **Needs evidence (MEM.1b).** |
+| Backing chunk size | Host backend choice | **Measured by [MEM.1b.2](research/backing-storage-measurements.md).** Chunks of 4 KiB, one host page and 64 KiB all satisfy the contract. The recommendation is no chunking: an ordinary private anonymous allocation's backing spans its reservation. It awaits acceptance ([D-P5](#proposed-decisions)). |
 | Cache line | Performance only | Never a semantic unit. |
 | Device alignment | Future device backend | **Deferred.** |
 
@@ -259,7 +260,17 @@ A 4 KiB guest page must stay meaningful on a 16 KiB host. Four problems follow. 
 
 The runtime boundary already requires core to stay independent of Win32 and CRT. The guest policy therefore cannot be a core call into Win32. **Proposed, pending maintainer approval ([D-P1](#proposed-decisions)):** managed process composition selects the guest platform policy and gives core an immutable typed value of enforcement parameters: page size, allocation granularity, valid VA range and stack reserve, commit and guard geometry. Core applies transitions and stack growth mechanically from those parameters. Win32 keeps API flag translation, rounding, errors and query coalescing. If maintainers prefer no policy type before a second guest exists ([Q5](#questions-for-maintainers)), the minimum is to consolidate the Windows constants in one core header.
 
-The baseline backend uses ordinary native allocation. Whether MEM.2 needs host VM facilities such as `mmap` or `mach_vm_allocate` for lazy commit, large sparse reservations or stable addresses is **Needs evidence (MEM.1b)**. Avoid destructive fixed host mappings as an address-collision workaround: guest VAs stay stable while host bytes live at any safe address. [Research §5.1](research/guest-memory-investigation.md#51-native-process-mechanisms)
+The baseline backend uses ordinary native allocation. Whether MEM.2 needs host VM facilities such as `mmap` or `mach_vm_allocate` for lazy commit, large sparse reservations or stable addresses was a MEM.1b question.
+
+**Measured by [MEM.1b.2](research/backing-storage-measurements.md):**
+
+- Host VM facilities are not needed for correctness. Ordinary chunks and bounded arenas pass the same conformance checks as a mapped range.
+- Ordinary chunks and arenas hold a multi-gigabyte reservation without allocating anything. They do it by splitting an allocation's bytes into separately allocated pieces.
+- Keeping one contiguous canonical range for a sparse reservation needs storage that the host materializes on first use. An anonymous `mmap` provides that directly.
+
+**Proposed, pending maintainer approval ([D-P5 to D-P7](#proposed-decisions)):** an ordinary private anonymous allocation initially uses one contiguous range covering its reservation, taken with anonymous private `mmap` when the reservation is sparse and returned with `munmap`. This is an initial storage policy for that allocation class, not a rule for every allocation. `mprotect`, `madvise` and Mach VM calls are not adopted. MEM.2a itself needs no VM call, because it introduces no sparse reservation.
+
+Avoid destructive fixed host mappings as an address-collision workaround: guest VAs stay stable while host bytes live at any safe address. [Research §5.1](research/guest-memory-investigation.md#51-native-process-mechanisms)
 
 ## Access strategies
 
@@ -600,6 +611,17 @@ The initial VM milestones keep Forge's single managed execution model. These **c
 
 Permission revocation and backing lifetime are separate obligations. Keeping old storage alive prevents use-after-free, but it does not stop a stale write that a completed protection change should have denied. Retaining an owner reference therefore never retains access permission. Track mapping authority, backing liveness, reuse eligibility and mutation completion separately. [Research §7.2](research/guest-memory-investigation.md#72-the-validation-to-dereference-race) · [CONC.1 §5.1](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#51-four-independent-obligations)
 
+Each mutation therefore carries two obligations, and a stable backing changes only the second:
+
+| Operation | Access-authority obligation | Backing-lifetime obligation |
+| --- | --- | --- |
+| Protection narrowing | Revoke incompatible old authority before reporting success | Storage may remain alive |
+| Decommit | Revoke access before reporting success | Storage may remain retained |
+| Recommit | Coordinate initialization, publication and new access admission | Existing storage may be reused when permitted |
+| Release | Revoke access and retire the guest view | Reclaim storage after outstanding owners and borrowers finish |
+
+Stable contiguous backing, as proposed in [D-P5 to D-P7](#proposed-decisions), simplifies physical retirement and reclamation because ordinary decommit does not release native storage. It does not eliminate the need to revoke old access authority, invalidate derived access state such as caches, proofs and resolved views, and coordinate mapping mutations. Every revoking operation remains subject to the mapping revocation and mutation completion rows above and to the [CONC.1](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#51-four-independent-obligations) and [EXEC.1](research/guest-execution-state-research.md#accepted-constraints-this-investigation-preserves) contracts. Reuse eligibility is separate again: retained storage serves only its own backing identity, and only after it is cleared.
+
 Three identities stay distinct. A backing ID that is never recycled while anything can observe it is the backing's incarnation, so non-stack backing needs no separate incarnation field. A [mapping revision](#terminology) versions view and permission state and changes without changing backing identity. A stack incarnation identifies one use of a stack context and its safety metadata. Reusing a guest VA is likewise distinct from reusing the bytes behind it. A VA can be reused with new backing while an external user still retains the old backing, but the old bytes and their execution-safety identity are reused only after every reference to them ends.
 
 The mapping revocation and mutation completion rows are an explicit Forge contract. Windows documents the guest-visible effects of `VirtualProtect` and `VirtualFree`, but no protocol for accesses already in flight on other threads. Forge adopts the stronger completion rule deliberately and does not attribute it to Windows.
@@ -816,7 +838,7 @@ Every memory implementation shares one conformance strategy. It extends the exis
 | Property-based state transitions | Generated valid and invalid operation sequences checked against the reference model, with recorded seeds, shrinking and addresses biased toward boundaries rather than uniformly random faults. |
 | Metamorphic tests | Rebasing equivalent traces to several guest bases, including values unrelated to host layout and values near policy limits. Splitting and merging homogeneous runs. Adding read-only aliases. None of these changes supported observations. |
 | Mixed page granularity | The same traces with 4 KiB and 16 KiB host page models, fragmented backing and alternating subpage states. |
-| Failure injection | Allocation and publication failures at each step of a transaction leave the previous state intact. This extends the existing admission rollback tests. [Admission tests](../tests/unit/runtime_process_admission.cpp) |
+| Failure injection | Allocation and publication failures at each step of a transaction leave the previous state intact. Allocation failures include bookkeeping growth, not only native acquisition. This extends the existing admission rollback tests. [Admission tests](../tests/unit/runtime_process_admission.cpp) |
 | Windows differential verification | Windows Server 2022 is the primary OS-behavior oracle, recorded with OS build, producer toolchain, options, hashes and raw observations through the existing reference workflows. [Wine and Windows workflows](testing.md#wine-and-windows-reference-workflows) |
 | Pinned Wine | Wine 8 is a supplementary oracle, with each difference from Windows recorded rather than adopted. |
 | Instruction-level verification | The existing function-level `differential` CTest and Intel architectural references distinguish instruction behavior from OS API behavior. [Function-level verification](testing.md#function-level-verification) |
@@ -848,7 +870,11 @@ Performance measurements never gate semantic correctness, and a correctness gate
 
 MEM.1b measures access-strategy candidates against the contracts above and selects the simplest strategy on the measured correctness and performance frontier. It does not change the production default until a later milestone adopts the result.
 
-**Evidence so far.** [MEM.1b.1](research/region-cache-measurements.md) compared the production scalar resolver, a sorted-region ladder, a last-run cache and 4-, 8- and 16-entry associative caches, all qualified against an independent oracle and production traces. It answers the cache questions for the current single-execution, nonstack scalar profile on synthetic workloads. Every other question below remains open, and MEM.1b is not complete.
+**Evidence so far.** [MEM.1b.1](research/region-cache-measurements.md) compared the production scalar resolver, a sorted-region ladder, a last-run cache and 4-, 8- and 16-entry associative caches, all qualified against an independent oracle and production traces. It answers the cache questions for the current single-execution, nonstack scalar profile on synthetic workloads.
+
+[MEM.1b.2](research/backing-storage-measurements.md) ran ordinary chunks of three sizes, bounded arenas, one mapped range per allocation and two whole-allocation controls under one logical layer, all qualified against an independent reference model. It answers the backing questions below for single managed execution on synthetic workloads. Its recommendations are [D-P5 to D-P7](#proposed-decisions) and await acceptance.
+
+The index, invalidation-scope, hoisting, stack-bounds and mark-state questions remain open, and MEM.1b is not complete.
 
 Measurements apply to a named semantic and execution profile. MEM.1b measures single managed execution. Its results can inform the initial resolver and backing strategy, but they do not qualify future shared-memory behavior or establish its performance. Shared-access qualification is a separate track, starting with CONC.2a when capacity permits. **CONC.2a is not a prerequisite for MEM.1b, MEM.2a, MEM.2b or the single-execution managed-stack work in MEM.3.**
 
@@ -907,7 +933,7 @@ Choose the simplest candidate on the measured correctness and performance fronti
 
 ### Tooling
 
-New orchestration tooling for MEM.1b uses Go by default unless a concrete technical requirement justifies another language. The repository's other tools are Python and shell, so MEM.1b must justify the new toolchain, pin its version, keep it out of default builds and CI until justified, and reuse the existing Python infrastructure rather than rewriting it. MEM.1b.1 adds [`tools/region-cache`](../tools/region-cache/README.md). It pins `go1.27.4`, uses only the standard library and is outside every build and CI job. It drives the existing CMake build and C++ harness and replaces no Python tooling. Approval is [Q9](#questions-for-maintainers).
+New orchestration tooling for MEM.1b uses Go by default unless a concrete technical requirement justifies another language. The repository's other tools are Python and shell, so MEM.1b must justify the new toolchain, pin its version, keep it out of default builds and CI until justified, and reuse the existing Python infrastructure rather than rewriting it. MEM.1b.1 adds [`tools/region-cache`](../tools/region-cache/README.md). It pins `go1.27.4`, uses only the standard library and is outside every build and CI job. It drives the existing CMake build and C++ harness and replaces no Python tooling. MEM.1b.2 adds [`tools/backing-storage`](../tools/backing-storage/README.md) under the same constraints. Both tools share one module, [`tools/go.mod`](../tools/go.mod), and the [`internal/research`](../tools/internal/research/) package. Approval is [Q9](#questions-for-maintainers).
 
 ## Decision log
 
@@ -946,6 +972,9 @@ These are recommendations pending maintainer approval. They are not adopted cont
 | **D-P2.** One canonical host byte view per backing identity is required ([Q8](#questions-for-maintainers)). | Distinct native aliases of one backing would need an optimizer-aware coherence contract. |
 | **D-P3.** PE stack reserve and commit sizes travel in a new artifact version, and generated code reads stack bounds from the execution context ([Q3](#questions-for-maintainers)). | Keeping compile-time stack constants cannot express PE-sized or per-thread stacks. Selecting bounds only in the runtime without compiler cooperation leaves the compiler's stack recognition wrong. |
 | **D-P4.** Go for MEM.1b orchestration ([Q9](#questions-for-maintainers)). | The task sets Go as the default. The repository has no Go toolchain, so the cost of adding one needs approval. |
+| **D-P5.** An ordinary private anonymous allocation initially uses one contiguous canonical native backing range covering its reservation. Sparse commitment and permissions remain authoritative logical state in the common memory core. This is the initial backing policy for that allocation class, not a universal cardinality constraint between allocations and backing objects. Allocations own guest address-space extents, backing objects own native storage, and [backing views](#terminology) associate guest ranges with backing-relative byte ranges. Each backing identity has one [canonical host byte view](#terminology) (D-P2). Future allocation classes and mapping mechanisms, such as image sections with several views of one backing, shared and file-backed mappings and copy-on-write, may use different allocation-to-backing relationships under explicitly qualified ownership and coherence contracts. Existing image backing is not reorganized to satisfy this decision ([Q12](#questions-for-maintainers)). | Chunks of 4 KiB, one host page or 64 KiB and bounded arenas pass the same conformance checks. They end every effective access run at a storage boundary, add a table per allocation, and free or re-lend storage at decommit, which adds a physical reclamation point to every decommit. A contiguous range is reclaimed only at release. It does not reduce revocation: protection narrowing, decommit and release revoke access authority under every candidate, as [lifetime and revocation](#requirements-for-future-concurrent-execution) requires. [MEM.1b.2 recommendation](research/backing-storage-measurements.md#recommendation) |
+| **D-P6.** The host backend takes the range of a sparse reservation with anonymous private `mmap` and returns it with `munmap`. Allocations that are committed in full when created keep ordinary allocation. `mprotect`, `madvise`, fixed-address mappings and Mach VM calls are not adopted ([Q13](#questions-for-maintainers)). | Ordinary allocation of a whole reservation either zero-fills it eagerly or depends on allocator behavior that Forge does not control. Host protection adds system calls without a semantic gain while 4 KiB state is enforced in software. Production makes no host VM call today, so accepting this decides that anonymous `mmap` belongs inside the established ordinary-allocation baseline for sparse reservations. 64 KiB chunks are the measured fallback if it does not. [MEM.1b.2 recommendation](research/backing-storage-measurements.md#recommendation) |
+| **D-P7.** Decommit removes guest access at once and keeps the storage. Retained storage grants no access. A page that held contents is zeroed explicitly when it is committed again. Storage returns to the host at release, after the last owner or borrower that still references it finishes. Host reclamation of decommitted pages waits for a measured footprint need. | Host advice cannot zero a guest page that shares a host page with a committed neighbor, and no advice mode guarantees zero contents on this host. [MEM.1b.2 reclamation](research/backing-storage-measurements.md#host-reclamation) |
 
 ### Open decisions
 
@@ -968,13 +997,15 @@ These depend on MEM.1b evidence or on Windows reference probes. They are listed 
 | Q9 | May MEM.1b add a pinned Go toolchain? | Yes, scoped to research tooling and outside default builds. |
 | Q10 | Should `PageProtections` ownership move from `ProcessImage` to the address space, and realization state from guest VA to backing? | Yes, in MEM.2a. |
 | Q11 | Should a fully accessible cross-row scalar load change from unsupported to success in MEM.2b? | Yes for loads after the general path exists, with existing boundary tests updated as an explicit contract change. Stores wait for evidence. |
+| Q12 | Is one contiguous native range covering the reservation, neither chunked nor pooled, the initial backing for an ordinary private anonymous allocation, without constraining how other allocation classes relate to backing objects? | Yes (D-P5). |
+| Q13 | May the Darwin host backend use anonymous `mmap` and `munmap` when MEM.2b admits the first sparse reservation, with decommitted storage retained until release? | Yes, limited to those two calls (D-P6, D-P7). |
 
 ### Questions for MEM.1b
 
 - Sorted vector, interval tree or radix index for allocations and runs.
 - Last-run cache, small associative cache or page TLB, including code size and register pressure.
-- Per-allocation backing, bounded arenas and backing chunk size.
-- Whether MEM.2 needs host VM facilities.
+- Per-allocation backing, bounded arenas and backing chunk size. Measured by [MEM.1b.2](research/backing-storage-measurements.md). D-P5 awaits acceptance.
+- Whether MEM.2 needs host VM facilities. Measured by [MEM.1b.2](research/backing-storage-measurements.md). D-P6 and D-P7 await acceptance.
 - Process-wide versus per-region invalidation.
 - Break-even for hoisted span validation.
 - Cost of runtime stack bounds and of a machine-defined mark state.

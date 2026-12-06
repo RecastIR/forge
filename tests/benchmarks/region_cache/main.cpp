@@ -1,5 +1,5 @@
+#include "../research/json_line.h"
 #include "candidates.h"
-#include "json_line.h"
 #include "timing.h"
 #include "verify.h"
 

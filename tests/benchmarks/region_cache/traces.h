@@ -1,6 +1,7 @@
 #ifndef FORGE_TESTS_REGION_CACHE_TRACES_H
 #define FORGE_TESTS_REGION_CACHE_TRACES_H
 
+#include "../research/split_mix.h"
 #include "access.h"
 
 #include <cstdint>
@@ -8,19 +9,6 @@
 #include <vector>
 
 namespace forge::research {
-    // A small deterministic generator (splitmix64). Seeds are recorded with every result.
-    class SplitMix {
-      public:
-        explicit SplitMix(uint64_t seed) : state(seed) {}
-
-        uint64_t next();
-
-        uint64_t below(uint64_t bound) { return next() % bound; }
-
-      private:
-        uint64_t state;
-    };
-
     enum class OpKind : uint8_t { Map, Protect, Unmap, Load, Store };
 
     // One trace step. Map uses size, permissions and value (the fill tag). Protect uses
