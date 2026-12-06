@@ -359,6 +359,10 @@ add_test(NAME windows_differential_runner COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_differential.py")
 add_test(NAME differential_coverage COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_coverage.py")
+# Historical evidence binding uses throwaway Git repositories. Retained-evidence mutations
+# also run when the checkout holds the recorded RTP.2a revisions, and are skipped otherwise.
+add_test(NAME research_evidence COMMAND "${Python3_EXECUTABLE}" -B
+  "${PROJECT_SOURCE_DIR}/docs/research/test_evidence_revisions.py")
 foreach(tool llvm-mc lld-link llvm-dlltool clang)
   forge_llvm_tool("${tool}")
 endforeach()

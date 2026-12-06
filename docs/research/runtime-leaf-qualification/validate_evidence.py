@@ -1,10 +1,26 @@
 #!/usr/bin/env python3
 """Validate retained RTP.2a observations without downloading or executing binaries.
 
-Run from any directory: python3 -B <this-file> --require-final --self-check
-Use --directory for a disposable copy of the evidence and --root for its source
-checkout. The self-check mutates in-memory copies only and must reject a changed
-vector hash, missing optimization stage, altered axis, and boolean outcome ID.
+Two separate operations, run from any directory:
+
+  python3 -B <this-file> historical --require-final --self-check
+  python3 -B <this-file> applicability [--revision REV]
+
+historical checks that the retained records are internally consistent and bound to
+the revisions they recorded. Production sources and provenance authorities are read
+from those revisions' Git objects, never from the working tree. It also checks the
+PR #48 prefixed-NOP follow-up in prefixed-nop/. A bare invocation without an
+operation runs historical. applicability first runs historical, then reports
+whether each observation's recorded sources are unchanged, changed or requalified
+at REV (default HEAD), or unknown when history is missing.
+
+Use --directory for a disposable copy of the evidence, --root for its source
+checkout and --history for a repository that holds the recorded revisions. The
+self-check mutates in-memory copies only and must reject a changed vector hash,
+missing optimization stage, altered axis, and boolean outcome ID.
+
+Exit status: 0 passed, 1 contradictory or corrupted evidence, 2 missing evidence or
+history.
 """
 
 import argparse
@@ -21,6 +37,17 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 RELATIVE = Path("docs/research/runtime-leaf-qualification")
+sys.path.insert(0, str(HERE.parent))
+from evidence_revisions import (APPLICABILITY_SCOPE, History, MissingEvidence, Observation,  # noqa: E402
+                                assess, require_commit)
+
+FOLLOW_UP = "prefixed-nop"
+# The Forge sources that translate and run a guest executable. Guest receipts state no
+# per-file digests, so applicability compares this declared scope by Git object identity.
+FORGE_IMPLEMENTATION = ("CMakeLists.txt", "cmake", "cli", "compiler", "runtime", "conanfile.py", "conan.lock")
+# Local Linux captures share fp-linux.json's source revision. Hosted receipts name a run
+# in the ledger's retained_file_origins.
+LOCAL_LINUX = ("forge-linux-evidence.json", "strcmp-linux.json", "fp-linux-vectors.json")
 OPTIMIZATIONS = {"O0", "O2"}
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 BITS = re.compile(r"[0-9a-f]{16}\Z")
@@ -67,9 +94,22 @@ def complete(builds, label):
     require(set(builds) == OPTIMIZATIONS, f"incomplete O0/O2 stages: {label}")
 
 
+def normalize(name):
+    """Resolve the audit's relative "../" references to a repository path."""
+    parts = []
+    for part in Path(name).parts:
+        if part == "..":
+            require(parts, f"path outside the checkout: {name}")
+            parts.pop()
+        elif part != ".":
+            parts.append(part)
+    return "/".join(parts)
+
+
 class Validator:
-    def __init__(self, root, directory):
+    def __init__(self, root, directory, history=None):
         self.root, self.directory = root.resolve(), directory.resolve()
+        self.history = history or History(self.root)
         self.fixtures = self.root / RELATIVE
         sys.dont_write_bytecode = True
         sys.path.insert(0, str(self.fixtures))
@@ -83,30 +123,50 @@ class Validator:
             self.documents[path.name] = parse(path.read_bytes())
         for path in sorted(self.directory.glob("*.jsonl")):
             self.json_lines[path.name] = [parse(line) for line in path.read_bytes().splitlines()]
+        if "source-audit.json" not in self.documents:
+            raise MissingEvidence("missing source-audit.json, which records the audited revision")
         self.inputs, self.expected, self.reference = self.strings.reference_inputs()
         self.raw_strcmp = b"".join(struct.pack("<i", next(
             (a - b for a, b in zip(left, right) if a != b or a == 0), 0))
             for left, right in self.inputs)
-        provenance = parse((self.root / "docs/research/runtime-component-sourcing/provenance-leaf.json").read_bytes())
+        # The provenance authorities are those the audit cites, as committed at that revision.
+        audit = self.documents["source-audit.json"]
+        self.audit_commit = require_commit(audit["audit_commit"], "source-audit.json audit_commit")
+        self.authorities = {normalize((RELATIVE / name).as_posix()) for name in audit["provenance_authorities"]}
+        provenance = parse(self.authority("docs/research/runtime-component-sourcing/provenance-leaf.json"))
         self.musl_strcmp = next(row["sha256"] for row in provenance["incorporated_upstream_files"]
                                 if row["source"] == "musl" and row["path"] == "src/string/strcmp.c")
-        self.fp_authority = parse((self.root / "docs/research/runtime-provider-bootstrap/experiment-evidence.json").read_bytes())["provenance"]
+        self.fp_authority = parse(self.authority("docs/research/runtime-provider-bootstrap/experiment-evidence.json"))["provenance"]
+        self.follow_up = None
+
+    def authority(self, path):
+        require(path in self.authorities, f"provenance authority not cited by the source audit: {path}")
+        return self.history.read(self.audit_commit, path)
 
     def file_hashes(self, mapping, base=None):
-        base = self.root if base is None else base
+        """Check retained evidence-directory files: producers, harnesses and fixtures."""
+        base = self.fixtures if base is None else base
         for name, expected in mapping.items():
             path = (base / name.replace("\\", "/")).resolve()
-            require(path.is_relative_to(self.root), f"source identity outside checkout: {name}")
+            require(path.is_relative_to(self.fixtures), f"evidence identity outside the evidence directory: {name}")
             matching_hash(path.read_bytes(), expected, name)
+
+    def source_hashes(self, mapping, revision, label):
+        """Check production identities as committed at the revision the record names."""
+        for name, expected in mapping.items():
+            matching_hash(self.history.read(revision, name.replace("\\", "/")), expected, f"{label} at {revision}:{name}")
+
+    def split_sources(self, mapping):
+        """Separate retained evidence-directory files from production sources."""
+        prefix = RELATIVE.as_posix() + "/"
+        evidence = {name.removeprefix(prefix): value for name, value in mapping.items() if name.startswith(prefix)}
+        return evidence, {name: value for name, value in mapping.items() if not name.startswith(prefix)}
 
     def source_audit(self):
         audit = self.documents["source-audit.json"]
-        for name, expected in audit["files"].items():
-            blob = subprocess.run(["git", "show", f"{audit['audit_commit']}:{name}"],
-                                  cwd=self.root, capture_output=True, check=True).stdout
-            matching_hash(blob, expected, f"audited main:{name}")
-            if name.startswith(("runtime/", "compiler/")) or name in {"CMakeLists.txt", "tests/CMakeLists.txt", "LICENSE"}:
-                self.file_hashes({name: expected})
+        # Only the audited revision's objects establish these identities. Later edits to the
+        # same files are reported by the applicability operation, not here.
+        self.source_hashes(audit["files"], self.audit_commit, "audited main")
 
     def forge_receipt(self, document, label):
         require(document["status"] == "passed", f"incomplete Forge receipt: {label}")
@@ -114,7 +174,10 @@ class Validator:
         if "darwin" in label:
             require(document["host"]["platform"].startswith("macOS") and document["host"]["machine"] == "arm64",
                     f"Forge Darwin receipt is not native ARM64: {label}")
-        self.file_hashes(document["source_sha256"])
+        revision = require_commit(document["source_commit"], f"{label} source_commit")
+        retained, production = self.split_sources(document["source_sha256"])
+        self.file_hashes(retained)
+        self.source_hashes(production, revision, label)
         _, _, reference = self.forge.verified_corpus()
         require(document["reference"] == reference, f"retained corpus identity differs: {label}")
         complete(document["variants"], label)
@@ -136,8 +199,8 @@ class Validator:
                        "prefix_then_left_hole": (0x2000, "UNMAPPED"), "identical_unterminated_pointer": (0x2000, "UNMAPPED"),
                        "null_left": (0, "UNMAPPED"), "null_right_after_left_nul": (0, "UNMAPPED"),
                        "address_addition_overflow": ((1 << 64) - 2, "OVERFLOW"), "execute_only_read_denied": (0x1000, "PERMISSION")}
-            constants = {name: int(number) for name, number in re.findall(r"#define (FORGE_RT_\w+) UINT32_C\((\d+)\)",
-                                                                        (self.root / "runtime/include/forge/runtime.h").read_text())}
+            header = self.history.read(revision, "runtime/include/forge/runtime.h").decode()
+            constants = {name: int(number) for name, number in re.findall(r"#define (FORGE_RT_\w+) UINT32_C\((\d+)\)", header)}
             require({row["name"] for row in rows} == set(returned) | set(faulted), f"Forge boundary case names differ: {label}")
             for row in rows:
                 expected = {"name": row["name"], "last_error": 0xfedcba98}
@@ -159,9 +222,10 @@ class Validator:
         system, machine = ("Darwin", "arm64") if label == "strcmp-darwin.json" else ("Linux", "x86_64")
         require(document["environment"]["system"] == system and document["environment"]["machine"] == machine
                 and document["stage"] == f"{system} {machine} host-owned harness execution", f"native strcmp stage differs: {label}")
-        self.file_hashes(document["harnesses"], self.fixtures)
+        self.file_hashes(document["harnesses"])
         source = document["source"]
-        self.file_hashes({source["provenance_record"]: source["provenance_sha256"]})
+        revision = require_commit(document["source_commit"], f"{label} source_commit")
+        self.source_hashes({source["provenance_record"]: source["provenance_sha256"]}, revision, label)
         require(source["sha256"] == self.musl_strcmp, f"musl source differs: {label}")
         require(document["reference"] == self.reference, f"retained corpus differs: {label}")
         complete(document["builds"], label)
@@ -193,7 +257,7 @@ class Validator:
         else:
             require(document["prior_reference_sha256"] == self.reference["receipt_sha256"] and document["cases"] == len(self.expected),
                     "fresh Windows reference does not bind retained corpus")
-            self.file_hashes({name: value for name, value in document["source_hashes"].items() if name != "strcmp.c"}, self.fixtures)
+            self.file_hashes({name: value for name, value in document["source_hashes"].items() if name != "strcmp.c"})
             require(document["source_hashes"]["strcmp.c"] == self.musl_strcmp, "Windows musl source differs")
             runtime = document["runtime"]
             require(all(runtime[key] == self.reference["runtime"][key] for key in ["path", "sha256", "file_version", "export"])
@@ -253,31 +317,40 @@ class Validator:
                     require(direct["returncode"] == 0 and staged["returncode"] == 0xc0000005,
                             f"staging additional-read negative control failed: {label}/{kind}")
 
-    def guest_receipt(self, document, label):
-        self.file_hashes({"strcmp_guest.c": document["fixture_sha256"], "guest_probe.py": document["producer_sha256"]}, self.fixtures)
+    def guest_receipt(self, document, label, producer=None, executed=None):
+        """Check one guest receipt. producer is its Windows receipt (default: the retained one).
+
+        executed optionally requires each optimization's Darwin stage: True for translated
+        execution, False for a rejection without publication.
+        """
+        producer = self.documents["guest-windows.json"] if producer is None else producer
+        self.file_hashes({"strcmp_guest.c": document["fixture_sha256"], "guest_probe.py": document["producer_sha256"]})
         require(document["status"] == "completed", f"incomplete independent EXE observation: {label}")
         complete(document["builds"], label)
-        windows = label == "guest-windows.json"
+        windows = label.endswith("guest-windows.json")
         require(document["platform"].startswith("Windows" if windows else "macOS") and document["machine"] == ("AMD64" if windows else "arm64"),
                 f"independent guest fixture host differs: {label}")
         if windows:
             require(document["musl_sha256"] == self.musl_strcmp, f"guest musl source differs: {label}")
         else:
-            require(document["windows_producer_head"] == self.documents["guest-windows.json"]["source_head"], "independent guest Windows producer differs")
+            require(document["windows_producer_head"] == producer["source_head"], f"independent guest Windows producer differs: {label}")
         for opt, build in document["builds"].items():
             if windows:
                 require(build["stage"] == "actual-Windows-independent-EXE-execution" and build["exit"] == build["expected_exit"] == 42,
                         f"Windows independent body differs: {label}")
             else:
-                previous = self.documents["guest-windows.json"]["builds"][opt]
+                previous = producer["builds"][opt]
                 require(build["pe_sha256"] == previous["sha256"] and build["windows_exit"] == previous["exit"] == 42,
                         f"translated body differs from Windows fixture identity: {label}")
-                if build["stage"] == "translated-Darwin-execution":
+                translated = build["stage"] == "translated-Darwin-execution"
+                if translated:
                     require(build["compiler_exit"] == 0 and build["published"] and build["matches_windows"] and build["exit"] == 42
                             and not build["stdout"] and not build["stderr"], f"translated body execution differs: {label}")
                 else:
                     require(build["stage"] == "Forge-rejected-or-build-blocked" and build["compiler_exit"] != 0 and not build["published"],
                             f"unqualified or incorrectly published guest stage: {label}")
+                if executed is not None:
+                    require(translated is executed[opt], f"guest {opt} stage differs from the recorded outcome: {label}")
 
     def packed_fp(self, document, label):
         pack = self.pack
@@ -296,7 +369,7 @@ class Validator:
         receipt_raw = (json.dumps(receipt, indent=2) + "\n").replace("\n", newline).encode()
         matching_hash(receipt_raw, document["original_receipt_sha256"], label + "/receipt")
         matching_hash(("\n".join(receipt["patterns"].values()) + "\n").encode("ascii"), receipt["input_sha256"], label + "/corpus")
-        self.file_hashes(receipt["fixture_sha256"], self.fixtures)
+        self.file_hashes(receipt["fixture_sha256"])
         upstream = receipt["upstream"]
         require(upstream["provenance_record"].replace("\\", "/") == "docs/research/runtime-provider-bootstrap/experiment-evidence.json"
                 and upstream["revision"] == self.fp_authority["musl_revision"]
@@ -344,9 +417,91 @@ class Validator:
                             for variant in ["runtime", "musl", "ordinary-max-negative"]}
                 require(build["variants"] == expected, f"FP comparison does not reproduce: {name}/{opt}")
 
+    def capture_revision(self, name, document):
+        """Return the source revision a receipt records for its own capture."""
+        if name.startswith("fp-") and name.endswith("-vectors.json"):
+            return document["receipt"]["source_sha"]
+        if name.startswith(("forge-", "strcmp-linux", "strcmp-darwin")):
+            return document["source_commit"]
+        return document["source_head"]
+
+    def captures(self):
+        """Bind each receipt's recorded revision to the ledger and the audited history.
+
+        A hosted receipt must name the head of the run the ledger says produced it. The local
+        Linux receipts must name fp-linux.json's revision. Every capture must descend from the
+        audited main, so a receipt cannot borrow an unrelated revision whose files happen to match.
+        """
+        ledger = self.documents["hosted-evidence.json"]
+        heads = {run["run_id"]: require_commit(run["head_sha"], f"ledger run {run['run_id']}") for run in ledger["capture_runs"]}
+        local = require_commit(self.documents["fp-linux.json"]["native"]["source_sha"], "fp-linux.json native source_sha")
+        captured = {}
+        for name, document in sorted(self.documents.items()):
+            if name.startswith(("forge-", "strcmp-", "guest-", "fp-")) and name.endswith(".json") and name not in {"fp-linux.json", "fp-windows-comparison.json"}:
+                if name in LOCAL_LINUX:
+                    expected = local
+                else:
+                    runs = {int(run) for run in re.findall(r"run(\d+)", ledger["retained_file_origins"].get(name, ""))}
+                    require(len(runs) == 1 and runs <= heads.keys(), f"receipt has no unique ledger capture run: {name}")
+                    expected = heads[runs.pop()]
+                revision = require_commit(self.capture_revision(name, document), f"{name} capture revision")
+                require(revision == expected, f"capture revision differs from the ledger: {name} records {revision}, expected {expected}")
+                captured[name] = revision
+        for revision in sorted(set(captured.values())):
+            require(self.history.is_ancestor(self.audit_commit, revision),
+                    f"capture revision {revision} does not descend from audited main {self.audit_commit}")
+        return captured
+
+    def follow_up_capture(self):
+        """Check the PR #48 follow-up: new receipts at their own revision, historical receipts unchanged.
+
+        The follow-up must execute both optimization levels. The historical Darwin receipt must
+        still record the O2 rejection that the follow-up names, so the two stay distinguishable.
+        """
+        folder = self.directory / FOLLOW_UP
+        if not (folder / "capture.json").exists():
+            raise MissingEvidence(f"missing follow-up capture record: {FOLLOW_UP}/capture.json")
+        capture = parse((folder / "capture.json").read_bytes())
+        require(capture["schema_version"] == 1, "unsupported follow-up capture schema")
+        revision = require_commit(capture["capture_commit"], "follow-up capture_commit")
+        fix = require_commit(capture["fix_commit"], "follow-up fix_commit")
+        require(self.history.is_ancestor(fix, revision), f"follow-up capture {revision} does not contain fix {fix}")
+        require(self.history.is_ancestor(self.audit_commit, revision), f"follow-up capture {revision} does not descend from audited main")
+        require(set(capture["receipts"]) == {"guest-windows.json", "guest-darwin.json"}, "follow-up receipts differ")
+        receipts = {}
+        for name, digest in capture["receipts"].items():
+            raw = (folder / name).read_bytes()
+            matching_hash(raw, digest, f"{FOLLOW_UP}/{name}")
+            receipts[name] = parse(raw)
+        windows, darwin = receipts["guest-windows.json"], receipts["guest-darwin.json"]
+        require(windows["source_head"] == darwin["source_head"] == darwin["windows_producer_head"] == revision,
+                "follow-up receipts are not bound to their capture revision")
+        self.guest_receipt(windows, f"{FOLLOW_UP}/guest-windows.json")
+        self.guest_receipt(darwin, f"{FOLLOW_UP}/guest-darwin.json", producer=windows, executed={"O0": True, "O2": True})
+        retained = self.documents["guest-windows.json"]["builds"]
+        for opt in sorted(OPTIMIZATIONS):
+            identity = capture["identities"][opt]
+            require(windows["builds"][opt]["sha256"] == retained[opt]["sha256"] == identity["pe_sha256"],
+                    f"follow-up PE differs from the retained RTP.2a PE: {opt}")
+            require(darwin["builds"][opt]["native_sha256"] == identity["native_sha256"], f"follow-up native identity differs: {opt}")
+            require(capture["outcome"]["windows"][opt] == windows["builds"][opt]["exit"], f"follow-up Windows outcome differs: {opt}")
+            outcome = {key: darwin["builds"][opt][key] for key in ("compiler_exit", "published", "exit", "stdout", "stderr")}
+            require(capture["outcome"]["darwin"][opt] == outcome, f"follow-up Darwin outcome differs: {opt}")
+        failure = capture["historical_failure"]
+        require(failure["receipt"] == "../guest-darwin.json", "follow-up names a different historical receipt")
+        historical = self.documents["guest-darwin.json"]
+        self.guest_receipt(historical, "guest-darwin.json", executed={"O0": True, "O2": False})
+        diagnostic = parse(historical["builds"]["O2"]["compiler_stderr"].encode())
+        observed = {"instruction_rva": diagnostic["context"]["instruction_rva"], "opcode": diagnostic["context"]["opcode"],
+                    "bytes": diagnostic["context"]["bytes"], "code": diagnostic["code"]}
+        require(observed == {key: failure[key] for key in observed}, "follow-up historical failure differs from the retained O2 rejection")
+        return {"capture_commit": revision, "fix_commit": fix, "historical_o2": "rejected", "follow_up_o2": "executed"}
+
     def run(self, require_final):
         if require_final:
-            require(all(name in self.documents for name in FINAL_RECEIPTS), "missing final receipts: " + ", ".join(name for name in FINAL_RECEIPTS if name not in self.documents))
+            missing = [name for name in FINAL_RECEIPTS if name not in self.documents]
+            if missing:
+                raise MissingEvidence("missing final receipts: " + ", ".join(missing))
         self.source_audit()
         if "hosted-evidence.json" in self.documents:
             ledger = self.documents["hosted-evidence.json"]
@@ -381,6 +536,35 @@ class Validator:
                     and wine["strcmp"] == self.documents["strcmp-wine.json"], "Wine aggregate differs from retained component receipts")
         if "fp-windows-comparison.json" in self.documents:
             self.fp_comparison(self.documents["fp-windows-comparison.json"])
+        summary = {"audit_commit": self.audit_commit}
+        if require_final:
+            summary["capture_revisions"] = self.captures()
+            self.follow_up = self.follow_up_capture()
+            summary["follow_up"] = self.follow_up
+        return summary
+
+    def observations(self):
+        """Return each Forge-dependent observation, with its later observations of the same subject."""
+        audit = self.documents["source-audit.json"]
+        groups = [(Observation("RTP.2a source audit", self.audit_commit, files=audit["files"]), ())]
+        for name in ("forge-linux-evidence.json", "forge-darwin-evidence.json", "forge-darwin-sanitize-evidence.json"):
+            document = self.documents[name]
+            _, production = self.split_sources(document["source_sha256"])
+            groups.append((Observation(f"RTP.2a checked runtime service ({name})", document["source_commit"], files=production), ()))
+        historical = Observation("RTP.2a guest translation (O0 executed, O2 rejected)",
+                                 self.documents["guest-darwin.json"]["source_head"], trees=FORGE_IMPLEMENTATION)
+        later = ()
+        if self.follow_up:
+            later = (Observation("PR #48 follow-up guest translation (O0 and O2 executed)",
+                                 self.follow_up["capture_commit"], trees=FORGE_IMPLEMENTATION),)
+        groups.append((historical, later))
+        return groups
+
+    def applicability(self, target):
+        target = self.history.commit(target)
+        return {"target_revision": target, "scope": APPLICABILITY_SCOPE,
+                "observations": [assess(self.history, observation, target, later) for observation, later in self.observations()],
+                "not_assessed": "Host-library strcmp and FP observations on Linux, Darwin, Windows and Wine do not depend on Forge sources."}
 
     def self_check(self):
         original = self.documents["fp-linux-vectors.json"]
@@ -405,27 +589,50 @@ class Validator:
         return observations
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=HERE.parents[2])
-    parser.add_argument("--directory", type=Path, default=HERE)
-    parser.add_argument("--require-final", action="store_true", help="require all final cross-platform receipts")
-    parser.add_argument("--self-check", action="store_true", help="reject four deliberate invalid in-memory evidence variants")
-    args = parser.parse_args()
-    validator = Validator(args.root, args.directory)
-    validator.run(args.require_final)
-    result = {"status": "passed", "json_documents": len(validator.documents), "jsonl_documents": len(validator.json_lines),
-              "audit_commit": validator.documents["source-audit.json"]["audit_commit"], "strcmp_corpus_cases": len(validator.expected),
-              "fp_platforms": sorted(validator.fp_data), "fp_records_per_platform_per_optimization": 16000,
-              "scope": "Retained record consistency and source identities; binaries are not executed and omitted binary artifacts are not rehashed"}
-    if args.self_check:
-        result["negative_controls"] = validator.self_check()
+HISTORICAL_SCOPE = ("Retained records are consistent and bound to the revisions they record. Production sources and "
+                    "provenance authorities were read from those revisions, not from the working tree. Binaries are not "
+                    "executed, and omitted or expired binary artifacts are not rehashed. Passing establishes nothing about "
+                    "any other revision; run the applicability operation for that.")
+
+
+def main(argv):
+    if not argv or argv[0] not in ("historical", "applicability", "-h", "--help"):
+        argv = ["historical", *argv]
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    operations = parser.add_subparsers(dest="operation", required=True)
+    historical = operations.add_parser("historical", help="verify retained observations against their recorded revisions")
+    applicable = operations.add_parser("applicability", help="compare recorded sources with another revision")
+    for command in (historical, applicable):
+        command.add_argument("--root", type=Path, default=HERE.parents[2])
+        command.add_argument("--directory", type=Path, default=HERE)
+        command.add_argument("--history", type=Path, help="Git repository holding the recorded revisions (default: --root)")
+    historical.add_argument("--require-final", action="store_true", help="require all final cross-platform receipts and the follow-up")
+    historical.add_argument("--self-check", action="store_true", help="reject four deliberate invalid in-memory evidence variants")
+    applicable.add_argument("--revision", default="HEAD", help="revision to assess (default: HEAD; uncommitted edits are not seen)")
+    args = parser.parse_args(argv)
+
+    validator = Validator(args.root, args.directory, History(args.history or args.root))
+    summary = validator.run(require_final=args.operation == "applicability" or args.require_final)
+    result = {"operation": "historical-integrity", "status": "passed", **summary,
+              "json_documents": len(validator.documents), "jsonl_documents": len(validator.json_lines),
+              "strcmp_corpus_cases": len(validator.expected), "fp_platforms": sorted(validator.fp_data),
+              "fp_records_per_platform_per_optimization": 16000, "scope": HISTORICAL_SCOPE}
+    if args.operation == "historical":
+        if args.self_check:
+            result["negative_controls"] = validator.self_check()
+    else:
+        result = {"operation": "applicability", "historical_integrity": "passed",
+                  **validator.applicability(args.revision)}
     print(json.dumps(result, indent=2))
+    return 0
 
 
 if __name__ == "__main__":
     try:
-        main()
+        sys.exit(main(sys.argv[1:]))
+    except MissingEvidence as error:
+        print(f"RTP.2a evidence validation incomplete: {error}", file=sys.stderr)
+        sys.exit(2)
     except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as error:
         print(f"RTP.2a evidence validation failed: {error}", file=sys.stderr)
         sys.exit(1)
