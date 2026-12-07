@@ -92,10 +92,18 @@ namespace {
             return fail(invalidParameter);
         }
 
-        // Admission of the result bytes allocates nothing either. Its outcome is reported after
-        // the target description, as before, but cannot be displaced by staging.
+        // Admission of the result bytes allocates nothing either. The page-start probe samples
+        // none of their interior bytes, so they can still fault here. An output that a Windows
+        // query could make writable is unsupported whatever the target, which decides it
+        // before staging. Any other fault is reported after the target description, as before.
         const auto ready =
             checkGuestAccess(owner, thread, output, sizeof(QueryBytes), FORGE_RT_WRITE, detail);
+
+        if (ready == FORGE_RT_GUEST_FAULT && detail.reason != FORGE_RT_FAULT_STACK &&
+            unavailableQueryOutput(owner.addressSpace, thread, detail.address)) {
+            return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
+        }
+
         stageProbe(owner, thread, write, length, checked, probe);
         const auto region = queryImageRegion(owner.addressSpace, address, &probe);
         // An embedder can reserve guest VAs that cannot hold a Windows user image.
@@ -104,10 +112,6 @@ namespace {
         }
 
         if (ready != FORGE_RT_OK) {
-            if (ready == FORGE_RT_GUEST_FAULT && detail.reason != FORGE_RT_FAULT_STACK &&
-                unavailableQueryOutput(owner.addressSpace, thread, detail.address)) {
-                return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
-            }
             fault = detail;
             return ready;
         }

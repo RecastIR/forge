@@ -949,6 +949,71 @@ namespace {
         returnToHost(execution);
     }
 
+    // Page 1 of this image is RW, but its row stops 32 bytes before the page end. A query
+    // whose 48 result bytes end on page 1 probes only its first byte, which passes, and its
+    // result bytes then reach the unlent tail inside the same page.
+    constexpr uint64_t trimmedTail = imageBase + 2 * page - 32;
+
+    void runTrimmedImage(void (*entry)(forge_rt_execution *)) {
+        constexpr auto rw = FORGE_RT_READ | FORGE_RT_WRITE;
+        std::array<uint8_t, page> initial;
+        initial.fill(0xa5);
+        const forge_rt_fragment fragment{0, page, initial.data()};
+        const forge_rt_backing backing{page, nullptr, &fragment, 1};
+        constexpr forge_rt_import imports[]{{"kernel32.dll", "VirtualQuery"}};
+        const forge_rt_region_template row{imageBase + page, page - 32, 0, 0, rw};
+        const forge_rt_section_protection section{page, page, rw};
+        const forge_rt_artifact descriptor{FORGE_RT_PROTECTION_ARTIFACT_VERSION,
+                                           imageBase,
+                                           2 * page,
+                                           0,
+                                           0,
+                                           &backing,
+                                           1,
+                                           &row,
+                                           1,
+                                           imports,
+                                           std::size(imports),
+                                           entry};
+        const forge_rt_protection_artifact artifact{
+            {{{{descriptor, "trimmed.exe"}, nullptr, 0}, nullptr, 0}, 3}, &section, 1};
+        forge_rt_process *process = nullptr;
+        REQUIRE(forge_rt_process_create(FORGE_RT_ABI_VERSION, &process) == FORGE_RT_OK);
+        REQUIRE(forge_rt_process_register(process, &artifact.pe.functions.crt.named.artifact) ==
+                FORGE_RT_OK);
+        forge_rt_process_result result{};
+        REQUIRE(forge_rt_process_run(process, nullptr, &result) == FORGE_RT_OK &&
+                result.value == 42);
+        REQUIRE(forge_rt_process_destroy(process) == FORGE_RT_OK);
+    }
+
+    // An unsupported output byte inside the result keeps its result when staging the probed
+    // first page could not allocate.
+    void resultBytesPrecedence(forge_rt_execution *execution) {
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        constexpr auto output = trimmedTail - 16;
+        REQUIRE(forge_rt_set_last_error(instance, thread, 73) == FORGE_RT_OK);
+        const auto before = memoryState(*instance);
+
+        for (const bool rejected : {false, true}) {
+            uint64_t result = UINT64_MAX;
+            forge_rt_memory_fault fault{};
+            rejectAllocations = rejected;
+            const auto status = forge_rt_virtual_query(instance, thread, imageBase + page, output,
+                                                       48, &result, &fault);
+            rejectAllocations = false;
+            REQUIRE(status == FORGE_RT_UNSUPPORTED_MEMORY_QUERY && result == UINT64_MAX);
+            uint32_t error{};
+            REQUIRE(forge_rt_get_last_error(instance, thread, &error) == FORGE_RT_OK &&
+                    error == 73);
+            REQUIRE(memoryState(*instance) == before &&
+                    pristine(guestBytes<16>(execution, output)));
+        }
+
+        returnToHost(execution);
+    }
+
     // One attempt of the mixed materialized and omitted query, in a fresh occurrence.
     struct MixedQuery {
         unsigned ordinal = 0; // The allocation to fail, or zero.
@@ -1079,6 +1144,7 @@ namespace {
         REQUIRE(ordinal == reference.allocations + 1);
         runMixedQuery({0, UINT64_MAX});
     }
+
 } // namespace
 
 void *operator new(std::size_t size) {
@@ -1129,6 +1195,7 @@ int main() {
     runPrecedenceImage(checkedWritePrecedence);
     runPrecedenceImage(mainArgsPrecedence);
     runPrecedenceImage(probePrecedence);
+    runTrimmedImage(resultBytesPrecedence);
     checkMixedOmittedQuery();
 
     // Failed publications consume no identity and move no heap placement.
