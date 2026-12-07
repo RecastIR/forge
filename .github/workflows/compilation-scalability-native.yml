@@ -1,0 +1,80 @@
+name: Native compilation scalability research
+
+on:
+  push:
+    branches: [research/build-0-compilation-scalability]
+    paths:
+      - .github/workflows/compilation-scalability-native.yml
+      - tests/benchmarks/compilation/**
+      - tests/CMakeLists.txt
+      - compiler/**
+      - cli/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compilation-scalability-native-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  investigate:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      FORGE_MACOS_LABEL: macos-26
+      FORGE_MACOS_TOOLCHAIN: baseline
+      CMAKE_BUILD_PARALLEL_LEVEL: '3'
+      EVIDENCE: build/tmp/compilation-scalability-native
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/native-setup
+        with:
+          presets: release
+          compiler-cache: 'true'
+      - name: Configure and build the research driver and focused tests
+        run: |
+          make configure PRESET=release BUILD_TESTING=ON
+          cmake --build build/release --target compilation_scalability_driver lift_command forge --parallel 3
+      - name: Verify profile contracts and harness accounting
+        run: |
+          ctest --test-dir build/release --output-on-failure -R '^(fixtures|lift_command|compilation_scalability_harness)$'
+      - name: Measure bounded workloads on native Darwin ARM64
+        run: |
+          bin="$($LLVM_CONFIG --bindir)"
+          python -B tests/benchmarks/compilation/run.py \
+            --driver build/release/tests/compilation_scalability_driver \
+            --llvm-bin "$bin" --startup build/release/runtime/libforge_startup.a \
+            --runtime build/release/runtime/libforge_runtime.a --out "$EVIDENCE" \
+            --sizes 1000,10000,100000,1000000 --repetitions 3 \
+            --timeout 30 --total-seconds 1200 --memory-limit-mib 4096
+      - name: Record compiler configuration and evidence hashes
+        if: always()
+        run: |
+          python -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          root = Path(os.environ["EVIDENCE"])
+          root.mkdir(parents=True, exist_ok=True)
+          for path in (Path("build/release/CMakeCache.txt"), Path(os.environ["RUNNER_TEMP"]) / "forge-host.json",
+                       Path(os.environ["RUNNER_TEMP"]) / "forge-toolchain.txt"):
+              if path.is_file():
+                  shutil.copy2(path, root / path.name)
+          hashes = {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
+                    for path in sorted(root.rglob("*")) if path.is_file() and path.name != "sha256.json"}
+          (root / "sha256.json").write_text(json.dumps(hashes, indent=2, sort_keys=True) + "\n")
+          PY
+      - name: Preserve native research evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compilation-scalability-native-${{ github.sha }}-a${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE }}/
+          if-no-files-found: error
+          retention-days: 30
