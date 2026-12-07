@@ -13,6 +13,14 @@
 using namespace forge::runtime;
 using namespace forge::win64;
 
+namespace {
+    // The FILE table and each later buffer live in the occurrence's Windows state.
+    ImagePublication streamStorage(const forge_rt_image &mapping) {
+        return {mapping, AllocationKind::CrtStreamStorage, AllocationOwner::Occurrence,
+                ReleaseRule::Retirement};
+    }
+} // namespace
+
 forge_rt_status CrtStandardStreams::initialize(forge_rt_instance &instance,
                                                const StandardHandles &handles) {
     constexpr uint64_t lane = UINT64_C(1) << 44U;
@@ -38,7 +46,7 @@ forge_rt_status CrtStandardStreams::initialize(forge_rt_instance &instance,
         rows[0] = {base, sizeof(files), files.data(), FORGE_RT_READ, nullptr};
         rows[1] = {base + stdinOffset, capacity, stdinBytes.data(), FORGE_RT_READ, nullptr};
         mapping = {base, stdinOffset + capacity, rows.data(), rows.size()};
-        const auto status = forge_rt_register_image(&instance, &mapping);
+        const auto status = registerImage(&instance, streamStorage(mapping));
         if (status != FORGE_RT_MAPPING_CONFLICT) {
             return status;
         }
@@ -53,14 +61,14 @@ forge_rt_status CrtStandardStreams::prepareBuffer(forge_rt_instance &instance, s
 
     return withInstance(&instance, [&](auto &owner) {
         auto buffer = std::make_unique<Buffer>();
-        const auto va = findGuestAllocation(owner.reservations, capacity, 16);
+        const auto va = owner.addressSpace.findVacant(capacity, 16);
         if (!va) {
             return FORGE_RT_RESOURCE_EXHAUSTED;
         }
 
         buffer->row = {va, capacity, buffer->bytes.data(), FORGE_RT_READ, nullptr};
         buffer->mapping = {va, capacity, &buffer->row, 1};
-        const auto status = publishOwnedImage(owner, buffer->mapping);
+        const auto status = owner.addressSpace.publish(streamStorage(buffer->mapping));
         if (status != FORGE_RT_OK) {
             return status;
         }

@@ -1,11 +1,12 @@
 #pragma once
 
+#include "address_space.h"
+
 #include "forge/runtime.h"
 
 #include <map>
 #include <mutex>
 #include <new>
-#include <span>
 #include <stdexcept>
 #include <unordered_map>
 #include <vector>
@@ -22,18 +23,6 @@ namespace forge::runtime {
         forge_rt_stack stack{};
     };
 
-    // A reservation covers the whole image, including holes, or one active stack.
-    // Thread references survive table rehash. An active thread cannot be destroyed.
-    struct PageProtections;
-
-    struct Reservation {
-        uint64_t base;
-        uint64_t size;
-        const forge_rt_image *image;
-        const Thread *stackOwner;
-        PageProtections *protections = nullptr;
-    };
-
     struct HeapBlock {
         HeapBlock(uint64_t base, size_t size)
             : bytes(size), region{base, size, bytes.data(), FORGE_RT_READ | FORGE_RT_WRITE, &claim},
@@ -48,9 +37,6 @@ namespace forge::runtime {
         forge_rt_image image;
     };
 
-    // Select a vacant, aligned range in the ordered reservations. Zero denotes exhaustion.
-    uint64_t findGuestAllocation(std::span<const Reservation> reservations, uint64_t size,
-                                 uint64_t alignment, uint64_t hint = 65536) noexcept;
     uint64_t issueToken() noexcept;
     extern thread_local forge_rt_invocation_token executingInvocation;
     // The existing invocation borrowed by the innermost synchronous native-to-guest call.
@@ -75,16 +61,19 @@ struct forge_rt_instance {
     std::unordered_map<forge_rt_thread_token, forge::runtime::Thread> threads;
     std::map<uint64_t, forge::runtime::HeapBlock> heap;
     uint64_t nextHeapAddress = 65536;
-    std::vector<forge::runtime::Reservation> reservations;
+    // The authoritative allocation index. Its interface is the only way to change a record.
+    forge::runtime::AddressSpace addressSpace;
     // Both borrows are installed together on the unpublished occurrence after registration.
     forge::runtime::WindowsProcessState *windows = nullptr;
     forge_rt_execution *managedExecution = nullptr;
 };
 
 namespace forge::runtime {
-    // Caller holds the process mapping lock and supplies stable, private registered storage.
-    forge_rt_status publishOwnedImage(forge_rt_instance &instance, const forge_rt_image &image);
-    // Caller holds the same lock. A vacant address may be unavailable (OK with a null
+    // Publish under the instance lock, as the public registration does. A live managed
+    // execution rejects it. The caller supplies stable storage and its classification.
+    forge_rt_status registerImage(forge_rt_instance *instance,
+                                  const ImagePublication &image) noexcept;
+    // Caller holds the instance lock. A vacant address may be unavailable (OK with a null
     // block). A published block stays stable until free or process retirement.
     forge_rt_status allocateHeapBlock(forge_rt_instance &instance, size_t size,
                                       HeapBlock *&outBlock);

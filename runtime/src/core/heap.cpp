@@ -6,11 +6,11 @@ namespace forge::runtime {
     forge_rt_status allocateHeapBlock(forge_rt_instance &instance, size_t size,
                                       HeapBlock *&outBlock) {
         constexpr uint64_t alignment = 16;
-        auto base =
-            findGuestAllocation(instance.reservations, size, alignment, instance.nextHeapAddress);
+        auto &addressSpace = instance.addressSpace;
+        auto base = addressSpace.findVacant(size, alignment, instance.nextHeapAddress);
 
         if (!base) {
-            base = findGuestAllocation(instance.reservations, size, alignment);
+            base = addressSpace.findVacant(size, alignment);
         }
 
         if (!base) {
@@ -19,14 +19,19 @@ namespace forge::runtime {
         }
 
         const auto [entry, inserted] = instance.heap.try_emplace(base, base, size);
+
         if (!inserted) {
             return FORGE_RT_INTERNAL_ERROR;
         }
 
-        // Publication reserves capacity before claiming the bytes. A failure or exception
-        // leaves the reservation table untouched, so the unpublished block can be released.
+        // Publication prepares capacity and an identity before claiming the bytes. A failure
+        // or exception leaves the allocation index untouched, so the unpublished block can
+        // be released.
         try {
-            const auto status = publishOwnedImage(instance, entry->second.image);
+            const auto status =
+                addressSpace.publish({entry->second.image, AllocationKind::HeapBlock,
+                                      AllocationOwner::Heap, ReleaseRule::HeapFree});
+
             if (status != FORGE_RT_OK) {
                 instance.heap.erase(entry);
                 return status;
@@ -44,18 +49,16 @@ namespace forge::runtime {
     forge_rt_status freeHeapBlock(forge_rt_instance &instance, uint64_t address,
                                   size_t &releasedSize) {
         const auto block = instance.heap.find(address);
+
         if (block == instance.heap.end()) {
             return FORGE_RT_INVALID_ARGUMENT;
         }
 
-        auto &ranges = instance.reservations;
-        const auto range = std::ranges::lower_bound(ranges, address, {}, &Reservation::base);
-
-        if (range == ranges.end() || range->image != &block->second.image) {
+        // The allocation leaves the index before the bytes it lends are destroyed.
+        if (!instance.addressSpace.release(block->second.image, ReleaseRule::HeapFree)) {
             return FORGE_RT_INTERNAL_ERROR;
         }
 
-        ranges.erase(range);
         releasedSize = block->second.bytes.size();
         instance.nextHeapAddress = std::min(instance.nextHeapAddress, address);
         instance.heap.erase(block);

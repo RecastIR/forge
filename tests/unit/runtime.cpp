@@ -12,6 +12,7 @@
 #include <unistd.h>
 
 void testRuntimeMemory();
+void testRuntimeAddressSpace();
 void testRuntimeProcess();
 void testRuntimeConsoleProcess();
 void testRuntimeWrite();
@@ -207,6 +208,7 @@ int main() {
     // The wait probes install timers and signal policy only in a single-threaded child.
     bool passed = sleepContract(runtime);
     testRuntimeMemory();
+    testRuntimeAddressSpace();
     testRuntimeProcess();
     testRuntimeConsoleProcess();
     testRuntimeWrite();

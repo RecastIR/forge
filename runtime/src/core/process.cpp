@@ -317,44 +317,44 @@ namespace forge::runtime {
         execution.view.thread = execution.thread;
         execution.view.regions = regions.data();
 
-        const auto registered = forge_rt_register_image(&instance, &image);
-        if (registered == FORGE_RT_OK && artifact.version >= FORGE_RT_PROTECTION_ARTIFACT_VERSION) {
-            // The occurrence is unpublished. Its PE is the first registered reservation.
-            instance.reservations.front().protections = &protections;
-        }
-
-        return registered;
+        // The allocation borrows the occurrence's page state from the moment it is published.
+        const bool hasProtection = artifact.version >= FORGE_RT_PROTECTION_ARTIFACT_VERSION;
+        return registerImage(&instance,
+                             {image, AllocationKind::ManagedImage, AllocationOwner::Occurrence,
+                              ReleaseRule::Retirement, hasProtection ? &protections : nullptr});
     }
 
     forge_rt_status ProcessImage::reserveImportAddresses(uint64_t size, uint64_t alignment) {
         // Both the PE and the parameters are registered. The primary stack will publish its
-        // reservation only on entry, so exclude it when choosing the service address range.
-        const auto &occupied = instance.reservations;
-        auto base = findGuestAllocation(occupied, size, alignment);
+        // allocation only on entry, so exclude it when choosing the service address range.
+        const auto &addressSpace = instance.addressSpace;
+        auto base = addressSpace.findVacant(size, alignment);
 
         if (base && base < FORGE_RT_STACK_BASE + FORGE_RT_STACK_SIZE &&
             FORGE_RT_STACK_BASE < base + size) {
-            base = findGuestAllocation(occupied, size, alignment,
-                                       FORGE_RT_STACK_BASE + FORGE_RT_STACK_SIZE);
+            base =
+                addressSpace.findVacant(size, alignment, FORGE_RT_STACK_BASE + FORGE_RT_STACK_SIZE);
         }
 
         if (!base) {
             return FORGE_RT_MAPPING_CONFLICT;
         }
 
+        // The range has no rows: it reserves addresses and lends no bytes.
         functionAddresses = {base, size, nullptr, 0};
-        return forge_rt_register_image(&instance, &functionAddresses);
+        return registerImage(&instance, {functionAddresses, AllocationKind::ImportAddresses,
+                                         AllocationOwner::Occurrence, ReleaseRule::Retirement});
     }
 
     void ProcessImage::reservePrimaryStackSlot() {
         // All persistent mappings are now registered. Admission inserts the active stack.
-        instance.reservations.reserve(instance.reservations.size() + 1);
+        instance.addressSpace.prepareCapacity(1);
     }
 
     void ProcessImage::retire() noexcept {
         // Rollback and close are quiescent. Release borrows while every descriptor,
         // stack, claim word and mapped byte is still owned by the occurrence.
-        instance.reservations.clear();
+        instance.addressSpace.retire();
         instance.threads.clear();
         instance.managedExecution = nullptr;
         instance.windows = nullptr;

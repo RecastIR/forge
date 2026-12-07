@@ -7,11 +7,10 @@ namespace forge::runtime {
     namespace {
         constexpr uint64_t pageMask = FORGE_RT_GUEST_PAGE_SIZE - 1;
 
-        const Reservation *reservationAt(std::span<const Reservation> reservations,
-                                         uint64_t address) {
+        const Allocation *allocationAt(std::span<const Allocation> allocations, uint64_t address) {
             const auto after =
-                std::ranges::upper_bound(reservations, address, {}, &Reservation::base);
-            if (after == reservations.begin()) {
+                std::ranges::upper_bound(allocations, address, {}, &Allocation::base);
+            if (after == allocations.begin()) {
                 return nullptr;
             }
 
@@ -41,7 +40,7 @@ namespace forge::runtime {
             ImageState state = ImageState::Committed;
         };
 
-        std::optional<Run> headerRun(const Reservation &image, uint64_t rva) {
+        std::optional<Run> headerRun(const Allocation &image, uint64_t rva) {
             const auto &state = *image.protections;
             if (state.original.empty() || state.original.front().rva < FORGE_RT_GUEST_PAGE_SIZE) {
                 return {};
@@ -65,7 +64,7 @@ namespace forge::runtime {
             return Run{image.base + pageMask, PageAccess::ReadOnly};
         }
 
-        std::optional<Run> describe(const Reservation &image, uint64_t page,
+        std::optional<Run> describe(const Allocation &image, uint64_t page,
                                     const ImageWrite &probe) {
             const auto &state = *image.protections;
             const auto rva = page - image.base;
@@ -118,10 +117,10 @@ namespace forge::runtime {
         }
     } // namespace
 
-    std::optional<ImageRegion> queryImageRegion(std::span<const Reservation> reservations,
+    std::optional<ImageRegion> queryImageRegion(std::span<const Allocation> allocations,
                                                 uint64_t address, const ImageWrite &probe) {
         const auto page = address & ~pageMask;
-        const auto *image = reservationAt(reservations, page);
+        const auto *image = allocationAt(allocations, page);
         if (!image || !image->protections || ((image->base | image->size) & pageMask)) {
             return {};
         }
@@ -148,10 +147,10 @@ namespace forge::runtime {
         return ImageRegion{page, image->base, last, run->last - page + 1, access, run->state};
     }
 
-    std::optional<uint64_t> probeOmittedImagePages(std::span<const Reservation> reservations,
+    std::optional<uint64_t> probeOmittedImagePages(std::span<const Allocation> allocations,
                                                    uint64_t address, uint64_t last,
                                                    ImageWrite &probe) {
-        const auto *image = reservationAt(reservations, address);
+        const auto *image = allocationAt(allocations, address);
         if (!image || !image->protections || ((image->base | image->size) & pageMask)) {
             return {};
         }
@@ -175,9 +174,9 @@ namespace forge::runtime {
         return last | pageMask;
     }
 
-    bool unavailableQueryOutput(std::span<const Reservation> reservations, const Thread &active,
+    bool unavailableQueryOutput(std::span<const Allocation> allocations, const Thread &active,
                                 uint64_t address) {
-        const auto *image = reservationAt(reservations, address);
+        const auto *image = allocationAt(allocations, address);
         if (!image) {
             return false;
         }

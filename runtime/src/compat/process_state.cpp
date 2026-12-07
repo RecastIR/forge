@@ -57,10 +57,10 @@ namespace forge::runtime {
 
         const auto payloadOffset = (parameterEnd + 1) & ~uint64_t{1};
         const auto size = payloadSize ? payloadOffset + payloadSize : parameterEnd;
-        std::array<Reservation, 2> occupied{
-            {{artifact.base, artifact.size, nullptr, nullptr},
-             {FORGE_RT_STACK_BASE, FORGE_RT_STACK_SIZE, nullptr, nullptr}}};
-        std::ranges::sort(occupied, {}, &Reservation::base);
+        // The image and the primary stack are planning inputs here, not allocations.
+        std::array<PlannedRange, 2> occupied{
+            {{artifact.base, artifact.size}, {FORGE_RT_STACK_BASE, FORGE_RT_STACK_SIZE}}};
+        std::ranges::sort(occupied, {}, &PlannedRange::base);
         const auto base = findGuestAllocation(occupied, size, parameterOffset);
 
         if (!base) {
@@ -102,6 +102,7 @@ namespace forge::runtime {
         }
 
         mapping = {base, size, rows.data(), rowCount};
-        return forge_rt_register_image(&instance, &mapping);
+        return registerImage(&instance, {mapping, AllocationKind::ProcessParameters,
+                                         AllocationOwner::Occurrence, ReleaseRule::Retirement});
     }
 } // namespace forge::runtime

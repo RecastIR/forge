@@ -10,12 +10,18 @@
 #include <cstddef>
 #include <cstdio>
 #include <cstdlib>
+#include <map>
 #include <new>
 #include <unistd.h>
+#include <utility>
+#include <vector>
 
 namespace {
     thread_local bool rejectAllocations = false;
     thread_local const uint8_t *publishedCount = nullptr;
+    // Reject allocations once this heap table holds another block than it did when armed.
+    thread_local const std::map<uint64_t, forge::runtime::HeapBlock> *grownHeap = nullptr;
+    thread_local size_t heapBlockCount = 0;
 
     void require(bool passed, const char *expression, int line) {
         if (!passed) {
@@ -154,7 +160,8 @@ namespace {
         const auto *image = static_cast<const uint8_t *>(execution->regions[0].bytes);
         failInitialization(imageBase);
         REQUIRE(std::all_of(image, image + size, [](auto byte) { return byte == 0xa5; }));
-        const auto region = forge::runtime::queryImageRegion(instance->reservations, imageBase);
+        const auto region =
+            forge::runtime::queryImageRegion(instance->addressSpace.allocations(), imageBase);
         REQUIRE(region && region->access == forge::runtime::PageAccess::ImageCopy);
 
         for (const auto address : {stack, imageBase}) {
@@ -341,7 +348,7 @@ namespace {
             return forge_rt_msvcrt_fwrite(instance, thread, imageBase, 1, 4097, base + 96, &result,
                                           &fault);
         };
-        const auto before = instance->reservations.size();
+        const auto before = instance->addressSpace.allocations().size();
         int32_t line = 73;
         const auto format = [&] {
             return forge_rt_msvcrt_vfprintf(instance, thread, base + 48, imageBase + 4095,
@@ -351,22 +358,24 @@ namespace {
         const auto formatted = format();
         rejectAllocations = false;
         REQUIRE(formatted == FORGE_RT_RESOURCE_EXHAUSTED && line == 73);
-        REQUIRE(instance->reservations.size() == before && !instance->windows->streams->buffers[1]);
+        REQUIRE(instance->addressSpace.allocations().size() == before &&
+                !instance->windows->streams->buffers[1]);
         rejectAllocations = true;
         const auto putsStatus = forge_rt_msvcrt_puts(instance, thread, imageBase, &line, &fault);
         rejectAllocations = false;
         REQUIRE(putsStatus == FORGE_RT_RESOURCE_EXHAUSTED && line == 73);
-        REQUIRE(instance->reservations.size() == before && !instance->windows->streams->buffers[1]);
+        REQUIRE(instance->addressSpace.allocations().size() == before &&
+                !instance->windows->streams->buffers[1]);
         REQUIRE(forge_rt_msvcrt_puts(instance, thread, imageBase, &line, &fault) == FORGE_RT_OK &&
                 line == 0);
         REQUIRE(format() == FORGE_RT_OK && line == 1);
 
-        const auto afterLine = instance->reservations.size();
+        const auto afterLine = instance->addressSpace.allocations().size();
         rejectAllocations = true;
         const auto failed = put();
         rejectAllocations = false;
         REQUIRE(failed == FORGE_RT_RESOURCE_EXHAUSTED && result == 73);
-        REQUIRE(instance->reservations.size() == afterLine &&
+        REQUIRE(instance->addressSpace.allocations().size() == afterLine &&
                 !instance->windows->streams->files[2].base);
         REQUIRE(put() == FORGE_RT_OK && result == 4097);
         returnToHost(execution);
@@ -417,6 +426,152 @@ namespace {
         REQUIRE(std::fclose(file) == 0 && std::fclose(out) == 0);
     }
 
+    // Identities in base order. Take them while allocation is permitted.
+    std::vector<uint64_t> identities(const forge_rt_instance &instance) {
+        std::vector<uint64_t> values;
+
+        for (const auto &allocation : instance.addressSpace.allocations()) {
+            values.push_back(allocation.id.value);
+        }
+
+        return values;
+    }
+
+    // Enter a host image with a stack and return both identities. Injected allocation
+    // failures must leave them exactly as they are without the failures.
+    std::vector<uint64_t> admitHostImage(bool inject) {
+        constexpr uint64_t base = 0x1000, stackBase = 0x5000;
+        std::array<uint8_t, 16> bytes{};
+        std::array<uint8_t, 64> stackBytes{}, marks{};
+        uint64_t claim = 0;
+        const forge_rt_image_region row{base, bytes.size(), bytes.data(),
+                                        FORGE_RT_READ | FORGE_RT_WRITE, &claim};
+        const forge_rt_image image{base, 0x100, &row, 1};
+        const forge_rt_stack stack{stackBase, stackBytes.size(), stackBytes.data(), marks.data(),
+                                   stackBase + stackBytes.size() - 8};
+        forge_rt_instance *instance = nullptr;
+        forge_rt_thread_token thread = 0;
+        REQUIRE(forge_rt_create(FORGE_RT_ABI_VERSION, &instance) == FORGE_RT_OK);
+        REQUIRE(forge_rt_thread_create(instance, &thread) == FORGE_RT_OK);
+        const auto &space = instance->addressSpace;
+        forge_rt_invocation_token invocation = 91;
+
+        const auto attach = [&] { return forge_rt_register_image(instance, &image); };
+        const auto enter = [&] {
+            return forge_rt_enter(instance, thread, &image, &stack, &invocation);
+        };
+        const auto rejected = [&](const auto &operation) {
+            forge_rt_invocation_token current = 92;
+            rejectAllocations = true;
+            const auto status = operation();
+            rejectAllocations = false;
+            REQUIRE(status == FORGE_RT_RESOURCE_EXHAUSTED && invocation == 91);
+            REQUIRE(forge_rt_current_invocation(instance, thread, &current) ==
+                        FORGE_RT_INVALID_INVOCATION &&
+                    current == 92);
+        };
+
+        if (inject) {
+            // The first record needs index storage. Neither path reaches the claim.
+            rejected(attach);
+            rejected(enter);
+            REQUIRE(space.allocations().empty() && claim == 0);
+        }
+
+        REQUIRE(attach() == FORGE_RT_OK);
+        const auto held = claim;
+        const auto id = space.find(image)->id;
+        REQUIRE(held != 0 && id.value != 0 && space.allocations().size() == 1);
+
+        if (inject) {
+            // The index is full. The stack of the attached image cannot be prepared.
+            rejected(enter);
+            REQUIRE(space.allocations().size() == 1 && space.find(image)->id == id);
+            REQUIRE(claim == held);
+        }
+
+        REQUIRE(enter() == FORGE_RT_OK);
+        REQUIRE(space.allocations().size() == 2 && space.find(image)->id == id && claim == held);
+        const auto issued = identities(*instance);
+        REQUIRE(forge_rt_leave(instance, thread, invocation) == FORGE_RT_OK);
+        REQUIRE(forge_rt_detach_image(instance, &image) == FORGE_RT_OK);
+        REQUIRE(forge_rt_destroy(instance) == FORGE_RT_OK);
+        return issued;
+    }
+
+    struct HeapScenario {
+        bool inject;
+        // The guest address and the allocation identity of each block, in allocation order.
+        std::vector<std::pair<uint64_t, uint64_t>> blocks;
+    };
+
+    HeapScenario *heapScenario = nullptr;
+
+    void heapPublication(forge_rt_execution *execution) {
+        constexpr int32_t enomem = 12;
+        constexpr unsigned blocks = 8;
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        auto &windows = *instance->windows;
+        auto &scenario = *heapScenario;
+        unsigned rolledBack = 0;
+
+        // An exhausted host allocation is the guest's NULL with ENOMEM, never a runtime failure.
+        const auto allocate = [&] {
+            uint64_t address = 91;
+            windows.crtErrno = 0;
+            REQUIRE(forge_rt_msvcrt_malloc(instance, thread, 24, &address) == FORGE_RT_OK);
+            REQUIRE(address != 91 && windows.crtErrno == (address ? 0 : enomem));
+            return address;
+        };
+
+        for (unsigned block = 0; block < blocks; ++block) {
+            const auto records = identities(*instance);
+            const auto count = instance->heap.size();
+            const auto usage = windows.heapUsage;
+            const auto hint = instance->nextHeapAddress;
+            const auto unchanged = [&] {
+                return identities(*instance) == records && instance->heap.size() == count &&
+                       windows.heapUsage == usage && instance->nextHeapAddress == hint;
+            };
+            uint64_t address = 0;
+
+            if (scenario.inject && block == 0) {
+                // The block's own storage cannot be allocated.
+                rejectAllocations = true;
+                address = allocate();
+                rejectAllocations = false;
+                REQUIRE(!address && unchanged());
+            }
+
+            if (scenario.inject) {
+                // The block enters the heap table first. Only index growth can then allocate,
+                // and its failure must release the block again.
+                heapBlockCount = count;
+                grownHeap = &instance->heap;
+                address = allocate();
+                grownHeap = nullptr;
+                REQUIRE(address || unchanged());
+                rolledBack += address ? 0 : 1;
+            }
+
+            if (!address) {
+                address = allocate();
+                REQUIRE(address);
+            }
+
+            const auto allocations = instance->addressSpace.allocations();
+            const auto record =
+                std::ranges::find(allocations, address, &forge::runtime::Allocation::base);
+            REQUIRE(record != allocations.end() && record->id.value != 0);
+            scenario.blocks.emplace_back(address, record->id.value);
+        }
+
+        // Several blocks cross at least one growth of the index.
+        REQUIRE(!scenario.inject || rolledBack != 0);
+        returnToHost(execution);
+    }
+
     void checkAdmission(bool importFunction) {
         constexpr uint64_t base = 0x1000;
         const forge_rt_backing backing{8, nullptr, nullptr, 0};
@@ -463,7 +618,10 @@ namespace {
 } // namespace
 
 void *operator new(std::size_t size) {
-    if (!rejectAllocations && (!publishedCount || *publishedCount != 1)) {
+    const bool published = publishedCount && *publishedCount == 1;
+    const bool grown = grownHeap && grownHeap->size() != heapBlockCount;
+
+    if (!rejectAllocations && !published && !grown) {
         if (void *bytes = std::malloc(size ? size : 1)) {
             return bytes;
         }
@@ -491,4 +649,16 @@ int main() {
     constexpr auto aboveStack = FORGE_RT_STACK_BASE + FORGE_RT_STACK_SIZE;
     checkProtectionAllocation(startupOutputs<true>, aboveStack);
     checkProtectionAllocation(startupOutputs<false>, aboveStack);
+
+    // Failed publications consume no identity and move no heap placement.
+    REQUIRE(admitHostImage(true) == admitHostImage(false));
+    HeapScenario control{false, {}}, injected{true, {}};
+
+    for (auto *scenario : {&control, &injected}) {
+        heapScenario = scenario;
+        checkProtectionAllocation(heapPublication);
+    }
+
+    heapScenario = nullptr;
+    REQUIRE(control.blocks.size() == 8 && control.blocks == injected.blocks);
 }

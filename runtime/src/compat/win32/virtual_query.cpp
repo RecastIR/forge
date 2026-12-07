@@ -65,7 +65,7 @@ namespace {
                 fault = detail;
                 return checked;
             }
-            if (unavailableQueryOutput(owner.reservations, thread, detail.address)) {
+            if (unavailableQueryOutput(owner.addressSpace.allocations(), thread, detail.address)) {
                 return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
             }
             return fail(inaccessible);
@@ -74,7 +74,7 @@ namespace {
         if (address > highestUser) {
             return fail(invalidParameter);
         }
-        const auto region = queryImageRegion(owner.reservations, address, probe);
+        const auto region = queryImageRegion(owner.addressSpace.allocations(), address, probe);
         // An embedder can reserve guest VAs that cannot hold a Windows user image.
         if (!region || region->allocation < lowestUser || region->allocationLast > highestUser) {
             return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
@@ -85,7 +85,7 @@ namespace {
         const auto ready = checkGuestWrite(owner, thread, write, detail);
         if (ready != FORGE_RT_OK) {
             if (ready == FORGE_RT_GUEST_FAULT && detail.reason != FORGE_RT_FAULT_STACK &&
-                unavailableQueryOutput(owner.reservations, thread, detail.address)) {
+                unavailableQueryOutput(owner.addressSpace.allocations(), thread, detail.address)) {
                 return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
             }
             fault = detail;
