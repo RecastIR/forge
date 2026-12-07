@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "retrieved_date": "2026-12-07",
+  "hash_scope": "Exact UTF-8 source returned for the pinned GitHub file; upstream content not copied into Forge",
+  "sources": [
+    {
+      "id": "L01",
+      "repo": "axboe/liburing",
+      "revision": "80272cbeb42bcd0b39a75685a50b0009b77cd380",
+      "path": "man/io_uring_prep_recv_multishot.3",
+      "git_blob_sha1": "71fe277d6aeb7a7b82aafc49bf54d16ba0c6ed6d",
+      "pinned_url": "https://github.com/axboe/liburing/blob/80272cbeb42bcd0b39a75685a50b0009b77cd380/man/io_uring_prep_recv_multishot.3",
+      "source_text_sha256": "d2499d2997bab78cac9df8248ec52657313d08a72d60c6b6393e305f0383bcdb",
+      "source_bytes": 4667,
+      "authority": "Primary upstream documentation/API declarations; source stress case only, no native qualification"
+    },
+    {
+      "id": "L02",
+      "repo": "axboe/liburing",
+      "revision": "80272cbeb42bcd0b39a75685a50b0009b77cd380",
+      "path": "man/io_uring_sqe_set_flags.3",
+      "git_blob_sha1": "ab0bb8e7b531beec3144138a156492bdca21ea1e",
+      "pinned_url": "https://github.com/axboe/liburing/blob/80272cbeb42bcd0b39a75685a50b0009b77cd380/man/io_uring_sqe_set_flags.3",
+      "source_text_sha256": "49febe08b2c06735773e3f1284419e524378b896704b131fd2406d34fe5f0572",
+      "source_bytes": 3519,
+      "authority": "Primary upstream documentation/API declarations; source stress case only, no native qualification"
+    },
+    {
+      "id": "L03",
+      "repo": "torvalds/linux",
+      "revision": "adc218676eef25575469234709c2d87185ca223a",
+      "path": "include/uapi/linux/io_uring.h",
+      "git_blob_sha1": "1fe79e750470bf7f84eb0413fc1abc49c6167bae",
+      "pinned_url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/include/uapi/linux/io_uring.h",
+      "source_text_sha256": "db19fa31af081302c51f6c967b631382bb613c881cdb5d517b07348e6d08443d",
+      "source_bytes": 22346,
+      "authority": "Primary upstream documentation/API declarations; source stress case only, no native qualification"
+    }
+  ]
+}
