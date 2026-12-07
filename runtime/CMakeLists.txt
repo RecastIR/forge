@@ -1,5 +1,6 @@
 add_library(forge_runtime STATIC
   src/core/runtime.cpp
+  src/core/address_space.cpp
   src/core/registration.cpp
   src/core/guest_memory.cpp
   src/core/page_protection.cpp

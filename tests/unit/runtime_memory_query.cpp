@@ -106,15 +106,15 @@ namespace {
         constexpr uint32_t large = 0xf0000000;
         constexpr forge_rt_section_protection source[]{{0, large, rx}};
         PageProtections state{source, {}, {}};
-        const Reservation adjacent[]{{base, large, nullptr, nullptr, &state},
-                                     {base + large, large, nullptr, nullptr, &state}};
+        const Allocation adjacent[]{{base, large, nullptr, nullptr, &state},
+                                    {base + large, large, nullptr, nullptr, &state}};
         const auto run = queryImageRegion(adjacent, base + page + 15);
         CHECK(run && run->base == base + page && run->allocation == base &&
               run->size == large - page);
         const auto next = queryImageRegion(adjacent, base + large);
         CHECK(next && next->allocation == base + large && next->size == large);
 
-        const Reservation synthetic[]{{base + 100, 32, nullptr, nullptr, nullptr}};
+        const Allocation synthetic[]{{base + 100, 32, nullptr, nullptr, nullptr}};
         for (uint64_t offset : {0U, 100U, 132U, 4095U}) {
             CHECK(!queryImageRegion(synthetic, base + offset));
         }
@@ -364,7 +364,7 @@ namespace {
         uint64_t claim{};
         const forge_rt_image_region row{base + page, bytes.size(), bytes.data(), rw, &claim};
         const forge_rt_image pe{base, 6 * page, &row, 1};
-        const Reservation image{base, 6 * page, &pe, nullptr, &state};
+        const Allocation image{base, 6 * page, &pe, nullptr, &state};
         const auto reservations = std::span(&image, 1);
         // Both v6 and v7 retain whole-section uncertainty.
         for (const auto headers : {0U, 512U}) {
@@ -424,7 +424,7 @@ namespace {
     void checkHeaderVersions() {
         forge_rt_section_protection text{2 * page, 2 * page, rx};
         PageProtections state{std::span(&text, 1), {}, {}};
-        const Reservation image{base, 4 * page, nullptr, nullptr, &state};
+        const Allocation image{base, 4 * page, nullptr, nullptr, &state};
         const auto reservations = std::span(&image, 1);
         CHECK(!queryImageRegion(reservations, base));
         CHECK(!queryImageRegion(reservations, base + page));

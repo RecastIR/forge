@@ -66,7 +66,7 @@ namespace forge::runtime {
         ThreadValues primary;
     };
 
-    // Owned at a stable address by the managed occurrence. Its core reservations borrow
+    // Owned at a stable address by the managed occurrence. Its core allocations borrow
     // the combined parameter mapping until registration rollback or process close.
     struct WindowsProcessState {
         ProcessParameters parameters;

@@ -272,6 +272,7 @@ jobs:
             tests/differential/reference/virtual-query-inputs.txt tests/differential/reference/virtual_query.py \
             'compiler/src/lift/recovery.*' compiler/src/lift/group_analysis.cpp compiler/src/lift/lift.cpp \
             runtime/src/core/registration.cpp runtime/src/managed_process.cpp runtime/src/core/instance.h \
+            'runtime/src/core/address_space.*' \
             runtime/include/forge/service_signature.h 'runtime/src/core/image_query.*' \
             'tests/fixtures/*virtual-query*' 'tests/differential/reference/virtual*query*' \
             'runtime/src/core/page_protection.*' runtime/src/core/guest_memory.cpp runtime/src/core/process.cpp \

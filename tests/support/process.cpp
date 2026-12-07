@@ -133,8 +133,8 @@ namespace {
                 "retained execution");
 
         const auto stacks =
-            std::ranges::count_if(instance.reservations, [](const auto &reservation) {
-                return reservation.stackOwner != nullptr;
+            std::ranges::count_if(instance.addressSpace.allocations(), [](const auto &allocation) {
+                return allocation.stackOwner != nullptr;
             });
         std::printf("retired invocation %" PRIu64 " routing %" PRIu64 " stacks %td ",
                     thread->second.invocation, forge::runtime::executingInvocation, stacks);

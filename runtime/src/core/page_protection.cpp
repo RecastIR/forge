@@ -99,9 +99,9 @@ namespace forge::runtime {
     namespace {
         // A committed Windows image page can have bytes the compiler did not materialize.
         // Admit only ranges completely covered by private source data AND by writable rows.
-        bool eligible(const Reservation &reservation, PageInterval pages) {
-            const auto &image = *reservation.image;
-            const auto sections = reservation.protections->original;
+        bool eligible(const Allocation &allocation, PageInterval pages) {
+            const auto &image = *allocation.image;
+            const auto sections = allocation.protections->original;
             const auto rows = std::span(image.regions, static_cast<size_t>(image.count));
             const auto first = pages.first - image.base;
             const auto last = pages.last - image.base;
@@ -158,20 +158,20 @@ namespace forge::runtime {
         }
     } // namespace
 
-    bool unavailableProtectionOutput(std::span<const Reservation> reservations, uint64_t address) {
-        const auto after = std::ranges::upper_bound(reservations, address, {}, &Reservation::base);
-        if (after == reservations.begin()) {
+    bool unavailableProtectionOutput(std::span<const Allocation> allocations, uint64_t address) {
+        const auto after = std::ranges::upper_bound(allocations, address, {}, &Allocation::base);
+        if (after == allocations.begin()) {
             return false;
         }
 
-        const auto &reservation = *std::prev(after);
-        const auto offset = address - reservation.base;
-        if (!reservation.protections || offset >= reservation.size ||
-            reservation.protections->deniedWrite({address, address})) {
+        const auto &allocation = *std::prev(after);
+        const auto offset = address - allocation.base;
+        if (!allocation.protections || offset >= allocation.size ||
+            allocation.protections->deniedWrite({address, address})) {
             return false;
         }
 
-        const auto sections = reservation.protections->original;
+        const auto sections = allocation.protections->original;
         const auto end =
             std::ranges::upper_bound(sections, offset, {}, &forge_rt_section_protection::rva);
         if (end == sections.begin()) {
@@ -185,19 +185,19 @@ namespace forge::runtime {
                    (uint64_t{section.rva} + section.size - 1) / FORGE_RT_GUEST_PAGE_SIZE;
     }
 
-    ProtectionResult queryProtection(std::span<const Reservation> reservations, uint64_t address,
+    ProtectionResult queryProtection(std::span<const Allocation> allocations, uint64_t address,
                                      PageInterval pages, PageInterval output,
                                      ProtectionUpdate &update) {
-        auto after = std::ranges::upper_bound(reservations, address, {}, &Reservation::base);
-        if (after == reservations.begin() ||
+        auto after = std::ranges::upper_bound(allocations, address, {}, &Allocation::base);
+        if (after == allocations.begin() ||
             address - std::prev(after)->base >= std::prev(after)->size) {
             // A sub-page heap or parameter block only describes the bytes Forge lends.
             // Padding on either side is on a page of unknown Windows allocation extent.
             const auto pageEnd = pages.first | (FORGE_RT_GUEST_PAGE_SIZE - 1);
             const auto next =
-                std::ranges::upper_bound(reservations, pages.first, {}, &Reservation::base);
-            auto it = next == reservations.begin() ? next : std::prev(next);
-            for (; it != reservations.end() && it->base <= pageEnd; ++it) {
+                std::ranges::upper_bound(allocations, pages.first, {}, &Allocation::base);
+            auto it = next == allocations.begin() ? next : std::prev(next);
+            for (; it != allocations.end() && it->base <= pageEnd; ++it) {
                 if (!it->protections && it->base + (it->size - 1) >= pages.first) {
                     return ProtectionResult::Unsupported;
                 }
@@ -206,19 +206,19 @@ namespace forge::runtime {
             return ProtectionResult::Unmapped;
         }
 
-        const auto &reservation = *std::prev(after);
+        const auto &allocation = *std::prev(after);
         // Synthetic parameter, heap, and active stack extents do not establish a
         // Windows allocation boundary, including when page rounding extends before them.
-        if (!reservation.protections) {
+        if (!allocation.protections) {
             return ProtectionResult::Unsupported;
         }
 
-        if (pages.first < reservation.base || pages.last - reservation.base >= reservation.size) {
+        if (pages.first < allocation.base || pages.last - allocation.base >= allocation.size) {
             return ProtectionResult::CrossReservation;
         }
 
-        update.owner = reservation.protections;
-        if (!eligible(reservation, pages)) {
+        update.owner = allocation.protections;
+        if (!eligible(allocation, pages)) {
             return ProtectionResult::Unsupported;
         }
 
@@ -230,9 +230,9 @@ namespace forge::runtime {
                 update.previous = PageAccess::ReadWrite;
             } else {
                 const auto source = std::prev(
-                    std::ranges::upper_bound(update.owner->original, pages.first - reservation.base,
+                    std::ranges::upper_bound(update.owner->original, pages.first - allocation.base,
                                              {}, &forge_rt_section_protection::rva));
-                const auto rva = pages.first - reservation.base;
+                const auto rva = pages.first - allocation.base;
                 const auto loader = update.owner->nextLoaderWrite(*source, rva);
                 if (loader && loader->first <= rva) {
                     return ProtectionResult::Unsupported;

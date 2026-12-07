@@ -7,7 +7,7 @@
 #include <vector>
 
 namespace forge::runtime {
-    struct Reservation;
+    struct Allocation;
     struct Thread;
 
     struct PageInterval {
@@ -55,14 +55,14 @@ namespace forge::runtime {
     };
 
     // The caller holds the mapping lock through validation, output transfer and commit.
-    ProtectionResult queryProtection(std::span<const Reservation> reservations, uint64_t address,
+    ProtectionResult queryProtection(std::span<const Allocation> allocations, uint64_t address,
                                      PageInterval pages, PageInterval output,
                                      ProtectionUpdate &update);
     // A rejected DWORD may name valid Windows storage omitted or sealed by the image plan.
-    bool unavailableProtectionOutput(std::span<const Reservation> reservations, uint64_t address);
+    bool unavailableProtectionOutput(std::span<const Allocation> allocations, uint64_t address);
 
     // One contiguous transfer can intersect the managed image at most once. Hold the
-    // invocation through publication. Heap insertion may relocate reservation iterators.
+    // invocation through publication. Heap insertion may relocate allocation iterators.
     struct ImageWrite {
         PageProtections *owner = nullptr;
         PageInterval bytes{};
@@ -82,15 +82,15 @@ namespace forge::runtime {
         }
     };
 
-    std::optional<ImageRegion> queryImageRegion(std::span<const Reservation> reservations,
+    std::optional<ImageRegion> queryImageRegion(std::span<const Allocation> allocations,
                                                 uint64_t address, const ImageWrite &probe = {});
 
-    bool unavailableQueryOutput(std::span<const Reservation> reservations, const Thread &active,
+    bool unavailableQueryOutput(std::span<const Allocation> allocations, const Thread &active,
                                 uint64_t address);
 
     // A page-start probe beyond the result bytes may realize an omitted writable
     // image page. The returned end is bounded by source state and the next published row.
-    std::optional<uint64_t> probeOmittedImagePages(std::span<const Reservation> reservations,
+    std::optional<uint64_t> probeOmittedImagePages(std::span<const Allocation> allocations,
                                                    uint64_t address, uint64_t last,
                                                    ImageWrite &probe);
 

@@ -118,6 +118,7 @@
   "runtime/src/compat/win32/startup_info.cpp": "platform-sensitive",
   "runtime/src/compat/win32/virtual_protect.cpp": "platform-sensitive",
   "runtime/src/compat/win32/virtual_query.cpp": "platform-sensitive",
+  "runtime/src/core/address_space.cpp": "platform-sensitive",
   "runtime/src/core/guest_memory.cpp": {
     "classification": "platform-sensitive",
     "variants": {
@@ -287,6 +288,7 @@
   "tests/unit/lift_command.cpp": "unqualified",
   "tests/unit/recovery.cpp": "platform-sensitive",
   "tests/unit/runtime.cpp": "platform-sensitive",
+  "tests/unit/runtime_address_space.cpp": "platform-sensitive",
   "tests/unit/runtime_console_process.cpp": "platform-sensitive",
   "tests/unit/runtime_critical_section.cpp": "platform-sensitive",
   "tests/unit/runtime_dynamic_tls.cpp": "platform-sensitive",
