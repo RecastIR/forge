@@ -8,6 +8,14 @@ The Forge baseline is `2f27727a35f56a1d9977e38c3af7a4a58bffe594`. It requires st
 
 All external findings here are **source or documentation observations**. No ThinLTO, rev.ng, McSema, or Daisy performance experiment was executed for this supporting report. Upstream performance anecdotes do not supply Forge amplification factors. No external implementation code is incorporated in this change.
 
+### Darwin resource accounting
+
+The inspected Apple source is **XNU `xnu-12377.1.9`**, commit `f6217f891ac0bb64f3d375211650a4c1ff8ca1ea`. This public implementation explains the accounting model; it does not identify the hosted runner's exact kernel or replace native measurement qualification. The source inventory pins all three relevant files.
+
+`getrusage(RUSAGE_SELF)` reads the process's own record. Forge's stage CPU and lifetime RSS counters therefore describe the parent; they exclude external LLVM and linker processes. On normal exit, XNU combines the process record with accumulated child usage. `wait4` returns that saved record, while reaping propagates it into the parent's `RUSAGE_CHILDREN` record. CPU time can consequently include waited descendants across the reaping chain. This is not an unconditional descendant census: `P_NOCLDWAIT`, orphaned or unwaited descendants, and abnormal termination require separate treatment. [Usage selection and aggregation][XNU-RESOURCE] · [Exit, wait and reaping][XNU-EXIT]
+
+The aggregation function `ruadd` **adds user/system CPU time but takes the maximum of `ru_maxrss`**. A completed compiler's `wait4` memory value is therefore a maximum of the contributing lifetime process peaks, not simultaneous process-tree RSS. `calcru` copies Mach's `resident_size_max` directly into `ru_maxrss`; the Mach interface explicitly defines that field in **bytes**. Keep parent lifetime peaks, this reaped-process maximum and externally sampled process-group RSS as distinct measurements. Neither adding independent process peaks nor treating a non-atomic RSS scan as an exact simultaneous peak is justified by these interfaces. [Aggregation and RSS assignment][XNU-RESOURCE] · [Mach byte units][XNU-TASK-INFO]
+
 ## Reuse assessment
 
 | Mechanism | Established capability | Application to Forge and required work |
@@ -108,3 +116,6 @@ BUILD.1 should settle semantic summaries and ABI identities now. BUILD.2 can fir
 [REVNG-PIPELINE]: https://docs.rev.ng/references/pipeline/
 [REVNG-HELPERS]: https://docs.rev.ng/developer-manual/qemu-helpers/
 [MCSEMA]: https://github.com/lifting-bits/mcsema/blob/26368053f761be05dab708bc28fb97090c64b2be/docs/LifeOfAnInstruction.md
+[XNU-EXIT]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_exit.c
+[XNU-RESOURCE]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_resource.c
+[XNU-TASK-INFO]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/mach/task_info.h

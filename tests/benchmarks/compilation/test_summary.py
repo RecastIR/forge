@@ -1,13 +1,18 @@
 """Small evidence-integrity and scenario-contract tests; no compiler workload runs."""
 
 import copy
+import contextlib
 import hashlib
+import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
 import summarize
+import verify
 
 
 def example_row(n=1000):
@@ -97,6 +102,7 @@ def model_group(n, family="wide"):
             "counts": {"recovered_instructions": {"median": n}},
             "metrics": {key: {"median": value} for key, value in (
                 ("observed_end_to_end_rss_estimate_bytes", 100_000_000 + 10_000 * n),
+                ("frontend_parent_lifetime_peak_rss_bytes", 50_000_000 + 2_000 * n),
                 ("global_analysis_boundary_parent_rss_bytes", 30_000_000 + 2_000 * n),
                 ("backend_increment_observation_difference_bytes", 70_000_000 + 8_000 * n),
                 ("wall_seconds", 0.1 + n / 10_000))}}
@@ -115,6 +121,16 @@ class SummaryTests(unittest.TestCase):
             stage["parent_lifetime_peak_rss_end_bytes"] = 200
         self.assertEqual(summarize.observations(row)["observed_end_to_end_rss_estimate_bytes"], 200)
         self.assertEqual(summarize.observations(row)["native_object_text_bytes_per_recovered_code_byte"], 256 / 3000)
+
+    def test_frontend_observation_uses_high_water_before_ir(self):
+        row, _ = example_row()
+        stages = summarize.stage_values(row["profile"])
+        stages["group_analysis"]["parent_lifetime_peak_rss_end_bytes"] = 128
+        stages["compilation"]["parent_lifetime_peak_rss_end_bytes"] = 512
+        values = summarize.observations(row)
+        self.assertEqual(values["frontend_parent_lifetime_peak_rss_bytes"], 128)
+        self.assertEqual(values["global_analysis_boundary_parent_rss_bytes"], 64)
+        self.assertEqual(values["observed_end_to_end_rss_estimate_bytes"], 512)
 
     def test_actual_counts_and_artifact_identity_drive_summary(self):
         row, source = example_row()
@@ -252,11 +268,61 @@ class SummaryTests(unittest.TestCase):
         series = result["series"][0]
         self.assertEqual(series["models"]["monolithic"]["method"], "descriptive_linear_observed_median_envelope")
         rows = [row for row in series["scenarios"] if row["memory_slope_multiplier"] == 1]
-        self.assertEqual(rows[0]["unit_increment_projection_bytes"], rows[-1]["unit_increment_projection_bytes"])
+        self.assertEqual(rows[0]["unit_monolithic_projection_bytes"], rows[-1]["unit_monolithic_projection_bytes"])
         self.assertGreater(rows[-1]["hypothetical_partitioned_projection_bytes"], rows[0]["hypothetical_partitioned_projection_bytes"])
         self.assertEqual(rows[-1]["budgets"][0]["hypothetical_partitioned_relation"], "exceeds_budget")
         self.assertEqual(result["installed_memory_budgets"][0]["compilation_budget_bytes"], 5 * summarize.GIB)
         self.assertEqual(len(series["scenarios"]), 15)
+
+    def test_cancelled_rss_difference_does_not_remove_unit_memory(self):
+        groups = []
+        for n in (1000, 10000, 100000):
+            row, _ = example_row(n)
+            stages = summarize.stage_values(row["profile"])
+            # Illustrative release/reuse: a 160-byte retained boundary can hide
+            # the later sampled compiler-plus-child peak of 128 bytes.
+            stages["group_analysis"]["parent_rss_end_bytes"] = 160
+            stages["ir_construction"]["parent_rss_start_bytes"] = 160
+            for stage in stages.values():
+                stage["parent_lifetime_peak_rss_end_bytes"] = 200
+            values = summarize.observations(row)
+            self.assertEqual(values["backend_increment_observation_difference_bytes"], 0)
+            self.assertGreater(row["receipt"]["processes"][1]["sampled_peak_rss_bytes"], 0)
+            group = model_group(n)
+            for key in group["metrics"]:
+                group["metrics"][key]["median"] = values[key]
+            groups.append(group)
+        result = summarize.scenario_models(groups, workers=2)
+        scenario = next(item for item in result["series"][0]["scenarios"]
+                        if item["guest_instructions"] == 100000 and item["memory_slope_multiplier"] == 1)
+        self.assertEqual(scenario["unit_increment_projection_bytes"], 0)
+        self.assertEqual(scenario["unit_monolithic_projection_bytes"], 200)
+        self.assertEqual(scenario["cancellation_sensitive_reuse_projection_bytes"], 160)
+        self.assertEqual(scenario["hypothetical_partitioned_projection_bytes"], 560)
+
+    def test_frontend_peak_can_dominate_partition_scenario(self):
+        groups = [model_group(n) for n in (1000, 10000, 100000)]
+        for group in groups:
+            n = group["counts"]["recovered_instructions"]["median"]
+            group["metrics"]["frontend_parent_lifetime_peak_rss_bytes"]["median"] = 80_000_000 + 9_000 * n
+        result = summarize.scenario_models(groups)
+        scenario = next(item for item in result["series"][0]["scenarios"]
+                        if item["guest_instructions"] == 100000 and item["memory_slope_multiplier"] == 1)
+        self.assertGreater(scenario["frontend_peak_projection_bytes"],
+                           scenario["global_analysis_projection_bytes"] + scenario["unit_monolithic_projection_bytes"])
+        self.assertEqual(scenario["hypothetical_partitioned_projection_bytes"],
+                         scenario["frontend_peak_projection_bytes"])
+
+    def test_missing_frontend_peak_withholds_principal_projection(self):
+        groups = [model_group(n) for n in (1000, 10000, 100000)]
+        for group in groups:
+            group["metrics"]["frontend_parent_lifetime_peak_rss_bytes"]["median"] = None
+        result = summarize.scenario_models(groups)
+        for scenario in result["series"][0]["scenarios"]:
+            self.assertIsNone(scenario["hypothetical_partitioned_projection_bytes"])
+            self.assertIsNone(scenario["frontend_peak_projection_bytes"])
+            self.assertIsNotNone(scenario["cancellation_sensitive_reuse_projection_bytes"])
+            self.assertTrue(all(row["hypothetical_partitioned_relation"] is None for row in scenario["budgets"]))
 
     def test_constant_instruction_axes_are_excluded(self):
         result = summarize.scenario_models([model_group(1000, "independent"), model_group(1000, "data")])
@@ -279,6 +345,214 @@ class SummaryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             with self.assertRaises(ValueError):
                 summarize.local_path(Path(temporary), "../unrelated")
+
+
+class CaptureVerifierTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.repository = self.root / "history"
+        self.repository.mkdir()
+        self.git("-c", "init.defaultBranch=main", "init", "-q")
+        self.workflow = ".github/workflows/compilation-scalability-native.yml"
+        producer_names = verify.REQUIRED_PRODUCERS | {"summarize.py", "test_summary.py"}
+        sources = {f"{verify.PRODUCER_DIRECTORY}/{name}": "# committed producer " + name + "\n"
+                   for name in producer_names}
+        sources.update({"compiler/probe.cpp": "baseline compiler\n",
+                        "tests/CMakeLists.txt": "add_executable(driver driver.cpp)\n",
+                        f"{verify.PRODUCER_DIRECTORY}/driver.cpp": "baseline driver\n",
+                        self.workflow: "name: capture workflow\n"})
+        self.baseline = self.commit(sources, "audited baseline")
+        self.revision = self.commit({"compiler/probe.cpp": "measured compiler\n"}, "capture")
+        self.directory = self.root / "capture"
+        self.directory.mkdir()
+        row, source = example_row()
+        write_experiment(self.directory, row, source)
+        run_directory = self.directory / "runs" / row["id"]
+        run_directory.mkdir(parents=True)
+        (run_directory / "receipt.json").write_text(json.dumps(row))
+        (run_directory / "stdout.txt").write_text("")
+        (run_directory / "stderr.txt").write_text("")
+        self.manifest = {
+            "schema": "forge.compilation-experiment.v1", "measurement_revision": self.revision,
+            "audited_baseline": self.baseline, "native_darwin_arm64": True,
+            "run_id": "123", "run_attempt": "2", "git_status": {"returncode": 0, "stdout": ""},
+            "producer_sha256": {name: hashlib.sha256(sources[f"{verify.PRODUCER_DIRECTORY}/{name}"].encode()).hexdigest()
+                                for name in producer_names}}
+        (self.directory / "manifest.json").write_text(json.dumps(self.manifest))
+        (self.directory / "completion.json").write_text(json.dumps({
+            "cells": 1, "statuses": {"passed": 1}, "native_environment": True, "successful_native_cells": 1}))
+        self.capture = {
+            "schema": "forge.compilation-capture.v1", "audited_baseline": self.baseline,
+            "measurement_revision": self.revision,
+            "run": {"id": 123, "attempt": 2, "head_sha": self.revision,
+                    "url": "https://github.com/RecastIR/forge/actions/runs/123", "workflow": self.workflow},
+            "artifact": {"id": 456, "name": f"compilation-scalability-native-{self.revision}-a2",
+                         "archive_sha256": "a" * 64}}
+        self.refresh_capture()
+
+    def git(self, *args):
+        environment = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+                       "GIT_AUTHOR_NAME": "Forge", "GIT_AUTHOR_EMAIL": "forge@example.invalid",
+                       "GIT_COMMITTER_NAME": "Forge", "GIT_COMMITTER_EMAIL": "forge@example.invalid"}
+        return subprocess.run(["git", "-C", str(self.repository), *args], env=environment,
+                              capture_output=True, check=True, text=True).stdout.strip()
+
+    def commit(self, files, message):
+        for name, text in files.items():
+            path = self.repository / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text)
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def refresh_capture(self):
+        self.capture["retained_file_sha256"] = {
+            path.relative_to(self.directory).as_posix(): summarize.digest(path)
+            for path in self.directory.rglob("*") if path.is_file() and path.name != "capture.json"}
+        (self.directory / "capture.json").write_text(json.dumps(self.capture))
+
+    def inspect(self, target=None):
+        return verify.verify_capture(self.directory, self.repository, target)
+
+    def test_historical_sources_ignore_later_working_tree_edits(self):
+        (self.repository / "compiler/probe.cpp").write_text("uncommitted later compiler\n")
+        (self.repository / verify.PRODUCER_DIRECTORY / "run.py").write_text("uncommitted later producer\n")
+        result = self.inspect("HEAD")
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["applicability"]["status"], "unchanged")
+        self.assertTrue(result["historical_integrity"]["products_not_retained"])
+        self.assertEqual(result["measurement_outcomes"]["successful_native_cells"], 1)
+        self.assertTrue(result["measurement_outcomes"]["native_environment"])
+
+    def test_integrity_pass_does_not_imply_native_success(self):
+        path = self.directory / "results.json"
+        rows = json.loads(path.read_text())
+        rows[0].update(status="unsupported-control", profile=None, amplification={})
+        rows[0].pop("output_sha256")
+        rows[0].pop("output_bytes")
+        rows[0]["receipt"]["returncode"] = 1
+        path.write_text(json.dumps(rows))
+        (self.directory / "runs" / rows[0]["id"] / "receipt.json").write_text(json.dumps(rows[0]))
+        (self.directory / "completion.json").write_text(json.dumps({
+            "cells": 1, "statuses": {"unsupported-control": 1},
+            "native_environment": True, "successful_native_cells": 0}))
+        self.refresh_capture()
+        result = self.inspect()
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["measurement_outcomes"]["successful_native_cells"], 0)
+        self.assertEqual(result["measurement_outcomes"]["status_counts"], {"unsupported-control": 1})
+
+    def test_native_outcome_contradiction_is_rejected(self):
+        path = self.directory / "completion.json"
+        completion = json.loads(path.read_text())
+        completion["successful_native_cells"] = 0
+        path.write_text(json.dumps(completion))
+        self.refresh_capture()
+        self.assertEqual(self.inspect()["status"], "failed")
+
+    def test_summary_only_source_change_does_not_requalify_or_invalidate(self):
+        self.commit({f"{verify.PRODUCER_DIRECTORY}/summarize.py": "# later summary\n",
+                     f"{verify.PRODUCER_DIRECTORY}/test_summary.py": "# later tests\n"}, "summary only")
+        result = self.inspect("HEAD")
+        self.assertEqual(result["historical_integrity"]["status"], "passed")
+        self.assertEqual(result["applicability"]["status"], "unchanged")
+        self.commit({"tests/CMakeLists.txt": "# test-only registration change\n"}, "build identity change")
+        result = self.inspect("HEAD")
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["applicability"]["status"], "changed")
+        self.assertIn("tests/CMakeLists.txt", result["applicability"]["changed_paths"])
+
+    def test_recorded_workflow_is_in_source_applicability_scope(self):
+        self.commit({self.workflow: "name: changed capture configuration\n"}, "workflow changed")
+        result = self.inspect("HEAD")
+        self.assertEqual(result["historical_integrity"]["status"], "passed")
+        self.assertEqual(result["applicability"]["status"], "changed")
+        self.assertEqual(result["applicability"]["changed_paths"], [self.workflow])
+
+    def test_missing_revision_and_target_are_incomplete(self):
+        missing = "f" * 40
+        self.manifest["measurement_revision"] = missing
+        (self.directory / "manifest.json").write_text(json.dumps(self.manifest))
+        self.capture["measurement_revision"] = self.capture["run"]["head_sha"] = missing
+        self.capture["artifact"]["name"] = f"compilation-scalability-native-{missing}-a2"
+        self.refresh_capture()
+        self.assertEqual(self.inspect()["status"], "incomplete")
+        self.manifest["measurement_revision"] = self.revision
+        (self.directory / "manifest.json").write_text(json.dumps(self.manifest))
+        self.capture["measurement_revision"] = self.capture["run"]["head_sha"] = self.revision
+        self.capture["artifact"]["name"] = f"compilation-scalability-native-{self.revision}-a2"
+        self.refresh_capture()
+        result = self.inspect(missing)
+        self.assertEqual(result["status"], "incomplete")
+        self.assertEqual(result["historical_integrity"]["status"], "passed")
+        self.assertEqual(result["applicability"]["status"], "unknown")
+
+    def test_missing_retained_record_is_incomplete(self):
+        (self.directory / "completion.json").unlink()
+        self.assertEqual(self.inspect()["status"], "incomplete")
+
+    def test_raw_per_run_receipt_must_be_retained_and_match_results(self):
+        path = next(self.directory.glob("runs/*/receipt.json"))
+        row = json.loads(path.read_text())
+        row["target"] += 1
+        path.write_text(json.dumps(row))
+        self.refresh_capture()
+        self.assertEqual(self.inspect()["status"], "failed")
+        path.unlink()
+        self.refresh_capture()
+        self.assertEqual(self.inspect()["status"], "incomplete")
+
+    def test_raw_digest_and_committed_producer_mismatches_fail(self):
+        manifest_path = self.directory / "manifest.json"
+        self.manifest["producer_sha256"]["run.py"] = "0" * 64
+        manifest_path.write_text(json.dumps(self.manifest))
+        self.assertEqual(self.inspect()["status"], "failed")
+        self.refresh_capture()
+        result = self.inspect()
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("committed capture source", result["historical_integrity"]["reason"])
+
+    def test_run_revision_and_ancestry_contradictions_fail(self):
+        self.manifest["run_attempt"] = "3"
+        (self.directory / "manifest.json").write_text(json.dumps(self.manifest))
+        self.refresh_capture()
+        self.assertEqual(self.inspect()["status"], "failed")
+        self.manifest["run_attempt"] = "2"
+        future = self.commit({"compiler/probe.cpp": "future\n"}, "future baseline is not an ancestor")
+        self.manifest["audited_baseline"] = self.capture["audited_baseline"] = future
+        (self.directory / "manifest.json").write_text(json.dumps(self.manifest))
+        self.refresh_capture()
+        result = self.inspect()
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("does not descend", result["historical_integrity"]["reason"])
+
+    def test_hashes_cannot_make_invalid_measurements_pass(self):
+        path = self.directory / "results.json"
+        rows = json.loads(path.read_text())
+        rows[0]["profile"]["stages"][0]["failed"] = True
+        path.write_text(json.dumps(rows))
+        (self.directory / "runs" / rows[0]["id"] / "receipt.json").write_text(json.dumps(rows[0]))
+        self.refresh_capture()
+        result = self.inspect()
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("measurement evidence failed", result["historical_integrity"]["reason"])
+
+    def test_output_is_outside_capture_and_exit_codes_are_distinct(self):
+        output = self.root / "verification.json"
+        arguments = ["--directory", str(self.directory), "--history", str(self.repository),
+                     "--output", str(output)]
+        self.assertEqual(verify.main(arguments), 0)
+        self.assertEqual(json.loads(output.read_text())["status"], "passed")
+        (self.directory / "completion.json").unlink()
+        self.assertEqual(verify.main(arguments), 2)
+        (self.directory / "completion.json").write_text("changed")
+        self.assertEqual(verify.main(arguments), 1)
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+            verify.main(arguments[:-1] + [str(self.directory / "verification.json")])
+        self.assertEqual(error.exception.code, 2)
 
 
 if __name__ == "__main__":

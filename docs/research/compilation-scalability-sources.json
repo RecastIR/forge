@@ -4,7 +4,7 @@
   "task": "BUILD.0",
   "research_date": "2026-12-07",
   "research_timezone": "America/New_York",
-  "scope": "LLVM and external compilation architecture sources. Source identities do not certify translation, native execution or performance. Current online documentation is explicitly unpinned; pinned source is authoritative for LLVM 23.1.5-specific claims. No upstream implementation code is incorporated in Forge.",
+  "scope": "LLVM, external compilation architecture and Darwin resource-accounting sources. Source identities do not certify translation, native execution or performance. Current online documentation is explicitly unpinned; pinned source is authoritative for LLVM 23.1.5-specific claims. No upstream implementation code is incorporated in Forge. Pinned public XNU source explains accounting semantics but does not identify or experimentally qualify the hosted kernel.",
   "host": {
     "os": "Linux-6.18.64-x86_64-with-glibc2.41",
     "machine": "x86_64",
@@ -341,6 +341,57 @@
           "bytes": 5253,
           "lines": 100,
           "evidence": "pinned upstream source inspection; not executed"
+        }
+      ]
+    },
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "revision": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "release": "xnu-12377.1.9",
+      "scope": "Darwin resource-accounting implementation at this public source revision; hosted kernel identity and observed measurements remain separate evidence.",
+      "files": [
+        {
+          "id": "XNU-EXIT",
+          "path": "bsd/kern/kern_exit.c",
+          "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_exit.c",
+          "inspected": [
+            "exit saved rusage and waited-child rollup",
+            "wait4 rusage copyout",
+            "reap_child_locked P_NOCLDWAIT exception"
+          ],
+          "sha256": "fc38910a931d53441b4863c4fa2a463e680c5424b60d80ea79b0930d3d0fa747",
+          "git_blob": "1e79b94b13d36e6a6c21b4c2ba52fb74d89e5b67",
+          "bytes": 117454,
+          "lines": 3654,
+          "evidence": "pinned public XNU source inspection; not executed and not proof of the hosted runner kernel revision"
+        },
+        {
+          "id": "XNU-RESOURCE",
+          "path": "bsd/kern/kern_resource.c",
+          "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_resource.c",
+          "inspected": [
+            "calcru MACH_TASK_BASIC_INFO resident_size_max assignment",
+            "RUSAGE_SELF and RUSAGE_CHILDREN selection",
+            "ruadd CPU sum and ru_maxrss maximum"
+          ],
+          "sha256": "ffd547faab964b7860476a3b1e1c82525389666450b08eda19f9f5229eddd054",
+          "git_blob": "5190630bfe4d4b592bf4e9dfd9c60b88bb34591f",
+          "bytes": 89401,
+          "lines": 3608,
+          "evidence": "pinned public XNU source inspection; not executed and not proof of the hosted runner kernel revision"
+        },
+        {
+          "id": "XNU-TASK-INFO",
+          "path": "osfmk/mach/task_info.h",
+          "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/mach/task_info.h",
+          "inspected": [
+            "MACH_TASK_BASIC_INFO resident_size_max byte units"
+          ],
+          "sha256": "1c09d3ff0bb37b4c17da286f011c8ceb61962f610bd1304688bec4b90c556b81",
+          "git_blob": "995d6c5adc3fe5128962255273a010a97f4ce46e",
+          "bytes": 27248,
+          "lines": 666,
+          "evidence": "pinned public XNU source inspection; not executed and not proof of the hosted runner kernel revision"
         }
       ]
     }

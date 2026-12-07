@@ -1,0 +1,42 @@
+{
+  "schema": "forge.compilation-execution-ledger.v1",
+  "audited_baseline": "2f27727a35f56a1d9977e38c3af7a4a58bffe594",
+  "attempts": [
+    {
+      "source_revision": "b7a56289590dfd1ad5bd3aaff081aaabc115f1eb",
+      "run_id": 47942335523,
+      "run_attempt": 1,
+      "job_id": 147058805135,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47942335523",
+      "workflow": ".github/workflows/compilation-scalability-native.yml",
+      "outcome": "setup-failure-before-measurements",
+      "build": "passed",
+      "focused_ctest": "4/4 passed",
+      "benchmark_cells": 0,
+      "calibration": "not-run-no-inputs; workflow step's no-op exit was successful",
+      "cause": "Workflow supplied runtime/ archive paths, but configure_forge_output places archives at the build root. inventory() failed before manifest/results creation.",
+      "correction_revision": "2eeb9ebf71a980068490abc70602b061ef30b84e",
+      "artifact": {
+        "id": 16115800729,
+        "name": "compilation-scalability-native-b7a56289590dfd1ad5bd3aaff081aaabc115f1eb-a1",
+        "size_bytes": 54336,
+        "api_digest": "sha256:f727d0e726b163d6adb1db361aaee98c563b18462bad1501d5014e51ea869bee",
+        "downloaded_sha256": "f727d0e726b163d6adb1db361aaee98c563b18462bad1501d5014e51ea869bee",
+        "expires_at": "2027-01-06T23:18:25Z"
+      },
+      "log_excerpt": [
+        "2026-12-07T23:18:08.9239040Z 1/4 Test  #8: compilation_scalability_harness ...   Passed    1.38 sec",
+        "2026-12-07T23:18:09.0327920Z 2/4 Test  #9: compilation_scalability_summary ...   Passed    0.11 sec",
+        "2026-12-07T23:18:18.5996870Z 3/4 Test #23: fixtures ..........................   Passed    9.57 sec",
+        "2026-12-07T23:18:18.6723380Z 4/4 Test #28: lift_command ......................   Passed    0.07 sec",
+        "2026-12-07T23:18:18.6735720Z 100% tests passed out of 4",
+        "2026-12-07T23:18:18.6736120Z Total Test time (real) =  11.14 sec",
+        "2026-12-07T23:18:24.9684710Z FileNotFoundError: [Errno 2] No such file or directory: '/Users/runner/work/forge/forge/build/release/runtime/libforge_startup.a'",
+        "2026-12-07T23:18:24.9804720Z ##[error]Process completed with exit code 1.",
+        "2026-12-07T23:18:25.3785580Z FileNotFoundError: [Errno 2] No such file or directory: '/Users/runner/work/forge/forge/build/tmp/compilation-scalability-native/manifest.json'",
+        "2026-12-07T23:18:25.3790680Z ##[error]Process completed with exit code 1."
+      ],
+      "interpretation": "Retained setup/test evidence only; establishes no compilation workload measurement."
+    }
+  ]
+}

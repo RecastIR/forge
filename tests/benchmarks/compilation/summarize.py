@@ -95,6 +95,7 @@ def observations(row):
     estimate = max(scan_peak, parent_peak or 0)
     lookup = stage_values(profile)
     global_boundary = lookup.get("group_analysis", {}).get("parent_rss_end_bytes")
+    frontend_peak = lookup.get("group_analysis", {}).get("parent_lifetime_peak_rss_end_bytes")
     backend = [value for stage in stages if stage["stage"] in BACKEND_STAGES
                for value in (stage.get("sampled_process_group_peak_rss_bytes"),
                              stage.get("parent_rss_start_bytes"), stage.get("parent_rss_end_bytes"))
@@ -109,6 +110,7 @@ def observations(row):
         "parent_lifetime_peak_rss_bytes": parent_peak,
         "sampled_process_group_peak_rss_bytes": scan_peak,
         "observed_end_to_end_rss_estimate_bytes": estimate,
+        "frontend_parent_lifetime_peak_rss_bytes": frontend_peak,
         "global_analysis_boundary_parent_rss_bytes": global_boundary,
         "backend_increment_observation_difference_bytes": backend_increment,
         "root_wait4_reported_cpu_seconds": cpu,
@@ -390,7 +392,8 @@ def scenario_models(groups, *, reserve_gib=3, reserve_fraction=0.2, unit_instruc
         point = {"workload": group["workload"],
                  "instructions": group["counts"]["recovered_instructions"]["median"],
                  "repetitions": group["passed_runs"]}
-        for metric in ("observed_end_to_end_rss_estimate_bytes", "global_analysis_boundary_parent_rss_bytes",
+        for metric in ("observed_end_to_end_rss_estimate_bytes", "frontend_parent_lifetime_peak_rss_bytes",
+                       "global_analysis_boundary_parent_rss_bytes",
                        "backend_increment_observation_difference_bytes", "wall_seconds"):
             point[metric] = group["metrics"][metric]["median"]
         series[key].append(point)
@@ -401,6 +404,7 @@ def scenario_models(groups, *, reserve_gib=3, reserve_fraction=0.2, unit_instruc
     for (controls, optimization, mode), points in sorted(series.items()):
         fitted = {name: fit_observations(points, key) for name, key in (
             ("monolithic", "observed_end_to_end_rss_estimate_bytes"),
+            ("frontend_peak", "frontend_parent_lifetime_peak_rss_bytes"),
             ("global_analysis", "global_analysis_boundary_parent_rss_bytes"),
             ("unit_increment", "backend_increment_observation_difference_bytes"),
             ("wall_seconds", "wall_seconds"))}
@@ -408,35 +412,58 @@ def scenario_models(groups, *, reserve_gib=3, reserve_fraction=0.2, unit_instruc
         for n in SCALES:
             for sensitivity in SENSITIVITIES:
                 monolithic = project(fitted["monolithic"], n, sensitivity)
+                frontend_bytes = project(fitted["frontend_peak"], n, sensitivity)
                 global_bytes = project(fitted["global_analysis"], n, sensitivity)
-                unit_bytes = project(fitted["unit_increment"], min(n, unit_instructions), sensitivity)
-                hypothetical = global_bytes + workers * unit_bytes if global_bytes is not None and unit_bytes is not None else None
+                unit_size = min(n, unit_instructions)
+                unit_monolithic = project(fitted["monolithic"], unit_size, sensitivity)
+                unit_increment = project(fitted["unit_increment"], unit_size, sensitivity)
+                # Allow a whole small compilation per worker. This deliberately
+                # overlaps some fixed/global costs with G(N); it does not infer a
+                # backend allocation from RSS observations at different lifetimes.
+                hypothetical = (max(frontend_bytes, global_bytes + workers * unit_monolithic)
+                                if all(value is not None for value in
+                                       (frontend_bytes, global_bytes, unit_monolithic)) else None)
+                # Preserve the original subtraction scenario for sensitivity only.
+                # Released/reused graph storage can cancel real backend memory in B.
+                reuse_alternative = (global_bytes + workers * unit_increment
+                                     if global_bytes is not None and unit_increment is not None else None)
                 scenarios.append({
                     "guest_instructions": n, "memory_slope_multiplier": sensitivity,
                     "monolithic_rss_estimate_projection_bytes": monolithic,
+                    "frontend_peak_projection_bytes": frontend_bytes,
                     "global_analysis_projection_bytes": global_bytes,
-                    "unit_increment_projection_bytes": unit_bytes,
+                    "unit_monolithic_projection_bytes": unit_monolithic,
+                    "unit_increment_projection_bytes": unit_increment,
                     "hypothetical_partitioned_projection_bytes": hypothetical,
+                    "cancellation_sensitive_reuse_projection_bytes": reuse_alternative,
                     "hypothetical_unit_count": math.ceil(n / unit_instructions),
                     "monolithic_wall_seconds_projection": project(fitted["wall_seconds"], n, 1),
                     "budgets": [{"installed_gib": budget["installed_gib"],
                                  "monolithic_relation": "below_budget" if monolithic <= budget["compilation_budget_bytes"] else "exceeds_budget",
                                  "hypothetical_partitioned_relation": None if hypothetical is None else (
-                                     "below_budget" if hypothetical <= budget["compilation_budget_bytes"] else "exceeds_budget")}
+                                     "below_budget" if hypothetical <= budget["compilation_budget_bytes"] else "exceeds_budget"),
+                                 "cancellation_sensitive_reuse_relation": None if reuse_alternative is None else (
+                                     "below_budget" if reuse_alternative <= budget["compilation_budget_bytes"] else "exceeds_budget")}
                                 for budget in budgets]})
         models.append({"controls": json.loads(controls), "optimization": optimization, "mode": mode,
                        "points": sorted(points, key=lambda point: point["instructions"]),
                        "models": fitted, "scenarios": scenarios})
-    return {"qualification": "scenario_only_not_a_memory_bound_or_compatibility_claim",
+    return {"qualification": "partial_scenario_components_only_not_feasibility_or_memory_bounds",
             "installed_memory_budgets": budgets, "os_reserve_policy": {
                 "minimum_gib": reserve_gib, "fraction_of_installed": reserve_fraction,
                 "formula": "reserve=max(minimum_GiB, installed*fraction); budget=max(0,installed-reserve)",
                 "meaning": "Illustrative configurable headroom, not measured OS requirements or free memory."},
             "partition_assumptions": {"unit_instructions": unit_instructions, "workers": workers,
-                "formula": "G(N) + workers * B(min(N, unit_instructions))",
-                "global_term": "Current parent RSS at the group-analysis boundary, extrapolated with N; global recovery and proofs remain resident.",
-                "unit_term": "Heuristic difference between backend-stage scan/boundary observations and the global boundary; subtraction is not a measured allocation category or bound.",
+                "formula": "max(F(N), G(N) + workers * M_monolithic(min(N, unit_instructions)))",
+                "frontend_term": "F is the parent process-lifetime high-water RSS at the group-analysis end, before IR construction. It includes earlier frontend transients; it is not a stage-local peak.",
+                "global_term": "G extrapolates parent RSS at the group-analysis boundary as a proxy for globally retained recovery/proof state in the hypothetical architecture. Current group/prepared owners instead end before external optimization/code generation; allocator RSS retention can differ from object lifetime.",
+                "unit_term": "M_monolithic is the observed whole-compilation RSS-estimate model evaluated at the proposed unit size, in the same family/mode/optimization. Adding one per worker deliberately overlaps some fixed/global unit costs with G(N). This is a planning assumption, not measured simultaneous memory or an upper bound.",
+                "reuse_alternative_formula": "G(N) + workers * B(min(N, unit_instructions))",
+                "reuse_alternative_term": "B=max(backend-stage observation minus group-analysis boundary, 0). Released or reused frontend storage can cancel real backend memory, so this original subtraction scenario is retained only as a cancellation-sensitive reuse alternative. It omits the separate F(N) peak and is neither a lower bound nor the principal scenario.",
+                "budget_relation_meaning": "below_budget compares only the displayed scenario components with illustrative available memory; it does not establish feasibility. exceeds_budget describes the chosen projection, not a measured application failure.",
                 "limitations": ["No implemented partitioning, scheduler or cache.",
+                                "Final linking/publication of all units is unmodelled. A small native M_monolithic(U) includes its own link but does not qualify the all-unit link at N.",
+                                "Cross-unit contracts, support tables and worker overhead are unmeasured; overlapping current costs does not bound those future costs.",
                                 "No evidence that exceptional functions or dependency groups fit the proposed unit budget.",
                                 "Incomplete static recovery and cross-unit correctness remain unresolved contracts.",
                                 "No bounded-memory guarantee for global analysis; the global term can exceed every budget.",

@@ -126,10 +126,16 @@ section padding/stubs; the final executable also includes startup/runtime code.
 
 Named stages are parsing, discovery, recovery, group analysis, IR construction,
 verification, serialization, optimization, native code generation, linking and
-publication. The total also includes counters, readiness checks, startup
+publication. The LLVM instruction count describes the emitted module before
+external optimization; O0 and O2 therefore share that construction metric. The total also includes counters, readiness checks, startup
 validation, destruction and inter-stage work. The named stage sum therefore
 need not equal the total. Parent CPU excludes external tools; those processes
-have separate observations.
+have separate observations. Per-process CPU readings are sampled cumulative
+values, so short processes can be missed and a final sample can precede exit.
+Exact child CPU attribution to each stage is not established. The separate
+end-to-end `wait4` CPU value follows waited-descendant accounting on Darwin;
+the [pinned XNU source assessment](compilation-scalability-llvm.md#darwin-resource-accounting)
+explains its scope and distinguishes CPU accumulation from maximum RSS.
 
 ### Variability and overhead
 

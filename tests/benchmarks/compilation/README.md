@@ -17,6 +17,8 @@ matrix runs in ordinary PR validation.
   exact identity/provenance records, outcome classification and raw receipts.
 - `summarize.py`: independently validates retained evidence and calculates
   descriptive statistics and explicitly hypothetical resource scenarios.
+- `verify.py`: binds retained hosted captures to historical Git sources and
+  optionally compares source applicability at another committed revision.
 - `calibrate.py`: native 2×2 profile-on/off and sampler-on/off overhead experiment.
 - `components.py`: explicitly provisioned pinned musl body probes. These are
   custom-entry upstream components, not qualified complete applications.
@@ -101,3 +103,27 @@ from benchmark times. Three repetitions do not establish precise small timing
 effects. Different exit-detection polling and non-atomic RSS scans remain
 explicit limitations. A successful compile is not a guest runtime test; none
 of these scripts executes the translated synthetic application.
+
+## Retained hosted evidence
+
+For a capture directory identified by the main report:
+
+```sh
+python3 -B tests/benchmarks/compilation/verify.py \
+  --directory CAPTURE_DIRECTORY --history . --target HEAD \
+  --output build/tmp/compilation-capture-verification.json
+```
+
+This follows the shared [historical evidence conventions](../../../docs/research/evidence-revisions.md).
+The capture record binds the hosted run/head, artifact identity, producer
+digests and retained files. Original per-run receipts and logs remain beside
+the aggregate results. Input and output binaries can be omitted from the
+retained text evidence; their absence is reported and their bytes are not
+claimed to have been verified by an offline check.
+
+Historical integrity exits 0 for consistent records, 1 for contradictions and
+2 for missing evidence/history. Source applicability compares the recorded
+implementation and build scope with the requested committed target; it does
+not rerun or requalify the compiler. A passing integrity check can describe
+an unsupported workload with zero successful native cells. Keep verification
+and recalculated summary outputs outside the immutable capture directory.

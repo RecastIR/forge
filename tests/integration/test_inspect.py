@@ -381,7 +381,7 @@ class CLI(Case):
                     "inspect": ["--help", "--format", "--strict", "--verbose", "--dll-path"],
                     "analyze": ["--help", "--format", "--strict", "--functions"],
                     "lift": ["--help", "--rva", "--executable", "--output", "--signature", "--runtime", "--checked-memory",
-                             "--diagnostics-format"]}
+                             "--profile", "--diagnostics-format"]}
         for name, expected in commands.items():
             with self.subTest(command=name):
                 args = [name] if name else []
