@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <map>
 #include <new>
 #include <unistd.h>
@@ -739,6 +740,345 @@ namespace {
                 state == FORGE_RT_PROCESS_EXITED);
         REQUIRE(forge_rt_process_destroy(process) == FORGE_RT_OK);
     }
+
+    // The precedence image. Page 1 is RW, page 2 read-only, page 3 RW on its second half
+    // only, page 4 committed RW without a row, page 5 RW, and page 6 one sealed read-only byte
+    // in RW storage. Every row lends one zero-initialized writable template filled with 0xa5.
+    constexpr uint64_t readOnlyPage = imageBase + 2 * page, partialPage = imageBase + 3 * page;
+    constexpr uint64_t omittedPage = imageBase + 4 * page, sealedPage = imageBase + 6 * page;
+
+    void runPrecedenceImage(void (*entry)(forge_rt_execution *)) {
+        constexpr auto rw = FORGE_RT_READ | FORGE_RT_WRITE;
+        constexpr uint64_t storage = 5 * page;
+        std::array<uint8_t, storage> initial;
+        initial.fill(0xa5);
+        const forge_rt_fragment fragment{0, storage, initial.data()};
+        const forge_rt_backing backing{storage, nullptr, &fragment, 1};
+        constexpr forge_rt_import imports[]{{"msvcrt.dll", "__getmainargs"}};
+        const forge_rt_region_template rows[]{
+            {imageBase + page, page, 0, 0, rw},
+            {readOnlyPage, page, 0, page, FORGE_RT_READ},
+            {partialPage + page / 2, page / 2, 0, 2 * page + page / 2, rw},
+            {imageBase + 5 * page, page, 0, 3 * page, rw},
+            {sealedPage, 1, 0, 4 * page, FORGE_RT_READ}};
+        const forge_rt_section_protection sections[]{
+            {page, page, rw}, {2 * page, page, FORGE_RT_READ}, {3 * page, 4 * page, rw}};
+        const forge_rt_artifact descriptor{FORGE_RT_PROTECTION_ARTIFACT_VERSION,
+                                           imageBase,
+                                           7 * page,
+                                           0,
+                                           0,
+                                           &backing,
+                                           1,
+                                           rows,
+                                           std::size(rows),
+                                           imports,
+                                           std::size(imports),
+                                           entry};
+        const forge_rt_protection_artifact artifact{
+            {{{{descriptor, "precedence.exe"}, nullptr, 0}, nullptr, 0}, 3},
+            sections,
+            std::size(sections)};
+        forge_rt_process *process = nullptr;
+        REQUIRE(forge_rt_process_create(FORGE_RT_ABI_VERSION, &process) == FORGE_RT_OK);
+        REQUIRE(forge_rt_process_register(process, &artifact.pe.functions.crt.named.artifact) ==
+                FORGE_RT_OK);
+        forge_rt_process_result result{};
+        REQUIRE(forge_rt_process_run(process, nullptr, &result) == FORGE_RT_OK &&
+                result.value == 42);
+        REQUIRE(forge_rt_process_destroy(process) == FORGE_RT_OK);
+    }
+
+    // Every authoritative record a guest operation could change. Take it while allocation is
+    // permitted.
+    struct MemoryState {
+        std::vector<std::array<uint64_t, 5>> runs;
+        std::vector<std::array<uint64_t, 3>> realized, omitted;
+        std::vector<uint64_t> allocations, backings, views;
+
+        bool operator==(const MemoryState &) const = default;
+    };
+
+    MemoryState memoryState(const forge_rt_instance &instance) {
+        const auto &space = instance.addressSpace;
+        MemoryState state{{}, {}, {}, identities(space), {}, {}};
+
+        for (const auto &run : space.pageRuns()) {
+            state.runs.push_back({run.first, run.last, run.allocation.value,
+                                  static_cast<uint64_t>(run.state.commitment),
+                                  run.state.permissions});
+        }
+
+        for (const auto &range : space.realizedRanges()) {
+            state.realized.push_back({range.backing.value, range.first, range.last});
+        }
+
+        for (const auto &pages : space.omittedRealizations()) {
+            state.omitted.push_back({pages.allocation.value, pages.first, pages.last});
+        }
+
+        for (const auto &backing : space.backings()) {
+            state.backings.push_back(backing.id.value);
+        }
+
+        for (const auto &view : space.views()) {
+            state.views.push_back(view.start);
+        }
+
+        return state;
+    }
+
+    // Guest bytes read after the operation under test, with allocation permitted.
+    template <size_t size>
+    std::array<uint8_t, size> guestBytes(forge_rt_execution *execution, uint64_t address) {
+        forge_rt_invocation_token token{};
+        forge_rt_memory_fault fault{};
+        std::array<uint8_t, size> bytes{};
+        REQUIRE(forge_rt_current_invocation(execution->instance, execution->thread, &token) ==
+                FORGE_RT_OK);
+        REQUIRE(forge_rt_read_guest(execution->instance, execution->thread, token, address, size,
+                                    bytes.data(), size, &fault) == FORGE_RT_OK);
+        return bytes;
+    }
+
+    template <size_t size> bool pristine(const std::array<uint8_t, size> &bytes) {
+        return std::ranges::all_of(bytes, [](auto byte) { return byte == 0xa5; });
+    }
+
+    bool sameFault(const forge_rt_memory_fault &left, const forge_rt_memory_fault &right) {
+        return left.address == right.address && left.access == right.access &&
+               left.reason == right.reason;
+    }
+
+    // An inaccessible later byte keeps its fault when staging the realization of an earlier
+    // pristine byte could not allocate. A fully accessible write still reports exhaustion.
+    void checkedWritePrecedence(forge_rt_execution *execution) {
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        forge_rt_invocation_token token{};
+        REQUIRE(forge_rt_current_invocation(instance, thread, &token) == FORGE_RT_OK);
+        const std::array<uint8_t, 8> value{1, 2, 3, 4, 5, 6, 7, 8};
+        constexpr auto crossing = readOnlyPage - 4;
+        const auto write = [&](uint64_t address, uint64_t size, forge_rt_memory_fault &fault,
+                               bool rejected) {
+            rejectAllocations = rejected;
+            const auto status = forge_rt_write_guest(instance, thread, token, address, size,
+                                                     value.data(), value.size(), &fault);
+            rejectAllocations = false;
+            return status;
+        };
+        const auto before = memoryState(*instance);
+
+        forge_rt_memory_fault ordinary{}, rejected{};
+        REQUIRE(write(crossing, 8, ordinary, false) == FORGE_RT_GUEST_FAULT);
+        REQUIRE(ordinary.address == readOnlyPage && ordinary.access == FORGE_RT_WRITE &&
+                ordinary.reason == FORGE_RT_FAULT_PERMISSION);
+        REQUIRE(write(crossing, 8, rejected, true) == FORGE_RT_GUEST_FAULT);
+        REQUIRE(sameFault(rejected, ordinary));
+        REQUIRE(memoryState(*instance) == before && pristine(guestBytes<8>(execution, crossing)));
+
+        forge_rt_memory_fault exhausted{};
+        REQUIRE(write(crossing - 4, 8, exhausted, true) == FORGE_RT_RESOURCE_EXHAUSTED);
+        REQUIRE(memoryState(*instance) == before && pristine(guestBytes<8>(execution, crossing)));
+
+        REQUIRE(write(crossing - 4, 8, exhausted, false) == FORGE_RT_OK);
+        REQUIRE(guestBytes<8>(execution, crossing - 4) == value);
+        auto expected = before;
+        const auto &backing = instance->addressSpace.backings().front();
+        expected.realized = {{backing.id.value, 0, page - 1}};
+        REQUIRE(memoryState(*instance) == expected);
+        returnToHost(execution);
+    }
+
+    // A multi-output service admits every output before staging any realization.
+    void mainArgsPrecedence(forge_rt_execution *execution) {
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        constexpr auto count = FORGE_RT_STACK_BASE + 160;
+        constexpr auto argv = imageBase + page;
+        int32_t result = 71;
+        const auto invoke = [&](forge_rt_memory_fault &fault, bool rejected) {
+            rejectAllocations = rejected;
+            const auto status = forge_rt_msvcrt_getmainargs(instance, thread, count, argv,
+                                                            readOnlyPage, 0, 0, &result, &fault);
+            rejectAllocations = false;
+            return status;
+        };
+        const auto before = memoryState(*instance);
+        const auto blocks = instance->heap.size();
+
+        forge_rt_memory_fault ordinary{}, rejected{};
+        REQUIRE(invoke(ordinary, false) == FORGE_RT_GUEST_FAULT);
+        REQUIRE(ordinary.address == readOnlyPage && ordinary.access == FORGE_RT_WRITE &&
+                ordinary.reason == FORGE_RT_FAULT_PERMISSION);
+        REQUIRE(invoke(rejected, true) == FORGE_RT_GUEST_FAULT && sameFault(rejected, ordinary));
+        REQUIRE(result == 71 && instance->heap.size() == blocks);
+        REQUIRE(memoryState(*instance) == before && pristine(guestBytes<8>(execution, argv)));
+        REQUIRE(execution->stackMarks[160] == FORGE_RT_MARK_UNINITIALIZED);
+        returnToHost(execution);
+    }
+
+    // Output probes that discard their prefix keep their result when staging that prefix
+    // could not allocate.
+    void probePrecedence(forge_rt_execution *execution) {
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        REQUIRE(forge_rt_set_last_error(instance, thread, 73) == FORGE_RT_OK);
+        const auto before = memoryState(*instance);
+        // A pristine prefix, then a page start in the sealed row. A probe that starts in the
+        // partial row and reaches the omitted page inside the 48 result bytes.
+        constexpr std::array<std::pair<uint64_t, uint64_t>, 2> outputs{
+            {{sealedPage - 48, 49}, {omittedPage - 40, 48}}};
+
+        for (const auto &[output, length] : outputs) {
+            for (const bool rejected : {false, true}) {
+                uint64_t result = UINT64_MAX;
+                forge_rt_memory_fault fault{};
+                rejectAllocations = rejected;
+                const auto status = forge_rt_virtual_query(instance, thread, imageBase, output,
+                                                           length, &result, &fault);
+                rejectAllocations = false;
+                REQUIRE(status == FORGE_RT_UNSUPPORTED_MEMORY_QUERY && result == UINT64_MAX);
+                uint32_t error{};
+                REQUIRE(forge_rt_get_last_error(instance, thread, &error) == FORGE_RT_OK &&
+                        error == 73);
+                REQUIRE(memoryState(*instance) == before);
+            }
+        }
+
+        returnToHost(execution);
+    }
+
+    // One attempt of the mixed materialized and omitted query, in a fresh occurrence.
+    struct MixedQuery {
+        unsigned ordinal = 0; // The allocation to fail, or zero.
+        uint64_t target = partialPage;
+        bool failed = false;
+        unsigned allocations = 0; // Allocations the call made, when nothing was failed.
+    };
+
+    thread_local MixedQuery *mixedQuery = nullptr;
+    thread_local bool countAllocations = false;
+    thread_local unsigned countedAllocations = 0;
+
+    // The result bytes lie in the materialized second half of page 3. The 49-byte span probes
+    // the start of page 4, which has no row.
+    void mixedOmittedQuery(forge_rt_execution *execution) {
+        using forge::runtime::PageAccess;
+        auto &attempt = *mixedQuery;
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        const auto &space = instance->addressSpace;
+        constexpr auto output = omittedPage - 48;
+        REQUIRE(space.realizedRanges().empty() && space.omittedRealizations().empty());
+        REQUIRE(forge_rt_set_last_error(instance, thread, 73) == FORGE_RT_OK);
+        const auto before = memoryState(*instance);
+        const auto lastError = [&] {
+            uint32_t error{};
+            REQUIRE(forge_rt_get_last_error(instance, thread, &error) == FORGE_RT_OK);
+            return error;
+        };
+
+        uint64_t result = UINT64_MAX;
+        forge_rt_memory_fault fault{};
+        countedAllocations = 0;
+        countAllocations = true;
+        failingAllocation = attempt.ordinal;
+        const auto status =
+            forge_rt_virtual_query(instance, thread, attempt.target, output, 49, &result, &fault);
+        const auto pending = failingAllocation;
+        failingAllocation = 0;
+        countAllocations = false;
+
+        if (attempt.ordinal != 0 && pending == 0) {
+            // The injected failure was reached. The call published nothing.
+            attempt.failed = true;
+            REQUIRE(status == FORGE_RT_RESOURCE_EXHAUSTED && result == UINT64_MAX);
+            REQUIRE(lastError() == 73 && memoryState(*instance) == before);
+            REQUIRE(pristine(guestBytes<48>(execution, output)));
+            returnToHost(execution);
+            return;
+        }
+
+        attempt.allocations = countedAllocations;
+        REQUIRE(status == FORGE_RT_OK);
+
+        // The probe realized the bytes the partial row places on page 3, and page 4 as an
+        // omitted page. Page 5 and every record stay as they were.
+        const auto &views = space.views();
+        const auto partial =
+            std::ranges::find(views, partialPage + page / 2, &forge::runtime::View::start);
+        REQUIRE(partial != views.end());
+        auto expected = before;
+        expected.realized = {
+            {partial->backing.value, partial->offset, partial->offset + page / 2 - 1}};
+        expected.omitted = {
+            {space.allocationAt(omittedPage)->id.value, omittedPage, omittedPage + page - 1}};
+        REQUIRE(memoryState(*instance) == expected);
+
+        if (attempt.target == partialPage) {
+            // The staged probe made pages 3 and 4 one private region for this same call.
+            REQUIRE(result == 48 && lastError() == 73);
+            std::array<uint8_t, 48> information{};
+            const auto store = [&](size_t offset, auto value) {
+                std::memcpy(information.data() + offset, &value, sizeof(value));
+            };
+            store(0, partialPage);
+            store(8, imageBase);
+            store(16, uint32_t{0x80});
+            store(24, 2 * page);
+            store(32, uint32_t{0x1000});
+            store(36, uint32_t{4});
+            store(40, uint32_t{0x1000000});
+            REQUIRE(guestBytes<48>(execution, output) == information);
+            const auto region = forge::runtime::queryImageRegion(space, partialPage);
+            REQUIRE(region && region->access == PageAccess::ReadWrite && region->size == 2 * page);
+        } else {
+            // The invalid target fails after the probes, and still publishes their prefix.
+            REQUIRE(result == 0 && lastError() == 87);
+            REQUIRE(pristine(guestBytes<48>(execution, output)));
+        }
+
+        // Omitted native bytes stay inaccessible, and the pristine page stays pristine.
+        forge_rt_invocation_token token{};
+        REQUIRE(forge_rt_current_invocation(instance, thread, &token) == FORGE_RT_OK);
+        uint32_t word = 7;
+        REQUIRE(forge_rt_read_guest(instance, thread, token, omittedPage, 4, &word, 4, &fault) ==
+                    FORGE_RT_GUEST_FAULT &&
+                fault.address == omittedPage && fault.reason == FORGE_RT_FAULT_UNMAPPED);
+        REQUIRE(forge_rt_write_guest(instance, thread, token, omittedPage, 4, &word, 4, &fault) ==
+                    FORGE_RT_GUEST_FAULT &&
+                fault.address == omittedPage && fault.reason == FORGE_RT_FAULT_UNMAPPED);
+        const auto clean = forge::runtime::queryImageRegion(space, imageBase + 5 * page);
+        REQUIRE(clean && clean->access == PageAccess::ImageCopy);
+        returnToHost(execution);
+    }
+
+    MixedQuery runMixedQuery(MixedQuery attempt) {
+        mixedQuery = &attempt;
+        runPrecedenceImage(mixedOmittedQuery);
+        mixedQuery = nullptr;
+        return attempt;
+    }
+
+    // Fail each allocation of the successful call in turn, each in a fresh occurrence, so that
+    // capacity retained by an earlier attempt cannot skip an injection point.
+    void checkMixedOmittedQuery() {
+        const auto reference = runMixedQuery({});
+        REQUIRE(reference.allocations > 0);
+        unsigned ordinal = 1;
+
+        for (;; ++ordinal) {
+            const auto attempt = runMixedQuery({ordinal});
+
+            if (!attempt.failed) {
+                break;
+            }
+        }
+
+        REQUIRE(ordinal == reference.allocations + 1);
+        runMixedQuery({0, UINT64_MAX});
+    }
 } // namespace
 
 void *operator new(std::size_t size) {
@@ -749,6 +1089,10 @@ void *operator new(std::size_t size) {
     if (failingAllocation != 0) {
         --failingAllocation;
         counted = failingAllocation == 0;
+    }
+
+    if (countAllocations) {
+        ++countedAllocations;
     }
 
     if (!rejectAllocations && !published && !grown && !counted) {
@@ -779,6 +1123,13 @@ int main() {
     constexpr auto aboveStack = FORGE_RT_STACK_BASE + FORGE_RT_STACK_SIZE;
     checkProtectionAllocation(startupOutputs<true>, aboveStack);
     checkProtectionAllocation(startupOutputs<false>, aboveStack);
+
+    // Validation precedes every allocation of a checked transfer, a multi-output service and
+    // a discarded output probe.
+    runPrecedenceImage(checkedWritePrecedence);
+    runPrecedenceImage(mainArgsPrecedence);
+    runPrecedenceImage(probePrecedence);
+    checkMixedOmittedQuery();
 
     // Failed publications consume no identity and move no heap placement.
     REQUIRE(admitHostImage(true) == admitHostImage(false));
