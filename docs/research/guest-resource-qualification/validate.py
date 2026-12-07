@@ -26,6 +26,9 @@ from evidence_revisions import (APPLICABILITY_SCOPE, History, MissingEvidence, O
 SPEC = importlib.util.spec_from_file_location("io1a_capture_validation", HERE / "capture.py")
 CAPTURE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CAPTURE)
+SEMANTIC_SPEC = importlib.util.spec_from_file_location("io1a_semantic_validation", HERE / "semantics.py")
+SEMANTICS = importlib.util.module_from_spec(SEMANTIC_SPEC)
+SEMANTIC_SPEC.loader.exec_module(SEMANTICS)
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 SCHEMA_V1 = "forge.guest-resource-qualification.v1"
 SCHEMA_V2 = "forge.guest-resource-qualification.v2"
@@ -54,6 +57,17 @@ def invalid_constant(value):
 
 def parse(raw):
     return json.loads(raw, object_pairs_hook=unique_object, parse_constant=invalid_constant)
+
+
+def same_json(left, right):
+    """Compare JSON trees without Python's bool/int/float equality coercion."""
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(same_json(value, right[key]) for key, value in left.items())
+    if isinstance(left, list):
+        return len(left) == len(right) and all(same_json(a, b) for a, b in zip(left, right))
+    return left == right
 
 
 def digest(value, label):
@@ -293,8 +307,10 @@ class Validator:
                         if passed or index != len(commands) - 1:
                             raise
                     else:
+                        SEMANTICS.validate_rows(rows, receipt, fixture, expected)
                         observed.extend({**item, "fixture": fixture} for item in rows)
-        require(receipt.get("observations", []) == observed, "normalized observations disagree with successful raw execution")
+        require(same_json(receipt.get("observations", []), observed),
+                "normalized observations disagree with successful raw execution")
         return lookup
 
     def capture(self, entry, baseline, raw=None):
@@ -451,6 +467,16 @@ def self_check(validator, baseline, entry):
                      if basename(value) in {"posix.c", "windows.c"})
         command["argv"][index] = "/unrecorded/" + basename(command["argv"][index])
 
+    def change_normalized_fact(item, name, field, value):
+        row = next(row for row in item["observations"] if row["fixture"] == "native" and row["name"] == name)
+        row["facts"][field] = value
+
+    normalization_controls = {
+        "normalized-only-boolean-as-integer": lambda item: change_normalized_fact(
+            item, "independent-open", "same_filesystem_object", 1),
+        "normalized-only-integer-as-float": lambda item: change_normalized_fact(
+            item, "duplicate-position", "original_byte", 97.0),
+    }
     controls = {
         "receipt-schema-disagrees-with-producer": lambda item: item.update(
             schema=SCHEMA_V2 if item["schema"] == SCHEMA_V1 else SCHEMA_V1),
@@ -463,6 +489,7 @@ def self_check(validator, baseline, entry):
         "unrecorded-full-source-path": change_source,
         "compiler-disconnected-from-probe": lambda item: next(row for row in item["commands"] if row["label"] == "native-compile")["argv"].__setitem__(0, "/unrecorded/compiler"),
         "later-sanitizer-disabling-override": lambda item: next(row for row in item["commands"] if row["label"] == "native-compile")["argv"].append("-fno-sanitize=all"),
+        **normalization_controls,
     }
     if original["schema"] == SCHEMA_V2 and original["host"]["system"] == "Darwin":
         def remove_sysroot(item):
@@ -489,7 +516,10 @@ def self_check(validator, baseline, entry):
         amended_entry = {**entry, "receipt_sha256": sha256(raw)}
         try:
             validator.capture(amended_entry, baseline, raw)
-        except ValueError:
+        except ValueError as error:
+            if label in normalization_controls:
+                require(str(error) == "normalized observations disagree with successful raw execution",
+                        f"normalized-type control failed before comparison: {label}: {error}")
             detected.append(label)
         else:
             raise ValueError(f"negative control falsely passed: {label}")
@@ -502,6 +532,114 @@ def self_check(validator, baseline, entry):
     else:
         raise ValueError("negative control falsely passed: missing receipt")
     return detected
+
+
+def semantic_self_check(validator, baseline, entry):
+    """Change both copies of a fact so only semantic checking can reject it."""
+    original = parse(validator.load(entry["receipt"]))
+    windows = original["host"]["system"] == "Windows"
+    remove = object()
+    mapping_fact = ("view_survived_file_and_mapping_handle_close" if windows else
+                    "readable_after_last_file_descriptor_close")
+    controls = [
+        ("semantic-duplicate-position-wrong", "native", "duplicate-position", {"duplicate_byte": 97}),
+        ("semantic-independent-identity-contradiction", "native", "independent-open", {"same_filesystem_object": False}),
+        ("semantic-close-survivor-wrong", "native", "close-one-reference", {"remaining_byte": 0}),
+        ("semantic-mapping-lifetime-contradiction", "native", "mapping-after-close", {mapping_fact: False}),
+        ("semantic-pipe-final-writer-wrong", "native", "pipe-final-writer-eof",
+         {"after_error": 0} if windows else {"after_final_close": "would-block"}),
+        ("semantic-process-exit-wrong", "native", "native-process-retirement", {"child_exit": 0}),
+        ("semantic-committed-write-lost", "native", "native-process-retirement", {"committed_write_survived": False}),
+        ("semantic-missing-fact", "native", "duplicate-position", {"original_byte": remove}),
+        ("semantic-wrong-boolean-type", "native", "independent-open", {"same_filesystem_object": 1}),
+        ("semantic-wrong-integer-type", "native", "duplicate-position", {"original_byte": 97.0}),
+        ("semantic-extra-fact", "native", "duplicate-position", {"unrecorded_fact": True}),
+        ("semantic-retention-contradiction", "model", "model-retained-reference", {"destroyed_after_operation_release": False}),
+        ("semantic-retained-authority-contradiction", "model", "model-retained-reference", {"retained_original_authority": False}),
+        ("semantic-reused-id-control-missing", "model", "model-raw-id-negative-control",
+         {"unsafe_fresh_lookup_reassociated_with_replacement": False}),
+        ("semantic-publication-rollback-contradiction", "model", "model-publication-rollback",
+         {"unpublished_owner_destroyed_once": False}),
+    ]
+    if windows:
+        controls += [
+            ("semantic-reduced-access-wrong", "native", "reduced-file-rights", {"write_error": 0}),
+            ("semantic-handle-type-confusion-admitted", "native", "closed-null-pseudo-wrong-type", {"wrong_type_error": 0}),
+            ("semantic-reuse-count-out-of-range", "native", "handle-reuse-observation", {"equal_value_observations": 1025}),
+            ("semantic-reuse-count-wrong-type", "native", "handle-reuse-observation", {"equal_value_observations": True}),
+            ("semantic-event-lifetime-lost", "native", "event-after-original-close", {"duplicate_signaled": False}),
+            ("semantic-crt-transfer-contradiction", "native", "ucrt-handle-transfer", {"fclose_closed_original": False}),
+            ("semantic-socket-projection-contradiction", "native", "winsock-specific-close",
+             {"query_return": 0, "query_error_if_failed": 10038, "query_type_if_succeeded": 1}),
+            ("semantic-socket-close-contradiction", "native", "winsock-specific-close", {"closesocket_succeeded": False}),
+            ("semantic-duplicate-source-lost", "native", "failed-duplication-preserves-source", {"source_valid": False}),
+            ("semantic-duplicate-error-width", "native", "failed-duplication-preserves-source", {"duplication_error": -1}),
+        ]
+    else:
+        controls += [
+            ("semantic-native-id-reassociation", "native", "native-number-replacement", {"replacement_byte": 65}),
+            ("semantic-shared-status-contradiction", "native", "shared-status-local-descriptor-flags", {"nonblocking_shared": False}),
+            ("semantic-descriptor-local-flags-shared", "native", "shared-status-local-descriptor-flags", {"close_on_exec_shared": True}),
+            ("semantic-crt-transfer-contradiction", "native", "posix-fdopen-ownership", {"fclose_closed_supplied_descriptor": False}),
+            ("semantic-native-socket-eof-missing", "native", "native-socket-final-close", {"last_close_delivered_eof": False}),
+            ("semantic-acquisition-rollback-incomplete", "native", "native-limit-and-rollback", {"staged_duplicate_closed": False}),
+            ("semantic-resource-limit-wrong", "native", "native-limit-and-rollback", {"limit_failure": "ENFILE"}),
+        ]
+
+    def altered_facts(fixture, name, changes):
+        altered = copy.deepcopy(original)
+        command = next(row for row in altered["commands"] if row["label"] == fixture + "-execute")
+        rows = [parse(line) for line in command["stdout"].splitlines() if line.strip()]
+        matches = [row for row in rows if row["name"] == name]
+        require(len(matches) == 1, f"semantic control lacks unique raw scenario: {name}")
+        facts = matches[0]["facts"]
+        for key, value in changes.items():
+            if value is remove:
+                del facts[key]
+            else:
+                facts[key] = value
+        command["stdout"] = "".join(json.dumps(row, sort_keys=True) + "\n" for row in rows)
+        normalized = [row for row in altered["observations"] if row["fixture"] == fixture and row["name"] == name]
+        require(len(normalized) == 1, f"semantic control lacks unique normalized scenario: {name}")
+        normalized[0]["facts"] = copy.deepcopy(facts)
+        raw = json.dumps(altered).encode()
+        return raw, {**entry, "receipt_sha256": sha256(raw)}
+
+    detected = []
+    for label, fixture, name, changes in controls:
+        raw, amended = altered_facts(fixture, name, changes)
+        try:
+            validator.capture(amended, baseline, raw)
+        except ValueError as error:
+            require(str(error).startswith("semantic evidence:"),
+                    f"semantic control failed before its fact predicate: {label}: {error}")
+            detected.append(label)
+        else:
+            raise ValueError(f"coordinated fact corruption falsely passed: {label}")
+
+    accepted = []
+    if windows:
+        observed = {row["name"]: row["facts"] for row in original["observations"] if row["fixture"] == "native"}
+        reuse = observed["handle-reuse-observation"]
+        socket = observed["winsock-specific-close"]
+        variable_controls = [
+            ("characterization-alternate-handle-reuse-count", "handle-reuse-observation",
+             {"equal_value_observations": (reuse["equal_value_observations"] + 1) % (reuse["attempts"] + 1)}),
+            ("characterization-alternate-socket-success", "winsock-specific-close",
+             {"query_return": 0, "query_error_if_failed": 0,
+              "query_type_if_succeeded": 2 if socket["query_return"] == 0 and socket["query_type_if_succeeded"] == 1 else 1}),
+            ("characterization-alternate-socket-error", "winsock-specific-close",
+             {"query_return": -1, "query_error_if_failed": 10022 if socket["query_error_if_failed"] != 10022 else 10038,
+              "query_type_if_succeeded": 0}),
+            ("characterization-duplicate-error-not-fixed", "failed-duplication-preserves-source",
+             {"duplication_error": 5 if observed["failed-duplication-preserves-source"]["duplication_error"] != 5 else 87}),
+        ]
+        for label, name, changes in variable_controls:
+            raw, amended = altered_facts("native", name, changes)
+            result, _ = validator.capture(amended, baseline, raw)
+            require(result["qualified_at_recorded_revision"], f"valid characterization was rejected: {label}")
+            accepted.append(label)
+    return {"negative_controls_detected": detected, "characterization_controls_accepted": accepted}
 
 
 def main():
@@ -529,6 +667,8 @@ def main():
             profiles = set()
             self_checks = []
             aggregate = []
+            semantic_aggregate = []
+            characterizations = []
             for entry, (result, _) in zip(entries, checked):
                 if not result["qualified_at_recorded_revision"]:
                     continue
@@ -537,14 +677,22 @@ def main():
                     continue
                 profiles.add(profile)
                 controls = self_check(validator, baseline, entry)
+                semantic_controls = semantic_self_check(validator, baseline, entry)
+                controls.extend(semantic_controls["negative_controls_detected"])
                 self_checks.append({"capture": entry["name"], "schema": result["schema"],
                                     "system": result["system"], "sanitized": result["sanitized"],
-                                    "negative_controls_detected": controls})
+                                    "negative_controls_detected": controls,
+                                    "semantic_negative_controls_detected": semantic_controls["negative_controls_detected"],
+                                    "characterization_controls_accepted": semantic_controls["characterization_controls_accepted"]})
                 aggregate.extend(name for name in controls if name not in aggregate)
+                semantic_aggregate.extend(name for name in semantic_controls["negative_controls_detected"] if name not in semantic_aggregate)
+                characterizations.extend(name for name in semantic_controls["characterization_controls_accepted"] if name not in characterizations)
             if not self_checks:
                 raise MissingEvidence("self-check requires one passing committed capture")
             output["self_checks"] = self_checks
             output["negative_controls_detected"] = aggregate
+            output["semantic_negative_controls_detected"] = semantic_aggregate
+            output["characterization_controls_accepted"] = characterizations
         if args.operation == "applicability":
             output["scope"] = APPLICABILITY_SCOPE
             output["applicability"] = [compare(validator.history, observation, args.revision)

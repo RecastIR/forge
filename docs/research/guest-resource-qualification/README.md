@@ -1,4 +1,4 @@
-# IO.1a resource qualification fixtures
+# IO.1a resource qualification fixtures and IO.1a.1 corrections
 
 These are original, standalone native reference fixtures and a small ownership
 model. They do not link Forge, execute a translated guest, qualify a production
@@ -9,6 +9,13 @@ one active managed execution chain **per process occurrence**.
 The canonical architectural decisions remain in the
 [IO.1a research report](../guest-resource-architecture.md). This directory
 supplies the reproducible questions, observations and limitations.
+
+IO.1a.1 begins at PR #61 head
+`ef6d7d05827c402c8f3d281df5b24575ee06d2f6`. It preserves the original source-audit
+baseline and every historical v1/v2 receipt. The additions are validator-only
+semantic checks and an independent lifecycle model with a separate producer
+scope. Neither addition relabels the old observations or changes supported
+guest behavior.
 
 ## Experiments
 
@@ -131,7 +138,7 @@ continue to match the original downloaded bytes.
 
 This closes the native-reference obligation IO-V01 for the bounded scenarios
 actually listed above. It does not close the future-consumer obligations
-IO-V02–IO-V12 or qualify a Forge implementation of the proposed handle table.
+IO-V02–IO-V13 or qualify a Forge implementation of the proposed handle table.
 
 ### Preserved failed attempts
 
@@ -263,11 +270,15 @@ qualification. On the evidence-publication revision, the five v2 profiles from
 `80fda348d65009ccc80e17779408183e2ecdd51e` have unchanged producer/helper scope;
 earlier v1 attempts report changed scope because the capture harness was corrected.
 
-`historical --require-native --self-check` passed with eight successful
-schema/platform/instrumentation profiles. Six Windows/Linux profiles each
-detected ten controls; the two Darwin v2 profiles each detected fourteen.
+After IO.1a.1 semantic validation, `historical --require-native --self-check`
+passed with eight successful schema/platform/instrumentation profiles. Each
+Windows profile detected 37 corruptions (12 provenance/command/normalization and 25 semantic);
+each Linux profile detected 34 (12 and 22); each Darwin v2 profile detected 38
+(16 and 22). The combined set contains 47 distinct negative controls. Each
+Windows profile also accepted four deliberately varied characterization cases.
 Historical failures remained failed, and the checkout rejection remained
-excluded from qualification and applicability.
+excluded from qualification and applicability. These control mutations are
+validator tests, not new native executions or changes to retained observations.
 
 Exit 0 means the requested integrity operation passed. Exit 1 identifies
 contradictory evidence or an unsatisfied requested qualification requirement.
@@ -285,12 +296,15 @@ library token, output/execution paths and architecture-probe inputs. A later
 `-fno-sanitize=all` argument therefore cannot pass merely because an earlier
 sanitizer flag is present.
 
-The ten common `--self-check` controls alter in-memory copies of a valid receipt
+The twelve common provenance/command/normalization `--self-check` controls alter in-memory copies of a valid receipt
 and recompute its outer digest. They must reject a schema differing from its
 historical producer, a wrong requested revision, changed
 source digest, missing normalized row, duplicate raw rows, a failed process
 misreported as success, an unrecorded full source path, a compiler disconnected
-from its identity probe, and a later sanitizer-disabling override. A separate
+from its identity probe, and a later sanitizer-disabling override. Two controls
+change only a normalized fact's type (`true` to `1`, or `97` to `97.0`), leaving
+the raw stdout valid; they must fail specifically at the type-strict recursive
+raw/normalized comparison. A separate
 missing-receipt control must classify the evidence as incomplete. These controls
 test evidence rejection; they are not additional resource-semantic experiments.
 For Darwin v2, four more controls remove the sysroot, disconnect its compiler
@@ -298,6 +312,121 @@ operand from the lookup, alter the normalized SDK path, or inject multiple SDK
 lookup lines. The command selects one successful receipt per schema, native
 system and instrumentation profile, reporting per-capture `self_checks` and the
 deduplicated aggregate `negative_controls_detected`.
+
+### Scenario-specific semantic audit
+
+[`semantics.py`](semantics.py) validates the contents of every successful raw
+observation, before comparing it with the normalized observations. A matching
+receipt digest, zero process exit, `passed: true`, and agreement between two
+copies of a contradictory fact are insufficient. The semantic contract checks
+the exact row and fact fields, exact JSON types, deterministic values and the
+relationships the fixture actually recorded.
+
+Contract selection follows historical Git/source/schema verification. These
+are the audited producer bytes; the successful v1 and v2 captures use the same
+native/model fixtures:
+
+| Fixture | SHA-256 | Audited inventory |
+| --- | --- | --- |
+| [`windows.c`](windows.c) | `4b87370379190bc939e70b9cc78c1f717988f0d137375725a1b7595937e56097` | 13 native Windows observations; schemas v1/v2, normal MSVC profile |
+| [`posix.c`](posix.c) | `6305e3322010ac8ef06cccd8fd2d43747c7d56ee6318a8aa47d8a5bc7b74c918` | 11 POSIX observations; Linux and Darwin, normal and ASan/UBSan profiles |
+| [`retention.cpp`](retention.cpp) | `22d53fd25656c0ed8a6a5189cab601ccf66973e55f74d5c6f298dde5b997aa0f` | 3 model observations on each admitted platform/profile |
+
+An unknown executed-fixture digest requires a new semantic audit and produces
+an incomplete-evidence result. It cannot inherit these predicates merely by
+printing familiar scenario names. Earlier failed compilations and the rejected
+checkout contain no successful fixture execution and receive no semantic pass.
+The validator and its new helper are not added to the six-file historical
+capture scope; no old producer, receipt, expected result or native binary was
+changed to implement these checks.
+
+The tables below are the complete fact inventory. Named keys are required and
+extra keys are rejected. `true`/`false` mean JSON booleans, numeric literals mean
+JSON integers, and quoted words mean JSON strings. JSON `1` does not satisfy a
+boolean predicate, and `97.0` does not satisfy an integer predicate even though
+Python considers it numerically equal to `97`. `int32`/`uint32` denote JSON
+integers bounded to those native widths. Normal and sanitizer runs must satisfy
+the same facts; instrumentation never selects weaker semantic predicates.
+
+| ID and native observation | Windows fact predicate | POSIX fact predicate | What the historical fields do not establish |
+| --- | --- | --- | --- |
+| IO-R01 `duplicate-position` | `original_byte=97`, `duplicate_byte=98` | Same | No general file-position trace or overlapped-I/O result. |
+| IO-R02 `independent-open` | `same_filesystem_object=true`, `shared_position=2`, `independent_first_byte=97` | `same_filesystem_object=true`, `shared_position=2`, `independent_position=1` | Actual volume/file-index or device/inode values are not retained. The POSIX independent position is the producer's summary of its one-byte read, not a separately logged seek result. |
+| IO-R03 `close-one-reference` | `remaining_byte=99` | Same | No count of all native object references or pending operations. |
+| IO-R04 `reduced-file-rights` | `read_succeeded=true`, `write_error=5` | No observation | The successful byte was asserted in the fixture but is not a separate receipt field; no general rights-amplification rule is tested. |
+| IO-R05 `closed-null-pseudo-wrong-type` | `closed_error=6`, `null_error=6`, `wrong_type_error=6`, `pseudo_context_valid=true` | No observation | Raw handle values and a complete pseudo-handle/sentinel family are not recorded. |
+| IO-R06 `handle-reuse-observation` / `native-number-replacement` | `attempts=1024`, `reuse_is_required=false`, integer `0 <= equal_value_observations <= attempts` | `replacement_byte=66`, `retained_byte=65`, `forced_by_dup2=true` | Windows reuse count is intentionally variable. Forced POSIX descriptor replacement is not a Windows handle-allocation policy. |
+| IO-R07 `mapping-after-close` | `view_survived_file_and_mapping_handle_close=true` | `readable_after_last_file_descriptor_close=true` | Mapped bytes and internal mapping/reference counts are not retained as separate facts; no writeback or truncation contract. |
+| IO-R08 `pipe-final-writer-eof` | `before_final_close="connected-empty"`, `after_error=109` | `before_final_close="would-block"`, `after_final_close="eof"` | The POSIX errno/return values are summarized, not individually retained; no asynchronous completion contract. |
+| IO-R09 `shared-status-local-descriptor-flags` | No observation | `nonblocking_shared=true`, `close_on_exec_shared=false` | Raw flag masks are not retained. |
+| IO-R10 `event-after-original-close` | `duplicate_signaled=true` | No observation | The zero-time wait result is summarized; there is no close-during-wait experiment. |
+| IO-R11 `ucrt-handle-transfer` / `posix-fdopen-ownership` | `get_osfhandle_borrowed_same_handle=true`, `fclose_closed_original=true`, `dup_survived=true`, `close_closed_duplicate=true` | `fclose_closed_supplied_descriptor=true`, `duplicate_survived=true` | Native handle/descriptor values and the complete buffering sequence are absent; no cross-CRT-occurrence result. |
+| IO-R12 `native-process-retirement` | `child_exit=37`, `exclusive_open_released=true`, `committed_write_survived=true` | `child_exit=37`, `committed_write_survived=true` | POSIX fields do not provide a descriptor leak census. Neither platform supplies Forge retirement phase ordering. |
+| IO-R13 `winsock-specific-close` / `native-socket-final-close` | `closesocket_succeeded=true`, `numeric_reuse_outcome_required=false`; three `int32` query fields with the conditional rules below | `duplicate_survived_close=true`, `last_close_delivered_eof=true` | No guarantee that a closed socket number stays invalid, and no pending-completion or shutdown protocol qualification. |
+| IO-R14 `failed-duplication-preserves-source` / `native-limit-and-rollback` | `source_valid=true`, `close_source_flag=false`, `duplication_error=uint32` without a fixed error value | `limit_failure="EMFILE"`, `retry_succeeded=true`, `staged_duplicate_closed=true` | Windows duplication failure is an aggregate fixture assertion; the return Boolean is not separately recorded and error 87 was not a required result. POSIX acquisition count and a global resource census are absent. |
+| IO-R15 | No native observation; see the model inventory below | No native observation; see the model inventory below | No native Windows concurrency or asynchronous I/O claim follows from the C++ model. |
+
+For Windows IO-R13, the required fields are `query_return`,
+`query_error_if_failed` and `query_type_if_succeeded`, all `int32`. The producer's
+conditional formatting requires `query_error_if_failed=0` whenever
+`query_return != -1`, and `query_type_if_succeeded=0` whenever
+`query_return != 0`. No exact query return, failure code or successful socket
+type is required: the producer deliberately treated the query as observational
+and did not assert its result. An alternate successful query with a zero error
+projection therefore remains admissible. This is the historical producer's
+acceptance rule, not a new `getsockopt` conformance contract: even the usual
+success/failure return-value domain was not an assertion in that producer.
+For IO-R14, `duplication_error` is
+only a recorded DWORD-width value; fixing it to the observed 87 would invent a
+predicate the historical fixture did not impose.
+
+| Model observation | Required facts | Historical limitation |
+| --- | --- | --- |
+| IO-R15 `model-retained-reference` | `retained_original_identity=true`, `retained_original_authority=true`, `destroyed_after_operation_release=true` | These summarize the original C++ object/authority-snapshot assertions. They do not record separate handle cleanup, cancellation, operation admission or destruction phases. |
+| IO-R15 `model-raw-id-negative-control` | `unsafe_fresh_lookup_reassociated_with_replacement=true`, `undefined_memory_access=false` | This is a logical slot-identity comparison, not an executed use-after-free or a Windows race observation. |
+| IO-R14 `model-publication-rollback` | `unpublished_owner_destroyed_once=true`, `replacement_destroyed_once=true` | Destructor-count assertions establish the local model's rejected ownership cleanup, not a production resource publication protocol. |
+
+Most fixtures print fixed fact values only after an aggregate condition succeeds.
+Checking these values detects a receipt that contradicts its producer's
+acceptance contract, including a coordinated alteration of both receipt copies.
+It cannot independently reconstruct native API returns, identities, counters or
+event traces that the producer did not record. It also cannot prove that a
+fully consistent fabricated receipt came from execution; the earlier provenance
+and authentication limits still apply. The independent lifecycle model below
+adds its own evidence rather than retroactively strengthening these fields.
+
+### Coordinated semantic controls
+
+For each semantic rejection control, `--self-check` changes the selected fact in
+**both** raw JSON stdout and normalized `observations`, then recomputes the
+receipt SHA-256. A control succeeds only when the semantic predicate rejects it;
+an earlier digest, source, inventory or raw/normalized mismatch does not count.
+The retained files are never modified.
+
+The controls cover wrong duplicated-position data, contradictory filesystem
+identity, wrong reduced-access outcome, invalid pipe final-writer behavior,
+retention/authority/destruction contradictions, missing/extra fields and wrong
+JSON types. They also challenge surviving references, mappings, invalid-handle
+type checks, event lifetime, native identifier replacement, shared versus local
+descriptor flags, CRT transfer, process exit and committed effects, socket
+projections/EOF, acquisition limits and rollback, and the existing logical
+reassociation control. Windows profiles exercise 25 semantic rejections; POSIX
+profiles exercise 22. Their union contains 31 distinct semantic control names.
+
+Four acceptance controls deliberately vary Windows characterization facts:
+
+- Change the handle reuse count to another integer within the attempt bound.
+- Record an alternate successful socket query with a zero error projection.
+- Record an alternate failed socket query with a zero type projection.
+- Change the recorded duplication error while preserving its DWORD width.
+
+These must remain accepted under the historical predicates. They demonstrate
+that validation does not overfit the single retained reuse count, socket result
+or duplication error. They are in-memory validator controls, not additional
+native observations. Per-profile output names the semantic rejections and
+`characterization_controls_accepted`; aggregate output retains
+`negative_controls_detected` and separately lists
+`semantic_negative_controls_detected` and the accepted characterizations.
 
 The receipt cannot choose its own historical command rules. Validation reads
 the schema declared in the hash-checked producer AST and requires receipt
@@ -311,6 +440,154 @@ independently authenticate that GitHub executed the claimed steps, download or
 rehash expired artifacts, or verify native binary bytes that have not been
 retained. Binary hashes, environment details and raw command output remain
 available in the receipts for inspection.
+
+## Independent IO.1a.1 lifecycle model
+
+[`lifecycle.cpp`](lifecycle.cpp) tests a candidate pending-publication reservation
+without modifying `retention.cpp`, either native API fixture or `capture.py`.
+[`lifecycle.py`](lifecycle.py) captures and validates it separately. Its schema
+`forge.guest-resource-lifecycle.v1` identifies a different model and event-trace
+inventory; it is not a replacement v3 native schema. Both old schemas continue
+to be checked under their original producer contracts.
+
+The model has one two-slot table, one resource incarnation, a storage reference,
+a move-only pending acquisition token and a Boolean target-admission gate.
+Resource metadata uses one illustrative mutex. C++20 barriers deterministically
+order reservation, source removal and publication; there are no sleep-based
+race assumptions. The capture process imposes a 30-second execution timeout.
+Table and counters outlive every reservation/resource, and the fixed schedules
+use only the model's declared valid indices and storage preconditions.
+
+For this candidate, ordinary cleanup eligibility after initial creation is
+`live_handles == 0 && pending_acquisitions == 0`. Reserving increments the
+pending count; commit installs live ownership before decrementing it; rejection
+or abandonment decrements it without publication. An ordinary storage pin does
+not change either count. Closing the target gate rejects a later commit even
+when its earlier reservation protected resource state. The cleanup claim sets a
+monotonic retired flag; final storage destruction follows release of all owners.
+
+| ID | Deterministic scenario | Required observation |
+| --- | --- | --- |
+| IO-L01 | Publish a duplicate, then close source and target | Publication precedes cleanup; the remaining live entry keeps cleanup ineligible |
+| IO-L02 | Reject publication while the source stays live | Reservation and temporary retention end; source close later performs the only cleanup |
+| IO-L03 | Worker reserves; source closes; worker publishes | Zero handles with one pending acquisition defers cleanup; target publication receives ownership before reservation settlement |
+| IO-L04 | Worker reserves; source closes; publication fails | Final abort makes cleanup eligible; no target entry or retained owner remains |
+| IO-L05 | Retain storage, close the last handle, attempt publication without a token | Storage survives semantic cleanup but publication is rejected |
+| IO-L06 | Deliberately incorrect storage-only publication after cleanup | Defined live storage permits the bad insertion; the trace exposes a live handle on a retired resource. Detecting this violation is the negative control's success |
+| IO-L07 | Move an acquisition token, close source, abandon the token | Moved-from token cannot settle it again; scope exit rolls back the only pending acquisition |
+| IO-L08 | Reserve, stop target admission, close source, attempt publication | Target cutoff rejects commit, abort settles ownership and cleanup completes |
+
+Every scenario checks one cleanup, one model-storage destructor and expiration
+of an external weak reference after its owned obligations finish. The raw trace
+records each event with handle/pending counts and semantic retirement state.
+Validation compares exact typed facts and these independently declared expected
+traces, rather than trusting `passed` or matching two copies of an unchecked row.
+Its ten corruption controls recompute receipt hashes; controls for cleanup
+count, Boolean-as-integer, publication order and the negative control also
+change both raw and normalized rows consistently.
+
+This demonstrates the bounded candidate's ownership transitions and the failure
+of storage-only admission. Cleanup and native-owner release are **simulated**
+by model events and the C++ resource destructor: there is no native Windows
+handle, actual OS cleanup hook, cross-process table transfer or Forge runtime.
+The model does not enumerate all schedules, prove lock fairness/progress,
+select production synchronization, or establish `DUPLICATE_CLOSE_SOURCE`,
+invalid output-pointer effects or native close-race outcomes. IO-V13 remains a
+production-consumer gate.
+
+### Recorded model results
+
+Both captures ran on 2026-12-07 at committed producer
+[`757d94396132aa2e3ddf1b669ed12c7ffd48bc53`](https://github.com/RecastIR/forge/commit/757d94396132aa2e3ddf1b669ed12c7ffd48bc53).
+The host was Linux `6.18.64` x86_64, Python `3.12.16`, with Debian G++
+`14.2.0-19`. Each compiled C++20 with warnings treated as errors, conversion
+warnings, debug information and `-pthread`; the exact argument arrays and raw
+output are retained.
+
+| Profile | Result | Retained receipt SHA-256 |
+| --- | --- | --- |
+| Normal, `-O2` | **Passed all 8 scenarios**, exit 0; exact facts and ordered traces validated | [lifecycle-release.json](evidence/lifecycle-release.json): `72034a5f7475ab5f04738831666bf73b4b815468e7a8716cf6300cc5ec64ea4a` |
+| ASan/UBSan, `-O1 -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer` | **Passed all 8 scenarios**, exit 0; `lifecycle.cpp` instrumented and exercised, no LSan claim | [lifecycle-sanitize.json](evidence/lifecycle-sanitize.json): `b7c18c7a8f1c589e5e1ba7bdfe393f1937932f0026b1142ce4b28008867cb530` |
+
+`historical --require-profiles --self-check` passed both receipts and detected
+all ten model corruption controls on each. Applicability reports the three-file
+model source scope unchanged. These local model captures carry no hosted
+execution attestation and do not add Windows/Darwin API qualification.
+
+### Reproduce and validate the model
+
+The separate ledger is [`lifecycle-captures.json`](lifecycle-captures.json).
+Commit the producer before capture and use a fresh output directory each time:
+
+```sh
+SOURCE_REVISION=$(git rev-parse HEAD)
+python3 -B docs/research/guest-resource-qualification/lifecycle.py capture \
+  --profile release --expected-revision "$SOURCE_REVISION" \
+  --output build/tmp/io1a1-lifecycle-release
+ASAN_OPTIONS=detect_leaks=0 \
+python3 -B docs/research/guest-resource-qualification/lifecycle.py capture \
+  --profile sanitize --expected-revision "$SOURCE_REVISION" \
+  --output build/tmp/io1a1-lifecycle-sanitize
+python3 -B docs/research/guest-resource-qualification/lifecycle.py \
+  historical --require-profiles --self-check
+python3 -B docs/research/guest-resource-qualification/lifecycle.py \
+  applicability --revision HEAD --require-profiles
+```
+
+Capture is explicitly a Linux 64-bit language/ownership model profile. It records
+compiler, host, exact build/run commands, binary digest, raw traces, normalized
+facts and SHA-256s for `lifecycle.cpp`, `lifecycle.py` and the existing
+`evidence_revisions.py` helper. `--allow-dirty` produces development evidence
+only; historical qualification requires committed source identities. Copy new
+receipt bytes into `evidence/` and register their hashes/revision in the separate
+ledger before checking them. Failed captures must remain failures.
+
+The sanitizer variant instruments and exercises only `lifecycle.cpp`, using
+ASan/UBSan, nonrecovering failures and frame pointers. The explicit local
+`detect_leaks=0` respects the previously recorded ptrace/LSan limitation; there
+is no LeakSanitizer claim. Exact cleanup/destruction counts and weak expiration
+independently check the model's release obligations. Neither profile is a native
+Windows or Darwin concurrency observation.
+
+### Recapture disposition
+
+No Windows/Darwin/native-API recapture is required by IO.1a.1. The six-file scope
+of the primary v2 captures is unchanged: `capture.py`, `windows.c`, `posix.c`,
+`retention.cpp`, `evidence_revisions.py` and `windows_reference.py`. Validator
+improvements audit existing recorded assertions; they do not change fixture
+inputs, producer behavior or acceptance assertions. The new lifecycle model
+gets its own Linux normal/sanitizer captures instead of altering those scopes.
+
+The bounded Linux-guest and Windows-x86 stress tests in the canonical report
+are documented architectural inferences, not experimental profiles. They add
+no native-capture requirement. A later change to a fixture, its recorded helper
+scope, platform contract or instrumentation still requires a fresh applicability
+assessment and affected-profile qualification.
+
+### IO.1a.1 repository checks
+
+The starting head `ef6d7d0` completed ordinary
+[Forge CI run 47919000437](https://github.com/RecastIR/forge/actions/runs/47919000437)
+successfully, including its regression gate. The following local checks cover
+the correction package; final publication-head CI is reported separately on
+[PR #61](https://github.com/RecastIR/forge/pull/61).
+
+| Check | Result and scope |
+| --- | --- |
+| Historical native integrity, required native profiles and semantic corruption controls | `validate.py historical --require-native --self-check`: **passed**; original failures remain failed and characterization controls remain accepted |
+| Native source applicability | `validate.py applicability --revision HEAD`: **passed**; five primary v2 captures unchanged, earlier v1 harness changes retain their historical classification |
+| Independent lifecycle capture and historical validation | Both committed-source profiles and `lifecycle.py historical --require-profiles --self-check`: **passed**; model source applicability unchanged |
+| Existing focused runtime tests | `ctest --test-dir build/tmp/io1a-runtime --output-on-failure -R '^(runtime_contract\|runtime_process_admission\|runtime_sleep_adapter\|runtime_c_smoke)$'`: **4/4 passed** with the unchanged runtime sources |
+| Whole-tree formatting | Provisioned clang-format `23.1.5` and CMake `3.31.6`, `cmake -DFORGE_RUNTIME_ONLY=ON -DACTION=format-check -P cmake/quality.cmake`: **passed** |
+| Isolated research C/C++ formatting | clang-format `23.1.5 --dry-run --Werror` over `windows.c`, `posix.c`, `retention.cpp`, `lifecycle.cpp`: **passed**; research fixtures are outside the production formatting inventory |
+| Research syntax, links and preservation | Python AST, JSON and recipe YAML parsing, 69 relative documentation links/anchors and `git diff --check`: **passed**. All 16 pre-existing evidence-directory files match the starting revision byte-for-byte; original producers, audit and capture ledger are unchanged |
+
+Local full `make format-check`/`make lint` still require the repository's pinned
+LLVM/lint provisioning; the runtime-only formatting entry and explicit fixture
+check above do not claim a local full lint pass. Ordinary hosted CI supplies
+the provisioned repository gates. The follow-up changes only research files;
+production sources, active workflows, original source audit, original capture
+ledger and all prior receipt bytes remain intact.
 
 ## Evidence boundaries
 

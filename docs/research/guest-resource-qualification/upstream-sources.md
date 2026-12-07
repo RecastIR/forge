@@ -72,11 +72,36 @@ Sources were retrieved live on the research date. Microsoft pages are mutable do
 | W28 | [CRT Objects Across DLL Boundaries](https://learn.microsoft.com/en-us/cpp/c-runtime-library/potential-errors-passing-crt-objects-across-dll-boundaries?view=msvc-170) | Separate CRT copies have separate state; FILE and runtime-owned objects cannot be freely passed across occurrences. |
 | W29 | [GetStdHandle](https://learn.microsoft.com/en-us/windows/console/getstdhandle) | Returns a stored value copy, no validation, explicit close is process-wide, replacement requires separately closing the old handle. This supports non-retaining standard selections. |
 | W30 | [SetStdHandle](https://learn.microsoft.com/en-us/windows/console/setstdhandle) | Changes the selected value used by future GetStdHandle calls; no new duplication/close obligation. Read alongside W29 disposal rules. |
+| W31 | [ZwDuplicateObject](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwduplicateobject) | Source/target process-table scopes and PROCESS_DUP_HANDLE authority. Its native/driver contract does not replace the Win32 output-parameter contract in W02. |
+| W32 | [Windows Data Types](https://learn.microsoft.com/en-us/windows/win32/winprog/windows-data-types) | Pointer-precision HANDLE/ULONG_PTR versus fixed-width DWORD; guest layout is distinct from native host layout. |
+| W33 | [__stdcall, MSVC 170 view](https://learn.microsoft.com/en-us/cpp/cpp/stdcall?view=msvc-170) | Windows x86 argument order and callee stack cleanup; varargs and x64 conventions differ. |
+| W34 | [x64 calling convention, MSVC 170 view](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention?view=msvc-170) | Register arguments, shadow store and guest calling-convention obligations; no implication that a Linux x86-64 service uses this ABI. |
+| W35 | [OVERLAPPED](https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-overlapped) | Pointer-sized fields, fixed-width offset halves, event handle and per-request storage lifetime. |
+| W36 | [Synchronous and Asynchronous I/O](https://learn.microsoft.com/en-us/windows/win32/fileio/synchronous-and-asynchronous-i-o) | OVERLAPPED/buffer retention, event observation and completion-port notification; immediate completion does not universally suppress a completion packet. |
 | P01 | [Apple archived dup(2)](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/dup.2.html) | Shared offset/status, distinct descriptor slot, close-on-exec cleared for dup; corroborated by pinned XNU source. Archive is not native ARM64 execution evidence. |
 | P02 | [Apple archived fcntl(2)](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html) | Descriptor flags versus shared open status flags, duplicate access mode. |
 | P03 | [Apple archived close(2)](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/close.2.html) | Removes per-process descriptor; underlying reference lifetime and close errors. EINTR retry policy requires modern target-specific qualification. |
 | P04 | [Apple Mach Overview](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/Mach/Mach.html) | Task-local port right namespaces, send/receive rights, shared memory objects. Non-fd resources require type-specific ownership wrappers. |
 | P05 | [Linux file management documentation](https://docs.kernel.org/filesystems/files.html) | fdtable/object references and publication synchronization; source-pinned version below preferred for reproducibility. |
+| P06 | [Linux open(2)](https://man7.org/linux/man-pages/man2/open.2.html) | Process descriptor versus open-file description, access mode, independent opens and atomic O_CLOEXEC acquisition. |
+| P07 | [Linux dup(2)](https://man7.org/linux/man-pages/man2/dup.2.html) | Lowest-free allocation, atomic dup2 replacement, descriptor-local flags, dup3 differences and Linux EBUSY race case. |
+| P08 | [Linux F_GETFL/F_SETFL](https://man7.org/linux/man-pages/man2/F_GETFL.2const.html) | Shared open-file status/access mode; F_SETFL cannot change the access mode. |
+| P09 | [Linux close(2)](https://man7.org/linux/man-pages/man2/close.2.html) | Early descriptor reuse, errors after consumption and retained blocking I/O; do not import Linux retry rules into Darwin. |
+| P10 | [Linux fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html) | Child descriptor copies share open descriptions with the parent. |
+| P11 | [Linux POSIX aio(7)](https://man7.org/linux/man-pages/man7/aio.7.html) and [aio_read(3)](https://man7.org/linux/man-pages/man3/aio_read.3.html) | aiocb/buffer lifetime, completion observation/notification and glibc implementation boundary; distinct from Linux kernel I/O APIs. |
+| P12 | [Linux epoll(7)](https://man7.org/linux/man-pages/man7/epoll.7.html) | Readiness, descriptor/open-description registration identity and duplicate-dependent removal. |
+| P13 | [liburing io_uring(7)](https://man7.org/linux/man-pages/man7/io_uring.7.html) | Linux-specific shared submission/completion rings; skipped and multiple completion records are explicit exceptions to a one-record model. |
+| P14 | [Apple archived kqueue(2)](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/kqueue.2.html) | Native filter-based notification mechanism; availability of notifications does not establish Linux epoll or Windows IOCP equivalence. |
+| P15 | [GNU libc: Streams and File Descriptors](https://sourceware.org/glibc/manual/latest/html_node/Streams-and-File-Descriptors.html) | FILE streams are layered over integer descriptors; no requirement for a Windows-style CRT descriptor namespace. |
+| P16 | [Linux syscall(2)](https://man7.org/linux/man-pages/man2/syscall.2.html) | Machine-specific system-call marshalling and libc syscall-wrapper error adaptation are separate ABI responsibilities. |
+| P17 | [Linux execve(2)](https://man7.org/linux/man-pages/man2/execve.2.html) | Successful exec applies descriptor close-on-exec state and unshares the descriptor table. |
+
+P06–P12, P16 and P17 use Linux man-pages **6.19**, as identified by the retrieved
+renderings. P13 is the liburing manual rendering of upstream fetched on
+2026-08-04, whose colophon records the latest source commit date as 2026-07-28
+but exposes no commit hash. P15 is a mutable upstream manual. All were retrieved
+on 2026-12-07; none identifies a newly executed Linux guest or Darwin adapter.
+The source-pinned Linux implementation example remains U04 below.
 
 ## Open-source architecture and reuse inventory
 
@@ -153,6 +178,106 @@ Wine source profile: same 10.0 SHA, [dlls/msvcrt/file.c](https://github.com/wine
 
 Tag `v12.0.0`, commit `819a6ec2ea87c19814b287e21d65e0dc7f05abba`: [ucrtbase.def.in](https://github.com/mingw-w64/mingw-w64/blob/819a6ec2ea87c19814b287e21d65e0dc7f05abba/mingw-w64-crt/lib-common/ucrtbase.def.in) lists `_close`, `_dup`, `_fdopen`, `_get_osfhandle`, `_open_osfhandle`, `fclose` as UCRT exports. These import declarations are not a reusable implementation of Microsoft's descriptor table. [COPYING](https://github.com/mingw-w64/mingw-w64/blob/819a6ec2ea87c19814b287e21d65e0dc7f05abba/COPYING) says default ZPL-2.1 with prominently marked public-domain/BSD/LGPL exceptions. Selection must be per component, not repository-wide blanket licensing.
 
+## IO.1a.1 source clarifications
+
+This documentation-only recheck starts from PR #61 revision
+`ef6d7d05827c402c8f3d281df5b24575ee06d2f6`. It adds no native execution or support
+claim. The [canonical report](../guest-resource-architecture.md) owns the
+proposed composition, ownership matrix and decisions; the findings here are
+their source evidence and limits.
+
+### Windows duplication: specified effects and unspecified ordering
+
+Win32 specifies source closure despite a returned error when
+`DUPLICATE_CLOSE_SOURCE` applies. With a target process, a null result pointer
+can lose the returned value while leaving the duplicate allocated; this differs
+from the documented null-target close-only use. Target-table insertion, delivery
+of a result to the caller and rollback of private ownership are therefore
+distinct events. [W02] The driver documentation separately confirms the two
+process-table scopes and their required process-access rights. [W31]
+
+Neither page establishes a general transaction order for output-pointer faults,
+concurrent source close/reuse, target termination, or Forge publication. In
+particular, the null-output compatibility behavior is not evidence for arbitrary
+invalid non-null output pointers. These limits do not weaken the documented
+source-close effect; they prevent assigning unqualified outcomes or error
+precedence to every malformed or racing call. A proposed Forge protocol must
+name the original source entry/incarnation and any acquired target ownership,
+rather than later closing a possibly reused numeric value. [W02] [W31]
+
+**Derived lifecycle constraint, not an additional Windows guarantee:** retaining
+object storage does not prevent last-handle cleanup. A duplicate admitted before
+that boundary needs an explicit relationship between source disposition,
+publication eligibility and cleanup. Metadata serialization, an operation-owned
+reservation, conditional publication and a resource-specific transfer protocol
+are alternatives to evaluate, not mechanisms selected by this inventory. Their
+failure rules must preserve required effects without resurrecting a cleaned-up
+object. [W04] [W16] [W17]
+
+Do not collapse race categories: Windows explicitly leaves close-during-wait
+undefined, while Winsock prohibits concurrent closesocket and another Winsock
+call on that socket. Neither rule specifies all DuplicateHandle races. A
+safe internal model can reject or serialize a proposed race without establishing
+a Windows compatibility requirement for it. [W06] [W08]
+
+### Bounded alternative: Linux x86-64 guest on macOS ARM64
+
+This is a paper stress case for architectural separation. It does not propose
+Linux support, a second-platform framework, native host-fork execution, or an
+additional qualification campaign.
+
+| Area | Primary-source constraint | Consequence for the proposed boundary |
+| --- | --- | --- |
+| Reference and object identity | Linux descriptors index a process table; separate opens create distinct open-file descriptions, while dup shares one. [P06] [P07] | A hypothetical Linux platform owns its guest descriptor namespace and open-state semantics. Numerical equality with a Darwin fd is not identity or authority. |
+| Duplication and replacement | dup chooses the lowest free descriptor. dup2 atomically closes/replaces the requested slot; invalid oldfd leaves newfd unchanged. Equal descriptors are a dup2 no-op but a dup3 error; dup3 can request O_CLOEXEC. Linux also documents EBUSY for a race with allocation. [P07] | A Windows allocation/duplication policy cannot become the universal table protocol. Atomic replacement is distinct from source-consuming duplication. |
+| Flags and authority | Descriptor close-on-exec is local; access mode, offset and status flags are shared with the open description. F_SETFL cannot change access mode, and dup has no requested access-mask parameter. [P06] [P07] [P08] | A universal per-entry Windows granted-access mask would put Linux authority in the wrong place. Retention still must not invent new authority. |
+| Close and reuse | Linux releases a valid descriptor early, including when a later close stage reports an error; retry can close a replacement. A blocking syscall can retain its open description and finish after another thread closes the descriptor. [P09] | Guest-visible removal, operation retention, native release and error reporting need separately specified relationships. Linux behavior does not decide Darwin close errors or Windows waits. |
+| Fork and exec | fork gives the child descriptor copies referring to the same open descriptions; successful exec closes CLOEXEC entries. Atomic O_CLOEXEC acquisition avoids the separate-set race with fork/exec. [P06] [P10] [P17] | Guest inheritance and exec policy belong to the guest platform. Native close-on-exec protects the embedding process independently of the guest flag. |
+| Provider occurrence and ABI | GNU streams layer FILE state over kernel descriptors. Linux system-call argument/error marshalling has its own machine contract. [P15] [P16] | A libc occurrence owns stream/buffering/runtime state, without manufacturing a UCRT-like private descriptor table. Guest calls, syscalls and native ARM64 calls need their own admitted adapters. |
+
+Notification mechanisms also challenge a universal Windows operation schema.
+POSIX AIO uses aiocb and buffer lifetimes plus status/result and optional
+signal/thread notification; the documented Linux implementation is in glibc.
+epoll reports readiness, and its registration key includes both descriptor and
+open description: events may persist after one descriptor closes if a duplicate
+remains. io_uring exposes Linux-specific submission/completion rings and allows
+skipped or multiple completion records. [P11] [P12] [P13]
+
+Windows OVERLAPPED, event signaling and IOCP define different operation and
+notification contracts; even immediate I/O completion may still produce a
+completion packet. Darwin kqueue supplies native filters, not those guest
+contracts. [W21] [W35] [W36] [P14] **Inference:** retaining owners and assigning
+one final reclamation responsibility may be shared principles, while request
+layout, notification multiplicity, cancellation and delivery stay profile-specific.
+No event, readiness indication or completion record independently grants guest
+memory access or execution admission.
+
+### Windows x86-32 changes the ABI, not the internal identity owner
+
+Windows defines HANDLE through a pointer type and distinguishes pointer-sized
+integers from fixed-width DWORD values. Its cross-bitness handle-sharing rule
+permits low-32-bit truncation/sign extension; that is not a rule for arbitrary
+guest addresses or third-party tokens. Pseudo-handle interpretation remains
+API/context-specific. [W11] [W15] [W32]
+
+An x86 variation consequently requires representable handle values and
+sentinels, four-byte guest pointer fields, selected structure packing/alignment,
+and qualified calling/callback adapters. Windows x86 stdcall stack cleanup is
+different from the Windows x64 register/shadow-store convention. OVERLAPPED
+mixes pointer-sized fields with fixed-width offset halves, so copying a native
+ARM64 structure cannot provide the guest representation. [W33] [W34] [W35]
+
+These are the existing [ARCH service/ABI boundaries](../guest-architecture-extensibility.md#shared-implementation-versus-guest-abi),
+not grounds to narrow internal resource/backing identities or create a second
+memory authority. [MEM](../../guest-memory-architecture.md#guest-platform-memory-core-and-host-backend),
+[EXEC](../guest-execution-state-research.md#6-host-services-and-nested-callbacks),
+[CONC](../concurrent-guest-execution-research.md#44-lifecycle-serialization-and-callback-legality)
+and [RTP](../../runtime-provider-architecture.md#responsibilities-and-dependency-boundaries)
+remain authoritative for checked buffer access, execution admission, logical
+lifecycle ordering and provider state. Existing opaque bit-63 values cannot
+simply be truncated. No encoding, layout adapter or production mechanism is
+selected by this source review.
+
 ## Suggested experimental constraints
 
 These are research design inputs, including possible extensions. The
@@ -202,8 +327,26 @@ which remain deferred; this list is not an execution or coverage claim.
 [W28]: https://learn.microsoft.com/en-us/cpp/c-runtime-library/potential-errors-passing-crt-objects-across-dll-boundaries?view=msvc-170
 [W29]: https://learn.microsoft.com/en-us/windows/console/getstdhandle
 [W30]: https://learn.microsoft.com/en-us/windows/console/setstdhandle
+[W31]: https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwduplicateobject
+[W32]: https://learn.microsoft.com/en-us/windows/win32/winprog/windows-data-types
+[W33]: https://learn.microsoft.com/en-us/cpp/cpp/stdcall?view=msvc-170
+[W34]: https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention?view=msvc-170
+[W35]: https://learn.microsoft.com/en-us/windows/win32/api/minwinbase/ns-minwinbase-overlapped
+[W36]: https://learn.microsoft.com/en-us/windows/win32/fileio/synchronous-and-asynchronous-i-o
 [P01]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/dup.2.html
 [P02]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html
 [P03]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/close.2.html
 [P04]: https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/Mach/Mach.html
 [P05]: https://docs.kernel.org/filesystems/files.html
+[P06]: https://man7.org/linux/man-pages/man2/open.2.html
+[P07]: https://man7.org/linux/man-pages/man2/dup.2.html
+[P08]: https://man7.org/linux/man-pages/man2/F_GETFL.2const.html
+[P09]: https://man7.org/linux/man-pages/man2/close.2.html
+[P10]: https://man7.org/linux/man-pages/man2/fork.2.html
+[P11]: https://man7.org/linux/man-pages/man7/aio.7.html
+[P12]: https://man7.org/linux/man-pages/man7/epoll.7.html
+[P13]: https://man7.org/linux/man-pages/man7/io_uring.7.html
+[P14]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/kqueue.2.html
+[P15]: https://sourceware.org/glibc/manual/latest/html_node/Streams-and-File-Descriptors.html
+[P16]: https://man7.org/linux/man-pages/man2/syscall.2.html
+[P17]: https://man7.org/linux/man-pages/man2/execve.2.html

@@ -2,7 +2,7 @@
 
 ## Status and recommendation
 
-**IO.1a — research recommendations for maintainer review.** No decision in this
+**IO.1a, corrected by IO.1a.1 — research recommendations for maintainer review.** No decision in this
 report is accepted merely because this document exists or is merged. The work
 changes no production runtime, compiler, public ABI or admitted Windows API.
 
@@ -11,8 +11,11 @@ Windows handle families that a concrete consumer needs, typed resource state,
 explicit access authority, and existing native RAII owners. Keep CRT descriptors,
 FILE objects, Winsock-specific operations, guest-address-based critical sections,
 memory backing and execution identities in their respective domains. Share a
-lifetime contract where justified; do not build a universal object hierarchy or
-compatibility server.
+lifetime mechanism where justified; guest platforms and resource families keep
+their own semantic admission and cleanup rules. This Windows table is not a
+mandatory resource model for another guest. Do not build a universal object
+hierarchy or compatibility server. Windows x64 on macOS ARM64 remains the only
+implementation target.
 
 Forge can extend its standard-stream infrastructure in this direction. Its useful
 foundation is the existing separation of process ownership, Windows semantics,
@@ -25,9 +28,10 @@ Three distinctions drive the recommendation:
 1. A guest handle identifies a table entry in an API and process context. The
    entry refers to an object and carries its own granted rights and attributes.
    An independent open of the same file is normally a different open object.
-2. Removing a handle, performing last-handle cleanup and destroying a retained
-   object are different events. Retention prevents premature reclamation; it
-   does not promise that a closed or retiring object remains operational.
+2. Removing a handle, settling an admitted pending acquisition, performing
+   last-handle cleanup and destroying retained storage are different events.
+   Retention prevents premature reclamation; it neither admits publication nor
+   promises that a closed or retiring object remains operational.
 3. Keeping an object, process record or memory backing alive grants neither
    guest-memory access nor admission to execute guest code.
 
@@ -44,6 +48,15 @@ the current main fetched on December 7, 2026 (America/New_York). It includes
 MEM.2a.1 and MEM.2a.2. The preliminary audit named the same revision; this
 investigation independently inspected the current files rather than treating
 that earlier audit as proof.
+
+**IO.1a.1 starting revision:**
+[`ef6d7d05827c402c8f3d281df5b24575ee06d2f6`](https://github.com/RecastIR/forge/commit/ef6d7d05827c402c8f3d281df5b24575ee06d2f6),
+the head of [PR #61](https://github.com/RecastIR/forge/pull/61) when this correction
+began. The original implementation audit remains bound to `9f19919e...`; the
+correction does not silently move those conclusions to a newer implementation.
+Historical capture revisions and receipt bytes remain unchanged. IO.1a.1 adds
+semantic checks of the recorded fixture contracts and a separately scoped
+lifecycle model, not new native API observations or new Forge behavior.
 
 | Label | Meaning |
 | --- | --- |
@@ -65,7 +78,7 @@ Supporting material has one responsibility each:
 | --- | --- |
 | [Source audit](guest-resource-qualification/source-audit.md) | Current owners, borrowers, registration, termination, tests and integration boundaries |
 | [Upstream sources](guest-resource-qualification/upstream-sources.md) | External contracts, pinned implementation inventory and reuse/licensing assessment |
-| [Experiments](guest-resource-qualification/README.md) | IO-R01–IO-R15, reproducers, retained observations and their limits |
+| [Experiments](guest-resource-qualification/README.md) | Historical IO-R01–IO-R15 and independent IO-L01–IO-L08, reproducers, retained observations and their limits |
 | This report | Proposed model, decision ledger, invariants, risks, roadmap and downstream handoffs |
 
 Historical evidence integrity, source applicability and current qualification
@@ -82,6 +95,16 @@ failed attempts and historical/applicability validation are in the
 [qualification record](guest-resource-qualification/README.md#recorded-results).
 Those bounded results support the proposed distinctions without adopting them
 or resolving the later consumer obligations.
+
+IO.1a.1 additionally checks scenario-specific semantics against the exact
+historical fixture bytes. Coordinated raw/normalized mutations with recomputed
+digests must fail the semantic predicates; allowed characterization variation
+must remain valid. The [semantic audit](guest-resource-qualification/README.md#scenario-specific-semantic-audit)
+states which recorded fields can establish a property and which aggregate
+assertions lack independently logged native values. The
+[independent lifecycle model](guest-resource-qualification/README.md#independent-io1a1-lifecycle-model)
+has its own inventory and capture scope. It does not strengthen the original
+native concurrency evidence by inference.
 
 ## 2. What the current implementation establishes
 
@@ -118,8 +141,8 @@ lookup; an owning object/reference can be its internal identity initially.
 | --- | --- | --- |
 | Guest process occurrence | Execution/composition; one instantiation, not a host PID | Reuse current occurrence identity |
 | Guest thread | Execution core; logical guest thread independent of native carrier | Reuse current token; general thread support is deferred |
-| Guest-visible handle | Windows API value interpreted in process and family context | Keep current ABI behavior until a separately reviewed encoding transition |
-| Handle-table entry | One live binding, granted rights and attributes | Internal entry incarnation if lookups can outlive mutation; not necessarily guest-visible |
+| Guest-visible handle | Windows-owned API value interpreted in process and family context; another guest defines its own reference domain | Keep current ABI behavior until a separately reviewed encoding transition |
+| Handle-table entry | One live Windows binding, granted rights and attributes; not the required shape of every guest's reference | Internal entry incarnation if lookups can outlive mutation; not necessarily guest-visible |
 | Resource object | Shared file-open, event, pipe endpoint, socket state, etc. | A stable owner/reference; wide non-recycled ID only where observable internally |
 | Native resource | Owned fd, mapping, Mach right or other native capability | The matching native RAII owner; an integer alone is never a retained reference |
 | Filesystem object | File identity beneath paths and opens | FS.1 selects volume/file identity and scope; path or fd equality is insufficient |
@@ -182,11 +205,13 @@ exhaustion and reuse. Do not select a slot/generation bit split or implement
 
 ### 4.2 Share ordinary handle infrastructure where semantics agree
 
-Use one process-owned ordinary handle namespace for admitted resources that
+Within Windows compatibility, use one process-owned ordinary handle namespace for admitted resources that
 participate in the same Windows operations. Each entry refers to a typed
 resource and records granted rights and handle attributes. Lookup is supplied
 with the caller process, API family, expected type and required operation.
 The resource is never recovered by casting the guest value to a host pointer/fd.
+The ownership assessment in [section 11](#111-provisional-ownership-across-guests)
+keeps this namespace out of any mandatory shared resource core.
 
 Do not make families interchangeable. SOCKET, CRT fd, FILE pointer, HKEY,
 window/GDI handles and ordinary kernel-object handles have overlapping but
@@ -204,16 +229,16 @@ rules. NULL and INVALID_HANDLE_VALUE are not interchangeable failure values.
 Cross-process duplication names both source and target process authorities;
 observing another process's integer does not grant access.
 
-### 4.3 Authority has four separate layers
+### 4.3 Authority is guest-specific and has separate layers
 
 | Layer | Question and owner |
 | --- | --- |
-| Windows granted access | May this entry authorize this guest operation? The platform API/type contract decides. |
+| Guest platform authority | May this guest reference authorize this operation? Windows uses granted access and attributes where specified; a Linux guest would use its descriptor/open state and operation-specific rules, not a translated Windows access mask. |
 | Forge host access policy | May this guest obtain/use this host resource at all? Platform mediation applies the embedding policy. |
 | Native OS permission | Will the host operation succeed under the host credential and native capability? The host OS decides. |
 | Isolation | Can arbitrary translated/native code escape these boundaries? A separate trust and isolation design must answer. |
 
-Requested access is not automatically granted access. Store the admitted grant
+For the proposed Windows table, requested access is not automatically granted access. Store the admitted grant
 and attributes in the appropriate entry/authority record rather than deriving
 them repeatedly from the native descriptor's access mode.
 
@@ -249,8 +274,10 @@ flowchart TD
     G --> H["Report failure and preserve committed effects"]
 ~~~
 
-Creation stages the object and entry privately. The publication boundary must
-make ownership transfer unambiguous under failure. A service with guest output
+Creation stages the object and entry privately, with explicit authority for its
+initial publication. Unpublished construction is not an already retired object
+that can be reopened merely by holding storage. The publication boundary must
+make ownership transfer and semantic admission unambiguous under failure. A service with guest output
 memory follows its specified probe/write ordering; a preflight must not be
 invented if it changes documented Windows effects. If output publication fails,
 release newly acquired unpublished ownership and preserve already committed
@@ -271,26 +298,103 @@ not a raw fd or an integer to resolve again later. Release the table lock before
 blocking native work or guest callbacks. A resource-state lock or operation
 protocol separately protects shared positions, signaling state and queues.
 
+That retained result authorizes only the admitted operation. An operation which
+may create a new handle needs a separate acquisition/publication admission under
+the lifecycle rule below; an ordinary retained read or a storage reference does
+not implicitly supply it.
+
 ### 5.3 Duplication creates a new entry
+
+The original retain-then-publish sketch was insufficient. Consider a duplicate
+that resolves a live source and retains its object; another participant removes
+the last handle and performs semantic cleanup; the duplicate then publishes
+from its retained pointer. The allocation is still valid, but the new entry has
+silently resurrected ordinary access to a retired resource. A refcount or a
+generation check on the old allocation does not repair that semantic error.
+
+**Proposed invariant (IO-I15):** ordinary publication must have valid acquisition
+authority for the selected resource incarnation and target context at its commit
+boundary. Publication and semantic retirement must agree on one ordering. If
+retirement wins, later ordinary publication is rejected. If an earlier admitted
+acquisition may still publish, the resource-specific protocol must preserve the
+necessary semantic state until that acquisition commits or aborts. A retained
+storage reference alone can never reopen admission. An API that legitimately
+reopens or reacquires a resource needs its own explicit contract; it is not a
+back door through ordinary duplication.
+
+#### Distinct ownership and admission obligations
+
+| Obligation | What it establishes | What it does not establish |
+| --- | --- | --- |
+| Storage retention | The selected allocation and required native owner cannot be reclaimed while this user needs them | Live handles, ordinary usability, or permission to publish |
+| Admitted operation authority | One operation may perform its specified actions with the resolved identity and grant, subject to its cancellation/retirement rules | General permission to start other operations or create handles |
+| Live handle ownership | A published entry owns one guest reference and its platform-defined authority | Exclusive native ownership or the absence of other references |
+| Pending acquisition/publication | An admitted but unsettled attempt may acquire a handle under the chosen protocol | A guest-visible handle, a general resource right, or indefinite exclusion of retirement |
+| Semantic cleanup | Resource-specific actions at the defined retirement boundary, including any cancellation or release of semantic obligations | Immediate reclamation of storage still used by admitted operations |
+| Final native destruction | The authoritative owner discharges its remaining native release obligation after all necessary users finish | A replacement for timely semantic cleanup or observable close/flush reporting |
+
+One candidate composition uses a one-shot reservation. Under a synchronized
+source/lifecycle admission, it binds source incarnation, requested target/grant,
+and the right to attempt publication. It retains the storage it needs. Successful
+publication installs live ownership before consuming the reservation; failure or
+abandonment consumes it without installing an entry. A terminal target gate can
+still reject publication. No path leaves an unowned reservation or invents an
+entry to dispose of it.
 
 ~~~mermaid
 flowchart TD
-    A["Validate source entry and source process"] --> B["Retain object while source is stable"]
-    B --> C["Authorize target process and requested rights"]
-    C --> D{"Target publication succeeds?"}
-    D -->|Yes| E["New entry references same object"]
-    D -->|No| F["Release unpublished target ownership"]
-    E --> G["Apply API-defined source-close effect"]
+    A["Validate source identity and duplication authority"] --> B["Admit acquisition against resource retirement"]
+    B --> C["Retain required storage and pending authority"]
+    C --> D{"Target gate and publication permit commit?"}
+    D -->|Yes| E["Install live target ownership and settle admission"]
+    D -->|No| F["Abort admission and release unpublished ownership"]
+    E --> G["Reevaluate cleanup eligibility"]
     F --> G
+    G --> H["Release temporary storage retention"]
 ~~~
 
-The final box is deliberately API-dependent. For ordinary duplication there is
-no source-close effect. Windows DUPLICATE_CLOSE_SOURCE closes the source
-regardless of the reported error status; a failure cannot be described as an
-unconditional restoration of all original state. The exact point at which
-validation and this flag's effect occur needs profile-specific qualification.
-The diagram does not prescribe an unsupported transactional ordering.
-[DuplicateHandle](https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-duplicatehandle)
+This is an ownership/admission diagram, not the native Windows call order.
+Source removal can occur while a reservation is pending. In this candidate,
+zero live handles does not trigger semantic cleanup while a valid reservation
+still protects a possible publication. Once the last reservation aborts with
+no live handles, cleanup becomes eligible exactly once. Once publication
+succeeds, the target entry carries ordinary ownership and its later close can
+make cleanup eligible. Temporary storage retention may survive either event,
+but grants no further publication authority.
+
+#### Mechanisms to evaluate at the first consumer
+
+| Approach | How it composes publication and retirement | Cost or qualification needed |
+| --- | --- | --- |
+| Serialize duplication and consuming close | Validate, authorize and publish within a boundary that cannot interleave with the relevant cleanup transition | Simple for a bounded table; cross-process lock order and allocation/output effects can expand the scope. Do not hold registry locks across native blocking work or callbacks. |
+| Pending publication reservation | An admitted acquisition prevents incompatible semantic cleanup until it commits or aborts; target/process admission is still checked at commit | Explicit settlement, failure and abandonment obligations; multiple reservations and process termination need progress rules. It is not just another storage reference. |
+| Conditional publication | Retain storage while staging, then atomically test lifecycle/target conditions and install the entry; retirement can win and cause failure | A check followed by an unprotected insert is insufficient. Error mapping and any API-required source closure remain separate. |
+| Resource-specific admission | A family supplies its legitimate acquire/cleanup protocol and any allowed reopen transition | Needed where semantic state differs; cannot bypass the common prohibition on unauthorized publication or duplicate native ownership. |
+
+No production mutex, reservation representation, refcount layout or universal
+cleanup state machine is selected. The independent model qualifies one bounded
+reservation example and the storage-only counterexample. It does not compare
+these alternatives' performance or prove any native Windows race outcome.
+
+#### Windows effects and qualification limits
+
+| Case | Documented boundary | Consequence for the proposed Forge contract |
+| --- | --- | --- |
+| Ordinary successful DuplicateHandle | The target refers to the same object; the source and target process contexts and type-specific rights matter | Admit a target reference to the resolved object, not a fresh lookup of the possibly reused source number |
+| DUPLICATE_CLOSE_SOURCE | Source closure occurs even when an error is returned | Track source consumption separately from success and pending-target ownership; do not restore the source merely because target publication failed |
+| Failed target creation or output publication | An error is not a universal all-or-nothing promise; the cited API does not specify every allocation/probe/write failure order | Dispose only ownership that is genuinely unpublished and no longer required; qualify effect order/error mapping before implementing each path |
+| NULL lpTargetHandle | The documented compatibility behavior can create a target entry without returning its value, retaining resources until target termination | Distinguish an installed but undisclosed handle from an unpublished allocation. This intentional API effect must not be mislabeled a rollback leak |
+| Cross-process duplication | The value belongs to the target process; process-handle authority and communication of that value are separate requirements | Source admission, target admission, shared-object retirement and lock order need an explicit protocol; source-process exit alone is not object retirement |
+| Concurrent source CloseHandle, reuse or termination | The consulted contracts do not define a complete interleaving/result matrix for these races | The no-resurrection rule is a proposed Forge safety guarantee. No claim is made that Windows must choose a particular winner or error |
+
+[DuplicateHandle contract](https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-duplicatehandle)
+and [ZwDuplicateObject context](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-zwduplicateobject)
+are separate API descriptions; their optional-output behavior must not be
+silently combined into one contract. The retained IO-R14 failed-duplication
+observation does **not** use DUPLICATE_CLOSE_SOURCE, and no retained native test
+qualifies that flag or concurrent source closure. Those remain IO-V03/IO-V09/IO-V12
+consumer gates. The model's source removal is a scheduled model transition,
+not a native CloseHandle concurrency experiment.
 
 Duplicating a guest handle need not duplicate its native fd. Two entries can
 share one resource object whose native owner closes exactly once. A separate
@@ -310,20 +414,37 @@ not prescribe a universal detach-before-native-call implementation.
 ~~~mermaid
 flowchart TD
     A["Validate and commit consuming close"] --> B["Remove this entry from lookup"]
-    B --> C{"Last guest handle to this object?"}
-    C -->|Yes| D["Run resource-specific cleanup or cancellation"]
-    C -->|No| E["Other handles retain ordinary access"]
-    D --> F["Release this entry's object reference"]
-    E --> F
-    F --> G{"Any operations, views or other owners remain?"}
-    G -->|Yes| H["Keep required state; no implied new authority"]
-    G -->|No| I["Finalize native owner and reclaim object"]
+    B --> C{"Family cleanup condition satisfied?"}
+    C -->|Pending acquisition can still publish| D["Settle or exclude publication under lifecycle protocol"]
+    D --> C
+    C -->|Yes| E["Claim cleanup once and close ordinary admission"]
+    C -->|Other live handles| F["Preserve their admitted access"]
+    E --> G["Run resource-specific cleanup outside registry lock"]
+    G --> H["Release this entry's storage reference"]
+    F --> H
+    H --> I{"Any required users or storage owners remain?"}
+    I -->|Yes| J["Retain required state without new authority"]
+    I -->|No| K["Finalize native owner and reclaim object"]
 ~~~
 
 The type defines close semantics, protection attributes, cleanup and errors.
-Do not treat storage reference count as the only retirement signal.
+The pending-acquisition branch describes logical ordering, not a loop that waits
+under the table lock. A reservation may defer cleanup, or a different protocol
+may invalidate the pending publication before cleanup proceeds. Either way,
+cleanup eligibility and the ordinary-publication gate must change coherently.
+For the bounded reservation model, eligibility is zero live handles **and** zero
+pending acquisitions after initial creation. The claim is monotonic for that
+ordinary lifecycle; cleanup cannot be claimed a second time by another close or
+abort. That model predicate is not a universal Windows or cross-guest rule.
+
+Do not treat storage reference count as the only retirement signal. Cleanup
+may finish while storage remains retained, and observable cleanup errors belong
+to the family's explicit finishing contract; a destructor does not retry or
+silently reopen the lifecycle.
 Windows driver contracts explicitly distinguish last-handle cleanup from
-last-reference close; pending users can require state to remain after cleanup.
+last-reference close for file objects; pending users can require state to remain
+after cleanup. This motivates the distinction without imposing file-object
+cleanup semantics on events, sockets or another guest platform.
 [Cleanup versus close](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/errors-in-handling-cleanup-and-close-operations)
 
 Retained references prevent use-after-free; they do not make every close/use
@@ -434,14 +555,15 @@ finishing and mandatory native safety cleanup.
 
 | Relationship | Required boundary before admitting races |
 | --- | --- |
-| Lookup versus close/reuse | Validate entry and acquire reference in the same synchronized lookup; detach prevents new admissions |
-| Duplicate versus close | Pin the selected source identity before it can be removed; target publication and requested source-close effect follow API rules |
-| Publication versus process termination | Process lifecycle admission decides whether a new entry may become visible |
+| Lookup versus close/reuse | Bind entry incarnation, retained storage and admitted operation authority in one synchronized lookup; detach prevents later lookup admission |
+| Duplicate versus source removal | Bind acquisition authority while the selected source is valid; removal cannot silently turn that authority into either a new lookup or an unlimited right to publish |
+| Publication versus semantic cleanup | The final publication decision and cleanup claim share an ordering: settle protected acquisitions first or invalidate their publication before retirement; a storage pin is insufficient |
+| Publication versus process termination | Recheck or preserve explicitly admitted target publication under the process cutoff; abort outstanding reservations when required, without reviving the process or leaking ownership |
 | Native operation versus native destruction | Operation retains exactly the native/resource owner it uses until completion/quiescence |
 | Mutating shared resource state | Resource-specific lock/protocol; e.g. offset, queue, signal or shutdown state |
 | Blocking operations | No table/core registry lock spans a blocking native call; retain required ownership separately |
 | Guest callback | Drop internal locks and obsolete memory borrows; enter through execution admission and revalidate afterward |
-| Cross-process shared object | A stable object owner can outlive a single table; transfer authorization and lock ordering are a later explicit contract |
+| Cross-process shared object | Resource lifecycle is not owned by either table alone; source and target admission, both table locks, resource state and termination need a declared lock order or staged protocol |
 | Final reclamation | No remaining native user/operation may access released storage; release/deallocation occurs outside table locks where necessary |
 
 The current instance mutex is not proof of safe concurrent services. It protects
@@ -452,7 +574,13 @@ Before concurrent guest execution, CONC must qualify lock ordering, per-thread
 state, resource wait/progress semantics and interactions with memory authority.
 An internal refcount can make reclamation safe without making guest shared
 memory or resource operations semantically correct. IO-R15 is a bounded model
-of one retention/identity hazard, not that broader qualification.
+of one retention/identity hazard, not that broader qualification. The separate
+IO.1a.1 lifecycle model schedules a small set of duplication/closure histories;
+it does not qualify arbitrary schedules, several guest threads, lock fairness,
+cross-process transfer or a production progress bound. Before admitting such a
+consumer, show that reservations cannot wait for cleanup that they themselves
+exclude, and that termination can settle them without holding locks needed by
+their completion path.
 
 ### 9.2 Preserve one memory authority
 
@@ -482,6 +610,7 @@ consumer; IO.1a does not add a retained-I/O API to core.
 | Retention | What it can guarantee | What it cannot grant |
 | --- | --- | --- |
 | Typed resource reference | Required resource storage/native owner remains available for its admitted use | New rights, continued ordinary usability after cleanup, guest execution |
+| Pending acquisition reservation, if selected | One bounded attempt can reach its publication decision under the resource-specific lifecycle protocol | An ordinary operation grant, irrevocable target admission, or a handle after abort/retirement |
 | Process occurrence reference | Composition/lifecycle storage remains addressable | Reopening admission after terminal publication |
 | Guest thread record | Identity/status storage remains observable | A live execution context or scheduling permission |
 | Backing reference | Old bytes stay allocated for a qualified external user | Access through a retired/reused guest mapping |
@@ -517,8 +646,8 @@ this proposal does not weaken today's terminal guarantee.
 flowchart TD
     A["Terminal cause or host close request"] --> B["Close new ordinary execution and resource admission"]
     B --> C["Run only cleanup permitted by terminal cause"]
-    C --> D["Detach process entries and request type-specific retirement"]
-    D --> E["Cancel or drain admitted native users"]
+    C --> D["Settle pending publications and detach process entries"]
+    D --> E["Request type cleanup and drain admitted native users"]
     E --> F["Establish mandatory native safety boundary"]
     F --> G["Publish public process completion"]
     G --> H["Reclaim unreferenced storage; shared owners may remain"]
@@ -529,6 +658,11 @@ release. If a native operation cannot stop synchronously, its owner and buffers
 must remain held and isolated from invalid guest delivery until it actually
 finishes. A failure to drain cannot be hidden as successful destruction.
 The bounds, diagnostics and terminal-publication policy are an IO.1b obligation.
+An admitted duplication cannot be left pending forever to avoid last-handle
+cleanup. Process retirement either preserves its explicitly admitted commit or
+rejects it and discharges its reservation, following the consumer's effect
+contract. A source-close effect already required by an API is not reversed by
+this target-side rejection.
 
 Closing ordinary admission does not itself revoke a separately admitted
 guest-cleanup phase. Such guest cleanup must finish before its internal terminal
@@ -536,7 +670,7 @@ execution result is sealed; host-only finishing can follow that sealing.
 
 | Exit/failure | Mandatory obligation | Guest/runtime cleanup |
 | --- | --- | --- |
-| Registration or partial acquisition failure | Release all newly owned unpublished resources; restore only reversible internal publication | Never call arbitrary guest code to make rollback safe |
+| Registration or partial acquisition failure | Settle pending acquisition exactly once and release newly owned unpublished resources; restore only reversible internal publication | Never call arbitrary guest code to make rollback safe |
 | Normal return / explicit process exit | Stop new work and retire this process's entries/native obligations before the promised terminal boundary | Run only the supported, admitted CRT/guest termination contract |
 | Guest fault / unsupported execution | Preserve committed effects; release native owners and prevent later guest delivery | No invented fallback guest destructors |
 | Native runtime failure | Classify failure and preserve enough ownership to avoid unsafe release | Do not disguise failure as successful guest cleanup |
@@ -550,7 +684,7 @@ execution result is sealed; host-only finishing can follow that sealing.
 | Criterion | A: independent family registries | B: common typed handle table | C: general Windows object manager | D: composed minimum (recommended) |
 | --- | --- | --- | --- | --- |
 | Windows fidelity | Easy specialization; duplication/close rules can diverge | Good for ordinary handle operations; exceptions still needed | Broad shape resembles Windows, not automatic fidelity | Shared ordinary rules plus explicit family semantics |
-| Lifetime correctness | Repeated acquisition/retirement protocols | Central lookup/reference boundary | Rich handle/object distinctions, large implementation surface | One common lifetime contract, concrete owners and type cleanup |
+| Lifetime correctness | Repeated acquisition/retirement protocols | Central Windows lookup/reference boundary, still requiring semantic admission | Rich handle/object distinctions, large implementation surface | Shared ownership mechanisms where useful; explicit guest/type acquisition and cleanup |
 | Concurrency | Each registry invents cross-registry ordering | Table synchronization plus object locks | Comprehensive but costly to qualify | Small admission boundary; object-state synchronization remains local |
 | Guest ABI extension | Encodings can drift per family | One codec can separate ABI from internal IDs | Large multi-ABI machinery may be premature | ABI decoding at platform edge; internal identity stays independent |
 | RTP integration | Several ownership/transfer adapters | Clear platform capability transfer | Can overwhelm provider-specific state | CRT domains stay provider-owned; platform owner remains singular |
@@ -566,7 +700,122 @@ entries; specialized subsystems are authoritative for their state or separate
 API families. Registries that merely index existing objects must not become
 independent native owners.
 
-### Lifetime mechanisms considered
+The comparison above is about Windows compatibility. It does not select a
+universal reference table, Windows access-mask representation, object manager
+or last-handle cleanup hook for every possible guest.
+
+### 11.1 Provisional ownership across guests
+
+This is an allocation of architectural responsibility, **not** a prescribed
+module/interface hierarchy. A row marked candidate is not evidence of a working
+second guest or a reason to extract a shared library now. Existing core, MEM,
+EXEC, CONC and RTP owners remain authoritative. [Runtime boundaries](../runtime-architecture.md#runtime-component-boundaries)
+· [ARCH boundaries](guest-architecture-extensibility.md#3-existing-architectural-boundaries)
+
+| Responsibility | Provisional owner and boundary | Demonstrated mechanism versus reuse candidate |
+| --- | --- | --- |
+| Stable internal identity and ownership diagnostics | Shared Forge mechanisms, with each domain's owner deciding identity scope | Current occurrence/tokens and MEM identities demonstrate independent domains; no common resource-ID registry is required |
+| Storage ownership, scoped borrowing and rollback | Concrete owners and shared implementation utilities where needed; no shared semantic close policy | Existing native Descriptor RAII and staged registration are demonstrated; a reusable acquisition reservation is a model candidate |
+| Ordinary HANDLE namespace, pseudo-handles, granted masks and handle attributes | Windows guest platform | Proposed Windows table; not mandatory shared infrastructure |
+| Guest FD namespace, lowest-free allocation, atomic descriptor replacement and close-on-exec | Hypothetical Linux guest platform | New Linux-specific semantics; a compact table algorithm might be reusable only if it preserves these rules |
+| Guest values, structure layouts, widths, calling conventions and result/error transport | Guest ABI adapters, fed by guest-platform semantic decisions | Current Windows x64 service catalogue is authoritative; generated x86 or Linux adapters are future candidates |
+| Operation authorization and duplication rights | Guest platform/resource family, with Forge embedding policy checked separately | Windows grants are one concrete model; no universal ACCESS_MASK or host-fd-mode authority |
+| Shared open state, positions, endpoint state and semantic cleanup | Typed guest resource/family owner | Sharing an owner is a candidate mechanism; Windows file cleanup and Linux open-description lifetime are different contracts |
+| Acquisition/publication versus retirement | Resource owner plus source/target guest context admission; composition supplies ordering | IO-I15 is a proposed safety requirement; the independent reservation model demonstrates one composition, not a common production state machine |
+| Native fd, socket, mapping or Mach right acquisition/destruction | Host platform concrete owner | Current Darwin Descriptor ownership is demonstrated; host capabilities need not become Windows-specific wrappers |
+| Host credential, path/network mediation and resource limits | Native host and Forge embedding policy, translated by guest platform at the service edge | Current standard-resource import is bounded; new filesystem/network policy is consumer work |
+| Guest address-space publication, backing/view identity and checked access | Existing MEM owner | Established; resource owners can retain approved backing but cannot create another memory authority |
+| Execution, thread identity, callbacks and terminal admission | Existing EXEC/core owner, with guest-visible process/thread semantics in the guest platform | Established managed execution boundary; retaining a resource/process grants no continuation admission |
+| Concurrent mutation, wait progress, memory ordering and quiescence | Existing CONC qualification, with resource-local protocols | Proposed enablement gates remain; resource refcounts do not implement general guest concurrency |
+| Pending I/O, buffers, cancellation and terminal operation ownership | First IO.1b consumer coordinated with MEM/EXEC/CONC | Future mechanisms; completion notification policy and structures stay guest/platform-specific |
+| FILE buffers, runtime-local descriptors where the runtime defines them, errno, allocator and runtime locks | Runtime-provider occurrence under RTP; transfer to platform owners is explicit | Current legacy CRT state domain and native transfer references; a Linux libc FILE can use the guest platform's FD without inventing a separate per-occurrence FD namespace |
+| Inheritance, process cloning/replacement and named-object security | Guest platform plus EXEC/process composition | Windows inheritance is not Linux fork/exec; both are new named consumers rather than shared-table prerequisites |
+
+The central reusable claim is separation of identity, storage lifetime and
+admission. It does not imply that every resource needs a handle count, a
+last-handle callback, a dynamically typed object, or a universal registry.
+
+### 11.2 Bounded Linux x86-64 on macOS ARM64 stress test
+
+This hypothetical guest changes the platform contract while retaining the host.
+The classifications below are architectural inferences from documented
+contracts. The retained Linux POSIX fixtures test host APIs only; they do not
+implement or qualify a Linux guest on Darwin. No additional native reference
+campaign is required for this thought experiment.
+
+| Area | Windows contrast | Hypothetical Linux consequence | Assessment of the recommendation |
+| --- | --- | --- | --- |
+| Guest reference | Ordinary HANDLE plus specialized SOCKET, CRT and other families | A file descriptor is a small nonnegative process-table index; sockets also participate in ordinary FD operations | **Local specialization:** keep reference allocation/interpretation in Linux. A mandatory Windows handle codec or family hierarchy would be unnecessary |
+| Duplication | DuplicateHandle names source/target process and requested authority; CLOSE_SOURCE has its own destructive effect | dup selects the lowest free FD. dup2 atomically replaces a specified destination; invalid oldfd preserves it. dup2 with equal valid FDs succeeds unchanged, while dup3 rejects equal FDs and can set CLOEXEC | **New platform mechanism:** destination replacement and its failure rules cannot be implemented as an arbitrary new-handle allocation plus an independent close |
+| Shared open state | Duplicates share a Windows file-open object's position; independent opens preserve separate open/share obligations | Duplicates share an open-file description and its offset/status flags; descriptor flags remain local | **Naturally accommodated identity split**, with **local semantic state**. File-open object and open-file description are useful contrasts, not interchangeable specifications |
+| Access authority | Per-handle grants, attributes and type-dependent duplication authorization | Open access mode/status, per-descriptor flags, credentials and operation-specific checks; dup does not supply a general desired-access mask | **Local specialization:** retain admitted operation authority without encoding every guest's rights as Windows masks |
+| Closure and in-flight use | Type-defined close/cleanup; consuming-close status must be distinguished from fallible attempts such as socket linger | Linux can release an FD before reporting a later close error; retry can close its replacement. A blocked syscall may finish through a retained open-file description after descriptor close | **Naturally accommodated lifetime split**, with **new platform error/effect policy**. Do not impose a Windows file cleanup event or infer Darwin close behavior from Linux |
+| Asynchronous I/O | OVERLAPPED storage, event/APC routes and IOCP have Windows-specific ownership and delivery rules | POSIX AIO has aiocb/buffer lifetime; poll/epoll report readiness; io_uring uses submission/completion rings with operation-specific terminal rules | **New platform mechanisms:** common retention and terminal reclamation may help, but a universal OVERLAPPED/IOCP completion object would impose Windows concepts |
+| Inheritance | Handle attributes and process-creation rules select inherited references | fork copies descriptors referring to the same open-file descriptions; successful exec closes CLOEXEC descriptors. Creation-time CLOEXEC matters for races | **New platform/process mechanisms:** preserve per-reference flags and shared ownership, but do not treat fork/exec as a Windows inheritance adapter |
+
+Sources: [Linux dup/dup2/dup3](https://man7.org/linux/man-pages/man2/dup.2.html),
+[open and access modes](https://man7.org/linux/man-pages/man2/open.2.html),
+[Linux close](https://man7.org/linux/man-pages/man2/close.2.html),
+[POSIX AIO](https://man7.org/linux/man-pages/man7/aio.7.html),
+[epoll](https://man7.org/linux/man-pages/man7/epoll.7.html),
+[io_uring](https://man7.org/linux/man-pages/man7/io_uring.7.html),
+[fork](https://man7.org/linux/man-pages/man2/fork.2.html), and
+[execve](https://man7.org/linux/man-pages/man2/execve.2.html). The upstream inventory
+records the Windows contrasts and exact applicability boundaries.
+
+Two cases sharpen the async boundary without designing a Linux subsystem.
+An epoll registration depends on both descriptor number and open-file-description
+identity; closing one duplicate need not end notifications while another keeps
+that description alive. An operation's lifetime therefore cannot be keyed only
+by a reusable integer. io_uring can suppress a success CQE or produce multiple
+CQEs for a multishot request. A shared **exactly-once terminal retirement**
+obligation is a candidate; **one notification per operation** is not a universal
+contract. IO.1b's Windows completion rules remain Windows-owned.
+
+macOS offers host mechanisms, not a Linux kernel ABI. Any future adaptation of
+Linux readiness, process semantics or rings would require its own fidelity and
+memory-ordering work. Selecting a host fd or queue is not proof of equivalent
+guest semantics. None of this adds prerequisites to Windows synchronous files.
+
+### 11.3 Windows x86-32 as a guest-ABI variation
+
+This narrower stress test keeps the Windows platform but changes representation.
+The proposed resource ownership and semantic-admission distinctions need not
+change; the existing bit-63 guest encoding and x64 service adapters would.
+
+| Boundary | Required local change | What can remain independent |
+| --- | --- | --- |
+| HANDLE and pointer-sized values | An admitted 32-bit representation, exact pseudo/sentinel handling and documented interoperation conversions; never blindly truncate today's bit-63 token | Wide internal object/entry identities and native pointers |
+| Pointer-bearing structures and buffers | x86 layouts for guest HANDLE outputs, OVERLAPPED, FILE and other admitted structures; checked guest memory extents and conversions | MEM's one allocation/backing/view authority and the native resource owner |
+| Calls, results and callbacks | x86 calling convention, argument/result extension, stack cleanup and callback admission adapters; preferably generated from an authoritative ABI description when justified | Platform duplication/close semantics and EXEC's lifecycle ownership |
+| Providers and native host | Match the guest ABI and occurrence contract; an x64 PE provider is not an x86 provider merely because exports match | Darwin ARM64 native ownership and provider selection principles |
+
+[Windows interprocess-width contract](https://learn.microsoft.com/en-us/windows/win32/winprog64/interprocess-communication)
+and [ARCH service/ABI assessment](guest-architecture-extensibility.md#7-runtime-provider-and-host-backend-findings)
+justify these boundaries. This is accommodation by local ABI specialization,
+with new execution/translation qualification only when that guest is requested.
+It is not evidence of x86 support, a selected general handle encoding, or a
+requirement to implement another guest now.
+
+### 11.4 Specialization and potential costs
+
+Use static composition when a concrete build/artifact already knows the guest
+platform and resource family. Typed resource state, direct native RAII owners,
+ordinary functions and compile-time specialization can preserve that knowledge.
+Generated guest ABI adapters can translate widths/layouts while one semantic
+implementation owns the resource. A single-owner standard stream need not pay
+for sharing, a reservation or virtual dispatch before its consumer needs them.
+
+These are implementation opportunities, not measured zero-overhead claims.
+Shared references can add atomic traffic and storage; reservations add state
+and settlement branches; separate tables add entries/lookup; static variants
+can increase code size and qualification combinations. Generated adapters can
+drift from the semantic contract unless they use the authoritative catalogue.
+Measure the first real consumer before choosing compact counters, intrusive
+ownership, indirection or cache optimizations. No dynamic dispatch, generic
+resource hierarchy, plugin interface or universal resource registry is required.
+
+### 11.5 Lifetime mechanisms considered
 
 Exclusive RAII ownership already fits the current three captures and should
 remain until sharing is needed. A shared reference is justified when independently
@@ -593,22 +842,22 @@ identify the bounded qualification scenarios.
 
 | ID | Recommendation and alternatives | Evidence / tradeoff | Dependency, risk and confidence |
 | --- | --- | --- | --- |
-| IO-D01 | Keep process, entry, object, native, filesystem, backing, runtime and operation identities distinct; avoid new IDs without a consumer | Duplicated versus independently opened file; existing token/BackingId domains; IO-R01/02/06 | Before first implementation. Risk: over-modeling; use existing owners. **High** |
+| IO-D01 | Keep process, guest-reference entry, object, native, filesystem, backing, runtime and operation identities distinct; internal identity never depends on Windows encoding | Duplicated versus independently opened file; existing token/BackingId domains; IO-R01/02/06 and Linux stress test | Before first implementation. Risk: over-modeling; use existing owners and introduce IDs only for a consumer. **High** |
 | IO-D02 | Decode guest ABI values separately from wide internal identities; retain current opaque subset until reviewed transition | Current bit-63 code, ARCH.1 and documented Windows low-32 interoperability; reject embedding indispensable identity only in high bits | General handle/conversion consumer must qualify encoding, sentinels/reuse. **High boundary; encoding deferred** |
-| IO-D03 | Use minimal process-owned ordinary handle table with typed objects; compose specialized families | A–D comparison, existing platform/core separation, socket/CRT counterexamples | First ordinary close/dup consumer. Risk: universal base-class creep. **High** |
-| IO-D04 | Store granted access/attributes with entry or explicit family authority; type/profile-specific reauthorization for duplication | DuplicateHandle rights contract; IO-R04/05; native fd mode cannot encode Windows rights | Synchronous file/network admission. Risk: capability amplification. **High** |
-| IO-D05 | Separate live handle references, semantic cleanup and final object/native destruction | Driver cleanup/close contract; mappings/operations/duplicate handles; IO-R03/07/10 | Before independent handle close. Risk: cleanup postponed until refcount zero. **High** |
-| IO-D06 | Scoped borrows only under proved owner stability; acquire retained reference atomically with lookup when it may escape | Current RUNNING pin; fd reuse; IO-R15 model | Retained operations/concurrent close. Risk: re-resolving a recycled integer. **High boundary; exact representation deferred** |
-| IO-D07 | Reuse native Descriptor owner and introduce concrete native owners only for new mechanisms | Current move/capture/destruction; Darwin dup shares offset/flags; IO-R08/09 | New acquire methods must define failure and transfer. Risk: shared host-state mutation. **High** |
-| IO-D08 | Stage acquisition/publication and release unpublished ownership on failure while preserving API-defined irreversible effects | Current RAII rollback; DUPLICATE_CLOSE_SOURCE exception; IO-R14 | First general creation/duplication. Risk: false all-or-nothing guarantee. **High** |
-| IO-D09 | Separate table synchronization from resource-state synchronization; no internal registry locks across blocking calls/callbacks | Current unlocked output; CONC/EXEC boundaries; IO-R15 | Before concurrency/asynchronous execution. Risk: deadlock, authority race. **High boundary; implementation unqualified** |
-| IO-D10 | CRT owns its coherent FILE/fd domain; platform owns platform handles/native mediation | RTP state-domain rule and _get/_open_osfhandle, _dup/_close/_fdopen/fclose contracts; IO-R11 | First CRT descriptor integration. Risk: duplicated close ownership/cross-occurrence confusion. **High** |
+| IO-D03 | Use a minimal process-owned ordinary handle table in Windows compatibility; compose specialized families without making it mandatory shared infrastructure | A–D comparison, platform/core separation, socket/CRT and Linux FD counterexamples | First ordinary Windows close/dup consumer. Risk: universal table/base-class creep. **High** |
+| IO-D04 | Keep operation authority guest/platform/type-owned; Windows entries store granted access/attributes and use type-specific duplication authorization | DuplicateHandle; IO-R04/05; Linux descriptor/open authority differs and native fd mode cannot encode Windows rights | Synchronous file/network admission. Risk: amplification or forcing every guest into access masks. **High** |
+| IO-D05 | Distinguish storage, live guest references, pending acquisition, semantic cleanup and final destruction; family policy defines the cleanup condition and settles publication coherently | File-object cleanup/close contract; IO-R03/07/10; independent lifecycle model and its negative control | Before independent close/duplication. Risk: delayed cleanup or unauthorized semantic resurrection. No universal cleanup callback. **High boundary; mechanism proposed** |
+| IO-D06 | Scoped borrows require proved stability; escaping lookup binds retained identity plus admitted operation authority, with separate acquisition authority if it may publish | Current RUNNING pin; IO-R15; lifecycle model | Retained operations/concurrent close. Risk: recycled lookup or mistaking storage retention for lifecycle admission. **High boundary; representation deferred** |
+| IO-D07 | Reuse concrete native owners independently of guest platform; add owners only for demonstrated host mechanisms | Current Descriptor move/capture/destruction; Darwin dup shares offset/flags; IO-R08/09 | New acquire methods define failure and transfer. Risk: shared host-state mutation or unnecessary Windows coupling. **High** |
+| IO-D08 | Stage acquisition/publication with valid lifecycle and target admission; settle pending ownership exactly once on success/failure without reviving retired state or reversing API-required effects | Current RAII rollback; DUPLICATE_CLOSE_SOURCE and undisclosed-target distinctions; IO-R14 and lifecycle model | First creation/duplication: publication failure/effect ledger, including target retirement. Risk: false transaction guarantee or leaked reservation. **High** |
+| IO-D09 | Order source lookup/removal, target admission/publication and cleanup eligibility; distinguish those gates from resource-state locks and storage reclamation | CONC/EXEC contracts; IO-R15 and lifecycle model; serialization/reservation/conditional alternatives | First racing consumer, including close/duplication: no registry lock across blocking work/callbacks, explicit cross-process order. **High boundary; no production synchronization selected** |
+| IO-D10 | Provider occurrence owns its coherent runtime state; guest platform owns its reference semantics and native mediation | RTP; Windows CRT fd/HANDLE transfers in IO-R11; Linux libc FILE need not imply a separate descriptor namespace | First CRT descriptor integration. Risk: competing close ownership or forcing Windows CRT structure onto other runtimes. **High** |
 | IO-D11 | Mapping resource can retain backing, but AddressSpace remains sole allocation/backing/view/access authority | Landed MEM.2a.2 and mapping lifetime contract; IO-R07 | File-backed-memory consumer; no change to active MEM sequence. **High** |
 | IO-D12 | Resource/process/thread retention grants neither execution admission nor guest-memory authority | Established MEM/EXEC/RTP boundaries; source retirement | IO.1b completion and CONC. Risk: completion into obsolete guest state. **High** |
-| IO-D13 | Preserve current terminal retirement; later stop-admission/drain/reclaim phases require explicit guarantees | Current standard-handle retirement before public process completion; IO-R12 | IO.1b defines bounded drain and failure policy. Risk: close blocks or reclaims too early. **High boundary; asynchronous timing deferred** |
-| IO-D14 | Migrate standard streams through existing behavior before admitting a second family; separate selection from handle ownership | Current three slots and Windows standard-slot contracts | First resource slice and regression parity. Risk: implicit ownership on SetStdHandle/GetStdHandle. **High** |
-| IO-D15 | Keep handle reuse policy compatible with the admitted API profile; internal incarnations protect retained references | Windows reuse is not a stable allocation schedule; IO-R06/15 | General handle allocation. Risk: assuming stronger stale-value rejection is always invisible. **High boundary; allocator deferred** |
-| IO-D16 | Reuse architecture ideas; vendor no object-manager implementation in this task | Wine/ReactOS/XNU/Linux/QEMU inventory; footprint/dependency/license obligations | Any later code reuse needs file-level review and a qualified boundary. **High for present scope** |
+| IO-D13 | Preserve current terminal retirement; later stop-admission/settle-publication/drain/reclaim phases need explicit guarantees | Current native retirement before public process completion; IO-R12 and target-cutoff model | IO.1b defines bounded drain/failure policy; first dup consumer settles pending acquisitions. Risk: indefinite retention or premature cleanup. **High boundary; asynchronous timing deferred** |
+| IO-D14 | Migrate Windows standard streams only when justified by the consumer; preserve behavior and separate standard selection from handle ownership | Current three slots and Windows standard-slot contracts | IO.2a regression parity. Risk: implicit ownership on SetStdHandle/GetStdHandle or a mandatory multi-guest standard-handle model. **High** |
+| IO-D15 | Keep reuse/allocation rules owned by the admitted guest/API profile; internal incarnations protect retained references without prescribing guest values | IO-R06/15; Windows reuse characterization versus Linux lowest-free/dup2 semantics | General reference allocation. Risk: stronger stale-value rejection changes compatibility. **High boundary; allocator deferred** |
+| IO-D16 | Reuse qualified architecture ideas and static specialization opportunities; no imported object manager, dynamic hierarchy or universal registry is required | Upstream inventory and bounded guest stress tests; code-size/refcount/lookup costs remain unmeasured | Later reuse requires consumer, file-level rights review and qualification. **High for present scope** |
 
 ## 13. Minimum invariants for review
 
@@ -619,35 +868,37 @@ task's candidate wording, the qualification is intentional.
 | --- | --- | --- |
 | IO-I01 | Guest resource values do not expose native pointers or fd numbers as their meaning | Numeric coincidence is possible; independence is semantic, not necessarily disjoint numeric ranges |
 | IO-I02 | An entry and its referenced resource are distinct | Process/family context is part of interpretation |
-| IO-I03 | Close can remove one handle without destroying the object | Last-handle cleanup still runs at its type-defined boundary |
+| IO-I03 | Consuming close removes one guest reference independently of storage destruction; any one-shot semantic retirement cleanup is claimed once at the family's boundary | That boundary accounts for admitted pending acquisition as required by IO-I15, not just a storage refcount; no universal cleanup hook is required |
 | IO-I04 | Every native release obligation has one authoritative owner or explicit shared ownership contract | Borrowed host resources are never accidentally adopted |
-| IO-I05 | A resolved in-flight reference cannot silently reassociate with a replacement integer's object | Does not promise permanent stale-guest-value rejection |
-| IO-I06 | Ownership/retention does not itself grant operation authority | Duplication/pseudo-handle authority follows the exact API/type |
+| IO-I05 | A resolved operation or admitted acquisition stays bound to the original resource/entry incarnation, never a replacement integer's object | It may fail when conditions change; identity retention does not promise continued usability or permanent stale-value rejection |
+| IO-I06 | Storage retention, admitted operation authority and authority to acquire/publish a new guest reference are distinct | Guest platform/API/type supplies the applicable grant; retaining an operation never silently grants duplication |
 | IO-I07 | Resource retention grants no guest-memory access or guest-execution admission | Backing and process/thread storage retention are also insufficient |
-| IO-I08 | Failed acquisition/publication leaves no leaked newly owned unpublished resource | Preserve committed external effects and API-required destructive transfer such as DUPLICATE_CLOSE_SOURCE |
+| IO-I08 | Every admitted pending acquisition commits or aborts exactly once; failure releases its newly owned unpublished resources and temporary retention when their obligations finish | Preserve installed-but-undisclosed entries when the API requires them, committed effects and destructive transfer such as DUPLICATE_CLOSE_SOURCE |
 | IO-I09 | Mandatory native safety cleanup requires no guest execution | Guest/CRT cleanup is a separately admitted effectful phase |
 | IO-I10 | Shared state has one authoritative owner/domain | Multiple indexing structures must derive from it, not close independently |
 | IO-I11 | Forge preserves the host's ownership and admitted shared-state contract | dup protects descriptor close ownership, not offsets/status independence |
 | IO-I12 | Guest ABI width does not prescribe internal identity width | ABI-specific decoding, sentinels and extension are still mandatory |
 | IO-I13 | Resource-specific cleanup, waits, shutdown and error behavior remain explicit | A universal destructor/close function is insufficient |
-| IO-I14 | Before concurrent lookup can return, its reference and authority are bound to the validated entry incarnation | A generation recheck after native access cannot undo a wrong-object write |
+| IO-I14 | Before lookup escapes mutation exclusion, retained identity and the needed operation/acquisition admission are bound to the validated entry incarnation | Publication additionally obeys IO-I15; a generation recheck after access cannot undo a wrong-object write |
+| IO-I15 | Ordinary publication and semantic retirement have one coherent ordering; retained storage cannot authorize publication after retirement | A valid pending acquisition preserves the needed semantic state until commit/abort, or publication is conditionally rejected. Explicit reacquisition/reopen semantics require their own contract |
 
 ## 14. Risk register and unresolved obligations
 
 | ID / priority | Risk | Evidence / mitigation | Owner and closure condition |
 | --- | --- | --- | --- |
 | IO-K01 / high | Bit-63 encoding leaks into general Windows conversions | Current code versus low-32 interoperability; IO-D02 | First general handle slice: exact x64 profile and narrowing/extension fixtures before new API admission |
-| IO-K02 / high | Last-handle cleanup delayed by generic shared_ptr ownership | Documented cleanup versus final close | IO.1b and first close implementation: separate live-handle/operation lifetimes |
+| IO-K02 / high | Storage retention delays cleanup indefinitely, or permits publication after premature semantic cleanup | Documented cleanup/final-close distinction; storage-only lifecycle negative control | First close/dup implementation: IO-I15 plus exact-once pending acquisition settlement; IO.1b adds operation retirement |
 | IO-K03 / high | Raw fd/handle integer is reused during retained use | IO-R06/15 and source borrow assumptions | CONC/IO.1b: acquire retained identity under lookup synchronization; deterministic reuse test |
 | IO-K04 / high | A duplicate changes host-owned offset/status or is double-closed | Native duplication and CRT transfer contracts | Host import/file consumer: explicit sharing/transfer profile; IO-R08/09/11 |
 | IO-K05 / high | Completion accesses a retired guest mapping or terminal process | Established MEM/EXEC/RTP authority separation | IO.1b: completion admission, buffer policy, process close/fault tests |
 | IO-K06 / high | Rollback erases committed I/O or violates destructive-close semantics | DUPLICATE_CLOSE_SOURCE; current effect-preservation contract | Each API implementation: failure-point/effect ledger, not generic transaction rollback |
 | IO-K07 / medium | Independent file opens are collapsed by path/native equality | IO-R01/02 and backing/file identity distinction | FS.1: filesystem/open/share identity and delete/rename qualification |
-| IO-K08 / medium | CRT occurrences share descriptor integers or competing close owners | RTP and CRT contracts | RTP file-descriptor consumer: exact runtime occurrence and coherent state-domain tests |
-| IO-K09 / high | Broad lock spans native wait/callback and deadlocks retirement | Current unlocked output and CONC boundaries | IO.1b/CONC: ordering/progress proof and bounded deterministic tests |
+| IO-K08 / medium | Provider-local descriptor identities are confused across occurrences, or platform references have competing close owners | RTP and Windows CRT contracts; Linux libc instead uses the guest platform's FD namespace | RTP descriptor consumer: exact runtime occurrence, actual descriptor owner and coherent state-domain tests |
+| IO-K09 / high | Broad lock spans native wait/callback, or pending acquisition prevents the retirement it waits for | Current unlocked output, CONC/EXEC logical gates and bounded model limitations | First racing consumer and IO.1b/CONC: source/target/resource lock order, reservation progress and deterministic tests |
 | IO-K10 / medium | Resource exhaustion leaks one endpoint or unpublished entry | Existing partial capture cleanup and IO-R14 | First creation implementation: allocation/publication fault injection and native-count checks |
-| IO-K11 / medium | Speculative object manager adds untested namespaces/security semantics | Alternatives inventory | Keep named consumer gates; no universal hierarchy, scheduler or compatibility server |
+| IO-K11 / medium | Windows table, grants, cleanup or completion structures become mandatory for every guest | Alternatives and Linux/x86-32 stress tests | Keep guest-platform/ABI/provider/host boundaries and named consumers; no universal hierarchy, scheduler or compatibility server |
 | IO-K12 / medium | Reference/model success is misreported as Forge API support | Separate receipts and current-source audit | Every publication: preserve provenance, platform labels and unverified ledger |
+| IO-K13 / high | Mutually consistent raw/normalized/digested facts contradict the fixture while qualifying as success | IO.1a.1 semantic mutation controls and complete historical-inventory audit | Validator: bind semantic predicates to recorded fixture/profile, require exact types/relations, preserve valid characterization variation and state missing observability |
 
 ### Verification and unresolved-question ledger
 
@@ -655,7 +906,7 @@ task's candidate wording, the qualification is intentional.
 | --- | --- | --- |
 | IO-V01 | Native Windows and Darwin observations must identify exact OS/toolchain/profile and source; inspect experiment record for each IO-R row's actual status | Before claiming that native behavior was experimentally qualified; IO.1a evidence |
 | IO-V02 | General x64 handle encoding, pseudo-handles, truncation/sign extension, reuse/exhaustion and process scope | Before general handle/interop API admission; handle implementation + ARCH |
-| IO-V03 | Windows close/duplicate failure effects, including protect-from-close and DUPLICATE_CLOSE_SOURCE, beyond the bounded cases | Before those flags/paths are implemented; exact API consumer |
+| IO-V03 | Windows close/duplicate failure effects, including protect-from-close, DUPLICATE_CLOSE_SOURCE, failed target creation/output and installed-but-undisclosed targets | Before those flags/paths are implemented; exact API consumer, not inferred from the model |
 | IO-V04 | Native close-error ownership, cancellation failures and bounded drain/terminal-publication policy | Before asynchronous operations or fallible close reporting; IO.1b |
 | IO-V05 | File share/delete/reopen behavior, filesystem identity and Windows access mapping | Before synchronous filesystem support; FS.1 |
 | IO-V06 | Winsock provider duplication, shutdown, overlapped cancellation/completion and permitted concurrency | Before those networking operations; NET.1 + IO.1b |
@@ -665,6 +916,7 @@ task's candidate wording, the qualification is intentional.
 | IO-V10 | Reference representation and allocation/lookup overhead under representative loads | Before performance-driven compact/refcount/RCU changes; implementation measurements |
 | IO-V11 | Host-import policies for borrowed/duplicated/transferred resources and shared flags/offsets | Before a new import mode or filesystem/network policy; embedding consumer |
 | IO-V12 | Inheritance/named-object namespace security and cross-process authorization/lock order | First named interprocess consumer; not a prerequisite for synchronous local files |
+| IO-V13 | Implemented acquisition/retirement composition: source removal during pending publication, target cutoff, failure/abandonment, exactly-once cleanup/destruction and no retained leak | Before first independent close/duplication consumer, including synchronous files if duplication is admitted. The bounded model qualifies an example, not this production obligation |
 
 Documented behavior can justify a proposed boundary when native observations are
 unavailable, but cannot close an experiment as passed. Nondeterministic reuse
@@ -680,10 +932,10 @@ a scheduler is a prerequisite for basic synchronous files.
 
 | Slice | Concrete consumer / prerequisites | Scope and preserved behavior | Tests / acceptance / deferred work |
 | --- | --- | --- | --- |
-| **IO.2a: standard-resource ownership slice** | Existing captured standard streams; review IO-D01/03/05/07/14 | Introduce only the internal object/entry distinction that the migration demonstrates. Retain capture, signal policy, guest values, output effects, errors, process ABI and cleanup order. | Existing console/write/CRT/process tests and partial acquisition/late-registration rollback pass. One authoritative owner per native duplicate. No new guest API, general allocator or provider registry. |
-| **IO.2b: ordinary lookup and closure contract** | A concrete ordinary handle consumer; IO-V02/03 profile decisions | Minimal typed lookup, rights/attribute validation and entry retirement; preserve all previously supported opaque operations. Separate non-owning standard selection from entries before admitting SetStdHandle/CloseHandle. | Wrong process/type/sentinel/rights, duplicate close, protected close, reuse, failed publication and terminal cleanup. Any guest encoding change is separately documented/reviewed. No 32-bit or interprocess implementation. |
-| **FS implementation after FS.1** | One bounded synchronous regular-file profile; accepted IO.2b boundaries | Independent opens, duplicated references if admitted, position and share rules; reuse native owner. This second family tests whether common machinery earns its cost. | Windows differential open/read/write/seek/close/effect/rollback cases and host ownership checks. No async engine, global namespace or file-backed memory prerequisite. |
-| **IO operation retention after IO.1b** | First blocking/retained operation that exceeds a short borrow; reviewed memory and execution boundary | Operation identity, admitted authority, resource/buffer ownership, cancel/drain/completion states | Deterministic closure/reuse/terminal tests; at-most-once completion and no obsolete guest delivery. General concurrency remains gated by CONC. |
+| **IO.2a: standard-resource ownership slice** | Existing captured standard streams, only if migration is justified; review IO-D01/03/05/07/14 | Introduce only the internal object/entry distinction that the migration demonstrates. Retain capture, signal policy, guest values, output effects, errors, process ABI and cleanup order. | Existing console/write/CRT/process tests and partial acquisition/late-registration rollback pass. One authoritative owner per native duplicate. No new guest API, general allocator or provider registry; no reservation machinery before a consumer needs it. |
+| **IO.2b: ordinary Windows lookup and closure contract** | Concrete ordinary handle consumer; IO-V02/03 and applicable IO-V13 gates | Minimal Windows typed lookup, rights/attribute validation and entry retirement; preserve previous opaque operations. Separate non-owning standard selection from entries before admitting SetStdHandle/CloseHandle. | Wrong process/type/sentinel/rights, duplicate/protected close, reuse, failed publication and terminal cleanup. If acquisition can overlap closure, settle it coherently before cleanup; no new encoding, x86 or interprocess implementation without separate review. |
+| **FS implementation after FS.1** | One bounded synchronous regular-file profile; accepted IO.2b boundaries | Independent opens, duplicated references if admitted, position and share rules; reuse native owner. This second family tests whether common machinery earns its cost. | Windows differential open/read/write/seek/close/effect/rollback cases, host ownership and IO-V13 when duplication overlaps closure. No async engine, global namespace or file-backed memory prerequisite. |
+| **IO operation retention after IO.1b** | First blocking/retained operation that exceeds a short borrow; reviewed memory and execution boundary | Operation identity, admitted authority, resource/buffer ownership, cancel/drain/completion states | Deterministic closure/reuse/terminal tests; one terminal settlement and the selected Windows notification contract, with no obsolete guest delivery. General concurrency remains gated by CONC. |
 | **Family expansion** | Event, pipe, socket, mapping or other named real consumer | Add only the family-specific state/semantics and its established common contracts | Each family supplies a compatibility matrix and negative/retirement fixtures. Interprocess sharing, named namespaces, IOCP and sandboxing remain separate gates. |
 
 The first slice should be skipped or combined with the next small consumer if it
@@ -695,20 +947,23 @@ Standard-stream parity is the acceptance criterion, not a target count of types.
 
 | Owner / requirement | Required before |
 | --- | --- |
-| **First resource implementation:** accept identity/ownership/last-handle distinctions; preserve process scope, host capture and rollback; keep type/family validation explicit | First resource implementation |
-| **IO.1b:** operation identity, retained resource plus authority, buffer staging/retention, admission, cancel request versus actual completion, at-most-once delivery, waitable states, bounded retirement and terminal policy | Asynchronous I/O; blocking operations need their specific subset earlier |
-| **FS.1:** distinguish filesystem object/open instance/handle/backing; define path mediation, Windows sharing/delete behavior, file position, requested/granted access and native ownership | Synchronous filesystem support |
+| **First resource implementation:** accept identity/ownership/acquisition/cleanup distinctions; preserve process scope, host capture and rollback; keep type/family validation explicit | IO.2a only if justified; IO.2b for ordinary Windows lookup/closure, without a multi-guest implementation prerequisite |
+| **IO.1b:** operation identity, retained resource plus admitted authority, buffer ownership, cancellation versus actual completion, Windows completion routes, terminal operation retirement and bounded process drain | Pending/asynchronous I/O; blocking operations need their specific subset earlier. Remains independently actionable alongside FS.1 |
+| **FS.1:** filesystem/open/handle/backing identity, Windows sharing/deletion, position, access and native ownership; when duplication is admitted, define its cleanup/publication effect boundary | Synchronous filesystem support; IO-V13 is a local consumer gate, not a dependency on a complete async implementation |
 | **NET.1:** exact Winsock profile, socket/provider identity, close versus shutdown, duplicate transport state, native socket acquisition and host network policy | Synchronous networking; pending completion subset before asynchronous networking |
 | **MEM:** preserve sole allocation/backing/view authority and existing retention-versus-access rule; review staging/retained-buffer contract only with an external I/O consumer | Asynchronous buffer use; file-backed memory is a separate named consumer |
 | **EXEC:** preserve RUNNING/terminal boundary; define whether a completion can run, where guest state is valid and how faults/committed effects propagate | Asynchronous completion or new blocking/callback transition |
-| **CONC:** atomic lookup/reference acquisition, shared object state, wait progress, thread ownership/abandonment, lock order and retirement quiescence | Concurrent guest execution; no global lock or scheduler added now |
-| **RTP:** coherent FILE/fd/lock/errno state per occurrence, exact transfer/borrow contracts and platform-mediated close | First CRT descriptor consumer; not required for current bounded standard streams |
+| **CONC:** synchronized identity/authority/acquisition admission, publication versus cleanup, shared state, wait progress, thread ownership, source/target lock order and retirement quiescence | Concurrent guest execution and each newly racing resource consumer; no global lock or scheduler added now |
+| **RTP:** coherent FILE/lock/errno state and provider-local descriptors where that runtime defines them; exact transfer/borrow contracts and platform-mediated close | First CRT descriptor consumer; not required for current bounded standard streams |
 | **ARCH:** separate guest encoding from internal width; qualify exact x64 conversions now when admitted, identify guest profile before another architecture | General handle conversions; second guest ABI only at that named consumer |
+| **CPU.0:** independent CPU architecture investigation; exchange findings about guest ABI, memory-event authority, execution context and native ownership where relevant | No dependency on completion of IO.1b or FS.1, and no additional guest implementation implied |
 | **Interprocess/named objects:** inheritance, source/target process authorization, object namespace and shared-owner retirement | First interprocess/named-object consumer |
 
 IO.1b should use a small pending read/write and one waitable object to challenge
 the contract. It should explicitly distinguish resource retention from native
-operation completion and from guest-visible completion delivery. FS.1 should
+operation completion and from guest-visible completion delivery. Its Windows
+notification policy must not become a universal constraint on future guests.
+FS.1 should
 start with a synchronous open/read/write/seek/close profile and its share/delete
 rules. NET.1 should choose a named Winsock subset and validate close/shutdown
 and host policy before attempting IOCP.
@@ -723,8 +978,10 @@ isolated reference/model programs and are not linked into Forge.
 The audit traces the process-owned standard capture, borrowed console/CRT
 descriptors, native RAII rollback, core memory records and terminal cleanup.
 The proposals address wrong-object reuse, duplicated close ownership,
-last-handle cleanup versus destruction, host shared-state mutation and authority
-confusion. Actual fixture instrumentation and exercised components are recorded
+publication after semantic retirement, leaked pending acquisition, last-handle
+cleanup versus destruction, host shared-state mutation and authority confusion.
+The ordinary Windows table remains platform-owned; no MEM, EXEC, CONC or RTP
+authority is replaced. Actual fixture instrumentation and exercised components are recorded
 with the experiments; a sanitizer pass applies only to those compiled/executed
 components. Existing Forge tests are identified as inspected unless the final
 CI record independently reports their execution.
