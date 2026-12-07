@@ -239,10 +239,11 @@ class Boundary(unittest.TestCase):
                 self.assertEqual((attempt["exit"], attempt["stdout_bytes"]), (1, 0))
                 self.assertTrue(attempt["previous_output_preserved"] and attempt["directory_unchanged"])
                 self.assertEqual(attempt["diagnostic"]["schema_version"], 1)
-        for name in ("provider_function", "provider_executable"):
-            self.assertEqual(self.observed["translation"][name]["diagnostic"]["code"], "ENTRY_DLL")
-        # The application's first rejection is whatever the current pipeline reaches first. It
-        # must name the provider import and is recorded rather than prescribed.
+        self.assertEqual(self.observed["translation"]["provider_function"]["diagnostic"]["code"], "ENTRY_DLL")
+        # Each first rejection is whatever the current pipeline reaches first. It is recorded
+        # rather than prescribed: the DLL as an executable fails at entry selection, and the
+        # application must name the provider import.
+        self.assertEqual(self.observed["translation"]["provider_executable"]["diagnostic"]["stage"], "entry")
         application = self.observed["translation"]["application_executable"]["diagnostic"]
         self.assertEqual(application["category"], "unsupported")
         self.assertEqual(application["context"].get("import_dll", "").lower(), pair.LIBRARY.lower(),

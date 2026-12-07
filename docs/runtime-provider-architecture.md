@@ -913,7 +913,7 @@ The sequence follows the order the evidence supports.
 
 The first image should be a small original, purpose-built, permissively licensed test provider, not a CRT. A CRT brings initialization, TLS, heap, locale and stream dependencies that would hide the binding and identity defects this slice exists to expose. The RTP.2 candidates are rejected or deferred and are not used to justify a framework.
 
-**Proposed fixture: `provider-pair`.** Two SDK-free assembly sources under `tests/fixtures/`, Forge-authored under the project license, built by the existing generator, which already links DLLs with `lld-link`. [Fixture generator](../tests/fixtures/generate.py) The fixture is a proposal. It is not authored in this change.
+**Proposed fixture: `provider-pair`.** Two SDK-free assembly sources under `tests/fixtures/`, Forge-authored under the project license, built by the existing generator, which already links DLLs with `lld-link`. [Fixture generator](../tests/fixtures/generate.py) RTP.4a.0 authored the fixture and captured its Windows and Wine references. Its sources, its exact exit statuses and output, and its retained results are authoritative where they refine the outline below. In particular, the application writes its observations before each check decides the exit status, and its controls include a function-address decoy. Forge support remains pending. [Application](../tests/fixtures/provider-app.s) · [Provider](../tests/fixtures/provider.s) · [Reference qualification](research/multi-image-reference-qualification.md)
 
 | Element | Content |
 | --- | --- |
@@ -1094,7 +1094,7 @@ The foundational sequence is preserved: **MEM.1b → MEM.2a → MEM.2b → MEM.3
 **Proposed provider sequence.**
 
 1. Finalize and approve RTP.3.
-2. Prepare the `provider-pair` fixture and capture independent Windows and Wine references. Reference-only.
+2. Prepare the `provider-pair` fixture and capture independent Windows and Wine references. Reference-only. Done by RTP.4a.0. [Report](research/multi-image-reference-qualification.md)
 3. Complete the existing memory prerequisites.
 4. Specify the bounded RTP.4a implementation.
 5. Implement and qualify the first EXE-plus-DLL composition.

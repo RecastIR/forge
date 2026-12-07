@@ -39,8 +39,10 @@ def row(name, stdout, status, loader_bases=(BASE, PROVIDER)):
     relations = harness.relations(output, FACTS, provider)
     modules = [dict(event="load", base=base, path=f"C:\\stage\\{file}")
                for base, file in zip(loader_bases, (harness.APPLICATION, harness.LIBRARY))]
-    case = dict(plain=dict(status=hex(status), observation_written=output["address"] is not None,
-                           storage=output["storage"], stderr=dict(bytes=0), malformed_output=output["malformed"]),
+    case = dict(kind=harness.CASES[name][1],
+                plain=dict(status=hex(status), observation_written=output["address"] is not None,
+                           storage=output["storage"], stderr=dict(bytes=0), malformed_output=output["malformed"],
+                           wine_stub=None),
                 relations=relations,
                 loader=dict(status=hex(status), relations=relations,
                             agreement=harness.loader_agreement(dict(modules=modules),

@@ -198,8 +198,11 @@ class Validator:
 def case_contract(case):
     """The receipt's per-case contract, recomputed from its raw case record."""
     plain = case["plain"]
-    row = dict(status=plain["status"], observation_written=plain["observation_written"], storage=plain["storage"],
-               stderr_bytes=plain["stderr"]["bytes"], malformed_output=plain["malformed_output"])
+    row = dict(status=plain["status"], observation_written=plain["observation_written"], storage=plain["storage"])
+    if case["kind"] == "behavior":
+        row.update(stderr_bytes=plain["stderr"]["bytes"], malformed_output=plain["malformed_output"])
+    if plain["wine_stub"]:
+        row["wine_stub"] = plain["wine_stub"]
     if case["relations"]:
         row["relations"] = {k: v for k, v in case["relations"].items() if isinstance(v, bool)}
     loader = case["loader"]

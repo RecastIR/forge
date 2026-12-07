@@ -1,0 +1,265 @@
+{
+  "windows": {
+    "positive": {
+      "status": "0x2a",
+      "observation_written": true,
+      "storage": {
+        "sum": 42,
+        "read": 42
+      },
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "status": "0x2a",
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "decoy-pointer": {
+      "status": "0xa",
+      "observation_written": true,
+      "storage": null,
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": false,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "status": "0xa",
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": false,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "decoy-self": {
+      "status": "0xb",
+      "observation_written": true,
+      "storage": null,
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": false
+      },
+      "loader": {
+        "status": "0xb",
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": false
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "missing-export": {
+      "status": "0xc0000139",
+      "observation_written": false,
+      "storage": null,
+      "loader": {
+        "status": "0xc0000139",
+        "relations": {},
+        "agreement": {}
+      }
+    },
+    "stripped-relocations": {
+      "status": "0xc0000018",
+      "observation_written": false,
+      "storage": null,
+      "loader": {
+        "status": "0xc0000018",
+        "relations": {},
+        "agreement": {}
+      }
+    },
+    "arm64": {
+      "status": "0xc000007b",
+      "observation_written": false,
+      "storage": null,
+      "loader": {
+        "status": "0xc000007b",
+        "relations": {},
+        "agreement": {}
+      }
+    }
+  },
+  "wine": {
+    "positive": {
+      "status": "0x2a",
+      "observation_written": true,
+      "storage": {
+        "sum": 42,
+        "read": 42
+      },
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "status": "0x2a",
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "decoy-pointer": {
+      "status": "0xa",
+      "observation_written": true,
+      "storage": null,
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": false,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "status": "0xa",
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": false,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "decoy-self": {
+      "status": "0xb",
+      "observation_written": true,
+      "storage": null,
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": false
+      },
+      "loader": {
+        "status": "0xb",
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": false
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "missing-export": {
+      "status": "0x80000100",
+      "observation_written": false,
+      "storage": null,
+      "wine_stub": "forgeprovider.dll.provider_ref",
+      "loader": {
+        "status": "0x80000100",
+        "relations": {},
+        "agreement": {}
+      }
+    },
+    "stripped-relocations": {
+      "status": "0xc0000135",
+      "observation_written": false,
+      "storage": null,
+      "loader": {
+        "status": "0xc0000135",
+        "relations": {},
+        "agreement": {}
+      }
+    },
+    "arm64": {
+      "status": "0xc0000135",
+      "observation_written": false,
+      "storage": null,
+      "loader": {
+        "status": "0xc0000135",
+        "relations": {},
+        "agreement": {}
+      }
+    }
+  }
+}

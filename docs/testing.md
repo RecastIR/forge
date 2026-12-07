@@ -231,7 +231,10 @@ CTest runs [the fixture generator](../tests/fixtures/generate.py) to
 assemble and link SDK-free sources with fixed PE timestamps under the
 selected build directory. `make fixtures` regenerates those images for
 the current preset. Tests compare metadata with `llvm-readobj` and create
-malformed copies in temporary directories. To exercise case collisions on
+malformed copies in temporary directories. For the provider-pair multi-image
+fixture, the generator itself checks the linked shape with `llvm-readobj` and
+writes the facts its reference harness consumes. It fails if a toolchain change
+breaks that shape. [Multi-image reference qualification](research/multi-image-reference-qualification.md) To exercise case collisions on
 a case-insensitive Mac, set `TMPDIR` to a writable directory on a
 case-sensitive volume.
 

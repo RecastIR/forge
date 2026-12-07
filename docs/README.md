@@ -39,6 +39,7 @@ the user guides above for current support.
 - [Comparative qualification of reusable leaf runtime components](research/runtime-leaf-qualification.md)
 - [Historical evidence integrity and current applicability](research/evidence-revisions.md)
 - [Stateful runtime component qualification](research/runtime-stateful-qualification.md)
+- [Multi-image reference fixture qualification (RTP.4a.0)](research/multi-image-reference-qualification.md)
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)

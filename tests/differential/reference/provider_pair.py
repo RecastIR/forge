@@ -48,6 +48,8 @@ ADDRESS = re.compile(rb"provider-pair/1 app=([0-9a-f]{16}) total=([0-9a-f]{16}) 
 STORAGE = re.compile(rb"provider-pair/1 sum=([0-9a-f]{8}) read=([0-9a-f]{8})\n")
 WINE_LOADED = re.compile(r'Loaded L"([^"]+)" at ([0-9A-Fa-f]+): (\w+)')
 NTSTATUS = re.compile(rb"\(0x([0-9a-f]{8})\)")
+# Wine binds a missing export to a stub. Calling it ends the process with EXCEPTION_WINE_STUB.
+WINE_STUB = re.compile(rb"unimplemented function ([\w.]+)")
 
 
 def digest(data):
@@ -237,8 +239,13 @@ def loader_agreement(observed, output, facts):
     return result
 
 
-def stream(data):
-    return dict(bytes=len(data), sha256=digest(data), text=data.decode("ascii", "replace") if len(data) < 512 else None)
+def stream(data, application_output=False):
+    """Retain the application's own output text. Keep other text, such as a backend's
+    diagnostics, by size and digest only."""
+    record = dict(bytes=len(data), sha256=digest(data))
+    if application_output:
+        record["text"] = data.decode("ascii")
+    return record
 
 
 def observe_case(name, directory, facts, wine, workspace):
@@ -249,10 +256,13 @@ def observe_case(name, directory, facts, wine, workspace):
             raise ValueError(f"staged {staged} differs from {original}")
     plain = plain_run(folder, wine)
     output = parse_output(plain["stdout"])
+    stub = WINE_STUB.search(plain["stdout"] + plain["stderr"]) if wine else None
     case = dict(provider=provider, provider_sha256=facts["files"][provider], kind=kind,
                 plain=dict(launcher_ready=plain["launcher_ready"], status=hexa(plain["status"]),
-                           meaning=STATUSES.get(plain["status"]), stdout=stream(plain["stdout"]),
+                           meaning=STATUSES.get(plain["status"]),
+                           stdout=stream(plain["stdout"], application_output=not output["malformed"]),
                            stderr=stream(plain["stderr"]), malformed_output=output["malformed"],
+                           wine_stub=stub[1].decode().lower() if stub else None,
                            observation_written=output["address"] is not None,
                            storage=output["storage"]),
                 relations=relations(output, facts, provider))
@@ -262,7 +272,9 @@ def observe_case(name, directory, facts, wine, workspace):
     loader_output = parse_output(loader["stdout"])
     case["loader"] = dict(
         method="Wine +loaddll trace" if wine else "Windows debug events",
-        status=hexa(loader["status"]), stdout=stream(loader["stdout"]), stderr_sha256=digest(loader["stderr"]),
+        status=hexa(loader["status"]),
+        stdout=stream(loader["stdout"], application_output=not loader_output["malformed"]),
+        stderr_sha256=digest(loader["stderr"]),
         modules=[dict(event=m["event"], base=hexa(m["base"]),
                       file=(m.get("path") or "").replace("/", "\\").rsplit("\\", 1)[-1]) for m in loader["modules"]],
         exceptions=loader.get("exceptions"),
@@ -294,11 +306,14 @@ def environment(wine):
 
 
 def contract(case):
-    """The environment-independent outcome of one case."""
+    """The outcome of one case that a later run of the same backend must reproduce.
+    Absolute addresses and a backend's own diagnostics are not part of it."""
     plain = case["plain"]
-    row = dict(status=plain["status"], observation_written=plain["observation_written"],
-               storage=plain["storage"], stderr_bytes=plain["stderr"]["bytes"],
-               malformed_output=plain["malformed_output"])
+    row = dict(status=plain["status"], observation_written=plain["observation_written"], storage=plain["storage"])
+    if case["kind"] == "behavior":
+        row.update(stderr_bytes=plain["stderr"]["bytes"], malformed_output=plain["malformed_output"])
+    if plain["wine_stub"]:
+        row["wine_stub"] = plain["wine_stub"]
     if case["relations"]:
         row["relations"] = {k: v for k, v in case["relations"].items() if isinstance(v, bool)}
     loader = case["loader"]
@@ -319,7 +334,7 @@ def requirements(name, row):
 
     if kind == "loader":
         require(not row["observation_written"] and row["status"] not in ("0x2a", "0xa", "0xb", "0xc", "0xd"),
-                "the application ran with a structurally rejected provider")
+                "the application wrote an observation with a structurally rejected provider")
         return failures
     relations = row.get("relations") or {}
     for flag in ("application_at_preferred_base", "provider_bases_agree", "provider_rebased", "images_disjoint"):
@@ -342,6 +357,13 @@ def requirements(name, row):
     return failures
 
 
+def publish(label, data):
+    """Copy a retained file into the job log. Hosted artifacts expire, and logs are kept longer."""
+    print(f"provider-pair evidence {label} sha256={digest(data)} bytes={len(data)} begin")
+    print(data.decode("ascii"), end="")
+    print(f"provider-pair evidence {label} end", flush=True)
+
+
 def observe(directory, destination, wine, capture):
     directory = directory.resolve()
     facts, inputs = producer(directory)
@@ -361,8 +383,11 @@ def observe(directory, destination, wine, capture):
     observed = {name: contract(case) for name, case in report["cases"].items()}
     failures = [failure for name, row in observed.items() for failure in requirements(name, row)]
     report.update(contract=observed, requirement_failures=failures)
-    (destination / f"provider-pair-{backend}.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps(observed, indent=2))
+    receipt = (json.dumps(report, indent=2) + "\n").encode("ascii")
+    (destination / f"provider-pair-{backend}.json").write_bytes(receipt)
+    for label, data in ((f"provider-pair-{backend}.json", receipt), (FACTS, (directory / FACTS).read_bytes()),
+                        ("SHA256SUMS", (directory / "SHA256SUMS").read_bytes())):
+        publish(label, data)
     if failures:
         raise ValueError("\n".join(failures))
     if capture:
