@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "purpose": "Reference-only qualification of the provider-pair fixture. Not a Forge multi-image qualification.",
+  "audited_main": "d291a0a20f0a46abf77f4e060b669fd4cf5c6b67",
+  "capture_commit": "3381a5762e1d3f68e6e1324382394b8cc6b1fe15",
+  "run": {
+    "id": 47722387364,
+    "attempt": 2,
+    "event": "pull_request",
+    "pull_request": 54,
+    "url": "https://github.com/RecastIR/forge/actions/runs/47722387364/attempts/2",
+    "merge_commit": "832559b859c5d814189449f84db11bdab9e67139",
+    "merge_parents": [
+      "d291a0a20f0a46abf77f4e060b669fd4cf5c6b67",
+      "3381a5762e1d3f68e6e1324382394b8cc6b1fe15"
+    ],
+    "merge_tree": "eb9440920c48e35c038ec85926c967f9f8190bda",
+    "rerun_reason": "Attempt 1's windows-fixtures job hit a Wine startup failure (0x0000054f) on the unrelated memory/branch Debug fixture, which skipped windows-integer-reference. Attempt 2 reran the failed job and its dependents.",
+    "executable_inputs_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+    "jobs": {
+      "producer": {
+        "name": "macos-dev",
+        "id": 146320819836,
+        "runner": "macos-26",
+        "conclusion": "success"
+      },
+      "windows": {
+        "name": "windows-integer-reference",
+        "id": 146325080252,
+        "runner": "windows-2022",
+        "conclusion": "success"
+      },
+      "wine": {
+        "name": "windows-executable-reference",
+        "id": 146325080150,
+        "runner": "ubuntu-24.04",
+        "conclusion": "success"
+      }
+    },
+    "artifacts": {
+      "executable-reference-inputs": {
+        "id": 16019836039,
+        "bytes": 107044,
+        "zip_sha256": "fc89a6210e7dd1dea7d77d8808e310f8e5030970df630980b6407efe20821073"
+      },
+      "provider-pair-forge-boundary": {
+        "id": 16019612119,
+        "bytes": 1787,
+        "zip_sha256": "3e3672ed4d2f29d2368824998cba19ebb754b55cb887f9b8fa59ec1f3ede8e09"
+      },
+      "windows-crt-stream-observations": {
+        "id": 16020075738,
+        "bytes": 98574,
+        "zip_sha256": "e02904f87c359c3f31c4069a26237bdc56e99e2c2241b725ebea19ea03c3a1e7"
+      },
+      "wine-crt-stream-observations": {
+        "id": 16019559637,
+        "bytes": 43497,
+        "zip_sha256": "7b465c036ddfb1d7940c50ab4dfdd02333b3853ab7e45a63fe758940480b3075"
+      },
+      "tested-macos-arm64-dev-a2": {
+        "id": 16019427769,
+        "bytes": 10752803,
+        "zip_sha256": "91178a4e6a0a2d227bdc7b326bc74e6a81dbaac7666df51d5e4038712f3d7c1c"
+      }
+    },
+    "retrieval": "The receipts, facts and manifest were rebuilt from the job logs between their 'provider-pair evidence' markers. Each rebuilt file matched the SHA-256 and size the harness printed. The Forge boundary receipt is the JSON the capture step printed. Artifacts were not downloaded."
+  },
+  "producer": {
+    "llvm": "LLVM 23.1.5 release archive, macOS ARM64, SHA-256 503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b",
+    "toolchain": {
+      "lld-link": "LLD 23.1.5",
+      "llvm-mc": "LLVM version 23.1.5"
+    },
+    "independent_rebuild": "LLVM 23.1.5 Linux X64 release archive on Linux x86_64 reproduced all eight files byte for byte"
+  },
+  "fixture": {
+    "files": {
+      "ForgeProvider.dll": "63d6ab7cdb2eed115c7089f412799594f2e8378247b396ce4a8cddbdf06a7acf",
+      "provider-app.exe": "106c6a4c4c94060498f90bc6ecdadce884ee8257befb6b12599c43e2c0347d19",
+      "provider-arm64.dll": "b2c8705f99e367477af5391684021670bcd871f13e39e4cb6846bd9cf3c456dd",
+      "provider-decoy-pointer.dll": "f9c5e6452dcc612f5ef11fd84515290a07853cb905968922eba15d04abf22576",
+      "provider-decoy-self.dll": "ecbb5ab5c4207f30b2ab08b1501e36e73008cbfd8233b43f67d3b79084a0c578",
+      "provider-fixed.dll": "0103c8ff14e8118e47ac3a3dce8f40e63d9486425d2307bdbc7052debf5ee46f",
+      "provider-missing-export.dll": "5a31bb149832573b7fd5938c78160a2042fffaedca1d1e0a0d05b8442b286410"
+    },
+    "sources": {
+      "generate.py": "715b2abbfa08dbd47b488019980fdb3d541fcb4cd32cae6f6fa7efde123c82cc",
+      "provider-app.s": "86ff4f54f22860f8cdd3ad84e09692824c66cd445f21e237a2b626575c4ae6df",
+      "provider-arm64.s": "6bb7f3842ff5e852d6fd9eb419e36340027562f37a0870cc26d9bc2294c90961",
+      "provider.s": "0c6e99fa62bb0722d746aa9e97f860b32f161d52b8d1e5ab94e1f1f425af5334",
+      "provider_pair.py": "eb73af667f86d37a5f7aa2a82c6964058f2cb725e197f7350968da516b1bbe3f"
+    }
+  },
+  "harnesses": {
+    "tests/differential/reference/provider_pair.py": "35f21812d8424baa6820d14ed566a8c57e8f266ddf7d1979c819d8a9555e2562",
+    "tests/differential/reference/crt_streams.py": "4697ab993ec294d3b970a9e59c6fb178f30043e4b604b6bdfe419d1c44b117be",
+    "tests/integration/test_provider_pair.py": "c5df0689111c22c8f457177c7dcd83d8426574e8d70b3e9163875a97b5c998bb",
+    "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b"
+  },
+  "forge": {
+    "sha256": "9653d6a96bca3a3f93a3757d451e5300906ff49ddd9147d43f8352f3543f2804",
+    "preset": "dev",
+    "job": "macos-dev"
+  },
+  "retained": {
+    "windows.json": "a9d1b741ada92aabe9aa6ab9572405a71299cdc7e87f11e639ffd1676dbbbc9c",
+    "wine.json": "a73cc48b76b4146e1e8a9107280684bceb365e8009eb15925364ed928bd852a9",
+    "forge-boundary.json": "14924c4c34a84fee47ae832c55b6f32deda1f242e6430a89d32e84036defbddc",
+    "provider-pair.json": "f86c2a68fa5e29bd6fc59825201062aa3d5e3f5704d00696bc5291c415fc6c1f",
+    "executable-inputs.SHA256SUMS": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed"
+  },
+  "recipe": "capture-recipe.yml"
+}

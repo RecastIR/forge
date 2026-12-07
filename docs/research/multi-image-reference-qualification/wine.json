@@ -1,0 +1,762 @@
+{
+  "schema_version": 1,
+  "backend": "wine",
+  "environment": {
+    "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.36",
+    "machine": "x86_64",
+    "python": "3.11.2",
+    "run": "47722387364",
+    "commit": "832559b859c5d814189449f84db11bdab9e67139",
+    "image": "sha256:fc5f4b29834e7e7af824a81062a246bc8bb5361d0cc7a0c69318b9ef366ad1f7",
+    "wine": "wine-8.0 (Debian 8.0~repack-4)",
+    "package": "libwine:amd64\t8.0~repack-4\nwine64\t8.0~repack-4"
+  },
+  "producer": {
+    "manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+    "facts_sha256": "f86c2a68fa5e29bd6fc59825201062aa3d5e3f5704d00696bc5291c415fc6c1f",
+    "files": {
+      "ForgeProvider.dll": "63d6ab7cdb2eed115c7089f412799594f2e8378247b396ce4a8cddbdf06a7acf",
+      "provider-app.exe": "106c6a4c4c94060498f90bc6ecdadce884ee8257befb6b12599c43e2c0347d19",
+      "provider-arm64.dll": "b2c8705f99e367477af5391684021670bcd871f13e39e4cb6846bd9cf3c456dd",
+      "provider-decoy-pointer.dll": "f9c5e6452dcc612f5ef11fd84515290a07853cb905968922eba15d04abf22576",
+      "provider-decoy-self.dll": "ecbb5ab5c4207f30b2ab08b1501e36e73008cbfd8233b43f67d3b79084a0c578",
+      "provider-fixed.dll": "0103c8ff14e8118e47ac3a3dce8f40e63d9486425d2307bdbc7052debf5ee46f",
+      "provider-missing-export.dll": "5a31bb149832573b7fd5938c78160a2042fffaedca1d1e0a0d05b8442b286410"
+    },
+    "toolchain": {
+      "lld-link": "LLD 23.1.5",
+      "llvm-mc": "LLVM version 23.1.5"
+    },
+    "sources": {
+      "generate.py": "715b2abbfa08dbd47b488019980fdb3d541fcb4cd32cae6f6fa7efde123c82cc",
+      "provider-app.s": "86ff4f54f22860f8cdd3ad84e09692824c66cd445f21e237a2b626575c4ae6df",
+      "provider-arm64.s": "6bb7f3842ff5e852d6fd9eb419e36340027562f37a0870cc26d9bc2294c90961",
+      "provider.s": "0c6e99fa62bb0722d746aa9e97f860b32f161d52b8d1e5ab94e1f1f425af5334",
+      "provider_pair.py": "eb73af667f86d37a5f7aa2a82c6964058f2cb725e197f7350968da516b1bbe3f"
+    }
+  },
+  "cases": {
+    "positive": {
+      "provider": "ForgeProvider.dll",
+      "provider_sha256": "63d6ab7cdb2eed115c7089f412799594f2e8378247b396ce4a8cddbdf06a7acf",
+      "kind": "behavior",
+      "plain": {
+        "launcher_ready": true,
+        "status": "0x2a",
+        "meaning": "passed",
+        "stdout": {
+          "bytes": 167,
+          "sha256": "602935e350c8defaf80010e4f2c8bb55e1cceb3adb0006ee2e30faec40806b3d",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000733008 ref=0000000000733008 add=0000000000731000 self=0000000000731000\nprovider-pair/1 sum=0000002a read=0000002a\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "malformed_output": false,
+        "wine_stub": null,
+        "observation_written": true,
+        "storage": {
+          "sum": 42,
+          "read": 42
+        }
+      },
+      "relations": {
+        "application_base": "0x140000000",
+        "provider_bases": {
+          "import_data": "0x730000",
+          "relocated_pointer": "0x730000",
+          "import_function": "0x730000",
+          "rip_relative": "0x730000"
+        },
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "method": "Wine +loaddll trace",
+        "status": "0x2a",
+        "stdout": {
+          "bytes": 167,
+          "sha256": "602935e350c8defaf80010e4f2c8bb55e1cceb3adb0006ee2e30faec40806b3d",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000733008 ref=0000000000733008 add=0000000000731000 self=0000000000731000\nprovider-pair/1 sum=0000002a read=0000002a\n"
+        },
+        "stderr_sha256": "71e7a7cd35b8a7122fdd2186ffe462d82a0b67fb2d07cdb893e6b7c19ca0e648",
+        "modules": [
+          {
+            "event": "loaddll",
+            "base": "0x140000000",
+            "file": "capture.exe"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b000000",
+            "file": "kernelbase.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b600000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x228280000",
+            "file": "msvcrt.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x140000000",
+            "file": "provider-app.exe"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b000000",
+            "file": "kernelbase.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b600000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x730000",
+            "file": "ForgeProvider.dll"
+          }
+        ],
+        "exceptions": null,
+        "relations": {
+          "application_base": "0x140000000",
+          "provider_bases": {
+            "import_data": "0x730000",
+            "relocated_pointer": "0x730000",
+            "import_function": "0x730000",
+            "rip_relative": "0x730000"
+          },
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application": "0x140000000",
+          "provider": "0x730000",
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "decoy-pointer": {
+      "provider": "provider-decoy-pointer.dll",
+      "provider_sha256": "f9c5e6452dcc612f5ef11fd84515290a07853cb905968922eba15d04abf22576",
+      "kind": "behavior",
+      "plain": {
+        "launcher_ready": true,
+        "status": "0xa",
+        "meaning": "pointer identity",
+        "stdout": {
+          "bytes": 124,
+          "sha256": "e79a5cf87e80b7ce44dbaccfecdfb592283513a8287eefd8546a0deb39e113c1",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000733008 ref=000000000073300c add=0000000000731000 self=0000000000731000\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "malformed_output": false,
+        "wine_stub": null,
+        "observation_written": true,
+        "storage": null
+      },
+      "relations": {
+        "application_base": "0x140000000",
+        "provider_bases": {
+          "import_data": "0x730000",
+          "relocated_pointer": "0x730000",
+          "import_function": "0x730000",
+          "rip_relative": "0x730000"
+        },
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": false,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "method": "Wine +loaddll trace",
+        "status": "0xa",
+        "stdout": {
+          "bytes": 124,
+          "sha256": "e79a5cf87e80b7ce44dbaccfecdfb592283513a8287eefd8546a0deb39e113c1",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000733008 ref=000000000073300c add=0000000000731000 self=0000000000731000\n"
+        },
+        "stderr_sha256": "cb169d6ec4ec6d0396a2b376cf2c64a06759154d4400a5e2ef91b7b261b87310",
+        "modules": [
+          {
+            "event": "loaddll",
+            "base": "0x140000000",
+            "file": "capture.exe"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b000000",
+            "file": "kernelbase.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b600000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x228280000",
+            "file": "msvcrt.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x140000000",
+            "file": "provider-app.exe"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b000000",
+            "file": "kernelbase.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b600000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x730000",
+            "file": "ForgeProvider.dll"
+          }
+        ],
+        "exceptions": null,
+        "relations": {
+          "application_base": "0x140000000",
+          "provider_bases": {
+            "import_data": "0x730000",
+            "relocated_pointer": "0x730000",
+            "import_function": "0x730000",
+            "rip_relative": "0x730000"
+          },
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": false,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application": "0x140000000",
+          "provider": "0x730000",
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "decoy-self": {
+      "provider": "provider-decoy-self.dll",
+      "provider_sha256": "ecbb5ab5c4207f30b2ab08b1501e36e73008cbfd8233b43f67d3b79084a0c578",
+      "kind": "behavior",
+      "plain": {
+        "launcher_ready": true,
+        "status": "0xb",
+        "meaning": "function identity",
+        "stdout": {
+          "bytes": 124,
+          "sha256": "790f30f6d47156aae7a81ded77b6e253977c96e5d22a52a12e6c3c089caa83b1",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000733008 ref=0000000000733008 add=0000000000731000 self=000000000073101c\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "malformed_output": false,
+        "wine_stub": null,
+        "observation_written": true,
+        "storage": null
+      },
+      "relations": {
+        "application_base": "0x140000000",
+        "provider_bases": {
+          "import_data": "0x730000",
+          "relocated_pointer": "0x730000",
+          "import_function": "0x730000",
+          "rip_relative": "0x730000"
+        },
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": false
+      },
+      "loader": {
+        "method": "Wine +loaddll trace",
+        "status": "0xb",
+        "stdout": {
+          "bytes": 124,
+          "sha256": "790f30f6d47156aae7a81ded77b6e253977c96e5d22a52a12e6c3c089caa83b1",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000733008 ref=0000000000733008 add=0000000000731000 self=000000000073101c\n"
+        },
+        "stderr_sha256": "ac7725d2fc0f748c479e7b50b5f74d5cf7e0b74d34a955d1288a76ed736f9e2e",
+        "modules": [
+          {
+            "event": "loaddll",
+            "base": "0x140000000",
+            "file": "capture.exe"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b000000",
+            "file": "kernelbase.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b600000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x228280000",
+            "file": "msvcrt.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x140000000",
+            "file": "provider-app.exe"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b000000",
+            "file": "kernelbase.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b600000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x730000",
+            "file": "ForgeProvider.dll"
+          }
+        ],
+        "exceptions": null,
+        "relations": {
+          "application_base": "0x140000000",
+          "provider_bases": {
+            "import_data": "0x730000",
+            "relocated_pointer": "0x730000",
+            "import_function": "0x730000",
+            "rip_relative": "0x730000"
+          },
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": false
+        },
+        "agreement": {
+          "application": "0x140000000",
+          "provider": "0x730000",
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "missing-export": {
+      "provider": "provider-missing-export.dll",
+      "provider_sha256": "5a31bb149832573b7fd5938c78160a2042fffaedca1d1e0a0d05b8442b286410",
+      "kind": "loader",
+      "plain": {
+        "launcher_ready": true,
+        "status": "0x80000100",
+        "meaning": null,
+        "stdout": {
+          "bytes": 4722,
+          "sha256": "72d49ee6149c288bafac4fae04f641998a411af4c0af805e540de681209d2960"
+        },
+        "stderr": {
+          "bytes": 231,
+          "sha256": "d1584191cb5750e1056ac4a99c794d5304acabad17a33f3f02587bbad21d98f9"
+        },
+        "malformed_output": true,
+        "wine_stub": "forgeprovider.dll.provider_ref",
+        "observation_written": false,
+        "storage": null
+      },
+      "relations": null,
+      "loader": {
+        "method": "Wine +loaddll trace",
+        "status": "0x80000100",
+        "stdout": {
+          "bytes": 4674,
+          "sha256": "cfbf486b8c24fb4984cf353253c75d292a5b26f3520f26af47c2aad3543b5f54"
+        },
+        "stderr_sha256": "faeed00918753370a4bf8a31ba213584f496d98e44f1fd932c544122bf761f2e",
+        "modules": [
+          {
+            "event": "loaddll",
+            "base": "0x140000000",
+            "file": "capture.exe"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b000000",
+            "file": "kernelbase.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b600000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x228280000",
+            "file": "msvcrt.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x140000000",
+            "file": "provider-app.exe"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b000000",
+            "file": "kernelbase.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b600000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x730000",
+            "file": "ForgeProvider.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x140000000",
+            "file": "winedbg.exe"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b000000",
+            "file": "kernelbase.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x7b600000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x228280000",
+            "file": "msvcrt.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x2c7470000",
+            "file": "ucrtbase.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x1eaf60000",
+            "file": "sechost.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x1d8c90000",
+            "file": "advapi32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x241b90000",
+            "file": "zlib1.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x23ecb0000",
+            "file": "dbghelp.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x2c73a0000",
+            "file": "win32u.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x2bb0a0000",
+            "file": "gdi32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x25dc30000",
+            "file": "version.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x2169d0000",
+            "file": "user32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x393730000",
+            "file": "imm32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x2fb3c0000",
+            "file": "comctl32.dll"
+          },
+          {
+            "event": "loaddll",
+            "base": "0x26c230000",
+            "file": "uxtheme.dll"
+          }
+        ],
+        "exceptions": null,
+        "relations": null,
+        "agreement": {
+          "application": "0x140000000",
+          "provider": "0x730000"
+        }
+      }
+    },
+    "stripped-relocations": {
+      "provider": "provider-fixed.dll",
+      "provider_sha256": "0103c8ff14e8118e47ac3a3dce8f40e63d9486425d2307bdbc7052debf5ee46f",
+      "kind": "loader",
+      "plain": {
+        "launcher_ready": false,
+        "status": "0xc0000135",
+        "meaning": null,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "malformed_output": false,
+        "wine_stub": null,
+        "observation_written": false,
+        "storage": null,
+        "diagnostic_sha256": "2044c4fc9c80613e6a0ad38ad5a52db40be4ee07ba4fe64fee7ce70d3282c33d"
+      },
+      "relations": null,
+      "loader": {
+        "method": "Wine +loaddll trace",
+        "status": "0xc0000135",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr_sha256": "2ceb86df6e639ea5497d05a0435d98fc7346ebc2c243852246710e6ee6aa28c7",
+        "modules": [],
+        "exceptions": null,
+        "relations": null,
+        "agreement": {
+          "application": null,
+          "provider": null
+        }
+      }
+    },
+    "arm64": {
+      "provider": "provider-arm64.dll",
+      "provider_sha256": "b2c8705f99e367477af5391684021670bcd871f13e39e4cb6846bd9cf3c456dd",
+      "kind": "loader",
+      "plain": {
+        "launcher_ready": false,
+        "status": "0xc0000135",
+        "meaning": null,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "malformed_output": false,
+        "wine_stub": null,
+        "observation_written": false,
+        "storage": null,
+        "diagnostic_sha256": "2044c4fc9c80613e6a0ad38ad5a52db40be4ee07ba4fe64fee7ce70d3282c33d"
+      },
+      "relations": null,
+      "loader": {
+        "method": "Wine +loaddll trace",
+        "status": "0xc0000135",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr_sha256": "e06d52f12f067df6906a12b23005879884b7c0d7e7bad669b5d18dc966011bdc",
+        "modules": [],
+        "exceptions": null,
+        "relations": null,
+        "agreement": {
+          "application": null,
+          "provider": null
+        }
+      }
+    }
+  },
+  "contract": {
+    "positive": {
+      "status": "0x2a",
+      "observation_written": true,
+      "storage": {
+        "sum": 42,
+        "read": 42
+      },
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "status": "0x2a",
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "decoy-pointer": {
+      "status": "0xa",
+      "observation_written": true,
+      "storage": null,
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": false,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "status": "0xa",
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": false,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "decoy-self": {
+      "status": "0xb",
+      "observation_written": true,
+      "storage": null,
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": false
+      },
+      "loader": {
+        "status": "0xb",
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": false
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "missing-export": {
+      "status": "0x80000100",
+      "observation_written": false,
+      "storage": null,
+      "wine_stub": "forgeprovider.dll.provider_ref",
+      "loader": {
+        "status": "0x80000100",
+        "relations": {},
+        "agreement": {}
+      }
+    },
+    "stripped-relocations": {
+      "status": "0xc0000135",
+      "observation_written": false,
+      "storage": null,
+      "loader": {
+        "status": "0xc0000135",
+        "relations": {},
+        "agreement": {}
+      }
+    },
+    "arm64": {
+      "status": "0xc0000135",
+      "observation_written": false,
+      "storage": null,
+      "loader": {
+        "status": "0xc0000135",
+        "relations": {},
+        "agreement": {}
+      }
+    }
+  },
+  "requirement_failures": []
+}

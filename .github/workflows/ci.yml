@@ -286,18 +286,6 @@ jobs:
         uses: ./.github/actions/native-test
         with:
           preset: dev
-      # TEMPORARY RTP.4a.0 capture of the current Forge boundary. Removed before publication.
-      - name: Capture the provider-pair Forge boundary
-        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
-        run: >-
-          python3 -B tests/integration/test_provider_pair.py capture build/dev/forge
-          build/dev/fixtures/Debug "$RUNNER_TEMP/provider-pair-forge.json"
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
-        with:
-          name: provider-pair-forge-boundary
-          path: ${{ runner.temp }}/provider-pair-forge.json
-          if-no-files-found: error
       - name: Package native executable reference inputs
         if: ${{ !cancelled() }}
         id: executables

@@ -1,0 +1,77 @@
+{
+  "application": {
+    "entry_rva": "0x1000",
+    "import_slots": {
+      "ForgeProvider.dll!provider_add": "0x2088",
+      "ForgeProvider.dll!provider_ref": "0x2090",
+      "ForgeProvider.dll!provider_self": "0x2098",
+      "ForgeProvider.dll!provider_total": "0x20a0",
+      "KERNEL32.dll!ExitProcess": "0x20b0",
+      "KERNEL32.dll!GetStdHandle": "0x20b8",
+      "KERNEL32.dll!WriteFile": "0x20c0"
+    },
+    "size_of_image": "0x5000"
+  },
+  "controls": {
+    "provider-arm64.dll": {
+      "difference": "ARM64 machine with the same exports and DIR64 pointer"
+    },
+    "provider-decoy-pointer.dll": {
+      "difference": "provider_total_ref refers to a private writable object",
+      "target_rva": "0x300c"
+    },
+    "provider-decoy-self.dll": {
+      "difference": "provider_self returns another valid provider function",
+      "target_rva": "0x101c"
+    },
+    "provider-fixed.dll": {
+      "difference": "base relocations are stripped at the conflicting preferred base"
+    },
+    "provider-missing-export.dll": {
+      "difference": "provider_ref is not exported"
+    }
+  },
+  "files": {
+    "ForgeProvider.dll": "63d6ab7cdb2eed115c7089f412799594f2e8378247b396ce4a8cddbdf06a7acf",
+    "provider-app.exe": "106c6a4c4c94060498f90bc6ecdadce884ee8257befb6b12599c43e2c0347d19",
+    "provider-arm64.dll": "b2c8705f99e367477af5391684021670bcd871f13e39e4cb6846bd9cf3c456dd",
+    "provider-decoy-pointer.dll": "f9c5e6452dcc612f5ef11fd84515290a07853cb905968922eba15d04abf22576",
+    "provider-decoy-self.dll": "ecbb5ab5c4207f30b2ab08b1501e36e73008cbfd8233b43f67d3b79084a0c578",
+    "provider-fixed.dll": "0103c8ff14e8118e47ac3a3dce8f40e63d9486425d2307bdbc7052debf5ee46f",
+    "provider-missing-export.dll": "5a31bb149832573b7fd5938c78160a2042fffaedca1d1e0a0d05b8442b286410"
+  },
+  "preferred_base": "0x140000000",
+  "provider": {
+    "exports": {
+      "provider_add": "0x1000",
+      "provider_ref": "0x100c",
+      "provider_self": "0x1014",
+      "provider_total": "0x3008"
+    },
+    "provider_total_ref_rva": "0x3000",
+    "provider_total_ref_value": "0x140003008",
+    "relocations": [
+      {
+        "rva": "0x3000",
+        "type": "DIR64"
+      },
+      {
+        "rva": "0x3000",
+        "type": "ABSOLUTE"
+      }
+    ],
+    "size_of_image": "0x5000"
+  },
+  "schema_version": 1,
+  "sources": {
+    "generate.py": "715b2abbfa08dbd47b488019980fdb3d541fcb4cd32cae6f6fa7efde123c82cc",
+    "provider-app.s": "86ff4f54f22860f8cdd3ad84e09692824c66cd445f21e237a2b626575c4ae6df",
+    "provider-arm64.s": "6bb7f3842ff5e852d6fd9eb419e36340027562f37a0870cc26d9bc2294c90961",
+    "provider.s": "0c6e99fa62bb0722d746aa9e97f860b32f161d52b8d1e5ab94e1f1f425af5334",
+    "provider_pair.py": "eb73af667f86d37a5f7aa2a82c6964058f2cb725e197f7350968da516b1bbe3f"
+  },
+  "toolchain": {
+    "lld-link": "LLD 23.1.5",
+    "llvm-mc": "LLVM version 23.1.5"
+  }
+}

@@ -107,8 +107,10 @@ class Validator:
         head = require_commit(capture["capture_commit"], "capture_commit")
         merge = require_commit(capture["run"]["merge_commit"], "run.merge_commit")
         require(self.history.is_ancestor(audited, head), "the capture does not descend from audited main")
-        # The merge commit is ephemeral. Its recorded parents bind it to the retained head.
+        # The merge commit is ephemeral. Its recorded parents and tree bind it to the retained head.
         require(capture["run"]["merge_parents"] == [audited, head], "merge commit parents differ from the record")
+        require(capture["run"]["merge_tree"] == self.history.object_id(head, ""),
+                "the merge commit's tree differs from the capture revision's tree")
 
         for name, digest in capture["retained"].items():
             require(name in self.files and HEX64.fullmatch(digest) and sha(self.files[name]) == digest,

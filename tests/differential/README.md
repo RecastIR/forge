@@ -160,11 +160,11 @@ python3 -B tests/fixtures/generate.py build/provider-pair --mc "$LLVM/bin/llvm-m
 mkdir build/provider-pair-inputs
 grep '^provider-\|^ForgeProvider' tests/differential/reference/executable-inputs.txt |
   while read -r name; do cp "build/provider-pair/$name" build/provider-pair-inputs/; done
-(cd build/provider-pair-inputs && ls | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS)
+(cd build/provider-pair-inputs && names=$(ls | LC_ALL=C sort) && shasum -a 256 $names > SHA256SUMS)
 export PE_MANIFEST_SHA256=$(shasum -a 256 build/provider-pair-inputs/SHA256SUMS | cut -d' ' -f1)
 ```
 
-On Windows x64 with Python 3.9 or newer, run `python -B tests\differential\reference\provider_pair.py build\provider-pair-inputs observations`. Under the pinned Wine image, on Linux amd64:
+On Windows x64 with Python 3.9 or newer, copy the input directory, set `PE_MANIFEST_SHA256` to the same digest and run `python -B tests\differential\reference\provider_pair.py build\provider-pair-inputs observations`. Under the pinned Wine image, on Linux amd64:
 
 ```sh
 make provision-fixtures
