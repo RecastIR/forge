@@ -71,12 +71,12 @@ static void files(void) {
            "{\"original_byte\":97,\"duplicate_byte\":98}");
 
     HANDLE independent = open_file(L"file.bin", OPEN_EXISTING);
-    BY_HANDLE_FILE_INFORMATION first_identity;
-    BY_HANDLE_FILE_INFORMATION independent_identity;
+    BY_HANDLE_FILE_INFORMATION first_identity = {0};
+    BY_HANDLE_FILE_INFORMATION independent_identity = {0};
     require(GetFileInformationByHandle(first, &first_identity) &&
                 GetFileInformationByHandle(independent, &independent_identity),
             "filesystem identities");
-    LARGE_INTEGER position;
+    LARGE_INTEGER position = {0};
     require(SetFilePointerEx(first, zero, &position, FILE_CURRENT), "shared position");
     result("IO-R02", "independent-open",
            read_byte(independent) == 'a' && position.QuadPart == 2 &&
