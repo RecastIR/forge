@@ -71,10 +71,13 @@ with the original open-file description. `outputSignalsSafe` inspects signal
 policy and relevant descriptor/process conditions; it does not change the
 embedding host's signal dispositions to make output work. [F06]
 
-The Win32 adapter maps host errors into its selected Windows errors, publishes
-the transferred count, and then returns success or guest failure. A checked
-memory failure remains a runtime/guest-fault outcome, distinct from a Windows
-API error. A later failure cannot retract bytes already accepted by the host.
+When transfer returns runtime status `FORGE_RT_OK`, the Win32 adapter publishes
+any nonzero transferred count and then returns success or its mapped Windows
+failure. If transfer instead reports a checked-memory/runtime failure, the
+ordinary count-publication branch is skipped; the earlier zero initialization
+is not replaced with partial progress. A failure of the final count store also
+remains a runtime/guest-fault outcome, distinct from a Windows API error. None
+of those later failures can retract bytes already accepted by the host.
 The current managed profile excludes guest mapping mutation by another guest
 thread during this synchronous call; it does not promise general transactional
 output or future concurrent publication. [F03], [F05], [F07]

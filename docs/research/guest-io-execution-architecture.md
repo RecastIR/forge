@@ -513,6 +513,16 @@ guest callback that cutoff has forbidden. Queue shutdown must not require a
 cleanup job on the same exhausted worker pool it is synchronously joining.
 These rules break the resource → operation → guest delivery → resource cycle.
 
+Retaining a native descriptor duplicate can also delay EOF or native last-close
+effects. It is an ownership mechanism, not an implementation of Windows semantic
+closure. The resource family must perform its required close/cancel/shutdown
+effects at the guest-defined boundary while preserving every native borrow until
+quiescence. The pipe closure result in IO-O06 and deferred duplicate use in
+IO-H03 establish different, explicitly scoped facts. A backend that cannot
+separate safe native retention from required guest closure effects is unsuitable
+for that profile until additional mediation is qualified; neither an extra
+reference count nor closing a reusable integer from another thread resolves it.
+
 Slow or uninterruptible native work remains a progress risk even when ownership
 is safe. Bounded workers alone do not bound queued memory or guarantee progress.
 The consumer must reserve cleanup capacity, bound queued/live bytes and pending

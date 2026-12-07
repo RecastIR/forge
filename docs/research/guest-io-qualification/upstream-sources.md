@@ -55,6 +55,12 @@ predicate versions to the current validator. The first published producer is
 Subsequent producers remain ancestors in the focused research PR; no rebase or
 squash of this branch is used to erase evidence identities.
 
+The corrected Windows predicate's native producer is
+[`a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6`](https://github.com/RecastIR/forge/commit/a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6).
+The C specimen is unchanged from the first producer; the exact closure-error
+expectation and its corruption control are the changed producer input. Both the
+failed first receipt and the passing recapture are retained.
+
 Hosted capture event merge commits are also retained as ancestors when the next
 research commit is published. This preserves the exact workflow bytes and parent
 relationships used by the receipt validator in an ordinary full-history fetch,

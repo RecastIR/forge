@@ -36,6 +36,11 @@ Hosted entries bind run/attempt/job/artifact metadata, producer head, workflow
 event revision and workflow bytes. Offline consistency does not independently
 authenticate execution or recover expired artifacts.
 
+Receipt files preserve exact producer bytes. Windows captures contain CRLF;
+the directory's scoped Git attributes prevent receipt newline conversion and
+treat CRLF as a line ending while retaining ordinary space/tab checks. They are
+not normalized to make a historical digest or a whitespace check pass.
+
 ## Reproduction
 
 From the repository root, after committing the producer:
@@ -73,6 +78,24 @@ revisions. [Upstream and producer identities](upstream-sources.md) explain the
 relationship between the audited baseline, native producer, workflow event and
 final report. All native scenarios are isolated specimens; no new API is
 executed through Forge.
+
+| Profile | Producer | Scenarios | Retained result |
+| --- | --- | --- | --- |
+| Windows x64 native release | `a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6` | IO-O01–IO-O09; five IOCP cases inside O08 | [Passed](evidence/windows-release.json) |
+| Darwin ARM64 native release | `cd499a625a7c893a57c5d2d51e3e5991765d8aba` | IO-H01–IO-H06 | [Passed](evidence/darwin-release.json) |
+| Darwin ARM64 native ASan/UBSan | same `cd499a625...` producer | IO-H01–IO-H06 | [Passed](evidence/darwin-sanitize.json) |
+| Linux x86_64 model release | same `cd499a625...` producer | IO-M01–IO-M21; 20 enumerated schedules in M21 | [Passed](evidence/model-release.json) |
+| Linux x86_64 model ASan/UBSan | same `cd499a625...` producer | IO-M01–IO-M21 | [Passed](evidence/model-sanitize.json) |
+| Initial Windows closure hypothesis | same `cd499a625...` producer | Nine native rows; O06 expectation mismatch | [Preserved failure](evidence/windows-closure-predicate-failed.json) |
+
+`historical --require-profiles --self-check` validates all five required passing
+profiles and preserves the failed capture's status. It rejects **137 control
+instances across the five passing captures** (39 Windows, 25/26 Darwin,
+23/24 model), including coordinated semantic corruptions. It accepts seven
+legitimate characterization instances (three Windows and two per Darwin
+profile). These are repeated validator checks across profiles, not 137 distinct
+native experiments. `applicability --require-profiles --revision HEAD` separately
+requires unchanged producer-source scope for every required profile.
 
 The first published producer,
 `cd499a625a7c893a57c5d2d51e3e5991765d8aba`, produced the Linux model release
@@ -119,10 +142,26 @@ The original [failed receipt](evidence/windows-closure-predicate-failed.json)
 remains byte-for-byte unchanged with `status: failed`. The corrected predicate
 requires exactly 109 for this named pipe/OS profile and adds a control that
 rejects substitution of 995. The fixture source is unchanged. Evaluating the new
-predicate against the old raw rows was diagnostic only; a later native capture
-must qualify the corrected committed producer. Pinned Wine named-pipe source
+predicate against the old raw rows was diagnostic only. A fresh native capture
+at `a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6` then passed all nine scenarios
+with the corrected predicate. Pinned Wine named-pipe source
 corroborates this mechanism without replacing the native reference. See
-[the correction record](windows-contracts.md#closure-profile-correction).
+[the correction record](windows-contracts.md#correction-of-the-initial-closure-hypothesis).
+
+Both Windows captures used Windows Server 2022 Datacenter 20348.5870, AMD64,
+SDK 10.0.26100.0, MSVC toolset 14.44.35207 (compiler 19.44.35230) and Python
+3.12.10. The passing profile observed actual immediate completion and
+`ERROR_IO_PENDING` paths, successful pending transfer, explicit and racing
+cancellation, shared manual/auto-reset event behavior, immediate-success IOCP
+suppression versus pending delivery, low-event-bit suppression, and access-denied
+submission without a packet in the bounded probe. The captured race took the
+canceled outcome; the validator's other accepted race outcomes are synthetic
+characterization controls, not falsely reported native winners.
+
+The passing Windows and Darwin artifact ZIP hashes were independently matched to
+hosted artifact metadata before extracting the retained receipt bytes. Hosted IDs,
+digests and event/workflow hashes are in the ledger; the original failed Windows
+receipt is never reclassified by the later correction.
 
 ### Repository checks and reproduction boundary
 
@@ -155,5 +194,8 @@ macOS quality job; a green skipped Linux lint step is not a lint result.
 The active Darwin capture block is removed after retaining observations; its
 versioned recipe remains. The temporary Windows workflow is removed after the
 corrected capture. Final CI and publication status are recorded on the focused
-PR against `main`, which remains unmerged. No permanent root build configuration
-or extra macOS allocation is introduced.
+research [PR #64](https://github.com/RecastIR/forge/pull/64) against `main`, which
+remains unmerged. Its publication record identifies the exact final head and
+matching CI run; the earlier native capture runs are not substituted for that
+final gate. No permanent root build configuration or extra macOS allocation is
+introduced.

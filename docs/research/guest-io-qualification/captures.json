@@ -73,5 +73,24 @@
     "workflow": ".github/workflows/ci.yml",
     "event_sha": "22af2bb0030acc1e748a1d2f0c929119096b34d3",
     "workflow_sha256": "81943f7611f087e58aaf468a5408ae5f0d12ed144f32502afd3d26b4c54ac5f6"
+  },
+  {
+    "name": "windows-release",
+    "receipt": "evidence/windows-release.json",
+    "sha256": "1044fc577ed803cae742fdca2f1a4dd3f7dc7799fc502b2ce40d1c0626db8ee2",
+    "revision": "a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6",
+    "kind": "windows",
+    "profile": "release",
+    "status": "passed",
+    "run_id": 47942912753,
+    "run_attempt": 1,
+    "job_id": 147060771476,
+    "artifact_id": 16114597624,
+    "artifact_digest": "sha256:a05859647b23f4e1ed4a94dadbf43b7b1befff79da2b271432f70c088a00c7d6",
+    "head_sha": "a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6",
+    "job_name": "windows",
+    "workflow": ".github/workflows/io1b-reference.yml",
+    "event_sha": "dc751365a314d9f7581a2bac1ae65983a1e68370",
+    "workflow_sha256": "7a75b562bec8ca8d1b2d298252307a4ef9b4bdf0c8ea19830b587070bdc3946e"
   }
 ]
