@@ -11,6 +11,8 @@
 
 It asks whether a region cache is worth implementing later. It changes no production runtime, compiler, ABI, default or admission rule. MEM.1b is **not complete**: the questions in [Remaining MEM.1b questions](#remaining-mem1b-questions) stay open.
 
+**Later disposition (MEM.1b.3).** This report describes the status at the revisions it records. Its results, revisions and labels are unchanged. The memory specification now holds the [initial access strategy](../guest-memory-architecture.md#initial-access-strategy) that uses this evidence and the owner of each [remaining question](../guest-memory-architecture.md#deferred-investigations).
+
 - **Starting revision:** `main` at [`0f5c3459935a69b7bf609a48b7413ff116f83263`](https://github.com/RecastIR/forge/commit/0f5c3459935a69b7bf609a48b7413ff116f83263). It includes MEM.1a, CONC.1, EXEC.1 and EXEC.2a.
 - **Harness revision:** [`7e71c8cb9adc228c7034fba766c0d7706572e559`](https://github.com/RecastIR/forge/commit/7e71c8cb9adc228c7034fba766c0d7706572e559) adds the C++ harness.
 - **Measured revision:** [`8f2e36b12ebae68ca0acf5cf9eea44ac0656c2a9`](https://github.com/RecastIR/forge/commit/8f2e36b12ebae68ca0acf5cf9eea44ac0656c2a9) adds the Go orchestrator.

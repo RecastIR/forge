@@ -4,9 +4,20 @@ This document specifies how Forge represents and accesses the memory of a transl
 
 ## Status and scope
 
-**Status.** MEM.1a, architecture and semantic contracts. This revision of the document changes no compiler or runtime behavior. It was written against Forge `cf96dde`, the revision audited by the research report and still the head of `main` when this specification was written, and it re-audits the runtime and compiler sources at that revision. [Reconciliation with the research](#reconciliation-with-the-research)
+**Status.** Architecture and semantic contracts, written as MEM.1a and reconciled by MEM.1b.3. No revision of this document changes compiler or runtime behavior. The MEM.1a text was written against Forge `cf96dde`, the revision audited by the research report and the head of `main` at that time, and it re-audits the runtime and compiler sources at that revision. [Reconciliation with the research](#reconciliation-with-the-research)
 
-This revision also incorporates the bounded memory requirements of the concurrent-execution investigation (CONC.1). It separates access resolution and authority from memory-event semantics, scopes direct-access proofs to their observers, and states the interoperability, conformance and stack-metadata obligations that future concurrency must meet. It does not enable concurrent execution or select a shared-memory implementation. [Reconciliation with CONC.1](#reconciliation-with-conc1)
+The MEM.1a text also incorporates the bounded memory requirements of the concurrent-execution investigation (CONC.1). It separates access resolution and authority from memory-event semantics, scopes direct-access proofs to their observers, and states the interoperability, conformance and stack-metadata obligations that future concurrency must meet. It does not enable concurrent execution or select a shared-memory implementation. [Reconciliation with CONC.1](#reconciliation-with-conc1)
+
+**MEM.1b.3 reconciliation.** This revision closes the exploratory phase, subject to maintainer acceptance, and is the implementation baseline for MEM.2a and MEM.2b. It was prepared against `main` at [`d291a0a`](https://github.com/RecastIR/forge/commit/d291a0a20f0a46abf77f4e060b669fd4cf5c6b67), which includes CONC.1 (#40), EXEC.1 (#41), EXEC.2a (#42), MEM.1b.1 (#44), MEM.1b.2 with its corrections (#50) and RTP.3 (#52). It is a documentation change only. It adds:
+
+- the reconciled [decision ledger](#reconciled-decisions) and the disposition of every [maintainer question](#questions-for-maintainers);
+- the [initial backing strategy](#initial-backing-strategy) and the [initial access strategy](#initial-access-strategy);
+- the [mutation transaction contract](#mutation-transaction-contract);
+- the [execution and concurrency contracts](#contracts-preserved-through-mem2-and-mem3) that MEM.2 and MEM.3 preserve, and [fault attribution](#fault-attribution-in-mem2b) for MEM.2b;
+- the [deferred investigation ledger](#deferred-investigations) and the [research evidence ledger](#research-evidence-ledger);
+- the staged [MEM.2a implementation plan](#mem2a-implementation-plan).
+
+[Reconciliation at MEM.1b.3](#reconciliation-at-mem1b3) records what was audited and what remains unverified.
 
 Every contract below carries one of four labels.
 
@@ -15,9 +26,9 @@ Every contract below carries one of four labels.
 | **Current** | Implemented and exercised at the reviewed revision. A source or test anchor identifies the evidence. |
 | **Planned (MEM.x)** | An accepted target for the named milestone. It is not implemented. |
 | **Deferred** | Outside the initial VM milestones. It needs its own task and consumer. |
-| **Needs evidence** | Waits on MEM.1b measurements, Windows reference probes or a concrete consumer. |
+| **Needs evidence** | Waits on measurements from representative workloads, Windows reference probes or a concrete consumer. |
 
-Decisions are recorded in the [decision log](#decision-log) as established, proposed for maintainer approval, or open. A proposed decision is a recommendation, not an adopted contract.
+Decisions are recorded in the [decision log](#decision-log). An *established* decision follows from the task's principles, the research and the source. A *reconciled* decision was a recommendation until MEM.1b.3 and carries one of four dispositions: accepted, accepted with a stated limitation, deferred to a named consumer, or still blocking. Maintainer approval of the MEM.1b.3 revision establishes the adoption of every reconciled disposition. No other act adopts them. An accepted decision is a target for its milestone, not implemented behavior.
 
 ### What this document owns
 
@@ -30,7 +41,7 @@ Forge has more than one execution mode, and they own guest memory differently to
 | Mode | Current memory ownership | Relationship to this model |
 | --- | --- | --- |
 | Managed process artifact (`forge_rt_process_*`, standalone executables) | One process occurrence owns private writable image backing, borrows immutable artifact bytes, owns its stack and execution context, and its core instance owns the reservations and heap blocks. [Resource ownership](runtime-architecture.md#resource-ownership-and-borrowing) | **Governed.** The address space, page state, stacks and access strategies in this document target this mode. |
-| Checked function entry (`--checked-memory`) | The generated module owns its image backing globals. Each outer activation owns a 4 KiB stack at the same fixed guest VA. A host can lend its own backing through a `forge_rt_image` descriptor. [Function-level entry ownership](runtime-architecture.md#function-level-entry-ownership) | **Legacy mode.** Its current contracts remain. Host-lent storage is the *borrowed external backing* kind below. Whether this mode migrates to the model is [open question Q1](#questions-for-maintainers). |
+| Checked function entry (`--checked-memory`) | The generated module owns its image backing globals. Each outer activation owns a 4 KiB stack at the same fixed guest VA. A host can lend its own backing through a `forge_rt_image` descriptor. [Function-level entry ownership](runtime-architecture.md#function-level-entry-ownership) | **Legacy mode.** Its current contracts remain. Host-lent storage is the *borrowed external backing* kind below. This mode keeps its existing contract and does not migrate during the initial managed-memory work ([Q1](#questions-for-maintainers)). |
 | Plain and runtime-only function entries | Module globals and a per-activation stack, with no runtime registration. | **Legacy mode**, outside the address-space model. It shares the instruction semantics and the verification corpus. |
 
 ## Architectural principles
@@ -48,7 +59,7 @@ Forge has more than one execution mode, and they own guest memory differently to
 | P9 | **Platform-specific semantics belong at defined policy boundaries.** | Guest platform policy, the common memory core and the host backend have separate responsibilities. See [boundaries](#guest-platform-memory-core-and-host-backend). |
 | P10 | **Correctness and observable guest behavior take precedence over speculative performance.** | An optimization that cannot preserve values, fault order, side effects and ordering is not admitted. Performance results never relax a semantic gate. |
 
-**Derived invariant: backing congruence.** Native backing is congruent to its guest addresses modulo at least 16 bytes, so every alignment-dependent outcome depends only on the guest address. This follows from P3 and P7. **Current:** the 64-bit atomic lowering checks `(native | guest) & 7` and reports an unsupported result if either address is misaligned, and heap blocks align their guest address to 16 bytes without checking native alignment. [Atomic lowering](../compiler/src/lift/memory.cpp) · [Heap placement](../runtime/src/core/heap.cpp) **Planned (MEM.2a):** each backing guarantees congruence, so alignment checks consult only the guest address.
+**Derived invariant: backing congruence.** The long-term goal is that native bytes are congruent to their guest addresses modulo at least 16 bytes, so that every alignment-dependent outcome depends only on the guest address. This follows from P3 and P7. Congruence is a property of a view: a view is congruent when the native address of its first byte, its backing's canonical start plus its backing-relative offset, is congruent to its guest start. One canonical native view per backing does not make every view of that backing congruent. Two views of one backing whose guest starts and backing offsets differ by different amounts modulo 16 cannot both be congruent, whatever the canonical start. **Current:** the 64-bit atomic lowering checks `(native | guest) & 7` and reports an unsupported result if either address is misaligned, heap blocks align their guest address to 16 bytes without checking native alignment, and admitted descriptors may contain aliases that no canonical start makes congruent. [Atomic lowering](../compiler/src/lift/memory.cpp) · [Heap placement](../runtime/src/core/heap.cpp) **Planned (MEM.2a.2):** canonical placement of existing backing preserves the native alignment its storage has today, so no existing alignment-dependent outcome changes, and congruence is guaranteed only for the views that this placement makes congruent. Choosing a new phase that changes an outcome requires an explicitly reviewed and qualified contract change, and it is not part of the ownership migration. A compiler or runtime path relies on congruence only where the applicable allocation and view contract establishes it, and every other path keeps its native-alignment check. MEM.2a does not establish universal congruence, and [G9](#current-implementation-gaps) stays open for the views it does not cover. [Congruence compatibility boundary](#congruence-compatibility-boundary)
 
 ### Non-requirements
 
@@ -70,12 +81,12 @@ The portable baseline must not require any of the following. A future concrete u
 | Guest platform policy | The guest OS's address validity, page size, allocation granularity, reservation and commitment rules, protection flags, guard semantics, API rounding and validation, errors, query results and stack growth rules. Windows x64 is the first policy. | Host page size or host protections |
 | Registration (current) | A core `Reservation` entry and its rows. It covers an image, an active stack, a heap block, the process-parameter mapping, CRT stream storage or the imported-function address range. [Instance records](../runtime/src/core/instance.h) | A Windows reservation |
 | Row (current) | A contiguous guest range with one native start and an R/W/X ceiling, in an image descriptor or region template. Generated code and runtime documents also call it a mapping row or interval. | A backing object |
-| Allocation | **Planned (MEM.2a).** A guest-visible reservation with a stable allocation ID, base, size, type, allocation protection, owner and release rules. | A heap object or a host mapping |
+| Allocation | **Planned (MEM.2a).** A guest-visible reservation with a stable allocation ID, base, size, type, allocation protection, owner and release rules. The ID identifies a guest address-space extent and its lifecycle, not storage. Through its views, an allocation relates to no backing object, one or several. | A heap object, a host mapping or a backing object |
 | Guest page | The 4 KiB unit of commitment and protection under the Windows x64 policy. | A host page |
 | Commitment | Guest page state promising that contents exist and are charged against the guest commit budget. A newly committed anonymous page reads as zero. | Host residency or accessibility |
 | Accessibility | Whether an access of a given kind is permitted now. It combines commitment, permission, modifiers and execution-safety state. | Commitment |
 | Guest permission | Read, write and execute rights plus modifiers such as guard and copy-on-write, for one guest page in one view. | Host mapping protection |
-| Backing object | The owner of guest byte contents, identified by a stable backing ID. Kinds: anonymous private, image template, borrowed external and, later, shared or file backed. | A guest VA range |
+| Backing object | The owner of guest byte contents, identified by a stable backing ID. Each ID corresponds to one actual backing object: distinct objects have distinct IDs, and every view of one object carries its ID. Kinds: anonymous private, image template, borrowed external and, later, shared or file backed. | A guest VA range or an allocation |
 | Backing view | A `(backing, offset, length)` placed at a guest range. A second view of the same bytes is an alias. | A host mapping |
 | Canonical host byte view | The one native address range through which all CPU accesses to a backing's bytes are made. | A guest VA |
 | Host mapping | A backend-owned native VM range with its host protection and release mechanism. | Guest allocation or commitment |
@@ -136,7 +147,7 @@ Byte contents, write versions and dirty state belong to the backing. Permissions
 6. **Revocation before success.** A mutation that removes or narrows access reports success only after no previously admitted authority can still perform an access the new state denies.
 7. **Derived state never grants.** Caches, runs and proofs never invent commitment or permission. They describe a subset of the authoritative state for their validity scope.
 8. **Proofs are pure.** A proof has no guest-visible access, fault, commitment, copy-on-write, guard transition or dirty-tracking effect. Internal lifetime bookkeeping is allowed.
-9. **Backing congruence.** See the [derived invariant](#architectural-principles).
+9. **Backing congruence.** Native bytes are congruent to guest addresses wherever the allocation and view contract establishes it, and only there may an alignment decision depend on the guest address alone. Universal congruence is the long-term goal, not a MEM.2a guarantee. See the [derived invariant](#architectural-principles) and the [compatibility boundary](#congruence-compatibility-boundary).
 10. **Outcome separation.** A host failure is never reported as a guest fault, and a guest fault is never reported as a host failure. See [outcome classification](#outcome-classification).
 11. **Clean reuse.** A reused allocation, page or stack never inherits obsolete origin marks, protected return marks, realization state or dirty state.
 12. **Determinism.** The same operation sequence produces the same guest-visible state, including VA placement for a given policy and seed.
@@ -166,17 +177,17 @@ Solid arrows are ownership or authority. Dotted arrows produce derived state. Th
 
 A `VirtualAlloc` reservation, a heap arena and a `malloc` object are different things. A future CRT allocator can suballocate small objects inside page-backed arenas while keeping its own object records. Windows memory instructions do not consult `malloc` metadata, so the requested object size is not the machine-level definition of accessibility. Forge's stricter per-object diagnostics can remain an explicit verification policy. Likewise, reservation boundaries constrain some Windows APIs but do not by themselves forbid a CPU access spanning two adjacent accessible allocations. [Research §3.2](research/guest-memory-investigation.md#32-allocation-versus-heap-object)
 
-**Current:** each CRT allocation is a 16-byte-aligned heap block with its own vector, registration and claim, and freeing it removes the registration before releasing the bytes. Several blocks can share one guest page, so a heap registration is not a Windows reservation. Free lowers the placement hint, so a later allocation can reuse a freed guest VA. [Core heap](../runtime/src/core/heap.cpp) · [CRT heap policy](runtime-architecture.md#process-parameters-and-legacy-msvcrt-storage) Whether suballocation replaces per-object registrations is [Q7](#questions-for-maintainers).
+**Current:** each CRT allocation is a 16-byte-aligned heap block with its own vector, registration and claim, and freeing it removes the registration before releasing the bytes. Several blocks can share one guest page, so a heap registration is not a Windows reservation. Free lowers the placement hint, so a later allocation can reuse a freed guest VA. [Core heap](../runtime/src/core/heap.cpp) · [CRT heap policy](runtime-architecture.md#process-parameters-and-legacy-msvcrt-storage) The per-block behavior stays through the initial milestones ([Q7](#questions-for-maintainers)).
 
 ### Evolving the current registrations
 
-The model refines existing structures rather than replacing them. No new index structure is mandated before MEM.1b measures live-region counts and mutation patterns.
+The model refines existing structures rather than replacing them. The sorted vector stays as the allocation index. MEM.1b measured it on synthetic layouts only, so another index waits for measured scaling on translated workloads. [Deferred investigations](#deferred-investigations)
 
 | Current structure | Role in the model | Migration note |
 | --- | --- | --- |
 | Sorted, disjoint `std::vector<Reservation>` searched with `upper_bound` (`instance.h:29-35,78`, `guest_memory.cpp:30-102`) | Allocation index | Keep the sorted vector until evidence favors a tree or radix index. A registration gains an allocation ID and type. |
 | Image rows and region templates (`forge_rt_image_region`, `forge_rt_region_template`) | Backing views with permission ceilings | A row becomes `(guest range, backing ID, offset, ceiling)`. |
-| `PageProtections`: source section table plus `readOnly` and `privatePages` interval overlays keyed by guest VA (`page_protection.h:20-37`) | First page-state runs | Generalize beyond image data. Ownership currently sits with `ProcessImage`. Moving it to the address space is [Q10](#questions-for-maintainers). |
+| `PageProtections`: source section table plus `readOnly` and `privatePages` interval overlays keyed by guest VA (`page_protection.h:20-37`) | First page-state runs | Generalize beyond image data. Ownership currently sits with `ProcessImage`. It moves to the address space, and realization moves from guest VA to backing, in [MEM.2a.3](#mem2a3--authoritative-sparse-page-state) ([Q10](#questions-for-maintainers)). |
 | `WritableBacking` vectors, `HeapBlock` vectors, linked immutable artifact bytes, Windows-state storage | Backing objects: anonymous private, image template, borrowed | Claim words become the backing's exclusive-ownership mark. Shared writable backing would be a new, explicit backing type. |
 | Stack registration inserted at entry and erased at leave (`registration.cpp:298-338`) | Stack allocation within a stack context | **Planned (MEM.3).** |
 | Image query over source sections and overlays (`image_query.cpp`) | Query over page-state runs | Queries keep reporting guest structure only, never backing chunks, heap bins or host mapping splits. |
@@ -221,8 +232,62 @@ Windows separates reserving address space from committing charge and guarantees 
 - **Planned (MEM.2a):** each process has an explicit guest commit budget charged on commit and released on decommit or release, independent of host residency.
 - **Current** budgets are different limits and remain so. The compiler limits emitted artifacts to 32 MiB of embedded initialized bytes, 32 MiB of immutable extent, 256 MiB of writable virtual extent and 8 MiB per executable section mapped as data (`image_memory.cpp:18-20`). The CRT limits its heap to 64 MiB including a 256-byte charge per allocation (`process_heap.cpp:11-13`). Neither is a guest commit budget. Planned: the CRT budget stays CRT policy and is also charged against the commit budget, and the image budgets stay compiler limits.
 - A host allocation failure during commit or publication is a runtime status (`FORGE_RT_RESOURCE_EXHAUSTED`), or a Windows API error where the guest policy defines one and Win32 maps it. Resources are staged before publication, so failure leaves no partial state.
-- **Planned (MEM.2a):** every fallible step of a transaction happens before publication. That includes bookkeeping allocation and capacity reservation as well as native acquisition and host protection changes. Publication and rollback neither allocate nor fail. A step that can fail after publication begins cannot be rolled back without loss, because earlier steps may already have cleared contents or published state. [MEM.1b.2 follow-up](research/backing-storage-measurements.md#follow-up-corrections)
+- **Planned (MEM.2a):** every fallible step of a transaction happens before publication. That includes bookkeeping allocation and capacity reservation as well as native acquisition and host protection changes. Publication neither allocates nor fails. A step that can fail after publication begins cannot be rolled back without loss, because earlier steps may already have cleared contents or published state. The [mutation transaction contract](#mutation-transaction-contract) states the phases, the rollback rule and the failure classes. [MEM.1b.2 follow-up](research/backing-storage-measurements.md#follow-up-corrections)
+- Three accounts stay separate: guest commitment, retained backing and host residency. None is derived from another. Retained backing is storage that [D-P7](#initial-backing-strategy) keeps after a decommit. Host residency is a statistic only.
 - Darwin's overcommit and memory-pressure behavior does not reproduce Windows commit accounting. Forge does not claim precise Windows out-of-memory behavior, and host termination under extreme memory pressure is outside what the runtime can guarantee.
+
+### Mutation transaction contract
+
+**Planned (MEM.2a onward).** Every operation that changes authoritative memory state is a transaction: registration and removal, reserve, commit, decommit, protect, release, view creation and stack publication. The contract applies from the first production mutation that [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities) introduces. It uses the corrected [MEM.1b.2 findings](research/backing-storage-measurements.md#follow-up-corrections). That evidence comes from a research harness and does not establish the contract for production code, which is qualified by [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting).
+
+Every mutation distinguishes five phases, in this order.
+
+| # | Phase | What it does | Can fail | State after a failure |
+| --- | --- | --- | --- | --- |
+| 1 | Validation | Checks the request against range arithmetic, guest policy, allocation ownership, the [sealed set](#sealed-image-contract), the commit budget and [outstanding ownership](#commit-during-outstanding-ownership). | Yes | Unchanged. Nothing was staged. |
+| 2 | Fallible preparation | Performs every bookkeeping step that can fail: reserves capacity in each table that publication will touch, builds staged runs and records, and lists what will be retired. | Yes | Unchanged. Staged bookkeeping is discarded. |
+| 3 | Resource acquisition | Acquires native storage and performs any other host operation the new state needs. | Yes | Unchanged. Every resource this transaction acquired is returned. |
+| 4 | Publication | Installs the new allocation state, page state, backing identities, views, accounting and mapping revision. Initializes contents where the new state requires it. | No | — |
+| 5 | Retirement and cleanup | Retires replaced views and identities, returns storage whose ownership and lifetime obligations have ended, and discards staging. | Must not undo publication | The published state stands. See rule 6. |
+
+Rules:
+
+1. **Fallible bookkeeping precedes publication.** Publication runs within capacity that preparation reserved. It allocates nothing and cannot fail. Code on the publication path that is declared non-throwing performs no allocation.
+2. **Content and host-access changes are publication.** Clearing a page, widening host access and recording storage as backed are observable or irreversible. They never run between two fallible steps. An allocation placed after such a step is the defect the [MEM.1b.2 follow-up](research/backing-storage-measurements.md#range-store-commit-path) found in its range store.
+3. **A failed transaction exposes nothing.** Allocation state, permissions, commitment, backing identity, mapping revision and every account equal their values before the transaction. Contents and permissions of neighboring pages are unchanged. No identity is published or consumed in a way a later operation can observe.
+4. **Rollback is confined to what the transaction exclusively owns.** Undoing phase 3 returns only resources that this transaction acquired and that nothing else has observed. Acquisitions are ordered so that restoring the previous state never needs a fallible host operation to succeed and never needs an allocation.
+5. **Host operations are not assumed infallible.** Each host operation a transaction uses is classified when it is introduced. Either it cannot fail under stated preconditions that the code checks, or it can fail and therefore belongs to phase 3. A release operation, such as `munmap`, is used in rollback and retirement only under preconditions that make its failure a defect: an exact range that this owner acquired and still holds.
+6. **An unrecoverable host failure is a runtime failure.** If a release in rollback or retirement still reports failure, the logical guest state stays exactly as rule 3 or phase 4 defines it. The affected native storage is never reused, lent again or counted as reclaimed. The failure is reported in the host and runtime failure domain, as `FORGE_RT_INTERNAL_ERROR`. The initial classification is conservative: it ends the managed run, because the runtime can no longer account for that storage. It is distinct from recoverable exhaustion in phases 2 and 3, which reports `FORGE_RT_RESOURCE_EXHAUSTED` and leaves the process usable. Neither is ever reported as a guest fault, as a Windows API error that no guest policy defines, or as success. [Outcome classification](#outcome-classification)
+7. **Accounting is published with the state.** Validation checks the commit budget. Publication charges or releases it. A failed transaction charges nothing.
+8. **One transaction at a time.** Under single managed execution, a transaction runs under the address-space lock on the guest's host thread. No concurrent mutation protocol is implied or selected.
+
+#### Deterministic failure injection
+
+Production transactions are qualified with deterministic failure injection for both kinds of fallible step.
+
+| Requirement | Native acquisition | Bookkeeping allocation |
+| --- | --- | --- |
+| Injection point | A test seam at the host backend boundary fails a chosen acquisition. | A test seam fails every ordinary allocation after a chosen number of successes. |
+| Coverage | The first, a middle and the last acquisition of each multi-step transaction, and a failed acquisition for each single-step one. | Every allocation point of each transaction kind, swept in turn. |
+| Required result | The operation reports a failure in the host and runtime domain. State, contents and permissions of neighbors, every account and the count of live native acquisitions equal their previous values, checked against the independent reference model. The same operation then succeeds when retried. Teardown leaves no native acquisition. | The same. |
+
+- Injection is counted and reproducible. It never depends on real host exhaustion or on timing.
+- A sweep that finds nothing to inject fails. It never passes vacuously.
+- A planted partial-publication defect is detected, as a negative control.
+- The seam exists in test builds. It changes no production behavior, and the mechanism is MEM.2a.4's choice.
+- The existing [admission tests](../tests/unit/runtime_process_admission.cpp) already reject allocations through replaced allocation functions. MEM.2a.1 to MEM.2a.3 use that technique for each mutation they add. MEM.2a.4 adds the counted sweep and the reference model.
+
+#### Commit during outstanding ownership
+
+A commit can name pages that were decommitted while a borrower still holds the previous incarnation of their storage. With one canonical view per backing ([D-P2](#reconciled-decisions)) and retained storage ([D-P7](#initial-backing-strategy)), serving that commit would either zero and expose bytes the borrower still uses, or need second storage for the same backing-relative range.
+
+**Initial policy: bounded refusal.** Validation rejects the commit at once. It changes nothing, it does not wait for the borrow, and it never reuses the storage.
+
+- The refusal is an internal ownership outcome of core. It is not a guest fault and not a host failure.
+- Under the initial supported execution model, guest code is not expected to reach it: a scoped borrow ends before any mutation-capable service or callback runs. MEM.2b verifies the refusal with a test that holds a borrow across a decommit and a commit.
+- Its guest-facing translation stays undecided until a concrete guest-facing API contract determines it. No current service commits memory, and each future adapter decides its translation with its own evidence.
+- The research harness returns `Busy` for this case. That is a harness outcome. It is not Windows behavior and is not adopted as one.
+- Waiting for the borrow, and giving the pages a new backing identity, remain alternatives for a later consumer that needs them. Implicit waiting is excluded from the initial model because a mutation started by the executing guest must never wait on a scope that the same execution holds. [Forward-progress rules](#deadlock-and-forward-progress-rules)
 
 ### Mixed page granularity
 
@@ -233,7 +298,7 @@ These quantities are distinct even when they happen to be equal on one machine.
 | Guest page | Guest platform policy | 4 KiB for Windows x64. **Current:** `FORGE_RT_GUEST_PAGE_SIZE` (`process.h:22`). |
 | Guest allocation granularity | Guest platform policy | 64 KiB for Windows x64. **Current:** literals only. |
 | Host page and remap granularity | Host backend, discovered at launch | Typically 16 KiB on Apple Silicon. Never assumed. |
-| Backing chunk size | Host backend choice | **Measured by [MEM.1b.2](research/backing-storage-measurements.md).** Chunks of 4 KiB, one host page and 64 KiB all satisfy the contract. The recommendation is no chunking: an ordinary private anonymous allocation's backing spans its reservation. It awaits acceptance ([D-P5](#proposed-decisions)). |
+| Backing chunk size | Host backend choice | **Measured by [MEM.1b.2](research/backing-storage-measurements.md).** Chunks of 4 KiB, one host page and 64 KiB all satisfy the contract. The initial strategy is no chunking: an ordinary private anonymous allocation's backing spans its reservation ([D-P5](#initial-backing-strategy)). |
 | Cache line | Performance only | Never a semantic unit. |
 | Device alignment | Future device backend | **Deferred.** |
 
@@ -258,7 +323,10 @@ A 4 KiB guest page must stay meaningful on a 16 KiB host. Four problems follow. 
 | Common memory core | Address-space ownership, allocation identity, validated page-state transitions, backing lifetime and aliases, access validation, common fault representation, transactional publication and rollback, stack contexts and execution-safety metadata, borrow scopes | `runtime/src/core/`: registration, guest memory, page protection, image query, heap and process | Depend on Win32 or CRT implementations, or interpret Windows API flags |
 | Host memory backend | Native reservations, anonymous and other backing allocations, native mappings and their destruction, host alignment and page size, native protection and reclamation, capability discovery | None yet. Backing is allocated as C++ storage inside core. Future Mach and POSIX VM adapters belong in `runtime/src/platform/darwin/`. [Runtime boundaries](runtime-architecture.md#runtime-component-boundaries) | Expose or decide guest semantics |
 
-The runtime boundary already requires core to stay independent of Win32 and CRT. The guest policy therefore cannot be a core call into Win32. **Proposed, pending maintainer approval ([D-P1](#proposed-decisions)):** managed process composition selects the guest platform policy and gives core an immutable typed value of enforcement parameters: page size, allocation granularity, valid VA range and stack reserve, commit and guard geometry. Core applies transitions and stack growth mechanically from those parameters. Win32 keeps API flag translation, rounding, errors and query coalescing. If maintainers prefer no policy type before a second guest exists ([Q5](#questions-for-maintainers)), the minimum is to consolidate the Windows constants in one core header.
+The runtime boundary already requires core to stay independent of Win32 and CRT. The guest policy therefore cannot be a core call into Win32. **Accepted with a limitation ([D-P1](#reconciled-decisions)):** core receives enforcement parameters as data and applies transitions and stack growth mechanically from them. Win32 keeps API flag translation, rounding, errors and query coalescing.
+
+- **Planned (MEM.2a):** the immediate enforcement parameters have one definition in core, starting with the guest page size that page-state runs enforce. The allocation granularity and the valid VA range join that definition when MEM.2b's reserve operation first enforces them. This replaces the scattered constants of [G3](#current-implementation-gaps). No policy type and no platform abstraction is added, because one guest platform exists.
+- **Planned (MEM.3):** stack reserve, commit and guard geometry reach core as an immutable typed value that managed process composition selects. PE stack geometry is the first parameter that varies per artifact, so it is the first consumer of a typed value ([Q5](#questions-for-maintainers)).
 
 The baseline backend uses ordinary native allocation. Whether MEM.2 needs host VM facilities such as `mmap` or `mach_vm_allocate` for lazy commit, large sparse reservations or stable addresses was a MEM.1b question.
 
@@ -268,9 +336,53 @@ The baseline backend uses ordinary native allocation. Whether MEM.2 needs host V
 - Ordinary chunks and arenas hold a multi-gigabyte reservation without allocating anything. They do it by splitting an allocation's bytes into separately allocated pieces.
 - Keeping one contiguous canonical range for a sparse reservation needs storage that the host materializes on first use. An anonymous `mmap` provides that directly.
 
-**Proposed, pending maintainer approval ([D-P5 to D-P7](#proposed-decisions)):** an ordinary private anonymous allocation initially uses one contiguous range covering its reservation, taken with anonymous private `mmap` when the reservation is sparse and returned with `munmap`. This is an initial storage policy for that allocation class, not a rule for every allocation. `mprotect`, `madvise` and Mach VM calls are not adopted. MEM.2a itself needs no VM call, because it introduces no sparse reservation.
-
 Avoid destructive fixed host mappings as an address-collision workaround: guest VAs stay stable while host bytes live at any safe address. [Research §5.1](research/guest-memory-investigation.md#51-native-process-mechanisms)
+
+### Initial backing strategy
+
+**Accepted ([D-P5 to D-P7](#reconciled-decisions)).** These are the backing decisions for the first implementation. None is implemented, and none is a measured property of production.
+
+| Decision | Initial strategy | Introduced by |
+| --- | --- | --- |
+| **D-P5.** Contiguous private anonymous backing | An ordinary private anonymous allocation has one contiguous canonical native backing range that covers its reservation. Commitment and permission stay sparse logical state in core. | [MEM.2a.2](#mem2a2--explicit-backing-ownership-and-canonical-views) for the ownership model. MEM.2b for the first sparse reservation. |
+| **D-P6.** Native backing mechanism | Storage that is committed in full when created keeps ordinary native allocation. A sparse private reservation takes its range with anonymous private `mmap` and returns it with `munmap`. | MEM.2b, with the first actual sparse-reservation consumer. |
+| **D-P7.** Logical decommit with retained backing | Decommit removes guest accessibility and keeps the native storage. | MEM.2b, with the first decommit. |
+
+**D-P5 is a policy for one allocation class.** The general distinction is unchanged:
+
+- allocations own guest address-space extents;
+- backing objects own native storage;
+- views associate guest ranges with backing-relative byte ranges;
+- mapping revisions describe the validity of derived access state.
+
+Allocations and backing objects are not in a one-to-one relationship. An allocation can have no backing, one or several: the imported-function address range is registered with no byte-backed rows, and one managed image reservation has rows over several distinct backings. [Image binding](../runtime/src/core/process.cpp) · [Publication](../runtime/src/core/registration.cpp) Existing PE image backing, its several views of one backing and its claim words keep their organization. Shared, file-backed and copy-on-write mappings may relate allocations to backings differently under their own qualified contracts.
+
+**D-P6 limits the mechanism.** MEM.2a makes no native VM call. Every allocation it handles is committed in full when created, as today, so MEM.2a does not need one merely to establish its ownership and page-state abstractions. [MEM.1b.2 question 4](research/backing-storage-measurements.md#question-4-does-mem2a-require-native-vm-facilities) Anonymous private `mmap` and `munmap` need no entitlement and no fixed address, and they leave the guest address envelope alone. Accepting D-P6 places those two calls inside the ordinary-allocation baseline of [P8](#architectural-principles) for sparse reservations. They are not an optional capability, so no fallback implementation is required. 64 KiB chunks remain the measured alternative, and every contiguous-region consumer would then handle spans that end at a chunk. Not adopted:
+
+- backing arenas or chunk pools;
+- fixed-address host mappings;
+- host protection as the guest permission authority;
+- Mach VM facilities;
+- explicit host reclamation hints, such as `madvise`;
+- entitlement-dependent facilities.
+
+**D-P7 requires:**
+
+1. Immediate logical removal of guest accessibility under the supported execution model. An access admitted after the decommit reports success cannot reach the page.
+2. Explicit zeroing before previously decommitted storage becomes accessible again. The host is never relied on to zero a guest page.
+3. Preservation of neighboring guest pages, including those that share a host page.
+4. Separate accounting of guest commitment, retained backing and host residency.
+5. Retirement of native storage only after outstanding ownership and lifetime obligations finish.
+
+Retained storage grants no access authority. Keeping it changes when storage is physically reclaimed. It does not reduce what a decommit must revoke. [Preserved contracts](#contracts-preserved-through-mem2-and-mem3)
+
+**Known tradeoffs.** These follow from the decisions and are recorded as such. The figures were measured on synthetic workloads on one host. [MEM.1b.2 limits](research/backing-storage-measurements.md#limits)
+
+| Tradeoff | Consequence | When to revisit |
+| --- | --- | --- |
+| Scattered commitments | A guest that commits many isolated pages across a very large reservation pays more with a mapped range than with chunks or arenas: 1.6 to 2.7 times more to bring each page into use, about 4 times the resident memory, and milliseconds to release. No input is known to do this. [MEM.1b.2 recommendation](research/backing-storage-measurements.md#recommendation) | When representative workloads show the pattern |
+| Retained storage and host footprint | Logical decommit does not explicitly reclaim the retained native storage, so it guarantees no reduction in resident memory or host footprint, and guest commitment can fall while the host footprint does not. Retaining storage does not guarantee that it stays physically resident either. Host residency remains under host OS control. D-P7's retention policy and its zeroing before recommit are unchanged. | When a concrete footprint requirement exists |
+| Host virtual-address consumption | A sparse reservation holds host virtual address space equal to its guest reservation for its whole lifetime. | When reservations approach the host address envelope |
 
 ## Access strategies
 
@@ -303,7 +415,7 @@ Generated code may access canonical bytes directly when the compiler, or a scope
 | Permission | The access kind is permitted for every byte, including modifiers. | A sealed immutable contract, or a runtime span proof |
 | Backing stability and contiguity | The canonical bytes are contiguous and are not remapped, forked or redirected. | Sealed image, stack context, stable per-allocation backing |
 | Lifetime | The backing outlives the scope. | Single managed execution today. In future, a qualified authority scope such as the [lease candidate](#bounded-execution-leases-conceptual-evaluation). |
-| Alignment | The access satisfies any instruction alignment rule, evaluated on the guest address. | Backing congruence plus guest address facts |
+| Alignment | The access satisfies any instruction alignment rule, evaluated on the guest address. | Congruence that the allocation and view contract establishes for the accessed view, plus guest address facts. Without it, the native-alignment check remains. |
 | Observers and ordering | The transformation preserves every observation that a relevant observer can make during the scope, or the access uses a qualified shared-memory representation whose permitted transformations are compatible with it. | Single managed execution and program-order aliases today. A privacy proof or a qualified shared-access contract in future. See [proof scope and observers](#proof-scope-and-observers). |
 | Execution-safety metadata | No protected return byte, callback ceiling or origin rule is violated, or the inline checks remain. | Stack marks checked inline |
 
@@ -349,7 +461,7 @@ An entry never grants access beyond its range, permission, backing lifetime or e
 | End of execution scope, service call or callback that may mutate mappings | Entries derived in the scope expire. |
 | Widening protection | No invalidation is required for correctness. Entries may be refreshed. |
 
-**Current:** no cache exists. **Needs evidence (MEM.1b):** whether to add one, and its form. This document selects no size, associativity or page-TLB design. [MEM.1b.1](research/region-cache-measurements.md) measured region caches under single managed execution. On its synthetic workloads it recommends pursuing a one-entry last-run cache, not 8 or 16 entries, and leaves the choice between one and four entries to real access traces. It adopts nothing.
+**Current:** no cache exists. **Deferred:** adoption of any cache. This document selects no size, associativity or page-TLB design. [MEM.1b.1](research/region-cache-measurements.md) measured region caches under single managed execution. On its synthetic workloads it recommends pursuing a one-entry last-run cache, not 8 or 16 entries, and leaves the choice between one and four entries to real access traces. That makes a one-entry last-run cache the leading experimental candidate, not a selected mechanism. See the [initial access strategy](#initial-access-strategy).
 
 ### C. General checked access
 
@@ -399,6 +511,30 @@ A transition between incompatible access modes accounts for in-flight accesses b
 | Checked service transfers `forge_rt_read_guest`, `forge_rt_write_guest`, `forge_rt_validate_guest` | General path for service transfers | All-or-nothing preflight under the instance lock |
 
 There is therefore no complete instruction-level general path yet. The semantic reference that P7 requires is **Planned (MEM.2b)**. Until then, the runtime resolver plus the scalar-boundary report define current behavior for nonstack scalars in managed processes. [Generated memory contract](program-architecture.md#limits-and-access-checks) · [Scalar boundaries](runtime-architecture.md#12f--process-lifecycle-integration)
+
+### Initial access strategy
+
+[MEM.1b.1](research/region-cache-measurements.md) is the evidence for this direction. A *selected mechanism* is what the named milestone implements. An *optimization candidate* is a promising design that no milestone is required to adopt.
+
+| Concern | Initial decision | Kind | Owner |
+| --- | --- | --- | --- |
+| Allocation index | Retain the sorted vector. | Selected mechanism | [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities) |
+| Page-state representation | Sparse sorted runs inside each allocation. | Selected mechanism | [MEM.2a.3](#mem2a3--authoritative-sparse-page-state) |
+| Semantic reference | The general checked access path. | Selected mechanism | MEM.2b |
+| Direct access | Preserve the existing justified compiler specializations: the [sealed-image contract](#sealed-image-contract) and the proven stack path. No new direct-access proof is added. | Selected mechanism, **Current** | Unchanged |
+| Region cache | A one-entry last-run cache is the leading experimental candidate. Adoption is not required. | Optimization candidate | After MEM.2b's general path, with its own qualification |
+| Cache capacity | Deferred until representative access traces exist. | Deferred | [Deferred investigations](#deferred-investigations) |
+| Invalidation | Start with the simplest correct scope. Process-wide invalidation through one address-space mapping revision is an acceptable initial candidate. | Optimization candidate for the scope. The [invalidation events](#b-cached-access) themselves are contract. | With the first derived access state |
+| Page TLB | Deferred. | Deferred | [Deferred investigations](#deferred-investigations) |
+| Hoisted span validation | Deferred. | Deferred | [Deferred investigations](#deferred-investigations) |
+
+The research cache timings are not production performance guarantees. They come from host-compiled C++ on synthetic workloads, on one host, under single managed execution. [MEM.1b.1 limits](research/region-cache-measurements.md#limits)
+
+MEM.2b establishes a correct general access path before it introduces any cache optimization. Adopting a cache requires separate qualification against the complete [access contract](#guest-memory-access-contract), including:
+
+- **Write realization.** A writable entry never hides the first write to a page whose realization is tracked. How an entry guarantees that is part of its qualification, because MEM.1b.1 measured realization on the production path only.
+- **Scope validity.** An entry is valid only for its address space, its mapping revision and its execution scope. It expires at every mutation-capable service call and callback.
+- **Equivalence.** Hits and misses are forced in tests and produce the outcomes of the general path on the shared conformance traces. [Equivalence requirement](#equivalence-requirement)
 
 ## Compiler and runtime contracts
 
@@ -485,7 +621,7 @@ Service memory effects are declared with the binding in the [shared service cata
 - Guest arithmetic wraps at its defined width unless separately proven not to.
 - Vectorization must not introduce accesses on untaken paths, across denied pages or beyond a valid tail.
 
-**Current:** no guest memory validation is hoisted. Every access is checked per instruction or covered by the sealed-image contract. **Needs evidence (MEM.1b):** the break-even point for hoisted spans.
+**Current:** no guest memory validation is hoisted. Every access is checked per instruction or covered by the sealed-image contract. **Deferred:** hoisted span validation and its break-even point, until the general resolver exists. [Deferred investigations](#deferred-investigations)
 
 ### Mapping-changing operations
 
@@ -496,6 +632,26 @@ Protect, decommit, release, remap and copy-on-write establishment are mapping mu
 A guest fault belongs to its original instruction in program order. Effects of earlier instructions remain, and later instructions do not run. A fault descriptor carries the guest instruction address, the effective VA of the first failing byte, the width, the read, write or execute intent, the architectural reason and, for instructions that permit partial effects, the progress made. Guest fault, unsupported instruction or semantic case, host resource failure and invalid runtime use stay distinguishable. **Current:** `forge_rt_memory_fault` carries address, access and reason, and bounded table calls add the instruction RVA and table origin. A general guest RIP and progress state are not carried. [Failure domains](runtime-architecture.md#checked-guest-buffers) **Planned:** extend the descriptor through a versioned interface when a consumer needs it.
 
 [EXEC.1](research/guest-execution-state-research.md#9-requirements-by-consumer) investigates the state, instruction-effect and cleanup boundaries that MEM.2b and MEM.3 must preserve. Its proposed transition contracts distinguish terminal diagnostics, memory quiescence and resumable guest context without changing this milestone sequence or enabling exception dispatch. [EXEC.2a](research/managed-fault-effect-qualification.md#diagnostic-assessment) measures today's terminal behavior: earlier effects survive and later effects do not run, but the production result lacks the instruction address, width and refusal kind, and REP progress is visible only to private test observation.
+
+#### Fault attribution in MEM.2b
+
+**Planned (MEM.2b).** The general path carries forward [EXEC.2a's recommendation](research/managed-fault-effect-qualification.md#recommendation-for-mem2b). Each terminal memory failure is attributed with the following information.
+
+| Information | Kind | Supplied by |
+| --- | --- | --- |
+| Instruction identity and access-site identity: the image-relative instruction RVA and the access site within that instruction | Static | A constant, read-only site record that the compiler emits |
+| Access width and requested intent, including a saved-register read | Static | The site record |
+| Instruction or memory-event class, such as a scalar access or a repeated-string iteration | Static | The site record |
+| Actual failure classification, selected by the operation that failed: a guest memory condition (unmapped, permission or overflow), a protected-return refusal, an uninitialized or opaque byte, or stack-domain bounds | Dynamic | The failing producer |
+| First failing guest address | Dynamic | The failing producer |
+
+- Static site metadata stays separate from dynamic failure information. A site record never predicts a failure, and the classification is never inferred from the site.
+- The existing result ABI is preserved. `forge_rt_process_result` has no trailing-extension contract and does not grow in place. Existing `memory.reason` values and the bounded-table `value` annotation keep their meanings.
+- Any diagnostic extension uses an explicitly versioned mechanism: a separately named, size- or version-checked query, with new helper entry points or a new artifact descriptor version. Version 1–8 artifacts keep linking and report attribution as unavailable.
+- No native pointer becomes diagnostic payload.
+- **Deferred until a qualified consumer requires them:** complete register-context publication, and retry-specific progress state such as REP `RCX` and `RDI`, the direction flag and arithmetic flags. Terminal diagnosis needs only the site's event class, because a repeated-string site may already have committed iterations.
+
+Attribution is a terminal diagnostic. It does not make the instruction restartable. [Preserved contracts](#contracts-preserved-through-mem2-and-mem3)
 
 ### LLVM pointer, aliasing and memory-model assumptions
 
@@ -591,6 +747,24 @@ The initial VM milestones keep Forge's single managed execution model. These **c
 
 **Planned (MEM.2 and MEM.3):** any cache or borrow introduced by these milestones is invalidated at mapping-changing service transitions and at the end of its scope. No cached pointer survives a service call that may mutate mappings.
 
+### Contracts preserved through MEM.2 and MEM.3
+
+MEM.2 and MEM.3 keep single managed execution. They neither implement nor select a concurrent reclamation, lease, rendezvous or shared-access protocol. The contracts below are the minimum that CONC.1, EXEC.1 and EXEC.2a identify. Each binds the first implementation although only one guest thread runs, so that later concurrency and execution work extends the implementation instead of undoing it.
+
+| # | Contract | What it requires of MEM.2 and MEM.3 | Source |
+| --- | --- | --- | --- |
+| 1 | Access authority is independent of backing lifetime. | Authoritative memory state and the applicable execution-safety metadata decide whether an access may proceed. Page state establishes commitment and permission. Protected-return rules, byte-origin rules and other applicable safety checks can still refuse an access that page state permits. Owning, retaining or borrowing storage grants no access authority. | [Invariants 4 to 6](#invariants) · [CONC.1 §5.1](research/concurrent-guest-execution-research.md#51-four-independent-obligations) |
+| 2 | Retaining native storage does not eliminate revocation requirements. | Decommit, protection narrowing and release advance the mapping revision and invalidate derived access state before they report success, although [D-P7](#initial-backing-strategy) keeps the storage. | [Obligations per operation](#requirements-for-future-concurrent-execution) · [MEM.1b.2 follow-up](research/backing-storage-measurements.md#follow-up-corrections) |
+| 3 | Mapping identity and revision are independent of stack incarnation and execution-safety metadata. | A mapping revision never versions byte marks or protected return slots. A stack incarnation never stands in for a backing identity. Allocation identity, backing identity, mapping revision and stack incarnation are four separate values. | [Stack bytes and metadata](#stack-bytes-and-metadata-under-concurrency) · [EXEC.1 constraints](research/guest-execution-state-research.md#accepted-constraints-this-investigation-preserves) |
+| 4 | Resolved native pointers cannot escape their admitted scopes. | A resolved pointer is used inside the instruction, borrow or service scope that admitted it. It is never stored in guest state, kept across the end of its scope, or carried as diagnostic payload. | [Native pointers](#when-native-pointers-may-exist) · [Proofs and borrows](#proofs-resolution-and-borrows) |
+| 5 | Mutation-capable services and callbacks invalidate affected access assumptions. | Proofs, cache entries and borrows that depend on affected mappings end before such a call runs. A service without a summary is mutation-capable. A callback reacquires the current view. | [Service memory effects](#service-memory-effects) · [Calls and callbacks](#calls-and-callbacks) |
+| 6 | Memory quiescence does not imply a complete recoverable guest context. | A point where an execution has relinquished memory authority is not a point where guest registers or flags may be inspected, edited or resumed through another continuation. No MEM.2 or MEM.3 mechanism treats it as one. | [EXEC.1 §3](research/guest-execution-state-research.md#3-four-different-execution-point-categories) |
+| 7 | Terminal fault observations do not establish instruction restartability. | A fault result and its attribution are terminal diagnostics. An internal retry, such as guard growth in MEM.3, qualifies its own effect boundary and progress record and never replays a committed store. | [EXEC.2a limits](research/managed-fault-effect-qualification.md#limits) · [EXEC.1 §4.1](research/guest-execution-state-research.md#41-fault-information-is-not-a-resumption-token) |
+
+The provider architecture adds two requirements for MEM.2a, each demonstrated by a current consumer, and one boundary for MEM.3 to keep open. An address space can hold more than one image-typed allocation, each with exclusive writable backing and shared immutable bytes. An allocation's policy owner can be outside core, as the CRT heap's already is. Stack ownership does not presume one permanently fixed stack for every runtime. [Provider requirements](runtime-provider-architecture.md#provider-requirements-the-mem-milestones-must-preserve)
+
+The MEM.1b.3 review found no conflict between the memory, execution, concurrency and provider contracts at `d291a0a`. [Reconciliation at MEM.1b.3](#reconciliation-at-mem1b3)
+
 ### Requirements for future concurrent execution
 
 **Deferred.** These requirements must be met before concurrent guest execution is admitted. Nothing here is implemented, and MEM.2 and MEM.3 must not depend on any of it.
@@ -620,7 +794,7 @@ Each mutation therefore carries two obligations, and a stable backing changes on
 | Recommit | Coordinate initialization, publication and new access admission | Existing storage may be reused when permitted |
 | Release | Revoke access and retire the guest view | Reclaim storage after outstanding owners and borrowers finish |
 
-Stable contiguous backing, as proposed in [D-P5 to D-P7](#proposed-decisions), simplifies physical retirement and reclamation because ordinary decommit does not release native storage. It does not eliminate the need to revoke old access authority, invalidate derived access state such as caches, proofs and resolved views, and coordinate mapping mutations. Every revoking operation remains subject to the mapping revocation and mutation completion rows above and to the [CONC.1](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#51-four-independent-obligations) and [EXEC.1](research/guest-execution-state-research.md#accepted-constraints-this-investigation-preserves) contracts. Reuse eligibility is separate again: retained storage serves only its own backing identity, and only after it is cleared.
+Stable contiguous backing, as accepted in [D-P5 to D-P7](#initial-backing-strategy), simplifies physical retirement and reclamation because ordinary decommit does not release native storage. It does not eliminate the need to revoke old access authority, invalidate derived access state such as caches, proofs and resolved views, and coordinate mapping mutations. Every revoking operation remains subject to the mapping revocation and mutation completion rows above and to the [CONC.1](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#51-four-independent-obligations) and [EXEC.1](research/guest-execution-state-research.md#accepted-constraints-this-investigation-preserves) contracts. Reuse eligibility is separate again: retained storage serves only its own backing identity, and only after it is cleared.
 
 Three identities stay distinct. A backing ID that is never recycled while anything can observe it is the backing's incarnation, so non-stack backing needs no separate incarnation field. A [mapping revision](#terminology) versions view and permission state and changes without changing backing identity. A stack incarnation identifies one use of a stack context and its safety metadata. Reusing a guest VA is likewise distinct from reusing the bytes behind it. A VA can be reused with new backing while an external user still retains the old backing, but the old bytes and their execution-safety identity are reused only after every reference to them ends.
 
@@ -723,8 +897,8 @@ The program architecture defines the current behavior in detail. [Stack layout a
 | --- | --- |
 | Stack context | A stable record with stack ID and incarnation, owning guest thread, allocation, committed usable extent, guard state, current bounds, entry and callback frames, protected return slots and byte-state metadata. The address-space owner performs commitment and protection. |
 | Reservation and commitment | PE `SizeOfStackReserve` and `SizeOfStackCommit` travel from parsing to the runtime in a new artifact descriptor version, are validated and rounded by guest policy, and are capped by explicit resource ceilings. They are not replaced by one large fixed allocation. [PE stack fields](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format) |
-| Dynamic bounds | Generated code takes stack bounds from the execution context instead of compile-time constants. The delivery mechanism and the ABI change are [Q3](#questions-for-maintainers). |
-| Guard and growth | An access to the managed stack guard commits the next page or run, moves the guard, updates the bounds and the guest-visible TIB fields consistently, and then completes the instruction. An access that skips the guard into reserved space faults, never silently committing a hole. A generic `PAGE_GUARD` on other memory is a one-shot alarm, not a growth request. The growth mechanism's delivery to core is [Q4](#questions-for-maintainers). |
+| Dynamic bounds | Generated code takes stack bounds from the execution context instead of compile-time constants. MEM.3 designs the delivery mechanism and the artifact version along the accepted direction of D-P3 ([Q3](#questions-for-maintainers)). |
+| Guard and growth | An access to the managed stack guard commits the next page or run, moves the guard, updates the bounds and the guest-visible TIB fields consistently, and then completes the instruction. An access that skips the guard into reserved space faults, never silently committing a hole. A generic `PAGE_GUARD` on other memory is a one-shot alarm, not a growth request. Core owns the bounds and the growth mechanism, and MEM.3 designs how growth policy reaches core ([Q4](#questions-for-maintainers)). |
 | Windows geometry | Initial guard placement, `StackLimit`, any overflow reserve and failure ordering are **Needs evidence** from Windows probes for the admitted configuration. |
 | Exhaustion | When growth cannot proceed, a structured stack-exhaustion fault or unsupported result. Delivering `STATUS_STACK_OVERFLOW` through SEH is **Deferred**. |
 | Thread association and identity | One stack context per guest thread. Allocation ownership alone does not forbid a legitimate pointer from another thread to an accessible stack buffer, which still needs lifetime and safety enforcement. See [stack bytes and metadata](#stack-bytes-and-metadata-under-concurrency). |
@@ -761,7 +935,7 @@ Three questions are distinct: can an instruction access the page, do the bytes h
 | Application-initialized | Has guest code written the byte? | Mark `0xff` versus `0` | A separate diagnostic dimension |
 | Origin and protection | Is it an opaque incoming byte or a protected return? | Marks 1–64, `0xfd`, `0xfe` | Unchanged |
 
-**Policy.** The long-term normal execution contract allows Windows-compatible reads of machine-defined storage. The current strict behavior, where a read before any guest store traps, remains available as an explicit verification profile. Changing the default is a contract change with its own tests, not a mass update of failing expectations, and it is [Q2](#questions-for-maintainers). Adding a machine-defined mark state also changes the current mark contract. Forge never reads uninitialized native storage or emits LLVM poison to model unspecified guest bytes. A machine-defined profile for function-level stacks would therefore need to initialize their native bytes.
+**Policy.** The long-term normal execution contract allows Windows-compatible reads of machine-defined storage. The current strict behavior, where a read before any guest store traps, remains available as an explicit verification profile. Changing the default is a contract change with its own tests, not a mass update of failing expectations. Strict verification behavior is preserved, and MEM.3 qualifies machine-defined behavior before it is enabled for startup ([Q2](#questions-for-maintainers)). Adding a machine-defined mark state also changes the current mark contract. Forge never reads uninitialized native storage or emits LLVM poison to model unspecified guest bytes. A machine-defined profile for function-level stacks would therefore need to initialize their native bytes.
 
 ### Stack probes
 
@@ -769,7 +943,7 @@ The GCC 12.2 `___chkstk_ms` helper used by the pinned MinGW startup takes the si
 
 - Probes are supported through ordinary instruction recovery and guest memory semantics, never a symbol-specific runtime shortcut. Recovering the helper needs bounded recovery of stack-balanced functions without unwind metadata, which is **Planned (MEM.4)**. **Current:** recovery rejects it as an inferred leaf that modifies RSP. [Startup boundary](../tests/differential/fixtures/startup/README.md#persistent-destructor-cursor)
 - The probe is a read-modify-write. It needs write permission, performs guard and growth effects and sets flags. LLVM must not delete it because the stored value equals the loaded one.
-- Under the current strict profile a read-modify-write needs every byte concrete, so a probe of fresh stack faults. MEM.3 needs either the machine-defined profile or an access-only exemption proved for values that do not escape. The exemption must keep access, origin and return-slot protection, and must never manufacture initialization or concrete provenance. This choice is part of [Q2](#questions-for-maintainers).
+- Under the current strict profile a read-modify-write needs every byte concrete, so a probe of fresh stack faults. MEM.3 needs either the machine-defined profile or an access-only exemption proved for values that do not escape. The exemption must keep access, origin and return-slot protection, and must never manufacture initialization or concrete provenance. MEM.3 qualification makes this choice ([Q2](#questions-for-maintainers)).
 - Fixtures include equivalent unnamed helpers, inline probes, read probes and read-modify-write probes, plus unbalanced and conflicting-origin negative cases.
 
 ### Native host-stack limit
@@ -806,16 +980,16 @@ Each case is classified as **Supported** today, planned for the **initial VM fou
 | Case | Required behavior | Current behavior | Classification | Extension requirement |
 | --- | --- | --- | --- | --- |
 | Cross-page access within one row | Allowed only if every byte's page allows it. Report the first failing byte. | Row checks cover the full width, and protection overlays deny writes by page. | Supported | Page runs keep first-failing-byte reporting. |
-| Cross-row or cross-allocation load | Gather bytes from each segment in little-endian order, or fault at the first failing byte. | A fully accessible crossing scalar reports unsupported. A partly inaccessible one faults at the first failing byte. [Scalar boundaries](runtime-architecture.md#12f--process-lifecycle-integration) | Initial VM foundation (MEM.2b) | General-path segment plans. Turning unsupported into success is an observable contract change, [Q11](#questions-for-maintainers). |
-| Cross-row store, read-modify-write or atomic | Follow the instruction's partial-effect and fault rules. | Same as loads. | Needs evidence | Windows and instruction-set records of split effects. |
+| Cross-row or cross-allocation load | Gather bytes from each segment in little-endian order, or fault at the first failing byte. | A fully accessible crossing scalar reports unsupported. A partly inaccessible one faults at the first failing byte. [Scalar boundaries](runtime-architecture.md#12f--process-lifecycle-integration) | Initial VM foundation (MEM.2b) | General-path segment plans. Turning unsupported into success is an explicit, observable contract change that MEM.2b makes for loads ([Q11](#questions-for-maintainers)). |
+| Cross-row store, read-modify-write or atomic | Follow the instruction's partial-effect and fault rules. | Same as loads. | Needs evidence. The existing restrictions stay until instruction-specific evidence justifies expansion. | Windows and instruction-set records of split effects. |
 | Unaligned scalar | Little-endian byte order at any address. | Supported through byte-aligned accesses. | Supported | Backing congruence. |
 | Unaligned or split atomic | Split-lock behavior depends on CPU and OS policy. | Reports unsupported (`memory.cpp:190-192`). | Needs evidence, and deferred with concurrency | Machine-policy records and a shared-access protocol. |
 | Partial instruction effects | Preserve the instruction's progress and partial effects, including string progress and masked lanes. | Scalars fail before any data transfer. `REP STOSQ` checks each iteration and keeps the progress of completed iterations. [Supported x86-64 forms](lifting.md#supported-x86-64-forms) | Needs evidence | Per-instruction effect model before enabling crossing or vector forms. |
-| Read-modify-write | Requires write permission, performs guard effects and sets flags. An identity write is still a write. | Supported for concrete bytes. On the stack, every byte must be concrete. | Supported. Fresh-stack read-modify-write is initial VM foundation (MEM.3). | Resolution of Q2. |
+| Read-modify-write | Requires write permission, performs guard effects and sets flags. An identity write is still a write. | Supported for concrete bytes. On the stack, every byte must be concrete. | Supported. Fresh-stack read-modify-write is initial VM foundation (MEM.3). | MEM.3 qualification of the stack byte-state policy (Q2). |
 | Guard-page access | A managed stack guard grows the stack. A generic `PAGE_GUARD` is a one-shot violation. | Not supported. | Stack guard: MEM.3. Generic guard: Deferred, pending exception delivery. | Exception delivery for generic guards. |
 | Commit, decommit and recommit | Commit reads as zero. Recommitting a committed page keeps it. Decommit discards contents. Works per 4 KiB guest page on a 16 KiB host. | Not supported. `VirtualAlloc`, `VirtualFree` and `GetSystemInfo` have no bindings. | Core transitions: MEM.2a and MEM.2b, with the stack as first consumer. Win32 adapters: Deferred until an input needs them ([Q6](#questions-for-maintainers)). | Windows probes for rounding and errors. |
 | Allocation release and reuse | Release whole allocations. Reuse resets metadata and avoids ABA confusion. | Heap free and reuse are supported under single execution. | Heap: Supported. General allocations: MEM.2a. | Non-recycled IDs before concurrency. |
-| Shared backing and aliases | The same bytes through every alias, with per-view permissions and one canonical host view. | Writable aliases inside one process share backing and a claim. Private-page reporting is keyed by VA, so two aliases of the same bytes can report different realization. | Same-process aliases: Supported. Cross-occurrence and file-backed sharing: Deferred. | Backing-keyed realization state. Canonical-view requirement is [Q8](#questions-for-maintainers). |
+| Shared backing and aliases | The same bytes through every alias, with per-view permissions and one canonical host view. | Writable aliases inside one process share backing and a claim. Private-page reporting is keyed by VA, so two aliases of the same bytes can report different realization. | Same-process aliases: Supported. Cross-occurrence and file-backed sharing: Deferred. | Backing-keyed realization state in MEM.2a.3. One canonical view per backing identity is required (D-P2, [Q8](#questions-for-maintainers)). |
 | Copy-on-write | Fork at guest-page granularity. Keep the original mapping type. Invalidate read and write caches. | `PAGE_WRITECOPY` is reported for pristine image data. Backing is already private to each process, so no bytes fork. | Reporting: Supported. Generic and subpage copy-on-write: Deferred. | Sharing domains and per-page overlays. |
 | Shared-memory ordering | Preserve guest x86 ordering for shared accesses. | One guest thread. Aligned 64-bit `LOCK CMPXCHG` and `XCHG` use sequentially consistent operations. | Deferred | Shared-access lowering contract and litmus tests. |
 | Native service borrows | A scoped contiguous borrow, or a copy for longer-lived use. | Checked copies. `WriteFile` pins its output through write-back. | Copies: Supported. Scoped borrow: MEM.2b. Long-lived borrow: Deferred. | Borrow scope tied to the execution scope. |
@@ -872,9 +1046,9 @@ MEM.1b measures access-strategy candidates against the contracts above and selec
 
 **Evidence so far.** [MEM.1b.1](research/region-cache-measurements.md) compared the production scalar resolver, a sorted-region ladder, a last-run cache and 4-, 8- and 16-entry associative caches, all qualified against an independent oracle and production traces. It answers the cache questions for the current single-execution, nonstack scalar profile on synthetic workloads.
 
-[MEM.1b.2](research/backing-storage-measurements.md) ran ordinary chunks of three sizes, bounded arenas, one mapped range per allocation and two whole-allocation controls under one logical layer, all qualified against an independent reference model. It answers the backing questions below for single managed execution on synthetic workloads. Its recommendations are [D-P5 to D-P7](#proposed-decisions) and await acceptance.
+[MEM.1b.2](research/backing-storage-measurements.md) ran ordinary chunks of three sizes, bounded arenas, one mapped range per allocation and two whole-allocation controls under one logical layer, all qualified against an independent reference model. It answers the backing questions below for single managed execution on synthetic workloads. Its recommendations became [D-P5 to D-P7](#initial-backing-strategy).
 
-The index, invalidation-scope, hoisting, stack-bounds and mark-state questions remain open, and MEM.1b is not complete.
+**Closure (MEM.1b.3).** MEM.1b.1 and MEM.1b.2 supply the evidence the first implementation needs. Every remaining question is an optimization or belongs to a later consumer, and the [deferred investigation ledger](#deferred-investigations) assigns each one. None blocks MEM.2a. MEM.1b is ready for architectural closure when maintainers accept this revision. One research-verification obligation stays open and is not claimed as passed: [native verification of the MEM.1b.2 follow-up](#outstanding-research-verification). The questions, candidates, workloads and method below are kept as the record of what MEM.1b set out to do.
 
 Measurements apply to a named semantic and execution profile. MEM.1b measures single managed execution. Its results can inform the initial resolver and backing strategy, but they do not qualify future shared-memory behavior or establish its performance. Shared-access qualification is a separate track, starting with CONC.2a when capacity permits. **CONC.2a is not a prerequisite for MEM.1b, MEM.2a, MEM.2b or the single-execution managed-stack work in MEM.3.**
 
@@ -933,7 +1107,70 @@ Choose the simplest candidate on the measured correctness and performance fronti
 
 ### Tooling
 
-New orchestration tooling for MEM.1b uses Go by default unless a concrete technical requirement justifies another language. The repository's other tools are Python and shell, so MEM.1b must justify the new toolchain, pin its version, keep it out of default builds and CI until justified, and reuse the existing Python infrastructure rather than rewriting it. MEM.1b.1 adds [`tools/region-cache`](../tools/region-cache/README.md). It pins `go1.27.4`, uses only the standard library and is outside every build and CI job. It drives the existing CMake build and C++ harness and replaces no Python tooling. MEM.1b.2 adds [`tools/backing-storage`](../tools/backing-storage/README.md) under the same constraints. Both tools share one module, [`tools/go.mod`](../tools/go.mod), and the [`internal/research`](../tools/internal/research/) package. Approval is [Q9](#questions-for-maintainers).
+New orchestration tooling for MEM.1b uses Go by default unless a concrete technical requirement justifies another language. The repository's other tools are Python and shell, so MEM.1b must justify the new toolchain, pin its version, keep it out of default builds and CI until justified, and reuse the existing Python infrastructure rather than rewriting it. MEM.1b.1 adds [`tools/region-cache`](../tools/region-cache/README.md). It pins `go1.27.4`, uses only the standard library and is outside every build and CI job. It drives the existing CMake build and C++ harness and replaces no Python tooling. MEM.1b.2 adds [`tools/backing-storage`](../tools/backing-storage/README.md) under the same constraints. Both tools share one module, [`tools/go.mod`](../tools/go.mod), and the [`internal/research`](../tools/internal/research/) package. **Accepted (D-P4, [Q9](#questions-for-maintainers)):** new research orchestration continues in Go under the same constraints, and the existing C++ harnesses and Python infrastructure continue where they fit.
+
+### Deferred investigations
+
+Each outstanding investigation is classified by what actually depends on it. A deferred optimization is not an architectural blocker. The investigation catalog is not reopened: an item returns only through the trigger and owner named here.
+
+| Investigation | MEM.1b question | Disposition | Trigger or owner |
+| --- | --- | --- | --- |
+| Representative allocation counts, page-run counts, mutation rates and access traces | 5 | Deferred | When enough translated workloads exist to be representative. The owner is the first optimization task that needs the traces. |
+| Larger region caches, and the choice between one and four entries | 2 | Deferred | Representative access traces. Not before MEM.2b's general path. |
+| Alternative allocation indexes | 5 | Deferred | Measured scaling of the sorted vector on translated workloads |
+| Page TLBs | 2 | Deferred | Evidence that region caching is insufficient |
+| Loop validation hoisting and its break-even point | 4 | Deferred | After the general resolver exists in MEM.2b |
+| Fine-grained invalidation, including per-region revisions | 8 | Deferred | Measured mutation behavior that shows process-wide invalidation costs too much |
+| Comparison of the generated image resolver with the candidates | 1 | Deferred | With the first cache or resolver optimization task. MEM.1b.1 did not run it. |
+| Runtime-selected stack bounds | 7 | Assigned | MEM.3 |
+| Machine-defined stack-byte semantics | 7 | Assigned | MEM.3 qualification, before it is enabled for startup |
+| Guard-growth retry boundaries, including `PUSH` and `LEAVE` state | — | Assigned | MEM.3, under [preserved contract 7](#contracts-preserved-through-mem2-and-mem3) |
+| Host reclamation policy for decommitted pages | 6 | Deferred | A concrete footprint requirement |
+| Whether real inputs scatter isolated commits through large reservations | 3 | Deferred | Representative workloads. It is the case [D-P5](#initial-backing-strategy) serves worst. |
+| Where the needs-clear record of retained pages lives | — | Assigned | MEM.2b, with the first decommit. The record is keyed by backing identity and backing-relative range. |
+| A size threshold below which an allocation keeps ordinary storage | — | Not pursued | D-P6 splits by kind, fully committed or sparse, and proposes no threshold. |
+| Shared and file-backed memory | — | Deferred | Future consumer-driven qualification |
+| Whether the compiler must publish a finer [sealed set](#sealed-image-contract) | — | Deferred | The first general VM operation over an image allocation, in MEM.2b |
+| Crossing stores, read-modify-writes and atomics | — | Deferred | Instruction-specific Windows and instruction-set evidence |
+| Concurrent access lowering | — | Assigned | The existing CONC track, starting with CONC.2a. It is not a MEM prerequisite. |
+
+**Blocking decisions.** The MEM.1b.3 review looked for a semantic or safety decision that a conservative implementation could not proceed without. It found none for [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities). Two decisions are bounded inside later tasks instead of being left open:
+
+- **Alias realization reports (MEM.2a.3).** Keying realization by backing can change what an alias of a written page reports. The task treats any such change as an explicit contract change. See [MEM.2a.3](#mem2a3--authoritative-sparse-page-state).
+- **Commit budget ceiling (MEM.2a.4).** The budget needs an initial value. The task selects one that admits everything the existing compiler and CRT limits admit. See [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting).
+
+### Research evidence ledger
+
+The measurements below are historical observations at their measured revisions. This revision changes none of them and reran none. [Historical evidence and current applicability](research/evidence-revisions.md)
+
+| | [MEM.1b.1](research/region-cache-measurements.md) | [MEM.1b.2](research/backing-storage-measurements.md) |
+| --- | --- | --- |
+| Starting revision | `main` at [`0f5c345`](https://github.com/RecastIR/forge/commit/0f5c3459935a69b7bf609a48b7413ff116f83263) | `main` at [`b494ba6`](https://github.com/RecastIR/forge/commit/b494ba60bb0566d7a9c1b868f1930521dca59068) |
+| Harness revisions | [`7e71c8c`](https://github.com/RecastIR/forge/commit/7e71c8cb9adc228c7034fba766c0d7706572e559) | [`41225c5`](https://github.com/RecastIR/forge/commit/41225c58ddd7f6bbe5be681c98e1ab566996421e) shared support, [`1a7d977`](https://github.com/RecastIR/forge/commit/1a7d977a53a321698b2b935c251ec58e3f9991c5) harness, [`099449d`](https://github.com/RecastIR/forge/commit/099449de2c63dc1ca4cceb00023fc654fd38bb01) orchestrator. The measurement taken at `099449d` was discarded. |
+| **Measured revision** | [`8f2e36b`](https://github.com/RecastIR/forge/commit/8f2e36b12ebae68ca0acf5cf9eea44ac0656c2a9), clean tree | [`e5f94ac`](https://github.com/RecastIR/forge/commit/e5f94aca21477e74b1ac968c4a8a23263eee83e8), with one unrelated untracked directory |
+| Report revision | [`d1d5a4e`](https://github.com/RecastIR/forge/commit/d1d5a4e7f6be0e52c318a6554d958aaa4803ea8d) | [`523fe3b`](https://github.com/RecastIR/forge/commit/523fe3b8b8dedb3d011d7c7bc979ad6402d0b5a9) |
+| **Corrected report revision** | [`47802c8`](https://github.com/RecastIR/forge/commit/47802c8d197d153cca066b0ba0ff90813bcbbc36) corrects the interpretation of component attribution and invalidation overhead. Documentation only. No value changed and nothing was rerun. | [`7dd18fd`](https://github.com/RecastIR/forge/commit/7dd18fdf20b5f48bc239e79924839e5be0726bf2) corrects the revocation wording, the range-store commit path and the scope of D-P5. It changes harness code and adds allocation-failure injection. No recorded measurement changed and none was rerun on the measurement host. |
+| Merged to `main` | [`b494ba6`](https://github.com/RecastIR/forge/commit/b494ba60bb0566d7a9c1b868f1930521dca59068) (#44) | [`3817756`](https://github.com/RecastIR/forge/commit/38177567a1013e6b0e83177bedc475a22017230d) (#50) |
+| Host | An Apple M2 Max (`Mac14,6`), macOS 26.7.3, 16 KiB host pages, on AC power | An Apple M2 Max (`Mac14,6`), macOS 26.7.3, 16 KiB host pages, on battery power |
+| Evidence limits | Single managed execution. Synthetic workloads. Host-compiled C++ stands in for generated code. No hardware counters. The ladder is approximate. The mutation comparison sets no upper bound on invalidation overhead. The generated image resolver was not run. | Single managed execution. Synthetic workloads. A standalone model, because production has no commit path. No hardware counters, and ratios below 1.5 are not established. No memory pressure. One arena configuration. Aliases, file mappings, guard pages and concurrency were not run. |
+
+The pull-request head commits were read from `refs/pull/44/head` and `refs/pull/50/head`. They are not ancestors of `main`, which holds the squash merges. At `d291a0a` the harness tree `tests/benchmarks/backing_storage` is identical to its tree at `7dd18fd`.
+
+#### Outstanding research verification
+
+The MEM.1b.2 follow-up at `7dd18fd` qualified its new allocation-failure paths on a Linux x86-64 stand-in for the host layer, not on the actual Darwin host layer. [Follow-up verification](research/backing-storage-measurements.md#follow-up-verification)
+
+| Check on the follow-up harness | Status at `d291a0a` |
+| --- | --- |
+| `backing_storage_bench --verify`, Release, on native macOS | **Not run.** No record exists in the repository. |
+| `backing_storage_bench --verify`, `sanitize` preset, on native macOS | **Not run.** No record exists in the repository. |
+| Focused timing confirmation on the measurement host | **Not run.** That the correction leaves the recommendation unchanged remains a hypothesis. |
+
+- The target is `EXCLUDE_FROM_ALL` and is not registered with CTest. Ordinary hosted CI therefore neither builds nor runs it and does not substitute for these checks.
+- MEM.1b.3 was prepared on a Linux host. It did not run these checks and claims none of them as passed.
+- Discharging the obligation means building the excluded target explicitly, running its existing `--verify` suite in the Release and Sanitize configurations on native macOS, and recording the exact tested revision and results beside the historical record, never over it. The complete performance matrix is not repeated. Any focused timing confirmation is recorded separately from the historical results.
+
+**This obligation does not hold back the architectural decisions.** D-P5 to D-P7 rest on the conformance, failure-injection and measurement results of the measured revision `e5f94ac`, which ran on native macOS in Release and under the sanitizers. The unverified part is the corrected harness's bookkeeping-failure paths on Darwin. Production does not reuse that harness code. The [mutation transaction contract](#mutation-transaction-contract) is a requirement on production, and [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting) qualifies it with its own evidence.
 
 ## Decision log
 
@@ -955,60 +1192,67 @@ These follow from the task's principles, the research evidence and the current s
 | Machine-defined, application-initialized and origin state are separate dimensions, and the current strict profile is preserved as an explicit profile. | Treating machine-defined reads as initialization would hide uninitialized-use diagnostics. Treating strict traps as Windows semantics would reject valid programs. |
 | Stack probes are supported through ordinary instruction recovery, not a named runtime shortcut. | A shortcut would miss inline and unnamed probes and bypass RMW semantics. |
 | The outcome taxonomy maps onto existing result kinds and statuses. MEM.1a adds no ABI. | New kinds before a consumer would be speculative. |
-| Native backing is congruent to guest addresses modulo at least 16 bytes. | Otherwise a host allocation detail could turn an aligned guest atomic into an unsupported result. |
-| Keep the sorted registration vector until MEM.1b measurements justify another index. | Choosing a tree or radix index now has no measured live-region or mutation profile behind it. |
+| Native bytes are congruent to guest addresses modulo at least 16 bytes. This is the long-term goal. MEM.2a.2 guarantees it only where outcome-preserving placement establishes it, and code relies on it only there. [Compatibility boundary](#congruence-compatibility-boundary) | Otherwise a host allocation detail could turn an aligned guest atomic into an unsupported result. Requiring it for every view now would reject admitted descriptors whose aliases of one backing have different phases, or would split or duplicate shared storage. Moving existing backing to a new phase could change an alignment-dependent outcome. |
+| Keep the sorted registration vector until measured scaling on translated workloads justifies another index. | Choosing a tree or radix index now has no measured live-region or mutation profile behind it. MEM.1b measured synthetic layouts only. |
 | A guest memory access has separately justified resolution, authority, lifetime, event-semantics and execution-safety parts. The [access contract](#guest-memory-access-contract) states them as semantic responsibilities without an ABI. | Treating a resolved pointer as the whole contract loses indivisibility, ordering, fault progress and safety obligations. A concrete event structure or mandatory helper call now would add per-access cost and constrain shared-access qualification without a consumer. |
 | A direct-access proof preserves every relevant observation for its scope, or the access uses a qualified shared representation. | A no-concurrent-writer rule admits store transformations that another reader can observe. Forbidding direct access whenever another observer exists would also forbid immutable and qualified shared accesses. |
 | Accesses to overlapping canonical bytes use compatible semantics across every admitted route. Qualification selects the arrangement. | A mutex private to an exceptional helper does not exclude generated accesses to the same bytes. Selecting a global mutex, rendezvous or per-region mechanism now has no qualification behind it. |
 | Deterministic traces keep exact comparison. Future concurrent conformance compares against the guest model's permitted histories and invariants. | Exact comparison of uncontrolled concurrent runs would reject permitted outcomes, and agreement with one reference run would not establish correctness. |
 
-### Proposed decisions
+<a id="proposed-decisions"></a>
 
-These are recommendations pending maintainer approval. They are not adopted contracts.
+### Reconciled decisions
 
-| Proposed decision | Alternatives considered and rationale |
-| --- | --- |
-| **D-P1.** Composition passes core an immutable typed guest-policy value of enforcement parameters, and Win32 keeps API semantics ([Q4](#questions-for-maintainers), [Q5](#questions-for-maintainers)). | A core call into a Win32 policy interface would break core's independence from compatibility code. Leaving Windows constants scattered blocks dynamic stacks. Consolidated named constants are the minimal alternative if no policy type is wanted yet. |
-| **D-P2.** One canonical host byte view per backing identity is required ([Q8](#questions-for-maintainers)). | Distinct native aliases of one backing would need an optimizer-aware coherence contract. |
-| **D-P3.** PE stack reserve and commit sizes travel in a new artifact version, and generated code reads stack bounds from the execution context ([Q3](#questions-for-maintainers)). | Keeping compile-time stack constants cannot express PE-sized or per-thread stacks. Selecting bounds only in the runtime without compiler cooperation leaves the compiler's stack recognition wrong. |
-| **D-P4.** Go for MEM.1b orchestration ([Q9](#questions-for-maintainers)). | The task sets Go as the default. The repository has no Go toolchain, so the cost of adding one needs approval. |
-| **D-P5.** An ordinary private anonymous allocation initially uses one contiguous canonical native backing range covering its reservation. Sparse commitment and permissions remain authoritative logical state in the common memory core. This is the initial backing policy for that allocation class, not a universal cardinality constraint between allocations and backing objects. Allocations own guest address-space extents, backing objects own native storage, and [backing views](#terminology) associate guest ranges with backing-relative byte ranges. Each backing identity has one [canonical host byte view](#terminology) (D-P2). Future allocation classes and mapping mechanisms, such as image sections with several views of one backing, shared and file-backed mappings and copy-on-write, may use different allocation-to-backing relationships under explicitly qualified ownership and coherence contracts. Existing image backing is not reorganized to satisfy this decision ([Q12](#questions-for-maintainers)). | Chunks of 4 KiB, one host page or 64 KiB and bounded arenas pass the same conformance checks. They end every effective access run at a storage boundary, add a table per allocation, and free or re-lend storage at decommit, which adds a physical reclamation point to every decommit. A contiguous range is reclaimed only at release. It does not reduce revocation: protection narrowing, decommit and release revoke access authority under every candidate, as [lifetime and revocation](#requirements-for-future-concurrent-execution) requires. [MEM.1b.2 recommendation](research/backing-storage-measurements.md#recommendation) |
-| **D-P6.** The host backend takes the range of a sparse reservation with anonymous private `mmap` and returns it with `munmap`. Allocations that are committed in full when created keep ordinary allocation. `mprotect`, `madvise`, fixed-address mappings and Mach VM calls are not adopted ([Q13](#questions-for-maintainers)). | Ordinary allocation of a whole reservation either zero-fills it eagerly or depends on allocator behavior that Forge does not control. Host protection adds system calls without a semantic gain while 4 KiB state is enforced in software. Production makes no host VM call today, so accepting this decides that anonymous `mmap` belongs inside the established ordinary-allocation baseline for sparse reservations. 64 KiB chunks are the measured fallback if it does not. [MEM.1b.2 recommendation](research/backing-storage-measurements.md#recommendation) |
-| **D-P7.** Decommit removes guest access at once and keeps the storage. Retained storage grants no access. A page that held contents is zeroed explicitly when it is committed again. Storage returns to the host at release, after the last owner or borrower that still references it finishes. Host reclamation of decommitted pages waits for a measured footprint need. | Host advice cannot zero a guest page that shares a host page with a committed neighbor, and no advice mode guarantees zero contents on this host. [MEM.1b.2 reclamation](research/backing-storage-measurements.md#host-reclamation) |
+D-P1 to D-P7 were recommendations until MEM.1b.3. Each row records the disposition that maintainer approval of the MEM.1b.3 revision adopts. Earlier documents link to this table as the *proposed decisions*. No decision is still blocking implementation.
+
+| Decision | Disposition | Reconciled statement | Alternatives considered and rationale |
+| --- | --- | --- | --- |
+| **D-P1.** Guest policy | Accepted with a limitation | Core stays independent of Win32 and receives enforcement parameters as data. Win32 keeps API semantics. **Limitation:** MEM.2a consolidates the immediate enforcement parameters in one core definition and adds no policy type or platform abstraction. An immutable typed value selected by composition arrives with its first consumer, PE stack geometry in MEM.3 ([Q4](#questions-for-maintainers), [Q5](#questions-for-maintainers)). | A core call into a Win32 policy interface would break core's independence from compatibility code. Leaving Windows constants scattered blocks dynamic stacks. Consolidated named constants are the minimal alternative if no policy type is wanted yet. A policy type before a parameter varies per artifact would be a speculative abstraction. |
+| **D-P2.** Canonical native byte view | Accepted | One canonical host byte view per backing identity is required ([Q8](#questions-for-maintainers)). It does not by itself make every view of that backing congruent ([compatibility boundary](#congruence-compatibility-boundary)). | Distinct native aliases of one backing would need an optimizer-aware coherence contract. |
+| **D-P3.** Stack geometry | Deferred to MEM.3, with the direction accepted | Stack reserve and commit are PE-derived, and stack bounds are selected at run time. MEM.3 designs the artifact version and how bounds reach generated code ([Q3](#questions-for-maintainers)). Nothing in MEM.2 depends on it. | Keeping compile-time stack constants cannot express PE-sized or per-thread stacks. Selecting bounds only in the runtime without compiler cooperation leaves the compiler's stack recognition wrong. |
+| **D-P4.** Research orchestration | Accepted | New research orchestration uses Go, pinned and outside default builds and CI. Existing C++ harnesses and Python infrastructure continue where they fit ([Q9](#questions-for-maintainers)). | The repository had no Go toolchain before MEM.1b.1. Both MEM.1b tools now share one pinned module and the standard library only, and they replaced no Python tooling. |
+| **D-P5.** Contiguous private anonymous backing | Accepted | An ordinary private anonymous allocation initially uses one contiguous canonical native backing range covering its reservation. Sparse commitment and permissions remain authoritative logical state in the common memory core. This is the initial backing policy for that allocation class, not a universal cardinality constraint between allocations and backing objects. Allocations own guest address-space extents, backing objects own native storage, and [backing views](#terminology) associate guest ranges with backing-relative byte ranges. Each backing identity has one [canonical host byte view](#terminology) (D-P2). Existing PE image backing and its views are not reorganized ([Q12](#questions-for-maintainers)). [Initial backing strategy](#initial-backing-strategy) | Chunks of 4 KiB, one host page or 64 KiB and bounded arenas pass the same conformance checks. They end every effective access run at a storage boundary, add a table per allocation, and free or re-lend storage at decommit, which adds a physical reclamation point to every decommit. A contiguous range is reclaimed only at release. It does not reduce revocation: protection narrowing, decommit and release revoke access authority under every candidate, as [lifetime and revocation](#requirements-for-future-concurrent-execution) requires. [MEM.1b.2 recommendation](research/backing-storage-measurements.md#recommendation) |
+| **D-P6.** Native backing mechanism | Accepted | Existing fully committed storage keeps ordinary native allocation. A sparse private reservation uses anonymous private `mmap` and `munmap`, introduced with the first actual sparse-reservation consumer in MEM.2b. MEM.2a makes no native VM call. Backing arenas, chunk pools, fixed-address host mappings, host protection as permission authority, Mach VM facilities, explicit host reclamation hints and entitlement-dependent facilities are not adopted ([Q13](#questions-for-maintainers)). | Ordinary allocation of a whole reservation either zero-fills it eagerly or depends on allocator behavior that Forge does not control. Host protection adds system calls without a semantic gain while 4 KiB state is enforced in software. Production makes no host VM call today, so accepting this decides that anonymous `mmap` belongs inside the established ordinary-allocation baseline for sparse reservations. 64 KiB chunks are the measured fallback if it does not. [MEM.1b.2 recommendation](research/backing-storage-measurements.md#recommendation) |
+| **D-P7.** Logical decommit with retained backing | Accepted with a limitation | Decommit removes guest accessibility at once and retains the native storage. Retained storage grants no access authority. Previously decommitted storage is zeroed explicitly before it becomes accessible again. Neighboring guest pages are preserved. Guest commitment, retained backing and host residency are accounted separately. Storage is retired after outstanding ownership and lifetime obligations finish. **Limitation:** scattered commitments, the host footprint of retained storage and host virtual-address consumption are [known tradeoffs](#initial-backing-strategy), and host reclamation waits for a concrete footprint requirement. | Host advice cannot zero a guest page that shares a host page with a committed neighbor, and no advice mode guarantees zero contents on this host. [MEM.1b.2 reclamation](research/backing-storage-measurements.md#host-reclamation) |
 
 ### Open decisions
 
-These depend on MEM.1b evidence or on Windows reference probes. They are listed under [open questions](#questions-for-mem1b).
+No decision is open against the start of MEM.2a. Optimizations and consumer-driven questions are assigned in the [deferred investigation ledger](#deferred-investigations). Windows observations that later milestones need are listed under [Windows reference probes](#questions-for-windows-reference-probes).
 
 ## Open questions
 
 ### Questions for maintainers
 
-| # | Question | Recommendation |
-| --- | --- | --- |
-| Q1 | Does the address-space model govern checked function entries and their host-lent backing, or do function-level modes stay separate legacy modes? | Keep them separate through MEM.3 and revisit when a function-level consumer needs VM operations. |
-| Q2 | What is the MEM.3 default stack profile, strict or machine-defined reads, and how does a fresh-stack probe pass under it? | Keep strict as the default profile for existing tests, add the machine-defined profile with its own tests, and select it for startup executables only after Windows comparison. |
-| Q3 | How do runtime-selected stack bounds reach generated code, given that the public stack constants are used by the compiler and Win32 process state? | A new artifact version plus bounds in the execution context, as in D-P3. |
-| Q4 | Who owns stack growth policy and the guest-visible TIB bounds once growth updates `StackLimit`, which today lives in a Win32-owned guest-writable row? | Core owns authoritative bounds and the growth mechanism. Win32 owns the TIB layout and refreshes it from core's bounds. |
-| Q5 | Should a guest policy type exist before a second guest needs it? | Introduce it in MEM.3, where PE stack geometry is its first consumer. Until then consolidate the constants. |
-| Q6 | Should MEM.2b add `VirtualAlloc`, `VirtualFree` and `GetSystemInfo` adapters without an input that uses them? Their absence is currently asserted by a test. | No. Add each adapter with the first fixture or input that needs it. |
-| Q7 | Should the CRT heap move to suballocation inside VM allocations? That would change the [design guide's](design-guide.md#adding-a-runtime-service) rule that freed memory becomes inaccessible through every guest access path. | Keep per-block registrations until heap workloads show a cost, and keep object-level inaccessibility as a verification profile if suballocation arrives. |
-| Q8 | Is one canonical host view per backing required, or only preferred? | Required (D-P2). |
-| Q9 | May MEM.1b add a pinned Go toolchain? | Yes, scoped to research tooling and outside default builds. |
-| Q10 | Should `PageProtections` ownership move from `ProcessImage` to the address space, and realization state from guest VA to backing? | Yes, in MEM.2a. |
-| Q11 | Should a fully accessible cross-row scalar load change from unsupported to success in MEM.2b? | Yes for loads after the general path exists, with existing boundary tests updated as an explicit contract change. Stores wait for evidence. |
-| Q12 | Is one contiguous native range covering the reservation, neither chunked nor pooled, the initial backing for an ordinary private anonymous allocation, without constraining how other allocation classes relate to backing objects? | Yes (D-P5). |
-| Q13 | May the Darwin host backend use anonymous `mmap` and `munmap` when MEM.2b admits the first sparse reservation, with decommitted storage retained until release? | Yes, limited to those two calls (D-P6, D-P7). |
+Each question keeps its number. The disposition is the one that maintainer approval of the MEM.1b.3 revision adopts.
+
+| # | Question | Disposition | Reconciled answer |
+| --- | --- | --- | --- |
+| Q1 | Does the address-space model govern checked function entries and their host-lent backing, or do function-level modes stay separate legacy modes? | Accepted | Legacy function-level execution keeps its existing contract. It is not migrated during the initial managed-memory work. Revisit when a function-level consumer needs VM operations. |
+| Q2 | What is the MEM.3 default stack profile, strict or machine-defined reads, and how does a fresh-stack probe pass under it? | Accepted with a limitation | Strict verification behavior is preserved. Machine-defined behavior gets its own tests and is qualified against Windows in MEM.3 before it is enabled for startup executables. How a fresh-stack probe passes is part of that qualification. |
+| Q3 | How do runtime-selected stack bounds reach generated code, given that the public stack constants are used by the compiler and Win32 process state? | Deferred to MEM.3 | Along D-P3: a new artifact version plus bounds in the execution context. |
+| Q4 | Who owns stack growth policy and the guest-visible TIB bounds once growth updates `StackLimit`, which today lives in a Win32-owned guest-writable row? | Deferred to MEM.3 | Default direction: core owns authoritative bounds and the growth mechanism. Win32 owns the TIB layout and refreshes it from core's bounds. |
+| Q5 | Should a guest policy type exist before a second guest needs it? | Accepted with a limitation | Not before its first consumer. MEM.2a consolidates the immediate enforcement parameters. MEM.3 introduces the typed value for PE stack geometry (D-P1). |
+| Q6 | Should MEM.2b add `VirtualAlloc`, `VirtualFree` and `GetSystemInfo` adapters without an input that uses them? Their absence is currently asserted by a test. | Accepted | No. Each Win32 VM adapter arrives with the first fixture or input that needs it. |
+| Q7 | Should the CRT heap move to suballocation inside VM allocations? That would change the [design guide's](design-guide.md#adding-a-runtime-service) rule that freed memory becomes inaccessible through every guest access path. | Accepted | No. The current per-block behavior is preserved. Suballocation waits for a measured heap cost, and object-level inaccessibility stays a verification profile if it arrives. |
+| Q8 | Is one canonical host view per backing required, or only preferred? | Accepted | Required per backing identity (D-P2). |
+| Q9 | May MEM.1b add a pinned Go toolchain? | Accepted | Yes, scoped to research tooling and outside default builds (D-P4). |
+| Q10 | Should `PageProtections` ownership move from `ProcessImage` to the address space, and realization state from guest VA to backing? | Accepted | Yes. Authoritative page-protection state moves into the common address space. Write realization is associated with backing identity and the relevant backing-relative range. Both happen in [MEM.2a.3](#mem2a3--authoritative-sparse-page-state). |
+| Q11 | Should a fully accessible cross-row scalar load change from unsupported to success in MEM.2b? | Accepted for loads. Deferred for stores and atomics. | Crossing scalar loads arrive through MEM.2b's checked general path, with existing boundary tests updated as an explicit contract change. Crossing stores, read-modify-writes and atomics keep their existing restrictions until instruction-specific evidence justifies expansion. |
+| Q12 | Is one contiguous native range covering the reservation, neither chunked nor pooled, the initial backing for an ordinary private anonymous allocation, without constraining how other allocation classes relate to backing objects? | Accepted | Yes (D-P5). |
+| Q13 | May the Darwin host backend use anonymous `mmap` and `munmap` when MEM.2b admits the first sparse reservation, with decommitted storage retained until release? | Accepted | Yes, limited to those two calls and introduced with the first sparse-reservation consumer (D-P6, D-P7). |
 
 ### Questions for MEM.1b
 
-- Sorted vector, interval tree or radix index for allocations and runs.
-- Last-run cache, small associative cache or page TLB, including code size and register pressure.
-- Per-allocation backing, bounded arenas and backing chunk size. Measured by [MEM.1b.2](research/backing-storage-measurements.md). D-P5 awaits acceptance.
-- Whether MEM.2 needs host VM facilities. Measured by [MEM.1b.2](research/backing-storage-measurements.md). D-P6 and D-P7 await acceptance.
-- Process-wide versus per-region invalidation.
-- Break-even for hoisted span validation.
-- Cost of runtime stack bounds and of a machine-defined mark state.
+Every question is answered or assigned. The [deferred investigation ledger](#deferred-investigations) is authoritative for the owners.
+
+- Sorted vector, interval tree or radix index for allocations and runs. **Decided:** the sorted vector stays. Alternatives are deferred.
+- Last-run cache, small associative cache or page TLB, including code size and register pressure. **Deferred.** A one-entry last-run cache is the leading candidate.
+- Per-allocation backing, bounded arenas and backing chunk size. **Decided** by D-P5, on the [MEM.1b.2](research/backing-storage-measurements.md) evidence.
+- Whether MEM.2 needs host VM facilities. **Decided** by D-P6 and D-P7: none in MEM.2a, and two calls with the first sparse reservation in MEM.2b.
+- Process-wide versus per-region invalidation. **Deferred.** Process-wide invalidation is an acceptable initial candidate.
+- Break-even for hoisted span validation. **Deferred** until the general resolver exists.
+- Cost of runtime stack bounds and of a machine-defined mark state. **Assigned** to MEM.3.
+
 ### Questions for concurrency qualification
 
 Shared-access lowering, execution leases and their duration, shared-stack policy, thread carriers and wait coordination are not MEM.1b questions. They belong to the concurrency qualification plan, which runs independently of MEM.1b through MEM.4 and does not reorder them. [CONC.1 staged plan](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#11-staged-follow-up-plan)
@@ -1030,8 +1274,8 @@ Shared-access lowering, execution leases and their duration, shared-stack policy
 | Milestone | Responsibility | Scope | Exit evidence |
 | --- | --- | --- | --- |
 | **MEM.1a** | Architecture and semantic contracts | This document, the committed research input and links from existing architecture documents | Reviewed decisions, explicit unsupported cases, trace and test schema |
-| **MEM.1b** | Performance experiments and access-strategy selection | Standalone research harness for the candidates above on an ordinary 16 KiB host, under single managed execution | Reproducible measurements and the simplest justified initial strategy for that profile. The native 4 KiB mode may remain unqualified. |
-| **MEM.2a** | Common address space, page state and backing foundation | Allocation identity and type, sparse page-state runs, explicit backing objects with congruence, commit budget, transactional publication, reference model and traces. The single-run lifetime model and existing descriptors stay. | Existing tests preserved. Model, transaction, alias and rollback tests. |
+| **MEM.1b** | Performance experiments and access-strategy selection | Standalone research harness for the candidates above on an ordinary 16 KiB host, under single managed execution. MEM.1b.1 measured resolvers and region caches, MEM.1b.2 measured backing storage, and MEM.1b.3 reconciled the architecture. | Reproducible measurements and the simplest justified initial strategy for that profile: the [initial backing](#initial-backing-strategy) and [access](#initial-access-strategy) strategies. The native 4 KiB mode remains unqualified. One [research-verification obligation](#outstanding-research-verification) is outstanding. |
+| **MEM.2a** | Common address space, page state and backing foundation | Allocation identity and type independent of backing cardinality, sparse page-state runs, explicit backing objects and views, congruence where the allocation and view contract establishes it, commit budget, transactional publication, reference model and traces. The single-run lifetime model and existing descriptors stay. It is staged as MEM.2a.1 to MEM.2a.4 in the [implementation plan](#mem2a-implementation-plan). | Existing tests preserved. Model, transaction, alias and rollback tests. Each stage has its own exit evidence. |
 | **MEM.2b** | Unified access resolution and minimal VM operations | One general path for service and scalar access, supported crossing loads, scoped borrows, core reserve, commit, decommit and release with only the adapters a consumer needs | Checked and optimized equivalence, Windows reference cases and mixed-subpage tests |
 | **MEM.3** | Managed guest stacks and guard growth | PE stack geometry, runtime-selected bounds, sparse commitment, guard growth, separated byte-state dimensions, native recursion limit | Fixtures with already recoverable probe instructions, exhaustion and callback tests at several guest bases, return and origin guarantees preserved |
 | **MEM.4** | General stack-balanced recovery and startup verification | Recovery of stack-balanced functions without unwind metadata, ordinary probe lowering, rerun of the original startup inputs | The exact new boundary for each startup input, with independent native receipts where reached. Stack support alone is not claimed to finish startup. |
@@ -1040,9 +1284,101 @@ Later milestones, each with its own consumer and evidence: qualified concurrency
 
 MEM.2 needs enough generic mechanism that the stack is not another disconnected allocator. It does not need every Win32 flag, remote-process VM APIs or general exception delivery. MEM.3 validates stack memory effects with fixtures whose recovery is already supported, and MEM.4 then qualifies the unmodified GCC helper and the original startup binaries. After MEM.4, conventional startup work resumes. Speculative future requirements do not expand the first implementation. [Startup comparison results](../tests/differential/fixtures/startup/README.md#startup-comparison-results)
 
+## MEM.2a implementation plan
+
+**Planned.** MEM.2a is four small, independently reviewable tasks. None is implemented, and MEM.1b.3 begins none of them. The order follows the dependencies in the current source: identities come first, because backing objects, page state and accounting all refer to them. The existing sequence then continues unchanged: MEM.2b (unified memory access and minimal VM operations), MEM.3 (managed guest stacks and guard growth) and MEM.4 (stack-balanced recovery and original startup verification).
+
+These rules apply to every task:
+
+- **Transactions from the first mutation.** A task applies the [mutation transaction contract](#mutation-transaction-contract) to every mutation it adds or changes, and it ships a failure test for each. MEM.2a.4 completes the systematic qualification. It is not the first task to enforce the contract.
+- **No behavior change by default.** The public C ABI, artifact descriptor versions 1–8, generated code, service results and existing guest-visible outcomes stay as they are, unless the task names an explicit contract change.
+- **One authority.** A task that moves authority removes the previous owner in the same change. No task leaves two authoritative copies of a fact.
+- **Preserved contracts.** The [seven preserved contracts](#contracts-preserved-through-mem2-and-mem3), the [sealed-image contract](#sealed-image-contract) and single managed execution hold throughout.
+- **Evidence.** A task runs `make test CONFIG=Debug`, `make sanitize`, `make format-check` and `make lint`. It keeps the function-level `differential` CTest unchanged. It reports which components were both instrumented and exercised, and its completion report has a Memory and Resource Safety section.
+- **Outside all of MEM.2a:** native VM calls, guest reserve, commit, decommit and release operations, Win32 VM adapters, the general access path, caches, crossing accesses, dynamic stacks, concurrency and migration of the function-level modes.
+
+### MEM.2a.1 — Authoritative address-space ownership and identities
+
+**Starting point.** `forge_rt_instance` holds the sorted `reservations` vector, the heap block table and the placement hint. A `Reservation` has no identity and no type. Its kind is implicit in which pointers it sets ([G1](#current-implementation-gaps)). Managed processes and function-level hosts both register through the same core paths. [Instance records](../runtime/src/core/instance.h) · [Registration](../runtime/src/core/registration.cpp)
+
+| Aspect | Content |
+| --- | --- |
+| Dependencies | Maintainer acceptance of this revision. No code dependency. |
+| Owned invariants | [Single owner](#invariants) for allocation identity and extent. [Disjoint allocations](#invariants). Identity non-recycling: an allocation identity is never reused within an address space, including when a guest VA is reused. [Determinism](#invariants): the same operation sequence yields the same allocation identities. Allocation identity is independent of backing cardinality. |
+| Expected changes | Introduce the process-owned address-space boundary as one core type, owned by the core instance. It is the only writer of the allocation index. Each allocation record gains a stable allocation identity, an explicit type, its owner and its release rule. The allocation identity identifies the allocation's guest address-space extent and lifecycle. It does not identify storage, and an allocation may relate to no backing, one or several. The imported-function address range is registered with no byte-backed rows, and one managed image reservation has rows over several distinct backings ([`bindRegions`](../runtime/src/core/process.cpp), [`publishImage`](../runtime/src/core/registration.cpp), [`reserveImportAddresses`](../runtime/src/core/process.cpp)). Those relationships stay expressed through the current descriptors, `forge_rt_image` and its region rows, until MEM.2a.2. The types cover every current registration kind: image, active stack, heap block, process-parameter mapping, CRT stream storage, imported-function address range and borrowed external storage. An allocation's policy owner can be outside core. Retain the sorted vector as the index. |
+| Preserved behavior | Existing registration and resolution: statuses including `FORGE_RT_MAPPING_CONFLICT`, lookup results, heap placement and guest VA reuse, stack registration at entry and removal at leave, the function-level registration and detach contract and its stop-and-drain precondition. |
+| Non-goals | No page state. No backing identity, backing object or view representation, and no requirement that an allocation have exactly one backing. No backing is invented for an address-only reservation, distinct backings are not collapsed under one identity, and no existing allocation is split. No new index structure. No new C ABI. No commit accounting. No parallel authoritative map: no second structure answers which allocation owns a guest VA, and the heap block table is not consulted to resolve a guest access. |
+| Exit evidence | 1. Existing unit, integration and differential tests pass with no expectation changed. 2. Ownership and lifecycle tests: every registration kind records its type and owner, each type's existing release rule is enforced through the recorded owner, and identities stay stable when the index grows or reorders. 3. Allocation identities are unique across registration, release and reuse of the same guest VA, and the same operation sequence yields the same identities. 4. Cardinality: the imported-function address range and a managed image reservation whose rows use several backings are each recorded as one allocation, with their descriptors and rows unchanged. 5. A failed registration leaves the index, the identities and the claims unchanged when allocations are rejected. 6. The allocation index has one writer. 7. A sanitizer run exercises the registration, heap and process-admission paths. |
+
+### MEM.2a.2 — Explicit backing ownership and canonical views
+
+**Starting point.** Backing is `WritableBacking` vectors in `ProcessImage`, the vector inside each `HeapBlock`, immutable bytes borrowed from the linked artifact, and Windows-state storage. A row is `forge_rt_image_region`: guest start, size, native bytes, permissions and a claim word. Heap blocks align only their guest address ([G9](#current-implementation-gaps)). [Process image](../runtime/src/core/process_image.h) · [Heap](../runtime/src/core/heap.cpp)
+
+| Aspect | Content |
+| --- | --- |
+| Dependencies | MEM.2a.1. |
+| Owned invariants | [Backing outlives users](#invariants). Backing identity correspondence: one identity per actual backing object. Backing identity non-recycling and [determinism](#invariants): a backing identity is never reused within an address space, and the same operation sequence yields the same backing identities. [Backing congruence](#invariants) within the [compatibility boundary](#congruence-compatibility-boundary). One canonical host byte view per backing identity (D-P2). The distinction between allocation ownership and backing ownership, with no cardinality constraint between them. Exclusive writable backing per occurrence, through the existing claim rule. |
+| Expected changes | Represent backing ownership independently of guest allocation extent: a backing record with its identity, kind (anonymous private, image template or borrowed external), size, canonical host byte view and exclusive-ownership mark. Existing writable image storage, heap block storage, borrowed artifact bytes and Windows-state storage become backing objects without moving bytes. Each identity names one actual backing object: every backing template of an occurrence, every heap block's storage, every borrowed immutable byte range and every Windows-state storage object. Distinct objects in one image keep distinct identities, and the views of one object share its identity. Core represents each row as a view: guest range, backing identity, backing-relative offset, length and permission ceiling. An allocation keeps however many backings its rows use, including none. Preserve and record the native alignment that each existing backing kind's storage receives, and record per view whether that preserved placement establishes congruence, as the [compatibility boundary](#congruence-compatibility-boundary) states. The address space admits several image-typed allocations, each with exclusive writable backing and shared immutable bytes. |
+| Preserved behavior | Current image aliases, where several views of one backing share its claim. Ownership claims and their binding to a non-recycled occurrence identity. Heap behavior: one block per allocation, the registration removed before the bytes are released, and guest VA reuse. The `forge_rt_image_region` layout that descriptors and generated code use. PE image backing is not reorganized. Descriptor admission: every currently admitted descriptor, including noncongruent aliases, is still admitted with its shared storage, permissions, claims and access behavior. Alignment-dependent outcomes: canonical placement keeps the native alignment each existing backing receives today, and the atomic lowering keeps its native check, so every existing view keeps its current result. |
+| Non-goals | No native VM call. No sparse reservation. No chunking or pooling. No shared or file-backed backing. No heap suballocation. No new borrow interface. No change to descriptor admission or descriptor requirements. No new phase or alignment for existing backing. No blanket compiler or runtime assumption of congruence. The compiler's native-alignment check in the atomic lowering stays, and removing it, even for views whose congruence is established, is a separate compiler change. |
+| Exit evidence | 1. Existing tests pass unchanged, including the alias, claim and page-protection tests. 2. Retirement: a view is removed before its bytes are released, and bytes outlive an in-progress checked copy. 3. Replacement: an allocation at a reused guest VA has a new backing identity, and nothing derived from the old one validates. 4. Occurrence isolation: two occurrences of one artifact have distinct writable backing, share immutable bytes and cannot claim each other's backing. 5. Aliases: a write through one view is read through another, and each view keeps its own permission ceiling. 6. Cardinality: the managed-process fixture's image reservation records two backing identities, one per backing template, and its writable view and read-only alias share one of them. The imported-function address range has no backing. 7. Congruence: the native alignment of each existing backing kind is recorded and unchanged from the starting point, and the alignment-dependent outcomes of existing descriptors are unchanged. A view is recorded as congruent only where that preserved placement makes it congruent. Heap block views qualify only if the recorded native alignment of heap storage is at least 16 bytes. The managed-process alias fixture is admitted unchanged, its read-only alias is recorded as not congruent, and its lifecycle and isolation tests pass unchanged. No path relies on congruence for a view whose contract does not establish it. 8. A failed backing creation leaves the index, identities and claims unchanged. 9. A sanitizer run exercises backing creation, retirement and the alias paths. |
+
+#### Congruence compatibility boundary
+
+MEM.2a.2 moves backing ownership into core. Moving ownership does not by itself make every view congruent, and neither an existing admitted layout nor an existing alignment-dependent outcome is given up to claim it.
+
+1. **Existing descriptors and aliases stay admitted.** A noncongruent view keeps its shared byte storage, permissions, ownership claim and current access behavior.
+2. **Current alignment-dependent outcomes stay.** The compiler's native-alignment checks remain, and MEM.2a.2 does not promise that every alignment decision can now depend on the guest address alone. Where the current contract reports an unsupported result, it still does.
+3. **Congruence is guaranteed only where compatible placement establishes it.** For a view, the *phase* is its guest start minus its backing-relative offset, modulo 16. Views of one backing are *compatible* when their phases agree. For existing descriptors and existing backing kinds, canonical placement preserves the native alignment that the storage receives today, so every existing alignment-dependent outcome stays the same. A view is congruent by contract only where that preserved placement puts the canonical start in the view's phase. A heap block has one view at offset 0 and a guest start aligned to 16 bytes, so it is congruent exactly when its preserved native alignment is at least 16 bytes. Backing of a kind that no existing descriptor or registration uses, such as the sparse reservations of MEM.2b, has no existing outcome to preserve, and its own contract may place it congruently from the start. Borrowed bytes whose placement MEM.2a.2 does not control, such as immutable artifact constants and borrowed external storage, are not congruent by contract. A single canonical native view does not prove congruence for every view of the backing.
+4. **A new phase is a separate contract change.** Moving existing backing to a different phase, or raising its alignment, so that a different set of views becomes congruent can change an alignment-dependent outcome. That requires an explicitly reviewed and qualified contract change. It is not a required part of this ownership migration.
+5. **Stronger assumptions need evidence.** A compiler or runtime path relies on congruence only where the applicable allocation and view contract establishes it. MEM.2a.2 creates no blanket compiler assumption, and every other path keeps its native-alignment check.
+6. **Broader admission changes are separate.** A rule that rejects a previously admitted descriptor, or that strengthens descriptor requirements to force congruence, needs its own reviewed compatibility decision and qualification.
+7. **Actual storage identity is preserved.** Shared byte storage is not split, relabeled or duplicated to claim congruence. Genuinely distinct backing objects still receive distinct identities.
+
+**Why the existing alias fixture stays valid.** The [managed-process fixture](../tests/unit/runtime_process.cpp), used by the managed lifecycle and isolation tests, declares one image at `0x2100` with two backings. Backing 0 is four writable bytes. It is viewed read-write at guest `0x2100` with offset 0, and read-only at guest `0x2108` with offset 2. Backing 1 is one immutable byte viewed at `0x2109`. For a canonical start `P` of backing 0, the writable view needs `P % 16 == 0` and the alias needs `(P + 2) % 16 == 8`, so no `P` satisfies both. Under this boundary the image remains one allocation with two backing identities. Both views of backing 0 keep one storage object and one claim, so a write at `0x2102` is still read back at `0x2108`, a write to the alias still faults on permission, and the alias row still blocks a contending registration. Backing 0 keeps its current native placement, so at most one of the two views is congruent, and nothing relies on congruence for the other. The fixture reaches these views through the runtime's checked copy, validation and boundary-report paths, whose results depend on permissions and row extents rather than native alignment. Backing 1 is borrowed artifact bytes, so its view is not congruent by contract. No admission rule, fixture or test expectation changes. This explanation rests on source inspection, not on a run.
+
+### MEM.2a.3 — Authoritative sparse page state
+
+**Starting point.** `ProcessImage` owns `PageProtections`: the source section table plus `readOnly` and `privatePages` interval overlays keyed by guest VA. Row ceilings and stack marks hold the rest of the permission state ([G4](#current-implementation-gaps)). Every registered byte is treated as committed, and queries report measured image-header padding as reserved. [Page protection](../runtime/src/core/page_protection.h) · [Image query](../runtime/src/core/image_query.cpp)
+
+| Aspect | Content |
+| --- | --- |
+| Dependencies | MEM.2a.2. Realization needs backing identities and backing-relative offsets. |
+| Owned invariants | The [access rule](#invariants). [Derived state never grants](#invariants). Single owner for commitment and permission. Page state exists only inside an allocation. [Clean reuse](#invariants) of realization state. The [sealed-image contract](#sealed-image-contract). |
+| Expected changes | Represent logical commitment and guest permission as sparse sorted runs inside each allocation. Migrate the existing page-protection authority from `ProcessImage` to the address space. Associate write realization with backing identity and the relevant backing-relative range. Queries read the runs. Every currently registered byte is committed, and measured image-header padding stays reserved. Core gets one definition of the guest page size it enforces, and the public header constant keeps its name and value (D-P1). |
+| Preserved behavior | Existing guest-visible query and protection behavior: `VirtualQuery` results and coalescing, the admitted `VirtualProtect` transitions between `PAGE_READONLY` and `PAGE_READWRITE` on claimed private non-executable writable PE data, unsupported results elsewhere, first-failing-byte reporting and `PAGE_WRITECOPY` reporting for pristine image data. General VM APIs stay deferred. |
+| Contract change to resolve | Today realization is keyed by guest VA, so two aliases of the same bytes can report different private state. Keyed by backing, every alias of a written page reports the same state. Nothing changes for a backing with one view. For aliased writable backings, the task inventories each existing expectation that would change and establishes which behavior is authoritative. An expectation changes only as a reviewed contract change, never to obtain a passing result. |
+| Non-goals | No reserve, commit, decommit or release operation. No new protection transition. No guard or copy-on-write behavior. No Win32 adapter. No cache. No change to stack marks, which remain execution-safety metadata. |
+| Exit evidence | 1. Existing query, protection and admission tests pass, with only the reviewed alias-realization changes, if any. 2. `ProcessImage` owns no protection or realization state. 3. Run tests: a uniform allocation has one run, runs never extend outside their allocation, and splitting or merging homogeneous runs changes no observation. 4. Realization agrees across the views of one backing, and permissions stay per view. 5. A failed protection update leaves runs, realization and the mapping revision unchanged when allocations are rejected. 6. Query results do not depend on host layout, checked with the same trace at several guest bases. 7. A sanitizer run exercises the query, protection and write-realization paths. |
+
+### MEM.2a.4 — Transactional publication and resource accounting
+
+**Starting point.** The compiler and the CRT each enforce their own limits, and neither is a guest commit budget. The [admission tests](../tests/unit/runtime_process_admission.cpp) reject allocations with a switch, not with a counted sweep. No reference model exists outside the research harness. [Commitment accounting](#commitment-accounting-and-resource-failure)
+
+| Aspect | Content |
+| --- | --- |
+| Dependencies | MEM.2a.1, MEM.2a.2 and MEM.2a.3. |
+| Owned invariants | Every rule of the [mutation transaction contract](#mutation-transaction-contract). [Outcome separation](#invariants). [Clean reuse](#invariants). [Determinism](#invariants). Commitment accounting that is independent of host residency. |
+| Expected changes | Establish explicit commitment accounting: a guest commit budget for each process, charged at publication and released at release, kept apart from the retained-backing and host-residency accounts. The CRT heap budget stays CRT policy and is also charged. Qualify transactional mutation and rollback for every mutation of MEM.2a.1 to MEM.2a.3. Introduce deterministic failure injection for native acquisition and for bookkeeping allocation. Complete the independent reference model and the versioned operation traces. Verify clean reuse and retirement. |
+| Bounded decision | The budget needs an initial ceiling. The task selects one that admits everything the existing compiler and CRT limits admit, so no input that is accepted today newly fails. The ceiling is a named enforcement parameter. It is not claimed to match a Windows commit limit. |
+| Preserved behavior | The compiler image limits and the CRT heap limit remain separate limits with their current values. Result kinds and statuses are unchanged. |
+| Non-goals | No general VM API. No host VM call. No new result kind and no ABI change. No performance gate. No concurrent schedule test. The injection seam changes no production behavior. |
+| Exit evidence | 1. A counted sweep fails every allocation point and every native acquisition of each transaction kind. After each failure the state equals the previous state by comparison with the reference model, the retried operation succeeds and teardown leaves no acquisition. 2. A sweep with nothing to inject fails. 3. Planted defects are detected: partial publication, a recycled identity and stale state after reuse. 4. The reference model shares no index, run or resolution code with the implementation. 5. Versioned traces run on the model and the runtime at several guest bases, and property-based sequences record their seeds and shrink. 6. Accounting: charges return to zero at retirement, a failed transaction charges nothing, and a test ceiling that is too low rejects the transaction in validation with nothing changed. 7. A reused allocation or page inherits no realization, origin or protected-return state. 8. A sanitizer run reports the components both instrumented and exercised. |
+
+### What MEM.2b starts from
+
+After MEM.2a.4, MEM.2b has authoritative identities, backing objects and views, page-state runs, qualified transactions and a reference model. It adds, in its own staged tasks:
+
+- the first sparse reservation, and with it the host backend's `mmap` and `munmap` (D-P6);
+- reserve, commit, decommit and release in core, with retained backing, explicit zeroing and the needs-clear record (D-P7);
+- the [bounded refusal](#commit-during-outstanding-ownership) for a commit during outstanding ownership;
+- the general checked access path, crossing scalar loads and [fault attribution](#fault-attribution-in-mem2b);
+- scoped borrows and service summaries;
+- Win32 VM adapters only where a concrete consumer needs one.
+
 ## Current implementation gaps
 
-These gaps were found at the reviewed revision. None is a defect in the current supported scope unless stated. Each is a migration input.
+These gaps were found at the reviewed revision, `cf96dde`. The runtime sources, and the compiler sources this list cites, are identical at `d291a0a`, so the list still describes `main`. None is a defect in the current supported scope unless stated. Each is a migration input.
 
 | # | Gap | Evidence |
 | --- | --- | --- |
@@ -1054,7 +1390,7 @@ These gaps were found at the reviewed revision. None is a defect in the current 
 | G6 | Fixed 4 KiB stack at a compile-time VA, one stack per process, PE stack fields unused, compiler stack recognition by constant compare. | `memory.cpp:108-125`, `process.h:25-28` |
 | G7 | The strict stack profile conflates machine-defined and application-initialized bytes, and a read-modify-write needs every byte concrete, so a stack probe of fresh stack faults. | `memory.cpp:79-81` |
 | G8 | Each heap block is its own registration, so object bounds define accessibility, and freed guest VAs are reused. | `heap.cpp` |
-| G9 | Backing congruence is not guaranteed. Heap blocks align only their guest addresses, and the atomic lowering reports unsupported on native misalignment. | `heap.cpp:8`, `memory.cpp:190-192` |
+| G9 | Backing congruence is not guaranteed. Heap blocks align only their guest addresses, and the atomic lowering reports unsupported on native misalignment. Admitted descriptors can also hold aliases of one backing that no canonical start makes congruent. MEM.2a.2 closes the gap only for views that outcome-preserving placement already makes congruent, including heap blocks if their preserved native alignment is at least 16 bytes. It stays open for the other views and for borrowed bytes. Closing it further needs a separately reviewed and qualified change to placement or admission. [Compatibility boundary](#congruence-compatibility-boundary) | `heap.cpp:8`, `memory.cpp:190-192`, `tests/unit/runtime_process.cpp:26-31` |
 | G10 | Writable executable sections are rejected only when lifting a PE-entry executable. Function lifts and embedded process artifacts accept a recorded entry or direct callee in a writable executable section, checking only execute permission, and translate its file snapshot, so guest writes to that code are not reflected. The [lifting guide](lifting.md#supported-x86-64-forms) lists writable executable sections as unsupported, but this path does not enforce it. **This is a soundness gap outside the PE-entry path.** | `pe.cpp:438-441` via `lift/executable.cpp:325`, `recovery.cpp:162` |
 | G11 | Fault descriptors carry no general guest instruction address or progress state. | `forge_rt_memory_fault` in `runtime.h` |
 | G12 | No host backend. Writable image backing is materialized eagerly as zero-filled vectors, and there is no lazy commit. | `process.cpp:236-301` |
@@ -1083,7 +1419,7 @@ Corrections, qualifications and omissions:
 
 ## Reconciliation with CONC.1
 
-The concurrent-execution investigation (CONC.1) is [PR 40](https://github.com/RecastIR/forge/pull/40), reviewed at `9af9fed`. It audited the same Forge revision, `cf96dde`, and took the guest memory research report as its input, not this specification. The report is not on this branch, so links to it are pinned to that commit rather than relative. Its content and evidence labels are not modified here. [CONC.1](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md)
+The concurrent-execution investigation (CONC.1) is [PR 40](https://github.com/RecastIR/forge/pull/40), reviewed at `9af9fed`. It audited the same Forge revision, `cf96dde`, and took the guest memory research report as its input, not this specification. The report was not on the MEM.1a branch, so links to it are pinned to that commit rather than relative. It has since merged to `main`. [Reconciliation at MEM.1b.3](#reconciliation-at-mem1b3) Its content and evidence labels are not modified here. [CONC.1](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md)
 
 CONC.1's labels map onto this document's labels: *Source-observed* facts are **Current**, *Requires validation* is **Needs evidence**, and *Proposed* mechanisms stay **Deferred** unless a MEM milestone already plans them. Its *mapping generation* is a [mapping revision](#terminology), and a backing *incarnation* is a backing ID that is never recycled while observable. Stack incarnation keeps its name.
 
@@ -1102,10 +1438,53 @@ Not selected here: the per-process event mutex as reference implementation, boun
 
 CONC.1 ran no qualification experiments, and this revision runs none. Documentation checks and ordinary repository CI on this change are not evidence that concurrent guest execution is correct.
 
+## Reconciliation at MEM.1b.3
+
+MEM.1b.3 reconciled this specification with MEM.1b.1, MEM.1b.2, CONC.1, EXEC.1 and EXEC.2a at `main` [`d291a0a20f0a46abf77f4e060b669fd4cf5c6b67`](https://github.com/RecastIR/forge/commit/d291a0a20f0a46abf77f4e060b669fd4cf5c6b67), December 6, 2026. It is a documentation change. It implements no memory structure, changes no runtime, compiler, artifact or ABI behavior, adds no benchmark and rewrites no research record.
+
+**Source audit.** The specification's **Current** labels and its [gap list](#current-implementation-gaps) were written against `cf96dde`. Between `cf96dde` and `d291a0a`:
+
+- `runtime/` is identical, so every runtime source anchor in this document still holds.
+- `compiler/` changed in `lift/cfg.cpp` and `lift/operands.h` only, for multibyte NOP admission (#48, #49). Memory lowering, image planning and address facts did not change.
+- `tests/` gained the EXEC.2a fixtures and observation hooks, the multibyte NOP cases, the two research harnesses as targets excluded from the default build, and the `research_evidence` test. The runtime unit tests are unchanged.
+
+No merged change since the original memory audit touches memory ownership.
+
+**Runtime-provider work.** [RTP.3](runtime-provider-architecture.md#memory-allocation-and-storage-contracts) merged after the MEM.1b reports. It keeps one authoritative guest address space, gives a provider no mapping registry of its own and leaves backing and mappings with core. It introduces no conflicting ownership assumption. Its three requirements on the MEM milestones are carried in the [preserved contracts](#contracts-preserved-through-mem2-and-mem3) and in [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities) and [MEM.2a.2](#mem2a2--explicit-backing-ownership-and-canonical-views). RTP.3's own status rows describe its audited revision, `b9feb77`, and are left as written.
+
+**Consistency review.** One focused review compared the reconciled decisions with the memory, execution and concurrency contracts.
+
+| Area | Finding |
+| --- | --- |
+| D-P7 and revocation | Consistent. Retained storage changes when storage is reclaimed. Decommit, protection narrowing and release still revoke authority and advance the mapping revision. [Preserved contract 2](#contracts-preserved-through-mem2-and-mem3) |
+| D-P7 and clean reuse | Consistent. Explicit zeroing and reset of realization state satisfy [invariant 11](#invariants). |
+| D-P6 and the ordinary-allocation baseline | Consistent once stated: anonymous `mmap` and `munmap` are part of the baseline for sparse reservations and are not an optional capability under P8. |
+| Bounded refusal and forward progress | Consistent. A commit never waits on a scope that the same execution holds. [Forward-progress rules](#deadlock-and-forward-progress-rules) |
+| Guard growth and restartability | Consistent, with an owner. Guard growth is an internal retry of an uncommitted event. MEM.3 qualifies its effect boundary, as [EXEC.1](research/guest-execution-state-research.md#decisions-left-open) requires. |
+| Fault attribution and the result ABI | Consistent. Attribution is additive through a versioned mechanism, and `forge_rt_process_result` does not change. |
+| Mapping revision scope | Bounded. The research harness advanced a revision per allocation. This specification defines the revision over the address space, and the [initial access strategy](#initial-access-strategy) starts with that simplest scope. |
+| Realization by backing and preserved query behavior | A real tension, bounded inside [MEM.2a.3](#mem2a3--authoritative-sparse-page-state) as an explicit contract change for aliased writable backings. |
+| Allocation identity and backing cardinality | Consistent once separated. Current registrations include an address-only reservation (the imported-function address range) and a managed image whose rows use several backings, so an allocation cannot carry exactly one backing identity. [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities) introduces allocation identity only, and [MEM.2a.2](#mem2a2--explicit-backing-ownership-and-canonical-views) introduces backing identities and views with no cardinality constraint. |
+| Congruence and admitted aliases | A real tension, bounded. Universal congruence and preservation of admitted aliases cannot both hold, because the managed-process fixture has two views of one backing that no canonical start makes congruent. MEM.2a.2 preserves current placement and guarantees congruence only where that placement establishes it, within a [compatibility boundary](#congruence-compatibility-boundary). G9 stays open beyond it. |
+| Retained storage and residency | Consistent once stated. Retaining storage after decommit guarantees neither a smaller host footprint nor continued residency, which the host OS controls. [Known tradeoffs](#initial-backing-strategy) |
+| Access admission and execution safety | Consistent once stated. Page state establishes commitment and permission, and execution-safety metadata can still refuse an access. [Preserved contract 1](#contracts-preserved-through-mem2-and-mem3) |
+
+**CONC.1 location.** The CONC.1 report has merged to `main` as [`docs/research/concurrent-guest-execution-research.md`](research/concurrent-guest-execution-research.md) (#40). Links written for MEM.1a stay pinned to the reviewed commit `9af9fed`, because they identify the text that was reviewed. Links added by MEM.1b.3 are relative.
+
+**Not established by MEM.1b.3.**
+
+- It ran no measurement and no research harness. The [outstanding research verification](#outstanding-research-verification) is not discharged.
+- It did not qualify any production transaction, access path or cache. Those belong to MEM.2a.4 and MEM.2b.
+- It ran no Windows reference probe. The [probe questions](#questions-for-windows-reference-probes) are unchanged.
+- Documentation checks and ordinary repository CI on this change are not evidence for any decision above.
+
 ## Sources
 
 - [Guest virtual memory investigation](research/guest-memory-investigation.md): the research input, its pinned revisions and its [primary source ledger](research/guest-memory-investigation.md#163-primary-sources).
 - [Concurrent guest execution and shared-memory semantics](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md): the CONC.1 research input, pinned to its reviewed commit, with its [evidence ledger](https://github.com/RecastIR/forge/blob/9af9fed0499709fa9c0cfc0228707b2d76f2389a/docs/research/concurrent-guest-execution-research.md#8-evidence-ledger).
+- MEM.1b measurements: [resolver and region caches (MEM.1b.1)](research/region-cache-measurements.md) and [backing storage and sparse commitment (MEM.1b.2)](research/backing-storage-measurements.md), with their revisions in the [research evidence ledger](#research-evidence-ledger).
+- Execution research: [guest execution state and control transitions (EXEC.1)](research/guest-execution-state-research.md) and [managed fault and effect boundary qualification (EXEC.2a)](research/managed-fault-effect-qualification.md).
+- [Runtime provider architecture (RTP.3)](runtime-provider-architecture.md), for the provider requirements on the MEM milestones.
 - Forge source at the reviewed revision: [core instance](../runtime/src/core/instance.h), [registration](../runtime/src/core/registration.cpp), [guest memory](../runtime/src/core/guest_memory.cpp), [process image](../runtime/src/core/process_image.h), [page protection](../runtime/src/core/page_protection.h), [image query](../runtime/src/core/image_query.cpp), [heap](../runtime/src/core/heap.cpp), [process ABI](../runtime/include/forge/process.h), [runtime ABI](../runtime/include/forge/runtime.h), [memory lowering](../compiler/src/lift/memory.cpp), [execution checks](../compiler/src/lift/execution_checks.cpp), [image planning](../compiler/src/lift/image_memory.cpp), [address facts](../compiler/src/lift/address_fact.h).
 - Windows behavior: [VirtualAlloc](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc), [VirtualFree](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualfree), [guard pages](https://learn.microsoft.com/en-us/windows/win32/memory/creating-guard-pages), [thread stack size](https://learn.microsoft.com/en-us/windows/win32/procthread/thread-stack-size), [allocation granularity](https://learn.microsoft.com/en-us/windows/win32/memory/comparing-memory-allocation-methods).
 - Instruction behavior: [Intel SDM volume 3A](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf).
