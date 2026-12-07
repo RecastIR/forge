@@ -17,7 +17,7 @@ Audited `main`: [`d291a0a20f0a46abf77f4e060b669fd4cf5c6b67`](https://github.com/
 
 The reference qualification is **complete** for the specified contract. It is not Forge support.
 
-**Validation follow-up.** A review found three ways the original harness and validator could pass invalid evidence. All three are closed, and a fresh Windows and Wine capture of the same fixture bytes under the corrected harness is retained separately. The original receipts are unchanged. Claims from four of their Wine runs cannot be replayed from the retained bytes and remain recorded observations. The fresh capture reproduces every outcome, and all of its claims replay. [Validation follow-up](#validation-follow-up)
+**Validation follow-up.** A review found three ways the original harness and validator could pass invalid evidence. All three are closed, and a fresh Windows and Wine capture of the same fixture bytes under the corrected harness is retained separately. The original receipts are unchanged. Claims from four of their Wine runs cannot be replayed from the retained bytes and remain recorded observations. The fresh capture reproduces every outcome, and all of its claims replay. A second review found that the harness still accepted a loader run that contradicted its plain run. That is closed too, and a second fresh capture is retained. [Validation follow-up](#validation-follow-up) · [Second follow-up](#second-follow-up-complete-validation-of-each-run)
 
 ## The fixture
 
@@ -110,7 +110,7 @@ The [harness](../../tests/differential/reference/provider_pair.py) checks each f
 - **Plain run.** The behavioral reference: exit status, both streams and the reported addresses.
 - **Loader run.** The same staged files under an independent loader observer. On Windows a Python debugger records `CREATE_PROCESS` and `LOAD_DLL` debug events, which carry each image's mapped base. On Wine the `loaddll` trace channel names each module and base. The run's own reported addresses are compared with those bases.
 
-Each run is classified from its own raw streams. A structural control needs, in each run independently, an outcome its observer confirmed, a status that the application cannot produce, and no fixture record anywhere in its output. [Classification rules](../../tests/differential/README.md#provider-pair-multi-image-reference)
+Each run is classified from its own raw streams. A behavioral case needs, in each run independently, the same complete behavioral contract. A structural control needs, in each run independently, an outcome its observer confirmed, a status that the application cannot produce, and no fixture record anywhere in its output. [Classification rules](../../tests/differential/README.md#provider-pair-multi-image-reference)
 
 Each provider base is derived four ways, from three mechanisms: the loader's import binding (both slots), base relocation (`provider_total_ref`) and RIP-relative execution (`provider_self`). These are different mechanisms, not copies of one address. The loader run adds a fifth, independent observation. The application base comes from the RIP-relative address of `entry` minus its RVA. Absolute addresses are retained per run and never compared across runs or environments.
 
@@ -270,11 +270,38 @@ Run [47734749940](https://github.com/RecastIR/forge/actions/runs/47734749940/att
 
 The Wine container did not receive `GITHUB_RUN_ATTEMPT`, so the Wine receipt records a null attempt. Its job ID binds it to attempt 1. The workflow now passes the variable for later captures.
 
-The original capture (run 47722387364 attempt 2 at `3381a57`), this corrected-harness capture, and the final PR-head CI run are separate. Only the first two are retained here.
+The original capture (run 47722387364 attempt 2 at `3381a57`) and this corrected-harness capture are separate from the later captures and from the final PR-head CI run. The first corrected-harness capture and the second one, described in the second follow-up, are both retained.
+
+### Second follow-up: complete validation of each run
+
+A review of head [`75a2564`](https://github.com/RecastIR/forge/commit/75a25642f98de203a7a386db09f42d942b3c12b0) found that the live harness validated the loader run less completely than the plain run. The fixture sources, producer facts and seven PE identities are unchanged, and so are the original and the first corrected-harness captures.
+
+| Defect | Reproduced at `75a2564` | Correction |
+| --- | --- | --- |
+| **The loader run's storage was projected away.** `contract()` kept the plain run's storage and dropped the loader run's, and `requirements()` read only the contract. | A positive loader run that exited 42 and reported sum 42 but direct read 40 passed `observe()`, in comparison mode and in `--capture` mode. The same held for a wrong sum, a missing storage record, and a storage record after a failed decoy check (exits 10 and 11). | `requirements()` reads each run's complete record, before `contract()` projects anything. |
+| **Address relations were enforced for the plain run only.** Base agreement, rebasing, disjoint ranges, the application's fixed base and the identity relations were checked against the plain run's relations. | Loader runs with disagreeing provider bases, a misaligned base, overlapping images, the application off its fixed base, or the wrong identity relation passed. In either run, 64 KiB alignment and the identity that a decoy must keep were never required. | One function applies the same requirements to the plain and the loader run. |
+
+The loader run adds only its agreement with its own module records. The requirements never compare addresses between runs. A run's standard error must be empty, except that Wine's loader run carries the `loaddll` trace there. The live contract's format and the historical receipt schemas are unchanged, so the independent validator still recomputes each retained contract from the raw cases. `--capture` still skips only the comparison with earlier observations.
+
+Fourteen of seventeen defective loader runs passed the reviewed harness. The remaining three, a wrong loader status and two disagreements with the loader's module records, were already rejected. All seventeen are rejected now, in both modes, and each is rejected for its own run only, with the other run left valid. `test_provider_pair.py` covers them through the complete `observe()` path, and checks the retained Windows and Wine observations against the requirements and the checked-in contract. A defective identity relation also disagrees with the provider bases, because both are statements about the same derivations, so that mutation cannot isolate one invariant. Each relation flag is isolated on the stored record instead.
+
+[Capture record](multi-image-reference-qualification/requalification-2/capture.json) · [Windows receipt](multi-image-reference-qualification/requalification-2/windows.json) · [Wine receipt](multi-image-reference-qualification/requalification-2/wine.json)
+
+Run [47813402470](https://github.com/RecastIR/forge/actions/runs/47813402470/attempts/1), attempt 1, executed the permanent `provider_pair` stages at [`510179f`](https://github.com/RecastIR/forge/commit/510179f40c13732ac73fd203370350749d14569f), which merged `main` at [`9ace454`](https://github.com/RecastIR/forge/commit/9ace454c1d59d037589c77b853e04d4f00e264c8) (documentation only) into the branch whose harness commit is [`5777bc9`](https://github.com/RecastIR/forge/commit/5777bc91d4b82893186d1d85c7b5c3ba9004345e). The merge was made so that CI's merge commit `91b3dd1` has the capture revision's tree, as the evidence model requires. An earlier run, 47810026989 at `5777bc9`, also passed both stages. It is not retained, because its merge commit did not have that tree. In run 47813402470 both stages compared their outcomes with the checked-in contract and passed.
+
+| Item | Result |
+| --- | --- |
+| Fixture bytes | The same producer manifest and facts as every earlier capture. The same seven PE identities. |
+| Windows | Windows Server 2022 Datacenter 20348.5870, image `20261129.381.1`, job 146620361003. Provider bases `0x430000` (positive) and `0x500000` (decoys): Windows places the provider differently from run to run. |
+| Wine | `wine-8.0 (Debian 8.0~repack-4)`, job 146620360999. The provisioned image ID is `sha256:018b89c0…f877`, a third ID for the same Wine package. The provider base is `0x730000` in every run. |
+| Outcomes | The same statuses on every case and run as both earlier captures, and a contract equal to the checked-in one. |
+| Requirements | Every behavioral run, plain and loader, satisfies the complete contract, and every claim in both receipts replays from retained raw fields. |
+
+The first corrected-harness capture ran before this correction. Its observations are unchanged, and the harness that produced them no longer applies to the current revision.
 
 ### Applicability
 
-The reference harness changed, so `applicability` reports the original reference observation as `changed`, naming `provider_pair.py` and `crt_streams.py`. The retained corrected-harness observation is unchanged at the branch head, so the result is `requalified`. The Forge boundary observation is now assessed against the harnesses it actually ran: the boundary test, `pe_layout.py`, the fixture sources and the Forge implementation. It never imported the reference harnesses. That observation is unchanged.
+The reference harness changed twice, so `applicability` reports the original reference observation as `changed`, naming `provider_pair.py` and `crt_streams.py`. The first corrected-harness observation changed again with the second follow-up, naming `provider_pair.py`, so it no longer applies at the branch head. The second corrected-harness observation is unchanged there, so the result is `requalified` by it alone. The Forge boundary observation is now assessed against the harnesses it actually ran: the boundary test, `pe_layout.py`, the fixture sources and the Forge implementation. It never imported the reference harnesses. That observation is unchanged.
 
 ## Reproducibility and evidence
 
@@ -286,7 +313,8 @@ The [evidence directory](multi-image-reference-qualification/) keeps the receipt
 | [`windows.json`](multi-image-reference-qualification/windows.json), [`wine.json`](multi-image-reference-qualification/wine.json) | Environment identity, producer binding, raw observations per case and run, derived relations, the loader-run module records, the contract summary and any requirement failures (none). |
 | [`forge-boundary.json`](multi-image-reference-qualification/forge-boundary.json) | The Forge digest, inspection facts and translation diagnostics. |
 | [`provider-pair.json`](multi-image-reference-qualification/provider-pair.json), [`executable-inputs.SHA256SUMS`](multi-image-reference-qualification/executable-inputs.SHA256SUMS) | The producer's facts and the manifest that both reference jobs verified, in both captures. |
-| [`requalification/`](multi-image-reference-qualification/requalification/capture.json) | The corrected-harness capture: its record, with the run, merge commit, jobs, artifact IDs and digests, backend identities and harness digests, and its schema 2 Windows and Wine receipts. |
+| [`requalification/`](multi-image-reference-qualification/requalification/capture.json) | The first corrected-harness capture: its record, with the run, merge commit, jobs, artifact IDs and digests, backend identities and harness digests, and its schema 2 Windows and Wine receipts. |
+| [`requalification-2/`](multi-image-reference-qualification/requalification-2/capture.json) | The capture under the harness that validates each run completely, in the same form. Its record also names the capture before it. |
 
 Attempt 1 of the original run hit an unrelated Wine startup failure in another fixture, which skipped the Windows job. Attempt 2 reran it with the same merge commit. The hosted artifacts could not be downloaded from this environment, so the harness also prints each retained file between markers in its job log. Every file of both captures was rebuilt from the log and matched the printed SHA-256 and size. The Forge receipt is the capture step's printed JSON.
 
@@ -297,13 +325,14 @@ python3 -B docs/research/multi-image-reference-qualification/validate_evidence.p
 python3 -B docs/research/multi-image-reference-qualification/validate_evidence.py applicability
 ```
 
-`historical` checks that the capture descends from audited main, that the merge commit's recorded parents and tree bind it to the capture commit, and that every source and harness digest matches that commit's Git objects. It checks the receipts against the manifest and facts, restates the fixture contract independently of the harness, and replays each receipt from its raw fields. Its `raw_replay` output lists what each receipt's raw fields establish and, under `recorded_only`, the claims that rest on the record alone. It applies the same checks to the corrected-harness capture, which must descend from the original capture, use the same manifest and facts, and replay completely. `--self-check` must reject sixteen altered receipts, each for its intended reason. `applicability` reports whether the recorded fixture sources and harnesses, and for the Forge receipt the Forge implementation tree, are unchanged at a revision. An unchanged result is not a new qualification. A changed reference observation is `requalified` only by the retained later capture.
+`historical` checks that the capture descends from audited main, that the merge commit's recorded parents and tree bind it to the capture commit, and that every source and harness digest matches that commit's Git objects. It checks the receipts against the manifest and facts, restates the fixture contract independently of the harness, and replays each receipt from its raw fields. Its `raw_replay` output lists what each receipt's raw fields establish and, under `recorded_only`, the claims that rest on the record alone. It applies the same checks to each corrected-harness capture, which must descend from the original capture and from the capture before it, use the same manifest and facts, and replay completely. `--self-check` must reject sixteen altered receipts, each for its intended reason. `applicability` reports whether the recorded fixture sources and harnesses, and for the Forge receipt the Forge implementation tree, are unchanged at a revision. An unchanged result is not a new qualification. A changed reference observation is `requalified` only by a retained later capture whose recorded sources are unchanged.
 
-The validator's tests run as the `provider_pair_evidence` CTest. Its replay tests need no Git history. Its integrity tests need the four recorded revisions and are skipped, with the reason, in a shallow clone:
+The validator's tests run as the `provider_pair_evidence` CTest. Its replay tests need no Git history. Its integrity tests need the six recorded revisions and are skipped, with the reason, in a shallow clone:
 
 ```sh
 git fetch origin 3381a5762e1d3f68e6e1324382394b8cc6b1fe15 d291a0a20f0a46abf77f4e060b669fd4cf5c6b67 \
-  2d04bdd756644a6ecc35ccfe4619266fa81b73b5 6700d3dac500ba4aece0c6bed683693155948e29
+  2d04bdd756644a6ecc35ccfe4619266fa81b73b5 6700d3dac500ba4aece0c6bed683693155948e29 \\
+  510179f40c13732ac73fd203370350749d14569f 9ace454c1d59d037589c77b853e04d4f00e264c8
 python3 -B docs/research/multi-image-reference-qualification/test_validate_evidence.py
 ```
 
@@ -331,6 +360,7 @@ No compiler, runtime or other C++ source changes. No host memory, lifetime or ac
 - **Inferred entry reachability.** No control instruments the entry itself. On Windows, a missing loader breakpoint shows the process ended during initialization. On Wine, the stub call for the missing export implies the entry ran.
 - **Original Wine records that cannot be replayed.** The original Wine receipt keeps the missing export's stdout only as a size and digest, and the stripped-relocation and ARM64 loader runs' failure text only as a digest, with no captured stdout. Those claims stay recorded observations. The corrected-harness capture retains these runs' raw streams, including the `loaddll` traces of failed starts, and replays them.
 - **The ARM64 control also enables ASLR**, because `lld-link` requires it for ARM64. The machine mismatch is the intended difference, and both loaders reject it on machine grounds.
-- **Retrieval.** The receipts of both captures come from job logs, with their digests verified, because hosted artifact downloads were unavailable to this task. Archive digests are recorded and are not rehashed.
-- **Wine image identity.** The corrected-harness capture ran in a newly provisioned reference image with a different image ID and the same Wine package as the original. Its receipt records that ID.
+- **Retrieval.** The receipts of all three captures come from job logs, with their digests verified, because hosted artifact downloads were unavailable to this task. Archive digests are recorded and are not rehashed.
+- **Wine image identity.** Each later capture ran in a newly provisioned reference image with its own image ID and the same Wine package as the original. Each receipt records its ID.
+- **Not required of the live harness.** The live harness does not require the Windows debugger's initial loader breakpoint. The independent validator replays it from the retained receipts. Fixture records are searched in standard output only.
 - **Decisions not made here.** RTP.3's [U5](../runtime-provider-architecture.md#tradeoffs-and-recommended-resolutions) remains a recommendation in that document, even though maintainers commissioned this task. No other proposal changes status.

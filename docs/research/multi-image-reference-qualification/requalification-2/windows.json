@@ -1,0 +1,843 @@
+{
+  "schema_version": 2,
+  "backend": "windows",
+  "environment": {
+    "host": "Windows-2022Server-10.0.20348-SP0",
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "run": "47813402470",
+    "attempt": "1",
+    "commit": "91b3dd1a5f2bd753a323c13936d20e8af099dd79",
+    "ProductName": "Windows Server 2022 Datacenter",
+    "EditionID": "ServerDatacenter",
+    "DisplayVersion": "21H2",
+    "CurrentBuild": "20348",
+    "UBR": 5870,
+    "image": "20261129.381.1",
+    "edition": "ServerDatacenter",
+    "architecture": "AMD64"
+  },
+  "producer": {
+    "manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+    "facts_sha256": "f86c2a68fa5e29bd6fc59825201062aa3d5e3f5704d00696bc5291c415fc6c1f",
+    "files": {
+      "ForgeProvider.dll": "63d6ab7cdb2eed115c7089f412799594f2e8378247b396ce4a8cddbdf06a7acf",
+      "provider-app.exe": "106c6a4c4c94060498f90bc6ecdadce884ee8257befb6b12599c43e2c0347d19",
+      "provider-arm64.dll": "b2c8705f99e367477af5391684021670bcd871f13e39e4cb6846bd9cf3c456dd",
+      "provider-decoy-pointer.dll": "f9c5e6452dcc612f5ef11fd84515290a07853cb905968922eba15d04abf22576",
+      "provider-decoy-self.dll": "ecbb5ab5c4207f30b2ab08b1501e36e73008cbfd8233b43f67d3b79084a0c578",
+      "provider-fixed.dll": "0103c8ff14e8118e47ac3a3dce8f40e63d9486425d2307bdbc7052debf5ee46f",
+      "provider-missing-export.dll": "5a31bb149832573b7fd5938c78160a2042fffaedca1d1e0a0d05b8442b286410"
+    },
+    "toolchain": {
+      "lld-link": "LLD 23.1.5",
+      "llvm-mc": "LLVM version 23.1.5"
+    },
+    "sources": {
+      "generate.py": "715b2abbfa08dbd47b488019980fdb3d541fcb4cd32cae6f6fa7efde123c82cc",
+      "provider-app.s": "86ff4f54f22860f8cdd3ad84e09692824c66cd445f21e237a2b626575c4ae6df",
+      "provider-arm64.s": "6bb7f3842ff5e852d6fd9eb419e36340027562f37a0870cc26d9bc2294c90961",
+      "provider.s": "0c6e99fa62bb0722d746aa9e97f860b32f161d52b8d1e5ab94e1f1f425af5334",
+      "provider_pair.py": "eb73af667f86d37a5f7aa2a82c6964058f2cb725e197f7350968da516b1bbe3f"
+    }
+  },
+  "cases": {
+    "positive": {
+      "provider": "ForgeProvider.dll",
+      "provider_sha256": "63d6ab7cdb2eed115c7089f412799594f2e8378247b396ce4a8cddbdf06a7acf",
+      "kind": "behavior",
+      "plain": {
+        "outcome": "exit",
+        "status": "0x2a",
+        "stdout": {
+          "bytes": 167,
+          "sha256": "aa6d2e20a70e6e047e62af3db44723bf9bd0cbf41c60fac0e5cd4388bc75590f",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000523008 ref=0000000000523008 add=0000000000521000 self=0000000000521000\nprovider-pair/1 sum=0000002a read=0000002a\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [
+          "address",
+          "storage"
+        ],
+        "malformed_output": false,
+        "observation_written": true,
+        "storage": {
+          "sum": 42,
+          "read": 42
+        },
+        "meaning": "passed",
+        "wine_stub": null
+      },
+      "relations": {
+        "application_base": "0x140000000",
+        "provider_bases": {
+          "import_data": "0x520000",
+          "relocated_pointer": "0x520000",
+          "import_function": "0x520000",
+          "rip_relative": "0x520000"
+        },
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "outcome": "exit",
+        "status": "0x2a",
+        "stdout": {
+          "bytes": 167,
+          "sha256": "5f88af82347e5f7779cb7e075d73b6a5c324813febf7b5d63b86271c44f370ac",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000433008 ref=0000000000433008 add=0000000000431000 self=0000000000431000\nprovider-pair/1 sum=0000002a read=0000002a\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [
+          "address",
+          "storage"
+        ],
+        "malformed_output": false,
+        "observation_written": true,
+        "storage": {
+          "sum": 42,
+          "read": 42
+        },
+        "method": "Windows debug events",
+        "modules": [
+          {
+            "event": "create_process",
+            "base": "0x140000000",
+            "file": "provider-app.exe"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff859880000",
+            "file": "ntdll.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff858220000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff856e50000",
+            "file": "KernelBase.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x430000",
+            "file": "ForgeProvider.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x430000",
+            "file": "ForgeProvider.dll"
+          }
+        ],
+        "exceptions": [
+          {
+            "event": "exception",
+            "code": "0x80000003",
+            "first_chance": true
+          }
+        ],
+        "relations": {
+          "application_base": "0x140000000",
+          "provider_bases": {
+            "import_data": "0x430000",
+            "relocated_pointer": "0x430000",
+            "import_function": "0x430000",
+            "rip_relative": "0x430000"
+          },
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application": "0x140000000",
+          "provider": "0x430000",
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "decoy-pointer": {
+      "provider": "provider-decoy-pointer.dll",
+      "provider_sha256": "f9c5e6452dcc612f5ef11fd84515290a07853cb905968922eba15d04abf22576",
+      "kind": "behavior",
+      "plain": {
+        "outcome": "exit",
+        "status": "0xa",
+        "stdout": {
+          "bytes": 124,
+          "sha256": "8f183d3334f853fbd9477598de4adeb3ceb070c75c9ecea2f5762311a5603ce6",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000723008 ref=000000000072300c add=0000000000721000 self=0000000000721000\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [
+          "address"
+        ],
+        "malformed_output": false,
+        "observation_written": true,
+        "storage": null,
+        "meaning": "pointer identity",
+        "wine_stub": null
+      },
+      "relations": {
+        "application_base": "0x140000000",
+        "provider_bases": {
+          "import_data": "0x720000",
+          "relocated_pointer": "0x720000",
+          "import_function": "0x720000",
+          "rip_relative": "0x720000"
+        },
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": false,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "outcome": "exit",
+        "status": "0xa",
+        "stdout": {
+          "bytes": 124,
+          "sha256": "68b3847a6ad425da5098c616b24b912bc182b11a90a2735ddbefdb1e33efeeaa",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000503008 ref=000000000050300c add=0000000000501000 self=0000000000501000\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [
+          "address"
+        ],
+        "malformed_output": false,
+        "observation_written": true,
+        "storage": null,
+        "method": "Windows debug events",
+        "modules": [
+          {
+            "event": "create_process",
+            "base": "0x140000000",
+            "file": "provider-app.exe"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff859880000",
+            "file": "ntdll.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff858220000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff856e50000",
+            "file": "KernelBase.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x500000",
+            "file": "ForgeProvider.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x500000",
+            "file": "ForgeProvider.dll"
+          }
+        ],
+        "exceptions": [
+          {
+            "event": "exception",
+            "code": "0x80000003",
+            "first_chance": true
+          }
+        ],
+        "relations": {
+          "application_base": "0x140000000",
+          "provider_bases": {
+            "import_data": "0x500000",
+            "relocated_pointer": "0x500000",
+            "import_function": "0x500000",
+            "rip_relative": "0x500000"
+          },
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": false,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application": "0x140000000",
+          "provider": "0x500000",
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "decoy-self": {
+      "provider": "provider-decoy-self.dll",
+      "provider_sha256": "ecbb5ab5c4207f30b2ab08b1501e36e73008cbfd8233b43f67d3b79084a0c578",
+      "kind": "behavior",
+      "plain": {
+        "outcome": "exit",
+        "status": "0xb",
+        "stdout": {
+          "bytes": 124,
+          "sha256": "29df6b2e345aa0fada6bcfa5a6798d3a1e16d87ea074c2c3e2be288e8f3a479d",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000523008 ref=0000000000523008 add=0000000000521000 self=000000000052101c\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [
+          "address"
+        ],
+        "malformed_output": false,
+        "observation_written": true,
+        "storage": null,
+        "meaning": "function identity",
+        "wine_stub": null
+      },
+      "relations": {
+        "application_base": "0x140000000",
+        "provider_bases": {
+          "import_data": "0x520000",
+          "relocated_pointer": "0x520000",
+          "import_function": "0x520000",
+          "rip_relative": "0x520000"
+        },
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": false
+      },
+      "loader": {
+        "outcome": "exit",
+        "status": "0xb",
+        "stdout": {
+          "bytes": 124,
+          "sha256": "b22615c36d1d173f8b8f41dc044f18c68ffd4dd9510692af206b7c5f32e6786a",
+          "text": "provider-pair/1 app=0000000140001000 total=0000000000503008 ref=0000000000503008 add=0000000000501000 self=000000000050101c\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [
+          "address"
+        ],
+        "malformed_output": false,
+        "observation_written": true,
+        "storage": null,
+        "method": "Windows debug events",
+        "modules": [
+          {
+            "event": "create_process",
+            "base": "0x140000000",
+            "file": "provider-app.exe"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff859880000",
+            "file": "ntdll.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff858220000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff856e50000",
+            "file": "KernelBase.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x500000",
+            "file": "ForgeProvider.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x500000",
+            "file": "ForgeProvider.dll"
+          }
+        ],
+        "exceptions": [
+          {
+            "event": "exception",
+            "code": "0x80000003",
+            "first_chance": true
+          }
+        ],
+        "relations": {
+          "application_base": "0x140000000",
+          "provider_bases": {
+            "import_data": "0x500000",
+            "relocated_pointer": "0x500000",
+            "import_function": "0x500000",
+            "rip_relative": "0x500000"
+          },
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": false
+        },
+        "agreement": {
+          "application": "0x140000000",
+          "provider": "0x500000",
+          "application_matches_report": true,
+          "provider_matches_report": true
+        }
+      }
+    },
+    "missing-export": {
+      "provider": "provider-missing-export.dll",
+      "provider_sha256": "5a31bb149832573b7fd5938c78160a2042fffaedca1d1e0a0d05b8442b286410",
+      "kind": "loader",
+      "plain": {
+        "outcome": "exit",
+        "status": "0xc0000139",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [],
+        "malformed_output": false,
+        "observation_written": false,
+        "storage": null,
+        "meaning": null,
+        "wine_stub": null
+      },
+      "relations": null,
+      "loader": {
+        "outcome": "exit",
+        "status": "0xc0000139",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [],
+        "malformed_output": false,
+        "observation_written": false,
+        "storage": null,
+        "method": "Windows debug events",
+        "modules": [
+          {
+            "event": "create_process",
+            "base": "0x140000000",
+            "file": "provider-app.exe"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff859880000",
+            "file": "ntdll.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff858220000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff856e50000",
+            "file": "KernelBase.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x500000",
+            "file": "ForgeProvider.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x500000",
+            "file": "ForgeProvider.dll"
+          }
+        ],
+        "exceptions": [
+          {
+            "event": "exception",
+            "code": "0xc0000139",
+            "first_chance": true
+          }
+        ],
+        "relations": null,
+        "agreement": {
+          "application": "0x140000000",
+          "provider": "0x500000"
+        }
+      }
+    },
+    "stripped-relocations": {
+      "provider": "provider-fixed.dll",
+      "provider_sha256": "0103c8ff14e8118e47ac3a3dce8f40e63d9486425d2307bdbc7052debf5ee46f",
+      "kind": "loader",
+      "plain": {
+        "outcome": "exit",
+        "status": "0xc0000018",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [],
+        "malformed_output": false,
+        "observation_written": false,
+        "storage": null,
+        "meaning": null,
+        "wine_stub": null
+      },
+      "relations": null,
+      "loader": {
+        "outcome": "exit",
+        "status": "0xc0000018",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [],
+        "malformed_output": false,
+        "observation_written": false,
+        "storage": null,
+        "method": "Windows debug events",
+        "modules": [
+          {
+            "event": "create_process",
+            "base": "0x140000000",
+            "file": "provider-app.exe"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff859880000",
+            "file": "ntdll.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff858220000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff856e50000",
+            "file": "KernelBase.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x500000",
+            "file": "ForgeProvider.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x500000",
+            "file": "ForgeProvider.dll"
+          }
+        ],
+        "exceptions": [],
+        "relations": null,
+        "agreement": {
+          "application": "0x140000000",
+          "provider": "0x500000"
+        }
+      }
+    },
+    "arm64": {
+      "provider": "provider-arm64.dll",
+      "provider_sha256": "b2c8705f99e367477af5391684021670bcd871f13e39e4cb6846bd9cf3c456dd",
+      "kind": "loader",
+      "plain": {
+        "outcome": "exit",
+        "status": "0xc000007b",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [],
+        "malformed_output": false,
+        "observation_written": false,
+        "storage": null,
+        "meaning": null,
+        "wine_stub": null
+      },
+      "relations": null,
+      "loader": {
+        "outcome": "exit",
+        "status": "0xc000007b",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "fixture_records": [],
+        "malformed_output": false,
+        "observation_written": false,
+        "storage": null,
+        "method": "Windows debug events",
+        "modules": [
+          {
+            "event": "create_process",
+            "base": "0x140000000",
+            "file": "provider-app.exe"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff859880000",
+            "file": "ntdll.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff858220000",
+            "file": "kernel32.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff856e50000",
+            "file": "KernelBase.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff835740000",
+            "file": "ForgeProvider.dll"
+          },
+          {
+            "event": "load_dll",
+            "base": "0x7ff835740000",
+            "file": "ForgeProvider.dll"
+          }
+        ],
+        "exceptions": [],
+        "relations": null,
+        "agreement": {
+          "application": "0x140000000",
+          "provider": "0x7ff835740000"
+        }
+      }
+    }
+  },
+  "contract": {
+    "positive": {
+      "outcome": "exit",
+      "status": "0x2a",
+      "fixture_output": true,
+      "observation_written": true,
+      "storage": {
+        "sum": 42,
+        "read": 42
+      },
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "outcome": "exit",
+        "status": "0x2a",
+        "fixture_output": true,
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        },
+        "malformed_output": false
+      }
+    },
+    "decoy-pointer": {
+      "outcome": "exit",
+      "status": "0xa",
+      "fixture_output": true,
+      "observation_written": true,
+      "storage": null,
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": false,
+        "provider_self_is_import_function": true
+      },
+      "loader": {
+        "outcome": "exit",
+        "status": "0xa",
+        "fixture_output": true,
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": false,
+          "provider_self_is_import_function": true
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        },
+        "malformed_output": false
+      }
+    },
+    "decoy-self": {
+      "outcome": "exit",
+      "status": "0xb",
+      "fixture_output": true,
+      "observation_written": true,
+      "storage": null,
+      "stderr_bytes": 0,
+      "malformed_output": false,
+      "relations": {
+        "application_at_preferred_base": true,
+        "provider_bases_agree": true,
+        "provider_rebased": true,
+        "provider_aligned_64k": true,
+        "images_disjoint": true,
+        "relocated_pointer_is_import_data": true,
+        "provider_self_is_import_function": false
+      },
+      "loader": {
+        "outcome": "exit",
+        "status": "0xb",
+        "fixture_output": true,
+        "relations": {
+          "application_at_preferred_base": true,
+          "provider_bases_agree": true,
+          "provider_rebased": true,
+          "provider_aligned_64k": true,
+          "images_disjoint": true,
+          "relocated_pointer_is_import_data": true,
+          "provider_self_is_import_function": false
+        },
+        "agreement": {
+          "application_matches_report": true,
+          "provider_matches_report": true
+        },
+        "malformed_output": false
+      }
+    },
+    "missing-export": {
+      "outcome": "exit",
+      "status": "0xc0000139",
+      "fixture_output": false,
+      "observation_written": false,
+      "storage": null,
+      "loader": {
+        "outcome": "exit",
+        "status": "0xc0000139",
+        "fixture_output": false,
+        "relations": {},
+        "agreement": {}
+      }
+    },
+    "stripped-relocations": {
+      "outcome": "exit",
+      "status": "0xc0000018",
+      "fixture_output": false,
+      "observation_written": false,
+      "storage": null,
+      "loader": {
+        "outcome": "exit",
+        "status": "0xc0000018",
+        "fixture_output": false,
+        "relations": {},
+        "agreement": {}
+      }
+    },
+    "arm64": {
+      "outcome": "exit",
+      "status": "0xc000007b",
+      "fixture_output": false,
+      "observation_written": false,
+      "storage": null,
+      "loader": {
+        "outcome": "exit",
+        "status": "0xc000007b",
+        "fixture_output": false,
+        "relations": {},
+        "agreement": {}
+      }
+    }
+  },
+  "requirement_failures": []
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "purpose": "Fresh Windows and Wine observations of the unchanged provider-pair fixture bytes under the final harness, which validates the plain run and the loader run each against the complete behavioral contract (RTP.4a.0 second follow-up). Reference-only. Not a Forge multi-image qualification.",
+  "historical_capture": "3381a5762e1d3f68e6e1324382394b8cc6b1fe15",
+  "previous_capture": "2d04bdd756644a6ecc35ccfe4619266fa81b73b5",
+  "capture_commit": "510179f40c13732ac73fd203370350749d14569f",
+  "corrections": [
+    "The fixture requirements read each run's complete record, so the loader run's storage record, status, fixture records and every address relation are enforced exactly as for the plain run.",
+    "The non-decoy identity relation and the provider's 64 KiB alignment are required in every behavioral run.",
+    "The loader run's reported addresses must agree with its own module records. Standard error must be empty except for Wine's loaddll trace."
+  ],
+  "run": {
+    "id": 47813402470,
+    "attempt": 1,
+    "event": "pull_request",
+    "pull_request": 54,
+    "url": "https://github.com/RecastIR/forge/actions/runs/47813402470/attempts/1",
+    "merge_commit": "91b3dd1a5f2bd753a323c13936d20e8af099dd79",
+    "merge_parents": [
+      "9ace454c1d59d037589c77b853e04d4f00e264c8",
+      "510179f40c13732ac73fd203370350749d14569f"
+    ],
+    "merge_tree": "047fc757bfc0ca44c45e2598bdd51e4f99a4fc38",
+    "executable_inputs_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+    "jobs": {
+      "producer": {
+        "name": "macos-dev",
+        "id": 146611006456,
+        "runner": "macos-26",
+        "conclusion": "success"
+      },
+      "windows": {
+        "name": "windows-integer-reference",
+        "id": 146620361003,
+        "runner": "windows-2022",
+        "conclusion": "success"
+      },
+      "wine": {
+        "name": "windows-executable-reference",
+        "id": 146620360999,
+        "runner": "ubuntu-24.04",
+        "conclusion": "success"
+      }
+    },
+    "artifacts": {
+      "executable-reference-inputs": {
+        "id": 16056539766,
+        "bytes": 107044,
+        "zip_sha256": "b28dcd48bdf7516587ddcf2949e6ba0da5b96420df62934280c86fa8d627eccd"
+      },
+      "windows-crt-stream-observations": {
+        "id": 16057039491,
+        "bytes": 98638,
+        "zip_sha256": "2926741f0071c3e906e5546161efd665c3612e35977d32d5869d75c8d6e5543f"
+      },
+      "wine-crt-stream-observations": {
+        "id": 16056469924,
+        "bytes": 46290,
+        "zip_sha256": "5e5f004872eb464b5964bda64aac005a5eb11db2845891ef128bcd381229e8ed"
+      },
+      "tested-macos-arm64-dev-a1": {
+        "id": 16056539753,
+        "bytes": 10752538,
+        "zip_sha256": "2f8ce1e8c221dc7f54ca784e3b078ce32f3ec2667b7e4c41ca2f773a73320978"
+      }
+    },
+    "attempt_binding": "Both receipts record GITHUB_RUN_ATTEMPT, which the workflow now passes to the Wine container.",
+    "retrieval": "The receipts were rebuilt from the job logs between their 'provider-pair evidence' markers, and each matched the SHA-256 and size the harness printed. The producer facts and SHA256SUMS printed in both logs are byte-identical to the retained provider-pair.json and executable-inputs.SHA256SUMS. Artifact archive digests are the API's; the archives were not downloaded."
+  },
+  "backends": {
+    "windows": {
+      "ProductName": "Windows Server 2022 Datacenter",
+      "CurrentBuild": "20348",
+      "UBR": 5870,
+      "image": "20261129.381.1",
+      "machine": "AMD64"
+    },
+    "wine": {
+      "wine": "wine-8.0 (Debian 8.0~repack-4)",
+      "package": "libwine:amd64\t8.0~repack-4\nwine64\t8.0~repack-4",
+      "image": "sha256:018b89c0c20963aa582efb22ccda78697ffd16513103da18e1344ee928aff877"
+    }
+  },
+  "harnesses": {
+    "tests/differential/reference/provider_pair.py": "5f3f0c1d7730fab414378e4339f926a7d622e11e0c1979f7cba390be128a9ac4",
+    "tests/differential/reference/crt_streams.py": "a9c5e8042b1a595eb815a20f634f319468c727e20c66a9c326b7dabcc5dfb3d8",
+    "tests/differential/reference/protocol.py": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d"
+  },
+  "validator_scope": "validate_evidence.py historical replays both receipts from their raw fields and requires every claim to be replayable. The producer facts and manifest are the parent directory's retained files. The capture must descend from the one before it.",
+  "receipts": {
+    "windows.json": "4e9e7fc02ecfd003aea355661e60ce3c9b9b35a017d6a4e5205479762255d7da",
+    "wine.json": "d98d0a383067f960ea6ffdb0c5c1c294d0d9d4d71adb94d9a2bf3ae6c33f9c81"
+  }
+}

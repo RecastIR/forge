@@ -10,7 +10,8 @@ The integrity tests need the recorded revisions and are skipped, with the reason
 the checkout lacks them (for example a shallow CI clone). Fetch them with:
 
   git fetch origin 3381a5762e1d3f68e6e1324382394b8cc6b1fe15 d291a0a20f0a46abf77f4e060b669fd4cf5c6b67 \\
-      2d04bdd756644a6ecc35ccfe4619266fa81b73b5 6700d3dac500ba4aece0c6bed683693155948e29
+      2d04bdd756644a6ecc35ccfe4619266fa81b73b5 6700d3dac500ba4aece0c6bed683693155948e29 \\
+      510179f40c13732ac73fd203370350749d14569f 9ace454c1d59d037589c77b853e04d4f00e264c8
 """
 
 import copy
@@ -181,7 +182,8 @@ def recorded_history():
     try:
         history = History(ROOT)
         for revision in ("3381a5762e1d3f68e6e1324382394b8cc6b1fe15", "d291a0a20f0a46abf77f4e060b669fd4cf5c6b67",
-                         "2d04bdd756644a6ecc35ccfe4619266fa81b73b5", "6700d3dac500ba4aece0c6bed683693155948e29"):
+                         "2d04bdd756644a6ecc35ccfe4619266fa81b73b5", "6700d3dac500ba4aece0c6bed683693155948e29",
+                         "510179f40c13732ac73fd203370350749d14569f", "9ace454c1d59d037589c77b853e04d4f00e264c8"):
             history.commit(revision)
         history.is_ancestor("d291a0a20f0a46abf77f4e060b669fd4cf5c6b67", "3381a5762e1d3f68e6e1324382394b8cc6b1fe15")
         return history, ""
@@ -202,9 +204,10 @@ class Integrity(unittest.TestCase):
 
     def test_requalification_is_bound_and_fully_replayed(self):
         validator = module.Validator(HERE, HISTORY)
-        summary = validator.run()["requalification"]
-        self.assertEqual((summary["capture_commit"], summary["run"]), ("2d04bdd756644a6ecc35ccfe4619266fa81b73b5",
-                                                                     47734749940))
+        first, second = validator.run()["requalification"]
+        self.assertEqual((first["capture_commit"], first["run"]), ("2d04bdd756644a6ecc35ccfe4619266fa81b73b5",
+                                                                  47734749940))
+        self.assertEqual(second["capture_commit"], "510179f40c13732ac73fd203370350749d14569f")
         facts = json.loads((HERE / module.FACTS).read_bytes())
         documents = {name: json.loads((HERE / module.REQUALIFICATION / name).read_bytes())
                      for name in ("windows.json", "wine.json")}
@@ -224,9 +227,27 @@ class Integrity(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, re.escape(expected)):
                     validator.requalification(facts, variant)
         # The historical observation changed with the harness; the retained follow-up requalifies it.
-        reference = validator.applicability(summary["capture_commit"])["observations"][0]
+        reference = validator.applicability(first["capture_commit"])["observations"][0]
         self.assertEqual((reference["historical_status"], reference["status"]), ("changed", "requalified"))
         self.assertEqual(reference["changed_paths"], list(module.REFERENCE_HARNESSES[::-1]))
+        self.assertEqual(reference["requalified_by"], "provider-pair references (corrected harness)")
+        # The later capture requalifies the reference at the revision that holds the complete behavioral
+        # validation, which changed the harness again. The first capture no longer applies there.
+        later = validator.applicability(second["capture_commit"])["observations"][0]
+        self.assertEqual((later["historical_status"], later["status"]), ("changed", "requalified"))
+        self.assertEqual(later["requalified_by"], "provider-pair references (corrected harness) 2")
+        self.assertEqual([item["status"] for item in later["subsequent"]], ["changed", "unchanged"])
+
+    def test_a_later_capture_must_descend_from_its_predecessor(self):
+        validator = module.Validator(HERE, HISTORY)
+        facts = json.loads((HERE / module.FACTS).read_bytes())
+        _, second = validator.run()["requalification"]
+        # Presented as the first capture, the later one names a predecessor that does not exist.
+        with self.assertRaisesRegex(ValueError, "does not descend from its predecessor"):
+            validator.requalification(facts, None, module.REQUALIFICATIONS[1], None)
+        # Presented after the wrong predecessor, it is rejected for the same reason.
+        with self.assertRaisesRegex(ValueError, "does not descend from its predecessor"):
+            validator.requalification(facts, None, module.REQUALIFICATIONS[1], second["capture_commit"])
 
     def test_retained_file_tampering_and_missing_evidence(self):
         with tempfile.TemporaryDirectory() as temp:
