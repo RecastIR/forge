@@ -1,0 +1,411 @@
+{
+  "audited_baseline": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+  "binaries": {
+    "model": {
+      "bytes": 60840,
+      "sha256": "04b6ca1a38eba941760bf50101f528868cd5f10a36a39106175de72a69307646"
+    },
+    "native": {
+      "bytes": 68744,
+      "sha256": "de03715a199dc865efd86fb08f15c269bb5ffbe806ea2ebd97294406f489f158"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "sysctl",
+        "-in",
+        "sysctl.proc_translated"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.010860167000032561,
+      "environment": {},
+      "exit_code": 0,
+      "label": "native-translation",
+      "stderr": "",
+      "stdout": "0\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "sw_vers"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.01648083299994596,
+      "environment": {},
+      "exit_code": 0,
+      "label": "darwin-os",
+      "stderr": "",
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.2\nBuildVersion:\t\t25G332\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.011821124999983113,
+      "environment": {},
+      "exit_code": 0,
+      "label": "darwin-sdk",
+      "stderr": "",
+      "stdout": "26.5\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.010436417000050824,
+      "environment": {},
+      "exit_code": 0,
+      "label": "darwin-sdk-path",
+      "stderr": "",
+      "stdout": "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "--version"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.008401459000083378,
+      "environment": {},
+      "exit_code": 0,
+      "label": "c-compiler",
+      "stderr": "",
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+        "--version"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.00977049999994506,
+      "environment": {},
+      "exit_code": 0,
+      "label": "cxx-compiler",
+      "stderr": "",
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-isysroot",
+        "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/Users/runner/work/_temp/io1a-source/docs/research/guest-resource-qualification/posix.c",
+        "-o",
+        "/Users/runner/work/_temp/io1a-darwin-sanitize/native/fixture"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-darwin-sanitize/native",
+      "elapsed_seconds": 0.1441253330000336,
+      "environment": {},
+      "exit_code": 0,
+      "label": "native-compile",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "lipo",
+        "-archs",
+        "/Users/runner/work/_temp/io1a-darwin-sanitize/native/fixture"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.01690437499996733,
+      "environment": {},
+      "exit_code": 0,
+      "label": "native-architecture",
+      "stderr": "",
+      "stdout": "arm64\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/io1a-darwin-sanitize/native/fixture"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-darwin-sanitize/native",
+      "elapsed_seconds": 0.20933866699999726,
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "exit_code": 0,
+      "label": "native-execute",
+      "stderr": "",
+      "stdout": "{\"id\":\"IO-R01\",\"name\":\"duplicate-position\",\"passed\":true,\"facts\":{\"original_byte\":97,\"duplicate_byte\":98}}\n{\"id\":\"IO-R02\",\"name\":\"independent-open\",\"passed\":true,\"facts\":{\"same_filesystem_object\":true,\"independent_position\":1,\"shared_position\":2}}\n{\"id\":\"IO-R03\",\"name\":\"close-one-reference\",\"passed\":true,\"facts\":{\"remaining_byte\":99}}\n{\"id\":\"IO-R07\",\"name\":\"mapping-after-close\",\"passed\":true,\"facts\":{\"readable_after_last_file_descriptor_close\":true}}\n{\"id\":\"IO-R06\",\"name\":\"native-number-replacement\",\"passed\":true,\"facts\":{\"replacement_byte\":66,\"retained_byte\":65,\"forced_by_dup2\":true}}\n{\"id\":\"IO-R08\",\"name\":\"pipe-final-writer-eof\",\"passed\":true,\"facts\":{\"before_final_close\":\"would-block\",\"after_final_close\":\"eof\"}}\n{\"id\":\"IO-R09\",\"name\":\"shared-status-local-descriptor-flags\",\"passed\":true,\"facts\":{\"nonblocking_shared\":true,\"close_on_exec_shared\":false}}\n{\"id\":\"IO-R11\",\"name\":\"posix-fdopen-ownership\",\"passed\":true,\"facts\":{\"fclose_closed_supplied_descriptor\":true,\"duplicate_survived\":true}}\n{\"id\":\"IO-R12\",\"name\":\"native-process-retirement\",\"passed\":true,\"facts\":{\"child_exit\":37,\"committed_write_survived\":true}}\n{\"id\":\"IO-R13\",\"name\":\"native-socket-final-close\",\"passed\":true,\"facts\":{\"duplicate_survived_close\":true,\"last_close_delivered_eof\":true}}\n{\"id\":\"IO-R14\",\"name\":\"native-limit-and-rollback\",\"passed\":true,\"facts\":{\"limit_failure\":\"EMFILE\",\"retry_succeeded\":true,\"staged_duplicate_closed\":true}}\n",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-isysroot",
+        "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+        "-pthread",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/Users/runner/work/_temp/io1a-source/docs/research/guest-resource-qualification/retention.cpp",
+        "-o",
+        "/Users/runner/work/_temp/io1a-darwin-sanitize/model/fixture"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-darwin-sanitize/model",
+      "elapsed_seconds": 1.2063730000000987,
+      "environment": {},
+      "exit_code": 0,
+      "label": "model-compile",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "lipo",
+        "-archs",
+        "/Users/runner/work/_temp/io1a-darwin-sanitize/model/fixture"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.01487041699999736,
+      "environment": {},
+      "exit_code": 0,
+      "label": "model-architecture",
+      "stderr": "",
+      "stdout": "arm64\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/io1a-darwin-sanitize/model/fixture"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-darwin-sanitize/model",
+      "elapsed_seconds": 0.07449141699999018,
+      "environment": {
+        "ASAN_OPTIONS": "",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "exit_code": 0,
+      "label": "model-execute",
+      "stderr": "",
+      "stdout": "{\"id\":\"IO-R15\",\"name\":\"model-retained-reference\",\"passed\":true,\"facts\":{\"retained_original_identity\":true,\"retained_original_authority\":true,\"destroyed_after_operation_release\":true}}\n{\"id\":\"IO-R15\",\"name\":\"model-raw-id-negative-control\",\"passed\":true,\"facts\":{\"unsafe_fresh_lookup_reassociated_with_replacement\":true,\"undefined_memory_access\":false}}\n{\"id\":\"IO-R14\",\"name\":\"model-publication-rollback\",\"passed\":true,\"facts\":{\"unpublished_owner_destroyed_once\":true,\"replacement_destroyed_once\":true}}\n",
+      "timeout_seconds": 30
+    }
+  ],
+  "committed_source": true,
+  "dirty_source_files": [],
+  "expected_source_revision": "80fda348d65009ccc80e17779408183e2ecdd51e",
+  "finished_utc": "2026-12-07T21:01:05.379718+00:00",
+  "host": {
+    "machine": "arm64",
+    "page_size": 16384,
+    "pointer_bytes": 8,
+    "python": "3.12.10",
+    "release": "25.6.0",
+    "sdk_path": "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+    "system": "Darwin",
+    "version": "Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE"
+  },
+  "hosted": {
+    "GITHUB_JOB": "macos-dev",
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "47914359799",
+    "GITHUB_SHA": "dd77957f83d3d9dfc27a9c730e65b6683765d877",
+    "ImageOS": "macos26",
+    "ImageVersion": "20261130.0538.1",
+    "RUNNER_ARCH": "ARM64",
+    "RUNNER_OS": "macOS"
+  },
+  "observations": [
+    {
+      "facts": {
+        "duplicate_byte": 98,
+        "original_byte": 97
+      },
+      "fixture": "native",
+      "id": "IO-R01",
+      "name": "duplicate-position",
+      "passed": true
+    },
+    {
+      "facts": {
+        "independent_position": 1,
+        "same_filesystem_object": true,
+        "shared_position": 2
+      },
+      "fixture": "native",
+      "id": "IO-R02",
+      "name": "independent-open",
+      "passed": true
+    },
+    {
+      "facts": {
+        "remaining_byte": 99
+      },
+      "fixture": "native",
+      "id": "IO-R03",
+      "name": "close-one-reference",
+      "passed": true
+    },
+    {
+      "facts": {
+        "readable_after_last_file_descriptor_close": true
+      },
+      "fixture": "native",
+      "id": "IO-R07",
+      "name": "mapping-after-close",
+      "passed": true
+    },
+    {
+      "facts": {
+        "forced_by_dup2": true,
+        "replacement_byte": 66,
+        "retained_byte": 65
+      },
+      "fixture": "native",
+      "id": "IO-R06",
+      "name": "native-number-replacement",
+      "passed": true
+    },
+    {
+      "facts": {
+        "after_final_close": "eof",
+        "before_final_close": "would-block"
+      },
+      "fixture": "native",
+      "id": "IO-R08",
+      "name": "pipe-final-writer-eof",
+      "passed": true
+    },
+    {
+      "facts": {
+        "close_on_exec_shared": false,
+        "nonblocking_shared": true
+      },
+      "fixture": "native",
+      "id": "IO-R09",
+      "name": "shared-status-local-descriptor-flags",
+      "passed": true
+    },
+    {
+      "facts": {
+        "duplicate_survived": true,
+        "fclose_closed_supplied_descriptor": true
+      },
+      "fixture": "native",
+      "id": "IO-R11",
+      "name": "posix-fdopen-ownership",
+      "passed": true
+    },
+    {
+      "facts": {
+        "child_exit": 37,
+        "committed_write_survived": true
+      },
+      "fixture": "native",
+      "id": "IO-R12",
+      "name": "native-process-retirement",
+      "passed": true
+    },
+    {
+      "facts": {
+        "duplicate_survived_close": true,
+        "last_close_delivered_eof": true
+      },
+      "fixture": "native",
+      "id": "IO-R13",
+      "name": "native-socket-final-close",
+      "passed": true
+    },
+    {
+      "facts": {
+        "limit_failure": "EMFILE",
+        "retry_succeeded": true,
+        "staged_duplicate_closed": true
+      },
+      "fixture": "native",
+      "id": "IO-R14",
+      "name": "native-limit-and-rollback",
+      "passed": true
+    },
+    {
+      "facts": {
+        "destroyed_after_operation_release": true,
+        "retained_original_authority": true,
+        "retained_original_identity": true
+      },
+      "fixture": "model",
+      "id": "IO-R15",
+      "name": "model-retained-reference",
+      "passed": true
+    },
+    {
+      "facts": {
+        "undefined_memory_access": false,
+        "unsafe_fresh_lookup_reassociated_with_replacement": true
+      },
+      "fixture": "model",
+      "id": "IO-R15",
+      "name": "model-raw-id-negative-control",
+      "passed": true
+    },
+    {
+      "facts": {
+        "replacement_destroyed_once": true,
+        "unpublished_owner_destroyed_once": true
+      },
+      "fixture": "model",
+      "id": "IO-R14",
+      "name": "model-publication-rollback",
+      "passed": true
+    }
+  ],
+  "sanitized": true,
+  "sanitizer_options": {
+    "ASAN_OPTIONS": "",
+    "LSAN_OPTIONS": "",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizer_scope": "both original fixture translation units and their executed paths; system libraries and Forge are not instrumented",
+  "schema": "forge.guest-resource-qualification.v2",
+  "scope": "standalone native mechanism and lifetime model; not Forge execution",
+  "source_files": {
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "docs/research/guest-resource-qualification/capture.py": "ca7beee30e8dfeb4d7349dae3d91f1225aaddd2b42a46eeb53ef1bc905d0ef1c",
+    "docs/research/guest-resource-qualification/posix.c": "6305e3322010ac8ef06cccd8fd2d43747c7d56ee6318a8aa47d8a5bc7b74c918",
+    "docs/research/guest-resource-qualification/retention.cpp": "22d53fd25656c0ed8a6a5189cab601ccf66973e55f74d5c6f298dde5b997aa0f",
+    "docs/research/guest-resource-qualification/windows.c": "4b87370379190bc939e70b9cc78c1f717988f0d137375725a1b7595937e56097",
+    "docs/research/runtime-component-sourcing/windows_reference.py": "176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e"
+  },
+  "source_revision": "80fda348d65009ccc80e17779408183e2ecdd51e",
+  "started_utc": "2026-12-07T21:01:03.317312+00:00",
+  "status": "passed"
+}

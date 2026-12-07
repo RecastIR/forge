@@ -1,0 +1,355 @@
+{
+  "audited_baseline": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+  "binaries": {
+    "model": {
+      "bytes": 16896,
+      "machine": "IMAGE_FILE_MACHINE_AMD64",
+      "path": "D:\\a\\_temp\\io1a-windows\\model\\fixture.exe",
+      "sha256": "bb6776398f71d4b110f873530567d6356be8874517b6a0d3dc99a5f89d767244",
+      "size_of_image": 32768
+    },
+    "native": {
+      "bytes": 23552,
+      "machine": "IMAGE_FILE_MACHINE_AMD64",
+      "path": "D:\\a\\_temp\\io1a-windows\\native\\fixture.exe",
+      "sha256": "4319d4581fa3c5c38b980359dc9cdded2fb172ccdb6cf5703f48d3a2856ab8cb",
+      "size_of_image": 40960
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "cl"
+      ],
+      "cwd": "D:\\a\\forge\\forge",
+      "elapsed_seconds": 0.20299999999997453,
+      "environment": {},
+      "exit_code": 0,
+      "label": "c-compiler",
+      "stderr": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\n",
+      "stdout": "usage: cl [ option... ] filename... [ /link linkoption... ]\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "cl"
+      ],
+      "cwd": "D:\\a\\forge\\forge",
+      "elapsed_seconds": 0.015000000000100044,
+      "environment": {},
+      "exit_code": 0,
+      "label": "cxx-compiler",
+      "stderr": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\n",
+      "stdout": "usage: cl [ option... ] filename... [ /link linkoption... ]\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/W4",
+        "/WX",
+        "/O2",
+        "/MD",
+        "/std:c11",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-resource-qualification\\windows.c",
+        "/Fe:D:\\a\\_temp\\io1a-windows\\native\\fixture.exe",
+        "Ws2_32.lib"
+      ],
+      "cwd": "D:\\a\\_temp\\io1a-windows\\native",
+      "elapsed_seconds": 4.546999999999912,
+      "environment": {},
+      "exit_code": 0,
+      "label": "native-compile",
+      "stderr": "",
+      "stdout": "windows.c\n",
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\io1a-windows\\native\\fixture.exe"
+      ],
+      "cwd": "D:\\a\\_temp\\io1a-windows\\native",
+      "elapsed_seconds": 0.016000000000076398,
+      "environment": {},
+      "exit_code": 0,
+      "label": "native-execute",
+      "stderr": "",
+      "stdout": "{\"id\":\"IO-R01\",\"name\":\"duplicate-position\",\"passed\":true,\"facts\":{\"original_byte\":97,\"duplicate_byte\":98}}\n{\"id\":\"IO-R02\",\"name\":\"independent-open\",\"passed\":true,\"facts\":{\"same_filesystem_object\":true,\"shared_position\":2,\"independent_first_byte\":97}}\n{\"id\":\"IO-R03\",\"name\":\"close-one-reference\",\"passed\":true,\"facts\":{\"remaining_byte\":99}}\n{\"id\":\"IO-R04\",\"name\":\"reduced-file-rights\",\"passed\":true,\"facts\":{\"read_succeeded\":true,\"write_error\":5}}\n{\"id\":\"IO-R05\",\"name\":\"closed-null-pseudo-wrong-type\",\"passed\":true,\"facts\":{\"closed_error\":6,\"null_error\":6,\"wrong_type_error\":6,\"pseudo_context_valid\":true}}\n{\"id\":\"IO-R07\",\"name\":\"mapping-after-close\",\"passed\":true,\"facts\":{\"view_survived_file_and_mapping_handle_close\":true}}\n{\"id\":\"IO-R06\",\"name\":\"handle-reuse-observation\",\"passed\":true,\"facts\":{\"attempts\":1024,\"equal_value_observations\":1024,\"reuse_is_required\":false}}\n{\"id\":\"IO-R08\",\"name\":\"pipe-final-writer-eof\",\"passed\":true,\"facts\":{\"before_final_close\":\"connected-empty\",\"after_error\":109}}\n{\"id\":\"IO-R10\",\"name\":\"event-after-original-close\",\"passed\":true,\"facts\":{\"duplicate_signaled\":true}}\n{\"id\":\"IO-R11\",\"name\":\"ucrt-handle-transfer\",\"passed\":true,\"facts\":{\"get_osfhandle_borrowed_same_handle\":true,\"fclose_closed_original\":true,\"dup_survived\":true,\"close_closed_duplicate\":true}}\n{\"id\":\"IO-R12\",\"name\":\"native-process-retirement\",\"passed\":true,\"facts\":{\"child_exit\":37,\"exclusive_open_released\":true,\"committed_write_survived\":true}}\n{\"id\":\"IO-R13\",\"name\":\"winsock-specific-close\",\"passed\":true,\"facts\":{\"closesocket_succeeded\":true,\"query_return\":-1,\"query_error_if_failed\":10038,\"query_type_if_succeeded\":0,\"numeric_reuse_outcome_required\":false}}\n{\"id\":\"IO-R14\",\"name\":\"failed-duplication-preserves-source\",\"passed\":true,\"facts\":{\"duplication_error\":87,\"source_valid\":true,\"close_source_flag\":false}}\n",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/W4",
+        "/WX",
+        "/O2",
+        "/MD",
+        "/std:c++20",
+        "/EHsc",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-resource-qualification\\retention.cpp",
+        "/Fe:D:\\a\\_temp\\io1a-windows\\model\\fixture.exe"
+      ],
+      "cwd": "D:\\a\\_temp\\io1a-windows\\model",
+      "elapsed_seconds": 2.717999999999961,
+      "environment": {},
+      "exit_code": 0,
+      "label": "model-compile",
+      "stderr": "",
+      "stdout": "retention.cpp\n",
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\io1a-windows\\model\\fixture.exe"
+      ],
+      "cwd": "D:\\a\\_temp\\io1a-windows\\model",
+      "elapsed_seconds": 0.016000000000076398,
+      "environment": {},
+      "exit_code": 0,
+      "label": "model-execute",
+      "stderr": "",
+      "stdout": "{\"id\":\"IO-R15\",\"name\":\"model-retained-reference\",\"passed\":true,\"facts\":{\"retained_original_identity\":true,\"retained_original_authority\":true,\"destroyed_after_operation_release\":true}}\n{\"id\":\"IO-R15\",\"name\":\"model-raw-id-negative-control\",\"passed\":true,\"facts\":{\"unsafe_fresh_lookup_reassociated_with_replacement\":true,\"undefined_memory_access\":false}}\n{\"id\":\"IO-R14\",\"name\":\"model-publication-rollback\",\"passed\":true,\"facts\":{\"unpublished_owner_destroyed_once\":true,\"replacement_destroyed_once\":true}}\n",
+      "timeout_seconds": 30
+    }
+  ],
+  "committed_source": true,
+  "dirty_source_files": [],
+  "expected_source_revision": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+  "finished_utc": "2026-12-07T20:21:12.920529+00:00",
+  "host": {
+    "machine": "AMD64",
+    "pointer_bytes": 8,
+    "python": "3.12.10",
+    "release": "2022Server",
+    "sdk": "10.0.26100.0\\",
+    "system": "Windows",
+    "vc_tools": "14.44.35207",
+    "version": "10.0.20348",
+    "windows": {
+      "build": 20348,
+      "edition_registry": {
+        "CurrentBuildNumber": "20348",
+        "EditionID": "ServerDatacenter",
+        "InstallationType": "Server",
+        "ProductName": "Windows Server 2022 Datacenter",
+        "UBR": 5870
+      },
+      "major": 10,
+      "minor": 0,
+      "product_type": 3,
+      "runner_image": "win22",
+      "runner_image_version": "20261129.381.1"
+    }
+  },
+  "hosted": {
+    "GITHUB_JOB": "windows",
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "47910292278",
+    "GITHUB_SHA": "8418701430779f443152927a15d62312c1c02afc",
+    "ImageOS": "win22",
+    "ImageVersion": "20261129.381.1",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_OS": "Windows"
+  },
+  "observations": [
+    {
+      "facts": {
+        "duplicate_byte": 98,
+        "original_byte": 97
+      },
+      "fixture": "native",
+      "id": "IO-R01",
+      "name": "duplicate-position",
+      "passed": true
+    },
+    {
+      "facts": {
+        "independent_first_byte": 97,
+        "same_filesystem_object": true,
+        "shared_position": 2
+      },
+      "fixture": "native",
+      "id": "IO-R02",
+      "name": "independent-open",
+      "passed": true
+    },
+    {
+      "facts": {
+        "remaining_byte": 99
+      },
+      "fixture": "native",
+      "id": "IO-R03",
+      "name": "close-one-reference",
+      "passed": true
+    },
+    {
+      "facts": {
+        "read_succeeded": true,
+        "write_error": 5
+      },
+      "fixture": "native",
+      "id": "IO-R04",
+      "name": "reduced-file-rights",
+      "passed": true
+    },
+    {
+      "facts": {
+        "closed_error": 6,
+        "null_error": 6,
+        "pseudo_context_valid": true,
+        "wrong_type_error": 6
+      },
+      "fixture": "native",
+      "id": "IO-R05",
+      "name": "closed-null-pseudo-wrong-type",
+      "passed": true
+    },
+    {
+      "facts": {
+        "view_survived_file_and_mapping_handle_close": true
+      },
+      "fixture": "native",
+      "id": "IO-R07",
+      "name": "mapping-after-close",
+      "passed": true
+    },
+    {
+      "facts": {
+        "attempts": 1024,
+        "equal_value_observations": 1024,
+        "reuse_is_required": false
+      },
+      "fixture": "native",
+      "id": "IO-R06",
+      "name": "handle-reuse-observation",
+      "passed": true
+    },
+    {
+      "facts": {
+        "after_error": 109,
+        "before_final_close": "connected-empty"
+      },
+      "fixture": "native",
+      "id": "IO-R08",
+      "name": "pipe-final-writer-eof",
+      "passed": true
+    },
+    {
+      "facts": {
+        "duplicate_signaled": true
+      },
+      "fixture": "native",
+      "id": "IO-R10",
+      "name": "event-after-original-close",
+      "passed": true
+    },
+    {
+      "facts": {
+        "close_closed_duplicate": true,
+        "dup_survived": true,
+        "fclose_closed_original": true,
+        "get_osfhandle_borrowed_same_handle": true
+      },
+      "fixture": "native",
+      "id": "IO-R11",
+      "name": "ucrt-handle-transfer",
+      "passed": true
+    },
+    {
+      "facts": {
+        "child_exit": 37,
+        "committed_write_survived": true,
+        "exclusive_open_released": true
+      },
+      "fixture": "native",
+      "id": "IO-R12",
+      "name": "native-process-retirement",
+      "passed": true
+    },
+    {
+      "facts": {
+        "closesocket_succeeded": true,
+        "numeric_reuse_outcome_required": false,
+        "query_error_if_failed": 10038,
+        "query_return": -1,
+        "query_type_if_succeeded": 0
+      },
+      "fixture": "native",
+      "id": "IO-R13",
+      "name": "winsock-specific-close",
+      "passed": true
+    },
+    {
+      "facts": {
+        "close_source_flag": false,
+        "duplication_error": 87,
+        "source_valid": true
+      },
+      "fixture": "native",
+      "id": "IO-R14",
+      "name": "failed-duplication-preserves-source",
+      "passed": true
+    },
+    {
+      "facts": {
+        "destroyed_after_operation_release": true,
+        "retained_original_authority": true,
+        "retained_original_identity": true
+      },
+      "fixture": "model",
+      "id": "IO-R15",
+      "name": "model-retained-reference",
+      "passed": true
+    },
+    {
+      "facts": {
+        "undefined_memory_access": false,
+        "unsafe_fresh_lookup_reassociated_with_replacement": true
+      },
+      "fixture": "model",
+      "id": "IO-R15",
+      "name": "model-raw-id-negative-control",
+      "passed": true
+    },
+    {
+      "facts": {
+        "replacement_destroyed_once": true,
+        "unpublished_owner_destroyed_once": true
+      },
+      "fixture": "model",
+      "id": "IO-R14",
+      "name": "model-publication-rollback",
+      "passed": true
+    }
+  ],
+  "sanitized": false,
+  "sanitizer_options": {},
+  "sanitizer_scope": "none",
+  "schema": "forge.guest-resource-qualification.v1",
+  "scope": "standalone native mechanism and lifetime model; not Forge execution",
+  "source_files": {
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "docs/research/guest-resource-qualification/capture.py": "323126c1e3861754392021d8c24b98051a41d45bde17f1a1ed0af3c7ea048d69",
+    "docs/research/guest-resource-qualification/posix.c": "6305e3322010ac8ef06cccd8fd2d43747c7d56ee6318a8aa47d8a5bc7b74c918",
+    "docs/research/guest-resource-qualification/retention.cpp": "22d53fd25656c0ed8a6a5189cab601ccf66973e55f74d5c6f298dde5b997aa0f",
+    "docs/research/guest-resource-qualification/windows.c": "4b87370379190bc939e70b9cc78c1f717988f0d137375725a1b7595937e56097",
+    "docs/research/runtime-component-sourcing/windows_reference.py": "176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e"
+  },
+  "source_revision": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+  "started_utc": "2026-12-07T20:21:04.588025+00:00",
+  "status": "passed",
+  "ucrt": {
+    "file_version": [
+      10,
+      0,
+      20348,
+      5756
+    ],
+    "loaded_path": "C:\\Windows\\System32\\ucrtbase.dll",
+    "profile": "MSVC x64 /MD; dynamically loaded ucrtbase.dll",
+    "sha256": "d06d0a421398fb663c6c49586e09774143460fdb1dce489aa9844846b9398555"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "schema": "forge.guest-resource-captures.v1",
+  "baseline": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+  "captures": [
+    {
+      "name": "windows-compile-failed",
+      "receipt": "evidence/windows-compile-failed.json",
+      "source_revision": "7c31b61fe1841988121960b59ad195b116302c8e",
+      "run_id": 47909966545,
+      "run_attempt": 1,
+      "job_id": 146944455917,
+      "job_name": "windows",
+      "artifact_id": 16100068488,
+      "artifact_digest": "sha256:d424252126686e331e91b065c79f2987f31ca404898cf6c11a4b3c2a4d215439",
+      "head_sha": "7c31b61fe1841988121960b59ad195b116302c8e",
+      "workflow": ".github/workflows/io1a-reference.yml",
+      "outcome": "failed",
+      "receipt_sha256": "de31da0a2d7dca62cca695a40b981eac598099d0fffd3a8a3a29e576ee49449b"
+    },
+    {
+      "name": "windows",
+      "receipt": "evidence/windows.json",
+      "source_revision": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+      "run_id": 47910292278,
+      "run_attempt": 1,
+      "job_id": 146945599402,
+      "job_name": "windows",
+      "artifact_id": 16097889941,
+      "artifact_digest": "sha256:c933752bd80cab83231f6cfb96f9a8319aefecf5555d506c19b4e527565d9dd0",
+      "head_sha": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+      "workflow": ".github/workflows/io1a-reference.yml",
+      "outcome": "passed",
+      "receipt_sha256": "1bea4e1b1d3666060e123ac675785e12d40e515ec89c1bd47a36c549b680c9ce"
+    },
+    {
+      "name": "linux-release",
+      "receipt": "evidence/linux-release.json",
+      "source_revision": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+      "outcome": "passed",
+      "receipt_sha256": "87a188434606ab0b5458570ac5bbd5b772309f52cbd174583e8dcd8b596abcb5"
+    },
+    {
+      "name": "linux-sanitize",
+      "receipt": "evidence/linux-sanitize.json",
+      "source_revision": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+      "outcome": "passed",
+      "receipt_sha256": "1ce31d3ebc6943ecffce5534d8317969800438c1e6de703d05b2c7690f09b7ad"
+    },
+    {
+      "name": "darwin-release-compile-failed",
+      "receipt": "evidence/darwin-release-compile-failed.json",
+      "source_revision": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+      "run_id": 47910292255,
+      "run_attempt": 1,
+      "job_id": 146947626281,
+      "job_name": "macos-dev",
+      "artifact_id": 16100488376,
+      "artifact_digest": "sha256:bcc6366b52df923719636191798ddb51c748d781ed3c952dfe11d187a9467ed3",
+      "head_sha": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+      "workflow": ".github/workflows/ci.yml",
+      "outcome": "failed",
+      "receipt_sha256": "80d1bce718c72acc146fe3b176ae4be028e2c0607739ff9f78bfa4f5d4cf1295"
+    },
+    {
+      "name": "darwin-sanitize-compile-failed",
+      "receipt": "evidence/darwin-sanitize-compile-failed.json",
+      "source_revision": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+      "run_id": 47910292255,
+      "run_attempt": 1,
+      "job_id": 146947626281,
+      "job_name": "macos-dev",
+      "artifact_id": 16100488376,
+      "artifact_digest": "sha256:bcc6366b52df923719636191798ddb51c748d781ed3c952dfe11d187a9467ed3",
+      "head_sha": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+      "workflow": ".github/workflows/ci.yml",
+      "outcome": "failed",
+      "receipt_sha256": "b7f6bed15f70e9144f85a320bfe26903d70a07a8f93d11073aba084080e5f35e"
+    },
+    {
+      "name": "linux-release-v2",
+      "receipt": "evidence/linux-release-v2.json",
+      "source_revision": "80fda348d65009ccc80e17779408183e2ecdd51e",
+      "outcome": "passed",
+      "receipt_sha256": "1e5c64d46cc20a810673c1a19063020dd69e95f83dc043b9b520069bb56f5d39"
+    },
+    {
+      "name": "linux-sanitize-v2",
+      "receipt": "evidence/linux-sanitize-v2.json",
+      "source_revision": "80fda348d65009ccc80e17779408183e2ecdd51e",
+      "outcome": "passed",
+      "receipt_sha256": "16ee4f94b1228fb692924c4754dcf134c6eb3370df55aee172766f509f2822e6"
+    },
+    {
+      "name": "windows-v2",
+      "receipt": "evidence/windows-v2.json",
+      "source_revision": "80fda348d65009ccc80e17779408183e2ecdd51e",
+      "run_id": 47914359525,
+      "run_attempt": 1,
+      "job_id": 146960075584,
+      "job_name": "windows",
+      "artifact_id": 16103120497,
+      "artifact_digest": "sha256:0afe2a25cef678a106a927a315f31a8454c1db30ef0347a8616249ac7de0edb7",
+      "head_sha": "80fda348d65009ccc80e17779408183e2ecdd51e",
+      "workflow": ".github/workflows/io1a-reference.yml",
+      "outcome": "passed",
+      "receipt_sha256": "e6b8f48c4b9ea012157382fbd7836090edd80a2da177241d7a680aab2d059f2b"
+    },
+    {
+      "name": "darwin-release",
+      "receipt": "evidence/darwin-release.json",
+      "source_revision": "80fda348d65009ccc80e17779408183e2ecdd51e",
+      "run_id": 47914359799,
+      "run_attempt": 1,
+      "job_id": 146962370742,
+      "job_name": "macos-dev",
+      "artifact_id": 16103891141,
+      "artifact_digest": "sha256:79c6a3d98fee5d559a8397c1417e8d0e8d135a605030e9e5e6d487e1b37a8500",
+      "head_sha": "80fda348d65009ccc80e17779408183e2ecdd51e",
+      "workflow": ".github/workflows/ci.yml",
+      "outcome": "passed",
+      "receipt_sha256": "ace8377ed5b40fac1d65b7fa91f64c299bb1bc9012abb7d133439a885fdbf708"
+    },
+    {
+      "name": "darwin-sanitize",
+      "receipt": "evidence/darwin-sanitize.json",
+      "source_revision": "80fda348d65009ccc80e17779408183e2ecdd51e",
+      "run_id": 47914359799,
+      "run_attempt": 1,
+      "job_id": 146962370742,
+      "job_name": "macos-dev",
+      "artifact_id": 16103891141,
+      "artifact_digest": "sha256:79c6a3d98fee5d559a8397c1417e8d0e8d135a605030e9e5e6d487e1b37a8500",
+      "head_sha": "80fda348d65009ccc80e17779408183e2ecdd51e",
+      "workflow": ".github/workflows/ci.yml",
+      "outcome": "passed",
+      "receipt_sha256": "71b014ff3262f006e662c42dd0ff42d2a0ddd23bc970b7aebc05346cae651aec"
+    }
+  ],
+  "rejected_captures": [
+    {
+      "name": "windows-checkout-rejected",
+      "receipt": "evidence/windows-rejected.json",
+      "source_revision": "a253aa7c2a7edff1034f9cfa3c9f3b1e698efb55",
+      "run_id": 47909504248,
+      "run_attempt": 1,
+      "job_id": 146942816196,
+      "job_name": "windows",
+      "artifact_id": 16100272042,
+      "artifact_digest": "sha256:c13edcd0b773f3c6d3d076b88cc8ec1f22827ac5e14a1bb08cf322e85f5aa2f9",
+      "head_sha": "a253aa7c2a7edff1034f9cfa3c9f3b1e698efb55",
+      "workflow": ".github/workflows/io1a-reference.yml",
+      "outcome": "failed",
+      "rejection_reason": "checkout-crlf-conversion",
+      "receipt_sha256": "a4e4dac4ae433a499e54d24ae8f9c621a6f6c122ca63ff395e3d3cfda72a9b4d"
+    }
+  ]
+}

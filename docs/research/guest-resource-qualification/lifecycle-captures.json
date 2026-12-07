@@ -1,0 +1,22 @@
+{
+  "baseline": "ef6d7d05827c402c8f3d281df5b24575ee06d2f6",
+  "captures": [
+    {
+      "name": "lifecycle-release",
+      "outcome": "passed",
+      "profile": "release",
+      "receipt": "evidence/lifecycle-release.json",
+      "receipt_sha256": "72034a5f7475ab5f04738831666bf73b4b815468e7a8716cf6300cc5ec64ea4a",
+      "source_revision": "757d94396132aa2e3ddf1b669ed12c7ffd48bc53"
+    },
+    {
+      "name": "lifecycle-sanitize",
+      "outcome": "passed",
+      "profile": "sanitize",
+      "receipt": "evidence/lifecycle-sanitize.json",
+      "receipt_sha256": "b7c18c7a8f1c589e5e1ba7bdfe393f1937932f0026b1142ce4b28008867cb530",
+      "source_revision": "757d94396132aa2e3ddf1b669ed12c7ffd48bc53"
+    }
+  ],
+  "schema": "forge.guest-resource-lifecycle-captures.v1"
+}

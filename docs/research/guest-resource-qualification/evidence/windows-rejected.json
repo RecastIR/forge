@@ -1,0 +1,66 @@
+{
+  "audited_baseline": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+  "commands": [],
+  "committed_source": false,
+  "dirty_source_files": [
+    "docs\\research\\guest-resource-qualification\\capture.py",
+    "docs\\research\\guest-resource-qualification\\windows.c",
+    "docs\\research\\guest-resource-qualification\\posix.c",
+    "docs\\research\\guest-resource-qualification\\retention.cpp",
+    "docs/research/evidence_revisions.py",
+    "docs/research/runtime-component-sourcing/windows_reference.py"
+  ],
+  "error": "RuntimeError: producer files differ from HEAD; commit before qualification",
+  "expected_source_revision": "a253aa7c2a7edff1034f9cfa3c9f3b1e698efb55",
+  "finished_utc": "2026-12-07T20:17:02.196390+00:00",
+  "host": {
+    "machine": "AMD64",
+    "pointer_bytes": 8,
+    "python": "3.12.10",
+    "release": "2022Server",
+    "sdk": "10.0.26100.0\\",
+    "system": "Windows",
+    "vc_tools": "14.44.35207",
+    "version": "10.0.20348",
+    "windows": {
+      "build": 20348,
+      "edition_registry": {
+        "CurrentBuildNumber": "20348",
+        "EditionID": "ServerDatacenter",
+        "InstallationType": "Server",
+        "ProductName": "Windows Server 2022 Datacenter",
+        "UBR": 5870
+      },
+      "major": 10,
+      "minor": 0,
+      "product_type": 3,
+      "runner_image": "win22",
+      "runner_image_version": "20261129.381.1"
+    }
+  },
+  "hosted": {
+    "GITHUB_JOB": "windows",
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "47909504248",
+    "GITHUB_SHA": "f93c60d2ec26f27543ee0e6a4a99bd9ce65f2c49",
+    "ImageOS": "win22",
+    "ImageVersion": "20261129.381.1",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_OS": "Windows"
+  },
+  "sanitized": false,
+  "schema": "forge.guest-resource-qualification.v1",
+  "scope": "standalone native mechanism and lifetime model; not Forge execution",
+  "source_files": {
+    "docs/research/evidence_revisions.py": "f2323e09dd5aad1f2194f18932fbc25b75cf00a8f7e21741f59fed83d092a5bd",
+    "docs/research/runtime-component-sourcing/windows_reference.py": "72caaf5d9fcf11b8313204b8989cb7ca12df335386cb46796dcea787cf9f9bc3",
+    "docs\\research\\guest-resource-qualification\\capture.py": "8121504e4412a7444f1bf9978587f71095cb190df426b987da867df2052e3732",
+    "docs\\research\\guest-resource-qualification\\posix.c": "04f8ce0abbf6edbb3051e5410daa6bbcbd2358a7a95babf39e3d64e29444937d",
+    "docs\\research\\guest-resource-qualification\\retention.cpp": "105d3e26da493491c82505d2a8db91ec3769941a8e75d7dac515c91068d030e5",
+    "docs\\research\\guest-resource-qualification\\windows.c": "b441fd8281c75b0b822a2c9bcaa273367debeb2e8701295fe1c9aa687e12f5cd"
+  },
+  "source_revision": "a253aa7c2a7edff1034f9cfa3c9f3b1e698efb55",
+  "started_utc": "2026-12-07T20:17:01.523429+00:00",
+  "status": "failed"
+}

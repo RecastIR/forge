@@ -1,0 +1,576 @@
+{
+  "baseline": "ef6d7d05827c402c8f3d281df5b24575ee06d2f6",
+  "binary": {
+    "bytes": 281392,
+    "sha256": "05c717898a18aa0e1b930d049a51c88dd005cf06c98831128502e00aabb2adf3"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/c++",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge",
+      "elapsed_seconds": 0.0017746500016073696,
+      "environment": {},
+      "exit_code": 0,
+      "label": "compiler",
+      "stderr": "",
+      "stdout": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wconversion",
+        "-g",
+        "-pthread",
+        "-O2",
+        "/workspace/scratch/f229b9fc7f0a/forge/docs/research/guest-resource-qualification/lifecycle.cpp",
+        "-o",
+        "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a1-lifecycle-release/lifecycle"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a1-lifecycle-release",
+      "elapsed_seconds": 1.9788291810000374,
+      "environment": {},
+      "exit_code": 0,
+      "label": "compile",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a1-lifecycle-release/lifecycle"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a1-lifecycle-release",
+      "elapsed_seconds": 0.003207780999218812,
+      "environment": {},
+      "exit_code": 0,
+      "label": "execute",
+      "stderr": "",
+      "stdout": "{\"id\":\"IO-L01\",\"name\":\"lifecycle-duplicate-before-cleanup\",\"passed\":true,\"facts\":{\"published\":true,\"rejected\":false,\"cleanup_deferred\":false,\"storage_alive_after_cleanup\":false,\"unsafe_publication_observed\":false,\"second_settlement_rejected\":true,\"cleanup_count\":1,\"destruction_count\":1,\"weak_expired\":true},\"trace\":[[\"create\",1,0,false],[\"reserve\",1,1,false],[\"publish\",2,1,false],[\"commit\",2,0,false],[\"close-source\",1,0,false],[\"close-target\",0,0,false],[\"cleanup\",0,0,true],[\"destroy\",0,0,true]]}\n{\"id\":\"IO-L02\",\"name\":\"lifecycle-failed-publication-source-live\",\"passed\":true,\"facts\":{\"published\":false,\"rejected\":true,\"cleanup_deferred\":false,\"storage_alive_after_cleanup\":false,\"unsafe_publication_observed\":false,\"second_settlement_rejected\":true,\"cleanup_count\":1,\"destruction_count\":1,\"weak_expired\":true},\"trace\":[[\"create\",1,0,false],[\"reserve\",1,1,false],[\"reject-publication\",1,1,false],[\"rollback\",1,0,false],[\"close-source\",0,0,false],[\"cleanup\",0,0,true],[\"destroy\",0,0,true]]}\n{\"id\":\"IO-L03\",\"name\":\"lifecycle-close-during-admitted-duplicate\",\"passed\":true,\"facts\":{\"published\":true,\"rejected\":false,\"cleanup_deferred\":true,\"storage_alive_after_cleanup\":false,\"unsafe_publication_observed\":false,\"second_settlement_rejected\":true,\"cleanup_count\":1,\"destruction_count\":1,\"weak_expired\":true},\"trace\":[[\"create\",1,0,false],[\"reserve\",1,1,false],[\"close-source\",0,1,false],[\"publish\",1,1,false],[\"commit\",1,0,false],[\"close-target\",0,0,false],[\"cleanup\",0,0,true],[\"destroy\",0,0,true]]}\n{\"id\":\"IO-L04\",\"name\":\"lifecycle-failed-publication-source-closed\",\"passed\":true,\"facts\":{\"published\":false,\"rejected\":true,\"cleanup_deferred\":true,\"storage_alive_after_cleanup\":false,\"unsafe_publication_observed\":false,\"second_settlement_rejected\":true,\"cleanup_count\":1,\"destruction_count\":1,\"weak_expired\":true},\"trace\":[[\"create\",1,0,false],[\"reserve\",1,1,false],[\"close-source\",0,1,false],[\"reject-publication\",0,1,false],[\"rollback\",0,0,false],[\"cleanup\",0,0,true],[\"destroy\",0,0,true]]}\n{\"id\":\"IO-L05\",\"name\":\"lifecycle-storage-without-authority\",\"passed\":true,\"facts\":{\"published\":false,\"rejected\":true,\"cleanup_deferred\":false,\"storage_alive_after_cleanup\":true,\"unsafe_publication_observed\":false,\"second_settlement_rejected\":false,\"cleanup_count\":1,\"destruction_count\":1,\"weak_expired\":true},\"trace\":[[\"create\",1,0,false],[\"retain-storage\",1,0,false],[\"close-source\",0,0,false],[\"cleanup\",0,0,true],[\"reject-no-reservation\",0,0,true],[\"destroy\",0,0,true]]}\n{\"id\":\"IO-L06\",\"name\":\"lifecycle-storage-only-negative-control\",\"passed\":true,\"facts\":{\"published\":true,\"rejected\":false,\"cleanup_deferred\":false,\"storage_alive_after_cleanup\":true,\"unsafe_publication_observed\":true,\"second_settlement_rejected\":false,\"cleanup_count\":1,\"destruction_count\":1,\"weak_expired\":true},\"trace\":[[\"create\",1,0,false],[\"retain-storage\",1,0,false],[\"close-source\",0,0,false],[\"cleanup\",0,0,true],[\"unsafe-publish\",1,0,true],[\"close-target\",0,0,true],[\"destroy\",0,0,true]]}\n{\"id\":\"IO-L07\",\"name\":\"lifecycle-abandoned-reservation\",\"passed\":true,\"facts\":{\"published\":false,\"rejected\":false,\"cleanup_deferred\":true,\"storage_alive_after_cleanup\":false,\"unsafe_publication_observed\":false,\"second_settlement_rejected\":true,\"cleanup_count\":1,\"destruction_count\":1,\"weak_expired\":true},\"trace\":[[\"create\",1,0,false],[\"reserve\",1,1,false],[\"close-source\",0,1,false],[\"rollback\",0,0,false],[\"cleanup\",0,0,true],[\"destroy\",0,0,true]]}\n{\"id\":\"IO-L08\",\"name\":\"lifecycle-target-retirement-rejects-publication\",\"passed\":true,\"facts\":{\"published\":false,\"rejected\":true,\"cleanup_deferred\":true,\"storage_alive_after_cleanup\":false,\"unsafe_publication_observed\":false,\"second_settlement_rejected\":true,\"cleanup_count\":1,\"destruction_count\":1,\"weak_expired\":true},\"trace\":[[\"create\",1,0,false],[\"reserve\",1,1,false],[\"stop-admission\",1,1,false],[\"close-source\",0,1,false],[\"reject-target-retired\",0,1,false],[\"rollback\",0,0,false],[\"cleanup\",0,0,true],[\"destroy\",0,0,true]]}\n",
+      "timeout_seconds": 30
+    }
+  ],
+  "committed_source": true,
+  "dirty_source_files": [],
+  "expected_source_revision": "757d94396132aa2e3ddf1b669ed12c7ffd48bc53",
+  "finished_utc": "2026-12-07T21:46:13.807966+00:00",
+  "host": {
+    "machine": "x86_64",
+    "pointer_bytes": 8,
+    "python": "3.12.16",
+    "release": "6.18.64",
+    "system": "Linux",
+    "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026"
+  },
+  "instrumented_scope": "none",
+  "leak_sanitizer_disabled": false,
+  "observations": [
+    {
+      "facts": {
+        "cleanup_count": 1,
+        "cleanup_deferred": false,
+        "destruction_count": 1,
+        "published": true,
+        "rejected": false,
+        "second_settlement_rejected": true,
+        "storage_alive_after_cleanup": false,
+        "unsafe_publication_observed": false,
+        "weak_expired": true
+      },
+      "id": "IO-L01",
+      "name": "lifecycle-duplicate-before-cleanup",
+      "passed": true,
+      "trace": [
+        [
+          "create",
+          1,
+          0,
+          false
+        ],
+        [
+          "reserve",
+          1,
+          1,
+          false
+        ],
+        [
+          "publish",
+          2,
+          1,
+          false
+        ],
+        [
+          "commit",
+          2,
+          0,
+          false
+        ],
+        [
+          "close-source",
+          1,
+          0,
+          false
+        ],
+        [
+          "close-target",
+          0,
+          0,
+          false
+        ],
+        [
+          "cleanup",
+          0,
+          0,
+          true
+        ],
+        [
+          "destroy",
+          0,
+          0,
+          true
+        ]
+      ]
+    },
+    {
+      "facts": {
+        "cleanup_count": 1,
+        "cleanup_deferred": false,
+        "destruction_count": 1,
+        "published": false,
+        "rejected": true,
+        "second_settlement_rejected": true,
+        "storage_alive_after_cleanup": false,
+        "unsafe_publication_observed": false,
+        "weak_expired": true
+      },
+      "id": "IO-L02",
+      "name": "lifecycle-failed-publication-source-live",
+      "passed": true,
+      "trace": [
+        [
+          "create",
+          1,
+          0,
+          false
+        ],
+        [
+          "reserve",
+          1,
+          1,
+          false
+        ],
+        [
+          "reject-publication",
+          1,
+          1,
+          false
+        ],
+        [
+          "rollback",
+          1,
+          0,
+          false
+        ],
+        [
+          "close-source",
+          0,
+          0,
+          false
+        ],
+        [
+          "cleanup",
+          0,
+          0,
+          true
+        ],
+        [
+          "destroy",
+          0,
+          0,
+          true
+        ]
+      ]
+    },
+    {
+      "facts": {
+        "cleanup_count": 1,
+        "cleanup_deferred": true,
+        "destruction_count": 1,
+        "published": true,
+        "rejected": false,
+        "second_settlement_rejected": true,
+        "storage_alive_after_cleanup": false,
+        "unsafe_publication_observed": false,
+        "weak_expired": true
+      },
+      "id": "IO-L03",
+      "name": "lifecycle-close-during-admitted-duplicate",
+      "passed": true,
+      "trace": [
+        [
+          "create",
+          1,
+          0,
+          false
+        ],
+        [
+          "reserve",
+          1,
+          1,
+          false
+        ],
+        [
+          "close-source",
+          0,
+          1,
+          false
+        ],
+        [
+          "publish",
+          1,
+          1,
+          false
+        ],
+        [
+          "commit",
+          1,
+          0,
+          false
+        ],
+        [
+          "close-target",
+          0,
+          0,
+          false
+        ],
+        [
+          "cleanup",
+          0,
+          0,
+          true
+        ],
+        [
+          "destroy",
+          0,
+          0,
+          true
+        ]
+      ]
+    },
+    {
+      "facts": {
+        "cleanup_count": 1,
+        "cleanup_deferred": true,
+        "destruction_count": 1,
+        "published": false,
+        "rejected": true,
+        "second_settlement_rejected": true,
+        "storage_alive_after_cleanup": false,
+        "unsafe_publication_observed": false,
+        "weak_expired": true
+      },
+      "id": "IO-L04",
+      "name": "lifecycle-failed-publication-source-closed",
+      "passed": true,
+      "trace": [
+        [
+          "create",
+          1,
+          0,
+          false
+        ],
+        [
+          "reserve",
+          1,
+          1,
+          false
+        ],
+        [
+          "close-source",
+          0,
+          1,
+          false
+        ],
+        [
+          "reject-publication",
+          0,
+          1,
+          false
+        ],
+        [
+          "rollback",
+          0,
+          0,
+          false
+        ],
+        [
+          "cleanup",
+          0,
+          0,
+          true
+        ],
+        [
+          "destroy",
+          0,
+          0,
+          true
+        ]
+      ]
+    },
+    {
+      "facts": {
+        "cleanup_count": 1,
+        "cleanup_deferred": false,
+        "destruction_count": 1,
+        "published": false,
+        "rejected": true,
+        "second_settlement_rejected": false,
+        "storage_alive_after_cleanup": true,
+        "unsafe_publication_observed": false,
+        "weak_expired": true
+      },
+      "id": "IO-L05",
+      "name": "lifecycle-storage-without-authority",
+      "passed": true,
+      "trace": [
+        [
+          "create",
+          1,
+          0,
+          false
+        ],
+        [
+          "retain-storage",
+          1,
+          0,
+          false
+        ],
+        [
+          "close-source",
+          0,
+          0,
+          false
+        ],
+        [
+          "cleanup",
+          0,
+          0,
+          true
+        ],
+        [
+          "reject-no-reservation",
+          0,
+          0,
+          true
+        ],
+        [
+          "destroy",
+          0,
+          0,
+          true
+        ]
+      ]
+    },
+    {
+      "facts": {
+        "cleanup_count": 1,
+        "cleanup_deferred": false,
+        "destruction_count": 1,
+        "published": true,
+        "rejected": false,
+        "second_settlement_rejected": false,
+        "storage_alive_after_cleanup": true,
+        "unsafe_publication_observed": true,
+        "weak_expired": true
+      },
+      "id": "IO-L06",
+      "name": "lifecycle-storage-only-negative-control",
+      "passed": true,
+      "trace": [
+        [
+          "create",
+          1,
+          0,
+          false
+        ],
+        [
+          "retain-storage",
+          1,
+          0,
+          false
+        ],
+        [
+          "close-source",
+          0,
+          0,
+          false
+        ],
+        [
+          "cleanup",
+          0,
+          0,
+          true
+        ],
+        [
+          "unsafe-publish",
+          1,
+          0,
+          true
+        ],
+        [
+          "close-target",
+          0,
+          0,
+          true
+        ],
+        [
+          "destroy",
+          0,
+          0,
+          true
+        ]
+      ]
+    },
+    {
+      "facts": {
+        "cleanup_count": 1,
+        "cleanup_deferred": true,
+        "destruction_count": 1,
+        "published": false,
+        "rejected": false,
+        "second_settlement_rejected": true,
+        "storage_alive_after_cleanup": false,
+        "unsafe_publication_observed": false,
+        "weak_expired": true
+      },
+      "id": "IO-L07",
+      "name": "lifecycle-abandoned-reservation",
+      "passed": true,
+      "trace": [
+        [
+          "create",
+          1,
+          0,
+          false
+        ],
+        [
+          "reserve",
+          1,
+          1,
+          false
+        ],
+        [
+          "close-source",
+          0,
+          1,
+          false
+        ],
+        [
+          "rollback",
+          0,
+          0,
+          false
+        ],
+        [
+          "cleanup",
+          0,
+          0,
+          true
+        ],
+        [
+          "destroy",
+          0,
+          0,
+          true
+        ]
+      ]
+    },
+    {
+      "facts": {
+        "cleanup_count": 1,
+        "cleanup_deferred": true,
+        "destruction_count": 1,
+        "published": false,
+        "rejected": true,
+        "second_settlement_rejected": true,
+        "storage_alive_after_cleanup": false,
+        "unsafe_publication_observed": false,
+        "weak_expired": true
+      },
+      "id": "IO-L08",
+      "name": "lifecycle-target-retirement-rejects-publication",
+      "passed": true,
+      "trace": [
+        [
+          "create",
+          1,
+          0,
+          false
+        ],
+        [
+          "reserve",
+          1,
+          1,
+          false
+        ],
+        [
+          "stop-admission",
+          1,
+          1,
+          false
+        ],
+        [
+          "close-source",
+          0,
+          1,
+          false
+        ],
+        [
+          "reject-target-retired",
+          0,
+          1,
+          false
+        ],
+        [
+          "rollback",
+          0,
+          0,
+          false
+        ],
+        [
+          "cleanup",
+          0,
+          0,
+          true
+        ],
+        [
+          "destroy",
+          0,
+          0,
+          true
+        ]
+      ]
+    }
+  ],
+  "output_directory": "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a1-lifecycle-release",
+  "profile": "release",
+  "sanitizer_options": {},
+  "schema": "forge.guest-resource-lifecycle.v1",
+  "scope": "Independent candidate lifecycle mechanics; not Forge execution or native API race behavior",
+  "source_files": {
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "docs/research/guest-resource-qualification/lifecycle.cpp": "9d53df2531c74e18473cfe0141402e52d83ec74a140616999606249ba2aafa7e",
+    "docs/research/guest-resource-qualification/lifecycle.py": "1706fb8b82a6384fa32a0da1a7580b1ace474199e586622e661fa6fcc42beee5"
+  },
+  "source_revision": "757d94396132aa2e3ddf1b669ed12c7ffd48bc53",
+  "source_root": "/workspace/scratch/f229b9fc7f0a/forge",
+  "started_utc": "2026-12-07T21:46:11.771586+00:00",
+  "status": "passed"
+}
