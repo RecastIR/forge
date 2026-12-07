@@ -296,10 +296,14 @@ namespace forge::runtime {
         return privateExtent(space, image, page, staged).has_value();
     }
 
+    const Allocation *queryImage(const AddressSpace &space, uint64_t address) {
+        return describedImage(space, address & ~guestPageMask);
+    }
+
     std::optional<ImageRegion> queryImageRegion(const AddressSpace &space, uint64_t address,
                                                 const StagedRealization *probe) {
         const auto page = address & ~guestPageMask;
-        const auto *image = describedImage(space, page);
+        const auto *image = queryImage(space, page);
 
         if (!image) {
             return {};

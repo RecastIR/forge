@@ -989,29 +989,130 @@ namespace {
     }
 
     // An unsupported output byte inside the result keeps its result when staging the probed
-    // first page could not allocate.
+    // first page could not allocate. The header page target is described the same with or
+    // without staged realization. The page 1 target shares the probed page, and its
+    // description is supported either way.
     void resultBytesPrecedence(forge_rt_execution *execution) {
+        using forge::runtime::PageAccess;
         auto *instance = execution->instance;
         const auto thread = execution->thread;
+        const auto &space = instance->addressSpace;
         constexpr auto output = trimmedTail - 16;
+        constexpr forge_rt_memory_fault untouched{0xfeedface, 0x5a5a, 0xa5a5};
+        const auto header = forge::runtime::queryImageRegion(space, imageBase);
+        REQUIRE(header && header->access == PageAccess::ReadOnly);
         REQUIRE(forge_rt_set_last_error(instance, thread, 73) == FORGE_RT_OK);
         const auto before = memoryState(*instance);
-
-        for (const bool rejected : {false, true}) {
-            uint64_t result = UINT64_MAX;
-            forge_rt_memory_fault fault{};
+        uint64_t result = UINT64_MAX;
+        forge_rt_memory_fault fault = untouched;
+        const auto query = [&](uint64_t target, uint64_t destination, bool rejected) {
+            result = UINT64_MAX;
+            fault = untouched;
             rejectAllocations = rejected;
-            const auto status = forge_rt_virtual_query(instance, thread, imageBase + page, output,
-                                                       48, &result, &fault);
+            const auto status =
+                forge_rt_virtual_query(instance, thread, target, destination, 48, &result, &fault);
             rejectAllocations = false;
-            REQUIRE(status == FORGE_RT_UNSUPPORTED_MEMORY_QUERY && result == UINT64_MAX);
+            return status;
+        };
+        const auto lastError = [&] {
             uint32_t error{};
-            REQUIRE(forge_rt_get_last_error(instance, thread, &error) == FORGE_RT_OK &&
-                    error == 73);
-            REQUIRE(memoryState(*instance) == before &&
-                    pristine(guestBytes<16>(execution, output)));
+            REQUIRE(forge_rt_get_last_error(instance, thread, &error) == FORGE_RT_OK);
+            return error;
+        };
+
+        for (const auto target : {imageBase, imageBase + page}) {
+            for (const bool rejected : {false, true}) {
+                REQUIRE(query(target, output, rejected) == FORGE_RT_UNSUPPORTED_MEMORY_QUERY);
+                REQUIRE(result == UINT64_MAX && sameFault(fault, untouched) && lastError() == 73);
+                REQUIRE(memoryState(*instance) == before &&
+                        pristine(guestBytes<16>(execution, output)));
+            }
         }
 
+        // Inside the row, the same page probe stages a realization. Rejecting its allocation
+        // is ordinary exhaustion and changes nothing. The uninjected query succeeds.
+        constexpr auto lent = imageBase + page;
+        REQUIRE(query(imageBase, lent, true) == FORGE_RT_RESOURCE_EXHAUSTED);
+        REQUIRE(result == UINT64_MAX && sameFault(fault, untouched) && lastError() == 73);
+        REQUIRE(memoryState(*instance) == before && pristine(guestBytes<48>(execution, lent)));
+
+        REQUIRE(query(imageBase, lent, false) == FORGE_RT_OK && result == 48);
+        REQUIRE(sameFault(fault, untouched) && lastError() == 73);
+        const auto bytes = guestBytes<48>(execution, lent);
+        uint64_t base{}, size{};
+        uint32_t protection{};
+        std::memcpy(&base, bytes.data(), 8);
+        std::memcpy(&size, bytes.data() + 24, 8);
+        std::memcpy(&protection, bytes.data() + 36, 4);
+        REQUIRE(base == imageBase && size == page && protection == 2);
+        auto expected = before;
+        // Only the row's bytes are lent, so only they are realized.
+        expected.realized = {{space.backings().front().id.value, 0, page - 32 - 1}};
+        REQUIRE(memoryState(*instance) == expected);
+        returnToHost(execution);
+    }
+
+    // The image starts one page above the heap hint, with a writable first page. A heap block
+    // that stops 32 bytes before its page end ends 48 result bytes in vacant memory. A longer
+    // query length carries the probe on to the image's first page, which it stages.
+    constexpr uint64_t adjacentImage = 0x11000;
+
+    void nonImageOutputPrecedence(forge_rt_execution *execution) {
+        using forge::runtime::PageAccess;
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        const auto &space = instance->addressSpace;
+        uint64_t heap{};
+        REQUIRE(forge_rt_msvcrt_calloc(instance, thread, 1, page - 32, &heap) == FORGE_RT_OK);
+        REQUIRE(heap + page == adjacentImage);
+        const auto first = forge::runtime::queryImageRegion(space, adjacentImage);
+        REQUIRE(first && first->access == PageAccess::ImageCopy);
+
+        const auto output = heap + page - 48;
+        constexpr forge_rt_memory_fault untouched{0xfeedface, 0x5a5a, 0xa5a5};
+        REQUIRE(forge_rt_set_last_error(instance, thread, 73) == FORGE_RT_OK);
+        const auto before = memoryState(*instance);
+        uint64_t result = UINT64_MAX;
+        forge_rt_memory_fault fault = untouched;
+        const auto query = [&](uint64_t target, bool rejected) {
+            result = UINT64_MAX;
+            fault = untouched;
+            rejectAllocations = rejected;
+            const auto status =
+                forge_rt_virtual_query(instance, thread, target, output, 64, &result, &fault);
+            rejectAllocations = false;
+            return status;
+        };
+        const auto unchanged = [&] {
+            uint32_t error{};
+            REQUIRE(forge_rt_get_last_error(instance, thread, &error) == FORGE_RT_OK);
+            const auto lent = guestBytes<16>(execution, output);
+            return result == UINT64_MAX && error == 73 && memoryState(*instance) == before &&
+                   std::ranges::all_of(lent, [](auto byte) { return byte == 0; }) &&
+                   pristine(guestBytes<48>(execution, adjacentImage));
+        };
+
+        // A heap target has no image description that any realization could supply. Its
+        // unsupported result precedes the distinct output fault, and staging the probe.
+        for (const bool rejected : {false, true}) {
+            REQUIRE(query(heap, rejected) == FORGE_RT_UNSUPPORTED_MEMORY_QUERY);
+            REQUIRE(sameFault(fault, untouched) && unchanged());
+        }
+
+        // An image target is supported, so the output fault is reported. Whether an image
+        // description is supported can depend on the staged probe, so the call still stages
+        // before deciding. Under allocation failure it then reports exhaustion, as MEM.2a.4
+        // exit evidence 9 records. Either outcome publishes nothing.
+        constexpr auto target = adjacentImage + 2 * page;
+        REQUIRE(query(target, false) == FORGE_RT_GUEST_FAULT);
+        const forge_rt_memory_fault ordinary{heap + page - 32, FORGE_RT_WRITE,
+                                             FORGE_RT_FAULT_UNMAPPED};
+        REQUIRE(sameFault(fault, ordinary) && unchanged());
+
+        const auto rejected = query(target, true);
+        REQUIRE(rejected == FORGE_RT_RESOURCE_EXHAUSTED ||
+                (rejected == FORGE_RT_GUEST_FAULT && sameFault(fault, ordinary)));
+        REQUIRE(unchanged());
         returnToHost(execution);
     }
 
@@ -1322,6 +1423,7 @@ int main() {
     runPrecedenceImage(mainArgsPrecedence);
     runPrecedenceImage(probePrecedence);
     runTrimmedImage(resultBytesPrecedence);
+    checkProtectionAllocation(nonImageOutputPrecedence, adjacentImage);
     checkMixedOmittedQuery();
 
     // Failed publications consume no identity and move no heap placement.

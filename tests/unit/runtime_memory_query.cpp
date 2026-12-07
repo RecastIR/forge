@@ -246,6 +246,9 @@ namespace {
         // result still needs 48 writable bytes and cannot publish a prefix.
         CHECK(query.call(base, heap) == FORGE_RT_GUEST_FAULT);
         CHECK(query.fault.address == heap + 32 && query.read<uint64_t>(heap) == 0);
+        // An unsupported target takes precedence over that distinct output fault.
+        CHECK(query.call(command, heap) == FORGE_RT_UNSUPPORTED_MEMORY_QUERY);
+        CHECK(query.read<uint64_t>(heap) == 0);
         CHECK(forge_rt_msvcrt_free(active.instance, active.thread, heap) == FORGE_RT_OK);
     }
 

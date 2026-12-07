@@ -71,6 +71,10 @@ namespace forge::runtime {
     std::optional<ImageRegion> queryImageRegion(const AddressSpace &space, uint64_t address,
                                                 const StagedRealization *probe = nullptr);
 
+    // The image that queryImageRegion would describe at this address, if any. It depends only
+    // on published allocations, so no realization, staged or published, changes it.
+    const Allocation *queryImage(const AddressSpace &space, uint64_t address);
+
     bool unavailableQueryOutput(const AddressSpace &space, const Thread &active, uint64_t address);
 
     // A page-start probe beyond the result bytes may realize an omitted writable

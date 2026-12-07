@@ -104,10 +104,20 @@ namespace {
             return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
         }
 
+        // A target outside every describable Windows user image is unsupported whatever the
+        // probe realizes, so it too is decided before staging. An embedder can reserve guest
+        // VAs that cannot hold such an image. Only the description of a target inside one can
+        // depend on the staged probe.
+        const auto *image = queryImage(owner.addressSpace, address);
+
+        if (!image || image->base < lowestUser || image->base + (image->size - 1) > highestUser) {
+            return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
+        }
+
         stageProbe(owner, thread, write, length, checked, probe);
         const auto region = queryImageRegion(owner.addressSpace, address, &probe);
-        // An embedder can reserve guest VAs that cannot hold a Windows user image.
-        if (!region || region->allocation < lowestUser || region->allocationLast > highestUser) {
+
+        if (!region) {
             return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
         }
 
