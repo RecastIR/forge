@@ -1,7 +1,9 @@
 {
   "windows": {
     "positive": {
+      "outcome": "exit",
       "status": "0x2a",
+      "fixture_output": true,
       "observation_written": true,
       "storage": {
         "sum": 42,
@@ -19,7 +21,9 @@
         "provider_self_is_import_function": true
       },
       "loader": {
+        "outcome": "exit",
         "status": "0x2a",
+        "fixture_output": true,
         "relations": {
           "application_at_preferred_base": true,
           "provider_bases_agree": true,
@@ -32,11 +36,14 @@
         "agreement": {
           "application_matches_report": true,
           "provider_matches_report": true
-        }
+        },
+        "malformed_output": false
       }
     },
     "decoy-pointer": {
+      "outcome": "exit",
       "status": "0xa",
+      "fixture_output": true,
       "observation_written": true,
       "storage": null,
       "stderr_bytes": 0,
@@ -51,7 +58,9 @@
         "provider_self_is_import_function": true
       },
       "loader": {
+        "outcome": "exit",
         "status": "0xa",
+        "fixture_output": true,
         "relations": {
           "application_at_preferred_base": true,
           "provider_bases_agree": true,
@@ -64,11 +73,14 @@
         "agreement": {
           "application_matches_report": true,
           "provider_matches_report": true
-        }
+        },
+        "malformed_output": false
       }
     },
     "decoy-self": {
+      "outcome": "exit",
       "status": "0xb",
+      "fixture_output": true,
       "observation_written": true,
       "storage": null,
       "stderr_bytes": 0,
@@ -83,7 +95,9 @@
         "provider_self_is_import_function": false
       },
       "loader": {
+        "outcome": "exit",
         "status": "0xb",
+        "fixture_output": true,
         "relations": {
           "application_at_preferred_base": true,
           "provider_bases_agree": true,
@@ -96,35 +110,48 @@
         "agreement": {
           "application_matches_report": true,
           "provider_matches_report": true
-        }
+        },
+        "malformed_output": false
       }
     },
     "missing-export": {
+      "outcome": "exit",
       "status": "0xc0000139",
+      "fixture_output": false,
       "observation_written": false,
       "storage": null,
       "loader": {
+        "outcome": "exit",
         "status": "0xc0000139",
+        "fixture_output": false,
         "relations": {},
         "agreement": {}
       }
     },
     "stripped-relocations": {
+      "outcome": "exit",
       "status": "0xc0000018",
+      "fixture_output": false,
       "observation_written": false,
       "storage": null,
       "loader": {
+        "outcome": "exit",
         "status": "0xc0000018",
+        "fixture_output": false,
         "relations": {},
         "agreement": {}
       }
     },
     "arm64": {
+      "outcome": "exit",
       "status": "0xc000007b",
+      "fixture_output": false,
       "observation_written": false,
       "storage": null,
       "loader": {
+        "outcome": "exit",
         "status": "0xc000007b",
+        "fixture_output": false,
         "relations": {},
         "agreement": {}
       }
@@ -132,7 +159,9 @@
   },
   "wine": {
     "positive": {
+      "outcome": "exit",
       "status": "0x2a",
+      "fixture_output": true,
       "observation_written": true,
       "storage": {
         "sum": 42,
@@ -150,7 +179,9 @@
         "provider_self_is_import_function": true
       },
       "loader": {
+        "outcome": "exit",
         "status": "0x2a",
+        "fixture_output": true,
         "relations": {
           "application_at_preferred_base": true,
           "provider_bases_agree": true,
@@ -163,11 +194,14 @@
         "agreement": {
           "application_matches_report": true,
           "provider_matches_report": true
-        }
+        },
+        "malformed_output": false
       }
     },
     "decoy-pointer": {
+      "outcome": "exit",
       "status": "0xa",
+      "fixture_output": true,
       "observation_written": true,
       "storage": null,
       "stderr_bytes": 0,
@@ -182,7 +216,9 @@
         "provider_self_is_import_function": true
       },
       "loader": {
+        "outcome": "exit",
         "status": "0xa",
+        "fixture_output": true,
         "relations": {
           "application_at_preferred_base": true,
           "provider_bases_agree": true,
@@ -195,11 +231,14 @@
         "agreement": {
           "application_matches_report": true,
           "provider_matches_report": true
-        }
+        },
+        "malformed_output": false
       }
     },
     "decoy-self": {
+      "outcome": "exit",
       "status": "0xb",
+      "fixture_output": true,
       "observation_written": true,
       "storage": null,
       "stderr_bytes": 0,
@@ -214,7 +253,9 @@
         "provider_self_is_import_function": false
       },
       "loader": {
+        "outcome": "exit",
         "status": "0xb",
+        "fixture_output": true,
         "relations": {
           "application_at_preferred_base": true,
           "provider_bases_agree": true,
@@ -227,36 +268,49 @@
         "agreement": {
           "application_matches_report": true,
           "provider_matches_report": true
-        }
+        },
+        "malformed_output": false
       }
     },
     "missing-export": {
+      "outcome": "exit",
       "status": "0x80000100",
+      "fixture_output": false,
       "observation_written": false,
       "storage": null,
       "wine_stub": "forgeprovider.dll.provider_ref",
       "loader": {
+        "outcome": "exit",
         "status": "0x80000100",
+        "fixture_output": false,
         "relations": {},
         "agreement": {}
       }
     },
     "stripped-relocations": {
+      "outcome": "loader",
       "status": "0xc0000135",
+      "fixture_output": false,
       "observation_written": false,
       "storage": null,
       "loader": {
+        "outcome": "loader",
         "status": "0xc0000135",
+        "fixture_output": false,
         "relations": {},
         "agreement": {}
       }
     },
     "arm64": {
+      "outcome": "loader",
       "status": "0xc0000135",
+      "fixture_output": false,
       "observation_written": false,
       "storage": null,
       "loader": {
+        "outcome": "loader",
         "status": "0xc0000135",
+        "fixture_output": false,
         "relations": {},
         "agreement": {}
       }

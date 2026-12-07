@@ -11,10 +11,18 @@ events on Windows, Wine's loaddll trace channel on Wine. Every address relation 
 checked within one run. Absolute addresses are recorded and never compared across
 runs or environments.
 
+Each run is classified from its raw streams, which the receipt keeps when they fit the
+protocol's stream limit. A run has a confirmed outcome only when the observer itself
+reported one: a target exit status, or, on Wine, the capture parent's report that the
+target ended in its loader before the parent's loader breakpoint. Anything else is an
+incomplete observation and fails the fixture requirements.
+
 Usage: provider_pair.py FIXTURE_DIR OUTPUT_DIR [--capture]. FORGE_WINE selects Wine.
---capture writes the observations without comparing them to provider-pair.json.
+--capture writes the observations without comparing them to provider-pair.json. The
+fixture requirements are still applied, and a violation still fails.
 """
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -26,12 +34,14 @@ import struct
 import subprocess
 import tempfile
 
-from crt_streams import launch, producer_inputs
+from crt_streams import CaptureParentFailure, launch, producer_inputs
+from protocol import STREAM_LIMIT
 
 HERE = Path(__file__).resolve().parent
 APPLICATION = "provider-app.exe"
 LIBRARY = "ForgeProvider.dll"
 FACTS = "provider-pair.json"
+SCHEMA_VERSION = 2
 # Statuses written by provider-app.exe. See tests/fixtures/provider-app.s.
 STATUSES = {42: "passed", 10: "pointer identity", 11: "function identity", 12: "provider_add result",
             13: "shared storage read", 20: "observation write"}
@@ -43,11 +53,20 @@ CASES = {
     "stripped-relocations": ("provider-fixed.dll", "loader"),
     "arm64": ("provider-arm64.dll", "loader"),
 }
+# Every fixture record starts with this versioned marker. It is not a file or test name.
+MARKER = b"provider-pair/1"
 ADDRESS = re.compile(rb"provider-pair/1 app=([0-9a-f]{16}) total=([0-9a-f]{16}) ref=([0-9a-f]{16}) "
                      rb"add=([0-9a-f]{16}) self=([0-9a-f]{16})\n")
 STORAGE = re.compile(rb"provider-pair/1 sum=([0-9a-f]{8}) read=([0-9a-f]{8})\n")
+CONFIRMED = ("exit", "loader")
 WINE_LOADED = re.compile(r'Loaded L"([^"]+)" at ([0-9A-Fa-f]+): (\w+)')
-NTSTATUS = re.compile(rb"\(0x([0-9a-f]{8})\)")
+# Wine's debug channels share stderr with the capture parent. Each line has a
+# thread (and optionally process) prefix, then a class and a channel.
+WINE_DEBUG_LINE = re.compile(rb"^(?:[0-9a-f]+:){1,2}(?:trace|warn|err|fixme):[^\n]*\n", re.M)
+# capture.c's loader_failure(): the parent's last line when the target ended before
+# the loader breakpoint, written in msvcrt text mode before ExitProcess(1).
+LOADER_REPORT = re.compile(rb"(missing Windows runtime dependency|Windows loader startup failure) "
+                           rb"\(0x([0-9a-f]{8})\)\r?\n\Z")
 # Wine binds a missing export to a stub. Calling it ends the process with EXCEPTION_WINE_STUB.
 WINE_STUB = re.compile(rb"unimplemented function ([\w.]+)")
 
@@ -82,32 +101,97 @@ def stage(directory, provider, workspace):
     return folder
 
 
+def fixture_records(stdout):
+    """Every reserved fixture record in a stream, wherever it appears.
+
+    Returns (kind, values, start, end) tuples in order. kind is "address", "storage" or
+    "malformed". A marker that does not begin a complete record, and a stream that ends
+    inside a marker, are malformed records: they are never treated as absent output.
+    Text between records is left to the caller.
+    """
+    records = []
+    position = stdout.find(MARKER)
+    while position != -1:
+        address = ADDRESS.match(stdout, position)
+        storage = None if address else STORAGE.match(stdout, position)
+        if address:
+            fields = ("app", "total", "ref", "add", "self")
+            values = dict(zip(fields, (int(v, 16) for v in address.groups())))
+            records.append(("address", values, position, address.end()))
+        elif storage:
+            values = dict(sum=int(storage[1], 16), read=int(storage[2], 16))
+            records.append(("storage", values, position, storage.end()))
+        else:
+            records.append(("malformed", None, position, position + len(MARKER)))
+        position = stdout.find(MARKER, records[-1][3])
+    end = records[-1][3] if records else 0
+    cut = next((length for length in range(len(MARKER) - 1, 0, -1)
+                if len(stdout) - length >= end and stdout.endswith(MARKER[:length])), 0)
+    if cut:
+        records.append(("malformed", None, len(stdout) - cut, len(stdout)))
+    return records
+
+
 def parse_output(stdout):
-    """Split the application's output into its two optional lines. Anything else is malformed."""
-    address = ADDRESS.match(stdout)
-    rest = stdout[address.end():] if address else stdout
-    storage = STORAGE.fullmatch(rest) if address else None
-    if (address and not rest) or storage or not stdout:
-        fields = ("app", "total", "ref", "add", "self")
-        return dict(address=dict(zip(fields, (int(v, 16) for v in address.groups()))) if address else None,
-                    storage=dict(sum=int(storage[1], 16), read=int(storage[2], 16)) if storage else None,
-                    malformed=False)
+    """The behavioral reading: the whole stream is one address record, optionally followed
+    by one storage record, or nothing. Anything else is malformed."""
+    records = fixture_records(stdout)
+    kinds = [record[0] for record in records]
+    covered = sum(end - start for _, _, start, end in records)
+    if covered == len(stdout) and kinds in ([], ["address"], ["address", "storage"]):
+        return dict(address=records[0][1] if records else None,
+                    storage=records[1][1] if len(records) == 2 else None, malformed=False)
     return dict(address=None, storage=None, malformed=True)
+
+
+def loader_report(returncode, ready, stderr):
+    """The capture parent's pre-entry loader report, as (category, status), or None.
+
+    The parent exits 1 without a readiness record, and its report is the last line of
+    stderr once Wine's own debug-channel lines are set aside. Text anywhere else that
+    merely contains a hexadecimal status is not a report.
+    """
+    if returncode != 1 or ready:
+        return None
+    found = LOADER_REPORT.search(WINE_DEBUG_LINE.sub(b"", stderr))
+    return (found[1].decode(), int(found[2], 16)) if found else None
+
+
+def incomplete(reason, stdout=b"", stderr=b"", parent=None):
+    return dict(outcome="incomplete", reason=reason, status=None, stdout=stdout or b"", stderr=stderr or b"",
+                parent=parent)
+
+
+def wine_run(folder, wine, environment=None):
+    """One run under Wine's capture parent, classified by the parent's protocol."""
+    app = (folder / APPLICATION).resolve()
+    try:
+        child = launch(app, [], wine, capture_output=True, env=environment)
+    except subprocess.TimeoutExpired as error:
+        return incomplete("timeout", error.stdout, error.stderr)
+    except CaptureParentFailure as failure:
+        parent = dict(exit=failure.returncode, ready=failure.ready)
+        report = loader_report(failure.returncode, failure.ready, failure.stderr or b"")
+        if report is None:
+            return incomplete("the capture parent failed without a loader report", failure.stdout, failure.stderr,
+                              parent)
+        return dict(outcome="loader", report=report[0], status=report[1], stdout=failure.stdout or b"",
+                    stderr=failure.stderr or b"", parent=parent)
+    # The parent read the status from exit.bin after its loader breakpoint.
+    return dict(outcome="exit", status=child.returncode, stdout=child.stdout, stderr=child.stderr,
+                parent=dict(exit=0, ready=True))
 
 
 def plain_run(folder, wine):
     """The behavioral run. A loader failure before the program starts is an observation."""
-    app = (folder / APPLICATION).resolve()
+    if wine:
+        return wine_run(folder, wine)
     try:
-        child = launch(app, [], wine, capture_output=True)
-        return dict(launcher_ready=True if wine else None, status=child.returncode, stdout=child.stdout,
-                    stderr=child.stderr)
-    except RuntimeError as error:
-        # Wine's capture parent reports a process that ended before the loader breakpoint
-        # with the process status. Windows reports a loader failure as the exit status.
-        found = NTSTATUS.search(str(error).encode())
-        return dict(launcher_ready=False, status=int(found[1], 16) if found else None, stdout=b"", stderr=b"",
-                    diagnostic_sha256=digest(str(error).encode()))
+        child = launch((folder / APPLICATION).resolve(), [], None, capture_output=True)
+    except subprocess.TimeoutExpired as error:
+        return incomplete("timeout", error.stdout, error.stderr)
+    # Windows reports a loader failure as the process exit status.
+    return dict(outcome="exit", status=child.returncode, stdout=child.stdout, stderr=child.stderr)
 
 
 def windows_loader_run(folder):
@@ -164,24 +248,24 @@ def windows_loader_run(folder):
         if child.poll() is None:
             child.kill()
             child.communicate()
-    return dict(status=exit_status, stdout=stdout, stderr=stderr, modules=modules, exceptions=events)
+    return dict(outcome="exit", status=exit_status, stdout=stdout, stderr=stderr, modules=modules,
+                exceptions=events)
 
 
-def wine_loader_run(folder, wine):
-    """Run with Wine's loaddll channel. Its lines name each mapped module and base."""
-    app = (folder / APPLICATION).resolve()
-    environment = dict(os.environ, WINEDEBUG="+loaddll")
+def loader_run(folder, wine):
+    """The loader-observed run: Windows debug events, or Wine's loaddll trace channel."""
+    if wine:
+        run = wine_run(folder, wine, dict(os.environ, WINEDEBUG="+loaddll"))
+        # Each trace line names a mapped module and its base, also for a failed start.
+        trace = run["stderr"].decode(errors="replace")
+        run.update(exceptions=None, modules=[dict(event="loaddll", base=int(base, 16),
+                                                  path=path.replace("\\\\", "\\"), kind=kind)
+                                             for path, base, kind in WINE_LOADED.findall(trace)])
+        return run
     try:
-        child = launch(app, [], wine, capture_output=True, env=environment)
-    except RuntimeError as error:
-        found = NTSTATUS.search(str(error).encode())
-        return dict(status=int(found[1], 16) if found else None, stdout=b"", stderr=str(error).encode(),
-                    modules=[])
-    modules = []
-    for path, base, kind in WINE_LOADED.findall(child.stderr.decode(errors="replace")):
-        modules.append(dict(event="loaddll", base=int(base, 16), path=path.replace("\\\\", "\\"), kind=kind))
-    # The trace channel shares stderr. Keep only the trace's digest, not Wine's wording.
-    return dict(status=child.returncode, stdout=child.stdout, stderr=child.stderr, modules=modules)
+        return windows_loader_run(folder)
+    except (RuntimeError, subprocess.TimeoutExpired) as error:
+        return dict(incomplete(f"debugger: {error}"), modules=[], exceptions=None)
 
 
 def loader_bases(modules):
@@ -239,13 +323,42 @@ def loader_agreement(observed, output, facts):
     return result
 
 
-def stream(data, application_output=False):
-    """Retain the application's own output text. Keep other text, such as a backend's
-    diagnostics, by size and digest only."""
+def stream(data):
+    """A captured stream, kept losslessly when it fits the protocol's stream limit: as
+    text when it is ASCII, otherwise as base64. A larger stream keeps its size and digest
+    only, and its run is incomplete."""
     record = dict(bytes=len(data), sha256=digest(data))
-    if application_output:
+    if len(data) > STREAM_LIMIT:
+        record["retained"] = False
+    elif data.isascii():
         record["text"] = data.decode("ascii")
+    else:
+        record["base64"] = base64.b64encode(data).decode("ascii")
     return record
+
+
+def run_record(run, wine):
+    """The receipt's record of one run, derived from its raw streams.
+
+    Returns the record and the run's behavioral reading of stdout.
+    """
+    records = fixture_records(run["stdout"])
+    output = parse_output(run["stdout"])
+    outcome, reason = run["outcome"], run.get("reason")
+    if outcome in CONFIRMED and max(len(run["stdout"]), len(run["stderr"])) > STREAM_LIMIT:
+        outcome, reason = "incomplete", f"a stream exceeds the {STREAM_LIMIT}-byte retention limit"
+    record = dict(outcome=outcome, status=hexa(run["status"]), stdout=stream(run["stdout"]),
+                  stderr=stream(run["stderr"]), fixture_records=[kind for kind, *_ in records],
+                  malformed_output=output["malformed"],
+                  observation_written=any(kind == "address" for kind, *_ in records),
+                  storage=next((values for kind, values, *_ in records if kind == "storage"), None))
+    if reason:
+        record["reason"] = reason
+    if wine:
+        record["capture_parent"] = run.get("parent")
+    if run.get("report"):
+        record["loader_report"] = run["report"]
+    return record, output
 
 
 def observe_case(name, directory, facts, wine, workspace):
@@ -255,38 +368,29 @@ def observe_case(name, directory, facts, wine, workspace):
         if digest((folder / staged).read_bytes()) != facts["files"][original]:
             raise ValueError(f"staged {staged} differs from {original}")
     plain = plain_run(folder, wine)
-    output = parse_output(plain["stdout"])
+    record, output = run_record(plain, wine)
     stub = WINE_STUB.search(plain["stdout"] + plain["stderr"]) if wine else None
-    case = dict(provider=provider, provider_sha256=facts["files"][provider], kind=kind,
-                plain=dict(launcher_ready=plain["launcher_ready"], status=hexa(plain["status"]),
-                           meaning=STATUSES.get(plain["status"]),
-                           stdout=stream(plain["stdout"], application_output=not output["malformed"]),
-                           stderr=stream(plain["stderr"]), malformed_output=output["malformed"],
-                           wine_stub=stub[1].decode().lower() if stub else None,
-                           observation_written=output["address"] is not None,
-                           storage=output["storage"]),
+    record.update(meaning=STATUSES.get(plain["status"]), wine_stub=stub[1].decode().lower() if stub else None)
+    case = dict(provider=provider, provider_sha256=facts["files"][provider], kind=kind, plain=record,
                 relations=relations(output, facts, provider))
-    if "diagnostic_sha256" in plain:
-        case["plain"]["diagnostic_sha256"] = plain["diagnostic_sha256"]
-    loader = wine_loader_run(folder, wine) if wine else windows_loader_run(folder)
-    loader_output = parse_output(loader["stdout"])
-    case["loader"] = dict(
+    loader = loader_run(folder, wine)
+    record, loader_output = run_record(loader, wine)
+    record.update(
         method="Wine +loaddll trace" if wine else "Windows debug events",
-        status=hexa(loader["status"]),
-        stdout=stream(loader["stdout"], application_output=not loader_output["malformed"]),
-        stderr_sha256=digest(loader["stderr"]),
         modules=[dict(event=m["event"], base=hexa(m["base"]),
                       file=(m.get("path") or "").replace("/", "\\").rsplit("\\", 1)[-1]) for m in loader["modules"]],
         exceptions=loader.get("exceptions"),
         relations=relations(loader_output, facts, provider),
         agreement=loader_agreement(loader, loader_output if loader_output["address"] else None, facts))
+    case["loader"] = record
     shutil.rmtree(folder)
     return case
 
 
 def environment(wine):
     identity = dict(host=platform.platform(), machine=platform.machine(), python=platform.python_version(),
-                    run=os.getenv("GITHUB_RUN_ID"), commit=os.getenv("GITHUB_SHA"))
+                    run=os.getenv("GITHUB_RUN_ID"), attempt=os.getenv("GITHUB_RUN_ATTEMPT"),
+                    commit=os.getenv("GITHUB_SHA"))
     if wine:
         identity.update(image=os.environ["FORGE_REFERENCE_IMAGE"],
                         wine=subprocess.check_output([wine, "--version"], text=True, timeout=30).strip(),
@@ -309,7 +413,8 @@ def contract(case):
     """The outcome of one case that a later run of the same backend must reproduce.
     Absolute addresses and a backend's own diagnostics are not part of it."""
     plain = case["plain"]
-    row = dict(status=plain["status"], observation_written=plain["observation_written"], storage=plain["storage"])
+    row = dict(outcome=plain["outcome"], status=plain["status"], fixture_output=bool(plain["fixture_records"]),
+               observation_written=plain["observation_written"], storage=plain["storage"])
     if case["kind"] == "behavior":
         row.update(stderr_bytes=plain["stderr"]["bytes"], malformed_output=plain["malformed_output"])
     if plain["wine_stub"]:
@@ -317,9 +422,12 @@ def contract(case):
     if case["relations"]:
         row["relations"] = {k: v for k, v in case["relations"].items() if isinstance(v, bool)}
     loader = case["loader"]
-    row["loader"] = dict(status=loader["status"],
+    row["loader"] = dict(outcome=loader["outcome"], status=loader["status"],
+                         fixture_output=bool(loader["fixture_records"]),
                          relations={k: v for k, v in (loader["relations"] or {}).items() if isinstance(v, bool)},
                          agreement={k: v for k, v in loader["agreement"].items() if isinstance(v, bool)})
+    if case["kind"] == "behavior":
+        row["loader"]["malformed_output"] = loader["malformed_output"]
     return row
 
 
@@ -332,14 +440,26 @@ def requirements(name, row):
         if not condition:
             failures.append(f"{name}: {message}")
 
+    runs = (("plain run", row), ("loader run", row["loader"]))
     if kind == "loader":
-        require(not row["observation_written"] and row["status"] not in ("0x2a", "0xa", "0xb", "0xc", "0xd"),
-                "the application wrote an observation with a structurally rejected provider")
+        # Each run needs its own confirmed rejection. Backends may reject at different points.
+        for label, run in runs:
+            status = None if run["status"] is None else int(run["status"], 16)
+            require(run["outcome"] in CONFIRMED, f"{label}: the observation is {run['outcome']}, not a confirmed "
+                                                 "target exit or loader outcome")
+            require(status not in (None, 0, *STATUSES),
+                    f"{label}: status {run['status']} is not evidence of a structural rejection")
+            require(run["fixture_output"] is False,
+                    f"{label}: the application wrote fixture output with a structurally rejected provider")
         return failures
+    for label, run in runs:
+        require(run["outcome"] == "exit", f"{label}: the observation is {run['outcome']}, not a target exit")
+        require(run["malformed_output"] is False and run["fixture_output"] is True,
+                f"{label}: missing, duplicate, out-of-order or malformed fixture records")
     relations = row.get("relations") or {}
     for flag in ("application_at_preferred_base", "provider_bases_agree", "provider_rebased", "images_disjoint"):
         require(relations.get(flag) is True, f"{flag} does not hold")
-    require(row["stderr_bytes"] == 0 and not row["malformed_output"], "unexpected or malformed output")
+    require(row["stderr_bytes"] == 0, "unexpected standard error output")
     expected = {"positive": "0x2a", "decoy-pointer": "0xa", "decoy-self": "0xb"}[name]
     require(row["status"] == expected, f"status {row['status']} is not {expected}")
     require(row["loader"]["status"] == expected, f"loader-run status {row['loader']['status']} is not {expected}")
@@ -373,7 +493,7 @@ def observe(directory, destination, wine, capture):
         # Loader failures must end the child rather than wait on an error dialog.
         ctypes.windll.kernel32.SetErrorMode(0x8003)
     destination.mkdir(parents=True, exist_ok=True)
-    report = dict(schema_version=1, backend=backend, environment=environment(wine),
+    report = dict(schema_version=SCHEMA_VERSION, backend=backend, environment=environment(wine),
                   producer=dict(manifest_sha256=os.environ["PE_MANIFEST_SHA256"], **inputs,
                                 toolchain=facts["toolchain"], sources=facts["sources"]),
                   cases={})
@@ -383,6 +503,7 @@ def observe(directory, destination, wine, capture):
     observed = {name: contract(case) for name, case in report["cases"].items()}
     failures = [failure for name, row in observed.items() for failure in requirements(name, row)]
     report.update(contract=observed, requirement_failures=failures)
+    # The receipt is written and published even when it records failures, as a diagnostic.
     receipt = (json.dumps(report, indent=2) + "\n").encode("ascii")
     (destination / f"provider-pair-{backend}.json").write_bytes(receipt)
     for label, data in ((f"provider-pair-{backend}.json", receipt), (FACTS, (directory / FACTS).read_bytes()),

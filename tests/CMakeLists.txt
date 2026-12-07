@@ -387,6 +387,10 @@ add_test(NAME differential_coverage COMMAND "${Python3_EXECUTABLE}" -B
 # also run when the checkout holds the recorded RTP.2a revisions, and are skipped otherwise.
 add_test(NAME research_evidence COMMAND "${Python3_EXECUTABLE}" -B
   "${PROJECT_SOURCE_DIR}/docs/research/test_evidence_revisions.py")
+# RTP.4a.0 raw-field replay and its mutations need no history. Its integrity checks run
+# when the checkout holds the recorded provider-pair revisions, and are skipped otherwise.
+add_test(NAME provider_pair_evidence COMMAND "${Python3_EXECUTABLE}" -B
+  "${PROJECT_SOURCE_DIR}/docs/research/multi-image-reference-qualification/test_validate_evidence.py")
 foreach(tool llvm-mc lld-link llvm-dlltool clang)
   forge_llvm_tool("${tool}")
 endforeach()

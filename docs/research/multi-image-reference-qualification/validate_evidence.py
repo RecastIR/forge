@@ -6,8 +6,12 @@
 
 historical checks that the receipts, the producer facts and the producer manifest
 agree with one another and with capture.json, and that every recorded source digest
-matches the capture revision's Git objects. It re-applies the fixture contract to
-each receipt. Nothing is read from the working tree outside this directory.
+matches the capture revision's Git objects. It then replays each receipt from its raw
+fields: it reparses the retained output, rederives every address relation, base and
+status requirement from the pinned producer facts and the same run's loader records,
+and requires the stored summaries to agree. A claim whose raw evidence was not retained
+is listed under recorded_only rather than reported as replayed. Nothing is read from
+the working tree outside this directory.
 applicability first runs historical, then reports whether the recorded sources are
 unchanged at REV (default HEAD). Unchanged sources are not a new qualification.
 
@@ -17,6 +21,7 @@ evidence or history.
 """
 
 import argparse
+import base64
 import copy
 import hashlib
 import json
@@ -34,8 +39,9 @@ RECEIPTS = ("windows.json", "wine.json", "forge-boundary.json")
 FACTS = "provider-pair.json"
 MANIFEST = "executable-inputs.SHA256SUMS"
 FIXTURE_SOURCES = "tests/fixtures/"
-HARNESSES = ("tests/differential/reference/provider_pair.py", "tests/differential/reference/crt_streams.py",
-             "tests/integration/test_provider_pair.py", "tests/integration/pe_layout.py")
+REFERENCE_HARNESSES = ("tests/differential/reference/provider_pair.py", "tests/differential/reference/crt_streams.py")
+BOUNDARY_HARNESSES = ("tests/integration/test_provider_pair.py", "tests/integration/pe_layout.py")
+HARNESSES = (*REFERENCE_HARNESSES, *BOUNDARY_HARNESSES)
 # Forge's inspection and translation depend on the implementation as a whole.
 FORGE_IMPLEMENTATION = ("CMakeLists.txt", "cmake", "cli", "compiler", "runtime", "conanfile.py", "conan.lock")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
@@ -43,6 +49,27 @@ STATUS = {"positive": "0x2a", "decoy-pointer": "0xa", "decoy-self": "0xb"}
 LOADER_CASES = ("missing-export", "stripped-relocations", "arm64")
 SCOPE = ("Retained records are consistent and bound to the revisions they record. Binaries are not executed, and "
          "expired hosted artifacts are not rehashed. Passing establishes nothing about any other revision.")
+
+# The replay below restates the fixture's output format and the capture parent's
+# protocol. It deliberately shares no code with the capture harness.
+ADDRESS_LINE = re.compile(r"provider-pair/1 app=([0-9a-f]{16}) total=([0-9a-f]{16}) ref=([0-9a-f]{16}) "
+                          r"add=([0-9a-f]{16}) self=([0-9a-f]{16})")
+STORAGE_LINE = re.compile(r"provider-pair/1 sum=([0-9a-f]{8}) read=([0-9a-f]{8})")
+MARKER = b"provider-pair/1"
+# Exit statuses that provider-app.exe itself can produce (tests/fixtures/provider-app.s).
+APPLICATION_STATUSES = (10, 11, 12, 13, 20, 42)
+IDENTITY = {"positive": (True, True), "decoy-pointer": (False, True), "decoy-self": (True, False)}
+APPLICATION, LIBRARY = "provider-app.exe", "forgeprovider.dll"
+BREAKPOINT = "0x80000003"
+LOADDLL = re.compile(r'Loaded L"([^"]+)" at ([0-9A-Fa-f]+): \w+')
+WINE_DEBUG_LINE = re.compile(rb"^(?:[0-9a-f]+:){1,2}(?:trace|warn|err|fixme):[^\n]*\n", re.M)
+PARENT_REPORT = re.compile(rb"(missing Windows runtime dependency|Windows loader startup failure) "
+                           rb"\(0x([0-9a-f]{8})\)\r?\n\Z")
+PARENT_CATEGORIES = ("missing Windows runtime dependency", "Windows loader startup failure")
+WINE_STUB = re.compile(rb"unimplemented function ([\w.]+)")
+# Schema 1's plain run kept only the digest of the harness's failure message. That
+# harness (crt_streams.py at the capture commit) formatted it like this.
+SCHEMA1_PARENT_FAILURE = "Wine capture parent failed before reporting provider-app.exe []: exit 1, stderr {!r}"
 
 
 def require(condition, message):
@@ -64,7 +91,7 @@ def parse(raw):
     return json.loads(raw, object_pairs_hook=unique)
 
 
-def check_reference_contract(backend, contract):
+def check_reference_contract(backend, contract, schema):
     """The fixture contract, restated independently of the capture harness."""
     require(set(contract) == {*STATUS, *LOADER_CASES}, f"{backend}: incomplete case set")
     for name, status in STATUS.items():
@@ -73,19 +100,260 @@ def check_reference_contract(backend, contract):
         require(row["status"] == status and row["loader"]["status"] == status, f"{backend} {name}: status")
         require(row["stderr_bytes"] == 0 and not row["malformed_output"] and row["observation_written"],
                 f"{backend} {name}: output")
+        if schema >= 2:
+            require(row["outcome"] == row["loader"]["outcome"] == "exit" and row["fixture_output"]
+                    and row["loader"]["fixture_output"] and row["loader"]["malformed_output"] is False,
+                    f"{backend} {name}: outcome or fixture output")
         for flag in ("application_at_preferred_base", "provider_bases_agree", "provider_rebased", "images_disjoint"):
             require(relations[flag] is True, f"{backend} {name}: {flag}")
         require(all(row["loader"]["agreement"].values()) and len(row["loader"]["agreement"]) == 2,
                 f"{backend} {name}: the loader's bases differ from the reported addresses")
         identity = (relations["relocated_pointer_is_import_data"], relations["provider_self_is_import_function"])
-        expected = {"positive": (True, True), "decoy-pointer": (False, True), "decoy-self": (True, False)}[name]
-        require(identity == expected, f"{backend} {name}: identity relations {identity}")
+        require(identity == IDENTITY[name], f"{backend} {name}: identity relations {identity}")
         require(row["storage"] == ({"sum": 42, "read": 42} if name == "positive" else None),
                 f"{backend} {name}: storage")
     for name in LOADER_CASES:
         row = contract[name]
-        require(not row["observation_written"] and row["status"] not in (*STATUS.values(), "0xc", "0xd"),
-                f"{backend} {name}: the application ran with a rejected provider")
+        for run in (row, row["loader"]):
+            require(run["status"] is not None and int(run["status"], 16) not in (0, *APPLICATION_STATUSES),
+                    f"{backend} {name}: the application ran with a rejected provider")
+            if schema >= 2:
+                require(run["outcome"] in ("exit", "loader") and run["fixture_output"] is False,
+                        f"{backend} {name}: unconfirmed outcome or fixture output")
+        require(not row["observation_written"], f"{backend} {name}: the application ran with a rejected provider")
+
+
+def retained_bytes(record, label):
+    """A stream's retained bytes, checked against its recorded size and digest. None when only
+    the size and digest of nonempty output were kept."""
+    if "text" in record:
+        data = record["text"].encode("ascii")
+    elif "base64" in record:
+        data = base64.b64decode(record["base64"], validate=True)
+    elif record["bytes"] == 0:
+        data = b""
+    else:
+        return None
+    require(len(data) == record["bytes"] and sha(data) == record["sha256"],
+            f"{label}: retained stream differs from its recorded size or digest")
+    return data
+
+
+def module_bases(modules, label):
+    """The single base the run's loader records give each image, or None."""
+    bases = {}
+    for module in modules:
+        name = module["file"].lower()
+        if name in (APPLICATION, LIBRARY):
+            bases.setdefault(name, set()).add(int(module["base"], 16))
+    for name, values in bases.items():
+        require(len(values) == 1, f"{label}: conflicting loader records for {name}")
+    return {name: next(iter(bases[name])) if name in bases else None for name in (APPLICATION, LIBRARY)}
+
+
+class Replay:
+    """Rederive one receipt's semantic claims from its raw fields and the pinned facts."""
+
+    def __init__(self, backend, receipt, facts):
+        self.backend = backend
+        self.receipt = receipt
+        self.schema = receipt["schema_version"]
+        self.wine = backend == "wine"
+        exports = {name: int(rva, 16) for name, rva in facts["provider"]["exports"].items()}
+        self.preferred = int(facts["preferred_base"], 16)
+        self.entry = int(facts["application"]["entry_rva"], 16)
+        self.sizes = (int(facts["application"]["size_of_image"], 16), int(facts["provider"]["size_of_image"], 16))
+        controls = facts["controls"]
+        # The RVA that each derivation subtracts. A decoy moves exactly one of them.
+        self.targets = {name: dict(total=exports["provider_total"], ref=exports["provider_total"],
+                                   add=exports["provider_add"], self=exports["provider_add"])
+                        for name in STATUS}
+        self.targets["decoy-pointer"]["ref"] = int(controls["provider-decoy-pointer.dll"]["target_rva"], 16)
+        self.targets["decoy-self"]["self"] = int(controls["provider-decoy-self.dll"]["target_rva"], 16)
+        self.replayed, self.recorded_only = [], []
+
+    def run(self):
+        for name, case in self.receipt["cases"].items():
+            require(case["kind"] == ("behavior" if name in STATUS else "loader"), f"{self.backend} {name}: kind")
+            if name in STATUS:
+                self.behavior(name, case)
+            else:
+                self.structural(name, case)
+        return dict(replayed=self.replayed, recorded_only=self.recorded_only)
+
+    def report(self, name, label, stdout):
+        """Reparse one behavioral run's output and rederive every relation it supports."""
+        prefix = f"{self.backend} {name} {label} run"
+        require(stdout is not None, f"{prefix}: no retained output to replay")
+        text = stdout.decode("ascii")
+        lines = text.split("\n")
+        require(lines[-1] == "" and len(lines) == (3 if name == "positive" else 2),
+                f"{prefix}: missing, extra or unterminated fixture records")
+        address = ADDRESS_LINE.fullmatch(lines[0])
+        require(address, f"{prefix}: malformed address record")
+        app, total, ref, add, self_ = (int(value, 16) for value in address.groups())
+        storage = None
+        if name == "positive":
+            found = STORAGE_LINE.fullmatch(lines[1])
+            require(found, f"{prefix}: malformed storage record")
+            storage = dict(sum=int(found[1], 16), read=int(found[2], 16))
+        target = self.targets[name]
+        bases = dict(import_data=total - target["total"], relocated_pointer=ref - target["ref"],
+                     import_function=add - target["add"], rip_relative=self_ - target["self"])
+        base, app_base = bases["import_data"], app - self.entry
+        app_size, provider_size = self.sizes
+        require(app_base == self.preferred, f"{prefix}: the application is not at its fixed base")
+        require(len(set(bases.values())) == 1, f"{prefix}: the four provider-base derivations disagree")
+        require(base != self.preferred and base % 0x10000 == 0, f"{prefix}: provider not rebased to a 64 KiB base")
+        require(base + provider_size <= app_base or app_base + app_size <= base, f"{prefix}: images overlap")
+        identity = (ref == total, self_ == add)
+        require(identity == IDENTITY[name], f"{prefix}: identity relations {identity}")
+        require(storage == ({"sum": 42, "read": 42} if name == "positive" else None), f"{prefix}: storage {storage}")
+        relations = dict(application_base=hex(app_base), provider_bases={k: hex(v) for k, v in bases.items()},
+                         application_at_preferred_base=True, provider_bases_agree=True, provider_rebased=True,
+                         provider_aligned_64k=True, images_disjoint=True,
+                         relocated_pointer_is_import_data=identity[0], provider_self_is_import_function=identity[1])
+        return relations, storage, (app_base, base)
+
+    def run_fields(self, name, label, run, storage, records):
+        """The stored per-run summary must agree with the replayed output."""
+        prefix = f"{self.backend} {name} {label} run"
+        # Schema 1 kept no output summary for the loader run.
+        if self.schema >= 2 or label == "plain":
+            require(run["observation_written"] is ("address" in records) and run["storage"] == storage,
+                    f"{prefix}: stored observation summary differs from the retained output")
+        if "malformed_output" in run:
+            require(run["malformed_output"] is False or not records,
+                    f"{prefix}: stored malformed flag differs from the retained output")
+        if self.schema >= 2:
+            require(run["fixture_records"] == records, f"{prefix}: stored fixture records differ from the output")
+
+    def behavior(self, name, case):
+        plain, loader = case["plain"], case["loader"]
+        expected = STATUS[name]
+        for label, run in (("plain", plain), ("loader", loader)):
+            require(run["status"] == expected, f"{self.backend} {name} {label} run: status {run['status']}")
+            if self.schema >= 2:
+                require(run["outcome"] == "exit", f"{self.backend} {name} {label} run: unconfirmed outcome")
+                self.parent(name, label, run)
+        stdout = retained_bytes(plain["stdout"], f"{self.backend} {name} plain stdout")
+        relations, storage, _ = self.report(name, "plain", stdout)
+        records = ["address", "storage"] if storage else ["address"]
+        require(case["relations"] == relations, f"{self.backend} {name}: stored relations differ from the replay")
+        self.run_fields(name, "plain", plain, storage, records)
+        require(plain["malformed_output"] is False, f"{self.backend} {name} plain run: stored malformed flag")
+        require(retained_bytes(plain["stderr"], f"{self.backend} {name} plain stderr") == b"",
+                f"{self.backend} {name} plain run: standard error output")
+
+        stdout = retained_bytes(loader["stdout"], f"{self.backend} {name} loader stdout")
+        relations, storage, (app_base, base) = self.report(name, "loader", stdout)
+        require(loader["relations"] == relations, f"{self.backend} {name}: stored loader relations differ")
+        self.run_fields(name, "loader", loader, storage, ["address", "storage"] if storage else ["address"])
+        bases = module_bases(loader["modules"], f"{self.backend} {name} loader run")
+        require(bases[APPLICATION] == app_base and bases[LIBRARY] == base,
+                f"{self.backend} {name}: the loader's records differ from the same run's reported bases")
+        require(loader["agreement"] == dict(application=hex(app_base), provider=hex(base),
+                                            application_matches_report=True, provider_matches_report=True),
+                f"{self.backend} {name}: stored loader agreement differs from the replay")
+        self.modules(name, loader)
+        if not self.wine:
+            require(any(e["code"] == BREAKPOINT and e["first_chance"] for e in loader["exceptions"]),
+                    f"{self.backend} {name}: no initial loader breakpoint in a run that reached the entry")
+        self.replayed.append(f"{name}: statuses, output, all relations, storage and loader agreement")
+
+    def structural(self, name, case):
+        replayed, recorded = [], []
+        require(case["relations"] is None, f"{self.backend} {name}: relations for a rejected provider")
+        for label, run in (("plain", case["plain"]), ("loader", case["loader"])):
+            prefix = f"{self.backend} {name} {label} run"
+            status = run["status"]
+            require(status is not None and int(status, 16) not in (0, *APPLICATION_STATUSES),
+                    f"{prefix}: status {status} is not evidence of a structural rejection")
+            require(not run.get("observation_written") and run.get("storage") is None,
+                    f"{prefix}: fixture observation")
+            outcome = self.outcome(name, label, run)
+            stdout = retained_bytes(run["stdout"], f"{prefix} stdout")
+            if outcome == "loader-schema1":
+                # The schema 1 harness substituted empty output for a failed observer.
+                recorded.append(f"{label} run: status and absence of fixture output (the observer's failure text "
+                                f"is kept only as a digest, and stdout was not captured)")
+            elif outcome == "loader-confirmed-schema1":
+                replayed.append(f"{label} run: status is the capture parent's pre-entry loader report, so the "
+                                "entry was not reached (stdout was not captured)")
+            elif stdout is None:
+                stub = " and the Wine stub identity" if label == "plain" and run.get("wine_stub") else ""
+                recorded.append(f"{label} run: absence of fixture output{stub} (stdout kept only as "
+                                f"{run['stdout']['bytes']} bytes and a digest)")
+            else:
+                cut = any(stdout.endswith(MARKER[:n]) for n in range(1, len(MARKER)))
+                require(MARKER not in stdout and not cut, f"{prefix}: fixture output with a rejected provider")
+                self.run_fields(name, label, run, None, [])
+                replayed.append(f"{label} run: no fixture output")
+            if label == "plain" and run.get("wine_stub"):
+                streams = [retained_bytes(run[s], f"{prefix} {s}") for s in ("stdout", "stderr")]
+                if None not in streams:
+                    stub = WINE_STUB.search(b"".join(streams))
+                    require(stub and stub[1].decode().lower() == run["wine_stub"], f"{prefix}: stub identity")
+                    replayed.append("plain run: Wine stub identity")
+        loader = case["loader"]
+        bases = module_bases(loader["modules"], f"{self.backend} {name} loader run")
+        require(loader["relations"] is None and loader["agreement"] == dict(
+                application=None if bases[APPLICATION] is None else hex(bases[APPLICATION]),
+                provider=None if bases[LIBRARY] is None else hex(bases[LIBRARY])),
+                f"{self.backend} {name}: stored loader bases differ from the module records")
+        self.modules(name, loader)
+        if not self.wine:
+            require(not any(e["code"] == BREAKPOINT for e in loader["exceptions"]),
+                    f"{self.backend} {name}: a rejected start reached the initial loader breakpoint")
+            replayed.append("loader run: no initial loader breakpoint")
+        self.replayed.extend(f"{name} {item}" for item in replayed)
+        self.recorded_only.extend(f"{name} {item}" for item in recorded)
+
+    def outcome(self, name, label, run):
+        """Classify how the stored status was obtained, replaying the observer protocol where possible."""
+        if not self.wine:
+            if self.schema >= 2:
+                require(run["outcome"] == "exit", f"{self.backend} {name} {label} run: unconfirmed outcome")
+            return "exit"
+        if self.schema >= 2:
+            return self.parent(name, label, run)
+        if label == "plain" and run["launcher_ready"] is False:
+            value = int(run["status"], 16)
+            candidates = {sha(SCHEMA1_PARENT_FAILURE.format(f"{category} (0x{value:08x})\r\n".encode()).encode())
+                          for category in PARENT_CATEGORIES}
+            return "loader-confirmed-schema1" if run["diagnostic_sha256"] in candidates else "loader-schema1"
+        if label == "loader" and not run["modules"]:
+            return "loader-schema1"
+        return "exit"
+
+    def parent(self, name, label, run):
+        """Replay the Wine capture parent's protocol from the retained streams (schema 2)."""
+        prefix = f"{self.backend} {name} {label} run"
+        if not self.wine:
+            return run["outcome"]
+        parent = run["capture_parent"]
+        if run["outcome"] == "exit":
+            require(parent == dict(exit=0, ready=True), f"{prefix}: exit status without the parent's readiness")
+            return "exit"
+        require(run["outcome"] == "loader", f"{prefix}: unconfirmed outcome {run['outcome']}")
+        stderr = retained_bytes(run["stderr"], f"{prefix} stderr")
+        require(stderr is not None, f"{prefix}: the loader report was not retained")
+        report = PARENT_REPORT.search(WINE_DEBUG_LINE.sub(b"", stderr))
+        require(parent == dict(exit=1, ready=False) and report and int(report[2], 16) == int(run["status"], 16)
+                and run["loader_report"] == report[1].decode(),
+                f"{prefix}: the status is not the capture parent's pre-entry loader report")
+        return "loader"
+
+    def modules(self, name, loader):
+        """Schema 2 Wine receipts keep the loaddll trace, so the module records are rederived."""
+        if not (self.wine and self.schema >= 2):
+            return
+        trace = retained_bytes(loader["stderr"], f"{self.backend} {name} loader stderr")
+        require(trace is not None, f"{self.backend} {name}: the loader trace was not retained")
+        traced = [(re.split(r"[\\/]+", path)[-1], hex(int(base, 16)))
+                  for path, base in LOADDLL.findall(trace.decode(errors="replace"))]
+        require(traced == [(m["file"], m["base"]) for m in loader["modules"]],
+                f"{self.backend} {name}: stored module records differ from the loaddll trace")
 
 
 class Validator:
@@ -133,21 +401,17 @@ class Validator:
             require(path in HARNESSES and sha(self.history.read(head, path)) == digest,
                     f"harness {path} differs from the capture revision")
 
+        replay = {}
         for backend in ("windows", "wine"):
             receipt = documents[f"{backend}.json"]
-            producer = receipt["producer"]
-            require(receipt["backend"] == backend and receipt["schema_version"] == 1, f"{backend}: identity")
-            require(producer["manifest_sha256"] == sha(manifest) == capture["run"]["executable_inputs_sha256"],
+            require(receipt["schema_version"] == 1, f"{backend}: identity")
+            replay[f"{backend}.json"] = Replay(backend, receipt, facts).run()
+            check_receipt(backend, receipt, facts, sha(manifest), sha(self.files[FACTS]))
+            require(producer_manifest(receipt) == capture["run"]["executable_inputs_sha256"],
                     f"{backend}: producer manifest differs")
-            require(producer["facts_sha256"] == sha(self.files[FACTS]) and producer["files"] == facts["files"],
-                    f"{backend}: producer facts differ")
             environment = receipt["environment"]
             require(str(environment["run"]) == str(capture["run"]["id"]) and environment["commit"] == merge,
                     f"{backend}: the receipt names another run or revision")
-            require(not receipt["requirement_failures"], f"{backend}: the receipt records requirement failures")
-            check_reference_contract(backend, receipt["contract"])
-            require(receipt["contract"] == {name: case_contract(case) for name, case in receipt["cases"].items()},
-                    f"{backend}: the contract summary differs from the raw cases")
 
         boundary = documents["forge-boundary.json"]
         require(boundary["forge_sha256"] == capture["forge"]["sha256"], "the boundary names another Forge executable")
@@ -156,15 +420,19 @@ class Validator:
             require(attempt["exit"] == 1 and attempt["stdout_bytes"] == 0 and attempt["previous_output_preserved"]
                     and attempt["directory_unchanged"], f"Forge published or replaced output for {name}")
         return dict(capture_commit=head, audited_main=audited, run=capture["run"]["id"],
-                    receipts=sorted(RECEIPTS))
+                    receipts=sorted(RECEIPTS), raw_replay=replay)
 
     def observations(self):
         head = self.capture["capture_commit"]
         facts = parse(self.files[FACTS])
-        files = {FIXTURE_SOURCES + name: digest for name, digest in facts["sources"].items()}
-        files.update(self.capture["harnesses"])
-        return (Observation("provider-pair references", head, files=files),
-                Observation("Forge boundary", head, files=files, trees=FORGE_IMPLEMENTATION))
+        sources = {FIXTURE_SOURCES + name: digest for name, digest in facts["sources"].items()}
+        harnesses = self.capture["harnesses"]
+        # The boundary capture ran tests/integration/test_provider_pair.py, which imports the
+        # fixture builder and pe_layout.py, not the reference harnesses.
+        reference = {**sources, **{p: d for p, d in harnesses.items() if p in REFERENCE_HARNESSES}}
+        boundary = {**sources, **{p: d for p, d in harnesses.items() if p in BOUNDARY_HARNESSES}}
+        return (Observation("provider-pair references", head, files=reference),
+                Observation("Forge boundary", head, files=boundary, trees=FORGE_IMPLEMENTATION))
 
     def applicability(self, target):
         return dict(target=self.history.commit(target), scope=APPLICABILITY_SCOPE,
@@ -172,35 +440,45 @@ class Validator:
 
     def self_check(self):
         documents = {name: parse(self.files[name]) for name in RECEIPTS}
-        mutations = {
-            "positive status": lambda d: d["windows.json"]["contract"]["positive"].update(status="0xa"),
-            "unrebased provider": lambda d: d["wine.json"]["contract"]["positive"]["relations"].update(
-                provider_rebased=False),
-            "loader disagreement": lambda d: d["windows.json"]["contract"]["decoy-pointer"]["loader"][
-                "agreement"].update(provider_matches_report=False),
-            "decoy continued": lambda d: d["wine.json"]["contract"]["decoy-self"].update(
-                storage={"sum": 42, "read": 42}),
-            "other facts": lambda d: d["windows.json"]["producer"].update(facts_sha256="0" * 64),
-            "published output": lambda d: d["forge-boundary.json"]["translation"]["application_executable"].update(
-                previous_output_preserved=False),
-        }
         rejected = []
-        for label, mutate in mutations.items():
+        for label, (mutate, expected) in MUTATIONS.items():
             variant = copy.deepcopy(documents)
             mutate(variant)
             try:
                 self.run(variant)
-            except ValueError:
+            except ValueError as error:
+                require(expected in str(error), f"self-check rejected {label} for another reason: {error}")
                 rejected.append(label)
                 continue
             raise ValueError(f"self-check accepted invalid evidence: {label}")
         return rejected
 
 
-def case_contract(case):
+def producer_manifest(receipt):
+    return receipt["producer"]["manifest_sha256"]
+
+
+def check_receipt(backend, receipt, facts, manifest_sha256, facts_sha256):
+    """A reference receipt's identity, producer binding, contract and summaries."""
+    producer = receipt["producer"]
+    require(receipt["backend"] == backend and receipt["schema_version"] in (1, 2), f"{backend}: identity")
+    require(producer["manifest_sha256"] == manifest_sha256, f"{backend}: producer manifest differs")
+    require(producer["facts_sha256"] == facts_sha256 and producer["files"] == facts["files"],
+            f"{backend}: producer facts differ")
+    require(not receipt["requirement_failures"], f"{backend}: the receipt records requirement failures")
+    check_reference_contract(backend, receipt["contract"], receipt["schema_version"])
+    require(receipt["contract"] == {name: case_contract(case, receipt["schema_version"])
+                                    for name, case in receipt["cases"].items()},
+            f"{backend}: the contract summary differs from the raw cases")
+
+
+def case_contract(case, schema=1):
     """The receipt's per-case contract, recomputed from its raw case record."""
     plain = case["plain"]
     row = dict(status=plain["status"], observation_written=plain["observation_written"], storage=plain["storage"])
+    if schema >= 2:
+        row = dict(outcome=plain["outcome"], status=plain["status"], fixture_output=bool(plain["fixture_records"]),
+                   observation_written=plain["observation_written"], storage=plain["storage"])
     if case["kind"] == "behavior":
         row.update(stderr_bytes=plain["stderr"]["bytes"], malformed_output=plain["malformed_output"])
     if plain["wine_stub"]:
@@ -211,7 +489,79 @@ def case_contract(case):
     row["loader"] = dict(status=loader["status"],
                          relations={k: v for k, v in (loader["relations"] or {}).items() if isinstance(v, bool)},
                          agreement={k: v for k, v in loader["agreement"].items() if isinstance(v, bool)})
+    if schema >= 2:
+        row["loader"] = dict(outcome=loader["outcome"], status=loader["status"],
+                             fixture_output=bool(loader["fixture_records"]), **{
+                                 k: v for k, v in row["loader"].items() if k != "status"})
+        if case["kind"] == "behavior":
+            row["loader"]["malformed_output"] = loader["malformed_output"]
     return row
+
+
+def replace_stream(record, old, new):
+    """Edit a retained stream and keep its recorded size and digest consistent with the edit."""
+    text = record["text"]
+    require(old in text, f"mutation target absent: {old}")
+    record["text"] = text.replace(old, new, 1)
+    raw = record["text"].encode("ascii")
+    record.update(bytes=len(raw), sha256=sha(raw))
+
+
+def set_stream(record, text):
+    raw = text.encode("ascii")
+    record.update(text=text, bytes=len(raw), sha256=sha(raw))
+
+
+def cases(documents, backend):
+    return documents[f"{backend}.json"]["cases"]
+
+
+POSITIVE_LINE = ("provider-pair/1 app=0000000140001000 total=0000000000523008 ref=0000000000523008 "
+                 "add=0000000000521000 self=0000000000521000\n")
+# Each mutation and the message its rejection must carry. Raw-field mutations keep the
+# stream's size and digest consistent, so only the semantic replay can reject them.
+MUTATIONS = {
+    "positive status": (lambda d: d["windows.json"]["contract"]["positive"].update(status="0xa"),
+                        "windows positive: status"),
+    "unrebased provider": (lambda d: d["wine.json"]["contract"]["positive"]["relations"].update(
+        provider_rebased=False), "wine positive: provider_rebased"),
+    "loader disagreement": (lambda d: d["windows.json"]["contract"]["decoy-pointer"]["loader"][
+        "agreement"].update(provider_matches_report=False), "the loader's bases differ"),
+    "decoy continued": (lambda d: d["wine.json"]["contract"]["decoy-self"].update(
+        storage={"sum": 42, "read": 42}), "wine decoy-self: storage"),
+    "other facts": (lambda d: d["windows.json"]["producer"].update(facts_sha256="0" * 64),
+                    "windows: producer facts differ"),
+    "published output": (lambda d: d["forge-boundary.json"]["translation"]["application_executable"].update(
+        previous_output_preserved=False), "Forge published or replaced output"),
+    "raw preferred-base pointer": (lambda d: replace_stream(
+        cases(d, "windows")["positive"]["plain"]["stdout"], "ref=0000000000523008", "ref=0000000140003008"),
+        "windows positive plain run: the four provider-base derivations disagree"),
+    "raw loader-run pointer": (lambda d: replace_stream(
+        cases(d, "wine")["decoy-self"]["loader"]["stdout"], "ref=0000000000733008", "ref=0000000140003008"),
+        "wine decoy-self loader run: the four provider-base derivations disagree"),
+    "raw loader base": (lambda d: cases(d, "windows")["decoy-self"]["loader"]["modules"][-1].update(
+        base="0x510000"), "windows decoy-self loader run: conflicting loader records"),
+    "conflicting module records": (lambda d: cases(d, "wine")["positive"]["loader"]["modules"].append(
+        dict(event="loaddll", base="0x750000", file="ForgeProvider.dll")),
+        "wine positive loader run: conflicting loader records"),
+    "moved loader base": (lambda d: [m.update(base="0x740000") for m in cases(d, "wine")["positive"]["loader"][
+        "modules"] if m["file"] == "ForgeProvider.dll"], "wine positive: the loader's records differ"),
+    "raw storage value": (lambda d: replace_stream(
+        cases(d, "wine")["positive"]["plain"]["stdout"], "read=0000002a", "read=00000028"),
+        "wine positive plain run: storage"),
+    "storage after decoy failure": (lambda d: replace_stream(
+        cases(d, "windows")["decoy-pointer"]["loader"]["stdout"], "\n",
+        "\nprovider-pair/1 sum=0000002a read=0000002a\n"),
+        "windows decoy-pointer loader run: missing, extra or unterminated fixture records"),
+    "fixture record in a structural run": (lambda d: set_stream(
+        cases(d, "windows")["arm64"]["loader"]["stdout"], POSITIVE_LINE),
+        "windows arm64 loader run: fixture output with a rejected provider"),
+    "unconfirmed structural status": (lambda d: cases(d, "wine")["stripped-relocations"]["loader"].update(
+        status=None), "wine stripped-relocations loader run: status None"),
+    "stream digest tamper": (lambda d: cases(d, "windows")["positive"]["plain"]["stdout"].update(
+        text=POSITIVE_LINE.replace("ref=0000000000523008", "ref=0000000000523009")),
+        "windows positive plain stdout: retained stream differs from its recorded size or digest"),
+}
 
 
 def main(argv):

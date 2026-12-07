@@ -151,6 +151,14 @@ The generator links the pair and five provider controls into the fixture directo
 
 In CI, `macos-dev` packages the files with the other [executable inputs](reference/executable-inputs.txt). The `provider_pair` stage of `windows-integer-reference` and of `windows-executable-reference` runs [the harness](reference/provider_pair.py) against them. For each case, the harness stages the application beside one provider renamed `ForgeProvider.dll`, runs it, and runs it again under a loader observer: Windows debug events, or Wine's `loaddll` trace. It relates the addresses within each run and compares the outcome with the [checked-in contract](reference/provider-pair.json).
 
+Each run is classified from its own raw streams, and the receipt keeps both streams losslessly up to the 1 MiB protocol stream limit (ASCII as text, anything else as base64). A run whose stream exceeds the limit is incomplete.
+
+- **Outcome.** A run has a confirmed outcome only when its observer reported one. On Windows that is the process exit status. On Wine it is either the fixture's exit status, which the capture parent reports only after its loader breakpoint (`exit`), or the parent's own pre-entry report, `missing Windows runtime dependency (0x…)` or `Windows loader startup failure (0x…)`, as its last line before it exits 1 without a readiness record (`loader`). Wine's debug-channel lines are set aside first. A timeout, a debugger or capture-parent failure, or status-looking text anywhere else is `incomplete`.
+- **Fixture output.** Every `provider-pair/1` record is found wherever it appears, including among backend diagnostics. A marker that does not begin a complete record, or a stream that ends partway through one, is a malformed record, never absent output.
+- **Requirements.** The three behavioral cases need an `exit` outcome in both runs and exactly the address record, or the address and storage records, with nothing else. The three structural controls need, in each run independently, a confirmed outcome, a status other than 0 or any status the application defines (10, 11, 12, 13, 20 and 42), and no fixture record. Diagnostics alone, such as Wine's stub report for the missing export, are allowed.
+
+`--capture` skips only the comparison with the checked-in contract. A violated requirement still fails, after the receipt is written as a diagnostic.
+
 To reproduce a capture, generate the fixtures with LLVM 23.1.5 and write a checksum manifest for the eight files.
 
 ```sh
@@ -178,7 +186,7 @@ docker run --init --rm --pull never --platform linux/amd64 --network none --cap-
     python3 -B /suite/provider_pair.py /input /observations'
 ```
 
-Add `--capture` to record observations without comparing them to the checked-in contract. The fixture requirements are still checked. A capture is evidence about the exact producer bytes it names. It does not qualify Forge.
+Add `--capture` to record observations without comparing them to the checked-in contract. The fixture requirements are still checked. A capture is evidence about the exact producer bytes it names. It does not qualify Forge. `test_provider_pair.py` runs the complete harness, `--capture` path included, against a scripted Wine capture parent, and needs neither Windows nor Wine.
 
 ## Related Forge tests
 
