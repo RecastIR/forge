@@ -187,7 +187,7 @@ hybrid units, including exceptional functions/groups and incomplete recovery.
 
 ## Decisions and proposed sequence
 
-The [decision ledger and BUILD roadmap](compilation-scalability-architecture.md#6-decision-ledger-and-build-roadmap)
+The [decision ledger and BUILD roadmap](compilation-scalability-architecture.md#6-decision-ledger-and-roadmap)
 recommend establishing a stable unit contract and summary boundary in BUILD.1,
 then a bounded prototype in BUILD.2. Conservative persistent artifacts follow
 that proven boundary; resource-budgeted workers and ThinLTO experiments come

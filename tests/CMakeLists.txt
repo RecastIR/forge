@@ -376,7 +376,9 @@ endif()
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
 add_test(NAME compilation_scalability_harness COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_harness.py")
-set_tests_properties(compilation_scalability_harness PROPERTIES TIMEOUT 30)
+add_test(NAME compilation_scalability_summary COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_summary.py")
+set_tests_properties(compilation_scalability_harness compilation_scalability_summary PROPERTIES TIMEOUT 30)
 add_test(NAME windows_fixture_manifests COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/manifests.py")
 add_test(NAME windows_fixture_manifest_validation COMMAND "${Python3_EXECUTABLE}" -B

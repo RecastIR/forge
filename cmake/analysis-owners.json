@@ -2,6 +2,7 @@
   "cli/src/analysis_input.cpp": {
     "classification": "unqualified",
     "variants": {
+      "compilation_scalability_driver": [],
       "forge": [],
       "lift_command": []
     }
@@ -60,6 +61,7 @@
   },
   "compiler/src/analysis/analysis.cpp": "platform-sensitive",
   "compiler/src/analysis/exception_scope.cpp": "unqualified",
+  "compiler/src/compilation_profile.cpp": "platform-sensitive",
   "compiler/src/diagnostic.cpp": {
     "classification": "portable",
     "headers": [
@@ -172,6 +174,7 @@
   "tests/benchmarks/backing_storage/traces.cpp": "platform-sensitive",
   "tests/benchmarks/backing_storage/verify.cpp": "platform-sensitive",
   "tests/benchmarks/backing_storage/workloads.cpp": "platform-sensitive",
+  "tests/benchmarks/compilation/driver.cpp": "platform-sensitive",
   "tests/benchmarks/region_cache/address_space.cpp": {
     "classification": "platform-sensitive",
     "variants": {

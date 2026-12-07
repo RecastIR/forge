@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 
+import calibrate
 import measure
 import run
 import workloads
@@ -43,6 +44,8 @@ class WorkloadTests(unittest.TestCase):
                      workloads.Workload("recursive", 1000, functions=1),
                      workloads.Workload("dense", 1000, functions=100000),
                      workloads.Workload("wide", 1000, functions=100000, body=100000),
+                     workloads.Workload("branches", 1000, body=25000000),
+                     workloads.Workload("large-body", 1000, body=25000000),
                      workloads.Workload("data", 1000, data_bytes=-1)):
             with self.assertRaises(ValueError):
                 workloads.generate(spec)
@@ -96,6 +99,17 @@ class MeasureTests(unittest.TestCase):
         self.assertFalse(receipt["sampling_errors"])
         self.assertFalse([row for row in measure.process_rows() if row["pgid"] == receipt["pid"]])
 
+    def test_timeout_kills_external_children(self):
+        code = ("import subprocess,sys,time; "
+                "subprocess.Popen([sys.executable,'-c','import time; time.sleep(10)']); time.sleep(10)")
+        with tempfile.TemporaryDirectory() as temporary:
+            receipt = measure.measure([sys.executable, "-c", code], Path(temporary) / "run",
+                                      timeout=.1, interval=.01)
+        self.assertEqual(receipt["stop_reason"], "timeout")
+        self.assertFalse(receipt["sampling_errors"])
+        self.assertFalse([row for row in measure.process_rows() if row["pgid"] == receipt["pid"]
+                          and not row["state"].startswith(("Z", "X"))])
+
 
 class QualificationTests(unittest.TestCase):
     def fixture(self):
@@ -141,6 +155,22 @@ class QualificationTests(unittest.TestCase):
         result = run.qualify(receipt, "", expected)
         self.assertEqual(result["status"], "timeout")
         self.assertIsNone(result["profile"])
+
+
+class CalibrationTests(unittest.TestCase):
+    def test_each_round_has_all_configurations(self):
+        for repetition in range(4):
+            self.assertEqual(set(calibrate.order(repetition)), set(calibrate.CONFIGURATIONS))
+
+    def test_incomplete_series_has_no_overhead_ratio(self):
+        rows = [{"configuration": calibrate.configuration(profile, sampling),
+                 "status": "passed", "wall_seconds": 1.0, "compiler_cpu_seconds": .5}
+                for profile, sampling in calibrate.CONFIGURATIONS for _ in range(3)]
+        complete = calibrate.summarize(rows, 3)
+        self.assertEqual(complete["ratios"]["combined_effect"]["wall_seconds_median_ratio"], 1)
+        rows[0]["status"] = "timeout"
+        incomplete = calibrate.summarize(rows, 3)
+        self.assertIsNone(incomplete["ratios"]["combined_effect"]["wall_seconds_median_ratio"])
 
 
 if __name__ == "__main__":

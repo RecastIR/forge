@@ -57,7 +57,7 @@ def records(text):
     return result
 
 
-def qualify(receipt, stderr, workload, mode=None):
+def qualify(receipt, stderr, workload, mode=None, optimization=None):
     found = records(stderr)
     profiles = [row for row in found if row.get("schema") == "forge.compilation-profile.v1"]
     diagnostics = [row for row in found if row.get("schema") == "forge.compilation-diagnostic.v1"]
@@ -96,7 +96,7 @@ def qualify(receipt, stderr, workload, mode=None):
                         "recovered_instructions": "expected_reachable_instructions",
                         "call_graph_edges": "expected_call_edges"}
         for observed, expected in expectations.items():
-            if counts.get(observed) != workload[expected]:
+            if expected in workload and counts.get(observed) != workload[expected]:
                 result["validation_errors"].append(f"{observed}: observed {counts.get(observed)}, source graph expects {workload[expected]}")
     if receipt["sampling_errors"]:
         result["validation_errors"].extend(receipt["sampling_errors"])
@@ -115,6 +115,11 @@ def qualify(receipt, stderr, workload, mode=None):
             required_stages.update({"code_generation", "native_publication"})
         if mode == "native":
             required_stages.add("native_linking")
+        if optimization == "O2":
+            required_stages.add("optimization")
+        if optimization == "O0" and any(row["stage"] == "optimization" for row in stages):
+            result["validation_errors"].append("unoptimized cell unexpectedly ran optimization")
+            return result
         if not required_stages.issubset({row["stage"] for row in stages}):
             result["validation_errors"].append("successful profile omitted required pipeline stages")
             return result
@@ -245,6 +250,9 @@ def main():
                 shutil.copyfile(Path(spec["path"]).resolve(), image)
                 workload = {"schema": "forge.compilation-workload.v1", "provenance": spec,
                             "pe": pe_inventory(image)}
+                workload.update({key: spec[key] for key in ("catalogue_functions",
+                                 "expected_reachable_functions", "expected_reachable_instructions",
+                                 "expected_call_edges") if key in spec})
                 if spec["sha256"] != workload["pe"]["sha256"]:
                     raise ValueError("external input identity mismatch: " + name)
         except (OSError, subprocess.SubprocessError, ValueError) as error:
@@ -267,7 +275,8 @@ def main():
                         args.startup, args.runtime, optimization, args.mode]
                 receipt = measure(argv, directory, timeout=args.timeout, interval=args.interval,
                                   memory_limit=args.memory_limit_mib * 1024**2)
-                outcome = qualify(receipt, (directory / "stderr.txt").read_text(errors="replace"), workload, args.mode)
+                outcome = qualify(receipt, (directory / "stderr.txt").read_text(errors="replace"),
+                                  workload, args.mode, optimization)
                 row = {"id": cell, "workload": name, "target": target,
                        "optimization": optimization, "repetition": repetition + 1,
                        "input_sha256": workload["pe"]["sha256"], "mode": args.mode,
@@ -277,7 +286,7 @@ def main():
                     row["output_bytes"] = output.stat().st_size
                     expected = (outcome.get("profile") or {}).get("counts", {}).get(
                         {"native": "final_executable_bytes", "object": "native_object_bytes", "ir": "serialized_ir_bytes"}[args.mode])
-                    if expected != row["output_bytes"]:
+                    if expected != row["output_bytes"] or row["output_bytes"] <= 0:
                         row["validation_errors"].append("published size differs from artifact counter")
                         row["status"] = "measurement-error"
                 elif row["status"] == "passed":

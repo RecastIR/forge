@@ -51,8 +51,12 @@ def generate(spec):
         raise ValueError("target requires more than 100000 functions; set explicit controls")
     fanout = min(spec.fanout or count, count - 1)
     edge_count = fanout * count - fanout * (fanout + 1) // 2 if family == "dense" else count
-    estimated_instructions = (target if family in {"large-body", "branches"}
-                              else count * ((spec.body or 13) + 10) + edge_count)
+    if family == "large-body":
+        estimated_instructions = (spec.body + 3) if spec.body else target
+    elif family == "branches":
+        estimated_instructions = (spec.body * 3 + 3) if spec.body else target
+    else:
+        estimated_instructions = count * ((spec.body or 13) + 10) + edge_count
     if edge_count > 2_000_000 or estimated_instructions > 25_000_000:
         raise ValueError("combined workload controls exceed graph/instruction safety bounds")
 

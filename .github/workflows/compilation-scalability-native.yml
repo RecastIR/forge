@@ -5,7 +5,12 @@ on:
     branches: [research/build-0-compilation-scalability]
     paths:
       - .github/workflows/compilation-scalability-native.yml
-      - tests/benchmarks/compilation/**
+      - tests/benchmarks/compilation/driver.cpp
+      - tests/benchmarks/compilation/workloads.py
+      - tests/benchmarks/compilation/measure.py
+      - tests/benchmarks/compilation/run.py
+      - tests/benchmarks/compilation/components.py
+      - tests/benchmarks/compilation/calibrate.py
       - tests/CMakeLists.txt
       - compiler/**
       - cli/**
@@ -16,7 +21,7 @@ permissions:
 
 concurrency:
   group: compilation-scalability-native-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   investigate:
@@ -36,21 +41,52 @@ jobs:
           presets: release
           compiler-cache: 'true'
       - name: Configure and build the research driver and focused tests
+        id: build
         run: |
           make configure PRESET=release BUILD_TESTING=ON
           cmake --build build/release --target compilation_scalability_driver lift_command forge --parallel 3
       - name: Verify profile contracts and harness accounting
         run: |
-          ctest --test-dir build/release --output-on-failure -R '^(fixtures|lift_command|compilation_scalability_harness)$'
+          ctest --test-dir build/release --output-on-failure -R '^(fixtures|lift_command|compilation_scalability_harness|compilation_scalability_summary)$'
+      - name: Provision the pinned upstream scalar source
+        uses: actions/checkout@v6
+        with:
+          repository: ifduyue/musl
+          ref: 0784374d561435f7c787a555aeab8ede699ed298
+          path: build/tmp/compilation-scalability-musl
+          persist-credentials: false
+      - name: Build isolated upstream component probes
+        run: |
+          python -B tests/benchmarks/compilation/components.py \
+            --musl build/tmp/compilation-scalability-musl --llvm-bin "$($LLVM_CONFIG --bindir)" \
+            --out build/tmp/compilation-scalability-components
       - name: Measure bounded workloads on native Darwin ARM64
+        id: measure
         run: |
           bin="$($LLVM_CONFIG --bindir)"
           python -B tests/benchmarks/compilation/run.py \
             --driver build/release/tests/compilation_scalability_driver \
             --llvm-bin "$bin" --startup build/release/runtime/libforge_startup.a \
             --runtime build/release/runtime/libforge_runtime.a --out "$EVIDENCE" \
-            --sizes 1000,10000,100000,1000000 --repetitions 3 \
+            --inputs build/tmp/compilation-scalability-components/inputs.json \
+            --sizes 1000,3000,10000,100000,1000000 --repetitions 3 \
             --timeout 30 --total-seconds 1200 --memory-limit-mib 4096
+      - name: Calibrate profiling and sampling overhead
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          for target in 1000 10000; do
+            input="$EVIDENCE/inputs/large-body-$target/input.exe"
+            if [[ -f "$input" ]]; then
+              python -B tests/benchmarks/compilation/calibrate.py \
+                --forge build/release/cli/forge --input "$input" \
+                --out "$EVIDENCE/calibration-$target" --repetitions 3
+            fi
+          done
+      - name: Validate receipts and calculate qualified scenarios
+        if: ${{ !cancelled() && steps.measure.outcome != 'skipped' }}
+        run: |
+          python -B tests/benchmarks/compilation/summarize.py \
+            --experiment "$EVIDENCE" --output "$EVIDENCE/summary.json"
       - name: Record compiler configuration and evidence hashes
         if: always()
         run: |
@@ -66,6 +102,9 @@ jobs:
                        Path(os.environ["RUNNER_TEMP"]) / "forge-toolchain.txt"):
               if path.is_file():
                   shutil.copy2(path, root / path.name)
+          components = Path("build/tmp/compilation-scalability-components")
+          if components.is_dir():
+              shutil.copytree(components, root / "components", dirs_exist_ok=True)
           hashes = {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
                     for path in sorted(root.rglob("*")) if path.is_file() and path.name != "sha256.json"}
           (root / "sha256.json").write_text(json.dumps(hashes, indent=2, sort_keys=True) + "\n")

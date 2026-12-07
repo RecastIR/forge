@@ -32,21 +32,22 @@ def process_rows():
                 rows.append({"pid": int(path.parent.name), "ppid": int(fields[1]),
                              "pgid": int(fields[2]), "rss_bytes": int(fields[21]) * page,
                              "cpu_seconds": (int(fields[11]) + int(fields[12])) / ticks,
-                             "command": value[value.find("(") + 1:close], "identity": fields[19]})
+                             "command": value[value.find("(") + 1:close], "identity": fields[19],
+                             "state": fields[0]})
             except (FileNotFoundError, ProcessLookupError, PermissionError):
                 continue
         return rows
     if platform.system() != "Darwin":
         raise RuntimeError("resource sampling supports Linux and Darwin only")
-    output = subprocess.run(["/bin/ps", "-axo", "pid=,ppid=,pgid=,rss=,time=,comm="],
+    output = subprocess.run(["/bin/ps", "-axo", "pid=,ppid=,pgid=,rss=,time=,stat=,comm="],
                             capture_output=True, text=True, check=True, timeout=5).stdout
     rows = []
     for line in output.splitlines():
-        fields = line.strip().split(None, 5)
-        if len(fields) == 6:
+        fields = line.strip().split(None, 6)
+        if len(fields) == 7:
             rows.append({"pid": int(fields[0]), "ppid": int(fields[1]), "pgid": int(fields[2]),
                          "rss_bytes": int(fields[3]) * 1024, "cpu_seconds": cpu_seconds(fields[4]),
-                         "command": fields[5], "identity": fields[0]})
+                         "state": fields[5], "command": fields[6], "identity": fields[0]})
     return rows
 
 
@@ -143,7 +144,8 @@ def measure(argv, directory, *, timeout=60, interval=0.02, memory_limit=None, en
             # Ordinary compiler tools wait for their descendants. A stray child
             # in this isolated group is a failure and is always cleaned up.
             try:
-                remaining = [row for row in process_rows() if row["pgid"] == process.pid]
+                remaining = [row for row in process_rows() if row["pgid"] == process.pid
+                             and not row["state"].startswith(("Z", "X"))]
                 if remaining:
                     os.killpg(process.pid, signal.SIGKILL)
                     errors.append("descendants survived the compiler root")

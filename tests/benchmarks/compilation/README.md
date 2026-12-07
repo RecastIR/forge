@@ -1,0 +1,103 @@
+# Compilation scalability harness
+
+This is opt-in BUILD.0 research. The canonical
+[investigation and methodology](../../../docs/research/compilation-scalability.md)
+describe the current compiler and the limits of the measurements. No scale
+matrix runs in ordinary PR validation.
+
+## Components
+
+- `driver.cpp`: calls the production PE-entry analysis, recovery, LLVM emission
+  and publication interfaces; selects existing O0/O2 native output behavior.
+- `workloads.py`: deterministic SDK-free Windows x64 procedure/graph generator
+  and independent PE retention inventory.
+- `measure.py`: isolated-process-group wall/CPU/RSS/disk observations with
+  timeout cleanup; scan sums are estimates, never sums of separate peaks.
+- `run.py`: fresh committed-revision experiments, actual-count verification,
+  exact identity/provenance records, outcome classification and raw receipts.
+- `summarize.py`: independently validates retained evidence and calculates
+  descriptive statistics and explicitly hypothetical resource scenarios.
+- `calibrate.py`: native 2×2 profile-on/off and sampler-on/off overhead experiment.
+- `components.py`: explicitly provisioned pinned musl body probes. These are
+  custom-entry upstream components, not qualified complete applications.
+
+## Lightweight checks
+
+```sh
+python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'
+```
+
+The C++ `lift_command` contract test checks opt-in profiling, unchanged emitted
+IR, measured counts and preservation of existing diagnostics/output on failure.
+The research driver is `EXCLUDE_FROM_ALL` and built only by explicit request.
+
+## Native experiment
+
+Follow the [build prerequisites](../../../docs/building.md), then:
+
+```sh
+make provision PRESET=release
+make configure PRESET=release BUILD_TESTING=ON
+cmake --build build/release --target compilation_scalability_driver forge lift_command --parallel 3
+python3 -B tests/benchmarks/compilation/run.py --help
+```
+
+From the repository root, for example:
+
+```sh
+python3 -B tests/benchmarks/compilation/run.py \
+  --driver build/release/tests/compilation_scalability_driver \
+  --llvm-bin "$($LLVM_CONFIG --bindir)" \
+  --startup build/release/runtime/libforge_startup.a \
+  --runtime build/release/runtime/libforge_runtime.a \
+  --out build/tmp/compilation-scalability-local \
+  --sizes 1000,3000,10000,100000,1000000 --repetitions 3
+python3 -B tests/benchmarks/compilation/summarize.py \
+  --experiment build/tmp/compilation-scalability-local \
+  --output build/tmp/compilation-scalability-local-summary.json
+```
+
+`--families` selects comma-separated families. `--functions`, `--body`,
+`--fanout` and `--data-bytes` are explicit independent generator controls;
+zero chooses the documented family default. These controls are recorded with
+each input. `--mode ir` emits only unoptimized process-entry IR, `object`
+includes the backend, and `native` includes the final link and publication.
+Only actual native Darwin ARM64 runs qualify the full target path.
+
+Each child has `--timeout` and a sampled `--memory-limit-mib` guard. The
+`--total-seconds` setting is a cutoff for starting new work, not a strict
+wall-clock deadline: an in-flight generator or compiler may finish afterward.
+The workflow has a separate hard job timeout. Compilation products are removed
+after their hashes and sizes are recorded; generated inputs, source, raw logs,
+profiles and scans remain. Tools are directed to a measured `TMPDIR`; files
+they create elsewhere are outside the disk accounting scope.
+
+## Existing open-source inputs
+
+`--inputs FILE` accepts a JSON list with `id`, local `path`, `sha256`,
+`license` and `source_revision`. Additional provenance is retained. Safe unique
+IDs are required. Files are copied into the experiment before verification and
+compilation. Optional `expected_reachable_functions`,
+`expected_reachable_instructions`, `expected_call_edges` and
+`catalogue_functions` become assertions, not replacement measurements.
+
+The native workflow explicitly checks out the previously audited musl revision
+and invokes `components.py`; builds/tests perform no implicit download. Source
+and license digests come from the existing RTP provenance. The generated
+`inputs.json` supplies two source-optimization variants to `run.py`. LLVM's
+optimization of the lifted IR is separately labelled O0/O2 in the results.
+
+## Calibration and limits
+
+```sh
+python3 -B tests/benchmarks/compilation/calibrate.py \
+  --forge build/release/cli/forge \
+  --input build/tmp/compilation-scalability-local/inputs/large-body-1000/input.exe \
+  --out build/tmp/compilation-scalability-calibration --repetitions 3
+```
+
+The calibration reports observed ratios without subtracting estimated overhead
+from benchmark times. Three repetitions do not establish precise small timing
+effects. Different exit-detection polling and non-atomic RSS scans remain
+explicit limitations. A successful compile is not a guest runtime test; none
+of these scripts executes the translated synthetic application.
