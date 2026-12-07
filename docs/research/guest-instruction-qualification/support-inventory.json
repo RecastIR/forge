@@ -1,0 +1,2017 @@
+{
+  "baseline": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+  "guest": "x86-64 long mode / Windows x64 admitted profile",
+  "target": "macOS ARM64",
+  "scope": "Bounded source-level semantic categories covering explicit lowering/control selectors at the baseline. Categories are not disjoint encoding cells, an exhaustive instruction denominator, or a certification percentage.",
+  "status_terms": {
+    "recognized": "decoder produces an instruction; may still be rejected",
+    "admitted": "entire selected program/form passes all applicable gates",
+    "qualified": "declared observation claim has applicable retained execution evidence",
+    "partially_qualified": "some required observation classes lack applicable evidence",
+    "restricted": "admission limited by explicit conditions",
+    "unsupported": "deliberately rejected form",
+    "unknown": "status not established for the claim"
+  },
+  "category_count": 49,
+  "complete_encoding_denominator": false,
+  "qualified_categories": 0,
+  "qualification_note": "Unknown whole-category status does not erase existing narrow tests or historical passes. Promote only a named case/claim with producer, reference, observations and configuration receipts, never the complete category by association.",
+  "unknown_remainder": [
+    "Exact decoded encoding/reg/immediate/address/prefix equivalence classes within each category",
+    "Cross product with entry profiles, CFG and caller/callee contexts, alias/origin states, fault boundaries and optimization configurations",
+    "Whether every syntactically accepted LLVM opcode spelling corresponds to an actual x86 encoding",
+    "Other decoder-recognized opcodes not exercised against Forge; absence from explicit lowering is a source rejection conclusion, not an execution census",
+    "General FP/SIMD/vector, nondeterministic/system instruction and future guest-state qualification"
+  ],
+  "restrictions": {
+    "PFX": "Prefix admission is byte-sensitive: at most the allowed operand-size override then one REX; other legacy/repeated prefixes rejected except the explicitly listed REP, LOCK, GS and padding-NOP exceptions.",
+    "REG": "Only modeled x64 GPR views are valid; high-byte aliases obey decoder encoding rules. Flags, SIMD and FP registers are not interchangeable with GPR operands.",
+    "DEF": "Reads require proved defined bits and applicable concrete-origin marks. Cancellation idioms XOR/SUB/CMP/SBB same-register avoid an operand-value read; SBB still requires CF.",
+    "CTX": "A source selector is necessary, not sufficient: entry mode, byte extent, CFG, call recovery, memory, return and executable prerequisites apply. This inventory is not dynamic admission evidence for every encoding.",
+    "ALIAS": "8/16-bit writes preserve untouched parent bits; 32-bit writes define zero upper bits; 64-bit writes replace all. Evidence cannot be shared across these behaviors without explicit checks.",
+    "ENC": "Selector suffix grammar can accept names that LLVM never emits. Only real x86-64 encodings accepted by the pinned decoder belong to admission; no Cartesian product or opcode count is asserted here. Immediate value/sign-extension classes remain distinct obligations.",
+    "ADDR": "64-bit base/index addressing with scales 1,2,4,8; RIP-relative no index/scale=1. Absolute memory with neither base nor index rejected; LEA may form a constant. Other segments/address-size prefixes rejected except exact TIB exception.",
+    "MEM": "Access must satisfy shared memory authority, scalar extent, mapped rights, initialization/origin and protected-return checks. Checked runtime/process and statically planned image/stack paths are distinct observation profiles; crossing permission segments can reject.",
+    "ORIGIN": "MOV/save/restore can carry opaque nonvolatile origins; arithmetic/address consumers require concrete bytes. Stored bits and marks must preserve the same transfer/commit boundary.",
+    "CARRY": "ADC and SBB require a valid incoming CF; other ALU operations do not inherit this precondition.",
+    "FLAGS": "ADD/ADC/SUB/SBB/CMP/NEG define six arithmetic flags; INC/DEC preserve CF; IMUL defines CF/OF only; AND/OR/XOR/TEST leave AF undefined; MOV/NOT preserve. Consumers require individually available bits; no suppression of defined mismatches.",
+    "SHIFT": "Effective count masked by 63 for width64, otherwise31. Count0 preserves flags; OF only for effective1; SHL/SHR narrow count>=width leaves CF unavailable; variable shifts require incoming flags for masked-zero path and do not allow OF/AF consumption.",
+    "RMW": "Ordinary memory arithmetic uses checked non-atomic read/modify/write; generic LOCK arithmetic and a shared-memory policy are not implied.",
+    "STACK": "64-bit stack operations only, bounded checked guest stack and protected continuations. Inferred leaves cannot modify RSP/nonvolatiles. PUSH/LEAVE fault-state working mutations are not a complete architectural fault snapshot.",
+    "DF": "DF starts clear in existing entry setup; STD requires a later CLD for successful applicable ABI return/service boundary. This is not arbitrary flag-register support.",
+    "REP": "Only exact REP STOSQ. RCX known; zero count preserves RDI and skips value/address consumption. Successful full qwords commit before updating RDI/RCX; fault may retain completed prefix. Internal retry and restart not certified.",
+    "ATOMIC": "Only 64-bit XCHG memory / locked CMPXCHG; guest and native addresses must both be 8-byte aligned. Existing seq_cst lowering is not certification of x86 multi-thread memory ordering or unaligned atomics.",
+    "NOP": "Only architectural 0f 1f /0 accepted; /1..7 decoder-recognized hint encodings rejected. Memory-looking NOP makes no data access. Prefix variants outside explicit exceptions remain unqualified/rejected.",
+    "RETURN": "Success requires applicable RSP/continuation/nonvolatile/DF and defined-return-value checks. Managed outcomes and terminal faults remain distinct; no general exception resumption.",
+    "CFG": "Bounded decoded instruction extents, no jumps into instruction middles or incompatible ranges, no unsupported fallthrough/control transfer; path-pruning proofs must remain valid on every incoming edge.",
+    "CALL": "Complete target/binding recovery, register/flag effect proofs and current Win64 argument/result/frame rules required; signatureless, typed-pair, process and callback modes have different entry definitions.",
+    "INDIRECT": "Only explicit recovered patterns with validated ownership/bounds and runtime target checks; not arbitrary indirect calls/jumps.",
+    "TIB": "Only managed primary-thread NT_TIB.Self access via GS:0x30; other TLS/segment forms and arbitrary threads not established."
+  },
+  "categories": [
+    {
+      "id": "mov-pair",
+      "family": "MOV",
+      "selector": "MOV{w}rr / rr_REV",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/mixed_widths"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "mov-immediate",
+      "family": "MOV",
+      "selector": "MOV{w}ri / ri_alt / ri32 / ri8 when LLVM actually decodes that spelling",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/predicates"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "mov-load",
+      "family": "MOV",
+      "selector": "MOV{w}rm",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "ALIAS"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/memory/stack_cases.S"
+      ],
+      "enabled_fixture_ids": [
+        "memory/widths",
+        "memory/roundtrip"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "mov-store-register",
+      "family": "MOV",
+      "selector": "MOV{w}mr",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "ORIGIN"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/memory/stack_cases.S"
+      ],
+      "enabled_fixture_ids": [
+        "memory/widths",
+        "memory/roundtrip"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "mov-store-immediate",
+      "family": "MOV",
+      "selector": "MOV8/16/32mi; MOV64mi32",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/memory/stack_cases.S",
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [
+        "memory/widths"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "movzx-register",
+      "family": "MOVZX",
+      "selector": "MOVZX{dst}rr{src}: src=8/16 and src<dst",
+      "widths": [
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/extensions"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "movzx-load",
+      "family": "MOVZX",
+      "selector": "MOVZX{dst}rm{src}: src=8/16 and src<dst",
+      "widths": [
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "ALIAS",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/memory/stack_cases.S",
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [
+        "memory/overlap"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "movsx-register",
+      "family": "MOVSX",
+      "selector": "MOVSX{dst}rr{src}: src=8/16/32 and src<dst",
+      "widths": [
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/extensions"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "movsx-load",
+      "family": "MOVSX",
+      "selector": "MOVSX{dst}rm{src}: src=8/16/32 and src<dst",
+      "widths": [
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "ALIAS",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/memory/stack_cases.S",
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [
+        "memory/widths"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "movsxd-dword",
+      "family": "MOVSXD",
+      "selector": "MOVSX32rm32 (63 /r without REX.W)",
+      "widths": [
+        32
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "ALIAS"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/memory/stack_cases.S",
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [
+        "memory/indexed"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "alu-pair",
+      "family": "ADD ADC SUB SBB CMP AND OR XOR TEST",
+      "selector": "{op}{w}rr / rr_REV when decoded",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS",
+        "CARRY",
+        "FLAGS",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp",
+        "tests/integration/test_functions.py"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/flag_add",
+        "arithmetic/flag_sub",
+        "arithmetic/flag_adc",
+        "arithmetic/flag_sbb",
+        "arithmetic/logic_flags"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "alu-immediate",
+      "family": "ADD ADC SUB SBB CMP AND OR XOR TEST",
+      "selector": "{op}{w}ri / ri8 / ri32 when decoded",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS",
+        "CARRY",
+        "FLAGS",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/carry_chain",
+        "arithmetic/logic_flags"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "alu-accumulator",
+      "family": "ADD ADC SUB SBB CMP AND OR XOR TEST",
+      "selector": "{op}{w}i8 / i16 / i32 when decoded; implicit accumulator",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS",
+        "CARRY",
+        "FLAGS",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/unit/integer.cpp",
+        "tests/integration/test_functions.py"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "unary-register",
+      "family": "INC DEC NEG NOT",
+      "selector": "{op}{w}r",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS",
+        "FLAGS"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/carry_chain",
+        "arithmetic/neg_flags"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "multiply-pair",
+      "family": "IMUL",
+      "selector": "IMUL{w}rr (two operand); selector may parse non-real names, excluded by ENC",
+      "widths": [
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS",
+        "FLAGS",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/multiply_flags"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "shift-one",
+      "family": "SHL SHR SAR",
+      "selector": "{op}{w}r1",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS",
+        "SHIFT",
+        "FLAGS"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp",
+        "tests/integration/test_functions.py"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/shift_one"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "shift-immediate",
+      "family": "SHL SHR SAR",
+      "selector": "{op}{w}ri",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS",
+        "SHIFT",
+        "FLAGS"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp",
+        "tests/integration/test_functions.py"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/neg_flags"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "shift-cl",
+      "family": "SHL SHR SAR",
+      "selector": "{op}{w}rCL",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS",
+        "SHIFT",
+        "FLAGS"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp",
+        "tests/integration/test_functions.py"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/shift_flags",
+        "arithmetic/shift_widths",
+        "arithmetic/shift_dword"
+      ],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "addsub-load",
+      "family": "ADD SUB",
+      "selector": "{op}{w}rm",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "ALIAS",
+        "FLAGS"
+      ],
+      "test_sources": [
+        "tests/unit/integer.cpp",
+        "tests/differential/fixtures/globals/rmw.S"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "addsub-memory-register",
+      "family": "ADD SUB",
+      "selector": "{op}{w}mr",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "FLAGS",
+        "RMW"
+      ],
+      "test_sources": [
+        "tests/unit/integer.cpp",
+        "tests/differential/fixtures/globals/rmw.S"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "addsub-memory-immediate",
+      "family": "ADD SUB",
+      "selector": "{op}8/16/32mi; {op}64mi32; {op}16/32/64mi8",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "FLAGS",
+        "RMW",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/unit/integer.cpp",
+        "tests/differential/fixtures/globals/rmw.S"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "incdec-memory",
+      "family": "INC DEC",
+      "selector": "{op}{w}m",
+      "widths": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "FLAGS",
+        "RMW"
+      ],
+      "test_sources": [
+        "tests/unit/integer.cpp",
+        "tests/differential/fixtures/globals/rmw.S"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "cmp-load",
+      "family": "CMP",
+      "selector": "CMP32rm only",
+      "widths": [
+        32
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "FLAGS"
+      ],
+      "test_sources": [
+        "tests/unit/integer.cpp",
+        "tests/integration/test_functions.py"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "cmp-memory-immediate",
+      "family": "CMP",
+      "selector": "CMP16mi; CMP32mi8; CMP64mi8",
+      "widths": [
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "FLAGS",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/unit/integer.cpp",
+        "tests/fixtures/executable-cmp16mi.s",
+        "tests/integration/test_executable.py"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "xor-load",
+      "family": "XOR",
+      "selector": "XOR32rm only",
+      "widths": [
+        32
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "ALIAS",
+        "FLAGS"
+      ],
+      "test_sources": [
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "multiply-load",
+      "family": "IMUL",
+      "selector": "IMUL64rm only",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "FLAGS"
+      ],
+      "test_sources": [
+        "tests/unit/integer.cpp"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "accumulator-extension",
+      "family": "CWDE CDQE",
+      "selector": "CWDE; CDQE",
+      "widths": [
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ALIAS"
+      ],
+      "test_sources": [
+        "tests/integration/test_stack.py",
+        "tests/fixtures/stack.s"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "effective-address",
+      "family": "LEA",
+      "selector": "LEA64r; LEA64_32r",
+      "widths": [
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "ALIAS"
+      ],
+      "test_sources": [
+        "tests/integration/test_functions.py",
+        "tests/differential/fixtures/memory/stack_cases.S"
+      ],
+      "enabled_fixture_ids": [
+        "memory/indexed"
+      ],
+      "sources": [
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "set-condition",
+      "family": "SETcc",
+      "selector": "SETCCr, condition immediate 0..15",
+      "widths": [
+        8
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "FLAGS",
+        "ALIAS"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp",
+        "tests/integration/test_functions.py"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/predicates"
+      ],
+      "sources": [
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "conditional-move",
+      "family": "CMOVcc",
+      "selector": "CMOV16rr; CMOV32rr; CMOV64rr; both register inputs required",
+      "widths": [
+        16,
+        32,
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "FLAGS",
+        "ALIAS"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp",
+        "tests/integration/test_functions.py"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/conditional_moves"
+      ],
+      "sources": [
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "load-status-flags",
+      "family": "LAHF",
+      "selector": "LAHF; all SF/ZF/AF/PF/CF required",
+      "widths": [
+        8
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "FLAGS",
+        "ALIAS"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/unit/integer.cpp",
+        "tests/integration/test_functions.py"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/flag_add",
+        "arithmetic/joined_flags"
+      ],
+      "sources": [
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "push-register",
+      "family": "PUSH",
+      "selector": "PUSH64r; PUSH64rmr",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "STACK",
+        "ORIGIN"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/memory/stack_cases.S",
+        "tests/integration/test_stack.py"
+      ],
+      "enabled_fixture_ids": [
+        "memory/indexed"
+      ],
+      "sources": [
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "push-immediate",
+      "family": "PUSH",
+      "selector": "PUSH64i8; PUSH64i32",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "STACK",
+        "ENC"
+      ],
+      "test_sources": [
+        "tests/integration/test_stack.py",
+        "tests/fixtures/stack.s"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "pop-register",
+      "family": "POP",
+      "selector": "POP64r; POP64rmr",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "STACK",
+        "ORIGIN"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/memory/stack_cases.S",
+        "tests/integration/test_stack.py"
+      ],
+      "enabled_fixture_ids": [
+        "memory/indexed"
+      ],
+      "sources": [
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "leave",
+      "family": "LEAVE",
+      "selector": "LEAVE64",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "STACK",
+        "ORIGIN"
+      ],
+      "test_sources": [
+        "tests/integration/test_stack.py",
+        "tests/fixtures/stack.s"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "direction-flag",
+      "family": "CLD STD",
+      "selector": "CLD; STD",
+      "widths": [],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "DF"
+      ],
+      "test_sources": [
+        "tests/integration/test_stack.py",
+        "tests/fixtures/stack.s"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "repeat-store",
+      "family": "REP STOSQ",
+      "selector": "STOSQ with bytes exactly f3 48 ab",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "REP",
+        "DF",
+        "ORIGIN"
+      ],
+      "test_sources": [
+        "tests/integration/test_stack.py",
+        "tests/fixtures/stack.s"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/cfg.h",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "locked-compare-exchange",
+      "family": "LOCK CMPXCHG",
+      "selector": "f0 + CMPXCHG64rm; decoder fuses LOCK_PREFIX with following instruction",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "ATOMIC",
+        "FLAGS"
+      ],
+      "test_sources": [
+        "tests/integration/test_stack.py",
+        "tests/fixtures/stack.s"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/cfg.h",
+        "compiler/src/lift/cfg.cpp",
+        "compiler/src/lift/lift.cpp",
+        "compiler/src/lift/memory.cpp"
+      ]
+    },
+    {
+      "id": "exchange-memory",
+      "family": "XCHG",
+      "selector": "XCHG64rm (implicit atomicity), no explicit LOCK admission",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "ATOMIC"
+      ],
+      "test_sources": [
+        "tests/integration/test_stack.py",
+        "tests/fixtures/stack.s"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/cfg.h",
+        "compiler/src/lift/cfg.cpp",
+        "compiler/src/lift/lift.cpp",
+        "compiler/src/lift/memory.cpp"
+      ]
+    },
+    {
+      "id": "nop",
+      "family": "NOP",
+      "selector": "90; NOOPW/NOOPL memory forms with 0f 1f /0; special 66 2e 0f 1f padding",
+      "widths": [],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "NOP",
+        "CTX"
+      ],
+      "test_sources": [
+        "tests/integration/test_functions.py",
+        "tests/fixtures/executable-prefixed-nop.s"
+      ],
+      "enabled_fixture_ids": [
+        "control_flow/multibyte_nop"
+      ],
+      "sources": [
+        "compiler/src/lift/cfg.cpp",
+        "compiler/src/lift/operands.h"
+      ]
+    },
+    {
+      "id": "return",
+      "family": "RET",
+      "selector": "RET64, near return without immediate",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "STACK",
+        "RETURN",
+        "DF"
+      ],
+      "test_sources": [
+        "tests/integration/test_functions.py",
+        "tests/integration/test_stack.py",
+        "tests/integration/test_process.py"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/cfg.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "direct-branch",
+      "family": "JMP",
+      "selector": "JMP_1; JMP_4; in-function branch or separately admitted direct tail transfer",
+      "widths": [],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "CFG",
+        "CTX",
+        "CALL",
+        "RETURN"
+      ],
+      "test_sources": [
+        "tests/integration/test_functions.py",
+        "tests/fixtures/cfg.s",
+        "tests/integration/test_executable.py"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/cfg.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "conditional-branch",
+      "family": "Jcc",
+      "selector": "JCC_1; JCC_4, condition 0..15",
+      "widths": [],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "CFG",
+        "CTX",
+        "FLAGS"
+      ],
+      "test_sources": [
+        "tests/differential/fixtures/arithmetic/integer_cases.S",
+        "tests/integration/test_functions.py"
+      ],
+      "enabled_fixture_ids": [
+        "arithmetic/joined_flags"
+      ],
+      "sources": [
+        "compiler/src/lift/cfg.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "bounded-indirect-branch",
+      "family": "JMP",
+      "selector": "JMP64r in recorded extent with validated relative jump-table proof",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "CFG",
+        "INDIRECT"
+      ],
+      "test_sources": [
+        "tests/integration/test_jump.py",
+        "tests/fixtures/jump.s"
+      ],
+      "enabled_fixture_ids": [
+        "control_flow/jump_table"
+      ],
+      "sources": [
+        "compiler/src/lift/cfg.cpp",
+        "compiler/src/lift/lift.cpp",
+        "compiler/src/lift/jump_table.cpp"
+      ]
+    },
+    {
+      "id": "direct-call",
+      "family": "CALL",
+      "selector": "CALL64pcrel32; recovered guest body or validated import thunk",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "CFG",
+        "CALL",
+        "STACK"
+      ],
+      "test_sources": [
+        "tests/integration/test_functions.py",
+        "tests/integration/test_indirect.py"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/cfg.h",
+        "compiler/src/lift/recovery.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "register-call",
+      "family": "CALL",
+      "selector": "CALL64r; same-block LEA, proven IAT source or admitted guarded/bounded target mechanism",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "CFG",
+        "CALL",
+        "STACK",
+        "INDIRECT"
+      ],
+      "test_sources": [
+        "tests/integration/test_functions.py",
+        "tests/integration/test_indirect.py",
+        "tests/integration/test_executable.py"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/cfg.h",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/recovery.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "memory-call",
+      "family": "CALL",
+      "selector": "CALL64m; proven IAT or admitted bounded/cursor pointer-table site",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "CFG",
+        "CALL",
+        "STACK",
+        "INDIRECT"
+      ],
+      "test_sources": [
+        "tests/integration/test_functions.py",
+        "tests/integration/test_executable.py"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/cfg.h",
+        "compiler/src/lift/recovery.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "import-tail-jump",
+      "family": "JMP",
+      "selector": "JMP64m starts ff 25 or 48 ff 25; validated IAT binding",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "CFG",
+        "CALL",
+        "RETURN"
+      ],
+      "test_sources": [
+        "tests/integration/test_functions.py",
+        "tests/integration/test_executable.py",
+        "tests/fixtures/executable-import-tail.s"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/cfg.h",
+        "compiler/src/lift/recovery.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "id": "tib-self-load",
+      "family": "MOV GS-relative",
+      "selector": "MOV64rm exactly validated GS+REX.W/no-base/no-index disp32=0x30",
+      "widths": [
+        64
+      ],
+      "admission_status": "restricted",
+      "admission_basis": "source_audit",
+      "qualification_status": "unknown",
+      "evidence_scope": "Existing test definitions cover selected observations; no entire category is certified by this inventory.",
+      "restrictions": [
+        "PFX",
+        "REG",
+        "DEF",
+        "CTX",
+        "ADDR",
+        "MEM",
+        "TIB"
+      ],
+      "test_sources": [
+        "tests/integration/test_executable.py",
+        "tests/fixtures/executable-tib.s"
+      ],
+      "enabled_fixture_ids": [],
+      "sources": [
+        "compiler/src/lift/cfg.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    }
+  ],
+  "source_identities": [
+    {
+      "path": "compiler/src/lift/address_fact.cpp",
+      "sha256": "4dc8ed3c9235a09d6fb95f2f8e212c4bed5a041607e580f313262b2d52e4f513",
+      "bytes": 14612,
+      "lines": 452,
+      "git_blob": "cd496bf9fa94a941d2afe4c1c21c2c3750582ce8"
+    },
+    {
+      "path": "compiler/src/lift/branch_proof.cpp",
+      "sha256": "498316777f04d39e2c0145a7341f217f8912f90e672c04759ccd763ccb69f938",
+      "bytes": 8295,
+      "lines": 227,
+      "git_blob": "bd81288f2bbd2a93e38055cfe004bc0b4d88847c"
+    },
+    {
+      "path": "compiler/src/lift/call_flow.cpp",
+      "sha256": "86ca9cc511f4125a767eb738b5f0d0f7450ef6e3e5252c08b82a45891a53f21f",
+      "bytes": 7804,
+      "lines": 213,
+      "git_blob": "1256e573aace1077c2eacc3939e5cddb334399a6"
+    },
+    {
+      "path": "compiler/src/lift/call_inputs.cpp",
+      "sha256": "63783e4a266a9aa59e7c74d7f3f7612bb8314a1133321c01bdf443e63dba7f42",
+      "bytes": 8559,
+      "lines": 226,
+      "git_blob": "b3d8d16a3c357bd229d93ea8d27cab54a81c757d"
+    },
+    {
+      "path": "compiler/src/lift/cfg.cpp",
+      "sha256": "8a33b0738c79068af3ff420cd160ccd1a9569f98cc9fad9b82e6dd2e63ac1e1a",
+      "bytes": 41049,
+      "lines": 978,
+      "git_blob": "f7052a70c2192ccc5c63b6f976586ba6052b8479"
+    },
+    {
+      "path": "compiler/src/lift/cfg.h",
+      "sha256": "aa49b503bab9fd4b3fcdd0dba8b0d1adb9e3ba986ac8c31020200728ad633172",
+      "bytes": 5619,
+      "lines": 148,
+      "git_blob": "49ad0f80fbcfe22d782afd9f7d096f033a641e82"
+    },
+    {
+      "path": "compiler/src/lift/executable.cpp",
+      "sha256": "4f4c568cc41e34a894ad5bca1dfeb698cd6075e6614ec28efd1c9ff2f9246683",
+      "bytes": 16588,
+      "lines": 348,
+      "git_blob": "c72dab4e886396a7e1894567351a3c299d4fd550"
+    },
+    {
+      "path": "compiler/src/lift/execution_context.cpp",
+      "sha256": "030c551250e963d16ef898a2b8523424cfbc6162c3ce01cbe519858a1d098f83",
+      "bytes": 19770,
+      "lines": 414,
+      "git_blob": "a93ebc2eecbe08a8eebc4765bc8fdbbff0e36830"
+    },
+    {
+      "path": "compiler/src/lift/group_analysis.cpp",
+      "sha256": "dcac1b1ba324ca0f55258d96da5031ba4372c47f7672f39504ae5e46b5cbb9f7",
+      "bytes": 53647,
+      "lines": 1198,
+      "git_blob": "eabf8d82d3323785c728dfe130e878ea283c5911"
+    },
+    {
+      "path": "compiler/src/lift/image_memory.cpp",
+      "sha256": "37fc6d11d0aa7d5b06103df13672521ede87cb0d5011145bd2a964882c1ee48a",
+      "bytes": 60760,
+      "lines": 1369,
+      "git_blob": "b4a07ffec455b4cb09fb2b9706e9d800a8a37631"
+    },
+    {
+      "path": "compiler/src/lift/integer.cpp",
+      "sha256": "535d14495360a52d0e39bcd5404b2ed09d322f3c1ad6d38bdd22a9da9aded1f2",
+      "bytes": 13864,
+      "lines": 393,
+      "git_blob": "82b3174db9af49bdc47893576e11f9c52e26893e"
+    },
+    {
+      "path": "compiler/src/lift/jump_table.cpp",
+      "sha256": "50d0bd33ff22ec4be6bbdf85889c263fab40a36ba0233be81f1cc3a2ae3dcf41",
+      "bytes": 8687,
+      "lines": 199,
+      "git_blob": "e494e3b66df27d5c1f5e2fc0c6a77a26a79bc774"
+    },
+    {
+      "path": "compiler/src/lift/leaf_recovery.cpp",
+      "sha256": "9715d7ef1d550f3625e760537eaaa73457746f827aba15dbea083902ff1c363b",
+      "bytes": 15368,
+      "lines": 355,
+      "git_blob": "74bcd501fb9342839f2be41785911fda0b2fb869"
+    },
+    {
+      "path": "compiler/src/lift/lift.cpp",
+      "sha256": "1e6c32db2991f2e73dcb570787b6aa8dff64f636fa60f1937b068e280e54959c",
+      "bytes": 64832,
+      "lines": 1371,
+      "git_blob": "4b82fa7807fba28d8836cf6970e04013763083c9"
+    },
+    {
+      "path": "compiler/src/lift/memory.cpp",
+      "sha256": "c0ed7eaa701d7c17b9d0447b01a0c752348e0cd91f9d9b027875cefb42c00bec",
+      "bytes": 13755,
+      "lines": 286,
+      "git_blob": "3c9d0e3e17ef28f5b41a937efff2b16f314c1011"
+    },
+    {
+      "path": "compiler/src/lift/operands.cpp",
+      "sha256": "6bd4c0943ab3b25bb5bd0ca89e4289763f5d0c9f41d78bd827b927fd65d019c3",
+      "bytes": 10218,
+      "lines": 254,
+      "git_blob": "c3575522816db4de1607869676a67e1bb209c892"
+    },
+    {
+      "path": "compiler/src/lift/operands.h",
+      "sha256": "cbd3215a0ecd9851d9ca687f93f3371cc7ddd58a571fb4689c11424476e1d845",
+      "bytes": 2901,
+      "lines": 73,
+      "git_blob": "eb94df19264831a1c55db0b8074381660474fe61"
+    },
+    {
+      "path": "compiler/src/lift/recovery.cpp",
+      "sha256": "d5be2a88c785b1a70fc87f542783a51ac34e318462212c4a1d8ac86c32efb10a",
+      "bytes": 75769,
+      "lines": 1695,
+      "git_blob": "a6be04b0ee3681fe111ec1aab11286d19806cafd"
+    },
+    {
+      "path": "tests/differential/cases.json",
+      "sha256": "3d0d25bce2bd03d8c0133a7e534c1484a37d36d3ebdb1fd75037dffcaef18be9",
+      "bytes": 11185,
+      "lines": 459,
+      "git_blob": "eb97b2bc952763c577474d7f62ff9b66ebbd7ba9"
+    },
+    {
+      "path": "tests/differential/coverage-baseline.json",
+      "sha256": "da62cee34ce614caaadd9238ca9695213eece37e372921ac9a550cd2cfe2444d",
+      "bytes": 13398,
+      "lines": 645,
+      "git_blob": "52e9a9d3ac506feb58525333bc472878ba9a3458"
+    },
+    {
+      "path": "tests/differential/fixtures/arithmetic/integer_cases.S",
+      "sha256": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566",
+      "bytes": 4124,
+      "lines": 235,
+      "git_blob": "38f1b9d56d42ab4e1a60fb2d83be4eed1ba777f1"
+    },
+    {
+      "path": "tests/differential/fixtures/globals/rmw.S",
+      "sha256": "2a6040d85e1c50da3affadb23638b2dbb2c9658e90594dcbd8527f974a79b7ca",
+      "bytes": 556,
+      "lines": 29,
+      "git_blob": "3234391beede3f4e1bc3f7d2b237b81a185b3dae"
+    },
+    {
+      "path": "tests/differential/fixtures/memory/stack_cases.S",
+      "sha256": "0bce56be7b7f1beb8b160b8fde9cf1e1b744f005a8aebab33e1719350706a110",
+      "bytes": 1837,
+      "lines": 99,
+      "git_blob": "6a17399db43380ac1406bbbdf88adb5e77867b58"
+    },
+    {
+      "path": "tests/fixtures/arithmetic.s",
+      "sha256": "fc72960ce08df4f119b94b5995e009964bd961ee4ddc857c7a2799bb90bfa240",
+      "bytes": 1071,
+      "lines": 81,
+      "git_blob": "d6ce1753f17fcb710f934c03a19c610a69269cd6"
+    },
+    {
+      "path": "tests/fixtures/cfg.s",
+      "sha256": "e6e331307b6e3a55dff4900bcb144063aa709e6925fa6c4305267f1b9631e9d0",
+      "bytes": 287,
+      "lines": 22,
+      "git_blob": "96d292fa931a92a23bcd3cad88a58b08df252971"
+    },
+    {
+      "path": "tests/fixtures/executable-call.s",
+      "sha256": "7a904578edf53745150481e444b59b789a05f397350808a1b36b16cc4a3a41f5",
+      "bytes": 294,
+      "lines": 17,
+      "git_blob": "56c7341fab8b86326588df34339cc1087584bf5b"
+    },
+    {
+      "path": "tests/fixtures/executable-cmp16mi.s",
+      "sha256": "2a73e5af354b2083a3002a562532d514d7d6a8df997a64b60ac1b3aaa34d153d",
+      "bytes": 2199,
+      "lines": 108,
+      "git_blob": "df4fff2ec76d0376744973e7c3795cd78f6a6658"
+    },
+    {
+      "path": "tests/fixtures/executable-import-tail.s",
+      "sha256": "d55da7d3dac0f5d2bd09b395d70ca8f5fff23c9acec22ac1b6f96520cdb73320",
+      "bytes": 5173,
+      "lines": 257,
+      "git_blob": "bf03713e1a436449b068a438d9e5c5067ec5be7d"
+    },
+    {
+      "path": "tests/fixtures/executable-prefixed-nop.s",
+      "sha256": "86b98aeb8438d1931dfaff9c51cfcd186d53384427f725d2b59c2993edf600d8",
+      "bytes": 1627,
+      "lines": 73,
+      "git_blob": "9a5d83b97885e111c2c3413617d57173705da012"
+    },
+    {
+      "path": "tests/fixtures/executable-tib.s",
+      "sha256": "5667c55ba4d59df0bda27b979e6df17332b743d4ca6176d66ada040f4269ba03",
+      "bytes": 334,
+      "lines": 21,
+      "git_blob": "970f4c03c422b41541b8d17e6823cea9c66cce86"
+    },
+    {
+      "path": "tests/fixtures/jump.s",
+      "sha256": "ff3a1eea2364b397264f0d2d38c0a76d8532ad4c73c135dfc0d04924c4480008",
+      "bytes": 3279,
+      "lines": 166,
+      "git_blob": "fc1c5815bc8f730b2d918030defed793bd1ab5e4"
+    },
+    {
+      "path": "tests/fixtures/stack.s",
+      "sha256": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+      "bytes": 16918,
+      "lines": 923,
+      "git_blob": "11b16e1d51247c0130827f2f2c73fe22a016e5a3"
+    },
+    {
+      "path": "tests/integration/test_executable.py",
+      "sha256": "fb5caf69ff97fbb268fac93ad569712cec6e058186678518a1cfb0b8f06709ff",
+      "bytes": 270708,
+      "lines": 4663,
+      "git_blob": "ce5a815b86de5e51d3590f6712eeee6ec4f7f643"
+    },
+    {
+      "path": "tests/integration/test_functions.py",
+      "sha256": "fa4cd6e58b6cdeb4b59c0f8a526937e5f311b52ab35521b812091ca86dcd0437",
+      "bytes": 72997,
+      "lines": 1229,
+      "git_blob": "61951101e951e83ebd9d27f51ea4d4e4a12d0b05"
+    },
+    {
+      "path": "tests/integration/test_indirect.py",
+      "sha256": "3fc8a28ba3e757e515b48772b3f3654b03df2a0e74078305e228bf01a3369b72",
+      "bytes": 18811,
+      "lines": 322,
+      "git_blob": "620d453bb918f21ebfdf9a5e5addc2e9e3482c2e"
+    },
+    {
+      "path": "tests/integration/test_jump.py",
+      "sha256": "9e52785beda67085814899b5a91e789cdcd0c9b0ff4e76294087430cfff28558",
+      "bytes": 21451,
+      "lines": 376,
+      "git_blob": "14505fc584bb9d7e5bc9a0dcde452eef7d0cc2c3"
+    },
+    {
+      "path": "tests/integration/test_process.py",
+      "sha256": "a204221c65849a41969729ebdfdd9bda0a3c00a5f3b9ff65c685058c70bc4ab3",
+      "bytes": 24358,
+      "lines": 424,
+      "git_blob": "25450525578a19c455fa3bc208fb49b6a1d61be3"
+    },
+    {
+      "path": "tests/integration/test_stack.py",
+      "sha256": "d9070ef86f6c0f66bd02174b37ef01c204a4cadc1fa3942a0ca36f485ec95479",
+      "bytes": 16574,
+      "lines": 342,
+      "git_blob": "c40b7b2352a33ba76e120bc2f994fca4cd717b39"
+    },
+    {
+      "path": "tests/unit/integer.cpp",
+      "sha256": "8587a7342d31cf57245721ad61b0ffb2ecfb3b6bee6946c2bb0d152be2a965d7",
+      "bytes": 15045,
+      "lines": 319,
+      "git_blob": "d6515d521d079a6717544f9e01c8289fbfa3f271"
+    }
+  ],
+  "intentional_exclusions": [
+    {
+      "forms": "ADC/SBB memory forms; generic LOCK ADD/SUB; explicit LOCK XCHG; unlocked CMPXCHG",
+      "status": "unsupported",
+      "basis": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/cfg.cpp",
+        "compiler/src/lift/cfg.h"
+      ]
+    },
+    {
+      "forms": "Immediate/one-operand IMUL, MUL/DIV/IDIV, rotates and memory shifts",
+      "status": "unsupported",
+      "basis": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "forms": "Memory CMOV/SETcc, SAHF/PUSHF/POPF; generic REP MOVS/STOS widths or prefixes",
+      "status": "unsupported",
+      "basis": [
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp",
+        "compiler/src/lift/cfg.h",
+        "compiler/src/lift/cfg.cpp"
+      ]
+    },
+    {
+      "forms": "CPUID/XGETBV/RDTSC, FP/SIMD/vector and system-state instructions",
+      "status": "unsupported",
+      "basis": [
+        "compiler/src/lift/integer.cpp",
+        "compiler/src/lift/operands.cpp",
+        "compiler/src/lift/lift.cpp"
+      ]
+    },
+    {
+      "forms": "Address-size override, arbitrary segment overrides, repeated prefixes; reserved 0f1f /1..7",
+      "status": "unsupported",
+      "basis": [
+        "compiler/src/lift/cfg.cpp",
+        "compiler/src/lift/operands.cpp"
+      ]
+    },
+    {
+      "forms": "Arbitrary indirect/far CALL/JMP, RET immediate/far returns",
+      "status": "unsupported",
+      "basis": [
+        "compiler/src/lift/cfg.cpp",
+        "compiler/src/lift/cfg.h",
+        "compiler/src/lift/recovery.cpp"
+      ]
+    }
+  ]
+}

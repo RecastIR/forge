@@ -1,0 +1,743 @@
+{
+  "kind": "source-inspection-inventory",
+  "task": "CPU.3a",
+  "research_date": "2026-12-07",
+  "research_timezone": "America/New_York",
+  "scope": "Bounded source, contract and test-assertion audit. Source identities are distinct from pilot execution receipts, current qualification and whole-file correctness. No comparative baseline was advanced.",
+  "host": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "git": "git version 2.56.1"
+  },
+  "projects": [
+    {
+      "repository": "RecastIR/forge",
+      "revision": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+      "status": "latest main at investigation start; contains accepted CPU.0/CPU.0a and COMP.1/COMP.1a",
+      "files": [
+        {
+          "path": ".github/actions/llvm/action.yml",
+          "git_blob": "5fc0099eb4abfd97579a23bd16b7c93a34dfb8e1",
+          "sha256": "68cadff97b06fba2b8ab2ea5a05e5b209a3d1dac7009107a6577c91aeae140d3",
+          "bytes": 2857,
+          "lines": 61
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "git_blob": "dfbe9e975a35966e8b45cdc5021dc2e9914eee85",
+          "sha256": "d5e034ebf1793bc178e27d7cc74161ebdd0404daacd57d709e413a980345ad6d",
+          "bytes": 45898,
+          "lines": 951
+        },
+        {
+          "path": "AGENTS.md",
+          "git_blob": "101092e5e0a5652b2d60de05c7b9e588ce4f1408",
+          "sha256": "7f3d900ac32b7808b6a73ab591181f53d4923da70ad024386057da703a1862e5",
+          "bytes": 18055,
+          "lines": 149
+        },
+        {
+          "path": "CMakeLists.txt",
+          "git_blob": "ac991fab7f5c7bdb54cd3f6bf103ed5c0583c2fb",
+          "sha256": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+          "bytes": 6128,
+          "lines": 135
+        },
+        {
+          "path": "CMakePresets.json",
+          "git_blob": "bc477c3c807e5dae64fd326126b83b80d140f41e",
+          "sha256": "ac5bb36efcc720f9e86b9fc5429610b3ee535554f8db3f58534e7f43d6876c30",
+          "bytes": 2026,
+          "lines": 66
+        },
+        {
+          "path": "Makefile",
+          "git_blob": "8b18dbe334f307b9d0c99a06ea2073f58bf6fe2c",
+          "sha256": "5634721e92ba1fb9176b16ef68eb947323e75f9efdfe088dc173c0bca034f39f",
+          "bytes": 614,
+          "lines": 15
+        },
+        {
+          "path": "cmake/ci_host.py",
+          "git_blob": "5b8b661054f00c39e9844bea093bbfb9fe3f3662",
+          "sha256": "786cba12a204fb290c3784d8b661179dc0dcba9949f6aeac84bfd0a5743658ce",
+          "bytes": 5675,
+          "lines": 119
+        },
+        {
+          "path": "cmake/llvm.cmake",
+          "git_blob": "8d7c8b21097d98f3b1aa53f5297b5b59d53f4214",
+          "sha256": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+          "bytes": 6067,
+          "lines": 136
+        },
+        {
+          "path": "compiler/src/lift/address_fact.cpp",
+          "git_blob": "cd496bf9fa94a941d2afe4c1c21c2c3750582ce8",
+          "sha256": "4dc8ed3c9235a09d6fb95f2f8e212c4bed5a041607e580f313262b2d52e4f513",
+          "bytes": 14612,
+          "lines": 452
+        },
+        {
+          "path": "compiler/src/lift/branch_proof.cpp",
+          "git_blob": "bd81288f2bbd2a93e38055cfe004bc0b4d88847c",
+          "sha256": "498316777f04d39e2c0145a7341f217f8912f90e672c04759ccd763ccb69f938",
+          "bytes": 8295,
+          "lines": 227
+        },
+        {
+          "path": "compiler/src/lift/call_flow.cpp",
+          "git_blob": "1256e573aace1077c2eacc3939e5cddb334399a6",
+          "sha256": "86ca9cc511f4125a767eb738b5f0d0f7450ef6e3e5252c08b82a45891a53f21f",
+          "bytes": 7804,
+          "lines": 213
+        },
+        {
+          "path": "compiler/src/lift/call_inputs.cpp",
+          "git_blob": "b3d8d16a3c357bd229d93ea8d27cab54a81c757d",
+          "sha256": "63783e4a266a9aa59e7c74d7f3f7612bb8314a1133321c01bdf443e63dba7f42",
+          "bytes": 8559,
+          "lines": 226
+        },
+        {
+          "path": "compiler/src/lift/cfg.cpp",
+          "git_blob": "f7052a70c2192ccc5c63b6f976586ba6052b8479",
+          "sha256": "8a33b0738c79068af3ff420cd160ccd1a9569f98cc9fad9b82e6dd2e63ac1e1a",
+          "bytes": 41049,
+          "lines": 978
+        },
+        {
+          "path": "compiler/src/lift/cfg.h",
+          "git_blob": "49ad0f80fbcfe22d782afd9f7d096f033a641e82",
+          "sha256": "aa49b503bab9fd4b3fcdd0dba8b0d1adb9e3ba986ac8c31020200728ad633172",
+          "bytes": 5619,
+          "lines": 148
+        },
+        {
+          "path": "compiler/src/lift/executable.cpp",
+          "git_blob": "c72dab4e886396a7e1894567351a3c299d4fd550",
+          "sha256": "4f4c568cc41e34a894ad5bca1dfeb698cd6075e6614ec28efd1c9ff2f9246683",
+          "bytes": 16588,
+          "lines": 348
+        },
+        {
+          "path": "compiler/src/lift/execution_checks.cpp",
+          "git_blob": "79ea96bf8b32290eac98f466d987bca7ea97e1e9",
+          "sha256": "2ba8e47fe02dc3e8820fabb7c1282a94c56e02a8749e55341a6456babdaeadc2",
+          "bytes": 9325,
+          "lines": 216
+        },
+        {
+          "path": "compiler/src/lift/execution_context.cpp",
+          "git_blob": "a93ebc2eecbe08a8eebc4765bc8fdbbff0e36830",
+          "sha256": "030c551250e963d16ef898a2b8523424cfbc6162c3ce01cbe519858a1d098f83",
+          "bytes": 19770,
+          "lines": 414
+        },
+        {
+          "path": "compiler/src/lift/group_analysis.cpp",
+          "git_blob": "eabf8d82d3323785c728dfe130e878ea283c5911",
+          "sha256": "dcac1b1ba324ca0f55258d96da5031ba4372c47f7672f39504ae5e46b5cbb9f7",
+          "bytes": 53647,
+          "lines": 1198
+        },
+        {
+          "path": "compiler/src/lift/image_memory.cpp",
+          "git_blob": "b4a07ffec455b4cb09fb2b9706e9d800a8a37631",
+          "sha256": "37fc6d11d0aa7d5b06103df13672521ede87cb0d5011145bd2a964882c1ee48a",
+          "bytes": 60760,
+          "lines": 1369
+        },
+        {
+          "path": "compiler/src/lift/integer.cpp",
+          "git_blob": "82b3174db9af49bdc47893576e11f9c52e26893e",
+          "sha256": "535d14495360a52d0e39bcd5404b2ed09d322f3c1ad6d38bdd22a9da9aded1f2",
+          "bytes": 13864,
+          "lines": 393
+        },
+        {
+          "path": "compiler/src/lift/jump_table.cpp",
+          "git_blob": "e494e3b66df27d5c1f5e2fc0c6a77a26a79bc774",
+          "sha256": "50d0bd33ff22ec4be6bbdf85889c263fab40a36ba0233be81f1cc3a2ae3dcf41",
+          "bytes": 8687,
+          "lines": 199
+        },
+        {
+          "path": "compiler/src/lift/leaf_recovery.cpp",
+          "git_blob": "74bcd501fb9342839f2be41785911fda0b2fb869",
+          "sha256": "9715d7ef1d550f3625e760537eaaa73457746f827aba15dbea083902ff1c363b",
+          "bytes": 15368,
+          "lines": 355
+        },
+        {
+          "path": "compiler/src/lift/lift.cpp",
+          "git_blob": "4b82fa7807fba28d8836cf6970e04013763083c9",
+          "sha256": "1e6c32db2991f2e73dcb570787b6aa8dff64f636fa60f1937b068e280e54959c",
+          "bytes": 64832,
+          "lines": 1371
+        },
+        {
+          "path": "compiler/src/lift/memory.cpp",
+          "git_blob": "3c9d0e3e17ef28f5b41a937efff2b16f314c1011",
+          "sha256": "c0ed7eaa701d7c17b9d0447b01a0c752348e0cd91f9d9b027875cefb42c00bec",
+          "bytes": 13755,
+          "lines": 286
+        },
+        {
+          "path": "compiler/src/lift/operands.cpp",
+          "git_blob": "c3575522816db4de1607869676a67e1bb209c892",
+          "sha256": "6bd4c0943ab3b25bb5bd0ca89e4289763f5d0c9f41d78bd827b927fd65d019c3",
+          "bytes": 10218,
+          "lines": 254
+        },
+        {
+          "path": "compiler/src/lift/operands.h",
+          "git_blob": "eb94df19264831a1c55db0b8074381660474fe61",
+          "sha256": "cbd3215a0ecd9851d9ca687f93f3371cc7ddd58a571fb4689c11424476e1d845",
+          "bytes": 2901,
+          "lines": 73
+        },
+        {
+          "path": "compiler/src/lift/recovery.cpp",
+          "git_blob": "a6be04b0ee3681fe111ec1aab11286d19806cafd",
+          "sha256": "d5be2a88c785b1a70fc87f542783a51ac34e318462212c4a1d8ac86c32efb10a",
+          "bytes": 75769,
+          "lines": 1695
+        },
+        {
+          "path": "compiler/src/output/executable.cpp",
+          "git_blob": "418071717b8ff60d01d652723fd7f14239491813",
+          "sha256": "65cf057a4126c1b18cc93d2bb3cf9791f491bbe1083baf0071680b2cd835b52f",
+          "bytes": 9945,
+          "lines": 219
+        },
+        {
+          "path": "docs/design-guide.md",
+          "git_blob": "7dd1bcb8e529f5f729a0ec3d481ef29d7d7fb7dd",
+          "sha256": "05dbfb3cfe91819195db666405a4a461b0cbc14af7ad82c3746fa63425aff347",
+          "bytes": 22895,
+          "lines": 141
+        },
+        {
+          "path": "docs/guest-memory-architecture.md",
+          "git_blob": "4ca74e4a7060fb4c67734c32a37533d255685398",
+          "sha256": "60689064d5c93288450b4ea8e577fc9747e7954deb6a566b4b7dbbdd931a4a4b",
+          "bytes": 255906,
+          "lines": 1605
+        },
+        {
+          "path": "docs/program-architecture.md",
+          "git_blob": "9548d8ebd457336da23f6c53eadd313a13682a38",
+          "sha256": "7ac5e29bae1e554b37a596b7a52d6167668f2cb63818d94e6f87495d2834d9d6",
+          "bytes": 90885,
+          "lines": 582
+        },
+        {
+          "path": "docs/research/daisy-comparative-investigation-sources.json",
+          "git_blob": "00aaf339e10e5cec6941e9dc50b9b442d7e8b0f4",
+          "sha256": "d7e8e62be04a0b454acfbd77b68162c61878b35386eaa48a6e7f69a47e88bd81",
+          "bytes": 50344,
+          "lines": 1253
+        },
+        {
+          "path": "docs/research/daisy-comparative-investigation.md",
+          "git_blob": "27c89cbcd4f9bf4c6582d7b3d84bbdba16112d0c",
+          "sha256": "f29a04ccb6f97ae00c2e01f9a158790d2a410a9ab970f6d9a39a6a1f5c35e159",
+          "bytes": 126164,
+          "lines": 1554
+        },
+        {
+          "path": "docs/research/evidence-revisions.md",
+          "git_blob": "c2585cdbb078e0f0e4c15cfee5053b7a9ae973ac",
+          "sha256": "8f2d0d38ec67a521c41d6c44b2e5272c840e4efb6fdb160c39dfca1b7edf55eb",
+          "bytes": 5580,
+          "lines": 100
+        },
+        {
+          "path": "docs/research/evidence_revisions.py",
+          "git_blob": "d45aec476226ed8063f668bec698e58475e0bb1a",
+          "sha256": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+          "bytes": 8263,
+          "lines": 181
+        },
+        {
+          "path": "docs/research/guest-cpu-architecture-sources.json",
+          "git_blob": "2fe902a10e55731589ec887b0e4b12b0df2c7034",
+          "sha256": "fc60fdfe348f85b5a9bab0d24aa0ce7de4d948dbd811f2669b681897c5404a87",
+          "bytes": 42837,
+          "lines": 1031
+        },
+        {
+          "path": "docs/research/guest-cpu-architecture.md",
+          "git_blob": "80422f6beb932f5e00d3bcab2cc15a25c69af202",
+          "sha256": "ce127361e17497b1c311c62c6ad319706091aa8c3e6c4eaa529731fcf4890e38",
+          "bytes": 130859,
+          "lines": 1494
+        },
+        {
+          "path": "docs/research/guest-execution-state-research.md",
+          "git_blob": "9a5bd45ee964bbc223a73c35d2855fef33c0c813",
+          "sha256": "0253a54c3a09b3052ff3573019f610aa9eb0b4d98c19cd3f9b0ead90175d6467",
+          "bytes": 93503,
+          "lines": 596
+        },
+        {
+          "path": "docs/research/managed-fault-effect-qualification.md",
+          "git_blob": "a09a9531319b4612f3f33ef1d74b90c43384de99",
+          "sha256": "41d90dbaf4682706255b28ff217a8f0333db5bf880f356f63f0ec3cdc3cb9d0d",
+          "bytes": 26750,
+          "lines": 238
+        },
+        {
+          "path": "docs/research/test_evidence_revisions.py",
+          "git_blob": "b585a3aa1f9e27c8ef0dd9f712d2d8ca6eed1e6e",
+          "sha256": "40a86d3529db2462e73f45e5730aeaeb399876b693eaba9dbcb5b94165395814",
+          "bytes": 18274,
+          "lines": 330
+        },
+        {
+          "path": "requirements-build.txt",
+          "git_blob": "cc224971028ecb2b593b668491e3366996c15f4d",
+          "sha256": "ba968b59c319ee627805d59a03c486f9630bb58c90b3c0d5cb24bb699c42b1f3",
+          "bytes": 29,
+          "lines": 2
+        },
+        {
+          "path": "runtime/include/forge/process.h",
+          "git_blob": "a15a36cb9662ac71bc049debae8ace6e8597cd95",
+          "sha256": "af98dc08563f1ec4ee1822921cb150608471ac566e6fc395ce15791ff78e2c32",
+          "bytes": 13529,
+          "lines": 293
+        },
+        {
+          "path": "tests/CMakeLists.txt",
+          "git_blob": "64c6e29091a6979e37c1b4d3383f2045ff8ff93b",
+          "sha256": "e8184ef9b9513507e4dfc778f3c587dbbff1dfcae5d06ee1e548a53cbf4352b9",
+          "bytes": 32718,
+          "lines": 565
+        },
+        {
+          "path": "tests/differential/README.md",
+          "git_blob": "39b86936d38790c0a5a183d986d145a1e5acacf5",
+          "sha256": "7b53b7a36833c60871d0a0252e14afb9e5c7369094a1063a5f62050b693a80a0",
+          "bytes": 64058,
+          "lines": 395
+        },
+        {
+          "path": "tests/differential/cases.json",
+          "git_blob": "eb97b2bc952763c577474d7f62ff9b66ebbd7ba9",
+          "sha256": "3d0d25bce2bd03d8c0133a7e534c1484a37d36d3ebdb1fd75037dffcaef18be9",
+          "bytes": 11185,
+          "lines": 459
+        },
+        {
+          "path": "tests/differential/comparison.py",
+          "git_blob": "9f30cb0a0d5a4f305e19158e63e3cb7fb2fbe587",
+          "sha256": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+          "bytes": 1512,
+          "lines": 37
+        },
+        {
+          "path": "tests/differential/coverage-baseline.json",
+          "git_blob": "52e9a9d3ac506feb58525333bc472878ba9a3458",
+          "sha256": "da62cee34ce614caaadd9238ca9695213eece37e372921ac9a550cd2cfe2444d",
+          "bytes": 13398,
+          "lines": 645
+        },
+        {
+          "path": "tests/differential/coverage_report.py",
+          "git_blob": "08abce4593e5647a3156c0bfef88d3861fc48b0c",
+          "sha256": "922067dd6c436b370ee39d23c10c075ab01aab84de79e19fb5bed24328139bd8",
+          "bytes": 30998,
+          "lines": 584
+        },
+        {
+          "path": "tests/differential/differential.py",
+          "git_blob": "668dbf815126aa0ffa21b17b6253838a761c94e7",
+          "sha256": "4ee8466fb48ccaf4beefcb1df94179b69513eda1286548aff3837be6a74dd0e3",
+          "bytes": 28896,
+          "lines": 578
+        },
+        {
+          "path": "tests/differential/evidence.py",
+          "git_blob": "d1fc5d2efc99fb090d040ef4c8ec1adb3c744fc8",
+          "sha256": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+          "bytes": 1791,
+          "lines": 50
+        },
+        {
+          "path": "tests/differential/fixtures/arithmetic/integer_cases.S",
+          "git_blob": "38f1b9d56d42ab4e1a60fb2d83be4eed1ba777f1",
+          "sha256": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566",
+          "bytes": 4124,
+          "lines": 235
+        },
+        {
+          "path": "tests/differential/fixtures/globals/rmw.S",
+          "git_blob": "3234391beede3f4e1bc3f7d2b237b81a185b3dae",
+          "sha256": "2a6040d85e1c50da3affadb23638b2dbb2c9658e90594dcbd8527f974a79b7ca",
+          "bytes": 556,
+          "lines": 29
+        },
+        {
+          "path": "tests/differential/fixtures/memory/stack_cases.S",
+          "git_blob": "6a17399db43380ac1406bbbdf88adb5e77867b58",
+          "sha256": "0bce56be7b7f1beb8b160b8fde9cf1e1b744f005a8aebab33e1719350706a110",
+          "bytes": 1837,
+          "lines": 99
+        },
+        {
+          "path": "tests/differential/manifests.py",
+          "git_blob": "4b92b3d2d3c434b6523f42ee19423fbc8a7ef7ab",
+          "sha256": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+          "bytes": 4360,
+          "lines": 110
+        },
+        {
+          "path": "tests/differential/reference/artifacts.py",
+          "git_blob": "adf60cf35bafd315706551d43e671b259d827ac2",
+          "sha256": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608",
+          "bytes": 4862,
+          "lines": 108
+        },
+        {
+          "path": "tests/differential/reference/run.py",
+          "git_blob": "f9a6d1016494296c72ff8556ef6108b76d69e0b9",
+          "sha256": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543",
+          "bytes": 9467,
+          "lines": 209
+        },
+        {
+          "path": "tests/differential/test_coverage.py",
+          "git_blob": "0e2d14d844384cf954838b65ae91455a4767b5fe",
+          "sha256": "9b99e97cea1018e610666d31a1685e7cd71bd54576457a8f062586eaa24ed8ad",
+          "bytes": 53039,
+          "lines": 886
+        },
+        {
+          "path": "tests/differential/test_differential.py",
+          "git_blob": "6fa165636c853ddb8a4b535fd731c31525388f5e",
+          "sha256": "4dc804c7c6a9bd290a2a9d8248262c905eca7b75b8b0da48c076d53c8e0b053e",
+          "bytes": 68544,
+          "lines": 1173
+        },
+        {
+          "path": "tests/differential/test_native_differential.py",
+          "git_blob": "e7b96a694026b8dc636dd1f4f19d7516beb7f82a",
+          "sha256": "81c5431e4cba2643006f9c663f33e0764ec5345c25b79f7663cdd9ab1ba4cc9b",
+          "bytes": 74967,
+          "lines": 1194
+        },
+        {
+          "path": "tests/fixtures/arithmetic.s",
+          "git_blob": "d6ce1753f17fcb710f934c03a19c610a69269cd6",
+          "sha256": "fc72960ce08df4f119b94b5995e009964bd961ee4ddc857c7a2799bb90bfa240",
+          "bytes": 1071,
+          "lines": 81
+        },
+        {
+          "path": "tests/fixtures/cfg.s",
+          "git_blob": "96d292fa931a92a23bcd3cad88a58b08df252971",
+          "sha256": "e6e331307b6e3a55dff4900bcb144063aa709e6925fa6c4305267f1b9631e9d0",
+          "bytes": 287,
+          "lines": 22
+        },
+        {
+          "path": "tests/fixtures/executable-call.s",
+          "git_blob": "56c7341fab8b86326588df34339cc1087584bf5b",
+          "sha256": "7a904578edf53745150481e444b59b789a05f397350808a1b36b16cc4a3a41f5",
+          "bytes": 294,
+          "lines": 17
+        },
+        {
+          "path": "tests/fixtures/executable-cmp16mi.s",
+          "git_blob": "df4fff2ec76d0376744973e7c3795cd78f6a6658",
+          "sha256": "2a73e5af354b2083a3002a562532d514d7d6a8df997a64b60ac1b3aaa34d153d",
+          "bytes": 2199,
+          "lines": 108
+        },
+        {
+          "path": "tests/fixtures/executable-import-tail.s",
+          "git_blob": "bf03713e1a436449b068a438d9e5c5067ec5be7d",
+          "sha256": "d55da7d3dac0f5d2bd09b395d70ca8f5fff23c9acec22ac1b6f96520cdb73320",
+          "bytes": 5173,
+          "lines": 257
+        },
+        {
+          "path": "tests/fixtures/executable-prefixed-nop.s",
+          "git_blob": "9a5d83b97885e111c2c3413617d57173705da012",
+          "sha256": "86b98aeb8438d1931dfaff9c51cfcd186d53384427f725d2b59c2993edf600d8",
+          "bytes": 1627,
+          "lines": 73
+        },
+        {
+          "path": "tests/fixtures/executable-tib.s",
+          "git_blob": "970f4c03c422b41541b8d17e6823cea9c66cce86",
+          "sha256": "5667c55ba4d59df0bda27b979e6df17332b743d4ca6176d66ada040f4269ba03",
+          "bytes": 334,
+          "lines": 21
+        },
+        {
+          "path": "tests/fixtures/jump.s",
+          "git_blob": "fc1c5815bc8f730b2d918030defed793bd1ab5e4",
+          "sha256": "ff3a1eea2364b397264f0d2d38c0a76d8532ad4c73c135dfc0d04924c4480008",
+          "bytes": 3279,
+          "lines": 166
+        },
+        {
+          "path": "tests/fixtures/stack.s",
+          "git_blob": "11b16e1d51247c0130827f2f2c73fe22a016e5a3",
+          "sha256": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+          "bytes": 16918,
+          "lines": 923
+        },
+        {
+          "path": "tests/integration/native_inputs.py",
+          "git_blob": "6601e9924a9d881349c61473aae3d0acabfa03da",
+          "sha256": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+          "bytes": 1484,
+          "lines": 37
+        },
+        {
+          "path": "tests/integration/test_executable.py",
+          "git_blob": "ce5a815b86de5e51d3590f6712eeee6ec4f7f643",
+          "sha256": "fb5caf69ff97fbb268fac93ad569712cec6e058186678518a1cfb0b8f06709ff",
+          "bytes": 270708,
+          "lines": 4663
+        },
+        {
+          "path": "tests/integration/test_functions.py",
+          "git_blob": "61951101e951e83ebd9d27f51ea4d4e4a12d0b05",
+          "sha256": "fa4cd6e58b6cdeb4b59c0f8a526937e5f311b52ab35521b812091ca86dcd0437",
+          "bytes": 72997,
+          "lines": 1229
+        },
+        {
+          "path": "tests/integration/test_indirect.py",
+          "git_blob": "620d453bb918f21ebfdf9a5e5addc2e9e3482c2e",
+          "sha256": "3fc8a28ba3e757e515b48772b3f3654b03df2a0e74078305e228bf01a3369b72",
+          "bytes": 18811,
+          "lines": 322
+        },
+        {
+          "path": "tests/integration/test_jump.py",
+          "git_blob": "14505fc584bb9d7e5bc9a0dcde452eef7d0cc2c3",
+          "sha256": "9e52785beda67085814899b5a91e789cdcd0c9b0ff4e76294087430cfff28558",
+          "bytes": 21451,
+          "lines": 376
+        },
+        {
+          "path": "tests/integration/test_native.py",
+          "git_blob": "0a7e309c648f3fdb584b92f9a68e165a00d2ffca",
+          "sha256": "34436e1f091ae36751a2375980a49a4f1cdb98baa1dbf665f8d73b52aca6a8d3",
+          "bytes": 10892,
+          "lines": 236
+        },
+        {
+          "path": "tests/integration/test_process.py",
+          "git_blob": "25450525578a19c455fa3bc208fb49b6a1d61be3",
+          "sha256": "a204221c65849a41969729ebdfdd9bda0a3c00a5f3b9ff65c685058c70bc4ab3",
+          "bytes": 24358,
+          "lines": 424
+        },
+        {
+          "path": "tests/integration/test_stack.py",
+          "git_blob": "c40b7b2352a33ba76e120bc2f994fca4cd717b39",
+          "sha256": "d9070ef86f6c0f66bd02174b37ef01c204a4cadc1fa3942a0ca36f485ec95479",
+          "bytes": 16574,
+          "lines": 342
+        },
+        {
+          "path": "tests/support/native_harness.cpp",
+          "git_blob": "52ca57a9a258c7460286a18b53ba5da1290600f5",
+          "sha256": "32ac376d26d6dbae28d7dbf7a2009cb69f0d93f2ebf223fe07308a4a297057e1",
+          "bytes": 754,
+          "lines": 26
+        },
+        {
+          "path": "tests/support/register_state.cpp",
+          "git_blob": "5f41e2c4cb374892b3c3364d1d342918fb036ef7",
+          "sha256": "6616b43a90a1d40b0be06cc88fbc14e7ce30c14f072259114410d2465472d1a8",
+          "bytes": 859,
+          "lines": 29
+        },
+        {
+          "path": "tests/unit/integer.cpp",
+          "git_blob": "d6515d521d079a6717544f9e01c8289fbfa3f271",
+          "sha256": "8587a7342d31cf57245721ad61b0ffb2ecfb3b6bee6946c2bb0d152be2a965d7",
+          "bytes": 15045,
+          "lines": 319
+        },
+        {
+          "path": "tests/unit/lift.cpp",
+          "git_blob": "586e8c3fb212a6fe69c4485d6b48caf3d149986b",
+          "sha256": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+          "bytes": 45228,
+          "lines": 918
+        },
+        {
+          "path": "tests/unit/recovery.cpp",
+          "git_blob": "013991ef78977097b4c2fd3bfc7942f0fb14daf2",
+          "sha256": "376e6985d6b2bbf6602aeb8a78cac5d91dfcb0d77888304d8ae70c08f89a31b8",
+          "bytes": 70060,
+          "lines": 1300
+        },
+        {
+          "path": "tools/host_evidence.py",
+          "git_blob": "e499d9c1481134819ff139321c2924a36abc7653",
+          "sha256": "472f3a44cd3e11132e61cffb62c737cf3fd3416112e8cf70af3378d556946cf0",
+          "bytes": 6047,
+          "lines": 117
+        }
+      ]
+    }
+  ],
+  "upstream": [
+    {
+      "repository": "llvm/llvm-project",
+      "revision": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+      "ref": "llvmorg-23.1.5",
+      "path": "llvm/docs/LangRef.md",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/llvm/docs/LangRef.md",
+      "sha256": "d05da7672c07beb53a01d77361b2c1a96f4fbd46aa30893cc40542a8a7c1ab2b",
+      "bytes": 1127894,
+      "lines": 30337,
+      "retrieved": "2026-12-07",
+      "status": "fetched exact pinned source"
+    },
+    {
+      "repository": "llvm/llvm-project",
+      "revision": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+      "ref": "llvmorg-23.1.5",
+      "path": "llvm/docs/UndefinedBehavior.rst",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/llvm/docs/UndefinedBehavior.rst",
+      "sha256": "0e1bc27deaf1f5e6f899d374a8b28c7f11a23b3f7821933219085810112e17d4",
+      "bytes": 13820,
+      "lines": 442,
+      "retrieved": "2026-12-07",
+      "status": "fetched exact pinned source"
+    },
+    {
+      "repository": "llvm/llvm-project",
+      "revision": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+      "ref": "llvmorg-23.1.5",
+      "path": "llvm/docs/Atomics.md",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/llvm/docs/Atomics.md",
+      "sha256": "f443cda9c244b63a10d523be207aec038c1916cb498731fcaf56dd1c28908763",
+      "bytes": 31103,
+      "lines": 663,
+      "retrieved": "2026-12-07",
+      "status": "fetched exact pinned source"
+    },
+    {
+      "repository": "unicorn-engine/unicorn",
+      "revision": "8028ec436f2d9376525352dd38ed9ed6b9f6be10",
+      "ref": "2.1.4",
+      "path": "COPYING",
+      "url": "https://github.com/unicorn-engine/unicorn/blob/8028ec436f2d9376525352dd38ed9ed6b9f6be10/COPYING",
+      "git_blob": "00ccfbb62888382f5a4ce201a9d5e4bf85bbc373",
+      "sha256": "6f04ae8364d0079a192b14635f4b1da294ce18724c034c39a6a41d1b09df6100",
+      "bytes": 17992,
+      "lines": 339,
+      "retrieved": "2026-12-07",
+      "status": "fetched exact pinned source; declarations and documentation only, not executed or copied into Forge"
+    },
+    {
+      "repository": "unicorn-engine/unicorn",
+      "revision": "8028ec436f2d9376525352dd38ed9ed6b9f6be10",
+      "ref": "2.1.4",
+      "path": "README.md",
+      "url": "https://github.com/unicorn-engine/unicorn/blob/8028ec436f2d9376525352dd38ed9ed6b9f6be10/README.md",
+      "git_blob": "3544750592f0416ae24f527ca85a51e9a056d4a2",
+      "sha256": "46783e30cac8db14bef4ceb6bfd789a4592c24b3d5bba9698b0ef3a74fcb23c4",
+      "bytes": 2252,
+      "lines": 60,
+      "retrieved": "2026-12-07",
+      "status": "fetched exact pinned source; declarations and documentation only, not executed or copied into Forge"
+    },
+    {
+      "repository": "unicorn-engine/unicorn",
+      "revision": "8028ec436f2d9376525352dd38ed9ed6b9f6be10",
+      "ref": "2.1.4",
+      "path": "include/unicorn/unicorn.h",
+      "url": "https://github.com/unicorn-engine/unicorn/blob/8028ec436f2d9376525352dd38ed9ed6b9f6be10/include/unicorn/unicorn.h",
+      "git_blob": "b4ffc6bc75ff865f04fa8cfc12b6743404599ecf",
+      "sha256": "66fdf8f39df34e507a163eb550549669cec3399c2103b8dc84bc4131f600e55a",
+      "bytes": 52576,
+      "lines": 1456,
+      "retrieved": "2026-12-07",
+      "status": "fetched exact pinned source; declarations and documentation only, not executed or copied into Forge"
+    },
+    {
+      "repository": "unicorn-engine/unicorn",
+      "revision": "8028ec436f2d9376525352dd38ed9ed6b9f6be10",
+      "ref": "2.1.4",
+      "path": "include/unicorn/x86.h",
+      "url": "https://github.com/unicorn-engine/unicorn/blob/8028ec436f2d9376525352dd38ed9ed6b9f6be10/include/unicorn/x86.h",
+      "git_blob": "51917431338133097a035d4f5514f5e215b5fe07",
+      "sha256": "6b01b368f4d1bd0e0ac93a6107cd2edb3b5abfef578f94bf82a00e0ae34ed76f",
+      "bytes": 40041,
+      "lines": 1681,
+      "retrieved": "2026-12-07",
+      "status": "fetched exact pinned source; declarations and documentation only, not executed or copied into Forge"
+    }
+  ],
+  "documents": [
+    {
+      "id": "Intel-SDM-1",
+      "url": "https://cdrdv2-public.intel.com/929351/253665-093-sdm-vol-1.pdf",
+      "identity": "253665-093US, September 2026",
+      "accessed": "2026-12-07",
+      "sections": [
+        "3.4.1.1 general-purpose registers in 64-bit mode"
+      ],
+      "status": "official document retrieved through Intel manuals index; not redistributed"
+    },
+    {
+      "id": "Intel-SDM-2A",
+      "url": "https://cdrdv2-public.intel.com/929353/253666-093-sdm-vol-2a.pdf",
+      "identity": "253666-093US, September 2026",
+      "accessed": "2026-12-07",
+      "sections": [
+        "ADD",
+        "CMP",
+        "LEA",
+        "LAHF",
+        "instruction-prefix and REX rules"
+      ],
+      "status": "official document retrieved; relevant semantic requirements inspected"
+    },
+    {
+      "id": "Intel-SDM-2B",
+      "url": "https://cdrdv2-public.intel.com/929354/253667-093-sdm-vol-2b.pdf",
+      "identity": "253667-093US, September 2026",
+      "accessed": "2026-12-07",
+      "sections": [
+        "MOV",
+        "SAL/SAR/SHL/SHR",
+        "SETcc"
+      ],
+      "status": "official document retrieved; relevant semantic requirements inspected"
+    },
+    {
+      "id": "Microsoft-x64-ABI",
+      "url": "https://learn.microsoft.com/en-us/cpp/build/x64-software-conventions?view=msvc-170",
+      "accessed": "2026-12-07",
+      "identity": "mutable Microsoft Learn documentation, msvc-170 view",
+      "sections": [
+        "x64 register usage",
+        "direction flag convention"
+      ],
+      "status": "official page retrieved; not a Windows execution observation"
+    }
+  ],
+  "inherited_comparative_baselines": [
+    {
+      "repository": "nullmoth/daisy",
+      "revision": "886245e9339aed815387677f688b4e1a5dc1ec1a",
+      "authority": "docs/research/daisy-comparative-investigation-sources.json at 34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+      "status": "inherited source/reported observations only; no advance or re-execution"
+    }
+  ]
+}
