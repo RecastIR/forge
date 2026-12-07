@@ -23,6 +23,8 @@ source audit.
 | [capture/main.go](capture/main.go) | Go orchestration, compiler/execution records, source checks and failure preservation |
 | [revision.py](revision.py) | Thin bridge to the repository's shared `evidence_revisions.History` |
 | [validate.py](validate.py) | Typed semantic predicates, historical integrity, applicability and corruption controls |
+| [captures.json](captures.json) | Retained receipt/raw digests, producer revisions and hosted artifact provenance |
+| [validation.md](validation.md) | Exact repository checks, results, failure history and resource-safety scope |
 
 The new orchestration and model use only the Go standard library. They are
 standalone research executables: `go run path/to/file.go` does not enter the
@@ -34,6 +36,55 @@ Python implementation is reused rather than translated into a second Go revision
 implementation. The CMake/performance-specific helpers under
 `tools/internal/research` do not supply these native filesystem predicates and
 are not imported across their module's `internal` boundary.
+
+## Retained results
+
+The final Windows/model/Linux producer is
+`f729bf035ecdcbdc2a8374544f63cb8853682658`. The audited production baseline remains
+`34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f`. Source identities, command output and
+raw observations are in each linked receipt; the [capture ledger](captures.json)
+also records archive digests and hosted run/job identities. Results below are
+native observations or model results, not Forge implementation qualification.
+
+| Retained capture | Actual profile | Result and semantic controls |
+| --- | --- | --- |
+| [Windows reference](evidence/windows-f729bf0/receipt.json) | Windows Server 2022 runner, OS 10.0.20348, x64, local NTFS, directory case flags 0; MSVC 194435230 from selected toolset 14.44.35207, SDK 10.0.26100.0 | Passed all seven native families, cleanup and historical integrity; 20 semantic negative controls, one coherent-identity positive control and four receipt controls. [Run 47946304512](https://github.com/RecastIR/forge/actions/runs/47946304512). |
+| [Lifecycle model](evidence/model-f729bf0/receipt.json) | Go 1.26.5, Linux amd64; abstract state, no filesystem calls | Passed 21 bounded schedules and eight selected sharing tuples; 15 semantic negative controls and four receipt controls. |
+| [Linux portability](evidence/linux-f729bf0/receipt.json) | Linux 6.18.64, x86_64, tmpfs, GCC 14.2.0, 64-bit off_t | Passed six native capability families; 15 semantic negatives, three positive variations and four receipt controls. This is not Darwin evidence. |
+| [Linux sanitizer portability](evidence/linux-sanitize-f729bf0/receipt.json) | Same profile, standalone POSIX fixture instrumented with ASan/UBSan; leak detection disabled | Passed execution and the same controls; no Forge, kernel, race-detector or global leak-detection claim. |
+| Darwin ARM64 / APFS case insensitive | Native capture requested in the existing macos-presets allocation | Qualification pending; a Linux pass does not satisfy it. |
+| Darwin ARM64 / APFS case sensitive | Isolated APFSX disk-image recipe in the same allocation | Qualification pending; image setup and cleanup need separate recorded evidence. |
+
+Earlier model/Linux normal/sanitizer receipts at `f925607` and `5aa4cbd` remain
+in the ledger. Their historical passes are preserved, while source applicability
+reports predicate changes separately. New captures at `f729bf0` establish the
+current producer scope; they do not overwrite the earlier observations.
+
+### Windows observations that changed or constrain the recommendation
+
+| Question | Native observation on the retained NTFS profile | Architectural consequence |
+| --- | --- | --- |
+| Destructive open admission | Conflicting CREATE_ALWAYS returned error 32 and preserved all four original bytes. CREATE_ALWAYS/OPEN_ALWAYS recorded their defined success errors. | Check sharing before truncation and preserve success-error semantics. |
+| Independent versus duplicated opens | First read returned `a`; duplicate read `b`; independent read `a`. Shared position was 2, independent position 1. A surviving duplicate read `c` after original close. | Object identity does not determine open-instance position or close lifetime. |
+| Sharing and metadata-only opens | Both conflict directions returned error 32; closing one duplicate did not release the constraint. Zero-access/zero-share metadata opens succeeded in both tested orderings. | Keep nonempty data/delete sharing categories separate from metadata-only rights. |
+| Classic replacement | Open destination: error 5, original target/source bytes and bindings retained. After closing every involved handle: replacement succeeded, with the old object still reachable through its hard link. | Do not translate every Windows replacement into unconditional POSIX rename. |
+| Default DeleteFileW | Name reopen returned error 2; CREATE_NEW succeeded while the old duplicate still read `D`. New and retained-old identities differed; final old close preserved the new name. | A reused name and the retained old object need separate identity and cleanup state. The API's internal flags were not observed. |
+| Explicit classic FileDispositionInfo | Reopen and early CREATE_NEW returned error 5. The duplicate still read `D`; recreation succeeded only after final old close. | Classic disposition and API-default deletion are distinct profiles. Other error-precedence cases remain explicitly bounded. |
+| Delete-on-close | Reopen succeeded after closing only the original binding, then failed with error 5 after its last duplicate closed while an independent open remained readable. | Open-instance cleanup, name admission and final storage lifetime are distinct. |
+| Case and representation | Alternate case, normal trailing dot/space and dot component resolved to the same object. Extended trailing-dot lookup missed. NFC/NFD names had distinct identities; an unpaired-surrogate name was accepted. | The proposed ASCII/validated-UTF-16 profile intentionally excludes broader native distinctions rather than lose them through conversion. |
+| Synchronous boundaries | Zero operations left position/size unchanged; short read returned four bytes; EOF succeeded with zero; seek to 4,294,967,313 did not grow the file; negative seek returned 131; truncate preserved position; append produced `abZ`. | Preserve independent count/effect/cursor semantics. Concurrent append and late partial failures remain gates. |
+| Cross-process scope | Child opens returned 32 before and after original close, then succeeded after final duplicate close. Native process retirement released an intentionally unclosed duplicate; retained byte `R` was visible. | Windows kernel enforcement is observed across processes; Darwin guest-domain enforcement needs its own scoped mechanism. |
+
+### Preserved unsuccessful attempts
+
+| Capture | Recorded outcome and explanation |
+| --- | --- |
+| [Windows f925607](evidence/windows-f925607-failed/receipt.json) | Compilation succeeded; execution stopped in Q04 because the fixture incorrectly required classic replacement of an open target to succeed. Actual error 5 exposed the missing contract distinction. Partial Q01–Q03 output is retained; this is not a successful native profile. |
+| [Windows 5aa4cbd](evidence/windows-5aa4cbd-failed/receipt.json) | All native scenarios executed and cleaned up; semantic validation rejected the assumption that default DeleteFileW reopen must return 5. Actual error 2 led to the separate explicit-classic control and name-recreation probe. This failed receipt stays failed. |
+
+Historical integrity passes for both unsuccessful attempts: their files agree
+with their recorded source/output provenance. That integrity result does not
+turn either attempt into successful native qualification.
 
 ## Scenario scope and semantic predicates
 
@@ -89,8 +140,8 @@ handles survived. The expanded fixture tests whether a new `CREATE_NEW` binding
 can coexist with the retained old object, verifies distinct identities while
 both are live, and checks that closing the old object does not remove the new
 name. It does not infer which internal NT disposition flags `DeleteFileW` used.
-The new scenario still needs its own successful native receipt; an earlier
-failed run's error alone cannot establish early recreation behavior.
+The successful `f729bf0` receipt establishes those expanded observations; an
+earlier failed run's error alone would not establish early recreation behavior.
 
 The explicit classic case calls `SetFileInformationByHandle(FileDispositionInfo)`
 through a separate DELETE-granted setter, closes that setter, and retains the

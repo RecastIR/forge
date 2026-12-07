@@ -36,7 +36,7 @@ Its current file guidance recommends accounting for both. The archived APFS FAQ
 describes normalization-insensitive lookup with preservation of the original
 filename spelling, and distinguishes early APFS variants. These documentation
 facts motivate probing the selected volume; the retired FAQ is not a substitute
-for a current capture. [H01][H02][H03]
+for a current capture. [H01], [H02], [H03]
 
 ## Path representation and host admission
 
@@ -115,10 +115,10 @@ native process working directory.
 | `pread`/`pwrite` | Explicit offsets independent of the description's current offset | A Windows open's shared position still needs one owner and serialization; append and concurrent truncation need their own contract [H06] |
 | `O_APPEND` with one native `write` | Host appends at write time rather than at a stale previously measured EOF | Does not imply atomicity across multiple calls or unlimited transfer sizes; guest rights/share semantics and host `pwrite` interactions remain distinct [H04] |
 | `ftruncate` | Changes the acquired object's length | Destructive effect persists on later publication failure; memory mappings are separate consumers and can change failure behavior [H07] |
-| `flock`, `O_SHLOCK`, `O_EXLOCK` | Cooperative host locking of an open file description | Advisory locks do not enforce the Windows read/write/delete sharing lattice against native actors; Q08 tests this explicitly [H04][H08] |
+| `flock`, `O_SHLOCK`, `O_EXLOCK` | Cooperative host locking of an open file description | Advisory locks do not enforce the Windows read/write/delete sharing lattice against native actors; Q08 tests this explicitly [H04], [H08] |
 | `renameat` on one filesystem | Native replacement of one directory entry while open descriptors keep their object | No cross-volume transaction, guest delete-sharing check, Windows disposition behavior or crash-durability promise follows automatically [H09] |
 | `unlinkat` | Remove a name while an open capability can continue to use the object | Native unlink visibility differs from classic Windows delete-pending semantics [H10] |
-| `fsync`, optional Darwin `F_FULLFSYNC` | Explicit host synchronization requests | Successful writes/close are not durability guarantees; a returned sync success is not a power-loss test [H11][H12] |
+| `fsync`, optional Darwin `F_FULLFSYNC` | Explicit host synchronization requests | Successful writes/close are not durability guarantees; a returned sync success is not a power-loss test [H11], [H12] |
 
 Q02 observes independent positions from independent opens and shared position
 and append status for a duplicated open. Q04 records identity across hard links,

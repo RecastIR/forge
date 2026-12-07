@@ -13,10 +13,13 @@ used `a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6`; it is not part of this baseline
 and is not accepted production architecture.
 
 The initial experimental producer was
-`f925607bf2532e6e5f93f9b584d8ace5a4b98682`. The corrected producer is
-`5aa4cbd3546a60032271209c25585af1420dddf7`. The correction changes the Windows
-classic-replacement experiment and its semantic predicates. Existing failed
-evidence remains unchanged. [The capture ledger](captures.json) pins every
+`f925607bf2532e6e5f93f9b584d8ace5a4b98682`. The first correction,
+`5aa4cbd3546a60032271209c25585af1420dddf7`, separated classic replacement of an
+open target from closed-target replacement. The final Windows/model/Linux
+producer, `f729bf035ecdcbdc2a8374544f63cb8853682658`, additionally separates
+default DeleteFileW behavior from explicitly selected classic disposition and
+tests recreation while old data handles survive. Existing failed evidence
+remains unchanged. [The capture ledger](captures.json) pins every
 retained receipt and raw file; each receipt supplies the exact producer/source
 hashes, compiler, command arguments, outputs and status. Documentation and evidence
 additions are outside the five-file producer scopes.
@@ -24,7 +27,9 @@ additions are outside the five-file producer scopes.
 The [qualification README](README.md#retained-results) gives the actual result
 inventory. Historical integrity is distinct from a successful experiment:
 `windows-f925607-failed` has a valid source/output record and an unsuccessful
-execution. It contributes no successful Windows native gate.
+execution. `windows-5aa4cbd-failed` executed and cleaned up successfully but failed
+semantic validation. Neither contributes a successful Windows native gate.
+`windows-f729bf0` passes that gate independently; no earlier receipt was relabeled.
 
 ## Local repository checks
 

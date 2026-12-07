@@ -606,6 +606,14 @@ IO.1b/EXEC must set terminal progress guarantees before changing that restrictio
 | Windows-owned namespace/open/share state + native capabilities | Separate namespace binding, pinned object, open and entry; staged acquisition, explicit effect ledger and native ownership. Small regular-file profile can avoid async machinery. | One handle lookup/right check, per-open sequencing, short domain arbitration on open/close; native transfer plus checked staging. No measured zero-overhead claim. In-process cooperative scope only. | **Primary recommendation.** Add only state needed by the first file consumer; keep it behind existing compatibility/platform boundaries. |
 | Broker / extensive mediation | Can coordinate multiple Forge host processes and centralize namespace/disposition state. Must specify crash recovery, IPC admission, leases, effect commit and client retirement. | IPC/state/policy cost, startup/deployment complexity; unrelated native actors still bypass a userspace broker. | Defer until a concrete cross-process or stronger fidelity requirement justifies it. |
 
+Broader Unicode fidelity may also require a guest-owned name catalogue with
+encoded physical names when the native filesystem merges names that the chosen
+Windows profile distinguishes. That is an architectural option, not a qualified
+design: it introduces metadata transactions, crash recovery, host-name visibility
+and external-actor policy. Simple string normalization cannot preserve distinctions
+that it discards. The ASCII-only first profile avoids requiring that mediation
+before an ordinary-file consumer exists.
+
 The pinned [Wine 10.0 inspection](guest-filesystem-qualification/upstream-sources.md#upstream-implementation-inspection)
 answers one precise question: its server separates inode-wide share checks from
 native fd acquisition and delays truncation until after sharing. It also has

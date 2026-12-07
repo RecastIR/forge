@@ -247,64 +247,6 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      # Research recipe. Temporarily insert in macos-dev after checkout, then remove.
-      # Reuses an ordinary macOS allocation. The isolated image never targets a user disk.
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
-        with:
-          go-version: '1.26.5'
-          cache: false
-      - name: Capture FS.1 Darwin APFS profiles at exact producer
-        if: ${{ !cancelled() }}
-        shell: bash
-        env:
-          FS1_SOURCE_REVISION: ${{ github.event.pull_request.head.sha }}
-          GO111MODULE: 'off'
-        run: |
-          set -euo pipefail
-          git worktree add --detach "$RUNNER_TEMP/fs1-source" "$FS1_SOURCE_REVISION"
-          cd "$RUNNER_TEMP/fs1-source"
-          mkdir -p "$RUNNER_TEMP/fs1-native"
-          driver=docs/research/guest-filesystem-qualification/capture/main.go
-          cxx="$(xcrun -f clang++)"
-          capture_status=0
-          go run "$driver" --kind native --platform darwin --profile darwin-apfs-default --expected-revision "$FS1_SOURCE_REVISION" --output "$RUNNER_TEMP/fs1-native/default" --cxx "$cxx" --parent "$RUNNER_TEMP" || capture_status=1
-          ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 go run "$driver" --kind native --platform darwin --profile darwin-apfs-sanitize --expected-revision "$FS1_SOURCE_REVISION" --output "$RUNNER_TEMP/fs1-native/sanitize" --cxx "$cxx" --parent "$RUNNER_TEMP" --sanitize || capture_status=1
-          image="$RUNNER_TEMP/fs1-case-sensitive.dmg"
-          mount="$RUNNER_TEMP/fs1-case-sensitive-mount"
-          mkdir -p "$mount"
-          mounted=0
-          cleanup() {
-            cleanup_status=$?
-            trap - EXIT
-            if [ "$mounted" = 1 ]; then
-              if ! hdiutil detach "$mount" >> "$RUNNER_TEMP/fs1-native/apfs-image.log" 2>&1; then
-                cleanup_status=1
-              fi
-            fi
-            exit "$cleanup_status"
-          }
-          trap cleanup EXIT
-          {
-            set -x
-            diskutil listFilesystems
-            hdiutil create -size 128m -fs APFSX -volname ForgeFSCaseSensitive "$image"
-            hdiutil attach "$image" -nobrowse -mountpoint "$mount"
-            mounted=1
-            diskutil info "$mount"
-            set +x
-          } > "$RUNNER_TEMP/fs1-native/apfs-image.log" 2>&1
-          go run "$driver" --kind native --platform darwin --profile darwin-apfs-case-sensitive --expected-revision "$FS1_SOURCE_REVISION" --output "$RUNNER_TEMP/fs1-native/case-sensitive" --cxx "$cxx" --parent "$mount" || capture_status=1
-          exit "$capture_status"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
-        with:
-          name: fs1-darwin
-          path: |
-            ${{ runner.temp }}/fs1-native/**/receipt.json
-            ${{ runner.temp }}/fs1-native/**/raw.json
-            ${{ runner.temp }}/fs1-native/apfs-image.log
-          if-no-files-found: error
-          retention-days: 7
       - name: Select focused Windows capture for compatibility changes
         id: capture
         shell: bash
@@ -611,6 +553,64 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      # Research recipe. Temporarily insert in macos-presets after checkout, then remove.
+      # Reuses an ordinary macOS allocation. The isolated image never targets a user disk.
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.26.5'
+          cache: false
+      - name: Capture FS.1 Darwin APFS profiles at exact producer
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          FS1_SOURCE_REVISION: ${{ github.event.pull_request.head.sha }}
+          GO111MODULE: 'off'
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/fs1-source" "$FS1_SOURCE_REVISION"
+          cd "$RUNNER_TEMP/fs1-source"
+          mkdir -p "$RUNNER_TEMP/fs1-native"
+          driver=docs/research/guest-filesystem-qualification/capture/main.go
+          cxx="$(xcrun -f clang++)"
+          capture_status=0
+          go run "$driver" --kind native --platform darwin --profile darwin-apfs-default --expected-revision "$FS1_SOURCE_REVISION" --output "$RUNNER_TEMP/fs1-native/default" --cxx "$cxx" --parent "$RUNNER_TEMP" || capture_status=1
+          ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 go run "$driver" --kind native --platform darwin --profile darwin-apfs-sanitize --expected-revision "$FS1_SOURCE_REVISION" --output "$RUNNER_TEMP/fs1-native/sanitize" --cxx "$cxx" --parent "$RUNNER_TEMP" --sanitize || capture_status=1
+          image="$RUNNER_TEMP/fs1-case-sensitive.dmg"
+          mount="$RUNNER_TEMP/fs1-case-sensitive-mount"
+          mkdir -p "$mount"
+          mounted=0
+          cleanup() {
+            cleanup_status=$?
+            trap - EXIT
+            if [ "$mounted" = 1 ]; then
+              if ! hdiutil detach "$mount" >> "$RUNNER_TEMP/fs1-native/apfs-image.log" 2>&1; then
+                cleanup_status=1
+              fi
+            fi
+            exit "$cleanup_status"
+          }
+          trap cleanup EXIT
+          {
+            set -x
+            diskutil listFilesystems
+            hdiutil create -size 128m -fs APFSX -volname ForgeFSCaseSensitive "$image"
+            hdiutil attach "$image" -nobrowse -mountpoint "$mount"
+            mounted=1
+            diskutil info "$mount"
+            set +x
+          } > "$RUNNER_TEMP/fs1-native/apfs-image.log" 2>&1
+          go run "$driver" --kind native --platform darwin --profile darwin-apfs-case-sensitive --expected-revision "$FS1_SOURCE_REVISION" --output "$RUNNER_TEMP/fs1-native/case-sensitive" --cxx "$cxx" --parent "$mount" || capture_status=1
+          exit "$capture_status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: fs1-darwin
+          path: |
+            ${{ runner.temp }}/fs1-native/**/receipt.json
+            ${{ runner.temp }}/fs1-native/**/raw.json
+            ${{ runner.temp }}/fs1-native/apfs-image.log
+          if-no-files-found: error
+          retention-days: 7
       - id: verify
         uses: ./.github/actions/presets-quality
         with:
