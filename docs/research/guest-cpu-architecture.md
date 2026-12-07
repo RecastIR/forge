@@ -31,7 +31,9 @@ The largest qualifications are these:
 
 - The current execution record carries x64 registers and flags. It is not a
   complete architectural snapshot or a resumption token. EXEC retains the sole
-  authority for execution state and transitions. [F-PROCESS] [F-EXEC] [F-EXEC2]
+  authority for execution state and transitions. MEM.3 guard growth already needs
+  bounded CPU.2/EXEC retry qualification; it does not require general instruction
+  restart or execution resumption. [F-PROCESS] [F-EXEC] [F-EXEC2] [F-MEM]
 - Common checked memory access still knows x64 outer-return and callback-frame
   geometry. Preserve its current safety checks, and separate the source of that
   geometry when MEM.3 implements dynamic stacks. [F-GUEST-MEMORY] [F-ARCH]
@@ -41,16 +43,23 @@ The largest qualifications are these:
   [F-LIFT-API] [F-RECOVERY] [F-PROGRAM]
 - A common byte-address authority does not supply arbitrary CPU memory ordering,
   atomicity, endianness, instruction-fetch visibility or partial-fault semantics.
-  CPU.4 refines those obligations with MEM/CONC; it does not create another memory
-  manager. [F-MEM] [F-CONC]
+  CPU.4 has a current single-execution consumer: accepted MEM-Q11 crossing scalar
+  loads in MEM.2b need applicable CPU.3/CPU.4 evidence. Crossing stores, RMW and
+  atomics retain their restrictions. Broader observers remain MEM/CONC work; no
+  second memory manager is proposed. [F-MEM-Q11] [F-MEM] [F-CONC]
 - Existing instruction and executable tests provide useful infrastructure but
-  not exhaustive architectural-state certification. CPU.3 should extend their
-  evidence model and independent observations. [F-NATIVE-TEST] [F-DIFF]
+  not exhaustive architectural-state certification. Proposed CPU-D9 makes
+  applicable CPU.3 qualification a prerequisite for each newly supported
+  instruction form. Existing tests may satisfy that obligation when they observe
+  the required semantics; a universal certification framework is not a prerequisite.
+  [F-DESIGN] [F-NATIVE-TEST] [F-DIFF]
 
 **Implementation target remains Windows x64 → macOS ARM64.** Continue the accepted
 MEM sequence and bounded EXEC, RTP and IO work. CPU.1 is a gate on capability
-advertisement, CPU.2 on new state/transition promises, CPU.4 on expanded memory-event
-semantics, and CPU.5 on an actual expansion decision. None is a global freeze.
+advertisement, CPU.2 on new state/transition and bounded retry promises, CPU.3 on
+new instruction admission, CPU.4 on expanded memory-event semantics, and CPU.5 on
+an actual expansion decision. These CPU gates remain proposals for maintainer
+acceptance; accepted MEM/EXEC obligations already apply. None is a global freeze.
 
 ## 2. Baseline, methodology and status
 
@@ -61,6 +70,12 @@ MEM.2a.1 and MEM.2a.2, EXEC.1/EXEC.2a, CONC.1 and the RTP.3 architecture and
 RTP.4a.0 reference qualification. Relative links aid navigation; the reference
 definitions and [source inventory](guest-cpu-architecture-sources.json) identify
 the exact inspected versions.
+
+**CPU.0a follow-up:** the correction starts from PR #62 at
+`a567d21bdcd610a921e4fcf5ab17480eb1ca1616` and reconciles the MEM.3 retry,
+MEM-Q11 crossing-load and CPU.3 admission requirements below. All added source
+claims use the original audited revision and inventory identities. No newer
+implementation baseline, upstream revision or execution evidence is substituted.
 
 | Input | Status used by this audit |
 | --- | --- |
@@ -220,6 +235,43 @@ faulted process cannot simply rerun. MEM.2b's access-site diagnostics must retai
 their existing owner and compatible ABI evolution. [F-LIFT-STACK-REP]
 [F-LOWER-MEMORY] [F-CHECKS] [F-MANAGED] [F-EXEC2] [F-MEM]
 
+#### MEM.3 guard-growth retry consumer
+
+The accepted memory contract already requires an internal guard-growth retry to
+qualify its own effect boundary and progress without replaying committed stores.
+It does not make a terminal diagnostic into continuation authority. CPU.2 must
+preserve the following distinctions when specifying this bounded consumer.
+[F-MEM] [F-EXEC] [F-EXEC2]
+
+| Operation | Required semantics and qualification boundary |
+| --- | --- |
+| Terminal fault | End execution with the promised diagnostic and effect observations. The current terminal result grants no retry or resumption authority. |
+| Internal memory-event retry | Retry only the pending, uncommitted event after revalidation; preserve earlier committed effects and required progress. Sufficient values may remain in the same qualified live native activation. |
+| Instruction restart | Re-enter an instruction from an explicitly qualified architectural state and instruction-specific progress/phase. Current working slots or a terminal fault record do not supply that guarantee. |
+| Execution resumption | Continue from the state and continuation qualified for the selected boundary, with valid execution authority and cleanup obligations. A bounded internal retry does not establish arbitrary suspension, context editing or resumption. |
+
+Source sequences identify what MEM.3 must qualify; they are not retry experiments.
+The current terminal-only contract permits working state that is not an
+architectural restart snapshot. EXEC.2a's retained terminal observations explicitly
+exclude safe retry and general state capture. [F-EXEC] [F-EXEC2]
+
+| Consumer/effect | Evidence at the audited revision | Qualification required before enabling the retry |
+| --- | --- | --- |
+| `PUSH` | Decrements working RSP before the checked store. [F-LIFT-STACK-REP] | Retain the pending address, operand and origins across growth; retry the store without subtracting from RSP again or repeating a completed effect. |
+| `LEAVE` | Assigns RBP to working RSP before the saved-value load; increments RSP and restores RBP/origins after that load. [F-LIFT-STACK-REP] | Identify the pending load and prepared state; perform the saved-value, RSP and RBP/origin effects exactly once. Any actual instruction restart needs separately qualified pre-state/phase. |
+| `REP STOSQ` and future repeated forms | Each checked qword store precedes the RDI/RCX progress update; zero count bypasses the memory event. [F-LIFT-STACK-REP] | Keep completed iterations and the pending event's destination/count, direction, source and origins as needed. Qualify progress publication and zero-count behavior; never replay the original count or infer support for another repeated form. |
+| Stack bytes and safety metadata | Stack stores perform checked mark/origin updates before the final data store. The checked refusal edges on that path precede the mark writes. [F-LOWER-MEMORY] | Qualify a coherent boundary for bytes, origins, protected returns and architectural progress. An added transition between host operations needs explicit completion/rollback rules; source order is not evidence of an existing partial-metadata fault. |
+| Guard growth and access authority | Accepted MEM.3 owns authoritative stack growth/bounds and safety state; mutation ends affected pointer/proof scopes. [F-MEM] [F-EXEC] | Preserve guest address, required values, instruction/phase and stack/target identity; end obsolete native pointers/proofs before growth, then re-resolve permissions, bounds and applicable safety checks. Retained storage or a reused VA alone grants no authority. Growth failure follows the selected terminal/unsupported contract. |
+
+The retry record need contain only what this pending event and its continuation
+require; constants, compiler proofs and live values can suffice within their
+qualified lifetime. No complete register context or new public progress ABI is
+required merely to retry an internal access. Baseline/O2 probes must establish
+no duplicate register, byte, metadata or progress effects at the selected phases;
+those probes remain outstanding. This gate applies before guard-growth retries
+are enabled, without blocking unrelated MEM.3 ownership, geometry or metadata
+work. [F-EXEC] [F-EXEC2] [F-MEM]
+
 ### 4.4. Control flow, code recovery and executable admission
 
 Current analysis uses PE AMD64 runtime-function and unwind evidence, validates
@@ -280,7 +332,7 @@ than introduce arbitrary target execution to overcome a missing proof.
 | Endianness | Scalar lowering uses target-layout integer loads/stores; typed service buffers explicitly require a little-endian host; IAT binding copies uint64 values; packed marks/fault-byte selection also depend on representation | Big-endian adaptation spans CPU value interpretation, ABI/loader serialization and execution metadata. Raw byte copies remain byte copies; a single `bswap` helper is insufficient. [F-LOWER-MEMORY] [F-SERVICE-MEMORY] [F-MANAGED] [F-CHECKS] |
 | Alignment | Ordinary scalar loads/stores use alignment one; i64 atomic forms check native and guest alignment | Preserve host-legality checks unless the backing/view contract proves them redundant. Canonical backing does not establish universal congruence. [F-LOWER-MEMORY] [F-MEM] |
 | Atomicity/ordering | Selected i64 XCHG/CMPXCHG lower to sequentially consistent atomics; ordinary accesses remain non-atomic; checked byte copies hold a lock while generated scalar resolution returns a pointer after unlocking | Authority resolution is not a complete memory-event contract. A runtime mutex does not coordinate every generated access. Qualify broadened observers with CONC.2a/CPU.4. [F-LOWER-MEMORY] [F-GUEST-MEMORY] [F-CONC] |
-| Width and partial progress | Scalar helpers admit at most eight bytes; an accessible scalar split across rows may report unsupported; checked copies preflight then transfer | Widening or chunking a helper changes the event contract unless fault, alignment, atomicity and partial-effect rules are specified. [F-GUEST-MEMORY] |
+| Width and partial progress | Current scalar helpers admit at most eight bytes; an accessible scalar split across rows may report unsupported. Accepted MEM-Q11 changes crossing scalar loads through MEM.2b, while checked copies have a separate preflight/transfer contract | Preserve the accepted load expansion and qualify its exact event. Crossing stores/RMW/atomics and wider/vector forms do not inherit support from it. [F-GUEST-MEMORY] [F-MEM-Q11] [F-MEM] |
 | Faults/exceptions | Current memory result gives address/access/reason; accepted MEM.2b attribution adds static site facts and dynamic refusal details | CPU supplies instruction/effect requirements; MEM/EXEC retain attribution and delivery ownership. A host fault is not automatically a guest fault. [F-PROCESS] [F-MEM] [F-EXEC2] |
 | Instruction/data access and executable mutation | Admitted source bytes and compiled flow define execution; data permission does not implement guest instruction fetch; translated-code evidence is sealed under current rules | Cache visibility, code modification/invalidation and any future fetch semantics need a CPU/recovery/MEM contract. No JIT or cache-maintenance no-op policy is selected. [F-MEM] [F-PROGRAM] |
 | Stack safety metadata | Common `checkStack` interprets an eight-byte outer return and Windows x64 callback-home geometry | Concrete architectural leakage to address within MEM.3 while preserving core ownership, alias safety and current checks. No per-byte polymorphism is required. [F-GUEST-MEMORY] [F-ARCH] |
@@ -292,6 +344,41 @@ precedence/progress and instruction visibility for its chosen profile. The commo
 core can retain address/byte authority while a CPU-specialized path realizes those
 events. Whether a proposed path is correct or fast requires experiments; neither
 property follows from LLVM supporting the output ISA. [F-MEM] [F-CONC]
+
+#### Accepted MEM-Q11 direction and bounded crossing-load qualification
+
+[MEM-Q11][F-MEM-Q11] is an **accepted decision**, not a CPU.0 proposal to reopen.
+The following target behavior remains distinct from the current single-segment
+scalar resolver. MEM.2b owns the implementation and explicit boundary-test change.
+[F-GUEST-MEMORY] [F-MEM]
+
+| Access category | Accepted direction / qualification status |
+| --- | --- |
+| Fully accessible crossing scalar loads | Support through MEM.2b's checked general path; currently unsupported when the scalar cannot resolve in one segment. |
+| Crossing scalar stores | Deferred pending instruction-specific evidence; existing restrictions remain. |
+| Crossing RMW operations | Deferred pending instruction-specific effect/fault evidence; existing restrictions remain. |
+| Crossing atomic operations | Deferred pending instruction-specific and applicable memory-event evidence; existing restrictions remain. |
+| Wider/vector operations | Require their own applicable semantic and memory-event qualification; gathering scalar bytes does not establish their support. |
+
+The accepted general-access, event, attribution and optimization contracts supply
+the following bounded obligations for each MEM.2b crossing-load form. CPU.3 supplies
+the applicable semantic evidence and CPU.4 the event requirements; neither track
+needs to finish its entire research program first. [F-MEM] [F-EXEC]
+
+| Obligation | Required evidence for the selected form/profile |
+| --- | --- |
+| Exact width and byte coverage | Cover exactly the architectural access extent, including boundaries between rows/backings and faulting extents; do not infer one native interval from adjacent guest ranges. |
+| Guest address arithmetic | Preserve ISA/mode effective-address rules before normalized, non-wrapping extent validation. Native pointer arithmetic and the 64-bit carrier do not choose guest arithmetic. |
+| Alignment | Preserve the selected instruction's guest alignment requirements and legal native access alignment; no universal host/guest congruence is assumed. |
+| Fault attribution and precedence | Preserve instruction/access-site identity, requested width/intent, actual failure class and first failing byte with the applicable fault/refusal order. This does not promise general guest exception delivery. |
+| Endianness and access extent | Assemble the x64 scalar in little-endian order. No convenient wider native load may read outside the architectural byte extent, even when surrounding backing is allocated. |
+| Optimization | Qualify relevant baseline/O2 paths for defined values, register/flag effects, faults and order, partial effects and safety checks. Verify the crossing path actually executes. |
+| Observers and authority | Preserve aliases, services/callbacks and all relevant observations under the admitted single-execution profile and valid proof/borrow scopes. Additional shared observers need separate CPU.4/CONC qualification. |
+
+Composing several native reads is an implementation option, not proof of guest
+instruction equivalence or atomicity. These bounded obligations implement the
+accepted MEM-Q11 direction; they neither expand store/RMW/atomic support nor
+require concurrent execution support before MEM.2b. [F-MEM] [F-CONC]
 
 ### 4.6. ABI, platform and runtime-provider integration
 
@@ -656,15 +743,15 @@ boundary can be a checked value, a static helper or an existing function call.
 | --- | --- | --- | --- |
 | Parsed image and analysis | Format-specific facts, checked byte mapping and evidence; expose facts needed by recovery without inventing generic PE fields | Snapshot owns bytes; observed records stay distinct from inferred code | None for decoding/parsing performed ahead of time |
 | ISA decoder and admission | Mode, length/alignment, operands, encoding restrictions, instruction requirements; consume bounded input bytes | ISA-specific representations retain enough raw evidence for rejection/diagnostics | None if selected during translation |
-| ISA semantics and proof transfer | Register/flag effects, arithmetic, memory events, control flow and precise undefined behavior; proofs and lowering must agree | Architectural rules belong to the selected guest profile; compiler facts are derived | Specialized operations/helpers; no necessary per-instruction ISA lookup |
+| ISA semantics and proof transfer | Register/flag effects, arithmetic, memory events, control flow and precise undefined behavior; CPU.2 specifies state/effect prerequisites for bounded retries; proofs and lowering must agree | Architectural rules belong to the selected guest profile; compiler facts are derived | Specialized operations/helpers; no necessary per-instruction ISA lookup |
 | Recovery and group analysis | Reachability, admitted destinations and provenance; compose ISA control effects with format/ABI/platform evidence | Original guest addresses and validated edges remain authoritative, not native function pointers | Bounded indirect dispatch where the target remains dynamic |
 | Guest ABI adapters | Calls, returns, preservation, stack roles, structure/variadic layout; compose with ISA semantics and service signatures | ABI owns placement/encoding; it does not own guest execution lifetime | Static adapters; conversions/checks only where required |
 | Guest platform compatibility | Windows/Linux API meaning, loader/TLS/context policy, capability views and errors | Platform state stays with existing process/thread/provider owners | Actual service work and checked buffer transfers |
 | Execution core and managed composition | Admission, process/thread/invocation identity, continuations, terminal propagation and cleanup; validate and instantiate the resolved state/ABI contracts | One authoritative owner for each execution value at each supported observation point | Materialization/dispatch only at required transitions; cost unmeasured |
-| Memory core | Allocation/backing/view identity, permissions, commitment, scope/lifetime, revisions and normalized extent validation | One process-owned authority; a live backing alone grants no access | Existing checked path or qualified proof/cache; CPU event semantics remain additional |
+| Memory core | Allocation/backing/view identity, permissions, commitment, scope/lifetime, revisions and normalized extent validation; MEM.3 realizes stack growth and pending memory-event retries with fresh authority | One process-owned authority; a live backing alone grants no access | Existing checked path or qualified proof/cache; CPU event semantics remain additional |
 | Runtime providers | Implement the selected contract and runtime algorithms, coherent mutable state and lifecycle; depend on core/platform and guest ABI adapters. Compiler planning selects providers; runtime composition instantiates the resolved plan | One owner for a state/allocation family; equal symbol names do not establish ABI compatibility | Static binding where possible; required callback/unknown-target dispatch remains |
 | Host backend and publication | Native storage, synchronization, descriptors, waits, object/linking, ABI and optional host facilities | Native resources retain concrete owners; host properties never redefine guest semantics | Mechanism-specific costs; ISA backend portability does not erase them |
-| Qualification and evidence | Shared stage identities, receipts, case selection, failure classification and reduction protocol; ISA-specific generators/oracles/masks | Reference provenance and declared observation scope | Test/tooling cost, not production overhead |
+| Qualification and evidence | CPU.3 supplies applicable semantic/regression evidence before new support promises; reuse shared stage identities, receipts, case selection, failure classification and reduction protocol with ISA-specific oracles/masks | Reference provenance and declared observation scope; production admission stays with its existing compiler owner | Test/tooling cost, not production overhead |
 
 Current owners and dependency direction come from the design/runtime/provider
 contracts and source inventories above. Rows describing future variation are
@@ -695,6 +782,14 @@ instruction semantics determines which effects already committed; execution core
 publishes the selected terminal/continuation outcome; a guest platform may later
 deliver a qualified guest exception. Host signals, a memory diagnostic and a
 restartable architectural context are different contracts. [F-MEM] [F-EXEC2]
+
+**A MEM.3 guard-growth retry:** CPU.2 defines the state, effect ordering and retry
+prerequisites; EXEC owns transitions, continuation authority and cleanup; MEM.3
+owns growth, access authority and retry realization; CPU.3 provides the applicable
+semantic qualification and regression evidence. The pending event resumes only
+after fresh authority and its qualified effect boundary are established. This
+composition introduces neither another execution owner nor a complete-context
+requirement for every internal retry. See section 4.3. [F-MEM] [F-EXEC] [F-EXEC2]
 
 ## 9. Specialization and performance questions
 
@@ -750,6 +845,56 @@ automatic architectural failure reducer in the inspected test paths. This is a
 bounded inventory result, not a claim that no existing tool could supply part of
 one. Keep `differential` under its existing CTest name and preserve the
 whole-executable regression gate. [F-NATIVE-TEST] [F-DIFF] [F-CI]
+
+### Proposed incremental instruction-admission gate (CPU-D9)
+
+**Proposed development acceptance requirement, pending maintainer acceptance:**
+newly admitted instruction forms **must satisfy their applicable semantic
+qualification obligations before becoming part of Forge's supported instruction
+subset**. An admission-changing PR must identify the exact forms, applicable
+obligations, sufficient evidence and remaining limitations. Required evidence is
+an acceptance condition for the support expansion, not optional follow-up work.
+This refines the existing design guide's tests, independent observations and
+negative-coverage obligations; CPU.0a changes no authoritative implementation
+contract or automatic admission mechanism. [F-DESIGN] [F-DIFF]
+
+A form includes the relevant encoding/prefix, operand and address widths,
+execution mode/profile and register-versus-memory behavior. Qualification of one
+register form cannot stand in for a memory, faulting, repeated or atomic variant.
+The admission review must resolve each applicable row below, recording why any
+row does not apply to the declared form.
+
+| Obligation | Evidence required within the declared support scope |
+| --- | --- |
+| Encoding and execution mode | Exact valid forms, prefixes, operands, modes and feature requirements; decoder recognition alone is insufficient. |
+| Architectural inputs | Legal initial state, initialized operands, required defined flags, enablement and other input constraints. |
+| Registers and flags | Defined outputs, preservation and partial-register effects; source-backed treatment/masks for undefined or implementation-defined results. |
+| Memory and faults | Exact access extent/addressing/alignment, defined byte effects, applicable fault attribution/precedence and partial commitment; coordinate CPU.4/MEM where needed. |
+| Control and architectural state | Branch/call/return effects, observation state and transition preservation under the relevant CPU.2/EXEC contract. |
+| Optimization and native execution | Relevant supported configurations and native evidence for optimizer, target-layout, ordering or exception claims. Keep each suite's actual baseline/O2 scope explicit. |
+| Negative admission and observation controls | Invalid or unsupported neighboring forms must reject; existing controls must establish that required observation classes and the intended execution path are actually checked. |
+| Independent reference | Independent observations required by repository rules or the claimed semantics, with exact oracle identity and observation scope; self-consistency of Forge analysis and emission is insufficient. |
+| Qualification limits | Record unavailable, skipped, deferred or narrower evidence and its effect on support status; an unobserved required effect is a gap, not a pass. |
+
+Decoder recognition, compiler admission, semantic qualification, guest-visible
+feature advertisement and unsupported/deferred behavior are separate statuses.
+A passing compilation, verifier result or application launch cannot independently
+establish semantic support. CPU.1 additionally needs applicable state and semantic
+evidence before advertising a capability. [F-CFG] [F-COMP] [F-NATIVE-TEST]
+
+If required evidence is unavailable, the proposed expansion stays unsupported in
+production, or remains on an explicitly isolated experimental path that cannot
+silently expand production admission or advertised features. This does not permit
+downgrading existing enabled cases or weakening their expectations to pass the
+gate. Existing evidence gaps remain visible without requiring retrospective
+certification of every instruction before unrelated work continues. [F-DESIGN]
+[F-DIFF]
+
+Existing unit, integration and differential infrastructure can satisfy the gate
+when its observation scope is sufficient. Implementing and qualifying a narrow
+form may occur in the same change. No universal semantic IR, complete instruction
+generator, full-state framework, duplicate runner or new mutation suite per form
+is required; reuse adequate controls and add only the missing observations.
 
 ### What can be shared across ISAs
 
@@ -824,16 +969,16 @@ a standalone abstraction or interrupt unrelated milestones.
 | **CPU-F05 — public compiler surface exposes x86/PE/Win64** | Architectural leakage | **Address before expansion:** separate reusable orchestration/evidence from actual frontend-specific payloads when another consumer arrives | [F-LIFT-API] [F-CALL-FLOW]; high |
 | **CPU-F06 — GS address path selects Windows state** | Architectural leakage | **Address before expansion:** same-ISA/different-platform work supplies environment semantics separately from x86 arithmetic | [F-GS] [F-PARAMETERS]; high |
 | **CPU-F07 — x64 execution/native C layout** | Intentional restriction | **Address before expansion:** CPU.2 + EXEC bind/version selected guest state and compatible native layout; do not reinterpret old descriptors | [F-PROCESS] [F-CONTEXT]; high |
-| **CPU-F08 — terminal state is not a resume context** | Intentional restriction | **Address on demand:** CPU.2/EXEC qualify the first inspection/edit/resumption consumer; preserve terminal propagation now | [F-CHECKS] [F-LIFT-STACK-REP] [F-EXEC2]; high |
+| **CPU-F08 — terminal state is not a resume context** | Intentional restriction | **Address now for MEM.3:** CPU.2/EXEC specify bounded guard-growth retry state/effect prerequisites; MEM.3 realizes the retry with applicable CPU.3 evidence. Broader inspection/edit/restart/resumption remains consumer-triggered; preserve terminal propagation | [F-CHECKS] [F-LIFT-STACK-REP] [F-EXEC] [F-EXEC2] [F-MEM]; high |
 | **CPU-F09 — unsupported CPU queries** | Intentional restriction | **Retain:** CPU.1 gate before advertisement; no demonstrated present reporting defect | [F-CPU-NEGATIVE] [F-EXEC-CPU-NEGATIVE] [F-COMP]; high within inspected scope |
 | **CPU-F10 — need for another semantic representation** | Unresolved | **Address on demand:** evaluate a demonstrated semantic-IR/helper consumer through CPU.3/5; retain the current direct route meanwhile | [F-INTEGER] [C-remill-design] [C-vex-ir]; medium for future suitability |
 | **CPU-F11 — endian specialization spans several sites** | Local coupling | **Address before expansion:** CPU scalar/event lowering, loader/ABI serialization and packed execution metadata must agree | [F-LOWER-MEMORY] [F-SERVICE-MEMORY] [F-CHECKS] [F-MANAGED]; high |
-| **CPU-F12 — scalar size/row-crossing bounds** | Intentional restriction | **Address on demand:** MEM + CPU.4 define the first wider operation's complete event before changing helpers | [F-GUEST-MEMORY]; high |
+| **CPU-F12 — scalar size/row-crossing bounds** | Intentional current restriction with accepted expansion | **Address now for MEM.2b:** preserve accepted MEM-Q11 crossing scalar loads and qualify their exact extent, guest arithmetic, alignment, fault order/attribution, endianness and optimization/observer behavior with CPU.3/CPU.4 (section 4.5). Stores/RMW/atomics retain restrictions; wider/vector forms need their own evidence | [F-GUEST-MEMORY] [F-LOWER-MEMORY] [F-MEM-Q11] [F-MEM]; high |
 | **CPU-F13 — broader CPU memory models** | Unresolved | **Address before expansion:** CPU.4 contributes event requirements to MEM/CONC.2a before new shared observers/atomics; no current race established | [F-LOWER-MEMORY] [F-CONC] [F-MEM]; high for current mechanism, unresolved for broader models |
 | **CPU-F14 — function/evidence-oriented recovery** | Intentional restriction with future boundary risk | **Address on demand:** REC.1 on a rejected specimen; distinguish source functions, blocks and native packaging | [F-ANALYSIS] [F-LEAF] [F-RECOVERY] [F-COMP]; high for restriction, medium for expansion cost |
 | **CPU-F15 — guest/native service ABI separation** | Correct | **Retain:** specialize guest adapters/layouts with a concrete second ABI; preserve one provider-state owner | [F-SERVICE-LOCATION] [F-LIFT-SERVICE] [F-RTP]; high |
 | **CPU-F16 — target/publication is macOS ARM64** | Intentional restriction | **Address before expansion:** native target/layout/archive/ABI, output validation, linker/OS mechanisms and target execution all need qualification | [F-EMIT-TARGET] [F-NATIVE-OUTPUT] [F-RUNTIME-BUILD]; high |
-| **CPU-F17 — tests have bounded observation scope** | Unresolved qualification coverage beyond current assertions | **Address now:** CPU.3 starts with a truthful coverage/observation inventory, then adds evidence with each semantic consumer; preserve existing negatives | [F-NATIVE-TEST] [F-DIFF-NEGATIVE] [F-COVERAGE]; high for inspected scope |
+| **CPU-F17 — tests have bounded observation scope** | Unresolved qualification coverage beyond current assertions | **Address now:** CPU.3 inventories coverage/observations and requires applicable semantic evidence before each newly supported form, under proposed CPU-D9 (section 10). Reuse sufficient infrastructure and preserve existing negatives; missing required evidence blocks expansion | [F-DESIGN] [F-NATIVE-TEST] [F-DIFF-NEGATIVE] [F-COVERAGE]; high for inspected scope |
 | **CPU-F18 — independent process execution** | Correct | **Retain:** distinguish process portfolio/coexistence from guest-thread concurrency, multi-image execution and heterogeneous ISA mixing | [F-MANAGED] [F-PROCESS-TEST]; high |
 
 No finding demonstrates that the common address-space or process ownership model
@@ -852,19 +997,23 @@ do not alter the authoritative contracts in another document.
 | --- | --- | --- |
 | CPU-D1 — specialization first | Preserve concrete ISA lowering and existing owners; extract a boundary when it has a real consumer or removes demonstrated leakage | A conceptual distinction does not require a plugin API or virtual dispatch |
 | CPU-D2 — semantic representation | Compare direct lowering, shared helpers, additional semantic IR and hybrids in CPU.3; no new universal IR in CPU.0 | Require a measured maintenance/correctness/optimization need and a bounded proof of benefit |
-| CPU-D3 — state ownership | CPU.2 refines EXEC's state/transition contract; common lifecycle may manage an ISA-specific state payload without understanding every register | No second execution owner, universal register array or claim that current slots support arbitrary resumption |
-| CPU-D4 — memory composition | Keep one byte/authority/lifetime core; CPU.4 owns ISA event requirements in cooperation with MEM/CONC | Host `seq_cst`, a checked pointer or a common backing does not establish the entire guest memory model |
+| CPU-D3 — state ownership | CPU.2 refines EXEC's state/transition contract, including bounded MEM.3 retry prerequisites; common lifecycle may manage an ISA-specific state payload without understanding every register | No second execution owner, universal register array, complete context for every internal retry or claim that current slots support arbitrary resumption |
+| CPU-D4 — memory composition | Keep one byte/authority/lifetime core; CPU.4 owns ISA event requirements with MEM/CONC, including applicable qualification for accepted MEM-Q11 crossing loads | Host `seq_cst`, a checked pointer or a common backing does not establish the entire guest memory model; MEM-Q11 is not reopened |
 | CPU-D5 — capability promises | Preserve CPU-I1–I7 and the bounded CPU.1 trigger; select representation only after the consumer contract | Neither host capability passthrough nor feature masking can replace admission |
 | CPU-D6 — expansion identity | Bind guest ISA/mode, ABI/layout and platform policy separately from host target/native ABI before a second profile is admitted | No speculative artifact-version bump now; no reinterpretation of existing x64 descriptors |
 | CPU-D7 — recovery | REC.1 investigates bounded block recovery with the same source provenance, effects and rejection obligations | More discovered code is not automatically more safely admitted code |
 | CPU-D8 — timing | Continue current foundational implementation; apply narrow gates at the first new promise | Do not wait for all CPU research before unrelated memory, provider or synchronous IO work |
-| CPU-D9 — evidence | Extend common receipts and stage failure accounting with ISA-specific state/oracle logic | Instruction counts, compiler verification and a launching application are separate, incomplete evidence |
+| CPU-D9 — evidence | Require applicable semantic qualification before each newly admitted form joins the supported subset, using the incremental acceptance gate in section 10; extend existing receipts/observations only as needed | Missing required evidence leaves expansion unsupported or explicitly isolated experimentally. Instruction counts, compilation and launch are insufficient; no retrospective global certification or new framework prerequisite |
 
 ## 13. Revised CPU research roadmap
 
 The identifiers are preserved. The order below expresses dependencies and
 consumer gates, not a total schedule. CPU.0's audit is input to every workstream;
 accepted MEM, EXEC, CONC and RTP contracts remain authoritative.
+Dependencies below concern the selected consumer's contracts and evidence, not
+completion of an entire CPU track. CPU.1–CPU.4 research can proceed in parallel;
+event/state requirements and their qualification can be developed together in a
+bounded implementation slice without circular workstream-completion gates.
 
 ### CPU.0 — Architecture and extensibility audit
 
@@ -880,8 +1029,9 @@ native performance and the first expansion profile are not measured by an audit.
 **Objective:** define one bounded guest-visible query/feature/state promise for a
 named CRT or application dispatcher. **Dependencies:** CPU.0 and COMP.1a;
 primary ISA/platform rules; current admission/catalogue; the selected consumer.
-CPU.2 is needed only for state/transition obligations that this profile introduces;
-RTP/CONC extensions are needed only if the consumer includes those behaviors.
+Applicable CPU.2 state/transition requirements and CPU.3 semantic evidence are
+needed before the profile is advertised; RTP/CONC extensions are needed only if
+the consumer includes those behaviors.
 
 **Deliverables:** query and feature requirements, supported-versus-enabled rules,
 scope/lifetime, admission compatibility, source-backed dependency graph and
@@ -903,63 +1053,92 @@ state, materialization, preservation and observation. Do not duplicate EXEC.1 or
 rename accepted EXEC.2a outcomes.
 
 **Dependencies:** CPU.0, EXEC.1/EXEC.2a, current generated/runtime context and the
-first new boundary (for example FP/vector state or an invisible helper
-transition). **Deliverables:** boundary/state matrix for guest calls, native
-services, callbacks, faults, terminal exit and any explicitly proposed suspension;
-current-value authority; version/layout consequences; bounded original probes and
-an implementation handoff owned by EXEC.
+accepted MEM.3 guard-growth consumer. Other new boundaries (for example FP/vector
+state or an invisible helper transition) add only their applicable requirements.
+**Deliverables:** boundary/state matrix for guest calls, native services,
+callbacks, faults, terminal exit and any explicitly proposed suspension;
+current-value authority and version/layout consequences. Include a bounded MEM.3
+retry matrix for working/pre-state, committed/pending effects, byte/origin/safety
+updates, retained values, fresh access authority and failure continuation for
+`PUSH`, `LEAVE` and supported repeated accesses (section 4.3). Original probes use
+applicable CPU.3 observations; EXEC owns transition/continuation/cleanup changes
+and MEM.3 owns growth and retry realization.
 
 **Acceptance:** distinguish ABI clobber permissions from invisible-transition
 preservation; identify required IP/flags/control/vector/continuation state and
 committed effects at each observation; preserve single ownership; demonstrate
 selected transitions in baseline/O2 or label evidence unavailable. No fault report
-is called restartable without restart evidence.
+is called restartable without restart evidence. Distinguish terminal fault,
+internal event retry, instruction restart and execution resumption. For MEM.3,
+qualify no replay or duplicate RSP/register/byte/metadata/progress effects at the
+selected retry phases and revalidate access authority after growth. A qualified
+live continuation may retain sufficient state without a complete architectural
+context; terminal receipts alone do not pass this gate.
 
 **Questions:** first complete observation point, materialization policy, FP
 environment handling, context layout compatibility and general resumption scope.
-**Timing:** begin alongside CPU.1/CPU.3; prerequisite only for new state/transition
-promises. Coordinate MEM.3 stack geometry without blocking current memory work.
+**Timing:** begin alongside CPU.1/CPU.3/CPU.4. Bounded CPU.2 + EXEC + MEM.3
+qualification is required before enabling guard-growth retries. Unrelated MEM.3
+work and other memory implementation do not await CPU.2 completion or general
+instruction resumability. Other state/transition promises keep their own gates.
 
 ### CPU.3 — Instruction semantics and certification
 
-**Objective:** specify a reusable qualification process and a truthful denominator
-for admitted instruction forms, sequences and effects. Evaluate semantic
-representation choices against actual requirements.
+**Objective:** establish the incremental admission-qualification gate in section
+10 and a truthful denominator for admitted instruction forms, sequences and
+effects. Evaluate semantic representation choices against actual requirements.
 
 **Dependencies:** CPU.0, existing differential/evidence infrastructure and primary
 ISA definitions. The initial integer/current-state audit can start now; new state
 comparisons depend on the applicable CPU.2 contract, and ordering cases on CPU.4.
 **Deliverables:** form-level support/evidence inventory, reference and mask rules,
 state/memory/fault observations, deterministic generation/seeds, sequence cases,
-negative controls, reduction/replay protocol and a bounded pilot plan.
+negative controls, reduction/replay protocol and a bounded pilot plan. Each new
+supported form needs a reviewable obligation/evidence/limitation record; existing
+suites and controls may satisfy it without a new framework.
 
 **Acceptance:** identify input bytes/mode/features, expected admission and oracle;
 compare all declared defined observations; distinguish unsupported, unavailable,
 skipped and failed; preserve separate unoptimized/O2 native results; demonstrate
 that corrupted results, incomplete execution and stale inputs fail. Require a
 specific consumer and evidence before selecting another semantic IR. Do not
-replace the existing `differential` test identity.
+replace the existing `differential` test identity. Before accepting new supported
+forms, require their applicable section 10 evidence. Missing required observations
+leave the proposed expansion unsupported or isolated experimentally, without
+weakening existing enabled cases. Decoder recognition, compiler admission,
+semantic qualification and feature advertisement remain distinct.
 
 **Questions:** native versus emulator reference disagreement; treatment of
 undefined flags and implementation-defined behavior; FP observability; reduction
 of faulting/sequence cases without changing their preconditions. **Timing:** start
 the coverage/evidence audit now; implement narrow qualification alongside the
-features it certifies, not a generic framework first.
+form it qualifies, in the same change if useful, before it joins the supported
+subset. Neither complete retrospective certification nor a generic framework is
+a prerequisite for unrelated development.
 
 ### CPU.4 — CPU memory semantics and ordering
 
-**Objective:** compose guest memory events with MEM authority/lifetimes and CONC
-observers for the actual guest/host pair.
+**Objective:** compose guest memory events with MEM authority/lifetimes for the
+actual guest/host pair, including current single-execution consumers and later
+CONC observers.
 
-**Dependencies:** CPU.0, accepted MEM event/proof/fault contracts and CONC
-requirements; current access/atomic lowering; an explicit admitted execution
-profile. CPU.2 supplies any state needed for fault attribution/continuation.
+**Dependencies:** CPU.0, accepted MEM event/proof/fault contracts, including
+MEM-Q11's MEM.2b crossing-load consumer; current access/atomic lowering; an explicit
+admitted execution profile. CPU.2 supplies additional state only when the selected
+fault/continuation consumer requires it. Broader observers add applicable CONC
+requirements; they are not prerequisites for single-execution crossing loads.
 **Deliverables:** event matrix (width, endianness, alignment, atomicity, ordering,
 progress, executable mutation), direct/helper interoperability rules, host-lowering
-options and litmus/fault qualification plan.
+options and litmus/fault qualification plan. Begin with the bounded MEM.2b
+crossing-load matrix in section 4.5 and its applicable CPU.3 evidence.
 
-**Acceptance:** cover aliasing and overlapping mixed accesses, RMW/fences,
-fault-before/after effects and compiler optimizations; preserve all allowed
+**Acceptance:** for MEM.2b, qualify fully accessible crossing scalar loads and
+faulting/negative cases: exact extent, guest arithmetic/alignment, little-endian
+results, instruction/access-site attribution, applicable fault order and relevant
+baseline/O2 paths. Retain crossing store/RMW/atomic restrictions and require
+separate evidence for wider/vector forms. For broadened observers, cover aliasing
+and overlapping mixed accesses, RMW/fences, fault-before/after effects and compiler
+optimizations; preserve all allowed
 observers; compare concurrent results with permitted histories, not one exact
 schedule; document unavailable reference/native evidence. No C++ data race or
 ordinary LLVM load is justified merely by host hardware behavior.
@@ -967,8 +1146,10 @@ ordinary LLVM load is justified merely by host hardware behavior.
 **Questions:** minimal first concurrent profile, reference memory model, host
 primitives, instruction-fetch publication and partially completed instructions.
 **Timing:** source/contract research may run in parallel with CPU.1–3 and MEM.
-Concrete qualification is required before broadening concurrent/shared memory,
-atomic forms or executable mutation; it is not a gate on ownership migration.
+The applicable crossing-load slice gates MEM.2b's accepted expansion; completion
+of all CPU.4 research or concurrent support does not. Further qualification is
+required before broadening concurrent/shared memory, atomic forms or executable
+mutation; ownership migration remains independent.
 
 ### CPU.5 — Multi-ISA architectural feasibility qualification
 
@@ -1018,19 +1199,32 @@ of assigning a competing owner or freezing MEM.2a.
 
 ### Parallelism and implications for other workstreams
 
+| Consumer | Required coordination before the new promise |
+| --- | --- |
+| CPU capability advertisement | CPU.1 + applicable CPU.2 state/transition requirements and CPU.3 semantic evidence |
+| New architectural state or transition | CPU.2 + EXEC; applicable semantic observations remain CPU.3 evidence |
+| New instruction admission | Applicable CPU.3 qualification under proposed CPU-D9; no completed universal framework required |
+| MEM.2b crossing loads | Accepted MEM-Q11 + applicable CPU.3/CPU.4 qualification; MEM.2b owns implementation |
+| MEM.3 guard-growth retries | Bounded CPU.2 prerequisites + EXEC continuation/cleanup + MEM.3 realization, qualified with applicable CPU.3 evidence |
+| Expanded shared-memory behavior | CPU.4 + MEM/CONC and applicable state/semantic evidence |
+| Additional guest ISA | CPU.5 + relevant preceding contracts for the selected configuration |
+
 | Workstream | Continue now | Narrow coordination/gate |
 | --- | --- | --- |
-| MEM.2a.3/.4 and MEM.2b | Existing authority, page-state, transaction and sparse-memory plan | Keep internal widths separate from ISA arithmetic; retain access-event/fault requirements; no CPU profile framework required |
-| MEM.3/MEM.4 | Accepted stack/startup scope | Source stack geometry from guest/ABI policy; coordinate EXEC and REC.1 on return/continuation proofs |
+| MEM.2a.3/.4 | Accepted page-state/transaction foundation | Keep internal widths separate from ISA arithmetic and retain access-event/fault requirements; no CPU profile framework required |
+| MEM.2b | Accepted general-access and sparse-memory plan, including MEM-Q11 crossing scalar loads | Applicable CPU.3/CPU.4 crossing-load evidence (section 4.5); retain store/RMW/atomic restrictions without waiting for whole CPU tracks |
+| MEM.3 | Accepted stack ownership, geometry, bounds and metadata work | Source geometry from guest/ABI policy; qualify bounded CPU.2 + EXEC + MEM.3 guard-growth retries with CPU.3 evidence before enabling them, without blocking unrelated stack work |
+| MEM.4 | Accepted stack-balanced startup recovery | Coordinate EXEC and REC.1 on return/continuation proofs; no general CPU.2 completion gate |
 | EXEC | Existing bounded transition/effect qualification | CPU.2 supplies additional state requirements within EXEC ownership |
 | CONC | Existing contract/probe work | CPU.4 and state evidence before admitting new shared/concurrent execution |
 | RTP | Bounded provider/composition work under its accepted dependencies | Preserve guest/native identity distinction; CPU.1 only when queries/dispatch are consumed; no duplicate module owner |
 | IO/FS/NET | Resource-lifecycle research and qualified synchronous service slices | Guest data-layout adapters remain ABI-specific; retained operation lifetime does not grant CPU entry or memory authority; IO proposals retain status |
 
-CPU.1, CPU.2 and the current-subset portion of CPU.3 can proceed in parallel.
-CPU.4 can investigate its contract in parallel, but implementation evidence follows
-the selected MEM/CONC consumer. REC.1 can proceed on a bounded specimen with the
-relevant state/memory constraints. CPU.5 follows a real expansion decision.
+CPU.1–CPU.4 research can proceed in parallel. Applicable contracts and evidence
+meet at each consumer's support gate: current MEM.2b crossing loads and MEM.3
+retries are already concrete consumers, while expanded MEM/CONC behavior remains
+separately qualified. REC.1 can proceed on a bounded specimen with the relevant
+state/memory constraints. CPU.5 follows a real expansion decision.
 
 ## 14. Evidence limits, reproduction and validation
 
@@ -1043,9 +1237,10 @@ them to observations at this baseline. Later CI validates the documentation
 revision through the existing repository jobs; it is not a new CPU certification
 or comparative experiment.
 
-The material open questions are the first concrete capability/state consumer,
-the required complete observation boundary, the supported guest memory-event
-profile, a source-backed REC.1 specimen, and the actual expansion tuple for CPU.5.
+The material open questions include the first capability-query consumer, complete
+architectural-state observations beyond the bounded MEM.3 retry consumer,
+qualification of that retry and MEM.2b crossing-load events, a source-backed REC.1
+specimen, and the actual expansion tuple for CPU.5.
 No complete instruction-form coverage denominator, portability cost or
 zero-overhead result was established. A common ownership boundary is an argument
 for reuse, not proof a second frontend can be added without further changes.
@@ -1152,6 +1347,32 @@ MEM.3 boundary change must retain return/origin metadata protection and lifetime
 coordination. Existing source/tests support these ownership descriptions; no new
 CPU.0 runtime or sanitizer experiment exercised them.
 
+### 14.4. CPU.0a correction validation
+
+The follow-up rechecked all **93 pinned Forge file identities** (92 at the audited
+revision and the separate IO snapshot) against committed blobs, SHA-256, byte and
+line counts. The source-comparison record still matches. The inventory's **119
+identities are unchanged**; the 26 upstream identities and their original
+qualification limits are retained without a fresh upstream investigation.
+
+All 116 original reference definitions remain unchanged. The added MEM-Q11
+reference resolves to the accepted Q11 row at the original audited revision.
+The resulting **117 definitions and 106 pinned GitHub file references** were
+checked for inventory/range consistency, together with the report's relative
+inventory link. CPU-F01–CPU-F18, CPU-D1–CPU-D9 and all roadmap identifiers remain
+traceable. Independent read-only reviews checked the retry, crossing-load and
+admission-gate corrections against their owners and pinned sources; the evidence
+limits were updated to distinguish the identified MEM.3 consumer from still-open
+complete-state consumers.
+
+`python3 -B docs/research/test_evidence_revisions.py` passed **21 tests, with no
+skips**. `git diff --check` passed. The correction changes only this report;
+authoritative contracts, production code, tests and workflows are unchanged.
+Local C++/native checks retain the toolchain limitations in section 14.2. Final
+hosted-check results are recorded in PR #62 for its published head. Documentation
+validation and existing CI do not qualify the proposed retries, crossing loads
+or new instruction forms; their execution evidence remains future consumer work.
+
 ## 15. Source references
 
 [C-daisy-cert]: https://github.com/RecastIR/forge/blob/e8af5f58163481a0e310280f3bc47aab4fec3eea/docs/research/daisy-comparative-investigation.md#L674-L738
@@ -1236,6 +1457,7 @@ CPU.0 runtime or sanitizer experiment exercised them.
 [F-LOWER-MEMORY]: https://github.com/RecastIR/forge/blob/e8af5f58163481a0e310280f3bc47aab4fec3eea/compiler/src/lift/memory.cpp
 [F-MANAGED]: https://github.com/RecastIR/forge/blob/e8af5f58163481a0e310280f3bc47aab4fec3eea/runtime/src/managed_process.cpp
 [F-MEM]: https://github.com/RecastIR/forge/blob/e8af5f58163481a0e310280f3bc47aab4fec3eea/docs/guest-memory-architecture.md
+[F-MEM-Q11]: https://github.com/RecastIR/forge/blob/e8af5f58163481a0e310280f3bc47aab4fec3eea/docs/guest-memory-architecture.md#L1249-L1251
 [F-NATIVE-BUILDER]: https://github.com/RecastIR/forge/blob/e8af5f58163481a0e310280f3bc47aab4fec3eea/tests/differential/native.py
 [F-NATIVE-OUTPUT]: https://github.com/RecastIR/forge/blob/e8af5f58163481a0e310280f3bc47aab4fec3eea/compiler/src/output/executable.cpp
 [F-NATIVE-TEST]: https://github.com/RecastIR/forge/blob/e8af5f58163481a0e310280f3bc47aab4fec3eea/tests/integration/test_native.py
