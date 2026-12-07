@@ -66,8 +66,8 @@ jobs:
           bin="$($LLVM_CONFIG --bindir)"
           python -B tests/benchmarks/compilation/run.py \
             --driver build/release/tests/compilation_scalability_driver \
-            --llvm-bin "$bin" --startup build/release/runtime/libforge_startup.a \
-            --runtime build/release/runtime/libforge_runtime.a --out "$EVIDENCE" \
+            --llvm-bin "$bin" --startup build/release/libforge_startup.a \
+            --runtime build/release/libforge_runtime.a --out "$EVIDENCE" \
             --inputs build/tmp/compilation-scalability-components/inputs.json \
             --sizes 1000,3000,10000,100000,1000000 --repetitions 3 \
             --timeout 30 --total-seconds 1200 --memory-limit-mib 4096
@@ -78,7 +78,7 @@ jobs:
             input="$EVIDENCE/inputs/large-body-$target/input.exe"
             if [[ -f "$input" ]]; then
               python -B tests/benchmarks/compilation/calibrate.py \
-                --forge build/release/cli/forge --input "$input" \
+                --forge build/release/forge --input "$input" \
                 --out "$EVIDENCE/calibration-$target" --repetitions 3
             fi
           done

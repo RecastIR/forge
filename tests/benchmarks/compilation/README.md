@@ -48,8 +48,8 @@ From the repository root, for example:
 python3 -B tests/benchmarks/compilation/run.py \
   --driver build/release/tests/compilation_scalability_driver \
   --llvm-bin "$($LLVM_CONFIG --bindir)" \
-  --startup build/release/runtime/libforge_startup.a \
-  --runtime build/release/runtime/libforge_runtime.a \
+  --startup build/release/libforge_startup.a \
+  --runtime build/release/libforge_runtime.a \
   --out build/tmp/compilation-scalability-local \
   --sizes 1000,3000,10000,100000,1000000 --repetitions 3
 python3 -B tests/benchmarks/compilation/summarize.py \
@@ -91,7 +91,7 @@ optimization of the lifted IR is separately labelled O0/O2 in the results.
 
 ```sh
 python3 -B tests/benchmarks/compilation/calibrate.py \
-  --forge build/release/cli/forge \
+  --forge build/release/forge \
   --input build/tmp/compilation-scalability-local/inputs/large-body-1000/input.exe \
   --out build/tmp/compilation-scalability-calibration --repetitions 3
 ```

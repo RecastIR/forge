@@ -155,8 +155,8 @@ ctest --test-dir build/release --output-on-failure -R '^(fixtures|lift_command|c
 python3 -B tests/benchmarks/compilation/run.py \
   --driver build/release/tests/compilation_scalability_driver \
   --llvm-bin "$($LLVM_CONFIG --bindir)" \
-  --startup build/release/runtime/libforge_startup.a \
-  --runtime build/release/runtime/libforge_runtime.a \
+  --startup build/release/libforge_startup.a \
+  --runtime build/release/libforge_runtime.a \
   --out build/tmp/compilation-scalability-local
 ```
 
