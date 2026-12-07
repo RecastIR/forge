@@ -13,8 +13,12 @@ recommendations, including IO-I15's acquisition/retirement composition, remain
 research proposals; merging their report did not implement a handle table.
 The baseline includes MEM.2a.2, EXEC.2a, CONC.1, RTP architectural work and CPU.0.
 It does **not** contain IO.1b results or a guest filesystem implementation.
-FS.1 consumes the supplied IO.1b task as an interface requirement, without editing
-or claiming acceptance of that parallel investigation.
+FS.1 consumes the supplied IO.1b task as an interface requirement. A later,
+separate read-only inspection used IO.1b research head
+[`a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6`](https://github.com/RecastIR/forge/blob/a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6/docs/research/guest-io-execution-architecture.md),
+including its MEM copyback and public terminal-cleanup requirements. That
+inspection neither advances this source audit nor claims acceptance of the
+parallel proposals. No IO.1b artifact is modified.
 
 ## Guest-visible behavior
 

@@ -452,32 +452,68 @@ namespace {
         require(renamed != FALSE, "same-directory rename precondition");
         auto renamedOpen = requiredOpen(renamedPath);
         const auto renamedIdentity = identity(renamedOpen.get());
+        const auto retainedByteAfterRename = readByte(original.get());
+        position(original.get(), 0, FILE_BEGIN);
         seed(replacementPath, "B");
         auto replacement = requiredOpen(replacementPath);
         const auto replacementIdentity = identity(replacement.get());
-        const BOOL replaced =
+        const BOOL openTargetReplaced =
             MoveFileExW(replacementPath.c_str(), renamedPath.c_str(), MOVEFILE_REPLACE_EXISTING);
-        const auto replaceError = GetLastError();
-        require(replaced != FALSE, "same-directory replacement precondition");
-        auto reopened = requiredOpen(renamedPath);
-        const auto reopenedIdentity = identity(reopened.get());
+        const auto openTargetError = GetLastError();
+        auto targetAfterAttempt = requiredOpen(renamedPath);
+        const auto targetIdentityAfterAttempt = identity(targetAfterAttempt.get());
+        const auto targetByteAfterAttempt = readByte(targetAfterAttempt.get());
         const auto retainedByte = readByte(original.get());
-        const auto reopenedByte = readByte(reopened.get());
         const auto aliasByte = readByte(alias.get());
-        return object({{"hard_link_success", boolean(linked != FALSE)},
-                       {"hard_link_error", linked ? "null" : std::to_string(linkError)},
-                       {"rename_success", boolean(renamed != FALSE)},
-                       {"rename_error", renamed ? "null" : std::to_string(renameError)},
-                       {"replacement_success", boolean(replaced != FALSE)},
-                       {"replacement_error", replaced ? "null" : std::to_string(replaceError)},
-                       {"original_identity", originalIdentity},
-                       {"hard_link_identity", linkIdentity},
-                       {"renamed_identity", renamedIdentity},
-                       {"replacement_identity", replacementIdentity},
-                       {"reopened_identity", reopenedIdentity},
-                       {"retained_original_byte", std::to_string(retainedByte)},
-                       {"retained_alias_byte", std::to_string(aliasByte)},
-                       {"reopened_byte", std::to_string(reopenedByte)}});
+        const auto sourceByte = readByte(replacement.get());
+        const auto sourceStateAfterAttempt = pathState(replacementPath);
+        const auto targetStateAfterAttempt = pathState(renamedPath);
+
+        // Classic replacement is a separate case from rename with a live source.
+        // Close every handle to both objects before the second replacement attempt.
+        require(original.close(), "close original before classic replacement");
+        require(alias.close(), "close alias before classic replacement");
+        require(renamedOpen.close(), "close renamed open before classic replacement");
+        require(replacement.close(), "close replacement source");
+        require(targetAfterAttempt.close(), "close observed replacement target");
+        const BOOL closedTargetReplaced =
+            MoveFileExW(replacementPath.c_str(), renamedPath.c_str(), MOVEFILE_REPLACE_EXISTING);
+        const auto closedTargetError = GetLastError();
+        auto rebound = requiredOpen(renamedPath);
+        auto reopenedAlias = requiredOpen(linkPath);
+        const auto reboundIdentity = identity(rebound.get());
+        const auto reopenedAliasIdentity = identity(reopenedAlias.get());
+        const auto reboundByte = readByte(rebound.get());
+        const auto reopenedAliasByte = readByte(reopenedAlias.get());
+        return object(
+            {{"hard_link_success", boolean(linked != FALSE)},
+             {"hard_link_error", linked ? "null" : std::to_string(linkError)},
+             {"rename_success", boolean(renamed != FALSE)},
+             {"rename_error", renamed ? "null" : std::to_string(renameError)},
+             {"original_identity", originalIdentity},
+             {"hard_link_identity", linkIdentity},
+             {"renamed_identity", renamedIdentity},
+             {"replacement_identity", replacementIdentity},
+             {"retained_byte_after_rename", std::to_string(retainedByteAfterRename)},
+             {"open_target_replacement",
+              object({{"success", boolean(openTargetReplaced != FALSE)},
+                      {"error", openTargetReplaced ? "null" : std::to_string(openTargetError)}})},
+             {"target_identity_after_open_attempt", targetIdentityAfterAttempt},
+             {"target_byte_after_open_attempt", std::to_string(targetByteAfterAttempt)},
+             {"retained_original_byte_before_close", std::to_string(retainedByte)},
+             {"retained_alias_byte_before_close", std::to_string(aliasByte)},
+             {"retained_source_byte_before_close", std::to_string(sourceByte)},
+             {"source_state_after_open_attempt", sourceStateAfterAttempt},
+             {"target_state_after_open_attempt", targetStateAfterAttempt},
+             {"closed_target_replacement",
+              object(
+                  {{"success", boolean(closedTargetReplaced != FALSE)},
+                   {"error", closedTargetReplaced ? "null" : std::to_string(closedTargetError)}})},
+             {"rebound_target_identity", reboundIdentity},
+             {"reopened_hardlink_identity", reopenedAliasIdentity},
+             {"rebound_target_byte", std::to_string(reboundByte)},
+             {"reopened_hardlink_byte", std::to_string(reopenedAliasByte)},
+             {"source_state_after_closed_attempt", pathState(replacementPath)}});
     }
 
     std::string classicDeletion(Directory &directory) {

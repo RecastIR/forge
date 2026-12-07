@@ -468,23 +468,35 @@ def windows(doc):
         win_open(q[key], key, False, 32)
     for key in ("after_last_duplicate_close", "metadata_only_open"):
         win_open(q[key], key, True)
-    # Metadata-only zero-category cases are characterization, not applications
-    # of the R/W/D algebra. Both legitimate outcomes retain typed result/error.
+    # MS-FSA 2.1.5.1.2.2 applies the R/W/D comparison only when BOTH opens
+    # request one of its listed data/execute/delete categories. These ordinary
+    # NTFS fixtures have no oplock or separate denial precondition.
     for key in ("metadata_zero_share_during_exclusive_data", "data_after_metadata_zero_share"):
-        win_open(q[key], key)
-        if not q[key]["opened"]:
-            exact(q[key]["error"], 32, key + " failure category")
+        win_open(q[key], key, True)
     q = obs["FS-Q04"]["names"]
-    for prefix in ("hard_link", "rename", "replacement"):
+    for prefix in ("hard_link", "rename"):
         exact(q[prefix + "_success"], True, prefix)
         exact(q[prefix + "_error"], None, prefix + " unspecified success error")
-    ids = {key: win_identity(value, key) for key, value in q.items() if key.endswith("_identity")}
+    identity_keys = ("original_identity", "hard_link_identity", "renamed_identity", "replacement_identity",
+                     "target_identity_after_open_attempt", "rebound_target_identity", "reopened_hardlink_identity")
+    ids = {key: win_identity(q[key], key) for key in identity_keys}
     exact(ids["hard_link_identity"], ids["original_identity"], "Windows hardlink identity")
     exact(ids["renamed_identity"], ids["original_identity"], "Windows rename identity")
-    exact(ids["reopened_identity"], ids["replacement_identity"], "Windows replacement lookup")
+    exact(ids["target_identity_after_open_attempt"], ids["original_identity"], "rejected classic replacement target")
+    exact(ids["rebound_target_identity"], ids["replacement_identity"], "closed-target Windows replacement lookup")
+    exact(ids["reopened_hardlink_identity"], ids["original_identity"], "old object remains named by hardlink")
     require(ids["replacement_identity"] != ids["original_identity"], "replacement aliased retained old object")
-    for key, value in {"retained_original_byte": 65, "retained_alias_byte": 65, "reopened_byte": 66}.items():
+    win_bool(q["open_target_replacement"], "classic replacement rejects open target", False, 5)
+    win_bool(q["closed_target_replacement"], "classic replacement after target handles close")
+    for key, value in {"retained_byte_after_rename": 65, "target_byte_after_open_attempt": 65,
+                       "retained_original_byte_before_close": 65, "retained_alias_byte_before_close": 65,
+                       "retained_source_byte_before_close": 66, "rebound_target_byte": 66,
+                       "reopened_hardlink_byte": 65}.items():
         exact(q[key], value, key)
+    for key in ("source_state_after_open_attempt", "target_state_after_open_attempt"):
+        exact(q[key], {"exists": True, "error": None, "size": 1}, key)
+    exact(q["source_state_after_closed_attempt"], {"exists": False, "error": 2, "size": None},
+          "source name consumed by successful closed-target replacement")
     q = obs["FS-Q04"]["classic_delete"]
     exact(q["delete_success"], True, "classic delete")
     exact(q["delete_error"], None, "classic delete success error")
@@ -622,7 +634,11 @@ def self_check(doc, platform):
         add("duplicate-position-independent", lambda d: q(d, "FS-Q02").update(duplicate_byte=97))
         add("one-way-sharing", lambda d: q(d, "FS-Q03").update(new_share_conflict={"opened": True, "error": None}))
         add("duplicate-releases-sharing", lambda d: q(d, "FS-Q03").update(after_original_close_conflict={"opened": True, "error": None}))
-        add("replacement-retargets-open", lambda d: q(d, "FS-Q04")["names"].update(retained_original_byte=66))
+        add("metadata-only-invents-exclusive-sharing", lambda d: q(d, "FS-Q03").update(
+            data_after_metadata_zero_share={"opened": False, "error": 32}))
+        add("replacement-retargets-open", lambda d: q(d, "FS-Q04")["names"].update(retained_original_byte_before_close=66))
+        add("classic-replacement-claims-posix-success", lambda d: q(d, "FS-Q04")["names"].update(
+            open_target_replacement={"success": True, "error": None}))
         add("delete-duplicates-lost", lambda d: q(d, "FS-Q04")["classic_delete"].update(retained_duplicate_byte=0))
         add("truncate-changes-position", lambda d: q(d, "FS-Q06")["truncate"].update(position=0))
         add("failed-count-invented", lambda d: q(d, "FS-Q06")["reduced_rights_write"].update(count=99))
@@ -879,6 +895,11 @@ def historical(path, history):
         if (path.parent / "raw.json").exists():
             raw = (path.parent / "raw.json").read_bytes()
             exact(sha256(raw), receipt.get("raw_sha256"), "failed raw digest")
+            execution = [row for row in commands if row["stage"] == "execute"]
+            require(len(execution) == 1, "failed raw output lacks its execution command")
+            exact(raw.decode(), execution[0]["stdout"], "failed raw execution output")
+            if "observations" in receipt:
+                exact(parse(raw), receipt["observations"], "failed raw/normalized typed equality")
     return receipt, Observation(str(path), expected, sources)
 
 

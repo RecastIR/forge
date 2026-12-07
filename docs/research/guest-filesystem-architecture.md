@@ -50,9 +50,15 @@ must match. The lifecycle model describes a candidate protocol only.
 | **Architectural inference / proposed** | A recommendation derived from stated contracts and assumptions, awaiting IO.2a. |
 | **Unverified assumption** | An explicit implementation or host gate. Compilation, source identity and an ordinary CI pass do not discharge it. |
 
-IO.1b has no completed result in the audited tree. Its task supplies the required
-operation/buffer/retirement questions. Section 12 records the interface assumptions
-so neither investigation waits for the other or edits the other's artifacts.
+IO.1b has no result in the audited tree. Its separately inspected research branch
+at [`a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6`](https://github.com/RecastIR/forge/blob/a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6/docs/research/guest-io-execution-architecture.md)
+proposes a compatible synchronous subset, staged/native buffer distinctions and
+separate effect/publication settlement. It retains the current public terminal
+cleanup boundary and requires copyback to the original admitted MEM incarnation.
+Its model and Darwin mechanism receipts were available; its Windows ledger at
+that revision retained a failed closure-predicate run. Those observations concern
+its pipe/event/operation profiles, not FS.1 regular-file qualification. Section 12
+records interface assumptions without promoting or editing that parallel work.
 
 ## 2. Semantic identity and ownership
 
@@ -371,9 +377,9 @@ Neither choice imposes a host-wide file lock. [W10], [P03]
 
 | Operation / boundary | Guest-observable proposal and native work | Gate or limit |
 | --- | --- | --- |
-| Read, positive length | Validate read right, writable guest output/count through MEM; native `pread` into bounded owned staging; copy successful bytes through current MEM authority; update shared cursor by actual committed count. | Null OVERLAPPED synchronous only. Short transfer/EOF must not read uninitialized staging. No pointer into guest memory spans blocking work. |
+| Read, positive length | Validate read right, writable guest output/count through MEM; native `pread` into bounded owned staging; copy successful bytes through current MEM authority for the original admitted memory binding; update shared cursor by actual committed count. | Null OVERLAPPED synchronous only. Short transfer/EOF must not read uninitialized staging. No pointer into guest memory spans blocking work; section 6.2 defines the binding-stability prerequisite. |
 | EOF / short read | Distinguish ordinary synchronous EOF from overlapped EOF and pipes. For the selected regular-file NULL-OVERLAPPED profile, characterize success with zero count at EOF and successful prefix at end. | Only native Windows fixture results and the correct API subcase qualify the exact return; no generic ERROR_HANDLE_EOF rule. [W11] |
-| Write, positive length | Validate write right and buffers; copy guest input before each bounded native chunk; account every positive return exactly once; update cursor for effects even if a later stage fails. | Failure to publish count does not undo bytes. The first single-thread managed profile prevents guest mutation during service; broader snapshot/alias semantics belong to MEM/IO.1b. [W09] |
+| Write, positive length | Validate write right and buffers; copy guest input before each bounded native chunk; account every positive return exactly once; update cursor for effects even if a later stage fails. | Failure to publish count does not undo bytes. The first profile excludes concurrent mutation of the admitted input/binding, including by an embedder; single-thread guest execution alone does not establish that restriction. Broader snapshot/alias semantics belong to MEM/IO.1b. [W09] |
 | Zero length | Validate handle/right and required scalar outputs, report count zero; do not dereference an unused data pointer or truncate/extend/advance position. | Apply the selected regular-file contract; a pipe/remote null operation can differ. [W09], [W11] |
 | Seek | Require GENERIC_READ or GENERIC_WRITE; decode Win32 signed relative displacements and unsigned FILE_BEGIN interpretation explicitly; checked arithmetic; verify host `off_t` representability before changing cursor. Seek beyond EOF need not grow file. | Initial domain is 0…INT64_MAX and the actual host native limit; values above it deliberately fail. Test >4 GiB independently of guest pointer width. [W12] |
 | Size | Require FILE_READ_ATTRIBUTES/equivalent or the qualified containing-directory permission rule, then retained capability `fstat` and checked 64-bit conversion; no cursor mutation. | Exact 32-bit split-return APIs are separate ABI consumers. Metadata observation can race with another admitted writer. [W13] |
@@ -434,6 +440,23 @@ domain registry, process and MEM locks cannot. An operation must not wait for a
 guest callback while holding that per-open lock. IO.1b chooses future cancellation
 and terminal-drain policy; this slice needs no completion queue or worker pool.
 
+Before admitting this synchronous slice, verify that the selected managed and
+embedding caller contract excludes conflicting allocation/view/backing mutation
+for the entire service call. If it does not, consume a MEM-issued identity-bound
+operation capability and revalidate the original binding and current permission
+at copyback. Rechecking that the same numeric VA is writable can target a new
+allocation and is insufficient. A RUNNING process pin retains the process; it
+does not retain a guest memory binding or authorize native access. Staging keeps
+native operands safe while blocked but does not discharge this copyback gate.
+The same rule applies to scalar count outputs and chunked write input snapshots.
+
+Native cleanup must finish before the existing public EXITED/FAULTED terminal
+publication. Transferring future native work to isolated retirement ownership
+would require an explicit EXEC/RTP/embedding contract change; the modeled
+publication cutoff is not permission to make that change implicitly. These are
+the precise synchronous interfaces carried forward from the separately inspected
+IO.1b draft, not a requirement for a general asynchronous execution engine.
+
 ## 7. Deletion, rename, metadata and future consumers
 
 ### 7.1 Deletion is not a refcount synonym
@@ -476,6 +499,17 @@ replace preexisting retained opens; those continue on their original objects.
 Windows access/share/delete and replacement rules must be checked before that
 effect, for both source and destination identities. Reserve multiple names/objects
 in a stable order and release broad metadata locks before the syscall. [W19], [P07]
+
+Classic replacement must not inherit Darwin's open-target behavior merely because
+all Windows handles specify FILE_SHARE_DELETE. The initial Windows NTFS capture
+failed when the fixture assumed `MoveFileExW(MOVEFILE_REPLACE_EXISTING)` could
+replace an open destination; it returned ERROR_ACCESS_DENIED. That failed run is
+retained, not a completed FS-Q04 qualification. Microsoft separately defines
+FILE_RENAME_POSIX_SEMANTICS to permit replacing a destination with existing handles
+while those handles continue to address the replaced file. The corrected probe
+distinguishes classic open-target rejection, rename through a retained open, and
+replacement after the relevant handles close. Optional extended rename behavior
+remains documented and unexecuted. [W24], [W25]
 
 Same-volume native atomic name change is not a multi-step transaction with handle
 publication or metadata adaptation. Cross-volume `MoveFileEx` copy/delete behavior
@@ -581,7 +615,7 @@ remain recorded with their cause; corrected observations use new files/revisions
 
 The [qualification README](guest-filesystem-qualification/README.md) is the
 authority for which environments actually ran. Source-level path-corpus proposals
-are not a implemented resolver test. The model explores a deliberately small
+are not an implemented resolver test. The model explores a deliberately small
 state space; it does not prove absence of arbitrary scheduling bugs, lock cycles,
 allocation failures or crashes. Ordinary Forge CI does not run these research
 native fixtures unless the explicit capture recipe is installed for a capture.
@@ -610,9 +644,9 @@ native fixtures unless the explicit capture recipe is installed for a capture.
 | Track | Required FS.1 input and unresolved interface |
 | --- | --- |
 | IO.1a/resource | Ordinary file entry vs open vs filesystem object; rights/attributes; same-open duplication; one-shot pending publication; semantic cleanup distinct from storage destruction. Standard selection must not become a second owner. |
-| IO.1b | Synchronous operations retain validated open/native authority and owned staging, may block, settle count/error/effect once and cannot deliver through retired MEM/EXEC authority. Decide later cancel/drain/callback policy without requiring full async for synchronous files. |
-| MEM | File-object/storage identity is not backing/view identity. Future mapping consumer owns alias/coherence/truncate/writeback/permissions; staged bytes need checked transfers now, stronger retention later. |
-| EXEC | Windows context follows process occurrence; shared domain lifetime follows composition. Existing RUNNING pin/close refusal remains. Target publication/guest delivery cutoff and mandatory callback-free cleanup must compose. |
+| IO.1b | Synchronous operations retain validated open/native authority and owned staging, may block, settle count/error/effect once and cannot deliver through retired MEM/EXEC authority. Bind copyback to the original admitted memory incarnation; coordinate chunk and aliased-output semantics. Decide later cancel/drain/callback policy without requiring full async for synchronous files. |
+| MEM | File-object/storage identity is not backing/view identity. Verify caller-serialized binding stability for the whole synchronous call, or supply an identity-bound operation/revalidation capability. Future mapping consumer owns alias/coherence/truncate/writeback/permissions; no file owner grants guest VA access. |
+| EXEC | Windows context follows process occurrence; shared domain lifetime follows composition. Existing RUNNING pin/close refusal and cleanup-before-public-terminal-result remain. Target publication/guest delivery cutoff and mandatory callback-free cleanup must compose; isolated deferred native retirement needs explicit contract review. |
 | CONC | Independent occurrences already need shared-domain coordination. Define table/object/directory/per-open order and reservation progress; no broad lock across blocking native work. Cross-process scope requires separate design. |
 | RTP | A provider descriptor owns/borrows a Windows handle according to selected CRT API; FILE* owns provider buffering/layout. `_open_osfhandle`, `_fdopen`, duplicate and failure transfers require selected legacy-MSVCRT/UCRT qualification; preserve one authoritative close obligation. [W22] |
 | NET | Recognize remote prefixes and defer deliberately; remote namespace/identity/share/durability are not forced into local APFS assumptions. |
@@ -651,6 +685,8 @@ fixture evidence without becoming parallel architecture specifications.
 [W21]: https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-findfirstfilew
 [W22]: ../runtime-provider-architecture.md
 [W23]: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fsa/8c0e3f4f-0729-49f4-a14d-7f7add593819
+[W24]: https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/ns-ntifs-_file_rename_information
+[W25]: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fsa/87f86c9b-6c2a-4803-84b7-131a74a434fa
 [A01]: https://support.apple.com/guide/disk-utility/file-system-formats-dsku19ed921c/mac
 [A02]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fsync.2.html
 [P01]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/open.2.html

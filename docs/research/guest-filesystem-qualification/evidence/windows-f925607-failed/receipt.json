@@ -1,0 +1,98 @@
+{
+  "schema": "forge-fs-capture-v1",
+  "kind": "native",
+  "platform": "windows",
+  "profile": "windows-ntfs",
+  "status": "failed",
+  "failure": "execute: exit status 2: same-directory replacement precondition: Win32 error 5\r\n",
+  "started_utc": "2026-12-07T23:18:47Z",
+  "expected_source_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
+  "identity": {
+    "audited_baseline": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+    "committed_source": true,
+    "source_files": {
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+      "docs/research/guest-filesystem-qualification/capture/main.go": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+      "docs/research/guest-filesystem-qualification/revision.py": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+      "docs/research/guest-filesystem-qualification/validate.py": "4163371c6806b5b9579a4fc862a1058be23ef5d785e917284e3e6cd9e0f319a5",
+      "docs/research/guest-filesystem-qualification/windows.cpp": "911f3dd51361a5687dfbc477a382f44d05e289e16f295b7b832769fbfe34998b"
+    },
+    "source_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682"
+  },
+  "host": {
+    "architecture": "amd64",
+    "go": "go1.26.5",
+    "os": "windows",
+    "vc_tools": "14.44.35207",
+    "windows_sdk": "10.0.26100.0\\"
+  },
+  "hosted": {
+    "GITHUB_JOB": "windows",
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "47942997059",
+    "GITHUB_SHA": "205e6464e781c9f857d0b0f7cd56b1ff6be84c38",
+    "ImageOS": "win22",
+    "ImageVersion": "20261129.381.1",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_OS": "Windows"
+  },
+  "commands": [
+    {
+      "stage": "source-identity",
+      "argv": [
+        "python",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-filesystem-qualification\\revision.py",
+        "--expected-revision",
+        "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
+        "--kind",
+        "native",
+        "--platform",
+        "windows"
+      ],
+      "directory": "D:\\a\\forge\\forge",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\"audited_baseline\": \"34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f\", \"committed_source\": true, \"source_files\": {\"docs/research/evidence_revisions.py\": \"8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9\", \"docs/research/guest-filesystem-qualification/capture/main.go\": \"b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07\", \"docs/research/guest-filesystem-qualification/revision.py\": \"90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6\", \"docs/research/guest-filesystem-qualification/validate.py\": \"4163371c6806b5b9579a4fc862a1058be23ef5d785e917284e3e6cd9e0f319a5\", \"docs/research/guest-filesystem-qualification/windows.cpp\": \"911f3dd51361a5687dfbc477a382f44d05e289e16f295b7b832769fbfe34998b\"}, \"source_revision\": \"f925607bf2532e6e5f93f9b584d8ace5a4b98682\"}\r\n",
+      "stderr": ""
+    },
+    {
+      "stage": "compile",
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c++20",
+        "/EHsc",
+        "/W4",
+        "/WX",
+        "/O2",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-filesystem-qualification\\windows.cpp",
+        "/Fe:D:\\a\\_temp\\fs1-windows\\fs-probe.exe",
+        "/Fo:D:\\a\\_temp\\fs1-windows\\probe.obj"
+      ],
+      "directory": "D:\\a\\forge\\forge",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "windows.cpp\r\n",
+      "stderr": ""
+    },
+    {
+      "stage": "execute",
+      "argv": [
+        "D:\\a\\_temp\\fs1-windows\\fs-probe.exe"
+      ],
+      "directory": "D:\\a\\forge\\forge",
+      "timeout_seconds": 60,
+      "exit_code": 2,
+      "timed_out": false,
+      "stdout": "{\"schema\":\"forge-fs-native-v1\",\"platform\":\"windows\",\"environment\":{\"os\":\"Windows 10.0.20348\",\"architecture\":\"x86_64\",\"filesystem\":\"NTFS\",\"compiler\":\"MSVC 194435230\",\"pointer_bits\":64,\"volume_serial\":2695480082,\"volume_flags\":65472255,\"maximum_component_utf16_units\":255,\"drive_type\":3,\"temporary_directory\":\"C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\forge-fs-1152-159375-0\",\"directory_case_configuration\":{\"success\":true,\"error\":null,\"flags\":0},\"case_behavior_probe\":\"FS-Q05.case_variant\",\"configuration\":\"normal Win32 paths; no POSIX flag; isolated directory; no long-path manifest\"},\"scenarios\":[{\"id\":\"FS-Q01\",\"observations\":{\"cases\":[{\"disposition\":1,\"existed_before\":false,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":null},\"opened_size\":0,\"state_after\":{\"exists\":true,\"error\":null,\"size\":0},\"contents_after_hex\":\"\"},{\"disposition\":1,\"existed_before\":true,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":false,\"error\":80},\"opened_size\":null,\"state_after\":{\"exists\":true,\"error\":null,\"size\":4},\"contents_after_hex\":\"61626364\"},{\"disposition\":2,\"existed_before\":false,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":0},\"opened_size\":0,\"state_after\":{\"exists\":true,\"error\":null,\"size\":0},\"contents_after_hex\":\"\"},{\"disposition\":2,\"existed_before\":true,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":183},\"opened_size\":0,\"state_after\":{\"exists\":true,\"error\":null,\"size\":0},\"contents_after_hex\":\"\"},{\"disposition\":3,\"existed_before\":false,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":false,\"error\":2},\"opened_size\":null,\"state_after\":{\"exists\":false,\"error\":2,\"size\":null},\"contents_after_hex\":null},{\"disposition\":3,\"existed_before\":true,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":null},\"opened_size\":4,\"state_after\":{\"exists\":true,\"error\":null,\"size\":4},\"contents_after_hex\":\"61626364\"},{\"disposition\":4,\"existed_before\":false,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":0},\"opened_size\":0,\"state_after\":{\"exists\":true,\"error\":null,\"size\":0},\"contents_after_hex\":\"\"},{\"disposition\":4,\"existed_before\":true,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":183},\"opened_size\":4,\"state_after\":{\"exists\":true,\"error\":null,\"size\":4},\"contents_after_hex\":\"61626364\"},{\"disposition\":5,\"existed_before\":false,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":false,\"error\":2},\"opened_size\":null,\"state_after\":{\"exists\":false,\"error\":2,\"size\":null},\"contents_after_hex\":null},{\"disposition\":5,\"existed_before\":true,\"access\":3221225472,\"share\":7,\"result\":{\"opened\":true,\"error\":null},\"opened_size\":0,\"state_after\":{\"exists\":true,\"error\":null,\"size\":0},\"contents_after_hex\":\"\"}],\"sharing_conflict\":{\"opened\":false,\"error\":32},\"conflict_size_after\":4,\"conflict_contents_after_hex\":\"61626364\"}},{\"id\":\"FS-Q02\",\"observations\":{\"first_byte\":97,\"duplicate_byte\":98,\"independent_byte\":97,\"shared_position\":2,\"independent_position\":1,\"original_identity\":{\"volume_serial\":2695480082,\"file_index_high\":196608,\"file_index_low\":733009},\"independent_identity\":{\"volume_serial\":2695480082,\"file_index_high\":196608,\"file_index_low\":733009},\"close_original_success\":true,\"read_after_original_close\":99,\"close_duplicate_success\":true,\"close_independent_success\":true}},{\"id\":\"FS-Q03\",\"observations\":{\"new_access_conflict\":{\"opened\":false,\"error\":32},\"after_original_close_conflict\":{\"opened\":false,\"error\":32},\"after_last_duplicate_close\":{\"opened\":true,\"error\":null},\"new_share_conflict\":{\"opened\":false,\"error\":32},\"metadata_only_open\":{\"opened\":true,\"error\":null},\"metadata_zero_share_during_exclusive_data\":{\"opened\":true,\"error\":null},\"data_after_metadata_zero_share\":{\"opened\":true,\"error\":null}}}],\"cleanup_success\":false,\"failure\":\"same-directory replacement precondition: Win32 error 5\"}\r\n",
+      "stderr": "same-directory replacement precondition: Win32 error 5\r\n"
+    }
+  ],
+  "binary_sha256": "6d7cca1fbb1bb78318c03654e0ea6dd74c80085c8f4ba34fb0d3ef06f79d9760",
+  "raw_sha256": "648b39ce534183589df11d7354d0ce8fb31b45eed7b96f78380dfefd28177890",
+  "sanitized": false,
+  "sanitizer_scope": "none"
+}

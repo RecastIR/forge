@@ -41,7 +41,7 @@ are not imported across their module's `internal` boundary.
 | --- | --- | --- | --- |
 | FS-Q01 | All five dispositions with present/absent target; documented success error state; sharing rejection before truncation | Exclusive create failure; missing open; nondestructive acquisition followed by truncation; creation survives closing unpublished descriptor | Committed creation/truncation survives failed publication |
 | FS-Q02 | Independent opens and duplicate positions; same filesystem identity; surviving duplicate | Shared offset/status flags through `dup`, independent open state, surviving descriptor | Two entries share one open; a separate open has its own position |
-| FS-Q03 | Both sharing directions; original/duplicate close transitions; metadata-only characterization | No Windows sharing emulation is claimed | Eight nonempty R/W/D access/share tuples; pending acquisition reserves sharing |
+| FS-Q03 | Both sharing directions; original/duplicate close transitions; metadata-only sharing exception | No Windows sharing emulation is claimed | Eight nonempty R/W/D access/share tuples; pending acquisition reserves sharing |
 | FS-Q04 | Hard links, rename/replacement, classic deletion and delete-on-close with duplicates/independent opens | `fstat` identity retained through rename/replacement/unlink; new name binds a new object | Namespace replacement before the mediated destructive commit; native-ID/slot incarnation reuse |
 | FS-Q05 | Ordinary/extended spellings, per-directory case configuration, NFC/NFD names, raw UTF-16 characterization | Case/Unicode lookup versus exclusive creation, raw directory names, invalid UTF-8, no-follow behavior, retained directory after rename | No guest path parser or confinement model |
 | FS-Q06 | Zero operations, short read, EOF, seek above 4 GiB without growth, negative seek, truncate, append, flush, denied reduced-rights write | Zero/EOF/short operations, sparse-offset transfer, truncate without moving position, sequential append, flush, controlled partial write then EFBIG | Position ownership; committed effect and guest delivery are different states |
@@ -67,9 +67,13 @@ creation, object identity and directory-name observations must agree, but the
 validator accepts both admitted host equivalence modes. The Windows fixture
 uses a named local NTFS profile and checks per-directory case flags against its
 lookup observation when the query succeeds. Windows metadata-only zero-share
-cases are separately characterized as success or sharing violation, not forced
-through the nonempty R/W/D model. An unavailable case-configuration query remains
-recorded, not invented.
+opens succeed in both directions in this ordinary local NTFS fixture. This
+separate predicate follows the [MS-FSA sharing algorithm](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fsa/8c0e3f4f-0729-49f4-a14d-7f7add593819):
+the listed sharing comparison applies only when both opens request a
+data/execute/delete category. The fixture creates no oplock or independent
+access-denial precondition. Do not force that exception through the nonempty
+R/W/D model. An unavailable case-configuration query remains recorded, not
+invented.
 
 Raw integer file descriptors may vary. Numeric fields remain integers rather
 than floats or booleans; raw and normalized JSON are compared recursively with
@@ -246,10 +250,11 @@ corruption checks, not assertions that every possible false observation is
 detectable.
 
 Positive controls consistently renumber native identities and admit coherent
-host case/Unicode equivalence variants. Values that are deliberately
-characterized, such as metadata-only sharing or `F_FULLFSYNC` result on a
-particular filesystem, are not strengthened into unobserved compatibility
-claims. The raw capture and the report determine their interpretation.
+host case/Unicode equivalence variants. Deliberately characterized values, such
+as the `F_FULLFSYNC` result on a particular filesystem, are not strengthened into
+unobserved compatibility claims. Metadata-only sharing has its separate
+documented NTFS predicate above. The raw capture and the report determine each
+observation's interpretation.
 
 ## Remaining qualification boundaries
 
