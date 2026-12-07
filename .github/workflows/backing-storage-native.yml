@@ -1,0 +1,287 @@
+name: Native backing-storage qualification
+
+on:
+  push:
+    branches: [research/mem1b2-native-qualification]
+    paths:
+      - .github/workflows/backing-storage-native.yml
+      - tests/benchmarks/backing_storage/**
+      - tests/benchmarks/research/**
+      - CMakeLists.txt
+      - tests/CMakeLists.txt
+      - runtime/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backing-storage-native-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    runs-on: macos-26
+    timeout-minutes: 35
+    env:
+      FORGE_MACOS_LABEL: macos-26
+      FORGE_MACOS_TOOLCHAIN: baseline
+      CMAKE_BUILD_PARALLEL_LEVEL: '3'
+      EVIDENCE: build/tmp/backing-storage-native-evidence
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validate the qualified native host
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE"
+          python3 -B cmake/ci_host.py record 2>&1 | tee "$EVIDENCE/preflight.log"
+          cp "$RUNNER_TEMP/forge-host.json" "$EVIDENCE/host.json"
+      - name: Check out the original measured revision
+        uses: actions/checkout@v6
+        with:
+          ref: e5f94aca21477e74b1ac968c4a8a23263eee83e8
+          path: build/tmp/backing-storage-original
+          persist-credentials: false
+      - name: Build, verify and measure the focused native cases
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          from collections import Counter
+          from datetime import datetime, timezone
+          import hashlib
+          import json
+          import math
+          import os
+          from pathlib import Path
+          import platform
+          import shlex
+          import shutil
+          import subprocess
+          import time
+
+          root = Path.cwd()
+          evidence = root / os.environ["EVIDENCE"]
+          original = root / "build/tmp/backing-storage-original"
+          original_sha = "e5f94aca21477e74b1ac968c4a8a23263eee83e8"
+          corrected_tree = "a6e54a8913e5af79145c3d0bb5f5640d8057a1eb"
+          cases = ["dense-16m", "recommit-single", "recommit-runs"]
+          candidates = ["chunk-4k", "chunk-host", "chunk-64k", "arena-1m",
+                        "vm-mmap", "vm-mmap-managed", "whole-calloc", "whole-vector"]
+          controls = {"stale-recommit", "access-follows-storage", "recycled-identity",
+                      "span-ignores-placement", "partial-publication", "advice-on-shared-host-page"}
+
+          def require(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+
+          def write_json(name, value):
+              (evidence / name).write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+          def run(label, argv, cwd=root, environment=None, timeout=300):
+              argv = [str(value) for value in argv]
+              receipt = {"label": label, "argv": argv, "cwd": str(cwd.relative_to(root)) or ".",
+                         "environment": environment or {}, "started": datetime.now(timezone.utc).isoformat(),
+                         "timeoutSeconds": timeout, "stdout": label + ".stdout", "stderr": label + ".stderr"}
+              print("+ " + shlex.join(argv), flush=True)
+              with (evidence / "commands-started.jsonl").open("a") as stream:
+                  stream.write(json.dumps(receipt) + "\n")
+              started = time.monotonic()
+              try:
+                  with (evidence / receipt["stdout"]).open("w") as out, (evidence / receipt["stderr"]).open("w") as err:
+                      result = subprocess.run(argv, cwd=cwd, env={**os.environ, **(environment or {})},
+                                              stdout=out, stderr=err, timeout=timeout, check=False)
+                  receipt["exitCode"] = result.returncode
+              except subprocess.TimeoutExpired:
+                  receipt["timedOut"] = True
+                  raise
+              finally:
+                  receipt["elapsedSeconds"] = time.monotonic() - started
+                  with (evidence / "commands.jsonl").open("a") as stream:
+                      stream.write(json.dumps(receipt) + "\n")
+                  for key in ("stdout", "stderr"):
+                      path = evidence / receipt[key]
+                      if path.exists() and path.stat().st_size:
+                          print(path.read_text(errors="replace"), end="", flush=True)
+              require(result.returncode == 0, label + " failed; see preserved stdout and stderr")
+              return (evidence / receipt["stdout"]).read_text()
+
+          def records(text):
+              return [json.loads(line) for line in text.splitlines() if line.strip()]
+
+          def check_build(rows, sanitized):
+              builds = [row for row in rows if row.get("type") == "build"]
+              require(len(builds) == 1, "expected exactly one harness build record")
+              build = builds[0]
+              require(build.get("hostPageSize") == 16384 and build.get("guestPageSize") == 4096,
+                      "qualification requires actual 16 KiB host and 4 KiB guest pages")
+              require(build.get("addressSanitizer") is sanitized, "unexpected ASan instrumentation")
+
+          def verify(label, binary, sanitized=False, corrected=False):
+              environment = {"ASAN_OPTIONS": "detect_leaks=0", "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"} if sanitized else {}
+              rows = records(run(label + "-verify", [binary, "--verify"], environment=environment, timeout=600))
+              check_build(rows, sanitized)
+              outcomes = [row for row in rows if row.get("type") != "build"]
+              require(all(row.get("result") in {"passed", "detected", "not run", "not constructible"}
+                          for row in outcomes), "verification has a failed or unknown outcome")
+              checks = [row for row in outcomes if row.get("type") == "negative-control"]
+              require(len(checks) == 6 and {row.get("control") for row in checks} == controls
+                      and all(row.get("result") == "detected" for row in checks), "missing negative controls")
+              require(any(row.get("type") == "verify" and row.get("result") == "passed" for row in outcomes),
+                      "verification produced no passing comparisons")
+              groups = [row for row in outcomes if row.get("property") == "host-page-group"]
+              require(len(groups) == 1 and groups[0].get("result") == "passed", "mixed host-page state was not verified")
+              if corrected:
+                  for operation in ("reserve", "commit", "recommit", "decommit"):
+                      swept = [row for row in outcomes if row.get("property") == "allocation-failure-" + operation]
+                      require(len(swept) == 8 and {row.get("candidate") for row in swept} == set(candidates)
+                              and all(row.get("result") == "passed" for row in swept),
+                              "incomplete bookkeeping allocation-failure sweep: " + operation)
+              summary = dict(Counter(row["type"] + ":" + row["result"] for row in outcomes))
+              write_json(label + "-verification.json", {"passed": True, "counts": summary, "hostPageGroup": groups[0]})
+
+          def build(label, source, sanitized=False):
+              directory = root / "build/tmp" / ("backing-storage-" + label)
+              require(not directory.exists(), "build directory must start fresh: " + str(directory))
+              configuration = "Debug" if sanitized else "Release"
+              run(label + "-configure", ["cmake", "-S", source, "-B", directory, "-G", "Unix Makefiles",
+                  "-DFORGE_RUNTIME_ONLY=ON", "-DCMAKE_BUILD_TYPE=" + configuration,
+                  "-DFORGE_ENABLE_SANITIZERS=" + ("ON" if sanitized else "OFF"),
+                  "-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"])
+              run(label + "-build", ["cmake", "--build", directory, "--target", "backing_storage_bench",
+                                    "--parallel", "3", "--verbose"], timeout=600)
+              metadata = evidence / label
+              metadata.mkdir()
+              for filename in ("CMakeCache.txt", "compile_commands.json", "tests/CMakeFiles/backing_storage_bench.dir/link.txt"):
+                  shutil.copyfile(directory / filename, metadata / Path(filename).name)
+              compilation = json.loads((directory / "compile_commands.json").read_text())
+              expected = set((source / "tests/benchmarks/backing_storage").glob("*.cpp"))
+              units = [entry for entry in compilation if Path(entry["file"]) in expected]
+              require(len(units) == len(expected) and {Path(entry["file"]) for entry in units} == expected,
+                      "missing or duplicated harness translation unit")
+              for entry in units:
+                  args = entry.get("arguments") or shlex.split(entry["command"])
+                  if sanitized:
+                      require("-fsanitize=address,undefined" in args and "-fno-sanitize-recover=all" in args
+                              and "-fno-omit-frame-pointer" in args, "incomplete sanitizer flags: " + entry["file"])
+                  else:
+                      require(not any(arg.startswith("-fsanitize") for arg in args), "instrumented timing build")
+              link = (metadata / "link.txt").read_text()
+              require(("-fsanitize=address,undefined" in link) is sanitized, "incorrect sanitizer link flags")
+              binary = directory / "tests/backing_storage_bench"
+              run(label + "-file", ["file", binary])
+              architecture = run(label + "-architecture", ["lipo", "-archs", binary]).strip()
+              require(architecture == "arm64", "research binary is not native arm64")
+              run(label + "-libraries", ["otool", "-L", binary])
+              write_json(label + "-binary.json", {"sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
+                         "architecture": architecture, "harnessTranslationUnits": len(units),
+                         "configuration": configuration, "asanAndUbsan": sanitized})
+              return binary
+
+          require(platform.system() == "Darwin" and platform.machine() == "arm64", "native Darwin ARM64 required")
+          require(os.sysconf("SC_PAGE_SIZE") == 16384, "actual host page size differs from qualification target")
+          revision = run("corrected-revision", ["git", "rev-parse", "HEAD"]).strip()
+          require(revision == os.environ["GITHUB_SHA"], "checkout does not match requested revision")
+          require(not run("corrected-status", ["git", "status", "--porcelain=v1"]).strip(), "corrected source is dirty")
+          tree = run("corrected-harness-tree", ["git", "rev-parse", "HEAD:tests/benchmarks/backing_storage"]).strip()
+          require(tree == corrected_tree, "the corrected harness changed; reassess the qualification baseline")
+          old_revision = run("original-revision", ["git", "rev-parse", "HEAD"], cwd=original).strip()
+          require(old_revision == original_sha, "unexpected original revision")
+          require(not run("original-status", ["git", "status", "--porcelain=v1"], cwd=original).strip(), "original source is dirty")
+          for label, argv in [
+              ("os", ["sw_vers"]), ("kernel", ["uname", "-a"]),
+              ("hardware", ["sysctl", "hw.model", "hw.pagesize", "hw.ncpu", "hw.memsize", "machdep.cpu.brand_string"]),
+              ("xcode", ["xcodebuild", "-version"]), ("sdk", ["xcrun", "--sdk", "macosx", "--show-sdk-version"]),
+              ("compiler", ["xcrun", "clang++", "--version"]), ("cmake", ["cmake", "--version"]),
+          ]:
+              run(label, argv)
+          write_json("manifest.json", {"schema": "forge.backing-storage-native.v1", "revision": revision,
+              "correctedHarnessTree": tree, "originalRevision": original_sha,
+              "hostPageSize": os.sysconf("SC_PAGE_SIZE"), "guestPageSize": 4096,
+              "runId": os.environ["GITHUB_RUN_ID"], "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "repository": os.environ["GITHUB_REPOSITORY"], "cases": cases, "candidates": candidates,
+              "processes": 5, "samplesPerProcess": 9, "coldRunsPerProcess": 1, "cooldownSeconds": 0.1,
+              "loadAverageBeforeBuilds": os.getloadavg(),
+              "ordering": "rotate/reverse candidates and reverse cases by round; alternate revision order per pair",
+              "asanOptions": "detect_leaks=0", "ubsanOptions": "print_stacktrace=1:halt_on_error=1",
+              "scope": "research harness; no CTest, resource observation or reclamation timing matrix"})
+
+          corrected = build("corrected-release", root)
+          verify("corrected-release", corrected, corrected=True)
+          sanitized = build("corrected-sanitize", root, sanitized=True)
+          verify("corrected-sanitize", sanitized, sanitized=True, corrected=True)
+          baseline = build("original-release", original)
+          verify("original-release", baseline)
+          binaries = {"original": baseline, "corrected": corrected}
+          for label, binary in binaries.items():
+              definitions = records(run(label + "-catalog", [binary, "--list-cases"]))
+              check_build(definitions, False)
+              selected = [row for row in definitions if row.get("type") == "case-definition" and row.get("case") in cases]
+              require(len(selected) == 3 and all(row["candidates"].split(",") == candidates for row in selected),
+                      "focused case/candidate inventory changed")
+
+          pair = 0
+          for process in range(5):
+              ordered = candidates[process:] + candidates[:process]
+              if process % 2:
+                  ordered.reverse()
+              for case in (cases[::-1] if process % 2 else cases):
+                  for candidate in ordered:
+                      revisions = ("original", "corrected") if pair % 2 == 0 else ("corrected", "original")
+                      for label in revisions:
+                          name = "timing-" + label + "-" + case + "-" + candidate + "-p" + str(process)
+                          rows = records(run(name, [binaries[label], "--time", case, "--candidate", candidate,
+                                                   "--process", str(process), "--samples", "9"]))
+                          check_build(rows, False)
+                          samples = [row for row in rows if row.get("type") == "samples"]
+                          require(bool(samples), "timing process emitted no samples")
+                          for row in samples:
+                              require(row.get("case") == case and row.get("candidate") == candidate
+                                      and row.get("process") == process and len(row.get("nanoseconds", [])) == 9,
+                                      "timing sample identity/count mismatch")
+                              values = row["nanoseconds"] + [row["coldNanoseconds"]]
+                              require(all(math.isfinite(value) and value >= 0 for value in values), "invalid timing")
+                          time.sleep(0.1)
+                      pair += 1
+          write_json("completion.json", {"passed": True, "pairedCells": pair, "timingProcesses": pair * 2,
+                                         "loadAverageAfterTiming": os.getloadavg(),
+                                         "completed": datetime.now(timezone.utc).isoformat()})
+          PY
+      - name: Preserve evidence inventory
+        if: always()
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import tarfile
+
+          evidence = Path(os.environ["EVIDENCE"])
+          evidence.mkdir(parents=True, exist_ok=True)
+          hashes = {str(path.relative_to(evidence)): hashlib.sha256(path.read_bytes()).hexdigest()
+                    for path in sorted(evidence.rglob("*")) if path.is_file() and path.name != "sha256.json"}
+          (evidence / "sha256.json").write_text(json.dumps(hashes, indent=2, sort_keys=True) + "\n")
+          archive = evidence.with_suffix(".tar.gz")
+          with tarfile.open(archive, "w:gz") as stream:
+              stream.add(evidence, arcname="evidence")
+          # The log copy keeps receipts retrievable if an artifact download is unavailable.
+          payload = base64.b64encode(archive.read_bytes()).decode("ascii")
+          print("MEM1B2_EVIDENCE_BASE64_BEGIN")
+          for index in range(0, len(payload), 120):
+              print(payload[index:index + 120])
+          print("MEM1B2_EVIDENCE_BASE64_END")
+          PY
+      - name: Upload native qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backing-storage-native-${{ github.sha }}-a${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE }}/
+          if-no-files-found: error
+          retention-days: 30

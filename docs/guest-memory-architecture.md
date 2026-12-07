@@ -1054,7 +1054,7 @@ MEM.1b measures access-strategy candidates against the contracts above and selec
 
 [MEM.1b.2](research/backing-storage-measurements.md) ran ordinary chunks of three sizes, bounded arenas, one mapped range per allocation and two whole-allocation controls under one logical layer, all qualified against an independent reference model. It answers the backing questions below for single managed execution on synthetic workloads. Its recommendations became [D-P5 to D-P7](#initial-backing-strategy).
 
-**Closure (MEM.1b.3).** MEM.1b.1 and MEM.1b.2 supply the evidence the first implementation needs. Every remaining question is an optimization or belongs to a later consumer, and the [deferred investigation ledger](#deferred-investigations) assigns each one. None blocks MEM.2a. MEM.1b is ready for architectural closure when maintainers accept this revision. One research-verification obligation stays open and is not claimed as passed: [native verification of the MEM.1b.2 follow-up](#outstanding-research-verification). The questions, candidates, workloads and method below are kept as the record of what MEM.1b set out to do.
+**Closure (MEM.1b.3).** MEM.1b.1 and MEM.1b.2 supply the evidence the first implementation needs. Every remaining question is an optimization or belongs to a later consumer, and the [deferred investigation ledger](#deferred-investigations) assigns each one. None blocks MEM.2a. MEM.1b is ready for architectural closure when maintainers accept this revision. One research-verification obligation remained open at architectural closure: [native verification of the MEM.1b.2 follow-up](#outstanding-research-verification). MEM.1b.2-V subsequently completes it with separately recorded native evidence. The questions, candidates, workloads and method below are kept as the record of what MEM.1b set out to do.
 
 Measurements apply to a named semantic and execution profile. MEM.1b measures single managed execution. Its results can inform the initial resolver and backing strategy, but they do not qualify future shared-memory behavior or establish its performance. Shared-access qualification is a separate track, starting with CONC.2a when capacity permits. **CONC.2a is not a prerequisite for MEM.1b, MEM.2a, MEM.2b or the single-execution managed-stack work in MEM.3.**
 
@@ -1147,7 +1147,7 @@ Each outstanding investigation is classified by what actually depends on it. A d
 
 ### Research evidence ledger
 
-The measurements below are historical observations at their measured revisions. This revision changes none of them and reran none. [Historical evidence and current applicability](research/evidence-revisions.md)
+The measurements below are historical observations at their measured revisions. MEM.1b.3 changed none of them and reran none. The subsequent [MEM.1b.2-V qualification](#outstanding-research-verification) adds separate native evidence. [Historical evidence and current applicability](research/evidence-revisions.md)
 
 | | [MEM.1b.1](research/region-cache-measurements.md) | [MEM.1b.2](research/backing-storage-measurements.md) |
 | --- | --- | --- |
@@ -1164,19 +1164,23 @@ The pull-request head commits were read from `refs/pull/44/head` and `refs/pull/
 
 #### Outstanding research verification
 
-The MEM.1b.2 follow-up at `7dd18fd` qualified its new allocation-failure paths on a Linux x86-64 stand-in for the host layer, not on the actual Darwin host layer. [Follow-up verification](research/backing-storage-measurements.md#follow-up-verification)
+**Completed by MEM.1b.2-V, December 7, 2026.** The original follow-up at `7dd18fd` qualified its new allocation-failure paths on a Linux x86-64 stand-in. The later native capture at [`ce690b00501f07989d7c9b9906cfc4b5c64f7eb2`](https://github.com/RecastIR/forge/commit/ce690b00501f07989d7c9b9906cfc4b5c64f7eb2) explicitly builds and executes the excluded target on Darwin ARM64 with actual 16 KiB pages. Its harness tree remains identical to `7dd18fd`. [Native report and exact commands](research/backing-storage-measurements.md#native-darwin-qualification-mem1b2-v) · [Retained evidence](research/backing-storage-native-qualification.json) · [Capture run](https://github.com/RecastIR/forge/actions/runs/47834031218)
 
-| Check on the follow-up harness | Status at `d291a0a` |
-| --- | --- |
-| `backing_storage_bench --verify`, Release, on native macOS | **Not run.** No record exists in the repository. |
-| `backing_storage_bench --verify`, `sanitize` preset, on native macOS | **Not run.** No record exists in the repository. |
-| Focused timing confirmation on the measurement host | **Not run.** That the correction leaves the recommendation unchanged remains a hypothesis. |
+| Check on the follow-up harness | Historical status at `d291a0a` | MEM.1b.2-V disposition |
+| --- | --- | --- |
+| `backing_storage_bench --verify`, Release, on native macOS | Not run | **Complete.** 568 comparisons and 67 properties passed; 6/6 controls detected; documented exclusions retained. |
+| `backing_storage_bench --verify`, ASan + UBSan, on native macOS | Not run | **Complete.** Supported runtime-only Debug sanitizer configuration; 571 comparisons and 68 properties passed, 6/6 controls detected, no sanitizer report. All 14 harness units instrumented. This does not claim a full managed `make sanitize` run. |
+| Focused confirmation of affected timings | Not run; unchanged recommendation remained a hypothesis | **Completed, limited precision.** Paired original/corrected builds on one new native host; only `dense-16m`, `recommit-single` and `recommit-runs`. Variation prevents precise attribution of a speedup or proof of identical performance. No evidence warrants changing the accepted recommendation. |
+| Rerun on the original M2 Max measurement host | Not run | **Not performed.** The bounded same-host paired comparison used a hosted Apple M1 macOS VM instead. The original measurements retain their original provenance. |
 
-- The target is `EXCLUDE_FROM_ALL` and is not registered with CTest. Ordinary hosted CI therefore neither builds nor runs it and does not substitute for these checks.
-- MEM.1b.3 was prepared on a Linux host. It did not run these checks and claims none of them as passed.
-- Discharging the obligation means building the excluded target explicitly, running its existing `--verify` suite in the Release and Sanitize configurations on native macOS, and recording the exact tested revision and results beside the historical record, never over it. The complete performance matrix is not repeated. Any focused timing confirmation is recorded separately from the historical results.
+The native host was `VirtualMac2,1`, Apple M1 (Virtual), 3 vCPUs and 7 GiB, macOS 26.7.2 (25G332), Xcode 26.6 and Apple Clang 21.0.0. Both corrected configurations passed 39/39 mixed-page runs and all 32 bookkeeping allocation-failure properties. Eight host-step properties are not constructible because those candidate operations acquire no native resource. The Release eager-vector exclusions and the sanitizer's existing 256 MiB reservation limit are recorded explicitly in the report.
 
-**This obligation does not hold back the architectural decisions.** D-P5 to D-P7 rest on the conformance, failure-injection and measurement results of the measured revision `e5f94ac`, which ran on native macOS in Release and under the sanitizers. The unverified part is the corrected harness's bookkeeping-failure paths on Darwin. Production does not reuse that harness code. The [mutation transaction contract](#mutation-transaction-contract) is a requirement on production, and [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting) qualifies it with its own evidence.
+- The target remains `EXCLUDE_FROM_ALL` and outside CTest. Ordinary hosted CI is not substituted for the explicit native runs.
+- The capture retains exact revisions, build flags, command exits, raw verification and timing output, host identities and executable digests. Historical results are unchanged. The full benchmark matrix was not repeated.
+- D-P5–D-P7 and the accepted backing strategy remain unchanged. Native conformance is decisive for this harness; noisy fragmented timings do not establish performance equivalence.
+- Production does not reuse the research harness. The [mutation transaction contract](#mutation-transaction-contract) remains a requirement on production, and [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting) must qualify it independently. No production memory files were changed by MEM.1b.2-V.
+
+This closes the outstanding native research-verification obligation. The original-host rerun and a more precise performance-effect estimate are recorded limitations, not blockers for MEM.2a or MEM.2b.
 
 ## Decision log
 
@@ -1280,7 +1284,7 @@ Shared-access lowering, execution leases and their duration, shared-stack policy
 | Milestone | Responsibility | Scope | Exit evidence |
 | --- | --- | --- | --- |
 | **MEM.1a** | Architecture and semantic contracts | This document, the committed research input and links from existing architecture documents | Reviewed decisions, explicit unsupported cases, trace and test schema |
-| **MEM.1b** | Performance experiments and access-strategy selection | Standalone research harness for the candidates above on an ordinary 16 KiB host, under single managed execution. MEM.1b.1 measured resolvers and region caches, MEM.1b.2 measured backing storage, and MEM.1b.3 reconciled the architecture. | Reproducible measurements and the simplest justified initial strategy for that profile: the [initial backing](#initial-backing-strategy) and [access](#initial-access-strategy) strategies. The native 4 KiB mode remains unqualified. One [research-verification obligation](#outstanding-research-verification) is outstanding. |
+| **MEM.1b** | Performance experiments and access-strategy selection | Standalone research harness for the candidates above on an ordinary 16 KiB host, under single managed execution. MEM.1b.1 measured resolvers and region caches, MEM.1b.2 measured backing storage, and MEM.1b.3 reconciled the architecture. | Reproducible measurements and the simplest justified initial strategy for that profile: the [initial backing](#initial-backing-strategy) and [access](#initial-access-strategy) strategies. The native 4 KiB mode remains unqualified. The [native research-verification obligation](#outstanding-research-verification) was subsequently completed by MEM.1b.2-V. |
 | **MEM.2a** | Common address space, page state and backing foundation | Allocation identity and type independent of backing cardinality, sparse page-state runs, explicit backing objects and views, congruence where the allocation and view contract establishes it, commit budget, transactional publication, reference model and traces. The single-run lifetime model and existing descriptors stay. It is staged as MEM.2a.1 to MEM.2a.4 in the [implementation plan](#mem2a-implementation-plan). MEM.2a.1 and MEM.2a.2 are implemented. | Existing tests preserved. Model, transaction, alias and rollback tests. Each stage has its own exit evidence. |
 | **MEM.2b** | Unified access resolution and minimal VM operations | One general path for service and scalar access, supported crossing loads, scoped borrows, core reserve, commit, decommit and release with only the adapters a consumer needs | Checked and optimized equivalence, Windows reference cases and mixed-subpage tests |
 | **MEM.3** | Managed guest stacks and guard growth | PE stack geometry, runtime-selected bounds, sparse commitment, guard growth, separated byte-state dimensions, native recursion limit | Fixtures with already recoverable probe instructions, exhaustion and callback tests at several guest bases, return and origin guarantees preserved |
@@ -1562,7 +1566,7 @@ No merged change since the original memory audit touches memory ownership.
 
 **Not established by MEM.1b.3.**
 
-- It ran no measurement and no research harness. The [outstanding research verification](#outstanding-research-verification) is not discharged.
+- It ran no measurement and no research harness. It did not discharge the [outstanding research verification](#outstanding-research-verification); MEM.1b.2-V later supplies separate native evidence.
 - It did not qualify any production transaction, access path or cache. Those belong to MEM.2a.4 and MEM.2b.
 - It ran no Windows reference probe. The [probe questions](#questions-for-windows-reference-probes) are unchanged.
 - Documentation checks and ordinary repository CI on this change are not evidence for any decision above.
