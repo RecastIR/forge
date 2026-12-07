@@ -42,6 +42,7 @@ the user guides above for current support.
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
+- [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)
 - [Managed fault and effect boundary qualification](research/managed-fault-effect-qualification.md)
 - [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
 - [Multibyte NOP admission audit](research/multibyte-nop-admission.md)

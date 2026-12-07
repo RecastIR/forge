@@ -34,6 +34,8 @@ Decisions are recorded in the [decision log](#decision-log). An *established* de
 
 This document owns the guest memory model, the distinctions between ownership, permission, commitment and residency, the access-strategy contracts, the compiler/runtime memory contracts, the managed stack architecture, the difficult-case support boundaries and the conformance strategy. The [program architecture](program-architecture.md#guest-invocation-and-memory) continues to describe how the compiler currently lowers stack and image accesses. The [runtime architecture](runtime-architecture.md#guest-process-and-address-space) continues to describe the current C ABI, registration, checked guest buffers and the Win32 memory adapters. Where those documents describe current behavior that this document plans to change, they are labelled as the current contract and link here.
 
+[Guest architecture extensibility (ARCH.1)](research/guest-architecture-extensibility.md) audits these contracts against a hypothetical Windows x86 guest. It distinguishes internal address carriers, architectural arithmetic and guest ABI widths, and records proposed clarifications for maintainer review. It changes no accepted decision, implementation milestone or supported guest architecture.
+
 ### Execution modes in scope
 
 Forge has more than one execution mode, and they own guest memory differently today. The address-space model applies to managed processes first.
