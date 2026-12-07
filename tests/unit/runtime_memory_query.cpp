@@ -490,6 +490,72 @@ namespace {
         CHECK(!facts.permitsMapping(base, {base + 1023, 2, 0, 0, FORGE_RT_READ}));
         CHECK(facts.permitsMapping(base, {base, 1024, 0, 0, FORGE_RT_READ}));
     }
+
+    // A 256 MiB writable section whose first page alone is materialized. One query with its
+    // output on that page probes every later page start, which realizes the page and one
+    // omitted interval through the section end. The same region then describes the whole
+    // section, and repeated queries change no realization.
+    constexpr uint64_t sparseBase = 0x180000000, sparseSize = 0x10000000;
+
+    void sparseEntry(forge_rt_execution *active) {
+        Query query(*active);
+        constexpr auto first = sparseBase + page;
+        const auto &space = active->instance->addressSpace;
+        CHECK(query.call(first, first, sparseSize) == FORGE_RT_OK && query.result == 48);
+        CHECK(query.read<uint64_t>(first + 24) == sparseSize);
+        CHECK(query.read<uint32_t>(first + 36) == 4);
+        CHECK(space.realizedRanges().size() == 1 && space.omittedRealizations().size() == 1);
+        const auto realized = space.realizedRanges().front();
+        const auto omitted = space.omittedRealizations().front();
+        CHECK(omitted.first == first + page && omitted.last == first + sparseSize - 1);
+
+        for (const auto target : {first, first + sparseSize / 2, first + sparseSize - 1}) {
+            CHECK(query.call(target) == FORGE_RT_OK && query.result == 48);
+            CHECK(query.read<uint64_t>(output) == (target & ~(page - 1)));
+            CHECK(query.read<uint64_t>(output + 24) ==
+                  first + sparseSize - query.read<uint64_t>(output));
+            CHECK(query.read<uint32_t>(output + 36) == 4);
+        }
+
+        CHECK(space.realizedRanges().size() == 1 && space.omittedRealizations().size() == 1);
+        const auto after = space.realizedRanges().front();
+        const auto omittedAfter = space.omittedRealizations().front();
+        CHECK(after.backing == realized.backing && after.first == realized.first &&
+              after.last == realized.last);
+        CHECK(omittedAfter.first == omitted.first && omittedAfter.last == omitted.last);
+        active->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
+    }
+
+    void checkSparseSection() {
+        std::array<uint8_t, page> initial{};
+        const forge_rt_fragment fragment{0, page, initial.data()};
+        const forge_rt_backing storage{page, nullptr, &fragment, 1};
+        const forge_rt_region_template row{sparseBase + page, page, 0, 0, rw};
+        constexpr forge_rt_section_protection section{page, sparseSize, rw};
+        constexpr forge_rt_import import{"kernel32.dll", "VirtualQuery"};
+        const forge_rt_artifact prefix{FORGE_RT_PROTECTION_ARTIFACT_VERSION,
+                                       sparseBase,
+                                       page + sparseSize,
+                                       0,
+                                       0,
+                                       &storage,
+                                       1,
+                                       &row,
+                                       1,
+                                       &import,
+                                       1,
+                                       sparseEntry};
+        const forge_rt_protection_artifact sparse{
+            {{{{prefix, "sparse.exe"}, nullptr, 0}, nullptr, 0}, 3}, &section, 1};
+        forge_rt_process *process{};
+        CHECK(forge_rt_process_create(FORGE_RT_ABI_VERSION, &process) == FORGE_RT_OK);
+        CHECK(forge_rt_process_register(process, &sparse.pe.functions.crt.named.artifact) ==
+              FORGE_RT_OK);
+        forge_rt_process_result result{};
+        CHECK(forge_rt_process_run(process, nullptr, &result) == FORGE_RT_OK);
+        CHECK(result.kind == FORGE_RT_RETURNED && result.value == 42);
+        CHECK(forge_rt_process_destroy(process) == FORGE_RT_OK);
+    }
 } // namespace
 
 void testRuntimeMemoryQuery() {
@@ -497,6 +563,7 @@ void testRuntimeMemoryQuery() {
     checkHeaderVersions();
     checkLegacyImage();
     checkLoaderVersions();
+    checkSparseSection();
     std::array<forge_rt_process *, 2> processes{};
     for (auto &process : processes) {
         CHECK(forge_rt_process_create(FORGE_RT_ABI_VERSION, &process) == FORGE_RT_OK);

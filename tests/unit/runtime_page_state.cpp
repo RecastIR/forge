@@ -508,34 +508,97 @@ namespace {
         return query.region && query.region->access == access && query.region->size == size;
     }
 
-    // One realized interval of 1 GiB is one private stretch. Its extent, its gaps and its
-    // permission boundaries come from interval and run boundaries, not from a page walk.
-    void checkLargeRealized() {
-        constexpr uint64_t base = 0x200000000, size = 0x40000000; // 1 GiB.
-        constexpr uint64_t pages = size / page;
-        static_assert(pages == 262144);
+    // One metadata shape at a small and at a multi-gigabyte extent. Each scenario returns the
+    // steps of its private queries, which must be equal at both extents and stay small. A PE
+    // section size is 32 bits, so the large extent is 3.75 GiB, 983,040 pages.
+    constexpr uint64_t smallExtent = 32 * page, largeExtent = 0xf0000000;
+    constexpr uint64_t stepBound = 3;
+    using Steps = std::vector<uint64_t>;
+
+    void checkScaling(Steps (*scenario)(uint64_t)) {
+        static_assert(largeExtent <= UINT32_MAX && largeExtent % (2 * page) == 0);
+        const auto small = scenario(smallExtent);
+        const auto large = scenario(largeExtent);
+        REQUIRE(!small.empty() && small == large);
+        REQUIRE(std::ranges::all_of(small, [](auto steps) { return steps <= stepBound; }));
+    }
+
+    // Every record a query could change. Queries and alias projections only observe.
+    struct Records {
+        std::vector<std::array<uint64_t, 3>> realized, omitted;
+        std::vector<std::array<uint64_t, 5>> runs;
+        std::vector<std::array<uint64_t, 4>> views;
+        size_t backings;
+
+        bool operator==(const Records &) const = default;
+    };
+
+    Records records(const AddressSpace &space) {
+        Records state{{}, {}, {}, {}, space.backings().size()};
+
+        for (const auto &range : space.realizedRanges()) {
+            state.realized.push_back({range.backing.value, range.first, range.last});
+        }
+
+        for (const auto &pages : space.omittedRealizations()) {
+            state.omitted.push_back({pages.allocation.value, pages.first, pages.last});
+        }
+
+        for (const auto &run : space.pageRuns()) {
+            state.runs.push_back({run.first, run.last, run.allocation.value,
+                                  static_cast<uint64_t>(run.state.commitment),
+                                  run.state.permissions});
+        }
+
+        for (const auto &view : space.views()) {
+            state.views.push_back({view.start, view.size, view.backing.value, view.offset});
+        }
+
+        return state;
+    }
+
+    // One realized interval is one private stretch. Its extent, its gaps and its permission
+    // boundaries come from interval and run boundaries, not from a page walk.
+    Steps realizedStretch(uint64_t size) {
+        constexpr uint64_t base = 0x200000000;
+        const auto pages = size / page;
         const Reservation storage(size);
-        Image image(base, page + size, {{page, size, rw}}, {size}, {{page, size, 0, 0, rw}}, 0,
+        const auto section = static_cast<uint32_t>(size);
+        Image image(base, page + size, {{page, section, rw}}, {size}, {{page, size, 0, 0, rw}}, 0,
                     storage.bytes());
         AddressSpace space;
         REQUIRE(image.publish(space) == FORGE_RT_OK);
         const auto start = base + page;
+        Steps steps;
 
         // A realized middle leaves pristine stretches on both sides.
         realizeGuest(space, start + 9 * page, start + size - 10 * page - 1);
         REQUIRE(space.realizedRanges().size() == 1);
-        const auto prefix = counted(space, start);
-        REQUIRE(describes(prefix, PageAccess::ImageCopy, 9 * page));
+        REQUIRE(describes(counted(space, start), PageAccess::ImageCopy, 9 * page));
         const auto middle = counted(space, start + 9 * page);
-        REQUIRE(describes(middle, PageAccess::ReadWrite, size - 19 * page) && middle.steps <= 3);
-        const auto suffix = counted(space, start + size - 10 * page);
-        REQUIRE(describes(suffix, PageAccess::ImageCopy, 10 * page));
+        REQUIRE(describes(middle, PageAccess::ReadWrite, size - 19 * page));
+        steps.push_back(middle.steps);
+        REQUIRE(
+            describes(counted(space, start + size - 10 * page), PageAccess::ImageCopy, 10 * page));
 
-        // Completing the realization gives one homogeneous region of every page.
+        // A query inside the stretch reports its remaining suffix.
+        const auto interior = counted(space, start + (pages / 2) * page + 0x123);
+        REQUIRE(describes(interior, PageAccess::ReadWrite, size - (pages / 2 + 10) * page));
+        steps.push_back(interior.steps);
+
+        // Completing the realization gives one homogeneous region of every page. Repeating
+        // the query changes no record.
         realizeGuest(space, start, start + size - 1);
         REQUIRE(space.realizedRanges().size() == 1);
-        const auto whole = counted(space, start);
-        REQUIRE(describes(whole, PageAccess::ReadWrite, size) && whole.steps <= 3);
+        const auto settled = records(space);
+
+        for (int repeat = 0; repeat < 3; ++repeat) {
+            const auto whole = counted(space, start);
+            REQUIRE(describes(whole, PageAccess::ReadWrite, size));
+            steps.push_back(whole.steps);
+        }
+
+        REQUIRE(records(space) == settled);
 
         // A read-only run ends the private stretch, however far realization reaches.
         const auto id = space.allocations().front().id;
@@ -543,32 +606,98 @@ namespace {
         space.prepareAssignment();
         space.assignPages(id, {readOnly, readOnly + page - 1}, committed(r));
         const auto before = counted(space, start);
-        REQUIRE(describes(before, PageAccess::ReadWrite, (pages / 2) * page) && before.steps <= 3);
+        REQUIRE(describes(before, PageAccess::ReadWrite, (pages / 2) * page));
+        steps.push_back(before.steps);
         REQUIRE(describes(counted(space, readOnly), PageAccess::ReadOnly, page));
         const auto after = counted(space, readOnly + page);
-        REQUIRE(describes(after, PageAccess::ReadWrite, size - (pages / 2 + 1) * page) &&
-                after.steps <= 3);
+        REQUIRE(describes(after, PageAccess::ReadWrite, size - (pages / 2 + 1) * page));
+        steps.push_back(after.steps);
+        return steps;
     }
 
-    // A realized omitted interval of 1 GiB needs no backing, no view and no page walk.
-    void checkLargeOmitted() {
-        constexpr uint64_t base = 0x300000000, size = 0x40000000; // 1 GiB.
-        Image image(base, page + size, {{page, size, rw}}, {}, {});
+    // A realized omitted interval needs no backing, no view and no page walk.
+    Steps omittedStretch(uint64_t size) {
+        constexpr uint64_t base = 0x300000000;
+        Image image(base, page + size, {{page, static_cast<uint32_t>(size), rw}}, {}, {});
         AddressSpace space;
         REQUIRE(image.publish(space) == FORGE_RT_OK);
         REQUIRE(space.views().empty() && space.backings().empty());
         const auto start = base + page;
         REQUIRE(describes(counted(space, start), PageAccess::ImageCopy, size));
+        Steps steps;
 
         StagedRealization omitted;
         space.stageOmitted(space.allocations().front().id, {start, start + size - 1}, omitted);
         const auto staged = counted(space, start, &omitted);
-        REQUIRE(describes(staged, PageAccess::ReadWrite, size) && staged.steps <= 3);
+        REQUIRE(describes(staged, PageAccess::ReadWrite, size));
+        steps.push_back(staged.steps);
         publishStage(space, omitted);
         const auto published = counted(space, start);
-        REQUIRE(describes(published, PageAccess::ReadWrite, size) && published.steps <= 3);
+        REQUIRE(describes(published, PageAccess::ReadWrite, size));
+        steps.push_back(published.steps);
         REQUIRE(space.views().empty() && space.backings().empty() &&
                 space.realizedRanges().empty());
+        return steps;
+    }
+
+    // One row lends only the first page of a long writable section. Realizing that page and
+    // the omitted tail, first staged and then published, makes one private region.
+    Steps materializedPrefix(uint64_t size) {
+        constexpr uint64_t base = 0x400000000;
+        Image image(base, page + size, {{page, static_cast<uint32_t>(size), rw}}, {page},
+                    {{page, page, 0, 0, rw}});
+        AddressSpace space;
+        REQUIRE(image.publish(space) == FORGE_RT_OK);
+        const auto start = base + page, tail = start + page;
+        const auto id = space.allocations().front().id;
+        Steps steps;
+
+        realizeGuest(space, start, tail - 1);
+        const auto prefix = counted(space, start);
+        REQUIRE(describes(prefix, PageAccess::ReadWrite, page));
+        REQUIRE(describes(counted(space, tail), PageAccess::ImageCopy, size - page));
+
+        StagedRealization omitted;
+        space.stageOmitted(id, {tail, start + size - 1}, omitted);
+        const auto published = records(space);
+
+        for (int repeat = 0; repeat < 2; ++repeat) {
+            const auto staged = counted(space, start, &omitted);
+            REQUIRE(describes(staged, PageAccess::ReadWrite, size));
+            steps.push_back(staged.steps);
+        }
+
+        // The staged tail is visible only to the queries that carry it.
+        REQUIRE(records(space) == published);
+        REQUIRE(describes(counted(space, start), PageAccess::ReadWrite, page));
+
+        publishStage(space, omitted);
+        const auto whole = counted(space, start);
+        REQUIRE(describes(whole, PageAccess::ReadWrite, size));
+        steps.push_back(whole.steps);
+        const auto suffix = counted(space, start + size / 2);
+        REQUIRE(describes(suffix, PageAccess::ReadWrite, size / 2));
+        steps.push_back(suffix.steps);
+        REQUIRE(space.views().size() == 1 && space.backings().size() == 1 &&
+                space.realizedRanges().size() == 1 && space.omittedRealizations().size() == 1);
+        return steps;
+    }
+
+    // An execute-read section that aliases realized bytes stays execute-read, and it ends the
+    // private stretch of the writable section before it.
+    void checkExecuteBoundary() {
+        constexpr uint64_t base = 0x70000000;
+        Image image(base, 4 * page, {{page, 2 * page, rw}, {3 * page, page, rx}}, {2 * page},
+                    {{page, 2 * page, 0, 0, rw}, {3 * page, page, 0, page, rx}});
+        AddressSpace space;
+        REQUIRE(image.publish(space) == FORGE_RT_OK);
+
+        realizeGuest(space, base + page, base + 3 * page - 1);
+        const auto settled = records(space);
+        const auto writable = counted(space, base + page);
+        REQUIRE(describes(writable, PageAccess::ReadWrite, 2 * page) && writable.steps <= 2);
+        REQUIRE(describes(counted(space, base + 3 * page), PageAccess::ExecuteRead, page));
+        REQUIRE(records(space) == settled);
     }
 
     // Adjacent coverage from different records combines. Each step crosses one record.
@@ -689,8 +818,10 @@ void testRuntimePageState() {
 
     checkSharedPage();
     checkOmitted();
-    checkLargeRealized();
-    checkLargeOmitted();
+    checkScaling(realizedStretch);
+    checkScaling(omittedStretch);
+    checkScaling(materializedPrefix);
+    checkExecuteBoundary();
     checkCombinedCoverage();
     checkLoaderUncertainty();
     checkRetirement();
