@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import statistics
 import tempfile
 
@@ -26,6 +27,14 @@ BACKEND_STAGES = frozenset(("ir_construction", "ir_verification", "ir_serializat
 def numeric(value):
     return (isinstance(value, (int, float)) and not isinstance(value, bool)
             and math.isfinite(value) and value >= 0)
+
+
+def positive_integer(value):
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def sha256_identity(value):
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
 def distribution(values):
@@ -139,6 +148,9 @@ def validate_row(root, row, inputs):
     receipt = row["receipt"]
     errors.extend("runner qualification: " + item for item in row.get("validation_errors", []))
     errors.extend("resource sampling: " + item for item in receipt.get("sampling_errors", []))
+    for key in ("wall_seconds", "sampler_wall_seconds"):
+        if not numeric(receipt.get(key)) or key == "wall_seconds" and receipt[key] == 0:
+            errors.append("invalid receipt measurement: " + key)
     samples = receipt.get("samples", [])
     peak = max((sample["rss_bytes"] for sample in samples), default=0)
     if receipt.get("sampled_process_group_peak_rss_bytes") != peak:
@@ -158,17 +170,29 @@ def validate_row(root, row, inputs):
             errors.append("scan clock moved backwards")
     profile = row.get("profile")
     if profile:
+        if profile.get("schema") != "forge.compilation-profile.v1":
+            errors.append("unknown or missing compiler profile schema")
         if profile.get("pid") != receipt.get("pid"):
             errors.append("profile belongs to another process")
         if profile.get("success") is not (receipt.get("returncode") == 0):
             errors.append("profile success disagrees with exit status")
+        for key, value in profile.get("counts", {}).items():
+            if value is not None and (
+                    not isinstance(value, int) or isinstance(value, bool) or value < 0):
+                errors.append("invalid compiler count: " + key)
         names = [stage.get("stage") for stage in profile.get("stages", [])]
         if len(names) != len(set(names)) or names.count("compilation") != 1:
             errors.append("stage intervals are duplicated or lack the total interval")
         for stage in profile.get("stages", []):
-            if (not stage.get("complete") or not numeric(stage.get("wall_seconds"))
+            if (stage.get("complete") is not True or not numeric(stage.get("wall_seconds"))
+                    or not positive_integer(stage.get("start_unix_ns"))
+                    or not positive_integer(stage.get("end_unix_ns"))
                     or stage["start_unix_ns"] > stage["end_unix_ns"]):
                 errors.append("invalid stage duration or completion")
+            for key in ("parent_cpu_seconds", "parent_rss_start_bytes", "parent_rss_end_bytes",
+                        "parent_lifetime_peak_rss_start_bytes", "parent_lifetime_peak_rss_end_bytes"):
+                if stage.get(key) is not None and not numeric(stage[key]):
+                    errors.append("invalid stage measurement: " + key)
             matched = [sample for sample in samples
                        if stage["start_unix_ns"] <= sample.get("scan_start_unix_ns", sample["unix_ns"])
                        and sample.get("scan_end_unix_ns", sample["unix_ns"]) <= stage["end_unix_ns"]]
@@ -181,10 +205,31 @@ def validate_row(root, row, inputs):
                 or receipt.get("stop_reason") or row.get("validation_errors")):
             errors.append("passed row contradicts its completion evidence")
         counts = (profile or {}).get("counts", {})
+        mode, optimization = row.get("mode"), row.get("optimization")
+        required_stages = {"compilation", "input_parsing", "function_discovery", "recovery",
+                           "group_analysis", "ir_construction", "ir_verification", "ir_serialization"}
+        if mode in {"object", "native"}:
+            required_stages.update(("code_generation", "native_publication"))
+            if optimization == "O2":
+                required_stages.add("optimization")
+        if mode == "native":
+            required_stages.add("native_linking")
+        if (mode not in {"ir", "object", "native"} or optimization not in {"O0", "O2"}
+                or mode == "ir" and optimization != "O0"):
+            errors.append("passed run has an invalid mode/optimization configuration")
+        actual_stages = (profile or {}).get("stages", [])
+        if not required_stages.issubset({stage.get("stage") for stage in actual_stages}):
+            errors.append("passed run omitted required pipeline stages")
+        if any(stage.get("failed") is not False for stage in actual_stages):
+            errors.append("passed run includes a failed or unclassified stage")
         for key in ("recovered_instructions", "recovered_functions", "recovered_basic_blocks",
                     "recovered_code_bytes", "llvm_instructions", "serialized_ir_bytes"):
-            if not isinstance(counts.get(key), int) or isinstance(counts.get(key), bool) or counts[key] <= 0:
+            if not positive_integer(counts.get(key)):
                 errors.append("passed row lacks positive actual count: " + key)
+        if mode in {"native", "object"} and not positive_integer(counts.get("native_object_bytes")):
+            errors.append("passed native/object run lacks positive object byte count")
+        if mode in {"native", "object"} and optimization == "O2" and not positive_integer(counts.get("optimized_bitcode_bytes")):
+            errors.append("passed O2 run lacks positive optimized bitcode byte count")
         if profile and not errors:
             calculated = observations(row)
             for key, value in row.get("amplification", {}).items():
@@ -193,13 +238,19 @@ def validate_row(root, row, inputs):
                         or value is not None and not math.isclose(value, expected, rel_tol=1e-10, abs_tol=1e-8)):
                     errors.append("derived amplification mismatch: " + key)
         field = {"native": "final_executable_bytes", "object": "native_object_bytes", "ir": "serialized_ir_bytes"}.get(row.get("mode"))
-        if field is None or counts.get(field) != row.get("output_bytes"):
+        if (field is None or not positive_integer(counts.get(field))
+                or not positive_integer(row.get("output_bytes"))
+                or counts.get(field) != row.get("output_bytes")):
             errors.append("published output length disagrees with profile artifact count")
+        if not sha256_identity(row.get("output_sha256")):
+            errors.append("passed run lacks a valid published output SHA-256 identity")
     name = row.get("workload")
     source = inputs.get(name)
     if source is None:
         errors.append("missing workload input manifest")
     else:
+        if not sha256_identity(source["pe"].get("sha256")) or not sha256_identity(row.get("input_sha256")):
+            errors.append("invalid input SHA-256 identity")
         if row.get("input_sha256") != source["pe"]["sha256"]:
             errors.append("run and input identities differ")
         check_artifact(root, Path("inputs") / name / "input.exe", source["pe"]["sha256"], checks, errors)
@@ -210,8 +261,13 @@ def validate_row(root, row, inputs):
                                ("recovered_functions", "expected_reachable_functions"),
                                ("recovered_instructions", "expected_reachable_instructions"),
                                ("call_graph_edges", "expected_call_edges")):
-            if source.get(wanted) is not None and counts.get(actual) is not None and source[wanted] != counts[actual]:
-                errors.append("source expectation differs from actual " + actual)
+            if source.get(wanted) is not None:
+                observed = counts.get(actual)
+                if row.get("status") == "passed" and (
+                        not isinstance(observed, int) or isinstance(observed, bool) or observed < 0):
+                    errors.append("passed run lacks expected actual counter: " + actual)
+                elif observed is not None and source[wanted] != observed:
+                    errors.append("source expectation differs from actual " + actual)
     if row.get("output_sha256"):
         relative = Path("runs") / row["id"] / "work" / "program"
         check_artifact(root, relative, row["output_sha256"], checks, errors)

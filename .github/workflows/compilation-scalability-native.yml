@@ -43,7 +43,7 @@ jobs:
       - name: Configure and build the research driver and focused tests
         id: build
         run: |
-          make configure PRESET=release BUILD_TESTING=ON
+          make configure PRESET=release BUILD_TESTING=ON CMAKE_ARGS="$CMAKE_ARGS -DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
           cmake --build build/release --target compilation_scalability_driver lift_command forge --parallel 3
       - name: Verify profile contracts and harness accounting
         run: |
@@ -98,7 +98,8 @@ jobs:
           import shutil
           root = Path(os.environ["EVIDENCE"])
           root.mkdir(parents=True, exist_ok=True)
-          for path in (Path("build/release/CMakeCache.txt"), Path(os.environ["RUNNER_TEMP"]) / "forge-host.json",
+          for path in (Path("build/release/CMakeCache.txt"), Path("build/release/compile_commands.json"),
+                       Path(os.environ["RUNNER_TEMP"]) / "forge-host.json",
                        Path(os.environ["RUNNER_TEMP"]) / "forge-toolchain.txt"):
               if path.is_file():
                   shutil.copy2(path, root / path.name)

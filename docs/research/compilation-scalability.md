@@ -77,7 +77,8 @@ reachable-function, instruction and call-edge counts on successful recovery.
 A mismatch is a measurement failure requiring investigation.
 
 The default series targets 1,000, 10,000, 100,000 and 1,000,000 input guest
-instructions approximately. Data and independent-function families do not
+instructions approximately; the hosted series also includes 3,000 to describe
+variation within the admitted small-input range. Data and independent-function families do not
 grow recovered instruction count. Explicit function/body/fanout/data controls
 allow different one-variable experiments. Safety limits bound generator
 products, individual child wall time, sampled compiler RSS and experiment
@@ -96,7 +97,8 @@ have no complete profile. Missing values remain `null`.
 The external sampler launches each compiler in an isolated POSIX process
 group and includes `opt`, `llc`, the Clang driver and linker descendants that
 remain in that group. Linux reads `/proc`; Darwin reads `ps`. Every scan
-retains its time window and per-process sampled peaks. The reported group
+retains its time window and group sum; a separate process inventory retains
+each process's maximum observed RSS across scans. The reported group
 value is the maximum of per-scan RSS sums; it is never the sum of independent
 process peaks. Scans are non-atomic, so sequential short-lived children can
 span a scan. Shared pages can be counted repeatedly and short peaks can be
@@ -118,6 +120,9 @@ and can miss a short-lived temporary. IR, bitcode, object and final output
 sizes are recorded before production cleanup removes intermediates. Object
 and executable file sizes include headers, symbols, relocations and data;
 they must not be called code-only sizes.
+`native_object_text_bytes` and `final_executable_text_bytes` separately sum
+Mach-O instruction sections during the existing verification pass. They include
+section padding/stubs; the final executable also includes startup/runtime code.
 
 Named stages are parsing, discovery, recovery, group analysis, IR construction,
 verification, serialization, optimization, native code generation, linking and
@@ -146,7 +151,7 @@ Use the repository's qualified macOS ARM64/LLVM 23.1.5 toolchain and ordinary
 make provision PRESET=release
 make configure PRESET=release BUILD_TESTING=ON
 cmake --build build/release --target compilation_scalability_driver forge lift_command --parallel 3
-ctest --test-dir build/release --output-on-failure -R '^(fixtures|lift_command|compilation_scalability_harness)$'
+ctest --test-dir build/release --output-on-failure -R '^(fixtures|lift_command|compilation_scalability_harness|compilation_scalability_summary)$'
 python3 -B tests/benchmarks/compilation/run.py \
   --driver build/release/tests/compilation_scalability_driver \
   --llvm-bin "$($LLVM_CONFIG --bindir)" \
@@ -157,7 +162,9 @@ python3 -B tests/benchmarks/compilation/run.py \
 
 The output directory must be fresh. `manifest.json` binds the measurement
 revision, binary and producer digests, host/hardware, SDK/compiler/LLVM
-versions and exact configuration. Per-input manifests bind source, PE bytes,
+versions and exact harness configuration. The hosted evidence also retains
+`CMakeCache.txt`, the native host/toolchain inventory and compilation commands
+for the C++ build configuration. Per-input manifests bind source, PE bytes,
 expected reachability and generator commands. `results.json` retains the
 actual profile, scans, external processes, failure diagnostics and
 amplification factors for every attempted cell. `completion.json` distinguishes
@@ -165,8 +172,10 @@ completion of the experiment from compilation success.
 
 The [native research workflow](../../.github/workflows/compilation-scalability-native.yml)
 is isolated to this research branch or explicit manual dispatch. It uses one
-qualified native runner with a 45-minute job limit, a 20-minute experiment
-budget, 30-second cell limit and 4 GiB sampled compiler-RSS budget. Ordinary
+qualified native runner with a 45-minute job limit, a 20-minute cutoff for
+starting new experiment work, 30-second cell limit and 4 GiB sampled compiler-RSS
+budget. In-flight generation/compilation can finish after the work-start cutoff.
+Ordinary
 PR validation runs only hermetic accounting/generator tests and the focused
 profile contract test; it never runs the scale matrix.
 

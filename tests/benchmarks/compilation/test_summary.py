@@ -17,13 +17,20 @@ def example_row(n=1000):
                 "scan_end_unix_ns": epoch + ms * 1_000_000,
                 "rss_bytes": rss, "processes": 1 if ms < 60 else 2,
                 "disk_bytes": disk, "allocated_disk_bytes": 4096}
-               for ms, rss, disk in ((5, 40, 0), (25, 64, 0), (40, 96, 100),
+               for ms, rss, disk in ((5, 40, 0), (35, 64, 0), (45, 96, 100),
                                      (70, 128, 200), (105, 0, 4096))]
     stages = []
     for name, first, last, rss in (("compilation", 0, 100, 0),
-                                  ("group_analysis", 20, 30, 64),
-                                  ("ir_construction", 30, 50, 96),
-                                  ("code_generation", 60, 80, 64)):
+                                  ("input_parsing", 0, 10, 40),
+                                  ("function_discovery", 10, 20, 48),
+                                  ("recovery", 20, 30, 56),
+                                  ("group_analysis", 30, 40, 64),
+                                  ("ir_construction", 40, 50, 96),
+                                  ("ir_verification", 50, 55, 96),
+                                  ("ir_serialization", 55, 60, 96),
+                                  ("code_generation", 60, 80, 64),
+                                  ("native_linking", 80, 95, 64),
+                                  ("native_publication", 95, 100, 64)):
         selected = [sample for sample in samples
                     if epoch + first * 1_000_000 <= sample["unix_ns"] <= epoch + last * 1_000_000]
         stages.append({"stage": name, "start_unix_ns": epoch + first * 1_000_000,
@@ -154,6 +161,64 @@ class SummaryTests(unittest.TestCase):
             errors, _ = summarize.validate_row(Path(temporary), row, {row["workload"]: source})
         self.assertTrue(any("amplification" in error for error in errors))
         self.assertTrue(any("source expectation" in error for error in errors))
+
+    def test_passed_run_requires_successful_stages_and_known_schema(self):
+        for mutation in ("only-failed-total", "failed-stage", "unknown-schema", "missing-o2-stage"):
+            with self.subTest(mutation=mutation):
+                row, source = example_row()
+                if mutation == "only-failed-total":
+                    row["profile"]["stages"] = [row["profile"]["stages"][0]]
+                    row["profile"]["stages"][0]["failed"] = True
+                elif mutation == "failed-stage":
+                    row["profile"]["stages"][-1]["failed"] = True
+                elif mutation == "unknown-schema":
+                    row["profile"]["schema"] = "unrecognized-profile"
+                else:
+                    row["optimization"] = "O2"
+                with tempfile.TemporaryDirectory() as temporary:
+                    errors, _ = summarize.validate_row(Path(temporary), row, {row["workload"]: source})
+                self.assertTrue(errors)
+                if mutation == "only-failed-total":
+                    self.assertTrue(any("omitted required pipeline stages" in error for error in errors))
+                    self.assertTrue(any("failed or unclassified stage" in error for error in errors))
+
+    def test_passed_run_requires_artifact_evidence_and_expected_counters(self):
+        for mutation in ("all-missing", "missing-hash", "bad-hash", "missing-size", "missing-edges", "null-edges"):
+            with self.subTest(mutation=mutation):
+                row, source = example_row()
+                row["amplification"] = {}
+                if mutation in {"all-missing", "missing-hash"}:
+                    row.pop("output_sha256")
+                if mutation == "bad-hash":
+                    row["output_sha256"] = "not-a-digest"
+                if mutation in {"all-missing", "missing-size"}:
+                    row.pop("output_bytes")
+                    row["profile"]["counts"].pop("final_executable_bytes")
+                if mutation in {"all-missing", "missing-edges"}:
+                    row["profile"]["counts"].pop("call_graph_edges")
+                if mutation == "null-edges":
+                    row["profile"]["counts"]["call_graph_edges"] = None
+                with tempfile.TemporaryDirectory() as temporary:
+                    errors, _ = summarize.validate_row(Path(temporary), row, {row["workload"]: source})
+                self.assertTrue(errors)
+                if mutation == "all-missing":
+                    self.assertTrue(any("output length" in error for error in errors))
+                    self.assertTrue(any("SHA-256" in error for error in errors))
+                    self.assertTrue(any("expected actual counter" in error for error in errors))
+
+    def test_nonfinite_observations_cannot_be_accepted_as_success(self):
+        for mutation in ("wall", "stage-cpu", "count"):
+            with self.subTest(mutation=mutation):
+                row, source = example_row()
+                if mutation == "wall":
+                    row["receipt"]["wall_seconds"] = float("nan")
+                elif mutation == "stage-cpu":
+                    row["profile"]["stages"][0]["parent_cpu_seconds"] = float("inf")
+                else:
+                    row["profile"]["counts"]["native_object_text_bytes"] = float("nan")
+                with tempfile.TemporaryDirectory() as temporary:
+                    errors, _ = summarize.validate_row(Path(temporary), row, {row["workload"]: source})
+                self.assertTrue(errors)
 
     def test_missing_product_retained_as_limitation_and_timeouts_not_hidden(self):
         row, source = example_row()
