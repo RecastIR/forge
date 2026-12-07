@@ -1,3 +1,4 @@
+ForgeProvider.dll
 console-binary_stderr.exe
 console-binary_stdout.exe
 console-nested_exit.exe
@@ -116,4 +117,11 @@ executable-virtual-protect-sections.exe
 executable-virtual-protect-split.exe
 executable-virtual-protect.exe
 hello.exe
+provider-app.exe
+provider-arm64.dll
+provider-decoy-pointer.dll
+provider-decoy-self.dll
+provider-fixed.dll
+provider-missing-export.dll
+provider-pair.json
 virtual-protect-reference.exe

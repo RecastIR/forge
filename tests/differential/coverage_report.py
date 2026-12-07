@@ -38,8 +38,8 @@ JOB_STAGES = {
     "critical-section-windows": ("oracle",),
     "critical-section-wine": ("oracle",),
     "matherr-windows": ("oracle",),
-    "windows-executable-reference": ("matherr_wine", "executable_reference", "crt_streams", "crt_vfprintf", "crt_abort"),
-    "windows-integer-reference": ("cmp16mi", "prefixed_nop", "app_type", "amsg_exit", "guest_buffers", "tail_jump", "math_registration", "critical_section", "dynamic_tls", "bounded_call", "crt_streams", "crt_vfprintf", "virtual_protect", "startup"),
+    "windows-executable-reference": ("matherr_wine", "executable_reference", "crt_streams", "crt_vfprintf", "crt_abort", "provider_pair"),
+    "windows-integer-reference": ("cmp16mi", "prefixed_nop", "app_type", "amsg_exit", "guest_buffers", "tail_jump", "math_registration", "critical_section", "dynamic_tls", "bounded_call", "crt_streams", "crt_vfprintf", "virtual_protect", "startup", "provider_pair"),
 }
 DIFFERENTIAL_PRODUCERS = {"debug": "macos-sanitize", "release": "macos-dev", "negative": "macos-dev"}
 RUN_ID = re.compile(r"([1-9][0-9]*)-([1-9][0-9]*)-([0-9a-f]{40})")

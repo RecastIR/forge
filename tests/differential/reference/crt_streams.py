@@ -43,6 +43,22 @@ def focused_output(backend, name, directory):
     return row["status"], bytes.fromhex(row["stdout"]), bytes.fromhex(row["stderr"])
 
 
+class CaptureParentFailure(RuntimeError):
+    """Wine's capture parent reported no fixture exit status.
+
+    The message is the established one. The parent's own exit status, whether it
+    wrote its readiness record, and its complete captured streams (None when not
+    captured) are kept so that a caller can interpret the parent's protocol itself.
+    """
+
+    def __init__(self, message, returncode, ready, stdout, stderr):
+        super().__init__(message)
+        self.returncode = returncode
+        self.ready = ready
+        self.stdout = stdout
+        self.stderr = stderr
+
+
 def launch(pe, args, wine, **streams):
     if not wine:
         with open(os.devnull, "rb") as stdin:
@@ -54,10 +70,12 @@ def launch(pe, args, wine, **streams):
         (work / "command.bin").write_bytes(subprocess.list2cmdline([app, *args]).encode("utf-16-le"))
         run = subprocess.run([wine, r"Z:\opt\forge\capture.exe", app, "65536", "inherit"],
                              cwd=work, timeout=30, **streams)
-        if run.returncode or not (work / "ready").is_file():
+        ready = (work / "ready").is_file()
+        if run.returncode or not ready:
             detail = (run.stderr or b"")[-512:]
-            raise RuntimeError(f"Wine capture parent failed before reporting {pe.name} {args}: "
-                               f"exit {run.returncode}, stderr {detail!r}")
+            raise CaptureParentFailure(f"Wine capture parent failed before reporting {pe.name} {args}: "
+                                       f"exit {run.returncode}, stderr {detail!r}",
+                                       run.returncode, ready, run.stdout, run.stderr)
         status, = struct.unpack("<I", (work / "exit.bin").read_bytes())
         return subprocess.CompletedProcess([pe, *args], status, run.stdout, run.stderr)
 

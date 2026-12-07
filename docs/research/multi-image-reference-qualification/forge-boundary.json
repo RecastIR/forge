@@ -1,0 +1,792 @@
+{
+  "fixture_facts_sha256": "f86c2a68fa5e29bd6fc59825201062aa3d5e3f5704d00696bc5291c415fc6c1f",
+  "forge_sha256": "9653d6a96bca3a3f93a3757d451e5300906ff49ddd9147d43f8352f3543f2804",
+  "inspection": {
+    "arm64": {
+      "dependencies": [
+        {
+          "kind": "unknown",
+          "name": "ForgeProvider.dll",
+          "required": true,
+          "status": "incompatible"
+        },
+        {
+          "kind": "windows_system",
+          "name": "KERNEL32.dll",
+          "required": true,
+          "status": "external_api"
+        }
+      ],
+      "diagnostics": [
+        "DLL_ARCH_MISMATCH"
+      ],
+      "exit": 3,
+      "modules": [
+        {
+          "entry_point_rva": "0x1000",
+          "exports": [],
+          "file": "provider-app.exe",
+          "image_base": "0x140000000",
+          "image_kind": "exe",
+          "imports": [
+            {
+              "load_type": "direct",
+              "name": "ForgeProvider.dll",
+              "symbols": [
+                {
+                  "name": "provider_add"
+                },
+                {
+                  "name": "provider_ref"
+                },
+                {
+                  "name": "provider_self"
+                },
+                {
+                  "name": "provider_total"
+                }
+              ]
+            },
+            {
+              "load_type": "direct",
+              "name": "KERNEL32.dll",
+              "symbols": [
+                {
+                  "name": "ExitProcess"
+                },
+                {
+                  "name": "GetStdHandle"
+                },
+                {
+                  "name": "WriteFile"
+                }
+              ]
+            }
+          ],
+          "machine": "AMD64",
+          "relocations": [],
+          "tls": false
+        }
+      ],
+      "stderr_codes": [
+        "DLL_ARCH_MISMATCH"
+      ]
+    },
+    "decoy-pointer": {
+      "dependencies": [
+        {
+          "kind": "application",
+          "name": "ForgeProvider.dll",
+          "required": true,
+          "status": "resolved"
+        },
+        {
+          "kind": "windows_system",
+          "name": "KERNEL32.dll",
+          "required": true,
+          "status": "external_api"
+        }
+      ],
+      "diagnostics": [],
+      "exit": 0,
+      "modules": [
+        {
+          "entry_point_rva": "0x1000",
+          "exports": [],
+          "file": "provider-app.exe",
+          "image_base": "0x140000000",
+          "image_kind": "exe",
+          "imports": [
+            {
+              "load_type": "direct",
+              "name": "ForgeProvider.dll",
+              "symbols": [
+                {
+                  "name": "provider_add"
+                },
+                {
+                  "name": "provider_ref"
+                },
+                {
+                  "name": "provider_self"
+                },
+                {
+                  "name": "provider_total"
+                }
+              ]
+            },
+            {
+              "load_type": "direct",
+              "name": "KERNEL32.dll",
+              "symbols": [
+                {
+                  "name": "ExitProcess"
+                },
+                {
+                  "name": "GetStdHandle"
+                },
+                {
+                  "name": "WriteFile"
+                }
+              ]
+            }
+          ],
+          "machine": "AMD64",
+          "relocations": [],
+          "tls": false
+        },
+        {
+          "entry_point_rva": "0x0",
+          "exports": [
+            {
+              "forwarder": null,
+              "names": [
+                "provider_add"
+              ],
+              "rva": "0x1000"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_ref"
+              ],
+              "rva": "0x100c"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_self"
+              ],
+              "rva": "0x1014"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_total"
+              ],
+              "rva": "0x3008"
+            }
+          ],
+          "file": "ForgeProvider.dll",
+          "image_base": "0x140000000",
+          "image_kind": "dll",
+          "imports": [],
+          "machine": "AMD64",
+          "relocations": [
+            {
+              "rva": "0x3000",
+              "type": 10
+            },
+            {
+              "rva": "0x3000",
+              "type": 0
+            }
+          ],
+          "tls": false
+        }
+      ],
+      "stderr_codes": []
+    },
+    "decoy-self": {
+      "dependencies": [
+        {
+          "kind": "application",
+          "name": "ForgeProvider.dll",
+          "required": true,
+          "status": "resolved"
+        },
+        {
+          "kind": "windows_system",
+          "name": "KERNEL32.dll",
+          "required": true,
+          "status": "external_api"
+        }
+      ],
+      "diagnostics": [],
+      "exit": 0,
+      "modules": [
+        {
+          "entry_point_rva": "0x1000",
+          "exports": [],
+          "file": "provider-app.exe",
+          "image_base": "0x140000000",
+          "image_kind": "exe",
+          "imports": [
+            {
+              "load_type": "direct",
+              "name": "ForgeProvider.dll",
+              "symbols": [
+                {
+                  "name": "provider_add"
+                },
+                {
+                  "name": "provider_ref"
+                },
+                {
+                  "name": "provider_self"
+                },
+                {
+                  "name": "provider_total"
+                }
+              ]
+            },
+            {
+              "load_type": "direct",
+              "name": "KERNEL32.dll",
+              "symbols": [
+                {
+                  "name": "ExitProcess"
+                },
+                {
+                  "name": "GetStdHandle"
+                },
+                {
+                  "name": "WriteFile"
+                }
+              ]
+            }
+          ],
+          "machine": "AMD64",
+          "relocations": [],
+          "tls": false
+        },
+        {
+          "entry_point_rva": "0x0",
+          "exports": [
+            {
+              "forwarder": null,
+              "names": [
+                "provider_add"
+              ],
+              "rva": "0x1000"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_ref"
+              ],
+              "rva": "0x100c"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_self"
+              ],
+              "rva": "0x1014"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_total"
+              ],
+              "rva": "0x3008"
+            }
+          ],
+          "file": "ForgeProvider.dll",
+          "image_base": "0x140000000",
+          "image_kind": "dll",
+          "imports": [],
+          "machine": "AMD64",
+          "relocations": [
+            {
+              "rva": "0x3000",
+              "type": 10
+            },
+            {
+              "rva": "0x3000",
+              "type": 0
+            }
+          ],
+          "tls": false
+        }
+      ],
+      "stderr_codes": []
+    },
+    "fixed": {
+      "dependencies": [
+        {
+          "kind": "application",
+          "name": "ForgeProvider.dll",
+          "required": true,
+          "status": "resolved"
+        },
+        {
+          "kind": "windows_system",
+          "name": "KERNEL32.dll",
+          "required": true,
+          "status": "external_api"
+        }
+      ],
+      "diagnostics": [],
+      "exit": 0,
+      "modules": [
+        {
+          "entry_point_rva": "0x1000",
+          "exports": [],
+          "file": "provider-app.exe",
+          "image_base": "0x140000000",
+          "image_kind": "exe",
+          "imports": [
+            {
+              "load_type": "direct",
+              "name": "ForgeProvider.dll",
+              "symbols": [
+                {
+                  "name": "provider_add"
+                },
+                {
+                  "name": "provider_ref"
+                },
+                {
+                  "name": "provider_self"
+                },
+                {
+                  "name": "provider_total"
+                }
+              ]
+            },
+            {
+              "load_type": "direct",
+              "name": "KERNEL32.dll",
+              "symbols": [
+                {
+                  "name": "ExitProcess"
+                },
+                {
+                  "name": "GetStdHandle"
+                },
+                {
+                  "name": "WriteFile"
+                }
+              ]
+            }
+          ],
+          "machine": "AMD64",
+          "relocations": [],
+          "tls": false
+        },
+        {
+          "entry_point_rva": "0x0",
+          "exports": [
+            {
+              "forwarder": null,
+              "names": [
+                "provider_add"
+              ],
+              "rva": "0x1000"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_ref"
+              ],
+              "rva": "0x100c"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_self"
+              ],
+              "rva": "0x1014"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_total"
+              ],
+              "rva": "0x3008"
+            }
+          ],
+          "file": "ForgeProvider.dll",
+          "image_base": "0x140000000",
+          "image_kind": "dll",
+          "imports": [],
+          "machine": "AMD64",
+          "relocations": [],
+          "tls": false
+        }
+      ],
+      "stderr_codes": []
+    },
+    "missing-export": {
+      "dependencies": [
+        {
+          "kind": "application",
+          "name": "ForgeProvider.dll",
+          "required": true,
+          "status": "resolved"
+        },
+        {
+          "kind": "windows_system",
+          "name": "KERNEL32.dll",
+          "required": true,
+          "status": "external_api"
+        }
+      ],
+      "diagnostics": [],
+      "exit": 0,
+      "modules": [
+        {
+          "entry_point_rva": "0x1000",
+          "exports": [],
+          "file": "provider-app.exe",
+          "image_base": "0x140000000",
+          "image_kind": "exe",
+          "imports": [
+            {
+              "load_type": "direct",
+              "name": "ForgeProvider.dll",
+              "symbols": [
+                {
+                  "name": "provider_add"
+                },
+                {
+                  "name": "provider_ref"
+                },
+                {
+                  "name": "provider_self"
+                },
+                {
+                  "name": "provider_total"
+                }
+              ]
+            },
+            {
+              "load_type": "direct",
+              "name": "KERNEL32.dll",
+              "symbols": [
+                {
+                  "name": "ExitProcess"
+                },
+                {
+                  "name": "GetStdHandle"
+                },
+                {
+                  "name": "WriteFile"
+                }
+              ]
+            }
+          ],
+          "machine": "AMD64",
+          "relocations": [],
+          "tls": false
+        },
+        {
+          "entry_point_rva": "0x0",
+          "exports": [
+            {
+              "forwarder": null,
+              "names": [
+                "provider_add"
+              ],
+              "rva": "0x1000"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_self"
+              ],
+              "rva": "0x1014"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_total"
+              ],
+              "rva": "0x3008"
+            }
+          ],
+          "file": "ForgeProvider.dll",
+          "image_base": "0x140000000",
+          "image_kind": "dll",
+          "imports": [],
+          "machine": "AMD64",
+          "relocations": [
+            {
+              "rva": "0x3000",
+              "type": 10
+            },
+            {
+              "rva": "0x3000",
+              "type": 0
+            }
+          ],
+          "tls": false
+        }
+      ],
+      "stderr_codes": []
+    },
+    "positive": {
+      "dependencies": [
+        {
+          "kind": "application",
+          "name": "ForgeProvider.dll",
+          "required": true,
+          "status": "resolved"
+        },
+        {
+          "kind": "windows_system",
+          "name": "KERNEL32.dll",
+          "required": true,
+          "status": "external_api"
+        }
+      ],
+      "diagnostics": [],
+      "exit": 0,
+      "modules": [
+        {
+          "entry_point_rva": "0x1000",
+          "exports": [],
+          "file": "provider-app.exe",
+          "image_base": "0x140000000",
+          "image_kind": "exe",
+          "imports": [
+            {
+              "load_type": "direct",
+              "name": "ForgeProvider.dll",
+              "symbols": [
+                {
+                  "name": "provider_add"
+                },
+                {
+                  "name": "provider_ref"
+                },
+                {
+                  "name": "provider_self"
+                },
+                {
+                  "name": "provider_total"
+                }
+              ]
+            },
+            {
+              "load_type": "direct",
+              "name": "KERNEL32.dll",
+              "symbols": [
+                {
+                  "name": "ExitProcess"
+                },
+                {
+                  "name": "GetStdHandle"
+                },
+                {
+                  "name": "WriteFile"
+                }
+              ]
+            }
+          ],
+          "machine": "AMD64",
+          "relocations": [],
+          "tls": false
+        },
+        {
+          "entry_point_rva": "0x0",
+          "exports": [
+            {
+              "forwarder": null,
+              "names": [
+                "provider_add"
+              ],
+              "rva": "0x1000"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_ref"
+              ],
+              "rva": "0x100c"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_self"
+              ],
+              "rva": "0x1014"
+            },
+            {
+              "forwarder": null,
+              "names": [
+                "provider_total"
+              ],
+              "rva": "0x3008"
+            }
+          ],
+          "file": "ForgeProvider.dll",
+          "image_base": "0x140000000",
+          "image_kind": "dll",
+          "imports": [],
+          "machine": "AMD64",
+          "relocations": [
+            {
+              "rva": "0x3000",
+              "type": 10
+            },
+            {
+              "rva": "0x3000",
+              "type": 0
+            }
+          ],
+          "tls": false
+        }
+      ],
+      "stderr_codes": []
+    }
+  },
+  "translation": {
+    "application_executable": {
+      "diagnostic": {
+        "category": "unsupported",
+        "code": "LIFT_UNSUPPORTED_CONTROL_FLOW",
+        "context": {
+          "architecture": "AMD64",
+          "block_rva": "0x1000",
+          "bytes": "ff1578100000",
+          "calls": [],
+          "end_rva": "0x112f",
+          "entry_recovered": true,
+          "entry_rva": "0x1000",
+          "execution_imports": [
+            {
+              "dll": "forgeprovider.dll",
+              "name": "provider_ref"
+            }
+          ],
+          "file_offset": 1042,
+          "iat_slot_rva": "0x2090",
+          "import_dll": "ForgeProvider.dll",
+          "import_symbol": "provider_ref",
+          "imports": [
+            {
+              "dll": "forgeprovider.dll",
+              "name": "provider_ref"
+            }
+          ],
+          "input": "provider-app.exe",
+          "instruction_rva": "0x1012",
+          "load_imports": [
+            {
+              "bound": false,
+              "delayed": false,
+              "descriptor_rva": "0x2000",
+              "dll": "ForgeProvider.dll",
+              "symbols": [
+                {
+                  "catalogued_data_export": false,
+                  "catalogued_service": false,
+                  "iat_slot_rva": "0x2088",
+                  "name": "provider_add"
+                },
+                {
+                  "catalogued_data_export": false,
+                  "catalogued_service": false,
+                  "iat_slot_rva": "0x2090",
+                  "name": "provider_ref"
+                },
+                {
+                  "catalogued_data_export": false,
+                  "catalogued_service": false,
+                  "iat_slot_rva": "0x2098",
+                  "name": "provider_self"
+                },
+                {
+                  "catalogued_data_export": false,
+                  "catalogued_service": false,
+                  "iat_slot_rva": "0x20a0",
+                  "name": "provider_total"
+                }
+              ]
+            },
+            {
+              "bound": false,
+              "delayed": false,
+              "descriptor_rva": "0x2014",
+              "dll": "KERNEL32.dll",
+              "symbols": [
+                {
+                  "catalogued_data_export": false,
+                  "catalogued_service": true,
+                  "iat_slot_rva": "0x20b0",
+                  "name": "ExitProcess"
+                },
+                {
+                  "catalogued_data_export": false,
+                  "catalogued_service": true,
+                  "iat_slot_rva": "0x20b8",
+                  "name": "GetStdHandle"
+                },
+                {
+                  "catalogued_data_export": false,
+                  "catalogued_service": true,
+                  "iat_slot_rva": "0x20c0",
+                  "name": "WriteFile"
+                }
+              ]
+            }
+          ],
+          "opcode": "CALL64m",
+          "output": "translated",
+          "recovery_complete": false,
+          "tail_transfers": [],
+          "unresolved_calls": [
+            {
+              "caller_rva": "0x1000",
+              "instruction_rva": "0x1012"
+            }
+          ]
+        },
+        "message": "0x1012: CALL64m [ff1578100000]: unsupported import ForgeProvider.dll!provider_ref at IAT slot 0x2090",
+        "schema_version": 1,
+        "stage": "lifting"
+      },
+      "directory_unchanged": true,
+      "exit": 1,
+      "previous_output_preserved": true,
+      "stdout_bytes": 0
+    },
+    "provider_executable": {
+      "diagnostic": {
+        "category": "invalid_input",
+        "code": "ENTRY_INVALID_START",
+        "context": {
+          "architecture": "AMD64",
+          "calls": [],
+          "entry_recovered": false,
+          "entry_rva": "0x0",
+          "execution_imports": [],
+          "imports": [],
+          "input": "ForgeProvider.dll",
+          "load_imports": [],
+          "output": "translated",
+          "recovery_complete": false,
+          "tail_transfers": [],
+          "unresolved_calls": []
+        },
+        "message": "PE header has no executable entry point",
+        "schema_version": 1,
+        "stage": "entry"
+      },
+      "directory_unchanged": true,
+      "exit": 1,
+      "previous_output_preserved": true,
+      "stdout_bytes": 0
+    },
+    "provider_function": {
+      "diagnostic": {
+        "category": "unsupported",
+        "code": "ENTRY_DLL",
+        "context": {
+          "entry_rva": "0x1000",
+          "input": "ForgeProvider.dll",
+          "signature": "register-state"
+        },
+        "message": "0x1000: DLL lifting is unsupported",
+        "schema_version": 1,
+        "stage": "entry"
+      },
+      "directory_unchanged": true,
+      "exit": 1,
+      "previous_output_preserved": true,
+      "stdout_bytes": 0
+    }
+  }
+}

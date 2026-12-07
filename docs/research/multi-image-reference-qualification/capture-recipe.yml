@@ -1,0 +1,30 @@
+# RTP.4a.0 capture recipe. Retained for reproduction; not an active workflow.
+#
+# Run 47722387364 (attempt 2) executed .github/workflows/ci.yml at capture commit
+# 3381a5762e1d3f68e6e1324382394b8cc6b1fe15. The Windows and Wine captures are the
+# permanent `provider_pair` stages of the existing windows-integer-reference and
+# windows-executable-reference jobs. Only the two macos-dev steps below were
+# temporary. They ran after the native test step and were removed before publication.
+# The provider_pair_boundary CTest checks the same boundary on every run.
+
+      - name: Capture the provider-pair Forge boundary
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        run: >-
+          python3 -B tests/integration/test_provider_pair.py capture build/dev/forge
+          build/dev/fixtures/Debug "$RUNNER_TEMP/provider-pair-forge.json"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        with:
+          name: provider-pair-forge-boundary
+          path: ${{ runner.temp }}/provider-pair-forge.json
+          if-no-files-found: error
+
+# Permanent stages, unchanged after the capture:
+#
+#   windows-integer-reference, last command of "Observe integer, CRT, page protection
+#   and startup behavior on Windows x64":
+#     python -B tests/differential/reference/provider_pair.py executables windows-crt-evidence/provider-pair
+#
+#   windows-executable-reference, "Capture standalone PE behavior on Linux amd64":
+#     for suite in crt_abort crt_streams crt_vfprintf provider_pair; do docker run ... \
+#       python3 -B "/suite/$1.py" /input /observations; done

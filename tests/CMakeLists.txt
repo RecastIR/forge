@@ -375,6 +375,8 @@ add_test(NAME windows_fixture_shape COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_fixture_shape.py")
 add_test(NAME windows_reference_runner COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_runner.py")
+add_test(NAME windows_provider_pair_reference COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_provider_pair.py")
 add_test(NAME windows_fatal_reference COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_amsg_exit.py")
 add_test(NAME windows_differential_runner COMMAND "${Python3_EXECUTABLE}" -B
@@ -385,9 +387,20 @@ add_test(NAME differential_coverage COMMAND "${Python3_EXECUTABLE}" -B
 # also run when the checkout holds the recorded RTP.2a revisions, and are skipped otherwise.
 add_test(NAME research_evidence COMMAND "${Python3_EXECUTABLE}" -B
   "${PROJECT_SOURCE_DIR}/docs/research/test_evidence_revisions.py")
+# RTP.4a.0 raw-field replay and its mutations need no history. Its integrity checks run
+# when the checkout holds the recorded provider-pair revisions, and are skipped otherwise.
+add_test(NAME provider_pair_evidence COMMAND "${Python3_EXECUTABLE}" -B
+  "${PROJECT_SOURCE_DIR}/docs/research/multi-image-reference-qualification/test_validate_evidence.py")
 foreach(tool llvm-mc lld-link llvm-dlltool clang)
   forge_llvm_tool("${tool}")
 endforeach()
+# llvm-readobj is the provider-pair shape oracle. A core build may select an LLVM
+# package without it. The generator then publishes no provider-pair facts.
+set(fixture_oracle "")
+if(FORGE_BUILD_CLI OR EXISTS "${llvm_bin}/llvm-readobj")
+  forge_llvm_tool(llvm-readobj)
+  set(fixture_oracle --readobj "${llvm-readobj}")
+endif()
 set(build_test_toolchain "")
 if(FORGE_BUILD_CLI)
   get_filename_component(build_test_toolchain "${CMAKE_TOOLCHAIN_FILE}" ABSOLUTE BASE_DIR "${PROJECT_BINARY_DIR}")
@@ -423,7 +436,7 @@ endif()
 set(fixtures "${PROJECT_BINARY_DIR}/fixtures/$<CONFIG>")
 add_test(NAME fixtures COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/generate.py" "${fixtures}"
-  --mc "${llvm-mc}" --link "${lld-link}" --dlltool "${llvm-dlltool}" --clang "${clang}")
+  --mc "${llvm-mc}" --link "${lld-link}" --dlltool "${llvm-dlltool}" --clang "${clang}" ${fixture_oracle})
 set_tests_properties(fixtures PROPERTIES FIXTURES_SETUP pe_images)
 set_tests_properties(build_config PROPERTIES FIXTURES_REQUIRED pe_images)
 if(FORGE_CONAN_PRESET STREQUAL "dev")
@@ -431,6 +444,12 @@ if(FORGE_CONAN_PRESET STREQUAL "dev")
   # finish. Otherwise one-slot jobs can defer the longest Dev test for minutes.
   set_tests_properties(fixtures PROPERTIES COST 8 PROCESSORS "${nested_build_slots}")
   set_tests_properties(build_config PROPERTIES COST 350)
+endif()
+set(provider_pair_test "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_provider_pair.py")
+if(fixture_oracle)
+  add_test(NAME provider_pair_shape COMMAND "${Python3_EXECUTABLE}" -B "${provider_pair_test}" shape
+    "${fixtures}" "${llvm-readobj}")
+  set_tests_properties(provider_pair_shape PROPERTIES FIXTURES_REQUIRED pe_images TIMEOUT 90)
 endif()
 add_test(NAME input_lifetime COMMAND input_lifetime "${fixtures}/minimal.exe")
 add_test(NAME recovery_contract COMMAND recovery_contract "${fixtures}/stack.exe" "${fixtures}/leaves.exe"
@@ -481,6 +500,9 @@ foreach(suite metadata dependencies malformed cli discovery lift guest_imports)
   set_tests_properties(${suite} PROPERTIES FIXTURES_REQUIRED pe_images TIMEOUT 90)
 endforeach()
 set_property(TEST guest_imports APPEND PROPERTY ENVIRONMENT "LLVM_DIR=${LLVM_DIR}")
+add_test(NAME provider_pair_boundary COMMAND "${Python3_EXECUTABLE}" -B "${provider_pair_test}" forge
+  "$<TARGET_FILE:forge>" "${fixtures}")
+set_tests_properties(provider_pair_boundary PROPERTIES FIXTURES_REQUIRED pe_images TIMEOUT 90)
 set(harness_linker "${CMAKE_CXX_COMPILER}" ${executable_link_flags})
 if(APPLE)
   # A compiler invoked directly by a harness build needs the selected SDK.

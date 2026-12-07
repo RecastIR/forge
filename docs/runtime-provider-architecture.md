@@ -277,7 +277,7 @@ Three consequences follow.
 | --- | --- | --- |
 | **Individual stateless operation** | Its effect closure is empty: it reads only its arguments and the memory they designate, writes only its result, touches no runtime error state, locale, allocation or stream, retains no pointer and invokes no callback. Its remaining effects, including faults and flag effects, are qualified for the selected profile. | `strcmp` under the exact RTP.2a contract. |
 | **Coherent stateful component** | The whole closure of operations and directly accessible data over one invariant is selected together, with one owner for every mutable object and release obligation. | The onexit-table family: initialize, register, execute, plus its allocator, lock, callback and retirement contracts. |
-| **Runtime occurrence** | Every component that shares a domain with another is resolved to the same provider for that occurrence. | Legacy MSVCRT's heap, errno, streams and termination registry. |
+| **Runtime occurrence** | It is the scope the selection rule applies within, not a unit of implementation. Components that share a domain in the occurrence resolve to the same provider. Components whose semantic and state-ownership closures are disjoint may be provided independently. | Legacy MSVCRT's heap, errno, streams and termination registry share domains and resolve together. Forge's checked `strcmp` in the same occurrence is independent of them. |
 | **Complete library or family** | A guest image is selected as a unit. Its own code owns all its state. | A provider DLL bound as form C. |
 
 **The selection rule. Proposed.** A composition is valid only if, for every state domain, every operation in the composition that touches that domain within one runtime occurrence resolves to the same provider implementation and the same occurrence.
@@ -287,6 +287,8 @@ The rule has three corollaries.
 1. **No provider object per stateless function.** Forge's native services are catalogue rows. In a plan they share one implied provider. Nothing is constructed for them.
 2. **Mixed ownership is prohibited** unless an explicit, qualified transfer contract establishes compatibility. Copying a value across is not a transfer. Passing an object to another domain's `free` is.
 3. **A partial override of a guest image is mixed ownership by default.** Binding some exports of a guest image to a different provider is admissible only for operations that meet the stateless test above. [U6](#tradeoffs-and-recommended-resolutions)
+
+The rule constrains each domain, not each runtime occurrence. An occurrence does not need one implementation for all of its components. It may combine independently provided components when each component's semantic and state-ownership closure is satisfied by its own provider. Authorized borrowing and service calls across domains remain permissible. A component that calls another domain's operation through that domain's provider, or borrows guest memory through the existing access authority, owns none of that domain's state.
 
 ### Sharing and isolation come from the guest
 
@@ -911,7 +913,7 @@ The sequence follows the order the evidence supports.
 
 The first image should be a small original, purpose-built, permissively licensed test provider, not a CRT. A CRT brings initialization, TLS, heap, locale and stream dependencies that would hide the binding and identity defects this slice exists to expose. The RTP.2 candidates are rejected or deferred and are not used to justify a framework.
 
-**Proposed fixture: `provider-pair`.** Two SDK-free assembly sources under `tests/fixtures/`, Forge-authored under the project license, built by the existing generator, which already links DLLs with `lld-link`. [Fixture generator](../tests/fixtures/generate.py) The fixture is a proposal. It is not authored in this change.
+**Proposed fixture: `provider-pair`.** Two SDK-free assembly sources under `tests/fixtures/`, Forge-authored under the project license, built by the existing generator, which already links DLLs with `lld-link`. [Fixture generator](../tests/fixtures/generate.py) RTP.4a.0 authored the fixture and captured its Windows and Wine references. Its sources, its exact exit statuses and output, and its retained results are authoritative where they refine the outline below. In particular, the application writes its observations before each check decides the exit status, and its controls include a function-address decoy. Forge support remains pending. [Application](../tests/fixtures/provider-app.s) · [Provider](../tests/fixtures/provider.s) · [Reference qualification](research/multi-image-reference-qualification.md)
 
 | Element | Content |
 | --- | --- |
@@ -960,14 +962,14 @@ The address checks precede the first write, so an unrelocated pointer is detecte
 **Negative controls.**
 
 - A conflicting-base provider with stripped relocations. It cannot be placed. Forge must reject the composition before publication. The references record the loader's refusal.
-- A sensitivity control: a provider whose `provider_total_ref` refers to a private decoy object. It must fail step 1 with that step's exit code on Windows, on Wine and through Forge. This shows the pointer check discriminates.
+- A sensitivity control: a provider whose `provider_total_ref` refers to a private decoy object. It must fail step 1 with that step's exit code on Windows, on Wine and through Forge. This shows the pointer check discriminates. A second sensitivity control returns another valid provider function from `provider_self` and must fail step 2 with that step's exit code.
 - A provider without a required export.
 - An ARM64 provider.
 - A provider with an entry point, a TLS directory or an import, none of which the first slice admits.
 - A slot whose backing a writable guest mapping aliases.
 - A late registration failure followed by a successful retry on the same process handle.
 
-Each Forge negative control must fail before publication, or leave the process `Created`, with a diagnostic that identifies the image and slot.
+The two sensitivity controls differ from the others. Each is a structurally valid guest program inside the admitted profile. Forge must translate and execute it, and it must report its intended behavioral failure through its own exit status. A translation or registration rejection of a sensitivity control is a defect, not a pass. Every other control is an admission or registration rejection control: it must fail before publication, or leave the process `Created`, with a diagnostic that identifies the image and slot. A late registration failure followed by a successful retry belongs to this second kind.
 
 **Excluded from the first slice.** DLL entry points and attach or detach roots. Loader-controlled termination procedures. TLS. Provider imports and transitive providers. Cross-image callbacks and indirect cross-image calls. Forwarders, ordinal-only imports and API sets. Any CRT. Any provider selection input: the pair is located by the existing dependency inspection.
 
@@ -1092,7 +1094,7 @@ The foundational sequence is preserved: **MEM.1b → MEM.2a → MEM.2b → MEM.3
 **Proposed provider sequence.**
 
 1. Finalize and approve RTP.3.
-2. Prepare the `provider-pair` fixture and capture independent Windows and Wine references. Reference-only.
+2. Prepare the `provider-pair` fixture and capture independent Windows and Wine references. Reference-only. Done by RTP.4a.0. [Report](research/multi-image-reference-qualification.md)
 3. Complete the existing memory prerequisites.
 4. Specify the bounded RTP.4a implementation.
 5. Implement and qualify the first EXE-plus-DLL composition.

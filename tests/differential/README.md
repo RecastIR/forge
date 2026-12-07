@@ -143,6 +143,51 @@ The existing `windows-fixtures` job on native Linux amd64 builds both configurat
 
 Linux amd64 CI is the canonical Wine environment. Apple Silicon results record the ARM64 Docker host separately. The image disables Rosetta AVX advertisement because the emulator can otherwise abort while restoring Wine's breakpoint signal context. On an Apple Silicon Docker Desktop host with Rosetta enabled, Wine returned AH = 0x47 for byte 0xff + 1 followed by SETO and LAHF. The defined AF bit makes the architectural result 0x57. These fixtures reject that reference during capture. Use the canonical amd64 producer or its validated artifacts if this mismatch occurs. Wine implements Windows APIs with its own loader and runtime. Equivalence with native Windows requires separate evidence and backend provenance.
 
+## Provider-pair multi-image reference
+
+`provider-app.exe` and `ForgeProvider.dll` are the first multi-image reference fixture. The application is fixed at the provider's preferred base, so the loader must rebase the provider. The [qualification report](../../docs/research/multi-image-reference-qualification.md) specifies the contract, the controls and the retained results. This section covers running it.
+
+The generator links the pair and five provider controls into the fixture directory and writes `provider-pair.json`. That file holds the llvm-readobj facts the harness needs: digests, export RVAs, the relocated pointer and the import slots. Generation fails if the linked shape no longer matches the contract. The `provider_pair_shape` CTest checks that the oracle rejects each deliberate defect. [Sources and shape oracle](../fixtures/provider_pair.py)
+
+In CI, `macos-dev` packages the files with the other [executable inputs](reference/executable-inputs.txt). The `provider_pair` stage of `windows-integer-reference` and of `windows-executable-reference` runs [the harness](reference/provider_pair.py) against them. For each case, the harness stages the application beside one provider renamed `ForgeProvider.dll`, runs it, and runs it again under a loader observer: Windows debug events, or Wine's `loaddll` trace. It relates the addresses within each run and compares the outcome with the [checked-in contract](reference/provider-pair.json).
+
+Each run is classified from its own raw streams, and the receipt keeps both streams losslessly up to the 1 MiB protocol stream limit (ASCII as text, anything else as base64). A run whose stream exceeds the limit is incomplete.
+
+- **Outcome.** A run has a confirmed outcome only when its observer reported one. On Windows that is the process exit status. On Wine it is either the fixture's exit status, which the capture parent reports only after its loader breakpoint (`exit`), or the parent's own pre-entry report, `missing Windows runtime dependency (0x…)` or `Windows loader startup failure (0x…)`, as its last line before it exits 1 without a readiness record (`loader`). Wine's debug-channel lines are set aside first. A timeout, a debugger or capture-parent failure, or status-looking text anywhere else is `incomplete`.
+- **Fixture output.** Every `provider-pair/1` record is found wherever it appears, including among backend diagnostics. A marker that does not begin a complete record, or a stream that ends partway through one, is a malformed record, never absent output.
+- **Requirements.** One behavioral requirement applies to each run independently, so a correct plain run never conceals the loader run, and the loader run needs no rule of its own beyond its extra observation. For each of the three behavioral cases it needs an `exit` outcome, the case's exact status, and exactly the case's fixture records in order, with nothing else: the address record, then a storage record for the positive case only. The positive case needs shared storage of sum 42 and direct read 42, and a decoy needs none. It needs the application at its fixed base, the four provider-base derivations in agreement, a provider base that differs from the preferred base and is 64 KiB aligned, disjoint image ranges, and the identity relations the case defines: the positive case keeps both, and each decoy breaks exactly one. A run's standard error must be empty, except that Wine's loader run carries the `loaddll` trace there. The loader run also needs its own reported addresses to equal the module bases that its loader records give. Addresses are never compared between runs. The requirements read each run's complete record before the contract projection drops anything, so the checked-in contract format is unchanged. The three structural controls need, in each run independently, a confirmed outcome, a status other than 0 or any status the application defines (10, 11, 12, 13, 20 and 42), and no fixture record. Diagnostics alone, such as Wine's stub report for the missing export, are allowed.
+
+`--capture` skips only the comparison with the checked-in contract. A violated requirement, in either run, still fails, after the receipt is written as a diagnostic.
+
+To reproduce a capture, generate the fixtures with LLVM 23.1.5 and write a checksum manifest for the eight files.
+
+```sh
+python3 -B tests/fixtures/generate.py build/provider-pair --mc "$LLVM/bin/llvm-mc" \
+  --link "$LLVM/bin/lld-link" --dlltool "$LLVM/bin/llvm-dlltool" --clang "$LLVM/bin/clang" \
+  --readobj "$LLVM/bin/llvm-readobj"
+mkdir build/provider-pair-inputs
+grep '^provider-\|^ForgeProvider' tests/differential/reference/executable-inputs.txt |
+  while read -r name; do cp "build/provider-pair/$name" build/provider-pair-inputs/; done
+(cd build/provider-pair-inputs && names=$(ls | LC_ALL=C sort) && shasum -a 256 $names > SHA256SUMS)
+export PE_MANIFEST_SHA256=$(shasum -a 256 build/provider-pair-inputs/SHA256SUMS | cut -d' ' -f1)
+```
+
+On Windows x64 with Python 3.9 or newer, copy the input directory, set `PE_MANIFEST_SHA256` to the same digest and run `python -B tests\differential\reference\provider_pair.py build\provider-pair-inputs observations`. Under the pinned Wine image, on Linux amd64:
+
+```sh
+make provision-fixtures
+image=$(python3 -B tests/differential/fixture_images.py --id reference)
+install -d -m 1777 build/provider-pair-wine
+docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
+  --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e PE_MANIFEST_SHA256 \
+  -e FORGE_REFERENCE_IMAGE="$image" -v "$PWD/build/provider-pair-inputs:/input:ro" \
+  -v "$PWD/tests/differential/reference:/suite:ro" -v "$PWD/build/provider-pair-wine:/observations" \
+  --entrypoint /bin/sh "$image" -ec '/usr/lib/wine/wineserver64 -p; "$FORGE_WINE" cmd /c ver >/dev/null
+    python3 -B /suite/provider_pair.py /input /observations'
+```
+
+Add `--capture` to record observations without comparing them to the checked-in contract. The fixture requirements are still checked. A capture is evidence about the exact producer bytes it names. It does not qualify Forge. `test_provider_pair.py` runs the complete harness, `--capture` path included, against a scripted Wine capture parent, and needs neither Windows nor Wine.
+
 ## Related Forge tests
 
 The initial suite produced seven Debug and seven Release PEs with byte-identical clean rebuilds for each configuration. Native Forge inspection identified all fourteen as AMD64 PE32+ executables importing `KERNEL32.dll` and `msvcrt.dll`. On macOS, Forge reports `DLL_NOT_FOUND` for `msvcrt.dll` when inspecting without Windows DLL search paths. Release disassembly confirmed recursive calls, stack-passed arguments, stack-to-heap copies, and indirect virtual dispatch.
@@ -296,15 +341,15 @@ PRs into `main` and pushes to `main` start runner selection, Linux quality and t
 | `macos-dev` and `macos-sanitize` | Each runs its full CTest suite with outbound networking disabled, checks the mandatory JUnit oracles, and publishes the tested Forge executable and both contract helpers with their SHA-256 digests. Dev then runs Release and the negatives. Sanitize runs Debug independently. The differential stages reuse the tested tools and provisioned LLVM on their native runners. |
 | `macos-presets` | Runs macOS-owned clang-tidy, builds Release and both Xcode configurations, runs their CLI smoke tests with fixture setup, and checks the build layout. |
 | `windows-fixtures` | On Linux amd64, builds each Windows configuration twice, checks PE reproducibility, captures Wine behavior and tests the capture boundaries. Publishes the exports and references together. |
-| `windows-integer-reference` | On Windows Server 2022, runs the producer’s CMP16mi and prefixed-NOP PEs and the noninteractive legacy CRT application-type probes. Verifies the application-type PE hashes against the producer manifest and records the system CRT identity, exit status and stream bytes. |
+| `windows-integer-reference` | On Windows Server 2022, runs the producer’s CMP16mi and prefixed-NOP PEs and the noninteractive legacy CRT application-type probes. Verifies the application-type PE hashes against the producer manifest and records the system CRT identity, exit status and stream bytes. Runs the [provider-pair composition and its controls](#provider-pair-multi-image-reference) last. |
 | `legacy-windows-capture` | macOS selects CRT and VirtualQuery captures before native tests, then packages each selected PE set even after a later native test failure. Independent Windows Server 2022 steps verify the producer digests, check the x64 SDK layout and upload available observations after comparison failures. |
 | `wine-query-capture` | Runs the same VirtualQuery input bundle on native Linux amd64 with pinned Wine 8. The gate requires each selected observer and its job to succeed. |
 | `critical-section-windows`, `critical-section-wine` | Windows Server 2022 builds and runs the SDK lifecycle probe. Pinned Wine checks the producer's SHA-256 and runs the same PE even if the Windows comparison fails. Its capture helper records the full 32-bit guest exit code. The gate requires both observations to pass. |
 | `dynamic-tls-windows`, `dynamic-tls-wine` | Windows Server 2022 builds the CRT-free SDK oracle with the MSVC and SDK versions pinned in the workflow. Both backends execute the same verified PE and compare full exit status and LastError against the Windows baseline with two explicit Wine exhaustion overrides. The gate requires both jobs. The packaged executable jobs run the focused fixture PEs on Windows and Wine. |
-| `windows-executable-reference` | Verifies the complete [standalone input manifest](reference/executable-inputs.txt) and its macOS producer digest. After input and image verification, runs all four pinned Wine comparisons on Linux amd64, records each outcome, and uploads available CRT observations even if a comparison fails. |
+| `windows-executable-reference` | Verifies the complete [standalone input manifest](reference/executable-inputs.txt) and its macOS producer digest. After input and image verification, runs all five pinned Wine comparisons on Linux amd64, records each outcome, and uploads available CRT and provider-pair observations even if a comparison fails. |
 | `regression-gate` | Requires each mandatory job and stage. Independently checks all three suite inventories, producer digests, IR and saved native observations against the validated Windows inputs. |
 
-The gate requires the Wine stages `matherr_wine`, `executable_reference`, `crt_abort`, `crt_streams`, and `crt_vfprintf` to succeed. It also requires the Windows math-error oracle stage `oracle`, the Windows `math_registration` stage, and the `amsg_exit` stage. The fatal CRT stage verifies the original executable probes and full error-ID sweep against the historical Windows summary and publishes only structured evidence. Retrieve `executable-reference-inputs` from the run to inspect the full PE set and its checksums.
+The gate requires the Wine stages `matherr_wine`, `executable_reference`, `crt_abort`, `crt_streams`, `crt_vfprintf` and `provider_pair` to succeed. It also requires the Windows math-error oracle stage `oracle`, the Windows `math_registration`, `amsg_exit` and `provider_pair` stages. The fatal CRT stage verifies the original executable probes and full error-ID sweep against the historical Windows summary and publishes only structured evidence. Retrieve `executable-reference-inputs` from the run to inspect the full PE set and its checksums.
 
 The gate independently verifies the combined preset outcomes, macOS analysis inventory and native CTest producer receipts. The gate uses each stage's artifact ID from the producer's job outputs. Every suite records the workflow run, producing attempt, checked-out revision, Windows input artifact ID and tool digests. Each positive case and native variant must match its own configuration's run ID. The gate checks the expected suite index against the result files, reopens both IR variants and their saved streams, and requires every discovered negative test to have one passing result. Reference-only and blocked cases still require validated inputs and their expected classification.
 

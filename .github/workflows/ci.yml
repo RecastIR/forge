@@ -753,6 +753,8 @@ jobs:
           echo "virtual_protect=success" >> "$GITHUB_OUTPUT"
           python -B tests/integration/test_executable.py windows-startup build/fixtures/windows-x64
           echo "startup=success" >> "$GITHUB_OUTPUT"
+          python -B tests/differential/reference/provider_pair.py executables windows-crt-evidence/provider-pair
+          echo "provider_pair=success" >> "$GITHUB_OUTPUT"
         env:
           PE_MANIFEST_SHA256: ${{ needs.macos-dev.outputs.executable_inputs_sha256 }}
           AMSG_OBSERVER_SHA256: ${{ needs.windows-fixtures.outputs.amsg_observer_sha256 }}
@@ -837,11 +839,11 @@ jobs:
           install -d -m 1777 "$RUNNER_TEMP/stream-observations"
           status=0
           ./tools/test-forge.sh --executable-reference || status=1
-          for suite in crt_abort crt_streams crt_vfprintf; do
+          for suite in crt_abort crt_streams crt_vfprintf provider_pair; do
             outcome=success
             docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
               --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e PE_MANIFEST_SHA256 \
-              -e FORGE_REFERENCE_IMAGE="$image" -e GITHUB_RUN_ID \
+              -e FORGE_REFERENCE_IMAGE="$image" -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA \
               -v "$PWD/build/dev/fixtures/Debug:/input:ro" -v "$PWD/tests/differential/reference:/suite:ro" \
               -v "$RUNNER_TEMP/stream-observations:/observations" \
               --entrypoint /bin/sh "$image" -ec '
@@ -863,6 +865,7 @@ jobs:
             ${{ runner.temp }}/stream-observations/puts-*
             ${{ runner.temp }}/stream-observations/vfprintf-*
             ${{ runner.temp }}/stream-observations/abort-observations
+            ${{ runner.temp }}/stream-observations/provider-pair-*
           if-no-files-found: warn
 
   regression-gate:
