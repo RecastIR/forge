@@ -1,0 +1,267 @@
+# FS.1 qualification package
+
+This package supports the [filesystem architecture recommendation](../guest-filesystem-architecture.md).
+It contains native reference/capability fixtures and a separate executable
+candidate model. None of these programs links Forge or admits a new guest API.
+
+The source audit baseline is
+`34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f`. Each retained capture names its own
+committed producer revision and SHA-256 scope. The audit baseline and capture
+revision have different meanings; later captures do not silently advance the
+source audit.
+
+## Files and authority
+
+| File | Purpose |
+| --- | --- |
+| [windows.cpp](windows.cpp) | Native Windows x64 / local NTFS reference behavior, using wide Win32 APIs |
+| [windows-reference.md](windows-reference.md) | Windows fixture contracts, source references, error-state rules and limits |
+| [posix.cpp](posix.cpp) | Darwin ARM64 host capabilities; Linux execution is portability evidence only |
+| [host-paths.md](host-paths.md) | Host mechanism scope, references, cleanup and profile considerations |
+| [path-corpus.json](path-corpus.json) | Proposed parser examples, explicitly unexecuted against a production guest parser |
+| [model.go](model.go) | Bounded logical acquisition, publication, effect, cleanup and retirement schedules |
+| [capture/main.go](capture/main.go) | Go orchestration, compiler/execution records, source checks and failure preservation |
+| [revision.py](revision.py) | Thin bridge to the repository's shared `evidence_revisions.History` |
+| [validate.py](validate.py) | Typed semantic predicates, historical integrity, applicability and corruption controls |
+
+The new orchestration and model use only the Go standard library. They are
+standalone research executables: `go run path/to/file.go` does not enter the
+`tools/` module or change its pinned toolchain. Local development used Go
+1.26.5; every capture records the actual compiler. The existing
+[`evidence_revisions.py`](../evidence_revisions.py) remains the authority for
+reading committed objects, ancestry, missing history and applicability. Its
+Python implementation is reused rather than translated into a second Go revision
+implementation. The CMake/performance-specific helpers under
+`tools/internal/research` do not supply these native filesystem predicates and
+are not imported across their module's `internal` boundary.
+
+## Scenario scope and semantic predicates
+
+| Family | Native Windows observation | Native Darwin/POSIX observation | Model |
+| --- | --- | --- | --- |
+| FS-Q01 | All five dispositions with present/absent target; documented success error state; sharing rejection before truncation | Exclusive create failure; missing open; nondestructive acquisition followed by truncation; creation survives closing unpublished descriptor | Committed creation/truncation survives failed publication |
+| FS-Q02 | Independent opens and duplicate positions; same filesystem identity; surviving duplicate | Shared offset/status flags through `dup`, independent open state, surviving descriptor | Two entries share one open; a separate open has its own position |
+| FS-Q03 | Both sharing directions; original/duplicate close transitions; metadata-only characterization | No Windows sharing emulation is claimed | Eight nonempty R/W/D access/share tuples; pending acquisition reserves sharing |
+| FS-Q04 | Hard links, rename/replacement, classic deletion and delete-on-close with duplicates/independent opens | `fstat` identity retained through rename/replacement/unlink; new name binds a new object | Namespace replacement before the mediated destructive commit; native-ID/slot incarnation reuse |
+| FS-Q05 | Ordinary/extended spellings, per-directory case configuration, NFC/NFD names, raw UTF-16 characterization | Case/Unicode lookup versus exclusive creation, raw directory names, invalid UTF-8, no-follow behavior, retained directory after rename | No guest path parser or confinement model |
+| FS-Q06 | Zero operations, short read, EOF, seek above 4 GiB without growth, negative seek, truncate, append, flush, denied reduced-rights write | Zero/EOF/short operations, sparse-offset transfer, truncate without moving position, sequential append, flush, controlled partial write then EFBIG | Position ownership; committed effect and guest delivery are different states |
+| FS-Q07 | No undefined concurrent close/use experiment | No claim that POSIX calls qualify Forge publication | Twenty-one deterministic schedules described below |
+| FS-Q08 | Sharing rejection in a separate process; duplicate-close transitions; process retirement releases native opens | Advisory lock blocks a cooperating lock request but does not stop an unrelated native open/write | Separate source/target process admission for duplication |
+
+All predicates inspect results rather than trusting a printed `passed` field.
+Windows errors are captured immediately; an error after success is asserted only
+for `CREATE_ALWAYS`/`OPEN_ALWAYS`, where the API defines it. Other successful
+Win32 errors are `null`. Failed transfer counts that this fixture does not claim
+as defined are also `null`. POSIX failures record `-1` and immediate `errno`;
+successful calls record `error: null`.
+
+The identity predicates compare scoped relations: alias and retained-handle
+identities must agree, while concurrently pinned replacement objects must differ.
+They never require particular device/inode/file-ID numbers. Windows identities
+must agree with the captured volume serial. After complete destruction and
+recreation, an identifier is allowed to be reused. No timestamp equality or
+durability outcome is inferred from a successful flush syscall.
+
+The case and Unicode probes are **characterization**. Their lookup, exclusive
+creation, object identity and directory-name observations must agree, but the
+validator accepts both admitted host equivalence modes. The Windows fixture
+uses a named local NTFS profile and checks per-directory case flags against its
+lookup observation when the query succeeds. Windows metadata-only zero-share
+cases are separately characterized as success or sharing violation, not forced
+through the nonempty R/W/D model. An unavailable case-configuration query remains
+recorded, not invented.
+
+Raw integer file descriptors may vary. Numeric fields remain integers rather
+than floats or booleans; raw and normalized JSON are compared recursively with
+type identity. Unknown fields do not become qualified behavior merely because
+the known predicates pass.
+
+## The logical model
+
+The model has separate state for an object incarnation, open instance, live
+handle bindings, pending acquisition/publication, admitted operation, temporary
+storage pin, process admission, semantic cleanup and final native destruction.
+Its trace records every state transition and counter. The validator checks
+transitions independently, exact scenario inventories and complete bounded
+schedule permutations.
+
+| Schedule group | Count | Checked relationship |
+| --- | ---: | --- |
+| Duplicate publication / source close / target retirement | 6 | A reservation protects pending publication from source-close cleanup; target retirement can still reject it; every reservation settles once |
+| Admitted operation completion / close / process retirement | 6 | Already committed bytes survive; guest delivery occurs only while the target remains admitted; native ownership outlives completion retention |
+| Create or truncate followed by slot failure or retirement | 4 | Failed publication releases internal ownership while preserving committed name/size effects |
+| Name replaced before destructive commit | 1 | A cooperative namespace incarnation mismatch aborts without truncating either object |
+| Storage retained after last close | 1 | Semantic cleanup can precede storage reclamation; storage alone cannot reserve a duplicate |
+| Independent opens versus duplicate position | 1 | Same object identity does not collapse open-instance position state |
+| Pending open blocks conflicting admission | 1 | Pending sharing state is visible to the next admission and disappears after one-shot abort |
+| Native identifier and handle-slot reuse | 1 | A retained binding's old generation cannot resolve to the new object incarnation |
+
+This is an executable transition model, not exhaustive verification of an
+implementation or arbitrary thread schedules. Transitions are sequential model
+steps; the native probes use their own deterministic child-process handshakes.
+
+The modeled native write **commits before** any close/completion/retirement
+permutation. Once live handles and pending acquisitions reach zero, the model
+claims semantic cleanup; admitted completion/storage retention can keep the
+native owner alive. It does not establish that releasing sharing while an
+operation still has uncommitted native effects is correct. That family-specific
+boundary belongs to IO.1b/IO.2a and future production qualification. The model
+does not exercise undefined Windows use of a handle after concurrent close.
+
+The generation example concerns the identity token retained by an admitted
+lookup. It does not claim that an arbitrary stale raw Windows `HANDLE` value
+can never numerically equal a later valid handle, and it does not prescribe the
+guest-value allocator. Generation exhaustion and the public token representation
+remain production decisions. `close(number)` in the model is a scheduled close
+of a currently owned binding, not a qualified stale-handle API implementation.
+
+Likewise, a modeled new-open reservation begins with an already identified
+object and candidate owner. The model does not exercise the host path traversal,
+native nondestructive discovery, resource-exhaustion failure or descriptor
+cleanup needed before that boundary. Namespace replacement is mediated inside
+one model domain. It does not prove atomicity against an uncooperative native
+rename between revalidation and a syscall.
+
+## Capture from a committed producer
+
+Run commands from the repository root. Choose a **new** output directory for
+every attempt; the driver refuses to overwrite an earlier receipt. The parent
+directory must exist. Use the exact producer SHA, not a moving branch name.
+Capture refuses changed producer files both before and after execution.
+
+```sh
+FS_REVISION="$(git rev-parse HEAD)"
+go run docs/research/guest-filesystem-qualification/capture/main.go \
+  --kind model --platform model --expected-revision "$FS_REVISION" \
+  --output /tmp/forge-fs-model-capture --go /absolute/path/to/go
+```
+
+Use a real Go compiler: a program named `go` can also be the GNU Go game on some
+Linux development hosts. The committed-source scope includes `model.go` or the
+selected native fixture, the capture driver, revision bridge, semantic validator
+and shared evidence helper. Documentation and receipts are outside producer
+scope. A changed producer requires a new capture or an explicit changed-source
+applicability result; historical receipts remain unchanged.
+
+On Darwin ARM64, put the fixture's temporary directory on the filesystem being
+investigated. For example, a separately prepared APFS case-sensitive volume and
+the default APFS volume require separate captures:
+
+```sh
+go run docs/research/guest-filesystem-qualification/capture/main.go \
+  --kind native --platform darwin --expected-revision "$FS_REVISION" \
+  --output /tmp/forge-fs-apfs-capture --cxx clang++ \
+  --parent /Volumes/FSResearch
+```
+
+The driver checks native ARM64, captures `sw_vers`, the SDK version, compiler
+invocation, fixture environment and actual `fstatfs` type. The profile label is
+descriptive only: APFS case behavior comes from the fixture, not a volume name.
+An APFS-CS disk-image setup recipe should retain its creation/mount command and
+cleanup result with the capture context. A root-directory mapping is not a
+confinement test.
+
+In a Windows x64 native MSVC developer shell:
+
+```powershell
+$fsRevision = git rev-parse HEAD
+go run docs/research/guest-filesystem-qualification/capture/main.go `
+  --kind native --platform windows --expected-revision $fsRevision `
+  --output C:\fs-research-capture --cxx cl --python python
+```
+
+The Windows probe uses an isolated directory under the native temporary path;
+the receipt must show local fixed NTFS. Configure the shell's temporary
+directory if needed. MSVC identity, Windows build, SDK/toolset variables, volume
+configuration, immediate errors and child results are retained. No Wine run
+qualifies the native Windows profile.
+
+A Linux portability run uses `--platform linux --cxx g++`. It cannot satisfy
+either Darwin gate. Add `--sanitize` only for a POSIX fixture; the driver records
+`ASAN_OPTIONS`/`UBSAN_OPTIONS`. This instruments the standalone probe and its
+executed paths, not Forge or system libraries. If leak detection is disabled
+for a particular environment, record the reason and do not claim a leak check.
+
+Compilation and execution have bounded timeouts. Failed compilations, failed
+execution, semantic rejection and source-identity rejection retain their command
+output and `receipt.json`. A successful native execution with any stderr is
+rejected, including RAII cleanup diagnostics or sanitizer errors. Fixture
+processes have their own bounded cleanup/child protocol; the driver timeout is a
+second failure boundary, not proof that a forcibly terminated process completed
+its cleanup.
+
+Keep `receipt.json` and `raw.json` in retained text evidence. Executable hashes
+identify binaries produced during a run; absent binaries are not independently
+rehashable. Do not commit generated executables or object files. Offline
+consistency is not execution authentication.
+
+## Validation and controls
+
+```sh
+python3 docs/research/guest-filesystem-qualification/validate.py historical \
+  --evidence docs/research/guest-filesystem-qualification/evidence --self-check
+python3 docs/research/guest-filesystem-qualification/validate.py applicability \
+  --evidence docs/research/guest-filesystem-qualification/evidence --target HEAD
+```
+
+`historical` checks raw/normalized equality, source hashes against the capture
+revision's Git objects, ancestry from the audit baseline, command outcomes,
+source identity before/after execution and semantic predicates. It also checks
+that kind/platform and host/fixture architecture agree; the recorded build uses
+the selected fixture and produces the binary actually executed; and a sanitizer
+claim carries ASan/UBSan, nonrecovering checks and frame pointers in the compiler
+arguments. Ordinary profiles cannot acquire a sanitizer label without those
+flags. The executable digest must be well formed; without retained binary bytes,
+that check does not authenticate the execution. Four receipt-level negative
+controls reject a false sanitizer label, a different executed target, a changed
+fixture architecture and a malformed binary digest. A retained
+failed run stays failed even when its historical integrity check passes.
+`applicability` compares only recorded source identities with the target; it
+does not compare host conditions, toolchains, performance or semantic equivalence.
+Missing history is exit 2; fetch the named commit or use `--history` with a full
+clone. No working-tree file is substituted for a missing historical object.
+
+Add `--require-native` to require all three successful reference profiles:
+Windows x64/local NTFS, native Darwin ARM64/APFS case-insensitive, and native
+Darwin ARM64/APFS case-sensitive. All are selected from actual observations.
+A passing model or Linux portability run cannot satisfy these gates. A native
+profile's availability also does not qualify a future Forge implementation.
+
+For focused development before capture:
+
+```sh
+go run docs/research/guest-filesystem-qualification/model.go > /tmp/fs-model.json
+python3 docs/research/guest-filesystem-qualification/validate.py raw \
+  --file /tmp/fs-model.json --platform model --self-check
+```
+
+`--self-check` changes raw and normalized views **together**, preserving their
+agreement so only semantic predicates reject the corruption. Controls include
+one-way sharing, publication after cutoff, lost committed effects, duplicate
+position divergence, incarnation confusion, missing pending authority, premature
+or repeated native close, changed truncate position, incorrect successful
+`GetLastError`, lost partial bytes and integer/boolean/float substitutions. A
+separate control checks a normalized-only mismatch. These are semantic
+corruption checks, not assertions that every possible false observation is
+detectable.
+
+Positive controls consistently renumber native identities and admit coherent
+host case/Unicode equivalence variants. Values that are deliberately
+characterized, such as metadata-only sharing or `F_FULLFSYNC` result on a
+particular filesystem, are not strengthened into unobserved compatibility
+claims. The raw capture and the report determine their interpretation.
+
+## Remaining qualification boundaries
+
+The main report records run-specific evidence and gaps. This package alone does
+not qualify production path parsing, namespace race confinement, Windows ACLs,
+general cross-Forge-process sharing, arbitrary native interference, concurrent
+append atomicity, asynchronous buffers, mapped-file truncation, CRT `FILE*`,
+concurrent close/use, error-injection publication ordering or crash durability.
+Those require the corresponding IO.2a decision and IO.2b consumer plan.
+
+Memory/resource review follows the same boundary: native fixture owners are
+move-only RAII handles/descriptors, child processes have bounded handshakes, and
+the model uses live Go objects without freed-memory access. Model counters prove
+the modeled one-shot transitions only. Instrumented native paths and any
+unavailable native profiles must be reported individually.
