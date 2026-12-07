@@ -919,14 +919,14 @@ namespace {
         // contract. A smaller power of two is contradicted the same way.
         DeclaredImage contradicted(shifted, 0);
 
-        for (const uint64_t alignment : {2, 8, 16}) {
+        for (const auto alignment : std::to_array<uint64_t>({2, 8, 16})) {
             rejected(contradicted, source(shifted, alignment, &contradicted.claim));
         }
 
         // A declaration that is not a power of two is invalid at any start.
         DeclaredImage satisfied(shifted, 1);
 
-        for (const uint64_t alignment : {0, 3, 24}) {
+        for (const auto alignment : std::to_array<uint64_t>({0, 3, 24})) {
             rejected(contradicted, source(shifted, alignment, &contradicted.claim));
             rejected(satisfied, source(aligned, alignment, &satisfied.claim));
         }
