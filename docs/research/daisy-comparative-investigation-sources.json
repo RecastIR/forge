@@ -1,0 +1,1253 @@
+{
+  "kind": "source-inspection-inventory",
+  "task": "COMP.1",
+  "research_date": "2026-12-07",
+  "research_timezone": "America/New_York",
+  "scope": "Source identities only; no translation or behavioral execution receipt. Report references define the inspected portions. Historical records retain their own revisions; file/revision identities may repeat the same path at different commits.",
+  "host": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "git": "git version 2.56.1"
+  },
+  "projects": [
+    {
+      "repository": "RecastIR/forge",
+      "revision": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "git_blob": "dfbe9e975a35966e8b45cdc5021dc2e9914eee85",
+          "sha256": "d5e034ebf1793bc178e27d7cc74161ebdd0404daacd57d709e413a980345ad6d",
+          "lines": 951
+        },
+        {
+          "path": "LICENSE",
+          "git_blob": "f0061c0d17421bf1083009b7dba05895f9a46855",
+          "sha256": "225105920d56adc0fbdd8d9d625b63d9e8244eab4979b644a7cee1ed78921d37",
+          "lines": 217
+        },
+        {
+          "path": "README.md",
+          "git_blob": "e9b2137d083c90ea64014cef53fca2bcca80eaa7",
+          "sha256": "17b388061d20142fa388b1c2c48fd1b85a0a6fb59f88dc44ba7b11b994831a1a",
+          "lines": 86
+        },
+        {
+          "path": "compiler/src/output/executable.cpp",
+          "git_blob": "418071717b8ff60d01d652723fd7f14239491813",
+          "sha256": "65cf057a4126c1b18cc93d2bb3cf9791f491bbe1083baf0071680b2cd835b52f",
+          "lines": 219
+        },
+        {
+          "path": "docs/building.md",
+          "git_blob": "574c6a3ef6ab7d48da86be2e80e2a2e7d125f062",
+          "sha256": "e38f68f77c393d8134dab86ceacdcec9dc6de673f0c0292e67645baaf1222ebc",
+          "lines": 200
+        },
+        {
+          "path": "docs/design-guide.md",
+          "git_blob": "7dd1bcb8e529f5f729a0ec3d481ef29d7d7fb7dd",
+          "sha256": "05dbfb3cfe91819195db666405a4a461b0cbc14af7ad82c3746fa63425aff347",
+          "lines": 141
+        },
+        {
+          "path": "docs/diagnostics.md",
+          "git_blob": "507f591b17db8afc4b6eefff4e7e47dd0bcc2351",
+          "sha256": "9f8c4866e0d5944d80b838bcaa417106101105fc4a0ee32a8256bbfba6199d60",
+          "lines": 111
+        },
+        {
+          "path": "docs/guest-memory-architecture.md",
+          "git_blob": "4ca74e4a7060fb4c67734c32a37533d255685398",
+          "sha256": "60689064d5c93288450b4ea8e577fc9747e7954deb6a566b4b7dbbdd931a4a4b",
+          "lines": 1605
+        },
+        {
+          "path": "docs/licensing.md",
+          "git_blob": "a6ba5693ab1260a9c82adab8e7c178213533dbd5",
+          "sha256": "7b4a9b968b178be67fb9a2b5279037ab209d1c9f5f095a26c8d8787606b721b3",
+          "lines": 96
+        },
+        {
+          "path": "docs/lifting.md",
+          "git_blob": "7e9d68423e7935ce3b053e440cfdac22f950748e",
+          "sha256": "cb182d964080096db21412673a74b9bf7c0bc0a45b95c792f528204500321537",
+          "lines": 187
+        },
+        {
+          "path": "docs/program-architecture.md",
+          "git_blob": "9548d8ebd457336da23f6c53eadd313a13682a38",
+          "sha256": "7ac5e29bae1e554b37a596b7a52d6167668f2cb63818d94e6f87495d2834d9d6",
+          "lines": 582
+        },
+        {
+          "path": "docs/research/backing-storage-measurements.md",
+          "git_blob": "f08cf2ae403d82d5e77c60ef489dcba26add8ef2",
+          "sha256": "5bec31a84824bce845f8280bba8a2c139772092cd55c328cc21df292d2908637",
+          "lines": 1004
+        },
+        {
+          "path": "docs/research/concurrent-guest-execution-research.md",
+          "git_blob": "f7228b42e224c1f6cfe3341960fec1cd39bdf4f0",
+          "sha256": "d880c155a8aa4c9456824bead30ab750b45be69ed162684f9ba6c439dc47c81c",
+          "lines": 929
+        },
+        {
+          "path": "docs/research/evidence-revisions.md",
+          "git_blob": "c2585cdbb078e0f0e4c15cfee5053b7a9ae973ac",
+          "sha256": "8f2d0d38ec67a521c41d6c44b2e5272c840e4efb6fdb160c39dfca1b7edf55eb",
+          "lines": 100
+        },
+        {
+          "path": "docs/research/guest-architecture-extensibility.md",
+          "git_blob": "0490b400d1304df95de5e2128d85eed1d85d0af9",
+          "sha256": "abbe75676b2a76b9dde37c55693a55132636902e2271423204e2a11e9c27ccee",
+          "lines": 362
+        },
+        {
+          "path": "docs/research/guest-execution-state-research.md",
+          "git_blob": "9a5bd45ee964bbc223a73c35d2855fef33c0c813",
+          "sha256": "0253a54c3a09b3052ff3573019f610aa9eb0b4d98c19cd3f9b0ead90175d6467",
+          "lines": 596
+        },
+        {
+          "path": "docs/research/managed-fault-effect-qualification.md",
+          "git_blob": "a09a9531319b4612f3f33ef1d74b90c43384de99",
+          "sha256": "41d90dbaf4682706255b28ff217a8f0333db5bf880f356f63f0ec3cdc3cb9d0d",
+          "lines": 238
+        },
+        {
+          "path": "docs/research/multi-image-reference-qualification.md",
+          "git_blob": "876ad433fba796d97faa7a99ebb11f7853b27dc1",
+          "sha256": "5aa9395c00279f323bcfb35dbc3548a604027e2dc2214ca1a45dfd09a34491d4",
+          "lines": 366
+        },
+        {
+          "path": "docs/runtime-architecture.md",
+          "git_blob": "67d48d1349834aaa5bbfdc057398d84ea6592b65",
+          "sha256": "3a7e147a22a4fa1f00dea64dda6b41549b709871d36619c2be061a2b5d0a58c9",
+          "lines": 666
+        },
+        {
+          "path": "docs/runtime-provider-architecture.md",
+          "git_blob": "a47f6371cf8d682fb406e49fb6416bb3aec21d49",
+          "sha256": "d7d5e0e5e51078fbcbbf119cacce3ad4671603546518b72cd112f5849c2ab43c",
+          "lines": 1146
+        },
+        {
+          "path": "docs/testing.md",
+          "git_blob": "bdb065675cfbf430eabc52cf090f687b86f6acdc",
+          "sha256": "cb00e756dbe0ba4525343824da02af5729e06296cb5bdbf3d02a9096d4076dfc",
+          "lines": 273
+        },
+        {
+          "path": "tests/differential/README.md",
+          "git_blob": "39b86936d38790c0a5a183d986d145a1e5acacf5",
+          "sha256": "7b53b7a36833c60871d0a0252e14afb9e5c7369094a1063a5f62050b693a80a0",
+          "lines": 395
+        }
+      ]
+    },
+    {
+      "repository": "nullmoth/daisy",
+      "revision": "886245e9339aed815387677f688b4e1a5dc1ec1a",
+      "files": [
+        {
+          "path": "DAISY.md",
+          "git_blob": "5050ccf678371b8cf4c2c363adb0d92263faa80f",
+          "sha256": "3d844982a620f526b798e95e424f88ade8ea5bd90f38189870695b43e0dd8f10",
+          "lines": 201
+        },
+        {
+          "path": "LICENSE",
+          "git_blob": "f2575a258d86240add7334ca0d5c6fc961ea9a60",
+          "sha256": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+          "lines": 75
+        },
+        {
+          "path": "README.md",
+          "git_blob": "b43ca9239a9d7f44a8d54b4a2eaac9f4a5ea2e6f",
+          "sha256": "c430ae193b49c0e230443fd13824dfc2552cd1f2726ab3d0b016c83557e67b67",
+          "lines": 146
+        },
+        {
+          "path": "app/convert.sh",
+          "git_blob": "89b490edda84cfcfa926d55fdc70f87794b67267",
+          "sha256": "260592ca3b454267b1e0a834ad36f89cfee01fcd48d5da23bece81ba2500da65",
+          "lines": 388
+        },
+        {
+          "path": "docs/ARM64.md",
+          "git_blob": "0e0ceb4dabc82496a4c1c6ba2a919944e14fa759",
+          "sha256": "f9afb16a2ba870d94d8196eb0d21e41a19f8413ae96a56999e83f299afa75b37",
+          "lines": 205
+        },
+        {
+          "path": "pe2mac/lift_a64.py",
+          "git_blob": "8a4967656ffb7db80f642dbf8d37ec8685cc5b85",
+          "sha256": "127a6d579d3810ec14b921665628375f2fa6b3c3774028a69e0baa61f19e11d6",
+          "lines": 2402
+        },
+        {
+          "path": "pe2mac/rewrite.py",
+          "git_blob": "ae6c860b857a0f8e3481afa993eb4dd556a6d235",
+          "sha256": "b21ad21958509b0fd9f9f28dd5a24e6a1d08f39d35e1a5a57d8ce6327bb7450e",
+          "lines": 1035
+        },
+        {
+          "path": "runtime/arm64/glue.c",
+          "git_blob": "a823b2f6e4c2ceca91fd1252f5d82ce868e0c843",
+          "sha256": "12c2264e58feb49be873bdcee041aaa2856ca51a3d1edd17a18e95c2e2892c08",
+          "lines": 285
+        },
+        {
+          "path": "runtime/arm64/x86cpu.h",
+          "git_blob": "2acd6b0f5ce719acb074e034a337fddbe81dcee9",
+          "sha256": "1f631f5217b368d543d956473961c66151f3e350994dfd6d11831052979d7d17",
+          "lines": 353
+        },
+        {
+          "path": "runtime/client_misc.c",
+          "git_blob": "0c9aafbcc9c33a41b39d6b0c08b6d548dd961092",
+          "sha256": "321e9aafa9bee9b20b6416cddeec226330c87021ecb590d999933664e89b8298",
+          "lines": 262
+        },
+        {
+          "path": "runtime/crt32.c",
+          "git_blob": "db5924d45373fc21d7aea8838bac2a13880bf45a",
+          "sha256": "9e5624a75f8311f8f8b448f006a9eb506f9e99a8c2f24a25a23b6d34ae248000",
+          "lines": 1603
+        },
+        {
+          "path": "runtime/d3d9_draw.m",
+          "git_blob": "416f53d94c55274659cea45b53976b02598f349f",
+          "sha256": "b6fbc525f02faa1571860b9977e50086a88860a835cf74cb798b48ae81230c78",
+          "lines": 647
+        },
+        {
+          "path": "runtime/ddraw.m",
+          "git_blob": "b7725ba96409faef1d94f3f6ab067a61f565ac9d",
+          "sha256": "14e51851d3d14bfe0cc539c5feb16af11803c4cc1c0f974e002c15acc4db52e2",
+          "lines": 589
+        },
+        {
+          "path": "runtime/k32_core.c",
+          "git_blob": "2407819953dbdf9c57779bc670c4ebcf63b8328a",
+          "sha256": "897450140eca14e29147bcc2b7395e8691be4d118f1057e27b740d596eb285ab",
+          "lines": 932
+        },
+        {
+          "path": "runtime/k32_files.c",
+          "git_blob": "0facfb318ecce35e068d3a5f4a499c5477650fe9",
+          "sha256": "4ced2211a12c4a93d6154fed5db411b9342490c185a9207ecb635ff18cced4b4",
+          "lines": 492
+        },
+        {
+          "path": "runtime/loader.c",
+          "git_blob": "859c51049466bc7655fa09c5d08f5809bf0d596f",
+          "sha256": "0139cf3eedff5d92d293195c60b4dca6e93810974f98712457ebed9d8a249994",
+          "lines": 936
+        },
+        {
+          "path": "runtime/lowheap.c",
+          "git_blob": "114e219202cf9d752bdca7a9fe88c4f8ddfbb8f6",
+          "sha256": "140fd8232383812e484f81bc025f7244b235f1b818f6474ae59913ca3ee1db71",
+          "lines": 212
+        },
+        {
+          "path": "runtime/pe2.h",
+          "git_blob": "526257fc9889df7b49597b8a621eb465cd3b2baa",
+          "sha256": "767921a0cdb5bbed509211140983735ff157b1e9a51230a5df5dcc6ac91665b8",
+          "lines": 160
+        },
+        {
+          "path": "runtime/win_misc.c",
+          "git_blob": "5bd683f7699c43a8c01fbd4adc08d04dd211e08b",
+          "sha256": "e0760c7ce2190331a383d4f1e75279d7d3cdf51ba7e7cc1f907558dee27fb63e",
+          "lines": 576
+        },
+        {
+          "path": "runtime/xaudio32.c",
+          "git_blob": "6811141341de19ad05b90a52a8044cac329f2daf",
+          "sha256": "28f97c397bee977cc51ff19f1609471407610a8e643528b35de8f99235f5d8f8",
+          "lines": 389
+        },
+        {
+          "path": "tests/arm64/avx_e2e.c",
+          "git_blob": "19b69f03a39274d403962acd2f68ea50c0b33883",
+          "sha256": "9883cc75b8ebeba5f5ed11161e226f5606dab0684cef54ea835a061e531b3899",
+          "lines": 61
+        },
+        {
+          "path": "tests/arm64/cbargs.py",
+          "git_blob": "aa08c0d3388a809d305f2cc20ee70b1487cab1da",
+          "sha256": "a9c8ae29f2a06a4da5ac8c362de90b41301af61cc4b673bf39a996058229b8cc",
+          "lines": 67
+        },
+        {
+          "path": "tests/arm64/cert_a64.c",
+          "git_blob": "6a310cd583c570c8a333615d5c426bf2ee716d87",
+          "sha256": "818f03854209904a5be0301b524e6f7d67cf15736d6a9ab0ad1dde76f1b44c2d",
+          "lines": 86
+        },
+        {
+          "path": "tests/arm64/cert_x86.c",
+          "git_blob": "7b9f883cf7f5c707171625475571566b84885177",
+          "sha256": "0caaf6eec3f6c7b6f818d15c19d0602bb1ba5417d39ebd2bf91f6a0926800f31",
+          "lines": 111
+        },
+        {
+          "path": "tests/arm64/certify.py",
+          "git_blob": "4ed765b108868e49e6d37a30170326efc4fd1af5",
+          "sha256": "100a962eb3081babdde05070e7dd7e40499dfebcd76760d8ce11abff1c73f2ef",
+          "lines": 836
+        },
+        {
+          "path": "tests/arm64/diff.sh",
+          "git_blob": "9148ca9879f84f5457de25a9a17c5b3f2c2d5ed0",
+          "sha256": "d74110beb3f16bb0fe45938f85092b08e934808ecde59d40f66234d99bbe1813",
+          "lines": 76
+        },
+        {
+          "path": "tests/arm64/speed.py",
+          "git_blob": "6ffb8dd5813665406a20b5d8f824e9998f35e07d",
+          "sha256": "1237ebe62f4c385d9c80b2eaf14f130e47f0bfc1a0367377e5d0ff8bc3411c21",
+          "lines": 94
+        },
+        {
+          "path": "tests/farm.json",
+          "git_blob": "419d9d2623a8cad8f857d9ac997c0e6f6ed6996d",
+          "sha256": "c841b977f6058ebe9ffef3aa2d1e72510563123902859a4501254453d1c71284",
+          "lines": 242
+        },
+        {
+          "path": "tools/build.py",
+          "git_blob": "cb8881fd20ee5b8f341396df201af3d911c7d64f",
+          "sha256": "38ec7c449816851f43482f79e3223838920eb66b81d4526ddbcaaa53438ceae2",
+          "lines": 372
+        },
+        {
+          "path": "tools/daisy64.py",
+          "git_blob": "fa7408ed1048c5a8e146da78d68038c618d347b3",
+          "sha256": "85327efe956cab50e26f9e88c8407ec4a2df2d56ad84c5ab3a6eb2ec495294b8",
+          "lines": 233
+        },
+        {
+          "path": "tools/farm.py",
+          "git_blob": "cc3ae37e7a521881203965a94fefb7923cfe76e1",
+          "sha256": "746a6e74a46a0d62707bb283d0457873611457e472dd8d2816f45daefbe78c3b",
+          "lines": 35
+        },
+        {
+          "path": "tools/run64.sh",
+          "git_blob": "54b6d4aa0e78382d29d94469d1782776e89f1ded",
+          "sha256": "cd67dab1fbe972df4fa987c1e3ff3fb624eb077232bda243e3efa040bc8b0f15",
+          "lines": 7
+        },
+        {
+          "path": "tools/steam_sdk.py",
+          "git_blob": "ea9b81ebd7a6dee87bc9c2e579522be85dd47b81",
+          "sha256": "3a3b73b57153e8da5bbe78c4a6857118354992ae110ee8bc8248f0ae3e8b7f1e",
+          "lines": 89
+        },
+        {
+          "path": "w64/a64glue.c",
+          "git_blob": "a1c4d0aba9e74ef29abe160d8e9a513b0a7ff128",
+          "sha256": "be2ac90de92333b4be3480beb819b1ab0f57bfa62bd192655206bf89c0da45d1",
+          "lines": 422
+        },
+        {
+          "path": "w64/crt.c",
+          "git_blob": "1f861c8f1eb04eb5856fabd1e0c0c1e5c4ce8ef9",
+          "sha256": "4cec3ddf5b83a95a1d3bf06a9b27ff406d561a497e7164a94da34f8389b91861",
+          "lines": 766
+        },
+        {
+          "path": "w64/d3d11.m",
+          "git_blob": "6b615ac0240432ba8df007a1e20197cc895b62eb",
+          "sha256": "620b06de2130c7f5dc7ee2caec078ba26bbccf9403fd383cb78409b88eefa3dc",
+          "lines": 637
+        },
+        {
+          "path": "w64/d3d12.h",
+          "git_blob": "a1c50051847e54071c909d9543de2c452fd8c8d0",
+          "sha256": "12fbce7beab588aa9391c989fa592947acc10a78512a6dc8bfc3c925453eb619",
+          "lines": 708
+        },
+        {
+          "path": "w64/game.m",
+          "git_blob": "a87b05caf00ad99d00da86625e57b31993da08b2",
+          "sha256": "34a3711e325c85d5c4b60a08a9d4939ec449bff1cbc6bad4d78d830ac86147f0",
+          "lines": 226
+        },
+        {
+          "path": "w64/gap.c",
+          "git_blob": "10edd475c9e89182e882a8cbe038be93d21ec9ff",
+          "sha256": "bf37c53122421322b41cce532858dd35cbd38ea46fe09f55e982bf9874fb71bb",
+          "lines": 356
+        },
+        {
+          "path": "w64/glcore.h",
+          "git_blob": "0ffeb15aa0dd79022c1c752bd5f5fafe3c3420b1",
+          "sha256": "810b7e6635b0716e69dd2c778adc183ff2e582aed9429e57f9a1870ca9234bcd",
+          "lines": 361
+        },
+        {
+          "path": "w64/k32.c",
+          "git_blob": "815d4e5728c740cfe94a87c84aa4958d004ddce4",
+          "sha256": "b86225d4b57f83e61095cabb47fc3ff9eedc23eb61abc1d839fd1fdfcc027cc0",
+          "lines": 963
+        },
+        {
+          "path": "w64/loader.c",
+          "git_blob": "95c90d0a7b5d9c30fff8e0c25b22967e5b09aca2",
+          "sha256": "6b9e8e1a9f2075fbaf3460eebc95c935a8ec25c7cc1564eeb22da058e6a5f1ba",
+          "lines": 369
+        },
+        {
+          "path": "w64/menu.h",
+          "git_blob": "cda1f1a8c3d93eab4553cde2f5ed6df516c37514",
+          "sha256": "9dc089b85ec1929ccc17f2cc9de80a555ddf8470fe6056ca2bdbf5cc9cfef83e",
+          "lines": 249
+        },
+        {
+          "path": "w64/natives.c",
+          "git_blob": "0a15db09d4d7b86b91e4861f871802ab85f916ae",
+          "sha256": "298eccf46429f68b77503364edabde78200bf69f60331ccae054311f96061337",
+          "lines": 64
+        },
+        {
+          "path": "w64/net.c",
+          "git_blob": "7a05bb1a2e48fe7a81cd082581118f3532ad3143",
+          "sha256": "84699f495c334e1fd8dd17b77b6a829ede95b9444921cd6d2e6a25071b73c016",
+          "lines": 132
+        },
+        {
+          "path": "w64/seh.c",
+          "git_blob": "52ce4cbdb97cf11f4e15c64dd07775531ecd02ad",
+          "sha256": "60ce005f167ce49740e106546940afec779abb81a9388b9674ed0883b01bd78a",
+          "lines": 226
+        },
+        {
+          "path": "w64/steamcore.h",
+          "git_blob": "17b61fda25c71699cf8998e43b576ce14e267f75",
+          "sha256": "e071d8f20e4ac5a0b6517d5ce88b5dec89ac7020bc00e4a1ce2481ae16b49b53",
+          "lines": 166
+        },
+        {
+          "path": "w64/wgl.m",
+          "git_blob": "955aa5dbc8bf95096cdc2fbdad961e7797306eba",
+          "sha256": "5649211bb5068833e0f8570edb7b4561453b34e5d712eee5520635acbf00590f",
+          "lines": 43
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "git_blob": "101092e5e0a5652b2d60de05c7b9e588ce4f1408",
+          "sha256": "7f3d900ac32b7808b6a73ab591181f53d4923da70ad024386057da703a1862e5",
+          "lines": 149
+        },
+        {
+          "path": "Makefile",
+          "git_blob": "8b18dbe334f307b9d0c99a06ea2073f58bf6fe2c",
+          "sha256": "5634721e92ba1fb9176b16ef68eb947323e75f9efdfe088dc173c0bca034f39f",
+          "lines": 15
+        },
+        {
+          "path": "compiler/src/lift/cfg.cpp",
+          "git_blob": "f7052a70c2192ccc5c63b6f976586ba6052b8479",
+          "sha256": "8a33b0738c79068af3ff420cd160ccd1a9569f98cc9fad9b82e6dd2e63ac1e1a",
+          "lines": 978
+        },
+        {
+          "path": "compiler/src/lift/executable.cpp",
+          "git_blob": "c72dab4e886396a7e1894567351a3c299d4fd550",
+          "sha256": "4f4c568cc41e34a894ad5bca1dfeb698cd6075e6614ec28efd1c9ff2f9246683",
+          "lines": 348
+        },
+        {
+          "path": "compiler/src/lift/execution_context.cpp",
+          "git_blob": "a93ebc2eecbe08a8eebc4765bc8fdbbff0e36830",
+          "sha256": "030c551250e963d16ef898a2b8523424cfbc6162c3ce01cbe519858a1d098f83",
+          "lines": 414
+        },
+        {
+          "path": "compiler/src/lift/execution_context.h",
+          "git_blob": "8c031c4b5c12f14c5ded05fde968961d64af2bd3",
+          "sha256": "b8e723f13d3957595383b818b5a5cd5f8b60525e2946f70a094a5fc77b137f20",
+          "lines": 52
+        },
+        {
+          "path": "compiler/src/lift/integer.cpp",
+          "git_blob": "82b3174db9af49bdc47893576e11f9c52e26893e",
+          "sha256": "535d14495360a52d0e39bcd5404b2ed09d322f3c1ad6d38bdd22a9da9aded1f2",
+          "lines": 393
+        },
+        {
+          "path": "compiler/src/lift/lift.cpp",
+          "git_blob": "4b82fa7807fba28d8836cf6970e04013763083c9",
+          "sha256": "1e6c32db2991f2e73dcb570787b6aa8dff64f636fa60f1937b068e280e54959c",
+          "lines": 1371
+        },
+        {
+          "path": "compiler/src/lift/operands.cpp",
+          "git_blob": "c3575522816db4de1607869676a67e1bb209c892",
+          "sha256": "6bd4c0943ab3b25bb5bd0ca89e4289763f5d0c9f41d78bd827b927fd65d019c3",
+          "lines": 254
+        },
+        {
+          "path": "compiler/src/lift/recovery.cpp",
+          "git_blob": "a6be04b0ee3681fe111ec1aab11286d19806cafd",
+          "sha256": "d5be2a88c785b1a70fc87f542783a51ac34e318462212c4a1d8ac86c32efb10a",
+          "lines": 1695
+        },
+        {
+          "path": "compiler/src/output/executable.cpp",
+          "git_blob": "418071717b8ff60d01d652723fd7f14239491813",
+          "sha256": "65cf057a4126c1b18cc93d2bb3cf9791f491bbe1083baf0071680b2cd835b52f",
+          "lines": 219
+        },
+        {
+          "path": "compiler/src/pe/pe.cpp",
+          "git_blob": "f122b567905fb3ed97369a417a9a1e45bb21bd51",
+          "sha256": "861263f28d43201336052529ed2e9867dac061834277145dda834bdefed81d82",
+          "lines": 1537
+        },
+        {
+          "path": "docs/design-guide.md",
+          "git_blob": "7dd1bcb8e529f5f729a0ec3d481ef29d7d7fb7dd",
+          "sha256": "05dbfb3cfe91819195db666405a4a461b0cbc14af7ad82c3746fa63425aff347",
+          "lines": 141
+        },
+        {
+          "path": "docs/lifting.md",
+          "git_blob": "7e9d68423e7935ce3b053e440cfdac22f950748e",
+          "sha256": "cb182d964080096db21412673a74b9bf7c0bc0a45b95c792f528204500321537",
+          "lines": 187
+        },
+        {
+          "path": "docs/program-architecture.md",
+          "git_blob": "9548d8ebd457336da23f6c53eadd313a13682a38",
+          "sha256": "7ac5e29bae1e554b37a596b7a52d6167668f2cb63818d94e6f87495d2834d9d6",
+          "lines": 582
+        },
+        {
+          "path": "docs/research/concurrent-guest-execution-research.md",
+          "git_blob": "f7228b42e224c1f6cfe3341960fec1cd39bdf4f0",
+          "sha256": "d880c155a8aa4c9456824bead30ab750b45be69ed162684f9ba6c439dc47c81c",
+          "lines": 929
+        },
+        {
+          "path": "docs/research/evidence_revisions.py",
+          "git_blob": "d45aec476226ed8063f668bec698e58475e0bb1a",
+          "sha256": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+          "lines": 181
+        },
+        {
+          "path": "docs/research/guest-execution-state-research.md",
+          "git_blob": "9a5bd45ee964bbc223a73c35d2855fef33c0c813",
+          "sha256": "0253a54c3a09b3052ff3573019f610aa9eb0b4d98c19cd3f9b0ead90175d6467",
+          "lines": 596
+        },
+        {
+          "path": "docs/research/test_evidence_revisions.py",
+          "git_blob": "b585a3aa1f9e27c8ef0dd9f712d2d8ca6eed1e6e",
+          "sha256": "40a86d3529db2462e73f45e5730aeaeb399876b693eaba9dbcb5b94165395814",
+          "lines": 330
+        },
+        {
+          "path": "docs/runtime-architecture.md",
+          "git_blob": "67d48d1349834aaa5bbfdc057398d84ea6592b65",
+          "sha256": "3a7e147a22a4fa1f00dea64dda6b41549b709871d36619c2be061a2b5d0a58c9",
+          "lines": 666
+        },
+        {
+          "path": "docs/runtime-provider-architecture.md",
+          "git_blob": "a47f6371cf8d682fb406e49fb6416bb3aec21d49",
+          "sha256": "d7d5e0e5e51078fbcbbf119cacce3ad4671603546518b72cd112f5849c2ab43c",
+          "lines": 1146
+        },
+        {
+          "path": "runtime/include/forge/process.h",
+          "git_blob": "a15a36cb9662ac71bc049debae8ace6e8597cd95",
+          "sha256": "af98dc08563f1ec4ee1822921cb150608471ac566e6fc395ce15791ff78e2c32",
+          "lines": 293
+        },
+        {
+          "path": "runtime/include/forge/runtime.h",
+          "git_blob": "287a6666ceb4179c6e9e7f4a8f1c5655e6ab67f6",
+          "sha256": "55ec57a82e7c2994019fe9d1ccc85278294c0e27b16a15362902e02897d5fb52",
+          "lines": 303
+        },
+        {
+          "path": "runtime/include/forge/service_signature.h",
+          "git_blob": "0292e45a688ed95833de1e783a19c4f488b1fd84",
+          "sha256": "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1",
+          "lines": 583
+        },
+        {
+          "path": "runtime/src/compat/crt/math_error.cpp",
+          "git_blob": "1cc7d837bd8f7c7895eace76e817bb38800835eb",
+          "sha256": "fa72f6622fdd40351d3b49293fda693d5da2b6e29af0d5ce0fcc2151f5d0a20e",
+          "lines": 21
+        },
+        {
+          "path": "runtime/src/compat/process_state.h",
+          "git_blob": "1af8bed3b1daa351319138c5f582c9dfe0dfa620",
+          "sha256": "b70e46f3dd8bd012b9a917ef981cdf2f7e1490fe74f3920406d39c497048b9f4",
+          "lines": 102
+        },
+        {
+          "path": "runtime/src/compat/win32/dynamic_tls.cpp",
+          "git_blob": "c9ec8c5cd7fda5bdd7761ab9732df0f1930fbc55",
+          "sha256": "372b7f4083a4312a01c21669271b095bdd52633e1f7b2c49df58d60e3e9bf699",
+          "lines": 114
+        },
+        {
+          "path": "runtime/src/core/instance.h",
+          "git_blob": "cad37e9ba0ba0781f72bcf5320edd9cf9adfcc94",
+          "sha256": "cd6a669d8ea1c49c55dfd475f746a844990f2b6b41ce1a25ee1bd87993d85ca3",
+          "lines": 118
+        },
+        {
+          "path": "runtime/src/core/process.cpp",
+          "git_blob": "d929f6b7e3d1d0656ef12c9cc1da7b723d2906b5",
+          "sha256": "2256cfb35380fd7a4757ec7f5b14a24e30e2a71fe831bd99aeb63822060ad53b",
+          "lines": 463
+        },
+        {
+          "path": "runtime/src/core/runtime.cpp",
+          "git_blob": "76acbeb9aecb3eb65a4433bb3f47ef3f76e24fa1",
+          "sha256": "9ed9cb312d7cf33f6097e08aa17f6706d9af6d662d3dfd585eaa93ebbb46785f",
+          "lines": 118
+        },
+        {
+          "path": "runtime/src/managed_process.cpp",
+          "git_blob": "6a5216a046324d48caf44bc69a841aa8f3df49a5",
+          "sha256": "531edcc5cb3aa69571ef7e6bd8e5dec0680955bb7ce28e9275635c12c875e863",
+          "lines": 423
+        },
+        {
+          "path": "tests/integration/test_executable.py",
+          "git_blob": "ce5a815b86de5e51d3590f6712eeee6ec4f7f643",
+          "sha256": "fb5caf69ff97fbb268fac93ad569712cec6e058186678518a1cfb0b8f06709ff",
+          "lines": 4663
+        },
+        {
+          "path": "tests/integration/test_imports.py",
+          "git_blob": "c713014fcf1fa9484e13491f41ce5203fdc8985e",
+          "sha256": "47740fa934ab8944f0250567f1ee1c126ac83e8c4732abae56ab925962627aac",
+          "lines": 558
+        }
+      ]
+    },
+    {
+      "repository": "nullmoth/daisy",
+      "revision": "0089f853d4c4ada2b082b9df7e70e0f2849106ce",
+      "files": [
+        {
+          "path": "docs/ARM64.md",
+          "git_blob": "0e0ceb4dabc82496a4c1c6ba2a919944e14fa759",
+          "sha256": "f9afb16a2ba870d94d8196eb0d21e41a19f8413ae96a56999e83f299afa75b37",
+          "lines": 205
+        },
+        {
+          "path": "tests/arm64/certify.py",
+          "git_blob": "24f391567f2d845f5fe8dae74cec39ef0a669756",
+          "sha256": "c34fadcc7372b347416026c3e5f0b1bb471ad8453ce2a73ee2d27b3fd222aead",
+          "lines": 615
+        }
+      ]
+    },
+    {
+      "repository": "nullmoth/daisy",
+      "revision": "5476aadb019369d3114b5a5f2f320ede2594027b",
+      "files": [
+        {
+          "path": "pe2mac/lift_a64.py",
+          "git_blob": "0c753b795cc88f7c6a3aa5a6ee3ff172a8c33abb",
+          "sha256": "b1413d419d6650e33b8b54e698664792e72ac874189cc9ebc0df57303e03b241",
+          "lines": 2398
+        },
+        {
+          "path": "runtime/arm64/x86cpu.h",
+          "git_blob": "2acd6b0f5ce719acb074e034a337fddbe81dcee9",
+          "sha256": "1f631f5217b368d543d956473961c66151f3e350994dfd6d11831052979d7d17",
+          "lines": 353
+        },
+        {
+          "path": "tests/arm64/cert_a64.c",
+          "git_blob": "6a310cd583c570c8a333615d5c426bf2ee716d87",
+          "sha256": "818f03854209904a5be0301b524e6f7d67cf15736d6a9ab0ad1dde76f1b44c2d",
+          "lines": 86
+        },
+        {
+          "path": "tests/arm64/cert_x86.c",
+          "git_blob": "7b9f883cf7f5c707171625475571566b84885177",
+          "sha256": "0caaf6eec3f6c7b6f818d15c19d0602bb1ba5417d39ebd2bf91f6a0926800f31",
+          "lines": 111
+        },
+        {
+          "path": "tests/arm64/certify.py",
+          "git_blob": "4ed765b108868e49e6d37a30170326efc4fd1af5",
+          "sha256": "100a962eb3081babdde05070e7dd7e40499dfebcd76760d8ce11abff1c73f2ef",
+          "lines": 836
+        },
+        {
+          "path": "w64/a64glue.c",
+          "git_blob": "c7b86f12e7181af360aafb5f26ffda7db347bc18",
+          "sha256": "07e624ff5b3064248c11be45959e2da1e10629a4b9dd0bf568c2e259b7089228",
+          "lines": 395
+        }
+      ]
+    }
+  ],
+  "daisy_release": {
+    "tag": "v1.2",
+    "resolved_commit": "886245e9339aed815387677f688b4e1a5dc1ec1a",
+    "published_at_utc": "2026-12-03T04:12:08Z",
+    "binary_downloaded_or_executed": false
+  },
+  "mutable_observations": {
+    "retrieved_on": "2026-12-07",
+    "sources": [
+      {
+        "kind": "release",
+        "url": "https://github.com/nullmoth/daisy/releases/tag/v1.2",
+        "title": "DAISY 1.2",
+        "tag": "v1.2",
+        "published_at": "2026-12-03T04:12:08Z",
+        "updated_at": "2026-12-03T04:20:09Z",
+        "body_sha256_utf8": "9ce58272b96591401224393a20e0d0c0c74d08765a4b30b30c71efb1ef1e5d48",
+        "body_retained": false
+      },
+      {
+        "kind": "release",
+        "url": "https://github.com/nullmoth/daisy/releases/tag/v1.1",
+        "title": "DAISY 1.1",
+        "tag": "v1.1",
+        "published_at": "2026-11-28T19:54:32Z",
+        "updated_at": "2026-11-28T19:54:32Z",
+        "body_sha256_utf8": "b060c9f9c1e3cd121f308ded4cdbf0336f407fe0747eefddaed59781393337de",
+        "body_retained": false
+      },
+      {
+        "kind": "release",
+        "url": "https://github.com/nullmoth/daisy/releases/tag/v1.0",
+        "title": "DAISY 1.0",
+        "tag": "v1.0",
+        "published_at": "2026-11-28T18:12:24Z",
+        "updated_at": "2026-11-28T18:12:24Z",
+        "body_sha256_utf8": "746f1484d60caa051532615c971185c6be883af10ea564fecfd5d85f6d9917f8",
+        "body_retained": false
+      },
+      {
+        "kind": "issue",
+        "url": "https://github.com/nullmoth/daisy/issues/45",
+        "title": "Age of Empires II HD (Steam, 32-bit D3D9): wrong app id from steamcmd folder, arm64 CRT exit while parsing strings, x86_64 black window",
+        "number": 45,
+        "state": "open",
+        "created_at": "2026-12-07T04:40:48Z",
+        "updated_at": "2026-12-07T04:40:48Z",
+        "body_sha256_utf8": "671a8fe63310cb33bf190010d8b7f218fc0e242ae8339e88dfb5e987096a4bc7",
+        "body_retained": false
+      },
+      {
+        "kind": "issue",
+        "url": "https://github.com/nullmoth/daisy/issues/44",
+        "title": "Excessive memory usage (92.99 GB) when converting Sky: Children of the Light (China PC version)",
+        "number": 44,
+        "state": "closed",
+        "created_at": "2026-12-07T03:01:06Z",
+        "updated_at": "2026-12-07T03:03:23Z",
+        "body_sha256_utf8": "e12b058f3482f8dba0a8f9bb442c6270983daae175639737ef899dc1692d3e5a",
+        "body_retained": false
+      },
+      {
+        "kind": "issue",
+        "url": "https://github.com/nullmoth/daisy/issues/37",
+        "title": "32-bit: a program's __try probe is fatal \u2014 no fault-time SEH dispatch (King Kong 2005, fixed base)",
+        "number": 37,
+        "state": "open",
+        "created_at": "2026-12-06T08:47:43Z",
+        "updated_at": "2026-12-06T08:54:27Z",
+        "body_sha256_utf8": "69e16bd420fc390157f3c9d41b0598f6450af6a840461a094e9d166ca05dcfe2",
+        "body_retained": false
+      },
+      {
+        "kind": "pull_request",
+        "url": "https://github.com/nullmoth/daisy/pull/35",
+        "title": "Preserve neighbouring guest pages when freeing low-heap memory on Apple silicon",
+        "number": 35,
+        "state": "open",
+        "created_at": "2026-12-06T08:34:32Z",
+        "updated_at": "2026-12-06T08:34:32Z",
+        "body_sha256_utf8": "0171b0e3f13ff7fc7d010f693f0862f4993392bb67dbe03497d60479171599c1",
+        "body_retained": false
+      },
+      {
+        "kind": "issue",
+        "url": "https://github.com/nullmoth/daisy/issues/27",
+        "title": "UE5 Win64 build: conversion succeeds but app hangs on missing api-ms-win-crt-private C++ exception functions",
+        "number": 27,
+        "state": "open",
+        "created_at": "2026-12-04T07:25:25Z",
+        "updated_at": "2026-12-04T07:25:25Z",
+        "body_sha256_utf8": "d81fe6201be5c92be45bd0cb7cf662c2d298cd03f3ec075b7b58717fdc93bfb9",
+        "body_retained": false
+      },
+      {
+        "kind": "pull_request",
+        "url": "https://github.com/nullmoth/daisy/pull/12",
+        "title": "Converter: Kane's Wrath rewrite hang; keep saves when converting again; 32-bit Winsock as on Windows",
+        "number": 12,
+        "state": "open",
+        "created_at": "2026-11-30T08:46:47Z",
+        "updated_at": "2026-11-30T08:46:47Z",
+        "body_sha256_utf8": "dcc748ac1c8002c736b790907d476c8e7098f9b94cfc93728df3155d991c096f",
+        "body_retained": false
+      },
+      {
+        "kind": "pull_request",
+        "url": "https://github.com/nullmoth/daisy/pull/11",
+        "title": "Run 32-bit launcher games such as Command & Conquer 3 (Tiberium Wars, Kane's Wrath)",
+        "number": 11,
+        "state": "open",
+        "created_at": "2026-11-30T08:46:15Z",
+        "updated_at": "2026-11-30T08:46:15Z",
+        "body_sha256_utf8": "4c883f259459c715b35170c55a2991ab2c815b0928de8e2af1386231bebfb769",
+        "body_retained": false
+      }
+    ]
+  },
+  "primary_contracts": [
+    {
+      "reference": "P-fibers",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/fibers",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-fls",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/nc-winnt-pfls_callback_function",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-free",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualfree",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-iocp",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/ioapiset/nf-ioapiset-postqueuedcompletionstatus",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-llvm",
+      "url": "https://llvm.org/docs/Atomics.html",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-musttail",
+      "url": "https://clang.llvm.org/docs/AttributeReference.html#musttail",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-pages",
+      "url": "https://learn.microsoft.com/en-us/windows/desktop/Memory/page-state",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-polyform",
+      "url": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-protect",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-intel-basic",
+      "url": "https://cdrdv2-public.intel.com/929351/253665-093-sdm-vol-1.pdf",
+      "title": "Intel SDM Volume 1",
+      "edition": "253665-093US, September 2026",
+      "sections": [
+        "13.2, pp.13-3 to 13-4",
+        "14.3, pp.14-15 to 14-16",
+        "21, leaf 0DH tables, pp.21-42 to 21-44"
+      ],
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-intel-strings",
+      "url": "https://cdrdv2-public.intel.com/929354/253667-093-sdm-vol-2b.pdf#page=275",
+      "title": "Intel SDM Volume 2B",
+      "edition": "253667-093US, September 2026",
+      "sections": [
+        "PCMPESTRI p.4-254",
+        "PCMPESTRM p.4-256",
+        "PCMPISTRI p.4-267",
+        "PCMPISTRM p.4-269"
+      ],
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-intel-xgetbv",
+      "url": "https://cdrdv2-public.intel.com/929356/334569-093-sdm-vol-2d.pdf#page=39",
+      "title": "Intel SDM Volume 2D",
+      "edition": "334569-093US, September 2026",
+      "sections": [
+        "XGETBV, pp.6-36 to 6-37"
+      ],
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-windows-features",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-isprocessorfeaturepresent",
+      "title": "IsProcessorFeaturePresent",
+      "edition": "Mutable Microsoft Learn documentation",
+      "sections": [
+        "Parameters, return value and version remarks"
+      ],
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-windows-xstate",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getenabledxstatefeatures",
+      "title": "GetEnabledXStateFeatures",
+      "edition": "Mutable Microsoft Learn documentation",
+      "sections": [
+        "Return value and enabled-state remarks"
+      ],
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-windows-thread-xstate",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getthreadenabledxstatefeatures",
+      "title": "GetThreadEnabledXStateFeatures",
+      "edition": "Mutable Microsoft Learn documentation",
+      "sections": [
+        "Return value, optional per-thread state remarks"
+      ],
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-windows-xstate-context",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/debug/working-with-xstate-context",
+      "title": "Working with XState Context",
+      "edition": "Mutable Microsoft Learn documentation",
+      "sections": [
+        "Extended thread context and AVX state masks"
+      ],
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-windows-x64-abi",
+      "url": "https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention?view=msvc-180",
+      "title": "x64 calling convention",
+      "edition": "Microsoft Learn msvc-180 view, mutable",
+      "sections": [
+        "Caller/callee saved registers",
+        "MXCSR"
+      ],
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-windows-native-system",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getnativesysteminfo",
+      "title": "GetNativeSystemInfo",
+      "edition": "Mutable Microsoft Learn documentation",
+      "sections": [
+        "System identity under x86/x64 emulation"
+      ],
+      "retrieved_on": "2026-12-07"
+    }
+  ],
+  "execution": {
+    "daisy": "not run",
+    "forge": "not run",
+    "comparative_benchmarks": "not run",
+    "reason": "Linux source-research environment; native Darwin/Windows unavailable locally; no Daisy behavior or comparative benchmark executed. Repository CI is separate documentation-revision validation.",
+    "scope": "Local comparative research; hosted repository CI is a separate validation activity."
+  },
+  "correction": {
+    "task": "COMP.1a",
+    "target_pr": "https://github.com/RecastIR/forge/pull/60",
+    "reviewed_pr_head": "3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2",
+    "original_forge_baseline": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+    "daisy_baseline_unchanged": "886245e9339aed815387677f688b4e1a5dc1ec1a",
+    "scope": "CPU capability assessment and historical instruction-certification evidence; documentation only."
+  },
+  "capability_audit": {
+    "repository": "RecastIR/forge",
+    "revision": "3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2",
+    "search_roots": [
+      "compiler",
+      "runtime",
+      "cli"
+    ],
+    "search_terms": [
+      "cpuid",
+      "xgetbv",
+      "xsetbv",
+      "xsave",
+      "xstate",
+      "IsProcessorFeaturePresent",
+      "GetEnabledXStateFeatures",
+      "GetThreadEnabledXStateFeatures",
+      "GetSystemInfo",
+      "GetNativeSystemInfo",
+      "PROCESSOR_ARCHITECTURE",
+      "PF_",
+      "__builtin_cpu_supports",
+      "__get_cpuid",
+      "__cpuid",
+      "sysctlbyname",
+      "getHostCPU",
+      "HWCAP",
+      "target-cpu",
+      "target-features"
+    ],
+    "method": "Scoped searches plus positive inspection of closed instruction classifiers, service catalogue, admission gates, execution state and existing rejection fixtures.",
+    "result": "No implemented guest capability-query or host-feature-passthrough path found in this scope; no concrete current feature-reporting defect established.",
+    "behavior_executed": false,
+    "baseline_equivalence": {
+      "from": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+      "to": "3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2",
+      "paths": [
+        "compiler",
+        "runtime",
+        "cli",
+        "docs/program-architecture.md",
+        "docs/lifting.md",
+        "docs/runtime-architecture.md",
+        "docs/runtime-provider-architecture.md",
+        "docs/research/guest-execution-state-research.md",
+        "docs/research/concurrent-guest-execution-research.md",
+        "docs/guest-memory-architecture.md"
+      ],
+      "changed_paths": []
+    }
+  },
+  "historical_commits": {
+    "repository": "nullmoth/daisy",
+    "message_digest_method": "SHA-256 of exact bytes after the first LF LF in git cat-file commit output; stored trailing newlines retained.",
+    "records": [
+      {
+        "revision": "28cf2f58d641cc569636de2d2385e28d4d338fb4",
+        "tree": "afed1ad5c39ad631005b97c03ae4c6204b9d3fc7",
+        "parents": [
+          "5c621ac983fb52692459312cea53c8389e0b8980"
+        ],
+        "author_date": "2026-11-29T03:14:58Z",
+        "committer_date": "2026-11-29T05:32:31Z",
+        "message_sha256": "4b2f294a6f3f64a3805cf3d85b13685bbd7bae386bded9c22c6c7e3816e9061e",
+        "message_bytes": 942,
+        "url": "https://github.com/nullmoth/daisy/commit/28cf2f58d641cc569636de2d2385e28d4d338fb4"
+      },
+      {
+        "revision": "0089f853d4c4ada2b082b9df7e70e0f2849106ce",
+        "tree": "8ee5c7722b577d086c2e5af16572a1d9c6098880",
+        "parents": [
+          "edea5cbc88caa7e351a3882136d0c56a026deb0d"
+        ],
+        "author_date": "2026-11-29T05:10:30Z",
+        "committer_date": "2026-11-29T05:32:31Z",
+        "message_sha256": "245a79d360dffdcb7aeba360d2bdf20305841444f2d139babfb64325c9baf495",
+        "message_bytes": 84,
+        "url": "https://github.com/nullmoth/daisy/commit/0089f853d4c4ada2b082b9df7e70e0f2849106ce"
+      },
+      {
+        "revision": "5476aadb019369d3114b5a5f2f320ede2594027b",
+        "tree": "7f28428c3dc0197378307a46b85cb3fa8770a901",
+        "parents": [
+          "56587c4e964bea9751b0500d4b5c4293c0c87fdb"
+        ],
+        "author_date": "2026-12-03T02:45:47Z",
+        "committer_date": "2026-12-03T02:45:47Z",
+        "message_sha256": "72641a6f612e3ffdfd468636df7d871ff040373e605772ff81fe6eabd9911deb",
+        "message_bytes": 644,
+        "url": "https://github.com/nullmoth/daisy/commit/5476aadb019369d3114b5a5f2f320ede2594027b"
+      },
+      {
+        "revision": "886245e9339aed815387677f688b4e1a5dc1ec1a",
+        "tree": "77fe3468060cf3c5ae88f4fd7f15e07c0a32c76c",
+        "parents": [
+          "9d076801cb91f002471ec8c68cae2f4a44773c74"
+        ],
+        "author_date": "2026-12-03T03:36:24Z",
+        "committer_date": "2026-12-03T03:36:24Z",
+        "message_sha256": "9cc49268b9540737ad54227e3049d118c245dcf6c12727af9fc3876d1eed4ff9",
+        "message_bytes": 641,
+        "url": "https://github.com/nullmoth/daisy/commit/886245e9339aed815387677f688b4e1a5dc1ec1a"
+      }
+    ],
+    "ancestry": [
+      {
+        "ancestor": "28cf2f58d641cc569636de2d2385e28d4d338fb4",
+        "descendant": "0089f853d4c4ada2b082b9df7e70e0f2849106ce",
+        "is_ancestor": true,
+        "commits_after_ancestor": 5
+      },
+      {
+        "ancestor": "0089f853d4c4ada2b082b9df7e70e0f2849106ce",
+        "descendant": "5476aadb019369d3114b5a5f2f320ede2594027b",
+        "is_ancestor": true,
+        "commits_after_ancestor": 25
+      },
+      {
+        "ancestor": "5476aadb019369d3114b5a5f2f320ede2594027b",
+        "descendant": "886245e9339aed815387677f688b4e1a5dc1ec1a",
+        "is_ancestor": true,
+        "commits_after_ancestor": 5
+      }
+    ],
+    "file_comparisons_to_pin": [
+      {
+        "revision": "0089f853d4c4ada2b082b9df7e70e0f2849106ce",
+        "path": "docs/ARM64.md",
+        "git_blob": "0e0ceb4dabc82496a4c1c6ba2a919944e14fa759",
+        "sha256": "f9afb16a2ba870d94d8196eb0d21e41a19f8413ae96a56999e83f299afa75b37",
+        "lines": 205,
+        "baseline_git_blob": "0e0ceb4dabc82496a4c1c6ba2a919944e14fa759",
+        "identical_to_final_pin": true
+      },
+      {
+        "revision": "0089f853d4c4ada2b082b9df7e70e0f2849106ce",
+        "path": "tests/arm64/certify.py",
+        "git_blob": "24f391567f2d845f5fe8dae74cec39ef0a669756",
+        "sha256": "c34fadcc7372b347416026c3e5f0b1bb471ad8453ce2a73ee2d27b3fd222aead",
+        "lines": 615,
+        "baseline_git_blob": "4ed765b108868e49e6d37a30170326efc4fd1af5",
+        "identical_to_final_pin": false
+      },
+      {
+        "revision": "5476aadb019369d3114b5a5f2f320ede2594027b",
+        "path": "tests/arm64/certify.py",
+        "git_blob": "4ed765b108868e49e6d37a30170326efc4fd1af5",
+        "sha256": "100a962eb3081babdde05070e7dd7e40499dfebcd76760d8ce11abff1c73f2ef",
+        "lines": 836,
+        "baseline_git_blob": "4ed765b108868e49e6d37a30170326efc4fd1af5",
+        "identical_to_final_pin": true
+      },
+      {
+        "revision": "5476aadb019369d3114b5a5f2f320ede2594027b",
+        "path": "tests/arm64/cert_x86.c",
+        "git_blob": "7b9f883cf7f5c707171625475571566b84885177",
+        "sha256": "0caaf6eec3f6c7b6f818d15c19d0602bb1ba5417d39ebd2bf91f6a0926800f31",
+        "lines": 111,
+        "baseline_git_blob": "7b9f883cf7f5c707171625475571566b84885177",
+        "identical_to_final_pin": true
+      },
+      {
+        "revision": "5476aadb019369d3114b5a5f2f320ede2594027b",
+        "path": "tests/arm64/cert_a64.c",
+        "git_blob": "6a310cd583c570c8a333615d5c426bf2ee716d87",
+        "sha256": "818f03854209904a5be0301b524e6f7d67cf15736d6a9ab0ad1dde76f1b44c2d",
+        "lines": 86,
+        "baseline_git_blob": "6a310cd583c570c8a333615d5c426bf2ee716d87",
+        "identical_to_final_pin": true
+      },
+      {
+        "revision": "5476aadb019369d3114b5a5f2f320ede2594027b",
+        "path": "runtime/arm64/x86cpu.h",
+        "git_blob": "2acd6b0f5ce719acb074e034a337fddbe81dcee9",
+        "sha256": "1f631f5217b368d543d956473961c66151f3e350994dfd6d11831052979d7d17",
+        "lines": 353,
+        "baseline_git_blob": "2acd6b0f5ce719acb074e034a337fddbe81dcee9",
+        "identical_to_final_pin": true
+      },
+      {
+        "revision": "5476aadb019369d3114b5a5f2f320ede2594027b",
+        "path": "pe2mac/lift_a64.py",
+        "git_blob": "0c753b795cc88f7c6a3aa5a6ee3ff172a8c33abb",
+        "sha256": "b1413d419d6650e33b8b54e698664792e72ac874189cc9ebc0df57303e03b241",
+        "lines": 2398,
+        "baseline_git_blob": "8a4967656ffb7db80f642dbf8d37ec8685cc5b85",
+        "identical_to_final_pin": false
+      },
+      {
+        "revision": "5476aadb019369d3114b5a5f2f320ede2594027b",
+        "path": "w64/a64glue.c",
+        "git_blob": "c7b86f12e7181af360aafb5f26ffda7db347bc18",
+        "sha256": "07e624ff5b3064248c11be45959e2da1e10629a4b9dd0bf568c2e259b7089228",
+        "lines": 395,
+        "baseline_git_blob": "a1c4d0aba9e74ef29abe160d8e9a513b0a7ff128",
+        "identical_to_final_pin": false
+      }
+    ],
+    "comparison_target": "886245e9339aed815387677f688b4e1a5dc1ec1a",
+    "qualification_limit": "Source equality and ancestry are not a successful rerun or independent identification of the exact tested working tree."
+  },
+  "certification_reports": [
+    {
+      "source_reference": "D-arm64-original",
+      "associated_reporting_revision": "0089f853d4c4ada2b082b9df7e70e0f2849106ce",
+      "earlier_count_commit": "28cf2f58d641cc569636de2d2385e28d4d338fb4",
+      "classification": "author-reported",
+      "instruction_forms": 2063,
+      "states_per_form": 16,
+      "comparisons": 33008,
+      "comparison_count_basis": "reported in historical architecture document",
+      "reported_reference": "Rosetta x86 execution versus lifted ARM64",
+      "exact_tested_revision": null,
+      "independent_raw_receipt_inspected": false
+    },
+    {
+      "source_reference": "D-avx-commit",
+      "associated_reporting_revision": "5476aadb019369d3114b5a5f2f320ede2594027b",
+      "classification": "author-reported",
+      "instruction_forms": 3283,
+      "states_per_form": 16,
+      "comparisons": 52528,
+      "comparison_count_basis": "arithmetic product of author-reported factors",
+      "reported_reference": "Commit says x86; accompanying certifier documents local Apple-silicon/Rosetta workflow; actual oracle machine not independently identified.",
+      "exact_tested_revision": null,
+      "independent_raw_receipt_inspected": false
+    }
+  ],
+  "additional_external_observations": {
+    "retrieved_on": "2026-12-07",
+    "scope": "Contextual primary-document lookups; no implementation or behavioral receipts. Limited AMD retrieval is not used for architectural conformance claims.",
+    "sources": [
+      {
+        "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+        "observation": "SDM index linking revision 093 manuals; mutable landing page"
+      },
+      {
+        "url": "https://cdrdv2-public.intel.com/929353/253666-093-sdm-vol-2a.pdf",
+        "observation": "CPUID entry, pp.3-203 to 3-204; refers enumeration details to Volume 1"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/cpp/build/reference/arch-x64?view=msvc-170",
+        "observation": "Compiler target-bundle context; not evidence of historical CRT internals"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/cpp/intrinsics/check-isa-arch-support?view=msvc-170",
+        "observation": "Modern compiler query context; not used to infer historical CRT behavior"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention?view=msvc-170",
+        "observation": "Additional Microsoft Learn ABI view inspected by reviewer"
+      },
+      {
+        "url": "https://docs.amd.com/v/u/en-US/26568_3.26_APM_Vol4",
+        "observation": "Revision 3.26 metadata only; required complete instruction entries not retrieved"
+      },
+      {
+        "url": "https://docs.amd.com/api/khub/documents/j44LvPXzuuXgM0WyHKQfeQ/content",
+        "observation": "Volume 3 revision 3.37 preface/metadata; no AMD instruction conformance conclusion"
+      },
+      {
+        "url": "https://docs.amd.com/api/khub/documents/sfvvekC9mDflu6vd3R0NXA/content#page=219",
+        "observation": "Volume 1 revision 3.24 state-management excerpts; no AMD instruction conformance conclusion"
+      }
+    ]
+  }
+}
