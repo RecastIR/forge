@@ -86,6 +86,18 @@ namespace forge::runtime {
             return runs.empty();
         }
 
+        // One artifact backing template: the occurrence's writable copy, which every row naming
+        // it shares with its claim word, or the artifact's immutable bytes.
+        BackingSource templateSource(const forge_rt_backing &source, WritableBacking &copy) {
+            if (source.immutableBytes) {
+                return {source.immutableBytes, source.size, BackingKind::ImageTemplate,
+                        StorageOwner::Artifact, alignof(uint8_t)};
+            }
+
+            return BackingSource::of(std::span(copy.bytes), BackingKind::ImageTemplate,
+                                     StorageOwner::Occurrence, &copy.claim);
+        }
+
         forge_rt_process_result runtimeFailure(forge_rt_status status) {
             return {FORGE_RT_RUNTIME_FAILURE, status, 0, {}, 0};
         }
@@ -317,11 +329,30 @@ namespace forge::runtime {
         execution.view.thread = execution.thread;
         execution.view.regions = regions.data();
 
+        // Every template is one backing, viewed or not. Each row keeps its template and offset.
+        const auto templates = tableRows(artifact.backings, artifact.backingCount);
+        std::vector<BackingSource> sources;
+        sources.reserve(templates.size());
+
+        for (size_t i = 0; i < templates.size(); ++i) {
+            sources.push_back(templateSource(templates[i], backings[i]));
+        }
+
+        std::vector<RowPlacement> placements;
+        placements.reserve(regions.size());
+
+        for (const auto &row : tableRows(artifact.regions, artifact.regionCount)) {
+            placements.push_back({static_cast<size_t>(row.backing), row.offset});
+        }
+
         // The allocation borrows the occurrence's page state from the moment it is published.
         const bool hasProtection = artifact.version >= FORGE_RT_PROTECTION_ARTIFACT_VERSION;
-        return registerImage(&instance,
-                             {image, AllocationKind::ManagedImage, AllocationOwner::Occurrence,
-                              ReleaseRule::Retirement, hasProtection ? &protections : nullptr});
+        return registerImage(&instance, {image,
+                                         AllocationKind::ManagedImage,
+                                         AllocationOwner::Occurrence,
+                                         ReleaseRule::Retirement,
+                                         hasProtection ? &protections : nullptr,
+                                         {sources, placements}});
     }
 
     forge_rt_status ProcessImage::reserveImportAddresses(uint64_t size, uint64_t alignment) {
@@ -347,8 +378,9 @@ namespace forge::runtime {
     }
 
     void ProcessImage::reservePrimaryStackSlot() {
-        // All persistent mappings are now registered. Admission inserts the active stack.
-        instance.addressSpace.prepareCapacity(1);
+        // All persistent mappings are now registered. Admission inserts the active stack with
+        // its backing and view, so prepare one of each.
+        instance.addressSpace.prepareCapacity({1, 1, 1});
     }
 
     void ProcessImage::retire() noexcept {

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "../../core/address_space.h"
 #include "forge/process.h"
 
 #include <array>
@@ -38,7 +39,9 @@ namespace forge::runtime {
         forge_rt_status setDefaultStrings(const forge_rt_artifact &artifact,
                                           const forge_rt_process_startup &startup);
         forge_rt_status prepare(const StandardHandles *handles, size_t &size);
-        size_t map(uint64_t base, std::span<forge_rt_image_region, maxRows> rows);
+        // Each row lends one whole string or the reserved buffer. Its source describes it.
+        size_t map(uint64_t base, std::span<forge_rt_image_region, maxRows> rows,
+                   std::span<BackingSource, maxRows> sources);
     };
 
     // The managed occurrence keeps these bytes stable while its parameter mapping is live.

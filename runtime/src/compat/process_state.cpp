@@ -6,6 +6,34 @@
 #include <bit>
 
 namespace forge::runtime {
+    namespace {
+        // Each parameter row lends one whole Windows-state object.
+        template <typename T, size_t Extent>
+        BackingSource stateObject(std::span<T, Extent> storage, uint64_t *claim) {
+            return BackingSource::of(storage, BackingKind::AnonymousPrivate,
+                                     StorageOwner::Occurrence, claim);
+        }
+
+        // Publish the mapping. Row i lends the whole object of source i.
+        template <size_t Capacity>
+        forge_rt_status publishParameters(forge_rt_instance &instance,
+                                          const forge_rt_image &mapping,
+                                          const std::array<BackingSource, Capacity> &sources) {
+            const auto rowCount = static_cast<size_t>(mapping.count);
+            std::array<RowPlacement, Capacity> placements{};
+
+            for (size_t i = 0; i < rowCount; ++i) {
+                placements[i] = {i, 0};
+            }
+
+            const BackingLayout layout{std::span(sources).first(rowCount),
+                                       std::span(placements).first(rowCount)};
+            return registerImage(&instance, {mapping, AllocationKind::ProcessParameters,
+                                             AllocationOwner::Occurrence, ReleaseRule::Retirement,
+                                             nullptr, layout});
+        }
+    } // namespace
+
     forge_rt_status WindowsProcessState::initializeParameters(
         forge_rt_instance &instance, const forge_rt_artifact &artifact,
         const forge_rt_process_startup &startup, bool osCommandLine, CrtImports imports) {
@@ -67,21 +95,31 @@ namespace forge::runtime {
             return FORGE_RT_MAPPING_CONFLICT;
         }
 
+        // The three TIB and errno cells share one claim word but remain three backings.
+        std::array<BackingSource, std::tuple_size_v<decltype(rows)>> sources{};
+
         // Only implemented NT_TIB fields occupy rows. A guest may write its own TIB.
         constexpr auto permissions = FORGE_RT_READ | FORGE_RT_WRITE;
         parameters.self = base;
+        sources[0] = stateObject(std::span(parameters.stackBounds), &parameters.tibClaim);
         rows[0] = {base + 8, sizeof(parameters.stackBounds), parameters.stackBounds.data(),
                    permissions, &parameters.tibClaim};
+        sources[1] = stateObject(std::span(&parameters.self, 1), &parameters.tibClaim);
         rows[1] = {base + 0x30, sizeof(parameters.self), &parameters.self, permissions,
                    &parameters.tibClaim};
 
+        sources[errnoRow] = stateObject(std::span(&crtErrno, 1), &parameters.tibClaim);
         rows[errnoRow] = {base + parameterOffset, sizeof(crtErrno), &crtErrno, permissions,
                           &parameters.tibClaim};
 
         if (osCommandLine) {
             const auto stringBase = base + stringOffset;
+            sources[narrowCommandRow] =
+                stateObject(std::span(parameters.narrow.c_str(), narrowSize), nullptr);
             rows[narrowCommandRow] = {stringBase, narrowSize, parameters.narrow.c_str(),
                                       FORGE_RT_READ, nullptr};
+            sources[wideCommandRow] = stateObject(
+                std::span(parameters.wide.c_str(), parameters.wide.size() + 1), nullptr);
             rows[wideCommandRow] = {stringBase + wideOffset, wideSize, parameters.wide.c_str(),
                                     FORGE_RT_READ, nullptr};
         }
@@ -91,6 +129,7 @@ namespace forge::runtime {
         if (crt) {
             const auto crtBase = base + crtOffset;
             crt->relocate(crtBase);
+            sources[rowCount] = stateObject(std::span(crt->bytes), &crt->claim);
             rows[rowCount++] = {crtBase, crt->bytes.size(), crt->bytes.data(), permissions,
                                 &crt->claim};
         }
@@ -98,11 +137,11 @@ namespace forge::runtime {
         if (payloadSize) {
             rowCount += parameters.startupInfo.map(
                 base + payloadOffset,
-                std::span(rows).subspan(rowCount).first<StartupInfo::maxRows>());
+                std::span(rows).subspan(rowCount).first<StartupInfo::maxRows>(),
+                std::span(sources).subspan(rowCount).first<StartupInfo::maxRows>());
         }
 
         mapping = {base, size, rows.data(), rowCount};
-        return registerImage(&instance, {mapping, AllocationKind::ProcessParameters,
-                                         AllocationOwner::Occurrence, ReleaseRule::Retirement});
+        return publishParameters(instance, mapping, sources);
     }
 } // namespace forge::runtime

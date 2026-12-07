@@ -11,6 +11,13 @@ namespace forge::runtime {
     namespace {
         // The payload starts at an even guest VA. Each UTF-16 view ends on an even VA.
         size_t wideOffset(const StartupText &text) { return (text.narrow.size() + 2) & ~size_t{1}; }
+
+        // Startup strings and the reserved buffer are private occurrence storage.
+        template <typename T, size_t Extent>
+        BackingSource startupStorage(std::span<T, Extent> bytes) {
+            return BackingSource::of(bytes, BackingKind::AnonymousPrivate,
+                                     StorageOwner::Occurrence);
+        }
     } // namespace
 
     forge_rt_status StartupInfo::prepare(const StandardHandles *handles, size_t &size) {
@@ -55,7 +62,8 @@ namespace forge::runtime {
         return FORGE_RT_OK;
     }
 
-    size_t StartupInfo::map(uint64_t base, std::span<forge_rt_image_region, maxRows> rows) {
+    size_t StartupInfo::map(uint64_t base, std::span<forge_rt_image_region, maxRows> rows,
+                            std::span<BackingSource, maxRows> sources) {
         size_t count = 0;
 
         for (auto *field : {&shell, &desktop, &title}) {
@@ -65,17 +73,20 @@ namespace forge::runtime {
 
             auto &text = **field;
             text.narrowAddress = base;
+            sources[count] = startupStorage(std::span(text.narrow.c_str(), text.narrow.size() + 1));
             rows[count++] = {base, text.narrow.size() + 1, text.narrow.c_str(), FORGE_RT_READ,
                              nullptr};
             base += wideOffset(text);
             text.wideAddress = base;
             const auto wideBytes = (text.wide->size() + 1) * sizeof(char16_t);
+            sources[count] = startupStorage(std::span(text.wide->c_str(), text.wide->size() + 1));
             rows[count++] = {base, wideBytes, text.wide->c_str(), FORGE_RT_READ, nullptr};
             base += wideBytes;
         }
 
         if (!reserved.empty()) {
             reservedAddress = base;
+            sources[count] = startupStorage(std::span(reserved));
             rows[count++] = {base, reserved.size(), reserved.data(), FORGE_RT_READ, nullptr};
         }
 
