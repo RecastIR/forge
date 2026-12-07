@@ -3,6 +3,12 @@
 
 #include <algorithm>
 
+// The sparse-query test counts privacy steps in a test-only copy of this file. The shipped
+// archive contains neither the probe nor a branch.
+#ifdef FORGE_RUNTIME_TEST_QUERY
+void forgeQueryPrivacyStep() noexcept;
+#endif
+
 namespace forge::runtime {
     namespace {
         // The views of an allocation that may hold bytes of guest VAs at or after this address.
@@ -53,9 +59,63 @@ namespace forge::runtime {
             return found;
         }
 
+        std::optional<uint64_t> furthest(std::optional<uint64_t> left,
+                                         std::optional<uint64_t> right) {
+            if (!left || !right) {
+                return left ? left : right;
+            }
+
+            return std::max(*left, *right);
+        }
+
+        // The last VA through which realization that touches this page stays contiguous: the end
+        // of the furthest realized omitted range on the page, or of the furthest realized bytes
+        // that one writable view places from this page on, rounded to its page end. Every page
+        // up to there is private, because one view lends contiguous realized bytes to each.
+        // None means the page is pristine.
+        std::optional<uint64_t> privateExtent(const AddressSpace &space, const Allocation &image,
+                                              uint64_t page, const StagedRealization *staged) {
+#ifdef FORGE_RUNTIME_TEST_QUERY
+            forgeQueryPrivacyStep();
+#endif
+            const PageInterval pages{page & ~guestPageMask, page | guestPageMask};
+            auto extent = space.omittedReach(image.id, pages);
+
+            if (staged) {
+                extent = furthest(extent, staged->omittedReach(image.id, pages));
+            }
+
+            for (const auto &view : viewsFrom(space, image, pages.first)) {
+                if (view.start > pages.last) {
+                    break;
+                }
+
+                if (!(view.permissions & FORGE_RT_WRITE)) {
+                    continue;
+                }
+
+                const auto bytes = placed(view, pages.first, pages.last);
+                auto reach = space.realizedReach(view.backing, bytes);
+
+                if (staged) {
+                    reach = furthest(reach, staged->realizedReach(view.backing, bytes));
+                }
+
+                if (reach) {
+                    // Project the realized end through this view, within the bytes it places.
+                    const auto placedLast = view.offset + (view.size - 1);
+                    const auto last = view.start + (std::min(*reach, placedLast) - view.offset);
+                    extent = furthest(extent, last | guestPageMask);
+                }
+            }
+
+            return extent;
+        }
+
         // The last page end of a uniform privacy stretch starting at this page, bounded by limit.
-        // A private stretch is extended page by page. A pristine stretch ends before the first
-        // later page that holds a realized byte of a writable view or is a realized omitted page.
+        // A private stretch advances by whole realized intervals, never page by page. A pristine
+        // stretch ends before the first later page that holds a realized byte of a writable view
+        // or is a realized omitted page.
         struct Privacy {
             bool isPrivate;
             uint64_t last;
@@ -63,11 +123,18 @@ namespace forge::runtime {
 
         Privacy privacyFrom(const AddressSpace &space, const Allocation &image, uint64_t page,
                             uint64_t limit, const StagedRealization *staged) {
-            if (isPrivatePage(space, image, page, staged)) {
-                auto last = page | guestPageMask;
+            if (const auto extent = privateExtent(space, image, page, staged)) {
+                auto last = std::min(*extent, limit);
 
-                while (last < limit && isPrivatePage(space, image, last + 1, staged)) {
-                    last += guestPageSize;
+                // Each step passes the end of the furthest interval that touches its page.
+                while (last < limit) {
+                    const auto next = privateExtent(space, image, last + 1, staged);
+
+                    if (!next) {
+                        break;
+                    }
+
+                    last = std::min(*next, limit);
                 }
 
                 return {true, last};
@@ -226,24 +293,7 @@ namespace forge::runtime {
 
     bool isPrivatePage(const AddressSpace &space, const Allocation &image, uint64_t page,
                        const StagedRealization *staged) noexcept {
-        const PageInterval pages{page & ~guestPageMask, page | guestPageMask};
-
-        if (firstOmitted(space, image.id, pages, staged)) {
-            return true;
-        }
-
-        for (const auto &view : viewsFrom(space, image, pages.first)) {
-            if (view.start > pages.last) {
-                break;
-            }
-
-            if ((view.permissions & FORGE_RT_WRITE) &&
-                firstRealized(space, view.backing, placed(view, pages.first, pages.last), staged)) {
-                return true;
-            }
-        }
-
-        return false;
+        return privateExtent(space, image, page, staged).has_value();
     }
 
     std::optional<ImageRegion> queryImageRegion(const AddressSpace &space, uint64_t address,

@@ -284,6 +284,11 @@ namespace forge::runtime {
         std::optional<uint64_t> firstRealized(BackingId id, PageInterval bytes) const noexcept;
         // The first staged omitted page in this range of the allocation, if any.
         std::optional<uint64_t> firstOmitted(AllocationId id, PageInterval pages) const noexcept;
+        // The last byte of the staged range of this backing that overlaps bytes and ends last.
+        std::optional<uint64_t> realizedReach(BackingId id, PageInterval bytes) const noexcept;
+        // The last VA of the staged omitted range of this allocation that overlaps pages and ends
+        // last.
+        std::optional<uint64_t> omittedReach(AllocationId id, PageInterval pages) const noexcept;
     };
 
     // Stack publication requires a descriptor that passes this check.
@@ -337,6 +342,11 @@ namespace forge::runtime {
         std::optional<uint64_t> firstRealized(BackingId id, PageInterval bytes) const noexcept;
         // The first realized omitted page of this allocation in this page range, if any.
         std::optional<uint64_t> firstOmitted(AllocationId id, PageInterval pages) const noexcept;
+        // The last byte of the realized range of this backing that overlaps bytes, if any. Ranges
+        // are disjoint, so it is the one that ends last.
+        std::optional<uint64_t> realizedReach(BackingId id, PageInterval bytes) const noexcept;
+        // The last VA of the realized omitted range of this allocation that overlaps pages.
+        std::optional<uint64_t> omittedReach(AllocationId id, PageInterval pages) const noexcept;
 
         // Stage realization of the guest pages that bytes [first, last] of this writable view
         // touch: the part of each such page that the view places on its backing. Other views of

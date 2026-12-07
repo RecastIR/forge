@@ -8,9 +8,19 @@
 #include <cstdlib>
 #include <optional>
 #include <span>
+#include <sys/mman.h>
 #include <vector>
 
+namespace forge::runtime {
+    // The test-only copy of the image query, which counts private-stretch steps.
+    std::optional<ImageRegion> forgeTestQueryImageRegion(const AddressSpace &space,
+                                                         uint64_t address,
+                                                         const StagedRealization *probe);
+} // namespace forge::runtime
+
 namespace {
+    uint64_t privacySteps = 0;
+
     using namespace forge::runtime;
     constexpr uint64_t page = guestPageSize;
     constexpr uint32_t r = FORGE_RT_READ, rw = r | FORGE_RT_WRITE, rx = r | FORGE_RT_EXECUTE;
@@ -61,17 +71,23 @@ namespace {
             uint32_t permissions;
         };
 
+        // A reserved span replaces the storage of the only backing. Nothing may touch its bytes.
         Image(uint64_t base, uint64_t size, std::vector<forge_rt_section_protection> table,
               const std::vector<uint64_t> &backingSizes, const std::vector<Row> &layout,
-              uint32_t headers = 0)
+              uint32_t headers = 0, std::span<uint8_t> reserved = {})
             : sections(std::move(table)), claims(backingSizes.size()) {
-            for (const auto bytes : backingSizes) {
-                storage.emplace_back(bytes, uint8_t{0xa5});
+            if (!reserved.empty()) {
+                REQUIRE(backingSizes.size() == 1 && backingSizes.front() == reserved.size());
+                storage.push_back(reserved);
+            } else {
+                for (const auto bytes : backingSizes) {
+                    owned.emplace_back(bytes, uint8_t{0xa5});
+                    storage.emplace_back(owned.back());
+                }
             }
 
             for (size_t i = 0; i < storage.size(); ++i) {
-                sources.push_back(BackingSource::of(std::span(storage[i]),
-                                                    BackingKind::ImageTemplate,
+                sources.push_back(BackingSource::of(storage[i], BackingKind::ImageTemplate,
                                                     StorageOwner::Occurrence, &claims[i]));
             }
 
@@ -97,7 +113,8 @@ namespace {
         }
 
         std::vector<forge_rt_section_protection> sections;
-        std::vector<std::vector<uint8_t>> storage;
+        std::vector<std::vector<uint8_t>> owned;
+        std::vector<std::span<uint8_t>> storage;
         std::vector<uint64_t> claims;
         std::vector<forge_rt_image_region> rows;
         std::vector<BackingSource> sources;
@@ -433,6 +450,193 @@ namespace {
                 space.omittedRealizations().empty());
     }
 
+    // Guest address space that no access may touch. Publication and queries never read bytes.
+    class Reservation {
+      public:
+        explicit Reservation(size_t size)
+            : length(size), base(mmap(nullptr, size, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0)) {
+            REQUIRE(base != MAP_FAILED);
+        }
+
+        Reservation(const Reservation &) = delete;
+        Reservation &operator=(const Reservation &) = delete;
+
+        ~Reservation() { munmap(base, length); }
+
+        std::span<uint8_t> bytes() const { return {static_cast<uint8_t *>(base), length}; }
+
+      private:
+        size_t length;
+        void *base;
+    };
+
+    void publishStage(AddressSpace &space, const StagedRealization &stage) {
+        space.prepareRealization(stage.backing.size(), stage.omitted.size());
+        space.publishRealization(stage);
+    }
+
+    // Stage realization of these guest bytes through the view that lends the first one.
+    void realizeGuest(AddressSpace &space, uint64_t first, uint64_t last,
+                      StagedRealization *pending = nullptr) {
+        StagedRealization stage;
+        space.stageRealization(viewAt(space, first), {first, last}, stage);
+
+        if (pending) {
+            pending->append(stage);
+        } else {
+            publishStage(space, stage);
+        }
+    }
+
+    // The counted query. A step is one evaluation of the privacy of a page. A private stretch
+    // takes one per realization record it crosses plus one that ends it, and the query adds
+    // the steps that describe a neighbouring run. None of that grows with the guest pages of
+    // a homogeneous stretch.
+    struct Counted {
+        std::optional<ImageRegion> region;
+        uint64_t steps;
+    };
+
+    Counted counted(const AddressSpace &space, uint64_t address,
+                    const StagedRealization *staged = nullptr) {
+        privacySteps = 0;
+        auto region = forgeTestQueryImageRegion(space, address, staged);
+        return {region, privacySteps};
+    }
+
+    bool describes(const Counted &query, PageAccess access, uint64_t size) {
+        return query.region && query.region->access == access && query.region->size == size;
+    }
+
+    // One realized interval of 1 GiB is one private stretch. Its extent, its gaps and its
+    // permission boundaries come from interval and run boundaries, not from a page walk.
+    void checkLargeRealized() {
+        constexpr uint64_t base = 0x200000000, size = 0x40000000; // 1 GiB.
+        constexpr uint64_t pages = size / page;
+        static_assert(pages == 262144);
+        const Reservation storage(size);
+        Image image(base, page + size, {{page, size, rw}}, {size}, {{page, size, 0, 0, rw}}, 0,
+                    storage.bytes());
+        AddressSpace space;
+        REQUIRE(image.publish(space) == FORGE_RT_OK);
+        const auto start = base + page;
+
+        // A realized middle leaves pristine stretches on both sides.
+        realizeGuest(space, start + 9 * page, start + size - 10 * page - 1);
+        REQUIRE(space.realizedRanges().size() == 1);
+        const auto prefix = counted(space, start);
+        REQUIRE(describes(prefix, PageAccess::ImageCopy, 9 * page));
+        const auto middle = counted(space, start + 9 * page);
+        REQUIRE(describes(middle, PageAccess::ReadWrite, size - 19 * page) && middle.steps <= 3);
+        const auto suffix = counted(space, start + size - 10 * page);
+        REQUIRE(describes(suffix, PageAccess::ImageCopy, 10 * page));
+
+        // Completing the realization gives one homogeneous region of every page.
+        realizeGuest(space, start, start + size - 1);
+        REQUIRE(space.realizedRanges().size() == 1);
+        const auto whole = counted(space, start);
+        REQUIRE(describes(whole, PageAccess::ReadWrite, size) && whole.steps <= 3);
+
+        // A read-only run ends the private stretch, however far realization reaches.
+        const auto id = space.allocations().front().id;
+        const auto readOnly = start + (pages / 2) * page;
+        space.prepareAssignment();
+        space.assignPages(id, {readOnly, readOnly + page - 1}, committed(r));
+        const auto before = counted(space, start);
+        REQUIRE(describes(before, PageAccess::ReadWrite, (pages / 2) * page) && before.steps <= 3);
+        REQUIRE(describes(counted(space, readOnly), PageAccess::ReadOnly, page));
+        const auto after = counted(space, readOnly + page);
+        REQUIRE(describes(after, PageAccess::ReadWrite, size - (pages / 2 + 1) * page) &&
+                after.steps <= 3);
+    }
+
+    // A realized omitted interval of 1 GiB needs no backing, no view and no page walk.
+    void checkLargeOmitted() {
+        constexpr uint64_t base = 0x300000000, size = 0x40000000; // 1 GiB.
+        Image image(base, page + size, {{page, size, rw}}, {}, {});
+        AddressSpace space;
+        REQUIRE(image.publish(space) == FORGE_RT_OK);
+        REQUIRE(space.views().empty() && space.backings().empty());
+        const auto start = base + page;
+        REQUIRE(describes(counted(space, start), PageAccess::ImageCopy, size));
+
+        StagedRealization omitted;
+        space.stageOmitted(space.allocations().front().id, {start, start + size - 1}, omitted);
+        const auto staged = counted(space, start, &omitted);
+        REQUIRE(describes(staged, PageAccess::ReadWrite, size) && staged.steps <= 3);
+        publishStage(space, omitted);
+        const auto published = counted(space, start);
+        REQUIRE(describes(published, PageAccess::ReadWrite, size) && published.steps <= 3);
+        REQUIRE(space.views().empty() && space.backings().empty() &&
+                space.realizedRanges().empty());
+    }
+
+    // Adjacent coverage from different records combines. Each step crosses one record.
+    void checkCombinedCoverage() {
+        constexpr uint64_t base = 0x50000000;
+        // Two backings lend pages 0-3 and 4-7. Pages 8-10 alias backing 0 at a half-page
+        // offset, page 11 has no row, and pages 12-13 alias its first two pages congruently.
+        Image image(base, 14 * page, {{0, 14 * page, rw}}, {4 * page, 4 * page},
+                    {{0, 4 * page, 0, 0, rw},
+                     {4 * page, 4 * page, 1, 0, rw},
+                     {8 * page, 3 * page, 0, page / 2, rw},
+                     {12 * page, 2 * page, 0, 0, rw}});
+        AddressSpace space;
+        REQUIRE(image.publish(space) == FORGE_RT_OK);
+
+        // Pages 2-3 of backing 0 and pages 4-5 of backing 1 form one stretch across views.
+        realizeGuest(space, base + 2 * page, base + 4 * page - 1);
+        realizeGuest(space, base + 4 * page, base + 6 * page - 1);
+        REQUIRE(describes(counted(space, base), PageAccess::ImageCopy, 2 * page));
+        const auto adjacent = counted(space, base + 2 * page);
+        REQUIRE(describes(adjacent, PageAccess::ReadWrite, 4 * page) && adjacent.steps <= 4);
+
+        // A pristine page stops the stretch. A staged range that abuts a published one of the
+        // same backing extends it only while it is staged.
+        REQUIRE(describes(counted(space, base + 6 * page), PageAccess::ImageCopy, 3 * page));
+        StagedRealization pending;
+        realizeGuest(space, base + 6 * page, base + 7 * page - 1, &pending);
+        const auto joined = counted(space, base + 2 * page, &pending);
+        REQUIRE(describes(joined, PageAccess::ReadWrite, 5 * page) && joined.steps <= 5);
+        REQUIRE(
+            describes(counted(space, base + 7 * page, &pending), PageAccess::ImageCopy, 2 * page));
+        REQUIRE(describes(counted(space, base + 2 * page), PageAccess::ReadWrite, 4 * page));
+
+        // The half-page alias places backing bytes [half, 3 * page + half) on pages 8-10.
+        // Realized bytes [2 * page, 4 * page) reach it from its page 9 through page 10.
+        REQUIRE(describes(counted(space, base + 8 * page), PageAccess::ImageCopy, page));
+        const auto shifted = counted(space, base + 9 * page);
+        REQUIRE(describes(shifted, PageAccess::ReadWrite, 2 * page) && shifted.steps <= 3);
+
+        // Pages 0-1 through both congruent views: realizing them joins pages 0-5, and the
+        // alias pages 12-13 report the same realization.
+        realizeGuest(space, base, base + 2 * page - 1);
+        const auto full = counted(space, base);
+        REQUIRE(describes(full, PageAccess::ReadWrite, 6 * page) && full.steps <= 4);
+        REQUIRE(describes(counted(space, base + 12 * page), PageAccess::ReadWrite, 2 * page));
+        REQUIRE(describes(counted(space, base + 8 * page), PageAccess::ReadWrite, 3 * page));
+        REQUIRE(space.realizedRanges().size() == 2);
+    }
+
+    // A section the loader may write stays unsupported where it is pristine. Realization
+    // resolves the uncertainty only for the pages it covers.
+    void checkLoaderUncertainty() {
+        constexpr uint64_t base = 0x60000000;
+        Image image(base, 5 * page, {{page, 4 * page, rw | FORGE_RT_LOADER_MAY_WRITE}}, {4 * page},
+                    {{page, 4 * page, 0, 0, rw}});
+        AddressSpace space;
+        REQUIRE(image.publish(space) == FORGE_RT_OK);
+        REQUIRE(!counted(space, base + page).region);
+
+        // A private prefix next to pristine uncertain pages has no supported extent.
+        realizeGuest(space, base + page, base + 3 * page - 1);
+        REQUIRE(!counted(space, base + page).region && !counted(space, base + 3 * page).region);
+
+        realizeGuest(space, base + 3 * page, base + 5 * page - 1);
+        const auto resolved = counted(space, base + page);
+        REQUIRE(describes(resolved, PageAccess::ReadWrite, 4 * page) && resolved.steps <= 3);
+    }
+
     // Stack bytes realize nothing. Their marks stay execution-safety state of the thread.
     void checkStack() {
         constexpr uint64_t base = 0x1000, stackBase = 0x5000;
@@ -469,6 +673,9 @@ namespace {
     }
 } // namespace
 
+// Linked only to the instrumented copy of the image query.
+void forgeQueryPrivacyStep() noexcept { ++privacySteps; }
+
 void testRuntimePageState() {
     checkInitialState();
     checkSubPage();
@@ -482,6 +689,10 @@ void testRuntimePageState() {
 
     checkSharedPage();
     checkOmitted();
+    checkLargeRealized();
+    checkLargeOmitted();
+    checkCombinedCoverage();
+    checkLoaderUncertainty();
     checkRetirement();
     checkStack();
 }

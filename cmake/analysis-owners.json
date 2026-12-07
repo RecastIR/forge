@@ -139,7 +139,19 @@
     }
   },
   "runtime/src/core/heap.cpp": "platform-sensitive",
-  "runtime/src/core/image_query.cpp": "platform-sensitive",
+  "runtime/src/core/image_query.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "forge_runtime": [],
+      "runtime_query_probe": [
+        "FORGE_RUNTIME_TEST_QUERY",
+        "isPrivatePage=forgeTestIsPrivatePage",
+        "probeOmittedImagePages=forgeTestProbeOmittedImagePages",
+        "queryImageRegion=forgeTestQueryImageRegion",
+        "unavailableQueryOutput=forgeTestUnavailableQueryOutput"
+      ]
+    }
+  },
   "runtime/src/core/page_protection.cpp": "platform-sensitive",
   "runtime/src/core/process.cpp": "platform-sensitive",
   "runtime/src/core/registration.cpp": "platform-sensitive",

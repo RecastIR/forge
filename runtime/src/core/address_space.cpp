@@ -758,6 +758,49 @@ namespace forge::runtime {
         return std::max(found->first, pages.first);
     }
 
+    std::optional<uint64_t> AddressSpace::realizedReach(BackingId id,
+                                                        PageInterval bytes) const noexcept {
+        // The range containing the last byte, else the last range ending before it.
+        auto found = firstAfter(realized, id, bytes.last);
+
+        if (found != realized.end() && found->backing == id && found->first <= bytes.last) {
+            return found->last;
+        }
+
+        if (found == realized.begin()) {
+            return std::nullopt;
+        }
+
+        --found;
+
+        if (found->backing != id || found->last < bytes.first) {
+            return std::nullopt;
+        }
+
+        return found->last;
+    }
+
+    std::optional<uint64_t> AddressSpace::omittedReach(AllocationId id,
+                                                       PageInterval pages) const noexcept {
+        auto found = std::ranges::lower_bound(omitted, pages.last, {}, &OmittedRealization::last);
+
+        if (found != omitted.end() && found->allocation == id && found->first <= pages.last) {
+            return found->last;
+        }
+
+        if (found == omitted.begin()) {
+            return std::nullopt;
+        }
+
+        --found;
+
+        if (found->allocation != id || found->last < pages.first) {
+            return std::nullopt;
+        }
+
+        return found->last;
+    }
+
     void AddressSpace::stageRealization(const View &view, PageInterval bytes,
                                         StagedRealization &stage) const {
         const auto viewLast = view.start + (view.size - 1);
@@ -957,6 +1000,32 @@ namespace forge::runtime {
             if (range.allocation == id && overlaps(pages, range.first, range.last)) {
                 const auto start = std::max(range.first, pages.first);
                 found = found ? std::min(*found, start) : start;
+            }
+        }
+
+        return found;
+    }
+
+    std::optional<uint64_t> StagedRealization::realizedReach(BackingId id,
+                                                             PageInterval bytes) const noexcept {
+        std::optional<uint64_t> found;
+
+        for (const auto &range : backing) {
+            if (range.backing == id && overlaps(bytes, range.first, range.last)) {
+                found = found ? std::max(*found, range.last) : range.last;
+            }
+        }
+
+        return found;
+    }
+
+    std::optional<uint64_t> StagedRealization::omittedReach(AllocationId id,
+                                                            PageInterval pages) const noexcept {
+        std::optional<uint64_t> found;
+
+        for (const auto &range : omitted) {
+            if (range.allocation == id && overlaps(pages, range.first, range.last)) {
+                found = found ? std::max(*found, range.last) : range.last;
             }
         }
 
