@@ -78,10 +78,9 @@ namespace {
         const PageInterval pages{address & ~mask, (address + (size - 1)) | mask};
         const PageInterval outBytes{output, output + sizeof(uint32_t) - 1};
         ProtectionUpdate update;
-        const auto status = address < lowestUser
-                                ? ProtectionResult::Unmapped
-                                : queryProtection(owner.addressSpace.allocations(), address, pages,
-                                                  outBytes, update);
+        const auto status = address < lowestUser ? ProtectionResult::Unmapped
+                                                 : queryProtection(owner.addressSpace, address,
+                                                                   pages, outBytes, update);
         // The enclave-unvalidated bit is ignored on an ordinary image data page
         // for this measured read-only request.
         const bool requestsReadOnly =

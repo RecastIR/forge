@@ -7,6 +7,7 @@
 #include <vector>
 
 namespace forge::runtime {
+    class AddressSpace;
     struct Allocation;
     struct Thread;
 
@@ -55,7 +56,7 @@ namespace forge::runtime {
     };
 
     // The caller holds the mapping lock through validation, output transfer and commit.
-    ProtectionResult queryProtection(std::span<const Allocation> allocations, uint64_t address,
+    ProtectionResult queryProtection(const AddressSpace &space, uint64_t address,
                                      PageInterval pages, PageInterval output,
                                      ProtectionUpdate &update);
     // A rejected DWORD may name valid Windows storage omitted or sealed by the image plan.
@@ -90,9 +91,8 @@ namespace forge::runtime {
 
     // A page-start probe beyond the result bytes may realize an omitted writable
     // image page. The returned end is bounded by source state and the next published row.
-    std::optional<uint64_t> probeOmittedImagePages(std::span<const Allocation> allocations,
-                                                   uint64_t address, uint64_t last,
-                                                   ImageWrite &probe);
+    std::optional<uint64_t> probeOmittedImagePages(const AddressSpace &space, uint64_t address,
+                                                   uint64_t last, ImageWrite &probe);
 
     struct GuestWrite {
         uint64_t address;

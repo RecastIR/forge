@@ -27,78 +27,65 @@ namespace {
         PageProtections *protections = nullptr;
     };
 
-    // Locate the first allocation and row with two binary searches. Copies of this cursor
-    // walk the same approved rows during preflight and transfer under the instance lock.
+    // Locate the first allocation and view with two binary searches. Copies of this cursor
+    // walk the same approved views during preflight and transfer under the instance lock.
     class Cursor {
       public:
-        Cursor(std::span<const Allocation> allocations, uint64_t address)
-            : allocation(std::ranges::upper_bound(allocations, address, {}, &Allocation::base)),
-              end(allocations.end()) {
-            if (allocation == allocations.begin()) {
-                return;
-            }
-
-            --allocation;
-
-            if (const auto *image = allocation->image; image && image->count != 0) {
-                const std::span rows(image->regions, static_cast<size_t>(image->count));
-                const auto after =
-                    std::ranges::upper_bound(rows, address, {}, &forge_rt_image_region::start);
-
-                if (after != rows.begin()) {
-                    rowIndex = static_cast<size_t>(after - rows.begin() - 1);
-                }
-            }
-        }
+        Cursor(const AddressSpace &space, uint64_t address)
+            : Cursor(space.allocations(), space.views(), address) {}
 
         Segment next(uint64_t address, uint64_t remaining) {
-            if (allocation == end || address < allocation->base ||
+            if (allocation == allocationsEnd || address < allocation->base ||
                 address - allocation->base >= allocation->size) {
                 return {};
             }
 
-            Segment segment{};
+            // A view lies inside one allocation. A gap between views is an unmapped hole.
+            if (view == viewsEnd || address < view->start || address - view->start >= view->size) {
+                return {};
+            }
 
+            const auto offset = address - view->start;
+            Segment segment{view->bytes + offset,
+                            static_cast<size_t>(std::min(remaining, view->size - offset)),
+                            view->permissions,
+                            allocation->stackOwner,
+                            nullptr,
+                            allocation->protections};
+
+            // Stack marks are execution-safety metadata of the activation, not backing bytes.
             if (const auto *owner = allocation->stackOwner) {
-                const auto offset = address - owner->stack.base;
-                segment = {static_cast<const uint8_t *>(owner->stack.bytes) + offset,
-                           static_cast<size_t>(std::min(remaining, owner->stack.size - offset)),
-                           FORGE_RT_READ | FORGE_RT_WRITE, owner, owner->stack.marks + offset};
-            } else {
-                const auto &image = *allocation->image;
-
-                if (rowIndex == image.count) {
-                    return {};
-                }
-
-                const auto &row = image.regions[rowIndex];
-
-                if (address < row.start || address - row.start >= row.size) {
-                    return {};
-                }
-
-                const auto offset = address - row.start;
-                segment = {static_cast<const uint8_t *>(row.bytes) + offset,
-                           static_cast<size_t>(std::min(remaining, row.size - offset)),
-                           row.permissions,
-                           nullptr,
-                           nullptr,
-                           allocation->protections};
-                ++rowIndex;
+                segment.marks = owner->stack.marks + (address - owner->stack.base);
             }
 
             if (segment.size == allocation->size - (address - allocation->base)) {
                 ++allocation;
-                rowIndex = 0;
             }
 
+            ++view;
             return segment;
         }
 
       private:
+        Cursor(std::span<const Allocation> allocations, std::span<const View> views,
+               uint64_t address)
+            : allocation(std::ranges::upper_bound(allocations, address, {}, &Allocation::base)),
+              allocationsEnd(allocations.end()),
+              view(std::ranges::upper_bound(views, address, {}, &View::start)),
+              viewsEnd(views.end()) {
+            if (allocation != allocations.begin()) {
+                --allocation;
+            }
+
+            if (view != views.begin()) {
+                --view;
+            }
+        }
+
         std::span<const Allocation>::iterator allocation;
-        std::span<const Allocation>::iterator end;
-        size_t rowIndex = 0;
+        std::span<const Allocation>::iterator allocationsEnd;
+        std::span<const View>::iterator view;
+        std::span<const View>::iterator viewsEnd;
     };
 
     forge_rt_status report(forge_rt_memory_fault &fault, uint64_t address, uint32_t access,
@@ -254,7 +241,7 @@ namespace {
                 return report(*fault, address, access, FORGE_RT_FAULT_OVERFLOW);
             }
 
-            const Cursor cursor(process.addressSpace.allocations(), address);
+            const Cursor cursor(process.addressSpace, address);
             ImageWrite write;
             const auto status = preflight(cursor, entry->second, address, count, access, *fault,
                                           readSaved, host.source ? &write : nullptr);
@@ -302,14 +289,14 @@ forge_rt_status forge::runtime::probeGuestWritePages(const forge_rt_instance &in
 
     const uint64_t last = address + (length - 1);
     for (;;) {
-        Cursor cursor(instance.addressSpace.allocations(), address);
+        Cursor cursor(instance.addressSpace, address);
         const auto checked = preflight(cursor, active, address, 1, FORGE_RT_WRITE, fault, false);
         std::optional<uint64_t> end;
         if (checked == FORGE_RT_OK) {
             end = probedPageEnd(cursor.next(address, last - address + 1), address, probe);
         } else if (checked == FORGE_RT_GUEST_FAULT && fault.reason == FORGE_RT_FAULT_UNMAPPED &&
                    address - result.address >= result.size) {
-            end = probeOmittedImagePages(instance.addressSpace.allocations(), address, last, probe);
+            end = probeOmittedImagePages(instance.addressSpace, address, last, probe);
         }
 
         if (!end) {
@@ -330,8 +317,8 @@ forge_rt_status forge::runtime::checkGuestAccess(const forge_rt_instance &instan
         return report(fault, address, access, FORGE_RT_FAULT_OVERFLOW);
     }
 
-    return preflight(Cursor(instance.addressSpace.allocations(), address), active, address, size,
-                     access, fault, false, image);
+    return preflight(Cursor(instance.addressSpace, address), active, address, size, access, fault,
+                     false, image);
 }
 
 forge_rt_status forge::runtime::checkGuestWrite(const forge_rt_instance &instance,
@@ -374,8 +361,8 @@ void forge::runtime::publishGuestWrite(const forge_rt_instance &instance, const 
     write.image.record();
 
     if (write.source) {
-        transfer(Cursor(instance.addressSpace.allocations(), write.address), write.address,
-                 write.size, {nullptr, static_cast<const uint8_t *>(write.source)});
+        transfer(Cursor(instance.addressSpace, write.address), write.address, write.size,
+                 {nullptr, static_cast<const uint8_t *>(write.source)});
     }
 }
 
@@ -404,8 +391,7 @@ extern "C" void *forge_rt_resolve_process_scalar(forge_rt_execution *execution, 
             return FORGE_RT_INVALID_INVOCATION;
         }
 
-        const auto segment =
-            Cursor(instance.addressSpace.allocations(), address).next(address, size);
+        const auto segment = Cursor(instance.addressSpace, address).next(address, size);
 
         if (!segment.stackOwner && segment.size == size &&
             (segment.permissions & permissions) == permissions &&

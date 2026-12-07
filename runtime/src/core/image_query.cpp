@@ -147,10 +147,9 @@ namespace forge::runtime {
         return ImageRegion{page, image->base, last, run->last - page + 1, access, run->state};
     }
 
-    std::optional<uint64_t> probeOmittedImagePages(std::span<const Allocation> allocations,
-                                                   uint64_t address, uint64_t last,
-                                                   ImageWrite &probe) {
-        const auto *image = allocationAt(allocations, address);
+    std::optional<uint64_t> probeOmittedImagePages(const AddressSpace &space, uint64_t address,
+                                                   uint64_t last, ImageWrite &probe) {
+        const auto *image = allocationAt(space.allocations(), address);
         if (!image || !image->protections || ((image->base | image->size) & pageMask)) {
             return {};
         }
@@ -162,11 +161,9 @@ namespace forge::runtime {
         }
 
         last = std::min(last, run->last);
-        const auto rows =
-            std::span(image->image->regions, static_cast<size_t>(image->image->count));
-        const auto next =
-            std::ranges::upper_bound(rows, address, {}, &forge_rt_image_region::start);
-        if (next != rows.end()) {
+        const auto views = space.views(*image);
+        const auto next = std::ranges::upper_bound(views, address, {}, &View::start);
+        if (next != views.end()) {
             last = std::min(last, next->start - 1);
         }
 
