@@ -296,6 +296,7 @@
   "tests/unit/runtime_memory.cpp": "platform-sensitive",
   "tests/unit/runtime_memory_query.cpp": "platform-sensitive",
   "tests/unit/runtime_page_protection.cpp": "platform-sensitive",
+  "tests/unit/runtime_page_state.cpp": "platform-sensitive",
   "tests/unit/runtime_process.cpp": "platform-sensitive",
   "tests/unit/runtime_process_admission.cpp": "platform-sensitive",
   "tests/unit/runtime_sleep_adapter.cpp": "platform-sensitive",
