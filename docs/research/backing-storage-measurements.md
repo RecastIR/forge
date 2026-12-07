@@ -10,13 +10,13 @@
 
 It is a research experiment. It changes no production runtime, compiler, ABI, default or admission rule, and it adds no production VM backend. Every recommendation below **awaits maintainer acceptance**. The one-entry versus four-entry cache choice from [MEM.1b.1](region-cache-measurements.md) stays deferred. MEM.1b is **not complete**: see [Remaining decisions](#remaining-decisions).
 
-**Later disposition (MEM.1b.3).** This report describes the status at the revisions it records. Its results, revisions and labels are unchanged. The memory specification now holds the [disposition of D-P5 to D-P7](../guest-memory-architecture.md#reconciled-decisions), the owner of each [remaining decision](../guest-memory-architecture.md#deferred-investigations) and the [verification that is still outstanding](../guest-memory-architecture.md#outstanding-research-verification) for the follow-up below.
+**Later disposition (MEM.1b.3).** This report describes the status at the revisions it records. Its results, revisions and labels are unchanged. The memory specification now holds the [disposition of D-P5 to D-P7](../guest-memory-architecture.md#reconciled-decisions), the owner of each [remaining decision](../guest-memory-architecture.md#deferred-investigations) and the [native-verification ledger](../guest-memory-architecture.md#outstanding-research-verification) for the follow-up below. [MEM.1b.2-V](#native-darwin-qualification-mem1b2-v) subsequently closes native Darwin verification with separately retained evidence.
 
 - **Starting revision:** `main` at [`b494ba60bb0566d7a9c1b868f1930521dca59068`](https://github.com/RecastIR/forge/commit/b494ba60bb0566d7a9c1b868f1930521dca59068). It includes MEM.1a and MEM.1b.1.
 - **Shared-support revision:** [`41225c58ddd7f6bbe5be681c98e1ab566996421e`](https://github.com/RecastIR/forge/commit/41225c58ddd7f6bbe5be681c98e1ab566996421e) moves the generic MEM.1b.1 orchestration and harness helpers so that both experiments use one copy. It changes no MEM.1b.1 behavior or result.
 - **Harness revisions:** [`1a7d977a53a321698b2b935c251ec58e3f9991c5`](https://github.com/RecastIR/forge/commit/1a7d977a53a321698b2b935c251ec58e3f9991c5) adds the C++ harness, and [`099449de2c63dc1ca4cceb00023fc654fd38bb01`](https://github.com/RecastIR/forge/commit/099449de2c63dc1ca4cceb00023fc654fd38bb01) adds the Go orchestrator.
 - **Measured revision:** [`e5f94aca21477e74b1ac968c4a8a23263eee83e8`](https://github.com/RecastIR/forge/commit/e5f94aca21477e74b1ac968c4a8a23263eee83e8) applies the findings of the [independent review](#independent-review).
-  - Every result below was observed at this commit.
+  - The original performance, resource and reclamation results below were observed at this commit. Later follow-up sections identify their own revisions and evidence separately.
   - The following commit adds this report, the result file and documentation links only.
 - **Follow-up revision:** corrections to the harness and this report after a review of [`523fe3b`](https://github.com/RecastIR/forge/commit/523fe3b8b8dedb3d011d7c7bc979ad6402d0b5a9). See [Follow-up corrections](#follow-up-corrections). It changes no recorded measurement.
 - **Accepted inputs:**
@@ -850,7 +850,7 @@ No macOS host was available. The checks below ran on Linux x86-64 with a stand-i
 | Analysis ownership manifest | Consistent, with `allocation_failure.cpp` classified as platform-sensitive |
 | Hosted CI, the `sanitize` preset on macOS, `make lint` and a measurement rerun on the M2 Max | **Not run** for this follow-up |
 
-**Measurement impact.** The correction changes measured code in two ways. `refill()` no longer builds two temporary vectors per recommitted run in the range candidates and their reclamation variants, and every candidate pays one comparison per allocation for the injection hook. The local cross-check suggests neither changes the recommendation. That remains a **hypothesis** until the focused cases are rerun on the measurement host.
+**Measurement impact.** The correction changes measured code in two ways. `refill()` no longer builds two temporary vectors per recommitted run in the range candidates and their reclamation variants, and every candidate pays one comparison per allocation for the injection hook. The local cross-check suggests neither changes the recommendation. At this follow-up revision it remained a **hypothesis** pending native timing. The later [MEM.1b.2-V qualification](#native-darwin-qualification-mem1b2-v) records a paired comparison on a different native host, its limited precision, and the unchanged architectural disposition; the original measurement host was not rerun.
 
 **Remaining limits.**
 
@@ -858,6 +858,121 @@ No macOS host was available. The checks below ran on Linux x86-64 with a stand-i
 - Over-aligned allocation forms are not replaced. Memory the C++ runtime obtains without `operator new`, such as exception objects, is not injected.
 - Real host memory exhaustion was not provoked.
 - The [MEM.2a transaction contract](../guest-memory-architecture.md#commitment-accounting-and-resource-failure) requires every fallible step, bookkeeping included, to come before publication. The harness evidence does not establish that for production code.
+
+## Native Darwin qualification (MEM.1b.2-V)
+
+This follow-up starts from `main` at [`c132822cc94e363bc4d6167fc7e714a1b109095e`](https://github.com/RecastIR/forge/commit/c132822cc94e363bc4d6167fc7e714a1b109095e). The native capture revision is [`ce690b00501f07989d7c9b9906cfc4b5c64f7eb2`](https://github.com/RecastIR/forge/commit/ce690b00501f07989d7c9b9906cfc4b5c64f7eb2), which adds only the explicitly invoked [qualification workflow](../../.github/workflows/backing-storage-native.yml). The [capture run](https://github.com/RecastIR/forge/actions/runs/47834031218) builds the excluded `backing_storage_bench` target directly; ordinary CTest results are not used as its verification evidence.
+
+**Source audit.** The `tests/benchmarks/backing_storage` tree is `a6e54a8913e5af79145c3d0bb5f5640d8057a1eb` at both the corrected PR #50 head `7dd18fdf20b5f48bc239e79924839e5be0726bf2` and the native capture revision. The shared `tests/benchmarks/research` helpers and both Go orchestration directories are also unchanged. The root sanitizer configuration and the research target definition are unchanged. Later production changes, including the new address-space source in MEM.2a.1, are outside the harness's exercised scope; the harness links the runtime for its public guest-page definition.
+
+The original `e5f94ac` dataset remains unchanged. This capture uses a separate native host and pairs the original measured revision with the corrected harness on the same host using the same compiler and build options. It does not rerun the original M2 Max host or replace its historical measurements.
+
+**Result, December 7, 2026: native verification complete.** Corrected Release and Debug with ASan/UBSan both passed on the actual Darwin host layer. The focused timing comparison completed with limited precision. No correctness contradiction or reliably attributable material regression warrants changing the accepted initial backing strategy. These results do not establish that performance is identical or quantify the traversal correction's speedup.
+
+### Native host and build configuration
+
+| Item | Observed value |
+| --- | --- |
+| Host | GitHub-hosted `macos-26`, native ARM64 execution in `VirtualMac2,1`; Apple M1 (Virtual), 3 vCPUs, 7 GiB RAM |
+| OS and image | macOS 26.7.2 (25G332); image `20261130.0538.1` |
+| Pages | Actual `sysconf(_SC_PAGESIZE)` and `hw.pagesize`: 16,384 bytes; guest page: 4,096 bytes |
+| Apple toolchain | Xcode 26.6 (17F113), SDK 26.5 (25F70), Apple Clang 21.0.0 (`clang-2100.1.1.101`), linker 1267 |
+| CMake | 4.5.1, Unix Makefiles |
+| Release | Supported standalone runtime-only configuration, `Release`, `-O3 -DNDEBUG`, sanitizers and LTO off |
+| Sanitize | Supported standalone runtime-only configuration, `Debug`, `-g`, ASan and UBSan; every one of the 14 harness translation units has `-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer`; the executable links with both sanitizers |
+| Scheduling | Every timing process reports `user-interactive` QoS. No CPU pinning, thermal observation or frequency control. |
+| Load observations | Before builds: 1/5/15-minute averages 100.35/50.61/20.70. After timing: 2.65/9.90/12.76. The first observation preceded an eight-minute sanitizer verification and is **not** the load during timing. No immediate pre-timing load sample was recorded. |
+
+The runtime-only build is an existing supported configuration. It is deliberately separate from the Conan-managed `release` and `sanitize` preset directories; those presets cannot be combined with `FORGE_RUNTIME_ONLY=ON`. The sanitizer option and flags are the same root-CMake mechanism. This is not a claim that `make sanitize` or the full production CTest suite ran in the qualification job.
+
+The following shell commands reproduce the argument lists recorded by the workflow when run from its checkout root:
+
+```sh
+export DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer
+cmake -S "$PWD" -B "$PWD/build/tmp/backing-storage-corrected-release" \
+  -G "Unix Makefiles" -DFORGE_RUNTIME_ONLY=ON -DCMAKE_BUILD_TYPE=Release \
+  -DFORGE_ENABLE_SANITIZERS=OFF -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake --build "$PWD/build/tmp/backing-storage-corrected-release" \
+  --target backing_storage_bench --parallel 3 --verbose
+"$PWD/build/tmp/backing-storage-corrected-release/tests/backing_storage_bench" --verify
+
+cmake -S "$PWD" -B "$PWD/build/tmp/backing-storage-corrected-sanitize" \
+  -G "Unix Makefiles" -DFORGE_RUNTIME_ONLY=ON -DCMAKE_BUILD_TYPE=Debug \
+  -DFORGE_ENABLE_SANITIZERS=ON -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
+  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake --build "$PWD/build/tmp/backing-storage-corrected-sanitize" \
+  --target backing_storage_bench --parallel 3 --verbose
+ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 \
+  "$PWD/build/tmp/backing-storage-corrected-sanitize/tests/backing_storage_bench" --verify
+```
+
+The existing host preflight, `python3 -B cmake/ci_host.py record`, selected and checked this toolchain before building. `sw_vers`, `uname -a`, `sysctl`, `xcodebuild -version`, `xcrun`, `cmake --version`, `file`, `lipo -archs` and `otool -L` observations are retained. Each binary reports `arm64`. The original control was checked out at exact revision `e5f94ac` beneath `build/tmp/backing-storage-original`, built separately with the same Release options into `build/tmp/backing-storage-original-release`, and passed its own existing `--verify` suite before timing.
+
+### Native conformance results
+
+All commands below exited zero. The raw counts distinguish executed passes from the existing exclusions.
+
+| Configuration | Comparisons passed | Properties passed | Not run | Not constructible | Negative controls |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Corrected Release | 568 | 67 | 3 comparisons and 1 property | 8 properties | 6/6 detected |
+| Corrected Debug, ASan + UBSan | 571 | 68 | None | 8 properties | 6/6 detected |
+| Original Release control, `e5f94ac` | 568 | 27 | 3 comparisons and 1 property | 3 properties | 6/6 detected |
+
+- Both corrected runs passed **39/39 mixed-page trace runs**, using four independent 4 KiB guest pages per actual 16 KiB host page.
+- All **32 bookkeeping allocation-failure properties** passed in both configurations: four operations across all eight ordinary candidates. Host-step commit and four-hole recommit failure injection also passed wherever a fallible native acquisition exists. The eight nonconstructible properties are three `failed-commit` and five `failed-recommit` combinations with no native acquisition to fail.
+- Sparse commitment, partial decommit, multi-run recommit, explicit zeroing, neighboring bytes and permissions, rollback, backing retirement and clean reuse were exercised by the complete existing suite. Five advice variants also passed their conformance traces.
+- The Release exclusions are the eager `whole-vector` candidate's untouched 8 GiB reservation comparisons and sparse-reservation property. ASan uses the harness's existing 256 MiB reservation limit, so those checks execute there. The size difference is preserved, not counted as equal coverage.
+- **Sanitizer findings: none.** Both corrected verification stderr files and all timing stderr files are empty. ASan/UBSan instrumented and exercised the harness. LeakSanitizer remains disabled because it is unavailable for this Darwin configuration; native acquisition balance is a bounded cleanup check, not a general C++ heap-leak proof.
+- The original control's configure emitted two existing CMake developer warnings because its source-local `build` path did not yet exist. Configuration and compilation succeeded; no warning was suppressed and no harness defect was exposed.
+
+### Focused timing confirmation
+
+Only `dense-16m`, `recommit-single` and `recommit-runs` were timed. All eight existing candidates were retained: the four `RangeStore` kinds use the corrected traversal, and the chunk/arena candidates provide controls for the global allocation hook and execution conditions. No resource-observation or reclamation timing matrix was run.
+
+There were **240 independent timing processes**: 3 cases × 8 candidates × 5 rounds × 2 revisions. Each process performed one separately retained cold run and nine samples on fresh stores. Candidate order rotated by round and reversed on odd rounds; case order reversed on odd rounds; original/corrected order alternated within each pair. Cooldown was 0.1 seconds, compared with one second in the historical full experiment. Both source trees were clean and were compiled with the same host compiler and options. The timing window was 14:00:26–14:01:21 UTC on December 7.
+
+Each process executed the existing interface below. The complete ordered argument lists, start times, exit codes and stdout are retained in the new evidence file.
+
+```sh
+"$PWD/build/tmp/backing-storage-corrected-release/tests/backing_storage_bench" \
+  --time dense-16m --candidate vm-mmap --process 0 --samples 9
+"$PWD/build/tmp/backing-storage-original-release/tests/backing_storage_bench" \
+  --time dense-16m --candidate vm-mmap --process 0 --samples 9
+```
+
+The table reports the pooled median of **recommit plus retouch, in ns per 4 KiB guest page**. The phases are added within each actual sample before division by the page count: 4,096 for `dense-16m`, 256 for either fragmented case. Cold runs are excluded from these medians and retained separately. Quantiles use the existing research helper's linear interpolation. All samples, separate phases, p10/p90 values, process medians, paired ratios and cold observations remain available in the [new evidence](backing-storage-native-qualification.json).
+
+| Candidate | `dense-16m` original → corrected | `recommit-single` original → corrected | `recommit-runs` original → corrected |
+| --- | ---: | ---: | ---: |
+| `chunk-4k` | 241.45 → 242.68 | 754.88 → 726.73 | 560.39 → 450.52 |
+| `chunk-host` | 180.83 → 176.50 | 436.85 → 422.69 | 480.31 → 193.52 |
+| `chunk-64k` | 169.41 → 191.99 | 423.18 → 402.83 | 192.22 → 155.28 |
+| `arena-1m` | 69.98 → 67.87 | 1423.02 → 690.59 | 292.80 → 114.75 |
+| `vm-mmap` | 56.69 → 52.40 | 847.50 → 819.18 | 234.87 → 179.85 |
+| `vm-mmap-managed` | 188.83 → 192.84 | 895.67 → 753.91 | 584.47 → 370.61 |
+| `whole-calloc` | 51.05 → 51.81 | 1412.44 → 799.32 | 235.02 → 200.03 |
+| `whole-vector` | 48.74 → 50.54 | 1385.42 → 598.14 | 239.09 → 198.24 |
+
+**Variation and interpretation.** Across both revisions and all eight candidates, the median between-process spread `(max − min) / median` is 23.0% for dense, 87.1% for single-page recommit and 61.4% for run recommit; maxima are 56.2%, 195.8% and 156.3%, respectively. These are descriptive spreads, not confidence intervals. The intervals from repeated samples are also not confidence intervals for an architectural effect.
+
+Large apparent gains occur in controls as well as range stores. For example, `arena-1m` single-page recommit has a pooled corrected/original ratio of 0.485, but its median paired-process ratio is 0.968. Within original `chunk-64k` single-page process 2, recommit, retouch and sweep all become markedly faster during the last three of nine samples. A source change cannot explain a speed transition inside one process. Changing VM scheduling, CPU placement, frequency or contention is a plausible explanation; the capture does not identify which mechanism caused it. Do not attribute those pooled changes to the allocation-free traversal.
+
+For the selected retaining `vm-mmap` candidate, median paired-process ratios are 0.953, 0.962 and 0.925 for the three cases, but their p10–p90 intervals include 1. No precise speedup or performance-equivalence bound is established. In the comparatively stable dense case, corrected `vm-mmap` remains 52.40 ns/page, versus 191.99 for `chunk-64k` and 192.84 for `vm-mmap-managed`. That bounded observation preserves the dense-case ordering relevant to the recommendation.
+
+**Architectural disposition.** Retain D-P5–D-P7 and the accepted initial backing strategy. The corrected harness passes the actual Darwin conformance and failure paths. Focused timing provides no reliably attributable material regression that warrants changing the strategy. Retained backing still grants no access authority; decommit and protection changes revoke access independently of the storage lifetime. This qualification neither reopens the architecture nor qualifies production transactions. A future numerical optimization or equivalence claim would require a more stable measurement experiment; it is not a prerequisite for closing this native verification obligation.
+
+### Evidence, review and remaining limits
+
+The separate [`backing-storage-native-qualification.json`](backing-storage-native-qualification.json) retains the manifest, summaries and **566 exact UTF-8 evidence files**, including the 565 hashed capture files and their hash inventory. It contains verification JSONL, every timing process's raw output, command receipts and stderr, full compile databases, link commands, CMake caches, build logs, observed host/toolchain identities and executable digests. All capture hashes and all 272 successful command receipts were checked after retrieval. The historical measurement JSON retains Git blob `f3a7eb300846d9eeb90200fae077f59c1c2a3bbc`.
+
+Capture provenance: workflow run **47834031218**, attempt **1**, job **146680104399**, artifact **16066974346**. GitHub reported ZIP digest `sha256:27bb75b9ff877a234e7204c7ba4e4ad2f3268fcfa2cc36e5554ac56d5a1784fb`; the ZIP itself was not independently rehashed. Text evidence was retrieved from the workflow's compressed log copy of the evidence directory and checked against its per-file hashes. Hosted artifacts expire January 6, 2027; the committed text records remain available. Executable hashes identify the captured binaries, which are not committed.
+
+Two separate AI reviewers, not human reviewers, checked the workflow, safety scope and empirical records. One independently checked verification counts, hashes, instrumentation and failure coverage. The other independently reconstructed all 240 timing command positions and all 48 original/current case-candidate combined distributions. Neither found a new harness defect or an arithmetic/ordering error. No additional benchmark run was made to seek cleaner-looking ratios.
+
+**Memory and Resource Safety.** Stores retain sole ownership of native chunks, arenas or ranges; views borrow bytes, and `GuestSpace` owns the pins that delay retirement. The suite checks native acquisition balance after teardown, removes access before storage reuse, preserves held bytes until retirement and checks clean recommit. Preparation and failed acquisition precede publication, and the four selected transaction sweeps verify rollback and successful retry. No production owner, borrower or access path changed.
+
+Remaining bounds are the existing single-managed-execution research profile, no deliberate real host exhaustion, no over-aligned or exception-runtime allocation injection, and no production transaction qualification. Advice variants receive conformance traces, not the ordinary candidates' allocation-failure property loop. The existing borrow trace uses one held borrow per backing; concurrent borrowers and allocation failure inside borrow/end-borrow are not separately qualified. The original M2 Max was not rerun, and fragmented-case performance attribution remains inconclusive. None of these is a newly discovered blocker for MEM.2a or MEM.2b.
 
 ## Memory and Resource Safety
 
@@ -868,11 +983,11 @@ The harness owns and frees native memory, so this section covers its own lifetim
 | Native storage of every candidate | The store owns each chunk, arena or range and takes it only through the `Host` shim. `GuestSpace` refers to it by backing identity. A view borrows native bytes. | Every acquisition has one release: at decommit for a chunk or an empty arena, at release for a range, and in the store's destructor for anything left. The shim counts both sides. | Every replay requires that no acquisition outlives the store. Timing does the same after every run. Under ASan a double free or a use after free would be reported. |
 | Borrows across decommit and release | `GuestSpace` owns the pin for each open borrow. The store keeps the storage. | Guest access ends at decommit or release. Storage that a borrow still covers is retired only when the last borrow ends, and retirement happens before the pin is forgotten, so a store that fails leaves the borrow open. | `borrow-retirement` at three bases reads through a held view after the guest page is gone, then ends the borrow. Under ASan, storage that is retired is poisoned, so a read through a view that should be dead is reported. |
 | Staged commit | The store owns staged storage until `publish`. `abandon` returns it. | A commit publishes logical state only after every acquisition succeeded. A failure returns the staged storage and changes no logical state. | Failure injection at the first, middle and last acquisition for every candidate whose commit acquires anything. Bookkeeping `std::bad_alloc` paths were **not run** at the measured revision. The [follow-up](#follow-up-corrections) found and fixed an allocation after the start of a `RangeStore` recommit and injects every allocation of four transactions. |
-| Bookkeeping allocation inside transactions (follow-up) | Each store and `GuestSpace` own their run tables and unit tables. `allocation_failure.cpp` owns only its injection counters, and every block it hands out is freed by the matching replaced `operator delete` with `free`. | At `523fe3b`, `RangeStore::refill()` allocated after a commit had begun to change host access and earlier runs, under `noexcept`. It now traverses runs without allocating, and every allocation of a range-store commit precedes its first change. | `allocation-failure-*` and `failed-recommit` for every candidate, under ASan and UBSan, on the Linux stand-in only. The original code terminates under the same properties. The macOS `sanitize` preset was **not run** for the follow-up. |
+| Bookkeeping allocation inside transactions (follow-up) | Each store and `GuestSpace` own their run tables and unit tables. `allocation_failure.cpp` owns only its injection counters, and every block it hands out is freed by the matching replaced `operator delete` with `free`. | At `523fe3b`, `RangeStore::refill()` allocated after a commit had begun to change host access and earlier runs, under `noexcept`. It now traverses runs without allocating, and every allocation of a range-store commit precedes its first change. | `allocation-failure-*` and `failed-recommit` first ran on the Linux stand-in. [MEM.1b.2-V](#native-darwin-qualification-mem1b2-v) subsequently passes them on native Darwin in Release and the supported runtime-only Debug ASan/UBSan configuration. The original code terminates under the new properties. The full managed `sanitize` preset was not run in this qualification. |
 | Views and identities | A view holds a native pointer, an extent, the allocation identity, the backing identity and the revision. | A view is used only after it validates. Identities are never reused, and every change of authority raises the revision. | `allocation-replacement`, `backing-reuse` and the `recycled-identity` control. |
 | Guest pages that share a host page | `RangeStore` owns the mapping and the record of which guest pages are backed. | Host protection and host advice apply only to a host page with no committed guest page. Zero on recommit comes from an explicit clear of the 4 KiB guest page, never from the host. | `mixed-page-group` on all candidates and reclamation variants, the `advice-on-shared-host-page` control, and the kept-neighbor check in every `interior` reclamation run. |
 | Bounds and arithmetic | Callers pass guest addresses and sizes. `GuestSpace` validates them. | A request must be page-aligned, nonempty, inside the 47-bit guest range and inside one allocation. Offsets are computed after validation. | `rejected-requests` at three bases: unaligned, empty, overlapping, cross-allocation and out-of-range requests. UBSan reported nothing. |
-| Instrumented and exercised | `sanitize` preset: every harness translation unit with ASan and UBSan | `--verify` ran in full, with the untouched reservation at 256 MiB instead of 8 GiB. 9 timing cases and their observations ran for every candidate that runs them, and all 8 reclamation runs. | No ASan or UBSan report in 571 comparisons, 6 controls and 150 measurement runs. The other 8 timing cases reuse the same stores with other parameters and were not run under sanitizers. LeakSanitizer is unavailable on macOS arm64, so `ASAN_OPTIONS=detect_leaks=0`, and the shim's acquisition balance stands in for it. Timing used the uninstrumented Release build. |
+| Instrumented and exercised at the original measured revision `e5f94ac` | `sanitize` preset: every harness translation unit with ASan and UBSan | `--verify` ran in full, with the untouched reservation at 256 MiB instead of 8 GiB. 9 timing cases and their observations ran for every candidate that runs them, and all 8 reclamation runs. | No ASan or UBSan report in 571 comparisons, 6 controls and 150 measurement runs. The other 8 timing cases reuse the same stores with other parameters and were not run under sanitizers. LeakSanitizer is unavailable on macOS arm64, so `ASAN_OPTIONS=detect_leaks=0`, and the shim's acquisition balance stands in for it. Timing used the uninstrumented Release build. This row is historical; MEM.1b.2-V's instrumentation and exercised scope are recorded separately above. |
 
 ## Source ledger
 
@@ -884,6 +999,6 @@ The harness owns and frees native memory, so this section covers its own lifetim
   - [`runtime.h`](../../runtime/include/forge/runtime.h) (`forge_rt_image_region`).
 - **Harness:** [`tests/benchmarks/backing_storage`](../../tests/benchmarks/backing_storage/README.md), [`tests/benchmarks/research`](../../tests/benchmarks/research/), [`tests/CMakeLists.txt`](../../tests/CMakeLists.txt), [`cmake/analysis-owners.json`](../../cmake/analysis-owners.json).
 - **Orchestration:** [`tools/backing-storage`](../../tools/backing-storage/README.md), [`tools/internal/research`](../../tools/internal/research/).
-- **Results:** [`backing-storage-measurements.json`](backing-storage-measurements.json).
+- **Results:** original [`backing-storage-measurements.json`](backing-storage-measurements.json); separate native follow-up [`backing-storage-native-qualification.json`](backing-storage-native-qualification.json).
 - **Contracts:** [guest memory architecture](../guest-memory-architecture.md), [guest memory investigation](guest-memory-investigation.md), [MEM.1b.1 measurements](region-cache-measurements.md).
 - **Host interfaces:** `mmap(2)`, `munmap(2)`, `mprotect(2)`, `madvise(2)` and `mincore(2)` manual pages of the measured macOS, and `task_info` with `TASK_VM_INFO` from the SDK's `mach/task_info.h`.
