@@ -92,5 +92,23 @@
     "workflow": ".github/workflows/io1b-reference.yml",
     "event_sha": "dc751365a314d9f7581a2bac1ae65983a1e68370",
     "workflow_sha256": "7a75b562bec8ca8d1b2d298252307a4ef9b4bdf0c8ea19830b587070bdc3946e"
+  },
+  {
+    "name": "model-local-release",
+    "receipt": "evidence/model-local-release.json",
+    "sha256": "b0445ba2b10202062900cff0575627d8d807d24e1427fe970918f9b8e6a07949",
+    "revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+    "kind": "model",
+    "profile": "release",
+    "status": "passed"
+  },
+  {
+    "name": "model-local-sanitize",
+    "receipt": "evidence/model-local-sanitize.json",
+    "sha256": "e8cb3d29183d69c8642c4670c83ffcd963ae599c9ee47e2fe4a9b92c04f016bd",
+    "revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+    "kind": "model",
+    "profile": "sanitize",
+    "status": "passed"
   }
 ]

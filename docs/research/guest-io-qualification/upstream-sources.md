@@ -48,6 +48,14 @@ retain distinct semantics even when they reuse storage and identity helpers.
 
 ## Specimen producer history
 
+The earliest committed local model producer is
+`24d45a344e4a854b9370bf47aac42720afa3ce8e`. Its original release and sanitizer
+receipts are retained, and [the producer bundle](evidence/local-producer.bundle)
+preserves its exact Git identity and objects. Its tree is identical to the first
+published producer below. See the qualification README's fetch command before
+historical validation in a fresh clone. This archive supplements published Git
+ancestry; it does not relabel local observations as hosted execution.
+
 The append-only [capture ledger](captures.json) is the exact producer/receipt
 index; [semantic profiles](semantic-profiles.json) bind reviewed fixture and
 predicate versions to the current validator. The first published producer is

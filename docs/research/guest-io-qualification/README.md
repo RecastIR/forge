@@ -46,6 +46,8 @@ not normalized to make a historical digest or a whitespace check pass.
 From the repository root, after committing the producer:
 
 ```sh
+git fetch docs/research/guest-io-qualification/evidence/local-producer.bundle \
+  refs/heads/research/io1b-local-producer
 IO1B_REVISION=$(git rev-parse HEAD)
 python3 -B docs/research/guest-io-qualification/capture.py --kind model \
   --expected-revision "$IO1B_REVISION" --output build/tmp/io1b-model-release
@@ -54,6 +56,12 @@ python3 -B docs/research/guest-io-qualification/capture.py --kind model --profil
 python3 -B docs/research/guest-io-qualification/validate.py historical --require-profiles --self-check
 python3 -B docs/research/guest-io-qualification/validate.py applicability --revision HEAD --require-profiles
 ```
+
+The initial fetch restores the archived local producer object for historical
+validation; it updates `FETCH_HEAD` and does not move the current branch. The
+bundle requires the audited baseline in local history. Preserve full history or
+use `--history` with a complete repository; current files are never substituted
+for a missing producer.
 
 For native Windows, select MSVC `14.44.35207` and Windows SDK `10.0.26100.0` on
 an x64 Windows host and use `--kind windows`. For native Darwin ARM64, select
@@ -87,15 +95,33 @@ executed through Forge.
 | Linux x86_64 model release | same `cd499a625...` producer | IO-M01–IO-M21; 20 enumerated schedules in M21 | [Passed](evidence/model-release.json) |
 | Linux x86_64 model ASan/UBSan | same `cd499a625...` producer | IO-M01–IO-M21 | [Passed](evidence/model-sanitize.json) |
 | Initial Windows closure hypothesis | same `cd499a625...` producer | Nine native rows; O06 expectation mismatch | [Preserved failure](evidence/windows-closure-predicate-failed.json) |
+| Earlier local model release / ASan/UBSan | `24d45a344e4a854b9370bf47aac42720afa3ce8e` | IO-M01–IO-M21 in each capture | [Release](evidence/model-local-release.json) / [sanitize](evidence/model-local-sanitize.json), preserved unchanged |
 
 `historical --require-profiles --self-check` validates all five required passing
-profiles and preserves the failed capture's status. It rejects **137 control
-instances across the five passing captures** (39 Windows, 25/26 Darwin,
-23/24 model), including coordinated semantic corruptions. It accepts seven
+profiles across seven passing captures and preserves the failed capture's status.
+It rejects **184 control instances** (39 Windows, 25/26 Darwin, and 23/24 model
+at each of two producer revisions), including coordinated semantic corruptions.
+It accepts seven
 legitimate characterization instances (three Windows and two per Darwin
-profile). These are repeated validator checks across profiles, not 137 distinct
+profile). These are repeated validator checks across profiles, not 184 distinct
 native experiments. `applicability --require-profiles --revision HEAD` separately
 requires unchanged producer-source scope for every required profile.
+
+The earlier local model receipts were produced before the GitHub-published
+producer. Their local commit has the same tree as `cd499a625...` but a different
+commit identity. They remain separate observations with their original hashes;
+neither their revision nor their status is rewritten. The
+[Git bundle](evidence/local-producer.bundle) preserves that exact commit and its
+required objects, with SHA-256
+`61dea2dbc4072ba5bb7908cf443f3e10eb31e5979b4a2f41fe6cce44e81145f4`.
+The ordinary published producer/event commits remain in the PR ancestry.
+The [archive object inventory](evidence/local-producer-inventory.json) records
+the inspected 35 objects, including delta bases: every object is already in the
+published research tree or audited public baseline except the exact local commit
+metadata. Restoration was checked in a fresh history repository where that
+producer was initially absent. Importing the bundle restored the original commit,
+its tree matched the published producer, and validation of all eight retained
+receipts passed with the same semantic/control results.
 
 The first published producer,
 `cd499a625a7c893a57c5d2d51e3e5991765d8aba`, produced the Linux model release

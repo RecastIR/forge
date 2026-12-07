@@ -1,0 +1,254 @@
+{
+  "bundle_sha256": "61dea2dbc4072ba5bb7908cf443f3e10eb31e5979b4a2f41fe6cce44e81145f4",
+  "bundle_bytes": 83424,
+  "object_count_including_delta_bases": 35,
+  "all_objects_public_except_exact_local_commit_metadata": true,
+  "local_commit_tree_equals_published_tree": true,
+  "objects": [
+    {
+      "sha": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+      "type": "commit",
+      "content_bytes": 266,
+      "public_path": null,
+      "already_in_published_tree_or_baseline": false
+    },
+    {
+      "sha": "79a928d7731b2a5921596fe1a46d73b92d212dab",
+      "type": "tree",
+      "content_bytes": 770,
+      "public_path": "(repository tree)",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "9f02af62f87c43e9ce1a2a796c547fead3cdab6f",
+      "type": "tree",
+      "content_bytes": 108,
+      "public_path": ".github",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "a1b66f8f939158605dc6d9951c46e79e6266d8c2",
+      "type": "tree",
+      "content_bytes": 178,
+      "public_path": ".github/workflows",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "ee10f0e4a8ff936a7911b96cf4fa6f8fb4d62af4",
+      "type": "blob",
+      "content_bytes": 48221,
+      "public_path": ".github/workflows/ci.yml",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "24f989e03e18aee6db2f941c7fbb4a404484cd16",
+      "type": "blob",
+      "content_bytes": 2389,
+      "public_path": "docs/research/guest-io-qualification/windows-ci.yml",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "f31fcd7bca1442302e8cb0acbc26852d27e95efc",
+      "type": "tree",
+      "content_bytes": 812,
+      "public_path": "docs",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "5f9e839a6b6b31bc59e44e8606ffcc75848257bf",
+      "type": "blob",
+      "content_bytes": 4780,
+      "public_path": "docs/README.md",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "16be10c6cbe6f618ea995d5036ddac12db676eca",
+      "type": "tree",
+      "content_bytes": 2204,
+      "public_path": "docs/research",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "266e2ecad503988c2925026e6f1cd9c6390e911d",
+      "type": "blob",
+      "content_bytes": 32213,
+      "public_path": "docs/research/guest-io-execution-architecture.md",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "d3b710647a7bd60b85e2f40db37ddde0bb4d292e",
+      "type": "tree",
+      "content_bytes": 876,
+      "public_path": "docs/research/guest-io-qualification",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "30183d76f165c99718b04123a3ab0c0a7548174b",
+      "type": "blob",
+      "content_bytes": 4134,
+      "public_path": "docs/research/guest-io-qualification/README.md",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "557f383cfc81c5cc2b650d72bf35ae9c905e6b66",
+      "type": "blob",
+      "content_bytes": 11257,
+      "public_path": "docs/research/guest-io-qualification/capture.py",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "type": "blob",
+      "content_bytes": 3,
+      "public_path": "docs/research/guest-io-qualification/semantic-profiles.json",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "fd6a532530c067dac104893f50cdfaa77e98d0bb",
+      "type": "blob",
+      "content_bytes": 2047,
+      "public_path": "docs/research/guest-io-qualification/darwin-ci-steps.yml",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "f56bb8f045fe2cedbf081c7c3c947967922111c8",
+      "type": "blob",
+      "content_bytes": 12748,
+      "public_path": "docs/research/guest-io-qualification/darwin-mechanisms.md",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "0e793abfe32f41e0106ef4fbf64850685ec59610",
+      "type": "blob",
+      "content_bytes": 9510,
+      "public_path": "docs/research/guest-io-qualification/darwin-sources.json",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "3059694811c344ba278c61fb288d42b3783050c3",
+      "type": "blob",
+      "content_bytes": 17331,
+      "public_path": "docs/research/guest-io-qualification/darwin.cpp",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "4eeb491def4e96bfc9e20d04fedec67974560d8d",
+      "type": "blob",
+      "content_bytes": 5715,
+      "public_path": "docs/research/guest-io-qualification/darwin_semantics.py",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "903cb1dbcb4900bacaf85fc8a50d9a9c108a0d89",
+      "type": "blob",
+      "content_bytes": 13940,
+      "public_path": "docs/research/guest-io-qualification/lifecycle-model.md",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "163a67791996b1a6f583c02e8f98da0c465afd38",
+      "type": "blob",
+      "content_bytes": 30320,
+      "public_path": "docs/research/guest-io-qualification/lifecycle.cpp",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "e0f166152f95b69d12f55fb736253377bce1e0eb",
+      "type": "blob",
+      "content_bytes": 15009,
+      "public_path": "docs/research/guest-io-qualification/model_semantics.py",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "ffde4da8d09bd1cbcd1b4e594fd662e38000d087",
+      "type": "blob",
+      "content_bytes": 7920,
+      "public_path": "docs/research/guest-io-qualification/source-audit.json",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "bb93009cb76d51e8b53a18509fcaf4dab02270cf",
+      "type": "blob",
+      "content_bytes": 15482,
+      "public_path": "docs/research/guest-io-qualification/source-audit.md",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "870bddf1b339ede21fe8a6c24524d628626ad688",
+      "type": "blob",
+      "content_bytes": 19210,
+      "public_path": "docs/research/guest-io-qualification/validate.py",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "6e5c7d28160b2b151c3ebb39e1077a4b5afc1b3b",
+      "type": "blob",
+      "content_bytes": 19841,
+      "public_path": "docs/research/guest-io-qualification/windows-contracts.md",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "bcdca3e461497fe064df831d239ffb89771ea82d",
+      "type": "blob",
+      "content_bytes": 18369,
+      "public_path": "docs/research/guest-io-qualification/windows-sources.json",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "ef808ac572b1f4ac6aca76878895e0b1c6382706",
+      "type": "blob",
+      "content_bytes": 17697,
+      "public_path": "docs/research/guest-io-qualification/windows.c",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "9f1a11d67cacc35e43cafeaeecac3fafae16b3fe",
+      "type": "blob",
+      "content_bytes": 10765,
+      "public_path": "docs/research/guest-io-qualification/windows_semantics.py",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "6a72f1230deb05b6be35f7499a2e83d66b556ac4",
+      "type": "tree",
+      "content_bytes": 770,
+      "public_path": "(repository tree)",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "7e9edd99d0c52c66087fcc0b6de0cd70d0dbb1e7",
+      "type": "tree",
+      "content_bytes": 108,
+      "public_path": ".github",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "dfbe9e975a35966e8b45cdc5021dc2e9914eee85",
+      "type": "blob",
+      "content_bytes": 45898,
+      "public_path": ".github/workflows/ci.yml",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "2469f7be2c6f4a06af8e5de29775405793fae8a8",
+      "type": "tree",
+      "content_bytes": 812,
+      "public_path": "docs",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "6dbc1a258d0d753c91816df8cb85d4785aec7cdb",
+      "type": "blob",
+      "content_bytes": 4663,
+      "public_path": "docs/README.md",
+      "already_in_published_tree_or_baseline": true
+    },
+    {
+      "sha": "4b71084aebba5fe9f4056aeae45872282907bbec",
+      "type": "tree",
+      "content_bytes": 2093,
+      "public_path": "docs/research",
+      "already_in_published_tree_or_baseline": true
+    }
+  ]
+}
