@@ -41,6 +41,7 @@ the user guides above for current support.
 - [Stateful runtime component qualification](research/runtime-stateful-qualification.md)
 - [Multi-image reference fixture qualification (RTP.4a.0)](research/multi-image-reference-qualification.md)
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)
+- [Daisy comparative architectural investigation (COMP.1)](research/daisy-comparative-investigation.md)
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)

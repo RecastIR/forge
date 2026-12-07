@@ -1,0 +1,612 @@
+{
+  "kind": "source-inspection-inventory",
+  "task": "COMP.1",
+  "research_date": "2026-12-07",
+  "research_timezone": "America/New_York",
+  "scope": "Source identities only; no translation or behavioral execution receipt. Report references define the inspected portions.",
+  "host": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "git": "git version 2.56.1"
+  },
+  "projects": [
+    {
+      "repository": "RecastIR/forge",
+      "revision": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+      "files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "git_blob": "dfbe9e975a35966e8b45cdc5021dc2e9914eee85",
+          "sha256": "d5e034ebf1793bc178e27d7cc74161ebdd0404daacd57d709e413a980345ad6d",
+          "lines": 951
+        },
+        {
+          "path": "LICENSE",
+          "git_blob": "f0061c0d17421bf1083009b7dba05895f9a46855",
+          "sha256": "225105920d56adc0fbdd8d9d625b63d9e8244eab4979b644a7cee1ed78921d37",
+          "lines": 217
+        },
+        {
+          "path": "README.md",
+          "git_blob": "e9b2137d083c90ea64014cef53fca2bcca80eaa7",
+          "sha256": "17b388061d20142fa388b1c2c48fd1b85a0a6fb59f88dc44ba7b11b994831a1a",
+          "lines": 86
+        },
+        {
+          "path": "compiler/src/output/executable.cpp",
+          "git_blob": "418071717b8ff60d01d652723fd7f14239491813",
+          "sha256": "65cf057a4126c1b18cc93d2bb3cf9791f491bbe1083baf0071680b2cd835b52f",
+          "lines": 219
+        },
+        {
+          "path": "docs/building.md",
+          "git_blob": "574c6a3ef6ab7d48da86be2e80e2a2e7d125f062",
+          "sha256": "e38f68f77c393d8134dab86ceacdcec9dc6de673f0c0292e67645baaf1222ebc",
+          "lines": 200
+        },
+        {
+          "path": "docs/design-guide.md",
+          "git_blob": "7dd1bcb8e529f5f729a0ec3d481ef29d7d7fb7dd",
+          "sha256": "05dbfb3cfe91819195db666405a4a461b0cbc14af7ad82c3746fa63425aff347",
+          "lines": 141
+        },
+        {
+          "path": "docs/diagnostics.md",
+          "git_blob": "507f591b17db8afc4b6eefff4e7e47dd0bcc2351",
+          "sha256": "9f8c4866e0d5944d80b838bcaa417106101105fc4a0ee32a8256bbfba6199d60",
+          "lines": 111
+        },
+        {
+          "path": "docs/guest-memory-architecture.md",
+          "git_blob": "4ca74e4a7060fb4c67734c32a37533d255685398",
+          "sha256": "60689064d5c93288450b4ea8e577fc9747e7954deb6a566b4b7dbbdd931a4a4b",
+          "lines": 1605
+        },
+        {
+          "path": "docs/licensing.md",
+          "git_blob": "a6ba5693ab1260a9c82adab8e7c178213533dbd5",
+          "sha256": "7b4a9b968b178be67fb9a2b5279037ab209d1c9f5f095a26c8d8787606b721b3",
+          "lines": 96
+        },
+        {
+          "path": "docs/lifting.md",
+          "git_blob": "7e9d68423e7935ce3b053e440cfdac22f950748e",
+          "sha256": "cb182d964080096db21412673a74b9bf7c0bc0a45b95c792f528204500321537",
+          "lines": 187
+        },
+        {
+          "path": "docs/program-architecture.md",
+          "git_blob": "9548d8ebd457336da23f6c53eadd313a13682a38",
+          "sha256": "7ac5e29bae1e554b37a596b7a52d6167668f2cb63818d94e6f87495d2834d9d6",
+          "lines": 582
+        },
+        {
+          "path": "docs/research/backing-storage-measurements.md",
+          "git_blob": "f08cf2ae403d82d5e77c60ef489dcba26add8ef2",
+          "sha256": "5bec31a84824bce845f8280bba8a2c139772092cd55c328cc21df292d2908637",
+          "lines": 1004
+        },
+        {
+          "path": "docs/research/concurrent-guest-execution-research.md",
+          "git_blob": "f7228b42e224c1f6cfe3341960fec1cd39bdf4f0",
+          "sha256": "d880c155a8aa4c9456824bead30ab750b45be69ed162684f9ba6c439dc47c81c",
+          "lines": 929
+        },
+        {
+          "path": "docs/research/evidence-revisions.md",
+          "git_blob": "c2585cdbb078e0f0e4c15cfee5053b7a9ae973ac",
+          "sha256": "8f2d0d38ec67a521c41d6c44b2e5272c840e4efb6fdb160c39dfca1b7edf55eb",
+          "lines": 100
+        },
+        {
+          "path": "docs/research/guest-architecture-extensibility.md",
+          "git_blob": "0490b400d1304df95de5e2128d85eed1d85d0af9",
+          "sha256": "abbe75676b2a76b9dde37c55693a55132636902e2271423204e2a11e9c27ccee",
+          "lines": 362
+        },
+        {
+          "path": "docs/research/guest-execution-state-research.md",
+          "git_blob": "9a5bd45ee964bbc223a73c35d2855fef33c0c813",
+          "sha256": "0253a54c3a09b3052ff3573019f610aa9eb0b4d98c19cd3f9b0ead90175d6467",
+          "lines": 596
+        },
+        {
+          "path": "docs/research/managed-fault-effect-qualification.md",
+          "git_blob": "a09a9531319b4612f3f33ef1d74b90c43384de99",
+          "sha256": "41d90dbaf4682706255b28ff217a8f0333db5bf880f356f63f0ec3cdc3cb9d0d",
+          "lines": 238
+        },
+        {
+          "path": "docs/research/multi-image-reference-qualification.md",
+          "git_blob": "876ad433fba796d97faa7a99ebb11f7853b27dc1",
+          "sha256": "5aa9395c00279f323bcfb35dbc3548a604027e2dc2214ca1a45dfd09a34491d4",
+          "lines": 366
+        },
+        {
+          "path": "docs/runtime-architecture.md",
+          "git_blob": "67d48d1349834aaa5bbfdc057398d84ea6592b65",
+          "sha256": "3a7e147a22a4fa1f00dea64dda6b41549b709871d36619c2be061a2b5d0a58c9",
+          "lines": 666
+        },
+        {
+          "path": "docs/runtime-provider-architecture.md",
+          "git_blob": "a47f6371cf8d682fb406e49fb6416bb3aec21d49",
+          "sha256": "d7d5e0e5e51078fbcbbf119cacce3ad4671603546518b72cd112f5849c2ab43c",
+          "lines": 1146
+        },
+        {
+          "path": "docs/testing.md",
+          "git_blob": "bdb065675cfbf430eabc52cf090f687b86f6acdc",
+          "sha256": "cb00e756dbe0ba4525343824da02af5729e06296cb5bdbf3d02a9096d4076dfc",
+          "lines": 273
+        },
+        {
+          "path": "tests/differential/README.md",
+          "git_blob": "39b86936d38790c0a5a183d986d145a1e5acacf5",
+          "sha256": "7b53b7a36833c60871d0a0252e14afb9e5c7369094a1063a5f62050b693a80a0",
+          "lines": 395
+        }
+      ]
+    },
+    {
+      "repository": "nullmoth/daisy",
+      "revision": "886245e9339aed815387677f688b4e1a5dc1ec1a",
+      "files": [
+        {
+          "path": "DAISY.md",
+          "git_blob": "5050ccf678371b8cf4c2c363adb0d92263faa80f",
+          "sha256": "3d844982a620f526b798e95e424f88ade8ea5bd90f38189870695b43e0dd8f10",
+          "lines": 201
+        },
+        {
+          "path": "LICENSE",
+          "git_blob": "f2575a258d86240add7334ca0d5c6fc961ea9a60",
+          "sha256": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+          "lines": 75
+        },
+        {
+          "path": "README.md",
+          "git_blob": "b43ca9239a9d7f44a8d54b4a2eaac9f4a5ea2e6f",
+          "sha256": "c430ae193b49c0e230443fd13824dfc2552cd1f2726ab3d0b016c83557e67b67",
+          "lines": 146
+        },
+        {
+          "path": "app/convert.sh",
+          "git_blob": "89b490edda84cfcfa926d55fdc70f87794b67267",
+          "sha256": "260592ca3b454267b1e0a834ad36f89cfee01fcd48d5da23bece81ba2500da65",
+          "lines": 388
+        },
+        {
+          "path": "docs/ARM64.md",
+          "git_blob": "0e0ceb4dabc82496a4c1c6ba2a919944e14fa759",
+          "sha256": "f9afb16a2ba870d94d8196eb0d21e41a19f8413ae96a56999e83f299afa75b37",
+          "lines": 205
+        },
+        {
+          "path": "pe2mac/lift_a64.py",
+          "git_blob": "8a4967656ffb7db80f642dbf8d37ec8685cc5b85",
+          "sha256": "127a6d579d3810ec14b921665628375f2fa6b3c3774028a69e0baa61f19e11d6",
+          "lines": 2402
+        },
+        {
+          "path": "pe2mac/rewrite.py",
+          "git_blob": "ae6c860b857a0f8e3481afa993eb4dd556a6d235",
+          "sha256": "b21ad21958509b0fd9f9f28dd5a24e6a1d08f39d35e1a5a57d8ce6327bb7450e",
+          "lines": 1035
+        },
+        {
+          "path": "runtime/arm64/glue.c",
+          "git_blob": "a823b2f6e4c2ceca91fd1252f5d82ce868e0c843",
+          "sha256": "12c2264e58feb49be873bdcee041aaa2856ca51a3d1edd17a18e95c2e2892c08",
+          "lines": 285
+        },
+        {
+          "path": "runtime/arm64/x86cpu.h",
+          "git_blob": "2acd6b0f5ce719acb074e034a337fddbe81dcee9",
+          "sha256": "1f631f5217b368d543d956473961c66151f3e350994dfd6d11831052979d7d17",
+          "lines": 353
+        },
+        {
+          "path": "runtime/client_misc.c",
+          "git_blob": "0c9aafbcc9c33a41b39d6b0c08b6d548dd961092",
+          "sha256": "321e9aafa9bee9b20b6416cddeec226330c87021ecb590d999933664e89b8298",
+          "lines": 262
+        },
+        {
+          "path": "runtime/crt32.c",
+          "git_blob": "db5924d45373fc21d7aea8838bac2a13880bf45a",
+          "sha256": "9e5624a75f8311f8f8b448f006a9eb506f9e99a8c2f24a25a23b6d34ae248000",
+          "lines": 1603
+        },
+        {
+          "path": "runtime/d3d9_draw.m",
+          "git_blob": "416f53d94c55274659cea45b53976b02598f349f",
+          "sha256": "b6fbc525f02faa1571860b9977e50086a88860a835cf74cb798b48ae81230c78",
+          "lines": 647
+        },
+        {
+          "path": "runtime/ddraw.m",
+          "git_blob": "b7725ba96409faef1d94f3f6ab067a61f565ac9d",
+          "sha256": "14e51851d3d14bfe0cc539c5feb16af11803c4cc1c0f974e002c15acc4db52e2",
+          "lines": 589
+        },
+        {
+          "path": "runtime/k32_core.c",
+          "git_blob": "2407819953dbdf9c57779bc670c4ebcf63b8328a",
+          "sha256": "897450140eca14e29147bcc2b7395e8691be4d118f1057e27b740d596eb285ab",
+          "lines": 932
+        },
+        {
+          "path": "runtime/k32_files.c",
+          "git_blob": "0facfb318ecce35e068d3a5f4a499c5477650fe9",
+          "sha256": "4ced2211a12c4a93d6154fed5db411b9342490c185a9207ecb635ff18cced4b4",
+          "lines": 492
+        },
+        {
+          "path": "runtime/loader.c",
+          "git_blob": "859c51049466bc7655fa09c5d08f5809bf0d596f",
+          "sha256": "0139cf3eedff5d92d293195c60b4dca6e93810974f98712457ebed9d8a249994",
+          "lines": 936
+        },
+        {
+          "path": "runtime/lowheap.c",
+          "git_blob": "114e219202cf9d752bdca7a9fe88c4f8ddfbb8f6",
+          "sha256": "140fd8232383812e484f81bc025f7244b235f1b818f6474ae59913ca3ee1db71",
+          "lines": 212
+        },
+        {
+          "path": "runtime/pe2.h",
+          "git_blob": "526257fc9889df7b49597b8a621eb465cd3b2baa",
+          "sha256": "767921a0cdb5bbed509211140983735ff157b1e9a51230a5df5dcc6ac91665b8",
+          "lines": 160
+        },
+        {
+          "path": "runtime/win_misc.c",
+          "git_blob": "5bd683f7699c43a8c01fbd4adc08d04dd211e08b",
+          "sha256": "e0760c7ce2190331a383d4f1e75279d7d3cdf51ba7e7cc1f907558dee27fb63e",
+          "lines": 576
+        },
+        {
+          "path": "runtime/xaudio32.c",
+          "git_blob": "6811141341de19ad05b90a52a8044cac329f2daf",
+          "sha256": "28f97c397bee977cc51ff19f1609471407610a8e643528b35de8f99235f5d8f8",
+          "lines": 389
+        },
+        {
+          "path": "tests/arm64/avx_e2e.c",
+          "git_blob": "19b69f03a39274d403962acd2f68ea50c0b33883",
+          "sha256": "9883cc75b8ebeba5f5ed11161e226f5606dab0684cef54ea835a061e531b3899",
+          "lines": 61
+        },
+        {
+          "path": "tests/arm64/cbargs.py",
+          "git_blob": "aa08c0d3388a809d305f2cc20ee70b1487cab1da",
+          "sha256": "a9c8ae29f2a06a4da5ac8c362de90b41301af61cc4b673bf39a996058229b8cc",
+          "lines": 67
+        },
+        {
+          "path": "tests/arm64/cert_x86.c",
+          "git_blob": "7b9f883cf7f5c707171625475571566b84885177",
+          "sha256": "0caaf6eec3f6c7b6f818d15c19d0602bb1ba5417d39ebd2bf91f6a0926800f31",
+          "lines": 111
+        },
+        {
+          "path": "tests/arm64/certify.py",
+          "git_blob": "4ed765b108868e49e6d37a30170326efc4fd1af5",
+          "sha256": "100a962eb3081babdde05070e7dd7e40499dfebcd76760d8ce11abff1c73f2ef",
+          "lines": 836
+        },
+        {
+          "path": "tests/arm64/diff.sh",
+          "git_blob": "9148ca9879f84f5457de25a9a17c5b3f2c2d5ed0",
+          "sha256": "d74110beb3f16bb0fe45938f85092b08e934808ecde59d40f66234d99bbe1813",
+          "lines": 76
+        },
+        {
+          "path": "tests/arm64/speed.py",
+          "git_blob": "6ffb8dd5813665406a20b5d8f824e9998f35e07d",
+          "sha256": "1237ebe62f4c385d9c80b2eaf14f130e47f0bfc1a0367377e5d0ff8bc3411c21",
+          "lines": 94
+        },
+        {
+          "path": "tests/farm.json",
+          "git_blob": "419d9d2623a8cad8f857d9ac997c0e6f6ed6996d",
+          "sha256": "c841b977f6058ebe9ffef3aa2d1e72510563123902859a4501254453d1c71284",
+          "lines": 242
+        },
+        {
+          "path": "tools/build.py",
+          "git_blob": "cb8881fd20ee5b8f341396df201af3d911c7d64f",
+          "sha256": "38ec7c449816851f43482f79e3223838920eb66b81d4526ddbcaaa53438ceae2",
+          "lines": 372
+        },
+        {
+          "path": "tools/daisy64.py",
+          "git_blob": "fa7408ed1048c5a8e146da78d68038c618d347b3",
+          "sha256": "85327efe956cab50e26f9e88c8407ec4a2df2d56ad84c5ab3a6eb2ec495294b8",
+          "lines": 233
+        },
+        {
+          "path": "tools/farm.py",
+          "git_blob": "cc3ae37e7a521881203965a94fefb7923cfe76e1",
+          "sha256": "746a6e74a46a0d62707bb283d0457873611457e472dd8d2816f45daefbe78c3b",
+          "lines": 35
+        },
+        {
+          "path": "tools/run64.sh",
+          "git_blob": "54b6d4aa0e78382d29d94469d1782776e89f1ded",
+          "sha256": "cd67dab1fbe972df4fa987c1e3ff3fb624eb077232bda243e3efa040bc8b0f15",
+          "lines": 7
+        },
+        {
+          "path": "tools/steam_sdk.py",
+          "git_blob": "ea9b81ebd7a6dee87bc9c2e579522be85dd47b81",
+          "sha256": "3a3b73b57153e8da5bbe78c4a6857118354992ae110ee8bc8248f0ae3e8b7f1e",
+          "lines": 89
+        },
+        {
+          "path": "w64/a64glue.c",
+          "git_blob": "a1c4d0aba9e74ef29abe160d8e9a513b0a7ff128",
+          "sha256": "be2ac90de92333b4be3480beb819b1ab0f57bfa62bd192655206bf89c0da45d1",
+          "lines": 422
+        },
+        {
+          "path": "w64/crt.c",
+          "git_blob": "1f861c8f1eb04eb5856fabd1e0c0c1e5c4ce8ef9",
+          "sha256": "4cec3ddf5b83a95a1d3bf06a9b27ff406d561a497e7164a94da34f8389b91861",
+          "lines": 766
+        },
+        {
+          "path": "w64/d3d11.m",
+          "git_blob": "6b615ac0240432ba8df007a1e20197cc895b62eb",
+          "sha256": "620b06de2130c7f5dc7ee2caec078ba26bbccf9403fd383cb78409b88eefa3dc",
+          "lines": 637
+        },
+        {
+          "path": "w64/d3d12.h",
+          "git_blob": "a1c50051847e54071c909d9543de2c452fd8c8d0",
+          "sha256": "12fbce7beab588aa9391c989fa592947acc10a78512a6dc8bfc3c925453eb619",
+          "lines": 708
+        },
+        {
+          "path": "w64/game.m",
+          "git_blob": "a87b05caf00ad99d00da86625e57b31993da08b2",
+          "sha256": "34a3711e325c85d5c4b60a08a9d4939ec449bff1cbc6bad4d78d830ac86147f0",
+          "lines": 226
+        },
+        {
+          "path": "w64/gap.c",
+          "git_blob": "10edd475c9e89182e882a8cbe038be93d21ec9ff",
+          "sha256": "bf37c53122421322b41cce532858dd35cbd38ea46fe09f55e982bf9874fb71bb",
+          "lines": 356
+        },
+        {
+          "path": "w64/glcore.h",
+          "git_blob": "0ffeb15aa0dd79022c1c752bd5f5fafe3c3420b1",
+          "sha256": "810b7e6635b0716e69dd2c778adc183ff2e582aed9429e57f9a1870ca9234bcd",
+          "lines": 361
+        },
+        {
+          "path": "w64/k32.c",
+          "git_blob": "815d4e5728c740cfe94a87c84aa4958d004ddce4",
+          "sha256": "b86225d4b57f83e61095cabb47fc3ff9eedc23eb61abc1d839fd1fdfcc027cc0",
+          "lines": 963
+        },
+        {
+          "path": "w64/loader.c",
+          "git_blob": "95c90d0a7b5d9c30fff8e0c25b22967e5b09aca2",
+          "sha256": "6b9e8e1a9f2075fbaf3460eebc95c935a8ec25c7cc1564eeb22da058e6a5f1ba",
+          "lines": 369
+        },
+        {
+          "path": "w64/menu.h",
+          "git_blob": "cda1f1a8c3d93eab4553cde2f5ed6df516c37514",
+          "sha256": "9dc089b85ec1929ccc17f2cc9de80a555ddf8470fe6056ca2bdbf5cc9cfef83e",
+          "lines": 249
+        },
+        {
+          "path": "w64/natives.c",
+          "git_blob": "0a15db09d4d7b86b91e4861f871802ab85f916ae",
+          "sha256": "298eccf46429f68b77503364edabde78200bf69f60331ccae054311f96061337",
+          "lines": 64
+        },
+        {
+          "path": "w64/net.c",
+          "git_blob": "7a05bb1a2e48fe7a81cd082581118f3532ad3143",
+          "sha256": "84699f495c334e1fd8dd17b77b6a829ede95b9444921cd6d2e6a25071b73c016",
+          "lines": 132
+        },
+        {
+          "path": "w64/seh.c",
+          "git_blob": "52ce4cbdb97cf11f4e15c64dd07775531ecd02ad",
+          "sha256": "60ce005f167ce49740e106546940afec779abb81a9388b9674ed0883b01bd78a",
+          "lines": 226
+        },
+        {
+          "path": "w64/steamcore.h",
+          "git_blob": "17b61fda25c71699cf8998e43b576ce14e267f75",
+          "sha256": "e071d8f20e4ac5a0b6517d5ce88b5dec89ac7020bc00e4a1ce2481ae16b49b53",
+          "lines": 166
+        },
+        {
+          "path": "w64/wgl.m",
+          "git_blob": "955aa5dbc8bf95096cdc2fbdad961e7797306eba",
+          "sha256": "5649211bb5068833e0f8570edb7b4561453b34e5d712eee5520635acbf00590f",
+          "lines": 43
+        }
+      ]
+    }
+  ],
+  "daisy_release": {
+    "tag": "v1.2",
+    "resolved_commit": "886245e9339aed815387677f688b4e1a5dc1ec1a",
+    "published_at_utc": "2026-12-03T04:12:08Z",
+    "binary_downloaded_or_executed": false
+  },
+  "mutable_observations": {
+    "retrieved_on": "2026-12-07",
+    "sources": [
+      {
+        "kind": "release",
+        "url": "https://github.com/nullmoth/daisy/releases/tag/v1.2",
+        "title": "DAISY 1.2",
+        "tag": "v1.2",
+        "published_at": "2026-12-03T04:12:08Z",
+        "updated_at": "2026-12-03T04:20:09Z",
+        "body_sha256_utf8": "9ce58272b96591401224393a20e0d0c0c74d08765a4b30b30c71efb1ef1e5d48",
+        "body_retained": false
+      },
+      {
+        "kind": "release",
+        "url": "https://github.com/nullmoth/daisy/releases/tag/v1.1",
+        "title": "DAISY 1.1",
+        "tag": "v1.1",
+        "published_at": "2026-11-28T19:54:32Z",
+        "updated_at": "2026-11-28T19:54:32Z",
+        "body_sha256_utf8": "b060c9f9c1e3cd121f308ded4cdbf0336f407fe0747eefddaed59781393337de",
+        "body_retained": false
+      },
+      {
+        "kind": "release",
+        "url": "https://github.com/nullmoth/daisy/releases/tag/v1.0",
+        "title": "DAISY 1.0",
+        "tag": "v1.0",
+        "published_at": "2026-11-28T18:12:24Z",
+        "updated_at": "2026-11-28T18:12:24Z",
+        "body_sha256_utf8": "746f1484d60caa051532615c971185c6be883af10ea564fecfd5d85f6d9917f8",
+        "body_retained": false
+      },
+      {
+        "kind": "issue",
+        "url": "https://github.com/nullmoth/daisy/issues/45",
+        "title": "Age of Empires II HD (Steam, 32-bit D3D9): wrong app id from steamcmd folder, arm64 CRT exit while parsing strings, x86_64 black window",
+        "number": 45,
+        "state": "open",
+        "created_at": "2026-12-07T04:40:48Z",
+        "updated_at": "2026-12-07T04:40:48Z",
+        "body_sha256_utf8": "671a8fe63310cb33bf190010d8b7f218fc0e242ae8339e88dfb5e987096a4bc7",
+        "body_retained": false
+      },
+      {
+        "kind": "issue",
+        "url": "https://github.com/nullmoth/daisy/issues/44",
+        "title": "Excessive memory usage (92.99 GB) when converting Sky: Children of the Light (China PC version)",
+        "number": 44,
+        "state": "closed",
+        "created_at": "2026-12-07T03:01:06Z",
+        "updated_at": "2026-12-07T03:03:23Z",
+        "body_sha256_utf8": "e12b058f3482f8dba0a8f9bb442c6270983daae175639737ef899dc1692d3e5a",
+        "body_retained": false
+      },
+      {
+        "kind": "issue",
+        "url": "https://github.com/nullmoth/daisy/issues/37",
+        "title": "32-bit: a program's __try probe is fatal \u2014 no fault-time SEH dispatch (King Kong 2005, fixed base)",
+        "number": 37,
+        "state": "open",
+        "created_at": "2026-12-06T08:47:43Z",
+        "updated_at": "2026-12-06T08:54:27Z",
+        "body_sha256_utf8": "69e16bd420fc390157f3c9d41b0598f6450af6a840461a094e9d166ca05dcfe2",
+        "body_retained": false
+      },
+      {
+        "kind": "pull_request",
+        "url": "https://github.com/nullmoth/daisy/pull/35",
+        "title": "Preserve neighbouring guest pages when freeing low-heap memory on Apple silicon",
+        "number": 35,
+        "state": "open",
+        "created_at": "2026-12-06T08:34:32Z",
+        "updated_at": "2026-12-06T08:34:32Z",
+        "body_sha256_utf8": "0171b0e3f13ff7fc7d010f693f0862f4993392bb67dbe03497d60479171599c1",
+        "body_retained": false
+      },
+      {
+        "kind": "issue",
+        "url": "https://github.com/nullmoth/daisy/issues/27",
+        "title": "UE5 Win64 build: conversion succeeds but app hangs on missing api-ms-win-crt-private C++ exception functions",
+        "number": 27,
+        "state": "open",
+        "created_at": "2026-12-04T07:25:25Z",
+        "updated_at": "2026-12-04T07:25:25Z",
+        "body_sha256_utf8": "d81fe6201be5c92be45bd0cb7cf662c2d298cd03f3ec075b7b58717fdc93bfb9",
+        "body_retained": false
+      },
+      {
+        "kind": "pull_request",
+        "url": "https://github.com/nullmoth/daisy/pull/12",
+        "title": "Converter: Kane's Wrath rewrite hang; keep saves when converting again; 32-bit Winsock as on Windows",
+        "number": 12,
+        "state": "open",
+        "created_at": "2026-11-30T08:46:47Z",
+        "updated_at": "2026-11-30T08:46:47Z",
+        "body_sha256_utf8": "dcc748ac1c8002c736b790907d476c8e7098f9b94cfc93728df3155d991c096f",
+        "body_retained": false
+      },
+      {
+        "kind": "pull_request",
+        "url": "https://github.com/nullmoth/daisy/pull/11",
+        "title": "Run 32-bit launcher games such as Command & Conquer 3 (Tiberium Wars, Kane's Wrath)",
+        "number": 11,
+        "state": "open",
+        "created_at": "2026-11-30T08:46:15Z",
+        "updated_at": "2026-11-30T08:46:15Z",
+        "body_sha256_utf8": "4c883f259459c715b35170c55a2991ab2c815b0928de8e2af1386231bebfb769",
+        "body_retained": false
+      }
+    ]
+  },
+  "primary_contracts": [
+    {
+      "reference": "P-fibers",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/fibers",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-fls",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/nc-winnt-pfls_callback_function",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-free",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualfree",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-iocp",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/ioapiset/nf-ioapiset-postqueuedcompletionstatus",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-llvm",
+      "url": "https://llvm.org/docs/Atomics.html",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-musttail",
+      "url": "https://clang.llvm.org/docs/AttributeReference.html#musttail",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-pages",
+      "url": "https://learn.microsoft.com/en-us/windows/desktop/Memory/page-state",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-polyform",
+      "url": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+      "retrieved_on": "2026-12-07"
+    },
+    {
+      "reference": "P-protect",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect",
+      "retrieved_on": "2026-12-07"
+    }
+  ],
+  "execution": {
+    "daisy": "not run",
+    "forge": "not run",
+    "comparative_benchmarks": "not run",
+    "reason": "Linux source-research environment; native Darwin/Windows unavailable; no third-party binary execution requested"
+  }
+}
