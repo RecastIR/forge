@@ -10,6 +10,8 @@
 
 It is a research experiment. It changes no production runtime, compiler, ABI, default or admission rule, and it adds no production VM backend. Every recommendation below **awaits maintainer acceptance**. The one-entry versus four-entry cache choice from [MEM.1b.1](region-cache-measurements.md) stays deferred. MEM.1b is **not complete**: see [Remaining decisions](#remaining-decisions).
 
+**Later disposition (MEM.1b.3).** This report describes the status at the revisions it records. Its results, revisions and labels are unchanged. The memory specification now holds the [disposition of D-P5 to D-P7](../guest-memory-architecture.md#reconciled-decisions), the owner of each [remaining decision](../guest-memory-architecture.md#deferred-investigations) and the [verification that is still outstanding](../guest-memory-architecture.md#outstanding-research-verification) for the follow-up below.
+
 - **Starting revision:** `main` at [`b494ba60bb0566d7a9c1b868f1930521dca59068`](https://github.com/RecastIR/forge/commit/b494ba60bb0566d7a9c1b868f1930521dca59068). It includes MEM.1a and MEM.1b.1.
 - **Shared-support revision:** [`41225c58ddd7f6bbe5be681c98e1ab566996421e`](https://github.com/RecastIR/forge/commit/41225c58ddd7f6bbe5be681c98e1ab566996421e) moves the generic MEM.1b.1 orchestration and harness helpers so that both experiments use one copy. It changes no MEM.1b.1 behavior or result.
 - **Harness revisions:** [`1a7d977a53a321698b2b935c251ec58e3f9991c5`](https://github.com/RecastIR/forge/commit/1a7d977a53a321698b2b935c251ec58e3f9991c5) adds the C++ harness, and [`099449de2c63dc1ca4cceb00023fc654fd38bb01`](https://github.com/RecastIR/forge/commit/099449de2c63dc1ca4cceb00023fc654fd38bb01) adds the Go orchestrator.
