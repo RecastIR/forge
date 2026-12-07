@@ -3,7 +3,7 @@
 This is supporting research for [IO.1b](../guest-io-execution-architecture.md),
 not a production API contract or a claim that Forge implements the APIs below.
 The [source inventory](windows-sources.json) pins 23 Microsoft documentation
-files and two Wine implementation files, with their revisions, paths and
+files and three Wine implementation files, with their revisions, paths and
 content identities. Microsoft documentation defines the public contracts;
 Wine supplies comparative implementation evidence only. Native qualification
 status belongs to the [qualification record](README.md).
@@ -153,6 +153,13 @@ linear lifecycle and a blanket Boolean-failure rule. Their exact ordering and
 exceptions are implementation evidence only; untested Windows combinations remain
 explicit qualification obligations.
 
+In [server/named_pipe.c](https://github.com/wine-mirror/wine/blob/42c95e676ec8d00245af5839d39ba330dc6576d0/server/named_pipe.c),
+`pipe_end_destroy` calls `pipe_end_disconnect` with `STATUS_PIPE_BROKEN`;
+the disconnect path wakes the endpoint's read queue and applies the status to
+its peer. This corroborates why a named-pipe closure result must not be assumed
+to equal explicit cancellation. It does not establish a universal `CloseHandle`
+status for other resource families or Windows versions.
+
 ## Bounded native profile and limitations
 
 `windows.c` emits nine JSONL scenarios. Each integer is a captured return value,
@@ -170,7 +177,7 @@ successful result in place of executing a native API.
 | IO-O03 | Pending read released by one controlled write: matching byte/count/status after completion. |
 | IO-O04 | Accepted cancellation followed by aborted completion; a subsequent targeted cancel observes no matching pending request. |
 | IO-O05 | Event-gated writer races cancellation: successful or canceled terminal result accepted with consistent data and cancellation facts. No required winner or frequency. |
-| IO-O06 | Last server handle closes with an outstanding read; matching aborted IOCP packet and completion event precede buffer release. |
+| IO-O06 | Last server handle closes with an outstanding read; matching failed IOCP packet reports `ERROR_BROKEN_PIPE` (109) in the selected native profile, and completion precedes buffer release. |
 | IO-O07 | Shared manual-reset event, result-field visibility and separate auto-reset signal consumption. |
 | IO-O08 | Five ordinary/suppressed, immediate/pending IOCP cases, matching operation/key/count and no extra queued packet at the final probe. |
 | IO-O09 | Access-denied write submission on a read-only endpoint; bounded absence of a packet. |
@@ -199,8 +206,33 @@ or hostile guest buffer changes. Their source-based assessment above remains
 useful; production consumers must close the relevant native obligations.
 
 `windows_semantics.py` checks exact scenario identities, field sets, integer
-types and scenario-specific relationships. Its 31 corruption controls challenge
+types and scenario-specific relationships. Its 32 corruption controls challenge
 coordinated false observations; three legitimate cancellation variations verify
 that the validator does not demand a race winner. Synthetic controls are not
 native execution evidence. Capture/profile/producer integrity is independently
 the responsibility of the common qualification runner.
+
+### Correction of the initial closure hypothesis
+
+The first native capture, produced at
+`cd499a625a7c893a57c5d2d51e3e5991765d8aba` in
+[run 47939681985](https://github.com/RecastIR/forge/actions/runs/47939681985),
+compiled and executed all nine specimens on Windows Server 2022 build
+20348.5870. Semantic validation **failed** because IO-O06 observed
+`ERROR_BROKEN_PIPE` (109), whereas the initial predicate incorrectly required
+`ERROR_OPERATION_ABORTED` (995). The explicit `CancelIoEx` specimens produced
+995. The IO-O06 packet still carried the original operation identity, the
+expected completion key and a terminal completion event.
+
+This was an over-specific research assumption, not a fixture failure or evidence
+that every error after closure is acceptable. The corrected predicate requires
+109 for this named-pipe profile, retains the other identity/terminal checks and
+adds a corruption control that rejects substituting explicit-cancellation status
+995. The separate endpoint-destruction path in the pinned Wine source above
+supports the interpretation; it does not replace the native observation.
+
+The original receipt and its failed status remain unchanged. Applying the
+corrected predicate to its recorded rows is a diagnostic of the assumption,
+not a new native qualification or a retrospective successful capture. A new
+committed producer and native recapture are required for a successful retained
+profile. See the [qualification record](README.md) for that disposition.

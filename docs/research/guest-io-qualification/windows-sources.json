@@ -320,6 +320,21 @@
       "source_text_sha256": "edb333f58e3355b2537f34efc31a05607839097f3f607b1a6886325b9fb76835",
       "source_bytes": 31587,
       "git_blob_sha1": "ae51b2f72b0d386024ac5477b0a2ccccae4dc92f"
+    },
+    {
+      "id": "W26",
+      "repo": "wine-mirror/wine",
+      "revision": "42c95e676ec8d00245af5839d39ba330dc6576d0",
+      "path": "server/named_pipe.c",
+      "pinned_url": "https://github.com/wine-mirror/wine/blob/42c95e676ec8d00245af5839d39ba330dc6576d0/server/named_pipe.c",
+      "authority": "Compatibility implementation; not Windows authority",
+      "examined_symbols": [
+        "pipe_end_disconnect",
+        "pipe_end_destroy"
+      ],
+      "source_text_sha256": "7df0383fea34d1ff108fd85bc24b32e2771dd529b62094b819dc6aaae22fff4a",
+      "source_bytes": 55751,
+      "git_blob_sha1": "8096d1a373add3d36a0fe401f1891cffd5fb0006"
     }
   ]
 }

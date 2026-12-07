@@ -63,7 +63,10 @@ def validate(rows):
         "IO-O06": ({"submit_ok", "submit_error", "close_ok", "packet_ok", "packet_error",
                     "packet_key", "same_overlapped", "terminal_wait"},
                    {"submit_ok": 0, "submit_error": 997, "close_ok": 1, "packet_ok": 0,
-                    "packet_error": 995, "packet_key": 0x1234, "same_overlapped": 1,
+                    # Last named-pipe endpoint closure is not CancelIoEx. The first
+                    # native capture disproved the initial 995 hypothesis: this
+                    # controlled Windows profile reports ERROR_BROKEN_PIPE (109).
+                    "packet_error": 109, "packet_key": 0x1234, "same_overlapped": 1,
                     "terminal_wait": 0}),
         "IO-O07": ({"submit_ok", "submit_error", "duplicate_before", "write_ok", "write_bytes",
                     "duplicate_wait", "original_wait", "terminal_ok", "bytes", "byte",
@@ -166,6 +169,7 @@ def corruption_controls(rows):
     changed("race-writer-did-not-finish", 4, "writer_join", 258)
     changed("closed-operation-lost-packet", 5, "same_overlapped", 0)
     changed("closed-operation-wrong-key", 5, "packet_key", 0)
+    changed("closure-is-not-explicit-cancel", 5, "packet_error", 995)
     changed("manual-event-consumed", 6, "original_wait", 258)
     changed("auto-event-not-consumed", 6, "auto_second", 0)
     changed("result-metadata-wrong-count", 6, "internal_high", 2)

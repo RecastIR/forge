@@ -66,5 +66,94 @@ workflow is introduced.
 | Darwin pipe/kqueue/dispatch | IO-H01–IO-H06 | [Fixture](darwin.cpp), [semantic predicates](darwin_semantics.py), [mechanism limits](darwin-mechanisms.md) |
 | Independent lifecycle | IO-M01–IO-M21, including bounded interleaving enumeration and defined negative controls | [Fixture](lifecycle.cpp), [semantic predicates](model_semantics.py), [scenario obligations](lifecycle-model.md) |
 
-Retained results and final repository-check status are recorded below when
-captured; an empty ledger is not a successful native qualification.
+## Retained qualification and research correction
+
+The [capture ledger](captures.json) names immutable receipts and their source
+revisions. [Upstream and producer identities](upstream-sources.md) explain the
+relationship between the audited baseline, native producer, workflow event and
+final report. All native scenarios are isolated specimens; no new API is
+executed through Forge.
+
+The first published producer,
+`cd499a625a7c893a57c5d2d51e3e5991765d8aba`, produced the Linux model release
+and ASan/UBSan receipts. Both contain all 21 scenarios, including 20 individually
+checked interleavings in IO-M21. The 17 model-specific corruption controls reject
+coordinated semantic changes; the common driver adds provenance/instrumentation
+controls. The sanitizer environment disables leak detection. These results
+challenge the proposed protocol on Linux x86_64 and are not native Windows or
+Darwin qualification.
+
+The same producer's native Darwin release and sanitizer profiles passed all six
+IO-H scenarios on macOS 26.7.2 (25G332), Darwin 25.6.0, ARM64 with 16 KiB pages,
+Xcode 26.6 / SDK 26.5 and Apple clang 21.0.0 (`clang-2100.1.1.101`). Both used
+Python 3.12.10. The native observations establish the following bounded results:
+
+| Scenario | Observed result | Limitation |
+| --- | --- | --- |
+| IO-H01 | Empty nonblocking read returned EAGAIN; controlled blocking-mode reader received `A` | Worker-entry gate does not prove prior kernel sleep |
+| IO-H02 | kqueue reported one ready byte; after another read drained it, the late read returned EAGAIN with destination unchanged | Readiness is not a transfer or byte reservation |
+| IO-H03 | Worker-held duplicate read `C` after the original descriptor closed | Deferred execution ownership; not a syscall already blocked in the kernel |
+| IO-H04 | Cancellation requested during a gated dispatch handler; cleanup remained zero until handler release, then closed exactly once | Source cancellation does not interrupt the active handler |
+| IO-H05 | Forced descriptor-number reuse read new `F`; retained duplicate read original `E` | Defined identity reassociation, not undefined concurrent close |
+| IO-H06 | Short read preserved `GHI`, then EOF; separate committed `J` preceded a later EPIPE write | No claim that one syscall returned both a positive count and an error |
+
+Each Darwin profile rejects 17 fixture-specific semantic corruptions and accepts
+two legitimate descriptor/diagnostic variations. The common validator adds host,
+command, source and instrumentation controls. The supporting
+[CI host record](evidence/darwin-ci-host.json) has SHA-256
+`1e37e2468f7b63ad434dd476a291f40d9de2c04e17779896d57a12c9369c06f2`;
+the semantic validator obtains its actual OS/SDK/compiler facts from the primary
+capture receipts, not from that ancillary CI record.
+
+### Closure is not explicit cancellation
+
+The first Windows capture at that producer compiled and executed all nine
+scenarios, then **failed semantic validation** in IO-O06. The original predicate
+assumed `ERROR_OPERATION_ABORTED` (995) after last-server-handle closure. Native
+Windows instead reported `ERROR_BROKEN_PIPE` (109), a failed matching IOCP packet
+with key 4660, and a signaled terminal event. Explicit `CancelIoEx` in IO-O04
+reported 995. This is a useful distinction between resource closure and an
+explicit cancel request, not a reason to accept arbitrary errors.
+
+The original [failed receipt](evidence/windows-closure-predicate-failed.json)
+remains byte-for-byte unchanged with `status: failed`. The corrected predicate
+requires exactly 109 for this named pipe/OS profile and adds a control that
+rejects substitution of 995. The fixture source is unchanged. Evaluating the new
+predicate against the old raw rows was diagnostic only; a later native capture
+must qualify the corrected committed producer. Pinned Wine named-pipe source
+corroborates this mechanism without replacing the native reference. See
+[the correction record](windows-contracts.md#closure-profile-correction).
+
+### Repository checks and reproduction boundary
+
+Local verification used Linux x86_64, GCC 14.2.0, CMake 3.31.6 and standalone
+clang-format 23.1.5. The following runtime-only configuration passed all four
+CTests (`runtime_contract`, `runtime_process_admission`, `runtime_sleep_adapter`,
+`runtime_c_smoke`):
+
+```sh
+cmake -S . -B build/tmp/io1b-runtime -DFORGE_RUNTIME_ONLY=ON \
+  -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/tmp/io1b-runtime -j3
+ctest --test-dir build/tmp/io1b-runtime --output-on-failure
+```
+
+All three isolated C/C++ fixtures passed clang-format 23.1.5 `--dry-run --Werror`.
+The runtime-only quality entry point
+`cmake -DFORGE_RUNTIME_ONLY=ON -DACTION=format-check -P cmake/quality.cmake`
+passed. Python syntax inspection, `git diff --check`, and all 36 pinned
+source-audit file/blob identities passed local checks.
+
+The required ordinary local `make format-check` and `make lint` were attempted
+and could not run in this x86_64 container: the former requires a complete LLVM
+23 installation and the latter requires the provisioned lint preset. Their
+failures are environment limitations, not claimed successes. Final hosted CI
+must supply the normal full formatter/lint/build/test and `regression-gate`
+results. Linux-host quality can legitimately delegate static analysis to the
+macOS quality job; a green skipped Linux lint step is not a lint result.
+
+The active Darwin capture block is removed after retaining observations; its
+versioned recipe remains. The temporary Windows workflow is removed after the
+corrected capture. Final CI and publication status are recorded on the focused
+PR against `main`, which remains unmerged. No permanent root build configuration
+or extra macOS allocation is introduced.

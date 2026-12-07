@@ -117,7 +117,7 @@ dereference the current mapping at that VA.
 | Concern | Owner/retention | Admission authority | End of obligation |
 | --- | --- | --- | --- |
 | Resource storage | Existing resource/native RAII owner, retained by an admitted operation where required | Guest family admits the specific operation under lookup/close ordering | Native users and family cleanup obligations end; no late integer lookup |
-| Operation record | Submitting owner, then explicit pending/native/retirement owner | Process/resource admission plus selected API policy | Native access, publication disposition and owned notification obligations are all settled |
+| Operation record | Submitting owner, then explicit pending/native/retirement owner | Process/resource admission plus selected API policy | Native access, publication disposition and owned notification obligations are all settled or explicitly transferred |
 | Guest backing bytes | MEM's storage owner and its explicit external retention contract | MEM authorizes each guest read/write separately | Last permitted native use ends; backing can remain retained after a guest view disappears |
 | Guest data/result/metadata binding | MEM identities and operation binding ticket; never a service-local address map | MEM validates current mapping/access/incarnation at an admitted publication point | Published, rejected or suppressed under the selected policy |
 | Guest context/code storage | Existing EXEC/process/artifact owner retained as required | EXEC decides whether the continuation or callback may execute | Last admitted use ends; retention never bypasses terminal cutoff |
@@ -170,7 +170,7 @@ by that event according to the host mechanism's contract.
 
 | Dimension | States/obligations | Required relation |
 | --- | --- | --- |
-| Execution | Preparing; admitted; submitted; pending; native terminal | Exactly one terminal outcome for one-shot execution, including completion inline |
+| Execution | Preparing; admitted; submitted; pending; native terminal | Exactly one terminal outcome for each admitted native one-shot request, including completion inline |
 | Cancellation | Not requested; requested; acknowledged/accepted or not matched/not cancelable | Can race any execution state; acknowledgement neither selects the final outcome nor releases memory |
 | Guest publication | Not due; eligible; published; rejected/suppressed; carrier-deferred | Requires that carrier's result-availability rule and fresh MEM/EXEC admission; rejection cannot erase native effects |
 | Notification | Zero or more route-specific obligations, each created/queued/delivered/coalesced/suppressed/abandoned | Cardinality, ordering, target and disposition belong to guest/API policy |
@@ -216,7 +216,7 @@ mechanisms at its pinned revision; it is not a replacement Windows oracle.
 | Mode/route | Architectural requirement | Qualification boundary |
 | --- | --- | --- |
 | Synchronous immediate/nonblocking | Return the observed result without inventing pending work; a short transfer may be a valid terminal outcome | IO-O01 covers a seeded synchronous read/write; `PIPE_NOWAIT`, files and Winsock need their own profiles |
-| Synchronous blocking | Preserve the native continuation, retain native operands, end short memory authority before blocking and reacquire before later guest access | Existing Forge writes and Sleep provide source examples; cancelable waits remain unimplemented |
+| Synchronous blocking | Preserve the native continuation and valid native operands; release short registry/access scopes before blocking unless MEM explicitly grants authority through that native use | Existing Forge writes stage bytes before blocking; retained direct access needs its own reviewed contract |
 | Overlapped immediate | Native work may already be terminal while notification ownership remains | IO-O08 distinguishes ordinary immediate IOCP delivery from skip-on-success suppression |
 | Overlapped pending | `ERROR_IO_PENDING` admits retained work and requires later terminal settlement | Empty byte-mode named pipe plus pending queries establishes IO-O02's state |
 | Proven pre-admission failure | Release private native state and retain required guest output/error effects | IO-O09 is only a denied write to a read-only endpoint |
@@ -288,7 +288,7 @@ stack metadata, mutation completion and reclamation. A production I/O retention
 contract is not implemented by the current backing records, which still borrow
 their owners' byte storage. An I/O component cannot create a second guest map or
 extend current instruction-scoped borrows into pending-operation leases.
-[MEM authority and backing](../guest-memory-architecture.md#identity-and-authority)
+[MEM authority and backing](../guest-memory-architecture.md#required-distinctions)
 · [Current source audit](guest-io-qualification/source-audit.md)
 
 | Candidate | Appropriate consumer | Safety/compatibility condition | Cost and limit |
@@ -349,6 +349,13 @@ mapping authority while waiting for a guest thread that needs to revoke that
 same authority. Pinning may therefore require a new reviewed MEM capability;
 storage retention is not an escape from that decision. [MEM mutation and reuse](../guest-memory-architecture.md#mutation-transaction-contract)
 · [CONC authority/lifetime separation](concurrent-guest-execution-research.md#51-four-independent-obligations)
+
+A future MEM-issued external/device access grant could have a lifetime distinct
+from a CPU-visible view's permissions. Such a grant would need explicit
+backing-relative bounds, mutation and revocation semantics. This report neither
+assumes that capability already exists nor makes a Windows `VirtualProtect`
+race follow a universal cancel rule. It preserves the requirement that every
+actual native access has the specific authority MEM agreed to grant.
 
 Alignment also stays explicit. A Windows unbuffered request's sector alignment,
 the guest ABI layout, MEM's guaranteed native alignment, Darwin's host page size
@@ -412,3 +419,410 @@ dispatch introduces queue/data-object ownership; AIO introduces request/buffer
 retention and limits; workers need both queue and byte budgets. These are cost
 sources, not measured performance rankings. The fixtures make no throughput,
 latency, scalability or zero-overhead claim.
+
+## 7. Synchronization, blocking and process retirement
+
+### 7.1 Required relationships
+
+These are requirements for a future consumer, not a claim that current locks
+already implement async admission. General concurrent guest execution remains
+subject to [CONC](concurrent-guest-execution-research.md#6-minimal-blocking-and-wait-model).
+
+| Competing actions | Required ordered decision | Work outside the short critical section |
+| --- | --- | --- |
+| Lookup / close / integer reuse | Validate entry incarnation, required access and resource state; acquire operation retention and admission before lookup escapes exclusion | Native submission, close effects, allocation and waits |
+| Submission / immediate callback | Install the owned completion context and terminal claim before native submission; reconcile the submit return with any callback | Native transfer and terminal processing |
+| Cancel / native completion | Match stable operation identity; serialize cancellation request state separately from the one-shot terminal claim | Host cancel request may race the terminal acknowledgement |
+| Revocation / result publication | MEM authorizes the actual store to the original binding while revocation is excluded by its protocol | Waiting for native work; no long-lived general mapping lock |
+| Guest callback / process or thread cutoff | EXEC admits the callback under the same terminal ordering as ordinary guest entry | Guest code, with internal resource/queue locks released |
+| Process retirement / operation admission | Close new admission; classify already admitted operations and their independent retained obligations | Requests to cancel, native drain and final destruction |
+| Queue insertion / event signal / waiter registration | Guest policy and CONC define publication visibility, signal consumption and lost-wakeup exclusion | Wakeup scheduling and guest continuation |
+
+A plausible concrete admission sequence is to prepare fallible private storage,
+enter the existing ordered process/resource admission protocol, bind resource
+identity and MEM-issued buffer/metadata tickets, publish the owned native
+context, then leave registry locks before submission. If any admission step
+fails, release every acquired reservation once; no native work may retain an
+unowned pointer. This is a composition obligation, not a new globally mandated
+lock order. The first consumer must specify the actual locks and prove its
+rollback paths against MEM/EXEC/CONC, including an inline completion callback.
+
+Synchronization must publish data as well as counts. A future worker writes a
+terminal record before publishing its ready state with the required ordering;
+the consumer observes that state before reading the record. Choosing C++
+release/acquire, mutexes or another mechanism does not by itself establish the
+guest x86 memory model, event ordering or compiler access representation. CPU
+and CONC own that qualification. The independent lifecycle model serializes
+abstract transitions and cannot detect a real weak-memory or data-race defect.
+
+### 7.2 Blocking and wait admission
+
+The initial synchronous file path can remain on its current native carrier.
+It releases broad registry locks before a potentially unbounded native call and
+keeps only operands whose lifetime and access authority cover that call. Staged
+native bytes can outlive a short guest-memory copy scope. A direct guest-backed
+native operand instead needs MEM's explicit grant for the entire actual use;
+ending a checked scope and retaining its raw pointer is never sufficient. This
+does not prescribe a copy for every synchronous call.
+After the call, it captures native error and progress before cleanup changes
+them, reacquires checked guest output access, and returns through the existing
+invocation. Current managed single-run admission may prevent concurrent teardown;
+that restriction is a declared precondition, not a substitute for a future
+blocking-state protocol. No new public execution state is introduced here.
+
+A retained guest wait needs CONC's atomic observe-or-register decision and
+EXEC's continuation ownership. Signal, timeout, cancellation and retirement
+compete to settle that wait once. Waking a native thread is insufficient to
+resume a retired guest. A timeout does not cancel an unrelated I/O operation,
+and an auto-reset signal is not an operation-completion counter. Host condition
+variables/semaphores can implement pieces after their wakeup and ordering
+contracts are qualified; they do not define Windows wait semantics.
+
+### 7.3 Retirement without a circular wait
+
+Proposed process retirement proceeds through separately owned obligations:
+
+1. Close process submission and guest execution/publication admission at the
+   established terminal boundary. Detach or mark guest entry routes under their
+   existing owners; already admitted native operations keep their original
+   resource identity.
+2. Request API/resource-specific cancellation where available. A request that
+   fails, finds nothing or cannot cancel active work does not release ownership.
+3. Suppress or settle obsolete guest notification obligations under their
+   platform rules. Do not run a completion routine merely to make cleanup happen.
+4. Drain native users or transfer them to an explicitly owned isolated native
+   retirement context. Buffers, descriptors, callback code/context and quotas
+   remain charged until their actual last use.
+5. Retire native owners after quiescence, and publish the external lifecycle
+   result according to the accepted embedding contract.
+
+Step 4 is an **architectural choice requiring review**, not permission to alter
+current public `EXITED`/`FAULTED` behavior. At the audited baseline, managed
+stream finishing and native resource retirement precede that public result.
+Returning a public terminal result while a host operation remains outstanding
+would require explicit EXEC/RTP/embedding guarantees about host storage,
+artifact unloading, destruction, diagnostics and deferred cleanup. Until that
+contract is accepted, either drain within the existing contract or reject a
+resource/execution profile that cannot meet it. A retained process pointer alone
+does not solve embedding lifetime.
+
+An operation must not require a fresh lookup through the guest handle being
+retired to finish. Resource retirement must not hold a lock while waiting for an
+operation that needs that lock to settle. Native cleanup must not wait for a
+guest callback that cutoff has forbidden. Queue shutdown must not require a
+cleanup job on the same exhausted worker pool it is synchronously joining.
+These rules break the resource → operation → guest delivery → resource cycle.
+
+Slow or uninterruptible native work remains a progress risk even when ownership
+is safe. Bounded workers alone do not bound queued memory or guarantee progress.
+The consumer must reserve cleanup capacity, bound queued/live bytes and pending
+records, account for post-cancel retention, and choose explicit close/BUSY/drain
+behavior. A watchdog can diagnose a stall; it cannot authorize freeing memory
+still reachable by native code. This task supplies no prompt-cancellation or
+finite worst-case drain guarantee for all Darwin resources.
+
+## 8. Multi-guest boundaries and specialization
+
+Windows x64 on macOS ARM64 is the sole implementation target. The following
+hypotheticals challenge where policy belongs; they authorize no guest plugin or
+new public ABI. [Upstream inventory](guest-io-qualification/upstream-sources.md)
+
+### 8.1 Component classification
+
+| Component or responsibility | Classification | Composition boundary |
+| --- | --- | --- |
+| Stable incarnation, move-only ownership, terminal claim, quota and derived routing helpers | Reusable Forge mechanism | Small concrete helpers where an actual consumer needs them; no mandatory universal operation base class |
+| Windows pending/error rules, cancellation selectors, event/IOCP/APC policy | Guest-platform semantic policy | Windows family adapters choose admission, publication and notification semantics |
+| `OVERLAPPED` widths/offsets, guest pointer and callback marshalling | Guest ABI adaptation | Decode guest values explicitly; never cast guest storage to native ABI structures |
+| File position, pipe message boundaries, socket shutdown, event reset rules | Resource-family-specific behavior | Concrete family state and policy; shared retention does not unify effects |
+| POSIX transfer, readiness registration, dispatch request, AIO or worker execution | Host execution mechanism | Host-owned request/buffer/descriptor boundary reports native outcomes |
+| FILE/fd buffering, errno, flush and provider shutdown | Runtime-provider integration | One coherent provider occurrence uses platform resource mediation |
+| Allocation/view/backing identity, access, revocation, copies and retained backing contract | Existing MEM responsibility | Operation consumes MEM-issued capabilities; no shadow range registry |
+| Invocation/continuation/callback admission and terminal boundary | Existing EXEC responsibility | Retention cannot grant execution; no entry from an arbitrary native callback |
+| Inter-thread ordering, wait registration, lock/progress protocol and execution leases | Existing CONC responsibility | No general guest concurrency admitted by I/O fixtures |
+| Guest memory event lowering and x86/ARM ordering requirements | Existing CPU/MEM/CONC responsibility | Native completion publication must participate in the chosen memory model |
+
+### 8.2 Hypothetical Linux x86-64
+
+Linux readiness APIs describe readiness interests and repeated opportunities to
+attempt a transfer. They do not become Windows overlapped requests by renaming
+the result. A persistent interest may generate many reports and can outlive any
+individual `read`/`write`; an `EAGAIN` retry is not a completed pending request.
+The reusable parts are registration identity, owned endpoint storage, bounded
+queues and stale-event rejection. Readiness flags, edge/level rearming, close
+rules, syscall result conventions and signal interruption remain Linux policy.
+
+POSIX AIO separates submission, completion/error observation, one-time result
+retrieval and optional notification; its `aiocb` layout and signal semantics are
+guest ABI/policy, while an owned native request is a host mechanism. Darwin AIO
+need not implement every Linux descriptor, offset, cancellation or notification
+case. This is a portability boundary, not qualification of Linux AIO on Forge.
+
+The pinned liburing documentation gives a sharper challenge: multishot receive
+can produce repeated completion entries; `IORING_CQE_F_MORE` says whether more
+can follow. A completion without that flag ends the request's multishot lifetime.
+`IOSQE_CQE_SKIP_SUCCESS` permits successful requests without a success CQE.
+Therefore exactly-once **ownership settlement** cannot mean exactly one guest
+notification, and a received progress entry cannot automatically retire the
+subscription. Buffer selection, per-shot ownership and final cancellation would
+need distinct policy. Guest `user_data` is a payload, not necessarily a unique
+internal identity. The two pinned upstream manpages establish these stress
+cases; no io_uring emulation or Linux-native test is included. [L01/L02](guest-io-qualification/upstream-sources.md#linux-stress-case-sources)
+
+### 8.3 Hypothetical Windows x86-32
+
+The same admitted resource/operation identities need not shrink to 32 bits.
+Guest handles, pointers, `OVERLAPPED` fields, completion keys and callback
+arguments do follow the selected guest ABI. A 32-bit guest `OVERLAPPED` is not
+layout-compatible with the native 64-bit request and must be decoded into owned
+native metadata, with checked narrowing for guest outputs. Offset fields and
+unions, pointer-sized status fields, reserved initialization and sentinel/low-bit
+rules remain explicit. Callback calling convention, stack cleanup, register
+preservation and exception/terminal return would need separate compiler/EXEC
+qualification. Retaining the native callback context establishes none of those
+ABI facts. This task does not infer full x86-32 behavior from Windows x64 runs.
+
+### 8.4 Costs and opportunities
+
+Static service binding can select a concrete Windows file adapter and Darwin
+strategy at build time. A direct synchronous call can use stack-owned outcome
+and resource borrows with no queue or per-call dynamic allocation. Future
+retained operations may use an owned concrete record, with an erased callback
+only at the native boundary that requires it. Factor identity/settlement helpers
+after demonstrated reuse rather than add a speculative cross-guest interface.
+
+Potential costs are lookup indirection, operation allocation, atomic reference
+counts, locks, generation checks, queue nodes, retained descriptors, staging
+copies, cache traffic and extra carrier hops. Sharing one owner can avoid an
+extra close obligation but may introduce contention; staging can simplify
+revocation while consuming bandwidth; keeping metadata after buffer release can
+reduce retention while adding a second record. No ranking, zero-cost claim or
+universal optimization is justified by these functional fixtures. Measure a
+named real consumer after the safety and semantic gates pass.
+
+## 9. Proposed invariant ledger and IO.1a reconciliation
+
+Every IO-EI invariant is **proposed**. The evidence column names a challenge or
+existing authority, not proof of production implementation.
+
+| ID | Required invariant | Evidence / remaining obligation |
+| --- | --- | --- |
+| IO-EI01 | An admitted operation and resource remain bound to stable identities independent of reusable guest/native integers | IO-M handle/resource/operation reuse scenarios; IO-H05; production lookup/close gate |
+| IO-EI02 | Every owned submission and terminal obligation settles once, including immediate completion, rejection, duplicate and delayed events | IO-M model terminal counts and negative controls; native inline-callback consumer still required |
+| IO-EI03 | Backing retention never substitutes for MEM access authority over the actual access | MEM contracts; IO-M revocation/publication rejection |
+| IO-EI04 | Completion cannot write through a superseded allocation/view or admitted operation binding into an unrelated incarnation | IO-M address/metadata reuse; unannounced in-place misuse limitation in §5 |
+| IO-EI05 | No callback or continuation enters after EXEC's terminal admission cutoff | EXEC/CONC; IO-M enumerated cutoff schedules; no native APC qualification |
+| IO-EI06 | Native descriptor, buffer, metadata and callback context survive every native borrower and final callback return | Native ownership fixtures and IO-M deferred cleanup; family-specific final-use gate |
+| IO-EI07 | Cancellation, publication rejection and retirement preserve committed external effects and valid partial progress | IO-H06; IO-M partial-effect scenario; Windows partial-warning gate remains |
+| IO-EI08 | A cancellation request or acknowledgement is not native terminal completion or reclamation eligibility | IO-O04/05 and IO-H04; IO-M before/after-terminal cases |
+| IO-EI09 | Notification cardinality, ordering, suppression and target are supplied by guest/API policy | IO-O08, documented APC/IOCP distinctions and Linux stress cases |
+| IO-EI10 | Every pending native/publication/notification obligation has a named owner and accounted finite reservation | Model ownership counts; consumer exhaustion/backpressure qualification outstanding |
+| IO-EI11 | Resource retirement and operation completion cannot require each other's held locks or a closed admission route | §7 protocol and CONC; model is not a deadlock/progress proof |
+| IO-EI12 | Mandatory native safety cleanup completes without executing guest code | RTP/EXEC; IO-M process cutoff and deferred cleanup |
+| IO-EI13 | Admission binds authority before lookup exclusion ends and before native submission can complete | IO.1a IO-I14/15; implementation-specific admission/callback gate |
+| IO-EI14 | Errors preserve their native/API/runtime domains and capture timing; a host ownership failure is not fabricated guest success | Current source audit; exact native error/result predicates |
+| IO-EI15 | Transfer of notification ownership can release heavy operation storage only after every native and publication borrower is settled | Proposed ownership matrix; carrier-specific consumer gate |
+| IO-EI16 | A blocking native call, guest callback or completion wait holds no broad resource/process registry lock | Current synchronous source boundary and CONC; first consumer lock/progress review |
+
+The [IO.1a invariants](guest-resource-architecture.md#13-minimum-invariants-for-review)
+remain unchanged. This table makes every IO-I relationship explicit.
+
+| Existing invariant | IO.1b reconciliation |
+| --- | --- |
+| IO-I01 | Operation tokens and native completion context are internal; neither exposes native pointer/fd meaning as guest handles |
+| IO-I02 | Entry, resource and operation are three distinct lifetimes; one resource can have many operations |
+| IO-I03 | Entry removal and one-shot family cleanup remain separate from operation storage drain; no universal cancel-on-close rule |
+| IO-I04 | The admitted operation retains the authoritative native owner or an explicit transferred/duplicated obligation |
+| IO-I05 | A delayed event or cancel request uses original operation/resource incarnation, never an integer re-lookup |
+| IO-I06 | Retained operation authority does not authorize a new handle publication, duplication or arbitrary resource action |
+| IO-I07 | Retaining resources, buffers or contexts grants neither guest access nor guest execution |
+| IO-I08 | Pending acquisition settlement remains once-only; operation admission has its own once-only settlement and cannot undo acquisition effects |
+| IO-I09 | Native operation cleanup never depends on an APC, guest destructor or resumed originating thread |
+| IO-I10 | Operation routing indexes derive from owned records; MEM, EXEC, resource and provider state keep one authority each |
+| IO-I11 | Duplicates retain native close ownership without pretending shared flags/offsets are private; embedding host ownership is preserved |
+| IO-I12 | Internal identities are independent of guest pointer width; x86-32 adaptation remains explicit |
+| IO-I13 | File, socket, pipe, wait and notification families keep their own close/cancel/error semantics |
+| IO-I14 | Lookup binds original identity plus the needed operation grant before leaving mutation exclusion |
+| IO-I15 | New guest-reference publication still obeys acquisition/semantic-retirement ordering; operation-result publication additionally needs its own live target/binding and MEM/EXEC admission |
+
+IO-I15 does **not** imply that closing one initiating handle always suppresses
+results of an already admitted operation. Its grant and resource-family rules
+can permit completion after handle removal. Conversely, keeping a resource alive
+does not reopen process publication or a retired guest memory binding. A future
+implementation must compose those orderings without changing IO.1a's authority.
+
+## 10. Proposed decisions and alternatives
+
+| ID | Proposed direction | Reason / acceptance dependency |
+| --- | --- | --- |
+| IO-ED01 | Stable independently owned state only for work or obligations that outlive the call | Prevent integer/address/thread reuse hazards without imposing heap identity on synchronous calls |
+| IO-ED02 | Separate execution, cancellation, publication, notification and retirement dimensions | Native/reference contracts do not supply one linear completion event |
+| IO-ED03 | Keep a minimal synchronous file/socket route independent of retained async infrastructure | FS.1/NET.1 can qualify useful direct operations and errors first |
+| IO-ED04 | Select memory strategy per operation through MEM; initially use scoped checked access or explicit staging where justified | No external retention capability is assumed; MEM review required before retained/direct policies |
+| IO-ED05 | Permit distinct concrete Darwin strategies behind resource-family boundaries | Readiness, file AIO, dispatch and blocking calls have different terminal contracts |
+| IO-ED06 | Bind native completion context before submission and settle terminal ownership once | Handles immediate completion and delayed/duplicate events without double release |
+| IO-ED07 | Make Windows notification and cancellation selectors explicit platform policy | No generic exactly-one-notification, cancel-implies-free or close-implies-cancel rule |
+| IO-ED08 | Bound records, retained bytes, queues and post-cancel retirement, with owned cleanup progress | Bounded workers alone do not bound retention or guarantee drain |
+| IO-ED09 | Preserve current public terminal cleanup guarantees pending a reviewed deferred-retirement contract | EXEC/RTP/embedding must approve any native state surviving public terminal return |
+| IO-ED10 | Admit guest completion code exclusively through EXEC; use CONC for wait/ordering protocols | Native threads and retained contexts do not grant guest execution |
+| IO-ED11 | Keep native fixtures, independent models and Forge regression evidence distinct | Native APIs and model success do not qualify a production async subsystem |
+| IO-ED12 | Compose concrete consumers first; extract only demonstrated common identity/ownership helpers | Avoid speculative cross-guest interfaces and unmeasured indirection |
+
+| Alternative rejected as a universal default | Reason; narrower use still possible |
+| --- | --- |
+| Handle/fd/VA/`OVERLAPPED*` as operation identity | Reuse and multiple outstanding operations break identity; guest selectors still participate in policy |
+| Cancel or close immediately releases buffers | Native code may still access them; some operations cannot promptly stop |
+| One completion bit and exactly one callback | IOCP suppression, event state, APC routing, dispatch chunks and multishot completion need independent obligations |
+| Pin every guest mapping | Violates or delays MEM revocation/reuse unless explicitly contracted; can retain unbounded memory |
+| Stage every request | Avoids some native lifetime risks but adds copies, snapshot semantics, copyback failure and memory pressure |
+| Zero-copy every request | Requires backing retention plus actual access authority/alignment/concurrency, not only a stable pointer |
+| Revalidate the current guest VA only at completion | Can successfully write into an unrelated reused allocation; original binding must also match |
+| One global event loop or worker pool | No demonstrated universal fit; queue/worker starvation and family-specific cancellation remain |
+| Hold the process/resource lock through native work | Creates blocking, retirement and callback deadlocks; short admission with retained ownership is required |
+| Cleanup by running the guest completion callback | Terminal cutoff or an unalertable/exited thread can prevent delivery forever |
+| Treat a Linux model as Windows/Darwin qualification | The model tests proposed invariants without executing those APIs or kernels |
+
+These rejected defaults are not product API bans. A particular file backend may
+use a worker or staging, and a reviewed MEM contract may grant a native pin. Its
+consumer must establish semantics, budgets and final-use conditions explicitly.
+
+## 11. Risk register and unresolved verification
+
+### 11.1 Risks
+
+| ID / priority | Risk and consequence | Mitigation / closure owner |
+| --- | --- | --- |
+| IO-EK01 / critical | Native borrower outlives buffer, request context, descriptor or executable callback code | Owned completion context, final-use acknowledgement and teardown tests; MEM/EXEC/host consumer |
+| IO-EK02 / critical | Reused handle/fd/VA/operation address retargets a delayed event or store | Incarnation-bound admission and original publication binding; IO.2a/MEM |
+| IO-EK03 / critical | Retained context bypasses terminal cutoff and executes guest code | EXEC admission at delivery; explicit obsolete-notification disposition |
+| IO-EK04 / high | Cancellation success is mistaken for terminal completion | Separate request and terminal claims; native cancel/race profiles per family |
+| IO-EK05 / high | Native effects are repeated or discarded after publication failure | Record committed progress independently; no automatic retry after terminal effects |
+| IO-EK06 / high | Close/drain waits under a lock needed by completion, or cleanup requires a stopped carrier | Lock/order and progress review, owned native cleanup path; CONC/RTP |
+| IO-EK07 / high | Uncancelable operations or undelivered notifications retain unbounded state | Admission quotas, smaller delivery records, explicit drain/BUSY/retirement policy |
+| IO-EK08 / high | IOCP/event/APC result timing or suppression is flattened into one rule | Carrier-specific native probes and Windows policy; source ambiguity remains a gate |
+| IO-EK09 / high | Direct/native accesses violate MEM revocation or the guest memory model | MEM-issued authority and CPU/CONC representation; no extension from storage pin alone |
+| IO-EK10 / medium | Readiness, dispatch chunks or native AIO completion are misclassified | Concrete host strategy contracts and per-adapter terminal validation |
+| IO-EK11 / medium | Provider flush/descriptor close duplicates platform ownership or loses partial effects | RTP coherent domain, explicit transfer and independent native cleanup |
+| IO-EK12 / medium | Evidence hashes pass while semantics or platform scope are wrong | Coordinated corruption controls, exact producer/platform records and applicability checks |
+
+### 11.2 Verification and architectural review gates
+
+All rows below remain open unless a later consumer supplies separately retained
+evidence. The bounded profiles in this PR do not close them by analogy.
+
+| Gate | Missing decision or observation | Track / smallest useful follow-up |
+| --- | --- | --- |
+| IO-EV01 | Minimal file read/write/seek/close behavior, access/EOF/error/offset and fault ordering | FS.1: bounded native file profile plus Forge implementation differential tests |
+| IO-EV02 | MEM external backing retention/access grant, revoke/remap/stack lifetime and async publication interface | MEM + IO.2a: agree capability contract and failure outcomes before any retained direct buffer |
+| IO-EV03 | IOCP status fields before/after dequeue, immediate-error/warning behavior and implicit-file-event suppression | Windows I/O consumer: targeted native x64 traces; do not extrapolate event-only results |
+| IO-EV04 | APC/Ex alertable delivery, callback ABI, thread exit and reentrancy | EXEC + Windows I/O: native reference plus admitted guest callback prototype |
+| IO-EV05 | `CancelIo` thread scope, `CancelSynchronousIo`, cross-thread cancel and driver-specific failure | Windows I/O + NET.1: controlled native profiles retaining buffers until terminal |
+| IO-EV06 | Socket connect/accept/read/write/shutdown/close, duplicate selection state and pending writes | NET.1: Winsock vs Darwin socket profile; neither pipe fixture substitutes |
+| IO-EV07 | POSIX AIO/Dispatch I/O actual submit, repeated callbacks, stop/cancel/drain and limits | Host consumer: target macOS ARM64 fixtures for the selected mechanism |
+| IO-EV08 | Wait registration, timeout/signal/retirement races and shared event state under real concurrency | CONC + EXEC: bounded event protocol before general dispatcher work |
+| IO-EV09 | Public terminal return with isolated native state, host unload/destruction and diagnostics | EXEC/RTP/embedding + IO.2a architectural acceptance; current cleanup contract remains |
+| IO-EV10 | Real synchronization, weak-memory ordering and compiler representation across completion threads | CONC + CPU + MEM: actual concurrent implementation litmus and race tooling |
+| IO-EV11 | Exhaustion, saturation, uncancelable work and finite retention/progress policy | First retained-operation consumer: bounded byte/queue budget and stalled-backend tests |
+| IO-EV12 | Guest invalid lifetime disposition, in-place `OVERLAPPED` reuse and partial-result publication failures | Windows policy + MEM: defined safety outcomes without promising undefined guest behavior |
+| IO-EV13 | Performance and allocation/refcount/copy/queue overhead | Actual FS/NET consumer: reproducible workload and cost breakdown after correctness |
+| IO-EV14 | Additional guest platform/ABI semantics | No current implementation dependency; reconsider only with an authorized Linux or x86-32 consumer |
+
+Unspecified or undefined Windows races are recorded as limits, especially closing
+the exact handle while a wait is pending and premature reuse of caller-owned
+operation storage. They are not acceptance predicates requiring a fabricated
+winner. Unsupported native experiments remain unsupported until run on their
+required platform; a source reading is not promoted to runtime evidence.
+
+## 12. Experimental qualification and limits
+
+The canonical [qualification record](guest-io-qualification/README.md) retains
+producer commits, exact host/SDK/compiler profiles, commands, raw values,
+normalized observations, failed captures and final validation results. The
+[source inventory](guest-io-qualification/upstream-sources.md) separates upstream
+authority from specimen producer identity. Historical receipts are immutable;
+later predicate fixes or captures do not rewrite a failed result as success.
+
+The Windows specimen uses controlled local named pipes for IO-O01–IO-O09.
+Actual `ERROR_IO_PENDING`, event/result queries and actual immediate return
+qualify their paths. Race outcomes are accepted only when cancellation, terminal
+status and transferred data agree; no winner frequency is required. IOCP absence
+probes are bounded corroboration of documented behavior, not a proof about all
+future time. The Darwin specimen uses six pipe/kqueue/dispatch scenarios, with
+gates and joins rather than correctness sleeps. Descriptor-number replacement
+is deliberate and defined; no test dereferences freed storage.
+
+The independent model has 21 scenarios, including 20 bounded orderings of
+cancellation, terminal outcome, publication, delivery and process cutoff. It
+checks each schedule separately as well as totals. Safe negative controls
+demonstrate wrong-incarnation publication and retention-only admission using
+live objects; they deliberately violate proposed invariants without undefined
+memory access. Duplicate/delayed completion and deferred cleanup are model
+events, not fabricated native observations. [Model predicates and scope](guest-io-qualification/lifecycle-model.md)
+
+Validators check semantic values and relationships after binding historical
+source identity. Their controls corrupt both raw and normalized observations and
+recompute the digest, including a model control that swaps two schedule outcomes
+while preserving aggregate totals. Legitimate cancellation/descriptor/diagnostic
+variations remain valid. Sanitizer results apply only to the named standalone
+translation unit and exercised paths; no Forge, system-library, kernel, leak or
+race qualification follows from ASan/UBSan fixture success.
+
+## 13. Actionable downstream handoff
+
+| Track | Can proceed now without a complete async subsystem | Gate before retained/concurrent work |
+| --- | --- | --- |
+| FS.1 | Minimum synchronous profile below; concrete resource owners and file semantics under IO.1a | Per-operation memory policy, close vs pending behavior, cancel and carrier semantics only when async support is proposed |
+| NET.1 | Source/native research and bounded synchronous or nonblocking socket operations; actual syscall result is terminal for that call | Winsock-specific cancel/close/shutdown, readiness retry ownership, connect/accept, pending buffers and notifications; IO-EV06 |
+| MEM | Continue established backing/view/revocation/scoped-access work independently | Explicit retained native buffer/access and incarnation-safe deferred publication contracts; IO-EV02/12 |
+| EXEC | Preserve managed admission and terminal contracts; assess synchronous blocking transitions | Admitted callbacks/continuations, alertable waits and public-terminal/deferred cleanup decision; IO-EV04/09 |
+| CONC | Continue memory model, lease and bounded event/wait research independently | Lookup/admission/close ordering, terminal claims, lost wakeups, lock order, starvation and cleanup progress; IO-EV08/10/11 |
+| RTP | Continue coherent provider buffering/descriptor/state-domain integration | Distinguish buffer acceptance/native transfer/guest cleanup/native cleanup and occurrence retirement with pending work |
+| CPU | Continue ISA/ABI and memory-event research independently | Completion thread publication participates in CPU/MEM/CONC ordering; callback ABI is not established by native callback execution |
+| IO.2a | Reconcile IO-D01–IO-D16 with IO-ED01–IO-ED12 and authority owners | Resolve external access, terminal cleanup and concrete first async consumer before selecting common operation machinery |
+
+### Minimum synchronous filesystem contract
+
+1. Resolve the guest handle in its process/family, validate access and bind the
+   resource/entry identity before releasing lookup exclusion. Preserve existing
+   shared offset/flags and close ownership; no late native integer lookup.
+2. Decode Windows x64 arguments and checked sizes through the service catalogue.
+   Validate guest buffers and output fields through MEM with documented fault
+   ordering. Use a bounded scoped borrow only for its actual validity interval;
+   a staging buffer, if selected, has a concrete owner and count.
+3. Perform the native operation without broad registry locks. Define blocking
+   preconditions under current managed execution, capture native error
+   immediately, and account for EOF, short transfers, interruption and every
+   committed prefix. Do not retry a completed effect because later publication
+   failed. Preserve source/offset semantics when chunking.
+4. Publish outputs through current checked access and return the guest result
+   and last-error policy separately from a runtime memory/lifecycle failure.
+   Release local/native owners on all paths; close is a resource-family action
+   whose effects are not equivalent to C++ object destruction.
+5. Qualify bounded file operations, access denial, EOF, invalid buffer/handle,
+   partial/failure behavior and terminal cleanup against native Windows and the
+   translated Forge path. Existing pipe observations supply design constraints,
+   not file API conformance.
+
+This minimum does not require an operation registry, a new heap allocation for
+every syscall, IOCP/APC support, a worker pool, a dispatcher or concurrent guest
+threads. Decisions that actually cross an existing MEM/EXEC/RTP boundary must be
+reviewed by that authority; independent research need not pause for them.
+
+## 14. Memory and resource safety assessment
+
+Current source safety depends on scoped invocation/checked-copy lifetimes,
+managed RUNNING retention and concrete descriptor owners. The proposed pending
+model replaces none of those authorities. It requires explicit owned native
+state across return, independently checked guest access/publication, incarnation
+matching and terminal execution admission. Each fixture records actual owner
+release or joins/callback quiescence; model destructors and settlement counts
+challenge once-only retirement. Native cleanup remains independent of guest
+callback delivery.
+
+The final change is research and isolated qualification only. No production
+async engine, event loop, worker pool, Windows API, filesystem/socket subsystem,
+universal operation interface, general concurrent execution, additional guest
+platform or public ABI change is implemented. The focused PR remains unmerged
+for architectural review. Native evidence and repository gate status are
+reported in the qualification record and PR, with outstanding obligations above
+kept explicit.

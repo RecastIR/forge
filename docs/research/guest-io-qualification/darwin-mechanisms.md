@@ -103,8 +103,8 @@ to pretend arbitrary blocked native work has stopped.
 
 ASan/UBSan profiles instrument only this fixture translation unit and its calls
 into native APIs. They do not instrument Darwin's kernel or system libdispatch,
-do not establish race freedom, and establish leak detection only if the capture
-records an available enabled leak detector. Actual close returns, terminal
+do not establish race freedom, and disable leak detection in this capture
+profile. No leak-detection result is claimed. Actual close returns, terminal
 handshakes and descriptor ownership are the independent cleanup checks.
 
 Open consumer gates: native POSIX AIO submit/cancel/drain and resource limits;
