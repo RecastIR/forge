@@ -39,11 +39,11 @@ namespace {
                                 forge::GuestAddress destination, uint64_t length, uint64_t &result,
                                 forge_rt_memory_fault &fault) {
         const auto output = destination.value;
-        ImageWrite probe;
+        StagedRealization probe;
         const auto fail = [&](uint32_t error) {
             // A later invalid page or query VA can follow successful write probes.
-            // Recording their COW effect precedes either observable scalar result.
-            probe.record();
+            // Publishing their COW effect precedes either observable scalar result.
+            realize(owner, probe);
             thread.lastError = error;
             result = 0;
             return FORGE_RT_OK;
@@ -65,7 +65,7 @@ namespace {
                 fault = detail;
                 return checked;
             }
-            if (unavailableQueryOutput(owner.addressSpace.allocations(), thread, detail.address)) {
+            if (unavailableQueryOutput(owner.addressSpace, thread, detail.address)) {
                 return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
             }
             return fail(inaccessible);
@@ -74,7 +74,7 @@ namespace {
         if (address > highestUser) {
             return fail(invalidParameter);
         }
-        const auto region = queryImageRegion(owner.addressSpace.allocations(), address, probe);
+        const auto region = queryImageRegion(owner.addressSpace, address, &probe);
         // An embedder can reserve guest VAs that cannot hold a Windows user image.
         if (!region || region->allocation < lowestUser || region->allocationLast > highestUser) {
             return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
@@ -85,16 +85,17 @@ namespace {
         const auto ready = checkGuestWrite(owner, thread, write, detail);
         if (ready != FORGE_RT_OK) {
             if (ready == FORGE_RT_GUEST_FAULT && detail.reason != FORGE_RT_FAULT_STACK &&
-                unavailableQueryOutput(owner.addressSpace.allocations(), thread, detail.address)) {
+                unavailableQueryOutput(owner.addressSpace, thread, detail.address)) {
                 return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
             }
             fault = detail;
             return ready;
         }
 
-        // One interval includes the complete result and any additional probed image pages.
-        // publishGuestWrite records it before transferring bytes or marking the stack.
-        write.image = probe;
+        // The result's own realization joins every probed page. publishGuestWrite publishes
+        // both before transferring bytes or marking the stack.
+        write.realization.append(probe);
+        reserveGuestWrites(owner, std::span(&write, 1));
         publishGuestWrite(owner, write);
         result = bytes.size();
         return FORGE_RT_OK;

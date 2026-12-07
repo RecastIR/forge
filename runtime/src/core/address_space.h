@@ -1,15 +1,29 @@
 #pragma once
 
+#include "forge/process.h"
 #include "forge/runtime.h"
 
+#include <bit>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <span>
 #include <vector>
 
 namespace forge::runtime {
-    struct PageProtections;
+    struct ImagePageFacts;
     struct Thread;
+
+    // The Windows x64 guest page. The guest architecture fixes it. It is never derived from the
+    // host page size, which may differ.
+    constexpr uint64_t guestPageSize = FORGE_RT_GUEST_PAGE_SIZE;
+    constexpr uint64_t guestPageMask = guestPageSize - 1;
+    static_assert(std::has_single_bit(guestPageSize));
+
+    // An inclusive range of guest VAs, or of backing-relative bytes where a record says so.
+    struct PageInterval {
+        uint64_t first, last;
+    };
 
     // Names one allocation's guest extent and lifecycle within its address space. An identity
     // is never issued twice, including when a later allocation occupies the same guest VA.
@@ -50,7 +64,9 @@ namespace forge::runtime {
         uint64_t size;
         const forge_rt_image *image;
         const Thread *stackOwner;
-        PageProtections *protections = nullptr;
+        // Immutable source facts of a managed image, borrowed from its lender. Mutable page state
+        // and realization belong to the address space.
+        const ImagePageFacts *facts = nullptr;
         // The address space assigns the identity at publication. The publishing call site
         // supplies the classification. A record built outside an address space has neither.
         AllocationId id{};
@@ -185,8 +201,9 @@ namespace forge::runtime {
         AllocationKind kind;
         AllocationOwner owner;
         ReleaseRule release;
-        // Page state of a managed image. Its authority stays with the lender.
-        PageProtections *protections = nullptr;
+        // Immutable source facts of a managed image. They establish its initial page state and
+        // stay borrowed for the queries that need source geometry.
+        const ImagePageFacts *facts = nullptr;
         // Required when an internal owner publishes rows. Empty for a host's descriptor.
         BackingLayout layout{};
     };
@@ -205,14 +222,77 @@ namespace forge::runtime {
         size_t allocations = 0;
         size_t backings = 0;
         size_t views = 0;
+        size_t runs = 0;
+    };
+
+    // Whether a source establishes the Windows storage state of guest bytes.
+    enum class Commitment : uint8_t {
+        Unknown,   // No source establishes it. No view may lend these bytes.
+        Reserved,  // Address space without committed storage, such as measured header padding.
+        Committed, // Committed storage, whether or not Forge materialized its bytes.
+    };
+
+    // Where no source establishes a page protection, the logical state adds no restriction and
+    // each view's permission ceiling alone governs access.
+    constexpr uint32_t unrestrictedPermissions = FORGE_RT_READ | FORGE_RT_WRITE | FORGE_RT_EXECUTE;
+
+    // The logical state of guest bytes. Effective access is the intersection of these
+    // permissions with the permission ceiling of the view that lends a byte.
+    struct PageState {
+        Commitment commitment = Commitment::Unknown;
+        uint32_t permissions = 0;
+
+        friend bool operator==(PageState, PageState) = default;
+    };
+
+    // One maximal run of uniform logical state, in inclusive guest VAs of one allocation. The runs
+    // of an allocation partition its extent exactly. Boundaries are byte-exact: state never
+    // extends beyond the allocation, also where it shares a guest page with another allocation.
+    struct PageRun {
+        uint64_t first, last;
+        AllocationId allocation;
+        PageState state;
+    };
+
+    // Backing-relative bytes that a write or write probe realized: they no longer hold their
+    // pristine image contents. Inclusive offsets into one backing.
+    struct RealizedRange {
+        BackingId backing;
+        uint64_t first, last;
+    };
+
+    // Committed image pages without backing that a write probe realized. Inclusive, page-aligned
+    // guest VAs inside one allocation. They lend no bytes and grant no access.
+    struct OmittedRealization {
+        AllocationId allocation;
+        uint64_t first, last;
+    };
+
+    // Realization that a write or write probe stages before publication. It names records by
+    // identity and borrows none, so it stays valid across unrelated address-space mutations.
+    struct StagedRealization {
+        std::vector<RealizedRange> backing;
+        std::vector<OmittedRealization> omitted;
+
+        bool empty() const noexcept { return backing.empty() && omitted.empty(); }
+
+        void clear() noexcept;
+        // Staging allocates. It precedes every observable effect of the operation.
+        void append(const StagedRealization &other);
+        bool covers(BackingId id, PageInterval bytes) const noexcept;
+        // The first staged byte of this backing range, if any.
+        std::optional<uint64_t> firstRealized(BackingId id, PageInterval bytes) const noexcept;
+        // The first staged omitted page in this range of the allocation, if any.
+        std::optional<uint64_t> firstOmitted(AllocationId id, PageInterval pages) const noexcept;
     };
 
     // Stack publication requires a descriptor that passes this check.
     bool validStack(const forge_rt_stack &stack) noexcept;
 
-    // The authoritative allocation index, backing records and views of one guest address space,
-    // and the only writer of each. The owning instance's mutex guards every member. An occurrence
-    // that is not yet published, or is quiescent, may use it without that lock.
+    // The authoritative allocation index, backing records, views, logical page state and
+    // realization of one guest address space, and the only writer of each. The owning instance's
+    // mutex guards every member. An occurrence that is not yet published, or is quiescent, may use
+    // it without that lock.
     class AddressSpace {
       public:
         AddressSpace() = default;
@@ -231,6 +311,49 @@ namespace forge::runtime {
 
         // Sorted by identity. A mutation invalidates the view and what it yielded.
         std::span<const Backing> backings() const noexcept { return backingRecords; }
+
+        // Sorted by first VA and disjoint. The runs of each allocation are contiguous and cover
+        // it exactly. Adjacent runs of one allocation differ in state. A mutation invalidates
+        // the view and what it yielded.
+        std::span<const PageRun> pageRuns() const noexcept { return runRecords; }
+
+        // The allocation containing this guest VA, or null. A mutation invalidates it.
+        const Allocation *allocationAt(uint64_t address) const noexcept;
+
+        // The run containing this guest VA, or null. A mutation invalidates it.
+        const PageRun *pageRun(uint64_t address) const noexcept;
+
+        // The first byte of [first, last] whose logical state does not admit this access, or
+        // none. A byte outside every allocation never admits access.
+        std::optional<uint64_t> deniedAccess(PageInterval bytes, uint32_t access) const noexcept;
+
+        // Sorted by backing identity, then offset. Disjoint and coalesced within one backing.
+        std::span<const RealizedRange> realizedRanges() const noexcept { return realized; }
+
+        // Sorted by first VA, disjoint and coalesced within one allocation.
+        std::span<const OmittedRealization> omittedRealizations() const noexcept { return omitted; }
+
+        // The first realized byte of this backing-relative range, if any.
+        std::optional<uint64_t> firstRealized(BackingId id, PageInterval bytes) const noexcept;
+        // The first realized omitted page of this allocation in this page range, if any.
+        std::optional<uint64_t> firstOmitted(AllocationId id, PageInterval pages) const noexcept;
+
+        // Stage realization of the guest pages that bytes [first, last] of this writable view
+        // touch: the part of each such page that the view places on its backing. Other views of
+        // the page and other backings are unaffected. Already realized bytes are not staged.
+        void stageRealization(const View &view, PageInterval bytes, StagedRealization &stage) const;
+        // Stage these committed pages of an allocation, which have no backing to realize.
+        void stageOmitted(AllocationId id, PageInterval pages, StagedRealization &stage) const;
+        // Prepare capacity so that publishing this much staged realization cannot allocate.
+        void prepareRealization(size_t ranges, size_t omittedPages);
+        // Publish staged realization within prepared capacity. Entries naming a retired backing
+        // or allocation are skipped. Realization never changes page state or grants access.
+        void publishRealization(const StagedRealization &stage) noexcept;
+
+        // Prepare capacity so that one page-state assignment cannot allocate.
+        void prepareAssignment();
+        // Give whole guest pages of one live allocation a single state, within prepared capacity.
+        void assignPages(AllocationId id, PageInterval pages, PageState state) noexcept;
 
         // The live record with this identity, or null. A mutation invalidates it.
         const Backing *backing(BackingId id) const noexcept;
@@ -272,11 +395,16 @@ namespace forge::runtime {
         BackingId insertBacking(const BackingSource &source, AllocationId allocation) noexcept;
         void publishImage(const ImagePublication &image) noexcept;
         void publishStack(const StackPublication &stack) noexcept;
+        void insertRealized(RealizedRange range) noexcept;
+        void insertOmitted(OmittedRealization pages) noexcept;
         void remove(std::vector<Allocation>::const_iterator allocation) noexcept;
 
         std::vector<Allocation> index;
         std::vector<Backing> backingRecords;
         std::vector<View> viewRecords;
+        std::vector<PageRun> runRecords;
+        std::vector<RealizedRange> realized;
+        std::vector<OmittedRealization> omitted;
         uint64_t lastIdentity = 0;
         uint64_t lastBacking = 0;
     };

@@ -61,18 +61,51 @@ namespace {
         REQUIRE(forge_rt_read_guest(instance, thread, invocation, output, 4, &old, 4, &fault) ==
                     FORGE_RT_OK &&
                 old == 8);
-        REQUIRE(forge_rt_write_guest(instance, thread, invocation, output, 4, &sentinel, 4,
-                                     &fault) == FORGE_RT_OK);
-        result = -1;
-        rejectAllocations = true;
-        const auto status =
-            forge_rt_virtual_protect(instance, thread, address, 1, 2, output, &result, &fault);
-        rejectAllocations = false;
-        REQUIRE(status == FORGE_RT_RESOURCE_EXHAUSTED && result == -1);
-        uint32_t value{};
-        REQUIRE(forge_rt_read_guest(instance, thread, invocation, output, 4, &value, 4, &fault) ==
-                FORGE_RT_OK);
-        REQUIRE(value == sentinel);
+        // Fail each allocation of a change that also realizes its pristine image output, in
+        // turn. Every failure leaves the DWORD, page state and realization as they were.
+        using forge::runtime::PageAccess;
+        constexpr auto target = address + 2 * uint64_t{FORGE_RT_GUEST_PAGE_SIZE};
+        const auto &space = instance->addressSpace;
+        const auto access = [&](uint64_t va) {
+            const auto region = forge::runtime::queryImageRegion(space, va);
+            REQUIRE(region.has_value());
+            return region->access;
+        };
+        const auto readTarget = [&] {
+            uint32_t value{};
+            REQUIRE(forge_rt_read_guest(instance, thread, invocation, target, 4, &value, 4,
+                                        &fault) == FORGE_RT_OK);
+            return value;
+        };
+        const auto initial = readTarget();
+        unsigned ordinal = 1;
+
+        for (;; ++ordinal) {
+            result = -1;
+            failingAllocation = ordinal;
+            const auto status =
+                forge_rt_virtual_protect(instance, thread, address, 1, 2, target, &result, &fault);
+            const auto pending = failingAllocation;
+            failingAllocation = 0;
+
+            if (status == FORGE_RT_OK) {
+                REQUIRE(pending != 0);
+                break;
+            }
+
+            REQUIRE(status == FORGE_RT_RESOURCE_EXHAUSTED && pending == 0 && result == -1);
+            REQUIRE(readTarget() == initial && space.realizedRanges().empty());
+            REQUIRE(access(address) == PageAccess::ImageCopy);
+            REQUIRE(access(target) == PageAccess::ImageCopy);
+        }
+
+        REQUIRE(ordinal > 1 && result == 1 && readTarget() == 8);
+        REQUIRE(access(address) == PageAccess::ReadOnly && access(target) == PageAccess::ReadWrite);
+        REQUIRE(forge_rt_virtual_protect(instance, thread, address, 1, 4, output, &result,
+                                         &fault) == FORGE_RT_OK);
+        REQUIRE(forge_rt_read_guest(instance, thread, invocation, output, 4, &old, 4, &fault) ==
+                    FORGE_RT_OK &&
+                old == 2);
         REQUIRE(forge_rt_write_guest(instance, thread, invocation, address, 4, &sentinel, 4,
                                      &fault) == FORGE_RT_OK);
         REQUIRE(forge_rt_virtual_protect(instance, thread, address, 1, 2, output, &result,
@@ -162,8 +195,7 @@ namespace {
         const auto *image = static_cast<const uint8_t *>(execution->regions[0].bytes);
         failInitialization(imageBase);
         REQUIRE(std::all_of(image, image + size, [](auto byte) { return byte == 0xa5; }));
-        const auto region =
-            forge::runtime::queryImageRegion(instance->addressSpace.allocations(), imageBase);
+        const auto region = forge::runtime::queryImageRegion(instance->addressSpace, imageBase);
         REQUIRE(region && region->access == forge::runtime::PageAccess::ImageCopy);
 
         for (const auto address : {stack, imageBase}) {
@@ -559,7 +591,7 @@ namespace {
             failingAllocation = 0;
             REQUIRE(status == FORGE_RT_RESOURCE_EXHAUSTED && pending == 0 && invocation == 91);
             REQUIRE(space.allocations().empty() && space.backings().empty() &&
-                    space.views().empty() && claim == 0);
+                    space.views().empty() && space.pageRuns().empty() && claim == 0);
         }
 
         REQUIRE(forge_rt_enter(instance, thread, &image, &stack, &invocation) == FORGE_RT_OK);
@@ -753,7 +785,8 @@ int main() {
     const auto admitted = admitAfterFailure(0);
     REQUIRE(admitted.backings.size() == 3 && admitted.views.size() == 3);
 
-    for (unsigned ordinal = 1; ordinal <= 3; ++ordinal) {
+    // The index, backing, view and page-run reservations each fail once.
+    for (unsigned ordinal = 1; ordinal <= 4; ++ordinal) {
         REQUIRE(admitAfterFailure(ordinal) == admitted);
     }
 

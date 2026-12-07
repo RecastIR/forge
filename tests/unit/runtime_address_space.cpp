@@ -92,7 +92,7 @@ namespace {
 
     bool sameRecord(const Allocation &left, const Allocation &right) {
         return left.base == right.base && left.size == right.size && left.image == right.image &&
-               left.stackOwner == right.stackOwner && left.protections == right.protections &&
+               left.stackOwner == right.stackOwner && left.facts == right.facts &&
                left.id == right.id && left.kind == right.kind && left.owner == right.owner &&
                left.release == right.release;
     }
@@ -244,7 +244,7 @@ namespace {
 
         for (const auto *image : images) {
             const auto &record = recordAt(active, image->base);
-            REQUIRE(record.image == image && !record.stackOwner && !record.protections);
+            REQUIRE(record.image == image && !record.stackOwner && !record.facts);
             REQUIRE(classified(record, AllocationKind::ExternalStorage, AllocationOwner::Host,
                                ReleaseRule::Detach));
         }

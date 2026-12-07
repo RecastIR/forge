@@ -24,7 +24,8 @@ namespace {
         uint32_t permissions;
         const Thread *stackOwner;
         uint8_t *marks;
-        PageProtections *protections = nullptr;
+        const Allocation *allocation = nullptr;
+        const View *view = nullptr;
     };
 
     // Locate the first allocation and view with two binary searches. Copies of this cursor
@@ -51,7 +52,8 @@ namespace {
                             view->permissions,
                             allocation->stackOwner,
                             nullptr,
-                            allocation->protections};
+                            &*allocation,
+                            &*view};
 
             // Stack marks are execution-safety metadata of the activation, not backing bytes.
             if (const auto *owner = allocation->stackOwner) {
@@ -143,9 +145,16 @@ namespace {
         return limit == segment.size ? FORGE_RT_OK : FORGE_RT_UNSUPPORTED_CALLBACK_ARGUMENT;
     }
 
-    forge_rt_status preflight(Cursor cursor, const Thread &active, uint64_t start, uint64_t count,
-                              uint32_t access, forge_rt_memory_fault &fault, bool readSaved,
-                              ImageWrite *write = nullptr) {
+    // Writes through a managed image's views realize their backing. Other storage is private.
+    // An empty segment lends nothing and realizes nothing.
+    bool realizes(const Segment &segment) {
+        return segment.view && segment.allocation && segment.allocation->facts;
+    }
+
+    forge_rt_status preflight(const AddressSpace &space, Cursor cursor, const Thread &active,
+                              uint64_t start, uint64_t count, uint32_t access,
+                              forge_rt_memory_fault &fault, bool readSaved,
+                              StagedRealization *stage = nullptr) {
         uint64_t offset = 0;
 
         while (offset < count) {
@@ -160,15 +169,15 @@ namespace {
                 return report(fault, address, access, FORGE_RT_FAULT_PERMISSION);
             }
 
-            if ((access & FORGE_RT_WRITE) && segment.protections) {
-                const PageInterval bytes{address, address + (segment.size - 1)};
-                if (const auto denied = segment.protections->deniedWrite(bytes)) {
-                    return report(fault, *denied, access, FORGE_RT_FAULT_PERMISSION);
-                }
+            // Effective access is the view ceiling intersected with the logical page state.
+            const PageInterval bytes{address, address + (segment.size - 1)};
 
-                if (write) {
-                    write->include(segment.protections, bytes);
-                }
+            if (const auto denied = space.deniedAccess(bytes, access)) {
+                return report(fault, *denied, access, FORGE_RT_FAULT_PERMISSION);
+            }
+
+            if (stage && (access & FORGE_RT_WRITE) && realizes(segment)) {
+                space.stageRealization(*segment.view, bytes, *stage);
             }
 
             if (segment.stackOwner) {
@@ -221,7 +230,7 @@ namespace {
             return FORGE_RT_INVALID_ARGUMENT;
         }
 
-        return withInstance(instance, [&](const auto &process) {
+        return withInstance(instance, [&](auto &process) {
             const auto entry = process.threads.find(thread);
 
             if (entry == process.threads.end()) {
@@ -241,16 +250,19 @@ namespace {
                 return report(*fault, address, access, FORGE_RT_FAULT_OVERFLOW);
             }
 
-            const Cursor cursor(process.addressSpace, address);
-            ImageWrite write;
-            const auto status = preflight(cursor, entry->second, address, count, access, *fault,
-                                          readSaved, host.source ? &write : nullptr);
+            auto &space = process.addressSpace;
+            const Cursor cursor(space, address);
+            StagedRealization stage;
+            const auto status = preflight(space, cursor, entry->second, address, count, access,
+                                          *fault, readSaved, host.source ? &stage : nullptr);
 
             if (status == FORGE_RT_OK && (host.source || host.destination)) {
+                // Capacity is the last fallible step. The cursor borrows no realization record.
+                space.prepareRealization(stage.backing.size(), stage.omitted.size());
 #ifdef FORGE_RUNTIME_TEST_TRANSFER
                 forgeMemoryTransferProbe();
 #endif
-                write.record();
+                space.publishRealization(stage);
                 transfer(cursor, address, count, host);
             }
 
@@ -258,30 +270,32 @@ namespace {
         });
     }
 
-    uint64_t probedPageEnd(const Segment &segment, uint64_t address, ImageWrite &probe) {
-        constexpr uint64_t mask = FORGE_RT_GUEST_PAGE_SIZE - 1;
+    uint64_t probedPageEnd(const AddressSpace &space, const Segment &segment, uint64_t address,
+                           StagedRealization &probe) {
         auto end = address + (segment.size - 1);
         if (segment.stackOwner) {
             // Stack marks are byte-specific. Check any further page start independently.
-            return address | mask;
+            return address | guestPageMask;
         }
 
-        if (segment.protections) {
-            if (const auto denied = segment.protections->deniedWrite({address, end})) {
-                end = *denied - 1; // The starting byte passed preflight.
-            }
-
-            probe.include(segment.protections, {address, std::max(address, end & ~mask)});
+        if (const auto denied = space.deniedAccess({address, end}, FORGE_RT_WRITE)) {
+            end = *denied - 1; // The starting byte passed preflight.
         }
 
-        return end | mask;
+        // Every page start in [address, end] is probed. Each realizes its whole page in this view.
+        if (realizes(segment)) {
+            space.stageRealization(*segment.view, {address, end}, probe);
+        }
+
+        return end | guestPageMask;
     }
 } // namespace
 
 forge_rt_status forge::runtime::probeGuestWritePages(const forge_rt_instance &instance,
                                                      const Thread &active, const GuestWrite &result,
-                                                     uint64_t length, ImageWrite &probe,
+                                                     uint64_t length, StagedRealization &probe,
                                                      forge_rt_memory_fault &fault) {
+    const auto &space = instance.addressSpace;
     auto address = result.address;
     if (!GuestRange::fromOffset({address}, 0, length)) {
         return report(fault, address, FORGE_RT_WRITE, FORGE_RT_FAULT_OVERFLOW);
@@ -289,14 +303,15 @@ forge_rt_status forge::runtime::probeGuestWritePages(const forge_rt_instance &in
 
     const uint64_t last = address + (length - 1);
     for (;;) {
-        Cursor cursor(instance.addressSpace, address);
-        const auto checked = preflight(cursor, active, address, 1, FORGE_RT_WRITE, fault, false);
+        Cursor cursor(space, address);
+        const auto checked =
+            preflight(space, cursor, active, address, 1, FORGE_RT_WRITE, fault, false);
         std::optional<uint64_t> end;
         if (checked == FORGE_RT_OK) {
-            end = probedPageEnd(cursor.next(address, last - address + 1), address, probe);
+            end = probedPageEnd(space, cursor.next(address, last - address + 1), address, probe);
         } else if (checked == FORGE_RT_GUEST_FAULT && fault.reason == FORGE_RT_FAULT_UNMAPPED &&
                    address - result.address >= result.size) {
-            end = probeOmittedImagePages(instance.addressSpace, address, last, probe);
+            end = probeOmittedImagePages(space, address, last, probe);
         }
 
         if (!end) {
@@ -312,53 +327,43 @@ forge_rt_status forge::runtime::probeGuestWritePages(const forge_rt_instance &in
 forge_rt_status forge::runtime::checkGuestAccess(const forge_rt_instance &instance,
                                                  const Thread &active, uint64_t address,
                                                  size_t size, uint32_t access,
-                                                 forge_rt_memory_fault &fault, ImageWrite *image) {
+                                                 forge_rt_memory_fault &fault,
+                                                 StagedRealization *stage) {
     if (!GuestRange::fromOffset({address}, 0, size)) {
         return report(fault, address, access, FORGE_RT_FAULT_OVERFLOW);
     }
 
-    return preflight(Cursor(instance.addressSpace, address), active, address, size, access, fault,
-                     false, image);
+    const auto &space = instance.addressSpace;
+    return preflight(space, Cursor(space, address), active, address, size, access, fault, false,
+                     stage);
 }
 
 forge_rt_status forge::runtime::checkGuestWrite(const forge_rt_instance &instance,
                                                 const Thread &active, GuestWrite &write,
                                                 forge_rt_memory_fault &fault) {
-    write.image = {};
+    write.realization.clear();
     return checkGuestAccess(instance, active, write.address, write.size, FORGE_RT_WRITE, fault,
-                            &write.image);
+                            &write.realization);
 }
 
-forge_rt_status forge::runtime::prepareGuestWrites(const forge_rt_instance &instance,
+forge_rt_status forge::runtime::prepareGuestWrites(forge_rt_instance &instance,
                                                    const Thread &active,
                                                    std::span<GuestWrite> writes,
                                                    forge_rt_memory_fault &fault) {
-    PageProtections *owner = nullptr;
-    size_t additional = 0;
-
     for (auto &write : writes) {
         const auto status = checkGuestWrite(instance, active, write, fault);
         if (status != FORGE_RT_OK) {
             return status;
         }
-
-        if (write.image.owner && !write.image.owner->touchesPrivate(write.image.bytes)) {
-            owner = write.image.owner;
-            ++additional;
-        }
     }
 
-    // Adding bytes only grows the set of private pages. A range already touching it
-    // will still merge at publication, even when earlier destinations overlap it.
-    if (owner) {
-        owner->privatePages.reserve(owner->privatePages.size() + additional);
-    }
-
+    reserveGuestWrites(instance, writes);
     return FORGE_RT_OK;
 }
 
-void forge::runtime::publishGuestWrite(const forge_rt_instance &instance, const GuestWrite &write) {
-    write.image.record();
+void forge::runtime::publishGuestWrite(forge_rt_instance &instance,
+                                       const GuestWrite &write) noexcept {
+    instance.addressSpace.publishRealization(write.realization);
 
     if (write.source) {
         transfer(Cursor(instance.addressSpace, write.address), write.address, write.size,
@@ -374,7 +379,7 @@ extern "C" void *forge_rt_resolve_process_scalar(forge_rt_execution *execution, 
 
     const auto permissions = access == FORGE_RT_SCALAR_READ_SAVED ? FORGE_RT_READ : access;
     const uint8_t *bytes = nullptr;
-    const auto status = withInstance(execution->instance, [&](const auto &instance) {
+    const auto status = withInstance(execution->instance, [&](auto &instance) {
         if (!size || size > sizeof(uint64_t) || !permissions ||
             (permissions & ~(FORGE_RT_READ | FORGE_RT_WRITE))) {
             return FORGE_RT_INVALID_ARGUMENT;
@@ -391,14 +396,19 @@ extern "C" void *forge_rt_resolve_process_scalar(forge_rt_execution *execution, 
             return FORGE_RT_INVALID_INVOCATION;
         }
 
-        const auto segment = Cursor(instance.addressSpace, address).next(address, size);
+        auto &space = instance.addressSpace;
+        const auto segment = Cursor(space, address).next(address, size);
+        const PageInterval scalar{address, address + (size - 1)};
 
         if (!segment.stackOwner && segment.size == size &&
             (segment.permissions & permissions) == permissions &&
-            (!(permissions & FORGE_RT_WRITE) || !segment.protections ||
-             !segment.protections->deniedWrite({address, address + (size - 1)}))) {
-            if ((permissions & FORGE_RT_WRITE) && segment.protections) {
-                segment.protections->recordWrite({address, address + (size - 1)});
+            !space.deniedAccess(scalar, permissions)) {
+            // Resolving a write is effectful: the realization is published before the store.
+            if ((permissions & FORGE_RT_WRITE) && realizes(segment)) {
+                StagedRealization stage;
+                space.stageRealization(*segment.view, scalar, stage);
+                space.prepareRealization(stage.backing.size(), stage.omitted.size());
+                space.publishRealization(stage);
             }
             bytes = segment.bytes;
         }

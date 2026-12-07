@@ -102,19 +102,34 @@ namespace {
         CHECK((query.read<std::array<uint8_t, 48>>(data) == before));
     }
 
+    // Publish one managed image with these facts. A writable row's owner releases its claim
+    // between independent address spaces.
+    void publishImage(AddressSpace &space, const forge_rt_image &image, const ImagePageFacts &facts,
+                      BackingLayout layout = {}) {
+        CHECK(space.publish({image, AllocationKind::ManagedImage, AllocationOwner::Occurrence,
+                             ReleaseRule::Retirement, &facts, layout}) == FORGE_RT_OK);
+    }
+
     void checkBoundaries() {
         constexpr uint32_t large = 0xf0000000;
         constexpr forge_rt_section_protection source[]{{0, large, rx}};
-        PageProtections state{source, {}, {}};
-        const Allocation adjacent[]{{base, large, nullptr, nullptr, &state},
-                                    {base + large, large, nullptr, nullptr, &state}};
+        const ImagePageFacts facts{source};
+        const forge_rt_image first{base, large, nullptr, 0},
+            second{base + large, large, nullptr, 0};
+        AddressSpace adjacent;
+        publishImage(adjacent, first, facts);
+        publishImage(adjacent, second, facts);
         const auto run = queryImageRegion(adjacent, base + page + 15);
         CHECK(run && run->base == base + page && run->allocation == base &&
               run->size == large - page);
         const auto next = queryImageRegion(adjacent, base + large);
         CHECK(next && next->allocation == base + large && next->size == large);
 
-        const Allocation synthetic[]{{base + 100, 32, nullptr, nullptr, nullptr}};
+        AddressSpace synthetic;
+        const forge_rt_image block{base + 100, 32, nullptr, 0};
+        CHECK(synthetic.publish({block, AllocationKind::ExternalStorage, AllocationOwner::Host,
+                                 ReleaseRule::Detach}) == FORGE_RT_OK);
+
         for (uint64_t offset : {0U, 100U, 132U, 4095U}) {
             CHECK(!queryImageRegion(synthetic, base + offset));
         }
@@ -359,7 +374,6 @@ namespace {
         constexpr uint32_t flagged = rw | FORGE_RT_LOADER_MAY_WRITE;
         constexpr forge_rt_section_protection source[]{{page, 4 * page, flagged},
                                                        {5 * page, page, FORGE_RT_READ}};
-        PageProtections state{source, {}, {}};
         std::array<uint8_t, 4 * page> bytes{};
         uint64_t claim{};
         const forge_rt_image_region row{base + page, bytes.size(), bytes.data(), rw, &claim};
@@ -367,37 +381,44 @@ namespace {
         const auto storage = BackingSource::of(std::span(bytes), BackingKind::ImageTemplate,
                                                StorageOwner::Occurrence, &claim);
         constexpr RowPlacement placement{0, 0};
-        AddressSpace space;
-        CHECK(space.publish({pe,
-                             AllocationKind::ManagedImage,
-                             AllocationOwner::Occurrence,
-                             ReleaseRule::Retirement,
-                             &state,
-                             {{&storage, 1}, {&placement, 1}}}) == FORGE_RT_OK);
-        const auto reservations = space.allocations();
+        const auto publish = [&](AddressSpace &space, const ImagePageFacts &facts) {
+            claim = 0;
+            publishImage(space, pe, facts, {{&storage, 1}, {&placement, 1}});
+        };
+
         // Both v6 and v7 retain whole-section uncertainty.
         for (const auto headers : {0U, 512U}) {
-            state.sizeOfHeaders = headers;
-            CHECK(!queryImageRegion(reservations, base + 4 * page));
+            const ImagePageFacts facts{source, headers};
+            AddressSpace space;
+            publish(space, facts);
+            CHECK(!queryImageRegion(space, base + 4 * page));
         }
 
         forge_rt_loader_pages runs[]{{2 * page, 3 * page}};
-        state.loaderPages = runs;
-        CHECK(!queryImageRegion(reservations, base + page)); // Forward boundary is unknown.
-        CHECK(!queryImageRegion(reservations, base + 3 * page));
-        const auto clean = queryImageRegion(reservations, base + 4 * page);
+        const ImagePageFacts facts{source, 0, runs};
+        AddressSpace space;
+        publish(space, facts);
+        CHECK(!queryImageRegion(space, base + page)); // Forward boundary is unknown.
+        CHECK(!queryImageRegion(space, base + 3 * page));
+        const auto clean = queryImageRegion(space, base + 4 * page);
         CHECK(clean && clean->size == page && clean->access == PageAccess::ImageCopy);
-        CHECK(state.permitsMapping(base, {base + page, 4 * page, 0, 0, rw}));
+        CHECK(facts.permitsMapping(base, {base + page, 4 * page, 0, 0, rw}));
         ProtectionUpdate change;
+        const StagedRealization none;
         const auto protect = [&](uint64_t va) {
-            return queryProtection(space, va, {va, va + page - 1}, {output, output + 3}, change);
+            return queryProtection(space, va, {va, va + page - 1}, none, change);
         };
         CHECK(protect(base + 4 * page) == ProtectionResult::Supported);
         CHECK(change.previous == PageAccess::ImageCopy);
         CHECK(protect(base + 2 * page) == ProtectionResult::Unsupported);
-        state.recordWrite({base + 2 * page, base + 3 * page});
-        const auto privateRun = queryImageRegion(reservations, base + 2 * page);
-        const auto prefixRun = queryImageRegion(reservations, base + page);
+
+        // A realized loader page is private whatever the loader wrote.
+        StagedRealization written;
+        space.stageRealization(space.views().front(), {base + 2 * page, base + 3 * page}, written);
+        space.prepareRealization(written.backing.size(), written.omitted.size());
+        space.publishRealization(written);
+        const auto privateRun = queryImageRegion(space, base + 2 * page);
+        const auto prefixRun = queryImageRegion(space, base + page);
         CHECK(privateRun && privateRun->size == 2 * page);
         CHECK(prefixRun && prefixRun->size == page);
 
@@ -431,18 +452,21 @@ namespace {
 
     void checkHeaderVersions() {
         forge_rt_section_protection text{2 * page, 2 * page, rx};
-        PageProtections state{std::span(&text, 1), {}, {}};
-        const Allocation image{base, 4 * page, nullptr, nullptr, &state};
-        const auto reservations = std::span(&image, 1);
-        CHECK(!queryImageRegion(reservations, base));
-        CHECK(!queryImageRegion(reservations, base + page));
-        state.sizeOfHeaders = 1024;
-        const auto header = queryImageRegion(reservations, base);
-        const auto gap = queryImageRegion(reservations, base + page);
+        const forge_rt_image image{base, 4 * page, nullptr, 0};
+        const auto query = [&](uint32_t headers, uint64_t va) {
+            const ImagePageFacts facts{std::span(&text, 1), headers};
+            AddressSpace space;
+            publishImage(space, image, facts);
+            return queryImageRegion(space, va);
+        };
+        CHECK(!query(0, base));
+        CHECK(!query(0, base + page));
+        const auto header = query(1024, base);
+        const auto gap = query(1024, base + page);
         CHECK(header && header->state == ImageState::Committed && header->size == page);
         CHECK(gap && gap->state == ImageState::Reserved && gap->access == PageAccess::None);
-        state.sizeOfHeaders = 2 * page;
-        CHECK(queryImageRegion(reservations, base)->size == 2 * page);
+        const auto measured = query(2 * page, base);
+        CHECK(measured && measured->size == 2 * page);
 
         forge_rt_query_header_artifact extended{artifact, 1024};
         auto &prefix = extended.protection.pe.functions.crt.named.artifact;
@@ -461,9 +485,10 @@ namespace {
         extended.protection.sectionCount = 0;
         CHECK(checkArtifact(prefix) == FORGE_RT_INVALID_ARGUMENT);
 
-        state.sizeOfHeaders = 1024;
-        CHECK(!state.permitsMapping(base, {base + 1023, 2, 0, 0, FORGE_RT_READ}));
-        CHECK(state.permitsMapping(base, {base, 1024, 0, 0, FORGE_RT_READ}));
+        text.rva = 2 * page;
+        const ImagePageFacts facts{std::span(&text, 1), 1024};
+        CHECK(!facts.permitsMapping(base, {base + 1023, 2, 0, 0, FORGE_RT_READ}));
+        CHECK(facts.permitsMapping(base, {base, 1024, 0, 0, FORGE_RT_READ}));
     }
 } // namespace
 

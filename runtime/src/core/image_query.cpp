@@ -5,32 +5,98 @@
 
 namespace forge::runtime {
     namespace {
-        constexpr uint64_t pageMask = FORGE_RT_GUEST_PAGE_SIZE - 1;
+        // The views of an allocation that may hold bytes of guest VAs at or after this address.
+        std::span<const View> viewsFrom(const AddressSpace &space, const Allocation &image,
+                                        uint64_t address) {
+            const auto views = space.views(image);
+            auto first = std::ranges::upper_bound(views, address, {}, &View::start);
 
-        const Allocation *allocationAt(std::span<const Allocation> allocations, uint64_t address) {
-            const auto after =
-                std::ranges::upper_bound(allocations, address, {}, &Allocation::base);
-            if (after == allocations.begin()) {
-                return nullptr;
+            if (first != views.begin() &&
+                std::prev(first)->start + (std::prev(first)->size - 1) >= address) {
+                --first;
             }
 
-            const auto &range = *std::prev(after);
-            return address - range.base < range.size ? &range : nullptr;
+            return {first, views.end()};
         }
 
-        // Intersect the run with the next change in a sorted, inclusive overlay.
-        bool overlayAt(std::span<const PageInterval> spans, uint64_t page, uint64_t &last) {
-            const auto it = std::ranges::lower_bound(spans, page, {}, &PageInterval::last);
-            if (it == spans.end()) {
-                return false;
-            }
-            if (it->first > page) {
-                last = std::min(last, it->first - 1);
-                return false;
+        // The backing-relative bytes that this view places on [first, last], which it overlaps.
+        PageInterval placed(const View &view, uint64_t first, uint64_t last) {
+            const auto start = std::max(first, view.start);
+            const auto end = std::min(last, view.start + (view.size - 1));
+            const auto offset = view.offset + (start - view.start);
+            return {offset, offset + (end - start)};
+        }
+
+        std::optional<uint64_t> firstRealized(const AddressSpace &space, BackingId id,
+                                              PageInterval bytes, const StagedRealization *staged) {
+            auto found = space.firstRealized(id, bytes);
+
+            if (staged) {
+                if (const auto pending = staged->firstRealized(id, bytes)) {
+                    found = found ? std::min(*found, *pending) : *pending;
+                }
             }
 
-            last = std::min(last, it->last);
-            return true;
+            return found;
+        }
+
+        std::optional<uint64_t> firstOmitted(const AddressSpace &space, AllocationId id,
+                                             PageInterval pages, const StagedRealization *staged) {
+            auto found = space.firstOmitted(id, pages);
+
+            if (staged) {
+                if (const auto pending = staged->firstOmitted(id, pages)) {
+                    found = found ? std::min(*found, *pending) : *pending;
+                }
+            }
+
+            return found;
+        }
+
+        // The last page end of a uniform privacy stretch starting at this page, bounded by limit.
+        // A private stretch is extended page by page. A pristine stretch ends before the first
+        // later page that holds a realized byte of a writable view or is a realized omitted page.
+        struct Privacy {
+            bool isPrivate;
+            uint64_t last;
+        };
+
+        Privacy privacyFrom(const AddressSpace &space, const Allocation &image, uint64_t page,
+                            uint64_t limit, const StagedRealization *staged) {
+            if (isPrivatePage(space, image, page, staged)) {
+                auto last = page | guestPageMask;
+
+                while (last < limit && isPrivatePage(space, image, last + 1, staged)) {
+                    last += guestPageSize;
+                }
+
+                return {true, last};
+            }
+
+            auto last = limit;
+
+            if (const auto next = firstOmitted(space, image.id, {page, limit}, staged)) {
+                last = *next - 1;
+            }
+
+            for (const auto &view : viewsFrom(space, image, page)) {
+                if (view.start > last) {
+                    break;
+                }
+
+                if (!(view.permissions & FORGE_RT_WRITE)) {
+                    continue;
+                }
+
+                const auto bytes = placed(view, page, last);
+
+                if (const auto offset = firstRealized(space, view.backing, bytes, staged)) {
+                    // This page is pristine, so the first realized byte lies on a later page.
+                    last = ((view.start + (*offset - view.offset)) & ~guestPageMask) - 1;
+                }
+            }
+
+            return {false, last};
         }
 
         struct Run {
@@ -40,107 +106,176 @@ namespace forge::runtime {
             ImageState state = ImageState::Committed;
         };
 
-        std::optional<Run> headerRun(const Allocation &image, uint64_t rva) {
-            const auto &state = *image.protections;
-            if (state.original.empty() || state.original.front().rva < FORGE_RT_GUEST_PAGE_SIZE) {
-                return {};
-            }
+        // The source geometry that Forge can describe at this RVA: the last RVA of the
+        // describable stretch, and the section it belongs to, if any. Facts decide support;
+        // page runs decide state.
+        struct Geometry {
+            uint64_t last;
+            const forge_rt_section_protection *section;
+        };
 
-            if (state.sizeOfHeaders) {
-                const auto headersLast = (uint64_t{state.sizeOfHeaders} - 1) | pageMask;
-                if (rva <= headersLast) {
-                    return Run{image.base + headersLast, PageAccess::ReadOnly};
+        std::optional<Geometry> geometry(const Allocation &image, uint64_t rva) {
+            const auto &facts = *image.facts;
+            const auto after = std::ranges::upper_bound(facts.sections, rva, {},
+                                                        &forge_rt_section_protection::rva);
+
+            if (after == facts.sections.begin()) {
+                if (facts.sections.empty() || facts.sections.front().rva < guestPageSize) {
+                    return {};
                 }
 
-                return Run{image.base + (state.original.front().rva - 1), PageAccess::None,
-                           ImageState::Reserved};
-            }
+                if (facts.sizeOfHeaders) {
+                    const auto headersLast = (uint64_t{facts.sizeOfHeaders} - 1) | guestPageMask;
+                    return Geometry{
+                        rva <= headersLast ? headersLast : facts.sections.front().rva - 1, nullptr};
+                }
 
-            // v6 establishes the first header page. Its table alone cannot
-            // distinguish further header pages from reserved alignment padding.
-            if (rva != 0) {
-                return {};
-            }
-            return Run{image.base + pageMask, PageAccess::ReadOnly};
-        }
+                // v6 establishes the first header page. Its table alone cannot
+                // distinguish further header pages from reserved alignment padding.
+                if (rva != 0) {
+                    return {};
+                }
 
-        std::optional<Run> describe(const Allocation &image, uint64_t page,
-                                    const ImageWrite &probe) {
-            const auto &state = *image.protections;
-            const auto rva = page - image.base;
-            const auto after = std::ranges::upper_bound(state.original, rva, {},
-                                                        &forge_rt_section_protection::rva);
-            const uint64_t imageLast = image.size - 1;
-            if (after == state.original.begin()) {
-                return headerRun(image, rva);
+                return Geometry{guestPageMask, nullptr};
             }
 
             const auto &section = *std::prev(after);
-            const auto end = (uint64_t{section.rva} + section.size - 1) | pageMask;
-            if ((section.rva & pageMask) || rva > end || end > imageLast ||
-                (after != state.original.end() && after->rva <= end) ||
+            const auto end = (uint64_t{section.rva} + section.size - 1) | guestPageMask;
+
+            if ((section.rva & guestPageMask) || rva > end || end > image.size - 1 ||
+                (after != facts.sections.end() && after->rva <= end) ||
                 (section.attributes & FORGE_RT_FIXED_PROTECTION)) {
                 return {};
             }
 
-            auto last = image.base + end;
-            const auto access = section.attributes & ~FORGE_RT_LOADER_MAY_WRITE;
-            if (access == FORGE_RT_READ) {
-                return Run{last, PageAccess::ReadOnly};
-            }
-            if (access == (FORGE_RT_READ | FORGE_RT_EXECUTE)) {
-                return Run{last, PageAccess::ExecuteRead};
-            }
-            if (access != (FORGE_RT_READ | FORGE_RT_WRITE)) {
+            return Geometry{end, &section};
+        }
+
+        std::optional<Run> describe(const AddressSpace &space, const Allocation &image,
+                                    uint64_t page, const StagedRealization *staged) {
+            const auto rva = page - image.base;
+            const auto source = geometry(image, rva);
+
+            if (!source) {
                 return {};
             }
-            if (overlayAt(state.readOnly, page, last)) {
+
+            // The authoritative run must describe the whole page.
+            const auto *run = space.pageRun(page);
+
+            if (!run || run->last < (page | guestPageMask)) {
+                return {};
+            }
+
+            const auto runLast = (run->last | guestPageMask) == run->last
+                                     ? run->last
+                                     : (run->last & ~guestPageMask) - 1;
+            auto last = std::min(image.base + source->last, runLast);
+
+            if (run->state.commitment == Commitment::Reserved) {
+                return Run{last, PageAccess::None, ImageState::Reserved};
+            }
+
+            if (run->state.commitment != Commitment::Committed) {
+                return {};
+            }
+
+            const auto permissions = run->state.permissions;
+
+            if (permissions == FORGE_RT_READ) {
                 return Run{last, PageAccess::ReadOnly};
             }
-            if (probe.owner == &state) {
-                const PageInterval pages{probe.bytes.first & ~pageMask,
-                                         probe.bytes.last | pageMask};
-                if (overlayAt(std::span(&pages, 1), page, last)) {
-                    return Run{last, PageAccess::ReadWrite};
-                }
+
+            if (permissions == (FORGE_RT_READ | FORGE_RT_EXECUTE)) {
+                return Run{last, PageAccess::ExecuteRead};
             }
-            if (overlayAt(state.privatePages, page, last)) {
-                return Run{last, PageAccess::ReadWrite};
+
+            if (permissions != (FORGE_RT_READ | FORGE_RT_WRITE) || !source->section) {
+                return {};
             }
-            if (const auto loader = state.nextLoaderWrite(section, rva)) {
+
+            const auto privacy = privacyFrom(space, image, page, last, staged);
+
+            if (privacy.isPrivate) {
+                return Run{privacy.last, PageAccess::ReadWrite};
+            }
+
+            last = privacy.last;
+
+            if (const auto loader = image.facts->nextLoaderWrite(*source->section, rva)) {
                 if (loader->first <= rva) {
                     return Run{std::min(last, image.base + loader->last), std::nullopt};
                 }
+
                 last = std::min(last, image.base + loader->first - 1);
             }
+
             return Run{last, PageAccess::ImageCopy};
+        }
+
+        const Allocation *describedImage(const AddressSpace &space, uint64_t page) {
+            const auto *image = space.allocationAt(page);
+
+            if (!image || !image->facts || ((image->base | image->size) & guestPageMask)) {
+                return nullptr;
+            }
+
+            return image;
         }
     } // namespace
 
-    std::optional<ImageRegion> queryImageRegion(std::span<const Allocation> allocations,
-                                                uint64_t address, const ImageWrite &probe) {
-        const auto page = address & ~pageMask;
-        const auto *image = allocationAt(allocations, page);
-        if (!image || !image->protections || ((image->base | image->size) & pageMask)) {
+    bool isPrivatePage(const AddressSpace &space, const Allocation &image, uint64_t page,
+                       const StagedRealization *staged) noexcept {
+        const PageInterval pages{page & ~guestPageMask, page | guestPageMask};
+
+        if (firstOmitted(space, image.id, pages, staged)) {
+            return true;
+        }
+
+        for (const auto &view : viewsFrom(space, image, pages.first)) {
+            if (view.start > pages.last) {
+                break;
+            }
+
+            if ((view.permissions & FORGE_RT_WRITE) &&
+                firstRealized(space, view.backing, placed(view, pages.first, pages.last), staged)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    std::optional<ImageRegion> queryImageRegion(const AddressSpace &space, uint64_t address,
+                                                const StagedRealization *probe) {
+        const auto page = address & ~guestPageMask;
+        const auto *image = describedImage(space, page);
+
+        if (!image) {
             return {};
         }
 
-        auto run = describe(*image, page, probe);
+        auto run = describe(space, *image, page, probe);
+
         if (!run || !run->access) {
             return {};
         }
 
         const auto access = *run->access;
         const auto last = image->base + (image->size - 1);
+
         while (run->last < last) {
-            const auto next = describe(*image, run->last + 1, probe);
+            const auto next = describe(space, *image, run->last + 1, probe);
+
             if (!next || (!next->access &&
                           (access == PageAccess::ImageCopy || access == PageAccess::ReadWrite))) {
                 return {};
             }
+
             if (next->access != access || next->state != run->state) {
                 break;
             }
+
             run = next;
         }
 
@@ -148,46 +283,52 @@ namespace forge::runtime {
     }
 
     std::optional<uint64_t> probeOmittedImagePages(const AddressSpace &space, uint64_t address,
-                                                   uint64_t last, ImageWrite &probe) {
-        const auto *image = allocationAt(space.allocations(), address);
-        if (!image || !image->protections || ((image->base | image->size) & pageMask)) {
+                                                   uint64_t last, StagedRealization &probe) {
+        const auto *image = describedImage(space, address);
+
+        if (!image) {
             return {};
         }
 
-        const auto run = describe(*image, address, {});
+        const auto run = describe(space, *image, address, nullptr);
+
         if (!run ||
             (run->access != PageAccess::ImageCopy && run->access != PageAccess::ReadWrite)) {
             return {};
         }
 
         last = std::min(last, run->last);
+
         const auto views = space.views(*image);
         const auto next = std::ranges::upper_bound(views, address, {}, &View::start);
+
         if (next != views.end()) {
             last = std::min(last, next->start - 1);
         }
 
-        probe.include(image->protections, {address, last & ~pageMask});
-        return last | pageMask;
+        // Only the probed page starts are realized. The pages stay without backing or access.
+        space.stageOmitted(image->id, {address & ~guestPageMask, last | guestPageMask}, probe);
+        return last | guestPageMask;
     }
 
-    bool unavailableQueryOutput(std::span<const Allocation> allocations, const Thread &active,
-                                uint64_t address) {
-        const auto *image = allocationAt(allocations, address);
+    bool unavailableQueryOutput(const AddressSpace &space, const Thread &active, uint64_t address) {
+        const auto *image = space.allocationAt(address);
+
         if (!image) {
             return false;
         }
 
-        if (!image->protections) {
+        if (!image->facts) {
             return active.image && image->image == active.image;
         }
 
-        const auto page = address & ~pageMask;
-        if ((image->base | image->size) & pageMask) {
+        const auto page = address & ~guestPageMask;
+
+        if ((image->base | image->size) & guestPageMask) {
             return true;
         }
 
-        const auto run = describe(*image, page, {});
+        const auto run = describe(space, *image, page, nullptr);
         return !run || !run->access || run->access == PageAccess::ReadWrite ||
                run->access == PageAccess::ImageCopy;
     }

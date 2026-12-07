@@ -50,7 +50,7 @@ namespace forge::runtime {
                 alignmentBits |= section.rva;
             }
             const auto alignment = uint64_t{1} << std::countr_zero(alignmentBits);
-            return alignment >= FORGE_RT_GUEST_PAGE_SIZE &&
+            return alignment >= guestPageSize &&
                    sections.front().rva - extended.sizeOfHeaders < alignment;
         }
 
@@ -62,7 +62,7 @@ namespace forge::runtime {
             auto runs = tableRows(extended.pages, extended.pageRunCount);
             const auto &source = extended.header.protection;
             constexpr auto flags = FORGE_RT_READ | FORGE_RT_WRITE | FORGE_RT_LOADER_MAY_WRITE;
-            constexpr uint32_t mask = FORGE_RT_GUEST_PAGE_SIZE - 1;
+            constexpr uint32_t mask = guestPageMask;
             for (const auto &section : tableRows(source.sections, source.sectionCount)) {
                 if (section.attributes != flags || (section.rva & mask)) {
                     continue;
@@ -79,7 +79,7 @@ namespace forge::runtime {
                         run.lastRva < run.firstRva || run.lastRva >= end) {
                         return false;
                     }
-                    next = uint64_t{run.lastRva} + FORGE_RT_GUEST_PAGE_SIZE;
+                    next = uint64_t{run.lastRva} + guestPageSize;
                     runs = runs.subspan(1);
                 }
             }
@@ -251,17 +251,17 @@ namespace forge::runtime {
         if (hasProtection) {
             const auto &extended =
                 *reinterpret_cast<const forge_rt_protection_artifact *>(&artifact);
-            protections.original = tableRows(extended.sections, extended.sectionCount);
+            facts.sections = tableRows(extended.sections, extended.sectionCount);
         }
         if (artifact.version >= FORGE_RT_QUERY_HEADER_ARTIFACT_VERSION) {
-            protections.sizeOfHeaders =
+            facts.sizeOfHeaders =
                 reinterpret_cast<const forge_rt_query_header_artifact *>(&artifact)->sizeOfHeaders;
         }
 
         if (artifact.version == FORGE_RT_LOADER_PAGES_ARTIFACT_VERSION) {
             const auto &extended =
                 *reinterpret_cast<const forge_rt_loader_pages_artifact *>(&artifact);
-            protections.loaderPages = tableRows(extended.pages, extended.pageRunCount);
+            facts.loaderPages = tableRows(extended.pages, extended.pageRunCount);
         }
 
         backings.resize(static_cast<size_t>(artifact.backingCount));
@@ -286,7 +286,7 @@ namespace forge::runtime {
 
         for (const auto &row : tableRows(artifact.regions, artifact.regionCount)) {
             if (row.backing >= templates.size() ||
-                (hasProtection && !protections.permitsMapping(artifact.base, row))) {
+                (hasProtection && !facts.permitsMapping(artifact.base, row))) {
                 return FORGE_RT_INVALID_ARGUMENT;
             }
 
@@ -346,13 +346,14 @@ namespace forge::runtime {
             placements.push_back({static_cast<size_t>(row.backing), row.offset});
         }
 
-        // The allocation borrows the occurrence's page state from the moment it is published.
+        // The address space derives the initial page state from these facts and owns it from
+        // the moment of publication. The allocation borrows only the immutable facts.
         const bool hasProtection = artifact.version >= FORGE_RT_PROTECTION_ARTIFACT_VERSION;
         return registerImage(&instance, {image,
                                          AllocationKind::ManagedImage,
                                          AllocationOwner::Occurrence,
                                          ReleaseRule::Retirement,
-                                         hasProtection ? &protections : nullptr,
+                                         hasProtection ? &facts : nullptr,
                                          {sources, placements}});
     }
 
@@ -380,8 +381,8 @@ namespace forge::runtime {
 
     void ProcessImage::reservePrimaryStackSlot() {
         // All persistent mappings are now registered. Admission inserts the active stack with
-        // its backing and view, so prepare one of each.
-        instance.addressSpace.prepareCapacity({1, 1, 1});
+        // its backing, view and page run, so prepare one of each.
+        instance.addressSpace.prepareCapacity({1, 1, 1, 1});
     }
 
     void ProcessImage::retire() noexcept {

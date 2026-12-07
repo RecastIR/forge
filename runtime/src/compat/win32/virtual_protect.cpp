@@ -25,7 +25,7 @@ namespace {
 
         const auto status = checkGuestWrite(owner, active, out, fault);
         if (status == FORGE_RT_GUEST_FAULT && fault.reason != FORGE_RT_FAULT_STACK &&
-            unavailableProtectionOutput(owner.addressSpace.allocations(), fault.address)) {
+            unavailableProtectionOutput(owner.addressSpace, fault.address)) {
             return FORGE_RT_UNSUPPORTED_PAGE_PROTECTION;
         }
 
@@ -66,7 +66,7 @@ namespace {
         if (!size) {
             // The Windows write probe realizes a pristine output page even though the
             // zero-length call preserves the DWORD and subsequently fails.
-            out.image.record();
+            realize(owner, out.realization);
             return fail(invalidParameter);
         }
 
@@ -74,13 +74,12 @@ namespace {
             return fail(invalidParameter);
         }
 
-        constexpr uint64_t mask = FORGE_RT_GUEST_PAGE_SIZE - 1;
-        const PageInterval pages{address & ~mask, (address + (size - 1)) | mask};
+        const PageInterval pages{address & ~guestPageMask, (address + (size - 1)) | guestPageMask};
         const PageInterval outBytes{output, output + sizeof(uint32_t) - 1};
         ProtectionUpdate update;
         const auto status = address < lowestUser ? ProtectionResult::Unmapped
                                                  : queryProtection(owner.addressSpace, address,
-                                                                   pages, outBytes, update);
+                                                                   pages, out.realization, update);
         // The enclave-unvalidated bit is ignored on an ordinary image data page
         // for this measured read-only request.
         const bool requestsReadOnly =
@@ -88,21 +87,27 @@ namespace {
         uint32_t error = 0;
         if (status == ProtectionResult::Unmapped || status == ProtectionResult::CrossReservation) {
             error = invalidAddress;
-        } else if (update.owner && ((protection & (noCache | writeCombine)) ||
-                                    ((protection & targetsNoUpdate) && !(protection & 0xf0)) ||
-                                    protection == (enclaveThreadControl | readOnly))) {
+        } else if (update.allocation != AllocationId{} &&
+                   ((protection & (noCache | writeCombine)) ||
+                    ((protection & targetsNoUpdate) && !(protection & 0xf0)) ||
+                    protection == (enclaveThreadControl | readOnly))) {
             error = invalidParameter;
         } else if (status != ProtectionResult::Supported ||
                    (!requestsReadOnly && protection != readWrite)) {
             return FORGE_RT_UNSUPPORTED_PAGE_PROTECTION;
         }
 
-        // After successful argument probing, NT publishes PAGE_NOACCESS for a range
-        // rejection. This output side effect is observable even though BOOL is false.
+        // Every fallible step precedes the first observable effect.
+        auto &space = owner.addressSpace;
+
         if (!error) {
-            update.stage(pages, protection == readWrite);
+            space.prepareAssignment();
         }
 
+        reserveGuestWrites(owner, std::span(&out, 1));
+
+        // After successful argument probing, NT publishes PAGE_NOACCESS for a range
+        // rejection. This output side effect is observable even though BOOL is false.
         const auto old = error ? noAccess : windowsProtection(update.previous);
         const bool losesOutput = !error && requestsReadOnly && outBytes.first <= pages.last &&
                                  outBytes.last >= pages.first;
@@ -115,7 +120,9 @@ namespace {
 
         // NT can successfully protect its own output: the later DWORD store is then
         // inaccessible and leaves the guest bytes untouched. No partial store is visible.
-        update.commit();
+        const auto permissions =
+            protection == readWrite ? FORGE_RT_READ | FORGE_RT_WRITE : uint32_t{FORGE_RT_READ};
+        space.assignPages(update.allocation, pages, {Commitment::Committed, permissions});
         result = 1;
         return FORGE_RT_OK;
     }

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "address_space.h"
+
 #include "forge/process.h"
 
 #include <optional>
@@ -7,35 +9,33 @@
 #include <vector>
 
 namespace forge::runtime {
-    class AddressSpace;
-    struct Allocation;
     struct Thread;
 
-    struct PageInterval {
-        uint64_t first, last; // Inclusive guest VAs.
-    };
-
-    enum class PageAccess : uint8_t { ReadOnly, ReadWrite, ImageCopy, ExecuteRead, None };
-    enum class ImageState : uint8_t { Committed, Reserved };
-
-    struct PageProtections {
-        std::span<const forge_rt_section_protection> original;
-        // Effective write restrictions and privately realized SEC_IMAGE pages are independent.
-        std::vector<PageInterval> readOnly;
-        std::vector<PageInterval> privatePages;
+    // Immutable source facts of one managed image occurrence. The occurrence owns them for the
+    // lifetime of its published allocation. They establish initial page state and the geometry
+    // that Windows queries can describe. They never hold mutable state.
+    struct ImagePageFacts {
+        std::span<const forge_rt_section_protection> sections;
         uint32_t sizeOfHeaders = 0; // No explicit header extent in v6.
-
         std::span<const forge_rt_loader_pages> loaderPages{};
+
+        // The initial logical state at this RVA and the last RVA of its uniform stretch, clipped
+        // to the image size. Viewed bytes in an Unknown stretch are committed at publication.
+        struct InitialState {
+            uint64_t last;
+            PageState state;
+        };
+
+        InitialState initialState(uint64_t rva, uint64_t imageSize) const noexcept;
 
         // Inclusive RVAs of the affected run containing or following rva in this section.
         std::optional<PageInterval> nextLoaderWrite(const forge_rt_section_protection &section,
                                                     uint64_t rva) const noexcept;
-        void recordWrite(PageInterval bytes);
-        bool touchesPrivate(PageInterval bytes) const noexcept;
-        bool isPrivate(uint64_t address) const noexcept;
         bool permitsMapping(uint64_t imageBase, const forge_rt_region_template &row) const noexcept;
-        std::optional<uint64_t> deniedWrite(PageInterval range) const noexcept;
     };
+
+    enum class PageAccess : uint8_t { ReadOnly, ReadWrite, ImageCopy, ExecuteRead, None };
+    enum class ImageState : uint8_t { Committed, Reserved };
 
     // A metadata query neither resolves a byte pointer nor grants access to the page.
     struct ImageRegion {
@@ -46,59 +46,42 @@ namespace forge::runtime {
 
     enum class ProtectionResult : uint8_t { Supported, Unmapped, CrossReservation, Unsupported };
 
+    // A validated protection change. It names its allocation by identity and borrows no record.
     struct ProtectionUpdate {
-        PageProtections *owner = nullptr;
-        std::vector<PageInterval> next;
+        AllocationId allocation{}; // Set once the range lies in one managed image.
         PageAccess previous = PageAccess::ReadOnly;
-
-        void stage(PageInterval pages, bool writable);
-        void commit() noexcept;
     };
 
-    // The caller holds the mapping lock through validation, output transfer and commit.
+    // Whether this page of a managed image no longer holds its pristine contents: a writable view
+    // places it on realized backing bytes, or the page is a realized omitted page. Read-only and
+    // execute-only views never make a page private. Staged realization counts as published.
+    bool isPrivatePage(const AddressSpace &space, const Allocation &image, uint64_t page,
+                       const StagedRealization *staged) noexcept;
+
+    // The caller holds the mapping lock through validation, output transfer and assignment. The
+    // staged output realization counts as already published for the previous protection.
     ProtectionResult queryProtection(const AddressSpace &space, uint64_t address,
-                                     PageInterval pages, PageInterval output,
+                                     PageInterval pages, const StagedRealization &output,
                                      ProtectionUpdate &update);
     // A rejected DWORD may name valid Windows storage omitted or sealed by the image plan.
-    bool unavailableProtectionOutput(std::span<const Allocation> allocations, uint64_t address);
+    bool unavailableProtectionOutput(const AddressSpace &space, uint64_t address);
 
-    // One contiguous transfer can intersect the managed image at most once. Hold the
-    // invocation through publication. Heap insertion may relocate allocation iterators.
-    struct ImageWrite {
-        PageProtections *owner = nullptr;
-        PageInterval bytes{};
+    // A staged probe counts as already published.
+    std::optional<ImageRegion> queryImageRegion(const AddressSpace &space, uint64_t address,
+                                                const StagedRealization *probe = nullptr);
 
-        void include(PageProtections *state, PageInterval range) {
-            if (!owner) {
-                owner = state;
-                bytes.first = range.first;
-            }
-            bytes.last = range.last;
-        }
-
-        void record() const {
-            if (owner) {
-                owner->recordWrite(bytes);
-            }
-        }
-    };
-
-    std::optional<ImageRegion> queryImageRegion(std::span<const Allocation> allocations,
-                                                uint64_t address, const ImageWrite &probe = {});
-
-    bool unavailableQueryOutput(std::span<const Allocation> allocations, const Thread &active,
-                                uint64_t address);
+    bool unavailableQueryOutput(const AddressSpace &space, const Thread &active, uint64_t address);
 
     // A page-start probe beyond the result bytes may realize an omitted writable
     // image page. The returned end is bounded by source state and the next published row.
     std::optional<uint64_t> probeOmittedImagePages(const AddressSpace &space, uint64_t address,
-                                                   uint64_t last, ImageWrite &probe);
+                                                   uint64_t last, StagedRealization &probe);
 
     struct GuestWrite {
         uint64_t address;
         size_t size;
         const void *source; // A null source realizes the write probe without storing bytes.
-        ImageWrite image{};
+        StagedRealization realization{};
     };
 
     // Probe the first byte and each subsequent page start. Coalesce admissible
@@ -106,16 +89,23 @@ namespace forge::runtime {
     // including the successful prefix on a later inaccessible page.
     forge_rt_status probeGuestWritePages(const forge_rt_instance &instance, const Thread &active,
                                          const GuestWrite &result, uint64_t length,
-                                         ImageWrite &probe, forge_rt_memory_fault &fault);
+                                         StagedRealization &probe, forge_rt_memory_fault &fault);
 
     // Validate the entire span under the caller's mapping lock without borrowing its bytes.
     forge_rt_status checkGuestAccess(const forge_rt_instance &instance, const Thread &active,
                                      uint64_t address, size_t size, uint32_t access,
-                                     forge_rt_memory_fault &fault, ImageWrite *image = nullptr);
+                                     forge_rt_memory_fault &fault,
+                                     StagedRealization *stage = nullptr);
     forge_rt_status checkGuestWrite(const forge_rt_instance &instance, const Thread &active,
                                     GuestWrite &write, forge_rt_memory_fault &fault);
-    // Reserve sparse tracking before a multi-output service makes any observable changes.
-    forge_rt_status prepareGuestWrites(const forge_rt_instance &instance, const Thread &active,
+    // Reserve realization capacity for these checked writes. No other realization may be
+    // published between this preparation and the writes' publication.
+    void reserveGuestWrites(forge_rt_instance &instance, std::span<const GuestWrite> writes);
+    // Check and reserve before a multi-output service makes any observable changes.
+    forge_rt_status prepareGuestWrites(forge_rt_instance &instance, const Thread &active,
                                        std::span<GuestWrite> writes, forge_rt_memory_fault &fault);
-    void publishGuestWrite(const forge_rt_instance &instance, const GuestWrite &write);
+    // Publish a prepared write: its realization, then its bytes. Nothing here can fail.
+    void publishGuestWrite(forge_rt_instance &instance, const GuestWrite &write) noexcept;
+    // Prepare and publish staged realization that stores no bytes.
+    void realize(forge_rt_instance &instance, const StagedRealization &stage);
 } // namespace forge::runtime
