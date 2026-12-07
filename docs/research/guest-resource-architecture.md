@@ -73,6 +73,16 @@ remain separate, following [the repository evidence model](evidence-revisions.md
 No Linux result is native Darwin evidence. No host reference or model prototype
 proves that a new guest API executes through Forge.
 
+The retained native-reference corpus passed on Windows x64 and Darwin ARM64,
+including normal and ASan/UBSan Darwin profiles, at producer revision
+`80fda348d65009ccc80e17779408183e2ecdd51e`. Windows recorded thirteen API
+observations and three model checks; each Darwin profile recorded eleven native
+observations and the same three model checks. Exact environments, raw receipts,
+failed attempts and historical/applicability validation are in the
+[qualification record](guest-resource-qualification/README.md#recorded-results).
+Those bounded results support the proposed distinctions without adopting them
+or resolving the later consumer obligations.
+
 ## 2. What the current implementation establishes
 
 The detailed file-by-file audit is [here](guest-resource-qualification/source-audit.md).

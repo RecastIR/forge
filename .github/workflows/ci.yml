@@ -287,52 +287,6 @@ jobs:
         uses: ./.github/actions/native-test
         with:
           preset: dev
-      # Research recipe. Temporarily insert after macos-dev's native build in ci.yml,
-      # then remove after retaining receipts. Reuses an ordinary macOS allocation.
-      - name: Check out the exact IO.1a producer revision
-        if: ${{ !cancelled() }}
-        shell: bash
-        env:
-          IO1A_SOURCE_REVISION: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          git worktree add --detach "$RUNNER_TEMP/io1a-source" "$IO1A_SOURCE_REVISION"
-      - name: Capture IO.1a native Darwin release observations
-        if: ${{ !cancelled() }}
-        shell: bash
-        env:
-          IO1A_SOURCE_REVISION: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/io1a-source"
-          python3 -B docs/research/guest-resource-qualification/capture.py --expect-platform darwin --expected-revision "$IO1A_SOURCE_REVISION" --cc "$(xcrun -f clang)" --cxx "$(xcrun -f clang++)" --output "$RUNNER_TEMP/io1a-darwin-release"
-      - name: Capture IO.1a native Darwin sanitizer observations
-        if: ${{ !cancelled() }}
-        shell: bash
-        env:
-          IO1A_SOURCE_REVISION: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/io1a-source"
-          python3 -B docs/research/guest-resource-qualification/capture.py --expect-platform darwin --expected-revision "$IO1A_SOURCE_REVISION" --cc "$(xcrun -f clang)" --cxx "$(xcrun -f clang++)" --output "$RUNNER_TEMP/io1a-darwin-sanitize" --sanitize
-      - name: Check formatting of the isolated research fixtures
-        if: ${{ !cancelled() }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          formatter="$("$LLVM_CONFIG" --bindir)/clang-format"
-          cd "$RUNNER_TEMP/io1a-source"
-          "$formatter" --dry-run --Werror docs/research/guest-resource-qualification/windows.c docs/research/guest-resource-qualification/posix.c docs/research/guest-resource-qualification/retention.cpp
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
-        with:
-          name: io1a-darwin
-          path: |
-            ${{ runner.temp }}/io1a-darwin-release/receipt.json
-            ${{ runner.temp }}/io1a-darwin-sanitize/receipt.json
-            ${{ runner.temp }}/forge-host.json
-          if-no-files-found: error
-          retention-days: 7
       - name: Package native executable reference inputs
         if: ${{ !cancelled() }}
         id: executables

@@ -1,0 +1,316 @@
+{
+  "audited_baseline": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+  "binaries": {
+    "model": {
+      "bytes": 288752,
+      "sha256": "e979fa1aef8180b8e373ec3c1ae6c387793e0178c98e1e7422630098b99b98e1"
+    },
+    "native": {
+      "bytes": 83736,
+      "sha256": "092d63dc3e8148bb51511cad9a6a347c9a47d3aa4d0161b93fbd9b2bb9c940ce"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "cc",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge",
+      "elapsed_seconds": 0.002091873000608757,
+      "environment": {},
+      "exit_code": 0,
+      "label": "c-compiler",
+      "stderr": "",
+      "stdout": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "c++",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge",
+      "elapsed_seconds": 0.0018642350005393382,
+      "environment": {},
+      "exit_code": 0,
+      "label": "cxx-compiler",
+      "stderr": "",
+      "stdout": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/workspace/scratch/f229b9fc7f0a/forge/docs/research/guest-resource-qualification/posix.c",
+        "-o",
+        "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-linux-v2-sanitize/native/fixture"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-linux-v2-sanitize/native",
+      "elapsed_seconds": 0.2558450489996176,
+      "environment": {},
+      "exit_code": 0,
+      "label": "native-compile",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-linux-v2-sanitize/native/fixture"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-linux-v2-sanitize/native",
+      "elapsed_seconds": 0.006654980001258082,
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "exit_code": 0,
+      "label": "native-execute",
+      "stderr": "",
+      "stdout": "{\"id\":\"IO-R01\",\"name\":\"duplicate-position\",\"passed\":true,\"facts\":{\"original_byte\":97,\"duplicate_byte\":98}}\n{\"id\":\"IO-R02\",\"name\":\"independent-open\",\"passed\":true,\"facts\":{\"same_filesystem_object\":true,\"independent_position\":1,\"shared_position\":2}}\n{\"id\":\"IO-R03\",\"name\":\"close-one-reference\",\"passed\":true,\"facts\":{\"remaining_byte\":99}}\n{\"id\":\"IO-R07\",\"name\":\"mapping-after-close\",\"passed\":true,\"facts\":{\"readable_after_last_file_descriptor_close\":true}}\n{\"id\":\"IO-R06\",\"name\":\"native-number-replacement\",\"passed\":true,\"facts\":{\"replacement_byte\":66,\"retained_byte\":65,\"forced_by_dup2\":true}}\n{\"id\":\"IO-R08\",\"name\":\"pipe-final-writer-eof\",\"passed\":true,\"facts\":{\"before_final_close\":\"would-block\",\"after_final_close\":\"eof\"}}\n{\"id\":\"IO-R09\",\"name\":\"shared-status-local-descriptor-flags\",\"passed\":true,\"facts\":{\"nonblocking_shared\":true,\"close_on_exec_shared\":false}}\n{\"id\":\"IO-R11\",\"name\":\"posix-fdopen-ownership\",\"passed\":true,\"facts\":{\"fclose_closed_supplied_descriptor\":true,\"duplicate_survived\":true}}\n{\"id\":\"IO-R12\",\"name\":\"native-process-retirement\",\"passed\":true,\"facts\":{\"child_exit\":37,\"committed_write_survived\":true}}\n{\"id\":\"IO-R13\",\"name\":\"native-socket-final-close\",\"passed\":true,\"facts\":{\"duplicate_survived_close\":true,\"last_close_delivered_eof\":true}}\n{\"id\":\"IO-R14\",\"name\":\"native-limit-and-rollback\",\"passed\":true,\"facts\":{\"limit_failure\":\"EMFILE\",\"retry_succeeded\":true,\"staged_duplicate_closed\":true}}\n",
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-pthread",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/workspace/scratch/f229b9fc7f0a/forge/docs/research/guest-resource-qualification/retention.cpp",
+        "-o",
+        "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-linux-v2-sanitize/model/fixture"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-linux-v2-sanitize/model",
+      "elapsed_seconds": 2.2865567299995746,
+      "environment": {},
+      "exit_code": 0,
+      "label": "model-compile",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-linux-v2-sanitize/model/fixture"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-linux-v2-sanitize/model",
+      "elapsed_seconds": 0.005429552000350668,
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "LSAN_OPTIONS": "",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "exit_code": 0,
+      "label": "model-execute",
+      "stderr": "",
+      "stdout": "{\"id\":\"IO-R15\",\"name\":\"model-retained-reference\",\"passed\":true,\"facts\":{\"retained_original_identity\":true,\"retained_original_authority\":true,\"destroyed_after_operation_release\":true}}\n{\"id\":\"IO-R15\",\"name\":\"model-raw-id-negative-control\",\"passed\":true,\"facts\":{\"unsafe_fresh_lookup_reassociated_with_replacement\":true,\"undefined_memory_access\":false}}\n{\"id\":\"IO-R14\",\"name\":\"model-publication-rollback\",\"passed\":true,\"facts\":{\"unpublished_owner_destroyed_once\":true,\"replacement_destroyed_once\":true}}\n",
+      "timeout_seconds": 30
+    }
+  ],
+  "committed_source": true,
+  "dirty_source_files": [],
+  "expected_source_revision": "80fda348d65009ccc80e17779408183e2ecdd51e",
+  "finished_utc": "2026-12-07T20:42:06.029012+00:00",
+  "host": {
+    "machine": "x86_64",
+    "page_size": 4096,
+    "pointer_bytes": 8,
+    "python": "3.12.16",
+    "release": "6.18.64",
+    "system": "Linux",
+    "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026"
+  },
+  "hosted": {
+    "GITHUB_JOB": null,
+    "GITHUB_REPOSITORY": null,
+    "GITHUB_RUN_ATTEMPT": null,
+    "GITHUB_RUN_ID": null,
+    "GITHUB_SHA": null,
+    "ImageOS": null,
+    "ImageVersion": null,
+    "RUNNER_ARCH": null,
+    "RUNNER_OS": null
+  },
+  "observations": [
+    {
+      "facts": {
+        "duplicate_byte": 98,
+        "original_byte": 97
+      },
+      "fixture": "native",
+      "id": "IO-R01",
+      "name": "duplicate-position",
+      "passed": true
+    },
+    {
+      "facts": {
+        "independent_position": 1,
+        "same_filesystem_object": true,
+        "shared_position": 2
+      },
+      "fixture": "native",
+      "id": "IO-R02",
+      "name": "independent-open",
+      "passed": true
+    },
+    {
+      "facts": {
+        "remaining_byte": 99
+      },
+      "fixture": "native",
+      "id": "IO-R03",
+      "name": "close-one-reference",
+      "passed": true
+    },
+    {
+      "facts": {
+        "readable_after_last_file_descriptor_close": true
+      },
+      "fixture": "native",
+      "id": "IO-R07",
+      "name": "mapping-after-close",
+      "passed": true
+    },
+    {
+      "facts": {
+        "forced_by_dup2": true,
+        "replacement_byte": 66,
+        "retained_byte": 65
+      },
+      "fixture": "native",
+      "id": "IO-R06",
+      "name": "native-number-replacement",
+      "passed": true
+    },
+    {
+      "facts": {
+        "after_final_close": "eof",
+        "before_final_close": "would-block"
+      },
+      "fixture": "native",
+      "id": "IO-R08",
+      "name": "pipe-final-writer-eof",
+      "passed": true
+    },
+    {
+      "facts": {
+        "close_on_exec_shared": false,
+        "nonblocking_shared": true
+      },
+      "fixture": "native",
+      "id": "IO-R09",
+      "name": "shared-status-local-descriptor-flags",
+      "passed": true
+    },
+    {
+      "facts": {
+        "duplicate_survived": true,
+        "fclose_closed_supplied_descriptor": true
+      },
+      "fixture": "native",
+      "id": "IO-R11",
+      "name": "posix-fdopen-ownership",
+      "passed": true
+    },
+    {
+      "facts": {
+        "child_exit": 37,
+        "committed_write_survived": true
+      },
+      "fixture": "native",
+      "id": "IO-R12",
+      "name": "native-process-retirement",
+      "passed": true
+    },
+    {
+      "facts": {
+        "duplicate_survived_close": true,
+        "last_close_delivered_eof": true
+      },
+      "fixture": "native",
+      "id": "IO-R13",
+      "name": "native-socket-final-close",
+      "passed": true
+    },
+    {
+      "facts": {
+        "limit_failure": "EMFILE",
+        "retry_succeeded": true,
+        "staged_duplicate_closed": true
+      },
+      "fixture": "native",
+      "id": "IO-R14",
+      "name": "native-limit-and-rollback",
+      "passed": true
+    },
+    {
+      "facts": {
+        "destroyed_after_operation_release": true,
+        "retained_original_authority": true,
+        "retained_original_identity": true
+      },
+      "fixture": "model",
+      "id": "IO-R15",
+      "name": "model-retained-reference",
+      "passed": true
+    },
+    {
+      "facts": {
+        "undefined_memory_access": false,
+        "unsafe_fresh_lookup_reassociated_with_replacement": true
+      },
+      "fixture": "model",
+      "id": "IO-R15",
+      "name": "model-raw-id-negative-control",
+      "passed": true
+    },
+    {
+      "facts": {
+        "replacement_destroyed_once": true,
+        "unpublished_owner_destroyed_once": true
+      },
+      "fixture": "model",
+      "id": "IO-R14",
+      "name": "model-publication-rollback",
+      "passed": true
+    }
+  ],
+  "sanitized": true,
+  "sanitizer_options": {
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "LSAN_OPTIONS": "",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizer_scope": "both original fixture translation units and their executed paths; system libraries and Forge are not instrumented",
+  "schema": "forge.guest-resource-qualification.v2",
+  "scope": "standalone native mechanism and lifetime model; not Forge execution",
+  "source_files": {
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "docs/research/guest-resource-qualification/capture.py": "ca7beee30e8dfeb4d7349dae3d91f1225aaddd2b42a46eeb53ef1bc905d0ef1c",
+    "docs/research/guest-resource-qualification/posix.c": "6305e3322010ac8ef06cccd8fd2d43747c7d56ee6318a8aa47d8a5bc7b74c918",
+    "docs/research/guest-resource-qualification/retention.cpp": "22d53fd25656c0ed8a6a5189cab601ccf66973e55f74d5c6f298dde5b997aa0f",
+    "docs/research/guest-resource-qualification/windows.c": "4b87370379190bc939e70b9cc78c1f717988f0d137375725a1b7595937e56097",
+    "docs/research/runtime-component-sourcing/windows_reference.py": "176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e"
+  },
+  "source_revision": "80fda348d65009ccc80e17779408183e2ecdd51e",
+  "started_utc": "2026-12-07T20:42:03.414328+00:00",
+  "status": "passed"
+}

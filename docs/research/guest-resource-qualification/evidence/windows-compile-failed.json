@@ -1,0 +1,112 @@
+{
+  "audited_baseline": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+  "binaries": {},
+  "commands": [
+    {
+      "argv": [
+        "cl"
+      ],
+      "cwd": "D:\\a\\forge\\forge",
+      "elapsed_seconds": 0.17200000000002547,
+      "environment": {},
+      "exit_code": 0,
+      "label": "c-compiler",
+      "stderr": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\n",
+      "stdout": "usage: cl [ option... ] filename... [ /link linkoption... ]\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "cl"
+      ],
+      "cwd": "D:\\a\\forge\\forge",
+      "elapsed_seconds": 0.0,
+      "environment": {},
+      "exit_code": 0,
+      "label": "cxx-compiler",
+      "stderr": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64\nCopyright (C) Microsoft Corporation.  All rights reserved.\n\n",
+      "stdout": "usage: cl [ option... ] filename... [ /link linkoption... ]\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/W4",
+        "/WX",
+        "/O2",
+        "/MD",
+        "/std:c11",
+        "D:\\a\\forge\\forge\\docs\\research\\guest-resource-qualification\\windows.c",
+        "/Fe:D:\\a\\_temp\\io1a-windows\\native\\fixture.exe",
+        "Ws2_32.lib"
+      ],
+      "cwd": "D:\\a\\_temp\\io1a-windows\\native",
+      "elapsed_seconds": 4.515999999999963,
+      "environment": {},
+      "exit_code": 2,
+      "label": "native-compile",
+      "stderr": "",
+      "stdout": "windows.c\nD:\\a\\forge\\forge\\docs\\research\\guest-resource-qualification\\windows.c(81) : error C2220: the following warning is treated as an error\nD:\\a\\forge\\forge\\docs\\research\\guest-resource-qualification\\windows.c(81) : warning C4701: potentially uninitialized local variable 'independent_identity' used\n",
+      "timeout_seconds": 120
+    }
+  ],
+  "committed_source": true,
+  "dirty_source_files": [],
+  "error": "RuntimeError: native-compile failed: ",
+  "expected_source_revision": "7c31b61fe1841988121960b59ad195b116302c8e",
+  "finished_utc": "2026-12-07T20:19:33.657386+00:00",
+  "host": {
+    "machine": "AMD64",
+    "pointer_bytes": 8,
+    "python": "3.12.10",
+    "release": "2022Server",
+    "sdk": "10.0.26100.0\\",
+    "system": "Windows",
+    "vc_tools": "14.44.35207",
+    "version": "10.0.20348",
+    "windows": {
+      "build": 20348,
+      "edition_registry": {
+        "CurrentBuildNumber": "20348",
+        "EditionID": "ServerDatacenter",
+        "InstallationType": "Server",
+        "ProductName": "Windows Server 2022 Datacenter",
+        "UBR": 5870
+      },
+      "major": 10,
+      "minor": 0,
+      "product_type": 3,
+      "runner_image": "win22",
+      "runner_image_version": "20261129.381.1"
+    }
+  },
+  "hosted": {
+    "GITHUB_JOB": "windows",
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "47909966545",
+    "GITHUB_SHA": "9ccf4462bb3bd2ac18abe5b242d9b92e01189b9a",
+    "ImageOS": "win22",
+    "ImageVersion": "20261129.381.1",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_OS": "Windows"
+  },
+  "observations": [],
+  "sanitized": false,
+  "sanitizer_options": {},
+  "sanitizer_scope": "none",
+  "schema": "forge.guest-resource-qualification.v1",
+  "scope": "standalone native mechanism and lifetime model; not Forge execution",
+  "source_files": {
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "docs/research/guest-resource-qualification/capture.py": "323126c1e3861754392021d8c24b98051a41d45bde17f1a1ed0af3c7ea048d69",
+    "docs/research/guest-resource-qualification/posix.c": "6305e3322010ac8ef06cccd8fd2d43747c7d56ee6318a8aa47d8a5bc7b74c918",
+    "docs/research/guest-resource-qualification/retention.cpp": "22d53fd25656c0ed8a6a5189cab601ccf66973e55f74d5c6f298dde5b997aa0f",
+    "docs/research/guest-resource-qualification/windows.c": "5f1c0bdad6cfe9af9200bb90f79e7911a56488968ae4cfa73f2951269b28e1ae",
+    "docs/research/runtime-component-sourcing/windows_reference.py": "176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e"
+  },
+  "source_revision": "7c31b61fe1841988121960b59ad195b116302c8e",
+  "started_utc": "2026-12-07T20:19:27.967434+00:00",
+  "status": "failed"
+}

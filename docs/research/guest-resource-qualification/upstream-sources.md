@@ -1,6 +1,6 @@
 # IO.1a upstream sources and resource contracts
 
-Research date: 2026-12-07. This inventory supports the [canonical research report](../guest-resource-architecture.md); it does not adopt architecture. Microsoft documents establish API contracts; source inspections below establish implementation examples, not Windows conformance. No upstream code was copied into Forge. No Windows or Darwin execution was performed by this research pass.
+Research date: 2026-12-07. This inventory supports the [canonical research report](../guest-resource-architecture.md); it does not adopt architecture. Microsoft documents establish API contracts; source inspections below establish implementation examples, not Windows conformance. No upstream code was copied into Forge. This inventory records documentation and source inspection; native execution results are recorded separately in the [qualification record](README.md).
 
 ## Consequential constraints and counterexamples
 
@@ -154,6 +154,10 @@ Wine source profile: same 10.0 SHA, [dlls/msvcrt/file.c](https://github.com/wine
 Tag `v12.0.0`, commit `819a6ec2ea87c19814b287e21d65e0dc7f05abba`: [ucrtbase.def.in](https://github.com/mingw-w64/mingw-w64/blob/819a6ec2ea87c19814b287e21d65e0dc7f05abba/mingw-w64-crt/lib-common/ucrtbase.def.in) lists `_close`, `_dup`, `_fdopen`, `_get_osfhandle`, `_open_osfhandle`, `fclose` as UCRT exports. These import declarations are not a reusable implementation of Microsoft's descriptor table. [COPYING](https://github.com/mingw-w64/mingw-w64/blob/819a6ec2ea87c19814b287e21d65e0dc7f05abba/COPYING) says default ZPL-2.1 with prominently marked public-domain/BSD/LGPL exceptions. Selection must be per component, not repository-wide blanket licensing.
 
 ## Suggested experimental constraints
+
+These are research design inputs, including possible extensions. The
+[qualification record](README.md) states which cases were actually executed and
+which remain deferred; this list is not an execution or coverage claim.
 
 - IO-R01/02/03: open the same temporary file twice plus one DuplicateHandle; show shared offset only for the duplicate, then close source and read through duplicate. Avoid asynchronous-position assumptions.
 - IO-R04: duplicate a read/write file into read-only and attempt write; also use a synchronize-only event duplicate and show SetEvent denial while wait remains legal. Record exact error contract selected.

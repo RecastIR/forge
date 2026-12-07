@@ -1,0 +1,149 @@
+{
+  "audited_baseline": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+  "binaries": {},
+  "commands": [
+    {
+      "argv": [
+        "sysctl",
+        "-in",
+        "sysctl.proc_translated"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.006475915999999415,
+      "environment": {},
+      "exit_code": 0,
+      "label": "native-translation",
+      "stderr": "",
+      "stdout": "0\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "sw_vers"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.015283916000043973,
+      "environment": {},
+      "exit_code": 0,
+      "label": "darwin-os",
+      "stderr": "",
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.2\nBuildVersion:\t\t25G332\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.009230249999973239,
+      "environment": {},
+      "exit_code": 0,
+      "label": "darwin-sdk",
+      "stderr": "",
+      "stdout": "26.5\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "--version"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.012291291999986242,
+      "environment": {},
+      "exit_code": 0,
+      "label": "c-compiler",
+      "stderr": "",
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+        "--version"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-source",
+      "elapsed_seconds": 0.017056249999995998,
+      "environment": {},
+      "exit_code": 0,
+      "label": "cxx-compiler",
+      "stderr": "",
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/Users/runner/work/_temp/io1a-source/docs/research/guest-resource-qualification/posix.c",
+        "-o",
+        "/Users/runner/work/_temp/io1a-darwin-sanitize/native/fixture"
+      ],
+      "cwd": "/Users/runner/work/_temp/io1a-darwin-sanitize/native",
+      "elapsed_seconds": 0.040558124999961365,
+      "environment": {},
+      "exit_code": 1,
+      "label": "native-compile",
+      "stderr": "/Users/runner/work/_temp/io1a-source/docs/research/guest-resource-qualification/posix.c:3:10: fatal error: 'errno.h' file not found\n    3 | #include <errno.h>\n      |          ^~~~~~~~~\n1 error generated.\n",
+      "stdout": "",
+      "timeout_seconds": 120
+    }
+  ],
+  "committed_source": true,
+  "dirty_source_files": [],
+  "error": "RuntimeError: native-compile failed: /Users/runner/work/_temp/io1a-source/docs/research/guest-resource-qualification/posix.c:3:10: fatal error: 'errno.h' file not found\n    3 | #include <errno.h>\n      |          ^~~~~~~~~\n1 error generated.\n",
+  "expected_source_revision": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+  "finished_utc": "2026-12-07T20:34:03.261982+00:00",
+  "host": {
+    "machine": "arm64",
+    "page_size": 16384,
+    "pointer_bytes": 8,
+    "python": "3.12.10",
+    "release": "25.6.0",
+    "system": "Darwin",
+    "version": "Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE"
+  },
+  "hosted": {
+    "GITHUB_JOB": "macos-dev",
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "47910292255",
+    "GITHUB_SHA": "8418701430779f443152927a15d62312c1c02afc",
+    "ImageOS": "macos26",
+    "ImageVersion": "20261130.0538.1",
+    "RUNNER_ARCH": "ARM64",
+    "RUNNER_OS": "macOS"
+  },
+  "observations": [],
+  "sanitized": true,
+  "sanitizer_options": {
+    "ASAN_OPTIONS": "",
+    "LSAN_OPTIONS": "",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "sanitizer_scope": "both original fixture translation units and their executed paths; system libraries and Forge are not instrumented",
+  "schema": "forge.guest-resource-qualification.v1",
+  "scope": "standalone native mechanism and lifetime model; not Forge execution",
+  "source_files": {
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "docs/research/guest-resource-qualification/capture.py": "323126c1e3861754392021d8c24b98051a41d45bde17f1a1ed0af3c7ea048d69",
+    "docs/research/guest-resource-qualification/posix.c": "6305e3322010ac8ef06cccd8fd2d43747c7d56ee6318a8aa47d8a5bc7b74c918",
+    "docs/research/guest-resource-qualification/retention.cpp": "22d53fd25656c0ed8a6a5189cab601ccf66973e55f74d5c6f298dde5b997aa0f",
+    "docs/research/guest-resource-qualification/windows.c": "4b87370379190bc939e70b9cc78c1f717988f0d137375725a1b7595937e56097",
+    "docs/research/runtime-component-sourcing/windows_reference.py": "176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e"
+  },
+  "source_revision": "b25ea30b18134c3f2c28824c7eedcf48c3ac6614",
+  "started_utc": "2026-12-07T20:34:02.817499+00:00",
+  "status": "failed"
+}

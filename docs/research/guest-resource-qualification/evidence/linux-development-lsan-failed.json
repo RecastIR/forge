@@ -1,0 +1,125 @@
+{
+  "audited_baseline": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+  "binaries": {
+    "native": {
+      "bytes": 83656,
+      "sha256": "d5032cbc976a9d25f729c50cc28574d64a537fa0db1e167e4e20932700621e1f"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "cc",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge",
+      "elapsed_seconds": 0.0017724799999996321,
+      "environment": {},
+      "exit_code": 0,
+      "label": "c-compiler",
+      "stderr": "",
+      "stdout": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "c++",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge",
+      "elapsed_seconds": 0.0013418509988696314,
+      "environment": {},
+      "exit_code": 0,
+      "label": "cxx-compiler",
+      "stderr": "",
+      "stdout": "c++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/workspace/scratch/f229b9fc7f0a/forge/docs/research/guest-resource-qualification/posix.c",
+        "-o",
+        "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-local-sanitize/native/fixture"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-local-sanitize/native",
+      "elapsed_seconds": 0.2069521680004982,
+      "environment": {},
+      "exit_code": 0,
+      "label": "native-compile",
+      "stderr": "",
+      "stdout": "",
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-local-sanitize/native/fixture"
+      ],
+      "cwd": "/workspace/scratch/f229b9fc7f0a/forge/build/tmp/io1a-local-sanitize/native",
+      "elapsed_seconds": 0.010624769000060041,
+      "environment": {
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "exit_code": 1,
+      "label": "native-execute",
+      "stderr": "==30==LeakSanitizer has encountered a fatal error.\n==30==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==30==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+      "stdout": "",
+      "timeout_seconds": 30
+    }
+  ],
+  "committed_source": false,
+  "dirty_source_files": [
+    "docs/research/guest-resource-qualification/capture.py",
+    "docs/research/guest-resource-qualification/windows.c",
+    "docs/research/guest-resource-qualification/posix.c",
+    "docs/research/guest-resource-qualification/retention.cpp"
+  ],
+  "error": "RuntimeError: native-execute failed: ==30==LeakSanitizer has encountered a fatal error.\n==30==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==30==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n",
+  "expected_source_revision": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+  "finished_utc": "2026-12-07T20:06:45.164294+00:00",
+  "host": {
+    "machine": "x86_64",
+    "page_size": 4096,
+    "pointer_bytes": 8,
+    "python": "3.12.16",
+    "release": "6.18.64",
+    "system": "Linux",
+    "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026"
+  },
+  "hosted": {
+    "GITHUB_JOB": null,
+    "GITHUB_REPOSITORY": null,
+    "GITHUB_RUN_ATTEMPT": null,
+    "GITHUB_RUN_ID": null,
+    "GITHUB_SHA": null,
+    "ImageOS": null,
+    "ImageVersion": null,
+    "RUNNER_ARCH": null,
+    "RUNNER_OS": null
+  },
+  "observations": [],
+  "sanitized": true,
+  "sanitizer_scope": "both original fixture translation units and their executed paths; system libraries and Forge are not instrumented",
+  "schema": "forge.guest-resource-qualification.v1",
+  "scope": "standalone native mechanism and lifetime model; not Forge execution",
+  "source_files": {
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "docs/research/guest-resource-qualification/capture.py": "9ad073f4d5041e4ec8fa9efacc2471f5142c609be5a117373a855b1a70aea5ef",
+    "docs/research/guest-resource-qualification/posix.c": "9ca79886fe1c432404d32d4f8dbd0b59994a06b30152643132928e26662cb3cc",
+    "docs/research/guest-resource-qualification/retention.cpp": "dd2dc9039551d72d08fb609be28b8ce1afa9a19d15738b66c95768b087b7cbae",
+    "docs/research/guest-resource-qualification/windows.c": "ffe548225b38cdf8a94a72b5ee863637fa1ebc5cb1f9bca8ebfc987fb7efdbee",
+    "docs/research/runtime-component-sourcing/windows_reference.py": "176c1f2e8e88d17f41137073b45bc01e8e1c10a1a24f5afb3ca07b4d42946a6e"
+  },
+  "source_revision": "9f19919e39b1c236339aaa8182a42477f34cd2a6",
+  "started_utc": "2026-12-07T20:06:44.895668+00:00",
+  "status": "failed"
+}
