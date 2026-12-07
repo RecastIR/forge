@@ -1,0 +1,4 @@
+# Preserve the exact platform-produced receipt bytes and their recorded hashes.
+evidence/*.json -text
+# Windows JSON formatting uses CRLF; keep the other whitespace checks enabled.
+evidence/windows-*.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

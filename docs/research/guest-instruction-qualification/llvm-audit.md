@@ -39,11 +39,15 @@ violated `inbounds` conditions can produce poison. Alignment claims are emitter
 obligations. Freeze selects a stable arbitrary value; it is not an ISA definition
 of an unknown input. [L-LANGREF]
 
-LLVM immediate UB can invalidate preceding observable behavior, and deferred UB
-can become immediate when consumed by a branch or memory address. In particular,
-selecting a safe result after an operation is not a universal repair for an
-invalid operation. Qualification must show why all executed IR operations are
-valid, even if their values are later discarded. [L-UB]
+LLVM immediate UB can invalidate preceding observable behavior. Poison can be
+computed without immediately invalidating execution: a `select` with a defined
+condition does not propagate poison from its unselected operand, and `freeze`
+can stop propagation by choosing a stable value. A `select` after an executed
+division by zero cannot repair that immediate UB. Qualification must establish
+that executed operations avoid immediate UB and that undef/poison cannot reach
+uses requiring a defined value, such as branch conditions or memory addresses,
+without valid containment. Containment in IR still needs a source-backed
+architectural definedness policy. [L-UB] [L-LANGREF]
 
 ## 3. Representative lowering paths
 

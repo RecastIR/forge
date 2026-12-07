@@ -9,6 +9,7 @@ import itertools
 import json
 from pathlib import Path
 import platform
+import re
 import struct
 import subprocess
 import sys
@@ -149,6 +150,19 @@ def validate_receipt(receipt, check_sources=True, allow_dirty=False):
     for identity in receipt["code"].values():
         data = bytes.fromhex(identity["hex"])
         require(data and identity["sha256"] == sha256(data), "instruction-byte identity mismatch")
+    if "container_profile" in receipt:
+        require(receipt["container_profile"] == "exe-forge-dll-reference" and
+                receipt["mode"] in ("darwin", "windows-reference"), "unknown pilot container profile")
+        other = "reference_image_sha256" if receipt["mode"] == "darwin" else "forge_image_sha256"
+        require(all(isinstance(receipt.get(field), str) and
+                    re.fullmatch(r"[0-9a-f]{64}", receipt[field])
+                    for field in ("image_sha256", other)), "missing paired-container image identity")
+        if receipt["mode"] == "darwin":
+            reference_code = receipt.get("reference_code", {})
+            require(set(reference_code) == set(FUNCTIONS), "incomplete reference DLL byte identity")
+            require(all(reference_code[name]["hex"] == receipt["code"][name]["hex"] and
+                        reference_code[name]["sha256"] == receipt["code"][name]["sha256"]
+                        for name in FUNCTIONS), "EXE/DLL instruction-byte mismatch")
     runs = receipt.get("runs", {})
     require(receipt.get("mode") in ("linux-reference", "windows-reference", "darwin"), "unknown execution mode")
     required = {"linux-reference": ["native-linux-x64"], "windows-reference": ["native-windows-x64"],
@@ -330,28 +344,49 @@ def capture(args):
                                               "llvm": version, "host": receipt["host"]}
             assembly = output / "coff.s"
             assembly.write_text(".set COFF, 1\n" + (HERE / "pilot.s").read_text())
-            obj, image = output / "pilot.obj", output / "pilot.dll"
+            obj, image = output / "pilot.obj", output / "pilot.exe"
+            reference_image = output / "pilot.dll"
             run("assemble-pe", [llvm / "llvm-mc", "-triple=x86_64-pc-windows-msvc", "-filetype=obj", assembly, "-o", obj])
-            run("link-pe", [llvm / "lld-link", "/threads:1", "/dll", "/noentry", "/nodefaultlib", "/timestamp:0",
-                            *["/export:" + name for name in FUNCTIONS], "/out:" + str(image), obj])
+            exports_flags = ["/export:" + name for name in FUNCTIONS]
+            common_link = [llvm / "lld-link", "/threads:1", "/nodefaultlib", "/timestamp:0", *exports_flags]
+            run("link-forge-exe", [*common_link, "/entry:cpuq_add8", "/subsystem:console", "/out:" + str(image), obj])
+            run("link-reference-dll", [*common_link, "/dll", "/noentry", "/out:" + str(reference_image), obj])
+            receipt["container_profile"] = "exe-forge-dll-reference"
             receipt["image_sha256"] = sha256(image.read_bytes())
-            inspection = json.loads(run("inspect-pe", [args.forge, "inspect", image, "--format", "json"]))
-            analysis = json.loads(run("analyze-pe", [args.forge, "analyze", image, "--functions", "--format", "json"]))
-            exports = {name: int(entry["rva"], 16) for entry in inspection["modules"][0]["exports"] for name in entry["names"]}
-            require(set(exports) == set(FUNCTIONS), "PE export set differs from the seven original probes")
+            receipt["reference_image_sha256"] = sha256(reference_image.read_bytes())
+
+            def image_code(selected, label):
+                inspection = json.loads(run("inspect-" + label, [args.forge, "inspect", selected, "--format", "json"]))
+                analysis = json.loads(run("analyze-" + label, [args.forge, "analyze", selected, "--functions", "--format", "json"]))
+                exports = {name: int(entry["rva"], 16) for entry in inspection["modules"][0]["exports"] for name in entry["names"]}
+                require(set(exports) == set(FUNCTIONS), "PE export set differs from the seven original probes")
+                bodies = {}
+                raw = selected.read_bytes()
+                layout = Layout(raw)
+                for name, rva in exports.items():
+                    matches = [row for row in analysis["functions"] if int(row["start_rva"], 16) == rva]
+                    require(len(matches) == 1 and matches[0]["liftable"] is True,
+                            f"{name} lacks a structurally eligible function record in {label}")
+                    end = int(matches[0]["end_rva"], 16)
+                    require(end > rva, "invalid selected function extent")
+                    offset = layout.file_offset(rva)
+                    data = raw[offset:offset + end - rva]
+                    require(len(data) == end - rva, "incomplete selected function bytes")
+                    bodies[name] = {"rva": rva, "end_rva": end, "hex": data.hex(), "sha256": sha256(data)}
+                return bodies
+
+            receipt["code"] = image_code(image, "forge-exe")
+            receipt["reference_code"] = image_code(reference_image, "reference-dll")
+            require(all(receipt["code"][name]["hex"] == receipt["reference_code"][name]["hex"]
+                        for name in FUNCTIONS), "EXE and DLL contain different instruction bodies")
             run("host-cxx-version", ["xcrun", "clang++", "--version"])
             run("host-sdk-version", ["xcrun", "--sdk", "macosx", "--show-sdk-version"])
             harness = output / "harness.o"
             run("compile-target-harness", ["xcrun", "clang++", "-std=c++20", "-O2", "-c",
                                            ROOT / "tests/support/native_harness.cpp", "-o", harness])
             for case in receipt["catalog"]:
-                name, rva = case["name"], exports[case["name"]]
-                matches = [row for row in analysis["functions"] if int(row["start_rva"], 16) == rva]
-                require(len(matches) == 1 and matches[0]["liftable"] is True, f"{name} not admitted by analysis")
-                end = int(matches[0]["end_rva"], 16)
-                offset = Layout(image.read_bytes()).file_offset(rva)
-                data = image.read_bytes()[offset:offset + end - rva]
-                receipt["code"][name] = {"rva": rva, "end_rva": end, "hex": data.hex(), "sha256": sha256(data)}
+                name = case["name"]
+                rva = receipt["code"][name]["rva"]
                 ir = output / (name + ".ll")
                 run(f"lift/{name}", [args.forge, "lift", image, "--rva", hex(rva), "--signature", "i64(i64,i64)", "--output", ir])
                 begin = time.monotonic()
@@ -363,7 +398,7 @@ def capture(args):
                     run(f"link/{variant}/{name}", ["xcrun", "clang++", harness, native_obj, "-o", exe])
                     observe(variant, case, [exe])
             run_unicorn(receipt, image)
-            receipt["unavailable"] = {"native-windows-x64": "captured separately from the same PE DLL"}
+            receipt["unavailable"] = {"native-windows-x64": "captured separately from the byte-identical sibling DLL"}
         else:
             require(platform.system() == "Windows" and platform.machine().lower() in ("amd64", "x86_64"), "requires Windows x64")
             require(args.image and args.input_receipt, "--image and --input-receipt required")
@@ -371,10 +406,19 @@ def capture(args):
             validate_receipt(source)
             require(source["mode"] == "darwin", "Windows must observe the Forge-tested PE")
             require(source["source_files"] == receipt["source_files"], "cross-platform source mismatch")
-            require(sha256(args.image.read_bytes()) == source["image_sha256"], "stale PE image")
-            receipt["image_sha256"] = source["image_sha256"]
+            paired = source.get("container_profile") == "exe-forge-dll-reference"
+            reference_hash = source["reference_image_sha256"] if paired else source["image_sha256"]
+            require(sha256(args.image.read_bytes()) == reference_hash, "stale native reference PE image")
+            receipt["image_sha256"] = reference_hash
             receipt["forge_receipt_sha256"] = sha256(args.input_receipt.read_bytes())
-            receipt["code"] = source["code"]
+            if paired:
+                receipt["container_profile"] = source["container_profile"]
+                receipt["forge_image_sha256"] = source["image_sha256"]
+                receipt["code"] = source["reference_code"]
+                require(all(receipt["code"][name]["hex"] == source["code"][name]["hex"]
+                            for name in FUNCTIONS), "native reference bodies differ from Forge input")
+            else:
+                receipt["code"] = source["code"]
             for identity in receipt["code"].values():
                 offset = Layout(args.image.read_bytes()).file_offset(identity["rva"])
                 require(args.image.read_bytes()[offset:offset + len(bytes.fromhex(identity["hex"]))].hex() == identity["hex"], "PE byte identity mismatch")

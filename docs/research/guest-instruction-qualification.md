@@ -449,13 +449,23 @@ counts, negative controls and measurements. It exercises five semantic
 categories: arithmetic with defined flags, partial-register aliases, masked
 shift counts, flag-dependent sequences and a bounded stack memory effect.
 
-Admission is an observed stage on the actual target path, not inferred from a
-mnemonic count. Unsupported or failed specimens remain recorded rather than
-being implemented or removed to complete the pilot. The observation projection
+The target capture checks admission on the actual Forge path; a source selector
+or mnemonic count supplies only an expectation until that stage runs.
+Unsupported or failed specimens remain recorded rather than being implemented
+or removed to complete the pilot. The observation projection
 is deliberately bounded: it does not establish full GPR capture, every memory
 event, native fault delivery, callbacks, instruction restart, FP/SIMD or another
 guest ISA. Existing EXEC.2a evidence supplies a separately identified precedent
 for terminal partial effects, not new pilot execution of those cases.
+
+The initial hosted producer exposed a concrete admission distinction: its
+functions were structurally marked liftable, but `forge lift` rejected the DLL
+container before instruction execution. The retained Darwin and dependent
+Windows attempts contain zero semantic observations. The corrected test producer
+uses an EXE for Forge and a sibling DLL for Windows, requires identical function
+bytes and records both image identities. This changes the specimen container,
+not production support. The [attempt record](guest-instruction-qualification/README.md#attempt-record)
+retains the failure and distinguishes it from subsequent execution evidence.
 
 The experiment records reference execution, translation, baseline/O2 native
 compilation and execution, total capture duration and retained evidence size
@@ -465,12 +475,17 @@ CI provisioning unless stated. They do not predict a whole-ISA campaign or large
 application compilation; BUILD consumes stage measurements with their workload,
 toolchain and caching conditions intact.
 
-Required sensitivity controls corrupt arithmetic, defined flags, register
-preservation and the observed memory projection; attempt to remove a required
-defined bit from comparison; omit/skip execution; and substitute stale inputs or
-reference identities. Reused standard negative tests remain distinct from pilot
-controls. A comparator control demonstrates detection of a corrupted observation
-or binding, not an intentionally introduced production miscompilation.
+The implemented sensitivity controls corrupt arithmetic, defined flags, register
+preservation and the observed memory projection; change the fixed flag-observation
+declaration; omit/skip execution; and substitute stale inputs or reference
+identities. Changing the declaration is rejected against the fixed case policy.
+The pilot compares every returned bit exactly and applies no result mask, so
+this control does not qualify an arbitrary architectural mask engine. A future
+comparator that applies masks must separately demonstrate rejection of a mask
+that suppresses a defined mismatch under the input-dependent policy in §6.
+Reused standard negative tests remain distinct from pilot controls. A comparator
+control demonstrates detection of a corrupted observation or binding, not an
+intentionally introduced production miscompilation.
 
 ## 11. Incremental integration and multi-ISA boundaries
 
@@ -497,6 +512,16 @@ forms retain their current restrictions and visible evidence debt; no automatic
 claim of retrospective certification follows from grandfathering them.
 [F-CPU0] [F-DESIGN] [F-COVERAGE]
 
+For example, the [pilot's `cpuq_add8`](guest-instruction-qualification/pilot.s)
+can supply evidence for the byte result and
+six defined arithmetic flags of its exact ADD sequence. It does not observe the
+upper bits of RCX after ADD, every unaffected register, or every byte-register
+encoding. The separate MOV alias probes do not establish ADD's preservation
+effects by association. A support PR claiming the complete ADD-byte form must
+associate those remaining obligations with suitable cases or leave them visibly
+unqualified. The form record names the obligation; its case record names the
+specific bytes, inputs, reference and configuration that establish it.
+
 ### 11.2. Execution tiers
 
 | Tier | Proposed contents | Gate and cost policy |
@@ -507,11 +532,11 @@ claim of retrospective certification follows from grandfathering them.
 | Extended randomized | Seeded campaigns on admitted forms, rotating larger corpora and optional second references | Opt-in until proven affordable and reliable; never substitute volume for the standard finite gate |
 | Requalification | Affected semantic helpers/forms and relevant target/reference configurations after source, profile or toolchain changes | Source applicability is a trigger/filter, not proof of semantic equivalence; retain historical failures and runs |
 
-The pilot's measured costs support bounded batching, not a claimed universal
-per-case cost or unmeasured CI budget. Follow-up implementation must set concrete
-budgets from representative runs and preserve cold-build/provisioning versus
-steady-state execution distinctions. Existing CTest identities and regression
-receipts remain authoritative. [F-CI] [F-EVIDENCE]
+Use the measured pilot stages to size bounded batches; no universal per-case
+cost or whole-suite CI budget is established. Follow-up implementation must set
+concrete budgets from representative target runs and preserve cold-build/
+provisioning versus steady-state execution distinctions. Existing CTest
+identities and regression receipts remain authoritative. [F-CI] [F-EVIDENCE]
 
 Historical integrity, source applicability and current qualification remain three
 different operations. Reuse `evidence_revisions.History`, observations and source
@@ -548,7 +573,7 @@ reusing orchestration does not remove those semantic costs or prove zero overhea
 | **CPU-QD1 — Form identity/denominator** | Reject mnemonic/opcode percentages and an impractical all-encoding enumeration. Use a bounded architectural form/restriction inventory and exact per-PR obligation/case matrices | Support audit and CPU-D9. Unknown cross-products remain visible; split categories when an encoding/context changes semantics or evidence |
 | **CPU-QD2 — Observation model** | Reject a second full execution-state ABI. Use claim-specific immutable projections at declared boundaries through existing harnesses/private observers | EXEC.2a and coverage matrix. Full context, fault PC or retry state requires CPU.2/EXEC work before that claim |
 | **CPU-QD3 — References** | Prefer specification + independent arithmetic/Unicorn for bounded pure behavior and native Windows for platform claims; use another reference on disagreement | Pinned references and existing AF discrepancy. No universal oracle; reconsider CPU model/extension support and correlated implementations |
-| **CPU-QD4 — Definedness** | Require source-backed input-dependent masks/relations reviewed independently of outputs; preserve raw excluded bits | Intel instruction rules and mask sensitivity control. Revisit with FP, implementation-defined profiles or nondeterministic forms |
+| **CPU-QD4 — Definedness** | Require source-backed input-dependent masks/relations reviewed independently of outputs; preserve raw excluded bits | Intel instruction rules and pilot declaration-mutation control; an arbitrary result-mask engine is not exercised. Revisit with FP, implementation-defined profiles or nondeterministic forms |
 | **CPU-QD5 — Instruction/sequence** | Keep direct arithmetic/flag tests and short dependency/transition sequences; neither alone is sufficient | Existing arithmetic, branch, spill, call and EXEC fixtures. Expand sequences only for a concrete new obligation or reproduced defect |
 | **CPU-QD6 — Generation** | Begin with original boundary cases plus small seeded valid-input sets. Defer a general fuzzer/generator | Existing native vectors and bounded pilot. Reconsider when accepted-form modeling and failure volume justify automation |
 | **CPU-QD7 — LLVM** | Qualify guest rules, IR validity and native preservation separately; retain baseline/O2 evidence and exact codegen flags | LLVM audit, native drivers and EXEC instrumentation. Requalify on toolchain/pass/attribute/helper-effect changes |

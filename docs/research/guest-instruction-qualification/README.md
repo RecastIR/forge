@@ -29,6 +29,17 @@ coverage. Memory is a local stack slot initialized by the function before read.
 Its offset avoids the return slot and its stack allocation is restored before
 RET. No guest pointer is passed to a native host API.
 
+The ADD observation sequence also requires **LAHF support in 64-bit mode**.
+Architecturally this is the `LAHF_SAHF_64` capability at
+`CPUID.80000001H:ECX[0]`, with that extended leaf available, rather than an
+unconditional consequence of selecting x86-64 mode. See the Intel SDM's
+CPUID extended-feature table and LAHF entry. The bounded producer executes LAHF
+but does not capture CPUID or implement guest feature advertisement. A completed
+reference run observes effective execution on that reference; it does not
+establish the reference's advertised feature contract or general x64
+portability. An unavailable instruction fails execution instead of becoming a
+successful comparison. CPU.1 owns the broader feature-profile question.
+
 ### Admission versus execution
 
 The initial source audit finds these exact selectors in the existing admitted
@@ -38,8 +49,8 @@ MOV16mr and MOV64rm. Their supporting selector/proof paths and existing tests
 are recorded in [the support inventory](support-inventory.md). This establishes
 an **admission expectation**, not execution evidence for these new bytes.
 
-The Darwin capture must inspect and analyze each exact PE export, require one
-liftable function record, successfully lift with `--signature i64(i64,i64)`, and
+The Darwin capture must inspect and analyze each exact executable export, require
+one structurally liftable function record, successfully lift with `--signature i64(i64,i64)`, and
 run both emitted variants. A failed analysis, lift, compile or invocation is
 retained as a failure; the driver never widens admission to make the pilot pass.
 A Linux-only run establishes neither Forge admission nor translated behavior.
@@ -102,8 +113,12 @@ Windows loader, ABI transitions, Windows faults or Darwin code generation.
 The receipt retains exact body bytes so cross-platform byte identity can be
 checked rather than assumed.
 
-On Darwin, LLVM **23.1.5** emits one no-import Windows DLL with the seven exports.
-Forge analyzes and lifts those bytes; existing `opt` verification/optimization,
+On Darwin, LLVM **23.1.5** assembles the probes once, then links a no-import
+Windows executable for Forge/Unicorn and a sibling no-entry DLL for the native
+Windows reference. Both contain the seven exports. Before any lift, the driver
+records both full-image hashes and both RVA/extent maps and requires all seven
+function bodies to be byte-identical. Forge analyzes and lifts the EXE bodies;
+existing `opt` verification/optimization,
 `llc` and the host linker produce separate baseline and O2 programs. This is
 LLVM IR optimization qualification; the independent host harness is built with
 `-O2` in both variants and is not what defines their distinction. The driver
@@ -111,20 +126,60 @@ binds the Forge hash to the existing native Dev producer receipt and its source
 revision, records tool hashes, generated IR/object/executable hashes and each stage's
 time. It does not retarget guest x64 instructions into an x64 Forge backend.
 
-Unicorn uses the same PE bytes, one new VM per input, a bounded stack, known
+Unicorn uses the same EXE bytes as Forge, one new VM per input, a bounded stack, known
 initial GPR sentinels, RCX/RDX inputs and RFLAGS=2. Every run must reach the
 sentinel return address with RSP restored and consume at most 100 instructions.
 Only the declared scalar projection is compared; the extra RIP/RSP checks prove
 completion of that sequence. Missing Unicorn is an explicit unavailable result,
 never an emulator pass.
 
-The Windows mode loads **the exact Forge-tested DLL** in a short-lived Python
-worker per probe. It checks the input receipt, source identities, DLL hash and
-all byte slices, invokes the x64 exports through `ctypes`, and observes the same
-pair streams. The worker writes explicit LF bytes, and subprocess streams are captured as bytes
-without universal-newline conversion. The worker has a 45-second deadline; any crash, timeout, missing
-output, incorrect exit or stderr fails the capture. This supplies native Windows
+The Windows mode loads the sibling DLL in a short-lived Python worker per
+probe. It checks the exact Darwin receipt, source identities, the separately
+recorded DLL hash and every byte slice against the Forge-tested EXE bodies,
+invokes the x64 exports through `ctypes`, and observes the same
+pair streams. The worker writes explicit LF bytes, and subprocess streams are captured as
+bytes without universal-newline conversion. The worker has a 45-second deadline;
+any crash, timeout, missing output, incorrect exit or stderr fails the capture. This supplies native Windows
 x64 CPU observations but does not test exceptions or Windows services.
+
+The current research driver stops at the first failed required target stage.
+Windows capture also requires a completed Darwin receipt. If Forge analysis,
+lowering, baseline or O2 execution fails early, the retained DLL and command
+records remain available, but the automatic Windows mode rejects that receipt
+before reference execution. The first producer also collected byte identities
+during the lift loop, leaving an incomplete inventory on early failure; the
+corrected producer records all seven bodies in both containers before lifting.
+This is a pilot orchestration limitation, not evidence that the reference failed
+or that the unrun reference agreed with Forge. Independently replay the retained
+bytes for diagnosis, preserving a separate observation record. A bounded
+follow-up should permit an independent Windows reference observation after a
+target failure using the already collected input/byte provenance. That further
+orchestration extension is not implemented here.
+
+## Attempt record
+
+The first hosted attempt used a DLL as the Forge input. At producer
+`e8113be1976e1c7d8cfe1f3f7441ebb516381307`, assembly, linking, inspection and
+analysis succeeded, but the first actual lift returned
+`LIFT_ERROR: 0x1000: DLL lifting is unsupported`. This is the existing container
+admission restriction in `compiler/src/lift/recovery.cpp`, not an arithmetic
+mismatch or a newly established production defect. A structured `liftable` record
+alone did not establish final CLI admission.
+
+The [Darwin failure receipt](evidence/darwin-dll-rejected.json) retains the exact
+failure and 5.542-second attempt. It has **zero** Forge baseline, Forge O2 or
+Unicorn observations. The [Windows failure receipt](evidence/windows-prerequisite-rejected.json)
+retains the subsequent 2.078-second prerequisite rejection, with **zero** Windows
+observations. Neither attempt ran its ten semantic-comparator controls. Both
+came from [workflow run 47941290391](https://github.com/RecastIR/forge/actions/runs/47941290391).
+The [ledger](captures.json) binds their raw bytes and archive provenance.
+
+The corrected producer links an admitted executable container for Forge and a
+sibling DLL for Windows from the same original object, checks every function's
+byte equality, and records their separate image identities. `pilot.s`, the input
+vectors and expected formulas are unchanged. Production DLL admission remains
+unchanged. A subsequent completed capture, rather than this correction alone,
+is required to establish target execution.
 
 ## Reproduction
 
@@ -149,7 +204,7 @@ python3 -B docs/research/guest-instruction-qualification/pilot.py capture \
   --expected-revision "$(git rev-parse HEAD)" --output build/tmp/cpu3a-darwin
 ```
 
-Copy that capture's `pilot.dll` and `receipt.json` together to Windows x64 and
+Copy that capture's sibling `pilot.dll` and `receipt.json` together to Windows x64 and
 use the same committed producer sources. From PowerShell:
 
 ```powershell
@@ -159,20 +214,60 @@ python -B docs/research/guest-instruction-qualification/pilot.py capture `
   --output cpu3a-windows
 ```
 
-Reopen any retained receipt against its recorded commit, independent of current
-working files (the recorded commit must exist locally):
+Use the verifier from the receipt's **recorded producer revision** to reopen
+historical evidence; that commit and its ancestors must exist locally. Historical
+source checks read the recorded Git objects, not today's production files:
 
 ```sh
 python3 -B docs/research/guest-instruction-qualification/pilot.py verify path/to/receipt.json
 ```
 
+This verifier deliberately implements one fixed v1 pilot contract: it compares
+the stored catalog, baseline and source-scope declarations with the executing
+verifier's definitions. It is not a generic verifier for future changed pilot
+contracts. Preserve and execute the recorded verifier when those definitions
+change; do not reinterpret an old receipt under a new case catalog.
+
 Add `--require-current-sources` for a separate current-source applicability check.
-A changed current tree does not invalidate historical integrity. A missing recorded
-commit or shallow ancestry is incomplete evidence (exit 2), not a pass or a
-contradiction. Use a full-history checkout for hosted captures.
+A changed production tree does not invalidate historical integrity. A missing
+recorded commit or shallow ancestry is incomplete evidence (exit 2), not a pass
+or a contradiction. Use a full-history checkout for hosted captures.
 
 The main report and retained capture ledger state which of these environments
 actually ran. A recipe alone is not a successful experiment.
+
+### Retained evidence and history
+
+The [capture ledger](captures.json) names each retained receipt, its exact digest,
+outcome and producer revision. Hosted entries additionally identify the workflow
+run, attempt, job, artifact and archive digest. The hosted producer's actual PR
+merge checkout is retained in this research branch's ancestry; it is distinct
+from both the PR head that triggered the run and the audited main revision.
+Fetch the research history if a recorded commit is absent locally:
+
+```sh
+git fetch origin refs/pull/65/head:refs/remotes/origin/cpu3a-evidence
+python3 -B docs/research/guest-instruction-qualification/validate_evidence.py
+python3 -B docs/research/guest-instruction-qualification/inventory.py
+python3 -B docs/research/guest-instruction-qualification/validate_sources.py
+```
+
+The evidence reader checks exact receipt bytes and source identities, reruns the
+ten controls for each completed capture, keeps every backend outcome separate,
+and cross-binds Windows to the exact Darwin receipt, sibling DLL and identical
+Forge input bodies. It also reports
+whether the Linux and PE function bytes are identical. A failed capture retains
+its diagnosis and partial observations without promoting them to a completed
+qualification. Workflow metadata is recorded provenance, not a cryptographic
+attestation of execution. The original receipts and raw streams remain the
+authority for the bounded observations.
+
+Generated objects, DLLs and executables are identified in the receipts and can
+be regenerated with the recorded tools and commands. Their hosted archives have
+finite retention; they are not described as permanently retained binaries.
+Historical receipt integrity and current production-source applicability are
+reported separately. Neither establishes applicability to an unrecorded host,
+toolchain, feature profile or observation claim.
 
 ## Failure detection, evidence and costs
 
@@ -180,15 +275,19 @@ Each completed capture is validated before publication, then ten independent
 mutations must fail: arithmetic result, defined flag, untouched parent register
 bits, memory readback, declared flag mask, a missing probe, a skipped probe,
 stale case digest, stale reference identity and stale producer identity. The
-flag-mask control changes the declaration and is rejected against the fixed
-case policy; because scalar outputs are compared exactly, the comparator has
-no facility to mask a mismatching defined result bit. These controls validate
-this bounded projection mechanism, not a future arbitrary state-mask engine.
+control named `incorrect-definedness-mask` changes the declaration and is
+rejected against the fixed case policy. It is a **policy-integrity check**;
+it does not exercise mask application. Scalar outputs are compared exactly,
+so this comparator has no facility to mask a mismatching defined result bit.
+These controls validate the bounded projection mechanism. A future full-state
+comparator that applies definedness masks still needs an actual mask-application
+negative control; this experiment supplies no result for that unimplemented
+mechanism.
 
 The receipt retains input vectors, expected and actual exact streams, original
-body bytes, source commit and file digests, compiler/runtime/cmake/tests/CLI/build Git object
-identities, reference/tool identities, execution
-outcomes, commands, limits and timings. It distinguishes target baseline/O2 and
+body bytes, source commit and file digests, compiler/runtime/cmake/tests/CLI/build
+Git object identities, reference/tool identities, execution outcomes, commands,
+limits and timings. It distinguishes target baseline/O2 and
 reference producers. Generated artifacts are either retained with the capture
 or identified by content hashes and complete reproduction commands. Raw case
 streams are inside the receipt even when executable artifacts are omitted from

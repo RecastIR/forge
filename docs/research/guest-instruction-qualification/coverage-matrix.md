@@ -12,9 +12,10 @@ At this revision, `tests/differential/manifests/` contains **82 manifest files**
 `cases.json` contains **66 definitions: 64 enabled and two explicitly blocked**.
 The reviewed `coverage-baseline.json` contains **128 required rows**, the 64
 enabled definitions in both Debug and Release. Every enabled row requires
-separate `baseline` and `o2` native variants. There are **26 mandatory native
-negative-test methods**. These are fixture/configuration and infrastructure
-counts, not instruction-form counts or a certification percentage.
+separate `baseline` and `o2` native variants. There are **26 mandatory methods
+in the native negative-test stage**, including its successful control cases.
+These are fixture/configuration and infrastructure counts, not instruction-form
+counts, 26 injected miscompilations or a certification percentage.
 [F-CASES] [F-BASELINE] [F-COVERAGE] [F-NEGATIVE]
 
 The coverage gate requires the enabled set to equal the reviewed baseline. It
@@ -45,7 +46,7 @@ print('definitions:', len(cases))
 print('enabled:', sum('blocked_reason' not in case for case in cases))
 print('blocked:', sum('blocked_reason' in case for case in cases))
 print('required rows:', len(rows), dict(collections.Counter(row['config'] for row in rows)))
-print('mandatory native negative tests:', sum(isinstance(node, ast.FunctionDef)
+print('mandatory methods in native negative-test stage:', sum(isinstance(node, ast.FunctionDef)
       and node.name.startswith('test_') for node in suite.body))
 PY
 ```
