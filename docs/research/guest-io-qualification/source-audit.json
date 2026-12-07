@@ -1,0 +1,186 @@
+{
+  "baseline": "2f27727a35f56a1d9977e38c3af7a4a58bffe594",
+  "scope": "Source inspection, not execution qualification",
+  "files": [
+    {
+      "path": "compiler/src/lift/lift.cpp",
+      "git_blob_sha": "4b82fa7807fba28d8836cf6970e04013763083c9",
+      "sha256": "1e6c32db2991f2e73dcb570787b6aa8dff64f636fa60f1937b068e280e54959c"
+    },
+    {
+      "path": "docs/guest-memory-architecture.md",
+      "git_blob_sha": "4ca74e4a7060fb4c67734c32a37533d255685398",
+      "sha256": "60689064d5c93288450b4ea8e577fc9747e7954deb6a566b4b7dbbdd931a4a4b"
+    },
+    {
+      "path": "docs/research/concurrent-guest-execution-research.md",
+      "git_blob_sha": "f7228b42e224c1f6cfe3341960fec1cd39bdf4f0",
+      "sha256": "d880c155a8aa4c9456824bead30ab750b45be69ed162684f9ba6c439dc47c81c"
+    },
+    {
+      "path": "docs/research/guest-execution-state-research.md",
+      "git_blob_sha": "9a5bd45ee964bbc223a73c35d2855fef33c0c813",
+      "sha256": "0253a54c3a09b3052ff3573019f610aa9eb0b4d98c19cd3f9b0ead90175d6467"
+    },
+    {
+      "path": "docs/research/guest-resource-architecture.md",
+      "git_blob_sha": "6f7d12ec509425a2883bddf0b11b9c4fd0f0bc16",
+      "sha256": "7f6a642596410bed032810f00f1b700fcb0ef448105c01bd521ef0e32eef959b"
+    },
+    {
+      "path": "docs/research/managed-fault-effect-qualification.md",
+      "git_blob_sha": "a09a9531319b4612f3f33ef1d74b90c43384de99",
+      "sha256": "41d90dbaf4682706255b28ff217a8f0333db5bf880f356f63f0ec3cdc3cb9d0d"
+    },
+    {
+      "path": "docs/runtime-architecture.md",
+      "git_blob_sha": "67d48d1349834aaa5bbfdc057398d84ea6592b65",
+      "sha256": "3a7e147a22a4fa1f00dea64dda6b41549b709871d36619c2be061a2b5d0a58c9"
+    },
+    {
+      "path": "docs/runtime-provider-architecture.md",
+      "git_blob_sha": "a47f6371cf8d682fb406e49fb6416bb3aec21d49",
+      "sha256": "d7d5e0e5e51078fbcbbf119cacce3ad4671603546518b72cd112f5849c2ab43c"
+    },
+    {
+      "path": "runtime/include/forge/service_memory.h",
+      "git_blob_sha": "172657be4ed248357e9d2e6836115ee3f5afbb95",
+      "sha256": "ac03f079b8253bf0c8e146616a47b43641dac080176108c77c6660c5efd33384"
+    },
+    {
+      "path": "runtime/include/forge/service_signature.h",
+      "git_blob_sha": "0292e45a688ed95833de1e783a19c4f488b1fd84",
+      "sha256": "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1"
+    },
+    {
+      "path": "runtime/src/compat/crt/fatal.cpp",
+      "git_blob_sha": "db972a53bd1045457d5d1642531213c6fe0e5a72",
+      "sha256": "5a4579bd1ebb46767eff2dd5bbb2c0ba4061271ac165ce3b46a66d4a160c1aa6"
+    },
+    {
+      "path": "runtime/src/compat/crt/standard_streams.cpp",
+      "git_blob_sha": "c3367d7303538b0069240e645b918c721aded660",
+      "sha256": "fe6965c7de40cbf370a58ea94e811310026e0a9a22b4394f37d0194e245a281b"
+    },
+    {
+      "path": "runtime/src/compat/crt/termination.cpp",
+      "git_blob_sha": "24bb1d29360d22e02cccab79312243a5b1af77a7",
+      "sha256": "754c0919bdaeb67556563814c9a3be5bf07ca1c7b22eff1596ba4890ddbf56e6"
+    },
+    {
+      "path": "runtime/src/compat/process_state.h",
+      "git_blob_sha": "1af8bed3b1daa351319138c5f582c9dfe0dfa620",
+      "sha256": "b70e46f3dd8bd012b9a917ef981cdf2f7e1490fe74f3920406d39c497048b9f4"
+    },
+    {
+      "path": "runtime/src/compat/win32/console.cpp",
+      "git_blob_sha": "eaf66aedb6f1efb99bd23340f8538165e2234d4f",
+      "sha256": "76ab543dffa2cfe4fba7d517be8b066b42201e6c3a71400f506c6f2b36d5afaf"
+    },
+    {
+      "path": "runtime/src/compat/win32/critical_section.cpp",
+      "git_blob_sha": "50f98064c7d32d8ea8ac3f834075f02f4cd5ec1f",
+      "sha256": "ad23c1e5325ad13996369bee7172b50f17c8faf3979843dcc198050f1eb66ccc"
+    },
+    {
+      "path": "runtime/src/compat/win32/services.cpp",
+      "git_blob_sha": "1a70d8d568a4bbe5066a478e09d9ad0c7a5c55e3",
+      "sha256": "08a533c0e2bbec9a6e80e5f55a933777646dcec66c7f745e2b824d31641f79cd"
+    },
+    {
+      "path": "runtime/src/compat/win32/standard_handles.cpp",
+      "git_blob_sha": "fc49c6756d8543d7a8b8c090616dd76f3a1e3a83",
+      "sha256": "201e3cb043ef66aac3e1538312c09a6af8cb8a94e1ea7b31de2ddfcc191dbeaa"
+    },
+    {
+      "path": "runtime/src/core/address_space.cpp",
+      "git_blob_sha": "d8061073902624537346837e3956ffdc33578d85",
+      "sha256": "edd575a516f9be9ca805448c0d70c4521f66082f432828142aa5135e6220accc"
+    },
+    {
+      "path": "runtime/src/core/address_space.h",
+      "git_blob_sha": "2375e8b3d76f4907b062c488a3c0b81a5daf4054",
+      "sha256": "1735b73cd9f810c576d4a12becebffe3877b38612e103b47aa792269aedea6af"
+    },
+    {
+      "path": "runtime/src/core/guest_memory.cpp",
+      "git_blob_sha": "5de0e6ee59cf8d3750077cd194faa251cd07353f",
+      "sha256": "45de0c98e420cddf16572a5e821c4818c13cb5d5a53f933e7592247fd3d726e9"
+    },
+    {
+      "path": "runtime/src/core/instance.h",
+      "git_blob_sha": "cad37e9ba0ba0781f72bcf5320edd9cf9adfcc94",
+      "sha256": "cd6a669d8ea1c49c55dfd475f746a844990f2b6b41ce1a25ee1bd87993d85ca3"
+    },
+    {
+      "path": "runtime/src/core/process.cpp",
+      "git_blob_sha": "d929f6b7e3d1d0656ef12c9cc1da7b723d2906b5",
+      "sha256": "2256cfb35380fd7a4757ec7f5b14a24e30e2a71fe831bd99aeb63822060ad53b"
+    },
+    {
+      "path": "runtime/src/core/process_image.h",
+      "git_blob_sha": "abdcc200185c9a84822ad84bf14d8f3cd5bf0cb4",
+      "sha256": "b9786087ef40ab8f84585a424be5fab8a18c7907a394024be04bf718d9fb0010"
+    },
+    {
+      "path": "runtime/src/core/registration.cpp",
+      "git_blob_sha": "d9cff663ef85c2ae3ae6f96b927ee71248d21c59",
+      "sha256": "eed84a3bbe5d074e802772e8a9ec25136500b69aa3e72eb72c28d38f4851228c"
+    },
+    {
+      "path": "runtime/src/managed_process.cpp",
+      "git_blob_sha": "6a5216a046324d48caf44bc69a841aa8f3df49a5",
+      "sha256": "531edcc5cb3aa69571ef7e6bd8e5dec0680955bb7ce28e9275635c12c875e863"
+    },
+    {
+      "path": "runtime/src/platform/darwin/io.cpp",
+      "git_blob_sha": "a2041b549e2950574ff1ec89cd8bee379ff19b27",
+      "sha256": "a6942e74b0358eb2b9e00bf465066ae909249761e39d856d34bdd7bf6b1b580b"
+    },
+    {
+      "path": "runtime/src/platform/darwin/wait.cpp",
+      "git_blob_sha": "b58d79d23810a008bf3013f7c83afc0d51053f59",
+      "sha256": "9591586b3a844456d3b400269fc440643633d818146df533cbcac52a78aab122"
+    },
+    {
+      "path": "tests/integration/test_service_abi.py",
+      "git_blob_sha": "05efb76c1bc708dddbe2bd33bbe77033d222e8c1",
+      "sha256": "2c3f283bdd79746927b925a6a6dd2f071b46f657da5b3182c4bfdffade8abfab"
+    },
+    {
+      "path": "tests/unit/runtime_address_space.cpp",
+      "git_blob_sha": "b588015258559788387247f6776099b8cde4e3f0",
+      "sha256": "10b9c38d73dcbac471427eb6bc8da18f939314b5a4d5ab573b4aeead56fba9f3"
+    },
+    {
+      "path": "tests/unit/runtime_console_process.cpp",
+      "git_blob_sha": "86c32e3fa8521517344efc4fb4ac50d87dcab1c8",
+      "sha256": "a278d2b4c00f5daca9f038e1c0ffe21c10b844abe9c3a88572ef82a852bc615c"
+    },
+    {
+      "path": "tests/unit/runtime_memory.cpp",
+      "git_blob_sha": "0b12ae290ed6f3710b4a98176e08d4fb8ed35342",
+      "sha256": "591eb5ccc3c481242bdc5ada077d140570f9b01c4da438933e4823e31baec7d2"
+    },
+    {
+      "path": "tests/unit/runtime_process.cpp",
+      "git_blob_sha": "2709b94b00fe44b5656d093dc3b92591a2be5cc1",
+      "sha256": "5aec10e2e72cf8bd39f54b7311da6ececf9aded756b7f8b6099bcef19e87d7f9"
+    },
+    {
+      "path": "tests/unit/runtime_process_admission.cpp",
+      "git_blob_sha": "7168c02b62ecd45614ccf0ce321c20a9875718a6",
+      "sha256": "f5467ef9301b49df86b8d03080cfc2d22e7fd8f5ef5ebeaedb027fb66b931541"
+    },
+    {
+      "path": "tests/unit/runtime_sleep_adapter.cpp",
+      "git_blob_sha": "453efd1308a1a9339bbaa9ee1e90efacd783bda6",
+      "sha256": "4fed02b6f6d7f3bafdb33e78b0fabf9f6e28780531eebb58d4f93f665b8e73d7"
+    },
+    {
+      "path": "tests/unit/runtime_write.cpp",
+      "git_blob_sha": "3152e8797cc2be18cc7cf012a5795437fe8d1fe9",
+      "sha256": "d595b5d39c339769ec404cd193213a4bed45177d4e5a61246e721bf51c9c0be4"
+    }
+  ]
+}

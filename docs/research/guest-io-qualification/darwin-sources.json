@@ -1,0 +1,165 @@
+{
+  "schema": "forge.guest-io-darwin-sources.v1",
+  "accessed_utc": "2026-12-07",
+  "scope": "Primary documentation and pinned Apple source audit, not proof that a hosted macOS kernel matches this source release.",
+  "sources": [
+    {
+      "id": "D-SRC01",
+      "kind": "pinned-primary-source",
+      "repository": "apple-oss-distributions/xnu",
+      "revision": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/kern/kern_aio.c",
+      "git_blob_sha": "951b0994f39cb92d2d9ec7efb5e3ff9469799ff5",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_aio.c",
+      "claims": "validate_aio_request limits descriptors to vnode-backed files; do_aio_cancel_locked separates queued from active work; _aio_close waits for uncancellable requests"
+    },
+    {
+      "id": "D-SRC02",
+      "kind": "pinned-primary-source",
+      "repository": "apple-oss-distributions/xnu",
+      "revision": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/sys/aio.h",
+      "git_blob_sha": "7f4feaa5ce7946591992e40cc7f2961e61108c14",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys/aio.h",
+      "claims": "Public aiocb ABI and status, cancellation, completion-consumption contracts"
+    },
+    {
+      "id": "D-SRC03",
+      "kind": "pinned-primary-source",
+      "repository": "apple-oss-distributions/xnu",
+      "revision": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/kern/kern_event.c",
+      "git_blob_sha": "ab090688b319d60951ee8148f1b4102111c16f4b",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_event.c",
+      "claims": "EVFILT_AIO maps to aio_filtops in this source revision; archived unsupported claim is not current capability proof"
+    },
+    {
+      "id": "D-SRC04",
+      "kind": "pinned-primary-source",
+      "repository": "apple-oss-distributions/libdispatch",
+      "revision": "2361ffb78a76f7ee488cd052eb0bc5c767118bf9",
+      "path": "dispatch/io.h",
+      "git_blob_sha": "b4115b8651506356538dd957d51367155e9778cd",
+      "url": "https://github.com/apple-oss-distributions/libdispatch/blob/2361ffb78a76f7ee488cd052eb0bc5c767118bf9/dispatch/io.h",
+      "claims": "Dispatch I/O descriptor control, data ownership, repeated handler invocations, final done and best-effort stop"
+    },
+    {
+      "id": "D-SRC05",
+      "kind": "pinned-primary-source",
+      "repository": "apple-oss-distributions/libdispatch",
+      "revision": "2361ffb78a76f7ee488cd052eb0bc5c767118bf9",
+      "path": "dispatch/source.h",
+      "git_blob_sha": "9fc116184a8c4a080090defa02e13f65cdc8d6d6",
+      "url": "https://github.com/apple-oss-distributions/libdispatch/blob/2361ffb78a76f7ee488cd052eb0bc5c767118bf9/dispatch/source.h",
+      "claims": "Dispatch source readiness events, asynchronous cancellation and final handler/descriptor cleanup ordering"
+    },
+    {
+      "id": "D-DOC01",
+      "kind": "primary-documentation",
+      "title": "read(2)",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/read.2.html",
+      "revision": null,
+      "claims": "Synchronous count, EOF, EAGAIN and EINTR contracts",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    },
+    {
+      "id": "D-DOC02",
+      "kind": "primary-documentation",
+      "title": "write(2)",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/write.2.html",
+      "revision": null,
+      "claims": "Partial writes, would-block and EPIPE",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    },
+    {
+      "id": "D-DOC03",
+      "kind": "primary-documentation",
+      "title": "dup(2)",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/dup.2.html",
+      "revision": null,
+      "claims": "Shared file description, flags, offset and descriptor-number replacement; archived return-value prose is not used",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    },
+    {
+      "id": "D-DOC04",
+      "kind": "primary-documentation",
+      "title": "kqueue(2)",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/kqueue.2.html",
+      "revision": null,
+      "claims": "Readiness aggregation and EVFILT_READ; historical EVFILT_AIO support sentence is contradicted by pinned source",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    },
+    {
+      "id": "D-DOC05",
+      "kind": "primary-documentation",
+      "title": "aio_read(2)",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/aio_read.2.html",
+      "revision": null,
+      "claims": "Admission separate from completion; aiocb/buffer retained and unmodified until completion",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    },
+    {
+      "id": "D-DOC06",
+      "kind": "primary-documentation",
+      "title": "aio_cancel(2)",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/aio_cancel.2.html",
+      "revision": null,
+      "claims": "AIO_ALLDONE/AIO_CANCELED/AIO_NOTCANCELED and normal cancelled-request notification",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    },
+    {
+      "id": "D-DOC07",
+      "kind": "primary-documentation",
+      "title": "aio_return(2)",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/aio_return.2.html",
+      "revision": null,
+      "claims": "Exactly one result consumption after aio_error is not EINPROGRESS",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    },
+    {
+      "id": "D-DOC08",
+      "kind": "primary-documentation",
+      "title": "Dispatch source cancellation",
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchsourceprotocol/cancel()",
+      "revision": null,
+      "claims": "Cancellation does not interrupt an executing handler; descriptor cannot close before cancellation handler",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    },
+    {
+      "id": "D-DOC09",
+      "kind": "primary-documentation",
+      "title": "dispatch_io_close",
+      "url": "https://developer.apple.com/documentation/dispatch/dispatch_io_close?language=objc",
+      "revision": null,
+      "claims": "Best-effort stop, partial result delivery, ECANCELED for interrupted operations",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    },
+    {
+      "id": "D-DOC10",
+      "kind": "primary-documentation",
+      "title": "pthread_cancel(3)",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/pthread_cancel.3.html",
+      "revision": null,
+      "claims": "Thread cancellation is a request and completion runs asynchronously",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    },
+    {
+      "id": "D-DOC11",
+      "kind": "primary-documentation",
+      "title": "close(2)",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/close.2.html",
+      "revision": null,
+      "claims": "Descriptor deletion and last-reference effects; no blanket interrupted-close retry guarantee",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    },
+    {
+      "id": "D-DOC12",
+      "kind": "primary-documentation",
+      "title": "Dispatch sources guide",
+      "url": "https://developer.apple.com/library/archive/documentation/General/Conceptual/ConcurrencyProgrammingGuide/GCDWorkQueues/GCDWorkQueues.html",
+      "revision": null,
+      "claims": "Descriptor retention, readiness callback delivery and cancellation-handler cleanup",
+      "limitation": "Mutable documentation retrieved on accessed_utc; archived manuals describe historical profiles and are reconciled against pinned source and native observations."
+    }
+  ]
+}
