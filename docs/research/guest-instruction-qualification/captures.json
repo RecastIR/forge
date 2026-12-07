@@ -1,0 +1,59 @@
+{
+  "audited_baseline": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+  "scope": "Bounded CPU.3a observations; source identity and successful scalar projections are not whole-form certification.",
+  "captures": [
+    {
+      "id": "linux-reference",
+      "path": "evidence/linux-reference.json",
+      "sha256": "7c0eb90c29862d56d38db180316e0ffd3fd01b32bd85860761b0d98fb0f0d899",
+      "mode": "linux-reference",
+      "status": "completed",
+      "source_revision": "00e0f7c5ab922405c6aa533a58b0ac733831e81f",
+      "environment_note": "Supplementary Linux x64 hardware reference, not Windows platform or Forge target evidence.",
+      "tool_versions_observed": {
+        "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+        "as": "GNU assembler (GNU Binutils for Debian) 2.44",
+        "objcopy": "GNU objcopy (GNU Binutils for Debian) 2.44",
+        "nm": "GNU nm (GNU Binutils for Debian) 2.44",
+        "git": "git version 2.56.1"
+      },
+      "retention": "Exact receipt bytes are versioned. Generated binary artifacts are identified by receipt hashes and replay commands; they are not versioned."
+    },
+    {
+      "id": "darwin-dll-rejected",
+      "path": "evidence/darwin-dll-rejected.json",
+      "sha256": "338d381ff94687bae585fdfff39dfcdc3e3d32bbe1bd7c195b4183a54fca1194",
+      "mode": "darwin",
+      "status": "failed",
+      "source_revision": "e8113be1976e1c7d8cfe1f3f7441ebb516381307",
+      "workflow": {
+        "run_id": 47941290391,
+        "attempt": 1,
+        "job_id": 147056714615,
+        "artifact_id": 16116232338,
+        "artifact_sha256": "fb46d1501dddd9a303245ef87f4ca42ed7f65cce4d348dc2a33744a5f1c8eb21",
+        "pr_head_sha": "00e0f7c5ab922405c6aa533a58b0ac733831e81f",
+        "merge_sha": "e8113be1976e1c7d8cfe1f3f7441ebb516381307"
+      },
+      "classification": "test-container admission refusal"
+    },
+    {
+      "id": "windows-prerequisite-rejected",
+      "path": "evidence/windows-prerequisite-rejected.json",
+      "sha256": "653a9469b0724ed0e11af5a38f676325beb57716b525fe121dde6d9784ab85d8",
+      "mode": "windows-reference",
+      "status": "failed",
+      "source_revision": "e8113be1976e1c7d8cfe1f3f7441ebb516381307",
+      "workflow": {
+        "run_id": 47941290391,
+        "attempt": 1,
+        "job_id": 147067703089,
+        "artifact_id": 16115784040,
+        "artifact_sha256": "d6c85bd6b2bf153acbae81a95415f11a5d602044c43550b58fd05b66c4cbe358",
+        "pr_head_sha": "00e0f7c5ab922405c6aa533a58b0ac733831e81f",
+        "merge_sha": "e8113be1976e1c7d8cfe1f3f7441ebb516381307"
+      },
+      "classification": "reference prerequisite refusal; no Windows instruction execution"
+    }
+  ]
+}

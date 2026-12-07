@@ -374,6 +374,22 @@ jobs:
           native-tools: ${{ steps.native.outputs.native_tools }}
           fixture-artifact-id: ${{ needs.windows-fixtures.outputs.fixture_artifact_id }}
 
+      # Temporary CPU.3a research capture; reuse the existing Dev allocation.
+      - name: Capture CPU.3a instruction qualification
+        if: ${{ !cancelled() && steps.native.outcome == 'success' }}
+        shell: bash
+        run: |
+          python3 -B docs/research/guest-instruction-qualification/pilot.py capture \
+            --mode darwin --forge build/dev/forge --llvm-bin "$("$LLVM_CONFIG" --bindir)" \
+            --expected-revision "$GITHUB_SHA" --output "$RUNNER_TEMP/cpu3a-darwin"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: cpu3a-darwin
+          path: ${{ runner.temp }}/cpu3a-darwin/
+          if-no-files-found: error
+          retention-days: 7
+
   legacy-windows-capture:
     needs: macos-dev
     if: ${{ !cancelled() && (needs.macos-dev.outputs.capture_requested == 'true' || needs.macos-dev.outputs.query_requested == 'true') }}
@@ -701,7 +717,12 @@ jobs:
     outputs:
       stages: ${{ toJSON(steps.verify.outputs) }}
     steps:
+      - name: Preserve exact CPU.3a producer bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           artifact-ids: ${{ needs.macos-dev.outputs.executable_inputs_artifact_id }}
@@ -716,6 +737,26 @@ jobs:
         with:
           name: amsg-observer
           path: amsg-observer
+      # Temporary original CPU.3a reference; no new runner allocation.
+      - uses: actions/download-artifact@v4
+        with:
+          name: cpu3a-darwin
+          path: cpu3a-darwin
+      - name: Capture CPU.3a native Windows x64 reference
+        shell: pwsh
+        run: |
+          python -B docs/research/guest-instruction-qualification/pilot.py capture `
+            --mode windows-reference --image cpu3a-darwin/pilot.dll `
+            --input-receipt cpu3a-darwin/receipt.json --expected-revision $env:GITHUB_SHA `
+            --output cpu3a-windows
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: cpu3a-windows
+          path: cpu3a-windows/
+          if-no-files-found: error
+          retention-days: 7
       - name: Create a fresh Windows evidence directory
         id: evidence
         shell: bash
