@@ -87,7 +87,7 @@ def main():
     require(not output.exists(), "output directory must be new; historical receipts are never overwritten")
     output.mkdir(parents=True)
     receipt = {
-        "schema": "forge.guest-resource-qualification.v1", "audited_baseline": BASELINE,
+        "schema": "forge.guest-resource-qualification.v2", "audited_baseline": BASELINE,
         "status": "incomplete", "scope": "standalone native mechanism and lifetime model; not Forge execution",
         "started_utc": datetime.now(timezone.utc).isoformat(), "commands": [],
         "expected_source_revision": args.expected_revision,
@@ -124,6 +124,7 @@ def main():
     try:
         require(platform.system().lower() == args.expect_platform, "unexpected native operating system")
         require(struct.calcsize("P") == 8, "64-bit capture interpreter required")
+        sdk_path = None
 
         if args.expect_platform == "darwin":
             require(platform.machine() == "arm64", "Darwin qualification requires native ARM64")
@@ -132,6 +133,12 @@ def main():
             receipt["host"]["page_size"] = os.sysconf("SC_PAGE_SIZE")
             run("darwin-os", ["sw_vers"])
             run("darwin-sdk", ["xcrun", "--sdk", "macosx", "--show-sdk-version"])
+            sdk_output = run("darwin-sdk-path", ["xcrun", "--sdk", "macosx", "--show-sdk-path"])
+            sdk_path = sdk_output.strip()
+            require(sdk_path and sdk_output.splitlines() == [sdk_path] and
+                    Path(sdk_path).is_absolute() and Path(sdk_path).is_dir(),
+                    "selected macOS SDK path is not an available absolute directory")
+            receipt["host"]["sdk_path"] = sdk_path
         elif args.expect_platform == "windows":
             require(platform.machine().lower() in ("amd64", "x86_64"), "x64 Windows required")
             require(not args.sanitize, "this MSVC reference profile does not claim sanitizer coverage")
@@ -192,6 +199,9 @@ def main():
                     command += ["Ws2_32.lib"]
             else:
                 flags = ["-std=c++20" if label == "model" else "-std=c11", "-Wall", "-Wextra", "-Werror", "-g"]
+
+                if args.expect_platform == "darwin":
+                    flags += ["-isysroot", sdk_path]
 
                 if label == "model":
                     flags += ["-pthread"]
