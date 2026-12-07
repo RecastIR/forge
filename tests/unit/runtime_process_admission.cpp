@@ -1,6 +1,7 @@
 #include "../../runtime/src/compat/process_state.h"
 #include "../../runtime/src/core/instance.h"
 #include "../../runtime/src/core/page_protection.h"
+#include "../support/address_space_test_access.h"
 #include <forge/msvcrt_process.h>
 #include <forge/process.h>
 #include <forge/service_signature.h>
@@ -16,13 +17,6 @@
 #include <unistd.h>
 #include <utility>
 #include <vector>
-
-namespace forge::runtime {
-    // Read-only access to private capacity, for a precondition no public record reveals.
-    struct AddressSpaceTestAccess {
-        static size_t runCapacity(const AddressSpace &space) { return space.runRecords.capacity(); }
-    };
-} // namespace forge::runtime
 
 namespace {
     thread_local bool rejectAllocations = false;

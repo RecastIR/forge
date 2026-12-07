@@ -400,7 +400,8 @@ namespace forge::runtime {
         void retire() noexcept;
 
       private:
-        // Defined only by tests: identity exhaustion, and private capacity for failure injection.
+        // Defined once, in tests/support/address_space_test_access.h, for identity exhaustion and
+        // the run capacity that failure injection depends on.
         friend struct AddressSpaceTestAccess;
 
         forge_rt_status admit(const ImagePublication &image, const StackPublication *stack);

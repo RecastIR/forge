@@ -1,5 +1,6 @@
 #include "../../runtime/src/compat/process_state.h"
 #include "../../runtime/src/core/process_image.h"
+#include "../support/address_space_test_access.h"
 #include <forge/msvcrt_process.h>
 #include <forge/process.h>
 
@@ -14,20 +15,6 @@
 #include <unistd.h>
 #include <utility>
 #include <vector>
-
-// The address space befriends this type, and only this test defines it. It reaches identity
-// exhaustion without a production operation that sets the counter.
-namespace forge::runtime {
-    struct AddressSpaceTestAccess {
-        static void leaveIdentities(AddressSpace &space, uint64_t remaining) {
-            space.lastIdentity = std::numeric_limits<uint64_t>::max() - remaining;
-        }
-
-        static void leaveBackingIdentities(AddressSpace &space, uint64_t remaining) {
-            space.lastBacking = std::numeric_limits<uint64_t>::max() - remaining;
-        }
-    };
-} // namespace forge::runtime
 
 namespace {
     using namespace forge::runtime;
