@@ -17,6 +17,13 @@
 #include <utility>
 #include <vector>
 
+namespace forge::runtime {
+    // Read-only access to private capacity, for a precondition no public record reveals.
+    struct AddressSpaceTestAccess {
+        static size_t runCapacity(const AddressSpace &space) { return space.runRecords.capacity(); }
+    };
+} // namespace forge::runtime
+
 namespace {
     thread_local bool rejectAllocations = false;
     thread_local const uint8_t *publishedCount = nullptr;
@@ -337,18 +344,18 @@ namespace {
         returnToHost(execution);
     }
 
-    void checkProtectionAllocation(void (*entry)(forge_rt_execution *), uint64_t base = imageBase) {
-        constexpr auto size = 3 * page;
+    void checkProtectionAllocation(void (*entry)(forge_rt_execution *), uint64_t base = imageBase,
+                                   uint64_t pages = 3) {
+        const auto size = pages * page;
         constexpr auto rw = FORGE_RT_READ | FORGE_RT_WRITE;
-        std::array<uint8_t, size> initial;
-        initial.fill(0xa5);
+        const std::vector<uint8_t> initial(size, 0xa5);
         const forge_rt_fragment fragment{0, size, initial.data()};
         const forge_rt_backing backing{size, nullptr, &fragment, 1};
         constexpr forge_rt_import imports[]{{"msvcrt.dll", "__getmainargs"},
                                             {"kernel32.dll", "GetStartupInfoA"},
                                             {"kernel32.dll", "GetStartupInfoW"}};
         const forge_rt_region_template row{base, size, 0, 0, rw};
-        const forge_rt_section_protection source{0, size, rw};
+        const forge_rt_section_protection source{0, static_cast<uint32_t>(size), rw};
         const forge_rt_artifact descriptor{FORGE_RT_PROTECTION_ARTIFACT_VERSION,
                                            base,
                                            size,
@@ -1145,6 +1152,98 @@ namespace {
         runMixedQuery({0, UINT64_MAX});
     }
 
+    constexpr uint64_t assignmentPages = 64;
+
+    // A protection change whose output is a stack DWORD stages no realization, so its only
+    // allocation is page-run capacity growth. The runs are driven to the capacity edge, where
+    // the next split must grow, and exactly that growth is failed.
+    void failAssignmentPreparation(forge_rt_execution *execution) {
+        using forge::runtime::AddressSpaceTestAccess;
+        using forge::runtime::PageAccess;
+        constexpr auto output = FORGE_RT_STACK_BASE + 128;
+        constexpr auto written = imageBase + (assignmentPages - 1) * page;
+        auto *instance = execution->instance;
+        const auto thread = execution->thread;
+        const auto &space = instance->addressSpace;
+        forge_rt_invocation_token invocation{};
+        forge_rt_memory_fault fault{};
+        REQUIRE(forge_rt_current_invocation(instance, thread, &invocation) == FORGE_RT_OK);
+
+        // Realize the last page, so that unchanged realization is a meaningful observation.
+        const uint32_t value = 73;
+        REQUIRE(forge_rt_write_guest(instance, thread, invocation, written, 4, &value, 4, &fault) ==
+                FORGE_RT_OK);
+        REQUIRE(space.realizedRanges().size() == 1);
+
+        int32_t result = -1;
+        const auto protect = [&](uint64_t address) {
+            result = -1;
+            return forge_rt_virtual_protect(instance, thread, address, 1, 2, output, &result,
+                                            &fault);
+        };
+        const auto readOutput = [&] {
+            uint32_t stored{};
+            REQUIRE(forge_rt_read_guest(instance, thread, invocation, output, 4, &stored, 4,
+                                        &fault) == FORGE_RT_OK);
+            return stored;
+        };
+        const auto access = [&](uint64_t va) {
+            const auto region = forge::runtime::queryImageRegion(space, va);
+            REQUIRE(region.has_value());
+            return region->access;
+        };
+        const auto capacity = [&] { return AddressSpaceTestAccess::runCapacity(space); };
+
+        // Each read-only page between writable neighbours adds two runs within capacity. No
+        // growth factor is assumed: the loop stops where two more runs no longer fit.
+        auto target = imageBase + page;
+
+        while (space.pageRuns().size() + 2 <= capacity()) {
+            REQUIRE(target + 2 * page < written);
+            REQUIRE(protect(target) == FORGE_RT_OK && result == 1);
+            target += 2 * page;
+        }
+
+        REQUIRE(target + page < written && space.pageRuns().size() + 2 > capacity());
+
+        // The edge loop left an old protection in the output. A sentinel distinguishes a
+        // premature store of the same value.
+        REQUIRE(forge_rt_write_guest(instance, thread, invocation, output, 4, &value, 4, &fault) ==
+                FORGE_RT_OK);
+        const forge::runtime::PageInterval targetPage{target, target + page - 1};
+
+        // Every observation is taken before injection is armed.
+        const auto before = memoryState(*instance);
+        const auto runCapacity = capacity();
+        const auto dword = readOutput();
+        REQUIRE(dword == value);
+        REQUIRE(access(target) == PageAccess::ImageCopy);
+        REQUIRE(!space.deniedAccess(targetPage, FORGE_RT_WRITE));
+
+        failingAllocation = 1;
+        const auto failed = protect(target);
+        const auto pending = failingAllocation;
+        failingAllocation = 0;
+
+        REQUIRE(failed == FORGE_RT_RESOURCE_EXHAUSTED && pending == 0 && result == -1);
+        REQUIRE(readOutput() == dword && capacity() == runCapacity);
+        REQUIRE(memoryState(*instance) == before);
+        REQUIRE(access(target) == PageAccess::ImageCopy);
+        REQUIRE(!space.deniedAccess(targetPage, FORGE_RT_WRITE));
+
+        // The uninjected retry makes exactly one allocation, and it grows the runs. So the
+        // failure above was injected into assignment preparation.
+        countedAllocations = 0;
+        countAllocations = true;
+        const auto retried = protect(target);
+        countAllocations = false;
+
+        REQUIRE(retried == FORGE_RT_OK && result == 1 && readOutput() == 8);
+        REQUIRE(countedAllocations == 1 && capacity() > runCapacity);
+        REQUIRE(access(target) == PageAccess::ReadOnly);
+        REQUIRE(space.deniedAccess(targetPage, FORGE_RT_WRITE) == target);
+        returnToHost(execution);
+    }
 } // namespace
 
 void *operator new(std::size_t size) {
@@ -1179,6 +1278,7 @@ int main() {
     checkAdmission(false);
     checkAdmission(true);
     checkProtectionAllocation(failProtectionAllocation);
+    checkProtectionAllocation(failAssignmentPreparation, imageBase, assignmentPages);
     checkProtectionAllocation(failCriticalSectionAllocation);
     checkProtectionAllocation(failTlsExpansion<true>);
     checkProtectionAllocation(failTlsExpansion<false>);
