@@ -57,6 +57,14 @@ The most consequential findings are:
    comparison in this investigation. Compiler memory, recovery coverage and
    cache behavior deserve measurements alongside runtime speed. [D-speed]
    [D-arm64] [D-build32] [D-build64]
+8. **Qualify guest CPU advertisement before optional ISA dispatch.** Daisy's
+   pinned corrective commit reports an AVX-selected CRT path reaching an
+   unlifted SSE4.2 string comparison. Forge currently rejects CPU-query
+   instructions and has no implemented processor-feature service. A future
+   capability contract must align advertised semantics, instruction admission,
+   state and module policy. This is a preventive requirement, not an established
+   present Forge feature-reporting defect. [D-revision] [D-cpu-qualification]
+   [F-cpu-negative] [F-service-catalogue]
 
 **Recommended sequence:** continue MEM.2a → MEM.2b → MEM.3 → MEM.4, respect the
 existing EXEC/CONC prerequisites, and progress RTP through its bounded
@@ -67,12 +75,21 @@ graphics feature parity. All new dispositions and tasks in this report are
 **recommendations**, not amendments to accepted contracts. [F-memory]
 [F-exec] [F-conc] [F-provider]
 
+COMP.1a adds the bounded **CPU.1** proposal, triggered before optional instruction
+capabilities affect guest runtime dispatch. It does not reorder or
+unconditionally block unrelated MEM, RTP, EXEC, CONC or I/O work. The
+certification evidence now accounts for both historical author reports:
+2,063 forms / 33,008 state comparisons and 3,283 forms / 52,528 comparisons.
+Neither total establishes complete ISA or application correctness.
+[D-arm64-original] [D-avx-commit]
+
 ## 2. Research baseline and methodology
 
 | Item | Recorded baseline |
 | --- | --- |
 | Research date | December 7, 2026, America/New_York |
 | Forge | `9f19919e39b1c236339aaa8182a42477f34cd2a6`, latest `main` resolved at the start; MEM.2a.2 (#58) |
+| COMP.1a continuation | PR #60 head `3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2`; its compiler, runtime and existing architecture contracts are unchanged from the Forge baseline above |
 | Daisy | `886245e9339aed815387677f688b4e1a5dc1ec1a`, latest `main` resolved at the start |
 | Daisy published release | v1.2; published December 3, 2026 at 04:12:08 UTC, December 2 at 23:12:08 EST; its tag resolves to the same Daisy commit |
 | Research host | Linux 6.18.64, x86_64, glibc 2.41; Python 3.12.16; Git 2.56.1 |
@@ -87,6 +104,12 @@ The source inventory in
 [`daisy-comparative-investigation-sources.json`](daisy-comparative-investigation-sources.json)
 records file identities and the mutable issue/release metadata examined. It
 contains no Daisy implementation or test material.
+
+COMP.1a retains both original research baselines. Its additional Forge source
+audit is pinned to the reviewed PR head; historical Daisy records are explicitly
+attached to their own commits. Neither inspection of earlier commits nor newer
+platform documentation advances the Daisy release baseline. [F-comp1-head]
+[D-arm64-original] [D-avx-commit]
 
 ### Evidence rules
 
@@ -454,6 +477,164 @@ This is a source-observed architecture dependency, **not an observed Rosetta
 invocation in COMP.1**. Inventory the entire bundle and spawned process graph
 before describing an application as entirely native. [D-package] [D-d3d11]
 
+### 4.6 Guest-visible CPU capabilities (COMP.1a)
+
+#### The reported failure and the corrective boundary
+
+**Author-reported:** commit `886245e` describes SQLite's `strrchr` reaching an
+unlifted legacy `PCMPISTRI` after Microsoft's CRT selected a path in response to
+AVX advertisement. It also reports a secondary failure in the unsupported-
+instruction diagnostic path that left the program hanging. The commit changes
+both feature qualification and stop reporting. No SQLite executable, CRT
+version, input hash or independently reproduced run accompanies this
+investigation; the workload diagnosis remains the author's report.
+[D-revision]
+
+**Source-observed:** the lifter's image-level veto now includes unlifted legacy
+`PCMPESTRI`, `PCMPESTRM`, `PCMPISTRI` and `PCMPISTRM`. The x64 runtime aggregates
+the veto across registered `app_a64` images. When any such image vetoes the
+optional group, it suppresses FMA, XSAVE, OSXSAVE and AVX in leaf 1 and
+BMI1/AVX2/BMI2 in leaf 7. SSE4.2 remains unadvertised. This is a concrete
+dispatch mitigation tied to recovered module contents; it is not a complete
+CPU-model qualification. [D-cpu-qualification] [D-cpu-veto] [D-cpuid]
+
+The relevant source mapping is explicit; the grouping is Daisy's policy rather
+than a claim that BMI or every grouped feature architecturally depends on AVX:
+
+| Query | Fields involved in the reviewed policy |
+| --- | --- |
+| `CPUID(1).ECX` | FMA bit 12; SSE4.2 bit 20 (always clear); XSAVE bit 26; OSXSAVE bit 27; AVX bit 28 |
+| `CPUID(7, 0).EBX` | BMI1 bit 3; AVX2 bit 5; BMI2 bit 8 |
+| `CPUID(0)` / extended leaves | Highest basic leaf 7 or 1; extended limit `0x80000001`, with a separate handler for that leaf |
+
+Source: [D-cpuid]. These values describe the inspected implementation, not a
+recommended Forge CPU identity.
+
+**Architectural distinction:** Intel specifies separate feature enumeration for
+SSE4.2 and AVX. Its AVX detection procedure requires AVX, OSXSAVE and enabled
+XMM/YMM state through `XGETBV(0)`; XSAVE reporting must also agree. That procedure
+does not replace the separate SSE4.2 check. Treat the reported CRT's use of a
+legacy SSE4.2 instruction after AVX detection as a runtime-specific expectation
+requiring qualification, not as a universal inference from the AVX bit.
+[P-intel-basic]
+
+Encoding also matters: Intel's `PCMPISTRI` entry assigns legacy `PCMPISTRI` to
+SSE4.2 and VEX `VPCMPISTRI` to AVX. Daisy's `VEX_UNOFFERED` exclusion includes the
+VEX string-comparison forms, so its comment that these are unoffered features
+cannot itself establish architectural coverage of an advertised AVX capability.
+The corrective legacy-string veto and the larger certification count do not
+settle that distinct coverage question. [P-intel-strings] [D-cpu-qualification]
+
+The pin exposes additional **source-observed consistency gaps**, without a new
+execution claim: its lifter returns XGETBV's constant `EDX:EAX = 0:7` without
+checking ECX or the selected profile, its CPUID handler has no state-enumeration
+leaf `0xD`, and its Windows feature query reports
+`PF_XSAVE_ENABLED` even when the image veto clears CPUID's XSAVE advertisement.
+The CPUID handler also limits its highest basic leaf to 7 or 1. These observations
+show why the SQLite mitigation must not be described as a complete agreement
+among instruction support, state management and every reporting surface.
+[D-cpu-xgetbv] [D-cpuid] [D-vm64] [P-windows-features]
+
+#### Current Forge boundary
+
+The audit examined production compiler/runtime/CLI sources at PR head
+`3f34de1c`, the closed service catalogue, instruction classifiers and publication
+gates, guest execution state, negative fixtures, and the existing architecture
+contracts. Searches covered CPUID/XGETBV/XSAVE/XState, Windows processor-feature
+and system-information queries, and host CPU-feature probes. The inventory
+records the material files and search scope. Source inspection is not a new
+execution of the existing fixtures. [F-comp1-head] [F-cpu-forms]
+[F-service-catalogue] [F-cpu-negative] [F-executable-cpu-negative]
+
+| Boundary | Current source or contract | Classification / implication |
+| --- | --- | --- |
+| CPUID and XGETBV | No supported lowering or guest feature policy found. Existing CPUID fixtures expect `LIFT_UNSUPPORTED_INSTRUCTION`, including an inferred leaf; executable admission rejects the unsupported reachable instruction. | Current supported-subset boundary; no observed false feature advertisement. [F-cpu-classifier] [F-cpu-negative] [F-executable-cpu-negative] |
+| Guest versus host CPU | Guest decoding uses the x86_64 generic subtarget; native publication selects ARM64 output. No host-feature-to-guest-query passthrough was found. Neither choice is a guest CPU capability contract. | Preventive requirement before query support; host code-generation ability supplies no guest ISA promise. [F-cpu-decoder] [F-native-output] |
+| Windows queries and CRT dispatch | `IsProcessorFeaturePresent`, `GetEnabledXStateFeatures`, `GetSystemInfo` and `GetNativeSystemInfo` are absent from the production service catalogue. Unsupported eager imports reject standalone publication, including imports not reached by the recovered group. | Current explicit rejection. Future translated CRTs and application resolvers must receive a qualified, consistent guest view. [F-service-catalogue] [F-eager-admission] [F-provider] |
+| Instruction forms and FP/vector state | The classifiers admit selected integer/control/memory forms. Operand modeling and the execution ABI contain general registers and flags, without guest XMM/YMM/x87/MXCSR state; FP/vector service values explicitly require additional lowering. | Intentional unsupported scope, not an implemented vector-preservation defect. A family-wide feature bit cannot be inferred from a few accepted forms. [F-cpu-forms] [F-cpu-operands] [F-cpu-context] [F-service-values] [F-lifting] |
+| Modules, threads and transitions | Bounded callbacks and explicit execution authority exist; general multi-image execution, dynamic loading and managed guest concurrency remain outside the current admitted scope or future work. | CPU policy must fit those owners when their consumers need it; no current cross-module/thread feature disagreement was established. [F-runtime] [F-exec] [F-conc] [F-provider-pair] |
+
+**Audit conclusion:** no concrete existing Forge CPU-reporting defect was found
+within this source scope. The missing policy is a preventive architectural
+requirement for future capability advertisement; extended state, translated CRT
+dispatch, additional modules and thread-specific enablement are future
+integration concerns. Do not label unsupported query/vector functionality a
+current regression or infer absence of every possible defect from this audit.
+
+Existing EXEC research already identifies missing x87/SIMD/MXCSR state, and
+CONC's proposed design already calls for future CPUID exposure to agree with
+the admitted CPU and memory model. CPU.1 should refine these existing owners;
+neither proposal is an implemented capability contract. [F-exec] [F-conc]
+
+Conservative admission remains essential. Masking an optional feature changes
+cooperative runtime dispatch; it does not stop a binary from executing that
+instruction unconditionally or after a different probe. An unsupported form
+in the recovered admitted graph must still reject under Forge's current
+contract. A future proof that a feature-dependent branch is unreachable would
+need its own recovery and admission justification; merely clearing a CPUID bit
+does not supply that proof. Unresolved code and later module entry remain
+separate admission boundaries. [F-lifting] [F-program] [F-cpu-classifier]
+
+A closed AOT artifact can be qualified for bounded use of a feature while Forge
+rejects other binaries requiring unsupported forms. CPU.1 must state the scope
+of that promise and account for every path admitted under its chosen profile.
+Qualifying such an artifact establishes its declared behavior; complete
+instruction-family coverage remains a separate claim.
+
+#### Minimum future contract and preliminary invariants
+
+CPU.1 should define behavior and evidence before selecting a representation.
+For the first intended consumer, specify CPUID basic/extended leaf limits,
+subleaf selection, feature bits and unsupported-query behavior; XGETBV's enabled
+state and selector/fault rules; exposed Windows query semantics; the associated
+instruction forms and effects; and the state owned at guest/native, callback,
+thread and module boundaries. Intel's state-enumeration leaf `0xD` and the
+XSAVE/XRSTOR obligations matter if XSAVE is advertised. `XGETBV` is not an
+unconditionally valid constant-return query: its permitted indexes and faults
+depend on the enumerated/enabled facilities. [P-intel-basic] [P-intel-xgetbv]
+
+Windows reports need semantic agreement, not identical integers. For example,
+`IsProcessorFeaturePresent` uses API-specific constants (XSAVE 17, SSE4.2 38,
+AVX 39, AVX2 40) and version/detection rules; `GetEnabledXStateFeatures` describes
+enabled state. Later per-thread XState APIs can intentionally expose a narrower
+thread state. CPU.1 may exclude those later APIs from its initial scope, but
+cannot silently replace their meanings with host answers. A negative result
+permitted by a documented Windows version is not automatically a contradiction.
+[P-windows-features] [P-windows-xstate] [P-windows-thread-xstate]
+
+System architecture identity is another distinct query contract. Microsoft's
+`GetNativeSystemInfo` documents an emulated x86/x64 view in relevant ARM64
+configurations. A future Forge implementation must qualify the chosen Windows
+view instead of deriving it solely from its native output target.
+[P-windows-native-system]
+
+The following are **recommended eventual architectural requirements**. Their
+adoption belongs to CPU.1 and the owning contracts; COMP.1a implements none of
+them and selects neither a production registry nor a final virtual CPU model.
+
+| ID | Proposed invariant | Architectural disposition and qualification boundary |
+| --- | --- | --- |
+| CPU-I1 | Guest-visible capabilities describe supported guest execution semantics. | Adopt before exposing queries. Host facilities may inform native implementation choices; they are insufficient evidence for guest feature claims. |
+| CPU-I2 | Independently exposed reporting mechanisms agree according to their documented meanings and scope. | Adopt. Reconcile CPUID leaves/subleaves, XGETBV, Windows queries and any published runtime view. Distinguish supported from enabled state, API version and any explicitly modeled per-thread differences. |
+| CPU-I3 | A capability's advertisement accounts for its instruction, state and execution obligations. | Adopt. Qualify operand/encoding variants, flags, faults, vector lane effects, FP control/status, save/restore and transition ownership. A count of tested forms or successful host SIMD operation is insufficient. |
+| CPU-I4 | Architectural dependencies and runtime-specific expectations have separate provenance. | Adopt the distinction. Record ISA requirements from primary manuals and compatibility expectations for identified CRT/toolchain/application versions; the SQLite report is not a universal AVX-to-legacy-SSE4.2 rule. |
+| CPU-I5 | Capability policy covers admission of additional guest modules and the lifetime of cached dispatch decisions. | Adopt before a consumer combines capability dispatch and module admission. Existing guest code must not retain a selected path after a late module silently weakens its supporting profile. A stable process view is a conservative candidate, not a selected implementation. |
+| CPU-I6 | Unsupported optional behavior cannot become successful but incorrect execution. | Adopt; extends existing explicit-failure policy. Require supported semantics or the specified rejection/fault outcome, with no invented successful query, result or state update. |
+| CPU-I7 | Feature masking does not replace instruction and execution admission. | Retain now and adopt explicitly in the future contract. Validate unchecked instructions and every newly admitted entry/module independently of whether the binary queries features. |
+
+These requirements are derived from the failure above, the primary contracts
+and Forge's admission/execution boundaries. CPU-I3 does not require preserving
+every register across every ABI call: the boundary's actual preservation rules
+govern. Windows x64 preserves XMM6–XMM15 across ordinary calls, while upper YMM
+portions are volatile; invisible implementation transitions and suspended guest
+contexts have different obligations. FP control, status and rounding behavior
+also need declared ownership instead of accidental inheritance from native
+code. Ordinary-call fixtures must use ABI-valid MXCSR controls (standard values
+unless the callee agreement or API permits otherwise); its status bits are
+volatile across those calls. Nondefault-environment retention belongs in an
+invisible-transition or explicitly agreed environment fixture.
+[P-windows-x64-abi] [P-windows-xstate-context] [F-program] [F-exec]
+
 ## 5. Capability and maturity matrix
 
 The requested categories describe the **available evidence for a bounded
@@ -471,6 +652,7 @@ No behavioral cell is upgraded to independently verified by this investigation.
 | x86_64 Mac output | Implemented and author-verified; Rosetta may execute it on Apple Silicon | Unsupported in the current native executable path | [D-readme] [F-readme] |
 | General indirect control flow | Partially implemented via recovered block maps, lookup and selected special cases | Partially implemented through proved target/callback populations | [D-lift] [F-program]; neither covers arbitrary generated code |
 | FP/SIMD | Partially implemented, with substantial reported differential coverage | Unsupported beyond the current documented lifting subset | [D-certify] [F-lifting]; x87 extended precision and effects remain separate obligations |
+| Guest CPU capability reporting | Partially implemented: image-dependent CPUID policy and a reported CRT-dispatch correction, with remaining state/query consistency gaps | Unsupported query instructions/APIs; future contract proposed | Section 4.6; supported forms, advertised features and enabled state require separate evidence |
 | Guest reservation/commit/protection | Partially implemented with source-observed approximations | Partially implemented; general VM operations architecturally planned | [D-vm32] [D-vm64] [F-memory] |
 | Native threads, callbacks and fibers | Partially implemented; small x64 execution examples reported | General guest concurrency/fibers unsupported; bounded callbacks implemented | [D-arm64] [D-thread64] [F-runtime] [F-conc] |
 | Full x86 shared-memory ordering on ARM64 | Unsupported by the documented ordinary-access policy | Unsupported currently; proposed shared-access architecture | [D-arm64] [F-conc]; no detailed concurrency protocol is accepted or enabled |
@@ -496,18 +678,43 @@ No behavioral cell is upgraded to independently verified by this investigation.
 Daisy's certifier is a substantive strength. It compares nonfaulting machine
 state including general registers, defined flags, memory, vector values,
 branch outcomes and selected x87 state; it uses deterministic case generation
-and deliberate comparison controls. The ARM64 note reports 2,063 forms with
-16 states each, totaling 33,008 comparisons. That is a historical author
-result, not a mechanically established coverage count for every current
-instruction path. Current source also contains expanded vector and callback
-fixtures. [D-certify] [D-cert-controls] [D-arm64] [D-callback-test]
-[D-avx-test]
+and deliberate comparison controls. Two historical reports must be accounted
+for; the later one expands the aggregate corpus rather than superseding the
+provenance of the earlier result. [D-certify] [D-cert-controls]
 
-Four limits materially affect the interpretation:
+| Report and associated revision | Forms | States per form | Paired state comparisons | Evidence classification and scope |
+| --- | ---: | ---: | ---: | --- |
+| Architecture note introduced at `0089f853d4c4ada2b082b9df7e70e0f2849106ce` (committer metadata November 29, 2026 UTC); earlier x87/branch commit `28cf2f58` also reports 2,063 forms | 2,063 | 16 | 33,008 | **Author-reported**: no differing or unlifted forms in that reported run; integer, flags, string/stack, SSE/SSE2, selected x87 and branch observations. [D-arm64-original] [D-cert-x87-commit] |
+| AVX/AVX2/FMA/BMI1/BMI2 implementation commit `5476aadb019369d3114b5a5f2f320ede2594027b` (author/committer metadata December 3, 2026, 02:45:47 UTC) | 3,283 | 16 | 52,528 | **Author-reported** factors and agreement with x86; 52,528 is their arithmetic product, not a separately recovered run transcript. The total includes earlier forms and added vector/BMI cases, not 3,283 AVX-only forms. [D-avx-commit] [D-cert-avx-history] |
 
-- The reported x86 reference uses Rosetta. The separate x86 harness can execute
+These are associated **reporting revisions**, not independently verified exact
+tested working trees. Neither narrative supplies complete raw receipts binding
+the executable, inputs, toolchain and output to a tested commit. Commit dates
+are metadata, not verified execution or publication times; the later timestamp
+is December 2 at 21:45:47 in America/New_York. The original architecture note
+remains byte-identical at the final pin, preserving the earlier result. Its
+surviving count must not hide the later published expansion.
+[D-arm64-original] [D-arm64] [D-avx-commit]
+
+`5476aadb` is an ancestor five commits before the final pin `886245e`. Its
+certifier, both harnesses and guest CPU header are unchanged at the pin, but
+the production lifter and ARM64 glue changed. Matching test-source identities
+do not establish a final-pin rerun. The inventory retains these historical
+identities and comparisons. Current source also contains vector and callback
+fixtures; their presence alone is not a new execution result.
+[D-cert-avx-history] [D-cert-a64-history] [D-cert-x86-history]
+[D-cpu-header-history] [D-lift-avx-history] [D-glue-avx-history]
+[D-revision] [D-callback-test] [D-avx-test]
+
+The following limits apply to the interpretation of both reports; later-only
+coverage changes are identified explicitly:
+
+- The earlier architecture note explicitly names Rosetta; the later certifier
+  documents the local Apple-silicon/Rosetta workflow, while its commit report
+  identifies the reference only as x86. The separate x86 harness can execute
   on an Intel Mac, but no native-Intel comparison receipt was inspected.
-  Comparing two translated paths can miss shared assumptions.
+  Neither historical result establishes a native-Windows oracle. Comparing two
+  translated paths can miss shared assumptions.
 - Selected flags/FP observations are masked or normalized. The x87 model uses
   doubles and its certificate uses 53-bit precision; it does not establish full
   80-bit arithmetic or every MXCSR exception effect.
@@ -516,10 +723,28 @@ Four limits materially affect the interpretation:
 - The comparator accepts matching fault categories before comparing resulting
   registers or memory. It therefore does **not** certify precise fault state or
   partial progress. These require dedicated context/effect fixtures.
+- The larger corpus adds YMM-upper-half checks, but its AVX cases are added only
+  in the 64-bit generation path. Its total does not establish equal 32-bit AVX
+  coverage. Fixed 16-state sampling, selected encodings and assembler-dependent
+  surviving cases do not establish all ISA forms or all possible inputs.
+- CPUID/RDTSC and FP exception flags are explicitly excluded. The isolated
+  ARM64 harness stubs production CPU-query support and dispatch. Neither result
+  qualifies feature advertisement, Windows feature APIs, CRT dispatch, module
+  admission or application correctness; the later SQLite incident is a
+  concrete reason to test those integration boundaries separately.
 
 These are source-inspected boundaries, not results from mutating or running
 the Daisy tests. [D-certify] [D-cert-compare] [D-cert-oracle] [D-cert-native]
 [D-arm64]
+
+The early certifier's exclusions and comparator are retained at their original
+revision. Later source adds Rosetta-specific accommodations, including selected
+flag masks, NaN-sign normalization, constrained shift inputs and unlocked x86
+references for selected misaligned locked operations. Those single-thread
+comparisons do not qualify atomicity or memory ordering. These are disclosed
+oracle boundaries, not grounds to discard the substantial instruction-state
+evidence. [D-cert-early] [D-cert-early-compare] [D-cert-avx-history]
+[D-cert-a64-history]
 
 The architecture-differential script rejects nonzero runs and changed textual
 output, with a separate source-native console reference and a changed-output
@@ -537,6 +762,46 @@ gate. These are complementary strengths. Extend state/effect coverage inside
 that infrastructure instead of replacing it or declaring either test collection
 a proof of whole-application correctness. [F-function-test] [F-testing]
 [F-regression]
+
+### Independent CPU capability qualification proposals (COMP.1a)
+
+These are **independently formulated, unrun research scenarios**, not new tests,
+borrowed Daisy fixtures or implementation commitments. Keep each executable
+small, give it a distinct result and branch/state record, inspect its actual
+instructions/imports, and pin compiler flags, Windows version and CPU/state
+observations. Reuse Forge's existing staged evidence, baseline/O2 comparison and
+structured rejection checks. Current Forge should reject cases requiring its
+unsupported queries or FP/vector forms; a future supported outcome needs the
+named prerequisites. [F-testing] [F-evidence] [F-cpu-negative]
+
+The reference establishes documented relations and defined effects. Forge's
+virtual profile need not numerically equal the reference machine's CPUID values.
+Use native x86 Windows with the required feature enabled for instruction/ABI
+observations; record unavailable reference features as unavailable, never a pass.
+For policy combinations, use an independently specified query transcript or a
+controlled reference profile and state its limits. Synthetic query inputs can
+test dispatch logic but do not qualify actual CPUID execution.
+[P-intel-basic] [P-intel-xgetbv] [P-windows-features]
+
+| Scenario | Required behavior | Reference oracle | Expected supported or rejected outcome | Prerequisites | Owning future subsystem |
+| --- | --- | --- | --- | --- | --- |
+| **CPU-Q1: feature-dependent dispatch** | An original scalar/optional-operation dispatcher records queries, selected branch and a distinguishable result. Include a separately specified runtime-style dependency on a legacy string operation, keeping it distinct from the architectural AVX predicate. | Intel detection/instruction rules plus native Windows results from the owned fixture. Any later real CRT comparison pins that CRT and producer version; the Daisy report supplies no universal expected branch. | Current probe-containing program rejects. Future admitted profile selects only a qualified branch and produces the reference result; unsupported reachable branches still reject. | Selected query/profile scope and one bounded instruction consumer; actual emitted branch/instruction inspection. | Compiler admission and runtime compatibility policy; CPU.1 qualification. |
+| **CPU-Q2: reporting consistency** | Query basic/extended maxima, relevant leaf/subleaf bits, valid XGETBV indexes and Windows feature/state APIs; repeat in the same process. Gate XGETBV normally and put invalid-selector/disabled-state cases in separate negative fixtures. | Intel CPUID/XGETBV rules and Microsoft query/version definitions; native Windows observations under a recorded enabled-state profile. | Current queries/imports reject. Future supported answers satisfy the documented relationships; unsupported selector/fault semantics reject until qualified, rather than return fabricated successful values. | The selected query surfaces, declared Windows API version and fault boundary if negative execution is supported. | Compiler query lowering, Win32 services and existing execution/fault owner. |
+| **CPU-Q3: advertised feature with an unsupported form** | Exercise required register and memory forms within a named feature and their state effects. Enumerate legacy/VEX obligations separately for the selected profile. A test configuration deliberately lacks one required form while advertising the feature. | Primary instruction definitions and native x86 Windows state/effect observations; admission diagnostics for the deliberately unsupported case. | An incomplete admitted path cannot publish as supported. Reject the artifact or prove the unavailable path excluded under the declared profile; a few passing forms cannot certify the family. | Form-level requirement inventory and a bounded feature consumer; no generic registry required. | Compiler semantics/admission with CPU.1 evidence ownership. |
+| **CPU-Q4: unchecked instructions and bypass** | Execute an optional instruction without any feature query. Separately bypass a guarded path through another admitted entry; include similar bytes in data as a recovery control. | Defined instruction behavior on a capable reference, plus Forge's independent reachability/admission rules for unsupported cases. | Current unsupported form rejects regardless of feature masking. Future success requires actual supported semantics and valid entry proof; hidden bits cannot authorize a fake result or ignored instruction. | Existing recovery/publication harness; new query support is unnecessary for the unchecked variant. | Compiler recovery and translation admission. |
+| **CPU-Q5: extended state across calls and callbacks** | Seed distinguishable XMM/YMM lanes and selected FP control/status; cross an ordinary guest API call, a nested callback and an invisible native helper in separate variants. Observe defined lane writes, arguments/results and required preserved state. | Microsoft x64 ABI and Intel state/instruction rules, observed on native Windows; preserve only the fields required by each boundary. Include a callee's legal volatile-lane clobber as a control. | FP/vector variants reject today. Future guest calls obey their ABI; invisible helpers preserve every unaffected guest value; callback return preserves correct nested effects without indiscriminate restoration. | Selected FP/vector semantics/state, a typed callback signature and the actual helper/bridge being qualified. | Existing guest execution state, compiler call lowering and runtime callback owner. |
+| **CPU-Q6: additional guest module** | First select A+B and their common profile before either module executes; then compare their query views and dispatch results. In a separately deferred dynamic-loading variant, A probes and caches a choice before B is admitted, then repeats its cached path. B has different instruction requirements. | Explicit chosen process/profile contract plus native Windows module/dispatch observations for a compatible fixture. An incompatible synthetic module is judged against the admission contract, not forced to match a more capable reference CPU. | Current unsupported module/query composition rejects. Future compatible B preserves the established capability promise; incompatible B rejects before guest attach/entry side effects. A late load must not silently invalidate A's cached selection. | CPU.1 scope and the relevant RTP admission boundary; dynamic loading only when separately supported. | RTP module admission with compiler and guest-process policy. |
+| **CPU-Q7: inconsistent-report negative controls** | Deliberately make the dispatcher claim usable AVX without required OSXSAVE/XCR0 XMM+YMM enables, expose a positive Windows feature unsupported by the guest profile, or supply divergent module-local answers. Also corrupt the recorded branch/result. Include AVX support present but state disabled as a valid scalar-fallback control. | Independent expected profile/relations from primary contracts and the owned fixture's exact output; each deliberate inconsistency must fail. CPUID.AVX alone with state disabled is a valid supported-but-not-enabled combination. | The inconsistent run/profile is rejected or marked a mismatch; the valid disabled-state profile passes by proving fallback. A positive optional-instruction result requires that branch to execute correctly; zero exit or scalar output alone is insufficient. Respect valid API-version and per-thread differences. | CPU-Q1/Q2 harness and a narrow test seam or transcript control; no production feature registry. | Verification/evidence owner with query-service owners. |
+| **CPU-Q8: thread state and resumption** | When guest concurrency exists, query from two threads, seed distinct admitted vector/FP state, suspend between guest instructions, resume and check isolation. Test any explicitly admitted per-thread enablement separately. | Intel state rules, Windows context/XState contracts and native Windows observations with declared context masks. Ordinary call-clobber rules are not a suspension oracle. | Current unsupported thread/vector continuation rejects. Future resumption retains all admitted continuation state; query differences are allowed only by the declared thread-state contract. | EXEC/CONC suspension and state ownership, plus the selected vector family; deferred from the first CPU.1 slice unless its consumer requires them. | EXEC/CONC and existing guest-thread ownership. |
+
+Sources for the scenarios' architectural and Windows obligations:
+[P-intel-basic] [P-intel-strings] [P-intel-xgetbv] [P-windows-features]
+[P-windows-xstate] [P-windows-thread-xstate] [P-windows-xstate-context]
+[P-windows-x64-abi]. Scenario orchestration, rejection expectations and proposed
+ownership are derived recommendations, not claims that Windows exposes the
+same artificial inconsistent profiles or that Forge already implements them.
+An initial CPU.1 contract may explicitly reject the later module/thread/context
+variants; their future owners retain their own prerequisites.
 
 ### Application evidence and Q0–Q5
 
@@ -772,6 +1037,15 @@ completion and buffer ownership before selecting a broad filesystem or network
 implementation. Add scenario-level output records to the existing test design,
 beginning with console applications.
 
+**Capability-triggered:** schedule CPU.1 before introducing optional ISA
+advertisement that affects guest runtime dispatch, or the first concrete
+query/CRT consumer needing that policy. It should connect current admission,
+guest state and Windows query owners, preserving the module/thread boundaries
+above. It is not an unconditional dependency of unrelated MEM, RTP, EXEC, CONC
+or I/O work; the current bounded integer provider-pair does not acquire an
+optional-CPU prerequisite. No existing feature-reporting defect was established
+by this audit. [F-cpu-negative] [F-service-catalogue] [F-provider-pair]
+
 **Later:** choose shader policies, graphics/audio scope, application packaging and
 game corpora when memory, callbacks, lifecycle and I/O can support them. Product
 integration is a separate body of work; it is not supplied automatically by a
@@ -794,19 +1068,22 @@ performance or workload applicability remains unknown.
 | COMP-F07 | Missing imports normally return generic values. [D-loader64] | High source | Admission / native services | **Reject** generic pretend-success behavior | Negative controls for output/state effects and API-specific errors |
 | COMP-F08 | Native services plus translated modules are a practical implemented composition pattern. [D-loader64] | High source; bounded reports | RTP.4a | **Accelerate** the already scoped additional-image consumer | Execute existing provider-pair through Forge; no broader CRT promise |
 | COMP-F09 | Current shaders use runtime conversion despite historical all-AOT policy. [D-map] [D-package] [D-d3d11] [D-d3d12] | High source | Future graphics policy | **Refine** AOT terminology by subsystem; **Defer** implementation | Cold-cache shaders, helper architecture, errors and invalidation |
-| COMP-F10 | Differential forms/negative controls are useful; they do not qualify all FP effects or long games. [D-certify] [D-arm64] | High source; medium reported results | Verification | **Refine** evidence dimensions and add sequence/lifecycle scenarios | Independent Windows/hardware references and sensitivity controls |
+| COMP-F10 | Historical author reports cover 2,063 × 16 and later 3,283 × 16 instruction-state comparisons; neither establishes final-pin rerun, complete ISA coverage or application correctness. [D-arm64-original] [D-avx-commit] [D-certify] | High source/provenance; medium reported results | Verification | **Refine** evidence dimensions, retain both results and add sequence/lifecycle scenarios | Independent Windows/hardware references, raw revision-bound receipts and sensitivity controls |
 | COMP-F11 | No equivalent-workload cross-project performance evidence exists here. [D-speed] | High scope finding | Performance | **Investigate** only after correctness/admission overlap | Proposed corpus, raw samples and separated stages |
 | COMP-F12 | Rebuild and compile-resource policies differ by path. [D-build32] [D-build64] | High source | Build pipeline | **Simplify** through measured incremental artifacts, not a new framework | Cache-key mutation tests and memory/throughput measurements |
 | COMP-F13 | Two guest widths need ABI-specific work but not two conceptual memory owners. [D-readme] [F-arch] | High source; derived design | ARCH / MEM | **Retain** common core; **Defer** generic profile machinery | First x86 consumer and guest-layout tests |
 | COMP-F14 | File/network/registry/COM breadth depends on handles, lifetimes and effects. [D-files64] [D-net64] [D-com64] | High source; derived sequencing | Future I/O / FS | **Introduce** bounded I/O ownership research | Completion, cancellation, close and buffer-retention contract |
 | COMP-F15 | Visible packaging and debugging are valuable separate capabilities. [D-package] [F-diagnostics] | High source | Product / diagnostics | **Defer** app packaging; retain actionable current diagnostics | Repeat conversion, save preservation, architecture inventory |
 | COMP-F16 | Published licenses differ; source inspection is not reuse authorization. [D-license] [F-license] | High text; specific legal uses unresolved | Sourcing / distribution | **Retain** independent permissive implementation; **Reject** unauthorized reuse | Rights/provenance assessment of any future selected artifact |
+| COMP-F17 | Guest-visible capabilities must remain consistent with admitted instructions, state and runtime dispatch. Daisy reports AVX-selected CRT execution of an unlifted legacy SSE4.2 instruction; the pin adds a veto, with other source/query gaps remaining. Forge currently rejects the relevant probes and has no reporting defect established by this audit. [D-revision] [D-cpu-qualification] [D-cpuid] [F-cpu-negative] [F-service-catalogue] | High for inspected paths and primary contracts; medium for unreproduced SQLite report; future impact derived | Compiler admission, guest execution state, Win32 queries and RTP module admission | **Introduce** bounded CPU.1 contract qualification before optional capability advertisement affects dispatch; **Retain** conservative admission and existing milestone order | Identify first consumer/profile; qualify CPU-I1–I7 and selected CPU-Q scenarios against independent ISA/Windows references, including incompatible additional modules and inconsistent-report controls |
 
 ## 11. Prioritized follow-up tasks
 
 These are proposed scopes, not new accepted milestones. Prefer incorporating
 items 1–3 into existing task acceptance criteria. They do not block already
 authorized MEM implementation or require repeating completed research.
+The numbered scopes are not a new total milestone order; CPU.1 has the explicit
+consumer trigger below.
 
 ### 1. Carry mixed-page and lifetime cases into MEM.2a/MEM.2b
 
@@ -935,6 +1212,46 @@ adding machinery. For graphics, specify CPU AOT separately from shader discovery
 runtime conversion, cache keys, helper architecture, licenses and missing-resource
 failure. Neither subtask authorizes graphics implementation or generic guest JIT.
 
+### 9. CPU.1 — Qualify a bounded guest CPU capability contract
+
+**Priority and trigger:** complete this contract qualification before admitting
+optional instruction-set capabilities whose advertisement affects guest runtime
+dispatch. Start when a concrete CPU-query or translated CRT/application
+dispatcher is proposed; an FP/vector ABI consumer also needs the relevant state
+portion. Do not make it an unconditional blocker for unrelated MEM, RTP, EXEC,
+CONC or I/O work. No immediate defect-fix task is recommended from the current
+Forge audit; a later demonstrated defect should receive its own evidence and
+priority.
+
+**Dependencies:** this current-source audit; the existing instruction/recovery,
+guest execution and service-catalogue contracts; primary ISA/Windows
+documentation; a pinned intended runtime/compiler consumer; and the existing
+evidence machinery. Native Windows and macOS ARM64 reference/target environments
+are prerequisites for the selected future execution qualification. General
+XSAVE, SIMD, resumable exceptions, threads, fibers or dynamic loading become
+dependencies only where the selected capability or consumer requires them.
+[F-program] [F-exec] [F-runtime] [F-evidence]
+
+**Outcome:** a reviewed, behavior-level contract for one bounded guest profile,
+with an explicit query/feature/state/admission mapping, profile lifetime,
+unsupported outcomes and subsystem ownership. Separate architectural
+dependencies from versioned CRT dispatch expectations. Decide the smallest
+qualified consumer scope or retain rejection; do not select a general CPU model
+or implement a production capability registry as part of this research task.
+
+**Acceptance:** evaluate CPU-I1–I7 against the selected consumer; cover dispatch,
+reporting consistency and unchecked/incompletely supported forms using the
+independent CPU-Q scenarios. Define precise FP/vector and callback preservation
+obligations where relevant, distinguish invisible transitions from guest calls,
+and document how an incompatible additional module would be rejected before
+entry. State which later thread/dynamic-module scenarios remain deferred and
+why. No profile change may silently invalidate cached guest dispatch choices.
+Retain baseline/O2, stage identity and negative controls. A claimed positive
+optional-path result cannot pass if that path was skipped or mismatched;
+fallback controls must prove the intended suppression and scalar result. No
+Daisy implementation or test material is needed. [F-testing] [F-provider]
+[P-windows-x64-abi]
+
 ## 12. Unresolved questions and blocked experiments
 
 1. Which exact v1.2 ARM64 game scenarios were run, for how long, on which build,
@@ -956,9 +1273,15 @@ failure. Neither subtask authorizes graphics implementation or generic guest JIT
 8. What rights basis applies to a future commercial comparative execution,
    selected upstream helper or distributed application? This report imports
    none of those materials and does not decide that legal question.
+9. Which exact SQLite/CRT build and inputs produced the reported dispatch
+   failure, and which valid feature/state profiles were tested? The corrective
+   source and narrative establish a useful failure class without supplying a
+   reproducible application receipt. Neither historical instruction count
+   settles that question or establishes a final-pin certification rerun.
+   [D-revision] [D-avx-commit]
 
-**Not run:** Daisy/Forge translation, native Darwin or Windows execution,
-Rosetta checks, sanitizer execution, benchmarks and game scenarios. The source
+**Not run as comparative research:** Daisy/Forge translation, native Darwin or
+Windows execution, Rosetta checks, sanitizer execution, benchmarks and game scenarios. The source
 review establishes architectural facts and named experiments, not their outcomes.
 Local C++ format/lint/build commands require unavailable CMake/LLVM tools and
 are not substitutes for these missing experiments. Publication CI, if run, is
@@ -972,12 +1295,24 @@ their observed metadata and body digests without redistributing the bodies.
 The inventory is a **source audit**, not an execution receipt or a claim of
 current requalification.
 
+COMP.1a adds the reviewed Forge PR head, historical Daisy file/commit identities,
+commit-message digests, ancestry and source comparisons, and dated primary
+documentation observations. The operative architectural sources are Intel SDM
+revision 093 (September 2026): Volume 1 §§13.2/14.3 and chapter 21 leaf `0xD`;
+Volume 2B's string-comparison entries; and Volume 2D's XGETBV entry. Microsoft
+Learn pages are mutable and retain their retrieval date, URL/view and inspected
+sections. Historical comparison equality does not upgrade a result to the final
+pin. [P-intel-basic] [P-intel-strings] [P-intel-xgetbv]
+
 Resolve and inspect the baselines in separate research directories:
 
 ```sh
 git -C forge rev-parse 9f19919e39b1c236339aaa8182a42477f34cd2a6
+git -C forge rev-parse 3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2
 git -C daisy rev-parse 886245e9339aed815387677f688b4e1a5dc1ec1a
 git -C daisy rev-parse 'v1.2^{commit}'
+git -C daisy show --no-patch --format=fuller 5476aadb019369d3114b5a5f2f320ede2594027b
+git -C daisy show 0089f853d4c4ada2b082b9df7e70e0f2849106ce:docs/ARM64.md
 git -C daisy show 886245e9339aed815387677f688b4e1a5dc1ec1a:docs/ARM64.md
 git -C daisy show 886245e9339aed815387677f688b4e1a5dc1ec1a:w64/natives.c
 git -C forge show 9f19919e39b1c236339aaa8182a42477f34cd2a6:docs/guest-memory-architecture.md
@@ -987,7 +1322,11 @@ Use Forge's existing `History.read(revision, path)` and `sha256` from
 `docs/research/evidence_revisions.py` to compare every inventory entry with its
 committed object in the corresponding checkout. Missing Git objects mean
 incomplete evidence; never substitute a current working-tree file. Source
-identity is not a behavioral result. No Daisy commands are needed for that check.
+identity is not a behavioral result. No Daisy programs are executed by that check.
+The checkout must also contain the historical commits recorded in the inventory;
+fetch missing objects or deepen the research clone without changing its checked-
+out baseline. For example, `git -C daisy fetch --unshallow origin` is appropriate
+only for a shallow research clone.
 
 From the Forge checkout, with a separately obtained Daisy source checkout:
 
@@ -996,6 +1335,7 @@ DAISY_SOURCE=/absolute/path/to/daisy python3 -B - <<'PY'
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 
 sys.path.insert(0, "docs/research")
@@ -1014,37 +1354,86 @@ for project in record["projects"]:
         raw = history.read(revision, source["path"])
         assert sha256(raw) == source["sha256"], source["path"]
         assert history.object_id(revision, source["path"]) == source["git_blob"]
+        assert len(raw.splitlines()) == source["lines"]
         count += 1
-print(f"Matched {count} committed source identities; no behavior was executed.")
+
+historical = record["historical_commits"]
+repository = roots[historical["repository"]]
+history = History(repository)
+for commit in historical["records"]:
+    revision = commit["revision"]
+    assert history.commit(revision) == revision
+    raw = subprocess.check_output(["git", "-C", str(repository),
+                                   "cat-file", "commit", revision])
+    header, message = raw.split(b"\n\n", 1)
+    assert sha256(message) == commit["message_sha256"]
+    assert len(message) == commit["message_bytes"]
+    fields = header.decode().splitlines()
+    assert "tree " + commit["tree"] in fields
+    assert [line[7:] for line in fields if line.startswith("parent ")] == commit["parents"]
+for relation in historical["ancestry"]:
+    assert history.is_ancestor(relation["ancestor"], relation["descendant"])
+for comparison in historical["file_comparisons_to_pin"]:
+    old = history.object_id(comparison["revision"], comparison["path"])
+    new = history.object_id(historical["comparison_target"], comparison["path"])
+    assert old == comparison["git_blob"]
+    assert new == comparison["baseline_git_blob"]
+    assert (old == new) == comparison["identical_to_final_pin"]
+for result in record["certification_reports"]:
+    assert result["instruction_forms"] * result["states_per_form"] == result["comparisons"]
+    assert result["classification"] == "author-reported"
+    assert result["exact_tested_revision"] is None
+equivalence = record["capability_audit"]["baseline_equivalence"]
+assert not History(roots["RecastIR/forge"]).changed_paths(
+    equivalence["from"], equivalence["to"], equivalence["paths"])
+print(f"Matched {count} committed file/revision identities and "
+      f"{len(historical['records'])} historical commit records; no behavior was executed.")
 PY
 ```
 
-**Local validation:** the reproduction command matched all 69 committed file
-identities. The documentation check resolved all 113 reference definitions,
-validated 95 pinned file links and their line ranges, and checked 41 local links
-across this report and the updated index. The required 13 report sections and
-16 decision records are present; `git diff --check` passed. Independent reviews
-of compiler/performance, memory/runtime and qualification/graphics claims were
-completed and their precision findings corrected. These checks do not execute
-either translated program or qualify either runtime.
+**Local validation:** the reproduction command matched 111 committed file/revision
+identities (95 distinct repository paths), four historical commit records and
+eight historical file comparisons. The documentation check resolved 148 reference
+definitions, validated 118 pinned file links and their line ranges, and checked
+41 local links across this report and the updated index. The 13 major sections,
+17 decision records, nine follow-up scopes, seven CPU invariants and eight CPU
+scenarios are present and consistent. `git diff --check` passed.
+`python3 -B docs/research/test_evidence_revisions.py` passed all 21 tests, with
+the required retained history available. Independent reviews of the CPU audit,
+scenario/roadmap boundaries and certification history completed; their precision
+findings were corrected. These are documentation/provenance checks, not execution
+or qualification of Daisy, the proposed fixtures or either comparative workload.
 
 [D-arm64]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/docs/ARM64.md
+[D-arm64-original]: https://github.com/nullmoth/daisy/blob/0089f853d4c4ada2b082b9df7e70e0f2849106ce/docs/ARM64.md#L132-L178
 [D-atomic]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/runtime/arm64/x86cpu.h#L228-L244
 [D-audio]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/w64/game.m#L1-L199
 [D-audio32]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/runtime/xaudio32.c#L1-L10
+[D-avx-commit]: https://github.com/nullmoth/daisy/commit/5476aadb019369d3114b5a5f2f320ede2594027b
 [D-avx-test]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/tests/arm64/avx_e2e.c#L1-L60
 [D-build32]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/tools/build.py
 [D-build64]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/tools/daisy64.py
 [D-callback-test]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/tests/arm64/cbargs.py#L1-L67
+[D-cert-a64-history]: https://github.com/nullmoth/daisy/blob/5476aadb019369d3114b5a5f2f320ede2594027b/tests/arm64/cert_a64.c#L20-L30
+[D-cert-avx-history]: https://github.com/nullmoth/daisy/blob/5476aadb019369d3114b5a5f2f320ede2594027b/tests/arm64/certify.py
 [D-cert-compare]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/tests/arm64/certify.py#L770-L832
 [D-cert-controls]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/tests/arm64/certify.py#L730-L767
+[D-cert-early]: https://github.com/nullmoth/daisy/blob/0089f853d4c4ada2b082b9df7e70e0f2849106ce/tests/arm64/certify.py#L1-L47
+[D-cert-early-compare]: https://github.com/nullmoth/daisy/blob/0089f853d4c4ada2b082b9df7e70e0f2849106ce/tests/arm64/certify.py#L554-L611
 [D-cert-native]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/tests/arm64/cert_x86.c#L1-L5
 [D-cert-oracle]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/tests/arm64/certify.py#L1-L57
+[D-cert-x86-history]: https://github.com/nullmoth/daisy/blob/5476aadb019369d3114b5a5f2f320ede2594027b/tests/arm64/cert_x86.c
+[D-cert-x87-commit]: https://github.com/nullmoth/daisy/commit/28cf2f58d641cc569636de2d2385e28d4d338fb4
 [D-certify]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/tests/arm64/certify.py
 [D-com32]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/runtime/client_misc.c#L209-L219
 [D-com64]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/w64/menu.h#L248
+[D-cpu-header-history]: https://github.com/nullmoth/daisy/blob/5476aadb019369d3114b5a5f2f320ede2594027b/runtime/arm64/x86cpu.h
+[D-cpu-qualification]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/pe2mac/lift_a64.py#L2291-L2299
+[D-cpu-veto]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/pe2mac/lift_a64.py#L1555-L1569
+[D-cpu-xgetbv]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/pe2mac/lift_a64.py#L1819-L1820
 [D-cpu32]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/runtime/arm64/glue.c#L92-L233
 [D-cpu64]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/w64/a64glue.c
+[D-cpuid]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/w64/a64glue.c#L276-L298
 [D-crash32]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/runtime/arm64/glue.c#L253-L285
 [D-crt32]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/runtime/crt32.c
 [D-crt64]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/w64/crt.c
@@ -1064,10 +1453,12 @@ either translated program or qualify either runtime.
 [D-game11]: https://github.com/nullmoth/daisy/pull/11
 [D-game12]: https://github.com/nullmoth/daisy/pull/12
 [D-gl]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/w64/glcore.h#L1-L57
+[D-glue-avx-history]: https://github.com/nullmoth/daisy/blob/5476aadb019369d3114b5a5f2f320ede2594027b/w64/a64glue.c
 [D-heap64]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/w64/k32.c#L134-L183
 [D-iocp64]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/w64/k32.c#L535-L537
 [D-license]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/LICENSE
 [D-lift]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/pe2mac/lift_a64.py
+[D-lift-avx-history]: https://github.com/nullmoth/daisy/blob/5476aadb019369d3114b5a5f2f320ede2594027b/pe2mac/lift_a64.py
 [D-lift-blocks]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/pe2mac/lift_a64.py#L1413-L1578
 [D-loader-alias]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/w64/loader.c#L322-L354
 [D-loader-bind]: https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/w64/loader.c#L202-L298
@@ -1111,11 +1502,20 @@ either translated program or qualify either runtime.
 [F-arch]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/docs/research/guest-architecture-extensibility.md
 [F-build]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/docs/building.md
 [F-ci]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/.github/workflows/ci.yml
+[F-comp1-head]: https://github.com/RecastIR/forge/commit/3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2
 [F-conc]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/docs/research/concurrent-guest-execution-research.md
+[F-cpu-classifier]: https://github.com/RecastIR/forge/blob/3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2/compiler/src/lift/lift.cpp#L509-L555
+[F-cpu-context]: https://github.com/RecastIR/forge/blob/3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2/runtime/include/forge/process.h#L67-L84
+[F-cpu-decoder]: https://github.com/RecastIR/forge/blob/3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2/compiler/src/lift/recovery.cpp#L1484-L1533
+[F-cpu-forms]: https://github.com/RecastIR/forge/blob/3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2/compiler/src/lift/integer.cpp#L102-L147
+[F-cpu-negative]: https://github.com/RecastIR/forge/blob/3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2/tests/integration/test_imports.py#L224-L245
+[F-cpu-operands]: https://github.com/RecastIR/forge/blob/3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2/compiler/src/lift/operands.cpp#L17-L88
 [F-design]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/docs/design-guide.md
 [F-diagnostics]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/docs/diagnostics.md
+[F-eager-admission]: https://github.com/RecastIR/forge/blob/3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2/compiler/src/lift/executable.cpp#L238-L289
 [F-evidence]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/docs/research/evidence-revisions.md
 [F-exec]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/docs/research/guest-execution-state-research.md
+[F-executable-cpu-negative]: https://github.com/RecastIR/forge/blob/3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2/tests/integration/test_executable.py#L1793-L1828
 [F-fault]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/docs/research/managed-fault-effect-qualification.md
 [F-function-test]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/docs/testing.md#L241-L261
 [F-license]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/LICENSE
@@ -1131,13 +1531,24 @@ either translated program or qualify either runtime.
 [F-regression]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/tests/differential/README.md#L339-L368
 [F-revision]: https://github.com/RecastIR/forge/commit/9f19919e39b1c236339aaa8182a42477f34cd2a6
 [F-runtime]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/docs/runtime-architecture.md
+[F-service-catalogue]: https://github.com/RecastIR/forge/blob/3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2/runtime/include/forge/service_signature.h#L538-L582
+[F-service-values]: https://github.com/RecastIR/forge/blob/3f34de1c5f5ccb95122d5287f9825a8fcfa6b9e2/runtime/include/forge/service_signature.h#L59-L70
 [F-testing]: https://github.com/RecastIR/forge/blob/9f19919e39b1c236339aaa8182a42477f34cd2a6/tests/differential/README.md
 [P-fibers]: https://learn.microsoft.com/en-us/windows/win32/procthread/fibers
 [P-fls]: https://learn.microsoft.com/en-us/windows/win32/api/winnt/nc-winnt-pfls_callback_function
 [P-free]: https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualfree
+[P-intel-basic]: https://cdrdv2-public.intel.com/929351/253665-093-sdm-vol-1.pdf
+[P-intel-strings]: https://cdrdv2-public.intel.com/929354/253667-093-sdm-vol-2b.pdf#page=275
+[P-intel-xgetbv]: https://cdrdv2-public.intel.com/929356/334569-093-sdm-vol-2d.pdf#page=39
 [P-iocp]: https://learn.microsoft.com/en-us/windows/win32/api/ioapiset/nf-ioapiset-postqueuedcompletionstatus
 [P-llvm]: https://llvm.org/docs/Atomics.html
 [P-musttail]: https://clang.llvm.org/docs/AttributeReference.html#musttail
 [P-pages]: https://learn.microsoft.com/en-us/windows/desktop/Memory/page-state
 [P-polyform]: https://polyformproject.org/licenses/noncommercial/1.0.0
 [P-protect]: https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect
+[P-windows-features]: https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-isprocessorfeaturepresent
+[P-windows-native-system]: https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getnativesysteminfo
+[P-windows-thread-xstate]: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getthreadenabledxstatefeatures
+[P-windows-x64-abi]: https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention?view=msvc-180
+[P-windows-xstate]: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getenabledxstatefeatures
+[P-windows-xstate-context]: https://learn.microsoft.com/en-us/windows/win32/debug/working-with-xstate-context
