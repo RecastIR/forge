@@ -5,10 +5,12 @@
 #include <forge/process.h>
 
 #include <algorithm>
+#include <cinttypes>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <memory>
+#include <span>
 #include <string_view>
 #include <vector>
 
@@ -32,6 +34,40 @@ namespace {
     constexpr size_t stackWindow = FORGE_RT_ENTRY_RSP - FORGE_RT_STACK_BASE - sizeof(uint64_t);
     constexpr size_t stackWindowSlots = 4;
     constexpr size_t rcxSlot = 1, rdiSlot = 11;
+
+    // Atomic alignment mode appends writable backing templates to the linked artifact. Their
+    // rows lie in the final 256 bytes of the image, after every linked row, so the generated
+    // table finds none of them and each access reaches the runtime's scalar resolver. Each case
+    // has its own template. The row's guest start and the template-relative offset of its
+    // first byte set the guest and native phases of the qword that the guest addresses.
+    struct AtomicCase {
+        uint64_t windowOffset;
+        uint64_t templateOffset;
+    };
+
+    constexpr uint64_t atomicWindow = 0x100, atomicTemplateSize = 0x20, atomicRowSize = 0x10;
+    constexpr AtomicCase atomicCases[]{
+        {0x00, 8},  // Guest and native addresses naturally aligned.
+        {0x10, 12}, // Guest aligned, native four bytes past alignment.
+        {0x24, 8},  // Guest four bytes past alignment, native aligned.
+        {0x34, 12}, // Both four bytes past alignment.
+    };
+    constexpr uint8_t atomicInitial[8]{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
+    constexpr size_t atomicCount = std::size(atomicCases);
+
+    struct AtomicArtifact {
+        forge_rt_pe_artifact descriptor;
+        std::vector<forge_rt_fragment> fragments;
+        std::vector<forge_rt_backing> backings;
+        std::vector<forge_rt_region_template> regions;
+    };
+
+    bool observeAtomic = false;
+    size_t atomicRegionCount = 0;
+    uint64_t atomicAddress = 0;
+    // The native qword that the current case addresses, recorded at entry. The occurrence
+    // owns it until close.
+    const uint8_t *atomicTarget = nullptr;
 
     void require(bool passed, const char *operation) {
         if (!passed) {
@@ -147,6 +183,58 @@ namespace {
 
         std::putchar(' ');
     }
+
+    // The linked descriptor stays unchanged. The copy borrows its tables, names and entry.
+    void appendAtomicBackings(const forge_rt_artifact &linked, AtomicArtifact &out) {
+        require(linked.version == FORGE_RT_PE_ARTIFACT_VERSION && linked.size >= atomicWindow,
+                "atomic artifact version");
+        const auto window = linked.base + linked.size - atomicWindow;
+        const auto rows = std::span(linked.regions, static_cast<size_t>(linked.regionCount));
+        require(rows.empty() || rows.back().start + rows.back().size <= window, "vacant window");
+
+        out.descriptor = *reinterpret_cast<const forge_rt_pe_artifact *>(&linked);
+        out.backings.assign(linked.backings, linked.backings + linked.backingCount);
+        out.regions.assign(rows.begin(), rows.end());
+        out.fragments.reserve(atomicCount);
+
+        for (const auto &atomic : atomicCases) {
+            out.fragments.push_back({atomic.templateOffset, sizeof(atomicInitial), atomicInitial});
+            out.regions.push_back({window + atomic.windowOffset, atomicRowSize, out.backings.size(),
+                                   atomic.templateOffset, FORGE_RT_READ | FORGE_RT_WRITE});
+            out.backings.push_back({atomicTemplateSize, nullptr, &out.fragments.back(), 1});
+        }
+
+        auto &artifact = out.descriptor.functions.crt.named.artifact;
+        artifact.backings = out.backings.data();
+        artifact.backingCount = out.backings.size();
+        artifact.regions = out.regions.data();
+        artifact.regionCount = out.regions.size();
+    }
+
+    uint64_t loadQword(const uint8_t *bytes) {
+        uint64_t value = 0;
+        std::memcpy(&value, bytes, sizeof(value));
+        return value;
+    }
+
+    // Record the native qword behind the case's guest address before any guest instruction.
+    // Its phase is observed from the materialized template, not assumed from an allocator.
+    void printAtomicTarget(const forge_rt_execution &view) {
+        const std::span rows(view.regions, atomicRegionCount);
+
+        for (const auto &row : rows) {
+            if (atomicAddress >= row.start && atomicAddress - row.start < row.size) {
+                atomicTarget =
+                    static_cast<const uint8_t *>(row.bytes) + (atomicAddress - row.start);
+                break;
+            }
+        }
+
+        require(atomicTarget != nullptr, "atomic target row");
+        const auto native = reinterpret_cast<uintptr_t>(atomicTarget);
+        std::printf("guest %" PRIu64 " native %" PRIuPTR " before %" PRIx64 " ", atomicAddress % 8,
+                    native % 8, loadQword(atomicTarget));
+    }
 } // namespace
 
 // NOLINTNEXTLINE(readability-identifier-naming)
@@ -197,7 +285,13 @@ extern "C" forge_rt_status probe_process_setusermatherr(forge_rt_instance *insta
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
-extern "C" void probe_process_view(forge_rt_execution *view) { observedView = view; }
+extern "C" void probe_process_view(forge_rt_execution *view) {
+    observedView = view;
+
+    if (observeAtomic) {
+        printAtomicTarget(*view);
+    }
+}
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 extern "C" void probe_scalar_boundary(forge_rt_execution *view, uint64_t address, uint32_t size,
@@ -213,6 +307,9 @@ extern "C" void *probe_resolve_scalar(forge_rt_execution *view, uint64_t address
 
     if (!bytes) {
         printEdge("resolve", *view, address, size, access, 0);
+    } else if (observeAtomic) {
+        // The runtime resolved every byte. Report the native phase that generated code checks.
+        std::printf("resolve %u %" PRIuPTR " ", access, reinterpret_cast<uintptr_t>(bytes) % 8);
     }
 
     return bytes;
@@ -226,8 +323,17 @@ int main(int argc, char **argv) {
     const bool guestArgs = std::string_view(argv[1]) == "argv";
     observeProgress = std::string_view(argv[1]) == "observe-repeat";
     observeMemory = observeProgress || std::string_view(argv[1]) == "observe-store";
+    observeAtomic = std::string_view(argv[1]) == "atomic-backing";
     const auto *artifact = forge_lifted_artifact();
     require(artifact && artifact == forge_lifted_artifact(), "stable artifact");
+    AtomicArtifact atomic;
+
+    if (observeAtomic) {
+        appendAtomicBackings(*artifact, atomic);
+        artifact = &atomic.descriptor.functions.crt.named.artifact;
+        atomicRegionCount = atomic.regions.size();
+    }
+
     std::printf("entry %" PRIu64 " %" PRIu64 " %" PRIu64 "\n", artifact->base, artifact->entryRva,
                 artifact->peEntryRva);
 
@@ -257,6 +363,8 @@ int main(int argc, char **argv) {
         }
 
         const forge_rt_entry_inputs inputs{static_cast<uint64_t>(rcx), static_cast<uint64_t>(rdx)};
+        atomicAddress = inputs.rcx;
+        atomicTarget = nullptr;
         forge_rt_process_result result{};
         require(forge_rt_process_run(processes[i].get(), rcx || rdx ? &inputs : nullptr, &result) ==
                     FORGE_RT_OK,
@@ -271,6 +379,11 @@ int main(int argc, char **argv) {
 
         if (observeMemory) {
             printRetired(result);
+        }
+
+        if (observeAtomic) {
+            require(atomicTarget != nullptr, "observed atomic target");
+            std::printf("after %" PRIx64 " ", loadQword(atomicTarget));
         }
 
         report(result);
