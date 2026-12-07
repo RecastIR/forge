@@ -17,6 +17,8 @@ Audited `main`: [`d291a0a20f0a46abf77f4e060b669fd4cf5c6b67`](https://github.com/
 
 The reference qualification is **complete** for the specified contract. It is not Forge support.
 
+**Validation follow-up.** A review found three ways the original harness and validator could pass invalid evidence. All three are closed, and a fresh Windows and Wine capture of the same fixture bytes under the corrected harness is retained separately. The original receipts are unchanged. Claims from four of their Wine runs cannot be replayed from the retained bytes and remain recorded observations. The fresh capture reproduces every outcome, and all of its claims replay. [Validation follow-up](#validation-follow-up)
+
 ## The fixture
 
 | File | Source | Role |
@@ -108,6 +110,8 @@ The [harness](../../tests/differential/reference/provider_pair.py) checks each f
 - **Plain run.** The behavioral reference: exit status, both streams and the reported addresses.
 - **Loader run.** The same staged files under an independent loader observer. On Windows a Python debugger records `CREATE_PROCESS` and `LOAD_DLL` debug events, which carry each image's mapped base. On Wine the `loaddll` trace channel names each module and base. The run's own reported addresses are compared with those bases.
 
+Each run is classified from its own raw streams. A structural control needs, in each run independently, an outcome its observer confirmed, a status that the application cannot produce, and no fixture record anywhere in its output. [Classification rules](../../tests/differential/README.md#provider-pair-multi-image-reference)
+
 Each provider base is derived four ways, from three mechanisms: the loader's import binding (both slots), base relocation (`provider_total_ref`) and RIP-relative execution (`provider_self`). These are different mechanisms, not copies of one address. The loader run adds a fifth, independent observation. The application base comes from the RIP-relative address of `entry` minus its RVA. Absolute addresses are retained per run and never compared across runs or environments.
 
 ### Windows
@@ -166,11 +170,11 @@ These controls are outside what a loader can accept, or outside Forge's first ad
 
 | Control | Windows | Wine |
 | --- | --- | --- |
-| Missing export (`provider_ref`) | `0xC0000139` (`STATUS_ENTRYPOINT_NOT_FOUND`). The provider was mapped at `0x430000`. A first-chance `0xC0000139` exception followed, and the process ended without reaching the loader's initial breakpoint. No output. **Entry not reached.** | `0x80000100` (Wine's stub exception). Wine's capture parent saw its loader breakpoint, which follows DLL initialization, and the trace shows the provider mapped at `0x730000`. Wine bound `provider_ref` to a stub. The application's call to it ended the process before any output. **Entry reached**, inferred from the stub call. Wine's diagnostic text is retained only by size and digest. |
-| Stripped relocations at the conflicting base | `0xC0000018` (`STATUS_CONFLICTING_ADDRESSES`). A `LOAD_DLL` event at `0x430000` preceded the failure. No initial breakpoint, no output. **Entry not reached.** | `0xC0000135` (`STATUS_DLL_NOT_FOUND`) from the capture parent, before its loader breakpoint. No output. **Entry not reached.** |
-| ARM64 machine | `0xC000007B` (`STATUS_INVALID_IMAGE_FORMAT`). A `LOAD_DLL` event at `0x7ffb0b690000` preceded the failure. No initial breakpoint, no output. **Entry not reached.** | `0xC0000135` from the capture parent, before its loader breakpoint. No output. **Entry not reached.** |
+| Missing export (`provider_ref`) | `0xC0000139` (`STATUS_ENTRYPOINT_NOT_FOUND`). The provider was mapped at `0x430000`. A first-chance `0xC0000139` exception followed, and the process ended without reaching the loader's initial breakpoint. No output. **Entry not reached.** | `0x80000100` (Wine's stub exception). Wine's capture parent saw its loader breakpoint, which follows DLL initialization, and the trace shows the provider mapped at `0x730000`. Wine bound `provider_ref` to a stub. The application's call to it ended the process before any output. **Entry reached**, inferred from the stub call. The original receipt keeps Wine's diagnostic text only by size and digest. The follow-up capture keeps it, and the validator replays the stub identity and the absence of any fixture record from it. |
+| Stripped relocations at the conflicting base | `0xC0000018` (`STATUS_CONFLICTING_ADDRESSES`). A `LOAD_DLL` event at `0x430000` preceded the failure. No initial breakpoint, no output. **Entry not reached.** | `0xC0000135` (`STATUS_DLL_NOT_FOUND`) from the capture parent, before its loader breakpoint. No output. **Entry not reached.** In the follow-up's loader run, Wine's `err` channel names `c0000018` for loading `ForgeProvider.dll` before the import failure. |
+| ARM64 machine | `0xC000007B` (`STATUS_INVALID_IMAGE_FORMAT`). A `LOAD_DLL` event at `0x7ffb0b690000` preceded the failure. No initial breakpoint, no output. **Entry not reached.** | `0xC0000135` from the capture parent, before its loader breakpoint. No output. **Entry not reached.** In the follow-up's loader run, Wine's `err` channel names `c000007b`. |
 
-On Windows, the debugger saw the loader's initial breakpoint in every run that reached the entry and in none of these three. These statuses are observations of these builds. They are not Windows guarantees, and the contract file pins them only so that a change is noticed. The stripped control differs from the positive provider in relocation capability alone, as the structural checks show.
+Wine's `err` channel text is a diagnostic. The contract pins only the capture parent's status. On Windows, the debugger saw the loader's initial breakpoint in every run that reached the entry and in none of these three. These statuses are observations of these builds. They are not Windows guarantees, and the contract file pins them only so that a change is noticed. The stripped control differs from the positive provider in relocation capability alone, as the structural checks show.
 
 ### C. Future Forge-only controls
 
@@ -227,6 +231,51 @@ No existing rejection was bypassed to reach a later stage. The current inability
 | Registration rollback | Late failure releases acquired resources and leaves a retryable process | Not applicable to a reference. | Pending. |
 | Optimization | Baseline and optimized native builds preserve the same required observations | Not applicable to a reference. | Pending. |
 
+## Validation follow-up
+
+A review of head [`728fc34`](https://github.com/RecastIR/forge/commit/728fc34f4fa1c606e18aebd277b17ef834b12823) found three false-pass paths that the passing CI run did not cover. The follow-up first merged `main` at [`6700d3d`](https://github.com/RecastIR/forge/commit/6700d3dac500ba4aece0c6bed683693155948e29) (MEM.1b.3, documentation only), then corrected the harness and validator at [`2d04bdd`](https://github.com/RecastIR/forge/commit/2d04bdd756644a6ecc35ccfe4619266fa81b73b5). The fixture sources, producer configuration, seven PE identities, shape oracle and Forge behavior are unchanged.
+
+| Finding | Reproduced at `728fc34` | Correction | Regression coverage |
+| --- | --- | --- | --- |
+| **Fixture output hidden by diagnostics.** A valid address record followed by diagnostic text parsed as malformed and recorded `observation_written: false`. The structural contract omitted the malformed flag. | A missing-export run with an address record, then Wine's stub report, produced no requirement failure and a contract equal to the checked-in one. | Every `provider-pair/1` record is found wherever it appears. A malformed or cut-short record counts as fixture output. Each structural run, plain and loader, fails on any fixture record. Diagnostic-only output stays valid. Behavioral runs still require exactly the expected records and nothing else. | `test_provider_pair.py`: records before and after diagnostics, storage-only, duplicate, truncated and malformed records, each in both runs, through the complete harness. |
+| **Failed observation taken as rejection.** The Wine wrappers searched any `RuntimeError` text for a status. A missing status, 0 and the application's status 20 were accepted, and the loader run's status was not checked. | Statuses set to `None` in both ARM64 runs, through `observe(..., capture=True)`, wrote a receipt with no requirement failures and returned success. | A Wine status is confirmed only by the capture parent's protocol: `exit.bin` after its loader breakpoint, or its own pre-entry loader report as its last line before exit 1, without a readiness record. `launch()` now raises `CaptureParentFailure`, a `RuntimeError` subclass with the established message, carrying the parent's exit status, readiness and streams. Anything else is incomplete. Each structural run must have a confirmed outcome and a status other than 0, 10, 11, 12, 13, 20 or 42. | Missing and unparseable statuses, unrelated status text, failure after readiness, timeout, exit 0 and every application status, in each run. A valid plain run with an invalid loader run fails through `--capture`. The established `launch()` failure and success contract is asserted for its other consumers. |
+| **Summaries trusted by the validator.** `case_contract()` copied the stored relation and agreement fields. | Replacing the positive Windows `ref` with `0000000140003008`, with the stream's size and digest updated, still passed. | The validator reparses each retained stream and rederives the application base, all four provider-base derivations with the decoy target RVAs, rebasing, 64 KiB alignment, disjoint ranges, both identities, storage, statuses and loader agreement from the same run's module records, from the pinned facts. It shares no code with the harness. Stored summaries must agree. | Sixteen `--self-check` mutations and the `provider_pair_evidence` CTest: substituted pointers in both run modes, moved and conflicting loader bases, changed storage, storage after a decoy failure, a fixture record in a structural run, an unconfirmed status, and a separate checksum tamper. Raw-field mutations keep each stream's size and digest consistent. |
+
+### Schema 2
+
+Receipts produced by the corrected harness carry `schema_version: 2`. Each run records its `outcome` (`exit`, `loader` or `incomplete`), its `fixture_records`, and both streams in full when they fit the 1 MiB protocol stream limit, as text or base64. Wine runs record the capture parent's exit status and readiness, and its loader report. The environment records the run attempt. The schema 1 fields `launcher_ready` and `diagnostic_sha256` are gone. The checked-in contract gains `outcome` and `fixture_output` for both runs and the loader run's `malformed_output` for behavioral cases. Every existing expectation is unchanged.
+
+### Replay of the original receipts
+
+The original receipts are preserved byte for byte, and capture.json still binds them. `historical` now replays them from their raw fields and reports what it cannot replay.
+
+| Receipt | Replayed from raw fields | Recorded observation only |
+| --- | --- | --- |
+| Windows | Every claim. Both runs of each behavioral case, the absence of output from every structural run, and the missing initial breakpoint of each structural loader run. | None. |
+| Wine | Every behavioral claim. For both stripped-relocation and ARM64 plain runs, the retained failure digest equals the original harness's message wrapping exactly the capture parent's pre-entry report with the recorded status, so the entry was not reached. | Missing export, plain run: absence of fixture output and the stub identity. Stdout is kept only as 4,722 bytes and a digest. Missing export, loader run: absence of fixture output, from 4,674 bytes and a digest. Stripped relocations and ARM64, loader runs: the status and the absence of output. The original harness extracted the status from failure text kept only as a digest, and it substituted empty stdout instead of capturing it. |
+
+No missing text is reconstructed. The historical receipts are not described as fully replayable.
+
+### Fresh capture under the corrected harness
+
+Run [47734749940](https://github.com/RecastIR/forge/actions/runs/47734749940/attempts/1), attempt 1, executed the permanent `provider_pair` stages at [`2d04bdd`](https://github.com/RecastIR/forge/commit/2d04bdd756644a6ecc35ccfe4619266fa81b73b5). Its merge commit `321503a` has parents `6700d3d` and `2d04bdd`, and its tree is the capture revision's tree. Both stages compared their outcomes with the checked-in contract and passed. [Capture record](multi-image-reference-qualification/requalification/capture.json) · [Windows receipt](multi-image-reference-qualification/requalification/windows.json) · [Wine receipt](multi-image-reference-qualification/requalification/wine.json)
+
+| Item | Result |
+| --- | --- |
+| Fixture bytes | Producer manifest `6930c930…f5ed` and facts `f86c2a68…6c1f`, both identical to the original capture. The same seven PE identities. |
+| Windows | Windows Server 2022 Datacenter 20348.5870, image `20261129.381.1`, job 146357830526. |
+| Wine | `wine-8.0 (Debian 8.0~repack-4)`, job 146357830466. The provisioned image ID is `sha256:4074afb9…1839`. It differs from the original `sha256:fc5f4b29…d1f7` with the same Wine package. |
+| Outcomes | The same statuses on every case and run as the original capture, on both backends. Positive, decoy-pointer and decoy-self exit 42, 10 and 11 with the same relations. Windows ends the structural controls with `0xC0000139`, `0xC0000018` and `0xC000007B`. Wine ends the missing export at its stub with `0x80000100`, after the capture parent's loader breakpoint, and reports `0xC0000135` before it for the other two. |
+| Replay | Every claim in both receipts replays from retained raw fields. On Wine this includes the capture parent's outcomes and the `loaddll` module records of every loader run, including the two failed starts. |
+
+The Wine container did not receive `GITHUB_RUN_ATTEMPT`, so the Wine receipt records a null attempt. Its job ID binds it to attempt 1. The workflow now passes the variable for later captures.
+
+The original capture (run 47722387364 attempt 2 at `3381a57`), this corrected-harness capture, and the final PR-head CI run are separate. Only the first two are retained here.
+
+### Applicability
+
+The reference harness changed, so `applicability` reports the original reference observation as `changed`, naming `provider_pair.py` and `crt_streams.py`. The retained corrected-harness observation is unchanged at the branch head, so the result is `requalified`. The Forge boundary observation is now assessed against the harnesses it actually ran: the boundary test, `pe_layout.py`, the fixture sources and the Forge implementation. It never imported the reference harnesses. That observation is unchanged.
+
 ## Reproducibility and evidence
 
 The [evidence directory](multi-image-reference-qualification/) keeps the receipts, the producer facts, the producer's checksum manifest, the [capture record](multi-image-reference-qualification/capture.json) and the [recipe](multi-image-reference-qualification/capture-recipe.yml).
@@ -236,9 +285,10 @@ The [evidence directory](multi-image-reference-qualification/) keeps the receipt
 | [`capture.json`](multi-image-reference-qualification/capture.json) | Audited main, capture commit `3381a5762e1d3f68e6e1324382394b8cc6b1fe15`, run 47722387364 attempt 2 and its merge commit, parents and tree, the producer, Windows and Wine job IDs, artifact IDs and archive digests, fixture and harness digests and each retained file's digest. |
 | [`windows.json`](multi-image-reference-qualification/windows.json), [`wine.json`](multi-image-reference-qualification/wine.json) | Environment identity, producer binding, raw observations per case and run, derived relations, the loader-run module records, the contract summary and any requirement failures (none). |
 | [`forge-boundary.json`](multi-image-reference-qualification/forge-boundary.json) | The Forge digest, inspection facts and translation diagnostics. |
-| [`provider-pair.json`](multi-image-reference-qualification/provider-pair.json), [`executable-inputs.SHA256SUMS`](multi-image-reference-qualification/executable-inputs.SHA256SUMS) | The producer's facts and the manifest that both reference jobs verified. |
+| [`provider-pair.json`](multi-image-reference-qualification/provider-pair.json), [`executable-inputs.SHA256SUMS`](multi-image-reference-qualification/executable-inputs.SHA256SUMS) | The producer's facts and the manifest that both reference jobs verified, in both captures. |
+| [`requalification/`](multi-image-reference-qualification/requalification/capture.json) | The corrected-harness capture: its record, with the run, merge commit, jobs, artifact IDs and digests, backend identities and harness digests, and its schema 2 Windows and Wine receipts. |
 
-Attempt 1 of the run hit an unrelated Wine startup failure in another fixture, which skipped the Windows job. Attempt 2 reran it with the same merge commit. The hosted artifacts could not be downloaded from this environment, so the harness also prints each retained file between markers in its job log. Every file was rebuilt from the log and matched the printed SHA-256 and size. The Forge receipt is the capture step's printed JSON.
+Attempt 1 of the original run hit an unrelated Wine startup failure in another fixture, which skipped the Windows job. Attempt 2 reran it with the same merge commit. The hosted artifacts could not be downloaded from this environment, so the harness also prints each retained file between markers in its job log. Every file of both captures was rebuilt from the log and matched the printed SHA-256 and size. The Forge receipt is the capture step's printed JSON.
 
 The [validator](multi-image-reference-qualification/validate_evidence.py) applies the [evidence model](evidence-revisions.md). It never reads the working tree outside the evidence directory.
 
@@ -247,7 +297,15 @@ python3 -B docs/research/multi-image-reference-qualification/validate_evidence.p
 python3 -B docs/research/multi-image-reference-qualification/validate_evidence.py applicability
 ```
 
-`historical` checks that the capture descends from audited main, that the merge commit's recorded parents and tree bind it to the capture commit, and that every source and harness digest matches that commit's Git objects. It checks the receipts against the manifest and facts, recomputes each case summary from its raw record and restates the fixture contract independently of the harness. `--self-check` must reject six altered receipts. `applicability` reports whether the recorded fixture sources and harnesses, and for the Forge receipt the Forge implementation tree, are unchanged at a revision. An unchanged result is not a new qualification. A later observation must be captured and retained beside these.
+`historical` checks that the capture descends from audited main, that the merge commit's recorded parents and tree bind it to the capture commit, and that every source and harness digest matches that commit's Git objects. It checks the receipts against the manifest and facts, restates the fixture contract independently of the harness, and replays each receipt from its raw fields. Its `raw_replay` output lists what each receipt's raw fields establish and, under `recorded_only`, the claims that rest on the record alone. It applies the same checks to the corrected-harness capture, which must descend from the original capture, use the same manifest and facts, and replay completely. `--self-check` must reject sixteen altered receipts, each for its intended reason. `applicability` reports whether the recorded fixture sources and harnesses, and for the Forge receipt the Forge implementation tree, are unchanged at a revision. An unchanged result is not a new qualification. A changed reference observation is `requalified` only by the retained later capture.
+
+The validator's tests run as the `provider_pair_evidence` CTest. Its replay tests need no Git history. Its integrity tests need the four recorded revisions and are skipped, with the reason, in a shallow clone:
+
+```sh
+git fetch origin 3381a5762e1d3f68e6e1324382394b8cc6b1fe15 d291a0a20f0a46abf77f4e060b669fd4cf5c6b67 \
+  2d04bdd756644a6ecc35ccfe4619266fa81b73b5 6700d3dac500ba4aece0c6bed683693155948e29
+python3 -B docs/research/multi-image-reference-qualification/test_validate_evidence.py
+```
 
 The live contract is separate. Every CI run regenerates the fixture, reruns the shape and boundary CTests, and repeats both references against [the checked-in outcomes](../../tests/differential/reference/provider-pair.json). That comparison observes the current producer. It does not rewrite the historical record. To reproduce a capture outside CI, follow the [differential guide](../../tests/differential/README.md#provider-pair-multi-image-reference).
 
@@ -262,6 +320,7 @@ No compiler, runtime or other C++ source changes. No host memory, lifetime or ac
 | Checks before dereference | The application. | Both identity checks pass before the first store and before `provider_add`. Nothing is stored after a failed check. | Decoy controls exit 10 and 11 with no storage line on both backends. |
 | Negative-control safety | The decoy targets are provider-owned and in-image. | A failed check ends the process before any write. The structural controls write nothing: Windows fails them in the loader, and Wine either fails in its loader or stops at a stub before any store. | Retained statuses and outputs. |
 | Harness resources | The harness owns each private staging directory, the child process and, on Windows, the debug session. | Staged files are copies verified by digest. Each child is killed on timeout. File handles from debug events are closed. Critical-error dialogs are disabled for children. | Windows and Wine runs completed. The Python harness has no other native resources. |
+| Follow-up subprocess and stream handling | Unchanged owners: `subprocess.run` in `launch()` kills its child on timeout. `launch()`'s `TemporaryDirectory` owns `command.bin`, `ready` and `exit.bin`. The Windows debugger loop's `finally` kills a live child. `observe()`'s workspace owns every staging folder. | `CaptureParentFailure` is raised inside `launch()`'s temporary directory, so the directory is removed on that path too. The exception holds copies of the captured streams, not files or handles. Timeouts and debugger failures are now caught after those owners have released the child, and become incomplete observations, so a receipt is written and the run fails. Stream retention adds no resource: the streams were already held in memory by `subprocess`. The receipt keeps at most 1 MiB per stream, and a larger stream makes the run incomplete. | `test_provider_pair.py`: scripted parent failures, readiness without exit, timeouts and debugger failures; the `launch()` contract test runs the real temporary-directory path with a substituted `subprocess.run`. Not exercised locally: real Windows debugger failure and real Wine timeouts. The Wine timeout kills the launcher, as before. |
 | Forge rejection and publication | Forge's existing gates. | Every attempt exits 1, publishes nothing and preserves an existing output. No gate is weakened. | `provider_pair_boundary` CTest on every run. |
 | Unqualified multi-image ownership and lifetime | RTP.4a. | Two image occurrences in one guest address space, the provider's writable backing, exactly-once relocation at registration, registration rollback and retry, retirement, and baseline and O2 equivalence have no Forge evidence. | Pending, with the prerequisites in the [roadmap](../runtime-provider-architecture.md#staged-implementation-roadmap). |
 
@@ -270,7 +329,8 @@ No compiler, runtime or other C++ source changes. No host memory, lifetime or ac
 - **Forge support is not established.** Every Forge row of the acceptance matrix except the current admission behavior remains pending. RTP.4a keeps its prerequisites, including MEM.4. The memory roadmap is unchanged.
 - **One Windows build.** The Windows reference is Windows Server 2022 build 20348.5870. Other editions and builds are unobserved. A runner image update that changes a loader status fails the live contract and needs a new, separately retained capture.
 - **Inferred entry reachability.** No control instruments the entry itself. On Windows, a missing loader breakpoint shows the process ended during initialization. On Wine, the stub call for the missing export implies the entry ran.
-- **Wine loader traces of failed starts.** When Wine's capture parent fails before its loader breakpoint, the harness records the status but no `loaddll` module list.
+- **Original Wine records that cannot be replayed.** The original Wine receipt keeps the missing export's stdout only as a size and digest, and the stripped-relocation and ARM64 loader runs' failure text only as a digest, with no captured stdout. Those claims stay recorded observations. The corrected-harness capture retains these runs' raw streams, including the `loaddll` traces of failed starts, and replays them.
 - **The ARM64 control also enables ASLR**, because `lld-link` requires it for ARM64. The machine mismatch is the intended difference, and both loaders reject it on machine grounds.
-- **Retrieval.** The receipts come from job logs, with their digests verified, because hosted artifact downloads were unavailable to this task. Archive digests are recorded and are not rehashed.
+- **Retrieval.** The receipts of both captures come from job logs, with their digests verified, because hosted artifact downloads were unavailable to this task. Archive digests are recorded and are not rehashed.
+- **Wine image identity.** The corrected-harness capture ran in a newly provisioned reference image with a different image ID and the same Wine package as the original. Its receipt records that ID.
 - **Decisions not made here.** RTP.3's [U5](../runtime-provider-architecture.md#tradeoffs-and-recommended-resolutions) remains a recommendation in that document, even though maintainers commissioned this task. No other proposal changes status.

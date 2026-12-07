@@ -9,7 +9,8 @@ tests, and then replayed.
 The integrity tests need the recorded revisions and are skipped, with the reason, when
 the checkout lacks them (for example a shallow CI clone). Fetch them with:
 
-  git fetch origin 3381a5762e1d3f68e6e1324382394b8cc6b1fe15 d291a0a20f0a46abf77f4e060b669fd4cf5c6b67
+  git fetch origin 3381a5762e1d3f68e6e1324382394b8cc6b1fe15 d291a0a20f0a46abf77f4e060b669fd4cf5c6b67 \\
+      2d04bdd756644a6ecc35ccfe4619266fa81b73b5 6700d3dac500ba4aece0c6bed683693155948e29
 """
 
 import copy
@@ -179,7 +180,8 @@ class CorrectedHarnessReceipt(unittest.TestCase):
 def recorded_history():
     try:
         history = History(ROOT)
-        for revision in ("3381a5762e1d3f68e6e1324382394b8cc6b1fe15", "d291a0a20f0a46abf77f4e060b669fd4cf5c6b67"):
+        for revision in ("3381a5762e1d3f68e6e1324382394b8cc6b1fe15", "d291a0a20f0a46abf77f4e060b669fd4cf5c6b67",
+                         "2d04bdd756644a6ecc35ccfe4619266fa81b73b5", "6700d3dac500ba4aece0c6bed683693155948e29"):
             history.commit(revision)
         history.is_ancestor("d291a0a20f0a46abf77f4e060b669fd4cf5c6b67", "3381a5762e1d3f68e6e1324382394b8cc6b1fe15")
         return history, ""
@@ -198,6 +200,34 @@ class Integrity(unittest.TestCase):
         self.assertEqual(summary["capture_commit"], "3381a5762e1d3f68e6e1324382394b8cc6b1fe15")
         self.assertEqual(set(validator.self_check()), set(module.MUTATIONS))
 
+    def test_requalification_is_bound_and_fully_replayed(self):
+        validator = module.Validator(HERE, HISTORY)
+        summary = validator.run()["requalification"]
+        self.assertEqual((summary["capture_commit"], summary["run"]), ("2d04bdd756644a6ecc35ccfe4619266fa81b73b5",
+                                                                     47734749940))
+        facts = json.loads((HERE / module.FACTS).read_bytes())
+        documents = {name: json.loads((HERE / module.REQUALIFICATION / name).read_bytes())
+                     for name in ("windows.json", "wine.json")}
+        edits = {
+            "another run": (lambda d: d["windows.json"]["environment"].update(run="47722387364"),
+                            "requalification windows: another run, attempt or revision"),
+            "historical schema": (lambda d: d["wine.json"].update(schema_version=1), "requalification wine: schema"),
+            "digest-only output": (lambda d: d["wine.json"]["cases"]["missing-export"]["plain"]["stdout"].pop("text"),
+                                   "requalification wine: claims without raw evidence"),
+            "unconfirmed loader outcome": (lambda d: d["wine.json"]["cases"]["arm64"]["loader"].update(
+                capture_parent=dict(exit=1, ready=True)), "the status is not the capture parent's"),
+        }
+        for label, (edit, expected) in edits.items():
+            with self.subTest(edit=label):
+                variant = copy.deepcopy(documents)
+                edit(variant)
+                with self.assertRaisesRegex(ValueError, re.escape(expected)):
+                    validator.requalification(facts, variant)
+        # The historical observation changed with the harness; the retained follow-up requalifies it.
+        reference = validator.applicability(summary["capture_commit"])["observations"][0]
+        self.assertEqual((reference["historical_status"], reference["status"]), ("changed", "requalified"))
+        self.assertEqual(reference["changed_paths"], list(module.REFERENCE_HARNESSES[::-1]))
+
     def test_retained_file_tampering_and_missing_evidence(self):
         with tempfile.TemporaryDirectory() as temp:
             copy_dir = Path(temp) / "evidence"
@@ -209,6 +239,16 @@ class Integrity(unittest.TestCase):
             target.unlink()
             with self.assertRaises(MissingEvidence):
                 module.Validator(copy_dir, HISTORY)
+        with tempfile.TemporaryDirectory() as temp:
+            copy_dir = Path(temp) / "evidence"
+            shutil.copytree(HERE, copy_dir, ignore=shutil.ignore_patterns("__pycache__"))
+            target = copy_dir / module.REQUALIFICATION / "windows.json"
+            target.write_bytes(target.read_bytes().replace(b'"0xa"', b'"0xb"', 1))
+            with self.assertRaisesRegex(ValueError, "retained file digest mismatch: requalification/windows.json"):
+                module.Validator(copy_dir, HISTORY).run()
+            shutil.rmtree(copy_dir / module.REQUALIFICATION)
+            with self.assertRaisesRegex(MissingEvidence, "missing requalification record"):
+                module.Validator(copy_dir, HISTORY).run()
         with tempfile.TemporaryDirectory() as temp:
             subprocess.run(["git", "init", "-q", temp], check=True, env={**os.environ, "GIT_CONFIG_GLOBAL": os.devnull})
             with self.assertRaises(MissingHistory):

@@ -42,6 +42,9 @@ FIXTURE_SOURCES = "tests/fixtures/"
 REFERENCE_HARNESSES = ("tests/differential/reference/provider_pair.py", "tests/differential/reference/crt_streams.py")
 BOUNDARY_HARNESSES = ("tests/integration/test_provider_pair.py", "tests/integration/pe_layout.py")
 HARNESSES = (*REFERENCE_HARNESSES, *BOUNDARY_HARNESSES)
+# The corrected harness also imports the protocol's stream limit.
+REQUALIFICATION = "requalification"
+REQUALIFIED_HARNESSES = (*REFERENCE_HARNESSES, "tests/differential/reference/protocol.py")
 # Forge's inspection and translation depend on the implementation as a whole.
 FORGE_IMPLEMENTATION = ("CMakeLists.txt", "cmake", "cli", "compiler", "runtime", "conanfile.py", "conan.lock")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
@@ -272,6 +275,10 @@ class Replay:
             require(not run.get("observation_written") and run.get("storage") is None,
                     f"{prefix}: fixture observation")
             outcome = self.outcome(name, label, run)
+            if self.wine and self.schema >= 2:
+                replayed.append(f"{label} run: " + ("status is the capture parent's pre-entry loader report"
+                                                    if outcome == "loader" else
+                                                    "status was reported after the capture parent's loader breakpoint"))
             stdout = retained_bytes(run["stdout"], f"{prefix} stdout")
             if outcome == "loader-schema1":
                 # The schema 1 harness substituted empty output for a failed observer.
@@ -419,8 +426,67 @@ class Validator:
         for name, attempt in boundary["translation"].items():
             require(attempt["exit"] == 1 and attempt["stdout_bytes"] == 0 and attempt["previous_output_preserved"]
                     and attempt["directory_unchanged"], f"Forge published or replaced output for {name}")
+        self.requalified = self.requalification(facts)
         return dict(capture_commit=head, audited_main=audited, run=capture["run"]["id"],
-                    receipts=sorted(RECEIPTS), raw_replay=replay)
+                    receipts=sorted(RECEIPTS), raw_replay=replay, requalification=self.requalified)
+
+    def requalification(self, facts, documents=None):
+        """The separately retained capture under the corrected harness, with the same fixture bytes."""
+        folder = self.directory / REQUALIFICATION
+        path = folder / "capture.json"
+        if not path.is_file():
+            raise MissingEvidence(f"missing requalification record: {REQUALIFICATION}/capture.json")
+        record = parse(path.read_bytes())
+        missing = [name for name in record["receipts"] if not (folder / name).is_file()]
+        if missing:
+            raise MissingEvidence("missing requalification receipts: " + ", ".join(missing))
+        raw = {name: (folder / name).read_bytes() for name in record["receipts"]}
+        for name, digest in record["receipts"].items():
+            require(HEX64.fullmatch(digest) and sha(raw[name]) == digest,
+                    f"retained file digest mismatch: {REQUALIFICATION}/{name}")
+        require(set(record["receipts"]) == {"windows.json", "wine.json"}, "requalification receipt inventory")
+        documents = documents or {name: parse(data) for name, data in raw.items()}
+
+        original = require_commit(self.capture["capture_commit"], "capture_commit")
+        head = require_commit(record["capture_commit"], f"{REQUALIFICATION}.capture_commit")
+        base = require_commit(record["run"]["merge_parents"][0], f"{REQUALIFICATION}.run.merge_parents")
+        merge = require_commit(record["run"]["merge_commit"], f"{REQUALIFICATION}.run.merge_commit")
+        require(record["historical_capture"] == original, "the requalification names another historical capture")
+        require(self.history.is_ancestor(original, head), "the requalification does not descend from the capture")
+        require(self.history.is_ancestor(base, head), "the requalification head does not contain its merge base")
+        require(record["run"]["merge_parents"] == [base, head], "requalification merge parents differ")
+        require(record["run"]["merge_tree"] == self.history.object_id(head, ""),
+                "the requalification merge tree differs from its capture revision's tree")
+        require(set(record["harnesses"]) == set(REQUALIFIED_HARNESSES), "requalification harness inventory")
+        for path, digest in record["harnesses"].items():
+            require(sha(self.history.read(head, path)) == digest, f"harness {path} differs from {head}")
+        for name, digest in facts["sources"].items():
+            require(sha(self.history.read(head, FIXTURE_SOURCES + name)) == digest,
+                    f"fixture source {name} differs at the requalification revision")
+
+        # The same fixture bytes: the producer's manifest and facts are the retained ones.
+        manifest, facts_sha256 = sha(self.files[MANIFEST]), sha(self.files[FACTS])
+        require(record["run"]["executable_inputs_sha256"] == manifest, "the requalification used other inputs")
+        replay = {}
+        for backend in ("windows", "wine"):
+            receipt = documents[f"{backend}.json"]
+            require(receipt["schema_version"] == 2, f"{REQUALIFICATION} {backend}: schema")
+            result = Replay(backend, receipt, facts).run()
+            require(not result["recorded_only"], f"{REQUALIFICATION} {backend}: claims without raw evidence: "
+                                                 f"{result['recorded_only']}")
+            replay[f"{backend}.json"] = result
+            check_receipt(backend, receipt, facts, manifest, facts_sha256)
+            environment = receipt["environment"]
+            # A receipt without the attempt is bound to it by its job ID (see attempt_binding).
+            attempt = environment["attempt"]
+            require(str(environment["run"]) == str(record["run"]["id"]) and environment["commit"] == merge
+                    and (attempt is None or str(attempt) == str(record["run"]["attempt"]))
+                    and record["run"]["jobs"][backend]["conclusion"] == "success",
+                    f"{REQUALIFICATION} {backend}: another run, attempt or revision")
+            for key, value in record["backends"][backend].items():
+                require(environment.get(key) == value, f"{REQUALIFICATION} {backend}: backend identity {key}")
+        return dict(capture_commit=head, run=record["run"]["id"], attempt=record["run"]["attempt"],
+                    raw_replay={name: len(result["replayed"]) for name, result in replay.items()})
 
     def observations(self):
         head = self.capture["capture_commit"]
@@ -434,9 +500,18 @@ class Validator:
         return (Observation("provider-pair references", head, files=reference),
                 Observation("Forge boundary", head, files=boundary, trees=FORGE_IMPLEMENTATION))
 
+    def requalified_observation(self):
+        record = parse((self.directory / REQUALIFICATION / "capture.json").read_bytes())
+        facts = parse(self.files[FACTS])
+        files = {FIXTURE_SOURCES + name: digest for name, digest in facts["sources"].items()}
+        return Observation("provider-pair references (corrected harness)", record["capture_commit"],
+                           files={**files, **record["harnesses"]})
+
     def applicability(self, target):
+        reference, boundary = self.observations()
         return dict(target=self.history.commit(target), scope=APPLICABILITY_SCOPE,
-                    observations=[assess(self.history, item, target) for item in self.observations()])
+                    observations=[assess(self.history, reference, target, (self.requalified_observation(),)),
+                                  assess(self.history, boundary, target)])
 
     def self_check(self):
         documents = {name: parse(self.files[name]) for name in RECEIPTS}
