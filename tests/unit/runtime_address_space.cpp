@@ -1482,6 +1482,123 @@ namespace {
         second.retire();
     }
 
+    // Three immutable templates borrow ranges of one artifact array: the first two lend the
+    // identical bytes [0, 8), the third the partially overlapping bytes [4, 12). Each is viewed
+    // read-only once. The third row starts two bytes into its template.
+    constexpr uint64_t overlapBase = 0x2200;
+    constexpr std::array<uint8_t, 12> overlapBytes{0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
+                                                   0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b};
+    constexpr forge_rt_backing overlapBackings[]{{8, overlapBytes.data(), nullptr, 0},
+                                                 {8, overlapBytes.data(), nullptr, 0},
+                                                 {8, overlapBytes.data() + 4, nullptr, 0}};
+    constexpr forge_rt_region_template overlapRows[]{
+        {overlapBase, 8, 0, 0, FORGE_RT_READ},
+        {overlapBase + 0x10, 8, 1, 0, FORGE_RT_READ},
+        {overlapBase + 0x20, 6, 2, 2, FORGE_RT_READ},
+    };
+    // Every guest name of overlapBytes[6]: one through each template.
+    constexpr uint64_t sharedByteNames[]{overlapBase + 6, overlapBase + 0x16, overlapBase + 0x20};
+
+    forge_rt_artifact overlapArtifact(void (*entry)(forge_rt_execution *)) {
+        return {FORGE_RT_ARTIFACT_VERSION,
+                overlapBase,
+                0x40,
+                0x30,
+                0x30,
+                overlapBackings,
+                std::size(overlapBackings),
+                overlapRows,
+                std::size(overlapRows),
+                nullptr,
+                0,
+                entry};
+    }
+
+    // Each template keeps its own record over exactly its declared range. Distinct identities
+    // over shared bytes are expected: nothing deduplicates, merges, copies or claims them.
+    void checkOverlapRecords(const AddressSpace &space) {
+        const auto *first = space.backing(viewAt(space, overlapBase).backing);
+        REQUIRE(first != nullptr);
+        std::vector<Backing> backings;
+        std::ranges::copy_if(
+            space.backings(), std::back_inserter(backings),
+            [&](const Backing &record) { return record.allocation == first->allocation; });
+        REQUIRE(backings.size() == std::size(overlapBackings));
+
+        for (size_t i = 0; i < backings.size(); ++i) {
+            const auto &backing = backings[i];
+            const auto &declared = overlapBackings[i];
+            REQUIRE(backing.bytes == declared.immutableBytes && backing.size == declared.size);
+            REQUIRE(backing.kind == BackingKind::ImageTemplate &&
+                    backing.owner == StorageOwner::Artifact && backing.alignment == 1 &&
+                    !backing.claim);
+            REQUIRE(i == 0 || backing.id.value == backings[i - 1].id.value + 1);
+        }
+
+        REQUIRE(backings[0].bytes == backings[1].bytes &&
+                backings[2].bytes == backings[0].bytes + 4);
+
+        for (size_t i = 0; i < std::size(overlapRows); ++i) {
+            const auto &row = overlapRows[i];
+            const auto &view = viewAt(space, row.start);
+            REQUIRE(view.backing == backings[row.backing].id && view.offset == row.offset);
+            REQUIRE(view.size == row.size && view.permissions == FORGE_RT_READ);
+            REQUIRE(view.bytes == backings[row.backing].bytes + row.offset);
+        }
+    }
+
+    void resolveOverlaps(forge_rt_execution *execution) {
+        {
+            const std::lock_guard lock(execution->instance->mutex);
+            checkOverlapRecords(execution->instance->addressSpace);
+        }
+
+        const auto resolve = [&](uint64_t address, uint32_t size, uint32_t access) {
+            return forge_rt_resolve_process_scalar(execution, address, size, access);
+        };
+
+        // Each guest name of one artifact byte reaches that same native byte.
+        for (const auto address : sharedByteNames) {
+            REQUIRE(resolve(address, 1, FORGE_RT_READ) == &overlapBytes[6]);
+        }
+
+        REQUIRE(resolve(overlapBase, 8, FORGE_RT_READ) == overlapBytes.data());
+        REQUIRE(resolve(overlapBase + 0x10, 8, FORGE_RT_READ) == overlapBytes.data());
+        REQUIRE(resolve(overlapBase + 0x22, 4, FORGE_RT_READ) == overlapBytes.data() + 8);
+
+        // Each view keeps its read-only ceiling. The refused write publishes its fault.
+        REQUIRE(!resolve(overlapBase + 0x20, 1, FORGE_RT_WRITE));
+    }
+
+    void testOverlappingImmutableTemplates() {
+        const auto snapshot = overlapBytes;
+        const auto resolving = overlapArtifact(resolveOverlaps);
+        forge_rt_process *process = nullptr;
+        REQUIRE(forge_rt_process_create(FORGE_RT_ABI_VERSION, &process) == FORGE_RT_OK);
+        REQUIRE(forge_rt_process_register(process, &resolving) == FORGE_RT_OK);
+        forge_rt_process_result result{};
+        REQUIRE(forge_rt_process_run(process, nullptr, &result) == FORGE_RT_OK);
+        REQUIRE(result.kind == FORGE_RT_EXECUTION_FAULT && result.status == FORGE_RT_GUEST_FAULT &&
+                result.fault == FORGE_RT_FAULT_MEMORY);
+        REQUIRE(result.memory.address == overlapBase + 0x20 &&
+                result.memory.access == FORGE_RT_WRITE &&
+                result.memory.reason == FORGE_RT_FAULT_PERMISSION);
+        REQUIRE(forge_rt_process_destroy(process) == FORGE_RT_OK);
+
+        // Preparation materializes no copy of an immutable template. Retirement removes the
+        // records and leaves the borrowed artifact bytes in place and unchanged.
+        const auto artifact = overlapArtifact(returnToHost);
+        ProcessImage image(artifact);
+        REQUIRE(image.prepare() == FORGE_RT_OK);
+        checkOverlapRecords(image.instance.addressSpace);
+        REQUIRE(std::ranges::all_of(image.backings, [](const WritableBacking &backing) {
+            return backing.bytes.empty() && backing.claim == 0;
+        }));
+        image.retire();
+        const auto &space = image.instance.addressSpace;
+        REQUIRE(space.allocations().empty() && space.backings().empty() && space.views().empty());
+        REQUIRE(overlapBytes == snapshot);
+    }
 } // namespace
 
 void testRuntimeAddressSpace() {
@@ -1506,4 +1623,5 @@ void testRuntimeAddressSpace() {
     testManagedAllocations();
     testOccurrenceRetirement();
     testAliasViews();
+    testOverlappingImmutableTemplates();
 }

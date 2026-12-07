@@ -63,6 +63,10 @@ namespace forge::runtime {
     // lends to guest views. An identity is never issued twice, including when the same storage
     // or guest VA is published again. Zero names no backing. It is unrelated to allocation
     // identities, thread and invocation tokens, ownership claims and native addresses.
+    // What an identity corresponds to depends on the record's kind and owner. Two identities
+    // establish distinct storage only where both records describe storage the runtime owns.
+    // Records that borrow native ranges can lend identical or overlapping bytes, so distinct
+    // identities are never, by themselves, evidence that two records do not alias.
     struct BackingId {
         uint64_t value = 0;
 
@@ -74,8 +78,10 @@ namespace forge::runtime {
         // Runtime-owned private storage: a heap block, one Windows-state object or the managed
         // primary stack. The record covers the complete storage object.
         AnonymousPrivate,
-        // One artifact backing template: an occurrence's private writable copy, or the
-        // artifact's immutable bytes. The record covers the complete template.
+        // One artifact backing template. A writable template is the occurrence's private
+        // materialized copy, a distinct storage object. An immutable template is the native byte
+        // range the artifact declares for it. Other immutable templates may declare identical or
+        // overlapping ranges. Their records stay distinct and do not establish disjoint bytes.
         ImageTemplate,
         // Bytes lent through a legacy descriptor row or stack. The record covers only the lent
         // range. It establishes neither the complete storage object nor that its bytes are
@@ -97,7 +103,8 @@ namespace forge::runtime {
         BackingId id;
         BackingKind kind;
         StorageOwner owner;
-        // The canonical host byte view. Every view of this backing reaches its bytes here.
+        // The canonical host byte view. Every view of this backing reaches its bytes here. The
+        // canonical views of two records that borrow native ranges may overlap.
         const uint8_t *bytes;
         uint64_t size;
         // The alignment of bytes that the storage's type or allocation contract guarantees. An

@@ -87,7 +87,8 @@ namespace forge::runtime {
         }
 
         // One artifact backing template: the occurrence's writable copy, which every row naming
-        // it shares with its claim word, or the artifact's immutable bytes.
+        // it shares with its claim word, or the artifact's declared immutable range. Another
+        // immutable template may lend the same or overlapping bytes under its own identity.
         BackingSource templateSource(const forge_rt_backing &source, WritableBacking &copy) {
             if (source.immutableBytes) {
                 return {source.immutableBytes, source.size, BackingKind::ImageTemplate,
