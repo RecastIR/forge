@@ -17,6 +17,10 @@ reported one: a target exit status, or, on Wine, the capture parent's report tha
 target ended in its loader before the parent's loader breakpoint. Anything else is an
 incomplete observation and fails the fixture requirements.
 
+The fixture requirements read each run's complete record, so the plain run and the loader
+run each satisfy the whole behavioral contract on their own. contract() is only the
+projection that a later run of the same backend is compared with.
+
 Usage: provider_pair.py FIXTURE_DIR OUTPUT_DIR [--capture]. FORGE_WINE selects Wine.
 --capture writes the observations without comparing them to provider-pair.json. The
 fixture requirements are still applied, and a violation still fails.
@@ -45,6 +49,15 @@ SCHEMA_VERSION = 2
 # Statuses written by provider-app.exe. See tests/fixtures/provider-app.s.
 STATUSES = {42: "passed", 10: "pointer identity", 11: "function identity", 12: "provider_add result",
             13: "shared storage read", 20: "observation write"}
+# What each behavioral case must produce in every run: exit status, the fixture records in
+# order, shared storage, and whether the relocated pointer and the provider's own function
+# address equal the imported ones. A decoy breaks exactly one identity before any storage.
+BEHAVIOR = {
+    "positive": dict(status=42, records=["address", "storage"], storage=dict(sum=42, read=42), identity=(True, True)),
+    "decoy-pointer": dict(status=10, records=["address"], storage=None, identity=(False, True)),
+    "decoy-self": dict(status=11, records=["address"], storage=None, identity=(True, False)),
+}
+IDENTITY = ("relocated_pointer_is_import_data", "provider_self_is_import_function")
 CASES = {
     "positive": (LIBRARY, "behavior"),
     "decoy-pointer": ("provider-decoy-pointer.dll", "behavior"),
@@ -431,50 +444,74 @@ def contract(case):
     return row
 
 
-def requirements(name, row):
-    """The fixture contract, independent of any retained observation. Returns violations."""
-    kind = CASES[name][1]
+def structural_failures(label, run):
+    """Requirements of one run of a structurally rejected provider, from its complete record."""
+    status = None if run["status"] is None else int(run["status"], 16)
+    failures = []
+    # Backends may reject at different points, so each run needs its own confirmed rejection.
+    if run["outcome"] not in CONFIRMED:
+        failures.append(f"{label}: the observation is {run['outcome']}, not a confirmed target exit or loader "
+                        "outcome")
+    if status in (None, 0, *STATUSES):
+        failures.append(f"{label}: status {run['status']} is not evidence of a structural rejection")
+    if run["fixture_records"]:
+        failures.append(f"{label}: the application wrote fixture output with a structurally rejected provider")
+    return failures
+
+
+def behavioral_failures(name, label, run, relations, agreement, wine):
+    """Requirements of one run of a behavioral case, from its complete record.
+
+    The plain run and the loader run are checked by this one function. The loader run adds
+    only its own observation: its reported addresses against the loader's module bases.
+    """
+    expected = BEHAVIOR[name]
     failures = []
 
     def require(condition, message):
         if not condition:
-            failures.append(f"{name}: {message}")
+            failures.append(f"{label}: {message}")
 
-    runs = (("plain run", row), ("loader run", row["loader"]))
-    if kind == "loader":
-        # Each run needs its own confirmed rejection. Backends may reject at different points.
-        for label, run in runs:
-            status = None if run["status"] is None else int(run["status"], 16)
-            require(run["outcome"] in CONFIRMED, f"{label}: the observation is {run['outcome']}, not a confirmed "
-                                                 "target exit or loader outcome")
-            require(status not in (None, 0, *STATUSES),
-                    f"{label}: status {run['status']} is not evidence of a structural rejection")
-            require(run["fixture_output"] is False,
-                    f"{label}: the application wrote fixture output with a structurally rejected provider")
-        return failures
-    for label, run in runs:
-        require(run["outcome"] == "exit", f"{label}: the observation is {run['outcome']}, not a target exit")
-        require(run["malformed_output"] is False and run["fixture_output"] is True,
-                f"{label}: missing, duplicate, out-of-order or malformed fixture records")
-    relations = row.get("relations") or {}
-    for flag in ("application_at_preferred_base", "provider_bases_agree", "provider_rebased", "images_disjoint"):
-        require(relations.get(flag) is True, f"{flag} does not hold")
-    require(row["stderr_bytes"] == 0, "unexpected standard error output")
-    expected = {"positive": "0x2a", "decoy-pointer": "0xa", "decoy-self": "0xb"}[name]
-    require(row["status"] == expected, f"status {row['status']} is not {expected}")
-    require(row["loader"]["status"] == expected, f"loader-run status {row['loader']['status']} is not {expected}")
-    require(row["loader"]["agreement"] == dict(application_matches_report=True, provider_matches_report=True),
-            "the loader's bases differ from the addresses the same run reported")
+    require(run["outcome"] == "exit", f"the observation is {run['outcome']}, not a target exit")
+    require(run["status"] == hexa(expected["status"]), f"status {run['status']} is not {hexa(expected['status'])}")
+    require(run["malformed_output"] is False and run["fixture_records"] == expected["records"],
+            "missing, duplicate, out-of-order or malformed fixture records")
     if name == "positive":
-        require(relations.get("relocated_pointer_is_import_data") and relations.get("provider_self_is_import_function"),
-                "identity relations do not hold")
-        require(row["storage"] == dict(sum=42, read=42), "shared storage did not reach 42")
+        require(run["storage"] == expected["storage"], "shared storage did not reach 42")
     else:
         # The decoy check must fail before anything is written through the pointer.
-        require(row["storage"] is None, "the application continued past a failed identity check")
-        flag = "relocated_pointer_is_import_data" if name == "decoy-pointer" else "provider_self_is_import_function"
-        require(relations.get(flag) is False, f"{flag} unexpectedly holds")
+        require(run["storage"] is None, "the application continued past a failed identity check")
+    # Wine's loader run carries the +loaddll trace on standard error. Every other run stays silent.
+    require(run["stderr"]["bytes"] == 0 or (wine and label == "loader run"), "unexpected standard error output")
+    if relations is None:
+        failures.append(f"{label}: no address record to derive the image relations from")
+    else:
+        for flag in ("application_at_preferred_base", "provider_bases_agree", "provider_rebased",
+                     "provider_aligned_64k", "images_disjoint"):
+            require(relations[flag] is True, f"{flag} does not hold")
+        for flag, holds in zip(IDENTITY, expected["identity"]):
+            require(relations[flag] is holds, f"{flag} {'does not hold' if holds else 'unexpectedly holds'}")
+    if agreement is not None:
+        require(agreement.get("application_matches_report") is True
+                and agreement.get("provider_matches_report") is True,
+                "the loader's bases differ from the addresses the same run reported")
     return failures
+
+
+def requirements(name, case, wine):
+    """The fixture contract, independent of any retained observation. Returns violations.
+
+    It reads the complete record of each run, before contract() projects anything away.
+    """
+    prefix = f"{name}: "
+    if CASES[name][1] == "loader":
+        runs = (("plain run", case["plain"]), ("loader run", case["loader"]))
+        return [prefix + failure for label, run in runs for failure in structural_failures(label, run)]
+    loader = case["loader"]
+    runs = (("plain run", case["plain"], case["relations"], None),
+            ("loader run", loader, loader["relations"], loader["agreement"]))
+    return [prefix + failure for label, run, relations, agreement in runs
+            for failure in behavioral_failures(name, label, run, relations, agreement, wine)]
 
 
 def publish(label, data):
@@ -501,7 +538,7 @@ def observe(directory, destination, wine, capture):
         for name in CASES:
             report["cases"][name] = observe_case(name, directory, facts, wine, workspace)
     observed = {name: contract(case) for name, case in report["cases"].items()}
-    failures = [failure for name, row in observed.items() for failure in requirements(name, row)]
+    failures = [failure for name, case in report["cases"].items() for failure in requirements(name, case, bool(wine))]
     report.update(contract=observed, requirement_failures=failures)
     # The receipt is written and published even when it records failures, as a diagnostic.
     receipt = (json.dumps(report, indent=2) + "\n").encode("ascii")

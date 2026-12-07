@@ -40,16 +40,20 @@ def addresses(provider=PROVIDER, ref=0x3008, self=0x1000):
     return line(BASE + 0x1000, provider + 0x3008, provider + ref, provider + 0x1000, provider + self)
 
 
-STORAGE = b"provider-pair/1 sum=0000002a read=0000002a\n"
+def storage(total=42, read=42):
+    return f"provider-pair/1 sum={total:08x} read={read:08x}\n".encode()
+
+
+STORAGE = storage()
 STUB_REPORT = (b"Unhandled exception: unimplemented function ForgeProvider.dll.provider_ref called in 64-bit code "
                b"(0x000000007b012345).\nRegister dump:\n rip:000000007b012345\n")
 STUB_NOTICE = b"wine: Call from 000000007B012345 to unimplemented function ForgeProvider.dll.provider_ref, aborting\n"
 MISSING_DEPENDENCY = b"missing Windows runtime dependency (0xc0000135)\r\n"
 
 
-def trace(provider=PROVIDER):
+def trace(provider=PROVIDER, app=BASE):
     return (f'0024:trace:loaddll:build_module Loaded L"Z:\\\\tmp\\\\provider-pair-x\\\\provider-app.exe" at '
-            f'{BASE:016X}: native\n0024:trace:loaddll:build_module Loaded L"Z:\\\\tmp\\\\provider-pair-x\\\\'
+            f'{app:016X}: native\n0024:trace:loaddll:build_module Loaded L"Z:\\\\tmp\\\\provider-pair-x\\\\'
             f'ForgeProvider.dll" at {provider:016X}: native\n').encode()
 
 
@@ -72,17 +76,71 @@ WINE = {
     "arm64": (parent_failed(MISSING_DEPENDENCY), parent_failed(MISSING_DEPENDENCY)),
 }
 
+LARGE_APPLICATION = dict(FACTS, application=dict(FACTS["application"], size_of_image="0x20000"))
+MISSING_STORAGE = addresses()
+# One defective run each. Provider bases that must stay agreed with the loader's records are
+# named by "placed". An identity relation is a statement about two of the four base
+# derivations, so a defective identity necessarily also disagrees. The rest isolate one invariant.
+RUN_DEFECTS = {
+    "direct storage read 40": dict(case="positive", status=42, stdout=addresses() + storage(42, 40),
+                                   expect="shared storage did not reach 42"),
+    "incorrect sum": dict(case="positive", status=42, stdout=addresses() + storage(41, 42),
+                          expect="shared storage did not reach 42"),
+    "missing storage record": dict(case="positive", status=42, stdout=MISSING_STORAGE,
+                                   expect="missing, duplicate, out-of-order or malformed fixture records"),
+    "duplicate storage record": dict(case="positive", status=42, stdout=addresses() + STORAGE * 2,
+                                     expect="missing, duplicate, out-of-order or malformed fixture records"),
+    "wrong status with correct output": dict(case="positive", status=13, stdout=addresses() + STORAGE,
+                                             expect="status 0xd is not 0x2a"),
+    "pointer decoy storage": dict(case="decoy-pointer", status=10, stdout=addresses(ref=0x300c) + STORAGE,
+                                  expect="the application continued past a failed identity check"),
+    "function decoy storage": dict(case="decoy-self", status=11, stdout=addresses(self=0x101c) + STORAGE,
+                                   expect="the application continued past a failed identity check"),
+    "provider bases disagree": dict(
+        case="positive", status=42, expect="provider_bases_agree",
+        stdout=line(BASE + 0x1000, PROVIDER + 0x3008, PROVIDER + 0x3008, PROVIDER + 0x11000, PROVIDER + 0x11000)
+        + STORAGE),
+    "provider base misaligned": dict(case="positive", status=42, stdout=addresses(PROVIDER + 0x1000) + STORAGE,
+                                     placed=PROVIDER + 0x1000, expect="provider_aligned_64k"),
+    "image ranges overlap": dict(case="positive", status=42, stdout=addresses(BASE + 0x10000) + STORAGE,
+                                 placed=BASE + 0x10000, facts=LARGE_APPLICATION, expect="images_disjoint"),
+    "provider at its preferred base": dict(case="positive", status=42, stdout=addresses(BASE) + STORAGE,
+                                           placed=BASE, expect="provider_rebased"),
+    "application off its fixed base": dict(
+        case="positive", status=42, app=BASE + 0x10000, expect="application_at_preferred_base",
+        stdout=line(BASE + 0x11000, PROVIDER + 0x3008, PROVIDER + 0x3008, PROVIDER + 0x1000, PROVIDER + 0x1000)
+        + STORAGE),
+    "positive pointer identity": dict(case="positive", status=42, stdout=addresses(ref=0x300c) + STORAGE,
+                                      expect="relocated_pointer_is_import_data"),
+    "pointer decoy loses function identity": dict(case="decoy-pointer", status=10,
+                                                  stdout=addresses(ref=0x300c, self=0x1008),
+                                                  expect="provider_self_is_import_function"),
+    "function decoy loses pointer identity": dict(case="decoy-self", status=11,
+                                                  stdout=addresses(ref=0x3010, self=0x101c),
+                                                  expect="relocated_pointer_is_import_data"),
+    "decoy identity unexpectedly holds": dict(case="decoy-pointer", status=10, stdout=addresses(),
+                                              expect="relocated_pointer_is_import_data"),
+    "addresses disagree with the loader's provider": dict(
+        case="positive", status=42, stdout=addresses() + STORAGE, placed=PROVIDER + 0x10000, loader_only=True,
+        expect="the loader's bases differ from the addresses the same run reported"),
+    "addresses disagree with the loader's application": dict(
+        case="positive", status=42, stdout=addresses() + STORAGE, app=BASE + 0x10000, loader_only=True,
+        expect="the loader's bases differ from the addresses the same run reported"),
+}
+COMPARED = ("direct storage read 40", "provider base misaligned", "image ranges overlap",
+            "addresses disagree with the loader's provider")
+
 
 class Fixture:
     """A fake producer directory: one distinct byte string per staged file."""
 
-    def __init__(self, folder):
+    def __init__(self, folder, facts=FACTS):
         self.folder = folder
         self.files = {harness.APPLICATION: b"application"}
         self.files.update({provider: f"provider {name}".encode() for name, (provider, _) in harness.CASES.items()})
         for name, data in self.files.items():
             (folder / name).write_bytes(data)
-        facts = dict(FACTS, files={n: hashlib.sha256(d).hexdigest() for n, d in self.files.items()},
+        facts = dict(facts, files={n: hashlib.sha256(d).hexdigest() for n, d in self.files.items()},
                      toolchain={}, sources={})
         (folder / harness.FACTS).write_text(json.dumps(facts))
         names = sorted([*self.files, harness.FACTS])
@@ -108,12 +166,12 @@ def scripted_launch(fixture, script):
     return launch
 
 
-def observe_wine(script, capture=True):
+def observe_wine(script, capture=True, facts=FACTS):
     """Run the complete harness under the scripted capture parent. Returns (receipt, error)."""
     with tempfile.TemporaryDirectory() as temp:
         temp = Path(temp)
         (temp / "fixtures").mkdir()
-        fixture = Fixture(temp / "fixtures")
+        fixture = Fixture(temp / "fixtures", facts)
         with mock.patch.object(harness, "launch", scripted_launch(fixture, script)), \
                 mock.patch.object(harness, "environment", lambda wine: dict(run="1")), \
                 mock.patch.object(harness, "publish", lambda label, data: None), \
@@ -285,6 +343,47 @@ class Capture(unittest.TestCase):
                 self.assertRegex(error, f"{case}: loader run")
                 self.assertEqual(receipt["contract"][case]["status"], CHECKED_IN["wine"][case]["status"])
 
+    def test_every_required_run_meets_the_whole_behavioral_contract(self):
+        """Each defect is one run's observation. The case's other run stays valid, so only a
+        validation of that run on its own can reject it, in either run and either mode."""
+        for label, defect in RUN_DEFECTS.items():
+            for loader in (False, True):
+                if defect.get("loader_only") and not loader:
+                    continue
+                with self.subTest(defect=label, loader=loader):
+                    which = "loader" if loader else "plain"
+                    placed = trace(defect.get("placed", PROVIDER), defect.get("app", BASE)) if loader else b""
+                    run = exited(defect["status"], defect["stdout"], placed)
+                    receipt, error = observe_wine(variant(defect["case"], **{which: run}), capture=True,
+                                                  facts=defect.get("facts", FACTS))
+                    failures = receipt["requirement_failures"]
+                    self.assertIsNotNone(error)
+                    self.assertTrue(failures)
+                    self.assertTrue(all(f.startswith(f"{defect['case']}: {which} run: ") for f in failures), failures)
+                    self.assertTrue(any(defect["expect"] in f for f in failures), failures)
+        # Comparison mode applies the same requirements before it compares anything.
+        for label in COMPARED:
+            with self.subTest(defect=label, mode="comparison"):
+                defect = RUN_DEFECTS[label]
+                placed = trace(defect.get("placed", PROVIDER), defect.get("app", BASE))
+                run = exited(defect["status"], defect["stdout"], placed)
+                _, error = observe_wine(variant(defect["case"], loader=run), capture=False,
+                                        facts=defect.get("facts", FACTS))
+                self.assertIn(f"{defect['case']}: loader run: ", error)
+                self.assertIn(defect["expect"], error)
+
+    def test_plain_agreement_with_the_contract_does_not_conceal_the_loader_run(self):
+        # The reproduced defect: exit 42 and sum 42 in both runs, but the loader run read 40.
+        script = variant("positive", loader=exited(42, addresses() + storage(42, 40), trace()))
+        for capture in (True, False):
+            with self.subTest(capture=capture):
+                receipt, error = observe_wine(script, capture=capture)
+                self.assertIn("positive: loader run: shared storage did not reach 42", error)
+                self.assertEqual(receipt["cases"]["positive"]["plain"]["storage"], dict(sum=42, read=42))
+                self.assertEqual(receipt["cases"]["positive"]["loader"]["storage"], dict(sum=42, read=40))
+                # The checked-in contract format is unchanged: it cannot see the loader's storage.
+                self.assertEqual(receipt["contract"], CHECKED_IN["wine"])
+
     def test_live_comparison_still_detects_backend_drift(self):
         _, error = observe_wine(variant("arm64", plain=parent_failed(b"Windows loader startup failure (0xc000007b)\n"),
                                         loader=parent_failed(b"Windows loader startup failure (0xc000007b)\n")),
@@ -292,47 +391,99 @@ class Capture(unittest.TestCase):
         self.assertEqual(error, "wine provider-pair observations differ for ['arm64']")
 
 
+RETAINED = Path(__file__).resolve().parents[3] / "docs/research/multi-image-reference-qualification/requalification"
+BEHAVIORAL = ("positive", "decoy-pointer", "decoy-self")
+FLAGS = ("application_at_preferred_base", "provider_bases_agree", "provider_rebased", "provider_aligned_64k",
+         "images_disjoint", "relocated_pointer_is_import_data", "provider_self_is_import_function")
+
+
+def retained_cases(backend):
+    """The raw cases of a retained receipt written by the corrected harness (schema 2)."""
+    receipt = json.loads((RETAINED / f"{backend}.json").read_text())
+    return receipt["cases"], receipt["contract"]
+
+
 class Requirements(unittest.TestCase):
-    def row(self, name, **changes):
-        row = copy.deepcopy(CHECKED_IN["windows"][name])
+    """The fixture requirements applied to complete per-run records, before any projection."""
+
+    def case(self, backend, name, **changes):
+        case = copy.deepcopy(retained_cases(backend)[0][name])
         for path, value in changes.items():
-            target = row
+            target = case
             *parents, key = path.split("__")
             for parent in parents:
                 target = target[parent]
             target[key] = value
-        return row
+        return case
 
-    def test_checked_in_contracts_meet_the_requirements(self):
+    def failures(self, backend, name, **changes):
+        return harness.requirements(name, self.case(backend, name, **changes), backend == "wine")
+
+    def test_retained_windows_and_wine_observations_meet_the_requirements(self):
         for backend in ("windows", "wine"):
-            for name, row in CHECKED_IN[backend].items():
+            cases, contract = retained_cases(backend)
+            for name, case in cases.items():
                 with self.subTest(backend=backend, case=name):
-                    self.assertEqual(harness.requirements(name, row), [])
-        self.assertEqual([CHECKED_IN["windows"][n]["status"] for n in ("positive", "decoy-pointer", "decoy-self")],
-                         ["0x2a", "0xa", "0xb"])
+                    self.assertEqual(harness.requirements(name, case, backend == "wine"), [])
+                    # The live contract's format is unchanged: it still reproduces the retained one.
+                    self.assertEqual(harness.contract(case), contract[name])
+                    self.assertEqual(harness.contract(case), CHECKED_IN[backend][name])
 
     def test_structural_runs_are_validated_independently(self):
-        for run in ("", "loader__"):
+        for run in ("plain", "loader"):
             for status in (None, "0x0", *(hex(s) for s in harness.STATUSES)):
                 with self.subTest(run=run, status=status):
-                    self.assertTrue(harness.requirements("arm64", self.row("arm64", **{run + "status": status})))
-            self.assertTrue(harness.requirements("arm64", self.row("arm64", **{run + "outcome": "incomplete"})))
-            self.assertTrue(harness.requirements("arm64", self.row("arm64", **{run + "fixture_output": True})))
+                    self.assertTrue(self.failures("windows", "arm64", **{f"{run}__status": status}))
+            self.assertTrue(self.failures("windows", "arm64", **{f"{run}__outcome": "incomplete"}))
+            self.assertTrue(self.failures("windows", "arm64", **{f"{run}__fixture_records": ["address"]}))
+            self.assertTrue(self.failures("windows", "arm64", **{f"{run}__fixture_records": ["malformed"]}))
 
-    def test_behavioral_defects_are_reported(self):
+    def test_each_behavioral_requirement_applies_to_both_runs(self):
         defects = {
-            "positive": [dict(status="0xd"), dict(storage=None), dict(relations__provider_rebased=False),
-                         dict(loader__agreement__provider_matches_report=False), dict(malformed_output=True),
-                         dict(loader__malformed_output=True), dict(loader__outcome="incomplete"),
-                         dict(stderr_bytes=3), dict(relations__relocated_pointer_is_import_data=False)],
-            "decoy-pointer": [dict(storage=dict(sum=42, read=42)),
-                              dict(relations__relocated_pointer_is_import_data=True)],
-            "decoy-self": [dict(loader__status="0x2a"), dict(relations__provider_self_is_import_function=True)],
+            "positive": [dict(status="0xd"), dict(outcome="incomplete"), dict(storage=None),
+                         dict(storage=dict(sum=42, read=40)), dict(storage=dict(sum=41, read=42)),
+                         dict(fixture_records=["address"]), dict(fixture_records=["address", "storage", "storage"]),
+                         dict(fixture_records=["storage", "address"]), dict(malformed_output=True),
+                         dict(stderr__bytes=3)],
+            "decoy-pointer": [dict(status="0x2a"), dict(storage=dict(sum=42, read=42)),
+                              dict(fixture_records=["address", "storage"])],
+            "decoy-self": [dict(status="0xa"), dict(fixture_records=[])],
         }
         for name, changes in defects.items():
-            for change in changes:
-                with self.subTest(case=name, change=change):
-                    self.assertTrue(harness.requirements(name, self.row(name, **change)))
+            for run in ("plain", "loader"):
+                for change in changes:
+                    with self.subTest(case=name, run=run, change=change):
+                        failures = self.failures("windows", name, **{f"{run}__{k}": v for k, v in change.items()})
+                        self.assertTrue(failures)
+                        self.assertTrue(all(f.startswith(f"{name}: {run} run: ") for f in failures), failures)
+
+    def test_each_relation_applies_to_both_runs(self):
+        for name in BEHAVIORAL:
+            held = retained_cases("windows")[0][name]["relations"]
+            for flag in FLAGS:
+                for run, where in (("plain", "relations"), ("loader", "loader__relations")):
+                    with self.subTest(case=name, flag=flag, run=run):
+                        # Flip exactly one stored relation. Identity flags are required to match the case,
+                        # including the identity a decoy must preserve.
+                        flipped = dict(held, **{flag: not held[flag]})
+                        failures = self.failures("windows", name, **{where: flipped})
+                        self.assertEqual(len(failures), 1, failures)
+                        self.assertTrue(failures[0].startswith(f"{name}: {run} run: ") and flag in failures[0])
+
+    def test_loader_run_must_agree_with_its_own_module_records(self):
+        for flag in ("application_matches_report", "provider_matches_report"):
+            agreement = dict(retained_cases("wine")[0]["positive"]["loader"]["agreement"], **{flag: False})
+            failures = self.failures("wine", "positive", loader__agreement=agreement)
+            self.assertEqual(len(failures), 1)
+            self.assertIn("positive: loader run: the loader's bases differ", failures[0])
+
+    def test_standard_error_policy_is_backend_specific(self):
+        trace_bytes = dict(bytes=902, sha256="0" * 64, text="trace")
+        # Wine's loader run legitimately carries the +loaddll trace on standard error.
+        self.assertEqual(self.failures("wine", "positive", loader__stderr=trace_bytes), [])
+        for backend in ("wine", "windows"):
+            self.assertTrue(self.failures(backend, "positive", plain__stderr=trace_bytes))
+        self.assertTrue(self.failures("windows", "positive", loader__stderr=trace_bytes))
 
     def test_relations_use_independent_mechanisms(self):
         relations = harness.relations(harness.parse_output(addresses()), FACTS, harness.LIBRARY)
