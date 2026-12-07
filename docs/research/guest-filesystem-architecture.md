@@ -266,7 +266,7 @@ nor weakens the original sharing obligation. [W01], [W02], [W08]
 
 | Actor | Recommended mechanism / guarantee | Limit |
 | --- | --- | --- |
-| Same guest process | Windows table + domain object/share admission; duplicates reference one open. | Stale values must not re-resolve to a new entry during an admitted operation. |
+| Same guest process | Windows table + domain object/share admission for ordinary opens; duplicates reference one open. | Stale values must not re-resolve to a new entry during an admitted operation. Unqualified imported regular files require the identity-overlap exclusion in section 6.2. |
 | Another guest occurrence in the same host composition | Explicit shared filesystem domain; object identity converges across drive/root aliases. Domain lifetime outlives every attached process/acquisition. | A per-process registry alone is insufficient. Existing Forge runtime instances are per-occurrence; sharing the domain is a new composition input, not existing behavior. |
 | Another Forge host process | No initial guarantee. Possible later broker or cooperative IPC/lock-file protocol with crash recovery and same namespace/identity interpretation. | A C++ mutex or process-local map cannot coordinate it; advisory locking alone does not encode the complete R/W/D matrix. |
 | Unrelated native process | Native access/permissions remain whatever the host enforces. Probe open/write/unlink behavior explicitly. | Ordinary Darwin advisory locks cannot force Windows sharing or classic delete-pending visibility on an uncooperative process. Excluded from fidelity claim. |
@@ -431,6 +431,27 @@ independent explicit cursor and claim isolation. Existing captured-stream tests
 and signal policy remain authoritative until a reviewed migration. [Source audit],
 [P06]
 
+Native access flags cannot reconstruct an imported descriptor's Windows desired
+access, share mask or guest open-instance relationship. Therefore the first slice
+must exclude identity overlap between unqualified imported regular-file streams
+and ordinary opens in the shared filesystem domain. Enforce this in both
+directions: an ordinary acquisition rejects an existing import overlap before
+destructive effects; capture/import for a newly attached occurrence rejects live
+or pending ordinary-open overlap before publication. Track the exclusion by pinned
+volume/object incarnation across aliases and occurrences. Release it only after
+the import's live references, pending publication and admitted native-use
+obligations settle; a storage-only pin need not retain it. A path or fd-number
+comparison is insufficient. Rejection is an unsupported-profile/composition
+admission result selected by IO.2a, not a fabricated ERROR_SHARING_VIOLATION for
+a Windows share mask that was never known.
+
+This is a proposed admission prerequisite, not behavior already implemented by
+`StandardHandles`. An explicit import contract declaring grant, sharing,
+open-instance identity and transfer ownership could replace that restriction
+after IO.2a review. Never infer an all-share or exclusive-share mask from
+O_ACCMODE. Any original native descriptor retained by the embedder is still an
+external actor outside the Windows-sharing promise.
+
 A synchronous ordinary-file operation needs: a validated handle incarnation and
 grant; retained open/native owner; the active invocation and permission to block;
 bounded host staging; MEM-checked input/output transfers; exact count/error/effect
@@ -464,9 +485,21 @@ IO.1b draft, not a requirement for a general asynchronous execution engine.
 **Documented distinction:** DELETE access authorizes a deletion operation;
 FILE_SHARE_DELETE permits compatible other opens; disposition/delete-on-close
 records intent; name visibility and retained data lifetime are different again.
-Classic DeleteFile/delete-pending and optional POSIX disposition are separate
-contracts. Extended POSIX disposition changes link-removal/reopen timing; it is
-not implied by every Win32 delete. [W17], [W18]
+Explicit classic `FileDispositionInfo`/delete-pending and optional POSIX
+disposition are separate contracts. Extended POSIX disposition changes
+link-removal/reopen timing. `DeleteFileW` supplies no caller mode selector; its
+actual behavior must be tied to the selected OS/filesystem profile rather than
+automatically labeled classic. [W17], [W18], [W26]
+
+The second Windows capture completed execution but failed the initial predicate:
+on build 20348/NTFS, `DeleteFileW` left old duplicated data access usable while
+reopening the name failed with ERROR_FILE_NOT_FOUND, not the assumed
+ERROR_ACCESS_DENIED. The corrected fixture keeps that API-default observation
+separate from an explicit `FileDispositionInfo` control and tests CREATE_NEW
+while the old duplicate remains live. This characterizes name reuse versus
+retained object lifetime without asserting which internal flags the API used.
+The failed capture remains a failed receipt; corrected profile outcomes are
+identified separately in the qualification inventory.
 
 **Proposed:** keep object/open deletion state separate from a directory binding's
 visibility. A duplicate belongs to the same open; closing one cannot trigger its
@@ -638,12 +671,13 @@ native fixtures unless the explicit capture recipe is installed for a capture.
 | FS-G12 | Devices/pipes and async file I/O. | Resource-family operations, nonseekability, native close/cancel completion and buffer authority from IO.1b/CONC/EXEC. |
 | FS-G13 | Native close errors, partial-failure mapping and durable flush. | Darwin ownership on interrupted/failed close; exact guest output/error contracts; injected late native/internal failures; flush-support/failure checks without false power-loss proof. |
 | FS-G14 | Production publication/lifetime implementation. | Failure sweep, preserved effect ledger, deterministic alias/retirement schedules, descriptor leak/ownership instrumentation and IO-I15 consumer qualification. Passing FS.1 model does not close it. |
+| FS-G15 | Imported regular-file overlap and generalized descriptor adoption. | Enforce the initial two-way identity-overlap exclusion, or qualify explicit imported grant/share/open-instance/transfer semantics. Native access flags never supply missing Windows sharing provenance. |
 
 ## 12. Explicit handoffs
 
 | Track | Required FS.1 input and unresolved interface |
 | --- | --- |
-| IO.1a/resource | Ordinary file entry vs open vs filesystem object; rights/attributes; same-open duplication; one-shot pending publication; semantic cleanup distinct from storage destruction. Standard selection must not become a second owner. |
+| IO.1a/resource | Ordinary file entry vs open vs filesystem object; rights/attributes; same-open duplication; one-shot pending publication; semantic cleanup distinct from storage destruction. Standard selection must not become a second owner; qualify import overlap exclusion or explicit import sharing provenance. |
 | IO.1b | Synchronous operations retain validated open/native authority and owned staging, may block, settle count/error/effect once and cannot deliver through retired MEM/EXEC authority. Bind copyback to the original admitted memory incarnation; coordinate chunk and aliased-output semantics. Decide later cancel/drain/callback policy without requiring full async for synchronous files. |
 | MEM | File-object/storage identity is not backing/view identity. Verify caller-serialized binding stability for the whole synchronous call, or supply an identity-bound operation/revalidation capability. Future mapping consumer owns alias/coherence/truncate/writeback/permissions; no file owner grants guest VA access. |
 | EXEC | Windows context follows process occurrence; shared domain lifetime follows composition. Existing RUNNING pin/close refusal and cleanup-before-public-terminal-result remain. Target publication/guest delivery cutoff and mandatory callback-free cleanup must compose; isolated deferred native retirement needs explicit contract review. |
@@ -687,6 +721,7 @@ fixture evidence without becoming parallel architecture specifications.
 [W23]: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fsa/8c0e3f4f-0729-49f4-a14d-7f7add593819
 [W24]: https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/ns-ntifs-_file_rename_information
 [W25]: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fsa/87f86c9b-6c2a-4803-84b7-131a74a434fa
+[W26]: https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_disposition_info
 [A01]: https://support.apple.com/guide/disk-utility/file-system-formats-dsku19ed921c/mac
 [A02]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fsync.2.html
 [P01]: https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/open.2.html
@@ -705,7 +740,8 @@ mapped local drive-absolute directories, ASCII case-insensitive lookup with
 original spelling retained, a qualified local APFS host and named NTFS reference.
 Only the bounded access/disposition/flag matrix in section 4 is eligible. Require
 cooperative control of mapped writable namespace and explicit sharing of one
-filesystem domain among participating occurrences. Metadata-only/append/delete
+filesystem domain among participating occurrences. Exclude identity overlap with
+unqualified imported regular-file streams in that domain. Metadata-only/append/delete
 rights, deletion/rename APIs, relative/extended/remote paths, non-ASCII names,
 reparse points, guest enumeration, mappings and async operations remain gated.
 This profile is deliberately narrower than general Windows file compatibility.
@@ -747,7 +783,7 @@ allocation/native-failure injection, namespace mutation/alias races, exact parti
 error/count publication, native close-error ownership, durable-flush policy,
 metadata-only access and append atomicity. Wider Unicode, external actors,
 deletion/mappings, relative paths, devices and remote filesystems keep the named
-FS-G01–FS-G14 gates. Linux portability runs do not qualify Darwin; no normal flush
+FS-G01–FS-G15 gates. Linux portability runs do not qualify Darwin; no normal flush
 test proves persistence across power loss.
 
 ## 17. Decisions requiring IO.2a reconciliation

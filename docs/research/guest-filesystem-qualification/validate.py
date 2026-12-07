@@ -403,6 +403,53 @@ def win_bool(value, label, success=True, error=None, count=None):
         exact(value["count"], None, label + " unspecified failed count")
 
 
+def win_deletion(q, classic, env):
+    exact(q["method"], "FileDispositionInfo" if classic else "DeleteFileW", "selected deletion API")
+    exact(q["delete_success"], True, "deletion request")
+    exact(q["delete_error"], None, "deletion success error")
+    old = win_identity(q["old_identity"], "retained old object")
+    exact(q["retained_duplicate_byte"], 68, "deletion/new name does not retarget retained duplicate")
+    metadata = q["state_after_delete"]
+    require(isinstance(metadata, dict) and metadata.keys() == {"exists", "error", "size"}, "deletion metadata shape")
+    require(type(metadata["exists"]) is bool, "deletion metadata result")
+    # Metadata lookup is recorded independently of CreateFile admission. A
+    # visible attributes entry does not establish that a pending file can reopen.
+    if metadata["exists"]:
+        exact(metadata, {"exists": True, "error": None, "size": 1}, "retained deletion metadata")
+    else:
+        integer(metadata["error"], "deleted metadata error", 1)
+        require(metadata["error"] in (2, 5, 303), "unexpected deleted metadata failure class")
+        exact(metadata["size"], None, "failed deletion metadata size")
+    if classic:
+        win_open(q["reopen_while_open"], "explicit classic pending reopen", False, 5)
+        win_open(q["reopen_while_duplicate"], "explicit classic duplicate reopen", False, 5)
+        win_open(q["recreate_while_duplicate"], "classic pending create", False)
+        # Existing-name collision and delete-pending/access-denied conditions
+        # overlap here. This fixture does not prescribe their error precedence.
+        # MS-FSA 2.1.5.1.2 FILE_CREATE returns STATUS_OBJECT_NAME_COLLISION;
+        # deletion admission also supplies STATUS_DELETE_PENDING. Preserve the
+        # exact observed Win32 winner; no arbitrary nonzero error is accepted.
+        require(q["recreate_while_duplicate"]["error"] in (5, 80, 303), "classic CREATE_NEW failure class")
+        exact(q["new_identity_while_duplicate"], None, "classic pending create must not publish a new object")
+        exact(q["state_after_final_old_close"], {"exists": False, "error": 2, "size": None}, "classic final-close visibility")
+        win_open(q["recreation_after_final_old_close"], "classic recreate after cleanup", True)
+        new = win_identity(q["new_identity_after_final_old_close"], "new classic name binding")
+        # After complete destruction, the native ID may legitimately be reused.
+    else:
+        # This observation profile is intentionally build-qualified, not a
+        # universal interpretation of DeleteFileW's internal disposition flags.
+        exact(env["os"], "Windows 10.0.20348", "qualified DeleteFileW default profile")
+        win_open(q["reopen_while_open"], "observed DeleteFileW reopen", False, 2)
+        win_open(q["reopen_while_duplicate"], "observed DeleteFileW duplicate reopen", False, 2)
+        win_open(q["recreate_while_duplicate"], "DeleteFileW name reuse while old object retained", True)
+        new = win_identity(q["new_identity_while_duplicate"], "new object while old object retained")
+        require(new != old, "new deletion name reused the still-retained old object")
+        exact(q["state_after_final_old_close"], {"exists": True, "error": None, "size": 0}, "old cleanup preserves recreated name")
+        win_open(q["recreation_after_final_old_close"], "second create sees recreated binding", False, 80)
+        exact(q["new_identity_after_final_old_close"], None, "failed second create has no identity")
+    exact(win_identity(q["final_name_identity"], "final name binding"), new, "final name remains the admitted new incarnation")
+
+
 def windows(doc):
     env = environment(doc, "windows")
     exact(env["architecture"], "x86_64", "Windows native x64 architecture")
@@ -497,17 +544,8 @@ def windows(doc):
         exact(q[key], {"exists": True, "error": None, "size": 1}, key)
     exact(q["source_state_after_closed_attempt"], {"exists": False, "error": 2, "size": None},
           "source name consumed by successful closed-target replacement")
-    q = obs["FS-Q04"]["classic_delete"]
-    exact(q["delete_success"], True, "classic delete")
-    exact(q["delete_error"], None, "classic delete success error")
-    win_open(q["reopen_while_open"], "classic pending reopen", False, 5)
-    win_open(q["reopen_while_duplicate"], "classic pending duplicate reopen", False, 5)
-    exact(q["retained_duplicate_byte"], 68, "deleted object retained data")
-    exact(q["state_after_final_close"], {"exists": False, "error": 2, "size": None}, "classic final-close visibility")
-    win_open(q["recreation"], "recreation", True)
-    # Once all owners close, native identifiers may legitimately be reused.
-    win_identity(q["old_identity"], "closed old identity")
-    win_identity(q["recreated_identity"], "recreated identity")
+    win_deletion(obs["FS-Q04"]["delete_file_api"], False, env)
+    win_deletion(obs["FS-Q04"]["classic_disposition"], True, env)
     q = obs["FS-Q04"]["delete_on_close"]
     win_open(q["reopen_after_source_close"], "delete-on-close surviving duplicate", True)
     win_open(q["reopen_after_duplicate_close"], "delete-on-close cleanup", False, 5)
@@ -639,7 +677,11 @@ def self_check(doc, platform):
         add("replacement-retargets-open", lambda d: q(d, "FS-Q04")["names"].update(retained_original_byte_before_close=66))
         add("classic-replacement-claims-posix-success", lambda d: q(d, "FS-Q04")["names"].update(
             open_target_replacement={"success": True, "error": None}))
-        add("delete-duplicates-lost", lambda d: q(d, "FS-Q04")["classic_delete"].update(retained_duplicate_byte=0))
+        add("delete-duplicates-lost", lambda d: q(d, "FS-Q04")["classic_disposition"].update(retained_duplicate_byte=0))
+        add("classic-delete-premature-recreation", lambda d: q(d, "FS-Q04")["classic_disposition"].update(
+            recreate_while_duplicate={"opened": True, "error": None}))
+        add("new-delete-binding-aliases-retained-object", lambda d: q(d, "FS-Q04")["delete_file_api"].update(
+            new_identity_while_duplicate=copy.deepcopy(q(d, "FS-Q04")["delete_file_api"]["old_identity"])))
         add("truncate-changes-position", lambda d: q(d, "FS-Q06")["truncate"].update(position=0))
         add("failed-count-invented", lambda d: q(d, "FS-Q06")["reduced_rights_write"].update(count=99))
         add("numeric-boolean", lambda d: q(d, "FS-Q02").update(close_original_success=1))

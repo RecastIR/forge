@@ -42,7 +42,7 @@ are not imported across their module's `internal` boundary.
 | FS-Q01 | All five dispositions with present/absent target; documented success error state; sharing rejection before truncation | Exclusive create failure; missing open; nondestructive acquisition followed by truncation; creation survives closing unpublished descriptor | Committed creation/truncation survives failed publication |
 | FS-Q02 | Independent opens and duplicate positions; same filesystem identity; surviving duplicate | Shared offset/status flags through `dup`, independent open state, surviving descriptor | Two entries share one open; a separate open has its own position |
 | FS-Q03 | Both sharing directions; original/duplicate close transitions; metadata-only sharing exception | No Windows sharing emulation is claimed | Eight nonempty R/W/D access/share tuples; pending acquisition reserves sharing |
-| FS-Q04 | Hard links, rename/replacement, classic deletion and delete-on-close with duplicates/independent opens | `fstat` identity retained through rename/replacement/unlink; new name binds a new object | Namespace replacement before the mediated destructive commit; native-ID/slot incarnation reuse |
+| FS-Q04 | Hard links, rename/replacement, API-default deletion, explicit classic disposition and delete-on-close with duplicates/independent opens | `fstat` identity retained through rename/replacement/unlink; new name binds a new object | Namespace replacement before the mediated destructive commit; native-ID/slot incarnation reuse |
 | FS-Q05 | Ordinary/extended spellings, per-directory case configuration, NFC/NFD names, raw UTF-16 characterization | Case/Unicode lookup versus exclusive creation, raw directory names, invalid UTF-8, no-follow behavior, retained directory after rename | No guest path parser or confinement model |
 | FS-Q06 | Zero operations, short read, EOF, seek above 4 GiB without growth, negative seek, truncate, append, flush, denied reduced-rights write | Zero/EOF/short operations, sparse-offset transfer, truncate without moving position, sequential append, flush, controlled partial write then EFBIG | Position ownership; committed effect and guest delivery are different states |
 | FS-Q07 | No undefined concurrent close/use experiment | No claim that POSIX calls qualify Forge publication | Twenty-one deterministic schedules described below |
@@ -79,6 +79,38 @@ Raw integer file descriptors may vary. Numeric fields remain integers rather
 than floats or booleans; raw and normalized JSON are compared recursively with
 type identity. Unknown fields do not become qualified behavior merely because
 the known predicates pass.
+
+### Deletion API selection and failure precedence
+
+`DeleteFileW` is now a separately named API-default observation. The Windows
+predicate profile is scoped to **Windows 10.0.20348 / local NTFS**: retained
+observations returned `ERROR_FILE_NOT_FOUND` when reopening the name while old
+handles survived. The expanded fixture tests whether a new `CREATE_NEW` binding
+can coexist with the retained old object, verifies distinct identities while
+both are live, and checks that closing the old object does not remove the new
+name. It does not infer which internal NT disposition flags `DeleteFileW` used.
+The new scenario still needs its own successful native receipt; an earlier
+failed run's error alone cannot establish early recreation behavior.
+
+The explicit classic case calls `SetFileInformationByHandle(FileDispositionInfo)`
+through a separate DELETE-granted setter, closes that setter, and retains the
+old original/duplicate handles. It requires denied `OPEN_EXISTING` until final
+old close, no premature new identity, preserved old data, and successful
+recreation after cleanup. `CREATE_NEW` during classic deletion must fail with one
+of the narrowly recorded condition classes: `ERROR_ACCESS_DENIED` (5),
+`ERROR_FILE_EXISTS` (80), or `ERROR_DELETE_PENDING` (303). The
+[MS-FSA existing-file algorithm](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fsa/41f3734a-5bba-4c3b-9d04-7baafc9b7bfe)
+has an existing-stream `FILE_CREATE` name-collision condition; the
+[open algorithm](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fsa/8ada5fbe-db4e-49fd-aef6-20d54b748e40)
+also has delete-pending conditions. Their exact Win32 precedence for this
+combined case remains separately qualified by the captured raw winner. Arbitrary
+nonzero errors are rejected. A corruption control rejects premature recreation.
+
+`GetFileAttributesEx` during deletion is independently characterized as the
+original size or a bounded missing/pending/denied result. An attributes entry
+does not imply that opening the file is admitted. Explicit extended POSIX
+disposition flags remain a separate gate; the default API experiment is not a
+substitute for calling and qualifying them.
 
 ## The logical model
 

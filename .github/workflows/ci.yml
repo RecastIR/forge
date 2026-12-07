@@ -274,9 +274,14 @@ jobs:
           mkdir -p "$mount"
           mounted=0
           cleanup() {
+            cleanup_status=$?
+            trap - EXIT
             if [ "$mounted" = 1 ]; then
-              hdiutil detach "$mount" >> "$RUNNER_TEMP/fs1-native/apfs-image.log" 2>&1 || return 1
+              if ! hdiutil detach "$mount" >> "$RUNNER_TEMP/fs1-native/apfs-image.log" 2>&1; then
+                cleanup_status=1
+              fi
             fi
+            exit "$cleanup_status"
           }
           trap cleanup EXIT
           {

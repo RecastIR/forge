@@ -516,33 +516,63 @@ namespace {
              {"source_state_after_closed_attempt", pathState(replacementPath)}});
     }
 
-    std::string classicDeletion(Directory &directory) {
-        const auto path = directory.file(L"classic-delete.bin");
+    std::string deletion(Directory &directory, bool explicitClassic) {
+        const auto path =
+            directory.file(explicitClassic ? L"classic-disposition.bin" : L"delete-file-api.bin");
         seed(path, "D");
         auto original = requiredOpen(path);
         auto copy = duplicate(original.get());
         const auto oldIdentity = identity(original.get());
-        const BOOL deleted = DeleteFileW(path.c_str());
-        const auto error = GetLastError();
+        BOOL deleted = FALSE;
+        DWORD error = 0;
+
+        if (explicitClassic) {
+            // Select the classic information class explicitly. The setter's only
+            // remaining operation is close; independent data handles remain usable.
+            auto setter = requiredOpen(path, DELETE, shareAll);
+            FILE_DISPOSITION_INFO disposition = {};
+            disposition.DeleteFile = TRUE;
+            deleted = SetFileInformationByHandle(setter.get(), FileDispositionInfo, &disposition,
+                                                 static_cast<DWORD>(sizeof(disposition)));
+            error = GetLastError();
+            require(setter.close(), "close explicit classic disposition setter");
+        } else {
+            deleted = DeleteFileW(path.c_str());
+            error = GetLastError();
+        }
+
+        const auto stateAfterDelete = pathState(path);
         const auto reopenWhileOpen = attemptThenClose(path, GENERIC_READ, shareAll);
-        require(original.close(), "close classic deletion original");
-        const auto byte = readByte(copy.get());
+        require(original.close(), "close deletion original");
         const auto reopenWhileDuplicate = attemptThenClose(path, GENERIC_READ, shareAll);
-        require(copy.close(), "close classic deletion duplicate");
+        auto earlyRecreation = openFile(path, GENERIC_READ | GENERIC_WRITE, shareAll, CREATE_NEW);
+        const auto earlyResult = openFields(earlyRecreation);
+        const auto earlyIdentity =
+            earlyRecreation.handle.valid() ? identity(earlyRecreation.handle.get()) : "null";
+        // Any successful new binding must not redirect the retained old duplicate.
+        const auto byte = readByte(copy.get());
+        require(copy.close(), "close final old deletion duplicate");
         const auto afterClose = pathState(path);
-        auto recreated = openFile(path, GENERIC_READ | GENERIC_WRITE, shareAll, CREATE_NEW);
-        const auto recreation = openFields(recreated);
-        const auto newIdentity =
-            recreated.handle.valid() ? identity(recreated.handle.get()) : "null";
-        return object({{"delete_success", boolean(deleted != FALSE)},
+        auto lateRecreation = openFile(path, GENERIC_READ | GENERIC_WRITE, shareAll, CREATE_NEW);
+        const auto lateResult = openFields(lateRecreation);
+        const auto lateIdentity =
+            lateRecreation.handle.valid() ? identity(lateRecreation.handle.get()) : "null";
+        auto finalName = requiredOpen(path, GENERIC_READ, shareAll);
+        const auto finalIdentity = identity(finalName.get());
+        return object({{"method", quote(explicitClassic ? "FileDispositionInfo" : "DeleteFileW")},
+                       {"delete_success", boolean(deleted != FALSE)},
                        {"delete_error", deleted ? "null" : std::to_string(error)},
+                       {"state_after_delete", stateAfterDelete},
                        {"reopen_while_open", reopenWhileOpen},
-                       {"retained_duplicate_byte", std::to_string(byte)},
                        {"reopen_while_duplicate", reopenWhileDuplicate},
-                       {"state_after_final_close", afterClose},
-                       {"recreation", recreation},
+                       {"recreate_while_duplicate", earlyResult},
+                       {"new_identity_while_duplicate", earlyIdentity},
+                       {"retained_duplicate_byte", std::to_string(byte)},
+                       {"state_after_final_old_close", afterClose},
+                       {"recreation_after_final_old_close", lateResult},
+                       {"new_identity_after_final_old_close", lateIdentity},
                        {"old_identity", oldIdentity},
-                       {"recreated_identity", newIdentity}});
+                       {"final_name_identity", finalIdentity}});
     }
 
     std::string deleteOnClose(Directory &directory) {
@@ -566,10 +596,12 @@ namespace {
 
     std::string identityAndDeletion(Directory &directory) {
         const auto nameResults = names(directory);
-        const auto deleteResults = classicDeletion(directory);
+        const auto deleteResults = deletion(directory, false);
+        const auto classicResults = deletion(directory, true);
         const auto closeResults = deleteOnClose(directory);
         return scenario("FS-Q04", object({{"names", nameResults},
-                                          {"classic_delete", deleteResults},
+                                          {"delete_file_api", deleteResults},
+                                          {"classic_disposition", classicResults},
                                           {"delete_on_close", closeResults}}));
     }
 
@@ -853,8 +885,10 @@ namespace {
              {"temporary_directory", quote(utf8(directory.root()))},
              {"directory_case_configuration", caseConfiguration},
              {"case_behavior_probe", quote("FS-Q05.case_variant")},
-             {"configuration", quote("normal Win32 paths; no POSIX flag; isolated directory; no "
-                                     "long-path manifest")}});
+             {"configuration",
+              quote(
+                  "normal Win32 paths; no explicit POSIX disposition flag; isolated directory; no "
+                  "long-path manifest")}});
     }
 
 } // namespace
