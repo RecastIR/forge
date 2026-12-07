@@ -367,7 +367,8 @@ namespace {
         StagedRealization probe;
         space.stageRealization(viewAt(space, base + page + 0x100),
                                {base + page + 0x100, base + page + 0x1ff}, probe);
-        const auto end = probeOmittedImagePages(space, base + 2 * page, base + 2 * page + 8, probe);
+        const auto end =
+            probeOmittedImagePages(space, base + 2 * page, base + 2 * page + 8, &probe);
         REQUIRE(end == base + 3 * page - 1 && probe.backing.size() == 1 &&
                 probe.omitted.size() == 1);
 

@@ -74,8 +74,9 @@ namespace forge::runtime {
 
     // A page-start probe beyond the result bytes may realize an omitted writable
     // image page. The returned end is bounded by source state and the next published row.
+    // Without a stage it only measures that extent.
     std::optional<uint64_t> probeOmittedImagePages(const AddressSpace &space, uint64_t address,
-                                                   uint64_t last, StagedRealization &probe);
+                                                   uint64_t last, StagedRealization *probe);
 
     struct GuestWrite {
         uint64_t address;
@@ -86,22 +87,26 @@ namespace forge::runtime {
 
     // Probe the first byte and each subsequent page start. Coalesce admissible
     // runs using existing mapping and access extents. Return only staged effects,
-    // including the successful prefix on a later inaccessible page.
+    // including the successful prefix on a later inaccessible page. Without a stage the same
+    // traversal only classifies the probe and allocates nothing. Staging allocates. With an
+    // unchanged address space a staging pass reaches the same outcome as a validation pass.
     forge_rt_status probeGuestWritePages(const forge_rt_instance &instance, const Thread &active,
                                          const GuestWrite &result, uint64_t length,
-                                         StagedRealization &probe, forge_rt_memory_fault &fault);
+                                         StagedRealization *probe, forge_rt_memory_fault &fault);
 
     // Validate the entire span under the caller's mapping lock without borrowing its bytes.
+    // Validation allocates nothing.
     forge_rt_status checkGuestAccess(const forge_rt_instance &instance, const Thread &active,
                                      uint64_t address, size_t size, uint32_t access,
-                                     forge_rt_memory_fault &fault,
-                                     StagedRealization *stage = nullptr);
+                                     forge_rt_memory_fault &fault);
+    // Validate the whole write, then stage its realization, which allocates.
     forge_rt_status checkGuestWrite(const forge_rt_instance &instance, const Thread &active,
                                     GuestWrite &write, forge_rt_memory_fault &fault);
     // Reserve realization capacity for these checked writes. No other realization may be
     // published between this preparation and the writes' publication.
     void reserveGuestWrites(forge_rt_instance &instance, std::span<const GuestWrite> writes);
-    // Check and reserve before a multi-output service makes any observable changes.
+    // Validate every output, then stage and reserve, before a multi-output service makes any
+    // observable changes. The first invalid output decides the result without allocation.
     forge_rt_status prepareGuestWrites(forge_rt_instance &instance, const Thread &active,
                                        std::span<GuestWrite> writes, forge_rt_memory_fault &fault);
     // Publish a prepared write: its realization, then its bytes. Nothing here can fail.

@@ -2,6 +2,7 @@
 #include "virtual_memory.h"
 
 #include <bit>
+#include <cassert>
 
 namespace {
     using namespace forge::runtime::win32;
@@ -23,13 +24,25 @@ namespace {
             return FORGE_RT_GUEST_FAULT;
         }
 
-        const auto status = checkGuestWrite(owner, active, out, fault);
+        // Admission allocates nothing. Staging the output's realization follows the argument
+        // checks that can still discard it.
+        const auto status =
+            checkGuestAccess(owner, active, out.address, out.size, FORGE_RT_WRITE, fault);
         if (status == FORGE_RT_GUEST_FAULT && fault.reason != FORGE_RT_FAULT_STACK &&
             unavailableProtectionOutput(owner.addressSpace, fault.address)) {
             return FORGE_RT_UNSUPPORTED_PAGE_PROTECTION;
         }
 
         return status;
+    }
+
+    // Stage the realization of an output that probeOutput admitted. The address space has not
+    // changed under the lock since, so the repeated admission succeeds.
+    void stageAdmittedOutput(forge_rt_instance &owner, const forge::runtime::Thread &active,
+                             forge::runtime::GuestWrite &out) {
+        forge_rt_memory_fault fault{};
+        [[maybe_unused]] const auto staged = checkGuestWrite(owner, active, out, fault);
+        assert(staged == FORGE_RT_OK);
     }
 
     forge_rt_status changePages(forge_rt_instance &owner, forge::runtime::Thread &active,
@@ -66,6 +79,7 @@ namespace {
         if (!size) {
             // The Windows write probe realizes a pristine output page even though the
             // zero-length call preserves the DWORD and subsequently fails.
+            stageAdmittedOutput(owner, active, out);
             realize(owner, out.realization);
             return fail(invalidParameter);
         }
@@ -73,6 +87,9 @@ namespace {
         if (address > highestUser || size - 1 > highestUser - address) {
             return fail(invalidParameter);
         }
+
+        // The previous protection counts the output's staged realization as published.
+        stageAdmittedOutput(owner, active, out);
 
         const PageInterval pages{address & ~guestPageMask, (address + (size - 1)) | guestPageMask};
         const PageInterval outBytes{output, output + sizeof(uint32_t) - 1};

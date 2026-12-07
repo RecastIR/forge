@@ -151,10 +151,11 @@ namespace {
         return segment.view && segment.allocation && segment.allocation->facts;
     }
 
+    // Admission of every requested byte. It allocates nothing, so a fault anywhere in the range
+    // takes precedence over a resource failure of later preparation.
     forge_rt_status preflight(const AddressSpace &space, Cursor cursor, const Thread &active,
                               uint64_t start, uint64_t count, uint32_t access,
-                              forge_rt_memory_fault &fault, bool readSaved,
-                              StagedRealization *stage = nullptr) {
+                              forge_rt_memory_fault &fault, bool readSaved) {
         uint64_t offset = 0;
 
         while (offset < count) {
@@ -176,10 +177,6 @@ namespace {
                 return report(fault, *denied, access, FORGE_RT_FAULT_PERMISSION);
             }
 
-            if (stage && (access & FORGE_RT_WRITE) && realizes(segment)) {
-                space.stageRealization(*segment.view, bytes, *stage);
-            }
-
             if (segment.stackOwner) {
                 const auto status = checkStack(segment, address, access, active, fault, readSaved);
 
@@ -192,6 +189,31 @@ namespace {
         }
 
         return FORGE_RT_OK;
+    }
+
+    // Stage the realization of a write whose every byte passed preflight. Staging allocates, so
+    // it follows the complete validation of the operation.
+    void stageWrite(const AddressSpace &space, Cursor cursor, uint64_t start, uint64_t count,
+                    StagedRealization &stage) {
+        uint64_t offset = 0;
+
+        while (offset < count) {
+            const auto address = start + offset;
+            const auto segment = cursor.next(address, count - offset);
+
+            if (realizes(segment)) {
+                space.stageRealization(*segment.view, {address, address + (segment.size - 1)},
+                                       stage);
+            }
+
+            offset += segment.size;
+        }
+    }
+
+    void stageGuestWrite(const forge_rt_instance &instance, GuestWrite &write) {
+        const auto &space = instance.addressSpace;
+        stageWrite(space, Cursor(space, write.address), write.address, write.size,
+                   write.realization);
     }
 
     struct HostBuffers {
@@ -252,11 +274,16 @@ namespace {
 
             auto &space = process.addressSpace;
             const Cursor cursor(space, address);
-            StagedRealization stage;
-            const auto status = preflight(space, cursor, entry->second, address, count, access,
-                                          *fault, readSaved, host.source ? &stage : nullptr);
+            const auto status =
+                preflight(space, cursor, entry->second, address, count, access, *fault, readSaved);
 
             if (status == FORGE_RT_OK && (host.source || host.destination)) {
+                StagedRealization stage;
+
+                if (host.source) {
+                    stageWrite(space, cursor, address, count, stage);
+                }
+
                 // Capacity is the last fallible step. The cursor borrows no realization record.
                 space.prepareRealization(stage.backing.size(), stage.omitted.size());
 #ifdef FORGE_RUNTIME_TEST_TRANSFER
@@ -271,7 +298,7 @@ namespace {
     }
 
     uint64_t probedPageEnd(const AddressSpace &space, const Segment &segment, uint64_t address,
-                           StagedRealization &probe) {
+                           StagedRealization *probe) {
         auto end = address + (segment.size - 1);
         if (segment.stackOwner) {
             // Stack marks are byte-specific. Check any further page start independently.
@@ -283,8 +310,8 @@ namespace {
         }
 
         // Every page start in [address, end] is probed. Each realizes its whole page in this view.
-        if (realizes(segment)) {
-            space.stageRealization(*segment.view, {address, end}, probe);
+        if (probe && realizes(segment)) {
+            space.stageRealization(*segment.view, {address, end}, *probe);
         }
 
         return end | guestPageMask;
@@ -293,7 +320,7 @@ namespace {
 
 forge_rt_status forge::runtime::probeGuestWritePages(const forge_rt_instance &instance,
                                                      const Thread &active, const GuestWrite &result,
-                                                     uint64_t length, StagedRealization &probe,
+                                                     uint64_t length, StagedRealization *probe,
                                                      forge_rt_memory_fault &fault) {
     const auto &space = instance.addressSpace;
     auto address = result.address;
@@ -327,34 +354,47 @@ forge_rt_status forge::runtime::probeGuestWritePages(const forge_rt_instance &in
 forge_rt_status forge::runtime::checkGuestAccess(const forge_rt_instance &instance,
                                                  const Thread &active, uint64_t address,
                                                  size_t size, uint32_t access,
-                                                 forge_rt_memory_fault &fault,
-                                                 StagedRealization *stage) {
+                                                 forge_rt_memory_fault &fault) {
     if (!GuestRange::fromOffset({address}, 0, size)) {
         return report(fault, address, access, FORGE_RT_FAULT_OVERFLOW);
     }
 
     const auto &space = instance.addressSpace;
-    return preflight(space, Cursor(space, address), active, address, size, access, fault, false,
-                     stage);
+    return preflight(space, Cursor(space, address), active, address, size, access, fault, false);
 }
 
 forge_rt_status forge::runtime::checkGuestWrite(const forge_rt_instance &instance,
                                                 const Thread &active, GuestWrite &write,
                                                 forge_rt_memory_fault &fault) {
     write.realization.clear();
-    return checkGuestAccess(instance, active, write.address, write.size, FORGE_RT_WRITE, fault,
-                            &write.realization);
+    const auto status =
+        checkGuestAccess(instance, active, write.address, write.size, FORGE_RT_WRITE, fault);
+
+    if (status == FORGE_RT_OK) {
+        stageGuestWrite(instance, write);
+    }
+
+    return status;
 }
 
 forge_rt_status forge::runtime::prepareGuestWrites(forge_rt_instance &instance,
                                                    const Thread &active,
                                                    std::span<GuestWrite> writes,
                                                    forge_rt_memory_fault &fault) {
+    // Every output is admitted before any realization is staged. A later invalid output keeps
+    // its fault even where staging an earlier one would exhaust resources.
     for (auto &write : writes) {
-        const auto status = checkGuestWrite(instance, active, write, fault);
+        write.realization.clear();
+        const auto status =
+            checkGuestAccess(instance, active, write.address, write.size, FORGE_RT_WRITE, fault);
+
         if (status != FORGE_RT_OK) {
             return status;
         }
+    }
+
+    for (auto &write : writes) {
+        stageGuestWrite(instance, write);
     }
 
     reserveGuestWrites(instance, writes);
@@ -403,7 +443,8 @@ extern "C" void *forge_rt_resolve_process_scalar(forge_rt_execution *execution, 
         if (!segment.stackOwner && segment.size == size &&
             (segment.permissions & permissions) == permissions &&
             !space.deniedAccess(scalar, permissions)) {
-            // Resolving a write is effectful: the realization is published before the store.
+            // Resolving a write is effectful: the realization is published before the store and
+            // stays published whatever the store or a later atomic check then reports.
             if ((permissions & FORGE_RT_WRITE) && realizes(segment)) {
                 StagedRealization stage;
                 space.stageRealization(*segment.view, scalar, stage);

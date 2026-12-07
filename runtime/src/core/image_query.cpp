@@ -283,7 +283,7 @@ namespace forge::runtime {
     }
 
     std::optional<uint64_t> probeOmittedImagePages(const AddressSpace &space, uint64_t address,
-                                                   uint64_t last, StagedRealization &probe) {
+                                                   uint64_t last, StagedRealization *probe) {
         const auto *image = describedImage(space, address);
 
         if (!image) {
@@ -307,7 +307,10 @@ namespace forge::runtime {
         }
 
         // Only the probed page starts are realized. The pages stay without backing or access.
-        space.stageOmitted(image->id, {address & ~guestPageMask, last | guestPageMask}, probe);
+        if (probe) {
+            space.stageOmitted(image->id, {address & ~guestPageMask, last | guestPageMask}, *probe);
+        }
+
         return last | guestPageMask;
     }
 
