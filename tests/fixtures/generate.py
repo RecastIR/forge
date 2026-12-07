@@ -504,6 +504,11 @@ entry:
             "/subsystem:console", "/timestamp:0", "/out:i386.exe", "x86.obj")
         (output / "i386.exe").write_bytes((work / "i386.exe").read_bytes())
     # A toolchain change that alters the provider-pair contract fails here, before any consumer.
+    # Without the oracle no facts are published, so no consumer can use unverified files.
+    (output / provider_pair.FACTS).unlink(missing_ok=True)
+    if not readobj:
+        print("provider-pair shape not verified: no --readobj oracle", file=sys.stderr)
+        return
     try:
         provider_pair.write_facts(output, readobj, (mc, link))
     except provider_pair.ShapeError as error:
@@ -517,6 +522,6 @@ if __name__ == "__main__":
     parser.add_argument("--link", default="lld-link")
     parser.add_argument("--dlltool", default="llvm-dlltool")
     parser.add_argument("--clang", default="clang")
-    parser.add_argument("--readobj", default="llvm-readobj")
+    parser.add_argument("--readobj", help="llvm-readobj, the provider-pair shape oracle")
     args = parser.parse_args()
     generate(args.output, args.mc, args.link, args.dlltool, args.clang, args.readobj)
