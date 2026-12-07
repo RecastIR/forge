@@ -254,15 +254,19 @@ namespace forge::runtime {
         PageState state;
     };
 
-    // Backing-relative bytes that a write or write probe realized: they no longer hold their
-    // pristine image contents. Inclusive offsets into one backing.
+    // Backing-relative bytes that an applicable write or write probe realized. Realization is
+    // logical private-image state: the effect was admitted, whether or not any native byte
+    // changed or a machine store completed. It is not modified contents, dirty tracking,
+    // physical copy-on-write, commitment or residency, and it grants no access. Inclusive
+    // offsets into one backing.
     struct RealizedRange {
         BackingId backing;
         uint64_t first, last;
     };
 
-    // Committed image pages without backing that a write probe realized. Inclusive, page-aligned
-    // guest VAs inside one allocation. They lend no bytes and grant no access.
+    // Committed image pages without backing that a write probe realized, in the same logical
+    // sense. Inclusive, page-aligned guest VAs inside one allocation. They lend no bytes and
+    // grant no access.
     struct OmittedRealization {
         AllocationId allocation;
         uint64_t first, last;

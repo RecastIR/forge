@@ -52,9 +52,10 @@ namespace forge::runtime {
         PageAccess previous = PageAccess::ReadOnly;
     };
 
-    // Whether this page of a managed image no longer holds its pristine contents: a writable view
-    // places it on realized backing bytes, or the page is a realized omitted page. Read-only and
-    // execute-only views never make a page private. Staged realization counts as published.
+    // Whether this page of a managed image is private: a writable view places realized backing
+    // bytes on it, or it is a realized omitted page. Realization is logical state, not a claim
+    // that its contents differ from the image. Read-only and execute-only views never make a
+    // page private. Staged realization counts as published.
     bool isPrivatePage(const AddressSpace &space, const Allocation &image, uint64_t page,
                        const StagedRealization *staged) noexcept;
 
