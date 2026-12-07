@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE.parent))
 from evidence_revisions import History, sha256  # noqa: E402
 
 BASELINE = "9f19919e39b1c236339aaa8182a42477f34cd2a6"
-FILES = [str((HERE / name).relative_to(ROOT))
+FILES = [(HERE / name).relative_to(ROOT).as_posix()
          for name in ("capture.py", "windows.c", "posix.c", "retention.cpp")]
 FILES += ["docs/research/evidence_revisions.py",
           "docs/research/runtime-component-sourcing/windows_reference.py"]
