@@ -1,10 +1,12 @@
 #include "address_space.h"
 
 #include "instance.h"
+#include "page_protection.h"
 
 #include "forge/guest_range.h"
 
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cassert>
 #include <limits>
@@ -12,6 +14,7 @@
 #include <optional>
 #include <stdexcept>
 #include <type_traits>
+#include <utility>
 
 namespace forge::runtime {
     namespace {
@@ -242,6 +245,101 @@ namespace forge::runtime {
 
             return base <= maximum && size && size - 1 <= maximum - base ? base : 0;
         }
+
+        // Same-state neighbours of one allocation share a run.
+        bool extends(const PageRun &run, uint64_t first, AllocationId allocation, PageState state) {
+            return run.allocation == allocation && run.state == state && run.last + 1 == first;
+        }
+
+        // Bytes of [first, last] that rows lend, where no source establishes their state, are
+        // committed without a page-level restriction. The remaining bytes keep that state. Rows
+        // are sorted and disjoint, and the first one ends at or after first.
+        template <typename Add>
+        void addUnknownStretch(const Add &add, std::span<const forge_rt_image_region> rows,
+                               uint64_t first, uint64_t last, PageState unknown) {
+            auto at = first;
+
+            for (const auto &row : rows) {
+                if (row.start > last) {
+                    break;
+                }
+
+                const auto lentFirst = std::max(at, row.start);
+                const auto lentLast = std::min(last, row.start + (row.size - 1));
+
+                if (lentFirst > at) {
+                    add(at, lentFirst - 1, unknown);
+                }
+
+                add(lentFirst, lentLast, {Commitment::Committed, unrestrictedPermissions});
+
+                if (lentLast == last) {
+                    return;
+                }
+
+                at = lentLast + 1;
+            }
+
+            add(at, last, unknown);
+        }
+
+        // Emit the initial runs of an image allocation in address order, coalesced. Source facts
+        // establish the initial state of each byte. A row on reserved bytes contradicts its own
+        // descriptor and is a runtime defect.
+        template <typename Emit>
+        forge_rt_status emitInitialRuns(const ImagePublication &request, Emit emit) {
+            const auto &image = request.image;
+            const auto rows = rowsOf(image);
+            auto row = rows.begin();
+            std::optional<PageRun> pending;
+
+            const auto add = [&](uint64_t first, uint64_t last, PageState state) {
+                if (pending && extends(*pending, first, {}, state)) {
+                    pending->last = last;
+                    return;
+                }
+
+                if (pending) {
+                    emit(*pending);
+                }
+
+                pending = PageRun{first, last, {}, state};
+            };
+
+            uint64_t rva = 0;
+
+            while (rva < image.size) {
+                const auto source = request.facts
+                                        ? request.facts->initialState(rva, image.size)
+                                        : ImagePageFacts::InitialState{image.size - 1, PageState{}};
+                const auto first = image.base + rva;
+                const auto last = image.base + source.last;
+                rva = source.last + 1;
+
+                // Rows are sorted and disjoint. Visit those that overlap [first, last].
+                while (row != rows.end() && row->start + (row->size - 1) < first) {
+                    ++row;
+                }
+
+                const bool lends = row != rows.end() && row->start <= last;
+
+                if (source.state.commitment == Commitment::Reserved && lends) {
+                    return FORGE_RT_INTERNAL_ERROR;
+                }
+
+                if (source.state.commitment == Commitment::Unknown) {
+                    addUnknownStretch(add, {row, rows.end()}, first, last, source.state);
+                } else {
+                    add(first, last, source.state);
+                }
+            }
+
+            if (pending) {
+                emit(*pending);
+            }
+
+            return FORGE_RT_OK;
+        }
     } // namespace
 
     uint64_t findGuestAllocation(std::span<const PlannedRange> occupied, uint64_t size,
@@ -291,7 +389,8 @@ namespace forge::runtime {
     void AddressSpace::prepareCapacity(PublicationSize additional) {
         if (!reserveFor(index, additional.allocations) ||
             !reserveFor(backingRecords, additional.backings) ||
-            !reserveFor(viewRecords, additional.views)) {
+            !reserveFor(viewRecords, additional.views) ||
+            !reserveFor(runRecords, additional.runs)) {
             throw std::length_error("address space capacity");
         }
     }
@@ -307,7 +406,8 @@ namespace forge::runtime {
         // An exception here leaves only spare capacity behind, which no reader observes.
         if (!reserveFor(index, additional.allocations) ||
             !reserveFor(backingRecords, additional.backings) ||
-            !reserveFor(viewRecords, additional.views)) {
+            !reserveFor(viewRecords, additional.views) ||
+            !reserveFor(runRecords, additional.runs)) {
             return FORGE_RT_RESOURCE_EXHAUSTED;
         }
 
@@ -318,6 +418,9 @@ namespace forge::runtime {
     static_assert(std::is_trivially_copyable_v<Allocation>);
     static_assert(std::is_trivially_copyable_v<Backing>);
     static_assert(std::is_trivially_copyable_v<View>);
+    static_assert(std::is_trivially_copyable_v<PageRun>);
+    static_assert(std::is_trivially_copyable_v<RealizedRange>);
+    static_assert(std::is_trivially_copyable_v<OmittedRealization>);
 
     AllocationId AddressSpace::insert(Allocation allocation) noexcept {
         // Preparation established both the capacity and the identity.
@@ -345,7 +448,7 @@ namespace forge::runtime {
                                         .size = image.size,
                                         .image = &image,
                                         .stackOwner = nullptr,
-                                        .protections = request.protections,
+                                        .facts = request.facts,
                                         .kind = request.kind,
                                         .owner = request.owner,
                                         .release = request.release});
@@ -381,6 +484,20 @@ namespace forge::runtime {
         }
 
         std::rotate(viewRecords.begin() + at, viewRecords.begin() + appended, viewRecords.end());
+
+        // Admission counted these runs and rejected every contradiction. The runs of disjoint
+        // allocations form disjoint blocks.
+        const auto runsAt = std::ranges::lower_bound(runRecords, image.base, {}, &PageRun::first) -
+                            runRecords.begin();
+        const auto runsAppended = static_cast<std::ptrdiff_t>(runRecords.size());
+        [[maybe_unused]] const auto emitted = emitInitialRuns(request, [&](PageRun run) {
+            assert(runRecords.size() < runRecords.capacity());
+            run.allocation = allocation;
+            runRecords.push_back(run);
+        });
+        assert(emitted == FORGE_RT_OK);
+        std::rotate(runRecords.begin() + runsAt, runRecords.begin() + runsAppended,
+                    runRecords.end());
     }
 
     void AddressSpace::publishStack(const StackPublication &request) noexcept {
@@ -405,6 +522,14 @@ namespace forge::runtime {
         const auto at = std::ranges::lower_bound(viewRecords, stack.base, {}, &View::start);
         viewRecords.insert(at, {stack.base, stack.size, id, 0, FORGE_RT_READ | FORGE_RT_WRITE,
                                 static_cast<const uint8_t *>(stack.bytes)});
+
+        // The view lends the whole stack. Its ceiling alone governs access.
+        assert(runRecords.size() < runRecords.capacity());
+        const auto run = std::ranges::lower_bound(runRecords, stack.base, {}, &PageRun::first);
+        runRecords.insert(run, {stack.base,
+                                stack.base + (stack.size - 1),
+                                allocation,
+                                {Commitment::Committed, unrestrictedPermissions}});
     }
 
     forge_rt_status AddressSpace::publish(const ImagePublication &image) {
@@ -443,10 +568,20 @@ namespace forge::runtime {
         // No allocation or potentially throwing operation may follow the exclusive claim.
         auto additional = attached ? PublicationSize{} : imageSize(request);
 
+        if (!attached) {
+            const auto counted =
+                emitInitialRuns(request, [&](const PageRun &) { ++additional.runs; });
+
+            if (counted != FORGE_RT_OK) {
+                return counted;
+            }
+        }
+
         if (stack) {
             ++additional.allocations;
             ++additional.backings;
             ++additional.views;
+            ++additional.runs;
         }
 
         const auto prepared = prepare(additional);
@@ -478,8 +613,27 @@ namespace forge::runtime {
         const auto lent = views(*allocation);
         const auto first = viewRecords.begin() + (lent.data() - viewRecords.data());
         viewRecords.erase(first, first + static_cast<std::ptrdiff_t>(lent.size()));
+
+        // Page state and realization leave with it, so a later allocation at the same VAs or
+        // with the same storage starts from its own initial state.
+        const auto id = allocation->id;
+        const auto last = allocation->base + (allocation->size - 1);
+        const auto runs =
+            std::ranges::lower_bound(runRecords, allocation->base, {}, &PageRun::first);
+        const auto runsEnd = std::ranges::upper_bound(runRecords, last, {}, &PageRun::first);
+        runRecords.erase(runs, runsEnd);
+
+        if (allocation->facts) {
+            std::erase_if(realized, [&](const RealizedRange &range) {
+                const auto *record = backing(range.backing);
+                return !record || record->allocation == id;
+            });
+            std::erase_if(omitted,
+                          [&](const OmittedRealization &pages) { return pages.allocation == id; });
+        }
+
         std::erase_if(backingRecords,
-                      [&](const Backing &record) { return record.allocation == allocation->id; });
+                      [&](const Backing &record) { return record.allocation == id; });
         index.erase(allocation);
     }
 
@@ -512,8 +666,369 @@ namespace forge::runtime {
     }
 
     void AddressSpace::retire() noexcept {
+        omitted.clear();
+        realized.clear();
+        runRecords.clear();
         viewRecords.clear();
         backingRecords.clear();
         index.clear();
+    }
+
+    const Allocation *AddressSpace::allocationAt(uint64_t address) const noexcept {
+        const auto after = std::ranges::upper_bound(index, address, {}, &Allocation::base);
+
+        if (after == index.begin() || address - std::prev(after)->base >= std::prev(after)->size) {
+            return nullptr;
+        }
+
+        return &*std::prev(after);
+    }
+
+    const PageRun *AddressSpace::pageRun(uint64_t address) const noexcept {
+        const auto after = std::ranges::upper_bound(runRecords, address, {}, &PageRun::first);
+
+        if (after == runRecords.begin() || std::prev(after)->last < address) {
+            return nullptr;
+        }
+
+        return &*std::prev(after);
+    }
+
+    std::optional<uint64_t> AddressSpace::deniedAccess(PageInterval bytes,
+                                                       uint32_t access) const noexcept {
+        auto run = std::ranges::upper_bound(runRecords, bytes.first, {}, &PageRun::first);
+
+        if (run == runRecords.begin()) {
+            return bytes.first;
+        }
+
+        auto address = bytes.first;
+
+        for (--run; run != runRecords.end(); ++run) {
+            if (run->first > address || run->last < address ||
+                run->state.commitment != Commitment::Committed ||
+                (run->state.permissions & access) != access) {
+                return address;
+            }
+
+            if (run->last >= bytes.last) {
+                return std::nullopt;
+            }
+
+            address = run->last + 1;
+        }
+
+        return address;
+    }
+
+    namespace {
+        // Ranges sort by backing identity, then by first offset.
+        auto firstAfter(auto &ranges, BackingId id, uint64_t offset) {
+            return std::ranges::lower_bound(ranges, std::pair{id.value, offset}, {},
+                                            [](const RealizedRange &range) {
+                                                return std::pair{range.backing.value, range.last};
+                                            });
+        }
+
+        bool overlaps(PageInterval left, uint64_t first, uint64_t last) {
+            return left.first <= last && first <= left.last;
+        }
+    } // namespace
+
+    std::optional<uint64_t> AddressSpace::firstRealized(BackingId id,
+                                                        PageInterval bytes) const noexcept {
+        const auto found = firstAfter(realized, id, bytes.first);
+
+        if (found == realized.end() || found->backing != id || found->first > bytes.last) {
+            return std::nullopt;
+        }
+
+        return std::max(found->first, bytes.first);
+    }
+
+    std::optional<uint64_t> AddressSpace::firstOmitted(AllocationId id,
+                                                       PageInterval pages) const noexcept {
+        auto found = std::ranges::lower_bound(omitted, pages.first, {}, &OmittedRealization::last);
+
+        // Entries of different allocations never overlap, so the first candidate decides.
+        if (found == omitted.end() || found->allocation != id || found->first > pages.last) {
+            return std::nullopt;
+        }
+
+        return std::max(found->first, pages.first);
+    }
+
+    std::optional<uint64_t> AddressSpace::realizedReach(BackingId id,
+                                                        PageInterval bytes) const noexcept {
+        // The range containing the last byte, else the last range ending before it.
+        auto found = firstAfter(realized, id, bytes.last);
+
+        if (found != realized.end() && found->backing == id && found->first <= bytes.last) {
+            return found->last;
+        }
+
+        if (found == realized.begin()) {
+            return std::nullopt;
+        }
+
+        --found;
+
+        if (found->backing != id || found->last < bytes.first) {
+            return std::nullopt;
+        }
+
+        return found->last;
+    }
+
+    std::optional<uint64_t> AddressSpace::omittedReach(AllocationId id,
+                                                       PageInterval pages) const noexcept {
+        auto found = std::ranges::lower_bound(omitted, pages.last, {}, &OmittedRealization::last);
+
+        if (found != omitted.end() && found->allocation == id && found->first <= pages.last) {
+            return found->last;
+        }
+
+        if (found == omitted.begin()) {
+            return std::nullopt;
+        }
+
+        --found;
+
+        if (found->allocation != id || found->last < pages.first) {
+            return std::nullopt;
+        }
+
+        return found->last;
+    }
+
+    void AddressSpace::stageRealization(const View &view, PageInterval bytes,
+                                        StagedRealization &stage) const {
+        const auto viewLast = view.start + (view.size - 1);
+        const auto first = std::max(bytes.first & ~guestPageMask, view.start);
+        const auto last = std::min(bytes.last | guestPageMask, viewLast);
+        const auto offset = view.offset + (first - view.start);
+        const PageInterval placed{offset, offset + (last - first)};
+
+        const auto found = firstAfter(realized, view.backing, placed.first);
+        const bool published = found != realized.end() && found->backing == view.backing &&
+                               found->first <= placed.first && found->last >= placed.last;
+
+        if (!published && !stage.covers(view.backing, placed)) {
+            stage.backing.push_back({view.backing, placed.first, placed.last});
+        }
+    }
+
+    void AddressSpace::stageOmitted(AllocationId id, PageInterval pages,
+                                    StagedRealization &stage) const {
+        const auto found =
+            std::ranges::lower_bound(omitted, pages.first, {}, &OmittedRealization::last);
+        const bool published = found != omitted.end() && found->allocation == id &&
+                               found->first <= pages.first && found->last >= pages.last;
+
+        if (!published) {
+            stage.omitted.push_back({id, pages.first, pages.last});
+        }
+    }
+
+    void AddressSpace::prepareRealization(size_t ranges, size_t omittedPages) {
+        if (!reserveFor(realized, ranges) || !reserveFor(omitted, omittedPages)) {
+            throw std::length_error("realization capacity");
+        }
+    }
+
+    void AddressSpace::insertRealized(RealizedRange range) noexcept {
+        // Merge every range of this backing that overlaps or abuts the new one.
+        const auto begin = firstAfter(realized, range.backing, range.first - (range.first != 0));
+        auto end = begin;
+
+        while (end != realized.end() && end->backing == range.backing &&
+               end->first <= range.last + (range.last != UINT64_MAX)) {
+            ++end;
+        }
+
+        if (begin == end) {
+            assert(realized.size() < realized.capacity());
+            realized.insert(begin, range);
+            return;
+        }
+
+        begin->first = std::min(begin->first, range.first);
+        begin->last = std::max(std::prev(end)->last, range.last);
+        realized.erase(std::next(begin), end);
+    }
+
+    void AddressSpace::insertOmitted(OmittedRealization pages) noexcept {
+        auto begin = std::ranges::lower_bound(omitted, pages.first - (pages.first != 0), {},
+                                              &OmittedRealization::last);
+
+        // The preceding allocation can end with an entry that abuts these pages.
+        if (begin != omitted.end() && begin->allocation != pages.allocation &&
+            begin->last < pages.first) {
+            ++begin;
+        }
+
+        auto end = begin;
+
+        while (end != omitted.end() && end->allocation == pages.allocation &&
+               end->first <= pages.last + (pages.last != UINT64_MAX)) {
+            ++end;
+        }
+
+        if (begin == end) {
+            assert(omitted.size() < omitted.capacity());
+            omitted.insert(begin, pages);
+            return;
+        }
+
+        begin->first = std::min(begin->first, pages.first);
+        begin->last = std::max(std::prev(end)->last, pages.last);
+        omitted.erase(std::next(begin), end);
+    }
+
+    void AddressSpace::publishRealization(const StagedRealization &stage) noexcept {
+        for (const auto &range : stage.backing) {
+            if (backing(range.backing)) {
+                insertRealized(range);
+            }
+        }
+
+        for (const auto &pages : stage.omitted) {
+            const auto after = std::ranges::upper_bound(index, pages.first, {}, &Allocation::base);
+
+            if (after != index.begin() && std::prev(after)->id == pages.allocation) {
+                insertOmitted(pages);
+            }
+        }
+    }
+
+    void AddressSpace::prepareAssignment() {
+        // Splitting one run around the assigned pages adds at most two records.
+        if (!reserveFor(runRecords, 2)) {
+            throw std::length_error("page state capacity");
+        }
+    }
+
+    void AddressSpace::assignPages(AllocationId id, PageInterval pages, PageState state) noexcept {
+        assert(!(pages.first & guestPageMask) && (pages.last & guestPageMask) == guestPageMask);
+        const auto *first = pageRun(pages.first);
+        const auto *last = pageRun(pages.last);
+        assert(first && last && first->allocation == id && last->allocation == id);
+
+        // Replace the covered runs, plus a same-state neighbour on either side, with at most
+        // three coalesced runs: the kept prefix, the assigned pages and the kept suffix.
+        auto from = static_cast<size_t>(first - runRecords.data());
+        auto to = static_cast<size_t>(last - runRecords.data()) + 1;
+        std::array<PageRun, 3> pieces{};
+        size_t count = 0;
+
+        const auto add = [&](PageRun run) {
+            if (count && extends(pieces[count - 1], run.first, run.allocation, run.state)) {
+                pieces[count - 1].last = run.last;
+            } else {
+                pieces[count++] = run;
+            }
+        };
+
+        if (from > 0 && extends(runRecords[from - 1], pages.first, id, state)) {
+            --from;
+            add({runRecords[from].first, pages.first - 1, id, state});
+        } else if (first->first < pages.first) {
+            add({first->first, pages.first - 1, id, first->state});
+        }
+
+        add({pages.first, pages.last, id, state});
+
+        if (last->last > pages.last) {
+            add({pages.last + 1, last->last, id, last->state});
+        }
+
+        if (to < runRecords.size() && runRecords[to].allocation == id &&
+            extends(pieces[count - 1], runRecords[to].first, id, runRecords[to].state)) {
+            pieces[count - 1].last = runRecords[to].last;
+            ++to;
+        }
+
+        const auto replaced = to - from;
+        const auto begin = runRecords.begin() + static_cast<std::ptrdiff_t>(from);
+
+        if (count > replaced) {
+            assert(runRecords.size() + (count - replaced) <= runRecords.capacity());
+            runRecords.insert(begin, count - replaced, PageRun{});
+        } else {
+            runRecords.erase(begin, begin + static_cast<std::ptrdiff_t>(replaced - count));
+        }
+
+        std::ranges::copy(std::span(pieces).first(count),
+                          runRecords.begin() + static_cast<std::ptrdiff_t>(from));
+    }
+
+    void StagedRealization::clear() noexcept {
+        backing.clear();
+        omitted.clear();
+    }
+
+    void StagedRealization::append(const StagedRealization &other) {
+        backing.insert(backing.end(), other.backing.begin(), other.backing.end());
+        omitted.insert(omitted.end(), other.omitted.begin(), other.omitted.end());
+    }
+
+    bool StagedRealization::covers(BackingId id, PageInterval bytes) const noexcept {
+        return std::ranges::any_of(backing, [&](const RealizedRange &range) {
+            return range.backing == id && range.first <= bytes.first && range.last >= bytes.last;
+        });
+    }
+
+    std::optional<uint64_t> StagedRealization::firstRealized(BackingId id,
+                                                             PageInterval bytes) const noexcept {
+        std::optional<uint64_t> found;
+
+        for (const auto &range : backing) {
+            if (range.backing == id && overlaps(bytes, range.first, range.last)) {
+                const auto start = std::max(range.first, bytes.first);
+                found = found ? std::min(*found, start) : start;
+            }
+        }
+
+        return found;
+    }
+
+    std::optional<uint64_t> StagedRealization::firstOmitted(AllocationId id,
+                                                            PageInterval pages) const noexcept {
+        std::optional<uint64_t> found;
+
+        for (const auto &range : omitted) {
+            if (range.allocation == id && overlaps(pages, range.first, range.last)) {
+                const auto start = std::max(range.first, pages.first);
+                found = found ? std::min(*found, start) : start;
+            }
+        }
+
+        return found;
+    }
+
+    std::optional<uint64_t> StagedRealization::realizedReach(BackingId id,
+                                                             PageInterval bytes) const noexcept {
+        std::optional<uint64_t> found;
+
+        for (const auto &range : backing) {
+            if (range.backing == id && overlaps(bytes, range.first, range.last)) {
+                found = found ? std::max(*found, range.last) : range.last;
+            }
+        }
+
+        return found;
+    }
+
+    std::optional<uint64_t> StagedRealization::omittedReach(AllocationId id,
+                                                            PageInterval pages) const noexcept {
+        std::optional<uint64_t> found;
+
+        for (const auto &range : omitted) {
+            if (range.allocation == id && overlaps(pages, range.first, range.last)) {
+                found = found ? std::max(*found, range.last) : range.last;
+            }
+        }
+
+        return found;
     }
 } // namespace forge::runtime

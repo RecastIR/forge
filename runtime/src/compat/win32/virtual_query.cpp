@@ -5,6 +5,7 @@
 
 #include <array>
 #include <bit>
+#include <cassert>
 #include <cstring>
 
 namespace {
@@ -35,15 +36,25 @@ namespace {
         return bytes;
     }
 
+    // Stage the prefix of a probe that a classifying traversal already decided. The second
+    // traversal of the unchanged address space reaches the same outcome and only allocates.
+    void stageProbe(forge_rt_instance &owner, const Thread &thread, const GuestWrite &write,
+                    uint64_t length, forge_rt_status classified, StagedRealization &probe) {
+        forge_rt_memory_fault repeated{};
+        [[maybe_unused]] const auto staged =
+            probeGuestWritePages(owner, thread, write, length, &probe, repeated);
+        assert(staged == classified);
+    }
+
     forge_rt_status queryMemory(forge_rt_instance &owner, Thread &thread, uint64_t address,
                                 forge::GuestAddress destination, uint64_t length, uint64_t &result,
                                 forge_rt_memory_fault &fault) {
         const auto output = destination.value;
-        ImageWrite probe;
+        StagedRealization probe;
         const auto fail = [&](uint32_t error) {
-            // A later invalid page or query VA can follow successful write probes.
-            // Recording their COW effect precedes either observable scalar result.
-            probe.record();
+            // A later invalid page or query VA can follow successful write probes. Publishing
+            // their realization precedes either observable scalar result.
+            realize(owner, probe);
             thread.lastError = error;
             result = 0;
             return FORGE_RT_OK;
@@ -57,44 +68,73 @@ namespace {
             return fail(inaccessible);
         }
 
+        // The first traversal only classifies the probe and allocates nothing, so an outcome that
+        // discards the probed prefix keeps its precedence over a resource failure. Staging the
+        // prefix, which a later Windows failure still publishes, follows.
         forge_rt_memory_fault detail{};
         GuestWrite write{output, sizeof(QueryBytes), nullptr};
-        const auto checked = probeGuestWritePages(owner, thread, write, length, probe, detail);
+        const auto checked = probeGuestWritePages(owner, thread, write, length, nullptr, detail);
+
         if (checked != FORGE_RT_OK) {
             if (checked != FORGE_RT_GUEST_FAULT || detail.reason == FORGE_RT_FAULT_STACK) {
                 fault = detail;
                 return checked;
             }
-            if (unavailableQueryOutput(owner.addressSpace.allocations(), thread, detail.address)) {
+            if (unavailableQueryOutput(owner.addressSpace, thread, detail.address)) {
                 return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
             }
+            stageProbe(owner, thread, write, length, checked, probe);
             return fail(inaccessible);
         }
 
         if (address > highestUser) {
+            stageProbe(owner, thread, write, length, checked, probe);
             return fail(invalidParameter);
         }
-        const auto region = queryImageRegion(owner.addressSpace.allocations(), address, probe);
-        // An embedder can reserve guest VAs that cannot hold a Windows user image.
-        if (!region || region->allocation < lowestUser || region->allocationLast > highestUser) {
+
+        // Admission of the result bytes allocates nothing either. The page-start probe samples
+        // none of their interior bytes, so they can still fault here. An output that a Windows
+        // query could make writable is unsupported whatever the target, which decides it
+        // before staging. Any other fault is reported after the target description, as before.
+        const auto ready =
+            checkGuestAccess(owner, thread, output, sizeof(QueryBytes), FORGE_RT_WRITE, detail);
+
+        if (ready == FORGE_RT_GUEST_FAULT && detail.reason != FORGE_RT_FAULT_STACK &&
+            unavailableQueryOutput(owner.addressSpace, thread, detail.address)) {
             return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
         }
 
-        const auto bytes = imageInformation(*region);
-        write.source = bytes.data();
-        const auto ready = checkGuestWrite(owner, thread, write, detail);
+        // A target outside every describable Windows user image is unsupported whatever the
+        // probe realizes, so it too is decided before staging. An embedder can reserve guest
+        // VAs that cannot hold such an image. Only the description of a target inside one can
+        // depend on the staged probe.
+        const auto *image = queryImage(owner.addressSpace, address);
+
+        if (!image || image->base < lowestUser || image->base + (image->size - 1) > highestUser) {
+            return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
+        }
+
+        stageProbe(owner, thread, write, length, checked, probe);
+        const auto region = queryImageRegion(owner.addressSpace, address, &probe);
+
+        if (!region) {
+            return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
+        }
+
         if (ready != FORGE_RT_OK) {
-            if (ready == FORGE_RT_GUEST_FAULT && detail.reason != FORGE_RT_FAULT_STACK &&
-                unavailableQueryOutput(owner.addressSpace.allocations(), thread, detail.address)) {
-                return FORGE_RT_UNSUPPORTED_MEMORY_QUERY;
-            }
             fault = detail;
             return ready;
         }
 
-        // One interval includes the complete result and any additional probed image pages.
-        // publishGuestWrite records it before transferring bytes or marking the stack.
-        write.image = probe;
+        const auto bytes = imageInformation(*region);
+        write.source = bytes.data();
+        [[maybe_unused]] const auto staged = checkGuestWrite(owner, thread, write, detail);
+        assert(staged == FORGE_RT_OK);
+
+        // The result's own realization joins every probed page. publishGuestWrite publishes
+        // both before transferring bytes or marking the stack.
+        write.realization.append(probe);
+        reserveGuestWrites(owner, std::span(&write, 1));
         publishGuestWrite(owner, write);
         result = bytes.size();
         return FORGE_RT_OK;

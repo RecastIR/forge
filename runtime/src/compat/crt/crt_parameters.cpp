@@ -233,7 +233,7 @@ extern "C" forge_rt_status forge_rt_msvcrt_getmainargs(forge_rt_instance *instan
          {argv, sizeof(argumentVector), &argumentVector},
          {environment, sizeof(environmentVector), &environmentVector}}};
 
-    status = forge::runtime::withInstance(instance, [&](const auto &owner) {
+    status = forge::runtime::withInstance(instance, [&](auto &owner) {
         return prepareGuestWrites(owner, owner.threads.at(thread), outputs, *fault);
     });
     if (status != FORGE_RT_OK) {
