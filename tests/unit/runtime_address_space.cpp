@@ -16,11 +16,13 @@
 
 // The address space befriends this type, and only this test defines it. It reaches identity
 // exhaustion without a production operation that sets the counter.
-struct forge::runtime::AddressSpaceTestAccess {
-    static void leaveIdentities(AddressSpace &space, uint64_t remaining) {
-        space.lastIdentity = std::numeric_limits<uint64_t>::max() - remaining;
-    }
-};
+namespace forge::runtime {
+    struct AddressSpaceTestAccess {
+        static void leaveIdentities(AddressSpace &space, uint64_t remaining) {
+            space.lastIdentity = std::numeric_limits<uint64_t>::max() - remaining;
+        }
+    };
+} // namespace forge::runtime
 
 namespace {
     using namespace forge::runtime;
