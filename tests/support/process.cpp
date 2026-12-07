@@ -235,6 +235,30 @@ namespace {
         std::printf("guest %" PRIu64 " native %" PRIuPTR " before %" PRIx64 " ", atomicAddress % 8,
                     native % 8, loadQword(atomicTarget));
     }
+
+    // In atomic alignment mode, the case's native qword after the run and before close.
+    void printAtomicOutcome() {
+        if (!observeAtomic) {
+            return;
+        }
+
+        require(atomicTarget != nullptr, "observed atomic target");
+        std::printf("after %" PRIx64 " ", loadQword(atomicTarget));
+    }
+
+    // The linked artifact, or in atomic alignment mode a copy with the appended templates.
+    const forge_rt_artifact *selectArtifact(AtomicArtifact &atomic) {
+        const auto *linked = forge_lifted_artifact();
+        require(linked && linked == forge_lifted_artifact(), "stable artifact");
+
+        if (!observeAtomic) {
+            return linked;
+        }
+
+        appendAtomicBackings(*linked, atomic);
+        atomicRegionCount = atomic.regions.size();
+        return &atomic.descriptor.functions.crt.named.artifact;
+    }
 } // namespace
 
 // NOLINTNEXTLINE(readability-identifier-naming)
@@ -324,16 +348,8 @@ int main(int argc, char **argv) {
     observeProgress = std::string_view(argv[1]) == "observe-repeat";
     observeMemory = observeProgress || std::string_view(argv[1]) == "observe-store";
     observeAtomic = std::string_view(argv[1]) == "atomic-backing";
-    const auto *artifact = forge_lifted_artifact();
-    require(artifact && artifact == forge_lifted_artifact(), "stable artifact");
     AtomicArtifact atomic;
-
-    if (observeAtomic) {
-        appendAtomicBackings(*artifact, atomic);
-        artifact = &atomic.descriptor.functions.crt.named.artifact;
-        atomicRegionCount = atomic.regions.size();
-    }
-
+    const auto *artifact = selectArtifact(atomic);
     std::printf("entry %" PRIu64 " %" PRIu64 " %" PRIu64 "\n", artifact->base, artifact->entryRva,
                 artifact->peEntryRva);
 
@@ -381,11 +397,7 @@ int main(int argc, char **argv) {
             printRetired(result);
         }
 
-        if (observeAtomic) {
-            require(atomicTarget != nullptr, "observed atomic target");
-            std::printf("after %" PRIx64 " ", loadQword(atomicTarget));
-        }
-
+        printAtomicOutcome();
         report(result);
 
         // Observe the managed CRT state after guest execution and before close retires it.
