@@ -1207,9 +1207,21 @@ namespace {
         const forge::runtime::PageInterval targetPage{target, target + page - 1};
 
         // Every observation is taken before injection is armed.
+        REQUIRE(forge_rt_set_last_error(instance, thread, 71) == FORGE_RT_OK);
         const auto before = memoryState(*instance);
         const auto runCapacity = capacity();
         const auto dword = readOutput();
+        const auto *marks = execution->stackMarks + (output - FORGE_RT_STACK_BASE);
+        const std::array<uint8_t, 4> outputMarks{marks[0], marks[1], marks[2], marks[3]};
+        const auto lastError = [&] {
+            uint32_t error{};
+            REQUIRE(forge_rt_get_last_error(instance, thread, &error) == FORGE_RT_OK);
+            return error;
+        };
+        const auto sameMarks = [&] {
+            return std::equal(outputMarks.begin(), outputMarks.end(), marks);
+        };
+
         REQUIRE(dword == value);
         REQUIRE(access(target) == PageAccess::ImageCopy);
         REQUIRE(!space.deniedAccess(targetPage, FORGE_RT_WRITE));
@@ -1219,8 +1231,9 @@ namespace {
         const auto pending = failingAllocation;
         failingAllocation = 0;
 
+        // Capacity is not part of the rollback contract, so it is not compared.
         REQUIRE(failed == FORGE_RT_RESOURCE_EXHAUSTED && pending == 0 && result == -1);
-        REQUIRE(readOutput() == dword && capacity() == runCapacity);
+        REQUIRE(readOutput() == dword && sameMarks() && lastError() == 71);
         REQUIRE(memoryState(*instance) == before);
         REQUIRE(access(target) == PageAccess::ImageCopy);
         REQUIRE(!space.deniedAccess(targetPage, FORGE_RT_WRITE));
@@ -1233,8 +1246,27 @@ namespace {
         countAllocations = false;
 
         REQUIRE(retried == FORGE_RT_OK && result == 1 && readOutput() == 8);
+        REQUIRE(sameMarks() && lastError() == 71);
         REQUIRE(countedAllocations == 1 && capacity() > runCapacity);
+
+        // The writable run around the target splits into three. Every other run and record,
+        // including the realized last page, is as it was.
+        auto expected = before;
+        const auto containing = std::ranges::find_if(
+            expected.runs, [&](const auto &run) { return run[0] <= target && target <= run[1]; });
+        REQUIRE(containing != expected.runs.end());
+        const auto split = *containing;
+        REQUIRE(split[0] < target && target + page - 1 < split[1]);
+        REQUIRE(split[4] == (FORGE_RT_READ | FORGE_RT_WRITE));
+        const auto at = expected.runs.erase(containing);
+        expected.runs.insert(at, {{split[0], target - 1, split[2], split[3], split[4]},
+                                  {target, target + page - 1, split[2], split[3], FORGE_RT_READ},
+                                  {target + page, split[1], split[2], split[3], split[4]}});
+        REQUIRE(memoryState(*instance) == expected);
+
+        REQUIRE(access(target - page) == PageAccess::ImageCopy);
         REQUIRE(access(target) == PageAccess::ReadOnly);
+        REQUIRE(access(target + page) == PageAccess::ImageCopy);
         REQUIRE(space.deniedAccess(targetPage, FORGE_RT_WRITE) == target);
         returnToHost(execution);
     }
