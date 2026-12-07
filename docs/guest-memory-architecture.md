@@ -4,7 +4,7 @@ This document specifies how Forge represents and accesses the memory of a transl
 
 ## Status and scope
 
-**Status.** Architecture and semantic contracts, written as MEM.1a and reconciled by MEM.1b.3. Those two revisions changed no compiler or runtime behavior. Implementation stages update this document as they land. [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities) and [MEM.2a.2](#mem2a2--explicit-backing-ownership-and-canonical-views) have landed. The MEM.1a text was written against Forge `cf96dde`, the revision audited by the research report and the head of `main` at that time, and it re-audits the runtime and compiler sources at that revision. [Reconciliation with the research](#reconciliation-with-the-research)
+**Status.** Architecture and semantic contracts, written as MEM.1a and reconciled by MEM.1b.3. Those two revisions changed no compiler or runtime behavior. Implementation stages update this document as they land. [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities), [MEM.2a.2](#mem2a2--explicit-backing-ownership-and-canonical-views) and [MEM.2a.3](#mem2a3--authoritative-sparse-page-state) have landed. The MEM.1a text was written against Forge `cf96dde`, the revision audited by the research report and the head of `main` at that time, and it re-audits the runtime and compiler sources at that revision. [Reconciliation with the research](#reconciliation-with-the-research)
 
 The MEM.1a text also incorporates the bounded memory requirements of the concurrent-execution investigation (CONC.1). It separates access resolution and authority from memory-event semantics, scopes direct-access proofs to their observers, and states the interoperability, conformance and stack-metadata obligations that future concurrency must meet. It does not enable concurrent execution or select a shared-memory implementation. [Reconciliation with CONC.1](#reconciliation-with-conc1)
 
@@ -21,7 +21,9 @@ The MEM.1a text also incorporates the bounded memory requirements of the concurr
 
 **MEM.2a.1 implementation.** The core [address space](../runtime/src/core/address_space.h) now owns the allocation index and gives each allocation an identity, a type, an owner and a release rule. It started from `main` at [`6700d3d`](https://github.com/RecastIR/forge/commit/6700d3dac500ba4aece0c6bed683693155948e29). That revision relabeled only what that stage implements. [What MEM.2a.1 implements](#implemented-boundary)
 
-**MEM.2a.2 implementation.** The address space now also records each backing object with a non-recycled backing identity and each published row as a view, and core readers resolve guest bytes through those views. It started from `main` at [`c132822`](https://github.com/RecastIR/forge/commit/c132822cc94e363bc4d6167fc7e714a1b109095e). This revision relabels only what that stage implements. Page-state ownership, commit accounting and the systematic failure sweep remain **Planned** for MEM.2a.3 and MEM.2a.4. [What MEM.2a.2 implements](#implemented-backing-and-view-boundary)
+**MEM.2a.2 implementation.** The address space now also records each backing object with a non-recycled backing identity and each published row as a view, and core readers resolve guest bytes through those views. It started from `main` at [`c132822`](https://github.com/RecastIR/forge/commit/c132822cc94e363bc4d6167fc7e714a1b109095e). That revision relabeled only what that stage implements and left page-state ownership to MEM.2a.3. [What MEM.2a.2 implements](#implemented-backing-and-view-boundary)
+
+**MEM.2a.3 implementation.** The address space now also owns logical page state, as sparse runs of commitment and guest permission inside each allocation, and write realization, keyed by backing identity and backing-relative range. `ProcessImage` keeps only immutable source facts. It started from `main` at [`9f19919`](https://github.com/RecastIR/forge/commit/9f19919e39b1c236339aaa8182a42477f34cd2a6). This revision relabels only what that stage implements, plus one reviewed contract change for [alias realization](#alias-realization-contract-change). Commit accounting, the counted failure sweep and the reference model remain **Planned** for MEM.2a.4. [What MEM.2a.3 implements](#implemented-page-state-boundary)
 
 Every contract below carries one of four labels.
 
@@ -118,11 +120,11 @@ The model separates ten categories of state. Each has one authoritative owner. E
 | Category | Authoritative owner | Derived representations | Must not imply | Current state |
 | --- | --- | --- | --- | --- |
 | Address-space identity | Process occurrence, through its core instance | The instance borrowed by each invocation | Host process identity | **Current:** one core instance per managed occurrence. [Resource ownership](runtime-architecture.md#resource-ownership-and-borrowing) |
-| Guest platform policy | Selected by managed process composition. Win32 owns API semantics. | Enforcement parameters held by core | Host page size | **Current:** constants scattered across the public header, core, Win32 and the compiler. See [gaps](#current-implementation-gaps). |
+| Guest platform policy | Selected by managed process composition. Win32 owns API semantics. | Enforcement parameters held by core | Host page size | **Current:** constants scattered across the public header, core, Win32 and the compiler. Since MEM.2a.3, core and the Win32 `VirtualProtect` adapter use one guest page definition. See [gaps](#current-implementation-gaps). |
 | Allocation identity and ownership | Core address space | Query results, placement hints | Commitment or backing ownership | **Current (MEM.2a.1):** the [address space](../runtime/src/core/address_space.h) is the only writer of the allocation index. Each record has a non-recycled ID, a type, an owner and a release rule. [Tests](../tests/unit/runtime_address_space.cpp) |
-| Commitment | Core page-state runs inside an allocation | Query coalescing, caches | Host residency | **Current:** every registered byte is treated as committed. VirtualQuery reports measured image-header padding as reserved. |
-| Guest permissions and modifiers | Core page-state runs, per view | Effective access runs, row ceilings in generated tables | Host protection | **Current:** row ceilings, image-only read-only overlays and stack marks. |
-| Backing objects and contents | Core address space for identity and lifetime. The host backend provides native storage. | Canonical host byte view | That a guest VA is unique | **Current (MEM.2a.2):** the address space records each backing's identity, kind, storage owner, canonical byte view, guaranteed alignment and claim word. The storage stays where it was: writable vectors per occurrence, heap block vectors, linked artifact constants, Windows-state storage and host buffers. [Inventory](#implemented-backing-and-view-boundary) |
+| Commitment | Core page-state runs inside an allocation | Query coalescing, caches | Host residency | **Current (MEM.2a.3):** the address space's page-state runs record commitment. Registered bytes are committed, measured image-header padding is reserved, and bytes that no source describes are unknown. [Page-state boundary](#implemented-page-state-boundary) |
+| Guest permissions and modifiers | Core page-state runs, per view | Effective access runs, row ceilings in generated tables | Host protection | **Current (MEM.2a.3):** page-state runs hold each byte's guest permission, and each view keeps its ceiling. Effective access is their intersection. Stack marks stay execution-safety metadata. No modifier exists yet. |
+| Backing objects and contents | Core address space for identity and lifetime. The host backend provides native storage. | Canonical host byte view | That a guest VA is unique | **Current (MEM.2a.2):** the address space records each backing's identity, kind, storage owner, canonical byte view, guaranteed alignment and claim word. The storage stays where it was: writable vectors per occurrence, heap block vectors, linked artifact constants, Windows-state storage and host buffers. [Inventory](#implemented-backing-and-view-boundary) Since MEM.2a.3 the address space also records which backing-relative bytes writes have realized. |
 | Backing views and aliases | Core address space | Descriptor rows, kept as ABI projections | Identical permissions for every alias | **Current (MEM.2a.2):** the address space records every published row as a view, and core readers resolve through views. Writable section aliases are views of one backing and share its claim word. |
 | Host mappings | Host backend | None | Guest allocation or commitment | **Current:** none. All backing is ordinary C++ storage or linked constants. |
 | Host residency | Host OS | Statistics only | Any guest state | **Current:** never observed. |
@@ -135,7 +137,7 @@ Byte contents, write versions and dirty state belong to the backing. Permissions
 | Distinction | Rule | Current state |
 | --- | --- | --- |
 | Reserved versus committed | A reserved page belongs to an allocation but has no contents. Every access to it faults. Committing it produces zero contents. | **Current:** no reservation API. Only measured image-header padding is reported as `MEM_RESERVE`. [VirtualQuery](runtime-architecture.md#managed-windows-x64-virtualquery) |
-| Committed versus accessible | A committed page can be `PAGE_NOACCESS` or guarded. Accessibility also depends on permission, modifiers and execution-safety state. | **Current:** read-only overlays on admitted image data. |
+| Committed versus accessible | A committed page can be `PAGE_NOACCESS` or guarded. Accessibility also depends on permission, modifiers and execution-safety state. | **Current (MEM.2a.3):** a page-state run can make committed, admitted image data read-only. |
 | Guest commitment versus host residency | Commitment is a guest content and accounting promise. Residency is OS-managed and never guest-visible. Host advice such as `madvise` never publishes a decommit. | **Current:** no host VM facility is used. |
 | Guest permission versus host mapping permission | Guest permission is enforced by proof, cache check or resolver. Host protection is a ceiling or an optimization. | **Current:** software enforcement only. |
 | Allocation ownership versus backing ownership | An allocation names guest VAs. A backing owns bytes. Release retires a view. Destruction of bytes waits for every borrower. | **Current:** the occurrence owns writable backing, immutable bytes are borrowed from the linked artifact, and claim words bind writable backing to one occurrence. |
@@ -147,15 +149,15 @@ Byte contents, write versions and dirty state belong to the backing. Permissions
 
 1. **Single owner.** Each category above has exactly one authoritative owner. Derived state records its source and is invalidated or recomputed before it can disagree.
 2. **Range arithmetic.** Guest ranges are a start and a length with overflow-safe checks, so a byte at `UINT64_MAX` is representable. Guest-policy validity, such as the Windows user VA range, is a separate check. **Current.** [Guest range checks](../runtime/include/forge/guest_range.h)
-3. **Disjoint allocations.** Allocations in one address space are disjoint, and page state exists only inside an allocation. **Current** for allocations. [Publication](../runtime/src/core/address_space.cpp)
-4. **Access rule.** An access is permitted only if every byte lies in a committed page whose current permission, modifiers and execution-safety state allow that access kind.
+3. **Disjoint allocations.** Allocations in one address space are disjoint, and page state exists only inside an allocation. **Current** for allocations and, since MEM.2a.3, for page-state runs, which partition their allocation byte-exactly. [Publication](../runtime/src/core/address_space.cpp)
+4. **Access rule.** An access is permitted only if every byte lies in a committed page whose current permission, modifiers and execution-safety state allow that access kind. **Current (MEM.2a.3)** for commitment, permission and stack marks on every checked path. [Access validation](#implemented-page-state-boundary)
 5. **Backing outlives users.** Backing bytes stay valid while any borrow, lease or external user can reach them. Releasing a view never frees bytes a borrower can still use. **Current** for published views: a view and its backing record leave the address space before the owner releases the bytes, and a detach waits for an in-progress checked copy. [Retirement](#implemented-backing-and-view-boundary)
 6. **Revocation before success.** A mutation that removes or narrows access reports success only after no previously admitted authority can still perform an access the new state denies.
 7. **Derived state never grants.** Caches, runs and proofs never invent commitment or permission. They describe a subset of the authoritative state for their validity scope.
 8. **Proofs are pure.** A proof has no guest-visible access, fault, commitment, copy-on-write, guard transition or dirty-tracking effect. Internal lifetime bookkeeping is allowed.
 9. **Backing congruence.** Native bytes are congruent to guest addresses wherever the allocation and view contract establishes it, and only there may an alignment decision depend on the guest address alone. Universal congruence is the long-term goal, not a MEM.2a guarantee. See the [derived invariant](#architectural-principles) and the [compatibility boundary](#congruence-compatibility-boundary).
 10. **Outcome separation.** A host failure is never reported as a guest fault, and a guest fault is never reported as a host failure. See [outcome classification](#outcome-classification).
-11. **Clean reuse.** A reused allocation, page or stack never inherits obsolete origin marks, protected return marks, realization state or dirty state.
+11. **Clean reuse.** A reused allocation, page or stack never inherits obsolete origin marks, protected return marks, realization state or dirty state. **Current (MEM.2a.3)** for page state and realization, which leave with their allocation.
 12. **Determinism.** The same operation sequence produces the same guest-visible state, including VA placement for a given policy and seed.
 
 ### Address-space ownership and backing
@@ -193,10 +195,10 @@ The model refines existing structures rather than replacing them. The sorted vec
 | --- | --- | --- |
 | Sorted, disjoint vector of allocation records, private to `AddressSpace` and searched with `upper_bound` (`address_space.h`, `guest_memory.cpp`) | Allocation index | Keep the sorted vector until evidence favors a tree or radix index. **Current (MEM.2a.1):** each record has an allocation ID and type. |
 | Image rows and region templates (`forge_rt_image_region`, `forge_rt_region_template`) | Backing views with permission ceilings | A row becomes `(guest range, backing ID, offset, ceiling)`. **Current (MEM.2a.2):** core records that view for each published row and keeps the row as an ABI projection. |
-| `PageProtections`: source section table plus `readOnly` and `privatePages` interval overlays keyed by guest VA (`page_protection.h:20-37`) | First page-state runs | Generalize beyond image data. Ownership currently sits with `ProcessImage`. It moves to the address space, and realization moves from guest VA to backing, in [MEM.2a.3](#mem2a3--authoritative-sparse-page-state) ([Q10](#questions-for-maintainers)). |
+| `PageProtections`: source section table plus `readOnly` and `privatePages` interval overlays keyed by guest VA (`page_protection.h:20-37` at the reviewed revision) | First page-state runs | **Current (MEM.2a.3):** replaced. The address space owns runs for every allocation and realization keyed by backing. `ProcessImage` keeps the immutable source facts as `ImagePageFacts` ([Q10](#questions-for-maintainers)). [Page-state boundary](#implemented-page-state-boundary) |
 | `WritableBacking` vectors, `HeapBlock` vectors, linked immutable artifact bytes, Windows-state storage | Backing objects: anonymous private, image template, borrowed | Claim words become the backing's exclusive-ownership mark. Shared writable backing would be a new, explicit backing type. **Current (MEM.2a.2):** each is a backing record, and its owner keeps the storage. |
 | Stack allocation published at entry and released at leave (`registration.cpp`, `address_space.cpp`) | Stack allocation within a stack context | **Planned (MEM.3).** |
-| Image query over source sections and overlays (`image_query.cpp`) | Query over page-state runs | Queries keep reporting guest structure only, never backing chunks, heap bins or host mapping splits. |
+| Image query over source sections and overlays (`image_query.cpp`) | Query over page-state runs | Queries keep reporting guest structure only, never backing chunks, heap bins or host mapping splits. **Current (MEM.2a.3):** the query reads runs and realization, and source facts still decide which geometry it can describe. |
 
 Inside an allocation, page state is stored as sorted runs of identical state. A uniform allocation has one run. A sorted allocation vector and per-allocation runs are compatible: the vector answers which allocation owns a VA, the runs answer what that allocation's pages currently allow, and a derived cache answers repeated accesses quickly. [Research §6](research/guest-memory-investigation.md#6-architectural-options-and-tradeoffs)
 
@@ -229,7 +231,7 @@ stateDiagram-v2
 - A private copy-on-write event does not erase the original mapping type. Guest queries keep reporting image or mapped-file type.
 - Win32 owns rounding, flag validation, allocation granularity, query coalescing and error ordering. Core owns the validated transition. The backend stages resources before publication, and a partial host failure leaves the guest state unchanged.
 
-**Current:** none of these transitions exists as a general operation. The image-only subset changes RW to RO and back and records first writes as private realization. [Managed guest page protection](runtime-architecture.md#managed-guest-page-protection) **Planned:** the core transitions in MEM.2a and MEM.2b. Guard handling for managed stacks in MEM.3. Generic guard delivery and copy-on-write are [deferred](#difficult-cases).
+**Current:** none of these transitions exists as a general operation. The image-only subset changes RW to RO and back in the address space's page-state runs, and records first writes as backing-relative realization. [Managed guest page protection](runtime-architecture.md#managed-guest-page-protection) **Planned:** the core transitions in MEM.2a and MEM.2b. Guard handling for managed stacks in MEM.3. Generic guard delivery and copy-on-write are [deferred](#difficult-cases).
 
 ### Commitment accounting and resource failure
 
@@ -244,7 +246,7 @@ Windows separates reserving address space from committing charge and guarantees 
 
 ### Mutation transaction contract
 
-**Current (MEM.2a.1)** for the mutations that exist today: image, stack and heap-block publication and their removal. **Planned (MEM.2a onward)** for the rest. Every operation that changes authoritative memory state is a transaction: registration and removal, reserve, commit, decommit, protect, release, view creation and stack publication. The contract applies from the first production mutation that [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities) introduces. [Publication phases](../runtime/src/core/address_space.cpp) It uses the corrected [MEM.1b.2 findings](research/backing-storage-measurements.md#follow-up-corrections). That evidence comes from a research harness and does not establish the contract for production code, which is qualified by [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting).
+**Current (MEM.2a.1)** for the mutations that exist today: image, stack and heap-block publication and their removal. MEM.2a.3 adds page-state runs to publication and applies the contract to protection changes and write realization. **Planned (MEM.2a onward)** for the rest. Every operation that changes authoritative memory state is a transaction: registration and removal, reserve, commit, decommit, protect, release, view creation and stack publication. The contract applies from the first production mutation that [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities) introduces. [Publication phases](../runtime/src/core/address_space.cpp) It uses the corrected [MEM.1b.2 findings](research/backing-storage-measurements.md#follow-up-corrections). That evidence comes from a research harness and does not establish the contract for production code, which is qualified by [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting).
 
 Every mutation distinguishes five phases, in this order.
 
@@ -301,7 +303,7 @@ These quantities are distinct even when they happen to be equal on one machine.
 
 | Quantity | Owner | Value |
 | --- | --- | --- |
-| Guest page | Guest platform policy | 4 KiB for Windows x64. **Current:** `FORGE_RT_GUEST_PAGE_SIZE` (`process.h:22`). |
+| Guest page | Guest platform policy | 4 KiB for Windows x64. **Current:** `FORGE_RT_GUEST_PAGE_SIZE` (`process.h:22`). Since MEM.2a.3 core enforces it through one definition, `guestPageSize` in the [address space](../runtime/src/core/address_space.h), which is never derived from the host page size. |
 | Guest allocation granularity | Guest platform policy | 64 KiB for Windows x64. **Current:** literals only. |
 | Host page and remap granularity | Host backend, discovered at launch | Typically 16 KiB on Apple Silicon. Never assumed. |
 | Backing chunk size | Host backend choice | **Measured by [MEM.1b.2](research/backing-storage-measurements.md).** Chunks of 4 KiB, one host page and 64 KiB all satisfy the contract. The initial strategy is no chunking: an ordinary private anonymous allocation's backing spans its reservation ([D-P5](#initial-backing-strategy)). |
@@ -985,7 +987,7 @@ Each case is classified as **Supported** today, planned for the **initial VM fou
 
 | Case | Required behavior | Current behavior | Classification | Extension requirement |
 | --- | --- | --- | --- | --- |
-| Cross-page access within one row | Allowed only if every byte's page allows it. Report the first failing byte. | Row checks cover the full width, and protection overlays deny writes by page. | Supported | Page runs keep first-failing-byte reporting. |
+| Cross-page access within one row | Allowed only if every byte's page allows it. Report the first failing byte. | Row checks cover the full width, and page-state runs deny access byte-exactly (MEM.2a.3). | Supported | Runs keep first-failing-byte reporting. |
 | Cross-row or cross-allocation load | Gather bytes from each segment in little-endian order, or fault at the first failing byte. | A fully accessible crossing scalar reports unsupported. A partly inaccessible one faults at the first failing byte. [Scalar boundaries](runtime-architecture.md#12f--process-lifecycle-integration) | Initial VM foundation (MEM.2b) | General-path segment plans. Turning unsupported into success is an explicit, observable contract change that MEM.2b makes for loads ([Q11](#questions-for-maintainers)). |
 | Cross-row store, read-modify-write or atomic | Follow the instruction's partial-effect and fault rules. | Same as loads. | Needs evidence. The existing restrictions stay until instruction-specific evidence justifies expansion. | Windows and instruction-set records of split effects. |
 | Unaligned scalar | Little-endian byte order at any address. | Supported through byte-aligned accesses. | Supported | Backing congruence. |
@@ -995,7 +997,7 @@ Each case is classified as **Supported** today, planned for the **initial VM fou
 | Guard-page access | A managed stack guard grows the stack. A generic `PAGE_GUARD` is a one-shot violation. | Not supported. | Stack guard: MEM.3. Generic guard: Deferred, pending exception delivery. | Exception delivery for generic guards. |
 | Commit, decommit and recommit | Commit reads as zero. Recommitting a committed page keeps it. Decommit discards contents. Works per 4 KiB guest page on a 16 KiB host. | Not supported. `VirtualAlloc`, `VirtualFree` and `GetSystemInfo` have no bindings. | Core transitions: MEM.2a and MEM.2b, with the stack as first consumer. Win32 adapters: Deferred until an input needs them ([Q6](#questions-for-maintainers)). | Windows probes for rounding and errors. |
 | Allocation release and reuse | Release whole allocations. Reuse resets metadata and avoids ABA confusion. | Heap free and reuse are supported under single execution. | Heap: Supported. General allocations: MEM.2a. | Allocation IDs are non-recycled (MEM.2a.1). Backing IDs before concurrency. |
-| Shared backing and aliases | The same bytes through every alias, with per-view permissions and one canonical host view. | Writable aliases inside one process are views of one backing record and share its claim. Private-page reporting is keyed by VA, so two aliases of the same bytes can report different realization. | Same-process aliases: Supported. Cross-occurrence and file-backed sharing: Deferred. | Backing-keyed realization state in MEM.2a.3. One canonical view per backing identity is required (D-P2, [Q8](#questions-for-maintainers)). |
+| Shared backing and aliases | The same bytes through every alias, with per-view permissions and one canonical host view. | Writable aliases inside one process are views of one backing record and share its claim. Since MEM.2a.3, realization is keyed by backing, so every writable alias of realized bytes reports them private ([contract change](#alias-realization-contract-change)). | Same-process aliases: Supported. Cross-occurrence and file-backed sharing: Deferred. | Backing-keyed realization state: implemented in MEM.2a.3. One canonical view per backing identity is required (D-P2, [Q8](#questions-for-maintainers)). |
 | Copy-on-write | Fork at guest-page granularity. Keep the original mapping type. Invalidate read and write caches. | `PAGE_WRITECOPY` is reported for pristine image data. Backing is already private to each process, so no bytes fork. | Reporting: Supported. Generic and subpage copy-on-write: Deferred. | Sharing domains and per-page overlays. |
 | Shared-memory ordering | Preserve guest x86 ordering for shared accesses. | One guest thread. Aligned 64-bit `LOCK CMPXCHG` and `XCHG` use sequentially consistent operations. | Deferred | Shared-access lowering contract and litmus tests. |
 | Native service borrows | A scoped contiguous borrow, or a copy for longer-lived use. | Checked copies. `WriteFile` pins its output through write-back. | Copies: Supported. Scoped borrow: MEM.2b. Long-lived borrow: Deferred. | Borrow scope tied to the execution scope. |
@@ -1142,7 +1144,7 @@ Each outstanding investigation is classified by what actually depends on it. A d
 
 **Blocking decisions.** The MEM.1b.3 review looked for a semantic or safety decision that a conservative implementation could not proceed without. It found none for [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities). Two decisions are bounded inside later tasks instead of being left open:
 
-- **Alias realization reports (MEM.2a.3).** Keying realization by backing can change what an alias of a written page reports. The task treats any such change as an explicit contract change. See [MEM.2a.3](#mem2a3--authoritative-sparse-page-state).
+- **Alias realization reports (MEM.2a.3).** Keying realization by backing can change what an alias of a written page reports. The task treats any such change as an explicit contract change. **Resolved:** a writable alias of realized bytes now reports `PAGE_READWRITE`. See [the contract change](#alias-realization-contract-change).
 - **Commit budget ceiling (MEM.2a.4).** The budget needs an initial value. The task selects one that admits everything the existing compiler and CRT limits admit. See [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting).
 
 ### Research evidence ledger
@@ -1204,6 +1206,8 @@ These follow from the task's principles, the research evidence and the current s
 | The outcome taxonomy maps onto existing result kinds and statuses. MEM.1a adds no ABI. | New kinds before a consumer would be speculative. |
 | Native bytes are congruent to guest addresses modulo at least 16 bytes. This is the long-term goal. MEM.2a.2 guarantees it only where outcome-preserving placement establishes it, and code relies on it only there. [Compatibility boundary](#congruence-compatibility-boundary) | Otherwise a host allocation detail could turn an aligned guest atomic into an unsupported result. Requiring it for every view now would reject admitted descriptors whose aliases of one backing have different phases, or would split or duplicate shared storage. Moving existing backing to a new phase could change an alignment-dependent outcome. |
 | Keep the sorted registration vector until measured scaling on translated workloads justifies another index. | Choosing a tree or radix index now has no measured live-region or mutation profile behind it. MEM.1b measured synthetic layouts only. |
+| Logical page state is one sorted vector of runs, each naming its allocation, with byte-exact boundaries and coalesced neighbours. Source facts stay immutable with their image and establish only the initial state. [MEM.2a.3](#implemented-page-state-boundary) | A vector per allocation adds an allocation and an owner per publication for no measured gain. A per-page table cannot keep one record for a uniform allocation. Leaving mutable state with `ProcessImage` keeps a second authority outside the address space. |
+| Write realization is keyed by backing identity and backing-relative range. A page is private when one of its writable views places a realized byte on it. Permissions stay per run and per view. [Alias contract](#alias-realization-contract-change) | Keys by guest VA let aliases of the same bytes disagree. Realizing whole backing pages would make partial and noncongruent aliases private for bytes no write touched. Propagating realization from alias to alias would realize pages no write reached. Letting realization raise a read-only page or view would widen access. |
 | A guest memory access has separately justified resolution, authority, lifetime, event-semantics and execution-safety parts. The [access contract](#guest-memory-access-contract) states them as semantic responsibilities without an ABI. | Treating a resolved pointer as the whole contract loses indivisibility, ordering, fault progress and safety obligations. A concrete event structure or mandatory helper call now would add per-access cost and constrain shared-access qualification without a consumer. |
 | A direct-access proof preserves every relevant observation for its scope, or the access uses a qualified shared representation. | A no-concurrent-writer rule admits store transformations that another reader can observe. Forbidding direct access whenever another observer exists would also forbid immutable and qualified shared accesses. |
 | Accesses to overlapping canonical bytes use compatible semantics across every admitted route. Qualification selects the arrangement. | A mutex private to an exceptional helper does not exclude generated accesses to the same bytes. Selecting a global mutex, rendezvous or per-region mechanism now has no qualification behind it. |
@@ -1246,7 +1250,7 @@ Each question keeps its number. The disposition is the one that maintainer appro
 | Q7 | Should the CRT heap move to suballocation inside VM allocations? That would change the [design guide's](design-guide.md#adding-a-runtime-service) rule that freed memory becomes inaccessible through every guest access path. | Accepted | No. The current per-block behavior is preserved. Suballocation waits for a measured heap cost, and object-level inaccessibility stays a verification profile if it arrives. |
 | Q8 | Is one canonical host view per backing required, or only preferred? | Accepted | Required per backing identity (D-P2). |
 | Q9 | May MEM.1b add a pinned Go toolchain? | Accepted | Yes, scoped to research tooling and outside default builds (D-P4). |
-| Q10 | Should `PageProtections` ownership move from `ProcessImage` to the address space, and realization state from guest VA to backing? | Accepted | Yes. Authoritative page-protection state moves into the common address space. Write realization is associated with backing identity and the relevant backing-relative range. Both happen in [MEM.2a.3](#mem2a3--authoritative-sparse-page-state). |
+| Q10 | Should `PageProtections` ownership move from `ProcessImage` to the address space, and realization state from guest VA to backing? | Accepted | Yes. Authoritative page-protection state moves into the common address space. Write realization is associated with backing identity and the relevant backing-relative range. Both happen in [MEM.2a.3](#mem2a3--authoritative-sparse-page-state). **Implemented** ([page-state boundary](#implemented-page-state-boundary)). |
 | Q11 | Should a fully accessible cross-row scalar load change from unsupported to success in MEM.2b? | Accepted for loads. Deferred for stores and atomics. | Crossing scalar loads arrive through MEM.2b's checked general path, with existing boundary tests updated as an explicit contract change. Crossing stores, read-modify-writes and atomics keep their existing restrictions until instruction-specific evidence justifies expansion. |
 | Q12 | Is one contiguous native range covering the reservation, neither chunked nor pooled, the initial backing for an ordinary private anonymous allocation, without constraining how other allocation classes relate to backing objects? | Accepted | Yes (D-P5). |
 | Q13 | May the Darwin host backend use anonymous `mmap` and `munmap` when MEM.2b admits the first sparse reservation, with decommitted storage retained until release? | Accepted | Yes, limited to those two calls and introduced with the first sparse-reservation consumer (D-P6, D-P7). |
@@ -1348,7 +1352,7 @@ The owner is the party that keeps the descriptor and the lent storage alive unti
 
 **Transactions.** Publication follows the [phases](#mutation-transaction-contract): it validates the image and the stack, prepares index capacity and checks identity availability for every record it will add, claims writable backing, and only then inserts within the prepared capacity. An entry prepares its image and its stack together, so a failure publishes neither. An attached image keeps its identity while the new stack receives its own. Nothing can allocate or fail after the claim. A failed publication leaves the records, the identities, the claims, the heap table, the placement hint and the guest-visible outputs as they were. Removal never allocates and never resets a claim: a consumed writable claim survives detach and retirement. Managed registration still prepares the primary stack's slot before `Ready`.
 
-**Borrowing.** A record borrows its descriptor, rows, bytes, claim words and, for a managed image, the occurrence's `PageProtections`, whose ownership is unchanged until MEM.2a.3. A stack record borrows its thread record. A view from `allocations()` and a pointer from `find` are valid until the next mutation of that address space and are not retained across one. Planning inputs are not allocations: the image and stack ranges that parameter placement avoids are `PlannedRange` values with no identity, and nothing keeps them.
+**Borrowing.** A record borrows its descriptor, rows, bytes, claim words and, for a managed image, the occurrence's `PageProtections`, whose ownership is unchanged until MEM.2a.3. MEM.2a.3 replaced that borrow with the occurrence's immutable `ImagePageFacts`. A stack record borrows its thread record. A view from `allocations()` and a pointer from `find` are valid until the next mutation of that address space and are not retained across one. Planning inputs are not allocations: the image and stack ranges that parameter placement avoids are `PlannedRange` values with no identity, and nothing keeps them.
 
 **Limits.** Allocation-failure coverage is targeted at the changed mutations. The counted sweep and the reference model belong to MEM.2a.4. Function-level hosts use the same interface and gain no new semantics.
 
@@ -1454,6 +1458,8 @@ The harness reads each native phase from the materialized template rather than a
 
 ### MEM.2a.3 — Authoritative sparse page state
 
+**Status: implemented.** The table records the task as planned. [Implemented page-state boundary](#implemented-page-state-boundary) describes what the runtime now does, and [alias realization](#alias-realization-contract-change) records its one contract change.
+
 **Starting point.** `ProcessImage` owns `PageProtections`: the source section table plus `readOnly` and `privatePages` interval overlays keyed by guest VA. Row ceilings and stack marks hold the rest of the permission state ([G4](#current-implementation-gaps)). Every registered byte is treated as committed, and queries report measured image-header padding as reserved. [Page protection](../runtime/src/core/page_protection.h) · [Image query](../runtime/src/core/image_query.cpp)
 
 | Aspect | Content |
@@ -1465,6 +1471,122 @@ The harness reads each native phase from the materialized template rather than a
 | Contract change to resolve | Today realization is keyed by guest VA, so two aliases of the same bytes can report different private state. Keyed by backing, every alias of a written page reports the same state. Nothing changes for a backing with one view. For aliased writable backings, the task inventories each existing expectation that would change and establishes which behavior is authoritative. An expectation changes only as a reviewed contract change, never to obtain a passing result. |
 | Non-goals | No reserve, commit, decommit or release operation. No new protection transition. No guard or copy-on-write behavior. No Win32 adapter. No cache. No change to stack marks, which remain execution-safety metadata. |
 | Exit evidence | 1. Existing query, protection and admission tests pass, with only the reviewed alias-realization changes, if any. 2. `ProcessImage` owns no protection or realization state. 3. Run tests: a uniform allocation has one run, runs never extend outside their allocation, and splitting or merging homogeneous runs changes no observation. 4. Realization agrees across the views of one backing, and permissions stay per view. 5. A failed protection update leaves runs, realization and the mapping revision unchanged when allocations are rejected. 6. Query results do not depend on host layout, checked with the same trace at several guest bases. 7. A sanitizer run exercises the query, protection and write-realization paths. |
+
+#### Implemented page-state boundary
+
+**Current (MEM.2a.3).** It started from `main` at [`9f19919`](https://github.com/RecastIR/forge/commit/9f19919e39b1c236339aaa8182a42477f34cd2a6). [Address space](../runtime/src/core/address_space.h) · [Runs and realization](../runtime/src/core/address_space.cpp) · [Initial state and protection](../runtime/src/core/page_protection.cpp) · [Image query](../runtime/src/core/image_query.cpp) · [Checked access](../runtime/src/core/guest_memory.cpp) · [Page-state tests](../tests/unit/runtime_page_state.cpp) · [Alias regression](../tests/unit/runtime_page_protection.cpp) · [Allocation-failure tests](../tests/unit/runtime_process_admission.cpp)
+
+**Ownership.** The address space is the only writer of three more sorted vectors: page-state runs, realized backing ranges and realized omitted pages. `ProcessImage` keeps only immutable source facts. `PageProtections`, with its `readOnly` and `privatePages` overlays, no longer exists.
+
+| Fact | Owner and record | Written by | Read by |
+| --- | --- | --- | --- |
+| Commitment and guest permission of each byte | Address space: `PageRun` | Publication, which sets the initial state; `assignPages`, for `VirtualProtect`; removal | Checked copies, the scalar resolver, write probes, boundary reports, `VirtualQuery`, `VirtualProtect` |
+| Backing bytes that no longer hold their pristine image contents | Address space: `RealizedRange`, a backing identity and inclusive backing-relative offsets | `publishRealization`; removal | `VirtualQuery`, `VirtualProtect` old protection |
+| Committed image pages without backing that a write probe reached | Address space: `OmittedRealization`, an allocation identity and page-aligned guest VAs | `publishRealization`; removal | `VirtualQuery`, `VirtualProtect` old protection |
+| Section extents and attributes, measured header extent, loader-write pages | `ProcessImage`: `ImagePageFacts`, immutable after registration and borrowed through `Allocation::facts` | Registration | Initial state, query geometry, loader uncertainty, `VirtualProtect` eligibility |
+| Permission ceiling of each lent byte | Its view | Publication | Every access path |
+| Protected return slots and byte origins | Stack marks of the thread | Unchanged | Unchanged |
+
+Allocations, backings, views, page state, realization and execution-safety metadata remain separate records, and none derives its authority from another. Core still depends on no compatibility code: Win32 maps `PAGE_*` values, rounding and errors onto core page intervals and states.
+
+**Runs.** A `PageState` is a commitment, `Unknown`, `Reserved` or `Committed`, and a set of guest permissions. One vector, sorted by guest VA, holds every `PageRun`, and each run names its allocation.
+
+- The runs of an allocation are contiguous in the vector and partition its extent exactly. Boundaries are byte-exact. A heap or parameter block that shares a guest page with another allocation has state for its own bytes only. Nothing is rounded outward.
+- Adjacent runs of one allocation differ in state, so a uniform allocation has one run. Runs of different allocations never merge, even with equal state.
+- An access is admitted only where the run is committed, its permissions include the access and the view's ceiling includes it. Bytes that a view lends but that no source protection describes are committed with *unrestricted* permissions, R, W and X, so the ceiling alone governs them. Unrestricted permissions grant nothing that a view does not.
+- `Unknown` means that no source establishes the Windows state. It is distinct from reserved and from committed, and a query reports it as unsupported.
+- Removal erases the allocation's runs, and retirement clears them all. A later allocation at the same VAs starts from its own initial state.
+
+**Initial state.** Publication derives the runs from source facts and rows, in a counting pass before any claim and an emitting pass within prepared capacity.
+
+| Bytes | Initial state |
+| --- | --- |
+| Managed image, v6 header page | Committed, R. Further bytes before the first section are `Unknown`, because v6 cannot tell header pages from padding. |
+| Managed image, v7 and v8 headers | Committed, R, through the page-rounded `SizeOfHeaders`. The measured padding up to the first section is `Reserved`, with no permissions. |
+| Managed image whose first section starts within the first page | `Unknown` before that section. |
+| Section | Committed, with the section's R, W and X attributes, from its RVA through its page-rounded end, bounded by the next section and the image. A committed page may lack byte mappings: its bytes were omitted from the artifact, not decommitted. |
+| Bytes between sections that no source describes | `Unknown`, except bytes that a row lends, which are committed and unrestricted. |
+| Host-registered image, heap block, parameter and CRT storage, stack | Committed and unrestricted where a row lends bytes, and `Unknown` elsewhere. One view covering the allocation gives one run. |
+| Imported-function address range | One `Unknown` run. No backing and no view are fabricated. |
+
+A row on `Reserved` bytes contradicts its own descriptor. Admission rejects it with `FORGE_RT_INTERNAL_ERROR` before any claim, identity or record. Registration already rejects such rows, so this is a defect check. Query support still comes from source geometry: a fixed-protection section, an unaligned or overlapping section, or a header extent that the descriptor version cannot establish reports unsupported, whatever its run holds.
+
+**Guest page geometry.** Core enforces one guest page size, `guestPageSize` in the [address space header](../runtime/src/core/address_space.h). It is defined as `FORGE_RT_GUEST_PAGE_SIZE`, 4096, and is never derived from the host page size. Core and the Win32 `VirtualProtect` adapter use it. The compiler and the stack geometry keep their existing constants ([G3](#current-implementation-gaps), D-P1).
+
+**Access validation.** `AddressSpace::deniedAccess` returns the first byte whose run is missing, is not committed or lacks the access. Checked copies and their boundary reports, the scalar resolver, write probes and the `VirtualProtect` output check use it together with view ceilings and stack marks. Previously only writes to managed image bytes consulted the read-only overlay. Reads now consult the runs too, which changes no read outcome. Registration requires each row of an image with page metadata to lie within a section and its attributes, or within the read-only headers, and every other lent byte is unrestricted.
+
+**Protection changes.** `queryProtection` reads the state of the first requested page. A run that denies writes reports `PAGE_READONLY`. A realized page reports `PAGE_READWRITE`. Otherwise a page that loader writes may have made private is unsupported, and a pristine page reports `PAGE_WRITECOPY`. `assignPages` gives whole guest pages of one allocation a single committed state, R or RW. It replaces the covered runs with at most three coalesced runs, so a change adds at most two records, and restoring the original access merges the runs back. Eligibility is unchanged: complete pages of private, non-executable writable PE data, backed throughout by writable views of claimed storage.
+
+**Backing-relative realization.** Realization records which backing bytes no longer hold their pristine image contents.
+
+1. A write or a write probe through a writable view realizes, for each guest page it touches, the backing bytes that this view places on that page. Only that view's backing changes. Another backing on the same guest page is unaffected.
+2. A page of a managed image is private when one of its writable views places a realized backing byte on it, or when it is a realized omitted page. A private page reports `PAGE_READWRITE`.
+3. Permissions stay per run and per view. A page whose run is R or RX reports that protection first. A read-only view never makes a page private. Realization never widens access.
+4. Realization does not propagate. A page becomes private only through bytes that its own views place, and observing a page realizes nothing.
+5. Ranges coalesce within one backing and never merge across backings. They leave with the allocation whose publication introduced their backing.
+
+Where each backing byte has one guest VA, this agrees with the previous overlay keyed by guest VA: a page is private exactly when a write touched it. Every compiled artifact has that shape. The compiler's rows of one backing translate guest VAs to offsets by one constant, and import slots are read-only rows of their own backing. The [alias contract change](#alias-realization-contract-change) covers views that place the same bytes at different VAs.
+
+**Omitted pages.** A committed image page can have no byte mapping. A `VirtualQuery` output probe beyond the 48 result bytes can still reach it, and Windows makes such a page private. Core records it as an `OmittedRealization` of page-aligned guest VAs in one allocation. It lends no bytes, adds no view or backing and grants no access. A probe that crosses from a materialized page to an omitted one realizes the materialized part through its view and the omitted part by page. The probe's staged realization is visible to the query that follows it.
+
+**Transactions.** Every mutation validates and stages, prepares capacity, and then publishes without allocating.
+
+| Operation | Validation and staging | Preparation | Publication, `noexcept` |
+| --- | --- | --- | --- |
+| Image or stack publication | Descriptor, layout and occupancy checks. A counting pass sizes the initial runs and rejects contradictions. | Capacity for allocations, backings, views and runs. Identity checks. | Claims, then records and runs |
+| Checked copy, multi-output service | Preflight of every byte, staging each write's realization | Realization capacity for every staged entry of the operation | Realization, then the byte transfer |
+| Scalar resolver write | Resolution and access check, then staging | Realization capacity | Realization, then the returned pointer |
+| `VirtualProtect` | Argument and output probes, which stage the output's realization, then `queryProtection` | Two run slots and the output's realization capacity | Output realization, old-protection store, `assignPages` |
+| `VirtualQuery` | Output probes, then the target description, which sees the staged realization | Realization capacity | Realization, then the 48 result bytes |
+
+- A staged entry names its backing or allocation only by identity and borrows no record, so it stays valid across unrelated mutations. Publication skips an entry whose backing or allocation has retired. Identities are never recycled.
+- Each staged entry adds at most one record however entries merge, so one slot per entry suffices.
+- Preparation reallocates only the vectors that publication writes, and nothing holds a pointer into them across it. A checked copy's cursor and the scalar resolver's segment borrow allocations and views, which preparation leaves in place.
+- No mapping revision exists, and none is added, because no cache or proof consumes page state yet. A failed update therefore leaves the runs, realization and guest bytes unchanged.
+- Windows realizes a probed output page on two failing paths: a zero-size `VirtualProtect`, and a `VirtualQuery` whose target fails after a successful output probe. Each prepares and publishes only that realization before reporting the error.
+
+**Failure coverage.** The [admission tests](../tests/unit/runtime_process_admission.cpp) fail each bookkeeping allocation in turn of a `VirtualProtect` call whose output lies on a pristine image page. Every failure reports `FORGE_RT_RESOURCE_EXHAUSTED`, consumes the injected failure, and leaves the result, the output DWORD, the realized ranges and the page states unchanged. The next attempt succeeds. Host-entry admission now fails four reservations in turn, one more for runs, and each failure leaves no runs behind. A contradictory row is rejected with nothing published.
+
+**Tests.** The [page-state tests](../tests/unit/runtime_page_state.cpp) check the partition invariants after each publication, assignment and removal, and cover:
+
+- initial runs for headers, measured padding, rounded section tails, holes and lent bytes inside holes, and one run for a uniform 64-page allocation;
+- byte-exact runs of two sub-page allocations on one guest page, where protection stays unsupported;
+- splitting and merging by assignment back to the initial runs, with equal neighbours of different allocations kept apart;
+- partial and noncongruent aliases at guest bases `0x10000`, `0x140000000`, `0x123457000` and `0x7ffffffe0000`, with identical results at each;
+- two backings on one guest page, which realize independently;
+- a probe across materialized and omitted pages;
+- release, stale staged entries, reuse of the same VAs with a new identity, and retirement;
+- a stack, whose runs leave with it and which realizes nothing.
+
+**Limits.** Allocation-failure coverage targets the changed mutations. The counted sweep, the reference model and the versioned traces belong to MEM.2a.4. No reserve, commit, decommit or release operation exists, and stack marks are unchanged.
+
+#### Alias realization contract change
+
+**Contract.** Realization belongs to backing bytes, not to guest VAs. A page reports `PAGE_READWRITE` when one of its writable views places backing bytes that any view's write has realized. Previously a write recorded only the guest VAs it touched, so a writable alias of written bytes still reported `PAGE_WRITECOPY`. Permissions do not change: a read-only alias reports its run's protection and cannot be written. This is the only intended guest-visible change in MEM.2a.3. It applies the established rule that contents and dirty state belong to the backing ([research §9.3](research/guest-memory-investigation.md#93-cow-aliases-and-metadata-ownership)) and closes the alias part of [G4](#current-implementation-gaps).
+
+**Why the backing is authoritative.** No Windows observation decides this case: a Windows image does not map one section page at two VAs. The alias exists only in Forge descriptors, where both views share native storage, so a write through one is read back through the other. Reporting the other view's page as pristine contradicts the bytes that view returns.
+
+**Inventory.** Each existing fixture with aliased backing was checked.
+
+| Fixture | Aliases | Effect |
+| --- | --- | --- |
+| Compiled PE artifacts, emitted by [image memory](../compiler/src/lift/image_memory.cpp) and used by the integration and differential tests | None at different VAs. Rows of one backing share one VA-to-offset translation, and import slots are read-only rows of their own backing. | None |
+| The page-protection sequence in [`runtime_page_protection.cpp`](../tests/unit/runtime_page_protection.cpp) | A writable view of a two-page backing and a writable alias of its first page | None. Its existing expectations pass unmodified. |
+| The managed-process fixture in [`runtime_process.cpp`](../tests/unit/runtime_process.cpp) | A writable view and a read-only alias of one four-byte backing | None. Version 1 carries no page metadata, so nothing realizes or queries it. |
+
+**Before and after.** A program using only the public process ABI registered the page-protection layout: one RW section of four pages, a two-page backing viewed read-write at the image base, and a writable alias of the backing's first page at base + 2 pages. Scenario C makes the base view read-only. The program ran against `9f19919` and against this change, built on x86-64 Linux with LLVM 23.1.5. Each value is the protection that `VirtualQuery` reports, or the old protection that `VirtualProtect` stores.
+
+| Scenario | Observation | Before, `9f19919` | After |
+| --- | --- | --- | --- |
+| A. Write through the alias | Query of base page 0 | 8, region 0x2000 | 4, region 0x1000 |
+| | Query of page 1 and of the alias | 8 and 4 | 8 and 4 |
+| | Old protection when page 0, then page 1, becomes read-only | 8, then 8 | 4, then 8 |
+| B. `VirtualProtect` of page 1, output on the alias page | Query of base page 0 | 8 | 4 |
+| C. Read-only base view, write through the alias | Query of base page 0 and of the alias | 8, region 0x2000, and 4 | 8, region 0x2000, and 4 |
+| D. Write through base page 0 | Query of base page 0 | 4 | 4 |
+| | Query of the alias | 8, region 0x2000 | 4, region 0x1000 |
+
+The [alias regression](../tests/unit/runtime_page_protection.cpp) asserts scenarios A, B and D and the read-only case. Built against `9f19919`, it fails at its first changed expectation, where base page 0 reports 8 instead of 4. It passes after the change.
 
 ### MEM.2a.4 — Transactional publication and resource accounting
 
@@ -1499,8 +1621,8 @@ These gaps were found at the reviewed revision, `cf96dde`. The runtime sources, 
 | --- | --- | --- |
 | G1 | **Closed by MEM.2a.1.** No allocation identity or type. Registration kinds were implicit in which pointers a `Reservation` set. | `instance.h:29-35` at the reviewed revision. Now [`Allocation`](../runtime/src/core/address_space.h). |
 | G2 | No reservation, commitment or decommit state. `VirtualAlloc`, `VirtualFree` and `GetSystemInfo` have no bindings. | Service catalogue. `test_executable.py:3305-3307` asserts their absence. |
-| G3 | Guest policy is scattered. The page size and stack geometry are public header constants mirrored by the compiler and Win32 process state. The literal `0x10000` (65536) means a placement hint, a TEB layout offset and PE allocation granularity in different places. | `process.h:22,25-28`, `memory.h:18-22`, `process_state.cpp:49,60-62`, `instance.h:53,77`, `pe.cpp:405-409`, `virtual_memory.h` |
-| G4 | Permission state lives in three places: row ceilings, image-only `PageProtections` overlays owned by `ProcessImage`, and stack marks. Realization state is keyed by guest VA, so aliases of the same bytes can report different private state. | `page_protection.h:20-37`, `tests/unit/runtime_page_protection.cpp` |
+| G3 | Guest policy is scattered. The page size and stack geometry are public header constants mirrored by the compiler and Win32 process state. MEM.2a.3 gave core one guest page definition, which the `VirtualProtect` adapter shares. The compiler's mirror and the stack geometry remain. The literal `0x10000` (65536) means a placement hint, a TEB layout offset and PE allocation granularity in different places. | `process.h:22,25-28`, `memory.h:18-22`, `process_state.cpp:49,60-62`, `instance.h:53,77`, `pe.cpp:405-409`, `virtual_memory.h` |
+| G4 | **Closed by MEM.2a.3.** Permission state lived in three places: row ceilings, image-only `PageProtections` overlays owned by `ProcessImage`, and stack marks. Realization state was keyed by guest VA, so aliases of the same bytes could report different private state. The address space now owns page-state runs and backing-relative realization, row ceilings stay per view, and stack marks stay execution-safety metadata. | `page_protection.h:20-37` at the reviewed revision. Now the [implemented page-state boundary](#implemented-page-state-boundary) and the [alias contract change](#alias-realization-contract-change). |
 | G5 | No complete instruction-level general path. The runtime resolver handles at most eight bytes in one row, excludes the stack and records writes. Fully accessible cross-row scalars report unsupported. | `guest_memory.cpp:382-475` |
 | G6 | Fixed 4 KiB stack at a compile-time VA, one stack per process, PE stack fields unused, compiler stack recognition by constant compare. | `memory.cpp:108-125`, `process.h:25-28` |
 | G7 | The strict stack profile conflates machine-defined and application-initialized bytes, and a read-modify-write needs every byte concrete, so a stack probe of fresh stack faults. | `memory.cpp:79-81` |
@@ -1519,7 +1641,7 @@ Corrections, qualifications and omissions:
 
 1. **Execution modes.** The research describes managed processes only. Function-level entries own module backing and per-activation stacks, and their stack bytes are uninitialized native storage. "Process storage is zero-initialized" holds only for managed processes. See [execution modes](#execution-modes-in-scope).
 2. **Stack read-modify-write.** The research's probe analysis does not name the current rule that a stack read-modify-write needs every byte concrete. Under the current strict profile, `ORQ $0,(RCX)` on fresh stack faults. See [stack probes](#stack-probes).
-3. **Alias realization.** Private-page state is keyed by guest VA, not backing, and the artifact ABI admits same-byte aliases, so two aliases can report different realization. The research's rule that contents and dirty state belong to the backing is adopted, and the current divergence is recorded as G4.
+3. **Alias realization.** Private-page state is keyed by guest VA, not backing, and the artifact ABI admits same-byte aliases, so two aliases can report different realization. The research's rule that contents and dirty state belong to the backing is adopted, and the divergence was recorded as G4. MEM.2a.3 resolved it by keying realization by backing ([contract change](#alias-realization-contract-change)).
 4. **Query purity.** The research's interface table says a query never commits. The measured VirtualQuery output probe does realize image pages. This document separates the pure target query from the ordinary effectful write of the output buffer.
 5. **Stack growth placement.** The research's stack diagram places Windows growth policy inside the resolver flow, which would make core call Win32. This conflicts with the runtime boundary rule, and D-P1 proposes delivering policy as data instead.
 6. **Guest policy location.** Policy is currently split across the public core header, Win32 and the compiler's PE checks, which the research's "Windows x64 profile" does not distinguish. See G3.
