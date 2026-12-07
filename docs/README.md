@@ -44,6 +44,7 @@ the user guides above for current support.
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)
+- [Guest resource identity, ownership and lifecycle (IO.1a)](research/guest-resource-architecture.md)
 - [Managed fault and effect boundary qualification](research/managed-fault-effect-qualification.md)
 - [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
 - [Multibyte NOP admission audit](research/multibyte-nop-admission.md)
