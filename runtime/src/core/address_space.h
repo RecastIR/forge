@@ -130,6 +130,8 @@ namespace forge::runtime {
     bool establishesCongruence(const Backing &backing, const View &view) noexcept;
 
     // One storage object that an internal owner lends through some of a descriptor's rows.
+    // Publication rejects a source whose native start contradicts its declared alignment, as a
+    // runtime defect, before anything is claimed or recorded.
     struct BackingSource {
         const void *bytes;
         uint64_t size;

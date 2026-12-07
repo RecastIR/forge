@@ -122,9 +122,16 @@ namespace forge::runtime {
             return request.layout.sources.empty() && request.layout.placements.empty();
         }
 
+        // The owner's alignment is a guarantee that congruence relies on. A native start can
+        // disprove it but never strengthens it: the record keeps the declared value.
         bool validSource(const BackingSource &source) {
-            return source.bytes && source.size != 0 && source.size <= SIZE_MAX &&
-                   std::has_single_bit(source.alignment);
+            if (!source.bytes || source.size == 0 || source.size > SIZE_MAX ||
+                !std::has_single_bit(source.alignment)) {
+                return false;
+            }
+
+            const auto start = reinterpret_cast<uintptr_t>(source.bytes);
+            return start % source.alignment == 0;
         }
 
         // The layout must name exactly the bytes and the claim word that each row lends.

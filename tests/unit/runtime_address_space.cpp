@@ -7,6 +7,7 @@
 #include <array>
 #include <cstdio>
 #include <cstdlib>
+#include <iterator>
 #include <limits>
 #include <memory>
 #include <mutex>
@@ -856,6 +857,113 @@ namespace {
         }
     }
 
+    uint64_t nativePhase(const void *bytes) {
+        return reinterpret_cast<uintptr_t>(bytes) % congruenceModulus;
+    }
+
+    // One writable row at a 16-byte-aligned guest start, lent by an internal owner from one
+    // source. The source and the row's backing-relative offset vary per case.
+    struct DeclaredImage {
+        DeclaredImage(const uint8_t *start, uint64_t offset)
+            : row{0x4000, 8, start, readWrite, &claim}, image{0x4000, extent, &row, 1},
+              placement{0, offset} {}
+
+        DeclaredImage(const DeclaredImage &) = delete;
+        DeclaredImage &operator=(const DeclaredImage &) = delete;
+
+        forge_rt_status publish(AddressSpace &space, const BackingSource &source) const {
+            return space.publish({image,
+                                  AllocationKind::ProcessParameters,
+                                  AllocationOwner::Occurrence,
+                                  ReleaseRule::Retirement,
+                                  nullptr,
+                                  {{&source, 1}, {&placement, 1}}});
+        }
+
+        uint64_t claim = 0;
+        forge_rt_image_region row;
+        forge_rt_image image;
+        RowPlacement placement;
+    };
+
+    void testDeclaredAlignment() {
+        AlignedStorage storage{};
+        const auto *aligned = storage.bytes.data();
+        const auto *shifted = aligned + 1;
+        REQUIRE(nativePhase(aligned) == 0 && nativePhase(shifted) == 1);
+        const auto source = [](const uint8_t *start, uint64_t alignment, uint64_t *claim) {
+            return BackingSource{.bytes = start,
+                                 .size = 31,
+                                 .kind = BackingKind::AnonymousPrivate,
+                                 .owner = StorageOwner::Occurrence,
+                                 .alignment = alignment,
+                                 .claim = claim};
+        };
+
+        WritableImage neighbor(0x1000);
+        AddressSpace space;
+        REQUIRE(space.publish(external(neighbor.image)) == FORGE_RT_OK);
+        const auto before = copyAll(space);
+        const auto held = neighbor.claim;
+
+        // Each layout is otherwise consistent: the row lends exactly the source's bytes at its
+        // offset, with the source's claim word. Only the declared alignment is wrong.
+        const auto rejected = [&](DeclaredImage &declared, const BackingSource &candidate) {
+            REQUIRE(declared.publish(space, candidate) == FORGE_RT_INTERNAL_ERROR);
+            REQUIRE(unchanged(before, space) && !space.find(declared.image));
+            REQUIRE(declared.claim == 0 && neighbor.claim == held);
+        };
+
+        // The native start has phase 1 modulo 16, the guest view starts on a multiple of 16 and
+        // its offset is zero. Accepting a 16-byte declaration would make the view congruent by
+        // contract. A smaller power of two is contradicted the same way.
+        DeclaredImage contradicted(shifted, 0);
+
+        for (const uint64_t alignment : {2, 8, 16}) {
+            rejected(contradicted, source(shifted, alignment, &contradicted.claim));
+        }
+
+        // A declaration that is not a power of two is invalid at any start.
+        DeclaredImage satisfied(shifted, 1);
+
+        for (const uint64_t alignment : {0, 3, 24}) {
+            rejected(contradicted, source(shifted, alignment, &contradicted.claim));
+            rejected(satisfied, source(aligned, alignment, &satisfied.claim));
+        }
+
+        // A satisfied 16-byte declaration is recorded as declared. The offset puts the view out
+        // of phase, so the record still establishes no congruence for it.
+        REQUIRE(satisfied.publish(space, source(aligned, congruenceModulus, &satisfied.claim)) ==
+                FORGE_RT_OK);
+        const auto &view = viewAt(space, satisfied.row.start);
+        const auto *record = space.backing(view.backing);
+        REQUIRE(satisfied.claim != 0 && record && record->bytes == aligned);
+        REQUIRE(record->alignment == congruenceModulus && view.offset == 1 &&
+                view.bytes == shifted && !establishesCongruence(*record, view));
+
+        // The rejections consumed neither an allocation nor a backing identity.
+        WritableImage controlNeighbor(0x1000);
+        DeclaredImage controlImage(shifted, 1);
+        AddressSpace control;
+        REQUIRE(control.publish(external(controlNeighbor.image)) == FORGE_RT_OK);
+        REQUIRE(controlImage.publish(control, source(aligned, congruenceModulus,
+                                                     &controlImage.claim)) == FORGE_RT_OK);
+        REQUIRE(identities(space) == identities(control));
+        REQUIRE(backingIdentities(space) == backingIdentities(control));
+
+        // Untyped storage may be more aligned than its contract. Its observed start neither
+        // fails validation nor raises the recorded guarantee.
+        DeclaredImage octets(aligned, 0);
+        const auto bytes =
+            BackingSource::of(std::span(storage.bytes), BackingKind::AnonymousPrivate,
+                              StorageOwner::Occurrence, &octets.claim);
+        AddressSpace untyped;
+        REQUIRE(bytes.alignment == 1 && octets.publish(untyped, bytes) == FORGE_RT_OK);
+        const auto &octetBacking = untyped.backings().front();
+        REQUIRE(octetBacking.alignment == 1 && octetBacking.bytes == aligned &&
+                !establishesCongruence(octetBacking, untyped.views().front()));
+    }
+
     void testBackingExhaustion() {
         const auto attached = addressRange(0x1000), rowless = addressRange(0x7000);
         std::array<uint8_t, 16> bytes{};
@@ -1373,6 +1481,7 @@ namespace {
         first.retire();
         second.retire();
     }
+
 } // namespace
 
 void testRuntimeAddressSpace() {
@@ -1392,6 +1501,7 @@ void testRuntimeAddressSpace() {
     testIdempotentBackings();
     testInternalLayouts();
     testCongruence();
+    testDeclaredAlignment();
     testBackingExhaustion();
     testManagedAllocations();
     testOccurrenceRetirement();
