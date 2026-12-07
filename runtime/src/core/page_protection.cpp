@@ -98,13 +98,13 @@ namespace forge::runtime {
 
     namespace {
         // A committed Windows image page can have bytes the compiler did not materialize.
-        // Admit only ranges completely covered by private source data AND by writable rows.
-        bool eligible(const Allocation &allocation, PageInterval pages) {
-            const auto &image = *allocation.image;
+        // Admit only ranges completely covered by private source data AND by writable views of
+        // claimed backing.
+        bool eligible(const AddressSpace &space, const Allocation &allocation, PageInterval pages) {
             const auto sections = allocation.protections->original;
-            const auto rows = std::span(image.regions, static_cast<size_t>(image.count));
-            const auto first = pages.first - image.base;
-            const auto last = pages.last - image.base;
+            const auto views = space.views(allocation);
+            const auto first = pages.first - allocation.base;
+            const auto last = pages.last - allocation.base;
             auto section =
                 std::ranges::upper_bound(sections, first, {}, &forge_rt_section_protection::rva);
             if (section == sections.begin()) {
@@ -126,20 +126,19 @@ namespace forge::runtime {
                 pos = end;
             }
 
-            auto row =
-                std::ranges::upper_bound(rows, pages.first, {}, &forge_rt_image_region::start);
-            if (row == rows.begin()) {
+            auto view = std::ranges::upper_bound(views, pages.first, {}, &View::start);
+            if (view == views.begin()) {
                 return false;
             }
 
             pos = pages.first;
-            for (--row; row != rows.end(); ++row) {
-                if (row->start > pos || pos - row->start >= row->size || row->permissions != rw ||
-                    !row->claim) {
+            for (--view; view != views.end(); ++view) {
+                if (view->start > pos || pos - view->start >= view->size ||
+                    view->permissions != rw || !space.backing(view->backing)->claim) {
                     return false;
                 }
 
-                const auto end = row->start + (row->size - 1);
+                const auto end = view->start + (view->size - 1);
                 if (end >= pages.last) {
                     return true;
                 }
@@ -185,9 +184,10 @@ namespace forge::runtime {
                    (uint64_t{section.rva} + section.size - 1) / FORGE_RT_GUEST_PAGE_SIZE;
     }
 
-    ProtectionResult queryProtection(std::span<const Allocation> allocations, uint64_t address,
+    ProtectionResult queryProtection(const AddressSpace &space, uint64_t address,
                                      PageInterval pages, PageInterval output,
                                      ProtectionUpdate &update) {
+        const auto allocations = space.allocations();
         auto after = std::ranges::upper_bound(allocations, address, {}, &Allocation::base);
         if (after == allocations.begin() ||
             address - std::prev(after)->base >= std::prev(after)->size) {
@@ -218,7 +218,7 @@ namespace forge::runtime {
         }
 
         update.owner = allocation.protections;
-        if (!eligible(allocation, pages)) {
+        if (!eligible(space, allocation, pages)) {
             return ProtectionResult::Unsupported;
         }
 

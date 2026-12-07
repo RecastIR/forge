@@ -64,7 +64,8 @@ def retired(window):
 
 class ProcessExecution(unittest.TestCase):
     def exercise(self, image, entry, cases, *, base=None, imports=(), probe=False, fail_get=False,
-                 observe=None, probe_app_type=False, section_mode=None, expected_stderr=None):
+                 observe=None, probe_app_type=False, section_mode=None, expected_stderr=None,
+                 atomic_backing=False):
         pe = (Path(FIXTURES) / image).with_suffix(".exe")
         _, module = METADATA.read(pe)
         pe_entry = int(module["entry_point_rva"], 16)
@@ -93,8 +94,18 @@ class ProcessExecution(unittest.TestCase):
                 ir = ir.replace("@forge_rt_resolve_process_scalar(", "@probe_resolve_scalar(")
                 ir = ir.replace(ENTRY, ENTRY + "  call void @probe_process_view(ptr %0)\n")
                 ir += "\ndeclare void @probe_process_view(ptr)\n"
+            if atomic_backing:
+                # The entry capture records each case's native target before any guest instruction.
+                # Every resolution of the target, and any failure edge, is printed in order.
+                self.assertIn("cmpxchg ptr", ir)
+                self.assertIn("call ptr @forge_rt_resolve_process_scalar(", ir)
+                self.assertEqual(ir.count(ENTRY), 1)
+                ir = ir.replace("@forge_rt_resolve_process_scalar(", "@probe_resolve_scalar(")
+                ir = ir.replace(ENTRY, ENTRY + "  call void @probe_process_view(ptr %0)\n")
+                ir += "\ndeclare void @probe_process_view(ptr)\n"
             source.write_text(ir)
-            mode = section_mode or ("fail-get" if fail_get else f"observe-{observe}" if observe else "run")
+            mode = section_mode or ("fail-get" if fail_get else f"observe-{observe}" if observe
+                                    else "atomic-backing" if atomic_backing else "run")
             for variant in verified_variants(OPT, source):
                 with self.subTest(image=image, entry=entry, mode=variant.name):
                     if observe:
@@ -246,6 +257,35 @@ class ProcessExecution(unittest.TestCase):
         address = int(module["image_base_va"], 16) + int(section["rva"], 16)
         self.exercise("stack", "atomic_readonly", [(address, 1, memory(address, READ | WRITE, PERMISSION))])
         self.exercise("stack", "atomic_unaligned", [(1, 2, "unsupported")])
+
+    def test_atomic_backing_alignment(self):
+        # The harness appends one writable template per case and views it in the final 256 bytes
+        # of the image, outside every linked row, so the runtime resolver supplies each pointer.
+        # Each case addresses its row's first qword, initialized to all ones. RAX is all ones, so
+        # a supported LOCK CMPXCHG stores RDX and returns all ones. The generated check on
+        # (native | guest) & 7 must reject either misalignment before any byte changes.
+        pe = Path(FIXTURES) / "stack.exe"
+        data, module = METADATA.read(pe)
+        layout = Layout(data)
+        size_of_image, = struct.unpack_from("<I", data, layout.opt + 56)
+        window = int(module["image_base_va"], 16) + size_of_image - 0x100
+        initial, stored = "ffffffffffffffff", 0x2a
+
+        def case(guest, native, outcome):
+            # The read and the read-write resolution both succeed, with no boundary report, so
+            # only the generated alignment check can turn the result into unsupported.
+            resolved = f"resolve {READ} {native} resolve {READ | WRITE} {native}"
+            return f"guest {guest} native {native} before {initial} {resolved} {outcome}"
+
+        supported = f"after {stored:x} return {CONCRETE}"
+        unchanged = f"after {initial} unsupported"
+        cases = [
+            (window, stored, case(0, 0, supported)),
+            (window + 0x10, stored, case(0, 4, unchanged)),
+            (window + 0x24, stored, case(4, 0, unchanged)),
+            (window + 0x34, stored, case(4, 4, unchanged)),
+        ]
+        self.exercise("stack", "atomic_readonly", cases, atomic_backing=True)
 
     def test_dynamic_memcpy(self):
         pe = Path(FIXTURES) / "crt-service-buffers.exe"

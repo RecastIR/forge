@@ -15,9 +15,18 @@ using namespace forge::win64;
 
 namespace {
     // The FILE table and each later buffer live in the occurrence's Windows state.
-    ImagePublication streamStorage(const forge_rt_image &mapping) {
-        return {mapping, AllocationKind::CrtStreamStorage, AllocationOwner::Occurrence,
-                ReleaseRule::Retirement};
+    ImagePublication streamStorage(const forge_rt_image &mapping, const BackingLayout &layout) {
+        return {mapping,
+                AllocationKind::CrtStreamStorage,
+                AllocationOwner::Occurrence,
+                ReleaseRule::Retirement,
+                nullptr,
+                layout};
+    }
+
+    // Each row lends one whole stream object.
+    template <typename T, size_t Extent> BackingSource streamBytes(std::span<T, Extent> storage) {
+        return BackingSource::of(storage, BackingKind::AnonymousPrivate, StorageOwner::Occurrence);
     }
 } // namespace
 
@@ -39,6 +48,9 @@ forge_rt_status CrtStandardStreams::initialize(forge_rt_instance &instance,
         files[i].file = handles.streams[i].descriptor ? static_cast<int32_t>(i) : -2;
     }
 
+    const std::array sources{streamBytes(std::span(files)), streamBytes(std::span(stdinBytes))};
+    constexpr std::array placements{RowPlacement{0, 0}, RowPlacement{1, 0}};
+
     for (uint64_t window = lane; window < 8 * lane; window += lane) {
         const auto base = window + token * stride;
         files[0].ptr = files[0].base = base + stdinOffset;
@@ -46,7 +58,7 @@ forge_rt_status CrtStandardStreams::initialize(forge_rt_instance &instance,
         rows[0] = {base, sizeof(files), files.data(), FORGE_RT_READ, nullptr};
         rows[1] = {base + stdinOffset, capacity, stdinBytes.data(), FORGE_RT_READ, nullptr};
         mapping = {base, stdinOffset + capacity, rows.data(), rows.size()};
-        const auto status = registerImage(&instance, streamStorage(mapping));
+        const auto status = registerImage(&instance, streamStorage(mapping, {sources, placements}));
         if (status != FORGE_RT_MAPPING_CONFLICT) {
             return status;
         }
@@ -68,7 +80,11 @@ forge_rt_status CrtStandardStreams::prepareBuffer(forge_rt_instance &instance, s
 
         buffer->row = {va, capacity, buffer->bytes.data(), FORGE_RT_READ, nullptr};
         buffer->mapping = {va, capacity, &buffer->row, 1};
-        const auto status = owner.addressSpace.publish(streamStorage(buffer->mapping));
+        const auto source = streamBytes(std::span(buffer->bytes));
+        const RowPlacement placement{0, 0};
+        // The buffer is published at its final address. Moving the owning pointer keeps it.
+        const auto status = owner.addressSpace.publish(
+            streamStorage(buffer->mapping, {{&source, 1}, {&placement, 1}}));
         if (status != FORGE_RT_OK) {
             return status;
         }

@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <latch>
 #include <memory>
+#include <mutex>
 #include <span>
 #include <thread>
 #include <vector>
@@ -608,6 +609,21 @@ namespace {
         REQUIRE(bytes == std::array<uint8_t, 4>{31, 63, 95, 127});
     }
 
+    // The backing records of these two buffers and the views inside the image's extent.
+    std::ptrdiff_t lentRecords(forge_rt_instance &process, const forge_rt_image &image,
+                               const uint8_t *first, const uint8_t *second) {
+        const std::lock_guard lock(process.mutex);
+        const auto &space = process.addressSpace;
+        const auto described = [&](const forge::runtime::Backing &backing) {
+            return backing.bytes == first || backing.bytes == second;
+        };
+        const auto inside = [&](const forge::runtime::View &view) {
+            return view.start - image.base < image.size;
+        };
+        return std::ranges::count_if(space.backings(), described) +
+               std::ranges::count_if(space.views(), inside);
+    }
+
     void raceDetach(forge_rt_instance *process, const forge_rt_image &execution, bool forced) {
         constexpr uint64_t base = 0x800000;
         constexpr size_t width = 65536;
@@ -621,6 +637,8 @@ namespace {
         };
         const forge_rt_image image{base, 2 * width, rows, std::size(rows)};
         REQUIRE(forge_rt_register_image(process, &image) == FORGE_RT_OK);
+        const auto lent = [&] { return lentRecords(*process, image, first.get(), second.get()); };
+        REQUIRE(lent() == 4);
         Activation reader{process, createThread(process)};
         std::latch race(2), retired(1);
         TransferGate gate;
@@ -676,7 +694,9 @@ namespace {
             gate.removalAttempted.count_down();
         }
 
+        // Detach retires every record of the buffers before the host releases them.
         REQUIRE(forge_rt_detach_image(process, &image) == FORGE_RT_OK);
+        REQUIRE(lent() == 0);
         first.reset();
         second.reset();
         retired.count_down();

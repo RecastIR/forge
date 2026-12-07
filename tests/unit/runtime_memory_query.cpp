@@ -364,8 +364,17 @@ namespace {
         uint64_t claim{};
         const forge_rt_image_region row{base + page, bytes.size(), bytes.data(), rw, &claim};
         const forge_rt_image pe{base, 6 * page, &row, 1};
-        const Allocation image{base, 6 * page, &pe, nullptr, &state};
-        const auto reservations = std::span(&image, 1);
+        const auto storage = BackingSource::of(std::span(bytes), BackingKind::ImageTemplate,
+                                               StorageOwner::Occurrence, &claim);
+        constexpr RowPlacement placement{0, 0};
+        AddressSpace space;
+        CHECK(space.publish({pe,
+                             AllocationKind::ManagedImage,
+                             AllocationOwner::Occurrence,
+                             ReleaseRule::Retirement,
+                             &state,
+                             {{&storage, 1}, {&placement, 1}}}) == FORGE_RT_OK);
+        const auto reservations = space.allocations();
         // Both v6 and v7 retain whole-section uncertainty.
         for (const auto headers : {0U, 512U}) {
             state.sizeOfHeaders = headers;
@@ -381,8 +390,7 @@ namespace {
         CHECK(state.permitsMapping(base, {base + page, 4 * page, 0, 0, rw}));
         ProtectionUpdate change;
         const auto protect = [&](uint64_t va) {
-            return queryProtection(reservations, va, {va, va + page - 1}, {output, output + 3},
-                                   change);
+            return queryProtection(space, va, {va, va + page - 1}, {output, output + 3}, change);
         };
         CHECK(protect(base + 4 * page) == ProtectionResult::Supported);
         CHECK(change.previous == PageAccess::ImageCopy);
