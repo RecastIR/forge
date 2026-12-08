@@ -1,0 +1,58 @@
+name: NET.1 Windows native research
+
+on:
+  pull_request:
+    paths:
+      - 'docs/research/guest-networking-qualification/**'
+      - '.github/workflows/net1-research.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: Preserve exact committed producer bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Retain the workflow event revision
+        shell: pwsh
+        run: |
+          git fetch --no-tags origin '${{ github.sha }}'
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.26.5'
+          cache: false
+      - name: Capture native Windows x64 Winsock observations
+        shell: pwsh
+        run: |
+          $programs = [Environment]::GetEnvironmentVariable('ProgramFiles(x86)')
+          $vswhere = Join-Path $programs 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $installation = & $vswhere -latest -version '[17.0,18.0)' -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $installation) { throw 'No Visual Studio 2022 x64 compiler' }
+          $vcvars = Join-Path $installation 'VC/Auxiliary/Build/vcvarsall.bat'
+          $command = '"' + $vcvars + '" x64 10.0.26100.0 -vcvars_ver=14.44.35207 >nul && set'
+          cmd /d /s /c $command | ForEach-Object {
+            if ($_ -match '^([^=]+)=(.*)$') {
+              [Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process')
+            }
+          }
+          if ($LASTEXITCODE) { throw 'vcvarsall failed' }
+          if ($env:VCToolsVersion -ne '14.44.35207') { throw 'Unexpected MSVC toolset' }
+          if ($env:WindowsSDKVersion.TrimEnd('\') -ne '10.0.26100.0') { throw 'Unexpected Windows SDK' }
+          go -C docs/research/guest-networking-qualification/tool run . capture --profile windows-release --output "$env:RUNNER_TEMP/net1-windows"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: net1-windows-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/net1-windows/receipt.json
+          if-no-files-found: error
+          retention-days: 30
