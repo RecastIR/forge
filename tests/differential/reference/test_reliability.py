@@ -56,8 +56,9 @@ class Driver(unittest.TestCase):
         for probe in ("probe-nocrt", "probe-msvcrt"):
             self.assertIn(probe, labels)
             self.assertIn(probe + "-return", labels)
-        # A fixture that stalls under load keeps the condition itself observable.
-        self.assertIn("amsg-unused", labels)
+        # Every incident fixture runs under the same load as the probe controls.
+        for label, *_ in reliability.WINDOWS_ISOLATED:
+            self.assertIn(label, labels)
 
     def test_summary_flags_unstable_statuses_but_not_varying_streams(self):
         records = [{"label": "a", "outcome": "completed", "status": 42, "streams": name, "seconds": 0.1}

@@ -43,16 +43,18 @@ WINDOWS_ISOLATED = [
 ]
 ARMS = {
     "windows-isolated": WINDOWS_ISOLATED,
-    # Probes built in the job from load-probes/, under synthetic load. Each pair differs
-    # only in whether the entry point returns 42 (as the fixtures do) or calls
-    # ExitProcess(42); amsg-unused is a fixture that stalls under load.
+    # Under synthetic load: probes built in the job from load-probes/ plus the incident
+    # fixtures. Each probe pair differs only in whether the entry point returns 42 or calls
+    # ExitProcess(42), so probe-msvcrt-return is the positive control that load still
+    # produces the stall. Fixtures that returned from their entry point stalled on every
+    # loaded launch; fixtures built with the process-exit entry must not.
     "windows-load": [
         ("probe-nocrt", "probe-nocrt.exe", [], "pipe"),
         ("probe-nocrt-return", "probe-nocrt-return.exe", [], "pipe"),
         ("probe-msvcrt", "probe-msvcrt.exe", [], "pipe"),
         ("probe-msvcrt-return", "probe-msvcrt-return.exe", [], "pipe"),
         ("probe-crt", "probe-crt.exe", [], "pipe"),
-        ("amsg-unused", "crt-amsg-exit-unused.exe", [], "pipe"),
+        *WINDOWS_ISOLATED,
     ],
     "wine-isolated": [
         (f"stream-{case}-{redirection}", "crt-stream-reference.exe", [case], redirection)
