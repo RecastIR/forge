@@ -183,6 +183,33 @@ All planned attempts completed; no attempt was retried or discarded. The
 expanded corrected suite fits the existing watchdog under this local load,
 but only corrected hosted observations can establish its macOS margin.
 
+### Measurements after the macOS alias correction
+
+The corrected profiler and additional alias control were measured at published
+implementation `98458fa2c43e904f24eff8f9e3b9e553714c6fe0`. The
+[ordinary runs](compilation-validation/local/corrected-alias-full/report.json)
+and [controlled-contention runs](compilation-validation/local/corrected-alias-contention/report.json)
+each retain three fresh-process attempts with all 185 tests executed and no
+skips. These later observations use their separately recorded profiler identity;
+the earlier 184-test records remain unchanged. Their lower observed times are
+not attributed to the path-canonicalization fix.
+
+| Final 185-test suite | Ordinary local load | One owned CPU competitor |
+| --- | ---: | ---: |
+| Suite wall seconds, each repetition | 7.263 / 7.253 / 7.267 | 14.341 / 14.589 / 14.656 |
+| Median suite wall seconds | 7.263 | 14.589 |
+| Observed Git / total direct launches | 690 / 697 | 690 / 697 |
+| Median user CPU seconds, self + waited children | 5.288 | 5.723 |
+| Median system CPU seconds, self + waited children | 1.361 | 1.212 |
+| Maximum validator-process RSS, MiB | 101.30 | 101.35 |
+
+The [final contention control ledger](compilation-validation/local/contention-alias-control.json)
+and [driver text](compilation-validation/local/controlled-alias-contention-driver.txt)
+record the same one-CPU, one-competitor arrangement and successful cleanup.
+The slowest final contended sample leaves 15.344 seconds below the existing
+30-second watchdog on this Linux host. It remains a synthetic local condition,
+not an estimate of hosted macOS margin.
+
 ### Output equivalence and negative controls
 
 The retained [baseline](compilation-validation/local/baseline-output-identities.json)
@@ -212,7 +239,8 @@ Validation completed locally:
 
 - Initial corrected summary entry: 184 tests, three ordinary and three
   contended runs. After the hosted alias correction, all 185 tests also passed
-  locally, including all thirteen focused profiler controls.
+  locally in three ordinary and three controlled-contention repetitions,
+  including all thirteen focused profiler controls.
 - Compilation harness: 20 tests passed.
 - Live observer: three tests passed on Linux.
 - Historical BUILD replay: two test methods passed in each of three runs,
@@ -274,13 +302,16 @@ The [attempt ledger](compilation-validation/hosted-first-attempt.json) retains
 job identities, runner details, exact log excerpts and incomplete observations.
 The [original sanitizer timing artifact](compilation-validation/hosted-first-sanitize-timings.zip)
 retains `required-tests.xml` and `stages.tsv` with its recorded artifact digest.
+The [settled first-run statuses](compilation-validation/hosted-first-final-status.json)
+separately retain the later cancellation and gate outcomes without overwriting
+the original failed observation.
 
 | Required observation | Observed outcome |
 | --- | --- |
 | Linux quality, job `147693309298` | Passed; historical BUILD replay: 2 methods in 4.839 s; whole-tree formatting: 3.82 s |
 | macOS sanitizer, job `147695329478` | Failed; summary completed in 24.357 s, with 184 tests in 24.095 s and one profiler-inventory error |
-| macOS Debug and presets/quality | Still queued in the retained observation; no validator timing obtained |
-| Required regression gate | No completed reconciliation in this observation |
+| macOS Debug and presets/quality | Queued in the original snapshot, then cancelled without runners after the source correction; no validator timing obtained |
+| Required regression gate | Failed reconciliation of the failed/incomplete attempt |
 
 The sanitizer runner used `macos-26-arm64`, image `20261130.0538.1`, macOS
 26.7.2 and Python 3.12.10. Its other 60 CTest entries passed; none were skipped.
@@ -307,12 +338,26 @@ ordinary observation-contract transition because those contracts bind the
 complete CMake test file. The narrow path correction does not need that
 transition and keeps all controls required.
 
-A new ordinary PR run will qualify the corrected 185-test implementation.
-This is a source correction following a retained failure; no workflow is
-manually retried. Corrected hosted Debug, sanitizer, macOS quality and the
-required regression gate remain pending until that run supplies valid outcomes.
-The PR report records each run/head/result; the local results do not substitute
-for hosted qualification.
+### Corrected implementation: ordinary run pending allocation
+
+[Run 48134620428, attempt 1](https://github.com/RecastIR/forge/actions/runs/48134620428)
+tests implementation `98458fa2c43e904f24eff8f9e3b9e553714c6fe0`, including the
+alias correction and all 185 required summary tests. This is a source correction
+following a retained failure; no workflow is manually retried.
+
+The [allocation checkpoint](compilation-validation/hosted-alias-allocation-checkpoint.json)
+retains timestamped incomplete observations. Linux quality job `147719828357`
+passed: historical BUILD replay ran two methods in 4.821 s and whole-tree
+formatting completed in 3.07 s. In the latest checkpoint, macOS Debug job
+`147722698944`, sanitizer job `147722698920` and presets job `147720622644`
+had no assigned runners or executed steps. Queued time is not validator time.
+
+Corrected hosted Debug, sanitizer, macOS quality and the required regression
+gate remain pending until this run supplies valid outcomes. The
+[PR report](https://github.com/RecastIR/forge/pull/78) records each run/head/result;
+the local results do not substitute for hosted qualification. The evidence
+checkpoint is published separately while these jobs are queued, so recording
+the research does not cancel or restart their allocation wait.
 
 ## Future BUILD experiments
 

@@ -209,8 +209,74 @@
         15.636584322999624
       ],
       "tests_per_attempt": 184
+    },
+    {
+      "group": "corrected-alias-full",
+      "maximum_validator_rss_bytes": 106225664,
+      "median_suite_seconds": 7.2633380589995795,
+      "median_system_cpu_seconds_self_and_waited_children": 1.360555,
+      "median_user_cpu_seconds_self_and_waited_children": 5.287903,
+      "observed_git_launches_per_attempt": 690,
+      "observed_subprocess_launches_per_attempt": 697,
+      "operations_first_attempt": {
+        "contracts.resolve_contract": 101,
+        "inventory.inspect_inventory": 108,
+        "summarize.digest": 4229,
+        "summarize.summarize": 27,
+        "summarize.validate_row": 815,
+        "validate_calibration.validate_calibrations": 53,
+        "validate_observations.validate_run": 838,
+        "verify.historical": 25,
+        "verify.reconcile_ledger": 49,
+        "verify.verify_capture": 26
+      },
+      "profiler_sha256": "0df48d7198be12de0b69373e37a40f3b6067f54337cba04c01fbb31966e14d90",
+      "repetitions": 3,
+      "report": "corrected-alias-full/report.json",
+      "revision": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "scope": "After macOS repository-alias correction; distinct later observations, not a controlled speedup comparison with earlier 184-test measurements.",
+      "status": "passed",
+      "suite_seconds": [
+        7.2633380589995795,
+        7.25338951699996,
+        7.266620166999928
+      ],
+      "tests_per_attempt": 185
+    },
+    {
+      "group": "corrected-alias-contention",
+      "maximum_validator_rss_bytes": 106274816,
+      "median_suite_seconds": 14.58891276400027,
+      "median_system_cpu_seconds_self_and_waited_children": 1.212133,
+      "median_user_cpu_seconds_self_and_waited_children": 5.722892,
+      "observed_git_launches_per_attempt": 690,
+      "observed_subprocess_launches_per_attempt": 697,
+      "operations_first_attempt": {
+        "contracts.resolve_contract": 101,
+        "inventory.inspect_inventory": 108,
+        "summarize.digest": 4229,
+        "summarize.summarize": 27,
+        "summarize.validate_row": 815,
+        "validate_calibration.validate_calibrations": 53,
+        "validate_observations.validate_run": 838,
+        "verify.historical": 25,
+        "verify.reconcile_ledger": 49,
+        "verify.verify_capture": 26
+      },
+      "profiler_sha256": "0df48d7198be12de0b69373e37a40f3b6067f54337cba04c01fbb31966e14d90",
+      "repetitions": 3,
+      "report": "corrected-alias-contention/report.json",
+      "revision": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "scope": "After macOS repository-alias correction; distinct later observations, not a controlled speedup comparison with earlier 184-test measurements.",
+      "status": "passed",
+      "suite_seconds": [
+        14.340571894999812,
+        14.58891276400027,
+        14.65614002700022
+      ],
+      "tests_per_attempt": 185
     }
   ],
   "schema": "forge.build0c.local-comparison.v1",
-  "scope": "Instrumented Linux x86_64 Python validation only; input and process scopes are recorded in each original report. CPU sums cover self and waited children, RSS is not additive. Final suite adds27requiredcontrols; original157comparison isolates implementation work reduction."
+  "scope": "Instrumented Linux x86_64 Python validation only; input and process scopes are recorded in each original report. CPU sums cover self and waited children, RSS is not additive. Initial suite adds 27 required controls; alias correction adds one more for 185 total. Original 157-test comparison isolates implementation work reduction with one frozen profiler. Later alias groups use their separately identified corrected profiler."
 }

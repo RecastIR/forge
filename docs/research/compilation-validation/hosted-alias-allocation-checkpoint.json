@@ -1,0 +1,416 @@
+{
+  "schema": "forge.build0c.hosted-alias-corrected.v1",
+  "status": "incomplete",
+  "run_id": 48134620428,
+  "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+  "run_attempt": 1,
+  "event": "pull_request",
+  "run_url": "https://github.com/RecastIR/forge/actions/runs/48134620428",
+  "observed_at": "2026-12-08 19:22:38 UTC",
+  "run_status": "queued",
+  "run_conclusion": null,
+  "observations": [
+    {
+      "job_id": 147719828357,
+      "job": "quality-linux",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828357",
+      "runner_name": "GitHub Actions 1000005204",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "started_at": "2026-12-08T18:48:55Z",
+      "completed_at": "2026-12-08T18:49:59Z",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-08T18:48:56Z",
+          "completed_at": "2026-12-08T18:48:57Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-08T18:48:57Z",
+          "completed_at": "2026-12-08T18:49:00Z"
+        },
+        {
+          "name": "Validate instruction qualification associations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-08T18:49:00Z",
+          "completed_at": "2026-12-08T18:49:07Z"
+        },
+        {
+          "name": "Verify retained BUILD compilation evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-08T18:49:07Z",
+          "completed_at": "2026-12-08T18:49:12Z"
+        },
+        {
+          "name": "Run ./.github/actions/llvm",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-08T18:49:12Z",
+          "completed_at": "2026-12-08T18:49:51Z"
+        },
+        {
+          "name": "Check whole-tree formatting",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-08T18:49:51Z",
+          "completed_at": "2026-12-08T18:49:55Z"
+        },
+        {
+          "name": "Determine whether Linux owns static analysis",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-08T18:49:55Z",
+          "completed_at": "2026-12-08T18:49:55Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-08T18:49:55Z",
+          "completed_at": "2026-12-08T18:49:55Z"
+        },
+        {
+          "name": "Provision Linux lint dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-08T18:49:55Z",
+          "completed_at": "2026-12-08T18:49:55Z"
+        },
+        {
+          "name": "Analyze Linux-owned sources",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-08T18:49:55Z",
+          "completed_at": "2026-12-08T18:49:55Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11,
+          "started_at": "2026-12-08T18:49:55Z",
+          "completed_at": "2026-12-08T18:49:55Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-08T18:49:55Z",
+          "completed_at": "2026-12-08T18:49:56Z"
+        },
+        {
+          "name": "Post Run ./.github/actions/llvm",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-08T18:49:56Z",
+          "completed_at": "2026-12-08T18:49:56Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-08T18:49:56Z",
+          "completed_at": "2026-12-08T18:49:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-08T18:49:56Z",
+          "completed_at": "2026-12-08T18:49:56Z"
+        }
+      ],
+      "measurements": {
+        "historical_evidence_unittest": {
+          "tests": 2,
+          "wall_seconds": 4.821,
+          "status": "passed"
+        },
+        "format_check": {
+          "wall_seconds": 3.07,
+          "status": "passed"
+        },
+        "linux_lint": {
+          "status": "skipped",
+          "reason": "Linux-owned analysis not selected; macOS analysis remains pending."
+        }
+      },
+      "excerpt": [
+        "2026-12-08T18:48:56.1865670Z ##[group]Operating System",
+        "2026-12-08T18:48:56.1866361Z Ubuntu",
+        "2026-12-08T18:48:56.1867219Z 24.04.5",
+        "2026-12-08T18:48:56.1867736Z LTS",
+        "2026-12-08T18:48:56.1868344Z ##[endgroup]",
+        "2026-12-08T18:48:56.1868944Z ##[group]Runner Image",
+        "2026-12-08T18:48:56.1869574Z Image: ubuntu-24.04-arm",
+        "2026-12-08T18:48:56.1870299Z Version: 20261129.199.1",
+        "2026-12-08T18:48:56.1871869Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261129.199/images/ubuntu/Ubuntu2404-Arm64-Readme.md",
+        "2026-12-08T18:48:56.1874084Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261129.199",
+        "2026-12-08T18:48:56.1875118Z ##[endgroup]",
+        "2026-12-08T18:48:56.1876590Z ##[group]GITHUB_TOKEN Permissions",
+        "2026-12-08T18:49:07.9950211Z \u001b[36;1mpython3 -B tests/benchmarks/compilation/test_historical_evidence.py\u001b[0m",
+        "2026-12-08T18:49:51.9650270Z \u001b[36;1m/usr/bin/time -p make format-check 2>&1 | tee \"$RUNNER_TEMP/quality/linux-format.log\"\u001b[0m",
+        "2026-12-08T18:49:55.0650951Z real 3.07",
+        "2026-12-08T18:49:55.0651182Z user 1.75",
+        "2026-12-08T18:49:55.0651384Z sys 0.17",
+        "2026-12-08T18:49:12.9040417Z ..",
+        "2026-12-08T18:49:12.9040904Z ----------------------------------------------------------------------",
+        "2026-12-08T18:49:12.9041630Z Ran 2 tests in 4.821s",
+        "2026-12-08T18:49:12.9041812Z ",
+        "2026-12-08T18:49:12.9041906Z OK",
+        "2026-12-08T18:49:12.9345284Z Prepare all required actions"
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "job_id": 147720622644,
+      "job": "macos-presets",
+      "status": "queued",
+      "runner_name": "",
+      "started_at": "2026-12-08T18:49:59Z",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147720622644"
+    },
+    {
+      "job_id": 147722698920,
+      "job": "macos-sanitize",
+      "status": "queued",
+      "runner_name": "",
+      "started_at": "2026-12-08T18:53:00Z",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147722698920"
+    },
+    {
+      "job_id": 147722698944,
+      "job": "macos-dev",
+      "status": "queued",
+      "runner_name": "",
+      "started_at": "2026-12-08T18:53:00Z",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147722698944"
+    }
+  ],
+  "job_snapshots": [
+    {
+      "job_id": 147719827724,
+      "job": "runners",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:48:55Z",
+      "completed_at": "2026-12-08T18:49:00Z",
+      "runner_name": "GitHub Actions 1000005203",
+      "runner_labels": [
+        "ubuntu-24.04-arm"
+      ]
+    },
+    {
+      "job_id": 147719828357,
+      "job": "quality-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:48:55Z",
+      "completed_at": "2026-12-08T18:49:59Z",
+      "runner_name": "GitHub Actions 1000005204",
+      "runner_labels": [
+        "ubuntu-24.04-arm"
+      ]
+    },
+    {
+      "job_id": 147719828385,
+      "job": "windows-fixtures",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:48:53Z",
+      "completed_at": "2026-12-08T18:53:00Z",
+      "runner_name": "GitHub Actions 1000005208",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "job_id": 147719828414,
+      "job": "dynamic-tls-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:48:52Z",
+      "completed_at": "2026-12-08T18:49:15Z",
+      "runner_name": "GitHub Actions 1000005205",
+      "runner_labels": [
+        "windows-2022"
+      ]
+    },
+    {
+      "job_id": 147719828436,
+      "job": "matherr-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:48:52Z",
+      "completed_at": "2026-12-08T18:49:18Z",
+      "runner_name": "GitHub Actions 1000005207",
+      "runner_labels": [
+        "windows-2022"
+      ]
+    },
+    {
+      "job_id": 147719828520,
+      "job": "critical-section-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:48:52Z",
+      "completed_at": "2026-12-08T18:49:13Z",
+      "runner_name": "GitHub Actions 1000005206",
+      "runner_labels": [
+        "windows-2022"
+      ]
+    },
+    {
+      "job_id": 147720095867,
+      "job": "critical-section-wine",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:49:15Z",
+      "completed_at": "2026-12-08T18:50:19Z",
+      "runner_name": "GitHub Actions 1000005209",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "job_id": 147720118233,
+      "job": "dynamic-tls-wine",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:49:18Z",
+      "completed_at": "2026-12-08T18:50:18Z",
+      "runner_name": "GitHub Actions 1000005210",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "job_id": 147720622644,
+      "job": "macos-presets",
+      "status": "queued",
+      "conclusion": null,
+      "started_at": "2026-12-08T18:49:59Z",
+      "completed_at": null,
+      "runner_name": "",
+      "runner_labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "job_id": 147722698920,
+      "job": "macos-sanitize",
+      "status": "queued",
+      "conclusion": null,
+      "started_at": "2026-12-08T18:53:00Z",
+      "completed_at": null,
+      "runner_name": "",
+      "runner_labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "job_id": 147722698944,
+      "job": "macos-dev",
+      "status": "queued",
+      "conclusion": null,
+      "started_at": "2026-12-08T18:53:00Z",
+      "completed_at": null,
+      "runner_name": "",
+      "runner_labels": [
+        "macos-26"
+      ]
+    }
+  ],
+  "limitations": [
+    "The Linux historical-evidence command is distinct from compilation_scalability_summary.",
+    "No native Debug or sanitizer result is available at this snapshot.",
+    "This run qualifies new source after an actual code correction; it does not replace or relabel the first failed run 48127198432.",
+    "No workflow dispatch, rerun, or cancellation was requested by the agent."
+  ],
+  "allocation_snapshots": [
+    {
+      "observed_at": "2026-12-08 19:18:38 UTC",
+      "status": "incomplete",
+      "jobs": [
+        {
+          "job_id": 147720622644,
+          "job": "macos-presets",
+          "status": "queued",
+          "runner_name": "",
+          "started_at": "2026-12-08T18:49:59Z",
+          "url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147720622644"
+        },
+        {
+          "job_id": 147722698920,
+          "job": "macos-sanitize",
+          "status": "queued",
+          "runner_name": "",
+          "started_at": "2026-12-08T18:53:00Z",
+          "url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147722698920"
+        },
+        {
+          "job_id": 147722698944,
+          "job": "macos-dev",
+          "status": "queued",
+          "runner_name": "",
+          "started_at": "2026-12-08T18:53:00Z",
+          "url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147722698944"
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-12-08 19:22:38 UTC",
+      "status": "incomplete",
+      "jobs": [
+        {
+          "id": 147720622644,
+          "name": "macos-presets",
+          "status": "queued",
+          "conclusion": null,
+          "runner": "",
+          "started": "2026-12-08T18:49:59Z"
+        },
+        {
+          "id": 147722698920,
+          "name": "macos-sanitize",
+          "status": "queued",
+          "conclusion": null,
+          "runner": "",
+          "started": "2026-12-08T18:53:00Z"
+        },
+        {
+          "id": 147722698944,
+          "name": "macos-dev",
+          "status": "queued",
+          "conclusion": null,
+          "runner": "",
+          "started": "2026-12-08T18:53:00Z"
+        }
+      ]
+    }
+  ]
+}
