@@ -39,24 +39,27 @@ type commandRecord struct {
 	Stderr         string            `json:"stderr"`
 }
 type receipt struct {
-	Schema          int               `json:"schema"`
-	CaptureID       string            `json:"capture_id"`
-	Profile         string            `json:"profile"`
-	Producer        string            `json:"producer"`
-	Sources         map[string]string `json:"sources"`
-	Workspace       string            `json:"workspace"`
-	Output          string            `json:"output"`
-	GOOS            string            `json:"goos"`
-	GOARCH          string            `json:"goarch"`
-	HostEnvironment map[string]string `json:"host_environment"`
-	Hosted          map[string]string `json:"hosted"`
-	Commands        []commandRecord   `json:"commands"`
-	Instrumentation string            `json:"instrumentation"`
-	BinarySHA256    string            `json:"binary_sha256"`
-	Observations    json.RawMessage   `json:"observations"`
-	Outcome         string            `json:"outcome"`
-	FailureStage    string            `json:"failure_stage"`
-	Failure         string            `json:"failure"`
+	Schema           int                `json:"schema"`
+	ProducerContract string             `json:"producer_contract,omitempty"`
+	GoInventory      *goSourceInventory `json:"go_source_inventory,omitempty"`
+	DriverBuild      *goDriverBuild     `json:"driver_build,omitempty"`
+	CaptureID        string             `json:"capture_id"`
+	Profile          string             `json:"profile"`
+	Producer         string             `json:"producer"`
+	Sources          map[string]string  `json:"sources"`
+	Workspace        string             `json:"workspace"`
+	Output           string             `json:"output"`
+	GOOS             string             `json:"goos"`
+	GOARCH           string             `json:"goarch"`
+	HostEnvironment  map[string]string  `json:"host_environment"`
+	Hosted           map[string]string  `json:"hosted"`
+	Commands         []commandRecord    `json:"commands"`
+	Instrumentation  string             `json:"instrumentation"`
+	BinarySHA256     string             `json:"binary_sha256"`
+	Observations     json.RawMessage    `json:"observations"`
+	Outcome          string             `json:"outcome"`
+	FailureStage     string             `json:"failure_stage"`
+	Failure          string             `json:"failure"`
 }
 type ledgerEntry struct {
 	ID       string `json:"id"`
@@ -71,10 +74,12 @@ type ledger struct {
 	Entries []ledgerEntry `json:"entries"`
 }
 type producerContract struct {
-	Producer string            `json:"producer"`
-	Profile  string            `json:"profile"`
-	Sources  map[string]string `json:"sources"`
-	Workflow string            `json:"workflow"`
+	Producer    string             `json:"producer"`
+	Profile     string             `json:"profile"`
+	Sources     map[string]string  `json:"sources"`
+	Workflow    string             `json:"workflow"`
+	Version     string             `json:"producer_contract,omitempty"`
+	GoInventory *goSourceInventory `json:"go_source_inventory,omitempty"`
 }
 type contracts struct {
 	Schema    int                `json:"schema"`
@@ -131,6 +136,55 @@ func sourceIdentities(root, revision, profile string, hosted bool, checkWorking 
 		}
 	}
 	return out, nil
+}
+
+// Schema 1 retains its original fixed source scope and package command. Schema
+// 2 is an explicitly selected producer contract; it cannot be inferred from a
+// current verifier or retroactively assigned to a historical receipt.
+func validateProducerVersion(r receipt) error {
+	switch r.Schema {
+	case 1:
+		if r.ProducerContract != "" || r.GoInventory != nil || r.DriverBuild != nil {
+			return errors.New("historical receipt cannot claim strengthened producer provenance")
+		}
+	case 2:
+		if r.ProducerContract != strengthenedGoContract || r.GoInventory == nil || r.DriverBuild == nil {
+			return errors.New("unknown or incomplete strengthened producer contract")
+		}
+	default:
+		return errors.New("unknown receipt schema/producer contract")
+	}
+	return nil
+}
+
+func receiptSourceIdentities(root string, r receipt, checkWorking bool) (map[string]string, error) {
+	if e := validateProducerVersion(r); e != nil {
+		return nil, e
+	}
+	sources, e := sourceIdentities(root, r.Producer, r.Profile, r.Hosted["GITHUB_ACTIONS"] == "true", checkWorking)
+	if e != nil {
+		return nil, e
+	}
+	if r.Schema == 1 {
+		if e = validateHistoricalGoInventory(root, r.Producer, r.GOOS, r.GOARCH); e != nil {
+			return nil, e
+		}
+		return sources, nil
+	}
+	inventory, e := inspectGoSourceInventory(root, r.Producer, r.GOOS, r.GOARCH, checkWorking)
+	if e != nil {
+		return nil, e
+	}
+	if !reflect.DeepEqual(inventory, *r.GoInventory) || !reflect.DeepEqual(inventory, r.DriverBuild.Inventory) || r.DriverBuild.Workspace != r.Workspace {
+		return nil, errors.New("capture driver/model source inventories are disconnected")
+	}
+	if e = validateGoDriverBuild(root, inventory, *r.DriverBuild, checkWorking); e != nil {
+		return nil, e
+	}
+	for name, hash := range goInventorySources(inventory) {
+		sources[name] = hash
+	}
+	return sources, nil
 }
 
 // Strict decoding rejects unknown/missing fields, duplicate object keys and
@@ -384,6 +438,12 @@ func buildCommand(r receipt) (commandRecord, error) {
 	env := baseEnvironment()
 	binary := binaryPath(r)
 	if r.Profile == "model-go" {
+		if r.Schema == 2 {
+			if e := validateProducerVersion(r); e != nil {
+				return commandRecord{}, e
+			}
+			return explicitGoBuildCommand(*r.GoInventory, hostPath(r, r.Workspace, scopeRoot, "tool"), binary), nil
+		}
 		env["GOWORK"] = "off"
 		env["GOFLAGS"] = ""
 		env["CGO_ENABLED"] = "0"
@@ -622,7 +682,29 @@ func normalized(raw []byte, profile string, complete bool) (json.RawMessage, int
 	b, e := json.Marshal(rows)
 	return b, n, e
 }
-func capture(profile, output string) error {
+
+func normalizedForReceipt(raw []byte, r receipt, complete bool) (json.RawMessage, int, error) {
+	if e := validateProducerVersion(r); e != nil {
+		return nil, 0, e
+	}
+	if r.Profile != "model-go" || r.Schema == 1 {
+		return normalized(raw, r.Profile, complete)
+	}
+	n, e := validateModelV3(raw)
+	if e != nil {
+		return nil, 0, e
+	}
+	var decoded any
+	d := json.NewDecoder(bytes.NewReader(raw))
+	d.UseNumber()
+	if e = d.Decode(&decoded); e != nil {
+		return nil, 0, e
+	}
+	encoded, e := json.Marshal(decoded)
+	return encoded, n, e
+}
+
+func capture(profile, output, driverBuildPath string) error {
 	root, e := repository()
 	if e != nil {
 		return e
@@ -641,7 +723,7 @@ func capture(profile, output string) error {
 	if e != nil {
 		return e
 	}
-	r := receipt{Schema: 1, CaptureID: filepath.Base(output), Profile: profile, Producer: strings.TrimSpace(string(revision)), Workspace: root, Output: output, GOOS: runtime.GOOS, GOARCH: runtime.GOARCH, HostEnvironment: envMap(), Hosted: hostedMap(), Commands: []commandRecord{}, Sources: map[string]string{}, Instrumentation: instrumentation(profile), Observations: json.RawMessage("null"), Outcome: "failed"}
+	r := receipt{Schema: 2, ProducerContract: strengthenedGoContract, CaptureID: filepath.Base(output), Profile: profile, Producer: strings.TrimSpace(string(revision)), Workspace: root, Output: output, GOOS: runtime.GOOS, GOARCH: runtime.GOARCH, HostEnvironment: envMap(), Hosted: hostedMap(), Commands: []commandRecord{}, Sources: map[string]string{}, Instrumentation: instrumentation(profile), Observations: json.RawMessage("null"), Outcome: "failed"}
 	r.CaptureID = profile + "-" + r.Producer[:12]
 	if r.Hosted["GITHUB_ACTIONS"] == "true" {
 		r.CaptureID += "-run" + r.Hosted["GITHUB_RUN_ID"] + "-attempt" + r.Hosted["GITHUB_RUN_ATTEMPT"]
@@ -663,12 +745,25 @@ func capture(profile, output string) error {
 	if r.GOOS != host || r.GOARCH != arch {
 		return fail("host-admission", fmt.Errorf("profile requires %s/%s, observed %s/%s", host, arch, r.GOOS, r.GOARCH))
 	}
-	r.Sources, e = sourceIdentities(root, r.Producer, profile, r.Hosted["GITHUB_ACTIONS"] == "true", true)
+	if driverBuildPath == "" {
+		return fail("source-admission", errors.New("authoritative capture requires the committed bootstrap launcher and --driver-build record"))
+	}
+	proofBytes, e := os.ReadFile(driverBuildPath)
+	if e != nil {
+		return fail("source-admission", e)
+	}
+	var proof goDriverBuild
+	if e = decodeExact(proofBytes, &proof); e != nil {
+		return fail("source-admission", e)
+	}
+	r.GoInventory = &proof.Inventory
+	r.DriverBuild = &proof
+	r.Sources, e = receiptSourceIdentities(root, r, true)
 	if e != nil {
 		return fail("source-admission", e)
 	}
 	if r.Hosted["GITHUB_ACTIONS"] == "true" {
-		contract := producerContract{Producer: r.Producer, Profile: r.Profile, Sources: r.Sources, Workflow: workflowFor(r.Profile)}
+		contract := producerContract{Producer: r.Producer, Profile: r.Profile, Sources: r.Sources, Workflow: workflowFor(r.Profile), Version: r.ProducerContract, GoInventory: r.GoInventory}
 		if e = validateHosted(root, r, contract); e != nil {
 			return fail("hosted-admission", e)
 		}
@@ -698,21 +793,28 @@ func capture(profile, output string) error {
 	r.BinarySHA256 = digest(binary)
 	execution := run(executeCommand(r))
 	r.Commands = append(r.Commands, execution)
+	// Preserve independently valid completed observations even when execution
+	// diagnostics reject an otherwise successful process result.
+	if observations, _, observationError := normalizedForReceipt([]byte(execution.Stdout), r, false); observationError == nil {
+		r.Observations = observations
+	}
 	if !commandOK(execution) {
-		if profile != "model-go" {
-			observations, _, e := normalized([]byte(execution.Stdout), profile, false)
-			if e == nil {
-				r.Observations = observations
-			}
-		}
 		return fail("execute", fmt.Errorf("execute exit=%d timeout=%t", execution.Exit, execution.TimedOut))
 	}
+	if e = validateExecutionDiagnostics(execution); e != nil {
+		return fail(executionDiagnosticFailureStage, e)
+	}
 	if e = validateNativeSourceSchema(root, r, []byte(execution.Stdout)); e != nil {
+		r.Observations = json.RawMessage("null")
 		return fail("semantics", e)
 	}
-	r.Observations, _, e = normalized([]byte(execution.Stdout), profile, true)
+	r.Observations, _, e = normalizedForReceipt([]byte(execution.Stdout), r, true)
 	if e != nil {
+		r.Observations = json.RawMessage("null")
 		return fail("semantics", e)
+	}
+	if _, e = receiptSourceIdentities(root, r, true); e != nil {
+		return fail("source-admission", fmt.Errorf("producer changed during capture: %w", e))
 	}
 	r.Outcome = "passed"
 	if e = jsonWrite(filepath.Join(output, "receipt.json"), r); e != nil {
@@ -914,7 +1016,16 @@ func validateHosted(root string, r receipt, contract producerContract) error {
 	return nil
 }
 func validateReceipt(root string, r receipt, contract producerContract) (int, error) {
-	if r.Schema != 1 || r.CaptureID == "" || !validSHA(r.Producer, 40) {
+	if e := validateProducerVersion(r); e != nil {
+		return 0, e
+	}
+	if e := validateGoContractSelection(r.Schema, r.ProducerContract, contract.Version); e != nil {
+		return 0, e
+	}
+	if !reflect.DeepEqual(r.GoInventory, contract.GoInventory) {
+		return 0, errors.New("registered producer Go inventory mismatch")
+	}
+	if r.CaptureID == "" || !validSHA(r.Producer, 40) {
 		return 0, errors.New("receipt identity/schema")
 	}
 	expectedID := r.Profile + "-" + r.Producer[:12]
@@ -942,7 +1053,7 @@ func validateReceipt(root string, r receipt, contract producerContract) (int, er
 	if r.Producer != contract.Producer || r.Profile != contract.Profile || !reflect.DeepEqual(r.Sources, contract.Sources) {
 		return 0, errors.New("audited historical producer contract")
 	}
-	sources, e := sourceIdentities(root, r.Producer, r.Profile, r.Hosted["GITHUB_ACTIONS"] == "true", false)
+	sources, e := receiptSourceIdentities(root, r, false)
 	if e != nil {
 		return 0, e
 	}
@@ -955,7 +1066,8 @@ func validateReceipt(root string, r receipt, contract producerContract) (int, er
 	if r.Outcome != "passed" && r.Outcome != "failed" {
 		return 0, errors.New("unknown outcome")
 	}
-	if r.Outcome == "failed" && r.FailureStage != "build" && r.FailureStage != "execute" && r.FailureStage != "semantics" {
+	diagnosticFailure := r.Schema == 2 && r.FailureStage == executionDiagnosticFailureStage
+	if r.Outcome == "failed" && r.FailureStage != "build" && r.FailureStage != "execute" && r.FailureStage != "semantics" && !diagnosticFailure {
 		return 0, fmt.Errorf("unsupported historical failure contract: %s", r.FailureStage)
 	}
 	prefix := prefixCommands(r)
@@ -1008,7 +1120,7 @@ func validateReceipt(root string, r receipt, contract producerContract) (int, er
 		if r.Profile == "model-go" {
 			return 0, errors.New("unsupported historical failure contract: incomplete model")
 		}
-		decoded, n, e := normalized([]byte(execution.Stdout), r.Profile, false)
+		decoded, n, e := normalizedForReceipt([]byte(execution.Stdout), r, false)
 		if e != nil {
 			return 0, fmt.Errorf("unsupported historical failure contract: invalid completed native prefix: %w", e)
 		}
@@ -1020,8 +1132,16 @@ func validateReceipt(root string, r receipt, contract producerContract) (int, er
 		}
 		return n, nil
 	}
+	if diagnosticFailure {
+		return validateDiagnosticFailureOutcome(r, execution)
+	}
 	if !complete {
 		return 0, errors.New("unclassified execute failure")
+	}
+	if r.Outcome == "passed" || r.Schema == 2 {
+		if e = validateExecutionDiagnostics(execution); e != nil {
+			return 0, e
+		}
 	}
 	if isFirstDarwinSemanticFailure(r) {
 		return validateFirstDarwinSemanticFailure(r, []byte(execution.Stdout))
@@ -1029,7 +1149,7 @@ func validateReceipt(root string, r receipt, contract producerContract) (int, er
 	if isSecondDarwinSemanticFailure(r) {
 		return validateSecondDarwinSemanticFailure(r, []byte(execution.Stdout))
 	}
-	decoded, n, semanticError := normalized([]byte(execution.Stdout), r.Profile, true)
+	decoded, n, semanticError := normalizedForReceipt([]byte(execution.Stdout), r, true)
 	if r.FailureStage == "semantics" {
 		if r.Outcome != "failed" || semanticError == nil || r.Failure != semanticError.Error() || string(r.Observations) != "null" {
 			return 0, errors.New("historical semantic failure predicate")
@@ -1473,7 +1593,7 @@ func hostedProvenanceControls(root string, r receipt, raw []byte, binding hosted
 	return controls, nil
 }
 
-func validateLedger(ledgerPath string, requireNative, selfCheck bool) (map[string]any, error) {
+func validateLedger(ledgerPath string, requireNative, requireStrengthenedModel, selfCheck bool) (map[string]any, error) {
 	l, contracts, evidenceRoot, e := loadAuthorities(ledgerPath)
 	if e != nil {
 		return nil, e
@@ -1490,6 +1610,7 @@ func validateLedger(ledgerPath string, requireNative, selfCheck bool) (map[strin
 	registered := map[string]bool{}
 	ids := map[string]bool{}
 	profiles := map[string]bool{}
+	strengthenedModel := false
 	report := []map[string]any{}
 	controls := []controlResult{}
 	if len(l.Entries) == 0 {
@@ -1542,6 +1663,9 @@ func validateLedger(ledgerPath string, requireNative, selfCheck bool) (map[strin
 		}
 		if r.Outcome == "passed" {
 			profiles[r.Profile] = true
+			if r.Profile == "model-go" && r.Schema == 2 && r.ProducerContract == strengthenedGoContract {
+				strengthenedModel = true
+			}
 		}
 		report = append(report, map[string]any{"id": entry.ID, "outcome": r.Outcome, "profile": r.Profile, "observations": n})
 		if selfCheck {
@@ -1590,14 +1714,27 @@ func validateLedger(ledgerPath string, requireNative, selfCheck bool) (map[strin
 			}
 		}
 	}
+	if requireStrengthenedModel && !strengthenedModel {
+		return nil, errors.New("missing required successful strengthened model contract: network-lifecycle-v3 with " + strengthenedGoContract)
+	}
 	if selfCheck {
 		items, e := modelControls()
 		if e != nil {
 			return nil, e
 		}
 		controls = append(controls, items...)
+		items, e = modelV3Controls()
+		if e != nil {
+			return nil, e
+		}
+		controls = append(controls, items...)
+		items, e = goSourceControls(repo)
+		if e != nil {
+			return nil, e
+		}
+		controls = append(controls, items...)
 	}
-	return map[string]any{"schema": 1, "status": "passed", "captures": report, "controls": controls, "required_native": requireNative}, nil
+	return map[string]any{"schema": 1, "status": "passed", "captures": report, "controls": controls, "required_native": requireNative, "required_strengthened_model": requireStrengthenedModel}, nil
 }
 
 // The same envelope path is used by historical validation and coordinated
@@ -1836,6 +1973,11 @@ func receiptControls(root string, original receipt, contract producerContract) (
 		}
 		controls = append(controls, items...)
 	}
+	diagnostics, e := executionDiagnosticControls(root, original, contract)
+	if e != nil {
+		return nil, e
+	}
+	controls = append(controls, diagnostics...)
 	return controls, nil
 }
 
@@ -1875,7 +2017,7 @@ func registerReceipt(receiptPath, ledgerPath string) error {
 	if r.Hosted["GITHUB_ACTIONS"] == "true" {
 		workflow = workflowFor(r.Profile)
 	}
-	contract := producerContract{Producer: r.Producer, Profile: r.Profile, Sources: r.Sources, Workflow: workflow}
+	contract := producerContract{Producer: r.Producer, Profile: r.Profile, Sources: r.Sources, Workflow: workflow, Version: r.ProducerContract, GoInventory: r.GoInventory}
 	if _, e = validateReceipt(root, r, contract); e != nil {
 		return e
 	}
@@ -1934,10 +2076,24 @@ func main() {
 	var err error
 	switch os.Args[1] {
 	case "model":
-		err = json.NewEncoder(os.Stdout).Encode(produceModel())
+		err = json.NewEncoder(os.Stdout).Encode(produceModelV3())
 	case "self-check":
 		var results []controlResult
 		results, err = modelControls()
+		if err == nil {
+			var strengthened []controlResult
+			strengthened, err = modelV3Controls()
+			results = append(results, strengthened...)
+		}
+		if err == nil {
+			var root string
+			root, err = repository()
+			if err == nil {
+				var sources []controlResult
+				sources, err = goSourceControls(root)
+				results = append(results, sources...)
+			}
+		}
 		if err == nil {
 			err = json.NewEncoder(os.Stdout).Encode(map[string]any{"schema": 1, "controls": results})
 		}
@@ -1945,23 +2101,25 @@ func main() {
 		f := flag.NewFlagSet("capture", flag.ContinueOnError)
 		profile := f.String("profile", "", "profile")
 		output := f.String("output", "", "new output directory")
+		driverBuild := f.String("driver-build", "", "build record from the committed bootstrap launcher")
 		err = f.Parse(os.Args[2:])
 		if err == nil {
 			if *profile == "" || *output == "" {
 				err = errors.New("profile and output required")
 			} else {
-				err = capture(*profile, *output)
+				err = capture(*profile, *output, *driverBuild)
 			}
 		}
 	case "validate":
 		f := flag.NewFlagSet("validate", flag.ContinueOnError)
 		ledgerPath := f.String("ledger", "../captures.json", "authoritative ledger")
 		required := f.Bool("require-native", false, "require Windows, Darwin release, Darwin ASan/UBSan and model success")
+		strengthened := f.Bool("require-strengthened-model", false, "require independently qualified network-lifecycle-v3 model evidence")
 		self := f.Bool("self-check", false, "run semantic and provenance corruption controls")
 		err = f.Parse(os.Args[2:])
 		if err == nil {
 			var report map[string]any
-			report, err = validateLedger(*ledgerPath, *required, *self)
+			report, err = validateLedger(*ledgerPath, *required, *strengthened, *self)
 			if err == nil {
 				err = json.NewEncoder(os.Stdout).Encode(report)
 			}
