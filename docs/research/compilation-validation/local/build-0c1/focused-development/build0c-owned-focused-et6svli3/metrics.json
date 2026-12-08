@@ -1,0 +1,42 @@
+{
+  "children_resources": {
+    "peak_rss_bytes": 23650304,
+    "system_seconds": 0.354079,
+    "user_seconds": 1.383654
+  },
+  "cleanup": {
+    "errors": [],
+    "group": 6,
+    "owner_id": "9bf8c1f77d4341d2a57fc6780d4caa43",
+    "reaped": 20,
+    "scope": "direct_children",
+    "seconds": 4.6598997869296e-05,
+    "status": "confirmed",
+    "tracked": 20
+  },
+  "cprofile": false,
+  "exit_code": 0,
+  "instrumentation_setup_seconds": 0.026452063997567166,
+  "operations": {},
+  "resource_scope": "CPU deltas cover the instrumented suite; self RSS is the whole child-process high-water, children RSS is the platform RUSAGE_CHILDREN maximum. Neither is a simultaneous process-tree peak and they must not be added.",
+  "schema": "forge.validation-attempt.v2",
+  "script": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_profile_validation.py",
+  "self_resources": {
+    "peak_rss_bytes": 23650304,
+    "system_seconds": 0.035157,
+    "user_seconds": 0.06920399999999999
+  },
+  "status": "passed",
+  "subprocesses": {
+    "subprocess_launch_attempts": 20
+  },
+  "suite_wall_seconds": 1.926745884000411,
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "loaded": 31,
+    "run": 31,
+    "skipped": 0,
+    "unexpected_successes": 0
+  }
+}

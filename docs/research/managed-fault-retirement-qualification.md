@@ -4,9 +4,13 @@
 
 **EXEC.2b.1 qualification correction:** the reviewed PR head
 [`8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2`](https://github.com/RecastIR/forge/commit/8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2)
-is reconciled with current main
+was first reconciled with main
 [`49405676941d95289b7e6fd7d3993eed2519ae0f`](https://github.com/RecastIR/forge/commit/49405676941d95289b7e6fd7d3993eed2519ae0f),
-including ARCH.2 and CPU.3d. The corrected observer reads the shared result at
+including ARCH.2 and CPU.3d, and then with
+[`9922c203d352dc5d20288d81103f142a4a7515ce`](https://github.com/RecastIR/forge/commit/9922c203d352dc5d20288d81103f142a4a7515ce)
+after BUILD.0c, ARCH.4 reconciliation and BUILD.1a landed during review. Both
+integration checkpoints and their contracts remain attributable. The corrected
+observer reads the shared result at
 every native admission and validates exact scenario-specific activation paths.
 Local controls and selected-module checks pass. Corrected macOS Dev, Release and
 Sanitize execution, and independent reference execution/comparison, remain
@@ -564,7 +568,8 @@ that observation point.
 The following evidence is additive. The original local ledgers, failures,
 producer records and `final-validation.json` remain unchanged. Exact correction
 source hashes, commands, logs, review findings and archive identities are in
-[the correction validation record](managed-fault-retirement-qualification/exec2b1-validation.json).
+[the initial correction validation record](managed-fault-retirement-qualification/exec2b1-validation.json)
+and [the final integration record](managed-fault-retirement-qualification/exec2b1-current-validation.json).
 The corrected schema is `forge.execution-retirement.v2`; the original
 `EXEC_RETIREMENT` output is not relabelled as that schema.
 
@@ -599,7 +604,7 @@ It therefore cannot establish the two corrected invariants.
 | E2B1-A | Admission outcome and identity controls | 31/31 observer/scenario control groups and 1/1 `execution_observation` CTest pass. Actual Linux C++ captures reject terminal admission before any return under the corrected replay; the original replay accepts those same gap controls. |
 | E2B1-S | All nine roots, baseline and O2 | 18/18 exact contracts validate against selected modules; 18/18 instrumented modules verify and emit ARM64 objects. Structural evidence only. |
 | E2B1-P | Observer independence | Removal audit retains original LLVM instructions/terminators; only reviewed hooks, conversions and the `initializes` summary change. C++ review finds no outcome writes, cleanup, authority release or propagation branch. Corrected native paired execution remains required. |
-| E2B1-R | Independent reference companions and collector | All four companions build from the same original guest object. Collector/comparator controls and existing process-exit guard pass. Local reference execution is blocked by unavailable Windows/Wine/container runtime. No differential success claimed. |
+| E2B1-R | Independent reference companions and collector | All four companions build from the same original guest object. All 29 collector/comparator control groups and three existing process-exit guard tests pass. Local reference execution is blocked by unavailable Windows/Wine/container runtime. No differential success claimed. |
 | E2B1-D | Corrected macOS ARM64 Dev | Requires all 36 corrected records / 196 occurrences, scenario validation, raw/instrumented agreement, original faults/effects and fresh-occurrence isolation. Pending actual hosted execution; Linux checks do not satisfy it. |
 | E2B1-L | Corrected macOS ARM64 Release | Same generated-path requirements under the mandatory six-test selection and fresh JUnit validation. Pending actual hosted execution. |
 | E2B1-Z | Corrected macOS ARM64 Sanitize | Requires generated baseline/O2 execution with applicable C++ runtime/harness instrumentation. Pending actual hosted execution; generated objects are not automatically sanitized. |
@@ -646,7 +651,7 @@ success and comparison success remain separate. The comparison covers ordinary
 return/effects/last-error values only; it cannot qualify protected-stack refusals,
 native activation geometry, invocation tokens or ownership.
 
-### Current-main reassessment and historical contract collisions
+### Initial-main reassessment and historical contract collisions
 
 CPU.3d and the reviewed PR independently allocated seven observation IDs with
 different contents. A globally unique registry cannot retain two different
@@ -665,6 +670,42 @@ colliding predecessors to their successors and account for the accepted CPU.3d
 source changes. The old contracts are archived rather than overwritten or
 pretended byte-identical under reused IDs.
 [Exact records and reasons](managed-fault-retirement-qualification/exec2b1-observation-reassessment.json)
+
+### Final integration with BUILD and ARCH changes
+
+The initial corrected implementation is
+[`1355cfb55839fb382094d342d2d932332aa05399`](https://github.com/RecastIR/forge/commit/1355cfb55839fb382094d342d2d932332aa05399).
+Before publication, main advanced to `9922c203`. Its BUILD work changes compiler
+output/publication ownership and CLI orchestration, so the complete compiler
+subtree is no longer identical to the initial audit. Runtime, instruction
+lowering, the selected `--emit-process` driver and the retirement observer are
+unchanged upstream. The accepted BUILD/ARCH changes remain intact; EXEC.2b.1 adds
+no production change relative to this integrated main.
+
+The merge preserves all 46 incoming main contracts plus the thirteen distinct
+EXEC.2b.1 predecessors: **59 immutable predecessors**. Thirteen
+`ordinary.arithmetic.<case>.exec2b1.v2` successors record the final merged
+`tests/CMakeLists.txt` digest, for 72 total contracts. Eighteen active form bindings
+are reassessed without changing semantic obligations, inputs, expected
+observations, configurations or comparison policies. Explicit 31-transition
+comparisons cover each parent. The earlier collision archive, seven original-PR
+mappings and v1 checkpoint remain unchanged.
+[Final-main reassessment](managed-fault-retirement-qualification/exec2b1-current-main-reassessment.json)
+
+The selected lift target is rebuilt against the integrated sources before the
+final selected-module audit: nine fresh lifts, eighteen exact contracts,
+eighteen observed-module verifies and eighteen ARM64 object emissions pass.
+All eighteen body inventories/contracts and object bytes match the initial
+corrected evidence. O2 IR differs only in its input-path `ModuleID` comment;
+both original byte identities are retained. Portable coverage, qualification, evidence,
+reference and formatting checks are rerun against this integration. Their
+commands, source/product hashes and outcomes are retained separately in
+[the current evidence archive](managed-fault-retirement-qualification/exec2b1-current-evidence.zip).
+The isolated reconciliation's 52-test coverage result predates the additional
+truncation control; the integrated checkout runs the full 53-test suite. No local
+structural result supplies the missing Darwin or independent reference run.
+Incoming BUILD evidence/log whitespace is retained byte-for-byte; the scoped
+diff against integrated main passes its whitespace check.
 
 ## Cross-track reconciliation
 

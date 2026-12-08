@@ -1,0 +1,36 @@
+{
+  "classification": {
+    "corrected_implementation_result": "not observed in this retained negative control",
+    "exit_zero_meaning": "The old defect was reproduced and fixture cleanup succeeded; it does not mean the old profiler met the ownership requirement.",
+    "fixture_cleanup_confirmed": true,
+    "nested_alive_after_outer_return": true,
+    "outer_execution_status": "timeout",
+    "required_ownership_assertion": "failed-as-expected"
+  },
+  "limitations": [
+    "This is an ownership failure demonstration, not a performance measurement.",
+    "The Linux-only fixture cleanup mechanism is not evidence of a portable production guarantee.",
+    "Historical v1 measurement outcomes remain unchanged and do not gain BUILD.0c.1 cleanup qualification."
+  ],
+  "reproduction": {
+    "bytes": 6997,
+    "instructions": "README.md",
+    "path": "reproduce.py",
+    "platform": "Linux only; disposable harness process uses PR_SET_CHILD_SUBREAPER to reap its owned fixture descendants without process listing. This is not a production profiler dependency or a macOS validation result.",
+    "retained_without_modification": true,
+    "sha256": "6fffab38dd34753fba401be546c2d081fe0e6287330e8a49a64ec7baf4858bb7"
+  },
+  "result": {
+    "bytes": 1264,
+    "path": "result.json",
+    "retained_without_modification": true,
+    "sha256": "3a298e614842943fb4c1b7b0047b675eddb9ffbdca7d37006ab8bbe4e3b61d4b"
+  },
+  "schema": "forge.build0c1.ownership-negative-control.v1",
+  "scope": "Deterministic failure demonstration against the old reviewed profiler. It does not report any corrected-profiler pass.",
+  "source_path": "tests/benchmarks/compilation/profile_validation.py",
+  "source_retention": "Existing Git commit; no duplicate source copy is retained in this directory.",
+  "source_revision": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+  "source_sha256": "0df48d7198be12de0b69373e37a40f3b6067f54337cba04c01fbb31966e14d90",
+  "synchronization": "The observer waits for the nested worker pipe handshake before applying the outer wait deadline. After the outer return it requests and receives a live response from the nested worker, then requests exit and reaps the fixture."
+}

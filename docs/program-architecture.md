@@ -523,12 +523,43 @@ directory entry as opened and the captured physical file identity, including whe
 caller changes working directories. A failed publication preserves an existing
 output. Diagnostics retain the supplied path spelling.
 
+`PublicationIdentity` detaches those two paths and the descriptor-derived physical
+file ID from `ParsedImage`. It contains no executable bytes, LLVM references or
+semantic facts. The existing reader already closes its descriptor after snapshot
+acquisition; this record adds no descriptor lifetime requirement. It preserves
+the existing path re-resolution and check-to-rename limitations and does not claim
+inode pinning or protection from an adversarial concurrent directory replacement.
+Content hashes and equal file contents do not replace physical identity checks.
+
 `generateExecutableIR` selects the header RVA and returns a verified process module
 with an owned readiness report. `publishIR` can save that module for inspection.
 `publishNativeObject` can emit its ARM64 Mach-O object using the same baseline or O2
 code generation used by `publishExecutable`. The final linking step requires an Apple
 Silicon host. [Compiler interface](../compiler/src/lift/lift.h) · [Native output
 interface](../compiler/src/output/executable.h)
+
+Those publication functions borrow the caller's module and image. For earlier
+release, construct `NativeCompilation` with the complete module, a detached
+`PublicationIdentity`, output mode and copied toolchain configuration. Successful
+construction means LLVM verification and IR writing/closing completed in private
+staging; no external tool has run. Destroy any no-longer-needed frontend owners,
+then the module before its context, and call `publish`. That method runs the same
+O0/O2 optimizer/code-generation/link path, validates the native output and rechecks
+input protection before replacement. One attempt consumes the handoff even on
+failure, and its destructor cleans staging. Ordinary failure preserves the previous
+destination. Abrupt process termination can leave private staging; it does not
+publish an incomplete candidate or add crash-resume guarantees.
+
+The CLI uses this boundary: analysis and input bytes are released after generation,
+and LLVM ownership ends after serialization and before backend launch. Recovery,
+decoder and group-analysis owners were already local to generation. The owned
+readiness report and diagnostic/profiling values can outlive those objects.
+When profiling is selected, `forge.compilation-lifetimes.v1` records completed
+analysis, module and context release observations before the final unchanged
+`forge.compilation-profile.v1` record. These markers observe destruction points;
+they do not claim allocator pages were returned to the OS. Historical measurement
+captures retain their original producer and stream contracts.
+[Before/after inventory and measurements](research/compilation-backend-lifetimes.md)
 
 The implemented guest is AMD64. LLVM MC opcode names and operand layouts follow LLVM
 23. Rerun decoder and behavioral tests when upgrading LLVM. The [platform

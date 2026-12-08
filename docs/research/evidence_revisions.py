@@ -17,9 +17,11 @@ identity that disagrees with the available objects is contradictory evidence
 
 from dataclasses import dataclass, field
 import hashlib
+import math
 from pathlib import Path
 import re
 import subprocess
+from types import MappingProxyType
 
 
 UNCHANGED, CHANGED, REQUALIFIED, UNKNOWN = "unchanged", "changed", "requalified", "unknown"
@@ -38,21 +40,30 @@ class MissingEvidence(LookupError):
 
 
 class MissingHistory(MissingEvidence):
-    """A recorded revision is absent from the history repository."""
+    """A recorded revision or required Git operation is unavailable."""
 
 
 class History:
     """Read committed objects from one Git repository, never from its working tree."""
 
-    def __init__(self, repository):
+    def __init__(self, repository, *, timeout=None):
         self.repository = Path(repository).resolve()
+        if timeout is not None and (type(timeout) not in (int, float)
+                                    or not math.isfinite(timeout) or timeout <= 0):
+            raise ValueError("Git subprocess timeout must be a positive finite duration")
+        self.timeout = timeout
         result = self._git("rev-parse", "--is-shallow-repository", check=False)
         if result.returncode != 0:
             raise MissingEvidence(f"not a Git repository: {self.repository}")
         self.shallow = result.stdout.strip() == b"true"
 
-    def _git(self, *args, check=True):
-        result = subprocess.run(["git", "-C", str(self.repository), *args], capture_output=True)
+    def _git(self, *args, check=True, input=None):
+        try:
+            result = subprocess.run(["git", "-C", str(self.repository), *args], capture_output=True,
+                                    input=input, timeout=self.timeout)
+        except subprocess.TimeoutExpired as error:
+            raise MissingHistory(f"Git subprocess deadline exceeded ({self.timeout} seconds): "
+                                 f"git {' '.join(args)} in {self.repository}") from error
         if check and result.returncode != 0:
             raise ValueError(f"git {' '.join(args)} failed: {result.stderr.decode(errors='replace').strip()}")
         return result
@@ -72,6 +83,17 @@ class History:
 
     def object_id(self, revision, path):
         """Return the blob or tree ID of path at revision, or None if the path is absent."""
+        if isinstance(revision, str) and COMMIT.fullmatch(revision):
+            # A full object identity cannot move between queries. Peel it as a
+            # commit while resolving the path, avoiding a separate successful
+            # revision lookup for every path in an applicability scope.
+            result = self._git("rev-parse", "--verify", "--quiet", f"{revision}^{{commit}}:{path}", check=False)
+            if result.returncode == 0:
+                return result.stdout.decode().strip()
+            # An absent path is different from an unavailable/non-commit
+            # revision. Recheck that distinction only on the failure path.
+            self.commit(revision)
+            return None
         commit = self.commit(revision)
         result = self._git("rev-parse", "--verify", "--quiet", f"{commit}:{path}", check=False)
         return result.stdout.decode().strip() if result.returncode == 0 else None
@@ -83,6 +105,55 @@ class History:
         if result.returncode != 0:
             raise ValueError(f"{path} is not a file at recorded revision {commit}")
         return result.stdout
+
+    def read_many(self, revision, paths):
+        """Read one invocation's immutable source snapshot with two Git queries.
+
+        Resolve a movable revision once, then ask one cat-file process
+        for every distinct path at that commit. All bytes and the mapping belong
+        to the caller; this History retains no source or revision cache. A later
+        call reads again, including after a missing object or moved reference.
+        The caller's optional timeout applies to each Git operation.
+        Never return a partial mapping after a missing or malformed response.
+        """
+        paths = tuple(dict.fromkeys(paths))
+        if any(not isinstance(path, str) or not path or any(character in path for character in "\0\r\n")
+               for path in paths):
+            raise ValueError("invalid path for Git batch source read")
+        commit = self.commit(revision)
+        requests = [f"{commit}:{path}" for path in paths]
+        result = self._git("cat-file", "--batch", input="".join(name + "\n" for name in requests).encode(),
+                           check=False)
+        if result.returncode:
+            raise MissingHistory(f"Git batch source read failed at {commit}: "
+                                 f"{result.stderr.decode(errors='replace').strip()}")
+        sources, offset = {}, 0
+        for path, request in zip(paths, requests):
+            end = result.stdout.find(b"\n", offset)
+            if end == -1:
+                raise MissingHistory(f"incomplete Git batch header for {commit}:{path}")
+            header = result.stdout[offset:end]
+            if header == request.encode() + b" missing":
+                if self.object_id(commit, path) is not None:
+                    raise MissingHistory(f"missing Git blob for {commit}:{path}; fetch complete local history")
+                raise ValueError(f"{path} is not a file at recorded revision {commit}")
+            match = re.fullmatch(rb"([0-9a-f]{40}|[0-9a-f]{64}) blob (0|[1-9][0-9]*)", header)
+            if match is None:
+                raise ValueError(f"malformed Git batch blob header for {commit}:{path}")
+            size = int(match[2])
+            start, offset = end + 1, end + 1 + size
+            if offset >= len(result.stdout) or result.stdout[offset:offset + 1] != b"\n":
+                raise MissingHistory(f"incomplete Git batch blob for {commit}:{path}")
+            raw = result.stdout[start:offset]
+            hasher = hashlib.sha1 if len(match[1]) == 40 else hashlib.sha256
+            identity = hasher(b"blob " + str(size).encode() + b"\0" + raw).hexdigest().encode()
+            if identity != match[1]:
+                raise ValueError(f"Git batch blob content identity mismatch for {commit}:{path}")
+            sources[path] = raw
+            offset += 1
+        if offset != len(result.stdout):
+            raise ValueError("unexpected trailing Git batch source response")
+        return MappingProxyType(sources)
 
     def is_ancestor(self, older, newer):
         older, newer = self.commit(older), self.commit(newer)

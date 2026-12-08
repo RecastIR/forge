@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-These are design walkthroughs of the proposed
+These are historical design walkthroughs of the now-accepted ARCH.2
 [guest composition model](../guest-architecture.md), against `main` at
 [`9860bc2bac5a7536ffa863abd8b00b4685ccf24b`](https://github.com/RecastIR/forge/commit/9860bc2bac5a7536ffa863abd8b00b4685ccf24b).
 They are not execution experiments or additional supported profiles. **Windows
@@ -255,8 +255,9 @@ experimental Linux guest support.
 
 ## F — Unsupported or contradictory compositions
 
-The following are proposed validation obligations, not tests added or executed
-by ARCH.2. Failure categories are conceptual; this document allocates ownership
+The following are ARCH.2 validation obligations, not tests added or executed
+by that investigation. ARCH.3 corrects the feature-policy row: surplus host
+capabilities alone are compatible; contradictory guest exposure/admission is not. Failure categories are conceptual; this document allocates ownership
 without inventing diagnostic enums. Validation preserves observations, requests
 and inferred facts separately and reports the conflicting requirement and owner.
 
@@ -272,7 +273,7 @@ and inferred facts separately and reports the conflicting requirement and owner.
 | Correct native ISA with wrong runtime structure layout, native ABI or artifact contract | HOST/runtime artifact validation before invocation | Calling a binary-compatible-looking adapter with incompatible native data |
 | Units name different guest profiles, semantic snapshots or required ABI contracts | BUILD assembly/reuse validation | Linking symbol-compatible products from different semantic interpretations |
 | Different native target, CPU features, deployment or optimization assumptions under the same cache label | BUILD/HOST validation; regenerate affected products | Retagging target-sensitive IR or trusting incomplete cache keys |
-| Host CPU advertises a feature the guest profile does not admit | Guest feature policy and instruction/service admission | Making guest CPUID or instruction availability depend on the incidental host |
+| Guest-visible feature exposure or instruction admission contradicts the selected guest feature policy | CPU/platform feature-policy and instruction/service admission | Making guest CPUID or instruction availability depend on incidental host capabilities; additional host CPU capabilities alone are compatible |
 | Unknown profile/schema/semantic-contract version | The receiving versioned-contract owner | Treating missing compatibility information as the current default |
 
 Compile-time refusal preserves the existing output transaction. A failure during

@@ -1,0 +1,561 @@
+{
+  "artifacts": [
+    {
+      "api_digest": "sha256:da1c5514f4c8c2f805ecfb9371b868527e9e21c0a4fb22c5cb3305822d6a2054",
+      "artifact_id": 16203860894,
+      "bytes": 19043,
+      "name": "native-timings-sanitize-a1",
+      "path": "native-timings-sanitize.zip",
+      "sha256": "da1c5514f4c8c2f805ecfb9371b868527e9e21c0a4fb22c5cb3305822d6a2054",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48131596715/artifacts/16203860894"
+    },
+    {
+      "api_digest": "sha256:87faf61a62a81fc2188927bb5eb202942b045ed8983e50d6a9dbcffb7713beee",
+      "artifact_id": 16201479074,
+      "bytes": 1230,
+      "name": "quality-presets-a1",
+      "path": "quality-presets.zip",
+      "sha256": "87faf61a62a81fc2188927bb5eb202942b045ed8983e50d6a9dbcffb7713beee",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48131596715/artifacts/16201479074"
+    },
+    {
+      "api_digest": "sha256:bdb89d5e77c639e46d255d55df2e336a71c81c077edb3215409a862980bcaf96",
+      "artifact_id": 16201918380,
+      "bytes": 69200,
+      "name": "diagnostics-presets-a1",
+      "path": "diagnostics-presets.zip",
+      "sha256": "bdb89d5e77c639e46d255d55df2e336a71c81c077edb3215409a862980bcaf96",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48131596715/artifacts/16201918380"
+    },
+    {
+      "api_digest": "sha256:f24760f0a2f31ed64a0e5df32b37a9ba3c4366aea5ad3b0085d07f9c9ddb2069",
+      "artifact_id": 16201124429,
+      "bytes": 58686,
+      "name": "native-diagnostics-sanitize-a1",
+      "path": "native-diagnostics-sanitize.zip",
+      "sha256": "f24760f0a2f31ed64a0e5df32b37a9ba3c4366aea5ad3b0085d07f9c9ddb2069",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48131596715/artifacts/16201124429"
+    }
+  ],
+  "input_path_correction": {
+    "after": "local-checks-ff12dd362735.tar.xz:input-path-reproduction/fix-validation.json",
+    "after_successful_test_invocations": 6,
+    "before": "local-checks-ff12dd362735.tar.xz:input-path-reproduction/receipt.json",
+    "before_exit": 1,
+    "committed_file_matches_checkpoint": true,
+    "local_validation_report": "local-checks.json",
+    "normal_and_aliased_tmpdir_configurations": [
+      "Release",
+      "Debug",
+      "ASan/UBSan with local detect_leaks=0"
+    ],
+    "scope": "Exact before-fix assertion reproduced on Linux with symlinked TMPDIR. Expected prefix now uses actual cwd while retaining literal input symlink/.. components. Production code and alias protection unchanged. Corrected native case awaits subsequent native CI.",
+    "tested_file_sha256": "36676eb5a0832e94a7e1f0d7ba496fa082919201bdcbc84b80d539a84f41302d"
+  },
+  "limitations": [
+    "The native CI aggregate remains failed. Successful individual suites do not turn failed or skipped stages into passes.",
+    "The Windows-fixture dependency failed, so downstream independent Debug fixture comparison was skipped.",
+    "The Dev job was queued at this snapshot; later observations are separate.",
+    "Native LeakSanitizer capability was not separately established; no leak qualification claimed.",
+    "API metadata and logs are retained observations, not independent remote-host attestation."
+  ],
+  "observed_utc": "2026-12-08T19:13:49.356Z",
+  "presets": {
+    "conclusion": "failure",
+    "job_id": 147709453351,
+    "lint": "failure",
+    "lint_reason": "Missing analysis ownership for tests/unit/backend_lifetime.cpp; analysis did not complete.",
+    "producer": {
+      "build_tools": {
+        "conan": "2.34.0",
+        "python": "3.12.10",
+        "unicorn": "2.1.4"
+      },
+      "host": {
+        "architecture": "arm64",
+        "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "cpu": 3,
+        "deployment_target": "generator-default",
+        "image": "macos26",
+        "image_version": "20261130.0538.1",
+        "label": "macos-26",
+        "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+        "memory": 7516192768,
+        "os": "26.7.2",
+        "os_build": "25G332",
+        "profile": "macos-arm64-appleclang",
+        "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+        "sdk": "26.5",
+        "sdk_build": "25F70",
+        "system": "Darwin",
+        "toolchain": "baseline",
+        "xcode": "Xcode 26.6\nBuild version 17F113"
+      },
+      "lint": "failure",
+      "llvm": "503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b",
+      "llvm_version": "23.1.5",
+      "products": {
+        "release": {
+          "arch": "arm64",
+          "minos": "26.0",
+          "sdk": "26.5",
+          "sha256": "e5003891d255c830d82b4492b9e3984e40b796f38a55a567a7976f0bd5ec770d"
+        },
+        "xcode_debug": {
+          "arch": "arm64",
+          "minos": "26.5",
+          "sdk": "26.5",
+          "sha256": "842b58e3ed84f400d7a3d25cda72a186bee620dad9dabc5bfa094d6927fd4828"
+        },
+        "xcode_release_build": {
+          "arch": "arm64",
+          "minos": "26.5",
+          "sdk": "26.5",
+          "sha256": "1ebaa98d859705e1205714a3cc76719e486984d7f814bd4309444e8a7dc6471b"
+        }
+      },
+      "revision": "98d2e293d921fd629a8d24b55f311a4c99c98f56",
+      "role": "presets",
+      "run_id": "48131596715-1-98d2e293d921fd629a8d24b55f311a4c99c98f56",
+      "stages": {
+        "layout": "success",
+        "release": "success",
+        "xcode_debug": "success",
+        "xcode_release_build": "success",
+        "xcode_release_ctest": "success"
+      }
+    },
+    "stages": {
+      "layout": "success",
+      "release": "success",
+      "xcode_debug": "success",
+      "xcode_release_build": "success",
+      "xcode_release_ctest": "success"
+    }
+  },
+  "pull_request_head": "1274cd8a4322d7414f7799fd6c533cfb5f4f716f",
+  "raw_archive": {
+    "bytes": 208872,
+    "path": "native-ci-1274cd8.tar.xz",
+    "retained_files": 10,
+    "sha256": "e206fc1a6d73c11f54a1e8578a1ce0c1f9cea31574283b64f18dc3eef73d7661"
+  },
+  "sanitizer": {
+    "cases": [
+      {
+        "name": "runtime_contract",
+        "output": null,
+        "seconds": 5.64992,
+        "status": "passed"
+      },
+      {
+        "name": "runtime_process_admission",
+        "output": null,
+        "seconds": 0.246399,
+        "status": "passed"
+      },
+      {
+        "name": "runtime_memory_qualification",
+        "output": null,
+        "seconds": 48.3772,
+        "status": "passed"
+      },
+      {
+        "name": "runtime_sleep_adapter",
+        "output": null,
+        "seconds": 0.190026,
+        "status": "passed"
+      },
+      {
+        "name": "runtime_c_smoke",
+        "output": null,
+        "seconds": 0.0986368,
+        "status": "passed"
+      },
+      {
+        "name": "runtime_ir_smoke",
+        "output": null,
+        "seconds": 0.0999308,
+        "status": "passed"
+      },
+      {
+        "name": "integer_semantics",
+        "output": null,
+        "seconds": 0.194295,
+        "status": "passed"
+      },
+      {
+        "name": "asm_info_lifetime",
+        "output": null,
+        "seconds": 0.102496,
+        "status": "passed"
+      },
+      {
+        "name": "compilation_scalability_harness",
+        "output": null,
+        "seconds": 0.541636,
+        "status": "passed"
+      },
+      {
+        "name": "compilation_scalability_summary",
+        "output": "FFF.F.FF..F.F..............................................................................................E.........FF.......................................\n======================================================================\nERROR: test_committed_compiler_profile_contract_is_checked (test_verification.HistoricalContractTests.test_committed_compiler_profile_contract_is_checked)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_verification.py\", line 103, in test_committed_compiler_profile_contract_is_checked\n    self.assertTrue(contracts.resolve_contract(manifest, history)[\"committed_source_contract_verified\"])\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/contracts.py\", line 131, in resolve_contract\n    raise ValueError(\"unqualified compiler observation contract: \" + name)\nValueError: unqualified compiler observation contract: tests/benchmarks/compilation/driver.cpp\n\n======================================================================\nFAIL: test_hashes_cannot_make_invalid_measurements_pass (test_summary.CaptureVerifierTests.test_hashes_cannot_make_invalid_measurements_pass)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_summary.py\", line 615, in test_hashes_cannot_make_invalid_measurements_pass\n    self.assertIn(\"measurement evidence failed\", result[\"historical_integrity\"][\"reason\"])\nAssertionError: 'measurement evidence failed' not found in 'unqualified compiler observation contract: tests/benchmarks/compilation/driver.cpp'\n\n======================================================================\nFAIL: test_historical_sources_ignore_later_working_tree_edits (test_summary.CaptureVerifierTests.test_historical_sources_ignore_later_working_tree_edits)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_summary.py\", line 481, in test_historical_sources_ignore_later_working_tree_edits\n    self.assertEqual(result[\"status\"], \"passed\")\nAssertionError: 'failed' != 'passed'\n- failed\n+ passed\n\n\n======================================================================\nFAIL: test_integrity_pass_does_not_imply_native_success (test_summary.CaptureVerifierTests.test_integrity_pass_does_not_imply_native_success)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_summary.py\", line 513, in test_integrity_pass_does_not_imply_native_success\n    self.assertEqual(result[\"status\"], \"passed\", result)\nAssertionError: 'failed' != 'passed'\n- failed\n+ passed\n : {'schema': 'forge.compilation-capture-verification.v1', 'status': 'failed', 'historical_integrity': {'status': 'failed', 'reason': 'unqualified compiler observation contract: tests/benchmarks/compilation/driver.cpp'}, 'measurement_outcomes': None, 'applicability': None, 'validation_producer_sha256': {'verify.py': '4dc180a092769657fe8de6a7d5d157771cb648f7a345589dd393e699f708704b', 'contracts.py': '9513971495f89429a76220d9673e1d83619db3420df095efcf1b2d3915724a4b', 'inventory.py': 'a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28', 'validate_observations.py': '8be70a2e7b284720fe2598e5a1cdfdc18adc3effbf2c1af3560735b5a8b20997', 'validate_calibration.py': 'd2d50cf7066f3daf72dd33923b75ff0d7a2d6ef6980f9baa305851ead8914cc7', 'summarize.py': '4a98663386af699018bbbfdd51a74e27b16f1f4f4533e69470e75368d0aba709'}, 'history_verifier_sha256': '8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9'}\n\n======================================================================\nFAIL: test_missing_revision_and_target_are_incomplete (test_summary.CaptureVerifierTests.test_missing_revision_and_target_are_incomplete)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_summary.py\", line 561, in test_missing_revision_and_target_are_incomplete\n    self.assertEqual(result[\"status\"], \"incomplete\")\nAssertionError: 'failed' != 'incomplete'\n- failed\n+ incomplete\n\n\n======================================================================\nFAIL: test_new_capture_summary_binds_its_workflow_from_history (test_summary.CaptureVerifierTests.test_new_capture_summary_binds_its_workflow_from_history)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_summary.py\", line 492, in test_new_capture_summary_binds_its_workflow_from_history\n    self.assertTrue(result[\"validation\"][\"passed\"], result[\"validation\"][\"errors\"])\nAssertionError: False is not true : [{'run': None, 'error': 'producer applicability: unqualified compiler observation contract: tests/benchmarks/compilation/driver.cpp'}, {'run': 'wide-1000-O0-r1', 'error': 'raw observations have no applicable producer contract'}, {'run': 'wide-1000-O2-r1', 'error': 'raw observations have no applicable producer contract'}]\n\n======================================================================\nFAIL: test_output_is_outside_capture_and_exit_codes_are_distinct (test_summary.CaptureVerifierTests.test_output_is_outside_capture_and_exit_codes_are_distinct)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_summary.py\", line 621, in test_output_is_outside_capture_and_exit_codes_are_distinct\n    self.assertEqual(verify.main(arguments), 0)\nAssertionError: 1 != 0\n\n======================================================================\nFAIL: test_recorded_workflow_is_in_source_applicability_scope (test_summary.CaptureVerifierTests.test_recorded_workflow_is_in_source_applicability_scope)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_summary.py\", line 543, in test_recorded_workflow_is_in_source_applicability_scope\n    self.assertEqual(result[\"historical_integrity\"][\"status\"], \"passed\")\nAssertionError: 'failed' != 'passed'\n- failed\n+ passed\n\n\n======================================================================\nFAIL: test_summary_only_source_change_does_not_requalify_or_invalidate (test_summary.CaptureVerifierTests.test_summary_only_source_change_does_not_requalify_or_invalidate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_summary.py\", line 529, in test_summary_only_source_change_does_not_requalify_or_invalidate\n    self.assertEqual(result[\"historical_integrity\"][\"status\"], \"passed\")\nAssertionError: 'failed' != 'passed'\n- failed\n+ passed\n\n\n======================================================================\nFAIL: test_unknown_workflow_bytes_cannot_reuse_the_historical_contract (test_verification.HistoricalContractTests.test_unknown_workflow_bytes_cannot_reuse_the_historical_contract) (historical=True)\n----------------------------------------------------------------------\nValueError: unqualified compiler observation contract: tests/benchmarks/compilation/driver.cpp\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_verification.py\", line 82, in test_unknown_workflow_bytes_cannot_reuse_the_historical_contract\n    with self.assertRaisesRegex(ValueError, expected):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"historical workflow differs\" does not match \"unqualified compiler observation contract: tests/benchmarks/compilation/driver.cpp\"\n\n======================================================================\nFAIL: test_unknown_workflow_bytes_cannot_reuse_the_historical_contract (test_verification.HistoricalContractTests.test_unknown_workflow_bytes_cannot_reuse_the_historical_contract) (historical=False)\n----------------------------------------------------------------------\nValueError: unqualified compiler observation contract: tests/benchmarks/compilation/driver.cpp\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_verification.py\", line 82, in test_unknown_workflow_bytes_cannot_reuse_the_historical_contract\n    with self.assertRaisesRegex(ValueError, expected):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"unqualified native calibration workflow\" does not match \"unqualified compiler observation contract: tests/benchmarks/compilation/driver.cpp\"\n\n----------------------------------------------------------------------\nRan 157 tests in 22.335s\n\nFAILED (failures=10, errors=1)\n",
+        "seconds": 22.5858,
+        "status": "failed"
+      },
+      {
+        "name": "windows_fixture_manifests",
+        "output": null,
+        "seconds": 0.188232,
+        "status": "passed"
+      },
+      {
+        "name": "windows_fixture_manifest_validation",
+        "output": null,
+        "seconds": 0.158011,
+        "status": "passed"
+      },
+      {
+        "name": "windows_fixture_shape",
+        "output": null,
+        "seconds": 0.270438,
+        "status": "passed"
+      },
+      {
+        "name": "windows_reference_runner",
+        "output": null,
+        "seconds": 0.772482,
+        "status": "passed"
+      },
+      {
+        "name": "windows_provider_pair_reference",
+        "output": null,
+        "seconds": 1.35359,
+        "status": "passed"
+      },
+      {
+        "name": "windows_fatal_reference",
+        "output": null,
+        "seconds": 0.187362,
+        "status": "passed"
+      },
+      {
+        "name": "windows_reference_lifecycle",
+        "output": null,
+        "seconds": 12.9318,
+        "status": "passed"
+      },
+      {
+        "name": "windows_reference_reliability",
+        "output": null,
+        "seconds": 3.88077,
+        "status": "passed"
+      },
+      {
+        "name": "windows_reference_symbolize",
+        "output": null,
+        "seconds": 0.402319,
+        "status": "passed"
+      },
+      {
+        "name": "windows_differential_runner",
+        "output": null,
+        "seconds": 4.63945,
+        "status": "passed"
+      },
+      {
+        "name": "differential_coverage",
+        "output": "...................................FFFFF.F.FDebug differential generator must be Xcode or Ninja.\n....\n======================================================================\nFAIL: test_failed_owner_cannot_import_its_unrelated_passing_cases (__main__.HostedQualificationAcceptanceTests.test_failed_owner_cannot_import_its_unrelated_passing_cases)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/differential/test_coverage.py\", line 1044, in test_failed_owner_cannot_import_its_unrelated_passing_cases\n    self.assertTrue(all(row[\"status\"] == \"unavailable\" for row in report[\"acceptance\"][\"claims\"]))\nAssertionError: False is not true\n\n======================================================================\nFAIL: test_hosted_acceptance_compares_the_reviewed_base (__main__.HostedQualificationAcceptanceTests.test_hosted_acceptance_compares_the_reviewed_base)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/differential/test_coverage.py\", line 1070, in test_hosted_acceptance_compares_the_reviewed_base\n    self.assertEqual(result, 0)\nAssertionError: 1 != 0\n\n======================================================================\nFAIL: test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='unavailable')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/differential/test_coverage.py\", line 1034, in test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success\n    self.assertEqual(report[\"acceptance\"][\"claims\"][0][\"status\"], status)\nAssertionError: 'stale' != 'unavailable'\n- stale\n+ unavailable\n\n\n======================================================================\nFAIL: test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success (__main__.HostedQualificationAcceptanceTests.test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success) (outcome='missing')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/differential/test_coverage.py\", line 1034, in test_incomplete_or_incompatible_selected_evidence_fails_ordinary_success\n    self.assertEqual(report[\"acceptance\"][\"claims\"][0][\"status\"], status)\nAssertionError: 'stale' != 'partial'\n- stale\n+ partial\n\n\n======================================================================\nFAIL: test_multiple_selected_observations_consume_live_owner_and_default_report (__main__.HostedQualificationAcceptanceTests.test_multiple_selected_observations_consume_live_owner_and_default_report)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/differential/test_coverage.py\", line 969, in test_multiple_selected_observations_consume_live_owner_and_default_report\n    self.assertEqual(result, 0)\nAssertionError: 1 != 0\n\n======================================================================\nFAIL: test_passing_observation_does_not_satisfy_enclosing_instruction_claim (__main__.HostedQualificationAcceptanceTests.test_passing_observation_does_not_satisfy_enclosing_instruction_claim)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/differential/test_coverage.py\", line 992, in test_passing_observation_does_not_satisfy_enclosing_instruction_claim\n    self.assertEqual(observation[\"status\"], \"qualified\")\nAssertionError: 'stale' != 'qualified'\n- stale\n+ qualified\n\n\n======================================================================\nFAIL: test_unknown_and_unsupported_selections_are_never_omitted (__main__.HostedQualificationAcceptanceTests.test_unknown_and_unsupported_selections_are_never_omitted)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/differential/test_coverage.py\", line 1012, in test_unknown_and_unsupported_selections_are_never_omitted\n    self.assertEqual(len(report[\"acceptance\"][\"failures\"]), 2)\nAssertionError: 3 != 2\n\n----------------------------------------------------------------------\nRan 47 tests in 7.671s\n\nFAILED (failures=7)\n",
+        "seconds": 8.01969,
+        "status": "failed"
+      },
+      {
+        "name": "instruction_qualification",
+        "output": null,
+        "seconds": 0.396145,
+        "status": "passed"
+      },
+      {
+        "name": "instruction_qualification_validation",
+        "output": null,
+        "seconds": 9.91675,
+        "status": "passed"
+      },
+      {
+        "name": "instruction_qualification_evidence",
+        "output": ".F..F.....................................\n======================================================================\nFAIL: test_complete_ordinary_projection_does_not_qualify_enclosing_instruction (__main__.HostedOrdinaryAssociationTests.test_complete_ordinary_projection_does_not_qualify_enclosing_instruction)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/differential/test_qualification_evidence.py\", line 338, in test_complete_ordinary_projection_does_not_qualify_enclosing_instruction\n    self.assertEqual(forms[name][\"status\"], \"qualified\")\nAssertionError: 'stale' != 'qualified'\n- stale\n+ qualified\n\n\n======================================================================\nFAIL: test_hosted_report_option_emits_derived_observation_claims (__main__.HostedOrdinaryAssociationTests.test_hosted_report_option_emits_derived_observation_claims)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/runner/work/forge/forge/tests/differential/test_qualification_evidence.py\", line 484, in test_hosted_report_option_emits_derived_observation_claims\n    self.assertEqual(len(qualified), 2)\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 42 tests in 3.448s\n\nFAILED (failures=2)\n",
+        "seconds": 3.61738,
+        "status": "failed"
+      },
+      {
+        "name": "research_evidence",
+        "output": null,
+        "seconds": 3.07629,
+        "status": "passed"
+      },
+      {
+        "name": "provider_pair_evidence",
+        "output": null,
+        "seconds": 0.200228,
+        "status": "passed"
+      },
+      {
+        "name": "reference_reliability_evidence",
+        "output": null,
+        "seconds": 7.95844,
+        "status": "passed"
+      },
+      {
+        "name": "build_config",
+        "output": null,
+        "seconds": 425.283,
+        "status": "passed"
+      },
+      {
+        "name": "build_provisioning",
+        "output": null,
+        "seconds": 128.692,
+        "status": "passed"
+      },
+      {
+        "name": "cpp_style",
+        "output": null,
+        "seconds": 52.2141,
+        "status": "passed"
+      },
+      {
+        "name": "fixtures",
+        "output": null,
+        "seconds": 11.7618,
+        "status": "passed"
+      },
+      {
+        "name": "reference_process_exit",
+        "output": null,
+        "seconds": 0.488436,
+        "status": "passed"
+      },
+      {
+        "name": "provider_pair_shape",
+        "output": null,
+        "seconds": 2.94636,
+        "status": "passed"
+      },
+      {
+        "name": "input_lifetime",
+        "output": "input lifetime: detached identity lost the captured input spelling\n",
+        "seconds": 0.384104,
+        "status": "failed"
+      },
+      {
+        "name": "recovery_contract",
+        "output": null,
+        "seconds": 0.545837,
+        "status": "passed"
+      },
+      {
+        "name": "lift_contract",
+        "output": null,
+        "seconds": 0.502556,
+        "status": "passed"
+      },
+      {
+        "name": "lift_command",
+        "output": null,
+        "seconds": 0.380412,
+        "status": "passed"
+      },
+      {
+        "name": "backend_lifetime",
+        "output": null,
+        "seconds": 1.07029,
+        "status": "passed"
+      },
+      {
+        "name": "executable_contract",
+        "output": null,
+        "seconds": 7.14441,
+        "status": "passed"
+      },
+      {
+        "name": "executable_object",
+        "output": null,
+        "seconds": 7.62993,
+        "status": "passed"
+      },
+      {
+        "name": "executable_readiness",
+        "output": null,
+        "seconds": 42.1703,
+        "status": "passed"
+      },
+      {
+        "name": "metadata",
+        "output": null,
+        "seconds": 1.22379,
+        "status": "passed"
+      },
+      {
+        "name": "dependencies",
+        "output": null,
+        "seconds": 4.85171,
+        "status": "passed"
+      },
+      {
+        "name": "malformed",
+        "output": null,
+        "seconds": 6.25602,
+        "status": "passed"
+      },
+      {
+        "name": "cli",
+        "output": null,
+        "seconds": 20.041,
+        "status": "passed"
+      },
+      {
+        "name": "discovery",
+        "output": null,
+        "seconds": 15.9518,
+        "status": "passed"
+      },
+      {
+        "name": "lift",
+        "output": null,
+        "seconds": 69.3125,
+        "status": "passed"
+      },
+      {
+        "name": "guest_imports",
+        "output": null,
+        "seconds": 34.293,
+        "status": "passed"
+      },
+      {
+        "name": "provider_pair_boundary",
+        "output": null,
+        "seconds": 1.96056,
+        "status": "passed"
+      },
+      {
+        "name": "codegen",
+        "output": null,
+        "seconds": 21.2495,
+        "status": "passed"
+      },
+      {
+        "name": "native",
+        "output": null,
+        "seconds": 39.8408,
+        "status": "passed"
+      },
+      {
+        "name": "differential",
+        "output": null,
+        "seconds": 22.1635,
+        "status": "passed"
+      },
+      {
+        "name": "native_executable",
+        "output": null,
+        "seconds": 84.7533,
+        "status": "passed"
+      },
+      {
+        "name": "native_console",
+        "output": null,
+        "seconds": 195.301,
+        "status": "passed"
+      },
+      {
+        "name": "guest_stack",
+        "output": null,
+        "seconds": 118.162,
+        "status": "passed"
+      },
+      {
+        "name": "guest_image",
+        "output": null,
+        "seconds": 95.8957,
+        "status": "passed"
+      },
+      {
+        "name": "guest_jump",
+        "output": null,
+        "seconds": 25.0,
+        "status": "passed"
+      },
+      {
+        "name": "guest_indirect",
+        "output": null,
+        "seconds": 25.4763,
+        "status": "passed"
+      },
+      {
+        "name": "guest_checked_memory",
+        "output": null,
+        "seconds": 1.8221,
+        "status": "passed"
+      },
+      {
+        "name": "guest_service_abi",
+        "output": null,
+        "seconds": 20.9036,
+        "status": "passed"
+      },
+      {
+        "name": "guest_lstrlen",
+        "output": null,
+        "seconds": 5.17924,
+        "status": "passed"
+      },
+      {
+        "name": "guest_process",
+        "output": null,
+        "seconds": 55.1411,
+        "status": "passed"
+      }
+    ],
+    "conclusion": "failure",
+    "failed": 4,
+    "job_id": 147709642970,
+    "passed": 58,
+    "scope": "Normal native sanitize preset ran all62 CTests. Individual completed passes are retained; aggregate failed, with no passing leak qualification claimed.",
+    "skipped": 0,
+    "test_count": 62
+  },
+  "schema": "forge.build-1a1-native-ci-review.v1",
+  "source_applicability": {
+    "candidate_revision": "ff12dd362735be6103924b4bde3432d5317d94a3",
+    "changed_files": [
+      "tests/unit/input.cpp"
+    ],
+    "compared_scopes": [
+      "compiler",
+      "cli",
+      "runtime",
+      "tests/unit",
+      "tests/integration",
+      "tests/support"
+    ],
+    "scope": "The corrected input_lifetime expectation is a later test change. Other tested production and selected native test source bytes in these scopes are unchanged; later helper/CI validation is not retroactively established."
+  },
+  "tested_merge_api_comparison": {
+    "base": "1274cd8a4322d7414f7799fd6c533cfb5f4f716f",
+    "files": [],
+    "head": "98d2e293d921fd629a8d24b55f311a4c99c98f56",
+    "scope": "Retained GitHub compare response reports no changed files; merge-base is the PR head."
+  },
+  "tested_merge_git_commit": {
+    "complete_tree": "014e710946e9c03b0fd4245b86793617166ecaf2",
+    "complete_trees_equal": true,
+    "path": "native-tested-merge-98d2e29.json",
+    "scope": "The tested merge and starting PR head share the complete tree. This does not relabel old native observations as the later ff12dd3 checkpoint.",
+    "sha256": "809c2632c64da10ac27c73e3912dc4e93e6e2b61906afee6745b590eb4adfc91",
+    "source": "GitHub git commit API metadata retained by root",
+    "starting_pr_head": "1274cd8a4322d7414f7799fd6c533cfb5f4f716f",
+    "tested_revision": "98d2e293d921fd629a8d24b55f311a4c99c98f56"
+  },
+  "tested_merge_revision": "98d2e293d921fd629a8d24b55f311a4c99c98f56",
+  "workflow_run_id": 48131596715
+}

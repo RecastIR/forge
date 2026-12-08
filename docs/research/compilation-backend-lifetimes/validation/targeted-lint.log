@@ -1,0 +1,587 @@
+clang-tidy full analysis on Linux: 9 translation units, 2 worker(s)
+--- whole cli/src/commands/lift_execution.cpp (exit 0) ---
+103 warnings generated.
+/workspace/scratch/d0f276373f4b/forge/cli/src/analysis_input.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/cli/src/commands/lift.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/cli/src/report.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:7:16: warning: enum 'RecordDefect' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+    7 |     enum class RecordDefect { InvalidRecord, UnmappedCode };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:48:16: warning: enum 'DebugInfo' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   48 |     enum class DebugInfo { Omit, Enrich };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/exception_scope.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:22:16: warning: enum 'CompilationStage' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   22 |     enum class CompilationStage {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:37:16: warning: enum 'CompilationArtifact' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   37 |     enum class CompilationArtifact { SerializedIR, OptimizedBitcode, NativeObject, Executable };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:12:16: warning: enum 'FailureCode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   12 |     enum class FailureCode {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/branch_proof.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:27:16: warning: enum 'EntryMode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   27 |     enum class EntryMode { RegisterState, WindowsX64I64Pair, PeEntry };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:29:16: warning: enum 'LiftOutput' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   29 |     enum class LiftOutput { Function, ProcessArtifact };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/executable.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/publication.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:190:16: warning: enum 'ParsePolicy' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+  190 |     enum class ParsePolicy { Inspection, FunctionAnalysis };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/input.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+Suppressed 82 warnings (82 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- whole compiler/src/compilation_profile.cpp (exit 0) ---
+140 warnings generated.
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:7:16: warning: enum 'RecordDefect' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+    7 |     enum class RecordDefect { InvalidRecord, UnmappedCode };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:48:16: warning: enum 'DebugInfo' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   48 |     enum class DebugInfo { Omit, Enrich };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/exception_scope.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.cpp:78:36: warning: 'fscanf' used to convert a string to an unsigned integer value, but function will not report conversion errors; consider using 'strtoull' instead [bugprone-unchecked-string-to-number-conversion]
+   78 |                 const int fields = std::fscanf(file, "%llu %llu", &totalPages, &residentPages);
+      |                                    ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.cpp:145:30: warning: function 'recordRecovery' exceeds recommended size/complexity thresholds [readability-function-size]
+  145 |     void CompilationProfile::recordRecovery(const x86::RecoveredFunctionGroup &group) {
+      |                              ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.cpp:156:54: note: nesting level 4 starts here (threshold 3)
+  156 |                 for (const auto &step : block.steps) {
+      |                                                      ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.cpp:164:61: note: nesting level 4 starts here (threshold 3)
+  164 |                 if (const auto *external = call.external()) {
+      |                                                             ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:22:16: warning: enum 'CompilationStage' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   22 |     enum class CompilationStage {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:37:16: warning: enum 'CompilationArtifact' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   37 |     enum class CompilationArtifact { SerializedIR, OptimizedBitcode, NativeObject, Executable };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:12:16: warning: enum 'FailureCode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   12 |     enum class FailureCode {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/branch_proof.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/cfg.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/cfg.h:50:20: warning: enum 'TableCandidate' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   50 |         enum class TableCandidate { None, Forward, Cursor };
+      |                    ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/recovery.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/recovery.h:197:16: warning: enum 'RecoveryOrigin' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+  197 |     enum class RecoveryOrigin { UnwindBacked, InferredLeaf };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/recovery.h:200:16: warning: enum 'RecoveryMode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+  200 |     enum class RecoveryMode { CompleteGroup, FunctionLift, PeEntry };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:190:16: warning: enum 'ParsePolicy' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+  190 |     enum class ParsePolicy { Inspection, FunctionAnalysis };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/input.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:176:36: warning: function 'error' has cognitive complexity of 29 (threshold 25) [readability-function-cognitive-complexity]
+  176 |         constexpr std::string_view error() const {
+      |                                    ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:177:13: note: +1, including nesting penalty of 0, nesting level increased to 1
+  177 |             if (callback == Callback::Initializer &&
+      |             ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:177:51: note: +1
+  177 |             if (callback == Callback::Initializer &&
+      |                                                   ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:180:89: note: +1
+  180 |                  arguments.size() != 2 || arguments[0].extent != Extent::InitializerEnd ||
+      |                                                                                         ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:185:13: note: +1, including nesting penalty of 0, nesting level increased to 1
+  185 |             if (callback != Callback::None && requirement != Requirement::Process) {
+      |             ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:185:44: note: +1
+  185 |             if (callback != Callback::None && requirement != Requirement::Process) {
+      |                                            ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:188:13: note: +1, including nesting penalty of 0, nesting level increased to 1
+  188 |             if (callback == Callback::Registration &&
+      |             ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:188:52: note: +1
+  188 |             if (callback == Callback::Registration &&
+      |                                                    ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:190:59: note: +1
+  190 |                  arguments.front().type != Value::Address || checkedMemory())) {
+      |                                                           ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:195:13: note: +1, including nesting penalty of 0, nesting level increased to 1
+  195 |             if (callback == Callback::Cleanup && (lastError != LastError::CallbackDefined ||
+      |             ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:195:47: note: +1
+  195 |             if (callback == Callback::Cleanup && (lastError != LastError::CallbackDefined ||
+      |                                               ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:196:73: note: +1
+  196 |                                                   result != Value::Void || checkedMemory())) {
+      |                                                                         ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:201:13: note: +1, including nesting penalty of 0, nesting level increased to 1
+  201 |             if (returnsProcessStorage &&
+      |             ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:201:39: note: +1
+  201 |             if (returnsProcessStorage &&
+      |                                       ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:202:43: note: +1
+  202 |                 (result != Value::Address || requirement != Requirement::Process)) {
+      |                                           ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:205:13: note: +1, including nesting penalty of 0, nesting level increased to 1
+  205 |             if (control == Control::Terminates &&
+      |             ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:205:48: note: +1
+  205 |             if (control == Control::Terminates &&
+      |                                                ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:206:40: note: +1
+  206 |                 (result != Value::Void || requirement != Requirement::Process)) {
+      |                                        ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:210:13: note: +1, including nesting penalty of 0, nesting level increased to 1
+  210 |             switch (convention) {
+      |             ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:221:13: note: +1, including nesting penalty of 0, nesting level increased to 1
+  221 |             if (const auto reason = unsupportedType(result); !reason.empty()) {
+      |             ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:225:13: note: +1, including nesting penalty of 0, nesting level increased to 1
+  225 |             if (result != Value::Void && !width(result)) {
+      |             ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:225:39: note: +1
+  225 |             if (result != Value::Void && !width(result)) {
+      |                                       ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:229:13: note: +1, including nesting penalty of 0, nesting level increased to 1
+  229 |             for (auto arg : arguments) {
+      |             ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:230:17: note: +2, including nesting penalty of 1, nesting level increased to 2
+  230 |                 if (arg.extent == Extent::InitializerEnd && callback != Callback::Initializer) {
+      |                 ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:230:58: note: +1
+  230 |                 if (arg.extent == Extent::InitializerEnd && callback != Callback::Initializer) {
+      |                                                          ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:234:17: note: +2, including nesting penalty of 1, nesting level increased to 2
+  234 |                 if (const auto reason = unsupportedType(arg.type); !reason.empty()) {
+      |                 ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:238:17: note: +2, including nesting penalty of 1, nesting level increased to 2
+  238 |                 if (!validArgument(arg)) {
+      |                 ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:331:19: warning: throwing an exception whose type 'const char *' is not derived from 'std::exception' [bugprone-std-exception-baseclass]
+  331 |             throw "invalid Windows x64 service declaration";
+      |             ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:340:19: warning: throwing an exception whose type 'const char *' is not derived from 'std::exception' [bugprone-std-exception-baseclass]
+  340 |             throw "invalid process pointer result";
+      |             ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:475:50: warning: performing an implicit widening conversion to type 'const uint64_t' (aka 'const unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result]
+  475 |     inline constexpr uint64_t crtPutsScanLimit = 1024 * 1024;
+      |                                                  ^
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:475:50: note: make conversion explicit to silence this warning
+    7 |     inline constexpr uint64_t crtPutsScanLimit = 1024 * 1024;
+      |                                                  ^~~~~~~~~~~
+      |                                                  static_cast<const uint64_t>( )
+/workspace/scratch/d0f276373f4b/forge/runtime/include/forge/service_signature.h:475:50: note: perform multiplication in a wider type
+  475 |     inline constexpr uint64_t crtPutsScanLimit = 1024 * 1024;
+      |                                                  ^~~~
+      |                                                  static_cast<long>( )
+Suppressed 83 warnings (83 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- whole compiler/src/output/executable.cpp (exit 0) ---
+70 warnings generated.
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:22:16: warning: enum 'CompilationStage' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   22 |     enum class CompilationStage {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:37:16: warning: enum 'CompilationArtifact' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   37 |     enum class CompilationArtifact { SerializedIR, OptimizedBitcode, NativeObject, Executable };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:12:16: warning: enum 'FailureCode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   12 |     enum class FailureCode {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/executable.cpp:86:33: warning: function 'verifyMachO' exceeds recommended size/complexity thresholds [readability-function-size]
+   86 |         std::optional<uint64_t> verifyMachO(const fs::path &path, NativeOutput product,
+      |                                 ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/executable.cpp:135:57: note: nesting level 4 starts here (threshold 3)
+  135 |                     if (bytes > UINT64_MAX - textBytes) {
+      |                                                         ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/executable.cpp:219:24: warning: function 'NativeCompilation' exceeds recommended size/complexity thresholds [readability-function-size]
+  219 |     NativeCompilation::NativeCompilation(const llvm::Module &module, PublicationIdentity input,
+      |                        ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/executable.cpp:228:34: note: nesting level 4 starts here (threshold 3)
+  228 |                 if (!nativeHost) {
+      |                                  ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/executable.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/publication.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:190:16: warning: enum 'ParsePolicy' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+  190 |     enum class ParsePolicy { Inspection, FunctionAnalysis };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/input.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+Suppressed 58 warnings (58 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- whole compiler/src/output/publication.cpp (exit 0) ---
+94 warnings generated.
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:22:16: warning: enum 'CompilationStage' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   22 |     enum class CompilationStage {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:37:16: warning: enum 'CompilationArtifact' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   37 |     enum class CompilationArtifact { SerializedIR, OptimizedBitcode, NativeObject, Executable };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:12:16: warning: enum 'FailureCode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   12 |     enum class FailureCode {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/publication.cpp:55:23: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [bugprone-unused-return-value]
+   55 |                 (void)sys::fs::closeFile(fd);
+      |                       ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/publication.cpp:56:23: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [bugprone-unused-return-value]
+   56 |                 (void)sys::fs::remove(temporary.native());
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/publication.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:190:16: warning: enum 'ParsePolicy' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+  190 |     enum class ParsePolicy { Inspection, FunctionAnalysis };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/input.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+Suppressed 83 warnings (83 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- whole tests/benchmarks/compilation/driver.cpp (exit 0) ---
+101 warnings generated.
+/workspace/scratch/d0f276373f4b/forge/cli/src/analysis_input.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:7:16: warning: enum 'RecordDefect' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+    7 |     enum class RecordDefect { InvalidRecord, UnmappedCode };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:48:16: warning: enum 'DebugInfo' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   48 |     enum class DebugInfo { Omit, Enrich };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/exception_scope.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:22:16: warning: enum 'CompilationStage' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   22 |     enum class CompilationStage {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/compilation_profile.h:37:16: warning: enum 'CompilationArtifact' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   37 |     enum class CompilationArtifact { SerializedIR, OptimizedBitcode, NativeObject, Executable };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:12:16: warning: enum 'FailureCode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   12 |     enum class FailureCode {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/branch_proof.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:27:16: warning: enum 'EntryMode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   27 |     enum class EntryMode { RegisterState, WindowsX64I64Pair, PeEntry };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:29:16: warning: enum 'LiftOutput' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   29 |     enum class LiftOutput { Function, ProcessArtifact };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/executable.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/publication.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:190:16: warning: enum 'ParsePolicy' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+  190 |     enum class ParsePolicy { Inspection, FunctionAnalysis };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/input.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+Suppressed 82 warnings (82 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- whole tests/unit/backend_lifetime.cpp (exit 0) ---
+100 warnings generated.
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:7:16: warning: enum 'RecordDefect' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+    7 |     enum class RecordDefect { InvalidRecord, UnmappedCode };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:48:16: warning: enum 'DebugInfo' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   48 |     enum class DebugInfo { Omit, Enrich };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/exception_scope.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:12:16: warning: enum 'FailureCode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   12 |     enum class FailureCode {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/branch_proof.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:27:16: warning: enum 'EntryMode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   27 |     enum class EntryMode { RegisterState, WindowsX64I64Pair, PeEntry };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:29:16: warning: enum 'LiftOutput' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   29 |     enum class LiftOutput { Function, ProcessArtifact };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/executable.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/publication.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:190:16: warning: enum 'ParsePolicy' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+  190 |     enum class ParsePolicy { Inspection, FunctionAnalysis };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/input.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/tests/support/allocation_injection.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+Suppressed 84 warnings (84 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- whole tests/unit/executable.cpp (exit 0) ---
+98 warnings generated.
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:7:16: warning: enum 'RecordDefect' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+    7 |     enum class RecordDefect { InvalidRecord, UnmappedCode };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/analysis.h:48:16: warning: enum 'DebugInfo' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   48 |     enum class DebugInfo { Omit, Enrich };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/exception_scope.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:12:16: warning: enum 'FailureCode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   12 |     enum class FailureCode {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/branch_proof.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:27:16: warning: enum 'EntryMode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   27 |     enum class EntryMode { RegisterState, WindowsX64I64Pair, PeEntry };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:29:16: warning: enum 'LiftOutput' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   29 |     enum class LiftOutput { Function, ProcessArtifact };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/executable.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/publication.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:190:16: warning: enum 'ParsePolicy' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+  190 |     enum class ParsePolicy { Inspection, FunctionAnalysis };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/input.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/tests/unit/executable.cpp:20:13: warning: function 'parseOptions' exceeds recommended size/complexity thresholds [readability-function-size]
+   20 |     Options parseOptions(int argc, char **argv) {
+      |             ^
+/workspace/scratch/d0f276373f4b/forge/tests/unit/executable.cpp:34:70: note: nesting level 4 starts here (threshold 3)
+   34 |                 if (llvm::StringRef(argv[2]).getAsInteger(0, value)) {
+      |                                                                      ^
+Suppressed 82 warnings (82 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- whole tests/unit/input.cpp (exit 0) ---
+92 warnings generated.
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:12:16: warning: enum 'FailureCode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   12 |     enum class FailureCode {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/publication.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:190:16: warning: enum 'ParsePolicy' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+  190 |     enum class ParsePolicy { Inspection, FunctionAnalysis };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/input.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/tests/unit/input.cpp:275:42: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [bugprone-unused-return-value]
+  275 |     llvm::scope_exit cleanup([&] { (void)llvm::sys::fs::remove_directories(temporary); });
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Suppressed 85 warnings (85 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- whole tests/unit/lift_command.cpp (exit 0) ---
+70 warnings generated.
+/workspace/scratch/d0f276373f4b/forge/cli/src/commands/lift.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/analysis/exception_scope.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/diagnostic.h:12:16: warning: enum 'FailureCode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   12 |     enum class FailureCode {
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/branch_proof.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:27:16: warning: enum 'EntryMode' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   27 |     enum class EntryMode { RegisterState, WindowsX64I64Pair, PeEntry };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/lift/lift.h:29:16: warning: enum 'LiftOutput' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+   29 |     enum class LiftOutput { Function, ProcessArtifact };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/executable.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/output/publication.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/image.h:190:16: warning: enum 'ParsePolicy' uses a larger base type ('int', size: 4 bytes) than necessary for its value set, consider using 'std::uint8_t' (1 byte) as the base type to reduce its size [performance-enum-size]
+  190 |     enum class ParsePolicy { Inspection, FunctionAnalysis };
+      |                ^
+/workspace/scratch/d0f276373f4b/forge/compiler/src/pe/input.h:1:1: warning: avoid 'pragma once' directive; use include guards instead [portability-avoid-pragma-once]
+    1 | #pragma once
+      | ^
+/workspace/scratch/d0f276373f4b/forge/tests/unit/lift_command.cpp:111:10: warning: function 'checkProfile' exceeds recommended size/complexity thresholds [readability-function-size]
+  111 |     void checkProfile(llvm::StringRef diagnostic, bool success, size_t irBytes,
+      |          ^
+/workspace/scratch/d0f276373f4b/forge/tests/unit/lift_command.cpp:170:60: note: nesting level 4 starts here (threshold 3)
+  170 |                 if (row->getBoolean("failed") != !success) {
+      |                                                            ^
+/workspace/scratch/d0f276373f4b/forge/tests/unit/lift_command.cpp:186:5: warning: function 'main' exceeds recommended size/complexity thresholds [readability-function-size]
+  186 | int main(int argc, char **argv) try {
+      |     ^
+/workspace/scratch/d0f276373f4b/forge/tests/unit/lift_command.cpp:186:5: note: 97 lines including whitespace and comments (threshold 80)
+Suppressed 55 warnings (55 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- changed cli/src/commands/lift_execution.cpp (exit 0) ---
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- changed compiler/src/compilation_profile.cpp (exit 0) ---
+20 warnings generated.
+Suppressed 70 warnings (20 due to line filter, 50 NOLINT).
+--- changed compiler/src/output/executable.cpp (exit 0) ---
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- changed compiler/src/output/publication.cpp (exit 0) ---
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+--- changed tests/benchmarks/compilation/driver.cpp (exit 0) ---
+1 warning generated.
+Suppressed 1 warnings (1 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

@@ -59,6 +59,14 @@ The full native gate enables it automatically.
 
 ## Hosted macOS runners
 
+`compilation_scalability_summary` retains a 30-second infrastructure watchdog.
+It runs evidence validation and mutation controls, not compiler performance
+experiments. BUILD source-history queries and their Git test fixtures have
+five-second subprocess deadlines. The [validation reliability investigation](research/compilation-validation-reliability.md)
+records the workload, retained measurements, budget rationale and historical
+contract guarantees. A timeout fails the required native stage; retrying or
+skipping it cannot establish a passing validation result.
+
 Ordinary Forge CI budgets three standard Apple Silicon allocations per PR. GitHub
 documents a shared ceiling of five concurrent macOS jobs on Free, Pro and Team.
 Other workflows and PRs use the same capacity. A fourth mandatory allocation
