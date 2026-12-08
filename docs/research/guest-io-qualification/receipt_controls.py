@@ -56,6 +56,19 @@ def negative_controls(receipt, entry, rewrite):
     for label in ("compiler", "build"):
         changed("IO-EN22-unsupported-environment-" + label, "commands:",
                 lambda item, label=label: command(item, label).update(environment={"CXXFLAGS": "-O0"}))
+    changed("compiler-probe-nonsense", "commands:",
+            lambda item: command(item, "compiler").update(stdout="unrelated executable output",
+                                                          stderr=""))
+    def substitute_compiler(item):
+        item["compiler"] = "unrelated-compiler"
+        command(item, "compiler")["argv"][0] = "unrelated-compiler"
+        command(item, "build")["argv"][0] = "unrelated-compiler"
+    changed("coordinated-compiler-executable-substitution", "commands:", substitute_compiler)
+    if receipt["kind"] == "darwin":
+        changed("darwin-os-observation-nonsense", "commands:",
+                lambda item: command(item, "darwin-os").update(stdout="unrelated OS"))
+        changed("darwin-sdk-observation-nonsense", "commands:",
+                lambda item: command(item, "darwin-sdk").update(stdout="0.0"))
     changed("IO-EN23-native-model-scope", "receipt-scope:",
             lambda item: item.update(scope="production Forge"))
 
@@ -94,6 +107,14 @@ def negative_controls(receipt, entry, rewrite):
     changed("IO-EN09-coordinated-promotion", "failure-contract:",
             lambda item: item.update(status="passed"),
             lambda ledger: ledger.update(status="passed"))
+    renamed = rewrite(receipt, coordinated)
+    renamed["status"] = "passed"
+    renamed.pop("failure", None)
+    renamed.pop("failure_stage", None)
+    renamed_entry = {**entry, "name": "renamed-original-predicate-pass",
+                     "receipt": "evidence/renamed-original-predicate-pass.json", "status": "passed"}
+    controls.append(("IO-EN09-renamed-coordinated-promotion", "failure-contract:",
+                     renamed, renamed_entry))
     for stage in ("source-admission", "host-admission", "build", "execute",
                   "output-decoding", "semantic-validation", "unrecognized-stage"):
         changed("unsupported-failure-contract-" + stage, "unsupported historical failure contract",
@@ -110,4 +131,15 @@ def positive_controls(receipt):
         command.pop("timed_out", None)
     for command in explicit["commands"]:
         command["timed_out"] = False
-    return [("completed-timeout-omitted", omitted), ("completed-timeout-explicit-false", explicit)]
+    controls = [("completed-timeout-omitted", omitted), ("completed-timeout-explicit-false", explicit)]
+    if receipt["kind"] == "model":
+        varied = deepcopy(receipt)
+        compiler = next(row for row in varied["commands"] if row["label"] == "compiler")
+        if "(Debian 14.2.0-19)" in compiler["stdout"]:
+            replacement = "g++" if varied["compiler"] == "c++" else "c++"
+            compiler["stdout"] = compiler["stdout"].replace(varied["compiler"], replacement, 1)
+            varied["compiler"] = replacement
+            compiler["argv"][0] = replacement
+            next(row for row in varied["commands"] if row["label"] == "build")["argv"][0] = replacement
+            controls.append(("audited-debian-compiler-alias", varied))
+    return controls

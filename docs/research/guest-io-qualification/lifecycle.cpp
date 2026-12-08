@@ -564,12 +564,11 @@ namespace {
         bool first = true;
 
         for (const auto &entry : record.transitions) {
-            std::printf(
-                "%s{\"world\":\"%s\",\"event\":\"%s\",\"operation\":[%u,%u],"
-                "\"resource\":[%u,%u],\"data_view\":%u,\"metadata_view\":%u}",
-                first ? "" : ",", entry.world.c_str(), entry.event.c_str(), entry.operation.slot,
-                entry.operation.incarnation, entry.resource.slot, entry.resource.incarnation,
-                entry.dataView, entry.metadataView);
+            std::printf("%s{\"world\":\"%s\",\"event\":\"%s\",\"operation\":[%u,%u],"
+                        "\"resource\":[%u,%u],\"data_view\":%u,\"metadata_view\":%u}",
+                        first ? "" : ",", entry.world.c_str(), entry.event.c_str(),
+                        entry.operation.slot, entry.operation.incarnation, entry.resource.slot,
+                        entry.resource.incarnation, entry.dataView, entry.metadataView);
             first = false;
         }
 

@@ -36,5 +36,13 @@
     "producer_predicate_sha256": "18fcf7a243f95d168bf288c7ab3c5ea43c97047f8c3ae4db141408d436916bd9",
     "validator_sha256": "18fcf7a243f95d168bf288c7ab3c5ea43c97047f8c3ae4db141408d436916bd9",
     "evidence_contract": "bounded-lifecycle-traces-v2"
+  },
+  {
+    "name": "bounded-lifecycle-traces-v2-formatted",
+    "kind": "model",
+    "fixture_sha256": "9cda9d6865b925b36981f0cd95693d5cb08e6893bf9d57f20211f4e7c55bc5af",
+    "producer_predicate_sha256": "18fcf7a243f95d168bf288c7ab3c5ea43c97047f8c3ae4db141408d436916bd9",
+    "validator_sha256": "18fcf7a243f95d168bf288c7ab3c5ea43c97047f8c3ae4db141408d436916bd9",
+    "evidence_contract": "bounded-lifecycle-traces-v2"
   }
 ]

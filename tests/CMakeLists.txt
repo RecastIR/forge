@@ -11,11 +11,20 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
     checkGuestAccess=forgeTestCheckGuestAccess publishGuestWrite=forgeTestPublishGuestWrite
     forge_rt_report_scalar_boundary=forgeTestReportScalarBoundary)
   configure_forge_cxx(runtime_transfer_probe)
+  # A second copy of the image query counts private-stretch steps, so the sparse-query test can
+  # bound the work by realization records rather than by guest pages.
+  add_library(runtime_query_probe OBJECT EXCLUDE_FROM_ALL ../runtime/src/core/image_query.cpp)
+  target_link_libraries(runtime_query_probe PRIVATE forge_runtime)
+  target_compile_definitions(runtime_query_probe PRIVATE FORGE_RUNTIME_TEST_QUERY
+    isPrivatePage=forgeTestIsPrivatePage queryImageRegion=forgeTestQueryImageRegion
+    probeOmittedImagePages=forgeTestProbeOmittedImagePages unavailableQueryOutput=forgeTestUnavailableQueryOutput
+    queryImage=forgeTestQueryImage)
+  configure_forge_cxx(runtime_query_probe)
   add_executable(runtime_contract unit/runtime.cpp unit/runtime_memory.cpp unit/runtime_process.cpp
     unit/runtime_console_process.cpp unit/runtime_write.cpp unit/runtime_startup_info.cpp unit/runtime_page_protection.cpp unit/runtime_memory_query.cpp
     unit/runtime_math_error.cpp unit/runtime_critical_section.cpp unit/runtime_dynamic_tls.cpp
-    unit/runtime_address_space.cpp
-    $<TARGET_OBJECTS:runtime_transfer_probe>)
+    unit/runtime_address_space.cpp unit/runtime_page_state.cpp
+    $<TARGET_OBJECTS:runtime_transfer_probe> $<TARGET_OBJECTS:runtime_query_probe>)
   target_link_libraries(runtime_contract PRIVATE forge_runtime Threads::Threads)
   # The runtime-only tests also consume the Forge expectations, without a Python or JSON library dependency.
   set(fatal_fixture "${CMAKE_CURRENT_SOURCE_DIR}/differential/fixtures/startup/amsg-exit/forge-stderr.json")

@@ -192,6 +192,99 @@ namespace {
         CHECK(access.read(base + 12) == 4 && access.write(base, 1) == FORGE_RT_GUEST_FAULT);
         execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
     }
+
+    // MEM.2a.3 contract change: realization belongs to backing bytes, not to the guest VA that
+    // wrote them. Before it, each scenario's first observation reported WRITECOPY (8).
+    int aliasScenario = 0;
+
+    uint32_t queryProtect(Access &access, uint64_t address, uint64_t &size) {
+        uint64_t result{};
+        forge_rt_memory_fault fault{};
+        auto &execution = access.execution;
+        CHECK(forge_rt_virtual_query(execution.instance, execution.thread, address, output, 48,
+                                     &result, &fault) == FORGE_RT_OK &&
+              result == 48);
+        uint64_t bytes[6]{};
+        CHECK(forge_rt_read_guest(execution.instance, execution.thread, access.token, output, 48,
+                                  bytes, sizeof(bytes), &fault) == FORGE_RT_OK);
+        size = bytes[3];
+        return static_cast<uint32_t>(bytes[4] >> 32U);
+    }
+
+    void aliasEntry(forge_rt_execution *execution) {
+        Access access(*execution);
+        const auto alias = base + 2 * page;
+        uint64_t size{};
+
+        switch (aliasScenario) {
+        case 0:
+            // A write through the writable alias realizes the backing bytes the base page views.
+            CHECK(access.write(alias, 19) == FORGE_RT_OK && access.read(base) == 19);
+            CHECK(queryProtect(access, base, size) == 4 && size == page);
+            CHECK(queryProtect(access, base + page, size) == 8 && size == page);
+            CHECK(queryProtect(access, alias, size) == 4 && size == page);
+            CHECK(access.protect(base, 1, 2) == FORGE_RT_OK && access.read(output) == 4);
+            CHECK(access.protect(base + page, 1, 2) == FORGE_RT_OK && access.read(output) == 8);
+            break;
+        case 1:
+            // The output probe of VirtualProtect realizes the alias it stores through.
+            CHECK(access.protect(base + page, 1, 2, alias + 16) == FORGE_RT_OK);
+            CHECK(access.read(alias + 16) == 8 && access.read(base + 16) == 8);
+            CHECK(queryProtect(access, base, size) == 4 && size == page);
+            break;
+        case 2:
+            // A write through the base page realizes the bytes its alias views.
+            CHECK(access.write(base, 7) == FORGE_RT_OK);
+            CHECK(queryProtect(access, alias, size) == 4 && size == page);
+            CHECK(queryProtect(access, alias + page, size) == 8 && size == page);
+            break;
+        default:
+            // A read-only alias neither becomes private nor becomes writable.
+            CHECK(access.write(alias, 19) == FORGE_RT_OK && access.read(base) == 19);
+            CHECK(queryProtect(access, base, size) == 8 && size == 2 * page);
+            CHECK(access.write(base, 1) == FORGE_RT_GUEST_FAULT);
+            CHECK(access.fault.address == base && access.fault.reason == FORGE_RT_FAULT_PERMISSION);
+            CHECK(access.protect(base, 1, 4) == FORGE_RT_UNSUPPORTED_PAGE_PROTECTION);
+            break;
+        }
+
+        execution->result = {FORGE_RT_RETURNED, FORGE_RT_OK, 42, {}, 0};
+    }
+
+    void checkAliasRealization() {
+        constexpr forge_rt_backing backing{2 * page, nullptr, nullptr, 0};
+        constexpr forge_rt_region_template writable[]{{base, 2 * page, 0, 0, rw},
+                                                      {base + 2 * page, page, 0, 0, rw}};
+        constexpr forge_rt_region_template readOnly[]{{base, page, 0, 0, FORGE_RT_READ},
+                                                      {base + 2 * page, page, 0, 0, rw}};
+        constexpr forge_rt_section_protection source{0, 4 * page, rw};
+
+        for (aliasScenario = 0; aliasScenario < 4; ++aliasScenario) {
+            const auto *rows = aliasScenario == 3 ? readOnly : writable;
+            const forge_rt_artifact descriptor{FORGE_RT_PROTECTION_ARTIFACT_VERSION,
+                                               base,
+                                               4 * page,
+                                               0,
+                                               0,
+                                               &backing,
+                                               1,
+                                               rows,
+                                               2,
+                                               nullptr,
+                                               0,
+                                               aliasEntry};
+            const forge_rt_protection_artifact artifact{
+                {{{{descriptor, "alias.exe"}, nullptr, 0}, nullptr, 0}, 3}, &source, 1};
+            forge_rt_process *process = nullptr;
+            CHECK(forge_rt_process_create(FORGE_RT_ABI_VERSION, &process) == FORGE_RT_OK);
+            CHECK(forge_rt_process_register(process, &artifact.pe.functions.crt.named.artifact) ==
+                  FORGE_RT_OK);
+            forge_rt_process_result result{};
+            CHECK(forge_rt_process_run(process, nullptr, &result) == FORGE_RT_OK &&
+                  result.value == 42);
+            CHECK(forge_rt_process_destroy(process) == FORGE_RT_OK);
+        }
+    }
 } // namespace
 
 void testRuntimePageProtection() {
@@ -278,4 +371,5 @@ void testRuntimePageProtection() {
     lowDescriptor.entry = lowAddressEntry;
     low.sections = &lowSource;
     run(lowDescriptor);
+    checkAliasRealization();
 }

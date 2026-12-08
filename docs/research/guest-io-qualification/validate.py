@@ -72,6 +72,7 @@ def check_host(receipt):
         require(host.get("sdk") == "10.0.26100.0" and host.get("vc_tools") == "14.44.35207",
                 "wrong Windows SDK/toolset")
         identity = host.get("windows", {})
+        require(type(identity) is dict, "Windows native identity must be an object")
         require(type(identity.get("build")) is int and identity["build"] > 0,
                 "missing native Windows build identity")
         require(str(identity["build"]) == str(identity.get("edition_registry", {}).get("CurrentBuildNumber")),
@@ -154,7 +155,8 @@ def validate_closure_failure(receipt, original):
     historical_contracts.closure_profile(receipt)
     rows = receipt["observations"]
     require(len(rows) == 9 and rows[5].get("id") == "IO-O06" and
-            type(rows[5].get("facts", {}).get("packet_error")) is int and
+            type(rows[5].get("facts")) is dict and
+            type(rows[5]["facts"].get("packet_error")) is int and
             rows[5]["facts"]["packet_error"] == 109,
             "historical IO-O06 closure observation must be ERROR_BROKEN_PIPE (109)")
     # This validator checks the observed discovery across every scenario. It does
@@ -178,7 +180,7 @@ def check(receipt, entry, history, profiles):
             "unknown schema/baseline")
     require(receipt.get("status") == entry.get("status") and entry["status"] in ("passed", "failed"),
             "capture status differs from ledger")
-    if receipt["status"] == "failed" or entry.get("name") == "windows-closure-predicate-failed":
+    if receipt["status"] == "failed" or historical_contracts.reserves_failed_experiment(receipt, entry):
         at_layer("failure-contract", historical_contracts.failure_contract, receipt, entry)
     else:
         require("failure" not in receipt and "failure_stage" not in receipt, "passed capture carries failure")
@@ -307,12 +309,12 @@ def main():
             if semantics:
                 passed.add((receipt["kind"], receipt["profile"]))
                 report["evidence_contract"] = semantics.evidence_contract
-                if semantics.evidence_contract == TRACE_CONTRACT:
+                if receipt["kind"] == "model" and semantics.evidence_contract == TRACE_CONTRACT:
                     trace_profiles.add(receipt["profile"])
                 if args.command == "applicability":
                     observation = Observation(entry["name"], receipt["source_revision"], receipt["source_files"])
                     report["applicability"] = compare(history, observation, args.revision)
-                    if (semantics.evidence_contract == TRACE_CONTRACT and
+                    if (receipt["kind"] == "model" and semantics.evidence_contract == TRACE_CONTRACT and
                             report["applicability"]["status"] == "unchanged"):
                         current_trace_profiles.add(receipt["profile"])
             else:

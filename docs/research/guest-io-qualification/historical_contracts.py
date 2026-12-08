@@ -51,6 +51,18 @@ def producer_contract(receipt):
     return "capture-v1-exact-60-second-commands"
 
 
+def reserves_failed_experiment(receipt, entry):
+    """The audited original predicate is failure-only, regardless of mutable labels."""
+    files = receipt.get("source_files", {})
+    original_predicate = (type(files) is dict and
+                          files.get(f"{PREFIX}/windows_semantics.py") == CLOSURE_PREDICATE)
+    original_producer = (receipt.get("source_revision") == CLOSURE_PRODUCER and
+                         receipt.get("kind") == "windows")
+    return (original_predicate or original_producer or
+            entry.get("name") == "windows-closure-predicate-failed" or
+            entry.get("receipt") == "evidence/windows-closure-predicate-failed.json")
+
+
 def failure_contract(receipt, entry):
     """Only the retained, specifically audited failed experiment is admitted."""
     stage = receipt.get("failure_stage")
@@ -67,7 +79,9 @@ def failure_contract(receipt, entry):
     require(receipt.get("source_revision") == CLOSURE_PRODUCER and
             receipt.get("kind") == "windows" and receipt.get("profile") == "release",
             "closure failure producer/profile mismatch")
-    require(receipt.get("source_files", {}).get(f"{PREFIX}/windows_semantics.py") == CLOSURE_PREDICATE,
+    files = receipt.get("source_files")
+    require(type(files) is dict, "closure failure source identities must be an object")
+    require(files.get(f"{PREFIX}/windows_semantics.py") == CLOSURE_PREDICATE,
             "closure failure original predicate identity mismatch")
     return "semantic validation"
 
@@ -140,7 +154,8 @@ def check_commands(receipt):
         require(type(row.get("stdout")) is str and type(row.get("stderr")) is str,
                 f"{label}: raw command outputs must be strings")
         duration = row.get("elapsed_seconds")
-        require(type(duration) in (int, float) and math.isfinite(duration) and duration >= 0,
+        require((type(duration) is int or type(duration) is float and math.isfinite(duration)) and
+                duration >= 0,
                 f"{label}: elapsed duration must be finite and nonnegative")
         environment = sanitizer_environment if label == "execute" else {}
         require(type(row.get("environment")) is dict and same(row["environment"], environment),
@@ -166,21 +181,50 @@ def check_commands(receipt):
     require(type(instrumentation) is dict and same(instrumentation, expected_instrumentation),
             "exact historical instrumentation contract mismatch")
     if receipt["kind"] == "windows":
+        require(receipt["compiler"] == "cl", "Windows compiler executable is outside the audited profile")
         compiler_output = by_label["compiler"]["stdout"] + by_label["compiler"]["stderr"]
         require("Version 19.44.35230 for x64" in compiler_output,
                 "Windows compiler identity differs from the qualified toolchain")
         require("14.44.35207" in by_label["build"]["stderr"] and
                 "Version 19.44.35230.0" in by_label["build"]["stderr"],
                 "Windows build compiler/toolset identity mismatch")
+    if receipt["kind"] == "model":
+        # These are the retained Debian local profiles and the hosted v2 profile.
+        # Unknown compiler names/banners require an explicit contract audit.
+        banners = {
+            ("c++", "c++ (Debian 14.2.0-19) 14.2.0"),
+            ("g++", "g++ (Debian 14.2.0-19) 14.2.0"),
+            ("g++", "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"),
+        }
+        output = by_label["compiler"]["stdout"]
+        require((receipt["compiler"], output.splitlines()[0] if output else "") in banners and
+                "Free Software Foundation, Inc." in output and by_label["compiler"]["stderr"] == "",
+                "model compiler executable/banner differs from the audited profile")
     if receipt["kind"] == "darwin":
-        require(by_label["native-translation"]["stdout"].strip() != "1", "translated Darwin capture")
-        require(by_label["darwin-sdk-path"]["stdout"].strip() == receipt["host"]["sdk_path"], "SDK mismatch")
-        require(by_label["darwin-os"]["stdout"].strip() and by_label["darwin-sdk"]["stdout"].strip(),
-                "missing Darwin OS/SDK observations")
-        compiler_output = by_label["compiler"]["stdout"]
-        require("Apple clang version" in compiler_output and
-                "Target: arm64-apple-darwin" + receipt["host"]["release"] in compiler_output,
-                "Darwin compiler target identity mismatch")
+        require(by_label["native-translation"]["stdout"].strip() in {"", "0"},
+                "translated or malformed Darwin native-admission observation")
+        sdk = "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk"
+        compiler_directory = "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+        require(receipt["host"]["sdk_path"] == sdk and
+                by_label["darwin-sdk-path"]["stdout"].strip() == sdk and
+                by_label["darwin-sdk"]["stdout"].strip() == "26.5",
+                "Darwin SDK observations differ from the audited native profile")
+        os_fields = {}
+        for line in by_label["darwin-os"]["stdout"].splitlines():
+            parts = line.split(":", 1)
+            require(len(parts) == 2 and parts[0] not in os_fields,
+                    "malformed Darwin OS identity observation")
+            os_fields[parts[0]] = parts[1].strip()
+        require(os_fields == {"ProductName": "macOS", "ProductVersion": "26.7.2",
+                              "BuildVersion": "25G332"} and receipt["host"]["release"] == "25.6.0",
+                "Darwin OS observations differ from the audited native profile")
+        compiler_lines = by_label["compiler"]["stdout"].splitlines()
+        require(receipt["compiler"] == compiler_directory + "/clang++" and compiler_lines == [
+            "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+            "Target: arm64-apple-darwin25.6.0", "Thread model: posix",
+            "InstalledDir: " + compiler_directory,
+        ] and by_label["compiler"]["stderr"] == "",
+                "Darwin compiler executable/banner differs from the audited native profile")
     return by_label["execute"]["stdout"]
 
 

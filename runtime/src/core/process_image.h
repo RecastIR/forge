@@ -48,7 +48,8 @@ namespace forge::runtime {
       private:
         std::vector<forge_rt_image_region> regions;
         forge_rt_image image{};
-        PageProtections protections;
+        // Immutable artifact facts. The published allocation borrows them until retirement.
+        ImagePageFacts facts;
         forge_rt_status bindRegions();
     };
 

@@ -1,0 +1,255 @@
+{
+  "producer_revision": "2c4bdda56f08627b77ef40ca98346abdb5b84e4b",
+  "profile": "sanitize",
+  "evidence_contract": "bounded-lifecycle-traces-v2",
+  "scenarios": 21,
+  "schedules": 20,
+  "aggregate": {
+    "cancel_accepted": 5,
+    "committed_effects": 80,
+    "destruction_violations": 0,
+    "native_cleanups": 20,
+    "notifications_delivered": 5,
+    "notifications_suppressed": 15,
+    "publication_rejections": 10,
+    "publications": 10,
+    "resource_destructions": 20,
+    "schedules": 20,
+    "settlements": 20
+  },
+  "rejected_controls": 33,
+  "controls": [
+    {
+      "id": "model-boolean-is-not-integer",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[0].facts.native_terminals: expected int, received bool",
+      "mutated_stdout_sha256": "982b7bc9945412127f5fc5db29d8b99489b0b63ed35e039cd9c5cddd0d83070e"
+    },
+    {
+      "id": "model-float-is-not-integer",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[0].facts.settlements: expected int, received float",
+      "mutated_stdout_sha256": "a26d3593bc7e4ea66db6774b111c7f2869108d91f8f54884d4c242a9ce39d3ee"
+    },
+    {
+      "id": "model-retention-is-not-cancellation",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[2].facts.retirement_rejections: expected 1, received 0",
+      "mutated_stdout_sha256": "4f3fb2cf1eb13a224da9e634939f7669c490ee7da4c24bb7a34a421410f67432"
+    },
+    {
+      "id": "model-original-resource-identity",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[5].facts.bound_to_original_resource: expected True, received False",
+      "mutated_stdout_sha256": "da5ce3366c0c723c0b74f1bf81b3736454fcec464d86c96aba4bce88887204b4"
+    },
+    {
+      "id": "model-reused-address-publication",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[6].facts.notifications_suppressed: expected 1, received 0",
+      "mutated_stdout_sha256": "49740af6374db765e35b18a2cca1f1683a185a7d325e5f42f08ad3e6e15a284c"
+    },
+    {
+      "id": "model-replaced-scalar-output-binding",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[7].facts.notifications_suppressed: expected 1, received 0",
+      "mutated_stdout_sha256": "7791a7742a2bc03ce8de13df98913927e445cd22f2603e7da8cc5011c2e7469f"
+    },
+    {
+      "id": "model-retained-backing-is-not-write-authority",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[8].facts.notifications_suppressed: expected 1, received 0",
+      "mutated_stdout_sha256": "b105bbce7c5c03242d72e8f47a3b2f58a13442bad2cc5e4c1b4afb58667ed48e"
+    },
+    {
+      "id": "model-retired-process-delivery",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[10].facts.notifications_suppressed: expected 1, received 0",
+      "mutated_stdout_sha256": "eaeb13c3e4d794e0620cec7552dec843869c562ed727c17262362f9435cb622c"
+    },
+    {
+      "id": "model-duplicate-terminal-settlement",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[11].facts.native_cleanups: expected 1, received 2",
+      "mutated_stdout_sha256": "ded85740b6d5da9171b3387d247a84c1bc530dbfc042498fb59d24756c66aeab"
+    },
+    {
+      "id": "model-reused-operation-identity",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[12].facts.stale_completions_ignored: expected 1, received 0",
+      "mutated_stdout_sha256": "3d9354881f338518575da5dad0d3a042d965ae462852c7e13fd6e63a858b20b5"
+    },
+    {
+      "id": "model-notification-cardinality",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[15].facts.guest_executions: expected 2, received 1",
+      "mutated_stdout_sha256": "7337ace5f660c63dcd33e94c2838693f51693a2ffe795d259744d954379009aa"
+    },
+    {
+      "id": "model-committed-effects-are-not-rollback",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[16].facts.committed_effects: expected 2, received 0",
+      "mutated_stdout_sha256": "9c06230487f10fa28ab1ef9542c64ecd24fa5d8179fe10a59ec8862ed3542781"
+    },
+    {
+      "id": "model-negative-address-control-must-fail",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[17].facts.unsafe_publications: expected 1, received 0",
+      "mutated_stdout_sha256": "512e5c5a2aac5d9ad587c21d9d62740f2362c7f2d2543f4b65acb02e5c69fae7"
+    },
+    {
+      "id": "model-negative-admission-control-must-fail",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[19].facts.unsafe_admissions: expected 1, received 0",
+      "mutated_stdout_sha256": "d96e35da0fde8762a3418c5eb25618e07f6db0a3081a8ad01e91cf63632251f6"
+    },
+    {
+      "id": "model-bounded-schedule-inventory",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.IO-M21.independent-outcomes.facts.schedules: expected 20, received 19",
+      "mutated_stdout_sha256": "d3253ca0fc28b0e1c8d83e8c9807aef7e1f666856ec3f95ac34db404ef37bfa0"
+    },
+    {
+      "id": "model-swapped-schedule-outcomes-preserve-totals",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.IO-M21.independent-outcomes.trace[0]: expected 'CTPDX;publications=1;publication_rejections=0;notifications_delivered=1;notifications_suppressed=0;cancel_accepted=1;native_terminals=1;native_cleanups=1;settlements=1;resource_destructions=1;destruction_violations=0;committed_effects=4', received 'CTPDX;publications=0;publication_rejections=1;notifications_delivered=0;notifications_suppressed=1;cancel_accepted=1;native_terminals=1;native_cleanups=1;settlements=1;resource_destructions=1;destruction_violations=0;committed_effects=4'",
+      "mutated_stdout_sha256": "61ad24bb6f807982791aca44eef6436422a488a53de6e0b4e53492f67c849501"
+    },
+    {
+      "id": "model-cleanup-before-terminal",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.ordinary[0].trace[5]: expected 'native-success:4', received 'native-cleanup'",
+      "mutated_stdout_sha256": "01a57d45639b0c4ebc4a6149ba92d6ab66233293f30cf812c9c77df2713d4632"
+    },
+    {
+      "id": "model-missing-scenario",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2: requires exactly 21 scenario families",
+      "mutated_stdout_sha256": "218d8b472ad6ad479af3c818831483eae681ad883e44ddf8e2047ede2283d958"
+    },
+    {
+      "id": "model-duplicate-scenario",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2: requires exactly 21 scenario families",
+      "mutated_stdout_sha256": "b072b8a7ac6471b2cefdac6ac0b45df8a2b5528d5bb292567f28589a7a57e3b5"
+    },
+    {
+      "id": "IO-EN10-exchanged-actual-traces-preserve-counters",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPDX.actual-actions[1]: expected 'T', received 'X'",
+      "mutated_stdout_sha256": "e33acefb211ab9a7baf0790a8155842dab493e5e5f2a88459136d1f67f974b00"
+    },
+    {
+      "id": "IO-EN11-cancellation-accepted-after-terminal",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPDX.causal-transitions[6].event: expected 'cancel-accepted', received 'action:T'",
+      "mutated_stdout_sha256": "b368c218d688c400fc77d5686d77622617d445985f4af896798b986ca4a10571"
+    },
+    {
+      "id": "IO-EN12-cleanup-before-terminal",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPDX.causal-transitions[8].event: expected 'native-success:4', received 'native-cleanup'",
+      "mutated_stdout_sha256": "cc265f94f6104f528daff6477289d14725c4e73651c1116784e5cafa19e504b0"
+    },
+    {
+      "id": "IO-EN13-publication-across-process-cutoff",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPXD.causal-transitions[12].event: expected 'publish-result', received 'notification-create'",
+      "mutated_stdout_sha256": "6a490d18b4c3e1af5f8dd6109b8aa66196d56f865e976464b10e2f4790781681"
+    },
+    {
+      "id": "IO-EN14-delivery-after-cutoff-preserve-totals",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPDX.causal-transitions[15].event: expected 'notification-deliver', received 'action:X'",
+      "mutated_stdout_sha256": "68fa9f9455941bb5bb4afa1b9126abbaede9793dc36af40e3ba49c62db1117e1"
+    },
+    {
+      "id": "IO-EN15-retirement-before-notification-settlement",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPDX.causal-transitions[15].event: expected 'notification-deliver', received 'operation-retire'",
+      "mutated_stdout_sha256": "3c11fbd468c3451a8d5d5e5d9b74d526844109b8a1e0013ffa54fc8fe18b2492"
+    },
+    {
+      "id": "IO-EN16-missing-actual-action-preserve-summary",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPDX.actual-actions: wrong observation count",
+      "mutated_stdout_sha256": "5d3c48bad4a040323b1a7c28eb2825932bfff1e645a39aa6cc6dce959d39d6a5"
+    },
+    {
+      "id": "IO-EN17-duplicate-terminal-settlement",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPDX.causal-transitions: wrong observation count",
+      "mutated_stdout_sha256": "48b5f76e9ba5be1b810708600018eae491e54a80de86b1b632f8bdac5206a81f"
+    },
+    {
+      "id": "IO-EN17-premature-native-buffer-destruction",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPDX.causal-transitions[8].event: expected 'native-success:4', received 'native-buffer-destroy'",
+      "mutated_stdout_sha256": "046d7a74f9fbc23dc0a7c75b169776eeb1fc54e5a94bdf890ba2d36306e140a8"
+    },
+    {
+      "id": "model-resource-destroyed-before-last-handle",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPDX.causal-transitions[18].event: expected 'handle-close:1', received 'resource-destroy:1'",
+      "mutated_stdout_sha256": "cae750baa262d5220886ddca9cdf1225ab139c446ea063fc7602d38ee658b94d"
+    },
+    {
+      "id": "model-unrelated-operation-transition",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPDX.causal-transitions[9].operation[1]: expected 1, received 2",
+      "mutated_stdout_sha256": "7089141592fa9f9c522c0ca6eddfda5cab8c1210e43a8aeb930e8ece16a97a08"
+    },
+    {
+      "id": "model-unrelated-publication-binding",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.CTPDX.causal-transitions[12].data_view: expected 1, received 2",
+      "mutated_stdout_sha256": "4c6eceefd548a80703effbf28ff7cabbc8ec915709f6d02de9356e96ca4d8eec"
+    },
+    {
+      "id": "model-duplicate-actual-schedule-preserve-totals",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.IO-M21.schedules.XTPDC.id: expected 'XTPDC', received 'CTPDX'",
+      "mutated_stdout_sha256": "148159d5b99a8424da2e26016599dd4b6d417ee6693aa45fa650e679a5ef9b6b"
+    },
+    {
+      "id": "model-v1-observations-cannot-satisfy-v2",
+      "intended_layer": "independent model semantics",
+      "outcome": "rejected",
+      "reason": "model.v2.IO-M21: missing trace contract or schedule inventory",
+      "mutated_stdout_sha256": "ccb46460c06a19ceffb38eacdacd7108a603febc8a0d3b4d7c70beb17621e815"
+    }
+  ],
+  "scope": "Standalone model semantic controls; ledger/provenance qualification is separate"
+}
