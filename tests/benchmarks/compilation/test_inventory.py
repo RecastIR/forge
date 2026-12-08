@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from zipfile import ZipFile
 
+import contracts
 from inventory import inspect_inventory
 
 
@@ -330,6 +332,167 @@ class ExperimentInventoryTests(unittest.TestCase):
                     item["provenance"]["source_revision"] = "f" * 40
                     write_json(path, item)
                 self.assertTrue(self.inspect(root, manifest, rows, completion(rows))["errors"])
+
+
+class HistoricalMatrixInventoryTests(unittest.TestCase):
+    """Use real configured identities, without native execution or hash guards."""
+
+    @classmethod
+    def setUpClass(cls):
+        archive = contracts.ROOT / "docs/research/compilation-scalability/native-a36f45f-observer-qualification.zip"
+        with ZipFile(archive) as retained:
+            cls.manifest = json.loads(retained.read("manifest.json"))
+            # The inventory consumes identity, command and interval fields only;
+            # raw compiler/observer validation has its own retained-record tests.
+            cls.rows = []
+            for row in json.loads(retained.read("results.json")):
+                item = {key: row[key] for key in ("id", "workload", "target", "optimization", "mode",
+                                                 "repetition", "status", "input_sha256")}
+                item["receipt"] = {key: row["receipt"][key] for key in ("argv", "sample_interval_seconds")}
+                cls.rows.append(item)
+            cls.inputs = {name: retained.read(name) for name in retained.namelist()
+                          if name.endswith("-input.json") or name in
+                          {"components/inputs.json", "components/components.json"}}
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.manifest = copy.deepcopy(type(self).manifest)
+        self.rows = copy.deepcopy(type(self).rows)
+        for name, raw in self.inputs.items():
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+
+    def inspect(self, *, hosted=True):
+        contract = contracts.resolve_contract(
+            self.manifest, hosted_workflow=contracts.CALIBRATION_WORKFLOW if hosted else None)
+        return inspect_inventory(self.root, self.manifest, self.rows, completion(self.rows), contract)
+
+    def assert_configuration_substitution_rejected(self, field):
+        # The records deliberately reconcile with the modified manifest. Only
+        # the independently selected hosted configuration establishes the gap.
+        self.assertEqual(self.inspect(hosted=False)["errors"], [])
+        result = self.inspect()
+        self.assertFalse(result["inventory_complete"])
+        self.assertIn("historical workflow configuration", "\n".join(result["errors"]))
+        self.assertIn(field, "\n".join(result["errors"]))
+
+    def remove_workloads(self, names):
+        self.rows = [row for row in self.rows if row["workload"] not in names]
+        for name in names:
+            (self.root / (name + "-input.json")).unlink()
+
+    def test_historical_inventory_is_derived_from_all_configured_identities(self):
+        result = self.inspect()
+        self.assertEqual(result["errors"], [])
+        self.assertTrue(result["matrix_complete"])
+        self.assertEqual((result["expected_workloads"], result["expected_cells"], result["attempted_cells"]),
+                         (42, 188, 188))
+
+    def test_removed_family_reconciles_locally_but_contradicts_hosted_configuration(self):
+        self.manifest["configuration"]["families"] = self.manifest["configuration"]["families"].replace("wide,", "")
+        self.remove_workloads({row["workload"] for row in self.rows if row["workload"].startswith("wide-")})
+        self.assert_configuration_substitution_rejected("families")
+
+    def test_reduced_size_series_reconciles_locally_but_contradicts_hosted_configuration(self):
+        self.manifest["configuration"]["sizes"] = "1000,3000,10000,100000"
+        self.remove_workloads({row["workload"] for row in self.rows if row["target"] == 1000000})
+        self.assert_configuration_substitution_rejected("sizes")
+
+    def test_reduced_repetitions_reconcile_locally_but_contradict_hosted_configuration(self):
+        self.manifest["configuration"]["repetitions"] = 2
+        self.rows = [row for row in self.rows if row["repetition"] <= 2]
+        self.assert_configuration_substitution_rejected("repetitions")
+
+    def test_changed_repetition_threshold_reconciles_locally_but_contradicts_hosted_configuration(self):
+        self.manifest["configuration"]["repeat_max_target"] = 3000
+        self.rows = [row for row in self.rows if row["target"] <= 3000 or row["repetition"] == 1]
+        self.assert_configuration_substitution_rejected("repeat_max_target")
+
+    def test_changed_compilation_mode_reconciles_locally_but_contradicts_hosted_configuration(self):
+        self.manifest["configuration"]["mode"] = "object"
+        for row in self.rows:
+            row["mode"] = "object"
+            row["receipt"]["argv"][-1] = "object"
+        self.assert_configuration_substitution_rejected("mode")
+
+    def test_resource_configuration_is_fixed_by_its_historical_owner(self):
+        for field, value in (("timeout", 45), ("memory_limit_mib", 2048),
+                             ("total_seconds", 1500), ("interval", 0.05)):
+            with self.subTest(field=field):
+                original = self.manifest["configuration"][field]
+                self.manifest["configuration"][field] = value
+                if field == "interval":
+                    for row in self.rows:
+                        row["receipt"]["sample_interval_seconds"] = value
+                self.assert_configuration_substitution_rejected(field)
+                self.manifest["configuration"][field] = original
+
+    def test_generator_overrides_cannot_replace_historical_defaults(self):
+        for field in ("functions", "body", "fanout", "data_bytes"):
+            with self.subTest(field=field):
+                self.manifest["configuration"][field] = 2
+                result = self.inspect()
+                self.assertIn("historical workflow configuration differs from producer_defaults: " + field,
+                              "\n".join(result["errors"]))
+                self.manifest["configuration"][field] = 0
+
+    def test_omitted_component_selection_reconciles_locally_but_contradicts_hosted_configuration(self):
+        self.manifest["configuration"]["inputs"] = None
+        self.remove_workloads({"musl-strcmp-source-O0", "musl-strcmp-source-O2"})
+        self.assert_configuration_substitution_rejected("inputs")
+
+    def test_removed_external_variant_cannot_rewrite_the_pinned_component_inventory(self):
+        inputs_path, report_path = self.root / "components/inputs.json", self.root / "components/components.json"
+        inputs, report = json.loads(inputs_path.read_text()), json.loads(report_path.read_text())
+        inputs.pop()
+        report["variants"].pop()
+        write_json(report_path, report)
+        inputs[0]["build_manifest"]["sha256"] = hashlib.sha256(report_path.read_bytes()).hexdigest()
+        write_json(inputs_path, inputs)
+        path = self.root / (inputs[0]["id"] + "-input.json")
+        source = json.loads(path.read_text())
+        source["provenance"] = inputs[0]
+        write_json(path, source)
+        self.remove_workloads({"musl-strcmp-source-O2"})
+        result = self.inspect()
+        self.assertIn("component producer variants", "\n".join(result["errors"]))
+
+    def test_changed_external_source_cannot_rewrite_the_workflow_selection(self):
+        inputs_path, report_path = self.root / "components/inputs.json", self.root / "components/components.json"
+        inputs, report = json.loads(inputs_path.read_text()), json.loads(report_path.read_text())
+        report["upstream"]["revision"] = "f" * 40
+        write_json(report_path, report)
+        for item in inputs:
+            item["source_revision"] = "f" * 40
+            item["build_manifest"]["sha256"] = hashlib.sha256(report_path.read_bytes()).hexdigest()
+            path = self.root / (item["id"] + "-input.json")
+            source = json.loads(path.read_text())
+            source["provenance"] = item
+            write_json(path, source)
+        write_json(inputs_path, inputs)
+        self.assert_configuration_substitution_rejected("external component source")
+
+    def test_optimization_cells_cannot_be_removed_after_recounting_completion(self):
+        self.rows = [row for row in self.rows if row["optimization"] == "O0"]
+        result = self.inspect()
+        self.assertFalse(result["matrix_complete"])
+        self.assertTrue(result["missing_cells"])
+        self.assertTrue(all("-O2-" in name for name in result["missing_cells"]))
+
+    def test_unrelated_local_experiment_at_same_revision_does_not_inherit_hosted_matrix(self):
+        self.manifest["run_id"] = None
+        self.manifest["run_attempt"] = None
+        self.manifest["configuration"]["repetitions"] = 1
+        self.rows = [row for row in self.rows if row["repetition"] == 1]
+        contract = contracts.resolve_contract(self.manifest)
+        self.assertIsNone(contract["hosted_matrix"])
+        result = self.inspect(hosted=False)
+        self.assertEqual(result["errors"], [])
+        self.assertTrue(result["matrix_complete"])
+        self.assertEqual(result["expected_cells"], 84)
 
 
 if __name__ == "__main__":

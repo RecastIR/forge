@@ -7,6 +7,7 @@ No binaries run and no hosted artifact is downloaded or implicitly rehashed.
 """
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -14,6 +15,7 @@ import sys
 import tempfile
 
 import contracts
+from inventory import OUTCOMES
 import summarize
 
 
@@ -36,6 +38,7 @@ HISTORICAL_SCOPE = ("Retained records are internally consistent and bound to the
                     "products/archives that are not retained.")
 LEDGER = ROOT / "docs/research/compilation-scalability/execution-ledger.json"
 FINAL_OBSERVER_REVISION = "a36f45fc547cafec611944129648a08d11ed9e95"
+CANONICAL_REVISION = "2eeb9ebf71a980068490abc70602b061ef30b84e"
 
 
 def relative_path(value):
@@ -60,14 +63,15 @@ def positive_id(value, label):
     return str(value)
 
 
-def ledger_identity(capture):
+def _ledger_attempt(capture, ledger):
     """Bind named historical captures to the durable execution ledger.
 
 The three old producers predate retained API snapshots. Only those exact
 ledger-bound observations receive that omission qualification. New captures
 must retain their provenance and use the current observer contract.
 """
-    ledger = json.loads(LEDGER.read_text())
+    if ledger.get("schema") != "forge.compilation-execution-ledger.v1":
+        raise ValueError("unknown compilation execution ledger contract")
     run, artifact = capture["run"], capture["artifact"]
     candidates = [row for row in ledger["attempts"]
                   if (row.get("source_revision") == capture["measurement_revision"]
@@ -76,7 +80,7 @@ must retain their provenance and use the current observer contract.
     if not candidates:
         if capture["measurement_revision"] in {*contracts.LEGACY_OBSERVERS, FINAL_OBSERVER_REVISION}:
             raise MissingEvidence("historical capture lacks its authoritative execution ledger identity")
-        return {"status": "new-capture", "scope": "No named historical ledger observation is claimed."}
+        return None
     if len(candidates) != 1:
         raise ValueError("capture conflicts with multiple execution ledger identities")
     expected = candidates[0]
@@ -93,10 +97,242 @@ must retain their provenance and use the current observer contract.
     for actual, declared, name in checks:
         if actual != declared:
             raise ValueError("capture differs from authoritative execution ledger: " + name)
+    return expected
+
+
+def _ledger_identity(expected):
+    if expected is None:
+        return {"status": "new-capture", "scope": "No named historical ledger observation is claimed."}
     return {"status": "matched", "run_id": expected["run_id"],
             "outcome": expected["outcome"],
             "used_for_resource_models": expected.get("used_for_resource_models",
-                                                       expected["source_revision"] == "2eeb9ebf71a980068490abc70602b061ef30b84e")}
+                                                       expected["source_revision"] == CANONICAL_REVISION)}
+
+
+def ledger_identity(capture):
+    return _ledger_identity(_ledger_attempt(capture, json.loads(LEDGER.read_text())))
+
+
+def _ledger_equal(actual, expected, field):
+    # Counts must not accept booleans; native/environment flags must not accept
+    # integers. Float observations are compared exactly as retained, not rounded.
+    if type(actual) is not type(expected) or actual != expected:
+        raise ValueError("reconstructed observations contradict execution ledger: " + field)
+    if isinstance(actual, dict):
+        for key in actual:
+            _ledger_equal(actual[key], expected[key], field + "." + key)
+    elif isinstance(actual, list):
+        for index, (value, declared) in enumerate(zip(actual, expected)):
+            _ledger_equal(value, declared, f"{field}[{index}]")
+
+
+def _reconcile_ledger_counts(expected, completion, summary):
+    inventory = summary["experiment_inventory"]
+    calibration = summary["calibration"]
+    qualification = summary["qualification"]
+    if inventory["errors"]:
+        raise ValueError("historical inventory contradicts execution ledger: " + "; ".join(inventory["errors"]))
+    for field in ("inventory_complete", "matrix_complete"):
+        _ledger_equal(inventory[field], True, field)
+    for field in ("expected_workloads", "expected_cells", "accounted_cells", "attempted_cells"):
+        if field in expected:
+            _ledger_equal(inventory[field], expected[field], field)
+    _ledger_equal(inventory["attempted_cells"], expected["benchmark_cells"], "benchmark_cells")
+    _ledger_equal(inventory["expected_cells"], inventory["attempted_cells"], "completed expected cells")
+    _ledger_equal(inventory["accounted_cells"], inventory["attempted_cells"], "completed accounted cells")
+    _ledger_equal(completion["cells"], inventory["attempted_cells"], "completion cells")
+    _ledger_equal(completion["wall_seconds"], expected["matrix_wall_seconds"], "matrix_wall_seconds")
+
+    status_fields = ("benchmark_status_counts", "reported_status_counts")
+    if not any(field in expected for field in status_fields):
+        raise ValueError("execution ledger lacks historical outcome counts")
+    for field in status_fields:
+        if field in expected:
+            counts = expected[field]
+            if (not isinstance(counts, dict) or any(type(value) is not int or value < 0 for value in counts.values())
+                    or any(status not in OUTCOMES for status in counts)):
+                raise ValueError("invalid execution ledger status counts: " + field)
+            _ledger_equal(summary["status_counts"], counts, field)
+    outcomes = Counter()
+    for status, count in summary["status_counts"].items():
+        outcomes[OUTCOMES[status]] += count
+    _ledger_equal(inventory["outcome_counts"], dict(outcomes), "reconstructed outcome counts")
+    stops = outcomes["timeout"] + outcomes["memory_budget_stop"]
+    admissions = outcomes["admission_failure"]
+    for field, actual in (("outcome_counts", dict(outcomes)), ("resource_stop_cells", stops),
+                          ("admission_failures", admissions)):
+        if field in expected:
+            _ledger_equal(actual, expected[field], field)
+    success_fields = ("successful_native_cells", "reported_successful_native_cells")
+    if not any(field in expected for field in success_fields):
+        raise ValueError("execution ledger lacks historical native compilation successes")
+    for field in success_fields:
+        if field in expected:
+            _ledger_equal(completion["successful_native_cells"], expected[field], field)
+    _ledger_equal(outcomes["successful_compilation"], completion["successful_native_cells"],
+                  "reported native compilation successes")
+
+    calibration_counts = re.fullmatch(r"([0-9]+)/([0-9]+) (?:native compilations passed(?:; .*)?|"
+                                     r"independently validated from .+)", expected["calibration"])
+    if calibration_counts is None:
+        raise ValueError("unqualified historical ledger calibration count interpretation")
+    calibration_successes, calibration_cells = map(int, calibration_counts.groups())
+    _ledger_equal(calibration["cells"], calibration_cells, "calibration attempted count")
+    _ledger_equal(calibration["successful_cells"], calibration_successes, "calibration successful count")
+    _ledger_equal(calibration["passed"], True, "calibration independent integrity")
+    _ledger_equal(qualification["calibration_integrity"], "passed", "calibration qualification")
+
+    return {"outcome_counts": dict(outcomes), "resource_stop_cells": stops, "admission_failures": admissions}
+
+
+def _reconcile_ledger_integrity(expected, capture, manifest, summary, original_summary, observer):
+    qualification = summary["qualification"]
+    outcome_integrity = {
+        "completed-native-experiment-with-explicit-cell-outcomes": True,
+        "completed-native-experiment-with-summary-validation-failure": False,
+        "completed-native-observer-qualification": True,
+    }
+    if expected["outcome"] not in outcome_integrity:
+        raise ValueError("unqualified historical execution ledger outcome")
+    passed = outcome_integrity[expected["outcome"]]
+    _ledger_equal(summary["validation"]["passed"], passed, "independent measurement integrity")
+    _ledger_equal(qualification["measurement_integrity"], "passed" if passed else "failed",
+                  "measurement qualification")
+    _ledger_equal(capture["run"]["conclusion"], "success" if passed else "failure", "workflow conclusion")
+    expected_errors = expected.get("summary_validation_errors", [])
+    if not passed and not expected_errors:
+        raise ValueError("failed historical ledger observation lacks its original observer error")
+    _ledger_equal(original_summary["validation"]["passed"], passed, "original summary integrity")
+    _ledger_equal(original_summary["validation"]["errors"], expected_errors, "original summary errors")
+    for error in expected_errors:
+        if error not in summary["validation"]["errors"]:
+            raise ValueError("execution ledger observer failure was lost during independent validation")
+    if "original_producer_summary_validation" in expected:
+        original = {key: original_summary["validation"][key] for key in ("passed", "errors")}
+        _ledger_equal(original, expected["original_producer_summary_validation"], "original producer summary")
+    if "producer_sha256" in expected:
+        _ledger_equal(manifest["producer_sha256"], expected["producer_sha256"], "historical producer identities")
+    if not passed:
+        _ledger_equal(observer, None, "failed capture observer qualification")
+        _ledger_equal(qualification["performance_model_applicability"],
+                      "withheld_due_to_evidence_validation_errors", "failed capture model exclusion")
+
+    return passed
+
+
+def reconcile_ledger(capture, manifest, completion, summary, original_summary, observer=None, *, ledger=None):
+    """Compare named historical outcomes independently of identity and digests.
+
+    The ledger's benchmark_cells counts retained compiler attempts in these four
+    completed matrices. It does not declare the expected workload inventory:
+    that is derived by inventory.py from the bound hosted workflow contract.
+    Reported outcome counts remain distinct from independently valid evidence.
+    """
+    ledger = json.loads(LEDGER.read_text()) if ledger is None else ledger
+    expected = _ledger_attempt(capture, ledger)
+    binding = _ledger_identity(expected)
+    if expected is None:
+        return binding
+    revision = capture["measurement_revision"]
+    if revision not in contracts.HISTORICAL_WORKFLOWS:
+        raise ValueError("unqualified historical execution ledger observation contract")
+    inventory = summary["experiment_inventory"]
+    calibration = summary["calibration"]
+    qualification = summary["qualification"]
+    interpretations = [
+        "Expected workload/cell counts are absent from the original attempt records; inventory.py derives "
+        "their identities and counts from the applicable hosted workflow and historical producer contract.",
+        "benchmark_cells counts retained compiler attempts, not successful compilations. These named "
+        "completed matrices contain no input-build failures or unattempted cells.",
+        "benchmark_status_counts and reported_status_counts describe the original compiler outcomes. "
+        "Neither establishes independent measurement integrity; validation failures remain failures.",
+        "Resource stops and admission failures have no separate original ledger fields; they are derived "
+        "from the complete status map using the inventory owner's outcome classification.",
+        "The calibration string's leading successful/attempted counts are historical observations; "
+        "independent calibration validation and its configured inventory must also pass.",
+        "live_observer_tests describes a separate workflow test step. Its success does not qualify "
+        "the measurement observer receipts or override summary validation errors.",
+        "used_for_resource_models means inclusion in the canonical performance baseline. Separate "
+        "scenario calculations for final observer qualification do not imply canonical inclusion.",
+    ]
+    counts = _reconcile_ledger_counts(expected, completion, summary)
+    passed = _reconcile_ledger_integrity(expected, capture, manifest, summary, original_summary, observer)
+
+    _ledger_equal(manifest["native_darwin_arm64"], True, "native experiment observation")
+    _ledger_equal(completion["native_environment"], True, "native completion observation")
+    _ledger_equal(summary["native_darwin_arm64"], True, "native summary observation")
+    _ledger_equal(qualification["native_environment"], "recorded_native_darwin_arm64", "native qualification")
+    if manifest.get("architecture") != "arm64" or not str(manifest.get("platform", "")).startswith("macOS-"):
+        raise ValueError("native experiment environment contradicts retained platform/architecture")
+    if "native_environment" in expected:
+        _ledger_equal(manifest["native_darwin_arm64"], expected["native_environment"], "native_environment")
+    else:
+        interpretations.append("native_environment is absent in this failed-repeat ledger entry. Its "
+                               "completed-native outcome supplies the native claim; retained manifest, "
+                               "completion, platform and architecture observations must agree.")
+    canonical = revision == CANONICAL_REVISION
+    if "used_for_resource_models" not in expected and not canonical:
+        raise ValueError("historical repeat lacks explicit exclusion from canonical resource models")
+    _ledger_equal(binding["used_for_resource_models"], canonical, "canonical performance model use")
+    if canonical and not passed:
+        raise ValueError("invalid historical measurements cannot supply canonical resource models")
+    if canonical:
+        interpretations.append("The canonical attempt predates an explicit used_for_resource_models field. "
+                               "Its exact 2eeb9eb identity selects the retained canonical baseline; no repeat inherits it.")
+
+    if "observer_qualification" in expected:
+        if not isinstance(observer, dict) or observer.get("status") != "qualified":
+            raise ValueError("execution ledger requires independently reconstructed observer qualification")
+        mappings = {"cell": "cell", "accepted_timeout_signaling": "group_kill_sent",
+                    "process_exit": "process_exit", "nonterminal_state_sequence": "nonterminal_states",
+                    "nonterminal_rss_bytes": "nonterminal_rss_bytes", "final_members": "final_members",
+                    "cleanup_scan_count": "cleanup_scans", "cleanup_wall_seconds": "cleanup_wall_seconds",
+                    "outer_cleanup_wall_seconds": "outer_cleanup_wall_seconds"}
+        for field, observed in mappings.items():
+            _ledger_equal(observer[observed], expected["observer_qualification"][field], "observer " + field)
+    elif observer is not None:
+        raise ValueError("capture claims observer qualification absent from its historical ledger")
+
+    validations = [row for row in ledger["build_0a_validation"]["historical_results"]
+                   if row.get("measurement_revision") == revision]
+    if len(validations) != 1:
+        raise ValueError("execution ledger lacks unique BUILD.0a historical validation")
+    validation = validations[0]
+    for field, actual in (("status", "passed" if passed else "failed"),
+                          ("matrix_complete", inventory["matrix_complete"]),
+                          ("calibration_successes", calibration["successful_cells"])):
+        _ledger_equal(actual, validation[field], "BUILD.0a " + field)
+    if "validation" in expected:
+        for field, actual in (("status", "passed" if passed else "failed"),
+                              ("measurement_revision", revision),
+                              ("cells_accounted", inventory["accounted_cells"]),
+                              ("calibrations_validated", calibration["successful_cells"]),
+                              ("retained_files_verified", len(capture["retained_file_sha256"])),
+                              ("committed_python_producers_verified", len(manifest["producer_sha256"])),
+                              ("compiler_cli_source_contracts_verified", len(contracts.SOURCE_CONTRACT)),
+                              ("workflow_contract_verified", True)):
+            _ledger_equal(actual, expected["validation"][field], "attempt validation " + field)
+        if (not isinstance(expected["validation"]["observer_qualification"], str)
+                or not expected["validation"]["observer_qualification"].startswith("passed;")
+                or observer is None or observer["status"] != "qualified"):
+            raise ValueError("execution ledger attempt validation contradicts observer qualification")
+        interpretations.append("Attempt validation_revision and verification path/digest identify the original "
+                               "BUILD.0a report, not this recomputation. Its observation counts/status are "
+                               "reconciled; historical report identities are not rewritten or substituted.")
+    interpretations.append("Build, focused CTest and live observer test summaries are retained historical "
+                           "workflow observations. This offline measurement replay does not rerun those tests "
+                           "or reconstruct missing per-test logs from successful job metadata.")
+    binding["reconciliation"] = {
+        "status": "passed", "expected_workloads": inventory["expected_workloads"],
+        "expected_cells": inventory["expected_cells"], "attempted_cells": inventory["attempted_cells"],
+        "reported_status_counts": summary["status_counts"], **counts,
+        "reported_successful_native_cells": completion["successful_native_cells"],
+        "independently_validated_compilation_successes": qualification["compilation_successes"],
+        "calibration_cells": calibration["cells"], "calibration_successes": calibration["successful_cells"],
+        "measurement_integrity": "passed" if passed else "failed", "native_environment": True,
+        "used_for_canonical_resource_models": canonical, "field_interpretations": interpretations,
+    }
+    return binding
 
 
 def provenance_records(directory, capture, contract, retained):
@@ -180,7 +416,9 @@ def observer_qualification(directory, capture, results, contract):
     return {"status": "qualified", "cell": row["id"], "timeout_cells": len(timeouts),
             "cleanup_scans": len(scans), "nonterminal_states": [scan["members"][0]["state"] for scan in scans[:-1]],
             "nonterminal_rss_bytes": [scan["members"][0]["rss_bytes"] for scan in scans[:-1]],
-            "final_members": [], "group_kill_sent": True, "cleanup_wall_seconds": cleanup["wall_seconds"],
+            "final_members": [], "group_kill_sent": True, "process_exit": receipt["returncode"],
+            "cleanup_wall_seconds": cleanup["wall_seconds"],
+            "outer_cleanup_wall_seconds": receipt["cleanup_wall_seconds"],
             "scope": "Raw state scans establish observed drain completion after accepted timeout signaling. "
                      "Zero RSS was not treated as termination. No-resend behavior is established by the pinned "
                      "producer control flow, not a separately retained syscall trace. This does not diagnose the earlier EPERM."}
@@ -261,7 +499,7 @@ def historical(directory, history):
             raise ValueError("invalid producer identity: " + str(name))
         if sha256(history.read(revision, f"{PRODUCER_DIRECTORY}/{name}")) != expected:
             raise ValueError("producer differs from its committed capture source: " + name)
-    contract = contracts.resolve_contract(manifest, history)
+    contract = contracts.resolve_contract(manifest, history, hosted_workflow=workflow)
 
     artifact = capture["artifact"]
     positive_id(artifact["id"], "artifact ID")
@@ -279,7 +517,6 @@ def historical(directory, history):
     positive_id(artifact.get("size_in_bytes"), "artifact archive size")
     if artifact.get("digest") != "sha256:" + str(artifact.get("archive_sha256")):
         raise ValueError("hosted and downloaded artifact digests disagree")
-    ledger = ledger_identity(capture)
     provenance = provenance_records(directory, capture, contract, retained)
 
     summary = summarize.summarize(directory, contract=contract)
@@ -296,6 +533,10 @@ def historical(directory, history):
             or type(completion["successful_native_cells"]) is not int
             or completion["successful_native_cells"] != successes):
         raise ValueError("native environment/success observations contradict manifest/results")
+    observer = observer_qualification(directory, capture, results, contract) if measurement_passed else None
+    original_summary = (read_json(directory, "summary.json")
+                        if revision in contracts.HISTORICAL_WORKFLOWS else None)
+    ledger = reconcile_ledger(capture, manifest, completion, summary, original_summary, observer)
     outcomes = {"native_environment": native, "successful_native_cells": successes,
                 "status_counts": summary["status_counts"],
                 "experiment_inventory": summary.get("experiment_inventory"),
@@ -311,7 +552,8 @@ def historical(directory, history):
             "run": run, "artifact": artifact, "retained_files_verified": len(retained),
             "committed_producers_verified": len(producers),
             "producer_contract": {key: contract[key] for key in
-                                  ("contract_id", "cleanup_required", "committed_source_contract_verified", "source_sha256")},
+                                  ("contract_id", "cleanup_required", "committed_source_contract_verified", "source_sha256",
+                                   "hosted_matrix", "calibration")},
             "limitations": summary["validation"]["limitations"], "execution_ledger": ledger, "api_provenance": provenance,
             "products_not_retained": missing_products,
             "archive_verification": "Declared hosted metadata/digests only; archive bytes are not implicitly fetched or rehashed.",
@@ -319,7 +561,7 @@ def historical(directory, history):
     if not measurement_passed:
         integrity["reason"] = "measurement evidence failed validation: " + json.dumps(summary["validation"]["errors"])
     else:
-        integrity["observer_qualification"] = observer_qualification(directory, capture, results, contract)
+        integrity["observer_qualification"] = observer
     return integrity, observation, outcomes
 
 

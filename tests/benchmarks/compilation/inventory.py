@@ -43,6 +43,15 @@ def _configuration(manifest, contract):
     if not isinstance(configuration, dict) or not required.issubset(configuration):
         missing = required - configuration.keys() if isinstance(configuration, dict) else required
         raise ValueError("recorded configuration omits fields: " + ", ".join(sorted(missing)))
+    hosted = contract.get("hosted_matrix")
+    if hosted is not None:
+        # Explicit hosted selection comes from the historical verifier. A
+        # manifest cannot reduce its own requested matrix and then use that
+        # reduced request as the sole authority for experiment completeness.
+        for origin in ("workflow_values", "producer_defaults"):
+            for field, expected in hosted[origin].items():
+                if configuration.get(field) != expected:
+                    raise ValueError(f"historical workflow configuration differs from {origin}: {field}")
     if not isinstance(configuration["families"], str) or not isinstance(configuration["sizes"], str):
         raise ValueError("recorded families and sizes must use the producer's comma-separated form")
     families = configuration["families"].split(",")
@@ -121,6 +130,12 @@ def _external_inputs(root, configuration, contract, manifest):
             or [item.get("source_optimization") for item in variants] != ["O0", "O2"]
             or len(records) != len(variants)):
         raise ValueError("external workload inventory does not match the component producer variants")
+    hosted = contract.get("hosted_matrix")
+    if hosted is not None:
+        if [item["id"] for item in records] != hosted["external_workloads"]:
+            raise ValueError("external workload selection differs from historical workflow configuration")
+        if report.get("upstream", {}).get("revision") != hosted["external_source_revision"]:
+            raise ValueError("external component source differs from historical workflow configuration")
     report_digest = hashlib.sha256(report_path.read_bytes()).hexdigest()
     for item, variant in zip(records, variants):
         optimization = variant["source_optimization"]
