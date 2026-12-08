@@ -13,7 +13,10 @@ namespace forge::runtime {
             base = addressSpace.findVacant(size, alignment);
         }
 
-        if (!base) {
+        // The block's only row lends every byte, so publication would commit the whole block.
+        // A block that the commit ceiling cannot admit is refused like one without a vacant
+        // range, before its storage is acquired.
+        if (!base || !addressSpace.admitsCommitment(size)) {
             outBlock = nullptr;
             return FORGE_RT_OK;
         }

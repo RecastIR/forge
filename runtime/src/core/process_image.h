@@ -7,6 +7,13 @@
 #include <array>
 
 namespace forge::runtime {
+    // The commit ceiling of a managed occurrence, in guest bytes. It is an enforcement parameter,
+    // not a Windows commit limit. A version 6 image with sections and every version 7 or 8 image
+    // commits less than 2^33 + 4 KiB, because rows lie in headers or in sections whose RVA and
+    // size are 32-bit. The CRT heap budget stays below 64 MiB, and the primary stack and CRT
+    // streams add less than 32 KiB, which leaves almost 8 GiB for process parameters.
+    inline constexpr uint64_t processCommitLimit = uint64_t{1} << 34U;
+
     template <typename T> std::span<const T> tableRows(const T *table, uint64_t count) {
         return {table, static_cast<size_t>(count)};
     }
@@ -31,11 +38,14 @@ namespace forge::runtime {
     // The managed occurrence constructs this image in place. Published descriptors and
     // the execution view borrow its backing, primary stack and instance at stable addresses.
     struct ProcessImage {
-        explicit ProcessImage(const forge_rt_artifact &artifact) : artifact(artifact) {}
+        // The commit ceiling applies before the occurrence's first publication.
+        explicit ProcessImage(const forge_rt_artifact &artifact) : artifact(artifact) {
+            instance.addressSpace.setCommitLimit(processCommitLimit);
+        }
 
         forge_rt_status prepare();
         forge_rt_status reserveImportAddresses(uint64_t size, uint64_t alignment);
-        void reservePrimaryStackSlot();
+        forge_rt_status reservePrimaryStackSlot();
         forge_rt_process_result run() noexcept;
         void retire() noexcept;
 

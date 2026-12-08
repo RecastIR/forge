@@ -301,6 +301,7 @@
   "tests/unit/recovery.cpp": "platform-sensitive",
   "tests/unit/runtime.cpp": "platform-sensitive",
   "tests/unit/runtime_address_space.cpp": "platform-sensitive",
+  "tests/unit/runtime_commitment.cpp": "platform-sensitive",
   "tests/unit/runtime_console_process.cpp": "platform-sensitive",
   "tests/unit/runtime_critical_section.cpp": "platform-sensitive",
   "tests/unit/runtime_dynamic_tls.cpp": "platform-sensitive",

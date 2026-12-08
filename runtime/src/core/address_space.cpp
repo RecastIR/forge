@@ -246,6 +246,11 @@ namespace forge::runtime {
             return base <= maximum && size && size - 1 <= maximum - base ? base : 0;
         }
 
+        // The bytes of this run that the commitment account charges.
+        uint64_t committedSize(const PageRun &run) {
+            return run.state.commitment == Commitment::Committed ? run.last - run.first + 1 : 0;
+        }
+
         // Same-state neighbours of one allocation share a run.
         bool extends(const PageRun &run, uint64_t first, AllocationId allocation, PageState state) {
             return run.allocation == allocation && run.state == state && run.last + 1 == first;
@@ -384,6 +389,17 @@ namespace forge::runtime {
     uint64_t AddressSpace::findVacant(uint64_t size, uint64_t alignment,
                                       uint64_t hint) const noexcept {
         return vacantRange(allocations(), size, alignment, hint);
+    }
+
+    bool AddressSpace::admitsCommitment(uint64_t bytes) const noexcept {
+        // A ceiling lowered below the account admits nothing further. The maximum ceiling still
+        // refuses a charge that the account could not represent.
+        return committedBytes <= ceiling && bytes <= ceiling - committedBytes;
+    }
+
+    void AddressSpace::setCommitLimit(uint64_t limit) noexcept {
+        assert(index.empty() && committedBytes == 0);
+        ceiling = limit;
     }
 
     void AddressSpace::prepareCapacity(PublicationSize additional) {
@@ -567,10 +583,13 @@ namespace forge::runtime {
 
         // No allocation or potentially throwing operation may follow the exclusive claim.
         auto additional = attached ? PublicationSize{} : imageSize(request);
+        uint64_t charge = 0;
 
         if (!attached) {
-            const auto counted =
-                emitInitialRuns(request, [&](const PageRun &) { ++additional.runs; });
+            const auto counted = emitInitialRuns(request, [&](const PageRun &run) {
+                ++additional.runs;
+                charge += committedSize(run);
+            });
 
             if (counted != FORGE_RT_OK) {
                 return counted;
@@ -582,6 +601,16 @@ namespace forge::runtime {
             ++additional.backings;
             ++additional.views;
             ++additional.runs;
+        }
+
+        // The whole stack is committed. Disjoint allocations total at most 2^64 bytes, so only
+        // a charge that the account could not represent fails this addition.
+        const auto stackCharge = stack ? stack->stack.size : 0;
+        const bool representable = charge <= std::numeric_limits<uint64_t>::max() - stackCharge;
+
+        // The budget is checked before any preparation, so a refusal leaves nothing behind.
+        if (!representable || !admitsCommitment(charge + stackCharge)) {
+            return FORGE_RT_RESOURCE_EXHAUSTED;
         }
 
         const auto prepared = prepare(additional);
@@ -604,6 +633,7 @@ namespace forge::runtime {
             publishStack(*stack);
         }
 
+        committedBytes += charge + stackCharge;
         return FORGE_RT_OK;
     }
 
@@ -621,6 +651,11 @@ namespace forge::runtime {
         const auto runs =
             std::ranges::lower_bound(runRecords, allocation->base, {}, &PageRun::first);
         const auto runsEnd = std::ranges::upper_bound(runRecords, last, {}, &PageRun::first);
+
+        for (const auto &run : std::span(runs, runsEnd)) {
+            committedBytes -= committedSize(run);
+        }
+
         runRecords.erase(runs, runsEnd);
 
         if (allocation->facts) {
@@ -672,6 +707,7 @@ namespace forge::runtime {
         viewRecords.clear();
         backingRecords.clear();
         index.clear();
+        committedBytes = 0;
     }
 
     const Allocation *AddressSpace::allocationAt(uint64_t address) const noexcept {
@@ -913,6 +949,10 @@ namespace forge::runtime {
         const auto *first = pageRun(pages.first);
         const auto *last = pageRun(pages.last);
         assert(first && last && first->allocation == id && last->allocation == id);
+
+        // Assignment changes the permissions of committed pages, never their commitment, so the
+        // account is unchanged.
+        assert(state.commitment == Commitment::Committed && !deniedAccess(pages, 0));
 
         // Replace the covered runs, plus a same-state neighbour on either side, with at most
         // three coalesced runs: the kept prefix, the assigned pages and the kept suffix.
