@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """CPU.3c original bounded provenance and failure-independence controls."""
 
+import contextlib
 import copy
+import io
 import json
 from pathlib import Path
 from pathlib import PureWindowsPath
@@ -14,6 +16,13 @@ import unittest
 from unittest.mock import patch
 
 import pilot
+
+
+# Embedded identity from the SHA-verified macOS ARM64 LLVM 23.1.5 archive's
+# lld binary (lld-link is its symlink). This is binary-derived, not retained
+# hosted stdout; the surrounding command records below are synthetic controls.
+EMBEDDED_LLD_VERSION = "LLD 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)"
+EMBEDDED_LLD_SHA256 = "f5969770a63ce52e1626bdecb0bc24c14a862a698fa52e66e35754034aa7294a"
 
 
 def specimen(kind):
@@ -568,6 +577,124 @@ class FailureIndependence(unittest.TestCase):
         self.assertTrue(pilot.validate_independent_receipt(restored, self.provenance, require_complete=True))
 
 
+class ToolVersionIdentity(unittest.TestCase):
+    """Version-format controls never claim execution of the selected binary."""
+
+    @staticmethod
+    def command(name, stdout=None):
+        return {"label": "test-only-version", "argv": ["/test/tools/" + name, "--version"],
+                "stdin": None, "stdout": stdout if stdout is not None else
+                ("LLD 23.1.5\n" if name == "lld-link" else "LLVM version 23.1.5\n"),
+                "stderr": "", "status": "completed", "exit_code": 0, "elapsed_seconds": 0.01}
+
+    def test_previously_supported_exact_identities_remain_valid(self):
+        from applicability import independent_tool_version
+        for name in ("llvm-mc", "lld-link", "opt", "llc"):
+            with self.subTest(tool=name):
+                self.assertEqual(independent_tool_version(name, self.command(name)), "23.1.5")
+        self.assertEqual(independent_tool_version(
+            "lld-link", self.command("lld-link", "LLD 23.1.5 (compatible with GNU linkers)\n")), "23.1.5")
+
+    def test_verified_archive_embedded_lld_identity_is_valid(self):
+        from applicability import INDEPENDENT_LLVM_DISTRIBUTION, independent_tool_version, validate_independent_tool
+        command = self.command("lld-link", EMBEDDED_LLD_VERSION + "\n")
+        self.assertEqual(independent_tool_version("lld-link", command), "23.1.5")
+        validate_independent_tool("lld-link", command, EMBEDDED_LLD_SHA256, INDEPENDENT_LLVM_DISTRIBUTION)
+
+    def test_actual_linux_queries_are_parser_evidence_only(self):
+        from applicability import independent_tool_version
+        investigation = json.loads((pilot.HERE / "evidence/cpu3c3-tool-version-queries.json").read_bytes())
+        queries = investigation["distributions"]["linux"]["queries"]
+        self.assertEqual({row["tool"] for row in queries}, {"llvm-mc", "lld-link", "opt", "llc"})
+        for command in queries:
+            with self.subTest(tool=command["tool"]):
+                self.assertEqual((command["status"], command["exit_code"], command["stderr"]), ("completed", 0, ""))
+                self.assertEqual(independent_tool_version(command["tool"], command), "23.1.5")
+        lld = next(row for row in queries if row["tool"] == "lld-link")
+        self.assertEqual(lld["stdout"], EMBEDDED_LLD_VERSION + "\n")
+
+    def test_retained_run415_assembler_query_format_remains_valid(self):
+        from applicability import independent_tool_version
+        inputs = json.loads((pilot.HERE / "evidence/cpu3c-run415-inputs-a1.json").read_bytes())
+        command = next(row for row in inputs["commands"] if row["label"] == "llvm-version")
+        self.assertEqual(independent_tool_version("llvm-mc", command), "23.1.5")
+
+    def test_unavailable_macos_queries_are_not_successful_version_evidence(self):
+        from applicability import independent_tool_version
+        investigation = json.loads((pilot.HERE / "evidence/cpu3c3-tool-version-queries.json").read_bytes())
+        for command in investigation["distributions"]["macos"]["queries"]:
+            with self.subTest(tool=command["tool"]):
+                self.assertEqual(command["status"], "unavailable")
+                self.assertEqual(command["error"]["errno"], 8)
+                with self.assertRaisesRegex(ValueError, "identity query did not complete"):
+                    independent_tool_version(command["tool"], command)
+
+    def test_release_token_is_exact_with_or_without_repository_metadata(self):
+        from applicability import independent_tool_version
+        for name in ("llvm-mc", "lld-link", "opt", "llc"):
+            original = self.command(name)
+            for version in ("23.1.50", "23.1.4", "24.0.0"):
+                command = dict(original, stdout=original["stdout"].replace("23.1.5", version, 1))
+                with self.subTest(tool=name, version=version), self.assertRaisesRegex(ValueError, "version requires 23.1.5"):
+                    independent_tool_version(name, command)
+        for version in ("23.1.50", "23.1.4", "24.0.0"):
+            with self.subTest(metadata_version=version), self.assertRaisesRegex(ValueError, "version requires 23.1.5"):
+                independent_tool_version("lld-link", self.command(
+                    "lld-link", EMBEDDED_LLD_VERSION.replace("23.1.5", version, 1) + "\n"))
+
+    def test_unrelated_metadata_cannot_supply_the_release(self):
+        from applicability import independent_tool_version
+        for name in ("llvm-mc", "lld-link", "opt", "llc"):
+            prefix = "LLD" if name == "lld-link" else "LLVM version"
+            for stdout in ("Build metadata: 23.1.5\n", "source/release/23.1.5\n",
+                           prefix + " 24.0.0\nBuild metadata: 23.1.5\n"):
+                with self.subTest(tool=name, stdout=stdout), self.assertRaisesRegex(ValueError, "version requires 23.1.5"):
+                    independent_tool_version(name, self.command(name, stdout))
+
+    def test_missing_malformed_and_ambiguous_identity_lines_are_rejected(self):
+        from applicability import independent_tool_version
+        for name in ("llvm-mc", "lld-link", "opt", "llc"):
+            valid = self.command(name)["stdout"]
+            prefix = "LLD" if name == "lld-link" else "LLVM version"
+            for stdout in ("", "Optimized build.\n", prefix + "\n", valid + valid,
+                           valid + prefix + " 24.0.0\n", prefix + " 24.0.0\n" + valid,
+                           valid + prefix + " 24.0.0 unrecognized metadata\n"):
+                with self.subTest(tool=name, stdout=stdout), self.assertRaisesRegex(ValueError, "version requires 23.1.5"):
+                    independent_tool_version(name, self.command(name, stdout))
+        for stdout in (EMBEDDED_LLD_VERSION + "\nLLD 23.1.5\n",
+                       "unrelated header\n" + EMBEDDED_LLD_VERSION + "\n",
+                       "LLD 23.1.5 (compatible with GNU linkers) LLD 24.0.0)",
+                       "LLD 23.1.5 (compatible with GNU linkers; LLD 24.0.0)",
+                       EMBEDDED_LLD_VERSION.replace("https://github.com/llvm/llvm-project", "https://example.invalid/vendor")):
+            with self.subTest(lld_metadata=stdout), self.assertRaisesRegex(ValueError, "version requires 23.1.5"):
+                independent_tool_version("lld-link", self.command("lld-link", stdout))
+
+    def test_successful_query_is_required_even_when_identity_text_matches(self):
+        from applicability import independent_tool_version
+        original = self.command("lld-link", EMBEDDED_LLD_VERSION + "\n")
+        for changes in ({"status": "failed", "exit_code": 9}, {"status": "timeout", "exit_code": None},
+                        {"status": "unavailable", "exit_code": None}, {"exit_code": 9},
+                        {"stdin": "unexpected"}, {"stderr": "query warning"}):
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, "identity query did not complete"):
+                independent_tool_version("lld-link", dict(original, **changes))
+
+    def test_supported_format_does_not_waive_archive_identity(self):
+        from applicability import INDEPENDENT_LLVM_DISTRIBUTION, validate_independent_tool
+        command = self.command("lld-link", EMBEDDED_LLD_VERSION + "\n")
+        for field, value in (("sha256", "0" * 64), ("version", "24.0.0"), ("archive", "unrelated-archive.tar.zst")):
+            distribution = dict(INDEPENDENT_LLVM_DISTRIBUTION, **{field: value})
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "provisioned LLVM distribution differs"):
+                validate_independent_tool("lld-link", command, EMBEDDED_LLD_SHA256, distribution)
+
+    def test_supported_format_does_not_waive_selected_executable(self):
+        from applicability import independent_tool_version
+        original = self.command("lld-link", EMBEDDED_LLD_VERSION + "\n")
+        for argv in (["/test/tools/llvm-mc", "--version"], ["lld-link", "--version"],
+                     ["/test/tools/lld-link", "--help"]):
+            with self.subTest(argv=argv), self.assertRaisesRegex(ValueError, "version command differs"):
+                independent_tool_version("lld-link", dict(original, argv=argv))
+
+
 class NativePrerequisites(unittest.TestCase):
     """Hermetic v3 operations and commands; synthetic streams are controls only."""
 
@@ -655,6 +782,21 @@ class NativePrerequisites(unittest.TestCase):
             value["commands"][1]["stdout"] = version
             with self.subTest(version=version), self.assertRaisesRegex(ValueError, "lld-link version requires"):
                 pilot.validate_input_provenance(value, self.inputs, check_sources=False)
+
+    def test_preparation_accepts_verified_archive_embedded_lld_identity(self):
+        value = copy.deepcopy(self.provenance)
+        value["commands"][1]["stdout"] = EMBEDDED_LLD_VERSION + "\n"
+        value["tool_sha256"]["lld-link"] = EMBEDDED_LLD_SHA256
+        pilot.validate_input_provenance(value, self.inputs, check_sources=False)
+
+    def test_actual_linux_version_formats_do_not_qualify_a_darwin_toolchain(self):
+        investigation = json.loads((pilot.HERE / "evidence/cpu3c3-tool-version-queries.json").read_bytes())
+        linux = investigation["distributions"]["linux"]
+        outputs = {"target-" + row["tool"] + "-version": row["stdout"] for row in linux["queries"]
+                   if row["tool"] in ("opt", "llc")}
+        receipt = self.capture(command_outputs=outputs, distribution=linux["archive_inventory"]["archive_sha256"])
+        self.check_incomplete(receipt, "opt-identity", "incompatible")
+        self.assertIn("provisioned LLVM distribution differs", receipt["target_setup"]["failure"])
 
     def test_v3_preparation_requires_observed_distribution(self):
         value = copy.deepcopy(self.provenance)
@@ -1016,6 +1158,101 @@ class ProducerContractApplicability(unittest.TestCase):
             independent_producer_contract(inputs)
         with self.assertRaisesRegex(pilot.MissingEvidence, "producer contract"):
             pilot.validate_input_provenance(inputs, self.native.inputs, check_sources=False)
+
+
+class FailedPreparationDiagnostics(unittest.TestCase):
+    """Actual capture publication boundaries with synthetic version processes."""
+
+    def setUp(self):
+        self.sources = ProducerContractApplicability("test_later_revision_with_unchanged_contract_sources_is_eligible")
+        self.sources.setUp()
+        self.addCleanup(self.sources.doCleanups)
+        self.directory = self.sources.native.directory
+        self.llvm = self.directory / "preparation-tools"
+        self.llvm.mkdir()
+        for name in ("llvm-mc", "lld-link"):
+            (self.llvm / name).write_bytes(("test-only selected " + name + "; never a native producer").encode())
+        self.capture_count = 0
+
+    def capture(self, versions=None, failed_query=None, archive=None):
+        from applicability import LLVM_ARCHIVE_SHA256
+        self.capture_count += 1
+        output = self.directory / ("failed-preparation-" + str(self.capture_count))
+        args = SimpleNamespace(mode="prepare", output=output, input_directory=None, forge=None, llvm_bin=self.llvm,
+                               expected_revision=self.sources.native.provenance["source_revision"],
+                               allow_dirty=False, inject_failure=None)
+        real_run = subprocess.run
+        streams = {"llvm-mc": "LLVM version 23.1.5\n", "lld-link": EMBEDDED_LLD_VERSION + "\n", **(versions or {})}
+
+        def command(argv, **kwargs):
+            # Source verification uses the real temporary committed Git tree;
+            # only these selected version processes are simulated.
+            if argv[0] == "git":
+                return real_run(argv, **kwargs)
+            name = Path(argv[0]).name
+            self.assertIn(name, streams)
+            self.assertEqual(argv, [str(self.llvm / name), "--version"])
+            failed = name == failed_query
+            return subprocess.CompletedProcess(argv, 9 if failed else 0, streams[name].encode(),
+                                               b"test-only failed version query" if failed else b"")
+
+        with patch.dict(pilot.os.environ, {"FORGE_LLVM_SHA256": archive or LLVM_ARCHIVE_SHA256}), \
+                patch.object(pilot.subprocess, "run", side_effect=command), contextlib.redirect_stdout(io.StringIO()):
+            self.assertFalse(pilot.independent_capture(args))
+        receipt = json.loads((output / "receipt.json").read_bytes())
+        self.assertEqual((receipt["schema"], receipt["mode"], receipt["status"]),
+                         ("forge.cpu3a-pilot.v3", "prepare", "failed"))
+        self.assertEqual(receipt["runs"], {})
+        self.assertNotIn("input_sha256", receipt)
+        self.assertEqual(sorted(path.name for path in output.iterdir()), ["receipt.json"])
+        self.assertEqual(receipt["artifact_sha256"], {})
+        self.assertEqual(receipt["artifact_bytes_before_receipt"], 0)
+        self.assertEqual(receipt["tool_paths"], {name: str(self.llvm / name) for name in ("llvm-mc", "lld-link")})
+        for name, digest in receipt["tool_sha256"].items():
+            self.assertEqual(digest, pilot.sha256((self.llvm / name).read_bytes()))
+        for row in receipt["commands"]:
+            name = Path(row["argv"][0]).name
+            self.assertEqual(row["argv"], [str(self.llvm / name), "--version"])
+            self.assertEqual(row["stdin"], None)
+            self.assertEqual(row["stdout"], streams[name])
+            self.assertGreaterEqual(row["elapsed_seconds"], 0)
+        with self.assertRaisesRegex(ValueError, "input provenance is unavailable"):
+            pilot.validate_input_provenance(receipt, output)
+        return receipt
+
+    def test_invalid_release_retains_both_successful_queries_without_publishing_inputs(self):
+        for name, output in (("llvm-mc", "LLVM version 23.1.4\n"),
+                             ("lld-link", EMBEDDED_LLD_VERSION.replace("23.1.5", "24.0.0", 1) + "\n")):
+            with self.subTest(tool=name):
+                receipt = self.capture(versions={name: output})
+                self.assertEqual([row["label"] for row in receipt["commands"]], ["llvm-version", "lld-link-version"])
+                self.assertEqual({(row["status"], row["exit_code"], row["stderr"]) for row in receipt["commands"]},
+                                 {("completed", 0, "")})
+                self.assertEqual(set(receipt["tool_sha256"]), {"llvm-mc", "lld-link"})
+                self.assertIn(name + " version requires 23.1.5", receipt["failure"])
+
+    def test_failed_query_retains_only_the_actual_attempted_prefix(self):
+        for name, labels in (("llvm-mc", ["llvm-version"]), ("lld-link", ["llvm-version", "lld-link-version"])):
+            with self.subTest(tool=name):
+                receipt = self.capture(failed_query=name)
+                self.assertEqual([row["label"] for row in receipt["commands"]], labels)
+                failed = receipt["commands"][-1]
+                self.assertEqual((failed["status"], failed["exit_code"], failed["stderr"]),
+                                 ("failed", 9, "test-only failed version query"))
+                self.assertEqual(set(receipt["tool_sha256"]), {"llvm-mc", "lld-link"})
+
+    def test_unavailable_linker_keeps_the_already_observed_assembler_identity(self):
+        (self.llvm / "lld-link").unlink()
+        receipt = self.capture()
+        self.assertEqual(set(receipt["tool_sha256"]), {"llvm-mc"})
+        self.assertEqual(receipt["commands"], [])
+        self.assertIn(str(self.llvm / "lld-link"), receipt["failure"])
+
+    def test_wrong_archive_is_retained_as_diagnostics_without_prepared_inputs(self):
+        receipt = self.capture(archive="f" * 64)
+        self.assertEqual(receipt["llvm_distribution"]["sha256"], "f" * 64)
+        self.assertEqual([row["label"] for row in receipt["commands"]], ["llvm-version", "lld-link-version"])
+        self.assertIn("provisioned LLVM distribution differs", receipt["failure"])
 
 
 def load_tests(loader, standard_tests, pattern):

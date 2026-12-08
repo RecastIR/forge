@@ -1128,6 +1128,34 @@ class IndependentContractAcceptanceTests(unittest.TestCase):
             "x86-64.observation.differential-observe-mov-eax",
             "x86-64.observation.differential-observe-shr-dword",
         ])
+        steps = re.findall(r"^      - .*?(?=^      - |^  \S|\Z)", workflow, re.MULTILINE | re.DOTALL)
+
+        def step(identifier):
+            matches = [block for block in steps if f"\n        id: {identifier}\n" in block]
+            self.assertEqual(len(matches), 1)
+            return matches[0]
+
+        diagnostics = [block for block in steps if "name: cpu3c-preparation-diagnostics-" in block]
+        self.assertEqual(len(diagnostics), 1)
+        diagnostic = diagnostics[0]
+        self.assertIn("if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'failure' }}\n", diagnostic)
+        self.assertIn("uses: actions/upload-artifact@v4\n", diagnostic)
+        self.assertIn("path: ${{ runner.temp }}/cpu3c-inputs/receipt.json\n", diagnostic)
+        self.assertNotRegex(diagnostic, r"(?m)^      (?:- |  )id:")
+        self.assertEqual(workflow.count("cpu3c-preparation-diagnostics-"), 1)
+        self.assertLess(workflow.index(step("cpu3c_prepare")), workflow.index(diagnostic))
+        self.assertLess(workflow.index(diagnostic), workflow.index(step("cpu3c_inputs_upload")))
+        self.assertNotIn("continue-on-error:", step("cpu3c_prepare"))
+        for identifier in ("cpu3c_inputs_upload", "cpu3c_target", "cpu3c_control", "cpu3c_target_upload"):
+            with self.subTest(step=identifier):
+                self.assertIn("if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}\n", step(identifier))
+        self.assertIn("cpu3c_inputs_artifact_id: ${{ steps.cpu3c_inputs_upload.outputs.artifact-id }}\n", workflow)
+        self.assertIn("if: ${{ !cancelled() && needs.macos-dev.outputs.cpu3c_inputs_artifact_id != '' }}\n",
+                      step("cpu3c_inputs"))
+        self.assertIn("artifact-ids: ${{ needs.macos-dev.outputs.cpu3c_inputs_artifact_id }}\n", step("cpu3c_inputs"))
+        for identifier in ("cpu3c_reference", "cpu3c_reference_upload"):
+            with self.subTest(step=identifier):
+                self.assertIn("if: ${{ !cancelled() && steps.cpu3c_inputs.outcome == 'success' }}\n", step(identifier))
 
 
 if __name__ == "__main__":

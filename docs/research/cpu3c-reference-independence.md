@@ -22,6 +22,15 @@ Before implementation, integration commit
 binds schema applicability to reviewed producer source identities and makes
 the existing hosted path explicitly require v3; it introduces no new schema.
 
+CPU.3c.3 continues from reviewed `2e53ea617050cf922422372b8e369127352b8916`
+after integration with main `d506ded76d20c8575bbf78373a9eb147659e0770` in
+`52c0496be060472d6a319441e162e6340c15a2ad`. It corrects recognition of the
+actual pinned LLD release format and preserves failed preparation diagnostics.
+The [investigation and validation record](cpu3c-implementation.md#cpu3c3-native-llvm-version-identity-integration)
+separates verified macOS archive facts, actual Linux query results and the
+unavailable original hosted query receipt. Producer-schema applicability and
+instruction qualification scope remain unchanged.
+
 ## Decision and data flow
 
 The existing `pilot.py` now has a bounded `independent` action. Preparation
@@ -188,8 +197,9 @@ for a weaker historical policy.
 The existing `applicability.py` owner recognizes immutable reviewed fingerprints
 of the contract-emitting `pilot.py`. Historical v2 additionally requires one of
 the three reviewed complete eleven-file producer identities for runs 405, 410
-and 415. V3 recognizes the reviewed CPU.3c.1 emitter and this correction's
-emitter. The policy lives beside the existing applicability requirements;
+and 415. V3 recognizes the reviewed CPU.3c.1 and CPU.3c.2 emitters and the
+explicitly reassessed CPU.3c.3 diagnostic emitter. The policy lives beside the
+existing applicability requirements;
 there is no separate evidence registry or validator framework.
 
 Recognition is based on exact source identities, not a commit-date cutoff,
@@ -277,6 +287,17 @@ independently queries `opt` and `llc`. Each query binds the actual executable
 path and content identity consumed by that stage. Exact version checks reject
 an incompatible release even when every claimed digest is recomputed.
 
+CPU.3c.3 recognizes the pinned LLD identity's upstream repository/revision
+suffix, established from the verified archive and corroborated by an actual
+release-tool query. LLD must report one complete `LLD 23.1.5` identity, either
+plain, followed by exactly `(compatible with GNU linkers)`, or followed by
+`(https://github.com/llvm/llvm-project <40-digit lowercase revision>)`.
+The other LLVM tools require their single exact `LLVM version 23.1.5` line
+within the ordinary multiline banner. Additional conflicting or malformed
+identity claims, unrelated metadata, failed queries and nonempty stderr reject.
+The [format investigation](cpu3c-implementation.md#established-format-and-original-hosted-evidence-limitation)
+records which outputs were observed and which native facts remain unavailable.
+
 The existing provisioning identity is the LLVM 23.1.5 macOS ARM64 archive,
 SHA-256 `503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b`,
 exported as `FORGE_LLVM_SHA256`. The native target must also match the tested
@@ -285,6 +306,16 @@ records remain separate; the v3 validator does not assemble a synthetic v1
 profile that substitutes the assembler's reported version for another tool's.
 Installation paths may differ between preparation and execution. Each stage
 must bind its own actual paths, commands and content identities.
+
+Preparation retains selected paths, content hashes and the observed archive
+identity on its receipt before a version query or policy rejection can fail.
+Existing command rows keep raw streams and outcomes. A failed preparation
+receipt is diagnostic only: it cannot stand in for validated `input.json`.
+The existing CI uploads that receipt through a separate failure-only
+diagnostic artifact, with no reference-consumer output. The authoritative
+input artifact and all downstream execution gates still require successful
+input preparation. The original run 440 receipt was not published and cannot
+be reconstructed; the original job log and diagnostic archive remain preserved.
 
 The existing baseline/O2 pipelines remain exact: verified baseline IR versus
 `verify,default<O2>,verify`, with `llc -O=2` for both pilot variants. Substituting

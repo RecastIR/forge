@@ -707,15 +707,25 @@ def independent_command(receipt, label, command, input_text=None):
 def prepare_independent(args, receipt):
     require(args.llvm_bin, "independent preparation requires --llvm-bin")
     llvm, output = args.llvm_bin.resolve(), args.output.resolve()
-    version = independent_command(receipt, "llvm-version", [llvm / "llvm-mc", "--version"])
-    require("LLVM version 23.1.5" in version["stdout"], "independent preparation requires pinned LLVM 23.1.5")
     v3 = receipt.get("schema") == "forge.cpu3a-pilot.v3"
     if v3:
         from applicability import INDEPENDENT_LLVM_DISTRIBUTION, validate_independent_tool
-        linker = independent_command(receipt, "lld-link-version", [llvm / "lld-link", "--version"])
         distribution = {**INDEPENDENT_LLVM_DISTRIBUTION, "sha256": os.environ.get("FORGE_LLVM_SHA256")}
+        # Preserve observed tool identities even when a query or policy check
+        # prevents validated input publication. These are diagnostic facts,
+        # not prepared-input evidence.
+        receipt["llvm_distribution"] = distribution
+        receipt["tool_paths"] = {name: str(llvm / name) for name in ("llvm-mc", "lld-link")}
+        receipt["tool_sha256"] = {}
+        for name, path in receipt["tool_paths"].items():
+            receipt["tool_sha256"][name] = sha256(Path(path).read_bytes())
+    version = independent_command(receipt, "llvm-version", [llvm / "llvm-mc", "--version"])
+    if v3:
+        linker = independent_command(receipt, "lld-link-version", [llvm / "lld-link", "--version"])
         for name, command in (("llvm-mc", version), ("lld-link", linker)):
-            validate_independent_tool(name, command, sha256((llvm / name).read_bytes()), distribution)
+            validate_independent_tool(name, command, receipt["tool_sha256"][name], distribution)
+    else:
+        require("LLVM version 23.1.5" in version["stdout"], "independent preparation requires pinned LLVM 23.1.5")
     assembly = output / "coff.s"
     assembly.write_text(".set COFF, 1\n" + (HERE / "pilot.s").read_text())
     obj = output / "pilot.obj"
@@ -726,7 +736,8 @@ def prepare_independent(args, receipt):
     provenance = {"schema": "forge.cpu3a-input.v3" if v3 else "forge.cpu3a-input.v2", "status": "prepared", "profile": INDEPENDENT_PROFILE,
                   "catalog": catalog(), "catalog_sha256": sha256(canonical(catalog())),
                   "images": {kind: independent_image((output / ("pilot." + kind)).read_bytes(), kind) for kind in ("exe", "dll")},
-                  "tool_sha256": {name: sha256((llvm / name).read_bytes()) for name in ("llvm-mc", "lld-link")},
+                  "tool_sha256": receipt["tool_sha256"] if v3 else
+                                 {name: sha256((llvm / name).read_bytes()) for name in ("llvm-mc", "lld-link")},
                   "artifact_sha256": {path.name: sha256(path.read_bytes()) for path in output.iterdir() if path.is_file()},
                   "llvm_version": version["stdout"], "commands": receipt["commands"], **independent_sources(args.expected_revision, args.allow_dirty)}
     if v3:

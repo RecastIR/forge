@@ -8,7 +8,7 @@ Windows x64 to macOS ARM64 remains the sole target. All changes are test,
 qualification, evidence and documentation changes; production admission,
 instruction semantics and guest-state ownership are unchanged.
 
-**CPU.3c and the CPU.3c.1/CPU.3c.2 validation corrections are implemented and locally
+**CPU.3c and the CPU.3c.1/CPU.3c.2/CPU.3c.3 validation corrections are implemented and locally
 validated; combined hosted acceptance is not met.** Fresh v3 native capture
 has not been established in the local Linux workspace. The follow-up baseline,
 review closure, validation and historical limits are recorded below.
@@ -284,6 +284,198 @@ combined CPU.3b.1 hosted acceptance. Both obligations remain explicit. No new
 runtime resource owner is introduced: source recognition is read-only, existing
 subprocess bounds remain intact, and temporary test repositories use scoped
 cleanup without global Git configuration changes.
+
+## CPU.3c.3 native LLVM version identity integration
+
+### Baseline and closure record
+
+The correction starts from reviewed PR #72 head
+`2e53ea617050cf922422372b8e369127352b8916`. Before implementation, integration
+commit `52c0496be060472d6a319441e162e6340c15a2ad` incorporates main
+`d506ded76d20c8575bbf78373a9eb147659e0770`, including NET.1/NET.1a from PR #71.
+The merge has no conflicts. All 119 networking files, 4,820,088 bytes, match
+that main revision, and its documentation-index entry is preserved.
+CPU.3c.2's producer-to-schema applicability finding is accepted and closed;
+this correction uses its existing explicit fingerprint reassessment.
+
+| Finding | Resolution | Evidence | Status |
+| --- | --- | --- | --- |
+| Actual `lld-link` version identity rejection | Recognize the pinned distribution's complete `LLD 23.1.5 (<upstream repository> <40-digit revision>)` identity while retaining exact release, executable, command, archive and tested-producer checks. Retain failed preparation identities before validation and publish the existing failed receipt as diagnostics only. | Verified macOS archive and executable bytes, matching upstream printing source, four actual Linux release-tool queries, 17 added owner controls, existing downgrade controls and failure-only artifact wiring. | Format integration corrected and applicable local checks pass. Original run 440 raw query/receipt is unavailable; direct current macOS preparation and fresh hosted v3 acceptance remain outstanding. |
+
+The complete [investigation record](guest-instruction-qualification/evidence/cpu3c3-tool-identity-investigation.json)
+binds the archive and member hashes, byte offset of the LLD identity, upstream
+source identities, exact commands, original job and retained diagnostic files.
+The [actual query record](guest-instruction-qualification/evidence/cpu3c3-tool-version-queries.json)
+preserves stdout, stderr, exit status, executable paths and content identities
+for each attempted tool query. These are diagnostic research records; they
+are neither prepared guest inputs nor new instruction-semantic evidence.
+
+### Established format and original hosted evidence limitation
+
+[Run 440, Dev job](https://github.com/RecastIR/forge/actions/runs/48134913060/job/147723436699)
+tested merge `2fca5c243bc34e7be86a17219a1840cbc4f9afe5` for reviewed head
+`2e53ea6`. On Darwin arm64, macOS 26.7.2, the LLVM action verified
+`LLVM-23.1.5-macOS-ARM64.tar.zst` with SHA-256
+`503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b` and passed
+its provisioning queries. CMake selected
+`/Users/runner/work/_temp/forge-llvm/bin/lld-link`. Preparation subsequently
+reported `v3 applicability: lld-link version requires 23.1.5` and exited 1.
+Target captures and validated CPU input publication were skipped.
+
+The original failed `receipt.json` was not published. The existing native
+diagnostic upload completed before preparation; the validated input uploader
+correctly required successful preparation. The retained
+[original diagnostic ZIP](guest-instruction-qualification/evidence/cpu3c3-run440-native-diagnostics-dev-a1.zip)
+contains only native build/test diagnostics. The
+[decoded job log and artifact metadata](guest-instruction-qualification/evidence/cpu3c3-run440-dev-log.zip)
+preserve the original error and ordering. The missing receipt, raw version
+stdout/stderr and that job's actual linker content digest are not reconstructed.
+The reviewed failure path implies that the query had already passed successful
+completion and empty-stderr checks, but this inference is not substituted for
+a retained raw command record.
+
+The investigation downloaded and hashed the exact 870,686,518-byte macOS
+archive. Its `bin/lld-link` is a relative symlink to `lld`, whose executable
+SHA-256 is
+`f5969770a63ce52e1626bdecb0bc24c14a862a698fa52e66e35754034aa7294a`.
+That same digest is already present in the unchanged run 415 input record.
+At byte offset 118,954,556, the Mach-O contains this NUL-terminated identity:
+
+```text
+LLD 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)
+```
+
+The release tag resolves to that exact revision.
+[LLD's version implementation](https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/lld/Common/Version.cpp)
+constructs this release/repository/revision string, and the
+[COFF driver's `--version` handler](https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/lld/COFF/Driver.cpp)
+prints it through `getLLDVersion()`. The old parser rejects this established
+format because its only optional suffix is `(compatible with ...)`.
+This is a legitimate release-format mismatch, supported by the exact
+provisioned distribution and its source; it is not a guessed vendor suffix or
+an observed incompatible release. The original job's missing raw output
+remains an explicit evidence limitation.
+
+The same release's Linux x64 archive was also streamed and fully verified:
+1,198,896,522 bytes, SHA-256
+`c3107384835f788768f614db610e87fba7077f125ca950eb02a78bab0a308065`.
+All four selected Linux tools executed their exact absolute-path `--version`
+commands, exited 0 and produced empty stderr. LLD stdout is the identity above
+followed by a newline. The other tools contain one `LLVM version 23.1.5` line
+within their ordinary LLVM banner; `opt`/`llc` additionally describe the default
+target and host CPU. All actual outputs are retained, and the original run 415
+macOS `llvm-mc` output supplies a separate historical native-format control.
+
+| Tool | Actual version-format evidence | Required parser change |
+| --- | --- | --- |
+| `lld-link` | Exact macOS binary string and source; matching successful Linux query | Accept the observed upstream repository and 40-digit lowercase revision suffix |
+| `llvm-mc` | Successful Linux query and original run 415 macOS query | None; retain the exact standalone LLVM release line |
+| `opt` | Successful Linux query; shared LLVM version printer reviewed | None; retain the exact standalone LLVM release line |
+| `llc` | Successful Linux query; shared LLVM version printer reviewed | None; retain the exact standalone LLVM release line |
+
+These Linux queries establish parser behavior only. Their actual archive
+identity is rejected by the full Darwin native applicability owner. The
+macOS executables are available as inspected bytes, but this workspace is
+Linux x64: all four direct macOS query attempts fail to launch with `OSError`,
+errno 8 (`Exec format error`). They have no process exit status or raw
+stdout/stderr, and the record uses null for those unavailable fields. No
+successful macOS input preparation or native qualification is claimed.
+
+### Correction, diagnostic boundary and producer reassessment
+
+The existing v3 `independent_tool_version()` owns the correction. For LLD it
+matches one complete identity, preserving the reviewed plain and exact GNU linker
+compatibility forms and adding only the evidenced upstream repository/revision form. The
+captured release token must equal `23.1.5`. Additional, duplicate or conflicting
+identity lines reject. The other LLVM tools still require a single exact
+release line within their multiline output; an additional malformed or
+conflicting version line cannot hide behind a valid line. There is no generic
+version substring fallback and no new vendor or repository format.
+
+Preparation now stores its selected executable paths, actual content hashes
+and provisioned distribution identity on the existing receipt before queries
+or validation can fail. The successful provenance reuses those observed
+identities. Existing command capture retains exact arguments, streams, status,
+exit code, timing and errors. Failed preparation cannot write validated
+`input.json`; its diagnostic receipt is rejected by the input owner.
+
+The existing workflow uploads only that failed receipt to
+`cpu3c-preparation-diagnostics-a<attempt>` after a failed, noncancelled
+preparation. This uses `actions/upload-artifact@v4` and the existing seven-day
+diagnostic convention. It has no step ID or job output, and no reference or
+qualification consumer. Validated inputs remain under the original
+success-only artifact and artifact-ID output. Target/control and Windows
+reference gates are unchanged. No failure becomes a success and no hosted job
+or LLVM provisioning behavior changes.
+
+The complete replacement pilot fingerprint is
+`bae048b13c32ecb7e7ad7bd51bc81ae15129d3879e6a70b4a11f950aba3abf0f`.
+It is added through CPU.3c.2's existing explicit producer-contract mechanism;
+the earlier v3 fingerprints `8d8a4159...` and `9982c0fb...` and all three v2
+producer identities remain intact. The full replacement fingerprint is checked
+against the source bytes, including the published commit. Fresh hosted
+acceptance still requires v3. Both digest-consistent downgrade controls remain
+passing. No schema, applicability authority or evidence-validation framework
+is added. An AST review finds changes only in `prepare_independent()` and
+`independent_tool_version()`; execution owner functions remain unchanged.
+
+### Actual validation and preservation
+
+The focused checks ran on Python 3.12.16/Linux x64 with pinned Unicorn 2.1.4.
+Commands are relative to the repository root; reference tests use
+`PYTHONPATH=/workspace/scratch/9d22a12b88c0/cpu3c-python`.
+
+| Check | Actual result |
+| --- | --- |
+| `python3 -B docs/research/guest-instruction-qualification/test_independent_reference.py` | 124 passed, zero skipped, 4.251 s; all 107 prior controls plus 17 focused controls |
+| `python3 -B tests/differential/test_qualification_evidence.py` | 64 passed, zero skipped, 5.690 s; diagnostic wiring assertions included |
+| `python3 -B tests/differential/test_qualification.py` | 74 passed, zero skipped, 14.943 s; observation-contract and baseline-transition controls |
+| `python3 -B tests/differential/test_coverage.py` | 48 passed, zero skipped, 5.822 s |
+| `python3 -B docs/research/guest-instruction-qualification/test_validate_evidence.py` | 27 passed, zero skipped, 14.202 s |
+| `python3 -B docs/research/guest-instruction-qualification/validate_evidence.py` | Full original producer/source replay passed; zero new instruction observations |
+| `python3 -B tests/differential/qualification.py --structural-only --base-ref origin/main --format json` | Passed; all seven active ordinary identities unchanged |
+| Actual release-tool version queries | Four Linux queries completed; four macOS queries unavailable on this host; Linux archive rejected by Darwin applicability |
+| Four changed Python files: Python 3.9 grammar and compilation | Passed |
+| Workflow parsing and preservation | All 16 job identities, allocations, dependencies and outputs preserved; LLVM provisioning action unchanged |
+| Whole-PR `git diff --check origin/main` | Passed |
+| Required `make format-check` / `make lint` | Unavailable, both exit 2: CMake absent (nested 127) / lint preset unprovisioned |
+
+The new negative controls reject `23.1.50`, `23.1.4`, `24.0.0`, a required
+version appearing only in unrelated metadata, missing/ambiguous identities,
+failed queries, incompatible archives and wrong executable bindings. Actual
+retained queries and archive-derived strings are distinguished from synthetic
+mutations. Failed-preparation tests use real temporary committed source
+snapshots and the actual capture publication path; only version processes
+are simulated. Resolver and owner verdicts are not mocked. Failed queries
+retain only their attempted prefix; no assembly, input artifact or reference
+execution is fabricated. These controls add no semantic observations.
+
+All 49 historical evidence/measurement files, 5,576,068 bytes, remain
+byte-identical to both reviewed CPU.3c `c972ba3` and CPU.3c.2 `2e53ea6`.
+This includes all six original CPU.3a receipts and run 415's 1,856 nominal
+scalar observations and original deliberate failure experiment. The existing
+ledger and supplemental validation are also unchanged. The 15 claims,
+96 obligations, seven active ordinary contracts, five architectural fixtures
+and 168 projections per configuration are unchanged. No modified source
+intersects an active ordinary observation scope, so no ordinary-contract
+transition is needed. New diagnostic files do not enter qualification
+associations or upgrade historical evidence.
+
+The original Dev run also reports the unrelated
+`compilation_scalability_summary` timeout. BUILD timeouts and other CI
+behavior are untouched. Final-head hosted status is recorded in PR #72 without
+waiting for that bottleneck. Direct native macOS preparation, fresh v3 native
+capture and CPU.3b.1's combined named-claim acceptance remain outstanding.
+Full native build/CTest/sanitizer execution was not attempted in this Linux
+workspace for this narrow correction.
+
+**Memory and resource safety.** Preparation owns the small identity maps and
+reuses the same recorded hashes in successful provenance. Binary reads and
+version subprocesses remain within the existing capture lifetime and
+45-second command limit. Failure publication exposes only diagnostic JSON;
+it grants no execution input or runtime state. Temporary test repositories
+use scoped cleanup. No compiler/runtime ownership or production semantics
+change, and these controls do not constitute sanitizer evidence.
 
 ## Decisions and implementation
 

@@ -309,6 +309,14 @@ jobs:
           python3 -B docs/research/guest-instruction-qualification/pilot.py independent
           --mode prepare --expected-revision "$GITHUB_SHA"
           --llvm-bin "$("$LLVM_CONFIG" --bindir)" --output "$RUNNER_TEMP/cpu3c-inputs"
+      - name: Preserve failed CPU input preparation diagnostics
+        if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu3c-preparation-diagnostics-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cpu3c-inputs/receipt.json
+          if-no-files-found: warn
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         id: cpu3c_inputs_upload
         if: ${{ !cancelled() && steps.cpu3c_prepare.outcome == 'success' }}

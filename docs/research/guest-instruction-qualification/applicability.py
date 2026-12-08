@@ -202,11 +202,12 @@ _INDEPENDENT_V2_PRODUCERS = {
 # V3 requires the stronger policy regardless of changes in its other verified
 # dependencies. The complete pilot emitter is pinned: an unknown changed pilot
 # needs an explicit applicability review, never a fallback to either version.
-# The first entry is reviewed CPU.3c.1 94b5903; the second is CPU.3c.2's emitter.
+# The entries retain CPU.3c.1 94b5903, CPU.3c.2 and CPU.3c.3's diagnostic emitter.
 # Keeping these anchors outside pilot.py avoids a self-referential file digest.
 _INDEPENDENT_V3_PILOTS = {
     "8d8a4159ef49625be0a6212135d7692b42074a9f6a8dc90d2259ef4e8a923f14",
     "9982c0fb39eed0828570fe1f59c63efd5910b383380411a29d10b83c8a6b5524",
+    "bae048b13c32ecb7e7ad7bd51bc81ae15129d3879e6a70b4a11f950aba3abf0f",
 }
 
 
@@ -263,9 +264,18 @@ def independent_tool_version(name, command):
             command["exit_code"] == 0 and command.get("stdin") is None and
             isinstance(command.get("stdout"), str) and command.get("stderr") == "",
             "v3 applicability: LLVM tool identity query did not complete")
-    pattern = r"^\s*LLD (\S+)(?: \(compatible with [^\n]+\))?\s*$" if name == "lld-link" else r"^\s*LLVM version (\S+)\s*$"
-    versions = re.findall(pattern, command["stdout"], re.MULTILINE)
-    require(versions == [LLVM_VERSION], f"v3 applicability: {name} version requires {LLVM_VERSION}")
+    if name == "lld-link":
+        # The pinned Mach-O contains this upstream repository/revision form.
+        # Match the complete identity so another version cannot hide beside it.
+        pattern = (r"LLD (\S+)(?: \((?:compatible with GNU linkers|"
+                   r"https://github\.com/llvm/llvm-project [0-9a-f]{40})\))?")
+        match = re.fullmatch(pattern, command["stdout"].strip())
+    else:
+        lines = [line.strip() for line in command["stdout"].splitlines()
+                 if re.search(r"\bLLVM[ \t]+version\b", line, re.IGNORECASE)]
+        match = re.fullmatch(r"LLVM version (\S+)", lines[0]) if len(lines) == 1 else None
+    require(match is not None and match.group(1) == LLVM_VERSION,
+            f"v3 applicability: {name} version requires {LLVM_VERSION}")
     return LLVM_VERSION
 
 
