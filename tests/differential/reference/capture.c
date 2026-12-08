@@ -1,8 +1,16 @@
 // Run one console PE. The Wine launcher's Unix status only describes this helper.
+//
+// Exit status: 0 = the fixture's status is in exit.bin; 1 = loader report on stderr
+// (the protocol provider_pair.py interprets); 2 = a Win32 operation of this helper
+// failed; 3 = a capture file could not be read or written; 64 = invalid arguments.
+// Before any nonzero exit the helper writes a `failure` record into its working
+// directory, so a nonzero status without that record did not come from this helper.
 #define WIN32_LEAN_AND_MEAN
 #include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
+
+enum { LOADER_REPORT = 1, OPERATION_FAILURE = 2, CAPTURE_FAILURE = 3, USAGE = 64 };
 
 struct stream {
     HANDLE input;
@@ -11,15 +19,34 @@ struct stream {
     size_t limit;
 };
 
+// Written with Win32 calls only, so it does not depend on the C runtime's streams.
+static void report_failure(const char *category, const char *detail, DWORD code) {
+    char text[512];
+    int length = snprintf(text, sizeof(text), "category=%s code=0x%08lx detail=%s\n", category,
+                          code, detail);
+    if (length < 0 || length >= (int)sizeof(text)) {
+        length = snprintf(text, sizeof(text), "category=%s code=0x%08lx\n", category, code);
+    }
+    HANDLE file =
+        CreateFileW(L"failure", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (file != INVALID_HANDLE_VALUE) {
+        DWORD written;
+        WriteFile(file, text, (DWORD)length, &written, NULL);
+        CloseHandle(file);
+    }
+}
+
 static void win_error(const char *operation) {
     DWORD error = GetLastError();
+    report_failure("operation", operation, error);
     fprintf(stderr, "%s failed (Win32 %lu)\n", operation, error);
-    ExitProcess(1);
+    ExitProcess(OPERATION_FAILURE);
 }
 
 static void capture_error(const char *message, const char *file) {
+    report_failure("capture", message, 0);
     fprintf(stderr, "%s: %s\n", message, file);
-    ExitProcess(1);
+    ExitProcess(CAPTURE_FAILURE);
 }
 
 static HANDLE open_stream(struct stream *stream, SECURITY_ATTRIBUTES *inherit) {
@@ -68,12 +95,15 @@ static void record(const char *filename, const void *data, size_t length) {
     }
 }
 
-static void loader_failure(DWORD status) {
+// `phase` separates CreateProcessW failing (status is its Win32 error) from the
+// fixture exiting before the loader breakpoint (status is its exit code).
+static void loader_failure(const char *phase, DWORD status) {
     const char *category = (status == 0xc0000135 || status == ERROR_MOD_NOT_FOUND)
                                ? "missing Windows runtime dependency"
                                : "Windows loader startup failure";
+    report_failure("loader", phase, status);
     fprintf(stderr, "%s (0x%08lx)\n", category, status);
-    ExitProcess(1);
+    ExitProcess(LOADER_REPORT);
 }
 
 // Wine 8 raises ntdll!DbgBreakPoint after resolving imports and initializing DLLs.
@@ -102,7 +132,7 @@ static void wait_for_loader(PROCESS_INFORMATION *process) {
             }
             break;
         case EXIT_PROCESS_DEBUG_EVENT:
-            loader_failure(event.u.ExitProcess.dwExitCode);
+            loader_failure("exit-before-loader-breakpoint", event.u.ExitProcess.dwExitCode);
             break;
         case EXCEPTION_DEBUG_EVENT: {
             const EXCEPTION_DEBUG_INFO *info = &event.u.Exception;
@@ -136,7 +166,8 @@ static void wait_for_loader(PROCESS_INFORMATION *process) {
 int wmain(int argc, wchar_t **argv) {
     BOOL inherited = argc == 4 && wcscmp(argv[3], L"inherit") == 0;
     if (argc != 3 && !inherited) {
-        return 1;
+        report_failure("usage", "expected: program limit [inherit]", 0);
+        return USAGE;
     }
     // The guest supervisor has already quoted the argv vector as UTF-16LE.
     static wchar_t command[32768];
@@ -177,7 +208,7 @@ int wmain(int argc, wchar_t **argv) {
     PROCESS_INFORMATION process;
     if (!CreateProcessW(argv[1], command, NULL, NULL, TRUE, DEBUG_ONLY_THIS_PROCESS, NULL,
                         L"C:\\work", &startup, &process)) {
-        loader_failure(GetLastError());
+        loader_failure("create-process", GetLastError());
     }
     CloseHandle(startup.hStdInput);
     HANDLE wait_for[3] = {process.hProcess, NULL, NULL};
