@@ -12,8 +12,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(HERE.parents[1]))
 from evidence_revisions import History, MissingHistory, sha256
+from emitted_artifacts import validate_assembly, validate_ir
+from object_relationships import decode_object, legacy_observation, validate_fixture_object
 
 CONFIG_PATH = "docs/research/host-portability/experiments/config.json"
+HISTORICAL_PRODUCER = "1f2f0c7910e61b584a26c38791688e0b7ec7b20a"
+REPLAY_SOURCES = ("validate.py", "object_relationships.py", "emitted_artifacts.py")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 IDS = ("E1.windows-x64", "E1.darwin-arm64", "E2.windows-executable", "E3.windows-memory",
        "E4.windows-abi-native", "E5.three-path-differential")
@@ -57,151 +61,12 @@ def safe_file(folder, relative):
     return target
 
 
-def object_header(raw, target):
-    if target["format"] == "COFF":
-        require(len(raw) >= 20, "truncated COFF header")
-        machine, sections, _, symbols_at, symbols, optional, _ = struct.unpack_from("<HHIIIHH", raw)
-        require(machine == 0x8664 and optional == 0, "not an ordinary Windows x64 COFF object")
-        require(0 < sections < 128 and 20 + sections * 40 <= len(raw), "invalid COFF sections")
-        require(symbols > 0 and symbols_at >= 20 + sections * 40
-                and symbols_at + symbols * 18 + 4 <= len(raw), "invalid COFF symbol range")
-    else:
-        require(len(raw) >= 32, "truncated Mach-O header")
-        magic, cpu, _, kind, commands, size, _, _ = struct.unpack_from("<8I", raw)
-        require(magic == 0xfeedfacf and cpu == 0x0100000c and kind == 1,
-                "not an ARM64 Mach-O relocatable object")
-        require(0 < commands < 128 and 32 + size <= len(raw), "invalid Mach-O load commands")
-
-
-def bounded(raw, offset, size, label):
-    require(0 <= offset <= len(raw) and 0 <= size <= len(raw) - offset, f"invalid {label} byte range")
-    return raw[offset:offset + size]
-
-
-def fixed_name(raw, offset, width):
-    return bounded(raw, offset, width, "fixed name").split(b"\0", 1)[0].decode("ascii")
-
-
-def string_name(raw, offset, limit):
-    require(0 <= offset < limit <= len(raw), "invalid string-table offset")
-    end = raw.find(b"\0", offset, limit)
-    require(end >= 0, "unterminated string-table name")
-    return raw[offset:end].decode("ascii")
-
-
-def coff_tables(raw):
-    _, section_count, _, symbol_offset, symbol_count, _, _ = struct.unpack_from("<HHIIIHH", raw)
-    require(symbol_count < 512, "unexpectedly large synthetic COFF symbol table")
-    strings = symbol_offset + 18 * symbol_count
-    string_size = struct.unpack_from("<I", raw, strings)[0]
-    require(string_size >= 4, "truncated COFF string table")
-    bounded(raw, strings, string_size, "COFF string table")
-    string_limit = strings + string_size
-
-    symbols = []
-    primary_indices = set()
-    index = 0
-    while index < symbol_count:
-        require(len(symbols) < 128, "unexpectedly many COFF symbols")
-        offset = symbol_offset + index * 18
-        name = bounded(raw, offset, 8, "COFF symbol name")
-        if name[:4] == b"\0" * 4:
-            displacement = struct.unpack_from("<I", name, 4)[0]
-            require(4 <= displacement < string_size, "invalid COFF long-symbol offset")
-            decoded = string_name(raw, strings + displacement, string_limit)
-        else:
-            decoded = name.split(b"\0", 1)[0].decode("ascii")
-        auxiliary = raw[offset + 17]
-        require(index + 1 + auxiliary <= symbol_count, "truncated COFF auxiliary symbols")
-        primary_indices.add(index)
-        symbols.append({"name": decoded})
-        index += 1 + auxiliary
-
-    sections = []
-    for index in range(section_count):
-        offset = 20 + 40 * index
-        name = fixed_name(raw, offset, 8)
-        if name.startswith("/"):
-            require(name[1:].isdigit(), "invalid COFF long-section name")
-            displacement = int(name[1:])
-            require(4 <= displacement < string_size, "invalid COFF long-section offset")
-            name = string_name(raw, strings + displacement, string_limit)
-        size, contents, relocations = struct.unpack_from("<III", raw, offset + 16)
-        count = struct.unpack_from("<H", raw, offset + 32)[0]
-        flags = struct.unpack_from("<I", raw, offset + 36)[0]
-        require(not flags & 0x01000000 and count < 128, "unsupported COFF relocation overflow")
-        if size:
-            bounded(raw, contents, size, "COFF section contents")
-        bounded(raw, relocations, count * 10, "COFF relocations")
-        records = []
-        for item in range(count):
-            position, symbol, kind = struct.unpack_from("<IIH", raw, relocations + item * 10)
-            require(position < size and symbol in primary_indices, "invalid COFF relocation reference")
-            records.append({"offset": position, "type": kind})
-        sections.append({"name": name, "size": size, "relocations": records})
-    return {"llvm_binary_type": 5, "sections": sections, "symbols": symbols}
-
-
-def macho_tables(raw):
-    _, _, _, _, command_count, command_size, _, _ = struct.unpack_from("<8I", raw)
-    limit = 32 + command_size
-    cursor = 32
-    sections = []
-    relocation_symbols = []
-    symbol_table = None
-    for _ in range(command_count):
-        require(cursor + 8 <= limit, "truncated Mach-O load command")
-        kind, size = struct.unpack_from("<II", raw, cursor)
-        require(size >= 8 and size % 8 == 0 and size <= limit - cursor, "invalid Mach-O command size")
-        if kind == 0x19:  # LC_SEGMENT_64
-            require(size >= 72, "truncated Mach-O segment")
-            count = struct.unpack_from("<I", raw, cursor + 64)[0]
-            require(count < 128 and size == 72 + 80 * count, "invalid Mach-O section inventory")
-            for index in range(count):
-                require(len(sections) < 128, "unexpectedly many Mach-O sections")
-                offset = cursor + 72 + 80 * index
-                name = fixed_name(raw, offset, 16)
-                extent = struct.unpack_from("<Q", raw, offset + 40)[0]
-                contents, _, relocations, relocation_count, flags = struct.unpack_from("<5I", raw, offset + 48)
-                require((flags & 0xff) in (0, 0x0b), "fixture expects regular or coalesced Mach-O section storage")
-                bounded(raw, contents, extent, "Mach-O section contents")
-                require(relocation_count < 128, "unexpectedly many Mach-O relocations")
-                bounded(raw, relocations, 8 * relocation_count, "Mach-O relocations")
-                records = []
-                for item in range(relocation_count):
-                    position, info = struct.unpack_from("<II", raw, relocations + 8 * item)
-                    require(not position & 0x80000000, "scattered Mach-O relocation is outside this fixture")
-                    width = 1 << ((info >> 25) & 3)
-                    require(position <= extent and width <= extent - position, "invalid Mach-O relocation offset")
-                    records.append({"offset": position, "type": info >> 28})
-                    relocation_symbols.append((bool((info >> 27) & 1), info & 0x00ffffff))
-                sections.append({"name": name, "size": extent, "relocations": records})
-        elif kind == 2:  # LC_SYMTAB
-            require(size == 24 and symbol_table is None, "invalid or duplicate Mach-O symbol command")
-            symbol_table = struct.unpack_from("<4I", raw, cursor + 8)
-        cursor += size
-    require(cursor == limit and symbol_table is not None, "incomplete Mach-O command inventory")
-    symbol_offset, symbol_count, strings, string_size = symbol_table
-    require(0 < symbol_count < 128 and string_size > 0, "invalid Mach-O symbol/string count")
-    bounded(raw, symbol_offset, 16 * symbol_count, "Mach-O symbols")
-    bounded(raw, strings, string_size, "Mach-O strings")
-    symbols = []
-    for index in range(symbol_count):
-        displacement, symbol_type, section, _, _ = struct.unpack_from("<IBBHQ", raw, symbol_offset + 16 * index)
-        require(displacement < string_size, "invalid Mach-O symbol name offset")
-        require((symbol_type & 0x0e) != 0x0e or 1 <= section <= len(sections), "invalid Mach-O symbol section")
-        symbols.append({"name": string_name(raw, strings + displacement, strings + string_size)})
-    for external, index in relocation_symbols:
-        require(index < symbol_count if external else index <= len(sections), "invalid Mach-O relocation symbol")
-    return {"llvm_binary_type": 12, "sections": sections, "symbols": symbols}
-
-
 def decoded_object(raw, target):
-    object_header(raw, target)
-    return coff_tables(raw) if target["format"] == "COFF" else macho_tables(raw)
+    """Preserve the original inspector/receipt projection without losing replay facts."""
+    return legacy_observation(decode_object(raw, target))
 
 
-def validate_observation(row, target, config, folder, receipt):
+def validate_observation(row, target, config, folder, receipt, fixture):
     commands = row["commands"]
     require(len(commands) == 1, "cross-compilation requires one bounded child")
     command = commands[0]
@@ -244,28 +109,42 @@ def validate_observation(row, target, config, folder, receipt):
     require(set(row["artifacts"]) == {f"{prefix}/module.{suffix}" for suffix in ("ll", "s", "object")},
             "incomplete or unexpected artifact inventory")
     ir = safe_file(folder, f"{prefix}/module.ll").read_text()
-    require('target triple = "' + target["triple"] + '"' in ir, "target not bound in emitted IR")
-    require(observation["data_layout"] and 'target datalayout = "' + observation["data_layout"] + '"' in ir,
-            "data layout not bound in emitted IR")
+    ir_properties = validate_ir(fixture, ir, target["triple"], observation["data_layout"])
     assembly = safe_file(folder, f"{prefix}/module.s").read_text()
-    for name in target["required_symbols"]:
-        require(name in assembly, "required boundary absent from native assembly")
+    assembly_properties = validate_assembly(assembly, target["triple"])
     details = observation["object"]
-    independently_decoded = decoded_object(safe_file(folder, f"{prefix}/module.object").read_bytes(), target)
-    require(details == independently_decoded, "LLVM object observations differ from independently decoded artifact")
+    decoded = decode_object(safe_file(folder, f"{prefix}/module.object").read_bytes(), target)
+    require(details == legacy_observation(decoded),
+            "LLVM object observations differ from independently decoded artifact")
+    object_relationships = validate_fixture_object(decoded, target)
     require(details["llvm_binary_type"] == (5 if target["format"] == "COFF" else 12), "LLVM object format mismatch")
     require(set(target["required_symbols"]).issubset(item["name"] for item in details["symbols"]),
             "required object symbol absent")
     require(set(target["required_sections"]).issubset(item["name"] for item in details["sections"]),
             "required object section absent")
     require(any(item["relocations"] for item in details["sections"]), "missing relocation observations")
+    return {"experiment": target["id"], "status": "validated",
+            "ir": ir_properties, "assembly": assembly_properties, "object": object_relationships,
+            "cross_artifact_consistency": {
+                "method": "Each artifact is independently checked against the same historical fixture contract",
+                "shared_properties": ["function and external identity", "global definitions and initializer",
+                                      "global pointer target", "mutable global read/write references",
+                                      "requested native unwind representation"],
+                "assembly_only": ["argument registers and stack offsets", "register preservation",
+                                  "stack allocation and restoration", "instruction ordering"],
+                "native_machine_code_equivalence": False}}
 
 
 def validate(folder, producer, history):
     producer = history.commit(producer)
+    require(producer == HISTORICAL_PRODUCER,
+            "this replay contract covers only the original HOST.0 LLVM 19.1.7 producer; "
+            "future producers require a separately reviewed fixture contract")
     config = read_json(history.read(producer, CONFIG_PATH))
     validate_config(config)
-    receipt = read_json(safe_file(folder, "receipt.json").read_bytes())
+    fixture = history.read(producer, config["input"]).decode("utf-8")
+    receipt_bytes = safe_file(folder, "receipt.json").read_bytes()
+    receipt = read_json(receipt_bytes)
     require(receipt["schema"] == "forge.host0.mechanism-capture.v1", "unknown receipt schema")
     require(receipt["producer"] == producer, "receipt does not belong to requested producer")
     require(receipt["baseline"] == config["baseline"] and history.is_ancestor(config["baseline"], producer),
@@ -286,6 +165,7 @@ def validate(folder, producer, history):
     require(len(actual) == len(expected) and {row["id"] for row in actual} == set(expected),
             "missing, duplicate or unexpected experiment")
     recorded = {"receipt.json"}
+    reconstructed = []
     for row in actual:
         target = expected[row["id"]]
         for path, digest in row["artifacts"].items():
@@ -298,14 +178,31 @@ def validate(folder, producer, history):
                     and row["commands"] == [] and row["artifacts"] == {} and "observation" not in row,
                     "unexecuted native experiment promoted or misrepresented")
         else:
-            validate_observation(row, target, config, folder, receipt)
+            replay = validate_observation(row, target, config, folder, receipt, fixture)
+            if replay is not None:
+                reconstructed.append(replay)
     files = {str(path.relative_to(folder)) for path in folder.rglob("*") if path.is_file()}
     require(files == recorded, "unrecorded capture artifact")
     return {"integrity": "valid", "producer": producer,
             "cross_compiled": [row["id"] for row in actual if row["status"] == "cross_compiled"],
             "failed": [row["id"] for row in actual if row["status"] == "failed"],
             "not_run": [row["id"] for row in actual if row["status"] == "not_run"],
-            "native_target_qualified": False, "forge_integration_qualified": False}
+            "native_target_qualified": False, "forge_integration_qualified": False,
+            "replay_validation": {
+                "schema": "forge.host0.historical-replay.v1",
+                "contract": "HOST0-LLVM19-CAPI-1/fixture-relationships-v1",
+                "historical_observation_schema": receipt["schema"],
+                "capture_receipt_sha256": sha256(receipt_bytes),
+                "fixture_sha256": sha256(fixture.encode("utf-8")),
+                "verifier_sources": {
+                    **{str((HERE / name).relative_to(ROOT)): sha256((HERE / name).read_bytes())
+                       for name in REPLAY_SOURCES},
+                    "docs/research/evidence_revisions.py": sha256((HERE.parents[1] / "evidence_revisions.py").read_bytes())},
+                "experiments": reconstructed,
+                "limitations": ["Static reconstruction from retained artifacts, not new experimental execution",
+                                "No native machine-code equivalence, linking, execution or ABI qualification",
+                                "Exact historical LLVM 19.1.7 fixture; not a general object/IR/assembly verifier",
+                                "No Forge integration, guest instruction or LLVM 23.1.5 qualification"]}}
 
 
 if __name__ == "__main__":
