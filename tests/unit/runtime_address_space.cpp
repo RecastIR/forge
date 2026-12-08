@@ -1,5 +1,6 @@
 #include "../../runtime/src/compat/process_state.h"
 #include "../../runtime/src/core/process_image.h"
+#include "../support/address_space_test_access.h"
 #include <forge/msvcrt_process.h>
 #include <forge/process.h>
 
@@ -14,20 +15,6 @@
 #include <unistd.h>
 #include <utility>
 #include <vector>
-
-// The address space befriends this type, and only this test defines it. It reaches identity
-// exhaustion without a production operation that sets the counter.
-namespace forge::runtime {
-    struct AddressSpaceTestAccess {
-        static void leaveIdentities(AddressSpace &space, uint64_t remaining) {
-            space.lastIdentity = std::numeric_limits<uint64_t>::max() - remaining;
-        }
-
-        static void leaveBackingIdentities(AddressSpace &space, uint64_t remaining) {
-            space.lastBacking = std::numeric_limits<uint64_t>::max() - remaining;
-        }
-    };
-} // namespace forge::runtime
 
 namespace {
     using namespace forge::runtime;
@@ -92,7 +79,7 @@ namespace {
 
     bool sameRecord(const Allocation &left, const Allocation &right) {
         return left.base == right.base && left.size == right.size && left.image == right.image &&
-               left.stackOwner == right.stackOwner && left.protections == right.protections &&
+               left.stackOwner == right.stackOwner && left.facts == right.facts &&
                left.id == right.id && left.kind == right.kind && left.owner == right.owner &&
                left.release == right.release;
     }
@@ -244,7 +231,7 @@ namespace {
 
         for (const auto *image : images) {
             const auto &record = recordAt(active, image->base);
-            REQUIRE(record.image == image && !record.stackOwner && !record.protections);
+            REQUIRE(record.image == image && !record.stackOwner && !record.facts);
             REQUIRE(classified(record, AllocationKind::ExternalStorage, AllocationOwner::Host,
                                ReleaseRule::Detach));
         }

@@ -19,6 +19,7 @@ void testRuntimeWrite();
 void testRuntimeStartupInfo();
 void testRuntimePageProtection();
 void testRuntimeMemoryQuery();
+void testRuntimePageState();
 void testRuntimeMathError();
 void testRuntimeCriticalSection();
 void testRuntimeDynamicTls();
@@ -215,6 +216,7 @@ int main() {
     testRuntimeStartupInfo();
     testRuntimePageProtection();
     testRuntimeMemoryQuery();
+    testRuntimePageState();
     testRuntimeMathError();
     testRuntimeCriticalSection();
     testRuntimeDynamicTls();

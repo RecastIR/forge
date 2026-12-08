@@ -176,7 +176,7 @@ namespace forge::runtime {
                 {address.value + first, middle - first, bytes.data() + first},
                 {address.value + last, end - last, bytes.data() + last},
             }};
-            return withInstance(call.instance, [&](const auto &owner) {
+            return withInstance(call.instance, [&](auto &owner) {
                 const auto status =
                     prepareGuestWrites(owner, owner.threads.at(call.thread), writes, call.fault);
                 if (status == FORGE_RT_OK) {

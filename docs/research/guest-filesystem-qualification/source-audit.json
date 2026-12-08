@@ -1,0 +1,32 @@
+{
+  "schema": "forge-fs-source-audit-v1",
+  "audited_revision": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+  "io1a_merge_revision": "2f27727a35f56a1d9977e38c3af7a4a58bffe594",
+  "io1a_review_head": "3efe5e9267f9e5207387f4faa869dd0e9e51936e",
+  "scope": "source inspection only; no execution qualification",
+  "files": {
+    "compiler/src/output/publication.cpp": "3fbaa3db2a440fef515ee58e6c1614b7f6e01b5963c6ebf98408d086eda8432f",
+    "compiler/src/pe/dependencies.cpp": "539621d5019c543324641ee4743c90caa338c3f7afa928b3fa5c9d5da4cfd930",
+    "compiler/src/pe/input.cpp": "45f617d3c34c7cdde462e899381c35b1a8e993844dc6ea000249a414df4559a3",
+    "compiler/src/pe/input.h": "92aef19d3ceef56a2b40872295f0595a3a7745639c6c0462aefe0ed2fe8bce23",
+    "docs/guest-memory-architecture.md": "60689064d5c93288450b4ea8e577fc9747e7954deb6a566b4b7dbbdd931a4a4b",
+    "docs/research/concurrent-guest-execution-research.md": "d880c155a8aa4c9456824bead30ab750b45be69ed162684f9ba6c439dc47c81c",
+    "docs/runtime-architecture.md": "3a7e147a22a4fa1f00dea64dda6b41549b709871d36619c2be061a2b5d0a58c9",
+    "runtime/include/forge/service_memory.h": "ac03f079b8253bf0c8e146616a47b43641dac080176108c77c6660c5efd33384",
+    "runtime/include/forge/service_signature.h": "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1",
+    "runtime/src/compat/crt/standard_streams.cpp": "fe6965c7de40cbf370a58ea94e811310026e0a9a22b4394f37d0194e245a281b",
+    "runtime/src/compat/crt/standard_streams.h": "1abbce9ed1b7c6b6b67eab7bd1a0dfaab0397b59a2499e6180dfc6a0b5a6585e",
+    "runtime/src/compat/process_state.h": "b70e46f3dd8bd012b9a917ef981cdf2f7e1490fe74f3920406d39c497048b9f4",
+    "runtime/src/compat/win32/console.cpp": "76ab543dffa2cfe4fba7d517be8b066b42201e6c3a71400f506c6f2b36d5afaf",
+    "runtime/src/compat/win32/standard_handles.cpp": "201e3cb043ef66aac3e1538312c09a6af8cb8a94e1ea7b31de2ddfcc191dbeaa",
+    "runtime/src/core/address_space.h": "1735b73cd9f810c576d4a12becebffe3877b38612e103b47aa792269aedea6af",
+    "runtime/src/core/guest_memory.cpp": "45de0c98e420cddf16572a5e821c4818c13cb5d5a53f933e7592247fd3d726e9",
+    "runtime/src/managed_process.cpp": "531edcc5cb3aa69571ef7e6bd8e5dec0680955bb7ce28e9275635c12c875e863",
+    "runtime/src/platform/darwin/io.cpp": "a6942e74b0358eb2b9e00bf465066ae909249761e39d856d34bdd7bf6b1b580b",
+    "runtime/src/startup.cpp": "9c03bd372a7b482cf9687940c6c63d598fe63f21af64f69aa0a41f7e43e40d87",
+    "tests/unit/runtime_console_process.cpp": "a278d2b4c00f5daca9f038e1c0ffe21c10b844abe9c3a88572ef82a852bc615c",
+    "tests/unit/runtime_process.cpp": "5aec10e2e72cf8bd39f54b7311da6ececf9aded756b7f8b6099bcef19e87d7f9",
+    "tests/unit/runtime_process_admission.cpp": "f5467ef9301b49df86b8d03080cfc2d22e7fd8f5ef5ebeaedb027fb66b931541",
+    "tests/unit/runtime_write.cpp": "d595b5d39c339769ec404cd193213a4bed45177d4e5a61246e721bf51c9c0be4"
+  }
+}

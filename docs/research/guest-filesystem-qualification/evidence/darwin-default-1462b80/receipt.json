@@ -1,0 +1,482 @@
+{
+  "schema": "forge-fs-capture-v1",
+  "kind": "native",
+  "platform": "darwin",
+  "profile": "darwin-apfs-default",
+  "status": "passed",
+  "started_utc": "2026-12-08T00:17:30Z",
+  "expected_source_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+  "identity": {
+    "audited_baseline": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+    "committed_source": true,
+    "source_files": {
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+      "docs/research/guest-filesystem-qualification/capture/main.go": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+      "docs/research/guest-filesystem-qualification/posix.cpp": "f9ab78d92c75ea64a5008cf03928d8834f644eb21726502b58521bcc246391c0",
+      "docs/research/guest-filesystem-qualification/revision.py": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+      "docs/research/guest-filesystem-qualification/validate.py": "e9f036c63c1f478021162a4a5491f80b498a01d48c41994296ee6c6e33414a69"
+    },
+    "source_revision": "1462b8028bf65d3974fb23c1f60a63d743751041"
+  },
+  "host": {
+    "architecture": "arm64",
+    "go": "go1.26.5",
+    "os": "darwin",
+    "sdk_path": "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk"
+  },
+  "hosted": {
+    "GITHUB_JOB": "macos-presets",
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "47951659707",
+    "GITHUB_SHA": "4593fbdbd8d7557884fe376334a87ff0e4c33b43",
+    "ImageOS": "macos26",
+    "ImageVersion": "20261130.0538.1",
+    "RUNNER_ARCH": "ARM64",
+    "RUNNER_OS": "macOS"
+  },
+  "commands": [
+    {
+      "stage": "darwin-os",
+      "argv": [
+        "sw_vers"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.2\nBuildVersion:\t\t25G332\n",
+      "stderr": ""
+    },
+    {
+      "stage": "darwin-sdk",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "26.5\n",
+      "stderr": ""
+    },
+    {
+      "stage": "darwin-sdk-path",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk\n",
+      "stderr": ""
+    },
+    {
+      "stage": "source-identity",
+      "argv": [
+        "python3",
+        "/Users/runner/work/_temp/fs1-source/docs/research/guest-filesystem-qualification/revision.py",
+        "--expected-revision",
+        "1462b8028bf65d3974fb23c1f60a63d743751041",
+        "--kind",
+        "native",
+        "--platform",
+        "darwin"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\"audited_baseline\": \"34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f\", \"committed_source\": true, \"source_files\": {\"docs/research/evidence_revisions.py\": \"8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9\", \"docs/research/guest-filesystem-qualification/capture/main.go\": \"599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91\", \"docs/research/guest-filesystem-qualification/posix.cpp\": \"f9ab78d92c75ea64a5008cf03928d8834f644eb21726502b58521bcc246391c0\", \"docs/research/guest-filesystem-qualification/revision.py\": \"90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6\", \"docs/research/guest-filesystem-qualification/validate.py\": \"e9f036c63c1f478021162a4a5491f80b498a01d48c41994296ee6c6e33414a69\"}, \"source_revision\": \"1462b8028bf65d3974fb23c1f60a63d743751041\"}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "toolchain",
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+        "--version"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": ""
+    },
+    {
+      "stage": "compile",
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wconversion",
+        "-O2",
+        "/Users/runner/work/_temp/fs1-source/docs/research/guest-filesystem-qualification/posix.cpp",
+        "-o",
+        "/Users/runner/work/_temp/fs1-native/default/fs-probe",
+        "-isysroot",
+        "/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 120,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "stage": "execute",
+      "argv": [
+        "/Users/runner/work/_temp/fs1-native/default/fs-probe",
+        "/Users/runner/work/_temp"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 60,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\"schema\":\"forge-fs-native-v1\",\"platform\":\"darwin\",\"environment\":{\"os\":\"Darwin\",\"release\":\"25.6.0\",\"version\":\"Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE\",\"architecture\":\"arm64\",\"compiler\":\"Apple LLVM 21.0.0 (clang-2100.1.1.101)\",\"sizeof_off_t\":8,\"filesystem\":\"apfs\",\"filesystem_flags\":76582912,\"mount_point\":\"/System/Volumes/Data\",\"errno_constants\":{\"EEXIST\":17,\"ENOENT\":2,\"ELOOP\":62,\"EWOULDBLOCK\":35,\"EFBIG\":27}},\"scenarios\":[{\"id\":\"FS-Q01\",\"observations\":{\"exclusive_existing\":{\"return\":-1,\"error\":17},\"missing_existing\":{\"return\":-1,\"error\":2},\"size_before\":6,\"nondestructive_open\":{\"return\":5,\"error\":null},\"size_after_open\":6,\"truncate\":{\"return\":0,\"error\":null},\"size_after_truncate\":0,\"created\":{\"return\":6,\"error\":null},\"unpublished_close\":{\"return\":0,\"error\":null},\"created_name_survives\":true}},{\"id\":\"FS-Q02\",\"observations\":{\"original_read\":{\"return\":1,\"error\":null},\"duplicate_read\":{\"return\":1,\"error\":null},\"independent_read\":{\"return\":1,\"error\":null},\"original_hex\":\"61\",\"duplicate_hex\":\"62\",\"independent_hex\":\"61\",\"original_position\":2,\"duplicate_position\":2,\"independent_position\":1,\"original_append\":true,\"duplicate_append\":true,\"independent_append\":false,\"original_close\":{\"return\":0,\"error\":null},\"duplicate_after_close\":{\"return\":1,\"error\":null},\"duplicate_after_close_hex\":\"63\"}},{\"id\":\"FS-Q04\",\"observations\":{\"original_identity\":{\"device\":\"16777230\",\"inode\":\"3129797\",\"links\":1},\"hardlink_identity\":{\"device\":\"16777230\",\"inode\":\"3129797\",\"links\":2},\"renamed_identity\":{\"device\":\"16777230\",\"inode\":\"3129797\",\"links\":2},\"replacement_identity\":{\"device\":\"16777230\",\"inode\":\"3129800\",\"links\":1},\"old_after_replace_hex\":\"6f6c64\",\"replacement_hex\":\"6e6577\",\"unlinked_identity\":{\"device\":\"16777230\",\"inode\":\"3129797\",\"links\":0},\"old_after_unlink_hex\":\"6f6c64\",\"recreated_identity\":{\"device\":\"16777230\",\"inode\":\"3129801\",\"links\":1},\"recreated_hex\":\"7265626f726e\"}},{\"id\":\"FS-Q05\",\"observations\":{\"case_original_identity\":{\"device\":\"16777230\",\"inode\":\"3129802\",\"links\":1},\"case_lookup\":{\"return\":5,\"error\":null},\"case_lookup_identity\":{\"device\":\"16777230\",\"inode\":\"3129802\",\"links\":1},\"case_create\":{\"return\":-1,\"error\":17},\"case_second_identity\":null,\"unicode_original_identity\":{\"device\":\"16777230\",\"inode\":\"3129803\",\"links\":1},\"unicode_lookup\":{\"return\":5,\"error\":null},\"unicode_lookup_identity\":{\"device\":\"16777230\",\"inode\":\"3129803\",\"links\":1},\"unicode_create\":{\"return\":-1,\"error\":17},\"unicode_second_identity\":null,\"invalid_utf8_create\":{\"return\":-1,\"error\":92},\"symlink_nofollow\":{\"return\":-1,\"error\":62},\"directory_is_regular\":false,\"held_directory_after_rename_hex\":\"68656c64\",\"names_hex\":[\"4361736550726f6265\",\"71312d6578697374696e67\",\"71312d756e7075626c6973686564\",\"71322d66696c65\",\"71342d6c696e6b\",\"71342d72656e616d6564\",\"71352d6469726563746f7279\",\"71352d6c696e6b\",\"71352d6d6f766564\",\"71352d746172676574\",\"756e69636f64652dc3a9\"]}},{\"id\":\"FS-Q06\",\"observations\":{\"zero_read\":{\"return\":0,\"error\":null},\"short_read\":{\"return\":3,\"error\":null},\"short_hex\":\"616263\",\"eof_read\":{\"return\":0,\"error\":null},\"zero_write\":{\"return\":0,\"error\":null},\"large_seek\":{\"return\":4294967313,\"error\":null},\"large_write\":{\"return\":1,\"error\":null},\"large_size\":4294967314,\"large_pread\":{\"return\":1,\"error\":null},\"large_hex\":\"5a\",\"truncate\":{\"return\":0,\"error\":null},\"position_after_truncate\":4294967314,\"size_after_truncate\":2,\"after_truncate_hex\":\"6162\",\"append_first\":{\"return\":1,\"error\":null},\"append_second\":{\"return\":1,\"error\":null},\"append_hex\":\"784142\",\"fsync\":{\"return\":0,\"error\":null},\"fullfsync\":{\"return\":0,\"error\":null},\"partial_first\":{\"return\":4,\"error\":null},\"partial_second\":{\"return\":-1,\"error\":27},\"partial_child_exit\":0,\"partial_size\":4,\"partial_hex\":\"41424344\"}},{\"id\":\"FS-Q08\",\"observations\":{\"parent_lock\":{\"return\":0,\"error\":null},\"child_open\":{\"return\":4,\"error\":null},\"child_write\":{\"return\":1,\"error\":null},\"child_lock\":{\"return\":-1,\"error\":35},\"child_exit\":0,\"content_hex\":\"4e6f6c64\"}}]}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "semantic-validation",
+      "argv": [
+        "python3",
+        "/Users/runner/work/_temp/fs1-source/docs/research/guest-filesystem-qualification/validate.py",
+        "raw",
+        "--file",
+        "/Users/runner/work/_temp/fs1-native/default/raw.json",
+        "--platform",
+        "darwin"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"platform\": \"darwin\",\n  \"negative_controls\": [],\n  \"positive_controls\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "source-identity-after",
+      "argv": [
+        "python3",
+        "/Users/runner/work/_temp/fs1-source/docs/research/guest-filesystem-qualification/revision.py",
+        "--expected-revision",
+        "1462b8028bf65d3974fb23c1f60a63d743751041",
+        "--kind",
+        "native",
+        "--platform",
+        "darwin"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\"audited_baseline\": \"34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f\", \"committed_source\": true, \"source_files\": {\"docs/research/evidence_revisions.py\": \"8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9\", \"docs/research/guest-filesystem-qualification/capture/main.go\": \"599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91\", \"docs/research/guest-filesystem-qualification/posix.cpp\": \"f9ab78d92c75ea64a5008cf03928d8834f644eb21726502b58521bcc246391c0\", \"docs/research/guest-filesystem-qualification/revision.py\": \"90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6\", \"docs/research/guest-filesystem-qualification/validate.py\": \"e9f036c63c1f478021162a4a5491f80b498a01d48c41994296ee6c6e33414a69\"}, \"source_revision\": \"1462b8028bf65d3974fb23c1f60a63d743751041\"}\n",
+      "stderr": ""
+    }
+  ],
+  "binary_sha256": "e2fc74cdfc77f889257d9423ae744377ed134e79aec23f929cbf3c6449d44dc8",
+  "raw_sha256": "5ec4661bf795948a12d0e03a2eb916a5d6e62c3d9d1106387237a5991fefd028",
+  "observations": {
+    "schema": "forge-fs-native-v1",
+    "platform": "darwin",
+    "environment": {
+      "os": "Darwin",
+      "release": "25.6.0",
+      "version": "Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE",
+      "architecture": "arm64",
+      "compiler": "Apple LLVM 21.0.0 (clang-2100.1.1.101)",
+      "sizeof_off_t": 8,
+      "filesystem": "apfs",
+      "filesystem_flags": 76582912,
+      "mount_point": "/System/Volumes/Data",
+      "errno_constants": {
+        "EEXIST": 17,
+        "ENOENT": 2,
+        "ELOOP": 62,
+        "EWOULDBLOCK": 35,
+        "EFBIG": 27
+      }
+    },
+    "scenarios": [
+      {
+        "id": "FS-Q01",
+        "observations": {
+          "exclusive_existing": {
+            "return": -1,
+            "error": 17
+          },
+          "missing_existing": {
+            "return": -1,
+            "error": 2
+          },
+          "size_before": 6,
+          "nondestructive_open": {
+            "return": 5,
+            "error": null
+          },
+          "size_after_open": 6,
+          "truncate": {
+            "return": 0,
+            "error": null
+          },
+          "size_after_truncate": 0,
+          "created": {
+            "return": 6,
+            "error": null
+          },
+          "unpublished_close": {
+            "return": 0,
+            "error": null
+          },
+          "created_name_survives": true
+        }
+      },
+      {
+        "id": "FS-Q02",
+        "observations": {
+          "original_read": {
+            "return": 1,
+            "error": null
+          },
+          "duplicate_read": {
+            "return": 1,
+            "error": null
+          },
+          "independent_read": {
+            "return": 1,
+            "error": null
+          },
+          "original_hex": "61",
+          "duplicate_hex": "62",
+          "independent_hex": "61",
+          "original_position": 2,
+          "duplicate_position": 2,
+          "independent_position": 1,
+          "original_append": true,
+          "duplicate_append": true,
+          "independent_append": false,
+          "original_close": {
+            "return": 0,
+            "error": null
+          },
+          "duplicate_after_close": {
+            "return": 1,
+            "error": null
+          },
+          "duplicate_after_close_hex": "63"
+        }
+      },
+      {
+        "id": "FS-Q04",
+        "observations": {
+          "original_identity": {
+            "device": "16777230",
+            "inode": "3129797",
+            "links": 1
+          },
+          "hardlink_identity": {
+            "device": "16777230",
+            "inode": "3129797",
+            "links": 2
+          },
+          "renamed_identity": {
+            "device": "16777230",
+            "inode": "3129797",
+            "links": 2
+          },
+          "replacement_identity": {
+            "device": "16777230",
+            "inode": "3129800",
+            "links": 1
+          },
+          "old_after_replace_hex": "6f6c64",
+          "replacement_hex": "6e6577",
+          "unlinked_identity": {
+            "device": "16777230",
+            "inode": "3129797",
+            "links": 0
+          },
+          "old_after_unlink_hex": "6f6c64",
+          "recreated_identity": {
+            "device": "16777230",
+            "inode": "3129801",
+            "links": 1
+          },
+          "recreated_hex": "7265626f726e"
+        }
+      },
+      {
+        "id": "FS-Q05",
+        "observations": {
+          "case_original_identity": {
+            "device": "16777230",
+            "inode": "3129802",
+            "links": 1
+          },
+          "case_lookup": {
+            "return": 5,
+            "error": null
+          },
+          "case_lookup_identity": {
+            "device": "16777230",
+            "inode": "3129802",
+            "links": 1
+          },
+          "case_create": {
+            "return": -1,
+            "error": 17
+          },
+          "case_second_identity": null,
+          "unicode_original_identity": {
+            "device": "16777230",
+            "inode": "3129803",
+            "links": 1
+          },
+          "unicode_lookup": {
+            "return": 5,
+            "error": null
+          },
+          "unicode_lookup_identity": {
+            "device": "16777230",
+            "inode": "3129803",
+            "links": 1
+          },
+          "unicode_create": {
+            "return": -1,
+            "error": 17
+          },
+          "unicode_second_identity": null,
+          "invalid_utf8_create": {
+            "return": -1,
+            "error": 92
+          },
+          "symlink_nofollow": {
+            "return": -1,
+            "error": 62
+          },
+          "directory_is_regular": false,
+          "held_directory_after_rename_hex": "68656c64",
+          "names_hex": [
+            "4361736550726f6265",
+            "71312d6578697374696e67",
+            "71312d756e7075626c6973686564",
+            "71322d66696c65",
+            "71342d6c696e6b",
+            "71342d72656e616d6564",
+            "71352d6469726563746f7279",
+            "71352d6c696e6b",
+            "71352d6d6f766564",
+            "71352d746172676574",
+            "756e69636f64652dc3a9"
+          ]
+        }
+      },
+      {
+        "id": "FS-Q06",
+        "observations": {
+          "zero_read": {
+            "return": 0,
+            "error": null
+          },
+          "short_read": {
+            "return": 3,
+            "error": null
+          },
+          "short_hex": "616263",
+          "eof_read": {
+            "return": 0,
+            "error": null
+          },
+          "zero_write": {
+            "return": 0,
+            "error": null
+          },
+          "large_seek": {
+            "return": 4294967313,
+            "error": null
+          },
+          "large_write": {
+            "return": 1,
+            "error": null
+          },
+          "large_size": 4294967314,
+          "large_pread": {
+            "return": 1,
+            "error": null
+          },
+          "large_hex": "5a",
+          "truncate": {
+            "return": 0,
+            "error": null
+          },
+          "position_after_truncate": 4294967314,
+          "size_after_truncate": 2,
+          "after_truncate_hex": "6162",
+          "append_first": {
+            "return": 1,
+            "error": null
+          },
+          "append_second": {
+            "return": 1,
+            "error": null
+          },
+          "append_hex": "784142",
+          "fsync": {
+            "return": 0,
+            "error": null
+          },
+          "fullfsync": {
+            "return": 0,
+            "error": null
+          },
+          "partial_first": {
+            "return": 4,
+            "error": null
+          },
+          "partial_second": {
+            "return": -1,
+            "error": 27
+          },
+          "partial_child_exit": 0,
+          "partial_size": 4,
+          "partial_hex": "41424344"
+        }
+      },
+      {
+        "id": "FS-Q08",
+        "observations": {
+          "parent_lock": {
+            "return": 0,
+            "error": null
+          },
+          "child_open": {
+            "return": 4,
+            "error": null
+          },
+          "child_write": {
+            "return": 1,
+            "error": null
+          },
+          "child_lock": {
+            "return": -1,
+            "error": 35
+          },
+          "child_exit": 0,
+          "content_hex": "4e6f6c64"
+        }
+      }
+    ]
+  },
+  "sanitized": false,
+  "sanitizer_scope": "none"
+}

@@ -13,6 +13,10 @@ The investigation started from the then-current `main` baseline above. During
 execution, `main` advanced through CPU.0 documentation to MEM.2a.3 revision
 `b2a44e51a89b0093dcbe1584e7ca401eb0993846`. That change leaves compiler sources
 and public runtime ABI headers unchanged but changes the linked runtime archive.
+Later CPU.3a and FS.1 research additions advanced `main` to
+`ba7b67f806896349065ead040185287b59294144`; that delta changes only documentation
+and research evidence. The PR integrates this revision and preserves both new
+research-index entries alongside BUILD.0.
 Integration checks against newer `main` do not remeasure or transfer this
 baseline's link, artifact-size or resource results to the new runtime.
 

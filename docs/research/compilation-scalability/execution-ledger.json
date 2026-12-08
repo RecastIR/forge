@@ -232,10 +232,13 @@
     "original_artifact_files_independently_verified": 923
   },
   "main_advance": {
-    "observed_revision": "b2a44e51a89b0093dcbe1584e7ca401eb0993846",
-    "changes_since_audited_baseline": "CPU.0 documentation, then MEM.2a.3 runtime sparse page state and associated build/test ownership",
+    "observed_revision": "ba7b67f806896349065ead040185287b59294144",
+    "changes_since_audited_baseline": "CPU.0 documentation, MEM.2a.3 runtime sparse page state and associated build/test ownership, then CPU.3a and FS.1 documentation/research evidence",
     "compiler_sources_and_public_runtime_abi_headers": "unchanged",
-    "interpretation": "The captured source and runtime archives remain pinned. New-main runtime changes can alter final artifacts/link resource costs; PR integration CI is not a repeated scalability capture."
+    "interpretation": "Captured source, measurements and runtime archives remain pinned. MEM.2a.3 can change final artifacts/link resource costs; later CPU.3a/FS.1 evidence does not requalify compilation. Integration CI and later research executions do not transfer historical benchmark equivalence.",
+    "runtime_change_revision": "b2a44e51a89b0093dcbe1584e7ca401eb0993846",
+    "latest_delta": "b2a44e5 to ba7b67f changes 109 paths, all under docs/. No compiler, runtime, public ABI, AGENTS, build, benchmark, workflow or dependency change in this delta.",
+    "integration": "Merge latest main into the research branch. Resolve the sole docs/README.md content conflict by preserving both BUILD.0 and FS.1 entries; retain auto-merged CMake and ownership additions."
   },
   "ci_tracking": {
     "pull_request": "https://github.com/RecastIR/forge/pull/63",
@@ -249,8 +252,8 @@
       "outcome": "passed; whole-tree formatter, exact provisioned 23.1.5 binary"
     },
     "diff_check": {
-      "command": "git diff --check",
-      "outcome": "passed"
+      "command": "git diff origin/main --check",
+      "outcome": "passed for the BUILD.0 PR delta; incoming main research captures retain their original whitespace/CRLF and hashes"
     },
     "fresh_archive_extraction": "verification passed; recalculated summary byte-identical to retained corrected summary",
     "scope": "These checks cover the producers with the digests recorded above and the final report candidate; hosted PR CI owns native integration, static analysis and sanitizers.",
@@ -307,7 +310,21 @@
       "other_same_attempt_checks": "macos-sanitize passed 52/52 CTests; macos-presets passed",
       "observation": "test_runtime_only_without_compiler_packages passed its standalone CTest invocation, then runtime_contract failed when invoked with stdin closed. The shared diagnostic reads Guest thread access or destruction violated its lifetime contract; it does not isolate which sleep/thread/destruction subcheck failed.",
       "source_comparison": "No runtime, runtime_contract, test_build, runtime CMake or native-test action changes from the passing 177c453 BUILD head to 673631e. PR merge includes main b2a44e51a89b0093dcbe1584e7ca401eb0993846; MEM changes do not alter the inspected thread/sleep implementation.",
-      "interpretation": "Scheduling sensitivity is plausible because the existing control includes real timers and a five-second child deadline, but is not established by this generic diagnostic. No runtime semantics, timeout or test assertion is changed in BUILD.0. A targeted same-SHA job rerun was requested for diagnosis; retain this failed attempt."
+      "interpretation": "Scheduling sensitivity is plausible because the existing control includes real timers and a five-second child deadline, but is not established by this generic diagnostic. No runtime semantics, timeout or test assertion is changed in BUILD.0. A targeted same-SHA job rerun was requested for diagnosis; retain this failed attempt.",
+      "retry": {
+        "run_attempt": 2,
+        "job_id": 147125372438,
+        "url": "https://github.com/RecastIR/forge/actions/runs/47958181291/job/147125372438",
+        "conclusion": "success",
+        "tested_merge_revision": "1c305dbead2e02f61a6a689af0e67090edb9ebf3",
+        "native_ctest": "52/52 passed; 293.46 seconds",
+        "build_config": "passed; 167.91 seconds",
+        "runtime_contract": "passed; 1.42 seconds",
+        "release_differential": "64 passed / 64 executed; 16 reference-only; 2 blocked",
+        "negative_differential": "26 tests passed; 169.493 seconds",
+        "decoded_job_log_sha256": "f857caf90c6373c17c87e87c304c13e0d424305c966c19671de9a88ed62c89ba",
+        "interpretation": "Original failure did not recur in the single same-SHA retry. Its underlying cause remains undiagnosed. No runtime or assertion change, additional retry or cancellation."
+      }
     },
     {
       "source_revision": "673631e7b10f39d49969e6c7e7625307581adc48",

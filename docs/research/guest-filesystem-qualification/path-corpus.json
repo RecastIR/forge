@@ -1,0 +1,338 @@
+{
+  "schema": "forge-fs-path-corpus-v1",
+  "status": "proposed-profile-examples-not-executed-resolver-tests",
+  "purpose": "Reviewable guest UTF-16 path classifications and future parser tests; native Q05 observations have a separate receipt.",
+  "context": {
+    "primary_api": "CreateFileW",
+    "guest_drive": "C:",
+    "mapping": "C:\\ is an explicitly configured guest drive root backed by one admitted local host directory",
+    "initial_current_directory": "C:\\work",
+    "initial_per_drive_current_directory": {
+      "C:": "C:\\work"
+    },
+    "primary_admission": "drive-absolute ordinary namespace; other categories recognized and routed to named gates",
+    "component_encoding": "UTF-16 decoded through MEM; only admitted ASCII component characters; original spelling preserved",
+    "case_policy": "ASCII case-insensitive guest comparison; ambiguous existing host names rejected",
+    "separator_policy": "ordinary namespace accepts backslash and slash; classify namespace prefixes first",
+    "dot_policy": "ordinary lexical dot removal and parent resolution within a virtual drive root; traversal outside a configured submapping is a separate host-policy rejection",
+    "error_policy": "categories below distinguish malformed, unsupported, unmapped and host-policy conflicts; exact Win32 error mapping belongs to the architecture report and implementation gate"
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "input": "C:\\Data\\file.bin",
+      "category": "drive-absolute",
+      "decision": "admit",
+      "components": [
+        "Data",
+        "file.bin"
+      ]
+    },
+    {
+      "id": "P02",
+      "input": "c:/Data/file.bin",
+      "category": "drive-absolute",
+      "decision": "admit",
+      "components": [
+        "Data",
+        "file.bin"
+      ],
+      "same_guest_lookup_as": "P01"
+    },
+    {
+      "id": "P03",
+      "input": "C:\\DATA\\FILE.BIN",
+      "category": "drive-absolute",
+      "decision": "admit-if-unambiguous",
+      "same_guest_lookup_as": "P01",
+      "preservation": "do not rename native entries to the lookup spelling"
+    },
+    {
+      "id": "P04",
+      "input": "C:\\Data\\.\\file.bin",
+      "category": "drive-absolute-dot",
+      "decision": "admit-after-ordinary-lexical-resolution",
+      "same_guest_lookup_as": "P01"
+    },
+    {
+      "id": "P05",
+      "input": "C:\\Data\\other\\..\\file.bin",
+      "category": "drive-absolute-parent",
+      "decision": "admit-after-ordinary-lexical-resolution",
+      "same_guest_lookup_as": "P01",
+      "condition": "namespace profile excludes reparse traversal"
+    },
+    {
+      "id": "P06",
+      "input": "C:file.bin",
+      "category": "drive-relative",
+      "decision": "defer-relative-api-slice",
+      "semantic_resolution": "C:\\work\\file.bin",
+      "must_not_resolve_as": "C:\\file.bin"
+    },
+    {
+      "id": "P07",
+      "input": "\\file.bin",
+      "category": "rooted-current-drive",
+      "decision": "defer-relative-api-slice",
+      "semantic_resolution": "C:\\file.bin"
+    },
+    {
+      "id": "P08",
+      "input": "file.bin",
+      "category": "relative",
+      "decision": "defer-relative-api-slice",
+      "semantic_resolution": "C:\\work\\file.bin"
+    },
+    {
+      "id": "P09",
+      "input": "D:\\file.bin",
+      "category": "unmapped-drive",
+      "decision": "reject-unmapped-drive"
+    },
+    {
+      "id": "P10",
+      "input": "C:\\file.",
+      "category": "trailing-dot",
+      "decision": "reject-profile-boundary",
+      "reason": "do not silently trim a spelling that this profile does not admit"
+    },
+    {
+      "id": "P11",
+      "input": "C:\\file ",
+      "category": "trailing-space",
+      "decision": "reject-profile-boundary"
+    },
+    {
+      "id": "P12",
+      "input": "C:\\NUL",
+      "category": "reserved-device-name",
+      "decision": "recognize-and-reject-device-profile"
+    },
+    {
+      "id": "P13",
+      "input": "C:\\nul.txt",
+      "category": "reserved-device-name-with-extension",
+      "decision": "recognize-and-reject-device-profile"
+    },
+    {
+      "id": "P14",
+      "input": "C:\\COM1",
+      "category": "reserved-device-name",
+      "decision": "recognize-and-reject-device-profile"
+    },
+    {
+      "id": "P15",
+      "input": "\\\\?\\C:\\Data\\file.bin",
+      "category": "extended-namespace",
+      "decision": "recognize-before-normalization-and-reject-profile-boundary"
+    },
+    {
+      "id": "P16",
+      "input": "\\\\.\\PhysicalDrive0",
+      "category": "device-namespace",
+      "decision": "recognize-before-normalization-and-reject-device-profile"
+    },
+    {
+      "id": "P17",
+      "input": "\\\\server\\share\\file.bin",
+      "category": "UNC",
+      "decision": "recognize-and-defer-NET-remote-filesystem-gate"
+    },
+    {
+      "id": "P18",
+      "input": "\\\\?\\UNC\\server\\share\\file.bin",
+      "category": "extended-UNC",
+      "decision": "recognize-and-defer-NET-remote-filesystem-gate"
+    },
+    {
+      "id": "P19",
+      "input": "C:\\file.bin:stream",
+      "category": "alternate-stream",
+      "decision": "recognize-and-reject-profile-boundary"
+    },
+    {
+      "id": "P20",
+      "input": "C:\\PROGRA~1\\file.bin",
+      "category": "possible-short-name-spelling",
+      "decision": "literal-name-only",
+      "reason": "tilde is an admitted ASCII character, but no 8.3 alias is synthesized or resolved"
+    },
+    {
+      "id": "P21",
+      "input": "C:\\caf\u00e9.bin",
+      "category": "valid-UTF16-non-ASCII",
+      "decision": "reject-unsupported-encoding-profile"
+    },
+    {
+      "id": "P22",
+      "input": "C:\\cafe\u0301.bin",
+      "category": "valid-UTF16-decomposed-non-ASCII",
+      "decision": "reject-unsupported-encoding-profile",
+      "reason": "do not NFC/NFD-normalize into P21 or assume NTFS/APFS equivalence"
+    },
+    {
+      "id": "P23",
+      "utf16_code_units": [
+        67,
+        58,
+        92,
+        55296,
+        0
+      ],
+      "category": "unpaired-high-surrogate",
+      "decision": "reject-malformed-input"
+    },
+    {
+      "id": "P24",
+      "utf16_code_units": [
+        67,
+        58,
+        92,
+        56320,
+        0
+      ],
+      "category": "unpaired-low-surrogate",
+      "decision": "reject-malformed-input"
+    },
+    {
+      "id": "P25",
+      "utf16_code_units": [
+        67,
+        58,
+        92,
+        55296,
+        56320,
+        0
+      ],
+      "category": "valid-surrogate-pair-outside-ASCII",
+      "decision": "reject-unsupported-encoding-profile"
+    },
+    {
+      "id": "P26",
+      "utf16_code_units": [
+        67,
+        58,
+        92,
+        97,
+        0,
+        98,
+        0
+      ],
+      "category": "NUL-terminated-input",
+      "decision": "admit-prefix-only",
+      "semantic_input": "C:\\a",
+      "reason": "later allocated bytes are not part of the NUL-terminated path"
+    },
+    {
+      "id": "P27",
+      "input": "C:\\bad*name",
+      "category": "reserved-character",
+      "decision": "reject-malformed-ordinary-component"
+    },
+    {
+      "id": "P28",
+      "input": "C:\\directory",
+      "host_object": "directory",
+      "category": "nonregular-final-object",
+      "decision": "reject-regular-file-profile"
+    },
+    {
+      "id": "P29",
+      "input": "C:\\link\\file.bin",
+      "host_object": "intermediate-symlink",
+      "category": "reparse-traversal",
+      "decision": "reject-before-following"
+    },
+    {
+      "id": "P30",
+      "input": "C:\\file.bin",
+      "host_object": "final-symlink",
+      "category": "reparse-traversal",
+      "decision": "reject-before-following"
+    },
+    {
+      "id": "P31",
+      "input": "C:\\Data\\file.bin",
+      "host_directory_entries": [
+        "Data",
+        "data"
+      ],
+      "category": "ambiguous-ASCII-case-lookup",
+      "decision": "reject-host-profile-conflict",
+      "reason": "never choose an arbitrary directory entry"
+    },
+    {
+      "id": "P32",
+      "input": "C:\\file.bin",
+      "host_directory_name_bytes_hex": [
+        "ff"
+      ],
+      "category": "unrepresentable-host-namespace",
+      "decision": "reject-host-profile-conflict"
+    },
+    {
+      "id": "P33",
+      "input": "C:\\AUX.dat",
+      "category": "reserved-device-name-with-extension",
+      "decision": "recognize-and-reject-device-profile"
+    },
+    {
+      "id": "P34",
+      "input": "C:\\conin$",
+      "category": "console-reserved-name",
+      "decision": "recognize-and-reject-device-profile"
+    },
+    {
+      "id": "P35",
+      "input": "C:\\file.bin\\",
+      "category": "trailing-separator",
+      "decision": "reject-empty-final-file-component",
+      "must_not_resolve_as": "C:\\file.bin"
+    },
+    {
+      "id": "P36",
+      "input": "C:\\",
+      "category": "final-drive-root",
+      "decision": "reject-regular-file-profile"
+    },
+    {
+      "id": "P37",
+      "input": "C:\\Data\\\\file.bin",
+      "category": "repeated-internal-separator",
+      "decision": "reject-first-profile-boundary"
+    },
+    {
+      "id": "P38",
+      "input": "C:\\Data\\.",
+      "category": "final-dot-component",
+      "decision": "reject-regular-file-profile"
+    }
+  ],
+  "memory_cases": [
+    {
+      "id": "M01",
+      "condition": "NUL terminator absent within configured UTF-16 code-unit budget",
+      "decision": "reject-bounded-input",
+      "must_not": "scan unbounded host memory"
+    },
+    {
+      "id": "M02",
+      "condition": "guest address plus two-byte code-unit range overflows or is unreadable",
+      "decision": "settle-MEM-access-failure",
+      "must_not": "reinterpret guest VA as host pointer"
+    },
+    {
+      "id": "M03",
+      "condition": "path spans multiple mapped guest regions",
+      "decision": "read each admitted range through MEM under its retained-access contract",
+      "must_not": "assume a contiguous native string"
+    },
+    {
+      "id": "M04",
+      "condition": "guest memory changes after bounded path snapshot",
+      "decision": "use-owned-snapshot-for-this-acquisition",
+      "must_not": "reread a different path at native effect time"
+    }
+  ]
+}

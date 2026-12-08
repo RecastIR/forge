@@ -1,0 +1,122 @@
+{
+  "schema": "forge-fs-capture-v1",
+  "kind": "native",
+  "platform": "darwin",
+  "profile": "darwin-apfs-default",
+  "status": "failed",
+  "failure": "compile: exit status 1: /Users/runner/work/_temp/fs1-source/docs/research/guest-filesystem-qualification/posix.cpp:2:10: fatal error: 'algorithm' file not found\n    2 | #include \u003calgorithm\u003e\n      |          ^~~~~~~~~~~\n1 error generated.\n",
+  "started_utc": "2026-12-08T00:08:36Z",
+  "expected_source_revision": "96260ece63fec881e421ecd0d17955d5cbf90c08",
+  "identity": {
+    "audited_baseline": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+    "committed_source": true,
+    "source_files": {
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+      "docs/research/guest-filesystem-qualification/capture/main.go": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+      "docs/research/guest-filesystem-qualification/posix.cpp": "f9ab78d92c75ea64a5008cf03928d8834f644eb21726502b58521bcc246391c0",
+      "docs/research/guest-filesystem-qualification/revision.py": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+      "docs/research/guest-filesystem-qualification/validate.py": "cc1f98037b458e6c8c05f3f5aa9de89fb6dae0280790e95a547ec52769709c17"
+    },
+    "source_revision": "96260ece63fec881e421ecd0d17955d5cbf90c08"
+  },
+  "host": {
+    "architecture": "arm64",
+    "go": "go1.26.5",
+    "os": "darwin"
+  },
+  "hosted": {
+    "GITHUB_JOB": "macos-presets",
+    "GITHUB_REPOSITORY": "RecastIR/forge",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "47948343725",
+    "GITHUB_SHA": "46eba9d429ca1d7c554ba7032959a04fe2f6064b",
+    "ImageOS": "macos26",
+    "ImageVersion": "20261130.0538.1",
+    "RUNNER_ARCH": "ARM64",
+    "RUNNER_OS": "macOS"
+  },
+  "commands": [
+    {
+      "stage": "darwin-os",
+      "argv": [
+        "sw_vers"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.2\nBuildVersion:\t\t25G332\n",
+      "stderr": ""
+    },
+    {
+      "stage": "darwin-sdk",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "26.5\n",
+      "stderr": ""
+    },
+    {
+      "stage": "source-identity",
+      "argv": [
+        "python3",
+        "/Users/runner/work/_temp/fs1-source/docs/research/guest-filesystem-qualification/revision.py",
+        "--expected-revision",
+        "96260ece63fec881e421ecd0d17955d5cbf90c08",
+        "--kind",
+        "native",
+        "--platform",
+        "darwin"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "{\"audited_baseline\": \"34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f\", \"committed_source\": true, \"source_files\": {\"docs/research/evidence_revisions.py\": \"8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9\", \"docs/research/guest-filesystem-qualification/capture/main.go\": \"b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07\", \"docs/research/guest-filesystem-qualification/posix.cpp\": \"f9ab78d92c75ea64a5008cf03928d8834f644eb21726502b58521bcc246391c0\", \"docs/research/guest-filesystem-qualification/revision.py\": \"90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6\", \"docs/research/guest-filesystem-qualification/validate.py\": \"cc1f98037b458e6c8c05f3f5aa9de89fb6dae0280790e95a547ec52769709c17\"}, \"source_revision\": \"96260ece63fec881e421ecd0d17955d5cbf90c08\"}\n",
+      "stderr": ""
+    },
+    {
+      "stage": "toolchain",
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+        "--version"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 15,
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": ""
+    },
+    {
+      "stage": "compile",
+      "argv": [
+        "/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wconversion",
+        "-O2",
+        "/Users/runner/work/_temp/fs1-source/docs/research/guest-filesystem-qualification/posix.cpp",
+        "-o",
+        "/Users/runner/work/_temp/fs1-native/default/fs-probe"
+      ],
+      "directory": "/Users/runner/work/_temp/fs1-source",
+      "timeout_seconds": 120,
+      "exit_code": 1,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "/Users/runner/work/_temp/fs1-source/docs/research/guest-filesystem-qualification/posix.cpp:2:10: fatal error: 'algorithm' file not found\n    2 | #include \u003calgorithm\u003e\n      |          ^~~~~~~~~~~\n1 error generated.\n"
+    }
+  ],
+  "sanitized": false,
+  "sanitizer_scope": "none"
+}

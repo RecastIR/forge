@@ -1,0 +1,1268 @@
+{
+  "platform": "Darwin",
+  "scope": "owned",
+  "base": "34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f",
+  "workers": 3,
+  "complete": true,
+  "revision": "d9fc1493bdc46c810f429144fa31a22ed46fa3e3",
+  "run_id": "47946304567-1-d9fc1493bdc46c810f429144fa31a22ed46fa3e3",
+  "commands": {
+    "cli/src/analysis_input.cpp": 2,
+    "cli/src/analysis_report.cpp": 1,
+    "cli/src/commands/analyze.cpp": 1,
+    "cli/src/commands/inspect.cpp": 1,
+    "cli/src/commands/lift.cpp": 1,
+    "cli/src/commands/lift_execution.cpp": 2,
+    "cli/src/diagnostic.cpp": 2,
+    "cli/src/main.cpp": 1,
+    "cli/src/parsing.cpp": 1,
+    "cli/src/report.cpp": 1,
+    "compiler/src/analysis/analysis.cpp": 1,
+    "compiler/src/analysis/exception_scope.cpp": 1,
+    "compiler/src/diagnostic.cpp": 1,
+    "compiler/src/lift/address_fact.cpp": 1,
+    "compiler/src/lift/bounded_table.cpp": 1,
+    "compiler/src/lift/branch_proof.cpp": 1,
+    "compiler/src/lift/call_flow.cpp": 1,
+    "compiler/src/lift/call_inputs.cpp": 1,
+    "compiler/src/lift/cfg.cpp": 1,
+    "compiler/src/lift/executable.cpp": 1,
+    "compiler/src/lift/execution_checks.cpp": 1,
+    "compiler/src/lift/execution_context.cpp": 1,
+    "compiler/src/lift/group_analysis.cpp": 1,
+    "compiler/src/lift/guarded_call.cpp": 1,
+    "compiler/src/lift/image_memory.cpp": 1,
+    "compiler/src/lift/initializer_table.cpp": 1,
+    "compiler/src/lift/integer.cpp": 1,
+    "compiler/src/lift/jump_table.cpp": 1,
+    "compiler/src/lift/leaf_recovery.cpp": 1,
+    "compiler/src/lift/lift.cpp": 1,
+    "compiler/src/lift/memory.cpp": 1,
+    "compiler/src/lift/operands.cpp": 1,
+    "compiler/src/lift/recovery.cpp": 1,
+    "compiler/src/output/executable.cpp": 1,
+    "compiler/src/output/publication.cpp": 1,
+    "compiler/src/pe/dependencies.cpp": 1,
+    "compiler/src/pe/input.cpp": 1,
+    "compiler/src/pe/pe.cpp": 1,
+    "runtime/src/compat/crt/crt_parameters.cpp": 1,
+    "runtime/src/compat/crt/fatal.cpp": 1,
+    "runtime/src/compat/crt/format.cpp": 1,
+    "runtime/src/compat/crt/initterm.cpp": 1,
+    "runtime/src/compat/crt/math_error.cpp": 1,
+    "runtime/src/compat/crt/msvcrt.cpp": 1,
+    "runtime/src/compat/crt/process_heap.cpp": 1,
+    "runtime/src/compat/crt/standard_streams.cpp": 1,
+    "runtime/src/compat/crt/termination.cpp": 1,
+    "runtime/src/compat/process_state.cpp": 1,
+    "runtime/src/compat/win32/console.cpp": 1,
+    "runtime/src/compat/win32/critical_section.cpp": 1,
+    "runtime/src/compat/win32/dynamic_tls.cpp": 1,
+    "runtime/src/compat/win32/process_parameters.cpp": 1,
+    "runtime/src/compat/win32/services.cpp": 1,
+    "runtime/src/compat/win32/standard_handles.cpp": 1,
+    "runtime/src/compat/win32/startup_info.cpp": 1,
+    "runtime/src/compat/win32/virtual_protect.cpp": 1,
+    "runtime/src/compat/win32/virtual_query.cpp": 1,
+    "runtime/src/core/address_space.cpp": 1,
+    "runtime/src/core/guest_memory.cpp": 2,
+    "runtime/src/core/heap.cpp": 1,
+    "runtime/src/core/image_query.cpp": 2,
+    "runtime/src/core/page_protection.cpp": 1,
+    "runtime/src/core/process.cpp": 1,
+    "runtime/src/core/registration.cpp": 1,
+    "runtime/src/core/runtime.cpp": 1,
+    "runtime/src/managed_process.cpp": 1,
+    "runtime/src/platform/darwin/io.cpp": 1,
+    "runtime/src/platform/darwin/wait.cpp": 2,
+    "runtime/src/startup.cpp": 1,
+    "tests/benchmarks/backing_storage/allocation_failure.cpp": 1,
+    "tests/benchmarks/backing_storage/arena_store.cpp": 1,
+    "tests/benchmarks/backing_storage/candidates.cpp": 1,
+    "tests/benchmarks/backing_storage/chunk_store.cpp": 1,
+    "tests/benchmarks/backing_storage/guest_space.cpp": 1,
+    "tests/benchmarks/backing_storage/host_memory.cpp": 1,
+    "tests/benchmarks/backing_storage/main.cpp": 1,
+    "tests/benchmarks/backing_storage/measure.cpp": 1,
+    "tests/benchmarks/backing_storage/page_runs.cpp": 1,
+    "tests/benchmarks/backing_storage/range_store.cpp": 1,
+    "tests/benchmarks/backing_storage/reference_model.cpp": 1,
+    "tests/benchmarks/backing_storage/traces.cpp": 1,
+    "tests/benchmarks/backing_storage/verify.cpp": 1,
+    "tests/benchmarks/backing_storage/workloads.cpp": 1,
+    "tests/benchmarks/region_cache/address_space.cpp": 2,
+    "tests/benchmarks/region_cache/candidates.cpp": 2,
+    "tests/benchmarks/region_cache/fast_paths.cpp": 2,
+    "tests/benchmarks/region_cache/main.cpp": 2,
+    "tests/benchmarks/region_cache/oracle.cpp": 2,
+    "tests/benchmarks/region_cache/production.cpp": 2,
+    "tests/benchmarks/region_cache/timing.cpp": 2,
+    "tests/benchmarks/region_cache/traces.cpp": 2,
+    "tests/benchmarks/region_cache/verify.cpp": 2,
+    "tests/benchmarks/runtime_calls.cpp": 1,
+    "tests/benchmarks/runtime_direct.cpp": 1,
+    "tests/integration/runtime_ir_driver.c": 1,
+    "tests/integration/runtime_smoke.c": 1,
+    "tests/support/abi_services.cpp": 1,
+    "tests/support/checked_memory.cpp": 1,
+    "tests/support/decimal_pairs.cpp": 2,
+    "tests/support/invalid_artifact.c": 1,
+    "tests/support/native_harness.cpp": 1,
+    "tests/support/process.cpp": 1,
+    "tests/support/register_state.cpp": 1,
+    "tests/support/runtime_pairs.cpp": 1,
+    "tests/support/string_service.cpp": 1,
+    "tests/unit/asm_info.cpp": 1,
+    "tests/unit/executable.cpp": 1,
+    "tests/unit/input.cpp": 1,
+    "tests/unit/integer.cpp": 1,
+    "tests/unit/lift.cpp": 1,
+    "tests/unit/lift_command.cpp": 1,
+    "tests/unit/recovery.cpp": 1,
+    "tests/unit/runtime.cpp": 1,
+    "tests/unit/runtime_address_space.cpp": 1,
+    "tests/unit/runtime_console_process.cpp": 1,
+    "tests/unit/runtime_critical_section.cpp": 1,
+    "tests/unit/runtime_dynamic_tls.cpp": 1,
+    "tests/unit/runtime_math_error.cpp": 1,
+    "tests/unit/runtime_memory.cpp": 1,
+    "tests/unit/runtime_memory_query.cpp": 1,
+    "tests/unit/runtime_page_protection.cpp": 1,
+    "tests/unit/runtime_page_state.cpp": 1,
+    "tests/unit/runtime_process.cpp": 1,
+    "tests/unit/runtime_process_admission.cpp": 1,
+    "tests/unit/runtime_sleep_adapter.cpp": 1,
+    "tests/unit/runtime_startup_info.cpp": 1,
+    "tests/unit/runtime_write.cpp": 1
+  },
+  "variants": {
+    "cli/src/analysis_input.cpp": {
+      "forge": [],
+      "lift_command": []
+    },
+    "cli/src/commands/lift_execution.cpp": {
+      "forge": [],
+      "lift_command": []
+    },
+    "cli/src/diagnostic.cpp": {
+      "forge": [],
+      "lift_command": []
+    },
+    "runtime/src/core/guest_memory.cpp": {
+      "forge_runtime": [],
+      "runtime_transfer_probe": [
+        "FORGE_RUNTIME_TEST_TRANSFER",
+        "checkGuestAccess=forgeTestCheckGuestAccess",
+        "checkGuestWrite=forgeTestCheckGuestWrite",
+        "forge_rt_read_guest=forgeTestReadGuest",
+        "forge_rt_report_scalar_boundary=forgeTestReportScalarBoundary",
+        "forge_rt_resolve_process_scalar=forgeTestResolveProcessScalar",
+        "forge_rt_validate_guest=forgeTestValidateGuest",
+        "forge_rt_write_guest=forgeTestWriteGuest",
+        "prepareGuestWrites=forgeTestPrepareGuestWrites",
+        "probeGuestWritePages=forgeTestProbeGuestWritePages",
+        "publishGuestWrite=forgeTestPublishGuestWrite"
+      ]
+    },
+    "runtime/src/core/image_query.cpp": {
+      "forge_runtime": [],
+      "runtime_query_probe": [
+        "FORGE_RUNTIME_TEST_QUERY",
+        "isPrivatePage=forgeTestIsPrivatePage",
+        "probeOmittedImagePages=forgeTestProbeOmittedImagePages",
+        "queryImageRegion=forgeTestQueryImageRegion",
+        "unavailableQueryOutput=forgeTestUnavailableQueryOutput"
+      ]
+    },
+    "runtime/src/platform/darwin/wait.cpp": {
+      "forge_runtime": [],
+      "runtime_sleep_adapter": [
+        "nanosleep=forgeTestNanosleep",
+        "pause=forgeTestPause",
+        "sched_yield=forgeTestYield"
+      ]
+    },
+    "tests/benchmarks/region_cache/address_space.cpp": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    },
+    "tests/benchmarks/region_cache/candidates.cpp": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    },
+    "tests/benchmarks/region_cache/fast_paths.cpp": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    },
+    "tests/benchmarks/region_cache/main.cpp": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    },
+    "tests/benchmarks/region_cache/oracle.cpp": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    },
+    "tests/benchmarks/region_cache/production.cpp": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    },
+    "tests/benchmarks/region_cache/timing.cpp": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    },
+    "tests/benchmarks/region_cache/traces.cpp": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    },
+    "tests/benchmarks/region_cache/verify.cpp": {
+      "region_cache_bench": [],
+      "region_cache_stats": [
+        "FORGE_REGION_CACHE_STATS"
+      ]
+    },
+    "tests/support/decimal_pairs.cpp": {
+      "decimal_pairs": [],
+      "calculate_pairs": [
+        "FORGE_CALCULATE_PAIRS"
+      ]
+    }
+  },
+  "phases": {
+    "whole": {
+      "cli/src/analysis_input.cpp": {
+        "exit": 0,
+        "seconds": 5.165
+      },
+      "cli/src/analysis_report.cpp": {
+        "exit": 0,
+        "seconds": 8.437
+      },
+      "cli/src/commands/analyze.cpp": {
+        "exit": 0,
+        "seconds": 11.78
+      },
+      "cli/src/commands/inspect.cpp": {
+        "exit": 0,
+        "seconds": 12.036
+      },
+      "cli/src/commands/lift.cpp": {
+        "exit": 0,
+        "seconds": 13.355
+      },
+      "cli/src/commands/lift_execution.cpp": {
+        "exit": 0,
+        "seconds": 6.997
+      },
+      "cli/src/diagnostic.cpp": {
+        "exit": 0,
+        "seconds": 26.221
+      },
+      "cli/src/main.cpp": {
+        "exit": 0,
+        "seconds": 14.43
+      },
+      "cli/src/parsing.cpp": {
+        "exit": 0,
+        "seconds": 20.422
+      },
+      "cli/src/report.cpp": {
+        "exit": 0,
+        "seconds": 8.872
+      },
+      "compiler/src/analysis/analysis.cpp": {
+        "exit": 0,
+        "seconds": 7.863
+      },
+      "compiler/src/analysis/exception_scope.cpp": {
+        "exit": 0,
+        "seconds": 2.605
+      },
+      "compiler/src/diagnostic.cpp": {
+        "exit": 0,
+        "seconds": 1.193
+      },
+      "compiler/src/lift/address_fact.cpp": {
+        "exit": 0,
+        "seconds": 15.575
+      },
+      "compiler/src/lift/bounded_table.cpp": {
+        "exit": 0,
+        "seconds": 21.16
+      },
+      "compiler/src/lift/branch_proof.cpp": {
+        "exit": 0,
+        "seconds": 7.895
+      },
+      "compiler/src/lift/call_flow.cpp": {
+        "exit": 0,
+        "seconds": 7.532
+      },
+      "compiler/src/lift/call_inputs.cpp": {
+        "exit": 0,
+        "seconds": 9.926
+      },
+      "compiler/src/lift/cfg.cpp": {
+        "exit": 0,
+        "seconds": 15.151
+      },
+      "compiler/src/lift/executable.cpp": {
+        "exit": 0,
+        "seconds": 12.181
+      },
+      "compiler/src/lift/execution_checks.cpp": {
+        "exit": 0,
+        "seconds": 27.938
+      },
+      "compiler/src/lift/execution_context.cpp": {
+        "exit": 0,
+        "seconds": 24.374
+      },
+      "compiler/src/lift/group_analysis.cpp": {
+        "exit": 0,
+        "seconds": 22.138
+      },
+      "compiler/src/lift/guarded_call.cpp": {
+        "exit": 0,
+        "seconds": 8.72
+      },
+      "compiler/src/lift/image_memory.cpp": {
+        "exit": 0,
+        "seconds": 29.422
+      },
+      "compiler/src/lift/initializer_table.cpp": {
+        "exit": 0,
+        "seconds": 7.909
+      },
+      "compiler/src/lift/integer.cpp": {
+        "exit": 0,
+        "seconds": 10.403
+      },
+      "compiler/src/lift/jump_table.cpp": {
+        "exit": 0,
+        "seconds": 4.382
+      },
+      "compiler/src/lift/leaf_recovery.cpp": {
+        "exit": 0,
+        "seconds": 10.332
+      },
+      "compiler/src/lift/lift.cpp": {
+        "exit": 0,
+        "seconds": 24.002
+      },
+      "compiler/src/lift/memory.cpp": {
+        "exit": 0,
+        "seconds": 36.259
+      },
+      "compiler/src/lift/operands.cpp": {
+        "exit": 0,
+        "seconds": 7.325
+      },
+      "compiler/src/lift/recovery.cpp": {
+        "exit": 0,
+        "seconds": 19.086
+      },
+      "compiler/src/output/executable.cpp": {
+        "exit": 0,
+        "seconds": 3.173
+      },
+      "compiler/src/output/publication.cpp": {
+        "exit": 0,
+        "seconds": 2.432
+      },
+      "compiler/src/pe/dependencies.cpp": {
+        "exit": 0,
+        "seconds": 4.87
+      },
+      "compiler/src/pe/input.cpp": {
+        "exit": 0,
+        "seconds": 1.937
+      },
+      "compiler/src/pe/pe.cpp": {
+        "exit": 0,
+        "seconds": 19.066
+      },
+      "runtime/src/compat/crt/crt_parameters.cpp": {
+        "exit": 0,
+        "seconds": 2.595
+      },
+      "runtime/src/compat/crt/fatal.cpp": {
+        "exit": 0,
+        "seconds": 2.171
+      },
+      "runtime/src/compat/crt/format.cpp": {
+        "exit": 0,
+        "seconds": 3.549
+      },
+      "runtime/src/compat/crt/initterm.cpp": {
+        "exit": 0,
+        "seconds": 1.044
+      },
+      "runtime/src/compat/crt/math_error.cpp": {
+        "exit": 0,
+        "seconds": 0.754
+      },
+      "runtime/src/compat/crt/msvcrt.cpp": {
+        "exit": 0,
+        "seconds": 3.973
+      },
+      "runtime/src/compat/crt/process_heap.cpp": {
+        "exit": 0,
+        "seconds": 1.165
+      },
+      "runtime/src/compat/crt/standard_streams.cpp": {
+        "exit": 0,
+        "seconds": 10.687
+      },
+      "runtime/src/compat/crt/termination.cpp": {
+        "exit": 0,
+        "seconds": 0.973
+      },
+      "runtime/src/compat/process_state.cpp": {
+        "exit": 0,
+        "seconds": 5.448
+      },
+      "runtime/src/compat/win32/console.cpp": {
+        "exit": 0,
+        "seconds": 1.767
+      },
+      "runtime/src/compat/win32/critical_section.cpp": {
+        "exit": 0,
+        "seconds": 1.014
+      },
+      "runtime/src/compat/win32/dynamic_tls.cpp": {
+        "exit": 0,
+        "seconds": 0.744
+      },
+      "runtime/src/compat/win32/process_parameters.cpp": {
+        "exit": 0,
+        "seconds": 1.435
+      },
+      "runtime/src/compat/win32/services.cpp": {
+        "exit": 0,
+        "seconds": 3.649
+      },
+      "runtime/src/compat/win32/standard_handles.cpp": {
+        "exit": 0,
+        "seconds": 0.831
+      },
+      "runtime/src/compat/win32/startup_info.cpp": {
+        "exit": 0,
+        "seconds": 2.079
+      },
+      "runtime/src/compat/win32/virtual_protect.cpp": {
+        "exit": 0,
+        "seconds": 0.742
+      },
+      "runtime/src/compat/win32/virtual_query.cpp": {
+        "exit": 0,
+        "seconds": 0.84
+      },
+      "runtime/src/core/address_space.cpp": {
+        "exit": 0,
+        "seconds": 19.997
+      },
+      "runtime/src/core/guest_memory.cpp": {
+        "exit": 0,
+        "seconds": 17.655
+      },
+      "runtime/src/core/heap.cpp": {
+        "exit": 0,
+        "seconds": 0.88
+      },
+      "runtime/src/core/image_query.cpp": {
+        "exit": 0,
+        "seconds": 15.462
+      },
+      "runtime/src/core/page_protection.cpp": {
+        "exit": 0,
+        "seconds": 5.945
+      },
+      "runtime/src/core/process.cpp": {
+        "exit": 0,
+        "seconds": 7.453
+      },
+      "runtime/src/core/registration.cpp": {
+        "exit": 0,
+        "seconds": 1.672
+      },
+      "runtime/src/core/runtime.cpp": {
+        "exit": 0,
+        "seconds": 1.459
+      },
+      "runtime/src/managed_process.cpp": {
+        "exit": 0,
+        "seconds": 5.198
+      },
+      "runtime/src/platform/darwin/io.cpp": {
+        "exit": 0,
+        "seconds": 1.51
+      },
+      "runtime/src/platform/darwin/wait.cpp": {
+        "exit": 0,
+        "seconds": 0.19
+      },
+      "runtime/src/startup.cpp": {
+        "exit": 0,
+        "seconds": 0.189
+      },
+      "tests/benchmarks/backing_storage/allocation_failure.cpp": {
+        "exit": 0,
+        "seconds": 0.218
+      },
+      "tests/benchmarks/backing_storage/arena_store.cpp": {
+        "exit": 0,
+        "seconds": 5.401
+      },
+      "tests/benchmarks/backing_storage/candidates.cpp": {
+        "exit": 0,
+        "seconds": 3.039
+      },
+      "tests/benchmarks/backing_storage/chunk_store.cpp": {
+        "exit": 0,
+        "seconds": 5.122
+      },
+      "tests/benchmarks/backing_storage/guest_space.cpp": {
+        "exit": 0,
+        "seconds": 1.397
+      },
+      "tests/benchmarks/backing_storage/host_memory.cpp": {
+        "exit": 0,
+        "seconds": 0.625
+      },
+      "tests/benchmarks/backing_storage/main.cpp": {
+        "exit": 0,
+        "seconds": 0.808
+      },
+      "tests/benchmarks/backing_storage/measure.cpp": {
+        "exit": 0,
+        "seconds": 6.928
+      },
+      "tests/benchmarks/backing_storage/page_runs.cpp": {
+        "exit": 0,
+        "seconds": 5.041
+      },
+      "tests/benchmarks/backing_storage/range_store.cpp": {
+        "exit": 0,
+        "seconds": 6.909
+      },
+      "tests/benchmarks/backing_storage/reference_model.cpp": {
+        "exit": 0,
+        "seconds": 1.116
+      },
+      "tests/benchmarks/backing_storage/traces.cpp": {
+        "exit": 0,
+        "seconds": 2.355
+      },
+      "tests/benchmarks/backing_storage/verify.cpp": {
+        "exit": 0,
+        "seconds": 12.565
+      },
+      "tests/benchmarks/backing_storage/workloads.cpp": {
+        "exit": 0,
+        "seconds": 5.381
+      },
+      "tests/benchmarks/region_cache/address_space.cpp": {
+        "exit": 0,
+        "seconds": 1.508
+      },
+      "tests/benchmarks/region_cache/candidates.cpp": {
+        "exit": 0,
+        "seconds": 1.206
+      },
+      "tests/benchmarks/region_cache/fast_paths.cpp": {
+        "exit": 0,
+        "seconds": 1.194
+      },
+      "tests/benchmarks/region_cache/main.cpp": {
+        "exit": 0,
+        "seconds": 3.397
+      },
+      "tests/benchmarks/region_cache/oracle.cpp": {
+        "exit": 0,
+        "seconds": 0.645
+      },
+      "tests/benchmarks/region_cache/production.cpp": {
+        "exit": 0,
+        "seconds": 1.231
+      },
+      "tests/benchmarks/region_cache/timing.cpp": {
+        "exit": 0,
+        "seconds": 46.661
+      },
+      "tests/benchmarks/region_cache/traces.cpp": {
+        "exit": 0,
+        "seconds": 1.534
+      },
+      "tests/benchmarks/region_cache/verify.cpp": {
+        "exit": 0,
+        "seconds": 28.32
+      },
+      "tests/benchmarks/runtime_calls.cpp": {
+        "exit": 0,
+        "seconds": 1.741
+      },
+      "tests/benchmarks/runtime_direct.cpp": {
+        "exit": 0,
+        "seconds": 0.103
+      },
+      "tests/integration/runtime_ir_driver.c": {
+        "exit": 0,
+        "seconds": 0.124
+      },
+      "tests/integration/runtime_smoke.c": {
+        "exit": 0,
+        "seconds": 0.221
+      },
+      "tests/support/abi_services.cpp": {
+        "exit": 0,
+        "seconds": 1.418
+      },
+      "tests/support/checked_memory.cpp": {
+        "exit": 0,
+        "seconds": 0.724
+      },
+      "tests/support/decimal_pairs.cpp": {
+        "exit": 0,
+        "seconds": 0.336
+      },
+      "tests/support/invalid_artifact.c": {
+        "exit": 0,
+        "seconds": 0.269
+      },
+      "tests/support/native_harness.cpp": {
+        "exit": 0,
+        "seconds": 5.333
+      },
+      "tests/support/process.cpp": {
+        "exit": 0,
+        "seconds": 4.554
+      },
+      "tests/support/register_state.cpp": {
+        "exit": 0,
+        "seconds": 0.289
+      },
+      "tests/support/runtime_pairs.cpp": {
+        "exit": 0,
+        "seconds": 1.956
+      },
+      "tests/support/string_service.cpp": {
+        "exit": 0,
+        "seconds": 0.9
+      },
+      "tests/unit/asm_info.cpp": {
+        "exit": 0,
+        "seconds": 2.36
+      },
+      "tests/unit/executable.cpp": {
+        "exit": 0,
+        "seconds": 3.548
+      },
+      "tests/unit/input.cpp": {
+        "exit": 0,
+        "seconds": 2.901
+      },
+      "tests/unit/integer.cpp": {
+        "exit": 0,
+        "seconds": 8.772
+      },
+      "tests/unit/lift.cpp": {
+        "exit": 0,
+        "seconds": 15.696
+      },
+      "tests/unit/lift_command.cpp": {
+        "exit": 0,
+        "seconds": 4.064
+      },
+      "tests/unit/recovery.cpp": {
+        "exit": 0,
+        "seconds": 23.243
+      },
+      "tests/unit/runtime.cpp": {
+        "exit": 0,
+        "seconds": 1.393
+      },
+      "tests/unit/runtime_address_space.cpp": {
+        "exit": 0,
+        "seconds": 19.926
+      },
+      "tests/unit/runtime_console_process.cpp": {
+        "exit": 0,
+        "seconds": 3.261
+      },
+      "tests/unit/runtime_critical_section.cpp": {
+        "exit": 0,
+        "seconds": 1.985
+      },
+      "tests/unit/runtime_dynamic_tls.cpp": {
+        "exit": 0,
+        "seconds": 1.184
+      },
+      "tests/unit/runtime_math_error.cpp": {
+        "exit": 0,
+        "seconds": 1.563
+      },
+      "tests/unit/runtime_memory.cpp": {
+        "exit": 0,
+        "seconds": 3.041
+      },
+      "tests/unit/runtime_memory_query.cpp": {
+        "exit": 0,
+        "seconds": 1.729
+      },
+      "tests/unit/runtime_page_protection.cpp": {
+        "exit": 0,
+        "seconds": 0.482
+      },
+      "tests/unit/runtime_page_state.cpp": {
+        "exit": 0,
+        "seconds": 3.137
+      },
+      "tests/unit/runtime_process.cpp": {
+        "exit": 0,
+        "seconds": 1.81
+      },
+      "tests/unit/runtime_process_admission.cpp": {
+        "exit": 0,
+        "seconds": 7.485
+      },
+      "tests/unit/runtime_sleep_adapter.cpp": {
+        "exit": 0,
+        "seconds": 0.396
+      },
+      "tests/unit/runtime_startup_info.cpp": {
+        "exit": 0,
+        "seconds": 3.902
+      },
+      "tests/unit/runtime_write.cpp": {
+        "exit": 0,
+        "seconds": 1.005
+      }
+    },
+    "changed": {
+      "cli/src/analysis_input.cpp": {
+        "exit": 0,
+        "seconds": 3.012
+      },
+      "cli/src/analysis_report.cpp": {
+        "exit": 0,
+        "seconds": 1.774
+      },
+      "cli/src/commands/analyze.cpp": {
+        "exit": 0,
+        "seconds": 2.752
+      },
+      "cli/src/commands/inspect.cpp": {
+        "exit": 0,
+        "seconds": 2.732
+      },
+      "cli/src/commands/lift.cpp": {
+        "exit": 0,
+        "seconds": 2.826
+      },
+      "cli/src/commands/lift_execution.cpp": {
+        "exit": 0,
+        "seconds": 3.947
+      },
+      "cli/src/diagnostic.cpp": {
+        "exit": 0,
+        "seconds": 5.456
+      },
+      "cli/src/main.cpp": {
+        "exit": 0,
+        "seconds": 3.036
+      },
+      "cli/src/parsing.cpp": {
+        "exit": 0,
+        "seconds": 2.759
+      },
+      "cli/src/report.cpp": {
+        "exit": 0,
+        "seconds": 2.414
+      },
+      "compiler/src/analysis/analysis.cpp": {
+        "exit": 0,
+        "seconds": 2.364
+      },
+      "compiler/src/analysis/exception_scope.cpp": {
+        "exit": 0,
+        "seconds": 1.741
+      },
+      "compiler/src/diagnostic.cpp": {
+        "exit": 0,
+        "seconds": 0.799
+      },
+      "compiler/src/lift/address_fact.cpp": {
+        "exit": 0,
+        "seconds": 1.898
+      },
+      "compiler/src/lift/bounded_table.cpp": {
+        "exit": 0,
+        "seconds": 3.137
+      },
+      "compiler/src/lift/branch_proof.cpp": {
+        "exit": 0,
+        "seconds": 2.557
+      },
+      "compiler/src/lift/call_flow.cpp": {
+        "exit": 0,
+        "seconds": 2.599
+      },
+      "compiler/src/lift/call_inputs.cpp": {
+        "exit": 0,
+        "seconds": 2.328
+      },
+      "compiler/src/lift/cfg.cpp": {
+        "exit": 0,
+        "seconds": 2.815
+      },
+      "compiler/src/lift/executable.cpp": {
+        "exit": 0,
+        "seconds": 2.03
+      },
+      "compiler/src/lift/execution_checks.cpp": {
+        "exit": 0,
+        "seconds": 1.745
+      },
+      "compiler/src/lift/execution_context.cpp": {
+        "exit": 0,
+        "seconds": 2.813
+      },
+      "compiler/src/lift/group_analysis.cpp": {
+        "exit": 0,
+        "seconds": 3.714
+      },
+      "compiler/src/lift/guarded_call.cpp": {
+        "exit": 0,
+        "seconds": 2.864
+      },
+      "compiler/src/lift/image_memory.cpp": {
+        "exit": 0,
+        "seconds": 3.419
+      },
+      "compiler/src/lift/initializer_table.cpp": {
+        "exit": 0,
+        "seconds": 2.658
+      },
+      "compiler/src/lift/integer.cpp": {
+        "exit": 0,
+        "seconds": 1.441
+      },
+      "compiler/src/lift/jump_table.cpp": {
+        "exit": 0,
+        "seconds": 2.33
+      },
+      "compiler/src/lift/leaf_recovery.cpp": {
+        "exit": 0,
+        "seconds": 2.777
+      },
+      "compiler/src/lift/lift.cpp": {
+        "exit": 0,
+        "seconds": 3.133
+      },
+      "compiler/src/lift/memory.cpp": {
+        "exit": 0,
+        "seconds": 1.586
+      },
+      "compiler/src/lift/operands.cpp": {
+        "exit": 0,
+        "seconds": 2.073
+      },
+      "compiler/src/lift/recovery.cpp": {
+        "exit": 0,
+        "seconds": 3.315
+      },
+      "compiler/src/output/executable.cpp": {
+        "exit": 0,
+        "seconds": 1.449
+      },
+      "compiler/src/output/publication.cpp": {
+        "exit": 0,
+        "seconds": 1.526
+      },
+      "compiler/src/pe/dependencies.cpp": {
+        "exit": 0,
+        "seconds": 1.521
+      },
+      "compiler/src/pe/input.cpp": {
+        "exit": 0,
+        "seconds": 2.402
+      },
+      "compiler/src/pe/pe.cpp": {
+        "exit": 0,
+        "seconds": 4.49
+      },
+      "runtime/src/compat/crt/crt_parameters.cpp": {
+        "exit": 0,
+        "seconds": 2.448
+      },
+      "runtime/src/compat/crt/fatal.cpp": {
+        "exit": 0,
+        "seconds": 2.169
+      },
+      "runtime/src/compat/crt/format.cpp": {
+        "exit": 0,
+        "seconds": 1.592
+      },
+      "runtime/src/compat/crt/initterm.cpp": {
+        "exit": 0,
+        "seconds": 1.423
+      },
+      "runtime/src/compat/crt/math_error.cpp": {
+        "exit": 0,
+        "seconds": 1.353
+      },
+      "runtime/src/compat/crt/msvcrt.cpp": {
+        "exit": 0,
+        "seconds": 1.206
+      },
+      "runtime/src/compat/crt/process_heap.cpp": {
+        "exit": 0,
+        "seconds": 1.302
+      },
+      "runtime/src/compat/crt/standard_streams.cpp": {
+        "exit": 0,
+        "seconds": 1.974
+      },
+      "runtime/src/compat/crt/termination.cpp": {
+        "exit": 0,
+        "seconds": 1.284
+      },
+      "runtime/src/compat/process_state.cpp": {
+        "exit": 0,
+        "seconds": 2.032
+      },
+      "runtime/src/compat/win32/console.cpp": {
+        "exit": 0,
+        "seconds": 1.791
+      },
+      "runtime/src/compat/win32/critical_section.cpp": {
+        "exit": 0,
+        "seconds": 1.457
+      },
+      "runtime/src/compat/win32/dynamic_tls.cpp": {
+        "exit": 0,
+        "seconds": 0.692
+      },
+      "runtime/src/compat/win32/process_parameters.cpp": {
+        "exit": 0,
+        "seconds": 0.799
+      },
+      "runtime/src/compat/win32/services.cpp": {
+        "exit": 0,
+        "seconds": 0.913
+      },
+      "runtime/src/compat/win32/standard_handles.cpp": {
+        "exit": 0,
+        "seconds": 0.581
+      },
+      "runtime/src/compat/win32/startup_info.cpp": {
+        "exit": 0,
+        "seconds": 1.002
+      },
+      "runtime/src/compat/win32/virtual_protect.cpp": {
+        "exit": 0,
+        "seconds": 0.697
+      },
+      "runtime/src/compat/win32/virtual_query.cpp": {
+        "exit": 0,
+        "seconds": 0.637
+      },
+      "runtime/src/core/address_space.cpp": {
+        "exit": 0,
+        "seconds": 1.194
+      },
+      "runtime/src/core/guest_memory.cpp": {
+        "exit": 0,
+        "seconds": 1.188
+      },
+      "runtime/src/core/heap.cpp": {
+        "exit": 0,
+        "seconds": 0.608
+      },
+      "runtime/src/core/image_query.cpp": {
+        "exit": 0,
+        "seconds": 1.22
+      },
+      "runtime/src/core/page_protection.cpp": {
+        "exit": 0,
+        "seconds": 0.721
+      },
+      "runtime/src/core/process.cpp": {
+        "exit": 0,
+        "seconds": 0.786
+      },
+      "runtime/src/core/registration.cpp": {
+        "exit": 0,
+        "seconds": 0.834
+      },
+      "runtime/src/core/runtime.cpp": {
+        "exit": 0,
+        "seconds": 0.946
+      },
+      "runtime/src/managed_process.cpp": {
+        "exit": 0,
+        "seconds": 1.396
+      },
+      "runtime/src/platform/darwin/io.cpp": {
+        "exit": 0,
+        "seconds": 0.354
+      },
+      "runtime/src/platform/darwin/wait.cpp": {
+        "exit": 0,
+        "seconds": 0.123
+      },
+      "runtime/src/startup.cpp": {
+        "exit": 0,
+        "seconds": 0.188
+      },
+      "tests/benchmarks/backing_storage/allocation_failure.cpp": {
+        "exit": 0,
+        "seconds": 0.179
+      },
+      "tests/benchmarks/backing_storage/arena_store.cpp": {
+        "exit": 0,
+        "seconds": 1.074
+      },
+      "tests/benchmarks/backing_storage/candidates.cpp": {
+        "exit": 0,
+        "seconds": 1.067
+      },
+      "tests/benchmarks/backing_storage/chunk_store.cpp": {
+        "exit": 0,
+        "seconds": 0.844
+      },
+      "tests/benchmarks/backing_storage/guest_space.cpp": {
+        "exit": 0,
+        "seconds": 0.788
+      },
+      "tests/benchmarks/backing_storage/host_memory.cpp": {
+        "exit": 0,
+        "seconds": 0.51
+      },
+      "tests/benchmarks/backing_storage/main.cpp": {
+        "exit": 0,
+        "seconds": 0.766
+      },
+      "tests/benchmarks/backing_storage/measure.cpp": {
+        "exit": 0,
+        "seconds": 1.209
+      },
+      "tests/benchmarks/backing_storage/page_runs.cpp": {
+        "exit": 0,
+        "seconds": 0.516
+      },
+      "tests/benchmarks/backing_storage/range_store.cpp": {
+        "exit": 0,
+        "seconds": 0.624
+      },
+      "tests/benchmarks/backing_storage/reference_model.cpp": {
+        "exit": 0,
+        "seconds": 0.583
+      },
+      "tests/benchmarks/backing_storage/traces.cpp": {
+        "exit": 0,
+        "seconds": 0.523
+      },
+      "tests/benchmarks/backing_storage/verify.cpp": {
+        "exit": 0,
+        "seconds": 0.74
+      },
+      "tests/benchmarks/backing_storage/workloads.cpp": {
+        "exit": 0,
+        "seconds": 0.792
+      },
+      "tests/benchmarks/region_cache/address_space.cpp": {
+        "exit": 0,
+        "seconds": 1.227
+      },
+      "tests/benchmarks/region_cache/candidates.cpp": {
+        "exit": 0,
+        "seconds": 1.192
+      },
+      "tests/benchmarks/region_cache/fast_paths.cpp": {
+        "exit": 0,
+        "seconds": 1.335
+      },
+      "tests/benchmarks/region_cache/main.cpp": {
+        "exit": 0,
+        "seconds": 1.449
+      },
+      "tests/benchmarks/region_cache/oracle.cpp": {
+        "exit": 0,
+        "seconds": 0.825
+      },
+      "tests/benchmarks/region_cache/production.cpp": {
+        "exit": 0,
+        "seconds": 1.346
+      },
+      "tests/benchmarks/region_cache/timing.cpp": {
+        "exit": 0,
+        "seconds": 2.117
+      },
+      "tests/benchmarks/region_cache/traces.cpp": {
+        "exit": 0,
+        "seconds": 0.81
+      },
+      "tests/benchmarks/region_cache/verify.cpp": {
+        "exit": 0,
+        "seconds": 1.586
+      },
+      "tests/benchmarks/runtime_calls.cpp": {
+        "exit": 0,
+        "seconds": 0.919
+      },
+      "tests/benchmarks/runtime_direct.cpp": {
+        "exit": 0,
+        "seconds": 0.098
+      },
+      "tests/integration/runtime_ir_driver.c": {
+        "exit": 0,
+        "seconds": 0.149
+      },
+      "tests/integration/runtime_smoke.c": {
+        "exit": 0,
+        "seconds": 0.143
+      },
+      "tests/support/abi_services.cpp": {
+        "exit": 0,
+        "seconds": 0.489
+      },
+      "tests/support/checked_memory.cpp": {
+        "exit": 0,
+        "seconds": 0.483
+      },
+      "tests/support/decimal_pairs.cpp": {
+        "exit": 0,
+        "seconds": 0.151
+      },
+      "tests/support/invalid_artifact.c": {
+        "exit": 0,
+        "seconds": 0.122
+      },
+      "tests/support/native_harness.cpp": {
+        "exit": 0,
+        "seconds": 0.574
+      },
+      "tests/support/process.cpp": {
+        "exit": 0,
+        "seconds": 1.075
+      },
+      "tests/support/register_state.cpp": {
+        "exit": 0,
+        "seconds": 0.216
+      },
+      "tests/support/runtime_pairs.cpp": {
+        "exit": 0,
+        "seconds": 0.949
+      },
+      "tests/support/string_service.cpp": {
+        "exit": 0,
+        "seconds": 0.245
+      },
+      "tests/unit/asm_info.cpp": {
+        "exit": 0,
+        "seconds": 1.026
+      },
+      "tests/unit/executable.cpp": {
+        "exit": 0,
+        "seconds": 2.15
+      },
+      "tests/unit/input.cpp": {
+        "exit": 0,
+        "seconds": 1.73
+      },
+      "tests/unit/integer.cpp": {
+        "exit": 0,
+        "seconds": 2.037
+      },
+      "tests/unit/lift.cpp": {
+        "exit": 0,
+        "seconds": 3.316
+      },
+      "tests/unit/lift_command.cpp": {
+        "exit": 0,
+        "seconds": 1.552
+      },
+      "tests/unit/recovery.cpp": {
+        "exit": 0,
+        "seconds": 2.909
+      },
+      "tests/unit/runtime.cpp": {
+        "exit": 0,
+        "seconds": 0.712
+      },
+      "tests/unit/runtime_address_space.cpp": {
+        "exit": 0,
+        "seconds": 1.694
+      },
+      "tests/unit/runtime_console_process.cpp": {
+        "exit": 0,
+        "seconds": 1.118
+      },
+      "tests/unit/runtime_critical_section.cpp": {
+        "exit": 0,
+        "seconds": 1.003
+      },
+      "tests/unit/runtime_dynamic_tls.cpp": {
+        "exit": 0,
+        "seconds": 0.8
+      },
+      "tests/unit/runtime_math_error.cpp": {
+        "exit": 0,
+        "seconds": 0.923
+      },
+      "tests/unit/runtime_memory.cpp": {
+        "exit": 0,
+        "seconds": 1.0
+      },
+      "tests/unit/runtime_memory_query.cpp": {
+        "exit": 0,
+        "seconds": 0.774
+      },
+      "tests/unit/runtime_page_protection.cpp": {
+        "exit": 0,
+        "seconds": 0.273
+      },
+      "tests/unit/runtime_page_state.cpp": {
+        "exit": 0,
+        "seconds": 1.044
+      },
+      "tests/unit/runtime_process.cpp": {
+        "exit": 0,
+        "seconds": 0.542
+      },
+      "tests/unit/runtime_process_admission.cpp": {
+        "exit": 0,
+        "seconds": 1.144
+      },
+      "tests/unit/runtime_sleep_adapter.cpp": {
+        "exit": 0,
+        "seconds": 0.352
+      },
+      "tests/unit/runtime_startup_info.cpp": {
+        "exit": 0,
+        "seconds": 0.93
+      },
+      "tests/unit/runtime_write.cpp": {
+        "exit": 0,
+        "seconds": 0.509
+      }
+    }
+  }
+}

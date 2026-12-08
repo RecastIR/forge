@@ -1,0 +1,1120 @@
+{
+  "validation_layer": "authoritative-historical-inventory",
+  "qualified_native_profiles": [
+    "darwin-apfs-ci",
+    "darwin-apfs-cs",
+    "darwin-apfs-sanitize",
+    "windows-ntfs"
+  ],
+  "native_gaps": [],
+  "lifecycle_causality_v2": true,
+  "applicability_scope": "Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation.",
+  "starting_revision": "58ed2223a9fac13e6e3b677a4fc815e193cdd4c7",
+  "producer_revision": "edf15423810f906d481ff1f681840d4a9e53dcb4",
+  "ledger": "captures.json",
+  "receipt_count": 24,
+  "successful_captures": 20,
+  "failed_captures": 4,
+  "preservation": {
+    "starting_evidence_file_sha256": {
+      "docs/research/guest-filesystem-qualification/evidence/darwin-1462b80-setup/apfs-image.log": "e2ed6e1d91151e56b8d4d516689ffcd7d1416501ae7922f731797259253697c0",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-5cddc7f-setup/apfs-image.log": "9e9e08a0c1037fa27fcd3f80edc04e5cb3886e3353deabe31bddf4c00e4d2390",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-96260ec-setup/apfs-image.log": "842504b4eb0d3914bab2523cc7e9b29ff622bd8fe87e49ecdd9d471fd07478fd",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-case-sensitive-5cddc7f/raw.json": "7902081559b3a0a39fa0014fd073fe8e88a42d8dfbae11348efeb3c4f882f15f",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-case-sensitive-5cddc7f/receipt.json": "83d92adc7c3d8b429acedaa6c9227f97945c14ab7eecf33614ec108b423c706b",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-default-1462b80/raw.json": "5ec4661bf795948a12d0e03a2eb916a5d6e62c3d9d1106387237a5991fefd028",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-default-1462b80/receipt.json": "3d8c92f1493ee09e1e81ba4dc5746faf3a077e4f8b30bd6d2a1343b4f3caddeb",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-default-5cddc7f/raw.json": "1fcf14dc0c1da6605190510e4ef5b29495884b429b4bf69e084aa44dde29e2e6",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-default-5cddc7f/receipt.json": "43715627d378abdfcde6734772ecd66002a85ae5aa35622cf01445abaa7b886f",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-default-96260ec-failed/receipt.json": "2db811586b167f2bc53b3cacfb9d8351a0d756296726dc67ebbc83ce7a8f22ed",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-sanitize-1462b80/raw.json": "79d8d5d8863be2299fc18216d504f391369a5fd065068e777a0adfb0af08fdfd",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-sanitize-1462b80/receipt.json": "7b92aea2737a4f2194e63d3675275972ebacfadadefd88c20223f1681e541797",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-sanitize-5cddc7f/raw.json": "c84c0b533f258a405352cd336ffb7c07294cba3c09086a122cd512ac0bbe86e3",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-sanitize-5cddc7f/receipt.json": "b05cde59a7310a23622a0dc678a010bdd2a9a7168d1dd881920e6c9fcfb7dda0",
+      "docs/research/guest-filesystem-qualification/evidence/darwin-sanitize-96260ec-failed/receipt.json": "576ecb57ab9b4464ea6f58ac8d210bc87b0a952159f768ed55e786b70682a25e",
+      "docs/research/guest-filesystem-qualification/evidence/linux-1462b80/raw.json": "9800d8b17e5f48c8a81116046780e340eb95185bad8a59e81753f34be18bdd07",
+      "docs/research/guest-filesystem-qualification/evidence/linux-1462b80/receipt.json": "a6d0cf128312893690852dcf88e761b40942ca8b21837fcd8f963d0196d135d4",
+      "docs/research/guest-filesystem-qualification/evidence/linux-5aa4cbd/raw.json": "5722baee78cb27af06e46d5699bd391085c11cb5f87371371c084fc739d10056",
+      "docs/research/guest-filesystem-qualification/evidence/linux-5aa4cbd/receipt.json": "5394cc1a22175317a12c0463c435981eaa6b9f18bb8f0d28fc6c9209c93a4fce",
+      "docs/research/guest-filesystem-qualification/evidence/linux-f729bf0/raw.json": "2b11860f7376fafc788cf6bb4d7676b6c8aac18fa52946a67dcf156dc15ea3d9",
+      "docs/research/guest-filesystem-qualification/evidence/linux-f729bf0/receipt.json": "4bbdd6fa2e26740c6f07001524524d7b279be0d7be62f7b11fe3cad5524d3af5",
+      "docs/research/guest-filesystem-qualification/evidence/linux-f925607/raw.json": "dc4070431a7d064f2076137ba8a11dc6b6874d5acc3bf5cd4b2acfa09a476bc0",
+      "docs/research/guest-filesystem-qualification/evidence/linux-f925607/receipt.json": "1c697867d68d8362edec54b110acaec4926c55fd8d2c0e1eebbef743512718c6",
+      "docs/research/guest-filesystem-qualification/evidence/linux-sanitize-1462b80/raw.json": "f8e313216fea1baf4f9ebbcb7f7862fec8d775d31d8e714ef048ff4b58a51355",
+      "docs/research/guest-filesystem-qualification/evidence/linux-sanitize-1462b80/receipt.json": "c67c6ee1cda931a437717951296f87c580f38b4ebf3ce373d09de1d00ff31a5c",
+      "docs/research/guest-filesystem-qualification/evidence/linux-sanitize-5aa4cbd/raw.json": "413a5e85c59d384b18dddd9f51e9071f9d67517fb58692861dcc9d5ab0abbebf",
+      "docs/research/guest-filesystem-qualification/evidence/linux-sanitize-5aa4cbd/receipt.json": "e21b6bc8ba6b2a52acb01b1e9fb8da535caef797711ef2734c3d8f364795f98b",
+      "docs/research/guest-filesystem-qualification/evidence/linux-sanitize-f729bf0/raw.json": "988c3f3ddb71631bd74ef828d7b2b7d7295e2af6b59470e82cc420e52dd66084",
+      "docs/research/guest-filesystem-qualification/evidence/linux-sanitize-f729bf0/receipt.json": "5a988d958e1183200961fc63e43b2fc7698264735bd7b9cf035a24ea6307cda4",
+      "docs/research/guest-filesystem-qualification/evidence/linux-sanitize-f925607/raw.json": "164da251164c4a6197d9d8812c9b6c8a5f8b1f4d2b3a730ab7ccb75b5911ba5c",
+      "docs/research/guest-filesystem-qualification/evidence/linux-sanitize-f925607/receipt.json": "8cf01730bcdd0eacfa73ee0b5fca85d56f8bded4a81e051960d3646f2670ec9e",
+      "docs/research/guest-filesystem-qualification/evidence/model-1462b80/raw.json": "4a7fd51e0721ffd5852cf61a4ee2c8b074fcd40cf631ff12a764444e28784f2e",
+      "docs/research/guest-filesystem-qualification/evidence/model-1462b80/receipt.json": "ecc7bedc3a995835f9829f1639575f70e54f027cae603e706dab29794ab49f0f",
+      "docs/research/guest-filesystem-qualification/evidence/model-5aa4cbd/raw.json": "4a7fd51e0721ffd5852cf61a4ee2c8b074fcd40cf631ff12a764444e28784f2e",
+      "docs/research/guest-filesystem-qualification/evidence/model-5aa4cbd/receipt.json": "050178fc0f2e6fa0a0229a7bffad5f4ad87c5748adec28a329d2592764624a5f",
+      "docs/research/guest-filesystem-qualification/evidence/model-f729bf0/raw.json": "4a7fd51e0721ffd5852cf61a4ee2c8b074fcd40cf631ff12a764444e28784f2e",
+      "docs/research/guest-filesystem-qualification/evidence/model-f729bf0/receipt.json": "2564a71f89403dd72999b007ba9d70e5a47f292a4a34e8468f0983024d5636ed",
+      "docs/research/guest-filesystem-qualification/evidence/model-f925607/raw.json": "4a7fd51e0721ffd5852cf61a4ee2c8b074fcd40cf631ff12a764444e28784f2e",
+      "docs/research/guest-filesystem-qualification/evidence/model-f925607/receipt.json": "063c0e8bcb77f9f8fb17cfe741adab4aab3e137a1a84d29d3cb1b12a61c44b9a",
+      "docs/research/guest-filesystem-qualification/evidence/windows-1462b80/raw.json": "443c9a23062830306ace559518b75f6a2d79131d2697978ddbf4dfed7fb33938",
+      "docs/research/guest-filesystem-qualification/evidence/windows-1462b80/receipt.json": "6829f5616f02e954b3bcc5199e67a6353176606ba98b18833be037aa967ab2eb",
+      "docs/research/guest-filesystem-qualification/evidence/windows-5aa4cbd-failed/raw.json": "dc7955a972df34b61b097740e16311c2be7f7f583287e63f4d292308d3c34b14",
+      "docs/research/guest-filesystem-qualification/evidence/windows-5aa4cbd-failed/receipt.json": "21b2b25c725cc8624ce211a7283c7285a06f6f9f906069574290b4b16bc1edf4",
+      "docs/research/guest-filesystem-qualification/evidence/windows-f729bf0/raw.json": "5d622772bd86e60a69d9bd0aa2afad319386c459545b537412d29a24603c93ab",
+      "docs/research/guest-filesystem-qualification/evidence/windows-f729bf0/receipt.json": "83537c0ed4d0a41b7d8e9ff30e23cf0377336e6383657fea53f147ede043edcb",
+      "docs/research/guest-filesystem-qualification/evidence/windows-f925607-failed/raw.json": "648b39ce534183589df11d7354d0ce8fb31b45eed7b96f78380dfefd28177890",
+      "docs/research/guest-filesystem-qualification/evidence/windows-f925607-failed/receipt.json": "864bc22e98a360063396869f8b6f36158c7364c2377506e966d63edd6515f020"
+    },
+    "unchanged_evidence_files": 47,
+    "unchanged_original_ledger_entries": 23,
+    "all_capture_producer_revisions_are_ancestors": true
+  },
+  "native_recapture": "not required; original native fixture/driver/evidence bytes unchanged",
+  "final_hosted_regression": "recorded separately at the final PR head in PR #66 completion report; no pending/superseded run credited",
+  "results": [
+    {
+      "receipt": "evidence/linux-5aa4cbd/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "linux",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/linux-5aa4cbd/receipt.json",
+        "recorded_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "linux-5aa4cbd",
+      "profile": "linux-portability",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/linux-f925607/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "linux",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/linux-f925607/receipt.json",
+        "recorded_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "linux-f925607",
+      "profile": "linux-portability",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/linux-sanitize-5aa4cbd/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "linux",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": true,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "ASan/UBSan cover only executed standalone POSIX fixture paths; LeakSanitizer disabled; no race-detector or Forge/system-library claim"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/linux-sanitize-5aa4cbd/receipt.json",
+        "recorded_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "linux-sanitize-5aa4cbd",
+      "profile": "linux-portability-sanitize",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/linux-sanitize-f925607/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "linux",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": true,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "ASan/UBSan cover only executed standalone POSIX fixture paths; LeakSanitizer disabled; no race-detector or Forge/system-library claim"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/linux-sanitize-f925607/receipt.json",
+        "recorded_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "linux-sanitize-f925607",
+      "profile": "linux-portability-sanitize",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/model-5aa4cbd/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "model",
+      "qualification_scope": "historical v1 aggregate transitions only; no schedule-specific identity/admission proof",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/model-5aa4cbd/receipt.json",
+        "recorded_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/model.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "model-5aa4cbd",
+      "profile": "normal",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/model-f925607/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "model",
+      "qualification_scope": "historical v1 aggregate transitions only; no schedule-specific identity/admission proof",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/model-f925607/receipt.json",
+        "recorded_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/model.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "model-f925607",
+      "profile": "normal",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/windows-f925607-failed/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "failed",
+      "platform": "windows",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "failed",
+        "final_stage": "execute",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "historical Windows producer has no separate compiler probe; fixture MSVC identity and selected SDK/toolset are retained"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/windows-f925607-failed/receipt.json",
+        "recorded_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py",
+          "docs/research/guest-filesystem-qualification/windows.cpp"
+        ]
+      },
+      "capture": "windows-f925607-failed",
+      "profile": "windows-ntfs",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "hosted",
+        "workflow_source": "verified against historical Git bytes",
+        "event_graph": "synthetic merge directly retains producer as its second parent; event workflow bytes verified",
+        "artifact_sha256": "ab21f8a595dec184bec8ca8474598cff3986bc459021ad8f4faa4a177bd6b18f",
+        "artifact_name_from_workflow": "fs1-windows",
+        "scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes."
+      }
+    },
+    {
+      "receipt": "evidence/windows-5aa4cbd-failed/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "failed",
+      "platform": "windows",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "failed",
+        "final_stage": "semantic-validation",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "historical Windows producer has no separate compiler probe; fixture MSVC identity and selected SDK/toolset are retained"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/windows-5aa4cbd-failed/receipt.json",
+        "recorded_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py",
+          "docs/research/guest-filesystem-qualification/windows.cpp"
+        ]
+      },
+      "capture": "windows-5aa4cbd-failed",
+      "profile": "windows-ntfs",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "hosted",
+        "workflow_source": "verified against historical Git bytes",
+        "event_graph": "synthetic merge directly retains producer as its second parent; event workflow bytes verified",
+        "artifact_sha256": "2215f085d9cbf0f72bb333277fbd6b5f082442748adeeee1b4f81765a302aab7",
+        "artifact_name_from_workflow": "fs1-windows",
+        "scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes."
+      }
+    },
+    {
+      "receipt": "evidence/model-f729bf0/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "model",
+      "qualification_scope": "historical v1 aggregate transitions only; no schedule-specific identity/admission proof",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/model-f729bf0/receipt.json",
+        "recorded_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/model.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "model-f729bf0",
+      "profile": "normal",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/linux-f729bf0/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "linux",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/linux-f729bf0/receipt.json",
+        "recorded_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "linux-f729bf0",
+      "profile": "linux-portability",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/linux-sanitize-f729bf0/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "linux",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": true,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "ASan/UBSan cover only executed standalone POSIX fixture paths; LeakSanitizer disabled; no race-detector or Forge/system-library claim"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/linux-sanitize-f729bf0/receipt.json",
+        "recorded_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "linux-sanitize-f729bf0",
+      "profile": "linux-portability-sanitize",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/windows-f729bf0/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "windows",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "historical Windows producer has no separate compiler probe; fixture MSVC identity and selected SDK/toolset are retained"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/windows-f729bf0/receipt.json",
+        "recorded_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "windows-f729bf0",
+      "profile": "windows-ntfs",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "hosted",
+        "workflow_source": "verified against historical Git bytes",
+        "event_graph": "synthetic merge directly retains producer as its second parent; event workflow bytes verified",
+        "artifact_sha256": "24306ea32f694e502a6d2545c6f1908f2545629f6d45ece3a6fc66cd45234348",
+        "artifact_name_from_workflow": "fs1-windows",
+        "scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes."
+      }
+    },
+    {
+      "receipt": "evidence/darwin-default-96260ec-failed/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "failed",
+      "platform": "darwin",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "failed",
+        "final_stage": "compile",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "historical Darwin producer did not select an explicit sysroot; failed compilation remains failed"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/darwin-default-96260ec-failed/receipt.json",
+        "recorded_revision": "96260ece63fec881e421ecd0d17955d5cbf90c08",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "darwin-default-96260ec-failed",
+      "profile": "darwin-apfs-default",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "hosted",
+        "workflow_source": "verified against historical Git bytes",
+        "event_graph": "synthetic merge directly retains producer as its second parent; event workflow bytes verified",
+        "artifact_sha256": "93347a9f5c34ef4b48c4d461423e90550c697a34af164cd20b9d02f85dc79844",
+        "artifact_name_from_workflow": "fs1-darwin",
+        "scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes.",
+        "image_setup": {
+          "path": "evidence/darwin-96260ec-setup/apfs-image.log",
+          "classification": "failed setup; no completed case-sensitive capture"
+        }
+      }
+    },
+    {
+      "receipt": "evidence/darwin-sanitize-96260ec-failed/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "failed",
+      "platform": "darwin",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-before-explicit-darwin-sdk",
+        "producer_sha256": "b1d2b0684019a5b28845086a1e3f1405832f76ac5625b7660f83963e9232ea07",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "failed",
+        "final_stage": "compile",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "historical Darwin producer did not select an explicit sysroot; failed compilation remains failed",
+          "ASan/UBSan cover only executed standalone POSIX fixture paths; LeakSanitizer disabled; no race-detector or Forge/system-library claim"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/darwin-sanitize-96260ec-failed/receipt.json",
+        "recorded_revision": "96260ece63fec881e421ecd0d17955d5cbf90c08",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/capture/main.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "darwin-sanitize-96260ec-failed",
+      "profile": "darwin-apfs-sanitize",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "hosted",
+        "workflow_source": "verified against historical Git bytes",
+        "event_graph": "synthetic merge directly retains producer as its second parent; event workflow bytes verified",
+        "artifact_sha256": "93347a9f5c34ef4b48c4d461423e90550c697a34af164cd20b9d02f85dc79844",
+        "artifact_name_from_workflow": "fs1-darwin",
+        "scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes.",
+        "image_setup": {
+          "path": "evidence/darwin-96260ec-setup/apfs-image.log",
+          "classification": "failed setup; no completed case-sensitive capture"
+        }
+      }
+    },
+    {
+      "receipt": "evidence/model-1462b80/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "model",
+      "qualification_scope": "historical v1 aggregate transitions only; no schedule-specific identity/admission proof",
+      "producer_contract": {
+        "contract": "fs-capture-with-explicit-darwin-sdk",
+        "producer_sha256": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/model-1462b80/receipt.json",
+        "recorded_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/model.go",
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "model-1462b80",
+      "profile": "normal",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/linux-1462b80/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "linux",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "producer_contract": {
+        "contract": "fs-capture-with-explicit-darwin-sdk",
+        "producer_sha256": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/linux-1462b80/receipt.json",
+        "recorded_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "linux-1462b80",
+      "profile": "linux-portability",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/linux-sanitize-1462b80/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "linux",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "producer_contract": {
+        "contract": "fs-capture-with-explicit-darwin-sdk",
+        "producer_sha256": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": true,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "ASan/UBSan cover only executed standalone POSIX fixture paths; LeakSanitizer disabled; no race-detector or Forge/system-library claim"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/linux-sanitize-1462b80/receipt.json",
+        "recorded_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "linux-sanitize-1462b80",
+      "profile": "linux-portability-sanitize",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    },
+    {
+      "receipt": "evidence/windows-1462b80/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "windows",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-with-explicit-darwin-sdk",
+        "producer_sha256": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "historical Windows producer has no separate compiler probe; fixture MSVC identity and selected SDK/toolset are retained"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/windows-1462b80/receipt.json",
+        "recorded_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "windows-1462b80",
+      "profile": "windows-ntfs",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "hosted",
+        "workflow_source": "verified against historical Git bytes",
+        "event_graph": "synthetic merge directly retains producer as its second parent; event workflow bytes verified",
+        "artifact_sha256": "c86786dd652253198dcac93d1ec5c3712eb90abe6a69df53b17d6c8e66240897",
+        "artifact_name_from_workflow": "fs1-windows",
+        "scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes."
+      }
+    },
+    {
+      "receipt": "evidence/darwin-default-1462b80/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "darwin",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-with-explicit-darwin-sdk",
+        "producer_sha256": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/darwin-default-1462b80/receipt.json",
+        "recorded_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "darwin-default-1462b80",
+      "profile": "darwin-apfs-default",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "hosted",
+        "workflow_source": "verified against historical Git bytes",
+        "event_graph": "synthetic merge directly retains producer as its second parent; event workflow bytes verified",
+        "artifact_sha256": "d4d75ca43a88b3fa15963061071f57d8a6fea8077dfb4b72ba2da0c69988996b",
+        "artifact_name_from_workflow": "fs1-darwin",
+        "scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes.",
+        "image_setup": {
+          "path": "evidence/darwin-1462b80-setup/apfs-image.log",
+          "classification": "failed setup; no completed case-sensitive capture"
+        }
+      }
+    },
+    {
+      "receipt": "evidence/darwin-sanitize-1462b80/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "darwin",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-with-explicit-darwin-sdk",
+        "producer_sha256": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": true,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "ASan/UBSan cover only executed standalone POSIX fixture paths; LeakSanitizer disabled; no race-detector or Forge/system-library claim"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/darwin-sanitize-1462b80/receipt.json",
+        "recorded_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "darwin-sanitize-1462b80",
+      "profile": "darwin-apfs-sanitize",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "hosted",
+        "workflow_source": "verified against historical Git bytes",
+        "event_graph": "synthetic merge directly retains producer as its second parent; event workflow bytes verified",
+        "artifact_sha256": "d4d75ca43a88b3fa15963061071f57d8a6fea8077dfb4b72ba2da0c69988996b",
+        "artifact_name_from_workflow": "fs1-darwin",
+        "scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes.",
+        "image_setup": {
+          "path": "evidence/darwin-1462b80-setup/apfs-image.log",
+          "classification": "failed setup; no completed case-sensitive capture"
+        }
+      }
+    },
+    {
+      "receipt": "evidence/darwin-default-5cddc7f/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "darwin",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-with-explicit-darwin-sdk",
+        "producer_sha256": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/darwin-default-5cddc7f/receipt.json",
+        "recorded_revision": "5cddc7fdd21fb25b0730420e57e9074e05f58c53",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "darwin-default-5cddc7f",
+      "profile": "darwin-apfs-default",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "hosted",
+        "workflow_source": "verified against historical Git bytes",
+        "event_graph": "synthetic merge directly retains producer as its second parent; event workflow bytes verified",
+        "artifact_sha256": "f33148239e3c5af9410d697649cc6f538ce85778f9d8ffe9abad4143bee910ae",
+        "artifact_name_from_workflow": "fs1-darwin",
+        "scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes.",
+        "image_setup": {
+          "path": "evidence/darwin-5cddc7f-setup/apfs-image.log",
+          "classification": "successful setup and detach; separate from fixture qualification"
+        }
+      }
+    },
+    {
+      "receipt": "evidence/darwin-sanitize-5cddc7f/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "darwin",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-with-explicit-darwin-sdk",
+        "producer_sha256": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": true,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured",
+          "ASan/UBSan cover only executed standalone POSIX fixture paths; LeakSanitizer disabled; no race-detector or Forge/system-library claim"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/darwin-sanitize-5cddc7f/receipt.json",
+        "recorded_revision": "5cddc7fdd21fb25b0730420e57e9074e05f58c53",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "darwin-sanitize-5cddc7f",
+      "profile": "darwin-apfs-sanitize",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "hosted",
+        "workflow_source": "verified against historical Git bytes",
+        "event_graph": "synthetic merge directly retains producer as its second parent; event workflow bytes verified",
+        "artifact_sha256": "f33148239e3c5af9410d697649cc6f538ce85778f9d8ffe9abad4143bee910ae",
+        "artifact_name_from_workflow": "fs1-darwin",
+        "scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes.",
+        "image_setup": {
+          "path": "evidence/darwin-5cddc7f-setup/apfs-image.log",
+          "classification": "successful setup and detach; separate from fixture qualification"
+        }
+      }
+    },
+    {
+      "receipt": "evidence/darwin-case-sensitive-5cddc7f/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "darwin",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-with-explicit-darwin-sdk",
+        "producer_sha256": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+        "identity_producer_sha256": "90423b4c38b4d39bd83b34102afb08dcd26906753555d08ab93b40292e1f4fc6",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/darwin-case-sensitive-5cddc7f/receipt.json",
+        "recorded_revision": "5cddc7fdd21fb25b0730420e57e9074e05f58c53",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-filesystem-qualification/revision.py",
+          "docs/research/guest-filesystem-qualification/validate.py"
+        ]
+      },
+      "capture": "darwin-case-sensitive-5cddc7f",
+      "profile": "darwin-apfs-case-sensitive",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "hosted",
+        "workflow_source": "verified against historical Git bytes",
+        "event_graph": "synthetic merge directly retains producer as its second parent; event workflow bytes verified",
+        "artifact_sha256": "f33148239e3c5af9410d697649cc6f538ce85778f9d8ffe9abad4143bee910ae",
+        "artifact_name_from_workflow": "fs1-darwin",
+        "scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes.",
+        "image_setup": {
+          "path": "evidence/darwin-5cddc7f-setup/apfs-image.log",
+          "classification": "successful setup and detach; separate from fixture qualification"
+        }
+      }
+    },
+    {
+      "receipt": "evidence/model-v2-edf1542/receipt.json",
+      "receipt_integrity": "passed",
+      "recorded_outcome": "passed",
+      "platform": "model",
+      "qualification_scope": "bounded action/identity/admission causality; no native or production qualification",
+      "producer_contract": {
+        "contract": "fs-capture-with-explicit-darwin-sdk",
+        "producer_sha256": "599f0ffd0ef273c81c14a28041e1e611e5eb8f9773070a9d3d68413425f0df91",
+        "identity_producer_sha256": "2e14f9ed4a1f8bdb92107336355834ad8da5fc603f01e69c6adda3cd38cd0b29",
+        "recorded_outcome": "passed",
+        "final_stage": "source-identity-after",
+        "instrumented_execution": false,
+        "limitations": [
+          "offline consistency does not authenticate execution or unretained executable bytes",
+          "compiler/loader environment beyond recorded fields was not captured"
+        ]
+      },
+      "applicability": {
+        "observation": "evidence/model-v2-edf1542/receipt.json",
+        "recorded_revision": "edf15423810f906d481ff1f681840d4a9e53dcb4",
+        "status": "unchanged"
+      },
+      "capture": "model-v2-edf1542",
+      "profile": "lifecycle-causality-v2",
+      "historical_integrity": "passed",
+      "ledger_integrity": "passed",
+      "hosted_binding": {
+        "execution": "local",
+        "scope": "Local committed capture; no hosted execution attestation."
+      }
+    }
+  ],
+  "local_checks": [
+    {
+      "command": "python3 -B docs/research/guest-filesystem-qualification/validate.py historical --self-check --require-native --require-model-v2",
+      "result": "passed",
+      "scope": "24 ledger-bound captures; 20 recorded passes, four preserved failures; 21 lifecycle, 32 inventory, 156 producer-contract negative controls"
+    },
+    {
+      "command": "python3 -B docs/research/guest-filesystem-qualification/validate.py applicability --require-native --require-model-v2 --target edf15423810f906d481ff1f681840d4a9e53dcb4",
+      "result": "passed",
+      "scope": "new model source scope unchanged; historical native/v1 scopes changed separately"
+    },
+    {
+      "command": "python3 -B docs/research/guest-filesystem-qualification/test_validation.py",
+      "result": "passed",
+      "scope": "7 CLI boundary regression tests"
+    },
+    {
+      "command": "python3 -B docs/research/test_evidence_revisions.py",
+      "result": "passed",
+      "scope": "21 tests; no skipped retained-evidence cases after fetching their historical Git objects"
+    },
+    {
+      "command": "GO111MODULE=off /workspace/scratch/64187f086668/review-tools/go/bin/go vet docs/research/guest-filesystem-qualification/model.go",
+      "result": "passed"
+    },
+    {
+      "command": "GO111MODULE=off /workspace/scratch/64187f086668/review-tools/go/bin/go vet docs/research/guest-filesystem-qualification/capture/main.go",
+      "result": "passed"
+    },
+    {
+      "command": "make format-check",
+      "result": "failed-environment",
+      "reason": "cmake absent from default PATH; exact repository formatting script succeeded with installed required tools below"
+    },
+    {
+      "command": "PATH=/workspace/scratch/f229b9fc7f0a/quality-tools/clang_format/data/bin:$PATH /workspace/scratch/f229b9fc7f0a/quality-tools/cmake/data/bin/cmake -DACTION=format-check -DFORGE_RUNTIME_ONLY=ON -P cmake/quality.cmake",
+      "result": "passed",
+      "scope": "whole-tree repository file selection; clang-format 23.1.5"
+    },
+    {
+      "command": "make lint",
+      "result": "not-completed-locally",
+      "reason": "lint preset/dependencies not provisioned; final hosted presets/analysis check required"
+    },
+    {
+      "command": "/workspace/scratch/f229b9fc7f0a/quality-tools/cmake/data/bin/cmake -S . -B build/tmp/fs1a-runtime -G 'Unix Makefiles' -DFORGE_RUNTIME_ONLY=ON -DCMAKE_BUILD_TYPE=Debug",
+      "result": "passed",
+      "scope": "CMake 3.31.6, GCC 14.2.0; runtime/build sources unchanged"
+    },
+    {
+      "command": "/workspace/scratch/f229b9fc7f0a/quality-tools/cmake/data/bin/cmake --build build/tmp/fs1a-runtime --parallel 3",
+      "result": "passed",
+      "scope": "existing GCC shadow warnings retained, no suppression added"
+    },
+    {
+      "command": "/workspace/scratch/f229b9fc7f0a/quality-tools/cmake/data/bin/ctest --test-dir build/tmp/fs1a-runtime --output-on-failure",
+      "result": "passed",
+      "scope": "4/4 runtime_contract, runtime_process_admission, runtime_sleep_adapter, runtime_c_smoke"
+    },
+    {
+      "command": "python3 -m py_compile docs/research/guest-filesystem-qualification/{validate,revision,lifecycle,historical_inventory,producer_contracts,test_validation}.py",
+      "result": "passed"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "source_scope_exclusions_verified": [
+    "compiler",
+    "runtime",
+    "tests",
+    "cmake",
+    "tools",
+    ".github",
+    "native fixture sources",
+    "capture/main.go",
+    "source-audit.md"
+  ]
+}

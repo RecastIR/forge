@@ -1,0 +1,36 @@
+{
+  "reviewed_revision": "58ed2223a9fac13e6e3b677a4fc815e193cdd4c7",
+  "validator_sha256": "e9f036c63c1f478021162a4a5491f80b498a01d48c41994296ee6c6e33414a69",
+  "command": "validate.py historical --evidence <isolated-mutated-copy>/evidence --require-native",
+  "scope": "Pre-fix historical CLI with copied retained evidence and unchanged authoritative ledger except the named ledger-only corruption; no original historical bytes modified.",
+  "results": [
+    {
+      "case": "missing-failed-receipt",
+      "accepted": true,
+      "accepted_capture_count": 22,
+      "registered_capture_count": 23,
+      "native_gaps": []
+    },
+    {
+      "case": "missing-successful-receipt",
+      "accepted": true,
+      "accepted_capture_count": 22,
+      "registered_capture_count": 23,
+      "native_gaps": []
+    },
+    {
+      "case": "unregistered-receipt",
+      "accepted": true,
+      "accepted_capture_count": 24,
+      "registered_capture_count": 23,
+      "native_gaps": []
+    },
+    {
+      "case": "ledger-outcome-contradiction",
+      "accepted": true,
+      "accepted_capture_count": 23,
+      "registered_capture_count": 23,
+      "native_gaps": []
+    }
+  ]
+}
