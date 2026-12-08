@@ -512,10 +512,10 @@ namespace forge::test {
         // A resolution returns the canonical byte with the execution result still pending, or
         // null with exactly one terminal diagnostic in the execution result.
         TraceOutcome Replayer::interpretScalar(const Raw &raw, uint64_t address) {
-            const auto &result = raw.result;
-            const bool pending = result.kind == pendingKind && result.status == FORGE_RT_OK &&
-                                 result.value == 0 && sameFault(result.memory, {}) &&
-                                 result.fault == 0;
+            const auto &diagnostic = raw.result;
+            const bool pending = diagnostic.kind == pendingKind &&
+                                 diagnostic.status == FORGE_RT_OK && diagnostic.value == 0 &&
+                                 sameFault(diagnostic.memory, {}) && diagnostic.fault == 0;
 
             if (raw.pointer) {
                 if (!pending) {
@@ -535,26 +535,28 @@ namespace forge::test {
                 return breach("a scalar resolved outside every view");
             }
 
-            if (result.kind == FORGE_RT_EXECUTION_FAULT && result.status == FORGE_RT_GUEST_FAULT &&
-                result.value == 0 && result.fault == FORGE_RT_FAULT_MEMORY) {
-                return absolute(Kind::Fault, result.memory.address, result.memory.reason,
-                                result.memory.access);
+            if (diagnostic.kind == FORGE_RT_EXECUTION_FAULT &&
+                diagnostic.status == FORGE_RT_GUEST_FAULT && diagnostic.value == 0 &&
+                diagnostic.fault == FORGE_RT_FAULT_MEMORY) {
+                return absolute(Kind::Fault, diagnostic.memory.address, diagnostic.memory.reason,
+                                diagnostic.memory.access);
             }
 
             const bool bare =
-                result.value == 0 && sameFault(result.memory, {}) && result.fault == 0;
+                diagnostic.value == 0 && sameFault(diagnostic.memory, {}) && diagnostic.fault == 0;
 
-            if (bare && result.kind == FORGE_RT_UNSUPPORTED && result.status == FORGE_RT_OK) {
+            if (bare && diagnostic.kind == FORGE_RT_UNSUPPORTED &&
+                diagnostic.status == FORGE_RT_OK) {
                 return absolute(Kind::Unsupported);
             }
 
-            if (bare && result.kind == FORGE_RT_RUNTIME_FAILURE &&
-                result.status == FORGE_RT_RESOURCE_EXHAUSTED) {
+            if (bare && diagnostic.kind == FORGE_RT_RUNTIME_FAILURE &&
+                diagnostic.status == FORGE_RT_RESOURCE_EXHAUSTED) {
                 return absolute(Kind::Exhausted);
             }
 
-            return breach("an unresolved scalar reported kind " + std::to_string(result.kind) +
-                          ", status " + std::to_string(result.status));
+            return breach("an unresolved scalar reported kind " + std::to_string(diagnostic.kind) +
+                          ", status " + std::to_string(diagnostic.status));
         }
 
         // Outputs keep their sentinels unless the call succeeded, the fault record unless the

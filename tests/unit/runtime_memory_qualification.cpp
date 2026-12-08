@@ -15,6 +15,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <fcntl.h>
+#include <iterator>
 #include <set>
 #include <span>
 #include <string>
@@ -210,12 +211,12 @@ namespace {
     // Lower the descriptor soft limit so that exactly budget further duplicates of the
     // standard handles succeed, and probe that it does. Allocates nothing. Returns the limit
     // to restore.
-    rlimit admitDuplicates(int budget) {
+    rlimit admitDuplicates(size_t budget) {
         rlimit previous{};
         REQUIRE(getrlimit(RLIMIT_NOFILE, &previous) == 0);
         int limit = 3;
 
-        for (int vacant = 0;; ++limit) {
+        for (size_t vacant = 0;; ++limit) {
             if (fcntl(limit, F_GETFD) == -1 && vacant++ == budget) {
                 break;
             }
@@ -224,14 +225,14 @@ namespace {
         const rlimit lowered{static_cast<rlim_t>(limit), previous.rlim_max};
         REQUIRE(setrlimit(RLIMIT_NOFILE, &lowered) == 0);
         std::array<int, 3> held{};
-        int admitted = 0;
+        size_t admitted = 0;
 
         while (admitted < 3 && (held[admitted] = fcntl(1, F_DUPFD_CLOEXEC, 3)) >= 0) {
             ++admitted;
         }
 
-        for (int i = 0; i < admitted; ++i) {
-            REQUIRE(close(held[i]) == 0);
+        for (const auto descriptor : std::span(held).first(admitted)) {
+            REQUIRE(close(descriptor) == 0);
         }
 
         REQUIRE(admitted == budget);
@@ -240,7 +241,7 @@ namespace {
 
     // With a budget, registration runs with descriptors for only that many captures.
     forge_rt_status registerQuietly(forge_rt_process *process, const Fixture &fixture,
-                                    std::optional<int> budget = {}) {
+                                    std::optional<size_t> budget = {}) {
         const int captured = fileno(descriptorSink());
         const int out = dup(1), error = dup(2);
         REQUIRE(captured >= 0 && out >= 0 && error >= 0);
@@ -317,8 +318,9 @@ namespace {
         }
 
         for (const auto &row : fixture.rows) {
-            image.rows.push_back(
-                {row.start - imageBase, row.size, row.backing, row.offset, row.permissions});
+            REQUIRE(row.backing < fixture.backings.size());
+            image.rows.push_back({row.start - imageBase, row.size,
+                                  static_cast<uint32_t>(row.backing), row.offset, row.permissions});
         }
 
         return image;
@@ -749,7 +751,7 @@ namespace {
 
         auto expected = before;
         const auto buffer = firstFit(before.records, streamBuffer, 16, 65536);
-        const auto adopted = adoptAllocation(
+        auto adopted = adoptAllocation(
             expected, after, {ModelKind::Streams, buffer, streamBuffer, r, unrestricted, false});
 
         if (!adopted.empty()) {
@@ -791,8 +793,8 @@ namespace {
         const auto size = table + strings[0].size() + 1 + strings[1].size() + 1;
         const auto block = firstFit(before.records, size, 16, before.heapHint);
         auto expected = before;
-        const auto adopted = adoptAllocation(
-            expected, after, {ModelKind::Heap, block, size, rw, unrestricted, true});
+        auto adopted = adoptAllocation(expected, after,
+                                       {ModelKind::Heap, block, size, rw, unrestricted, true});
 
         if (!adopted.empty()) {
             return adopted;
@@ -1149,7 +1151,7 @@ namespace {
             }
         }
 
-        for (int budget = 0; budget <= 3; ++budget) {
+        for (size_t budget = 0; budget <= 3; ++budget) {
             const auto descriptors = openDescriptors();
             const auto baseline = liveAllocations();
             forge_rt_process *process = nullptr;
