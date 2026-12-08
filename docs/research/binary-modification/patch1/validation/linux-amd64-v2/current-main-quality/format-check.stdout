@@ -1,0 +1,2 @@
+-- Using LLVM 23.1.5 at /workspace/scratch/bd13824c319e/llvm23/lib/cmake/llvm (tools: /workspace/scratch/bd13824c319e/llvm23/bin)
+--   clang-format: /workspace/scratch/bd13824c319e/llvm23/bin/clang-format

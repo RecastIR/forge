@@ -1,0 +1,1118 @@
+{
+  "checks": [
+    {
+      "actual": "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+      "expected": "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+      "id": "checked-head-is-github-capture",
+      "passed": true
+    },
+    {
+      "actual": "0d036f96f72acd69d6e733f34dde1ac023431537",
+      "expected": "0d036f96f72acd69d6e733f34dde1ac023431537",
+      "id": "capture-tree-is-selected-actual-tree",
+      "passed": true
+    },
+    {
+      "actual": "09bb6df109dc975fda34092dbb67e635f4282b59",
+      "expected": "09bb6df109dc975fda34092dbb67e635f4282b59",
+      "id": "capture-direct-parent-is-selected-source",
+      "passed": true
+    },
+    {
+      "actual": "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67\trefs/heads/docs/patch1-transformation-contracts",
+      "expected": "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67\trefs/heads/docs/patch1-transformation-contracts",
+      "id": "pr-branch-is-still-reviewed-head",
+      "passed": true
+    },
+    {
+      "actual": "incomplete",
+      "expected": "incomplete",
+      "id": "old-v1-before-bundle-incomplete",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "id": "old-v1-incomplete-names-missing-producer",
+      "passed": true
+    },
+    {
+      "actual": "valid",
+      "expected": "valid",
+      "id": "new-v2-integrity-valid",
+      "passed": true
+    },
+    {
+      "actual": {
+        "historical_reproductions": 2,
+        "recorded_go_tests": 249,
+        "recorded_model_cases": 112
+      },
+      "expected": {
+        "historical_reproductions": 2,
+        "recorded_go_tests": 249,
+        "recorded_model_cases": 112
+      },
+      "id": "new-v2-complete-outcomes",
+      "passed": true
+    },
+    {
+      "actual": "unchanged",
+      "expected": "unchanged",
+      "id": "new-v2-current-applicability-unchanged",
+      "passed": true
+    },
+    {
+      "actual": "100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/format-check.stderr\n100644 blob 53b4ef71cb679c2a111d019b99cb94a1ead3a2b7\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/format-check.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-build.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-build.stdout\n100644 blob 9112be04857d0ecd48e570a2eaf2b5b7fb2574c0\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-test.jsonl\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-test.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-vet.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-vet.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/gofmt.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/gofmt.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/historical-preservation.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/historical-preservation.stdout\n100644 blob b74c52328b2962e8655f8d1df9ac7b1c5a2dbc0a\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/history-tests.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/history-tests.stdout\n100644 blob 8e8498d9fb7f610128ccff4f03113be450e89f0c\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/lint.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/lint.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/model.stderr\n100644 blob d9d51e898290acfcbcfc32ad4e79f3ec038a7da8\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/report.json\n100644 blob 2490e54b786914cc86e7c8478286a50802f6beec\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/validation.json\n100644 blob abfd5f3ebea10bb93db58136132ccb224e586642\tdocs/research/binary-modification/patch1/history/producer-capture.bundle\n100644 blob d82744425bd7cfd6f50fc2af8f145fdd1fe5a5c9\tdocs/research/binary-modification/patch1/history/publication-verification.json\n100644 blob d6310ad8a1ad346fe8e2912b0632f455ea220edb\tdocs/research/binary-modification/patch1/inventory-v1.json\n100644 blob b009b7f84115a11f34ccf133b1c8c5a92ca0a034\tdocs/research/binary-modification/patch1/validation.md\n100644 blob e7de061f6328f4295a4b986578dccaec4a3a2a97\tdocs/research/binary-modification/patch1/validation/linux-amd64-v1/replay.json\n",
+      "expected": "100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/format-check.stderr\n100644 blob 53b4ef71cb679c2a111d019b99cb94a1ead3a2b7\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/format-check.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-build.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-build.stdout\n100644 blob 9112be04857d0ecd48e570a2eaf2b5b7fb2574c0\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-test.jsonl\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-test.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-vet.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-vet.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/gofmt.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/gofmt.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/historical-preservation.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/historical-preservation.stdout\n100644 blob b74c52328b2962e8655f8d1df9ac7b1c5a2dbc0a\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/history-tests.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/history-tests.stdout\n100644 blob 8e8498d9fb7f610128ccff4f03113be450e89f0c\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/lint.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/lint.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/model.stderr\n100644 blob d9d51e898290acfcbcfc32ad4e79f3ec038a7da8\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/report.json\n100644 blob 2490e54b786914cc86e7c8478286a50802f6beec\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/validation.json\n100644 blob abfd5f3ebea10bb93db58136132ccb224e586642\tdocs/research/binary-modification/patch1/history/producer-capture.bundle\n100644 blob d82744425bd7cfd6f50fc2af8f145fdd1fe5a5c9\tdocs/research/binary-modification/patch1/history/publication-verification.json\n100644 blob d6310ad8a1ad346fe8e2912b0632f455ea220edb\tdocs/research/binary-modification/patch1/inventory-v1.json\n100644 blob b009b7f84115a11f34ccf133b1c8c5a92ca0a034\tdocs/research/binary-modification/patch1/validation.md\n100644 blob e7de061f6328f4295a4b986578dccaec4a3a2a97\tdocs/research/binary-modification/patch1/validation/linux-amd64-v1/replay.json\n",
+      "id": "all-original-artifact-git-identities-preserved",
+      "passed": true
+    },
+    {
+      "actual": {
+        "length": 90733,
+        "sha256": "11b32d9816b1e23202ea7d86a7af3e8d963f511401852dc3bab72d91c447e893"
+      },
+      "expected": {
+        "length": 90733,
+        "sha256": "11b32d9816b1e23202ea7d86a7af3e8d963f511401852dc3bab72d91c447e893"
+      },
+      "id": "unchanged-bundle-byte-identity",
+      "passed": true
+    },
+    {
+      "actual": "e66ddc48dd773aada9eb22d9c6f51a10cf884433 refs/heads/docs/patch1-transformation-contracts",
+      "expected": "e66ddc48dd773aada9eb22d9c6f51a10cf884433 refs/heads/docs/patch1-transformation-contracts",
+      "id": "original-bundle-selected-head",
+      "passed": true
+    },
+    {
+      "actual": "valid",
+      "expected": "valid",
+      "id": "old-v1-integrity-valid-after-bundle",
+      "passed": true
+    },
+    {
+      "actual": {
+        "recorded_go_tests": 170,
+        "recorded_model_cases": 70
+      },
+      "expected": {
+        "recorded_go_tests": 170,
+        "recorded_model_cases": 70
+      },
+      "id": "old-v1-complete-original-outcomes",
+      "passed": true
+    },
+    {
+      "actual": "changed",
+      "expected": "changed",
+      "id": "old-v1-current-applicability-changed",
+      "passed": true
+    },
+    {
+      "actual": "",
+      "expected": "",
+      "id": "checked-source-and-evidence-remain-clean",
+      "passed": true
+    },
+    {
+      "actual": "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+      "expected": "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+      "id": "checked-head-remains-capture",
+      "passed": true
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "--quiet"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "fresh-git-init",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/RecastIR/forge"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "set-github-origin",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "--no-recurse-submodules",
+        "origin",
+        "de10dba32e52a81fcafedd6280b44f4b8ed5349b"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "fetch-actual-github-capture",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 115,
+        "raw": "From https://github.com/RecastIR/forge\n * branch            de10dba32e52a81fcafedd6280b44f4b8ed5349b -> FETCH_HEAD\n",
+        "sha256": "41e6be10aef3023c058b0dc240a704c31ec28f76396683b2215b6ea2c76ff3f0"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "initialize-sparse-worktree",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "/AGENTS.md",
+        "/docs/research/binary-modification/patch1/",
+        "/docs/research/binary-modification/historical_history.py",
+        "/docs/research/evidence_revisions.py",
+        "/docs/binary-transformation.md"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "select-evidence-and-shared-owners",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "de10dba32e52a81fcafedd6280b44f4b8ed5349b"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "checkout-actual-capture",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 77,
+        "raw": "HEAD is now at de10dba test: retain corrected PATCH.1a producer observations\n",
+        "sha256": "a7fbf76607966cb6ea007f31149da781ef40c55a14f1f0114f04a0c5bae44e2c"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "read-checked-head",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 41,
+        "raw": "de10dba32e52a81fcafedd6280b44f4b8ed5349b\n",
+        "sha256": "e73c3a32dcf0f69aaf48c9bac5a218f3e5d1ed690ec50e78a0f62796133e2f16"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "de10dba32e52a81fcafedd6280b44f4b8ed5349b^{tree}"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "read-capture-tree",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 41,
+        "raw": "0d036f96f72acd69d6e733f34dde1ac023431537\n",
+        "sha256": "58ec361d8f6d75fc13f94c0f8addccc5ef2835e6edeb2dcfeba473f2c2f61ba3"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%P",
+        "de10dba32e52a81fcafedd6280b44f4b8ed5349b"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "read-capture-parent",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 41,
+        "raw": "09bb6df109dc975fda34092dbb67e635f4282b59\n",
+        "sha256": "537ddfeeb9bbfa16e46e2243c7dbab8405488741a54b5f60caf86c18c9a6b95f"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "09bb6df109dc975fda34092dbb67e635f4282b59^{tree}"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "read-source-tree",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 41,
+        "raw": "2ebc26a7241caf6bdaffeecc74308fddd665355d\n",
+        "sha256": "13f785252c9242349b95dde7c1f0a8e23610fdb38761ecac2297bcdec9e4a068"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+        "09bb6df109dc975fda34092dbb67e635f4282b59"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "baseline-precedes-source",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67",
+        "09bb6df109dc975fda34092dbb67e635f4282b59"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "reviewed-head-precedes-source",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "09bb6df109dc975fda34092dbb67e635f4282b59",
+        "de10dba32e52a81fcafedd6280b44f4b8ed5349b"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "source-precedes-capture",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/docs/patch1-transformation-contracts"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "observe-pr-branch-before-publication",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 89,
+        "raw": "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67\trefs/heads/docs/patch1-transformation-contracts\n",
+        "sha256": "cb3e192b9718998e9943d2aa35732aec5d3f0586718722c7e316a39e6df768f9"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "85657905a3389ed2dc8065b59076968edd10f7a6^{commit}"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 128,
+      "expected_exit_codes": [
+        1,
+        128
+      ],
+      "id": "old-producer-unavailable-before-bundle",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 81,
+        "raw": "fatal: Not a valid object name 85657905a3389ed2dc8065b59076968edd10f7a6^{commit}\n",
+        "sha256": "afcf01f45d9fb4c09bff4d559b0b39106b74c1ce2cd65efe0a89c47bb2b5db01"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "77327eff401cc129d09e692cc413d66849a65e80^{commit}"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 128,
+      "expected_exit_codes": [
+        1,
+        128
+      ],
+      "id": "old-capture-unavailable-before-bundle",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 81,
+        "raw": "fatal: Not a valid object name 77327eff401cc129d09e692cc413d66849a65e80^{commit}\n",
+        "sha256": "e8648df508d49bfb73f6eaae9370e11bfd38c140bc1d9226d771f4192bb2d4d1"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "docs/research/binary-modification/patch1/verify_history.py",
+        "--history",
+        "/tmp/patch1a-published-verification",
+        "--producer",
+        "85657905a3389ed2dc8065b59076968edd10f7a6",
+        "--capture",
+        "77327eff401cc129d09e692cc413d66849a65e80",
+        "--evidence",
+        "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+        "--applicability",
+        "de10dba32e52a81fcafedd6280b44f4b8ed5349b"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 2,
+      "expected_exit_codes": [
+        2
+      ],
+      "id": "old-v1-before-bundle",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 121,
+        "raw": "{\"diagnostic\": \"historical commit object unavailable: 85657905a3389ed2dc8065b59076968edd10f7a6\", \"status\": \"incomplete\"}\n",
+        "sha256": "ee52c42e89dba6246c5c0ff114cb073914cfe1f6134515d85dd42f532a6ec665"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "docs/research/binary-modification/patch1/verify_history.py",
+        "--history",
+        "/tmp/patch1a-published-verification",
+        "--producer",
+        "09bb6df109dc975fda34092dbb67e635f4282b59",
+        "--capture",
+        "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+        "--evidence",
+        "docs/research/binary-modification/patch1/evidence/linux-amd64-v2",
+        "--applicability",
+        "de10dba32e52a81fcafedd6280b44f4b8ed5349b"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "new-v2-at-actual-capture",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 990,
+        "raw": "{\"applicability\": {\"observation\": \"PATCH.1 selected historical producer\", \"recorded_revision\": \"09bb6df109dc975fda34092dbb67e635f4282b59\", \"scope\": \"Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation.\", \"status\": \"unchanged\"}, \"baseline\": \"9860bc2bac5a7536ffa863abd8b00b4685ccf24b\", \"capture\": \"de10dba32e52a81fcafedd6280b44f4b8ed5349b\", \"evidence\": \"docs/research/binary-modification/patch1/evidence/linux-amd64-v2\", \"outcomes\": {\"historical_reproductions\": 2, \"recorded_go_tests\": 249, \"recorded_model_cases\": 112}, \"producer\": \"09bb6df109dc975fda34092dbb67e635f4282b59\", \"scope\": \"Retained source/capture integrity and recorded model outcomes only; no historical producer execution or native qualification.\", \"status\": \"valid\"}\n",
+        "sha256": "c42e98d59b5c089b2d1c03d89c77d8bc0516ea732ddb6829f7458a5a49afd5b9"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--full-tree",
+        "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67",
+        "--",
+        "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+        "docs/research/binary-modification/patch1/inventory-v1.json",
+        "docs/research/binary-modification/patch1/history/producer-capture.bundle",
+        "docs/research/binary-modification/patch1/history/publication-verification.json",
+        "docs/research/binary-modification/patch1/validation/linux-amd64-v1",
+        "docs/research/binary-modification/patch1/validation.md"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "reviewed-original-preservation-inventory",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 3176,
+        "raw": "100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/format-check.stderr\n100644 blob 53b4ef71cb679c2a111d019b99cb94a1ead3a2b7\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/format-check.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-build.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-build.stdout\n100644 blob 9112be04857d0ecd48e570a2eaf2b5b7fb2574c0\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-test.jsonl\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-test.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-vet.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-vet.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/gofmt.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/gofmt.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/historical-preservation.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/historical-preservation.stdout\n100644 blob b74c52328b2962e8655f8d1df9ac7b1c5a2dbc0a\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/history-tests.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/history-tests.stdout\n100644 blob 8e8498d9fb7f610128ccff4f03113be450e89f0c\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/lint.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/lint.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/model.stderr\n100644 blob d9d51e898290acfcbcfc32ad4e79f3ec038a7da8\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/report.json\n100644 blob 2490e54b786914cc86e7c8478286a50802f6beec\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/validation.json\n100644 blob abfd5f3ebea10bb93db58136132ccb224e586642\tdocs/research/binary-modification/patch1/history/producer-capture.bundle\n100644 blob d82744425bd7cfd6f50fc2af8f145fdd1fe5a5c9\tdocs/research/binary-modification/patch1/history/publication-verification.json\n100644 blob d6310ad8a1ad346fe8e2912b0632f455ea220edb\tdocs/research/binary-modification/patch1/inventory-v1.json\n100644 blob b009b7f84115a11f34ccf133b1c8c5a92ca0a034\tdocs/research/binary-modification/patch1/validation.md\n100644 blob e7de061f6328f4295a4b986578dccaec4a3a2a97\tdocs/research/binary-modification/patch1/validation/linux-amd64-v1/replay.json\n",
+        "sha256": "41a6510be9c13da3a45bc28bc48d50132269f16af36d5aa44627cc4678c31001"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--full-tree",
+        "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+        "--",
+        "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+        "docs/research/binary-modification/patch1/inventory-v1.json",
+        "docs/research/binary-modification/patch1/history/producer-capture.bundle",
+        "docs/research/binary-modification/patch1/history/publication-verification.json",
+        "docs/research/binary-modification/patch1/validation/linux-amd64-v1",
+        "docs/research/binary-modification/patch1/validation.md"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "published-preservation-inventory",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 3176,
+        "raw": "100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/format-check.stderr\n100644 blob 53b4ef71cb679c2a111d019b99cb94a1ead3a2b7\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/format-check.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-build.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-build.stdout\n100644 blob 9112be04857d0ecd48e570a2eaf2b5b7fb2574c0\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-test.jsonl\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-test.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-vet.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/go-vet.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/gofmt.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/gofmt.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/historical-preservation.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/historical-preservation.stdout\n100644 blob b74c52328b2962e8655f8d1df9ac7b1c5a2dbc0a\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/history-tests.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/history-tests.stdout\n100644 blob 8e8498d9fb7f610128ccff4f03113be450e89f0c\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/lint.stderr\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/lint.stdout\n100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/model.stderr\n100644 blob d9d51e898290acfcbcfc32ad4e79f3ec038a7da8\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/report.json\n100644 blob 2490e54b786914cc86e7c8478286a50802f6beec\tdocs/research/binary-modification/patch1/evidence/linux-amd64-v1/validation.json\n100644 blob abfd5f3ebea10bb93db58136132ccb224e586642\tdocs/research/binary-modification/patch1/history/producer-capture.bundle\n100644 blob d82744425bd7cfd6f50fc2af8f145fdd1fe5a5c9\tdocs/research/binary-modification/patch1/history/publication-verification.json\n100644 blob d6310ad8a1ad346fe8e2912b0632f455ea220edb\tdocs/research/binary-modification/patch1/inventory-v1.json\n100644 blob b009b7f84115a11f34ccf133b1c8c5a92ca0a034\tdocs/research/binary-modification/patch1/validation.md\n100644 blob e7de061f6328f4295a4b986578dccaec4a3a2a97\tdocs/research/binary-modification/patch1/validation/linux-amd64-v1/replay.json\n",
+        "sha256": "41a6510be9c13da3a45bc28bc48d50132269f16af36d5aa44627cc4678c31001"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67",
+        "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+        "--",
+        "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+        "docs/research/binary-modification/patch1/inventory-v1.json",
+        "docs/research/binary-modification/patch1/history/producer-capture.bundle",
+        "docs/research/binary-modification/patch1/history/publication-verification.json",
+        "docs/research/binary-modification/patch1/validation/linux-amd64-v1",
+        "docs/research/binary-modification/patch1/validation.md"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "original-artifacts-have-empty-diff",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import hashlib,json,pathlib,sys; print(json.dumps({p:{'length':len((b:=pathlib.Path(p).read_bytes())),'sha256':hashlib.sha256(b).hexdigest()} for p in sys.argv[1:]},sort_keys=True))",
+        "docs/research/binary-modification/patch1/history/producer-capture.bundle",
+        "docs/research/binary-modification/patch1/inventory-v1.json",
+        "docs/research/binary-modification/patch1/history/publication-verification.json"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "preserved-file-byte-identities",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 511,
+        "raw": "{\"docs/research/binary-modification/patch1/history/producer-capture.bundle\": {\"length\": 90733, \"sha256\": \"11b32d9816b1e23202ea7d86a7af3e8d963f511401852dc3bab72d91c447e893\"}, \"docs/research/binary-modification/patch1/history/publication-verification.json\": {\"length\": 24722, \"sha256\": \"4e3de609d987b0617e2f18f80a100ce2e403d768db3320f09a9a66aa3ecd8580\"}, \"docs/research/binary-modification/patch1/inventory-v1.json\": {\"length\": 4077, \"sha256\": \"b3e53a107222b096948a109380722c6d3ecfc22694e7fee2a7314f2aef24d4fe\"}}\n",
+        "sha256": "9f274339a7ea2797324829ca6adc7616b9b495602cf958ec10c497610106b2d3"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "bundle",
+        "verify",
+        "docs/research/binary-modification/patch1/history/producer-capture.bundle"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "verify-unchanged-original-bundle",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 81,
+        "raw": "docs/research/binary-modification/patch1/history/producer-capture.bundle is okay\n",
+        "sha256": "5a93f03d55904ce6060eecbf8922b584dbfb60a0f074878c43fa4abfd4c67bdf"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 233,
+        "raw": "The bundle contains this ref:\ne66ddc48dd773aada9eb22d9c6f51a10cf884433 refs/heads/docs/patch1-transformation-contracts\nThe bundle requires this ref:\n9860bc2bac5a7536ffa863abd8b00b4685ccf24b \nThe bundle uses this hash algorithm: sha1\n",
+        "sha256": "62236f9e18a940bde0c05739f2e9f12b097dc5d82984af74a37e47b8754b4d40"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "bundle",
+        "list-heads",
+        "docs/research/binary-modification/patch1/history/producer-capture.bundle"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "read-original-bundle-head",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 89,
+        "raw": "e66ddc48dd773aada9eb22d9c6f51a10cf884433 refs/heads/docs/patch1-transformation-contracts\n",
+        "sha256": "d8a699847b30fb0f8098fb2231a97f7695ea0df3d3deacd2bf0f037014ca0157"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "./docs/research/binary-modification/patch1/history/producer-capture.bundle",
+        "refs/heads/docs/patch1-transformation-contracts:refs/patch1/recorded-capture"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "import-original-producer-capture-bundle",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 170,
+        "raw": "From ./docs/research/binary-modification/patch1/history/producer-capture.bundle\n * [new branch]      docs/patch1-transformation-contracts -> refs/patch1/recorded-capture\n",
+        "sha256": "179ad8f6e50877a2f557f584d02686f40e8d71f707f3dcea8bc8de4c90974111"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "85657905a3389ed2dc8065b59076968edd10f7a6^{commit}"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "old-producer-available-after-bundle",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "77327eff401cc129d09e692cc413d66849a65e80^{commit}"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "old-capture-available-after-bundle",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+        "85657905a3389ed2dc8065b59076968edd10f7a6"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "baseline-precedes-original-producer",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "85657905a3389ed2dc8065b59076968edd10f7a6",
+        "77327eff401cc129d09e692cc413d66849a65e80"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "original-producer-precedes-original-capture",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "docs/research/binary-modification/patch1/verify_history.py",
+        "--history",
+        "/tmp/patch1a-published-verification",
+        "--producer",
+        "85657905a3389ed2dc8065b59076968edd10f7a6",
+        "--capture",
+        "77327eff401cc129d09e692cc413d66849a65e80",
+        "--evidence",
+        "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+        "--applicability",
+        "de10dba32e52a81fcafedd6280b44f4b8ed5349b"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "old-v1-after-bundle-at-current-capture",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 1589,
+        "raw": "{\"applicability\": {\"changed_paths\": [\"docs/binary-transformation.md\", \"docs/research/binary-modification/patch1/experiments.go\", \"docs/research/binary-modification/patch1/fixture.go\", \"docs/research/binary-modification/patch1/identity.go\", \"docs/research/binary-modification/patch1/main.go\", \"docs/research/binary-modification/patch1/model_test.go\", \"docs/research/binary-modification/patch1/plan.go\", \"docs/research/binary-modification/patch1/qualification.go\", \"docs/research/binary-modification/patch1/qualification_test.go\", \"docs/research/binary-modification/patch1/test_history.py\", \"docs/research/binary-modification/patch1/verify_history.py\"], \"observation\": \"PATCH.1 selected historical producer\", \"recorded_revision\": \"85657905a3389ed2dc8065b59076968edd10f7a6\", \"scope\": \"Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation.\", \"status\": \"changed\"}, \"baseline\": \"9860bc2bac5a7536ffa863abd8b00b4685ccf24b\", \"capture\": \"77327eff401cc129d09e692cc413d66849a65e80\", \"evidence\": \"docs/research/binary-modification/patch1/evidence/linux-amd64-v1\", \"outcomes\": {\"recorded_go_tests\": 170, \"recorded_model_cases\": 70}, \"producer\": \"85657905a3389ed2dc8065b59076968edd10f7a6\", \"scope\": \"Retained source/capture integrity and recorded model outcomes only; no historical producer execution or native qualification.\", \"status\": \"valid\"}\n",
+        "sha256": "ae23a5d7ebe71b4c439f701d73c64fa7dbedcc534df144f3d2cdb1ee3cd67797"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "final-worktree-status",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/tmp/patch1a-published-verification",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "id": "final-checked-head",
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "raw": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 41,
+        "raw": "de10dba32e52a81fcafedd6280b44f4b8ed5349b\n",
+        "sha256": "e73c3a32dcf0f69aaf48c9bac5a218f3e5d1ed690ec50e78a0f62796133e2f16"
+      }
+    }
+  ],
+  "environment_overrides": {
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LC_ALL": "C",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "finished_at_utc": "2026-12-08T22:16:53.203606+00:00",
+  "observed_pr_branch": "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67\trefs/heads/docs/patch1-transformation-contracts",
+  "preserved_file_identities": {
+    "docs/research/binary-modification/patch1/history/producer-capture.bundle": {
+      "length": 90733,
+      "sha256": "11b32d9816b1e23202ea7d86a7af3e8d963f511401852dc3bab72d91c447e893"
+    },
+    "docs/research/binary-modification/patch1/history/publication-verification.json": {
+      "length": 24722,
+      "sha256": "4e3de609d987b0617e2f18f80a100ce2e403d768db3320f09a9a66aa3ecd8580"
+    },
+    "docs/research/binary-modification/patch1/inventory-v1.json": {
+      "length": 4077,
+      "sha256": "b3e53a107222b096948a109380722c6d3ecfc22694e7fee2a7314f2aef24d4fe"
+    }
+  },
+  "replays": {
+    "new-v2-at-actual-capture": {
+      "applicability": {
+        "observation": "PATCH.1 selected historical producer",
+        "recorded_revision": "09bb6df109dc975fda34092dbb67e635f4282b59",
+        "scope": "Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation.",
+        "status": "unchanged"
+      },
+      "baseline": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+      "capture": "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+      "evidence": "docs/research/binary-modification/patch1/evidence/linux-amd64-v2",
+      "outcomes": {
+        "historical_reproductions": 2,
+        "recorded_go_tests": 249,
+        "recorded_model_cases": 112
+      },
+      "producer": "09bb6df109dc975fda34092dbb67e635f4282b59",
+      "scope": "Retained source/capture integrity and recorded model outcomes only; no historical producer execution or native qualification.",
+      "status": "valid"
+    },
+    "old-v1-after-bundle-at-current-capture": {
+      "applicability": {
+        "changed_paths": [
+          "docs/binary-transformation.md",
+          "docs/research/binary-modification/patch1/experiments.go",
+          "docs/research/binary-modification/patch1/fixture.go",
+          "docs/research/binary-modification/patch1/identity.go",
+          "docs/research/binary-modification/patch1/main.go",
+          "docs/research/binary-modification/patch1/model_test.go",
+          "docs/research/binary-modification/patch1/plan.go",
+          "docs/research/binary-modification/patch1/qualification.go",
+          "docs/research/binary-modification/patch1/qualification_test.go",
+          "docs/research/binary-modification/patch1/test_history.py",
+          "docs/research/binary-modification/patch1/verify_history.py"
+        ],
+        "observation": "PATCH.1 selected historical producer",
+        "recorded_revision": "85657905a3389ed2dc8065b59076968edd10f7a6",
+        "scope": "Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation.",
+        "status": "changed"
+      },
+      "baseline": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+      "capture": "77327eff401cc129d09e692cc413d66849a65e80",
+      "evidence": "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+      "outcomes": {
+        "recorded_go_tests": 170,
+        "recorded_model_cases": 70
+      },
+      "producer": "85657905a3389ed2dc8065b59076968edd10f7a6",
+      "scope": "Retained source/capture integrity and recorded model outcomes only; no historical producer execution or native qualification.",
+      "status": "valid"
+    },
+    "old-v1-before-bundle": {
+      "diagnostic": "historical commit object unavailable: 85657905a3389ed2dc8065b59076968edd10f7a6",
+      "status": "incomplete"
+    }
+  },
+  "schema": "PATCH.1a/independent-publication-verification-v1",
+  "scope": "Read-only verification of actual published Git objects and retained historical evidence. No Go suite, native tests, or historical producer execution.",
+  "source_tree": "2ebc26a7241caf6bdaffeecc74308fddd665355d",
+  "started_at_utc": "2026-12-08T22:16:37.311776+00:00",
+  "status": "passed",
+  "verification_target": {
+    "capture": "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+    "expected_tree": "0d036f96f72acd69d6e733f34dde1ac023431537",
+    "independently_selected_source_parent": "09bb6df109dc975fda34092dbb67e635f4282b59",
+    "is_final_pr_head_verification": false,
+    "kind": "GitHub capture object",
+    "repository": "https://github.com/RecastIR/forge",
+    "reviewed_original_pr_head": "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67"
+  }
+}

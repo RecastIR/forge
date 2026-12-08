@@ -501,3 +501,27 @@ Fresh macOS Debug/Release, native executable/console and archive qualification,
 differential execution, full lint, full applicable sanitizers and regression
 acceptance remain open. Resolving the merge conflicts leaves PR #81 draft and
 unmerged until those production gates are satisfied.
+
+## Subsequent PATCH.1 main reconciliation
+
+Main advanced to `ceed7fee20c645d8aeece248975974538b4447d6` (PATCH.1 / PR #88)
+after the tested BUILD/HOST reconciliation was published. This follow-up merge
+retains its binary-transformation specification and standalone research/evidence
+unchanged. The sole conflict is the documentation index; both the HOST contracts
+and binary-transformation links are retained. The automatically combined design
+and program architecture paragraphs preserve their separate ownership boundaries.
+
+The compiler, runtime, CLI, CMake/build configuration, test/workflow sources and
+shared qualification registry remain byte-identical to tested producer
+`668562a195a8fafc7aa23ca24cbf865003cef59a`. The prior local executions remain
+attributed to that exact producer. This documentation/research integration adds
+no production behavior or new execution claim; its checks cover file preservation,
+links, conflict resolution and unchanged implementation/observer identities.
+Native production qualification remains outstanding.
+
+The [preservation receipt](host1a/merge-ceed7fe-validation.json) records the exact
+parents and checks: all 136 incoming specification/research files match main's
+bytes and modes, all 761 tracked files outside `docs/` match the tested producer,
+and all 344 relative file links across the relevant documents resolve. The three
+combined architecture/index files retain both parents' applicable content. No
+PATCH model or research reproduction was rerun for this documentation merge.

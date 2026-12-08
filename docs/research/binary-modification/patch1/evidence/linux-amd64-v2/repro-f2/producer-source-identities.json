@@ -1,0 +1,84 @@
+{
+  "schema": "PATCH.1a/reproduction-source-identities-v1",
+  "source_revision": "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67",
+  "files": [
+    {
+      "path": "docs/research/binary-modification/patch1/experiments.go",
+      "git_blob": "496576466c53f3c8c6a3605aab14c07fbb3c8b2c",
+      "original_sha256": "728d6c38eaba6636b6c4304f1d750971d0efed96731ed5fa59035f468a597bce",
+      "original_length": 18068,
+      "retained_sha256": "728d6c38eaba6636b6c4304f1d750971d0efed96731ed5fa59035f468a597bce",
+      "retained_length": 18068,
+      "instrumented": false
+    },
+    {
+      "path": "docs/research/binary-modification/patch1/fixture.go",
+      "git_blob": "c9ada4f714a93c5b4c1824b3a34a99e362fbff7e",
+      "original_sha256": "af2626254b2e0b1a7836ee96518d96cc0d83fc7e166ffdd87e6af5fe27fbf891",
+      "original_length": 5684,
+      "retained_sha256": "af2626254b2e0b1a7836ee96518d96cc0d83fc7e166ffdd87e6af5fe27fbf891",
+      "retained_length": 5684,
+      "instrumented": false
+    },
+    {
+      "path": "docs/research/binary-modification/patch1/identity.go",
+      "git_blob": "77b275b3eb575123cd1f628c6c3654db09c04447",
+      "original_sha256": "845ea8aa52343e4fe7213ca9158ccd159e31c6b3d42113d7bc28267104ec536b",
+      "original_length": 4627,
+      "retained_sha256": "5e6028be999256ec26ef9c92333f0346691fe49ce80d73eb3c49a90023d79a57",
+      "retained_length": 4708,
+      "instrumented": true
+    },
+    {
+      "path": "docs/research/binary-modification/patch1/main.go",
+      "git_blob": "9bc1cfac46b108fc2b5cde6420b1dd9690b2cbe1",
+      "original_sha256": "ef77ed3c8c646dc12aa648006deb742fcf6146de14f3bb3d12ece5f9deb5148b",
+      "original_length": 4143,
+      "retained_sha256": "ef77ed3c8c646dc12aa648006deb742fcf6146de14f3bb3d12ece5f9deb5148b",
+      "retained_length": 4143,
+      "instrumented": false
+    },
+    {
+      "path": "docs/research/binary-modification/patch1/model_test.go",
+      "git_blob": "f2ae792ad2392a5791f17a7c3723d6d0d054f4af",
+      "original_sha256": "da196c7c44681f1d820120ee27d078a685ccddb89d9e4d1f4bb7818593bed028",
+      "original_length": 13581,
+      "retained_sha256": "da196c7c44681f1d820120ee27d078a685ccddb89d9e4d1f4bb7818593bed028",
+      "retained_length": 13581,
+      "instrumented": false
+    },
+    {
+      "path": "docs/research/binary-modification/patch1/plan.go",
+      "git_blob": "d7ea1bcebee5b01a148ad632d944fdf214417a95",
+      "original_sha256": "8fc5167af3cf84aa19a3552e5b81bf32fe4379fe01b3bcf4c34baba4c7b8989b",
+      "original_length": 20120,
+      "retained_sha256": "8fc5167af3cf84aa19a3552e5b81bf32fe4379fe01b3bcf4c34baba4c7b8989b",
+      "retained_length": 20120,
+      "instrumented": false
+    },
+    {
+      "path": "docs/research/binary-modification/patch1/qualification.go",
+      "git_blob": "6784d060f3451f0b7bc7e71181554ff29b93a5e3",
+      "original_sha256": "99788afbe992e3b08af798d2a5b9cf9d0f4c0bb963f963416c7d104867b38d49",
+      "original_length": 12971,
+      "retained_sha256": "99788afbe992e3b08af798d2a5b9cf9d0f4c0bb963f963416c7d104867b38d49",
+      "retained_length": 12971,
+      "instrumented": false
+    },
+    {
+      "path": "docs/research/binary-modification/patch1/qualification_test.go",
+      "git_blob": "66510982c6ac895130f857d680bf74eeeb847ad7",
+      "original_sha256": "e154c2804aba01d8d3c7b8446c27d8e85a88dd44e25b835afcde132f1eed971f",
+      "original_length": 8119,
+      "retained_sha256": "e154c2804aba01d8d3c7b8446c27d8e85a88dd44e25b835afcde132f1eed971f",
+      "retained_length": 8119,
+      "instrumented": false
+    }
+  ],
+  "instrumentation": {
+    "file": "identity.go",
+    "exact_original": "func contentIdentity(value []byte) ContentIdentity {\n",
+    "exact_replacement": "func contentIdentity(value []byte) ContentIdentity {\n\tlegacyContentHashExtents = append(legacyContentHashExtents, uint64(len(value)))\n",
+    "effect": "Append the argument byte length at contentIdentity entry; hashing, rejection and failure construction are unchanged."
+  }
+}

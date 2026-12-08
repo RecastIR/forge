@@ -1,0 +1,56 @@
+{
+  "schema": "PATCH.1a/independent-replay-v1",
+  "corrected_producer": "09bb6df109dc975fda34092dbb67e635f4282b59",
+  "corrected_capture": "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+  "original_v1_replay": {
+    "applicability": {
+      "changed_paths": [
+        "docs/binary-transformation.md",
+        "docs/research/binary-modification/patch1/experiments.go",
+        "docs/research/binary-modification/patch1/fixture.go",
+        "docs/research/binary-modification/patch1/identity.go",
+        "docs/research/binary-modification/patch1/main.go",
+        "docs/research/binary-modification/patch1/model_test.go",
+        "docs/research/binary-modification/patch1/plan.go",
+        "docs/research/binary-modification/patch1/qualification.go",
+        "docs/research/binary-modification/patch1/qualification_test.go",
+        "docs/research/binary-modification/patch1/test_history.py",
+        "docs/research/binary-modification/patch1/verify_history.py"
+      ],
+      "observation": "PATCH.1 selected historical producer",
+      "recorded_revision": "85657905a3389ed2dc8065b59076968edd10f7a6",
+      "scope": "Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation.",
+      "status": "changed"
+    },
+    "baseline": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+    "capture": "77327eff401cc129d09e692cc413d66849a65e80",
+    "evidence": "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+    "outcomes": {
+      "recorded_go_tests": 170,
+      "recorded_model_cases": 70
+    },
+    "producer": "85657905a3389ed2dc8065b59076968edd10f7a6",
+    "scope": "Retained source/capture integrity and recorded model outcomes only; no historical producer execution or native qualification.",
+    "status": "valid"
+  },
+  "corrected_v2_replay": {
+    "applicability": {
+      "observation": "PATCH.1 selected historical producer",
+      "recorded_revision": "09bb6df109dc975fda34092dbb67e635f4282b59",
+      "scope": "Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation.",
+      "status": "unchanged"
+    },
+    "baseline": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+    "capture": "de10dba32e52a81fcafedd6280b44f4b8ed5349b",
+    "evidence": "docs/research/binary-modification/patch1/evidence/linux-amd64-v2",
+    "outcomes": {
+      "historical_reproductions": 2,
+      "recorded_go_tests": 249,
+      "recorded_model_cases": 112
+    },
+    "producer": "09bb6df109dc975fda34092dbb67e635f4282b59",
+    "scope": "Retained source/capture integrity and recorded model outcomes only; no historical producer execution or native qualification.",
+    "status": "valid"
+  },
+  "scope": "Read-only selected Git source/capture integrity, recorded model outcomes, and current source applicability; no producer execution or native qualification."
+}
