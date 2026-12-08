@@ -11,6 +11,11 @@ reproduction instructions and verification status. This companion does not
 attribute a measured percentage of memory or time to an object from its source
 layout alone.
 
+[BUILD.0a evidence validation](compilation-scalability/evidence-validation.md)
+strengthens the measurement, experiment-inventory and observer qualifications.
+The canonical numeric findings and the decisions and BUILD sequence below are
+unchanged; the final observer capture remains separate from performance models.
+
 **Source-observed** statements describe that revision. **Derived** statements are
 consequences of those lifetimes or dependencies. **Proposed** statements are
 future work, subject to review. No partitioning, cache, recovery-policy change,

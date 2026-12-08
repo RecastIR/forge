@@ -19,7 +19,13 @@ matrix runs in ordinary PR validation.
   descriptive statistics and explicitly hypothetical resource scenarios.
 - `verify.py`: binds retained hosted captures to historical Git sources and
   optionally compares source applicability at another committed revision.
+- `contracts.py`, `validate_observations.py`, `inventory.py`: select reviewed
+  historical producer semantics, reconstruct raw compiler observations and
+  reconcile the configured experiment inventory independently of producer
+  qualification. See [BUILD.0a contracts and limits](../../../docs/research/compilation-scalability/evidence-validation.md).
 - `calibrate.py`: native 2×2 profile-on/off and sampler-on/off overhead experiment.
+- `validate_calibration.py`: independently checks the retained calibration
+  inventory, process/profile/diagnostic observations and derived ratios.
 - `components.py`: explicitly provisioned pinned musl body probes. These are
   custom-entry upstream components, not qualified complete applications.
 
@@ -30,14 +36,21 @@ python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'
 ```
 
 `test_harness.py` and `test_summary.py` run in ordinary CTest without live
-process-table access. They include deterministic Darwin `ps` parsing and denied
-observation checks. `test_observer.py` retains the live process-group accounting
+process-table access. The summary entry also loads the inventory, raw-observation,
+calibration and historical-contract negative controls. These include deterministic Darwin
+`ps` parsing and denied observation checks. `test_observer.py` retains the live process-group accounting
 and timeout-cleanup checks; run it on Linux or Darwin with process observation
 available. Native CI requires this standalone observer check before the existing
 network-sandboxed compiler/test command, and the research workflow requires it
 explicitly. This follows the existing native CTest qualification observer's
 placement. A denied observation fails the live check; it is not skipped or
 replaced by empty measurements. The compiler/test sandbox policy is unchanged.
+
+`test_historical_evidence.py` separately requires a full-history checkout. It
+verifies all four retained capture categories and expects the two historical
+observer failures to remain failures. The existing Linux quality job runs it
+as a mandatory, lightweight step; no scale experiment is launched. Full unittest
+discovery above includes this historical test and the live observer tests.
 
 An accepted timeout or memory-budget group kill is followed by a bounded drain
 check: the root can be reaped while children are still exiting. Cleanup scans

@@ -8,9 +8,13 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
+from unittest import mock
 
+import contracts
+from evidence_fixtures import completion, write_json, write_native_experiment, write_rows
 import summarize
 import verify
 
@@ -133,17 +137,21 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(values["observed_end_to_end_rss_estimate_bytes"], 512)
 
     def test_actual_counts_and_artifact_identity_drive_summary(self):
-        row, source = example_row()
-        row["target"] = 999_999
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            write_experiment(root, row, source, keep_output=True)
+            _, rows, _ = write_native_experiment(root, keep_output=True)
+            row = rows[0]
             result = summarize.summarize(root)
-            self.assertTrue(result["validation"]["passed"])
-            self.assertEqual(result["groups"][0]["counts"]["recovered_instructions"]["median"], 1000)
-            self.assertEqual(result["groups"][0]["stages"]["code_generation"]["parent_cpu_seconds"]["median"], 0.01)
-            self.assertTrue(all(item["status"] == "verified" for item in result["validation"]["artifact_checks"]))
-            (root / "runs" / row["id"] / "work" / "program").write_bytes(b"y" * 4096)
+            self.assertTrue(result["validation"]["passed"], result["validation"]["errors"])
+            actual = row["profile"]["counts"]["recovered_instructions"]
+            self.assertNotEqual(actual, row["target"])
+            self.assertEqual(result["groups"][0]["counts"]["recovered_instructions"]["median"], actual)
+            cpu = summarize.stage_values(row["profile"])["code_generation"]["parent_cpu_seconds"]
+            self.assertEqual(result["groups"][0]["stages"]["code_generation"]["parent_cpu_seconds"]["median"], cpu)
+            products = [item for item in result["validation"]["artifact_checks"]
+                        if item["path"].endswith("work/program")]
+            self.assertTrue(products and all(item["status"] == "verified" for item in products))
+            (root / "runs" / row["id"] / "work" / "program").write_bytes(b"y" * row["output_bytes"])
             bad = summarize.summarize(root)
             self.assertFalse(bad["validation"]["passed"])
             self.assertEqual(bad["groups"][0]["passed_runs"], 0)
@@ -237,25 +245,29 @@ class SummaryTests(unittest.TestCase):
                 self.assertTrue(errors)
 
     def test_missing_product_retained_as_limitation_and_timeouts_not_hidden(self):
-        row, source = example_row()
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            write_experiment(root, row, source)
-            failed = copy.deepcopy(row)
-            failed.update(id="wide-1000-O0-r2", repetition=2, status="timeout", profile=None,
-                          amplification={}, output_sha256=None)
-            failed["receipt"].update(returncode=-9, stop_reason="timeout")
-            skipped = {"id": "wide-1000000", "status": "not-run-total-experiment-budget"}
-            build_failure = {"id": "branches-1000000", "status": "input-build-failure", "error": "tool timeout"}
-            (root / "results.json").write_text(json.dumps([row, failed, skipped, build_failure]))
+            manifest, rows, _ = write_native_experiment(root, workload="recursive-100000")
+            self.assertEqual([row["status"] for row in rows], ["passed", "timeout"])
+            manifest["configuration"].update(sizes="100000,1000000,2000000", total_seconds=30)
+            write_json(root / "manifest.json", manifest)
+            build_failure = {"id": "recursive-1000000", "status": "input-build-failure", "error": "tool timeout"}
+            skipped = {"id": "recursive-2000000", "status": "not-run-total-experiment-budget"}
+            rows.extend([build_failure, skipped])
+            write_rows(root, rows)
+            write_json(root / "completion.json", completion(rows, wall_seconds=40))
             result = summarize.summarize(root)
-            self.assertTrue(result["validation"]["passed"])
+            self.assertTrue(result["validation"]["passed"], result["validation"]["errors"])
             self.assertEqual(result["status_counts"]["timeout"], 1)
             self.assertEqual(result["not_run"], [skipped])
             self.assertEqual(result["input_build_failures"], [build_failure])
-            self.assertEqual(result["groups"][0]["attempted_runs"], 2)
+            self.assertEqual(result["groups"][0]["attempted_runs"], 1)
             self.assertEqual(result["groups"][0]["passed_runs"], 1)
             self.assertTrue(any(check["status"] == "not-retained" for check in result["validation"]["artifact_checks"]))
+            self.assertTrue(result["qualification"]["inventory_complete"])
+            self.assertFalse(result["qualification"]["matrix_complete"])
+            self.assertFalse(result["large_application_scenarios"]["series"])
+            self.assertEqual(result["large_application_scenarios"]["qualification"], "withheld_due_to_partial_experiment")
 
     def test_fewer_than_three_sizes_does_not_claim_fitted_scaling(self):
         model = summarize.fit_observations([{"instructions": 100, "bytes": 1000},
@@ -330,11 +342,10 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(len(result["excluded_instruction_scaling"]), 2)
 
     def test_duplicate_receipts_are_not_repeated_evidence(self):
-        row, source = example_row()
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            write_experiment(root, row, source)
-            (root / "results.json").write_text(json.dumps([row, row]))
+            _, rows, _ = write_native_experiment(root)
+            write_rows(root, [rows[0], rows[0], rows[1]])
             result = summarize.summarize(root)
         self.assertFalse(result["validation"]["passed"])
         self.assertEqual(result["groups"][0]["attempted_runs"], 2)
@@ -346,6 +357,33 @@ class SummaryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 summarize.local_path(Path(temporary), "../unrelated")
 
+    def test_omitted_artifacts_still_require_consistent_digest_identities(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write_native_experiment(root)
+            write_json(root / "sha256.json", {"inputs/wide-1000/input.exe": "0" * 64})
+            result = summarize.summarize(root)
+        self.assertFalse(result["validation"]["passed"])
+        self.assertTrue(any("conflicting artifact identities" in item["error"]
+                            for item in result["validation"]["errors"]))
+        self.assertFalse(result["large_application_scenarios"]["series"])
+
+    def test_malformed_execution_records_fail_without_losing_report(self):
+        for mutation in ("missing-id", "non-object", "missing-samples"):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                _, rows, _ = write_native_experiment(root)
+                if mutation == "missing-id":
+                    rows[0].pop("id")
+                elif mutation == "non-object":
+                    rows[0] = None
+                else:
+                    rows[0]["receipt"].pop("samples")
+                write_json(root / "results.json", rows)
+                result = summarize.summarize(root)
+                self.assertFalse(result["validation"]["passed"])
+                self.assertFalse(result["large_application_scenarios"]["series"])
+
 
 class CaptureVerifierTests(unittest.TestCase):
     def setUp(self):
@@ -356,40 +394,43 @@ class CaptureVerifierTests(unittest.TestCase):
         self.repository.mkdir()
         self.git("-c", "init.defaultBranch=main", "init", "-q")
         self.workflow = ".github/workflows/compilation-scalability-native.yml"
-        producer_names = verify.REQUIRED_PRODUCERS | {"summarize.py", "test_summary.py"}
-        sources = {f"{verify.PRODUCER_DIRECTORY}/{name}": "# committed producer " + name + "\n"
-                   for name in producer_names}
+        self.directory = self.root / "capture"
+        self.manifest, rows, _ = write_native_experiment(self.directory)
+        producer_names = self.manifest["producer_sha256"]
+        paths = {f"{verify.PRODUCER_DIRECTORY}/{name}" for name in producer_names}
+        paths.update(contracts.SOURCE_CONTRACT)
+        # The fixture is a new capture with real, unchanged current producers.
+        # Fake sources cannot authorize a historical schema exemption.
+        sources = {name: (verify.ROOT / name).read_text() for name in paths}
         sources.update({"compiler/probe.cpp": "baseline compiler\n",
                         "tests/CMakeLists.txt": "add_executable(driver driver.cpp)\n",
-                        f"{verify.PRODUCER_DIRECTORY}/driver.cpp": "baseline driver\n",
-                        self.workflow: "name: capture workflow\n"})
+                        self.workflow: (verify.ROOT / self.workflow).read_text()})
         self.baseline = self.commit(sources, "audited baseline")
         self.revision = self.commit({"compiler/probe.cpp": "measured compiler\n"}, "capture")
-        self.directory = self.root / "capture"
-        self.directory.mkdir()
-        row, source = example_row()
-        write_experiment(self.directory, row, source)
-        run_directory = self.directory / "runs" / row["id"]
-        run_directory.mkdir(parents=True)
-        (run_directory / "receipt.json").write_text(json.dumps(row))
-        (run_directory / "stdout.txt").write_text("")
-        (run_directory / "stderr.txt").write_text("")
-        self.manifest = {
+        self.manifest.update({
             "schema": "forge.compilation-experiment.v1", "measurement_revision": self.revision,
             "audited_baseline": self.baseline, "native_darwin_arm64": True,
             "run_id": "123", "run_attempt": "2", "git_status": {"returncode": 0, "stdout": ""},
             "producer_sha256": {name: hashlib.sha256(sources[f"{verify.PRODUCER_DIRECTORY}/{name}"].encode()).hexdigest()
-                                for name in producer_names}}
+                                for name in producer_names}})
         (self.directory / "manifest.json").write_text(json.dumps(self.manifest))
-        (self.directory / "completion.json").write_text(json.dumps({
-            "cells": 1, "statuses": {"passed": 1}, "native_environment": True, "successful_native_cells": 1}))
         self.capture = {
             "schema": "forge.compilation-capture.v1", "audited_baseline": self.baseline,
             "measurement_revision": self.revision,
             "run": {"id": 123, "attempt": 2, "head_sha": self.revision,
-                    "url": "https://github.com/RecastIR/forge/actions/runs/123", "workflow": self.workflow},
+                    "url": "https://github.com/RecastIR/forge/actions/runs/123", "workflow": self.workflow,
+                    "conclusion": "success"},
             "artifact": {"id": 456, "name": f"compilation-scalability-native-{self.revision}-a2",
-                         "archive_sha256": "a" * 64}}
+                         "size_in_bytes": 1, "digest": "sha256:" + "a" * 64,
+                         "archive_sha256": "a" * 64,
+                         "workflow_run": {"id": 123, "head_sha": self.revision}},
+            "provenance": {"workflow_run": "provenance/workflow-run.json", "artifact": "provenance/artifact.json"}}
+        write_json(self.directory / "provenance/workflow-run.json", {
+            "id": 123, "head_sha": self.revision, "run_attempt": 2, "path": self.workflow,
+            "html_url": self.capture["run"]["url"], "status": "completed", "conclusion": "success",
+            "repository": {"full_name": "RecastIR/forge"}})
+        write_json(self.directory / "provenance/artifact.json", {
+            key: value for key, value in self.capture["artifact"].items() if key != "archive_sha256"})
         self.refresh_capture()
 
     def git(self, *args):
@@ -426,26 +467,35 @@ class CaptureVerifierTests(unittest.TestCase):
         self.assertEqual(result["applicability"]["requested_target"], "HEAD")
         self.assertEqual(result["applicability"]["target_revision"], self.revision)
         self.assertTrue(result["historical_integrity"]["products_not_retained"])
-        self.assertEqual(result["measurement_outcomes"]["successful_native_cells"], 1)
+        self.assertEqual(result["measurement_outcomes"]["successful_native_cells"], 2)
         self.assertTrue(result["measurement_outcomes"]["native_environment"])
 
+    def test_new_capture_summary_binds_its_workflow_from_history(self):
+        with mock.patch.object(summarize, "History", return_value=verify.History(self.repository)):
+            result = summarize.summarize(self.directory)
+        self.assertTrue(result["validation"]["passed"], result["validation"]["errors"])
+        changed = self.commit({self.workflow: "name: unqualified calibration configuration\n"}, "unknown workflow")
+        self.manifest["measurement_revision"] = changed
+        write_json(self.directory / "manifest.json", self.manifest)
+        with mock.patch.object(summarize, "History", return_value=verify.History(self.repository)):
+            result = summarize.summarize(self.directory)
+        self.assertFalse(result["validation"]["passed"])
+        self.assertTrue(any("workflow contract" in item["error"] for item in result["validation"]["errors"]))
+
     def test_integrity_pass_does_not_imply_native_success(self):
-        path = self.directory / "results.json"
-        rows = json.loads(path.read_text())
-        rows[0].update(status="unsupported-control", profile=None, amplification={})
-        rows[0].pop("output_sha256")
-        rows[0].pop("output_bytes")
-        rows[0]["receipt"]["returncode"] = 1
-        path.write_text(json.dumps(rows))
-        (self.directory / "runs" / rows[0]["id"] / "receipt.json").write_text(json.dumps(rows[0]))
-        (self.directory / "completion.json").write_text(json.dumps({
-            "cells": 1, "statuses": {"unsupported-control": 1},
-            "native_environment": True, "successful_native_cells": 0}))
+        # Actual admission rejections retain completed failed profiles and the
+        # matching diagnostic. Missing profiles cannot authorize arbitrary labels.
+        import shutil
+        shutil.rmtree(self.directory / "runs")
+        (self.directory / "wide-1000-input.json").unlink()
+        fixture_manifest, _, _ = write_native_experiment(self.directory, workload="large-body-100000")
+        self.manifest["configuration"] = fixture_manifest["configuration"]
+        write_json(self.directory / "manifest.json", self.manifest)
         self.refresh_capture()
         result = self.inspect()
-        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["status"], "passed", result)
         self.assertEqual(result["measurement_outcomes"]["successful_native_cells"], 0)
-        self.assertEqual(result["measurement_outcomes"]["status_counts"], {"unsupported-control": 1})
+        self.assertEqual(result["measurement_outcomes"]["status_counts"], {"unsupported": 2})
 
     def test_native_outcome_contradiction_is_rejected(self):
         path = self.directory / "completion.json"
@@ -563,4 +613,7 @@ class CaptureVerifierTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    # Keep the existing lightweight CTest entry while exercising all evidence
+    # consumers. No native scale matrix or compiler process is launched here.
+    unittest.main(module=None, argv=[sys.argv[0], "test_summary", "test_inventory", "test_observations",
+                                     "test_verification", "test_calibration_evidence", *sys.argv[1:]])

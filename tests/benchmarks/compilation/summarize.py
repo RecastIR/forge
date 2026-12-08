@@ -12,7 +12,16 @@ import math
 from pathlib import Path
 import re
 import statistics
+import sys
 import tempfile
+
+import contracts
+from inventory import inspect_inventory
+from validate_calibration import validate_calibrations
+from validate_observations import validate_run
+
+sys.path.insert(0, str(contracts.ROOT / "docs/research"))
+from evidence_revisions import History, MissingEvidence  # noqa: E402
 
 
 GIB = 1024 ** 3
@@ -69,7 +78,10 @@ def local_path(root, relative):
 
 def check_artifact(root, relative, expected, checks, errors):
     path = local_path(root, relative)
-    row = {"path": str(relative), "status": "not-retained", "expected_sha256": expected}
+    relative = path.relative_to(root.resolve()).as_posix()
+    row = {"path": relative, "status": "not-retained", "expected_sha256": expected}
+    if not sha256_identity(expected):
+        errors.append("invalid artifact SHA-256 identity: " + relative)
     if path.is_file():
         actual = digest(path)
         row.update(status="verified" if actual == expected else "mismatch", actual_sha256=actual)
@@ -472,7 +484,7 @@ def scenario_models(groups, *, reserve_gib=3, reserve_fraction=0.2, unit_instruc
             "excluded_instruction_scaling": excluded, "series": models}
 
 
-def summarize(root, **scenario_options):
+def summarize(root, *, contract=None, **scenario_options):
     root = Path(root).resolve()
     manifest = json.loads((root / "manifest.json").read_text())
     rows = json.loads((root / "results.json").read_text())
@@ -480,25 +492,79 @@ def summarize(root, **scenario_options):
     completion = json.loads(completion_path.read_text()) if completion_path.is_file() else None
     inputs = {path.name.removesuffix("-input.json"): json.loads(path.read_text())
               for path in sorted(root.glob("*-input.json"))}
-    errors, checks, retained = [], [], []
-    duplicate_ids = {name for name, count in Counter(row["id"] for row in rows).items() if count > 1}
+    errors, checks, retained, limitations = [], [], [], []
+    try:
+        # This selects an explicitly reviewed producer contract. verify.py also
+        # checks those identities against the measurement commit before calling
+        # us. A summary alone does not authenticate declared source identities.
+        contract = contracts.resolve_contract(manifest) if contract is None else contract
+        if contract.get("calibration") is None:
+            # New captures need their workflow configuration bound to committed
+            # sources. This also supports the existing live research workflow,
+            # which summarizes its clean checkout before archival metadata exists.
+            contract = contracts.resolve_contract(manifest, History(contracts.ROOT))
+    except (ValueError, KeyError, TypeError, AttributeError, OSError, MissingEvidence) as error:
+        errors.append({"run": None, "error": "producer applicability: " + str(error)})
+        contract = None
+    experiment = inspect_inventory(root, manifest, rows, completion, contract)
+    errors.extend({"run": None, "error": problem} for problem in experiment["errors"])
+    limitations.extend(experiment["limitations"])
+    if contract:
+        limitations.extend(contract.get("limitations", []))
+    calibration = validate_calibrations(root, contract) if contract else {
+        "passed": False, "errors": [], "limitations": ["Calibration has no applicable producer contract."],
+        "cells": 0, "successful_cells": 0, "calibrations": []}
+    errors.extend({"run": problem.get("cell"), "error": problem["calibration"] + ": " + problem["error"]}
+                  for problem in calibration["errors"])
+    limitations.extend(calibration["limitations"])
+    if not isinstance(rows, list):
+        rows = []  # inspect_inventory already records the structural failure.
+    duplicate_ids = {name for name, count in Counter(row.get("id") for row in rows
+                     if isinstance(row, dict) and isinstance(row.get("id"), str)).items() if count > 1}
     for row in rows:
-        problems, verified = validate_row(root, row, inputs)
+        if (not isinstance(row, dict) or not isinstance(row.get("id"), str)
+                or not isinstance(row.get("status"), str)):
+            errors.append({"run": None, "error": "malformed experiment outcome record"})
+            continue
+        try:
+            problems, verified = validate_row(root, row, inputs)
+        except (ValueError, KeyError, TypeError, AttributeError, IndexError, OSError) as error:
+            problems, verified = ["malformed measurement evidence: " + str(error)], []
+        normalized = None
+        if "receipt" in row:
+            if contract is None:
+                problems.append("raw observations have no applicable producer contract")
+            else:
+                raw = validate_run(root, row, manifest, contract)
+                problems.extend(raw["errors"])
+                limitations.extend(raw["limitations"])
+                normalized = raw["normalized_profile"]
         if row["id"] in duplicate_ids:
             problems.append("duplicate run identity")
+        problems = list(dict.fromkeys(problems))
         errors.extend({"run": row["id"], "error": problem} for problem in problems)
         checks.extend(verified)
         # Keep invalid attempts in denominators and failure ledgers; they never
         # contribute numeric observations or model points.
-        retained.append(dict(row, status="evidence-invalid", original_status=row["status"],
-                             validation_errors=problems) if problems else row)
+        if problems:
+            retained.append(dict(row, status="evidence-invalid", original_status=row["status"],
+                                 validation_errors=problems))
+        elif "receipt" in row:
+            retained.append(dict(row, profile=normalized))
+        else:
+            retained.append(row)
     grouped = defaultdict(list)
     for row in retained:
-        if "receipt" in row and row.get("workload") in inputs:
+        source = inputs.get(row.get("workload")) if isinstance(row.get("workload"), str) else None
+        if ("receipt" in row and isinstance(source, dict) and isinstance(source.get("pe"), dict)
+                and "file_bytes" in source["pe"] and all(isinstance(row.get(key), str)
+                for key in ("workload", "optimization", "mode", "input_sha256"))
+                and isinstance(row.get("diagnostics", []), list) and "repetition" in row):
             grouped[(row["workload"], row["optimization"], row["mode"], row["input_sha256"])].append(row)
     groups = [aggregate(group, inputs[key[0]]) for key, group in sorted(grouped.items())]
-    statuses = dict(sorted(Counter(row["status"] for row in rows).items()))
-    if completion is not None:
+    statuses = dict(sorted(Counter(row["status"] for row in rows
+                           if isinstance(row, dict) and isinstance(row.get("status"), str)).items()))
+    if isinstance(completion, dict):
         if completion.get("cells") != len(rows) or completion.get("statuses") != statuses:
             errors.append({"run": None, "error": "completion receipt disagrees with retained result counts"})
     inventory = root / "sha256.json"
@@ -508,26 +574,49 @@ def summarize(root, **scenario_options):
             check_artifact(root, relative, expected, checks, issues)
             errors.extend({"run": None, "error": issue} for issue in issues)
     # Input checks repeat across repetitions; retain one deterministic row per path.
-    unique_checks = {check["path"]: check for check in checks}
-    scenarios = scenario_models(groups if not errors else [], **scenario_options)
+    unique_checks = {}
+    for check in checks:
+        previous = unique_checks.setdefault(check["path"], check)
+        if previous["expected_sha256"] != check["expected_sha256"]:
+            errors.append({"run": None, "error": "conflicting artifact identities: " + check["path"]})
+    eligible = not errors and experiment["matrix_complete"]
+    scenarios = scenario_models(groups if eligible else [], **scenario_options)
     if errors:
         scenarios["qualification"] = "withheld_due_to_evidence_validation_errors"
+    elif not experiment["matrix_complete"]:
+        scenarios["qualification"] = "withheld_due_to_partial_experiment"
     return {"schema": "forge.compilation-summary.v1", "measurement_revision": manifest.get("measurement_revision"),
             "audited_baseline": manifest.get("audited_baseline"),
             "summarizer_sha256": digest(Path(__file__)),
+            "validation_producer_sha256": {name: digest(Path(__file__).with_name(name)) for name in
+                                           ("contracts.py", "inventory.py", "validate_observations.py",
+                                            "validate_calibration.py", "summarize.py")},
             "native_darwin_arm64": manifest.get("native_darwin_arm64", False),
             "experiment_completion": completion,
-            "experiment_completion_note": "No completion receipt: these may be interrupted/partial observations." if completion is None else "Completion receipt retained; see validation for count agreement. Individual cases may remain unsupported, timed out or unattempted.",
+            "experiment_inventory": experiment,
+            "calibration": calibration,
+            "experiment_completion_note": "Every configured cell has an accounted final outcome; compilation attempts and successes are separate results." if experiment["matrix_complete"] else "Partial experiment: see missing and explicitly unattempted cells. Valid individual measurements remain visible; aggregate resource scenarios are withheld.",
+            "qualification": {
+                "inventory_complete": experiment["inventory_complete"],
+                "matrix_complete": experiment["matrix_complete"],
+                "measurement_integrity": "passed" if not errors else "failed",
+                "calibration_integrity": "passed" if calibration["passed"] else "failed",
+                "compilation_successes": sum(row["status"] == "passed" for row in retained),
+                "native_environment": "recorded_native_darwin_arm64" if manifest.get("native_darwin_arm64") is True else "not_qualified",
+                "performance_model_applicability": scenarios["qualification"],
+                "interpretation": "A complete matrix may contain admission failures and resource stops. Source provenance requires historical verification; native environment observations do not establish successful guest execution or application-scale performance."},
             "requested_matrix": {key: manifest.get("configuration", {}).get(key) for key in
                                  ("families", "sizes", "repetitions", "repeat_max_target", "mode", "total_seconds")},
             "source_files_sha256": {name: digest(root / name) for name in
                                     ("manifest.json", "results.json", "completion.json") if (root / name).is_file()},
             "input_manifests_sha256": {path.name: digest(path) for path in sorted(root.glob("*-input.json"))},
             "status_counts": statuses,
-            "not_run": [row for row in rows if str(row["status"]).startswith("not-run-")],
-            "input_build_failures": [row for row in rows if row["status"] == "input-build-failure"],
-            "runs_without_receipts": [row["id"] for row in rows if "receipt" not in row],
+            "not_run": [row for row in rows if isinstance(row, dict) and str(row.get("status")).startswith("not-run-")],
+            "input_build_failures": [row for row in rows if isinstance(row, dict) and row.get("status") == "input-build-failure"],
+            "runs_without_receipts": [row.get("id") for row in rows if isinstance(row, dict) and "receipt" not in row],
             "validation": {"passed": not errors, "errors": errors,
+                           "producer_contract": contract.get("contract_id") if contract else None,
+                           "limitations": sorted(set(limitations)),
                            "artifact_checks": [unique_checks[key] for key in sorted(unique_checks)],
                            "missing_artifacts_are_errors": False,
                            "missing_artifacts_limitation": "Hashes without retained files identify products; they do not independently verify their bytes here."},

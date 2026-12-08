@@ -179,6 +179,91 @@
       "original_artifact_files_independently_verified": 923,
       "offline_verification": "expected failure; original EPERM validation error preserved",
       "interpretation": "The timeout root exited with signal 9; final two RSS samples were zero, but these do not prove completion of child teardown. The receipt reports EPERM without a failing call-site or cleanup-row trace. A post-signal teardown race is plausible, not demonstrated. The independent summary correctly rejects the error, and the entire capture remains excluded from validated aggregate models."
+    },
+    {
+      "source_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+      "run_id": 47963698834,
+      "run_attempt": 1,
+      "job_id": 147132300170,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47963698834",
+      "workflow": ".github/workflows/compilation-scalability-native.yml",
+      "started_at": "2026-12-08T01:34:32Z",
+      "completed_at": "2026-12-08T02:03:50Z",
+      "outcome": "completed-native-observer-qualification",
+      "build": "passed (retained workflow/job API outcome)",
+      "live_observer_tests": "required workflow step passed; per-test counts are not reconstructed from job API",
+      "calibration": "24 native compilation receipts retained; no translated guest program executed",
+      "benchmark_cells": 188,
+      "reported_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "reported_successful_native_cells": 158,
+      "matrix_wall_seconds": 888.8966407910001,
+      "native_environment": true,
+      "used_for_resource_models": false,
+      "artifact": {
+        "id": 16126253465,
+        "name": "compilation-scalability-native-a36f45fc547cafec611944129648a08d11ed9e95-a1",
+        "size_bytes": 25378016,
+        "api_digest": "sha256:c433b1e4e0b2630233daef832c92bce0c71451c3bb23bab2f4780136f0c9396d",
+        "downloaded_sha256": "c433b1e4e0b2630233daef832c92bce0c71451c3bb23bab2f4780136f0c9396d",
+        "expires_at": "2027-01-07T02:03:30Z"
+      },
+      "retained_archive": {
+        "path": "docs/research/compilation-scalability/native-a36f45f-observer-qualification.zip",
+        "size_bytes": 2040256,
+        "sha256": "7e0bdce7f847d1726c271fc779b7a65379d301b7a0f38dedad57791fd6193e89",
+        "original_files_retained": 770,
+        "capture_metadata_added": true,
+        "additional_provenance_files": 3,
+        "original_files_omitted": 154
+      },
+      "original_artifact_files_independently_verified": 923,
+      "producer_sha256": {
+        "calibrate.py": "ce458b99b1efbbc979a7643b447af932f141319fb4df760565b59aac3639fb09",
+        "components.py": "1563844125a4ebb4b284def0f45c9ad2a0477195dc693002be37ea1c065dedba",
+        "measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+        "run.py": "b85d86bd6219f60a6074e04602ad9a0d480fc76339ef7077b6bbe45dd4c57122",
+        "summarize.py": "2028ccd0b7ede789a98aaaa995aee30a297aa1f5316866350db9565ccd67b958",
+        "test_harness.py": "1c32ca05123669fecbac7b32d659ae005478999174fd9129b8bc159f5bcbd128",
+        "test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
+        "test_summary.py": "12965ae1f727b87e1eaceceb5cd9fa256fce551e3dc4b6be539d03572b997b53",
+        "verify.py": "c30f961b3cf2131f922d83686fc0061ba6193ca375ad73d40678724aeb3de313",
+        "workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+      },
+      "original_producer_summary_validation": {
+        "passed": true,
+        "errors": []
+      },
+      "observer_qualification": {
+        "cell": "recursive-100000-O2-r1",
+        "accepted_timeout_signaling": true,
+        "process_exit": -9,
+        "nonterminal_state_sequence": [
+          "?<E",
+          "?<E",
+          "?<E"
+        ],
+        "nonterminal_rss_bytes": [
+          0,
+          0,
+          0
+        ],
+        "final_members": [],
+        "cleanup_scan_count": 4,
+        "cleanup_wall_seconds": 0.7643653330000006,
+        "outer_cleanup_wall_seconds": 0.7644516249999924,
+        "interpretation": "The literal ?<E state persisted at zero RSS for three scans, then the fourth observed the group absent. Accepted signaling and state-based drain are distinct observations. No-resend behavior follows the pinned observer control flow; no independent signal syscall trace was captured. Cleanup scans remain outside compilation resource measurements. This does not establish the cause of the earlier EPERM."
+      },
+      "validation": {
+        "status": "pending-BUILD.0a-independent-verification",
+        "measurement_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+        "validation_revision": null,
+        "interpretation": "Finalize after the strengthened validator is committed; this placeholder is not a passing claim."
+      },
+      "interpretation": "Native observer qualification is separate from the canonical 2eeb9eb performance baseline. Preserve all original measurements; do not replace, combine or average baseline and qualification results. Retained API snapshots are internally checkable but not offline-authenticated; original ZIP and omitted binaries are not retained."
     }
   ],
   "postprocessing": {

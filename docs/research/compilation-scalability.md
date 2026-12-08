@@ -3,7 +3,9 @@
 **Audited baseline:** `2f27727a35f56a1d9977e38c3af7a4a58bffe594` (accepted IO.1a).
 **Target:** Windows x64 input, native macOS ARM64 output.
 **Measurement revision:** `2eeb9ebf71a980068490abc70602b061ef30b84e`.
-**Summary/model revision:** `a54c379b061c7661e793ead8a428cab9b3a7c3b6`.
+**Original summary/model revision:** `a54c379b061c7661e793ead8a428cab9b3a7c3b6`.
+**Evidence validation:** [BUILD.0a closure](compilation-scalability/evidence-validation.md),
+with exact validation revision and outputs in the execution ledger.
 **Status:** native hosted baseline captured and independently checked: 188 trials,
 158 successful native compilations, 20 timeouts and 10 admission failures.
 The largest successful connected workload recovered 99,995 instructions.
@@ -227,6 +229,8 @@ O0 and 73 successful O2 compilations, with no sampled-memory-budget stop.
 | [Execution ledger](compilation-scalability/execution-ledger.json) | Exact runs/revisions, archive-path setup failure, observer test integration and cleanup-race findings. |
 | [Repeat with failed validation](compilation-scalability/native-177c453-validation-failure.zip) | A later native repeat, retained unchanged after its independent summary gate rejected one timeout cleanup observation. Excluded from aggregate resource models. |
 | [Second repeat with failed validation](compilation-scalability/native-673631e-validation-failure.zip) | Original records from the follow-up timeout-cleanup failure, including the permission error. Excluded from aggregate resource models. |
+| [Final observer qualification](compilation-scalability/native-a36f45f-observer-qualification.zip) | 770 unchanged original records, three API snapshots and capture metadata from `a36f45f`. Independently qualified cleanup; separate from canonical performance measurements. |
+| [BUILD.0a validation and limits](compilation-scalability/evidence-validation.md) | Raw-profile binding, expected-cell reconciliation, failure validation, historical contracts and four-capture replay. Numeric canonical results and architecture decisions remain unchanged. |
 
 The original hosted ZIP is 25,164,036 bytes, SHA-256
 `965b965932e50302284e186ddc8e1a84eace85a0e52da68c07fde0567b668f76`.
