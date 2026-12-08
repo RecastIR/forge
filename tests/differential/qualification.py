@@ -599,18 +599,39 @@ def main():
     parser.add_argument("--target", default="HEAD", help="source applicability revision for full evidence validation")
     parser.add_argument("--structural-only", action="store_true",
                         help="validate associations without claiming that historical evidence was validated")
+    parser.add_argument("--independent-inputs", type=Path,
+                        help="prepared pilot inputs for fresh CPU.3c captures; historical receipts are not imported")
+    parser.add_argument("--independent-receipt", type=Path, action="append", default=[],
+                        help="actual independent capture; repeat for distinct target/reference producers")
+    parser.add_argument("--require-independent-contract", choices=("v3",),
+                        help="require the current producer-bound contract for fresh hosted CPU evidence")
     parser.add_argument("--require-qualified", action="append", default=[], metavar="FORM_ID",
                         help="fail unless this explicitly named support expansion has qualified current evidence")
     args = parser.parse_args()
     try:
-        from qualification_evidence import CONFIGURATIONS, load_cases, load_catalog
-        cases, metadata = load_catalog() if args.structural_only else load_cases(args.target)
+        from qualification_evidence import CONFIGURATIONS, MissingEvidence, load_cases, load_catalog, load_independent_cases
+        require(not args.independent_receipt or args.independent_inputs,
+                "independent receipts require validated input provenance")
+        require(not (args.structural_only and args.independent_inputs),
+                "independent execution evidence is incompatible with structural-only mode")
+        require(not args.require_independent_contract or args.independent_inputs,
+                "a required independent contract needs independent input evidence")
+        if args.independent_inputs:
+            cases, metadata = load_independent_cases(args.independent_inputs, args.independent_receipt, args.target,
+                                                    required_contract=args.require_independent_contract)
+        else:
+            cases, metadata = load_catalog() if args.structural_only else load_cases(args.target)
         previous = previous_baseline(args.base_ref) if args.base_ref else None
         report = evaluate(read_json(args.associations), cases, CONFIGURATIONS, read_json(args.baseline), previous)
-        report.update(mode="structural-only" if args.structural_only else "historical-and-current", evidence=metadata)
+        mode = "independent-pilot" if args.independent_inputs else "structural-only" if args.structural_only else "historical-and-current"
+        report.update(mode=mode, evidence=metadata)
         result = 0 if require_qualified(report, args.require_qualified) else 1
         if not args.structural_only and metadata.get("incomplete"):
             result = 2
+    except MissingEvidence as error:
+        report = {"schema": "forge.instruction-qualification.v1", "validation_failures": [], "forms": [],
+                  "evidence": {"incomplete": True, "reason": str(error)}}
+        result = 2
     except (ValueError, OSError, KeyError, TypeError) as error:
         report = {"schema": "forge.instruction-qualification.v1", "validation_failures": [str(error)], "forms": []}
         result = 1

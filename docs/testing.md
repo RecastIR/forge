@@ -249,9 +249,20 @@ A separate test substitutes ADD for SUB in the linked PE.
 
 The `differential` CTest suite uses Unicorn to execute the original x86-64
 fixture bytes with a Windows x64 call frame and compares RAX with the ARM64
-harness. CTest skips this suite if Unicorn is unavailable to its Python
+harness independently for baseline and O2 IR. Both use explicit `llc -O=2`
+machine-code generation; baseline describes the input IR, not unoptimized
+machine code. Each successful reference and target configuration is printed
+separately in the CTest log. CTest skips this suite if Unicorn is unavailable to its Python
 interpreter or the native host is unavailable. The generated functions
 and the standard native comparisons run independently of the emulator.
+
+The reference creates a fresh pinned Unicorn 2.1.4 engine for every input,
+initializes all general registers, flags and stack bytes, and requires the
+expected completion address and final RSP within bounded execution. The
+`unicorn_reference_reset` controls execute on any host with the pinned package;
+the native gate requires this suite to execute. They cover retained registers,
+flags, stack locals, input order and execution after a failed invocation. See
+the [CPU.3c reset audit and measurements](research/cpu3c-reference-reset.md).
 
 ```sh
 ctest --preset dev -R '^differential$' --output-on-failure

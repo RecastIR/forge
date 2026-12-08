@@ -1,0 +1,15 @@
+Test project /workspace/scratch/9fbb274d3252/forge/build/tmp/net1-runtime
+    Start 1: runtime_contract
+1/5 Test #1: runtime_contract .................   Passed    0.87 sec
+    Start 2: runtime_process_admission
+2/5 Test #2: runtime_process_admission ........   Passed    0.02 sec
+    Start 3: runtime_memory_qualification
+3/5 Test #3: runtime_memory_qualification .....   Passed   15.48 sec
+    Start 4: runtime_sleep_adapter
+4/5 Test #4: runtime_sleep_adapter ............   Passed    0.01 sec
+    Start 5: runtime_c_smoke
+5/5 Test #5: runtime_c_smoke ..................   Passed    0.01 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =  16.38 sec

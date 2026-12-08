@@ -1,0 +1,220 @@
+{
+  "schema": "forge.cpu3a-pilot.v2",
+  "mode": "darwin",
+  "status": "failed",
+  "commands": [],
+  "runs": {
+    "forge-baseline": {
+      "cpuq_add8": {
+        "status": "not-run",
+        "case_sha256": "7a5b977b74392ab3c90cc9af772c469accbf640df2ecef1dd4e20d15fa6a1ef6",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_alias8": {
+        "status": "not-run",
+        "case_sha256": "b04b34fe3be124c4c92e1445dabf232d9a6abe5308ee054c5e2ee3ba9b1bfd62",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_alias16": {
+        "status": "not-run",
+        "case_sha256": "aa0b5c2c56b7bfcbaf95f2c5e5efd393711878da5a908a993cf359240b0cb588",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_alias32": {
+        "status": "not-run",
+        "case_sha256": "481cdb15f303b1a979202c3e75c57029635f9aa1e797bb1ec8537b274678811b",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_shift32": {
+        "status": "not-run",
+        "case_sha256": "441cc8cb96c6e76c0a138ab6d8b4ea3c920ec647e2e03d0cfe03407f05b6e285",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_sequence": {
+        "status": "not-run",
+        "case_sha256": "0ee01aea6e91bc04086210ba2568dec02b9617c958526cf40bdc64d1ba0c3d51",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_memory": {
+        "status": "not-run",
+        "case_sha256": "eedbdd321aef1d29a2749eac1e92c8d2914025fbe6f49a5d0fe7f9284a83eeed",
+        "reason": "execution stage not reached"
+      }
+    },
+    "forge-o2": {
+      "cpuq_add8": {
+        "status": "not-run",
+        "case_sha256": "7a5b977b74392ab3c90cc9af772c469accbf640df2ecef1dd4e20d15fa6a1ef6",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_alias8": {
+        "status": "not-run",
+        "case_sha256": "b04b34fe3be124c4c92e1445dabf232d9a6abe5308ee054c5e2ee3ba9b1bfd62",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_alias16": {
+        "status": "not-run",
+        "case_sha256": "aa0b5c2c56b7bfcbaf95f2c5e5efd393711878da5a908a993cf359240b0cb588",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_alias32": {
+        "status": "not-run",
+        "case_sha256": "481cdb15f303b1a979202c3e75c57029635f9aa1e797bb1ec8537b274678811b",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_shift32": {
+        "status": "not-run",
+        "case_sha256": "441cc8cb96c6e76c0a138ab6d8b4ea3c920ec647e2e03d0cfe03407f05b6e285",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_sequence": {
+        "status": "not-run",
+        "case_sha256": "0ee01aea6e91bc04086210ba2568dec02b9617c958526cf40bdc64d1ba0c3d51",
+        "reason": "execution stage not reached"
+      },
+      "cpuq_memory": {
+        "status": "not-run",
+        "case_sha256": "eedbdd321aef1d29a2749eac1e92c8d2914025fbe6f49a5d0fe7f9284a83eeed",
+        "reason": "execution stage not reached"
+      }
+    },
+    "unicorn": {
+      "cpuq_add8": {
+        "status": "completed",
+        "case_sha256": "7a5b977b74392ab3c90cc9af772c469accbf640df2ecef1dd4e20d15fa6a1ef6",
+        "exit_code": 0,
+        "stdout": "4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n10200\n20200\n809201\n818600\n5700\n10200\n10200\n5700\n7f0200\n809201\nfe9201\nff8600\n7e1700\n7f0200\n7f0200\n7e1700\n808200\n818600\nff8600\n4701\n7f0301\n808200\n808200\n7f0301\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\n4600\n10200\n7f0200\n808200\nff8600\n4600\n4600\nff8600\nff8600\n5700\n7e1700\n7f0301\nfe9300\nff8600\nff8600\nfe9300\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.02446250000002692,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_alias8": {
+        "status": "completed",
+        "case_sha256": "b04b34fe3be124c4c92e1445dabf232d9a6abe5308ee054c5e2ee3ba9b1bfd62",
+        "exit_code": 0,
+        "stdout": "0\n100\n7f00\n8000\nff00\n0\n0\nff00\n1\n101\n7f01\n8001\nff01\n1\n1\nff01\n7f\n17f\n7f7f\n807f\nff7f\n7f\n7f\nff7f\n80\n180\n7f80\n8080\nff80\n80\n80\nff80\nff\n1ff\n7fff\n80ff\nffff\nff\nff\nffff\n80000000\n80000100\n80007f00\n80008000\n8000ff00\n80000000\n80000000\n8000ff00\n8000000000000000\n8000000000000100\n8000000000007f00\n8000000000008000\n800000000000ff00\n8000000000000000\n8000000000000000\n800000000000ff00\nffffffffffff00ff\nffffffffffff01ff\nffffffffffff7fff\nffffffffffff80ff\nffffffffffffffff\nffffffffffff00ff\nffffffffffff00ff\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.014343458999974246,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_alias16": {
+        "status": "completed",
+        "case_sha256": "aa0b5c2c56b7bfcbaf95f2c5e5efd393711878da5a908a993cf359240b0cb588",
+        "exit_code": 0,
+        "stdout": "0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n0\n1\n7f\n80\nff\n0\n0\nffff\n80000000\n80000001\n8000007f\n80000080\n800000ff\n80000000\n80000000\n8000ffff\n8000000000000000\n8000000000000001\n800000000000007f\n8000000000000080\n80000000000000ff\n8000000000000000\n8000000000000000\n800000000000ffff\nffffffffffff0000\nffffffffffff0001\nffffffffffff007f\nffffffffffff0080\nffffffffffff00ff\nffffffffffff0000\nffffffffffff0000\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.014695583000047918,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_alias32": {
+        "status": "completed",
+        "case_sha256": "481cdb15f303b1a979202c3e75c57029635f9aa1e797bb1ec8537b274678811b",
+        "exit_code": 0,
+        "stdout": "0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n0\n1\n7f\n80\nff\n80000000\n0\nffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.015642124999999396,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_shift32": {
+        "status": "completed",
+        "case_sha256": "441cc8cb96c6e76c0a138ab6d8b4ea3c920ec647e2e03d0cfe03407f05b6e285",
+        "exit_code": 0,
+        "stdout": "1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n1010000000001\n1010100000000\n1010000000000\n101000000007f\n1010000003f\n10000001f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n101000000007f\n1010000003f\n1010000000000\n1010000000080\n40\n20\n1010000000000\n1010000000080\n40\n1010000000000\n1010000000080\n40\n1010000000000\n10100000000ff\n10000007f\n1010000003f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n10100000000ff\n10000007f\n1010000000000\n1010080000000\n10040000000\n10020000000\n1\n1010080000000\n10040000000\n1\n1010080000000\n10040000000\n1\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n1010000000000\n10100ffffffff\n1017fffffff\n1013fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n10100ffffffff\n1017fffffff\n100000001\n",
+        "stderr": "",
+        "observations": 80,
+        "elapsed_seconds": 0.02107779200002824,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_sequence": {
+        "status": "completed",
+        "case_sha256": "0ee01aea6e91bc04086210ba2568dec02b9617c958526cf40bdc64d1ba0c3d51",
+        "exit_code": 0,
+        "stdout": "0\n11\n11\n11\n11\n11\n11\n11\n0\n1\n12\n12\n12\n12\n12\n12\n0\n1\n7f\n90\n90\n90\n90\n90\n0\n1\n7f\n80\n91\n91\n91\n91\n0\n1\n7f\n80\nff\n110\n110\n110\n0\n1\n7f\n80\nff\n80000000\n80000011\n80000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\n8000000000000011\n0\n1\n7f\n80\nff\n80000000\n8000000000000000\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.02072087500005182,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      },
+      "cpuq_memory": {
+        "status": "completed",
+        "case_sha256": "eedbdd321aef1d29a2749eac1e92c8d2914025fbe6f49a5d0fe7f9284a83eeed",
+        "exit_code": 0,
+        "stdout": "0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n1\n10001\n7f0001\n800001\nff0001\n1\n1\nffff0001\n7f\n1007f\n7f007f\n80007f\nff007f\n7f\n7f\nffff007f\n80\n10080\n7f0080\n800080\nff0080\n80\n80\nffff0080\nff\n100ff\n7f00ff\n8000ff\nff00ff\nff\nff\nffff00ff\n0\n10000\n7f0000\n800000\nff0000\n0\n0\nffff0000\n8000000000000000\n8000000000010000\n80000000007f0000\n8000000000800000\n8000000000ff0000\n8000000000000000\n8000000000000000\n80000000ffff0000\nffffffff0000ffff\nffffffff0001ffff\nffffffff007fffff\nffffffff0080ffff\nffffffff00ffffff\nffffffff0000ffff\nffffffff0000ffff\nffffffffffffffff\n",
+        "stderr": "",
+        "observations": 64,
+        "elapsed_seconds": 0.022503583000002436,
+        "instruction_limit": 100,
+        "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"
+      }
+    }
+  },
+  "started_utc": "2026-12-08T15:10:07.271938+00:00",
+  "execution_limit_seconds": 45,
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "release": "25.6.0",
+    "version": "Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE",
+    "python": "3.12.10"
+  },
+  "testing_control": null,
+  "source_root": "/Users/runner/work/forge/forge",
+  "output_directory": "/Users/runner/work/_temp/cpu3c-target/ordinary",
+  "input_directory": "/Users/runner/work/_temp/cpu3c-inputs",
+  "llvm_bin": "/Users/runner/work/_temp/forge-llvm/bin",
+  "python_executable": "/Users/runner/work/_temp/forge-python/bin/python3",
+  "source_revision": "d348c54c19a6338cb6e644e839487b1f881af1dd",
+  "source_files": {
+    "docs/research/guest-instruction-qualification/pilot.py": "bc91555f8031294d2ad91f1f3808c125e5c23b032bd5f25cb9e29c2d72d33b8d",
+    "docs/research/guest-instruction-qualification/pilot.s": "8e8d352da0d3e1c90ada27b956c84d7dc9b7a3fd382e82d07e42062cf667a5fe",
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+    "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b",
+    "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+    "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+    "tests/support/native_harness.cpp": "32ac376d26d6dbae28d7dbf7a2009cb69f0d93f2ebf223fe07308a4a297057e1",
+    "tools/host_evidence.py": "472f3a44cd3e11132e61cffb62c737cf3fd3416112e8cf70af3378d556946cf0",
+    "docs/research/guest-instruction-qualification/execution_evidence.py": "7d0f1c4cf53d33bfc43c86d434c90eba5eb1e5685f4ec3b8b95dfa9e91d92e75",
+    "docs/research/guest-instruction-qualification/applicability.py": "2f291a4fb3322942e4983d577734b23f6552893272015a544f6c7796fc77cc35"
+  },
+  "producer_sha256": "12475c874cb38c1989eff7e08ff950d0c7394bb40586cb0cfa7169f5a21ea27a",
+  "committed_source": true,
+  "dirty_source_files": [],
+  "production_source_objects": {
+    "compiler": "c11267d61fa8d53fc87ef5f4d7451027c8a78c8e",
+    "runtime": "01c851c2694925a746638033d0bf53a21c6abdb4",
+    "cmake": "35c3da25583ceccb31c82cafca290edf87ea9b3f",
+    "tests": "a46e0e877eda7b7d100589ff46fb16a58cf8a606",
+    "cli": "8c80ea8dcd4405dc04ee2e1e25a6a84adb22e281",
+    "CMakeLists.txt": "ac991fab7f5c7bdb54cd3f6bf103ed5c0583c2fb",
+    "CMakePresets.json": "bc477c3c807e5dae64fd326126b83b80d140f41e",
+    "conanfile.py": "9239be409699ce939ab2d0a26ae5733ff7271f1e",
+    "conan.lock": "7966770edf17d873aa49ba1d400e2b1877a499f8"
+  },
+  "input_sha256": "ffc4543b4205c5c312a7e8abe6c1da0605949dbe188e3402beb20870bb3f6331",
+  "reference_identity": {
+    "backend": "unicorn-and-independent-formulas",
+    "version": "2.1.4",
+    "unicorn_core_version": [
+      2,
+      1,
+      33621247
+    ],
+    "unicorn_cpu_model_policy": "Unicorn 2.1.4 x86-64 default; no explicit CPU model override"
+  },
+  "failure": "[Errno 2] No such file or directory: '/Users/runner/work/forge/forge/build/dev/producer.json'",
+  "elapsed_seconds": 1.6503176669999675,
+  "artifact_sha256": {},
+  "artifact_bytes_before_receipt": 0,
+  "validation_failure": "independent target tool paths missing"
+}
