@@ -283,10 +283,48 @@ jobs:
           else
             echo "query_requested=true" >> "$GITHUB_OUTPUT"
           fi
+      # NET.1 temporary native research: capture before the ordinary build.
+      - name: Validate NET.1 selected native host before capture
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: python3 -B cmake/ci_host.py record
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        if: ${{ !cancelled() }}
+        with:
+          go-version: '1.26.5'
+          cache: false
+      - name: Capture NET.1 darwin-release observations at exact producer
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          NET1_SOURCE_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "$NET1_SOURCE_REVISION" '${{ github.sha }}'
+          git worktree add --detach "$RUNNER_TEMP/net1-source" "$NET1_SOURCE_REVISION"
+          cd "$RUNNER_TEMP/net1-source"
+          export PATH="/usr/bin:$PATH"
+          go -C docs/research/guest-networking-qualification/tool run . capture --profile darwin-release --output "$RUNNER_TEMP/net1-darwin-release"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: net1-darwin-release-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/net1-darwin-release/receipt.json
+            ${{ runner.temp }}/forge-host.json
+          if-no-files-found: error
+          retention-days: 30
       - id: native
         uses: ./.github/actions/native-test
         with:
           preset: dev
+      - name: Check NET.1 native specimen formatting
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          formatter="$("$LLVM_CONFIG" --bindir)/clang-format"
+          "$formatter" --dry-run --Werror "$RUNNER_TEMP/net1-source/docs/research/guest-networking-qualification/native.cpp"
       - name: Package native executable reference inputs
         if: ${{ !cancelled() }}
         id: executables
@@ -510,10 +548,48 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      # NET.1 temporary native research: capture before the ordinary build.
+      - name: Validate NET.1 selected native host before capture
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: python3 -B cmake/ci_host.py record
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        if: ${{ !cancelled() }}
+        with:
+          go-version: '1.26.5'
+          cache: false
+      - name: Capture NET.1 darwin-asan observations at exact producer
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          NET1_SOURCE_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "$NET1_SOURCE_REVISION" '${{ github.sha }}'
+          git worktree add --detach "$RUNNER_TEMP/net1-source" "$NET1_SOURCE_REVISION"
+          cd "$RUNNER_TEMP/net1-source"
+          export PATH="/usr/bin:$PATH"
+          go -C docs/research/guest-networking-qualification/tool run . capture --profile darwin-asan --output "$RUNNER_TEMP/net1-darwin-asan"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: net1-darwin-asan-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/net1-darwin-asan/receipt.json
+            ${{ runner.temp }}/forge-host.json
+          if-no-files-found: error
+          retention-days: 30
       - id: native
         uses: ./.github/actions/native-test
         with:
           preset: sanitize
+      - name: Check NET.1 native specimen formatting
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          formatter="$("$LLVM_CONFIG" --bindir)/clang-format"
+          "$formatter" --dry-run --Werror "$RUNNER_TEMP/net1-source/docs/research/guest-networking-qualification/native.cpp"
       - name: Download validated Windows fixture inputs
         id: differential_inputs
         if: ${{ !cancelled() && steps.native.outcome == 'success' && needs.windows-fixtures.result == 'success' && needs.windows-fixtures.outputs.fixture_artifact_id != '' }}
