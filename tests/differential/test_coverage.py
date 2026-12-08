@@ -10,6 +10,7 @@ import shlex
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -438,6 +439,18 @@ class CoverageTests(ArtifactSetup):
             suite.write(junit)
             self.assertEqual(self.hosted(valid)["gate"], "failed")
         stream.text = "complete output"
+        suite.write(junit)
+        self.assertEqual(self.hosted(valid)["gate"], "passed")
+        guest = suite.find(".//testcase[@name='guest_process']")
+        for element in ("system-out", "system-err"):
+            with self.subTest(truncated_guest_stream=element):
+                diagnostic = ElementTree.SubElement(guest, element)
+                diagnostic.text = "[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]"
+                suite.write(junit)
+                rejected = self.hosted(valid)
+                self.assertEqual(rejected["gate"], "failed")
+                self.assertIn(f"macos-dev: guest_process: truncated CTest {element}", rejected["errors"])
+                guest.remove(diagnostic)
         suite.getroot().remove(suite.find(".//testcase[@name='cli']"))
         suite.write(junit)
         self.assertEqual(self.hosted(valid)["gate"], "failed")
@@ -863,7 +876,8 @@ fi''')):
         valid = fixture.read_bytes()
         report = repo / "build/release/required-tests.xml"
         report.parent.mkdir(parents=True)
-        for failure in ("missing", "duplicate", "skipped", "failure", "error", "notrun", "invalid", "no_report", "make"):
+        for failure in ("missing", "duplicate", "skipped", "failure", "error", "notrun", "invalid", "no_report", "make",
+                        "truncated_out", "truncated_err"):
             with self.subTest(failure=failure):
                 suite = ElementTree.fromstring(valid)
                 case = next(case for case in suite if case.get("name") == "guest_process")
@@ -875,6 +889,10 @@ fi''')):
                     ElementTree.SubElement(case, failure)
                 elif failure == "notrun":
                     case.set("status", "notrun")
+                elif failure.startswith("truncated_"):
+                    element = "system-out" if failure == "truncated_out" else "system-err"
+                    ElementTree.SubElement(case, element).text = (
+                        "prefix\n[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]\nsuffix")
                 fixture.write_bytes(b"invalid XML" if failure == "invalid" else ElementTree.tostring(suite))
                 report.write_bytes(valid)
                 Path(env["GITHUB_OUTPUT"]).write_text("")
@@ -888,8 +906,42 @@ fi''')):
                 ])
                 if failure != "make":
                     self.assertIn("CTest", result.stderr)
+                if failure.startswith("truncated_"):
+                    self.assertIn(f"guest_process: truncated CTest {element}", result.stderr)
                 if failure in ("make", "no_report"):
                     self.assertFalse(report.exists())
+
+    def test_native_and_release_cli_reject_truncated_guest_diagnostics(self):
+        script = diff.SUITE.parents[1] / "tools/native_oracles.py"
+        self.assertNotIn("guest_process", native_oracles.BEHAVIOR_TESTS)
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "required-tests.xml"
+            for suite, required in (("native", native_oracles.REQUIRED),
+                                    ("release", native_oracles.RELEASE_REQUIRED)):
+                cases = ElementTree.Element("testsuite")
+                for name in required:
+                    ElementTree.SubElement(cases, "testcase", name=name, status="run")
+                guest = cases.find("testcase[@name='guest_process']")
+                for element in ("system-out", "system-err"):
+                    ElementTree.SubElement(guest, element).text = "complete execution diagnostics"
+                ElementTree.ElementTree(cases).write(report)
+                command = [sys.executable, "-B", str(script), "--suite", suite, str(report)]
+                accepted = subprocess.run(command, capture_output=True, text=True)
+                self.assertEqual(accepted.returncode, 0, accepted.stderr)
+                evidence = native_oracles.junit_evidence(report)
+                self.assertNotIn("guest_process", evidence["behavior"])
+                self.assertNotIn("guest_process", evidence["stderr"])
+                for element in ("system-out", "system-err"):
+                    with self.subTest(suite=suite, element=element):
+                        guest.find(element).text = (
+                            "prefix\n[This part of the test output was removed since it exceeds the threshold of 1048576 bytes.]\nsuffix")
+                        ElementTree.ElementTree(cases).write(report)
+                        rejected = subprocess.run(command, capture_output=True, text=True)
+                        self.assertNotEqual(rejected.returncode, 0)
+                        self.assertIn(f"guest_process: truncated CTest {element}", rejected.stderr)
+                        with self.assertRaisesRegex(ValueError, f"guest_process: truncated CTest {element}"):
+                            native_oracles.junit_evidence(report)
+                        guest.find(element).text = "complete execution diagnostics"
 
     def test_mandatory_oracle_sets_reject_missing_or_unsuccessful_results(self):
         self.assertIn("execution_observation", native_oracles.REQUIRED)

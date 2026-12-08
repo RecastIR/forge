@@ -27,12 +27,16 @@ BEHAVIOR_TESTS = ("codegen", "native", "differential")
 
 
 def oracle_streams(cases, element):
-    streams = {test.attrib["name"]: test.findtext(element) for test in cases
-               if test.attrib["name"] in BEHAVIOR_TESTS and test.find(element) is not None}
-    for name, stream in streams.items():
-        if "[This part of the test output was removed since it exceeds the threshold of " in stream:
+    # Every required diagnostic must be complete. Only the established deterministic
+    # oracle streams participate in comparisons between worker configurations.
+    for test in cases:
+        name = test.get("name")
+        stream = test.findtext(element) or ""
+        if (name in REQUIRED and
+                "[This part of the test output was removed since it exceeds the threshold of " in stream):
             raise ValueError(f"{name}: truncated CTest {element}")
-    return streams
+    return {test.attrib["name"]: test.findtext(element) for test in cases
+            if test.attrib["name"] in BEHAVIOR_TESTS and test.find(element) is not None}
 
 
 def junit_evidence(path):
@@ -73,9 +77,12 @@ if __name__ == "__main__":
     if not args.report:
         parser.error("a CTest JUnit report is required")
     try:
-        missing = missing_oracles(ElementTree.parse(args.report).findall(".//testcase"), required)
-    except (OSError, ElementTree.ParseError) as error:
-        sys.exit(f"Could not read mandatory CTest results: {error}")
+        cases = ElementTree.parse(args.report).findall(".//testcase")
+        missing = missing_oracles(cases, required)
+        oracle_streams(cases, "system-out")
+        oracle_streams(cases, "system-err")
+    except (OSError, ElementTree.ParseError, ValueError) as error:
+        sys.exit(f"Could not validate mandatory CTest results: {error}")
     if missing:
         sys.exit(f"Required CTest oracles did not pass exactly once: {', '.join(missing)}. "
                  "Activate the documented build-tools environment before running the native gate.")

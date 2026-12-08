@@ -2,6 +2,19 @@
 
 ## Status and scope
 
+**EXEC.2b.1 qualification correction:** the reviewed PR head
+[`8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2`](https://github.com/RecastIR/forge/commit/8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2)
+is reconciled with current main
+[`49405676941d95289b7e6fd7d3993eed2519ae0f`](https://github.com/RecastIR/forge/commit/49405676941d95289b7e6fd7d3993eed2519ae0f),
+including ARCH.2 and CPU.3d. The corrected observer reads the shared result at
+every native admission and validates exact scenario-specific activation paths.
+Local controls and selected-module checks pass. Corrected macOS Dev, Release and
+Sanitize execution, and independent reference execution/comparison, remain
+separate qualification gates until actual attributable records are retained.
+The [current correction ledger](#exec2b1-correction-evidence) distinguishes them
+from the reviewed revision's successful historical Dev/Release observations.
+PR #84 remains unmerged; no production mechanism or admission restriction changes.
+
 This investigation extends [EXEC.2a](managed-fault-effect-qualification.md) from
 individual fault/effect boundaries to the currently admitted managed call chain.
 The source baseline is `main` at
@@ -206,6 +219,12 @@ cannot express both pieces without a deliberate compatible extension or separate
 owned query. A dedicated follow-up must select it rather than silently extending
 `forge_rt_process_result` in place.
 
+The dedicated EXEC/HOST follow-up must distinguish four independently meaningful
+facts: **primary guest execution outcome**, **secondary retirement/cleanup
+outcome**, **remaining environment integrity**, and **eligibility for subsequent
+execution admission**. That requirement remains unresolved and must be addressed
+before resumable execution is admitted. EXEC.2b.1 adds no cleanup-error policy.
+
 No fixture corrupts internal state to induce a nominally supported cleanup error,
 and no test-only repair supplies missing production cleanup. Normal retirement
 tests and clean ASan/UBSan runs do not qualify cleanup-error recovery.
@@ -236,7 +255,10 @@ terminal status alone cannot prove suppression or preservation. Original and
 observed generated variants are paired so instrumentation cannot supply the
 guest outcome, release a frame or repair missing cleanup. Entry/return trace
 events bind the live view/root token and unique activation identity. Missing,
-duplicate, mismatched and wrongly ordered events are failures.
+duplicate, mismatched and wrongly ordered events are failures. The corrected
+admission observations and scenario contract below supersede the original
+return-derived terminality and minimum-depth checks; original receipts retain
+their historical applicability.
 
 **Optimized shape is measured, not imposed.** Initial LLVM 23.1.5 inspection found
 all guest bodies inlined into the process entry for direct, early-fault, indirect,
@@ -259,11 +281,87 @@ change. Unknown attributes, unknown returns, reserved-name conflicts and
 execution remains necessary: calls can change native code generation and register
 allocation even when the original LLVM instructions are retained.
 
-Seventeen observer/replay control tests cover accepted original/optimized shapes
-and reject missing/duplicate/out-of-order returns, stale identities, wrong
-parents, post-terminal admission, outcome replacement and incomplete root
-retirement. Their success qualifies the observer's bounded validation behavior,
-not a generated execution. [Controls](../../tests/integration/test_execution_observation.py)
+The original seventeen observer controls remain historical evidence. The
+corrected suite has **31 control groups**, including already-terminal admission
+before any observed return, malformed/missing admission outcomes, execution and
+invocation mismatches, terminal replacement/disappearance, and internally
+consistent wrong scenario traces. Same-count/depth substitutions and wrong
+callback parents/targets must fail for scenario correspondence. These controls
+call the same replay validator as native qualification; they establish its
+bounded behavior and do not substitute for generated execution.
+[Controls](../../tests/integration/test_execution_observation.py)
+
+### Admission, publication and retirement boundaries
+
+`admitted.result` and every `enter.result` are seven-field snapshots of the actual
+shared `forge_rt_execution::result`, including all original fault fields. The
+C++ harness copies them under the instance mutex, after checking the observed
+view, instance-owned managed view, nonzero thread invocation, saved invocation
+and carrier TLS token. It releases the mutex before formatting output. A pending
+snapshot must be exactly seven zero fields; missing values, malformed widths and
+Boolean/float identity coercions fail validation. Every activation retains its
+unique ID and actual parent. The observer records a nonpending admission and
+the qualification rejects it; the hook does not gate or repair production code.
+[Harness](../../tests/support/process.cpp)
+
+| Boundary | What establishes it | Qualification limit |
+| --- | --- | --- |
+| Actual terminal publication | Production producer writes the shared execution result before propagating failure. | Source-observed stores; instrumentation does not observe every publication store. |
+| Native activation admission | First hook in each selected surviving body's entry block reads the actual shared outcome and binds active identities. | A pending snapshot independently closes the publication-to-first-return gap under the existing single-carrier execution restriction. |
+| First observed terminal outcome | Earliest native-return snapshot carrying the nonpending result; in an inlined path this can be the root return. | This is an observation after publication, not a timestamp or exact identification of the publication store. |
+| Native propagation and retirement | Exact selected entry/return sequence, result-preserving returns, completed root boundary. | Describes actual surviving LLVM activations; it does not reconstruct inlined frames. |
+| Public completion publication | After `forge_rt_process_run` returns, `retired` observes the public result and zero active/routing/callback/stack authority. | Occurrence-owned storage still exists until close; completion does not authorize resumption. |
+
+An actual C++ host-entry control deliberately publishes a runtime memory fault
+and then calls the admission hook before any return. The original replay accepts
+that trace; the corrected replay rejects its own nonpending admission snapshot.
+A second control faults before the first native entry. Wrong view and carrier
+token controls abort in the observer before a misleading record is printed.
+These are Linux runtime/harness experiments, not translated Darwin execution.
+[Captured controls and replay](managed-fault-retirement-qualification/exec2b1-local-evidence.zip)
+
+### Exact scenario contracts
+
+Fixture roles come from reviewed assembly and independent PE export RVAs. The
+selected baseline/O2 module supplies the actual surviving definitions and call
+edges. The validator projects the reviewed scenario onto those survivors and
+requires the complete event sequence: body, parent, ordering, multiplicity,
+dispatcher target and matching retirement. It never infers the expected path
+from the observed trace. Extra bodies/occurrences are forbidden. The retained
+contract maps every role to its exact generated name and kind.
+
+In the table, `E` is `forge_process_entry`; `A`, `B`, `C` are the root, nested B
+and C exports; `L` is `later_initializer`; `D(target)` is the admitted initializer
+dispatcher and `T(target)` its surviving callback thunk. Parentheses denote
+children; siblings execute left to right and each admitted activation returns
+before its parent's return. Counts include `E`.
+
+| Root | Baseline success | Baseline terminal | Selected O2 success / terminal |
+| --- | --- | --- | --- |
+| `direct` | `E(A(B(C)))`, 4 | Same admissions, original fault propagated, 4 | `E`, 1 / `E`, 1 |
+| `before_call` | `E(A(B(C)))`, 4 | `E(A)`, 2; B and C forbidden | `E`, 1 / `E`, 1 |
+| `indirect` | `E(A(B(C)))`, 4 | Same admissions through guarded targets, 4 | `E`, 1 / `E`, 1 |
+| `runtime` | `E(A(B(C)))`, 4 | Same admissions, provider fault, 4 | `E`, 1 / `E`, 1 |
+| `runtime_then_fault` | `E(A(B(C)))`, 4 | Same admissions, provider effect then scalar fault, 4 | `E`, 1 / `E`, 1 |
+| `callback` | `E(A(B(D(C)(T(C)(C)), D(L)(T(L)(L)))))`, 9 | First dispatcher/thunk/C only, 6; later initializer forbidden | `E(D(C), D(L))`, 3 / `E(D(C))`, 2 |
+| `repeat` | `E(A(B(C)))`, 4 | Same admissions, forward partial REP, 4 | `E(B)`, 2 / `E(B)`, 2 |
+| `repeat_down` | `E(A(B(C)))`, 4 | Same admissions, backward partial REP, 4 | `E(B)`, 2 / `E(B)`, 2 |
+| `exit_root` | Not applicable | `E(A(B(C)))`, 4, explicit exit | Not applicable / `E`, 1 |
+
+The O2 dispatcher hook records its original target SSA argument, so two calls to
+the same surviving dispatcher cannot substitute or reorder initializer targets.
+It proves the requested target at that admission; it does not invent observations
+of inlined thunk/guest entries. Independent guest effects remain required.
+Only representable ordinary inlining is accepted. Clones, renamed bodies,
+unexpected helpers, duplicate static call sites, changed dispatch tables and
+unsupported attributes/transfer forms fail closed. No `noinline` or optimization
+policy change is introduced. `initializes` remains the only removed LLVM summary;
+stripping reviewed hooks/conversions must recover every original instruction.
+
+Raw/instrumented comparison covers the complete result tuple, all committed
+effects, last-error state, stack windows, retired authority and the published
+RCX/RDI/DF tuple for faulted REP. Unpublished normal-path CPU values are not
+promoted into a general architectural-state contract.
 
 ### Runtime retirement and independent occurrences
 
@@ -292,7 +390,25 @@ nonaccumulation under these probes, not arbitrary-duration leak freedom.
 
 Windows/Wine can provide independent ordinary values for suitable successful
 nested fixtures, but cannot observe Forge invocation tokens or native ownership.
-No new independent Windows/Wine capture is retained for this fixture. Protected
+Four bounded success companions now cover `direct`, `indirect`, `runtime` and
+`callback`. They link the exact original guest COFF object with a small SDK-free
+observer entry and the existing process-exit wrapper. Inputs are payload address,
+count zero and last error zero. The wrapper snapshots actual return bits, all
+eight effects and last error before output services. Facts retain source/tool/PE
+identities and independently inspected original payload address/value; reference
+observations are never populated from Forge expected values.
+
+Collection uses the existing Windows/Wine launcher, lifecycle capture and hosted
+jobs. A separate comparison consumes one complete corrected native run and
+compares the 16 applicable baseline/O2 raw/instrumented records with actual
+retained reference bytes. Address relocation is normalized only by the declared
+payload role and equal payload/count/last-error values. No local Windows host,
+Wine, Docker or Podman is available, so local collection is **blocked** and
+fixture emission/collector controls do not count as differential success.
+[Collector and comparison](../../tests/differential/reference/execution_retirement.py)
+· [Reference wrapper](../../tests/fixtures/execution-retirement-reference.s)
+
+Protected
 synthetic return-slot and uninitialized-origin refusals have no identical Windows
 outcome. The invalid-pointer `lstrlenA` case establishes Forge's adapter contract,
 not a claim about Windows API exception handling. Capturing post-fault sentinels
@@ -305,7 +421,12 @@ these paths do not replace/remap that row; this is not a general memory-view
 retention API. REP progress is observed only at its established publication
 boundary, never presented as reconstructed full CPU state.
 
-## Evidence ledger
+## Original EXEC.2b evidence ledger
+
+This ledger is the original local checkpoint, retained with its original statuses
+and producer identities. The later reviewed-revision native results and corrected
+observer gates are recorded separately below; old blocked rows are not silently
+rewritten into corrected-observer passes.
 
 Statuses are **passed**, **failed**, **blocked**, **unsupported** and
 **not applicable**. Every result is bounded by its mechanism and configuration;
@@ -438,6 +559,113 @@ retained as an explicitly bounded [log excerpt](managed-fault-retirement-qualifi
 this correction still requires CI confirmation. The native jobs had not run at
 that observation point.
 
+## EXEC.2b.1 correction evidence
+
+The following evidence is additive. The original local ledgers, failures,
+producer records and `final-validation.json` remain unchanged. Exact correction
+source hashes, commands, logs, review findings and archive identities are in
+[the correction validation record](managed-fault-retirement-qualification/exec2b1-validation.json).
+The corrected schema is `forge.execution-retirement.v2`; the original
+`EXEC_RETIREMENT` output is not relabelled as that schema.
+
+### Reviewed revision: actual hosted observations
+
+The actual evidence from [run 48163070661](https://github.com/RecastIR/forge/actions/runs/48163070661)
+and [presets job 147821759368](https://github.com/RecastIR/forge/actions/runs/48163070661/job/147821759368)
+has been downloaded and reviewed. The workflow head was
+`8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2`; the tested pull-request merge revision
+was `c20b5b1924b9e9f26ba4fc1834b76bcb6ed0e271`, whose API-verified parents are
+`9860bc2bac5a7536ffa863abd8b00b4685ccf24b` and that reviewed head.
+The retained producer identity is not replaced with the branch head.
+
+| Historical configuration | Actual outcome | Complete retirement evidence | Applicability |
+| --- | --- | --- | --- |
+| macOS ARM64 Release | All 6 selected tests passed; `guest_process` 38.4583 seconds. | 36 unique records, 196 occurrences, 18 matching raw/instrumented pairs; complete output and no truncation marker. | Original observer and its then-current assertions only. |
+| macOS ARM64 Dev | `guest_process` passed in 24.3034 seconds; full suite 64/65. `compilation_scalability_summary` failed with a timeout diagnostic. | 36 unique records, 196 occurrences, 18 matching pairs including published progress; complete output. | Original observer; the separate BUILD failure remains a failure. |
+| macOS ARM64 Sanitize | Queued at the retained API snapshot. | No completed receipt at that observation point. | Blocked; no sanitizer qualification inferred from the other jobs. |
+
+The original four artifact ZIPs, API metadata, JUnit, producer records, reviewed
+source snapshots and complete parsed records are retained in
+[the historical evidence archive](managed-fault-retirement-qualification/exec2b1-historical-evidence.zip).
+Artifact identities are checked against the GitHub API. The review establishes
+that original generated execution ran; its admission events did not contain a
+shared-result snapshot, and minimum depth did not bind every scenario identity.
+It therefore cannot establish the two corrected invariants.
+
+### Correction checks and remaining gates
+
+| ID | Check / configuration | Actual result and acceptance boundary |
+| --- | --- | --- |
+| E2B1-A | Admission outcome and identity controls | 31/31 observer/scenario control groups and 1/1 `execution_observation` CTest pass. Actual Linux C++ captures reject terminal admission before any return under the corrected replay; the original replay accepts those same gap controls. |
+| E2B1-S | All nine roots, baseline and O2 | 18/18 exact contracts validate against selected modules; 18/18 instrumented modules verify and emit ARM64 objects. Structural evidence only. |
+| E2B1-P | Observer independence | Removal audit retains original LLVM instructions/terminators; only reviewed hooks, conversions and the `initializes` summary change. C++ review finds no outcome writes, cleanup, authority release or propagation branch. Corrected native paired execution remains required. |
+| E2B1-R | Independent reference companions and collector | All four companions build from the same original guest object. Collector/comparator controls and existing process-exit guard pass. Local reference execution is blocked by unavailable Windows/Wine/container runtime. No differential success claimed. |
+| E2B1-D | Corrected macOS ARM64 Dev | Requires all 36 corrected records / 196 occurrences, scenario validation, raw/instrumented agreement, original faults/effects and fresh-occurrence isolation. Pending actual hosted execution; Linux checks do not satisfy it. |
+| E2B1-L | Corrected macOS ARM64 Release | Same generated-path requirements under the mandatory six-test selection and fresh JUnit validation. Pending actual hosted execution. |
+| E2B1-Z | Corrected macOS ARM64 Sanitize | Requires generated baseline/O2 execution with applicable C++ runtime/harness instrumentation. Pending actual hosted execution; generated objects are not automatically sanitized. |
+| E2B1-T | Complete diagnostic retention | Required JUnit tests reject truncation in either stdout or stderr, including `guest_process`. All 53 coverage tests and four native-qualification controls pass; seven orchestration tests and the host-evidence control are included in that coverage suite. |
+| E2B1-G | Observation contract governance | 76/76 qualification tests; 64 passed and one pinned-Unicorn skip out of 65 evidence tests; structural comparison with current main passes with explicit successors. No skipped reference is a pass. |
+| E2B1-Q | Formatting and static review | `make format-check` passes. Strict changed-C++ syntax check passes; targeted clang-tidy completes with existing surrounding advisories. `make lint` is blocked by the unprovisioned lint preset. |
+
+### Native record retention and attribution
+
+`guest_process` retains a unique `build/<preset>/exec-retirement/run-*` directory,
+independently of CTest's diagnostic output limit. Its producer records actual
+checkout revision/tree, dirty status, workflow reviewed head, run/job/attempt,
+configuration/preset, raw and normalized sanitizer setting, host inventory,
+source/product hashes and linker arguments. The actual CMake cache must belong
+to the script's source checkout. A multi-configuration build uses the executable's
+configuration directory; the required hosted presets remain single-configuration.
+
+The directory retains the fixture and metadata, 18 selected plus 18 observed IR
+modules, full scenario contracts, and all 36 raw/instrumented records with exact
+stdout/stderr. Each record binds inputs, PE/IR/object/executable hashes, producer,
+contract, actual events and validation/pair outcomes. Only all 36 unique required
+combinations with successful validation and paired equality make the final
+manifest complete. A child timeout, crash or validation failure that reaches
+unittest cleanup leaves a partial manifest and the output already captured.
+An abrupt CTest/runner termination can leave partial files without a manifest;
+neither case is complete qualification. The manifest hashes every retained file.
+
+The existing Dev/Sanitize timing artifact and Release diagnostic artifact now
+include these directories, including failed-run evidence. The existing JUnit
+guard also checks `guest_process` for CTest truncation markers in both streams.
+No silent truncation is accepted merely because a test returned zero or separate
+files exist. The existing three macOS allocations and mandatory Release test
+selection are unchanged.
+
+For a completed independent capture, compare one complete native run with:
+
+```sh
+python3 -B tests/differential/reference/execution_retirement.py \
+  REFERENCE.json OUTPUT --compare-native RUN_DIRECTORY
+```
+
+This is a fixture-specific extension of existing reference collection. Capture
+success and comparison success remain separate. The comparison covers ordinary
+return/effects/last-error values only; it cannot qualify protected-stack refusals,
+native activation geometry, invocation tokens or ownership.
+
+### Current-main reassessment and historical contract collisions
+
+CPU.3d and the reviewed PR independently allocated seven observation IDs with
+different contents. A globally unique registry cannot retain two different
+records under the same ID. All 33 current-main records remain byte-identical and
+in order. The original reviewed PR's complete association, baseline and prior
+reassessment files are retained byte-for-byte in
+[the revision-qualified archive](managed-fault-retirement-qualification/exec2b1-reviewed-contracts.zip),
+with both sides of every collision and their exact digests recorded explicitly.
+
+Thirteen track-scoped `ordinary.arithmetic.<case>.exec2b1.v1` successors rebind the
+merged CMake registration source; eighteen form identities are reassessed through
+the existing baseline mechanism. The 31 current-main transitions change no
+obligation, comparison policy, input, expected observation or qualification
+requirement. Seven additional explicit mappings connect the original PR's
+colliding predecessors to their successors and account for the accepted CPU.3d
+source changes. The old contracts are archived rather than overwritten or
+pretended byte-identical under reused IDs.
+[Exact records and reasons](managed-fault-retirement-qualification/exec2b1-observation-reassessment.json)
+
 ## Cross-track reconciliation
 
 | Track | Consequence and required handoff |
@@ -465,14 +693,16 @@ Inputs: [EXEC.1](guest-execution-state-research.md),
 
 | Priority | Finding / disposition | Next work |
 | --- | --- | --- |
-| P0 | Ordinary-return propagation is the actual mechanism; no production defect was demonstrated in admitted source paths. Source/structural checks alone do not establish translated behavior. | Complete paired native baseline/O2 fixture execution and retained evidence before accepting the generated-path qualification. |
+| P0 | Ordinary-return propagation is the actual mechanism; no production defect was demonstrated in admitted source paths. Historical Dev/Release execution passes under the original observer; corrected admission and scenario controls pass locally. | Complete attributable corrected Dev/Release/Sanitize paired execution and independent ordinary-success comparisons before accepting the corrected qualification. |
 | P0 | Cleanup error can replace primary result and leave integrity uncertain; explicitly unresolved. | Dedicated EXEC/HOST design for primary/secondary observation and unsafe-environment handling; then deterministic safe failure qualification. |
 | P1 | Public result lacks general IP, width, execution identity and complete architectural state. | EXEC.2c chooses concrete consumers/publication points with MEM fault attribution; no in-place ABI growth. |
 | P1 | Terminal return leaves guest protections that cannot support a continuing ancestor. | MEM.3/EXEC must distinguish surviving and abandoned frame/stack incarnations before selective unwind/retry. |
 | P1 | Optimized native activations differ from guest call depth. | Publication contracts stay independent of native frame geometry; inspect actual generated variants. |
 | P2 | Arbitrary exceptions/signals, foreign-thread callbacks and async work lack qualified cleanup bridges. | Defer to named EXEC/CONC/IO/HOST consumers; no speculative machinery here. |
 
-**EXEC.2c readiness is blocked pending native EXEC.2b qualification.** Source-only
+**EXEC.2b acceptance and EXEC.2c readiness remain blocked pending corrected native
+qualification.** The old observer's Dev/Release results cannot discharge the
+strengthened admission/scenario requirements. Source-only
 planning of publication/reconstruction boundaries can proceed, but the generated
 paths still require the native rows above before their architectural dependency
 is accepted. Runtime retirement tests do not authorize
@@ -491,6 +721,17 @@ authority rejection and bounded independent-occurrence allocation balance.
 ASan/UBSan covers the exercised C++ runtime and runtime test; generated code,
 LeakSanitizer, arbitrary native cleanup errors and nonlocal abandonment are not
 qualified by that result.
+
+The corrected observer borrows the live occurrence-owned execution view, copies
+the result while holding the existing instance mutex, and releases that lock
+before output. Independent review traced `_initterm` checks and checked-buffer
+reads: neither retains the mutex across callback dispatch, so the admitted path
+does not recursively lock. The hook does not retain a result pointer, release a
+runtime resource or mutate guest state. Wrong-view/carrier controls and actual
+terminal-admission captures exercise this boundary. Reference wrappers retain
+only process-local snapshot storage and use the existing process lifecycle
+runner; no new ownership or execution mechanism is introduced. Corrected Darwin
+runtime/harness sanitizer execution remains a separate pending gate.
 
 The complete structural reassessment output is retained as lossless gzip; the
 validation manifest records both compressed and original byte identities.

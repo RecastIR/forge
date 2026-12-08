@@ -280,5 +280,133 @@
   "merged_files_sha256": {
     "tests/differential/qualification-associations.json": "124bc64a035d88b7832d95757f133d106b2972ef715833de803658418e8d4f3a",
     "tests/differential/qualification-baseline.json": "280cda6ec81eac46cbbd9141acdd2c869befe523a6c22c911aa4156242b063c2"
-  }
+  },
+  "reviewed_pr_successors": [
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_revision": "8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2",
+      "from_id": "ordinary.arithmetic.flag_add.v6",
+      "from_sha256": "08220888bef76855176d28290be3c4b7ae73a707b8a73ab6433e136a936ff5db",
+      "to_id": "ordinary.arithmetic.flag_add.exec2b1.v1",
+      "to_sha256": "3b221faab4cb961b8072ca9a0519e29297accf3a0a1fcb114bd1ad3db92aff8b",
+      "changed_fields": [
+        "id",
+        "sources"
+      ],
+      "changed_sources": [
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/fixtures/CMakeLists.txt"
+      ],
+      "reason": "Explicit successor from the archived PR contract through accepted CPU.3d shared build/fixture changes and the combined CMake registration. Exact observations, inputs, scope, limitations and comparison policy are unchanged; this is source applicability reassessment, not new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_revision": "8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v3",
+      "from_sha256": "3871f0d29a9568bfaf61818b25db58b551e3fdda4d31afe648bd3bf4de2224db",
+      "to_id": "ordinary.arithmetic.observe_add_byte.exec2b1.v1",
+      "to_sha256": "33e64c9c7ed66cd825916e3fa13dea46bd61274caeb1846a61035402bc3c9371",
+      "changed_fields": [
+        "id",
+        "sources"
+      ],
+      "changed_sources": [
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/fixtures/CMakeLists.txt"
+      ],
+      "reason": "Explicit successor from the archived PR contract through accepted CPU.3d shared build/fixture changes and the combined CMake registration. Exact observations, inputs, scope, limitations and comparison policy are unchanged; this is source applicability reassessment, not new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_revision": "8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "from_sha256": "52bd2ae3db8b1ec533db87abd0a6b80b64c9ad5c8381c090842fb29dce275f0f",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.exec2b1.v1",
+      "to_sha256": "95af3d9922cb7f6243a8fff87c1a0b95d1cdfcbe76ff212932b7a70360d45fe9",
+      "changed_fields": [
+        "id",
+        "sources"
+      ],
+      "changed_sources": [
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/fixtures/CMakeLists.txt"
+      ],
+      "reason": "Explicit successor from the archived PR contract through accepted CPU.3d shared build/fixture changes and the combined CMake registration. Exact observations, inputs, scope, limitations and comparison policy are unchanged; this is source applicability reassessment, not new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_revision": "8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "from_sha256": "5debc80e69dee601ad20b1a78fb6c6fe6e99a148986a8ef46c5b85b8da5aed6f",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.exec2b1.v1",
+      "to_sha256": "6122d46e6252073b2604d042054eff15e5df4b4a50d2fdbedf43560916797d71",
+      "changed_fields": [
+        "id",
+        "sources"
+      ],
+      "changed_sources": [
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/fixtures/CMakeLists.txt"
+      ],
+      "reason": "Explicit successor from the archived PR contract through accepted CPU.3d shared build/fixture changes and the combined CMake registration. Exact observations, inputs, scope, limitations and comparison policy are unchanged; this is source applicability reassessment, not new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_revision": "8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "from_sha256": "5a2b2ddf52b6e7850fc722acd19b5e23a6a145cd2e3aa7db149f8a708e7cb745",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.exec2b1.v1",
+      "to_sha256": "7ca9db00af3715f4aca9230faec75c197b800507bcc42a7e70f6136dcc0dd632",
+      "changed_fields": [
+        "id",
+        "sources"
+      ],
+      "changed_sources": [
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/fixtures/CMakeLists.txt"
+      ],
+      "reason": "Explicit successor from the archived PR contract through accepted CPU.3d shared build/fixture changes and the combined CMake registration. Exact observations, inputs, scope, limitations and comparison policy are unchanged; this is source applicability reassessment, not new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_revision": "8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "from_sha256": "1aeb7b0dd72eab0f6d9ced407ff6eeb6c2ee06a7bd17f8a0de67cf94f1be3db0",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.exec2b1.v1",
+      "to_sha256": "d7268e42d56bc1bc5e10370c2c10f83af4efebfb33c0fa9e68889fb7ca881362",
+      "changed_fields": [
+        "id",
+        "sources"
+      ],
+      "changed_sources": [
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/fixtures/CMakeLists.txt"
+      ],
+      "reason": "Explicit successor from the archived PR contract through accepted CPU.3d shared build/fixture changes and the combined CMake registration. Exact observations, inputs, scope, limitations and comparison policy are unchanged; this is source applicability reassessment, not new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_revision": "8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2",
+      "from_id": "ordinary.arithmetic.shift_dword.v6",
+      "from_sha256": "2047011e1f9531725b88ea0eb7a1ce8142ab1c83a566286f8fb3e93944a91083",
+      "to_id": "ordinary.arithmetic.shift_dword.exec2b1.v1",
+      "to_sha256": "fd5d2f3b3f8ac1e71e2fe97168366279904810478df7d830ff3a041a38dd02b0",
+      "changed_fields": [
+        "id",
+        "sources"
+      ],
+      "changed_sources": [
+        "tests/CMakeLists.txt",
+        "tests/differential/build.py",
+        "tests/differential/fixtures/CMakeLists.txt"
+      ],
+      "reason": "Explicit successor from the archived PR contract through accepted CPU.3d shared build/fixture changes and the combined CMake registration. Exact observations, inputs, scope, limitations and comparison policy are unchanged; this is source applicability reassessment, not new execution evidence."
+    }
+  ]
 }

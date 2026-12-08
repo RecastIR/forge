@@ -254,10 +254,27 @@ namespace {
                     retirement.execution, retirement.invocation);
     }
 
+    // Snapshot the actual argument while its occurrence still owns the invocation.
+    // Pending/terminal checks belong to trace validation: this observer must not
+    // suppress an entry or supply a missing production propagation edge.
+    forge_rt_process_result snapshotNativeResult(const forge_rt_execution *view) {
+        require(observeRetirement && view && view->instance && observedView == view &&
+                    !retirement.boundaryReturned,
+                "native event belongs to active execution");
+        auto &instance = *view->instance;
+        const std::lock_guard lock(instance.mutex);
+        require(instance.managedExecution == view &&
+                    forge::runtime::checkManagedInvocation(instance, view->thread) == FORGE_RT_OK &&
+                    retirement.invocation == forge::runtime::executingInvocation,
+                "native event matches managed invocation");
+        return view->result;
+    }
+
     // The copied descriptor changes only entry. Its forwarding wrapper calls the
     // original production entry once, without editing the unobserved generated IR.
     void observeEntry(forge_rt_execution *view) {
-        require(observedView == nullptr && retirement.depth == 0, "fresh execution observer");
+        require(view && view->instance && observedView == nullptr && retirement.depth == 0,
+                "fresh execution observer");
         observedView = view;
         retirement.effects = nullptr;
         retirement.entered = retirement.returned = retirement.maximumDepth = 0;
@@ -267,7 +284,9 @@ namespace {
         {
             const std::lock_guard lock(view->instance->mutex);
             const auto thread = view->instance->threads.find(view->thread);
-            require(thread != view->instance->threads.end(), "admitted primary thread");
+            require(view->instance->managedExecution == view &&
+                        thread != view->instance->threads.end(),
+                    "admitted primary execution");
             retirement.invocation = thread->second.invocation;
             require(retirement.invocation != 0 &&
                         retirement.invocation == forge::runtime::executingInvocation,
@@ -294,15 +313,19 @@ namespace {
                     "independent execution starts with fresh effects");
         }
 
+        const auto admittedResult = snapshotNativeResult(view);
         printEvent("admitted");
+        std::printf(",\"result\":");
+        printResultFields(admittedResult);
         std::puts("}");
         retirement.entry(view);
         require(retirement.depth == 0 && retirement.entered == retirement.returned,
                 "all observed native activations returned");
+        const auto boundaryResult = snapshotNativeResult(view);
         retirement.boundaryReturned = true;
         printEvent("boundary");
         std::printf(",\"result\":");
-        printResultFields(view->result);
+        printResultFields(boundaryResult);
         std::puts("}");
     }
 
@@ -461,33 +484,33 @@ extern "C" void probe_process_view(forge_rt_execution *view) {
 // function entry and return edges. A return event is completed by the following
 // caller event or the forwarding wrapper regaining control; no hook unwinds.
 // NOLINTNEXTLINE(readability-identifier-naming)
-extern "C" void probe_native_enter(forge_rt_execution *view, uint64_t body) {
-    require(observeRetirement && observedView == view &&
-                retirement.invocation == forge::runtime::executingInvocation,
-            "native entry belongs to active execution");
+extern "C" void probe_native_enter(forge_rt_execution *view, uint64_t body, uint64_t target) {
+    const auto result = snapshotNativeResult(view);
     require(retirement.depth < retirement.frames.size(), "bounded observation depth");
     const auto parent = retirement.depth ? retirement.frames[retirement.depth - 1].id : 0;
     const auto id = ++retirement.entered;
     retirement.frames[retirement.depth++] = {id, body};
     retirement.maximumDepth = std::max(retirement.maximumDepth, retirement.depth);
     printEvent("enter");
-    std::printf(",\"activation\":%zu,\"parent\":%" PRIu64 ",\"body\":%" PRIu64 "}\n", id, parent,
-                body);
+    std::printf(",\"activation\":%zu,\"parent\":%" PRIu64 ",\"body\":%" PRIu64
+                ",\"target\":%" PRIu64 ",\"result\":",
+                id, parent, body, target);
+    printResultFields(result);
+    std::puts("}");
 }
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 extern "C" void probe_native_return(forge_rt_execution *view, uint64_t body, uint32_t normal) {
-    require(observeRetirement && observedView == view && retirement.depth != 0,
-            "native return belongs to active execution");
+    const auto result = snapshotNativeResult(view);
+    require(retirement.depth != 0, "native return has an admission");
     const auto frame = retirement.frames[retirement.depth - 1];
-    require(frame.body == body && retirement.invocation == forge::runtime::executingInvocation,
-            "native returns follow admission ownership");
+    require(frame.body == body, "native returns follow admission ownership");
     --retirement.depth;
     ++retirement.returned;
     printEvent("return");
     std::printf(",\"activation\":%" PRIu64 ",\"body\":%" PRIu64 ",\"normal\":%u,\"result\":",
                 frame.id, body, normal);
-    printResultFields(view->result);
+    printResultFields(result);
     std::puts("}");
 }
 
