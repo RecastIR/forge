@@ -69,6 +69,10 @@ against its configured inventory and JUnit, and checks each producer against
 the checkout and its actual workflow attempt. Successful siblings can supply
 their original artifacts during a targeted rerun of the same workflow and SHA.
 A new Windows fixture publication requires corresponding differential evidence.
+The mandatory CTests are the oracles in
+[`tools/native_oracles.py`](../tools/native_oracles.py). Each must appear once in
+the dev and sanitize JUnit and inventory, and must have run and passed.
+A configured but skipped, failed or missing oracle fails the gate.
 
 All three production roles currently admit only `macos-26` with Xcode 26.6.
 The `macos-15` label is available for manual qualification. With the common
@@ -297,6 +301,13 @@ describes. A run prints the ordinals and native acquisitions of each sweep, the
 descriptor positions, the trace and sequence counts, and how often each
 operation reached each outcome with the fault's access. A managed retirement
 check refuses one host-mapping return and requires the close to report it.
+A direct-destroy check refuses the return of the first, middle or last of three
+mappings and requires destroy to report it and keep a closed handle. It also
+requires a repeated destroy to release the handle without retrying the range.
+The reservation rollback sweep fails every bookkeeping allocation of one
+reservation in turn. It compares the complete records, output and native
+ownership, then retries in the same address space and requires the
+independent reference's placement and identities.
 MEM.2b.1 measured about 12 seconds in Debug and 47 seconds with sanitizers, in a
 runtime-only build, on an Apple M2 Max. MEM.2a.4 measured about
 7 seconds in Debug and 28 seconds with sanitizers on an Apple M2 Max. At
@@ -310,11 +321,13 @@ standard handle and keeps it open for the rest of the run.
 ### Sparse reservations and the native seam
 
 `runtime_reservation` checks the structure and lifecycle of sparse private
-reservations: their records, geometry, admission, rollback, release, refused
-returns and retirement, with extents from one guest page to 8 GiB and an
+reservations: their records, geometry, admission, release, refused returns
+and retirement, with extents from one guest page to 8 GiB and an
 attempted 64 GiB. It prints the host page and, for information only, each
 reservation's host address and resident-size change. It runs in the Dev,
-Sanitize and runtime-only builds, with a 60-second CTest timeout.
+Sanitize and runtime-only builds, with a 60-second CTest timeout, and is a
+mandatory native oracle. The every-ordinal rollback and retry sweep is in
+`runtime_memory_qualification`.
 
 ```sh
 ctest --preset dev -R '^runtime_reservation$' --output-on-failure

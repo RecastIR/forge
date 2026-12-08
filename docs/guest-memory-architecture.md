@@ -1785,7 +1785,7 @@ The host-backend seam for native acquisition belongs to MEM.2b, when the first `
 | Bookkeeping | Every other ordinal: record capacity, staging, vectors and maps | Counted sweeps |
 | Borrowed | Host descriptors 0 to 2, artifact templates and host-lent rows | The runtime never releases them |
 | At run time | The Darwin `kqueue` that inspects pipe space | `checkPipeInspectionBudget` in the [write tests](../tests/unit/runtime_write.cpp) |
-| Host mappings, since MEM.2b.1 | One anonymous private `mmap` per sparse reservation, returned by `munmap` | The reservation sweeps over host-mapping ordinals, the `reservation-failure` trace and `runtime_reservation` |
+| Host mappings, since MEM.2b.1 | One anonymous private `mmap` per sparse reservation, returned by `munmap` | The reservation sweeps over host-mapping ordinals, the reservation rollback sweep, the direct-destroy check, the `reservation-failure` trace and `runtime_reservation` |
 
 **Sweeps.** Each sweep runs one discarded warm-up, which initializes function-local statics, then an uninjected reference call that counts N ordinals and classifies them. The reference must itself succeed by the transaction's independent check, so a failing reference cannot qualify a retry that fails the same way. For each k from 1 to N, a fresh equivalent occurrence runs the transaction with ordinal k failing. The sweep requires:
 
@@ -1995,7 +1995,7 @@ The existing readers need no change. Each checked read, write, guest validation 
 
 #### Qualification
 
-**Structural tests.** `runtime_reservation` publishes reservations of one, two and five guest pages, 64 MiB, 1 GiB and 8 GiB, each at the lowest user base. Each yields exactly one more record of each kind, a zero account, one `mmap` of the rounded extent and no other native call, a host-page-aligned start, congruence, denial of read, write and execute at the first, middle and last byte, no realization, canonical bytes that stay stable while unrelated allocations come and go, and release to a zero native balance. A 64 GiB reservation is attempted, and either outcome is checked for rollback. Geometry, every validation refusal, rollback at each allocation ordinal and at native exhaustion and failure, identity exhaustion, release refusal and retirement at instance destruction are tested separately.
+**Structural tests.** `runtime_reservation` publishes reservations of one, two and five guest pages, 64 MiB, 1 GiB and 8 GiB, each at the lowest user base. Each yields exactly one more record of each kind, a zero account, one `mmap` of the rounded extent and no other native call, a host-page-aligned start, congruence, denial of read, write and execute at the first, middle and last byte, no realization, canonical bytes that stay stable while unrelated allocations come and go, and release to a zero native balance. A 64 GiB reservation is attempted, and either outcome is checked for rollback. Geometry, every validation refusal, release refusal and retirement at instance destruction are tested separately. `runtime_reservation` is a mandatory native oracle (`tools/native_oracles.py`). The dev and sanitize evidence and the `regression-gate` reject a build whose record of it is missing, skipped, failed, errored or duplicated, and `differential_coverage` and the native qualification-round test check each case.
 
 | Extent | Native extent | Resident delta (informational) |
 | --- | --- | --- |
@@ -2017,11 +2017,39 @@ The existing readers need no change. Each checked read, write, guest validation 
 
 The property generator now also reserves 1 to 64 pages, mostly at a chosen base and sometimes at explicit bases, releases valid and invalid addresses, and injects host-mapping failures. The recorded seed list is unchanged, so the qualified sequences change. Development of this generator found one error in the replay, and no runtime defect. The [precedence rule](#reference-model-and-traces) kept a heap allocation's identity-exhaustion prediction when an injected failure reached the heap's block storage. The heap acquires block storage before preparation checks identities, as the [transaction inventory](#transaction-inventory) documents, so the reached failure is `ENOMEM`. The rule now states that order, and [`regressions/heap-identity-precedence`](../tests/unit/memory_traces/regressions/heap-identity-precedence.trace) keeps the minimized case.
 
+**Rollback and retry.** `runtime_memory_qualification` sweeps every bookkeeping allocation of one configuration. A standalone address space already holds one automatic one-page reservation, and the operation is an automatic two-page reservation. The configuration reached 5 allocation ordinals on the qualification host, against 2 in the model sweep's fixture. The count is observed, never assumed, because container growth decides which insertions allocate.
+
+- An uninjected reference in an independent space records the placement, the allocation and backing identities, the records, the native extent and the live mapping extents. It also requires one acquisition and no release.
+- Each ordinal fails in a fresh equivalent space. The snapshot compares the semantic records (`observeRecords`) together with the native extent, each backing's canonical bytes and the live host mappings, exactly. The output keeps its sentinel, and nothing is acquired.
+- A retry in the same space then matches the reference, with native addresses removed: the same placement, records and extents, and the identities the failure did not consume. This is the evidence that a failed preparation consumes no identity, so no private counter is read.
+- Ordinal 6 succeeds without consuming the injection.
+- Native `ENOMEM` and `EAGAIN` (`FORGE_RT_RESOURCE_EXHAUSTED`) and `EINVAL` (`FORGE_RT_INTERNAL_ERROR`) roll back the same way and are retried.
+- Zero and partial-page sizes, an unaligned base, a conflicting base and allocation or backing identity exhaustion change nothing and acquire nothing. They are not retried while their condition holds.
+- Retirement returns both mappings, and the live mapping count returns to its baseline after every case.
+
+| Outcome | Cases | Retried |
+| --- | --- | --- |
+| Bookkeeping allocation reached (`FORGE_RT_RESOURCE_EXHAUSTED`) | Ordinals 1 to 5 | Yes, matching the reference |
+| Injection not reached | Ordinal 6 | Not needed: the operation itself matches the reference |
+| Native refusal | `ENOMEM`, `EAGAIN`, `EINVAL` | Yes, matching the reference |
+| Invalid, conflicting or identity-exhausted request | 6 | No |
+
 **Managed retirement.** Two managed occurrences each reserve the same guest range and release a second, automatic reservation before returning. Their mappings are distinct and disjoint. Closing the first with its return refused reports `FORGE_RT_INTERNAL_ERROR`, reaches `CLOSED` and leaves the second's mapping live. A repeated close succeeds, and destroying the second returns its mapping.
+
+**Direct destruction failure.** Each case uses a fresh managed occurrence that still owns three reservations when its entry returns. It is destroyed directly, with no earlier close, and the return of its first, middle or last mapping is refused. Retirement returns mappings in identity order, so the refused release ordinal selects the position.
+
+- `forge_rt_process_destroy` reports `FORGE_RT_INTERNAL_ERROR` and consumes the refusal.
+- The handle stays valid. `forge_rt_process_get_state` reports `CLOSED`, and `forge_rt_process_run` reports `FORGE_RT_INVALID_STATE`, because the payload is retired.
+- Retirement continues after the refusal: three releases are attempted, the other two mappings are returned and the refused one is abandoned.
+- A repeated destroy succeeds and releases the handle. It attempts no further release, and the abandoned range is not retried.
+- The live mapping and heap allocation counts then match their values before the occurrence, so only the abandoned range outlives it. The test returns that range.
+- A bystander occurrence keeps its mapping throughout, and its own destroy returns all three mappings.
+
+Across the qualification run every mapping is returned or abandoned exactly once. The seam aborts on any second return.
 
 #### Reservation negative controls
 
-Each defect was planted in the runtime, detected by both `runtime_memory_qualification` and `runtime_reservation`, then removed. None is in the published history.
+Each defect was planted in the runtime, detected by both `runtime_memory_qualification` and `runtime_reservation`, then removed. None is in the published history. The rollback test named below was then still in `runtime_reservation`.
 
 | Planted defect | Detected by |
 | --- | --- |
@@ -2033,12 +2061,26 @@ Each defect was planted in the runtime, detected by both `runtime_memory_qualifi
 | A committed initial run: the reservation starts committed and writable | The reservation sweep's reference, whose run differs from the model's, and the structural test's run state |
 | A recycled identity: release returns its allocation and backing identities | The `reservation-admission` trace at its first reuse, where the model expects allocation 10 and the runtime publishes 9, and the structural reuse test |
 
+MEM.2b.1a planted further defects against the moved rollback sweep, the direct-destroy check and the oracle inventory. Each run rebuilt every planted source, and the restored sources were checked against their recorded digests.
+
+| Planted defect | Detected by |
+| --- | --- |
+| `runtime_reservation` removed from the mandatory oracles | `differential_coverage`, where the gate accepts evidence without the test in the dev and sanitize builds, and the qualification-round test's oracle check |
+| A failed preparation consumes a backing identity | The rollback sweep's retry, whose backing identity differs from the reference's |
+| The output is written before preparation | The rollback sweep's sentinel check |
+| An existing view's permissions change without a change in record count | The rollback sweep's record comparison |
+| Retirement stops at the first refusal and drops the remaining owners | The direct-destroy check's release count, at the first mapping |
+| A refused return is reported as success | The direct-destroy check's status |
+| A refused range stays owned, and the closed occurrence keeps its payload, so a repeated destroy returns it again | The seam, which aborts on the second return, during the direct-destroy check |
+
+A plain `break` after the first refusal is not observable. `mappings.clear()` destroys the remaining owners, and each destructor returns its mapping, so every mapping is still returned exactly once and the refusal is still reported. The owner's destructor provides this guarantee, so the planted defect also drops the remaining owners.
+
 #### Supported limits
 
 - Reservations are supported in the user envelope at 64 KiB-aligned bases, with whole-page sizes. A larger reservation is limited by the host's willingness to map it, and exhaustion is reported cleanly. The structural tests qualify up to 8 GiB. The reference model qualifies reservations of up to 1 MiB.
 - Only whole-reservation release exists. Every page stays `Reserved` until MEM.2b.2 adds commit.
 - No guest code can reserve yet: the operations have no service, and `VirtualAlloc` and `VirtualFree` stay unbound ([G2](#current-implementation-gaps)).
-- Linux is not a qualified target. The backend uses only POSIX calls, so the runtime-only build still compiles there.
+- Linux is not a qualified target. The backend uses only POSIX calls, so the runtime-only build still compiles there. As a portability check at MEM.2b.1a, the runtime-only Debug build and its six CTests passed in an Ubuntu 24.04 aarch64 container (GCC 13.3, 4 KiB host page, no network), including `runtime_reservation` and the rollback and direct-destroy checks. The resident-size probe is Darwin-only and prints 0 there.
 
 ### What MEM.2b.2 starts from
 
