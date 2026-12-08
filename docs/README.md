@@ -43,6 +43,7 @@ the user guides above for current support.
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)
 - [Daisy comparative architectural investigation (COMP.1)](research/daisy-comparative-investigation.md)
 - [Guest CPU architecture and multi-ISA extensibility (CPU.0)](research/guest-cpu-architecture.md)
+- [Guest instruction semantics, coverage and qualification (CPU.3a)](research/guest-instruction-qualification.md)
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)
