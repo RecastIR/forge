@@ -6,7 +6,9 @@ ledger. A later capture cannot opt into legacy omissions by copying an old hash.
 """
 
 import hashlib
+import io
 from pathlib import Path
+from zipfile import BadZipFile, ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -56,6 +58,39 @@ SOURCE_CONTRACT = {
     "cli/src/diagnostic.cpp": "cb3985c11ee937df42a3df552a39cb6c9f59f50a13af167a0182433ce4b11674",
     "cli/src/commands/lift.cpp": "db951216bced4affb689644ec6ceec2bb1833bb685a8f6fe694135e6c1adf5e5",
 }
+SOURCE_FIXTURE = Path(__file__).with_name("fixtures") / "build0-observation-v1.zip"
+SOURCE_FIXTURE_REVISION = "a36f45fc547cafec611944129648a08d11ed9e95"
+SOURCE_FIXTURE_SHA256 = "eefb449a357599c31c474b5de77164557df2eb4caab92ba993a3ef64b5e3ef8d"
+
+
+def read_source_fixture():
+    """Read the immutable BUILD.0 vocabulary and hermetic historical sources.
+
+    This fixture selects the existing v1 semantics. It never proves that a
+    capture used these sources; only the historical Git verifier does that.
+    A later compiler/producer needs a separately reviewed source contract.
+    """
+    try:
+        raw = SOURCE_FIXTURE.read_bytes()
+    except OSError as error:
+        raise ValueError("pinned BUILD.0 source fixture unavailable") from error
+    if hashlib.sha256(raw).hexdigest() != SOURCE_FIXTURE_SHA256:
+        raise ValueError("pinned BUILD.0 source fixture digest mismatch")
+    expected = {**SOURCE_CONTRACT,
+                **{f"{PRODUCER_DIRECTORY}/{name}": digest for name, digest in PRODUCERS.items()},
+                f"{PRODUCER_DIRECTORY}/measure.py": CURRENT_OBSERVER,
+                CALIBRATION_WORKFLOW: HISTORICAL_WORKFLOWS[SOURCE_FIXTURE_REVISION]}
+    try:
+        with ZipFile(io.BytesIO(raw)) as archive:
+            if len(archive.namelist()) != len(expected) or set(archive.namelist()) != set(expected):
+                raise ValueError("pinned BUILD.0 source fixture inventory mismatch")
+            sources = {name: archive.read(name) for name in expected}
+    except (BadZipFile, KeyError) as error:
+        raise ValueError("invalid pinned BUILD.0 source fixture") from error
+    for name, digest in expected.items():
+        if hashlib.sha256(sources[name]).hexdigest() != digest:
+            raise ValueError("pinned BUILD.0 source fixture member mismatch: " + name)
+    return sources
 
 
 def hosted_matrix_contract(workflow_hash, committed):
@@ -120,7 +155,7 @@ matrix; producer/source identity alone does not select hosted configuration.
     if history is None:
         limitations.append("Producer behavior is selected by recorded digests; run verify.py with Git history to "
                            "bind declarations to their committed measurement revision.")
-        diagnostic_source = (ROOT / "compiler/src/diagnostics.def").read_bytes()
+        diagnostic_source = read_source_fixture()["compiler/src/diagnostics.def"]
     else:
         for name, expected in producers.items():
             if (not isinstance(name, str) or Path(name).name != name or not name.endswith(".py")

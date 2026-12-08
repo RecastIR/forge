@@ -7,9 +7,29 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+import contracts
+
 
 ROOT = Path(__file__).resolve().parents[3]
 ARCHIVE = ROOT / "docs/research/compilation-scalability/native-a36f45f-observer-qualification.zip"
+
+
+def synthetic_history_sources(producer_names):
+    """Freeze measured semantics; retain live auxiliary scripts as test facts.
+
+    These five summary/validation scripts are outside SOURCE_CONTRACT and the
+    measured producer contract. Synthetic captures record their own hashes;
+    actual historical capture verification still reads their original Git bytes.
+    """
+    auxiliary = {"summarize.py", "test_harness.py", "test_observer.py", "test_summary.py", "verify.py"}
+    sources = contracts.read_source_fixture()
+    for name in producer_names:
+        path = f"{contracts.PRODUCER_DIRECTORY}/{name}"
+        if path not in sources:
+            if name not in auxiliary:
+                raise ValueError("unreviewed synthetic historical source: " + name)
+            sources[path] = (ROOT / path).read_bytes()
+    return sources
 
 
 @lru_cache(maxsize=4)

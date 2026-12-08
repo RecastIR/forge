@@ -28,6 +28,16 @@ neither set, discovery checks Homebrew and then `PATH` for stable LLVM 23.x.
 The native build uses Apple’s compiler, SDK, and linker. The Apple linker
 loads the selected LLVM package’s libLTO to read its ThinLTO bitcode.
 
+Compiler configuration also uses that installation's Clang to compile the
+authoritative runtime C headers for the resolved native target and retain an
+independent LLVM ABI/layout observation. This is a freestanding compile; it
+does not execute a target program or derive the target layout from the build
+machine. Missing or incompatible observation tooling fails configuration.
+Runtime/startup archives carry a private compatibility record compiled by their
+actual C++ compiler; native output compares it with the target-C observation
+before linking. See the
+[host ABI contract](host-architecture.md#target-sensitive-llvm-and-native-abi).
+
 ## Hosted Apple toolchains
 
 The established hosted build uses Xcode 26.6 (17F113), SDK 26.5 (25F70)

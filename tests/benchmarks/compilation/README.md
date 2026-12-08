@@ -57,6 +57,14 @@ Linux quality job explicitly fetches the four pinned measurement revisions
 lightweight step; no scale experiment is launched. Full unittest
 discovery above includes this historical test and the live observer tests.
 
+Historical summaries and hermetic source-integrity tests use the hash-checked
+[BUILD.0 source snapshot](fixtures/README.md) for the original diagnostic
+vocabulary and synthetic history. They do not read today's compiler as a
+substitute for a retained producer. Full historical verification still checks
+the actual committed sources. HOST.1's compiler changes require a new reviewed
+compiler observation contract before new captures can qualify; they do not
+rewrite the original BUILD.0 source identities.
+
 An accepted timeout or memory-budget group kill is followed by a bounded drain
 check: the root can be reaped while children are still exiting. Cleanup scans
 and their duration are recorded separately from compilation RSS/CPU samples.

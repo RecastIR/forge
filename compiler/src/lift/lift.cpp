@@ -8,6 +8,7 @@
 #include "lift/operands.h"
 #include "lift/recovery.h"
 #include "lift/service_location.h"
+#include "target/native_abi.h"
 
 #include "llvm/IR/CFG.h"
 #include "llvm/IR/Module.h"
@@ -1146,12 +1147,11 @@ namespace forge {
 
         std::unique_ptr<llvm::Module> emitGroup(const x86::RecoveredFunctionGroup &group,
                                                 const x86::GroupAnalysis &analysis,
-                                                const LiftRequest &request, LLVMContext &context) {
+                                                const LiftRequest &request, LLVMContext &context,
+                                                const ResolvedTarget &target) {
             const auto root = group.root();
             auto module = std::make_unique<llvm::Module>("forge_" + utohexstr(root, true), context);
-            const Triple target("arm64-apple-macosx11.0.0");
-            module->setTargetTriple(target);
-            module->setDataLayout(target.computeDataLayout());
+            target.configureModule(*module);
 
             GuestBodies bodies;
             const bool process = request.output == LiftOutput::ProcessArtifact;
@@ -1237,7 +1237,8 @@ namespace forge {
         std::unique_ptr<llvm::Module> generateGroupIR(const x86::RecoveredFunctionGroup &group,
                                                       uint64_t guestBase, LiftRequest request,
                                                       llvm::LLVMContext &context,
-                                                      CompilationProfile *profile) {
+                                                      CompilationProfile *profile,
+                                                      const ResolvedTarget &target) {
             auto stage = FailureCode::LiftingInternal;
 
             try {
@@ -1290,7 +1291,9 @@ namespace forge {
                                                         request.checkedMemory, request.output);
                 analysisPhase.finish();
                 CompilationPhase emissionPhase(profile, CompilationStage::IRConstruction);
-                auto module = emitGroup(group, prepared, request, context);
+                auto module = emitGroup(group, prepared, request, context, target);
+                target.validateModule(*module);
+                validateNativeABI(*module);
                 emissionPhase.finish();
 
                 if (profile) {
@@ -1322,6 +1325,7 @@ namespace forge {
                                              llvm::LLVMContext &context,
                                              std::span<const win64::ServiceBinding> services,
                                              CompilationProfile *profile) {
+        const auto target = resolveTarget(analysis.image(), request.target);
         CompilationPhase recoveryPhase(profile, CompilationStage::Recovery);
 
         if (request.mode == EntryMode::PeEntry) {
@@ -1341,14 +1345,13 @@ namespace forge {
             profile->recordRecovery(group);
         }
 
-        return generateGroupIR(group, guestBase, request, context, profile);
+        return generateGroupIR(group, guestBase, request, context, profile, target);
     }
 
-    std::unique_ptr<llvm::Module> generateExecutableIR(const AnalyzedImage &analysis,
-                                                       std::optional<uint64_t> guestLoadBase,
-                                                       llvm::LLVMContext &context,
-                                                       ExecutableReadiness &readiness,
-                                                       CompilationProfile *profile) {
+    std::unique_ptr<llvm::Module>
+    generateExecutableIR(const AnalyzedImage &analysis, std::optional<uint64_t> guestLoadBase,
+                         llvm::LLVMContext &context, ExecutableReadiness &readiness,
+                         CompilationProfile *profile, const TargetRequest &targetRequest) {
         CompilationPhase recoveryPhase(profile, CompilationStage::Recovery);
         const auto rva = analysis.module().entryPoint;
         readiness = {};
@@ -1356,6 +1359,7 @@ namespace forge {
         readiness.entryRva = rva;
 
         try {
+            const auto target = resolveTarget(analysis.image(), targetRequest);
             x86::recordExecutableRequirements(analysis, readiness);
             if (!rva) {
                 throw InspectionError("PE header has no executable entry point",
@@ -1390,7 +1394,7 @@ namespace forge {
             return generateGroupIR(
                 group, guestBase,
                 {rva, EntryMode::PeEntry, guestLoadBase, true, true, LiftOutput::ProcessArtifact},
-                context, profile);
+                context, profile, target);
         } catch (InspectionError &failure) {
             failure.context.input = analysis.module().path;
             failure.context.entryRva = rva;

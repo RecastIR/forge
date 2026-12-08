@@ -1,5 +1,7 @@
 #pragma once
 
+#include "target/configuration.h"
+
 #include <filesystem>
 #include <string>
 #include <vector>
@@ -16,6 +18,7 @@ namespace forge {
         std::filesystem::path opt, llc, xcrun, startup, runtime;
         std::string sdk = "macosx";
         std::vector<std::string> linkFlags;
+        NativeTargetRequest target = {};
     };
 
     // Emit the thin ARM64 Mach-O object without requiring a macOS host or linker.

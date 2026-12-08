@@ -14,7 +14,7 @@ import unittest
 from unittest import mock
 
 import contracts
-from evidence_fixtures import completion, write_json, write_native_experiment, write_rows
+from evidence_fixtures import completion, synthetic_history_sources, write_json, write_native_experiment, write_rows
 import summarize
 import verify
 
@@ -413,14 +413,11 @@ class CaptureVerifierTests(unittest.TestCase):
         patch.start()
         self.addCleanup(patch.stop)
         producer_names = self.manifest["producer_sha256"]
-        paths = {f"{verify.PRODUCER_DIRECTORY}/{name}" for name in producer_names}
-        paths.update(contracts.SOURCE_CONTRACT)
-        # The fixture is a new capture with real, unchanged current producers.
-        # Fake sources cannot authorize a historical schema exemption.
-        sources = {name: (verify.ROOT / name).read_text() for name in paths}
+        # The synthetic history uses exact reviewed BUILD.0 source bytes.
+        # Today's compiler cannot silently replace that historical contract.
+        sources = {name: raw.decode() for name, raw in synthetic_history_sources(producer_names).items()}
         sources.update({"compiler/probe.cpp": "baseline compiler\n",
-                        "tests/CMakeLists.txt": "add_executable(driver driver.cpp)\n",
-                        self.workflow: (verify.ROOT / self.workflow).read_text()})
+                        "tests/CMakeLists.txt": "add_executable(driver driver.cpp)\n"})
         self.baseline = self.commit(sources, "audited baseline")
         self.revision = self.commit({"compiler/probe.cpp": "measured compiler\n"}, "capture")
         self.manifest.update({

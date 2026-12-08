@@ -1,5 +1,5 @@
 #include "../../core/instance.h"
-#include "../../platform/darwin/wait.h"
+#include "../../platform/host/wait.h"
 #include "../process_state.h"
 #include "../string_scan.h"
 
@@ -82,18 +82,17 @@ extern "C" forge_rt_status forge_rt_sleep(forge_rt_instance *instance, forge_rt_
         return status;
     }
 
-    namespace darwin = forge::runtime::darwin;
-    int error;
+    host::Error error;
 
     if (milliseconds == 0) {
-        error = darwin::yieldThread();
+        error = host::yieldThread();
     } else if (milliseconds == UINT32_MAX) {
-        error = darwin::waitIndefinitely();
+        error = host::waitIndefinitely();
     } else {
-        error = darwin::waitForMilliseconds(milliseconds);
+        error = host::waitForMilliseconds(milliseconds);
     }
 
-    return error == 0 ? FORGE_RT_OK : FORGE_RT_INTERNAL_ERROR;
+    return !error ? FORGE_RT_OK : FORGE_RT_INTERNAL_ERROR;
 }
 
 extern "C" forge_rt_status forge_rt_lstrlen_a(forge_rt_instance *instance,

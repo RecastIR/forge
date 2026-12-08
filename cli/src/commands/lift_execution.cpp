@@ -41,7 +41,8 @@ namespace forge::cli {
 
                 if (options.executable) {
                     const auto module =
-                        generateExecutableIR(analysis, std::nullopt, context, readiness, profile);
+                        generateExecutableIR(analysis, std::nullopt, context, readiness, profile,
+                                             options.request.target);
                     stage = FailureCode::PublicationInternal;
                     publishExecutable(*module, analysis.image(), options.output, options.toolchain,
                                       /*optimize=*/true, profile);

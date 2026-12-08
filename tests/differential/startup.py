@@ -26,6 +26,7 @@ EXECUTABLE_FAILURES = {
     ("codegen", "tool", "NATIVE_CODEGEN_FAILED"),
     ("linking", "io", "NATIVE_TOOL_UNAVAILABLE"),
     ("linking", "unsupported", "NATIVE_HOST_UNSUPPORTED"),
+    ("linking", "invalid_input", "NATIVE_ARTIFACT_INCOMPATIBLE"),
     ("linking", "tool", "NATIVE_LINK_FAILED"),
     ("publication", "invalid_input", "OUTPUT_ALIAS"),
 }

@@ -392,6 +392,7 @@ int measure(const int start, const int End) {
 
     def test_standalone_runtime_formatting(self):
         shutil.copytree(SOURCE / 'runtime', self.root / 'runtime')
+        shutil.copytree(SOURCE / 'compiler/targets', self.root / 'compiler/targets')
         env = dict(self.env, LLVM_CONFIG=str(self.root / 'missing-llvm-config'),
                    PATH=str(LLVM_BIN) + os.pathsep + self.env['PATH'])
         self.run_command('cmake', '-S', '.', '-B', 'build/standalone',
@@ -468,13 +469,18 @@ namespace forge {
         for path in (runtime, smoke):
             path.parent.mkdir(parents=True)
             path.write_text('int sample;\n')
+        probe = self.root / 'compiler/probes/native_abi.c'
+        probe.parent.mkdir(parents=True)
+        probe.write_text('int  probe;\n')
         native = self.run_command(sys.executable, '-B', 'cmake/style.py', 'native-sources').splitlines()
         self.assertCountEqual(native, [str(renamed), str(self.caller), str(new), str(runtime), str(smoke)])
         output = self.run_command('make', 'format-check', success=False)
         self.assertIn('cli/src/new.cpp:1:', output)
         self.assertIn('compiler/src/renamed file.cpp:3:', output)
+        self.assertIn('compiler/probes/native_abi.c:1:', output)
         self.run_command('make', 'format')
         self.assertEqual(new.read_text(), 'int Other;\n')
+        self.assertEqual(probe.read_text(), 'int probe;\n')
         self.assertEqual(renamed.read_text(), FORMATTED.replace('Value = 4', 'Value = 5'))
         self.assertEqual((self.root / 'compiler/src/third_party/ignored.cpp').read_text(), 'int  x;\n')
 

@@ -16,6 +16,7 @@ for Apple Silicon.
 ## Develop or embed Forge
 
 - [Program architecture](program-architecture.md) describes pipeline stages, recovery, guest memory, and compiler interfaces.
+- [Host platform contracts](host-architecture.md) separates guest interpretation, native target and build-machine responsibilities, native ABI/product validation, and runtime host mechanisms while retaining the macOS ARM64 production target.
 - [Instruction qualification](instruction-qualification.md) defines bounded instruction forms, semantic obligations, evidence-derived status and the CPU-D9 gate for new or expanded support.
 - [Runtime architecture](runtime-architecture.md) describes guest process ownership, the native C ABI, and compatibility services.
 - [Guest virtual memory architecture](guest-memory-architecture.md) specifies the guest address space, memory access strategies, compiler/runtime memory contracts and managed stacks. It holds the reconciled decision ledger and the staged MEM.2a implementation plan.
@@ -50,6 +51,7 @@ the user guides above for current support.
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)
 - [Host platform portability and native Windows execution (HOST.0)](research/host-platform-portability.md)
+- [HOST.1 dependency disposition](research/host-contracts-inventory.md) and [cross-host qualification handoff](research/host-contracts-qualification.md)
 - [Guest resource identity, ownership and lifecycle (IO.1a)](research/guest-resource-architecture.md)
 - [Guest I/O execution, retention, cancellation and completion (IO.1b)](research/guest-io-execution-architecture.md)
 - [Compilation scalability and resource consumption (BUILD.0)](research/compilation-scalability.md)

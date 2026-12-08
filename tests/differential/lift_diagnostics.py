@@ -27,6 +27,8 @@ FAILURE_KINDS = {
     ("pe", "unsupported"): {"UNSUPPORTED_ARCHITECTURE"},
     ("pe", "internal"): {"PE_INTERNAL"},
     ("analysis", "internal"): {"ANALYSIS_INTERNAL"},
+    ("target", "invalid_input"): {"GUEST_CONFIGURATION_INVALID", "NATIVE_TARGET_INVALID"},
+    ("target", "unsupported"): {"NATIVE_TARGET_UNSUPPORTED", "NATIVE_ABI_INCOMPATIBLE"},
     ("entry", "invalid_input"): {"ENTRY_INVALID_START", "ENTRY_UNMAPPED_CODE"},
     ("entry", "unsupported"): {"ENTRY_DLL", "ENTRY_UNWIND_VERSION", "ENTRY_CHAINED_FRAGMENT",
                                "ENTRY_RELOCATION_OVERLAP"},
@@ -271,7 +273,11 @@ def validate_context(context, stage, category, code, image, selected, ir, resolv
         allowed.add("output")
         if field(context, "output", str) != str(ir):
             raise ValueError("diagnostic disagrees with the output path")
-    if category == "unsupported":
+    if stage == "target":
+        allowed.add("architecture")
+        if "architecture" in context and field(context, "architecture", str) != "AMD64":
+            raise ValueError("target diagnostic contradicts the inspected guest architecture")
+    if category == "unsupported" and stage != "target":
         restriction = owner.entry_restriction()
         if code != restriction and (restriction is not None or code not in INSTRUCTION_FAILURES):
             raise ValueError("capability diagnostic contradicts inspection or discovery")

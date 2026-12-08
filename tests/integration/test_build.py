@@ -251,7 +251,8 @@ class BuildConfig(BuildCase):
         self.invoke(CMAKE, "--build", build, env=env)
         self.assertTrue((build / "libforge_runtime.a").is_file())
         native_tests = {"runtime_contract", "runtime_process_admission", "runtime_memory_qualification",
-                        "runtime_sleep_adapter", "runtime_c_smoke"}
+                        "runtime_sleep_adapter", "runtime_host_output", "runtime_startup_contract",
+                        "runtime_c_smoke"}
         self.assertEqual(self.configured_tests(build, env), native_tests)
         self.invoke(ctest, "--test-dir", build, "--output-on-failure", "--no-tests=error", env=env)
 
@@ -327,13 +328,15 @@ class BuildConfig(BuildCase):
         self.assertNotIn("forge", targets)
         self.assertIn("forge_core", targets)
         self.invoke(CMAKE, "--build", build, "--target", "forge_native_harness", "lift_command",
-                    "executable_contract")
+                    "executable_contract", "target_contract")
         self.assertFalse((build / "libforge_runtime.a").exists())
-        self.invoke(CMAKE.parent / "ctest", "--test-dir", build, "-R", "^(lift_command|executable_contract|executable_object)$",
+        self.invoke(CMAKE.parent / "ctest", "--test-dir", build, "-R",
+                    "^(lift_command|executable_contract|executable_object|target_contract|native_archive_contract)$",
                     "--output-on-failure", "--no-tests=error")
         names = self.configured_tests(build)
         self.assertTrue({"fixtures", "input_lifetime", "recovery_contract", "lift_contract",
-                         "lift_command", "build_config", "executable_contract"} <= names)
+                         "lift_command", "build_config", "executable_contract", "target_contract",
+                         "native_archive_contract", "runtime_host_output", "runtime_startup_contract"} <= names)
         if WITH_CLI == "1":
             self.assertIn("executable_object", names)
         self.assertFalse({"cli", "codegen", "native", "differential", "build_provisioning",
@@ -411,9 +414,16 @@ class BuildConfig(BuildCase):
         self.assertNotEqual(failed.returncode, 0)
         self.assertIn("Missing required LLVM tool 'opt'", " ".join(failed.stderr.split()))
 
+    def test_missing_archive_tool_ignores_path(self):
+        package, _ = self.llvm_package_with_tools("llvm-mc", "lld-link", "llvm-dlltool", "clang")
+        env = dict(self.env, PATH=str(LLVM_BIN) + os.pathsep + self.env["PATH"])
+        failed = self.run_configure(f"-DLLVM_DIR={package}", "-DBUILD_TESTING=ON", env=env)
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn("Missing required LLVM tool 'llvm-ar'", " ".join(failed.stderr.split()))
+
     def test_core_runtime_ir_uses_optional_tools_from_selected_package(self):
         self.env = self.build_environment(unmanaged=True)
-        package, tools = self.llvm_package_with_tools("llvm-mc", "lld-link", "llvm-dlltool", "clang")
+        package, tools = self.llvm_package_with_tools("llvm-mc", "lld-link", "llvm-dlltool", "clang", "llvm-ar")
         build = self.tmp / "core"
         env = dict(self.env, PATH=str(LLVM_BIN) + os.pathsep + self.env["PATH"])
         configure = (CMAKE, "-S", SOURCE, "-B", build, f"-DLLVM_DIR={package}",
@@ -429,7 +439,8 @@ class BuildConfig(BuildCase):
         properties = {item["name"]: item["value"] for item in inventory["build_config"]["properties"]}
         self.assertEqual(properties["ENVIRONMENT"], ["FORGE_TEST_CCACHE="])
         partial = set(inventory)
-        self.assertTrue({"lift_contract", "runtime_contract", "runtime_c_smoke", "executable_contract"} <= partial)
+        self.assertTrue({"lift_contract", "runtime_contract", "runtime_host_output", "runtime_startup_contract",
+                         "runtime_c_smoke", "executable_contract", "target_contract", "native_archive_contract"} <= partial)
         self.assertFalse({"runtime_ir_smoke", "executable_object", "executable_readiness",
                           "native_executable", "native_console"} & partial)
 

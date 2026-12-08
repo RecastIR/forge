@@ -3,7 +3,7 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "2b62ff3efcaaa2479150c33c569b385d7234abee1192daff4bcfc276ea3d6a3e"
+      "contract_sha256": "852d61aecdce834d268e2aeffb123931a166cd02a00674d23dd624a05427b941"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
@@ -19,11 +19,11 @@
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "b4b9d15814ee94cab0e37c09250091f129ac5ec0ae63b8de369783cec306c54d"
+      "contract_sha256": "a63af341f0e78f74edcd533a75edf538c392f0d03261eaa728a2eac3044774f0"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "d209b7f1247a0219bf33cb0c1b60ed49ce3ffad98597d7cc1cfac5ac101d5d79"
+      "contract_sha256": "cd00826a703dbfd2d7b993f7bfbcda30969598bd06f5c4c81645559c7b58349c"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -39,7 +39,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b"
+      "contract_sha256": "fc9314d8286917a216dd30212fbfff20d572abd8ceeb7d0c283b831d12dcf25d"
     }
   ],
   "changes": [
@@ -186,6 +186,54 @@
       "from_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2",
       "to_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b",
       "reason": "Net change from the main-branch contract: rebinds the existing ordinary observation association to its current successor contract; no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "2b62ff3efcaaa2479150c33c569b385d7234abee1192daff4bcfc276ea3d6a3e",
+      "to_sha256": "852d61aecdce834d268e2aeffb123931a166cd02a00674d23dd624a05427b941",
+      "reason": "Integrated main 7cfd438: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "b4b9d15814ee94cab0e37c09250091f129ac5ec0ae63b8de369783cec306c54d",
+      "to_sha256": "a63af341f0e78f74edcd533a75edf538c392f0d03261eaa728a2eac3044774f0",
+      "reason": "Integrated main 7cfd438: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "d209b7f1247a0219bf33cb0c1b60ed49ce3ffad98597d7cc1cfac5ac101d5d79",
+      "to_sha256": "cd00826a703dbfd2d7b993f7bfbcda30969598bd06f5c4c81645559c7b58349c",
+      "reason": "Integrated main 7cfd438: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b",
+      "to_sha256": "fc9314d8286917a216dd30212fbfff20d572abd8ceeb7d0c283b831d12dcf25d",
+      "reason": "Integrated main 7cfd438: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "e07c1d62f7dcf2d366f5e6f292e278010dc0dac017987e02eaa2064fa59bb24c",
+      "to_sha256": "852d61aecdce834d268e2aeffb123931a166cd02a00674d23dd624a05427b941",
+      "reason": "Net transition from original HOST.1 base 800a1d7: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "79f361e4175c47559dbed2119a3eb257c4227739d04740e5f8d7dfe8d7a5611b",
+      "to_sha256": "a63af341f0e78f74edcd533a75edf538c392f0d03261eaa728a2eac3044774f0",
+      "reason": "Net transition from original HOST.1 base 800a1d7: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "d4e70587b9f59187efb7a0de3f154bafb722c7e993d8ec966d086721fead6d59",
+      "to_sha256": "cd00826a703dbfd2d7b993f7bfbcda30969598bd06f5c4c81645559c7b58349c",
+      "reason": "Net transition from original HOST.1 base 800a1d7: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2",
+      "to_sha256": "fc9314d8286917a216dd30212fbfff20d572abd8ceeb7d0c283b831d12dcf25d",
+      "reason": "Net transition from original HOST.1 base 800a1d7: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
     }
   ],
   "observation_contracts": [
@@ -211,6 +259,12 @@
       "id": "ordinary.arithmetic.flag_add.v4",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "8036cd200f80d5fefa67532cba5cccb627262983d7e9dac5e48d168cf65fe5e8",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v5",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "41d4fb7db78626138f2e91b5b490a110569fc824e9df6e280468391cffac59f1",
       "active": true
     },
     {
@@ -235,6 +289,12 @@
       "id": "ordinary.arithmetic.shift_dword.v4",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v5",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "8c6d11b1ec388253c2d23ccbbf0eaa8d937b2058e64dacc3db47dac53f2f5a1d",
       "active": true
     }
   ],
@@ -334,6 +394,38 @@
       "to_id": "ordinary.arithmetic.shift_dword.v4",
       "to_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
       "reason": "Net change from the main-branch contract: CI.4 and CI.4a rebind the ordinary observation association, and the reference-process exit fix then registers the reference_process_exit guard test in tests/CMakeLists.txt and adds the process-exit entry decoder to tests/integration/pe_layout.py. The arithmetic fixtures, manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v4",
+      "from_sha256": "8036cd200f80d5fefa67532cba5cccb627262983d7e9dac5e48d168cf65fe5e8",
+      "to_id": "ordinary.arithmetic.flag_add.v5",
+      "to_sha256": "41d4fb7db78626138f2e91b5b490a110569fc824e9df6e280468391cffac59f1",
+      "reason": "Integrated main 7cfd438: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v4",
+      "from_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
+      "to_id": "ordinary.arithmetic.shift_dword.v5",
+      "to_sha256": "8c6d11b1ec388253c2d23ccbbf0eaa8d937b2058e64dacc3db47dac53f2f5a1d",
+      "reason": "Integrated main 7cfd438: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v1",
+      "from_sha256": "fb978c1471570b58bcb9d52c611b286f49b8a054316206aced8ac4be82441c95",
+      "to_id": "ordinary.arithmetic.flag_add.v5",
+      "to_sha256": "41d4fb7db78626138f2e91b5b490a110569fc824e9df6e280468391cffac59f1",
+      "reason": "Net transition from original HOST.1 base 800a1d7: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v1",
+      "from_sha256": "aaa89dfc228702d6ee6936c9c2fa9b7fd4ed353e60be553fe5fe07fdf61f4fd8",
+      "to_id": "ordinary.arithmetic.shift_dword.v5",
+      "to_sha256": "8c6d11b1ec388253c2d23ccbbf0eaa8d937b2058e64dacc3db47dac53f2f5a1d",
+      "reason": "Net transition from original HOST.1 base 800a1d7: HOST.1 rebinds the existing CI.4/process-exit observation contract to integrated root/tests CMake target, native ABI and test wiring and the shared lift diagnostic vocabulary and target-configuration failure classification. All upstream v1-v4 observation contracts remain unchanged. The guest assembly, initialization/projection helpers, native harness, manifests, selected case entries, inputs, expected observations and the accepted CI.4 reference changes are unchanged from the integrated main base. This records a maintainer review transition, not qualification; fresh execution under every required current configuration remains necessary. No form, semantic scope, admission or required gate changes."
     }
   ]
 }

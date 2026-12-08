@@ -2,6 +2,7 @@
 
 #include "analysis/exception_scope.h"
 #include "lift/branch_proof.h"
+#include "target/configuration.h"
 
 #include <cstdint>
 #include <filesystem>
@@ -38,6 +39,7 @@ namespace forge {
         bool checkedMemory = false;
         // Process artifacts are an explicit compiler output with their own checked entry ABI.
         LiftOutput output = LiftOutput::Function;
+        TargetRequest target = {};
     };
 
     struct ExecutableImportTarget {
@@ -118,11 +120,10 @@ namespace forge {
     // Selects the PE header entry and emits a checked process artifact. The entry
     // receives no guest arguments and must return a defined result. Readiness is
     // populated on success and on an InspectionError.
-    std::unique_ptr<llvm::Module> generateExecutableIR(const AnalyzedImage &analysis,
-                                                       std::optional<uint64_t> guestLoadBase,
-                                                       llvm::LLVMContext &context,
-                                                       ExecutableReadiness &readiness,
-                                                       CompilationProfile *profile = nullptr);
+    std::unique_ptr<llvm::Module>
+    generateExecutableIR(const AnalyzedImage &analysis, std::optional<uint64_t> guestLoadBase,
+                         llvm::LLVMContext &context, ExecutableReadiness &readiness,
+                         CompilationProfile *profile = nullptr, const TargetRequest &target = {});
 
     // The module is independent of the image after generation. The caller's context
     // must outlive the module and all of its IR.

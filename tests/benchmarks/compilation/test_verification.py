@@ -10,6 +10,7 @@ from unittest import mock
 from zipfile import ZipFile
 
 import contracts
+from evidence_fixtures import synthetic_history_sources
 import verify
 
 
@@ -38,6 +39,24 @@ class HistoricalContractTests(unittest.TestCase):
         manifest["producer_sha256"]["run.py"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "unqualified compilation producer contract"):
             contracts.resolve_contract(manifest)
+
+    def test_historical_vocabulary_is_independent_of_current_compiler(self):
+        with tempfile.TemporaryDirectory() as temporary, mock.patch.object(contracts, "ROOT", Path(temporary)):
+            contract = contracts.resolve_contract(self.manifest)
+        self.assertIn("NATIVE_LINK_FAILED", contract["diagnostics"])
+        self.assertNotIn("NATIVE_ARTIFACT_INCOMPATIBLE", contract["diagnostics"])
+        self.assertFalse(contract["committed_source_contract_verified"])
+
+    def test_missing_or_altered_historical_source_fixture_fails(self):
+        raw = contracts.SOURCE_FIXTURE.read_bytes()
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "source-fixture.zip"
+            with mock.patch.object(contracts, "SOURCE_FIXTURE", path):
+                with self.assertRaisesRegex(ValueError, "source fixture unavailable"):
+                    contracts.resolve_contract(self.manifest)
+                path.write_bytes(raw[:-1])
+                with self.assertRaisesRegex(ValueError, "source fixture digest mismatch"):
+                    contracts.resolve_contract(self.manifest)
 
     def test_hosted_contract_distinguishes_workflow_values_from_historical_defaults(self):
         contract = contracts.resolve_contract(self.manifest, hosted_workflow=contracts.CALIBRATION_WORKFLOW)
@@ -68,10 +87,7 @@ class HistoricalContractTests(unittest.TestCase):
                 manifest = copy.deepcopy(self.manifest)
                 if not historical:
                     manifest["measurement_revision"] = "f" * 40
-                paths = {f"{contracts.PRODUCER_DIRECTORY}/{name}" for name in manifest["producer_sha256"]}
-                paths.update(contracts.SOURCE_CONTRACT)
-                paths.add(contracts.CALIBRATION_WORKFLOW)
-                sources = {path: (verify.ROOT / path).read_bytes() for path in paths}
+                sources = synthetic_history_sources(manifest["producer_sha256"])
                 manifest["producer_sha256"] = {
                     name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
                     for name in manifest["producer_sha256"]}
@@ -84,10 +100,7 @@ class HistoricalContractTests(unittest.TestCase):
 
     def test_committed_compiler_profile_contract_is_checked(self):
         manifest = copy.deepcopy(self.manifest)
-        paths = {f"{contracts.PRODUCER_DIRECTORY}/{name}" for name in manifest["producer_sha256"]}
-        paths.update(contracts.SOURCE_CONTRACT)
-        paths.add(contracts.CALIBRATION_WORKFLOW)
-        sources = {path: (verify.ROOT / path).read_bytes() for path in paths}
+        sources = synthetic_history_sources(manifest["producer_sha256"])
         manifest["producer_sha256"] = {
             name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
             for name in manifest["producer_sha256"]}
