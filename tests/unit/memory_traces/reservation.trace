@@ -1,0 +1,40 @@
+forge-memory-trace 1
+name reservation
+# A sparse private reservation is placed at a requested allocation-granularity base or at the
+# lowest vacant one, and holds only reserved pages: every access faults at its first byte, no
+# scalar resolves, VirtualQuery and VirtualProtect do not describe or change it, and free does
+# not release it. Release returns the range, and the next reservation there takes new
+# identities. Retirement returns the reservation that is still live.
+image 6 0x3000
+section 0x1000 0x2000 rw
+template 0x2000 writable
+row 0x1000 0x2000 0 0 rw
+reserve a 0x1000 -> ok
+reserve b 0x5000 -> ok
+reserve c 0x10000 at 0x7ff000000000 -> ok
+malloc h 16 -> ok
+write h 0102 -> ok
+read a 1 -> fault a permission
+read a+0xfff 1 -> fault a+0xfff permission
+write b+0x4fff 01 -> fault b+0x4fff permission
+write c+0x8000 0102030405060708 -> fault c+0x8000 permission
+resolve b 8 r -> null
+resolve c+0x10 4 w -> null
+query a image+0x1000 48 -> unsupported
+query image+0x1000 c 48 -> failed 998
+protect c 0x1000 4 image+0x1000 -> unsupported
+protect image+0x1000 0x1000 2 b -> failed 998
+free a -> invalid
+release b -> ok
+release b -> invalid
+release c+0x1000 -> invalid
+release image -> invalid
+release h -> invalid
+release 0 -> invalid
+read b 1
+reserve d 0x5000 -> ok
+read d+0x4fff 1 -> fault d+0x4fff permission
+release a -> ok
+release c -> ok
+read c 1 -> fault c unmapped
+reserve e 0x2000 at 0x7ff000000000 -> ok

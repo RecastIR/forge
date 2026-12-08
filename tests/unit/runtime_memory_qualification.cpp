@@ -1,6 +1,8 @@
 #include "runtime_memory_replay.h"
 #include "runtime_service_state.h"
 
+#include "../support/native_injection.h"
+
 #include "../../runtime/src/compat/process_state.h"
 #include "../../runtime/src/core/instance.h"
 #include <forge/msvcrt_process.h>
@@ -1249,6 +1251,70 @@ namespace {
 
         std::printf("repeated occurrences: 3 started fresh\n");
     }
+
+    constexpr uint64_t reservationBase = 0x7ff000000000, reservationSize = 0x10000;
+
+    // A reservation at the same guest base in every occurrence, and one automatic reservation
+    // that the entry releases before it returns.
+    void reserveAndRelease(forge_rt_execution *execution) {
+        const auto status = forge::runtime::withInstance(execution->instance, [](auto &instance) {
+            auto &space = instance.addressSpace;
+            uint64_t placed = 0, released = 0;
+            REQUIRE(space.reserve({reservationBase, reservationSize}, placed) == FORGE_RT_OK);
+            REQUIRE(placed == reservationBase);
+            REQUIRE(space.reserve({std::nullopt, page}, released) == FORGE_RT_OK);
+            return space.releaseReservation(released);
+        });
+
+        REQUIRE(status == FORGE_RT_OK);
+        returnToHost(execution);
+    }
+
+    // Managed retirement returns each reservation's host mapping exactly once. Occurrences own
+    // disjoint mappings for the same guest range, and a refused return is reported by the close
+    // that retires the occurrence, which still closes it.
+    void checkReservationRetirement() {
+        const Fixture fixture(reserveAndRelease);
+        const auto baseline = liveNativeMappings();
+        std::array<forge_rt_process *, 2> processes{};
+        std::array<const void *, 2> starts{};
+        resetNativeCount();
+
+        for (size_t i = 0; i < processes.size(); ++i) {
+            REQUIRE(forge_rt_process_create(FORGE_RT_ABI_VERSION, &processes[i]) == FORGE_RT_OK);
+            REQUIRE(registerQuietly(processes[i], fixture) == FORGE_RT_OK);
+            forge_rt_process_result result{};
+            REQUIRE(forge_rt_process_run(processes[i], nullptr, &result) == FORGE_RT_OK);
+            REQUIRE(result.kind == FORGE_RT_RETURNED && result.value == 42);
+
+            const auto mappings = nativeMappings();
+            REQUIRE(mappings.size() >= 2 && !mappings[mappings.size() - 2].released);
+            starts[i] = mappings[mappings.size() - 2].start;
+        }
+
+        // Each run acquired two mappings and returned the released one.
+        REQUIRE(nativeAcquisitionCount() == 4 && nativeReleaseCount() == 2);
+        REQUIRE(liveNativeMappings() == baseline + 2);
+        const auto *first = static_cast<const uint8_t *>(starts[0]);
+        const auto *second = static_cast<const uint8_t *>(starts[1]);
+        REQUIRE(first + reservationSize <= second || second + reservationSize <= first);
+
+        // The first close is refused at its only mapping, and still closes the occurrence.
+        failNativeRelease(1);
+        REQUIRE(forge_rt_process_close(processes[0]) == FORGE_RT_INTERNAL_ERROR);
+        REQUIRE(stateOf(processes[0]) == FORGE_RT_PROCESS_CLOSED);
+        REQUIRE(abandonedNativeMappings() == 1 && liveNativeMappings() == baseline + 1);
+        REQUIRE(forge_rt_process_close(processes[0]) == FORGE_RT_OK);
+        REQUIRE(forge_rt_process_destroy(processes[0]) == FORGE_RT_OK);
+        REQUIRE(nativeReleaseCount() == 3);
+
+        // The other occurrence's reservation is unaffected, and its destroy returns it.
+        REQUIRE(forge_rt_process_destroy(processes[1]) == FORGE_RT_OK);
+        REQUIRE(nativeReleaseCount() == 4 && liveNativeMappings() == baseline);
+        releaseAbandonedMappings();
+        REQUIRE(abandonedNativeMappings() == 0);
+        std::printf("reservation retirement: 4 mappings, 1 refused return reported by close\n");
+    }
 } // namespace
 
 int main(int argc, char **argv) {
@@ -1271,6 +1337,7 @@ int main(int argc, char **argv) {
     sweepHost();
     sweepEntryAndRetirement();
     checkRepeatedOccurrences();
+    checkReservationRetirement();
     forge::test::sweepModeledTransactions();
     forge::test::replayCorpus(argv[1]);
     forge::test::runProperties();
