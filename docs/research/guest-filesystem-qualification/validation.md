@@ -58,6 +58,25 @@ the run is not an aggregate CI pass and supplies no case-sensitive observation.
 That setup log is retained; a recipe-only retry uses the full filesystem
 personality name without changing the fixture, capture driver or predicates.
 
+The final Darwin producer `5cddc7fdd21fb25b0730420e57e9074e05f58c53` passes
+normal, sanitizer and case-sensitive captures. Its native help lists the accepted
+`Case-sensitive APFS` spelling; image creation, attachment and inspection pass,
+and the log ends with successful ejection. The image is writable, unencrypted,
+owners-disabled case-sensitive APFS with 4,096-byte allocation blocks. Its
+native `statfs` mount matches the fixture's selected parent. ASCII case variants
+name distinct objects; the tested composed/decomposed Unicode names still alias.
+This closes the missing native APFS-CS probe profile, not the guest resolver's
+implementation gate. All latest producer scopes are unchanged at `5cddc7f`.
+
+Final historical validation with `--self-check --require-native` succeeds for
+23 retained receipts: 19 recorded successful captures and four preserved failed
+captures. Both failed image-setup logs are separate from those receipts. The
+required Windows/NTFS, Darwin/APFS-CI and Darwin/APFS-CS set has no missing native
+profile. Failed outcomes remain failed despite valid provenance. The final
+review patch restores `.github/workflows/ci.yml` to its audited baseline bytes
+and leaves no active FS.1 Windows workflow; the reusable recipes stay in this
+research package.
+
 ## Local repository checks
 
 Checks were performed on Linux x86_64. The runtime sources were unchanged from the
@@ -103,8 +122,8 @@ The retained [repository-check ledger](repository-checks.json),
   standalone research fixtures are qualified by their native strict-warning
   builds, not this compile-database analysis.
 - Host: macOS 26.7.2 (25G332), ARM64, Xcode 26.6 (17F113), SDK 26.5 (25F70),
-  Apple clang 21.0.0. These identify the preset job, not the as-yet separate
-  filesystem capture's volume or configuration.
+  Apple clang 21.0.0. These identify the preset job; filesystem volumes and their
+  configuration are established by the separate native captures above.
 
 The same run's Linux formatting job passed. Its `macos-dev` and `macos-sanitize`
 jobs were cancelled when the capture was moved to the first macOS allocation;

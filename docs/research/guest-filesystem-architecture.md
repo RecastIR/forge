@@ -165,6 +165,15 @@ case-insensitive volume**, with the admitted ASCII directory policy. APFS can
 also be case-sensitive; case-sensitive results must be recorded as a separate
 profile. Neither profile guarantees NTFS Unicode equivalence. [A01]
 
+The retained native evidence now includes Windows 10.0.20348/x64/local NTFS,
+macOS 26.7.2/ARM64/default case-insensitive APFS, and a separately mounted
+case-sensitive APFS sparse image on the same Darwin profile. Both APFS volumes
+merged the tested composed/decomposed Unicode spellings, while this NTFS
+reference distinguished them. The image admitted distinct ASCII case variants.
+Exact configuration and limits are in the [retained results](guest-filesystem-qualification/README.md#retained-results).
+These are native capability observations; admitting a Windows-compatible
+resolver on APFS-CS still requires its own implementation qualification.
+
 The embedder/composition owns explicit root mappings, host access policy and the
 shared compatibility-domain lifetime. Each Windows process occurrence owns its
 own current-directory/per-drive state. A future directory change snapshots a new
@@ -696,7 +705,7 @@ native fixtures unless the explicit capture recipe is installed for a capture.
 
 | Gate | Deferred family and reason | Admission condition / preserved assumption |
 | --- | --- | --- |
-| FS-G01 | General Unicode/ANSI/relative paths; broader namespace fidelity. | Named Windows namespace/code-page/upcase policy, malformed-input fixtures, UTF-16/native representability, path-length rules, independent process cwd changes and case/Unicode collision tests. No lossy identity transformation. |
+| FS-G01 | General Unicode/ANSI/relative paths and case-sensitive host admission; broader namespace fidelity. | Named Windows namespace/code-page/upcase policy, malformed-input fixtures, UTF-16/native representability, path-length rules, independent process cwd changes and qualified case/Unicode lookup and collision handling. APFS-CS native observations do not qualify the guest case adapter. No lossy identity transformation. |
 | FS-G02 | Metadata-only/append/delete rights and non-normal attributes. | Separate requested/granted/native/share rights; measured host capabilities and exact native results; append chunk/cursor/actor policy; persisted attribute owner. |
 | FS-G03 | Classic deletion, delete-on-close, extended POSIX disposition, rename/replacement. | API-specific visibility/reopen/duplicate/hard-link model, qualified name/effect ordering, same-volume policy, process-retirement tests and crash-recovery decision. |
 | FS-G04 | Cross-host-process/uncooperative-actor guarantees. | Explicit coordination domain, protocol/security/crash recovery, mount/identity lifetime, sharing and namespace guarantees that can actually be enforced. Root mapping alone is insufficient. |
@@ -776,7 +785,9 @@ fixture evidence without becoming parallel architecture specifications.
 
 **Proposed:** Windows x64 ordinary `CreateFileW`-style synchronous regular files,
 mapped local drive-absolute directories, ASCII case-insensitive lookup with
-original spelling retained, a qualified local APFS host and named NTFS reference.
+original spelling retained, a qualified case-insensitive local APFS host and named
+NTFS reference. Case-sensitive APFS remains a separate host-admission gate despite
+its now-retained native capability evidence.
 Only the bounded access/disposition/flag matrix in section 4 is eligible. Require
 cooperative control of mapped writable namespace and explicit sharing of one
 filesystem domain among participating occurrences. Exclude identity overlap with
@@ -818,9 +829,11 @@ terminal results. This is planning input, not production implementation approval
 
 ## 16. Qualification gaps and deferred capability gates
 
-Consult retained receipts for the actual Windows/Darwin/APFS profile coverage.
-Native fixtures characterize the gap; the model qualifies its bounded protocol
-only. Outstanding production gates include real handle-table integration,
+The selected Windows/NTFS and both Darwin/APFS case profiles have successful
+native receipts, with normal and instrumented default-volume Darwin execution.
+The case-sensitive evidence is for the named sparse-image profile. Native
+fixtures characterize the gap; the model qualifies its bounded protocol only.
+Outstanding production gates include real handle-table integration,
 allocation/native-failure injection, namespace mutation/alias races, exact partial
 error/count publication, native close-error ownership, durable-flush policy,
 metadata-only access and append atomicity. Import admission during unidentified

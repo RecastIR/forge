@@ -26,5 +26,59 @@
     "analysis_complete": true,
     "full_macos_lint": false,
     "overall_run_outcome": "Superseded: macos-presets passed; macos-dev and macos-sanitize cancelled; regression-gate failed on incomplete stages."
+  },
+  "fs_qualification": {
+    "source_applicability_target": "5cddc7fdd21fb25b0730420e57e9074e05f58c53",
+    "evidence_scope": "Final retention patch: committed producers, raw bytes and receipts named by captures.json; final report/evidence/CI-restoration edits do not change producer sources",
+    "historical_command": "python3 -B docs/research/guest-filesystem-qualification/validate.py historical --evidence docs/research/guest-filesystem-qualification/evidence --self-check --require-native",
+    "historical_exit_code": 0,
+    "receipt_count": 23,
+    "recorded_outcomes": {
+      "passed": 19,
+      "failed": 4
+    },
+    "historical_integrity": "passed for every retained receipt; failed experimental outcomes remain failed",
+    "missing_native_profiles": [],
+    "latest_source_applicability": [
+      {
+        "receipt": "evidence/darwin-case-sensitive-5cddc7f/receipt.json",
+        "status": "unchanged"
+      },
+      {
+        "receipt": "evidence/darwin-default-1462b80/receipt.json",
+        "status": "unchanged"
+      },
+      {
+        "receipt": "evidence/darwin-default-5cddc7f/receipt.json",
+        "status": "unchanged"
+      },
+      {
+        "receipt": "evidence/darwin-sanitize-1462b80/receipt.json",
+        "status": "unchanged"
+      },
+      {
+        "receipt": "evidence/darwin-sanitize-5cddc7f/receipt.json",
+        "status": "unchanged"
+      },
+      {
+        "receipt": "evidence/linux-1462b80/receipt.json",
+        "status": "unchanged"
+      },
+      {
+        "receipt": "evidence/linux-sanitize-1462b80/receipt.json",
+        "status": "unchanged"
+      },
+      {
+        "receipt": "evidence/model-1462b80/receipt.json",
+        "status": "unchanged"
+      },
+      {
+        "receipt": "evidence/windows-1462b80/receipt.json",
+        "status": "unchanged"
+      }
+    ],
+    "captures_ledger_sha256": "3469fb4a9d026e875bf593174330fb4cc337417faa7bfbf6793b9ff15d09159c",
+    "validator_sha256": "e9f036c63c1f478021162a4a5491f80b498a01d48c41994296ee6c6e33414a69",
+    "source_scope_limit": "No production Forge file API, native fault-injection, arbitrary schedule, race-detector or power-loss qualification is inferred"
   }
 }

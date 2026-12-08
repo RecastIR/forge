@@ -39,10 +39,11 @@ are not imported across their module's `internal` boundary.
 
 ## Retained results
 
-The current capture producer is
-`1462b8028bf65d3974fb23c1f60a63d743751041`. It adds explicit Darwin SDK selection
-and binding checks; all Windows/model/Linux profiles were recaptured at that
-revision without changing their fixture semantics. The audited production baseline remains
+The Windows/model/Linux producer is
+`1462b8028bf65d3974fb23c1f60a63d743751041`; the final Darwin producer is
+`5cddc7fdd21fb25b0730420e57e9074e05f58c53`. Their fixture/driver/validator source
+scopes agree. The later revision corrects and records the case-sensitive image
+recipe without changing native predicates. The audited production baseline remains
 `34ce8cac9649e8496f3f4bd9a7bc86f6991d3e8f`. Source identities, command output and
 raw observations are in each linked receipt; the [capture ledger](captures.json)
 also records archive digests and hosted run/job identities. Results below are
@@ -54,14 +55,14 @@ native observations or model results, not Forge implementation qualification.
 | [Lifecycle model](evidence/model-1462b80/receipt.json) | Go 1.26.5, Linux amd64; abstract state, no filesystem calls | Passed 21 bounded schedules and eight selected sharing tuples; 15 semantic negative controls and four receipt controls. |
 | [Linux portability](evidence/linux-1462b80/receipt.json) | Linux 6.18.64, x86_64, tmpfs, GCC 14.2.0, 64-bit off_t | Passed six native capability families; 15 semantic negatives, three positive variations and four receipt controls. This is not Darwin evidence. |
 | [Linux sanitizer portability](evidence/linux-sanitize-1462b80/receipt.json) | Same profile, standalone POSIX fixture instrumented with ASan/UBSan; leak detection disabled | Passed execution and the same controls; no Forge, kernel, race-detector or global leak-detection claim. |
-| [Darwin APFS case insensitive](evidence/darwin-default-1462b80/receipt.json) | macOS 26.7.2 (25G332), ARM64, kernel 25.6.0, APFS at `/System/Volumes/Data`, mount flags 76582912; Apple clang 21.0.0, Xcode 26.6, SDK 26.5 | Passed six capability families and cleanup; 16 semantic negative controls, three positive variations and eight receipt controls. |
-| [Darwin sanitizer](evidence/darwin-sanitize-1462b80/receipt.json) | Same APFS profile; standalone POSIX fixture instrumented with ASan/UBSan, leak detection disabled | Passed execution, cleanup and the same controls; no Forge, system-library or kernel instrumentation claim. |
-| Darwin ARM64 / APFS case sensitive | Isolated case-sensitive APFS sparse-image recipe in the same allocation | Qualification pending after two image setup failures; full filesystem-personality spelling is the next bounded retry. |
+| [Darwin APFS case insensitive](evidence/darwin-default-5cddc7f/receipt.json) | macOS 26.7.2 (25G332), ARM64, kernel 25.6.0, APFS at `/System/Volumes/Data`, mount flags 76582912; Apple clang 21.0.0, Xcode 26.6, SDK 26.5 | Passed six capability families and cleanup; 16 semantic negative controls, three positive variations and eight receipt controls. |
+| [Darwin sanitizer](evidence/darwin-sanitize-5cddc7f/receipt.json) | Same APFS profile; standalone POSIX fixture instrumented with ASan/UBSan, leak detection disabled | Passed execution, cleanup and the same controls; no Forge, system-library or kernel instrumentation claim. |
+| [Darwin APFS case sensitive](evidence/darwin-case-sensitive-5cddc7f/receipt.json) | Same OS/toolchain; isolated 8 GiB virtual sparse image, APFS case-sensitive personality, mount flags 78680600, owners disabled, unencrypted, 4,096-byte allocation blocks | Passed six families and the same 16 semantic/eight receipt/three positive controls. [Image setup and detach](evidence/darwin-5cddc7f-setup/apfs-image.log) passed. This qualifies the named image profile, not a Windows resolver implementation or physical-device durability. |
 
 Earlier successful captures at `f925607`, `5aa4cbd` and `f729bf0` remain in the
 ledger. Their historical passes are preserved, while source applicability reports
-producer-tooling and predicate changes separately. New captures at `1462b80`
-establish the current producer scope; they do not overwrite earlier observations.
+producer-tooling and predicate changes separately. New captures at `1462b80` and `5cddc7f`
+establish the current producer scopes; they do not overwrite earlier observations.
 
 ### Windows observations that changed or constrain the recommendation
 
@@ -80,16 +81,18 @@ establish the current producer scope; they do not overwrite earlier observations
 
 ### Darwin observations that constrain the recommendation
 
-The [ordinary raw capture](evidence/darwin-default-1462b80/raw.json) and
-[instrumented raw capture](evidence/darwin-sanitize-1462b80/raw.json) agree on the
-following relationships while allowing descriptor and object identifiers to vary.
+The [ordinary](evidence/darwin-default-5cddc7f/raw.json) and
+[instrumented](evidence/darwin-sanitize-5cddc7f/raw.json) raw captures record the
+case-insensitive profile; the [image capture](evidence/darwin-case-sensitive-5cddc7f/raw.json)
+records the case-sensitive profile. Predicates characterize case behavior while
+allowing descriptor and object identifiers to vary.
 
-| Question | Native observation on the retained APFS profile | Architectural consequence |
+| Question | Native observation on the retained APFS profiles | Architectural consequence |
 | --- | --- | --- |
 | Acquisition and external effects | Nondestructive acquisition preserved size 6; later truncate produced 0. Closing an unpublished newly created descriptor left its name visible. | Acquisition, destructive effect and guest publication are separate commitments. |
 | Duplicate state | Reads yielded `a`, `b`, `a` for original, duplicate and independent open; positions were 2/2/1. O_APPEND changed through the duplicate was visible on the original, not the independent open. | Native duplication isolates close ownership but shares offset/status state, including with an embedder. |
 | Names and object lifetime | Hard-link/rename identities matched; replacement named a different object; the old open still read `old` after replacement and unlink, with link count zero. | Retained capability identity must outlive name bindings; recreation cannot retarget an old open. |
-| Case and Unicode | Alternate ASCII case and composed/decomposed Unicode each resolved to the original object; alternate exclusive creation failed with 17. Original composed name bytes were preserved. Invalid UTF-8 creation failed with raw errno 92. | This APFS Unicode comparison differs from the selected NTFS profile, where the two spellings were distinct. Broad Unicode fidelity cannot be obtained by silently normalizing guest names. |
+| Case and Unicode | On default APFS, alternate ASCII case resolved to the original object and exclusive creation failed with 17. On APFS-CS, lookup failed with 2 and a distinct alternate-case object was created; both spellings survived. On both volumes, composed/decomposed Unicode named one object, original composed bytes were preserved, and invalid UTF-8 creation failed with 92. | A case-insensitive guest needs a collision-aware adapter on APFS-CS. Both tested APFS Unicode profiles differ from the selected NTFS profile, where the two spellings were distinct; silent normalization loses a guest-visible distinction. |
 | Capability traversal | No-follow symlink open failed with 62; a retained directory still resolved its original child after the directory name moved and was replaced. | Directory capabilities retain an object; they do not by themselves prove a root-confinement boundary. |
 | Transfers and effects | A byte at offset 4,294,967,313 round-tripped; truncate left size 2 and cursor 4,294,967,314. A limit-controlled write transferred four bytes, followed by EFBIG 27, leaving `ABCD`. | Preserve 64-bit cursor, size and committed-byte state independently. The controlled limit is not Windows disk-full parity. |
 | Flush | `fsync` and `F_FULLFSYNC` returned zero. | This qualifies successful return on the tested volume, not persistence through power loss. |
@@ -103,7 +106,7 @@ following relationships while allowing descriptor and object identifiers to vary
 | [Windows 5aa4cbd](evidence/windows-5aa4cbd-failed/receipt.json) | All native scenarios executed and cleaned up; semantic validation rejected the assumption that default DeleteFileW reopen must return 5. Actual error 2 led to the separate explicit-classic control and name-recreation probe. This failed receipt stays failed. |
 | Darwin 96260ec [normal](evidence/darwin-default-96260ec-failed/receipt.json) / [sanitizer](evidence/darwin-sanitize-96260ec-failed/receipt.json) | Both failed compilation before execution because the explicit Apple Clang command lacked the selected SDK sysroot and could not find `algorithm`. The correction reuses IO.1a's recorded `xcrun --sdk macosx --show-sdk-path` / `-isysroot` contract. No native filesystem observations or sanitizer pass are claimed. |
 | Darwin 96260ec [image setup](evidence/darwin-96260ec-setup/apfs-image.log) | `diskutil listFilesystems` listed APFSX, but the 128 MB image request returned `Invalid argument`. No image was attached and no case-sensitive probe started. The corrected recipe uses an 8 GiB virtual sparse image; this failure alone establishes neither a filesystem minimum nor lack of APFSX support. |
-| Darwin 1462b80 [image setup](evidence/darwin-1462b80-setup/apfs-image.log) | Normal and sanitizer filesystem captures passed, but the 8 GiB SPARSE request with `-fs APFSX` again returned `Invalid argument`. No image was attached or case-sensitive probe started. The next recipe changes only the filesystem argument to `Case-sensitive APFS` and records native help. A diskutil alias is not assumed to be an hdiutil alias. |
+| Darwin 1462b80 [image setup](evidence/darwin-1462b80-setup/apfs-image.log) | Normal and sanitizer filesystem captures passed, but the 8 GiB SPARSE request with `-fs APFSX` again returned `Invalid argument`. No image was attached or case-sensitive probe started. The successful `5cddc7f` recipe changes only the filesystem argument to `Case-sensitive APFS` and records native help listing that spelling. A diskutil alias is not assumed to be an hdiutil alias. |
 
 Historical integrity passes for the unsuccessful capture receipts: their files
 agree with their recorded source/output provenance. That integrity result does
