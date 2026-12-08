@@ -56,6 +56,19 @@ SOURCE_CONTRACT = {
     "cli/src/diagnostic.cpp": "cb3985c11ee937df42a3df552a39cb6c9f59f50a13af167a0182433ce4b11674",
     "cli/src/commands/lift.cpp": "db951216bced4affb689644ec6ceec2bb1833bb685a8f6fe694135e6c1adf5e5",
 }
+# Hermetic checks run without Git history but still need the captures' diagnostic
+# vocabulary. They read this retained copy, never today's source, which may add codes.
+RETAINED_SOURCES = {
+    "compiler/src/diagnostics.def":
+        ROOT / "docs/research/compilation-scalability/retained-sources/compiler/src/diagnostics.def",
+}
+
+
+def contract_source(path):
+    """Bytes of a SOURCE_CONTRACT file for hermetic fixtures: the retained copy, if any.
+
+    Other files are read from the checkout and must still match their pins."""
+    return RETAINED_SOURCES.get(path, ROOT / path).read_bytes()
 
 
 def hosted_matrix_contract(workflow_hash, committed):
@@ -120,7 +133,7 @@ matrix; producer/source identity alone does not select hosted configuration.
     if history is None:
         limitations.append("Producer behavior is selected by recorded digests; run verify.py with Git history to "
                            "bind declarations to their committed measurement revision.")
-        diagnostic_source = (ROOT / "compiler/src/diagnostics.def").read_bytes()
+        diagnostic_source = contract_source("compiler/src/diagnostics.def")
     else:
         for name, expected in producers.items():
             if (not isinstance(name, str) or Path(name).name != name or not name.endswith(".py")

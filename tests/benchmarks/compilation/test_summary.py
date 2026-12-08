@@ -424,7 +424,7 @@ class CaptureVerifierTests(unittest.TestCase):
         paths.update(contracts.SOURCE_CONTRACT)
         # The fixture is a new capture with real, unchanged current producers.
         # Fake sources cannot authorize a historical schema exemption.
-        sources = {name: (verify.ROOT / name).read_text() for name in paths}
+        sources = {name: contracts.contract_source(name).decode() for name in paths}
         sources.update({"compiler/probe.cpp": "baseline compiler\n",
                         "tests/CMakeLists.txt": "add_executable(driver driver.cpp)\n",
                         self.workflow: (verify.ROOT / self.workflow).read_text()})

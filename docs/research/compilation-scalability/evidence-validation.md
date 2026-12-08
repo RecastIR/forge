@@ -250,7 +250,10 @@ This qualification does not establish the cause of the earlier untraced EPERM.
 ## Reproduction and CI
 
 The ordinary CTest summary entry runs the hermetic evidence controls without a
-compiler, native workload or full Git history. The existing Linux quality job
+compiler, native workload or full Git history. It reads the captures' diagnostic
+vocabulary from a [retained copy](retained-sources/compiler/src/diagnostics.def)
+whose digest `contracts.py` pins, so a later wire code in the current source does not
+change the historical definitions. The existing Linux quality job
 also performs full historical verification from a full-history checkout. Since
 BUILD.0 was squash-merged, that step explicitly fetches all four original
 measurement revisions before replay; full `main` history alone need not contain

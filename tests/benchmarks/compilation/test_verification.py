@@ -71,7 +71,7 @@ class HistoricalContractTests(unittest.TestCase):
                 paths = {f"{contracts.PRODUCER_DIRECTORY}/{name}" for name in manifest["producer_sha256"]}
                 paths.update(contracts.SOURCE_CONTRACT)
                 paths.add(contracts.CALIBRATION_WORKFLOW)
-                sources = {path: (verify.ROOT / path).read_bytes() for path in paths}
+                sources = {path: contracts.contract_source(path) for path in paths}
                 manifest["producer_sha256"] = {
                     name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
                     for name in manifest["producer_sha256"]}
@@ -87,7 +87,7 @@ class HistoricalContractTests(unittest.TestCase):
         paths = {f"{contracts.PRODUCER_DIRECTORY}/{name}" for name in manifest["producer_sha256"]}
         paths.update(contracts.SOURCE_CONTRACT)
         paths.add(contracts.CALIBRATION_WORKFLOW)
-        sources = {path: (verify.ROOT / path).read_bytes() for path in paths}
+        sources = {path: contracts.contract_source(path) for path in paths}
         manifest["producer_sha256"] = {
             name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
             for name in manifest["producer_sha256"]}
