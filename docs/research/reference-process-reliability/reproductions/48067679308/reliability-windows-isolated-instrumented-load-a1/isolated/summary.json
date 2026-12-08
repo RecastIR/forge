@@ -1,0 +1,162 @@
+{
+  "arm": "windows-isolated",
+  "budget_seconds": 600.0,
+  "failures": 16,
+  "harness": "tests\\differential\\reference",
+  "host": {
+    "image": "20261129.381.1",
+    "machine": "AMD64",
+    "release": "2022Server",
+    "system": "Windows",
+    "version": "10.0.20348"
+  },
+  "labels": {
+    "amsg-marker-control": {
+      "distinct_streams": 0,
+      "launches": 2,
+      "near_misses": {
+        "1.0": 2,
+        "5.0": 2
+      },
+      "outcomes": {
+        "timeout": 2
+      },
+      "seconds": {
+        "max": 52.422,
+        "median": 52.422,
+        "p99": 52.422
+      },
+      "statuses": {}
+    },
+    "amsg-unused": {
+      "distinct_streams": 0,
+      "launches": 2,
+      "near_misses": {
+        "1.0": 2,
+        "5.0": 2
+      },
+      "outcomes": {
+        "timeout": 2
+      },
+      "seconds": {
+        "max": 52.657,
+        "median": 52.656499999999994,
+        "p99": 52.657
+      },
+      "statuses": {}
+    },
+    "dynamic-tls": {
+      "distinct_streams": 0,
+      "launches": 2,
+      "near_misses": {
+        "1.0": 2,
+        "5.0": 2
+      },
+      "outcomes": {
+        "timeout": 2
+      },
+      "seconds": {
+        "max": 52.75,
+        "median": 52.711,
+        "p99": 52.75
+      },
+      "statuses": {}
+    },
+    "matherr-direct": {
+      "distinct_streams": 0,
+      "launches": 2,
+      "near_misses": {
+        "1.0": 2,
+        "5.0": 2
+      },
+      "outcomes": {
+        "timeout": 2
+      },
+      "seconds": {
+        "max": 52.578,
+        "median": 52.531000000000006,
+        "p99": 52.578
+      },
+      "statuses": {}
+    },
+    "stream-11-file": {
+      "distinct_streams": 0,
+      "launches": 2,
+      "near_misses": {
+        "1.0": 2,
+        "5.0": 2
+      },
+      "outcomes": {
+        "timeout": 2
+      },
+      "seconds": {
+        "max": 57.094,
+        "median": 54.945499999999996,
+        "p99": 57.094
+      },
+      "statuses": {}
+    },
+    "stream-11-pipe": {
+      "distinct_streams": 0,
+      "launches": 2,
+      "near_misses": {
+        "1.0": 2,
+        "5.0": 2
+      },
+      "outcomes": {
+        "timeout": 2
+      },
+      "seconds": {
+        "max": 52.75,
+        "median": 52.6565,
+        "p99": 52.75
+      },
+      "statuses": {}
+    },
+    "stream-47-file": {
+      "distinct_streams": 0,
+      "launches": 2,
+      "near_misses": {
+        "1.0": 2,
+        "5.0": 2
+      },
+      "outcomes": {
+        "timeout": 2
+      },
+      "seconds": {
+        "max": 52.516,
+        "median": 52.507999999999996,
+        "p99": 52.516
+      },
+      "statuses": {}
+    },
+    "stream-47-pipe": {
+      "distinct_streams": 0,
+      "launches": 2,
+      "near_misses": {
+        "1.0": 2,
+        "5.0": 2
+      },
+      "outcomes": {
+        "timeout": 2
+      },
+      "seconds": {
+        "max": 52.843,
+        "median": 52.5855,
+        "p99": 52.843
+      },
+      "statuses": {}
+    }
+  },
+  "launches": 16,
+  "load_processes": 4,
+  "rounds": 2,
+  "run": {
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48067679308",
+    "GITHUB_SHA": "6084b6abca9b067b024405a563e47ac68de07255"
+  },
+  "schema": "forge.reference-reliability-run.v1",
+  "unstable_labels": [],
+  "variant": "instrumented-vmload"
+}

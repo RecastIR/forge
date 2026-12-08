@@ -1,0 +1,135 @@
+﻿2026-12-08T03:54:18.4838731Z Current runner version: '2.338.2'
+2026-12-08T03:54:18.4865076Z ##[group]Runner Image Provisioner
+2026-12-08T03:54:18.4865958Z Hosted Compute Agent
+2026-12-08T03:54:18.4866454Z Version: 20261111.635
+2026-12-08T03:54:18.4867039Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T03:54:18.4867728Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T03:54:18.4868344Z Worker ID: {5b8ae4d4-9352-4c83-8f40-f83416bfc823}
+2026-12-08T03:54:18.4869090Z Region: eastus2
+2026-12-08T03:54:18.4869570Z Cloud: Azure
+2026-12-08T03:54:18.4870105Z ##[endgroup]
+2026-12-08T03:54:18.4871946Z ##[group]Operating System
+2026-12-08T03:54:18.4872509Z Ubuntu
+2026-12-08T03:54:18.4873056Z 24.04.5
+2026-12-08T03:54:18.4873494Z LTS
+2026-12-08T03:54:18.4873938Z ##[endgroup]
+2026-12-08T03:54:18.4874484Z ##[group]Runner Image
+2026-12-08T03:54:18.4875071Z Image: ubuntu-24.04
+2026-12-08T03:54:18.4875657Z Version: 20261129.29.1
+2026-12-08T03:54:18.4876810Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-08T03:54:18.4878251Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-08T03:54:18.4879153Z ##[endgroup]
+[forge-excerpt: 1008 lines omitted]
+2026-12-08T03:54:56.7907736Z #7 12.00 Processing triggers for libc-bin (2.36-9+deb12u9) ...
+2026-12-08T03:55:02.4117910Z #7 DONE 17.8s
+2026-12-08T03:55:02.5333277Z 
+2026-12-08T03:55:02.5358576Z #8 [wine-runtime 2/2] RUN timeout 120 /usr/lib/wine/wine64 wineboot --init && timeout 120 /usr/lib/wine/wineserver64 -w     && mkdir -p "/home/runner/prefix/drive_c/work"
+2026-12-08T03:55:02.5374517Z #8 0.121 wine: created the configuration directory '/home/runner/prefix'
+2026-12-08T03:55:07.1872981Z #8 4.775 wine: failed to open L"C:\\windows\\syswow64\\rundll32.exe": c0000135
+2026-12-08T03:55:07.4360293Z #8 4.874 wine: configuration in L"/home/runner/prefix" has been updated.
+[forge-excerpt: 195 lines omitted]
+2026-12-08T03:55:21.5697192Z [36;1mstatus=0[0m
+2026-12-08T03:55:21.5697456Z [36;1m./tools/test-forge.sh --executable-reference || status=1[0m
+2026-12-08T03:55:21.5697971Z [36;1mfor suite in crt_abort crt_streams crt_vfprintf provider_pair; do[0m
+2026-12-08T03:55:21.5698287Z [36;1m  outcome=success[0m
+2026-12-08T03:55:21.5699105Z [36;1m  docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \[0m
+2026-12-08T03:55:21.5705413Z [36;1m    --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e PE_MANIFEST_SHA256 \[0m
+2026-12-08T03:55:21.5705997Z [36;1m    -e FORGE_REFERENCE_IMAGE="$image" -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA \[0m
+[forge-excerpt: 2 lines omitted]
+2026-12-08T03:55:21.5707361Z [36;1m    --entrypoint /bin/sh "$image" -ec '[0m
+2026-12-08T03:55:21.5707636Z [36;1m      /usr/lib/wine/wineserver64 -p[0m
+2026-12-08T03:55:21.5707899Z [36;1m      "$FORGE_WINE" cmd /c ver >/dev/null[0m
+2026-12-08T03:55:21.5708282Z [36;1m      python3 -B "/suite/$1.py" /input /observations' sh "$suite" || outcome=failure[0m
+2026-12-08T03:55:21.5708673Z [36;1m  echo "$suite=$outcome" >> "$GITHUB_OUTPUT"[0m
+2026-12-08T03:55:21.5708995Z [36;1m  if test "$outcome" = failure; then status=1; fi[0m
+2026-12-08T03:55:21.5709268Z [36;1mdone[0m
+[forge-excerpt: 76 lines omitted]
+2026-12-08T03:57:25.2297243Z pipe-21 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0), (0, 37, 6, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 
+2026-12-08T03:57:25.2846021Z pipe-22 0x2a [(0, 9, 6, 0, 0, 0, 0, 34, 1, 0, 0, 0), (0, 9, 6, 0, 0, 0, 0, 34, 1, 0, 0, 0)] 
+2026-12-08T03:57:25.3534607Z pipe-23 0x2a [(0, 9, 6, 0, 0, 0, 0, 34, 2, 0, 0, 0), (0, 9, 6, 0, 0, 0, 0, 34, 2, 0, 0, 0)] 
+2026-12-08T03:57:25.3625663Z Traceback (most recent call last):
+2026-12-08T03:57:25.3665452Z   File "/suite/crt_streams.py", line 319, in <module>
+2026-12-08T03:57:25.3670354Z     observe(Path(sys.argv[1]), Path(sys.argv[2]), os.environ.get("FORGE_WINE"))
+2026-12-08T03:57:25.3672063Z   File "/suite/crt_streams.py", line 208, in observe
+[forge-excerpt: 3 lines omitted]
+2026-12-08T03:57:25.3675882Z     run = launch(pe, args, wine, capture_output=True)
+2026-12-08T03:57:25.3676209Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T03:57:25.3676485Z   File "/suite/crt_streams.py", line 76, in launch
+2026-12-08T03:57:25.3678044Z     raise CaptureParentFailure(f"Wine capture parent failed before reporting {pe.name} {args}: "
+2026-12-08T03:57:25.3693147Z CaptureParentFailure: Wine capture parent failed before reporting crt-stream-reference.exe ['24']: exit 1, stderr b''
+2026-12-08T03:57:26.0451130Z vfprintf empty-pipe {'pe': '6fa0123042a8f44e12518ba9aa8920ee8ea2cfd694bd94177308e3801932110a', 'status': 42, 'stdout': '', 'stderr': '00000000250000005b000000020000000000000000000000'}
+2026-12-08T03:57:26.1105725Z vfprintf empty-file {'pe': '6fa0123042a8f44e12518ba9aa8920ee8ea2cfd694bd94177308e3801932110a', 'status': 42, 'stdout': '', 'stderr': '00000000250000005b000000020000000000000000000000'}
+2026-12-08T03:57:26.1555714Z vfprintf mixed-pipe {'pe': 'f640d04318bc57e41a248d45dcae0ef0b4670eb2046459ee05963ad52decc4a9', 'status': 42, 'stdout': '82 bytes sha256=e37b6845d5e49f1fe6d3907e99e6038a237ce5ddb5b564e6f6b28e3d79d86f44', 'stderr': '4c000000250000005b0000000a0000004d000000b30f0000737464657272'}
+[forge-excerpt: 200 lines omitted]
+2026-12-08T03:57:30.1296748Z             "file": "ForgeProvider.dll"
+2026-12-08T03:57:30.1297099Z           }
+2026-12-08T03:57:30.1297392Z         ],
+2026-12-08T03:57:30.1297700Z         "exceptions": null,
+2026-12-08T03:57:30.1298040Z         "relations": {
+2026-12-08T03:57:30.1298383Z           "application_base": "0x140000000",
+2026-12-08T03:57:30.1298763Z           "provider_bases": {
+[forge-excerpt: 130 lines omitted]
+2026-12-08T03:57:30.1392221Z             "file": "ForgeProvider.dll"
+2026-12-08T03:57:30.1392576Z           }
+2026-12-08T03:57:30.1392860Z         ],
+2026-12-08T03:57:30.1393369Z         "exceptions": null,
+2026-12-08T03:57:30.1393704Z         "relations": {
+2026-12-08T03:57:30.1394051Z           "application_base": "0x140000000",
+2026-12-08T03:57:30.1394427Z           "provider_bases": {
+[forge-excerpt: 130 lines omitted]
+2026-12-08T03:57:30.1462933Z             "file": "ForgeProvider.dll"
+2026-12-08T03:57:30.1463151Z           }
+2026-12-08T03:57:30.1463309Z         ],
+2026-12-08T03:57:30.1463483Z         "exceptions": null,
+2026-12-08T03:57:30.1463700Z         "relations": {
+2026-12-08T03:57:30.1463907Z           "application_base": "0x140000000",
+2026-12-08T03:57:30.1464150Z           "provider_bases": {
+[forge-excerpt: 28 lines omitted]
+2026-12-08T03:57:30.1469836Z         "stdout": {
+2026-12-08T03:57:30.1469959Z           "bytes": 4716,
+2026-12-08T03:57:30.1470166Z           "sha256": "88fac0daeb68cd952b7a0634b4dca1cdc4a6ced00f268cd00692fdf4481e0538",
+2026-12-08T03:57:30.1479543Z           "text": "Unhandled exception: unimplemented function ForgeProvider.dll.provider_ref called in 64-bit code (0x0000017002d3f8).\nRegister dump:\n rip:000000017002d3f8 rsp:000000000011fd10 rbp:0000000000000000 eflags:00000202 (   - --  I   - - - )\n rax:0000000180000100 rbx:000000000011fd30 rcx:000000000011fd30 rdx:00000001400020e2\n rsi:0000000000000000 rdi:0000000000000000  r8:0000000140001018  r9:000000017007a088 r10:0000000000000000\n r11:0000000000000000 r12:0000000000000000 r13:0000000000000000 r14:0000000000000000 r15:0000000000000000\nStack dump:\n0x0000000011fd10:  000000000011fd30 0000000000000000\n0x0000000011fd20:  0000000000000000 0000000000000000\n0x0000000011fd30:  0000000180000100 0000000000000000\n0x0000000011fd40:  000000017002d3f8 0000000000000002\n0x0000000011fd50:  000000014000213c 00000001400020e2\n0x0000000011fd60:  0000000000000000 0000000000000000\n0x0000000011fd70:  0000000000000003 0000000170069c20\n0x0000000011fd80:  0000000067fe0000 0000000000000000\n0x0000000011fd90:  0000000000000000 0000000000000000\n0x0000000011fda0:  0000000000000000 000000017005d777\n0x0000000011fdb0:  0000000000000000 0000000000000000\n0x0000000011fdc0:  0000000000000000 0000000000000000\nBacktrace:\n=>0 0x0000017002d3f8 stub_entry_point+0x48(dll=<internal error>, name=<internal error>, ret_addr=<internal error>) [C:\\work\\dlls\\ntdll\\loader.c:353] in ntdll (0000000000000000)\n  1 0x00000140001018 in provider-app (+0x1018) (0000000000000000)\n  2 0x0000007b627e49 BaseThreadInitThunk+0x9(unknown=<internal error>, entry=<internal error>, arg=<internal error>) [C:\\work\\dlls\\kernel32\\thread.c:61] in kernel32 (0000000000000000)\n  3 0x0000017005dca8 __wine_pop_frame(entry=0000000140001000, arg=0000000067FF0000) [C:\\work\\include\\wine\\exception.h:277] in ntdll (0000000000000000)\n  4 0x0000017005dca8 RtlUserThreadStart+0x88(entry=[<register RSP not accessible in this frame>, arg=[<register RSP not accessible in this frame>) [C:\\work\\dlls\\ntdll\\thread.c:285] in ntdll (0000000000000000)\n0x0000017002d3f8 stub_entry_point+0x48 [C:\\work\\dlls\\ntdll\\loader.c:353] in ntdll: jmp\t0x0000017002d3f0 stub_entry_point+0x40\nUnable to access file 'C:\\work\\dlls\\ntdll\\loader.c'\nModules:\nModule\tAddress\t\t\t\t\tDebug info\tName (12 modules)\nPE\t0000000000730000-0000000000735000\tDeferred        forgeprovider\nPE\t000000007b000000-000000007b5e5000\tDeferred        kernelbase\nPE\t000000007b600000-000000007b795000\tDwarf-4         kernel32\nELF\t000000007d000000-000000007d005000\tDeferred        <wine-loader>\nPE\t0000000140000000-0000000140005000\tExport          provider-app\nPE\t0000000170000000-0000000170361000\tDwarf-4         ntdll\nELF\t00007fb6e71ad000-00007fb6e71b2000\tDwarf           libwine.so.1\nELF\t00007fb6e7316000-00007fb6e7345000\tDeferred        liblzma.so.5\nELF\t00007fb6e7345000-00007fb6e7361000\tDeferred        libunwind.so.8\nELF\t00007fb6e7361000-00007fb6e7425000\tDeferred        ntdll.so\nELF\t00007fb6e7428000-00007fb6e7609000\tDeferred        libc.so.6\nELF\t00007fb6e7618000-00007fb6e764c000\tDeferred        ld-linux-x86-64.so.2\nThreads:\nprocess  tid      prio    name (all IDs are in hex)\n00000038 services.exe\n\t0000003c    0     \n\t00000040    0     wine_rpcrt4_server\n\t00000054    0     wine_rpcrt4_io\n\t00000058    0     wine_threadpool_worker\n\t00000078    0     wine_rpcrt4_io\n\t00000084    0     wine_rpcrt4_io\n\t0000009c    0     wine_threadpool_worker\n\t000000a4    0     wine_threadpool_worker\n\t000000b8    0     wine_rpcrt4_io\n\t000000d0    0     wine_rpcrt4_io\n\t000000e8    0     wine_rpcrt4_io\n00000044 winedevice.exe\n\t00000048    0     \n\t0000005c    0     \n\t00000060    0     wine_sechost_service\n\t00000064    0     \n\t00000068    0     \n\t000000dc    0     \n0000004c explorer.exe\n\t00000050    0     \n\t00000094    0     wine_rpcrt4_server\n00000070 winedevice.exe\n\t00000074    0     \n\t0000007c    0     \n\t00000080    0     wine_sechost_service\n\t00000088    0     \n\t00000090    0     \n\t000000b0    0     \n\t000000b4    0     \n000000a8 plugplay.exe\n\t000000ac    0     \n\t000000bc    0     \n\t000000c0    0     wine_sechost_service\n\t000000c4    0     wine_rpcrt4_server\n000000c8 svchost.exe\n\t000000cc    0     \n\t000000d4    0     \n\t000000d8    0     wine_sechost_service\n000000e0 rpcss.exe\n\t000000e4    0     \n\t000000ec    0     \n\t000000f0    0     wine_sechost_service\n\t000000f4    0     wine_rpcrt4_server\n\t000000f8    0     wine_rpcrt4_server\n\t000000fc    0     wine_rpcrt4_io\n\t00000100    0     wine_threadpool_worker\n0000016c capture.exe\n\t00000170    0     \n00000174 (D) Z:\\tmp\\tmphyyi3qrm\\provider-pair-49m9lsup\\provider-app.exe\n\t00000178    0 <== \n\t00000184    0     \nSystem information:\n    Wine build: wine-8.0 (Debian 8.0~repack-4)\n    Platform: x86_64\n    Version: Windows 7\n    Host system: Linux\n    Host version: 7.0.0-1020-azure\n"
+2026-12-08T03:57:30.1492432Z         },
+2026-12-08T03:57:30.1492614Z         "stderr": {
+2026-12-08T03:57:30.1492972Z           "bytes": 231,
+[forge-excerpt: 18 lines omitted]
+2026-12-08T03:57:30.1498972Z         "stdout": {
+2026-12-08T03:57:30.1499151Z           "bytes": 4716,
+2026-12-08T03:57:30.1499436Z           "sha256": "5a4e1cc687713e2eecc3d70d832107de58618e74ccf35aab9cd011b544581689",
+2026-12-08T03:57:30.1512739Z           "text": "Unhandled exception: unimplemented function ForgeProvider.dll.provider_ref called in 64-bit code (0x0000017002d3f8).\nRegister dump:\n rip:000000017002d3f8 rsp:000000000011fd10 rbp:0000000000000000 eflags:00000202 (   - --  I   - - - )\n rax:0000000180000100 rbx:000000000011fd30 rcx:000000000011fd30 rdx:00000001400020e2\n rsi:0000000000000000 rdi:0000000000000000  r8:0000000140001018  r9:000000017007a088 r10:0000000000000000\n r11:0000000000000000 r12:0000000000000000 r13:0000000000000000 r14:0000000000000000 r15:0000000000000000\nStack dump:\n0x0000000011fd10:  000000000011fd30 0000000000000000\n0x0000000011fd20:  0000000000000000 0000000000000000\n0x0000000011fd30:  0000000180000100 0000000000000000\n0x0000000011fd40:  000000017002d3f8 0000000000000002\n0x0000000011fd50:  000000014000213c 00000001400020e2\n0x0000000011fd60:  0000000000000000 0000000000000000\n0x0000000011fd70:  0000000000000003 0000000170069c20\n0x0000000011fd80:  0000000067fe0000 0000000000000000\n0x0000000011fd90:  0000000000000000 0000000000000000\n0x0000000011fda0:  0000000000000000 000000017005d777\n0x0000000011fdb0:  0000000000000000 0000000000000000\n0x0000000011fdc0:  0000000000000000 0000000000000000\nBacktrace:\n=>0 0x0000017002d3f8 stub_entry_point+0x48(dll=<internal error>, name=<internal error>, ret_addr=<internal error>) [C:\\work\\dlls\\ntdll\\loader.c:353] in ntdll (0000000000000000)\n  1 0x00000140001018 in provider-app (+0x1018) (0000000000000000)\n  2 0x0000007b627e49 BaseThreadInitThunk+0x9(unknown=<internal error>, entry=<internal error>, arg=<internal error>) [C:\\work\\dlls\\kernel32\\thread.c:61] in kernel32 (0000000000000000)\n  3 0x0000017005dca8 __wine_pop_frame(entry=0000000140001000, arg=0000000067FF0000) [C:\\work\\include\\wine\\exception.h:277] in ntdll (0000000000000000)\n  4 0x0000017005dca8 RtlUserThreadStart+0x88(entry=[<register RSP not accessible in this frame>, arg=[<register RSP not accessible in this frame>) [C:\\work\\dlls\\ntdll\\thread.c:285] in ntdll (0000000000000000)\n0x0000017002d3f8 stub_entry_point+0x48 [C:\\work\\dlls\\ntdll\\loader.c:353] in ntdll: jmp\t0x0000017002d3f0 stub_entry_point+0x40\nUnable to access file 'C:\\work\\dlls\\ntdll\\loader.c'\nModules:\nModule\tAddress\t\t\t\t\tDebug info\tName (12 modules)\nPE\t0000000000730000-0000000000735000\tDeferred        forgeprovider\nPE\t000000007b000000-000000007b5e5000\tDeferred        kernelbase\nPE\t000000007b600000-000000007b795000\tDwarf-4         kernel32\nELF\t000000007d000000-000000007d005000\tDeferred        <wine-loader>\nPE\t0000000140000000-0000000140005000\tExport          provider-app\nPE\t0000000170000000-0000000170361000\tDwarf-4         ntdll\nELF\t00007f43c970e000-00007f43c9713000\tDwarf           libwine.so.1\nELF\t00007f43c9877000-00007f43c98a6000\tDeferred        liblzma.so.5\nELF\t00007f43c98a6000-00007f43c98c2000\tDeferred        libunwind.so.8\nELF\t00007f43c98c2000-00007f43c9986000\tDeferred        ntdll.so\nELF\t00007f43c9989000-00007f43c9b6a000\tDeferred        libc.so.6\nELF\t00007f43c9b79000-00007f43c9bad000\tDeferred        ld-linux-x86-64.so.2\nThreads:\nprocess  tid      prio    name (all IDs are in hex)\n00000038 services.exe\n\t0000003c    0     \n\t00000040    0     wine_rpcrt4_server\n\t00000054    0     wine_rpcrt4_io\n\t00000058    0     wine_threadpool_worker\n\t00000078    0     wine_rpcrt4_io\n\t00000084    0     wine_rpcrt4_io\n\t0000009c    0     wine_threadpool_worker\n\t000000a4    0     wine_threadpool_worker\n\t000000b8    0     wine_rpcrt4_io\n\t000000d0    0     wine_rpcrt4_io\n\t000000e8    0     wine_rpcrt4_io\n00000044 winedevice.exe\n\t00000048    0     \n\t0000005c    0     \n\t00000060    0     wine_sechost_service\n\t00000064    0     \n\t00000068    0     \n\t000000dc    0     \n0000004c explorer.exe\n\t00000050    0     \n\t00000094    0     wine_rpcrt4_server\n00000070 winedevice.exe\n\t00000074    0     \n\t0000007c    0     \n\t00000080    0     wine_sechost_service\n\t00000088    0     \n\t00000090    0     \n\t000000b0    0     \n\t000000b4    0     \n000000a8 plugplay.exe\n\t000000ac    0     \n\t000000bc    0     \n\t000000c0    0     wine_sechost_service\n\t000000c4    0     wine_rpcrt4_server\n000000c8 svchost.exe\n\t000000cc    0     \n\t000000d4    0     \n\t000000d8    0     wine_sechost_service\n000000e0 rpcss.exe\n\t000000e4    0     \n\t000000ec    0     \n\t000000f0    0     wine_sechost_service\n\t000000f4    0     wine_rpcrt4_server\n\t000000f8    0     wine_rpcrt4_server\n\t000000fc    0     wine_rpcrt4_io\n\t00000100    0     wine_threadpool_worker\n00000188 capture.exe\n\t0000018c    0     \n00000190 (D) Z:\\tmp\\tmphyyi3qrm\\provider-pair-49m9lsup\\provider-app.exe\n\t00000194    0 <== \n\t000001a0    0     \nSystem information:\n    Wine build: wine-8.0 (Debian 8.0~repack-4)\n    Platform: x86_64\n    Version: Windows 7\n    Host system: Linux\n    Host version: 7.0.0-1020-azure\n"
+2026-12-08T03:57:30.1525088Z         },
+2026-12-08T03:57:30.1525273Z         "stderr": {
+2026-12-08T03:57:30.1525457Z           "bytes": 3133,
+[forge-excerpt: 131 lines omitted]
+2026-12-08T03:57:30.1571546Z             "file": "uxtheme.dll"
+2026-12-08T03:57:30.1571742Z           }
+2026-12-08T03:57:30.1571900Z         ],
+2026-12-08T03:57:30.1572066Z         "exceptions": null,
+2026-12-08T03:57:30.1572279Z         "relations": null,
+2026-12-08T03:57:30.1572467Z         "agreement": {
+2026-12-08T03:57:30.1572671Z           "application": "0x140000000",
+[forge-excerpt: 91 lines omitted]
+2026-12-08T03:57:30.1599316Z             "file": "kernel32.dll"
+2026-12-08T03:57:30.1599522Z           }
+2026-12-08T03:57:30.1599680Z         ],
+2026-12-08T03:57:30.1599853Z         "exceptions": null,
+2026-12-08T03:57:30.1600059Z         "relations": null,
+2026-12-08T03:57:30.1600253Z         "agreement": {
+2026-12-08T03:57:30.1600448Z           "application": "0x140000000",
+[forge-excerpt: 91 lines omitted]
+2026-12-08T03:57:30.1635330Z             "file": "kernel32.dll"
+2026-12-08T03:57:30.1635537Z           }
+2026-12-08T03:57:30.1635693Z         ],
+2026-12-08T03:57:30.1635880Z         "exceptions": null,
+2026-12-08T03:57:30.1636082Z         "relations": null,
+2026-12-08T03:57:30.1636282Z         "agreement": {
+2026-12-08T03:57:30.1636479Z           "application": "0x140000000",
+[forge-excerpt: 372 lines omitted]
+2026-12-08T03:57:30.1736306Z f86c2a68fa5e29bd6fc59825201062aa3d5e3f5704d00696bc5291c415fc6c1f  provider-pair.json
+2026-12-08T03:57:30.1736680Z 2ac360041e9b05bfa5f6294b5088c02bc2430935aa9e2b7f312227d3ceb19b42  virtual-protect-reference.exe
+2026-12-08T03:57:30.1736783Z provider-pair evidence SHA256SUMS end
+2026-12-08T03:57:30.2135445Z ##[error]Process completed with exit code 1.
+2026-12-08T03:57:30.2223170Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T03:57:30.2223252Z with:
+2026-12-08T03:57:30.2223334Z   name: wine-crt-stream-observations
+[forge-excerpt: 65 lines omitted]

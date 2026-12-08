@@ -1,0 +1,145 @@
+name: Native compilation-unit mechanism qualification
+
+on:
+  push:
+    branches: [research/build-1-compilation-units]
+    paths:
+      - .github/workflows/compilation-units-native.yml
+      - tools/compilation-units/**
+      - tools/internal/research/**
+      - tools/go.mod
+      - docs/research/compilation-units/*.ll
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compilation-units-native-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      FORGE_MACOS_LABEL: macos-26
+      FORGE_MACOS_TOOLCHAIN: baseline
+      GOTOOLCHAIN: local
+      GOPROXY: 'off'
+      GOSUMDB: 'off'
+      CAPTURE_ROOT: ${{ github.workspace }}/build/tmp/build1v-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Record attempt and native environment
+        id: host
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$CAPTURE_ROOT"
+          printf 'revision=%s\nrun_id=%s\nrun_attempt=%s\nworkflow=%s\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_WORKFLOW_REF" \
+            > "$CAPTURE_ROOT/attempt.txt"
+          git status --porcelain=v1 --untracked-files=all > "$CAPTURE_ROOT/source-state.txt"
+          python3 -B cmake/ci_host.py record > "$CAPTURE_ROOT/host.stdout" 2> "$CAPTURE_ROOT/host.stderr"
+          cp "$RUNNER_TEMP/forge-host.json" "$CAPTURE_ROOT/host.json"
+          test "$(uname -sm)" = 'Darwin arm64'
+      - name: Provision the exact Go release
+        id: go
+        uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.4'
+          check-latest: false
+          cache: false
+      - name: Provision the selected LLVM distribution
+        id: llvm
+        uses: ./.github/actions/llvm
+      - name: Identify pinned Go and LLVM tools
+        run: |
+          set -euo pipefail
+          go version | tee "$CAPTURE_ROOT/go-version.stdout"
+          test "$(go version)" = 'go version go1.27.4 darwin/arm64'
+          "$LLVM_CONFIG" --version | tee "$CAPTURE_ROOT/llvm-version.stdout"
+          test "$("$LLVM_CONFIG" --version)" = '23.1.5'
+          test -x "$("$LLVM_CONFIG" --bindir)/llvm-objdump"
+          printf '%s\n' "$FORGE_LLVM_SHA256" > "$CAPTURE_ROOT/llvm-archive.sha256"
+      - name: Test the research runner and evidence controls
+        id: tests
+        shell: bash
+        run: |
+          set +e
+          go -C tools/compilation-units test . > "$CAPTURE_ROOT/test.stdout" 2> "$CAPTURE_ROOT/test.stderr"
+          result=$?
+          printf '%s\n' "$result" > "$CAPTURE_ROOT/test.exit"
+          cat "$CAPTURE_ROOT/test.stdout"
+          cat "$CAPTURE_ROOT/test.stderr" >&2
+          exit "$result"
+      - name: Vet the research runner
+        id: vet
+        shell: bash
+        run: |
+          set +e
+          go -C tools/compilation-units vet . > "$CAPTURE_ROOT/vet.stdout" 2> "$CAPTURE_ROOT/vet.stderr"
+          result=$?
+          printf '%s\n' "$result" > "$CAPTURE_ROOT/vet.exit"
+          cat "$CAPTURE_ROOT/vet.stdout"
+          cat "$CAPTURE_ROOT/vet.stderr" >&2
+          exit "$result"
+      - name: Build an executable from the retained producer snapshot
+        id: build
+        shell: bash
+        run: |
+          set +e
+          go -C tools/compilation-units run . -root "$GITHUB_WORKSPACE" \
+            -prepare-build "$CAPTURE_ROOT/producer-build" \
+            > "$CAPTURE_ROOT/build.stdout" 2> "$CAPTURE_ROOT/build.stderr"
+          result=$?
+          printf '%s\n' "$result" > "$CAPTURE_ROOT/build.exit"
+          cat "$CAPTURE_ROOT/build.stdout"
+          cat "$CAPTURE_ROOT/build.stderr" >&2
+          exit "$result"
+      - name: Execute independent O0 and O2 mechanisms and negative controls
+        id: native
+        shell: bash
+        run: |
+          set +e
+          "$CAPTURE_ROOT/producer-build/runner" -root "$GITHUB_WORKSPACE" \
+            -build-manifest "$CAPTURE_ROOT/producer-build/build.json" \
+            -llvm-bin "$("$LLVM_CONFIG" --bindir)" -sdk macosx -out "$CAPTURE_ROOT/native" \
+            > "$CAPTURE_ROOT/native.stdout" 2> "$CAPTURE_ROOT/native.stderr"
+          result=$?
+          printf '%s\n' "$result" > "$CAPTURE_ROOT/native.exit"
+          cat "$CAPTURE_ROOT/native.stdout"
+          cat "$CAPTURE_ROOT/native.stderr" >&2
+          exit "$result"
+      - name: Independently replay retained evidence
+        id: replay
+        if: ${{ always() && steps.build.outcome == 'success' && steps.native.outcome != 'skipped' }}
+        shell: bash
+        run: |
+          set +e
+          "$CAPTURE_ROOT/producer-build/runner" -root "$GITHUB_WORKSPACE" -verify "$CAPTURE_ROOT/native" \
+            > "$CAPTURE_ROOT/replay.stdout" 2> "$CAPTURE_ROOT/replay.stderr"
+          result=$?
+          printf '%s\n' "$result" > "$CAPTURE_ROOT/replay.exit"
+          cat "$CAPTURE_ROOT/replay.stdout"
+          cat "$CAPTURE_ROOT/replay.stderr" >&2
+          exit "$result"
+      - name: Retain every stage outcome
+        if: always()
+        env:
+          STAGE_OUTCOMES: ${{ toJSON(steps) }}
+        shell: bash
+        run: |
+          mkdir -p "$CAPTURE_ROOT"
+          printf '%s\n' "$STAGE_OUTCOMES" > "$CAPTURE_ROOT/stages.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compilation-units-native-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: ${{ env.CAPTURE_ROOT }}
+          if-no-files-found: error
+          retention-days: 90

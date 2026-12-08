@@ -1,0 +1,42 @@
+{
+  "schema": "forge.host0.local-validation.v1",
+  "recorded_utc": "2026-12-08T15:19:23.817512+00:00",
+  "scope": "Historical mechanism-record integrity and 26 corruption controls; no native target qualification",
+  "capture_producer": "1f2f0c7910e61b584a26c38791688e0b7ec7b20a",
+  "receipt_sha256": "45858723b2c1360ed8ff91386968f4e83d8a4493a12bd3aa625f03b57abc7288",
+  "test_source_sha256": "482b77af6673357b676b4ab1eec06a9e60794d8855a8ec020e9c176969e32a65",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/validate.py",
+        "--producer",
+        "1f2f0c7910e61b584a26c38791688e0b7ec7b20a",
+        "--capture",
+        "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/evidence/linux-llvm19-attempt1"
+      ],
+      "cwd": "/workspace/scratch/7db00ffaf469/forge",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "stdout": "{\n  \"integrity\": \"valid\",\n  \"producer\": \"1f2f0c7910e61b584a26c38791688e0b7ec7b20a\",\n  \"cross_compiled\": [\n    \"E1.windows-x64\",\n    \"E1.darwin-arm64\"\n  ],\n  \"failed\": [],\n  \"not_run\": [\n    \"E2.windows-executable\",\n    \"E3.windows-memory\",\n    \"E4.windows-abi-native\",\n    \"E5.three-path-differential\"\n  ],\n  \"native_target_qualified\": false,\n  \"forge_integration_qualified\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/test_evidence.py",
+        "--producer",
+        "1f2f0c7910e61b584a26c38791688e0b7ec7b20a",
+        "--capture",
+        "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/evidence/linux-llvm19-attempt1"
+      ],
+      "cwd": "/workspace/scratch/7db00ffaf469/forge",
+      "timeout_seconds": 30,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_changed_artifact (__main__.EvidenceControls.test_changed_artifact) ... ok\ntest_coordinated_declared_and_recorded_inventory_deletion (__main__.EvidenceControls.test_coordinated_declared_and_recorded_inventory_deletion) ... ok\ntest_coordinated_missing_relocations (__main__.EvidenceControls.test_coordinated_missing_relocations) ... ok\ntest_coordinated_missing_required_symbol (__main__.EvidenceControls.test_coordinated_missing_required_symbol) ... ok\ntest_coordinated_wrong_target (__main__.EvidenceControls.test_coordinated_wrong_target) ... ok\ntest_coordinated_wrong_toolchain (__main__.EvidenceControls.test_coordinated_wrong_toolchain) ... ok\ntest_duplicate_experiment (__main__.EvidenceControls.test_duplicate_experiment) ... ok\ntest_duplicate_json_keys (__main__.EvidenceControls.test_duplicate_json_keys) ... ok\ntest_fabricated_decode_failure (__main__.EvidenceControls.test_fabricated_decode_failure) ... ok\ntest_failed_exit_hidden_by_success (__main__.EvidenceControls.test_failed_exit_hidden_by_success) ... ok\ntest_integration_promotion (__main__.EvidenceControls.test_integration_promotion) ... ok\ntest_missing_artifact (__main__.EvidenceControls.test_missing_artifact) ... ok\ntest_missing_experiment (__main__.EvidenceControls.test_missing_experiment) ... ok\ntest_missing_source (__main__.EvidenceControls.test_missing_source) ... ok\ntest_native_promotion (__main__.EvidenceControls.test_native_promotion) ... ok\ntest_path_traversal (__main__.EvidenceControls.test_path_traversal) ... ok\ntest_raw_and_summary_disagree (__main__.EvidenceControls.test_raw_and_summary_disagree) ... ok\ntest_real_decode_failure_is_retained_and_not_counted_as_success (__main__.EvidenceControls.test_real_decode_failure_is_retained_and_not_counted_as_success) ... ok\ntest_real_failed_outcome_is_retained_and_not_counted_as_success (__main__.EvidenceControls.test_real_failed_outcome_is_retained_and_not_counted_as_success) ... ok\ntest_unknown_experiment (__main__.EvidenceControls.test_unknown_experiment) ... ok\ntest_unrecorded_artifact (__main__.EvidenceControls.test_unrecorded_artifact) ... ok\ntest_untouched_record_has_two_cross_objects_and_four_not_run (__main__.EvidenceControls.test_untouched_record_has_two_cross_objects_and_four_not_run) ... ok\ntest_wrong_object_machine_with_recomputed_digest (__main__.EvidenceControls.test_wrong_object_machine_with_recomputed_digest) ... ok\ntest_wrong_requested_producer (__main__.EvidenceControls.test_wrong_requested_producer) ... ok\ntest_wrong_source_identity (__main__.EvidenceControls.test_wrong_source_identity) ... ok\ntest_wrong_stream_type_on_failed_capture (__main__.EvidenceControls.test_wrong_stream_type_on_failed_capture) ... ok\n\n----------------------------------------------------------------------\nRan 26 tests in 1.095s\n\nOK\n"
+    }
+  ]
+}

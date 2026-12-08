@@ -28,13 +28,13 @@
   },
   "pe_sha256": {
     "capture.exe": "00bda3ae5256432ac84a17cf614e48aa11af8ba00b53a961a856c6d8e8e37264",
-    "crt-amsg-exit--1.exe": "9310a1f0b0aa8abec073bb4c1cd9655d42f4b8d596a00941212ef33b9dc902bd",
-    "crt-amsg-exit--2147483648.exe": "716a0cdeb80b2d6f5caac35b7ebcbe901338ee11d411f8a25cbeefa9dca80628",
-    "crt-amsg-exit-31.exe": "5e947d75ae8b57391409dd74f50917d1ed1768b7629e767f51828812be5914ab",
-    "crt-amsg-exit-8.exe": "426029371f0d5f583e2a61a78335bf14accc378878f1cdba90ca27231a2a1ace",
-    "crt-amsg-exit-unused.exe": "8568ac5d0d2a90b857041c67b3d1919a3c25c441ed26ef8feddcc52517832614",
-    "crt-amsg-marker-control.exe": "0cc16931e6c813d5ffc45a32650f7e9185d4a63807b870b8f0c21c1f9d7c766f",
-    "crt-amsg-marker-fatal.exe": "de43ee66c31adf91dfd654aa559cfde2c30011b3118749d0165f6a1aabb2dcfe"
+    "crt-amsg-exit--1.exe": "0576b964d7593c4dac78d5c7246d0225bf0604539cf38d503051ebaf34d52dbd",
+    "crt-amsg-exit--2147483648.exe": "616a6d5ea0071e2ae3b068b86d4cc30352ba4e6867513a9fcca67c0c4d694686",
+    "crt-amsg-exit-31.exe": "658ea17bef81fe8b2b0f1e276f63b49a91dcd1c307bdfae925e5c01a62c5f3e1",
+    "crt-amsg-exit-8.exe": "930f6bdb5e09a8972daf8adf44b27e04be3b823f92e0d3042d72c85b95c5d945",
+    "crt-amsg-exit-unused.exe": "bd0ad9b4bea918ffcb0e5d134019b3714e1b412b883b2abeebce97c1fa1569c9",
+    "crt-amsg-marker-control.exe": "aa948dcb68694e65e142dfa1ed7fae02cc87e7bba8e88c80ad5eef0e371bad77",
+    "crt-amsg-marker-fatal.exe": "74a3e76714b3698471f932a425d12127c65c430554b82c275b4094c86342a619"
   },
   "observations": {
     "cases": {

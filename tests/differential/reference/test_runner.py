@@ -14,6 +14,7 @@ import critical_section
 import crt_puts
 import crt_streams
 import docker_wine
+import lifecycle
 from protocol import Capture, READY, STREAM_LIMIT, decode
 import run
 import fixture_images
@@ -35,7 +36,9 @@ class CaptureTests(unittest.TestCase):
             # Direct Wine invocation exposes only the low byte through the Unix process status.
             return subprocess.CompletedProcess(command, status & 0xff, stdout, b"")
 
-        with (tempfile.TemporaryDirectory() as tmp, patch.object(subprocess, "run", side_effect=wine),
+        # The capture parent runs under the lifecycle observer; direct Wine invocations do not.
+        observed = patch.object(lifecycle, "run", side_effect=lambda command, timeout, **options: wine(command, **options))
+        with (tempfile.TemporaryDirectory() as tmp, patch.object(subprocess, "run", side_effect=wine), observed,
               patch("platform.platform", return_value="test"), contextlib.redirect_stdout(io.StringIO())):
             pe = Path(tmp) / "oracle.exe"
             pe.write_bytes(b"test producer")

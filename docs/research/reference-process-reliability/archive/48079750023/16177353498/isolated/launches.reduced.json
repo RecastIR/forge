@@ -1,0 +1,290 @@
+{
+ "completed": [
+  {
+   "label": "probe-crt",
+   "launches": 14,
+   "status": 42,
+   "streams": "f8225832546b7b52a2451fcb04f63a19a1a1ae11270db4cbe8c5c90e5db4ba07"
+  },
+  {
+   "label": "probe-msvcrt",
+   "launches": 14,
+   "status": 42,
+   "streams": "f8225832546b7b52a2451fcb04f63a19a1a1ae11270db4cbe8c5c90e5db4ba07"
+  },
+  {
+   "label": "probe-nocrt",
+   "launches": 14,
+   "status": 42,
+   "streams": "af1ec24c24d2935fadeba7cc8d7ffb2d5c9a5c492b2f5839321c11833455a84e"
+  },
+  {
+   "label": "probe-nocrt-return",
+   "launches": 14,
+   "status": 42,
+   "streams": "af1ec24c24d2935fadeba7cc8d7ffb2d5c9a5c492b2f5839321c11833455a84e"
+  }
+ ],
+ "not_completed": [
+  {
+   "line": 4,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.453
+   }
+  },
+  {
+   "line": 6,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.359
+   }
+  },
+  {
+   "line": 10,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.343
+   }
+  },
+  {
+   "line": 12,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.25
+   }
+  },
+  {
+   "line": 16,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.312
+   }
+  },
+  {
+   "line": 18,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.406
+   }
+  },
+  {
+   "line": 22,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.281
+   }
+  },
+  {
+   "line": 24,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.219
+   }
+  },
+  {
+   "line": 28,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.328
+   }
+  },
+  {
+   "line": 30,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.265
+   }
+  },
+  {
+   "line": 34,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.203
+   }
+  },
+  {
+   "line": 36,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.266
+   }
+  },
+  {
+   "line": 40,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.312
+   }
+  },
+  {
+   "line": 42,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.469
+   }
+  },
+  {
+   "line": 46,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.344
+   }
+  },
+  {
+   "line": 48,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.406
+   }
+  },
+  {
+   "line": 52,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.25
+   }
+  },
+  {
+   "line": 54,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.234
+   }
+  },
+  {
+   "line": 58,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.391
+   }
+  },
+  {
+   "line": 60,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.25
+   }
+  },
+  {
+   "line": 64,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.266
+   }
+  },
+  {
+   "line": 66,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.391
+   }
+  },
+  {
+   "line": 70,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.25
+   }
+  },
+  {
+   "line": 72,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.453
+   }
+  },
+  {
+   "line": 76,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.531
+   }
+  },
+  {
+   "line": 78,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.531
+   }
+  },
+  {
+   "line": 82,
+   "record": {
+    "label": "probe-msvcrt-return",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.297
+   }
+  },
+  {
+   "line": 84,
+   "record": {
+    "label": "amsg-unused",
+    "outcome": "timeout",
+    "phase": "awaiting-exit-and-eof",
+    "seconds": 21.312
+   }
+  }
+ ],
+ "note": "Launches that did not complete are kept verbatim with their line number. Completed launches are counted by label, status and stream digest; their durations are omitted.",
+ "schema": "forge.reference-process-launch-reduction.v1",
+ "source": {
+  "lines": 84,
+  "path": "isolated/launches.jsonl",
+  "sha256": "86c954828cbe91911d9b2d8ae263aec925bda6e13ec38e73a53984398962e37a",
+  "size": 12030
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "absent": "void fixture(void) {\n    /* 0x00401000: fixture */ value = 1;\n}\n",
+  "absent_target_silently_unchanged": true,
+  "original": "void fixture(void) {\n    /* 0x00401000: fixture */ value = 1;\n}\n",
+  "present": "void fixture(void) {\n    /* 0x00401000: fixture */ value = 1;\n    value = 2;\n}\n",
+  "present_target_applied": true,
+  "replaced": "void fixture(void) {\n    value = 3;\n}\n",
+  "replacement_present": true,
+  "replacement_removed_original": true
+}

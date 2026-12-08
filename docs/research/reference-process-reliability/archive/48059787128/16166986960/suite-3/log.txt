@@ -1,0 +1,65 @@
+test_cmp16mi (__main__.WindowsComparison.test_cmp16mi) ... Windows-2022Server-10.0.20348-SP0 19b6cdda1cf0f07807fdec86cb31247511628b7913406331de987291de553829 exit=42 stdout=00460112018700120086 stderr=
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.060s
+
+OK
+test_prefixed_nop (__main__.WindowsPrefixedNop.test_prefixed_nop) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+OK
+executable-prefixed-nop.exe sha256=9809f8091f8a0cc0cd186d91d0c8c08969ffd2c9442bd6360d35b5c03b7147c5 args=() exit=42 stdout= stderr=
+test_system_crt (__main__.WindowsAppType.test_system_crt) ... Windows-2022Server-10.0.20348-SP0 msvcrt.dll sha256=dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e timestamp=EE390ECB size=a3000
+crt-app-type-console 9ed4898f74605518328d1fcd67f7be201d0f2e2df8bef9dd3d39eef282abc27e exit=42 stdout={'size': 48, 'sha256': 'bacd46b30ca56f8af9ebe316da57501df17ef684299b5ddd899f88c87907a06e'} stderr={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
+crt-app-type-gui 9e944a7aadbe00b7216b1d5eac656e1b16966a3bd62b6909df85665054323f91 exit=42 stdout={'size': 48, 'sha256': 'bacd46b30ca56f8af9ebe316da57501df17ef684299b5ddd899f88c87907a06e'} stderr={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
+crt-amsg-exit-8 426029371f0d5f583e2a61a78335bf14accc378878f1cdba90ca27231a2a1ace exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 57, 'sha256': 'af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7'}
+crt-app-type-fatal-console 0c6eb5cadd25cb3087edf80b2ab0a8c4c21cb176c01b2c9616fd02184787fed5 exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 57, 'sha256': 'af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7'}
+crt-app-type-fatal-conflict 8033bf28d9ec2cdf74e9629599df33858970aaddeb9b383a779c83cbda215811 exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 57, 'sha256': 'af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7'}
+crt-app-type-fatal-unusual a8d9a8c7396f23b7fbaf6ecec000a2450b712003240a912dab316ebe0c5aa806 exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 57, 'sha256': 'af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7'}
+crt-app-type-fatal-gui-unknown ceaee75151f22b886e764c54cc9b81de6b2c693521f2f8928ec83c8f73502318 exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
+crt-app-type-fatal-gui-newline f6055c75053ac8e5b11988904956e8c791029b80b03defea7298d77b3d671c49 exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.091s
+
+OK
+31: recorded 6 capture modes
+8: recorded 6 capture modes
+-1: recorded 6 capture modes
+-2147483648: recorded 6 capture modes
+unused: recorded 6 capture modes
+Windows _amsg_exit: verified original executable cases and full error-ID sweep
+test_bounded_call (__main__.WindowsBoundedCall.test_bounded_call) ... retained forge.reference-lifecycle.v1 for executable-bounded-cleanup: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+ERROR
+test_branch_proofs (__main__.WindowsBoundedCall.test_branch_proofs) ... ok
+
+======================================================================
+ERROR: test_bounded_call (__main__.WindowsBoundedCall.test_bounded_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\forge\forge\tests\integration\test_executable.py", line 2293, in test_bounded_call
+    self.check_image(image("bounded-cleanup"))
+  File "D:\a\forge\forge\tests\integration\test_executable.py", line 2268, in check_image
+    result = observe_windows([pe, *args], 10)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\a\forge\forge\tests\integration\test_executable.py", line 2244, in observe_windows
+    return lifecycle.run(argv, timeout, capture_output=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\a\forge\forge\tests\differential\reference\lifecycle.py", line 209, in run
+    raise LifecycleTimeout(argv, timeout, outputs.get("stdout"), outputs.get("stderr"), record)
+lifecycle.LifecycleTimeout: Command '[WindowsPath('D:/a/forge/forge/executables/executable-bounded-cleanup.exe')]' timed out after 10 seconds [awaiting-exit-and-eof]
+
+----------------------------------------------------------------------
+Ran 2 tests in 42.061s
+
+FAILED (errors=1)
+executable-cursor-call.exe sha256=335c5a1cebdd02835832ff3076ae9fa31174ef4f2ea8d88cdf896cbc8334b17d args=() exit=42 stdout=31323333 stderr=
+executable-forward-call.exe sha256=075cc462472df820b34a960c00f890d855c17411c670014bcf24f9402aa09452 args=() exit=42 stdout= stderr=
+executable-bounded-call.exe sha256=fda21cfeadf04d6993743bdcc5bb8511f097228fb42873252d8f299d4e042f17 args=() exit=42 stdout= stderr=
+executable-call-input.exe sha256=26fd4ddb8b09734dd31c8daee9467ef47d84713f1f5e60b2621e43a3adda97bc args=() exit=42 stdout=4b stderr=
+executable-branch-proof.exe sha256=3f40e899f359a5a1a0ea45d491b4604d02638a2e5627087a86de5548a89dcce9 args=() exit=42 stdout= stderr=
+executable-branch-boundaries.exe sha256=99a89729ad42ff1966f5d4bf8d995e78d971d809660ef43b8efab74d9be03840 args=() exit=42 stdout= stderr=

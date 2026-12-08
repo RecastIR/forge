@@ -1,0 +1,5 @@
+/usr/bin/gcc -std=gnu11 -O0 -fno-strict-aliasing -I/workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32 -Igen -include gen/recomp_funcs.h -c gen/recomp_0000.c -o gen/recomp_0000.o
+/usr/bin/gcc -std=gnu11 -O0 -fno-strict-aliasing -I/workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32 -Igen -include gen/recomp_funcs.h -c gen/recomp_0001.c -o gen/recomp_0001.o
+/usr/bin/gcc -std=gnu11 -O0 -fno-strict-aliasing -I/workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32 -Igen -include gen/recomp_funcs.h -c gen/recomp_dispatch.c -o gen/recomp_dispatch.o
+/usr/bin/gcc -std=gnu11 -O0 -fno-strict-aliasing -I/workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32 -Igen -include gen/recomp_funcs.h -c harness.c -o harness.o
+/usr/bin/gcc gen/recomp_0000.o gen/recomp_0001.o gen/recomp_dispatch.o harness.o -o native-probe -lm

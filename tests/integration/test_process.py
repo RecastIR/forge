@@ -70,7 +70,11 @@ class ProcessExecution(unittest.TestCase):
         _, module = METADATA.read(pe)
         pe_entry = int(module["entry_point_rva"], 16)
         exports = {n: int(e["rva"], 16) for e in module.get("exports", []) for n in e["names"]}
-        rva = pe_entry if entry is None else exports[entry]
+        # A Windows reference fixture's header entry calls the program and then ExitProcess
+        # (tests/fixtures/generate.py). These cases invoke the program entry repeatedly in one
+        # process, so they start at the program itself.
+        program = Layout(pe.read_bytes()).process_exit_entry() or pe_entry
+        rva = program if entry is None else exports[entry]
         base = int(module["image_base_va"], 16) if base is None else base
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "process.ll"

@@ -110,7 +110,7 @@ static int emit(const void *data, DWORD size) {
            written == size;
 }
 
-int entry(void) {
+static int observe(void) {
     HMODULE dll = LoadLibraryExW(L"msvcrt.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
 
     if (!dll || !identify(dll)) {
@@ -166,3 +166,7 @@ int entry(void) {
 
     return 42;
 }
+
+// Returning from a /nodefaultlib entry ends only the main thread, and the loader's idle worker can
+// keep the process alive (docs/research/reference-process-reliability.md#findings).
+void entry(void) { ExitProcess(observe()); }

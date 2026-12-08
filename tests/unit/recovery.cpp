@@ -85,6 +85,35 @@ namespace {
         return symbol->rva;
     }
 
+    // Windows reference fixtures start at a process entry that calls the program entry and then
+    // KERNEL32!ExitProcess (tests/fixtures/generate.py). Checks of the program's own calls start
+    // at the program.
+    uint32_t programEntry(const AnalyzedImage &analysis) {
+        const auto entry = analysis.module().entryPoint;
+        const RecoveredFunctionGroup group(analysis, entry);
+        const auto &process = group.function(group.root());
+        check(!process.calls.empty() && process.calls.size() <= 2,
+              "expected a process entry with one or two calls");
+
+        const auto &program = process.calls.begin()->second;
+        check(!program.external() && !program.table() && program.continuation,
+              "process entry must first call its program");
+
+        // A program that never returns leaves the ExitProcess call unreachable.
+        if (process.calls.size() == 1) {
+            check(!process.instructionContaining(*program.continuation),
+                  "a returning program must reach ExitProcess");
+            return program.guest().rva;
+        }
+
+        const auto *exit = std::next(process.calls.begin())->second.external();
+        check(exit && exit->binding.name == "ExitProcess" &&
+                  exit->binding.control == win64::Control::Terminates,
+              "process entry must end through ExitProcess");
+
+        return program.guest().rva;
+    }
+
     void checkDirectCall(const x86::RecoveredFunction &caller, uint32_t instruction,
                          const x86::RecoveredFunction &target) {
         const auto *site = caller.callAt(instruction);
@@ -743,7 +772,7 @@ namespace {
         const AnalyzedImage analysis(
             std::make_unique<ParsedImage>(InputFile(path), ParsePolicy::Inspection),
             DebugInfo::Omit);
-        const RecoveredFunctionGroup group(analysis, analysis.module().entryPoint);
+        const RecoveredFunctionGroup group(analysis, programEntry(analysis));
         const auto &root = group.function(group.root());
         check(root.calls.size() == 1, "expected one call from the entry to its exit helper");
         const auto &site = root.calls.begin()->second;
@@ -760,7 +789,7 @@ namespace {
         const AnalyzedImage analysis(
             std::make_unique<ParsedImage>(InputFile(path), ParsePolicy::Inspection),
             DebugInfo::Omit);
-        const RecoveredFunctionGroup group(analysis, analysis.module().entryPoint);
+        const RecoveredFunctionGroup group(analysis, programEntry(analysis));
         const auto &caller = group.function(group.root());
         std::vector<std::pair<uint32_t, size_t>> observed;
         std::map<uint32_t, const x86::ResolvedCallSite *> initializers;

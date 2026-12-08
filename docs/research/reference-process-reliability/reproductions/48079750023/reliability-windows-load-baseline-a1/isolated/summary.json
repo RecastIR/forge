@@ -1,0 +1,136 @@
+{
+  "arm": "windows-load",
+  "budget_seconds": 600.0,
+  "failures": 30,
+  "harness": "baseline\\tests\\differential\\reference",
+  "host": {
+    "image": "20261129.381.1",
+    "machine": "AMD64",
+    "release": "2022Server",
+    "system": "Windows",
+    "version": "10.0.20348"
+  },
+  "labels": {
+    "amsg-unused": {
+      "distinct_streams": 0,
+      "launches": 15,
+      "near_misses": {
+        "1.0": 15,
+        "5.0": 15
+      },
+      "outcomes": {
+        "timeout": 15
+      },
+      "seconds": {
+        "max": 20.25,
+        "median": 20.125,
+        "p99": 20.25
+      },
+      "statuses": {}
+    },
+    "probe-crt": {
+      "distinct_streams": 1,
+      "launches": 15,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 15
+      },
+      "seconds": {
+        "max": 0.5,
+        "median": 0.328,
+        "p99": 0.5
+      },
+      "statuses": {
+        "0x0000002a": 15
+      }
+    },
+    "probe-msvcrt": {
+      "distinct_streams": 1,
+      "launches": 15,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 15
+      },
+      "seconds": {
+        "max": 0.609,
+        "median": 0.39,
+        "p99": 0.609
+      },
+      "statuses": {
+        "0x0000002a": 15
+      }
+    },
+    "probe-msvcrt-return": {
+      "distinct_streams": 0,
+      "launches": 15,
+      "near_misses": {
+        "1.0": 15,
+        "5.0": 15
+      },
+      "outcomes": {
+        "timeout": 15
+      },
+      "seconds": {
+        "max": 20.25,
+        "median": 20.11,
+        "p99": 20.25
+      },
+      "statuses": {}
+    },
+    "probe-nocrt": {
+      "distinct_streams": 1,
+      "launches": 15,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 15
+      },
+      "seconds": {
+        "max": 0.422,
+        "median": 0.39,
+        "p99": 0.422
+      },
+      "statuses": {
+        "0x0000002a": 15
+      }
+    },
+    "probe-nocrt-return": {
+      "distinct_streams": 1,
+      "launches": 15,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 15
+      },
+      "seconds": {
+        "max": 0.579,
+        "median": 0.375,
+        "p99": 0.579
+      },
+      "statuses": {
+        "0x0000002a": 15
+      }
+    }
+  },
+  "launches": 90,
+  "load_processes": 4,
+  "rounds": 15,
+  "run": {
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48079750023",
+    "GITHUB_SHA": "b7747cdc156e0d504d206999366599995d41aa6a"
+  },
+  "schema": "forge.reference-reliability-run.v1",
+  "unstable_labels": [],
+  "variant": "baseline-load"
+}

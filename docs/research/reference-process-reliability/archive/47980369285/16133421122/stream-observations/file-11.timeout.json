@@ -1,0 +1,26 @@
+{
+  "schema": "forge.crt-stream-timeout.v1",
+  "case": 11,
+  "redirect": "file",
+  "backend": "windows",
+  "command": [
+    "D:\\a\\forge\\forge\\executables\\crt-stream-reference.exe",
+    "11"
+  ],
+  "timeout_seconds": 20.0,
+  "status": "timeout",
+  "streams": {
+    "stdout": {
+      "retained": true,
+      "path": "file-11.stdout",
+      "size": 480,
+      "sha256": "66a4119e4189a464a7edecd30f6ad224f231c249a1f35a482657cbc80f86b80c"
+    },
+    "stderr": {
+      "retained": true,
+      "path": "file-11.stderr",
+      "size": 2,
+      "sha256": "ecbb8e0e2e3cff9a56d94f2e6f83754600d1c17d168a9ebeda1a116a4cff7779"
+    }
+  }
+}

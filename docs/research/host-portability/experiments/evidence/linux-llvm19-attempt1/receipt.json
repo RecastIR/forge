@@ -1,0 +1,432 @@
+{
+  "schema": "forge.host0.mechanism-capture.v1",
+  "producer": "1f2f0c7910e61b584a26c38791688e0b7ec7b20a",
+  "baseline": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+  "configuration": {
+    "schema": "forge.host0.mechanism-configuration.v1",
+    "baseline": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+    "producer_contract": "HOST0-LLVM19-CAPI-1",
+    "scope": "Standalone LLVM code generation; no Forge translation or native target execution",
+    "llvm_version": "19.1.7",
+    "forge_llvm_pin": "23.1.5",
+    "guest_configuration": null,
+    "input": "docs/research/host-portability/experiments/shared.ll",
+    "sources": [
+      "docs/research/host-portability/experiments/config.json",
+      "docs/research/host-portability/experiments/shared.ll",
+      "docs/research/host-portability/experiments/capture.py",
+      "docs/research/host-portability/experiments/llvm_probe.py",
+      "docs/research/host-portability/experiments/validate.py",
+      "docs/research/evidence_revisions.py"
+    ],
+    "codegen": {
+      "cpu": "generic",
+      "features": "",
+      "optimization_level": 2,
+      "relocation_mode": 0,
+      "code_model": 0,
+      "ir_optimization_pipeline": "none"
+    },
+    "experiments": [
+      {
+        "id": "E1.windows-x64",
+        "mode": "cross-compile",
+        "triple": "x86_64-pc-windows-msvc",
+        "format": "COFF",
+        "prefix": "windows-x64",
+        "required_symbols": [
+          "host0_sum6",
+          "host0_state",
+          "host0_slot",
+          "host0_external"
+        ],
+        "required_sections": [
+          ".text",
+          ".data",
+          ".xdata",
+          ".pdata"
+        ]
+      },
+      {
+        "id": "E1.darwin-arm64",
+        "mode": "cross-compile",
+        "triple": "arm64-apple-macosx15.0.0",
+        "format": "Mach-O",
+        "prefix": "darwin-arm64",
+        "required_symbols": [
+          "_host0_sum6",
+          "_host0_state",
+          "_host0_slot",
+          "_host0_external"
+        ],
+        "required_sections": [
+          "__text",
+          "__data",
+          "__compact_unwind"
+        ]
+      },
+      {
+        "id": "E2.windows-executable",
+        "mode": "not-run",
+        "prerequisite": "A Windows native linker/SDK and real Windows x64 execution; this producer emits objects only"
+      },
+      {
+        "id": "E3.windows-memory",
+        "mode": "not-run",
+        "prerequisite": "A compiled bounded Win32 memory probe on a real Windows x64 host; this producer has no native memory probe"
+      },
+      {
+        "id": "E4.windows-abi-native",
+        "mode": "not-run",
+        "prerequisite": "A native caller/callee witness for argument, stack, nonvolatile register and return preservation on real Windows x64"
+      },
+      {
+        "id": "E5.three-path-differential",
+        "mode": "not-run",
+        "prerequisite": "Original guest Windows execution plus Forge Windows and Darwin integration paths, matching independent observations and CPU owner contracts"
+      }
+    ]
+  },
+  "source_files": {
+    "docs/research/host-portability/experiments/config.json": "07f2ccbb6d7b7a4924a8d66d736d78be61e8154311623a28b61e12fd5234b164",
+    "docs/research/host-portability/experiments/shared.ll": "6864a0a25cd81d5ff5f1b8bbc4fc7c5c8eabfd6bff720d7497da2aae69838c34",
+    "docs/research/host-portability/experiments/capture.py": "6572eae2592631469a9ca9c32e9650874c95311ce21bef13422c68f4b42167cd",
+    "docs/research/host-portability/experiments/llvm_probe.py": "a0bb4c82167488d5f1c65e9f5881d3e03cd013be70a6548658277a8d4ef91f19",
+    "docs/research/host-portability/experiments/validate.py": "1d8412d7946d176b15ea69b0573236abf72c6254e3e1812c3bd08fb6d2d28f2f",
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9"
+  },
+  "configuration_sha256": "07f2ccbb6d7b7a4924a8d66d736d78be61e8154311623a28b61e12fd5234b164",
+  "producer_contract": "HOST0-LLVM19-CAPI-1",
+  "started_utc": "2026-12-08T15:18:18.610343+00:00",
+  "host": {
+    "system": "Linux",
+    "release": "6.18.64",
+    "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "machine": "x86_64"
+  },
+  "python": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+  },
+  "llvm_library": {
+    "path": "/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1",
+    "sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+    "bytes": 129673080
+  },
+  "source_root": "/workspace/scratch/7db00ffaf469/forge",
+  "output_directory": "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/evidence/linux-llvm19-attempt1",
+  "experiments": [
+    {
+      "id": "E1.windows-x64",
+      "status": "cross_compiled",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-B",
+            "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/llvm_probe.py",
+            "--library",
+            "/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1",
+            "--config",
+            "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/config.json",
+            "--input",
+            "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/shared.ll",
+            "--experiment",
+            "E1.windows-x64",
+            "--output",
+            "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/evidence/linux-llvm19-attempt1/windows-x64"
+          ],
+          "cwd": "/workspace/scratch/7db00ffaf469/forge",
+          "timeout_seconds": 45,
+          "exit_code": 0,
+          "stdout": "{\n  \"triple\": \"x86_64-pc-windows-msvc\",\n  \"data_layout\": \"e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128\",\n  \"input_sha256\": \"6864a0a25cd81d5ff5f1b8bbc4fc7c5c8eabfd6bff720d7497da2aae69838c34\",\n  \"codegen\": {\n    \"cpu\": \"generic\",\n    \"features\": \"\",\n    \"optimization_level\": 2,\n    \"relocation_mode\": 0,\n    \"code_model\": 0,\n    \"ir_optimization_pipeline\": \"none\"\n  },\n  \"llvm_version\": \"19.1.7\",\n  \"object\": {\n    \"llvm_binary_type\": 5,\n    \"sections\": [\n      {\n        \"name\": \".text\",\n        \"size\": 55,\n        \"relocations\": [\n          {\n            \"offset\": 30,\n            \"type\": 4\n          },\n          {\n            \"offset\": 35,\n            \"type\": 4\n          },\n          {\n            \"offset\": 45,\n            \"type\": 4\n          }\n        ]\n      },\n      {\n        \"name\": \".data\",\n        \"size\": 16,\n        \"relocations\": [\n          {\n            \"offset\": 8,\n            \"type\": 1\n          }\n        ]\n      },\n      {\n        \"name\": \".bss\",\n        \"size\": 0,\n        \"relocations\": []\n      },\n      {\n        \"name\": \".xdata\",\n        \"size\": 8,\n        \"relocations\": []\n      },\n      {\n        \"name\": \".pdata\",\n        \"size\": 12,\n        \"relocations\": [\n          {\n            \"offset\": 0,\n            \"type\": 3\n          },\n          {\n            \"offset\": 4,\n            \"type\": 3\n          },\n          {\n            \"offset\": 8,\n            \"type\": 3\n          }\n        ]\n      }\n    ],\n    \"symbols\": [\n      {\n        \"name\": \".text\"\n      },\n      {\n        \"name\": \".data\"\n      },\n      {\n        \"name\": \".bss\"\n      },\n      {\n        \"name\": \".xdata\"\n      },\n      {\n        \"name\": \".pdata\"\n      },\n      {\n        \"name\": \"@feat.00\"\n      },\n      {\n        \"name\": \"host0_sum6\"\n      },\n      {\n        \"name\": \"host0_state\"\n      },\n      {\n        \"name\": \"host0_external\"\n      },\n      {\n        \"name\": \"host0_slot\"\n      },\n      {\n        \"name\": \".file\"\n      }\n    ]\n  }\n}\n",
+          "stderr": "",
+          "timed_out": false,
+          "elapsed_seconds": 0.09466865600006713
+        }
+      ],
+      "artifacts": {
+        "windows-x64/module.ll": "cf8c4908c2fd7396721364d1d0119f54e93b15fa1c705b5233c518f3d218aa75",
+        "windows-x64/module.object": "1cbf8c60c86dbc48f4f265ac5d48dbcf4fc044f369538224d0c784bd75566da6",
+        "windows-x64/module.s": "a9a67e5c2ac360e2f2f2b41adfd4e9ac2710f9f50318f78e41435839001a06df"
+      },
+      "observation": {
+        "triple": "x86_64-pc-windows-msvc",
+        "data_layout": "e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+        "input_sha256": "6864a0a25cd81d5ff5f1b8bbc4fc7c5c8eabfd6bff720d7497da2aae69838c34",
+        "codegen": {
+          "cpu": "generic",
+          "features": "",
+          "optimization_level": 2,
+          "relocation_mode": 0,
+          "code_model": 0,
+          "ir_optimization_pipeline": "none"
+        },
+        "llvm_version": "19.1.7",
+        "object": {
+          "llvm_binary_type": 5,
+          "sections": [
+            {
+              "name": ".text",
+              "size": 55,
+              "relocations": [
+                {
+                  "offset": 30,
+                  "type": 4
+                },
+                {
+                  "offset": 35,
+                  "type": 4
+                },
+                {
+                  "offset": 45,
+                  "type": 4
+                }
+              ]
+            },
+            {
+              "name": ".data",
+              "size": 16,
+              "relocations": [
+                {
+                  "offset": 8,
+                  "type": 1
+                }
+              ]
+            },
+            {
+              "name": ".bss",
+              "size": 0,
+              "relocations": []
+            },
+            {
+              "name": ".xdata",
+              "size": 8,
+              "relocations": []
+            },
+            {
+              "name": ".pdata",
+              "size": 12,
+              "relocations": [
+                {
+                  "offset": 0,
+                  "type": 3
+                },
+                {
+                  "offset": 4,
+                  "type": 3
+                },
+                {
+                  "offset": 8,
+                  "type": 3
+                }
+              ]
+            }
+          ],
+          "symbols": [
+            {
+              "name": ".text"
+            },
+            {
+              "name": ".data"
+            },
+            {
+              "name": ".bss"
+            },
+            {
+              "name": ".xdata"
+            },
+            {
+              "name": ".pdata"
+            },
+            {
+              "name": "@feat.00"
+            },
+            {
+              "name": "host0_sum6"
+            },
+            {
+              "name": "host0_state"
+            },
+            {
+              "name": "host0_external"
+            },
+            {
+              "name": "host0_slot"
+            },
+            {
+              "name": ".file"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "E1.darwin-arm64",
+      "status": "cross_compiled",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-B",
+            "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/llvm_probe.py",
+            "--library",
+            "/usr/lib/x86_64-linux-gnu/libLLVM.so.19.1",
+            "--config",
+            "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/config.json",
+            "--input",
+            "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/shared.ll",
+            "--experiment",
+            "E1.darwin-arm64",
+            "--output",
+            "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/evidence/linux-llvm19-attempt1/darwin-arm64"
+          ],
+          "cwd": "/workspace/scratch/7db00ffaf469/forge",
+          "timeout_seconds": 45,
+          "exit_code": 0,
+          "stdout": "{\n  \"triple\": \"arm64-apple-macosx15.0.0\",\n  \"data_layout\": \"e-m:o-i64:64-i128:128-n32:64-S128-Fn32\",\n  \"input_sha256\": \"6864a0a25cd81d5ff5f1b8bbc4fc7c5c8eabfd6bff720d7497da2aae69838c34\",\n  \"codegen\": {\n    \"cpu\": \"generic\",\n    \"features\": \"\",\n    \"optimization_level\": 2,\n    \"relocation_mode\": 0,\n    \"code_model\": 0,\n    \"ir_optimization_pipeline\": \"none\"\n  },\n  \"llvm_version\": \"19.1.7\",\n  \"object\": {\n    \"llvm_binary_type\": 12,\n    \"sections\": [\n      {\n        \"name\": \"__text\",\n        \"size\": 60,\n        \"relocations\": [\n          {\n            \"offset\": 48,\n            \"type\": 4\n          },\n          {\n            \"offset\": 36,\n            \"type\": 2\n          },\n          {\n            \"offset\": 28,\n            \"type\": 4\n          },\n          {\n            \"offset\": 16,\n            \"type\": 3\n          }\n        ]\n      },\n      {\n        \"name\": \"__data\",\n        \"size\": 16,\n        \"relocations\": [\n          {\n            \"offset\": 8,\n            \"type\": 0\n          }\n        ]\n      },\n      {\n        \"name\": \"__compact_unwind\",\n        \"size\": 32,\n        \"relocations\": [\n          {\n            \"offset\": 0,\n            \"type\": 0\n          }\n        ]\n      },\n      {\n        \"name\": \"__eh_frame\",\n        \"size\": 64,\n        \"relocations\": [\n          {\n            \"offset\": 28,\n            \"type\": 1\n          },\n          {\n            \"offset\": 28,\n            \"type\": 0\n          }\n        ]\n      }\n    ],\n    \"symbols\": [\n      {\n        \"name\": \"ltmp0\"\n      },\n      {\n        \"name\": \"ltmp1\"\n      },\n      {\n        \"name\": \"ltmp2\"\n      },\n      {\n        \"name\": \"ltmp3\"\n      },\n      {\n        \"name\": \"_host0_slot\"\n      },\n      {\n        \"name\": \"_host0_state\"\n      },\n      {\n        \"name\": \"_host0_sum6\"\n      },\n      {\n        \"name\": \"_host0_external\"\n      }\n    ]\n  }\n}\n",
+          "stderr": "",
+          "timed_out": false,
+          "elapsed_seconds": 0.06214594199991552
+        }
+      ],
+      "artifacts": {
+        "darwin-arm64/module.ll": "f5be59d43b11aab7d8c5fd9a6e22ab7115b40d2a19f99d3d8b0d1ffc63a75578",
+        "darwin-arm64/module.object": "37d157d710cf9491dd95c45044c5875949fd89f690e64260f6e6cbf33c6baad4",
+        "darwin-arm64/module.s": "66488f4d3f3288ef1da23d24b9da2dbb33d8d8cd238c17ab72190a52bd807006"
+      },
+      "observation": {
+        "triple": "arm64-apple-macosx15.0.0",
+        "data_layout": "e-m:o-i64:64-i128:128-n32:64-S128-Fn32",
+        "input_sha256": "6864a0a25cd81d5ff5f1b8bbc4fc7c5c8eabfd6bff720d7497da2aae69838c34",
+        "codegen": {
+          "cpu": "generic",
+          "features": "",
+          "optimization_level": 2,
+          "relocation_mode": 0,
+          "code_model": 0,
+          "ir_optimization_pipeline": "none"
+        },
+        "llvm_version": "19.1.7",
+        "object": {
+          "llvm_binary_type": 12,
+          "sections": [
+            {
+              "name": "__text",
+              "size": 60,
+              "relocations": [
+                {
+                  "offset": 48,
+                  "type": 4
+                },
+                {
+                  "offset": 36,
+                  "type": 2
+                },
+                {
+                  "offset": 28,
+                  "type": 4
+                },
+                {
+                  "offset": 16,
+                  "type": 3
+                }
+              ]
+            },
+            {
+              "name": "__data",
+              "size": 16,
+              "relocations": [
+                {
+                  "offset": 8,
+                  "type": 0
+                }
+              ]
+            },
+            {
+              "name": "__compact_unwind",
+              "size": 32,
+              "relocations": [
+                {
+                  "offset": 0,
+                  "type": 0
+                }
+              ]
+            },
+            {
+              "name": "__eh_frame",
+              "size": 64,
+              "relocations": [
+                {
+                  "offset": 28,
+                  "type": 1
+                },
+                {
+                  "offset": 28,
+                  "type": 0
+                }
+              ]
+            }
+          ],
+          "symbols": [
+            {
+              "name": "ltmp0"
+            },
+            {
+              "name": "ltmp1"
+            },
+            {
+              "name": "ltmp2"
+            },
+            {
+              "name": "ltmp3"
+            },
+            {
+              "name": "_host0_slot"
+            },
+            {
+              "name": "_host0_state"
+            },
+            {
+              "name": "_host0_sum6"
+            },
+            {
+              "name": "_host0_external"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "E2.windows-executable",
+      "status": "not_run",
+      "commands": [],
+      "artifacts": {},
+      "reason": "A Windows native linker/SDK and real Windows x64 execution; this producer emits objects only"
+    },
+    {
+      "id": "E3.windows-memory",
+      "status": "not_run",
+      "commands": [],
+      "artifacts": {},
+      "reason": "A compiled bounded Win32 memory probe on a real Windows x64 host; this producer has no native memory probe"
+    },
+    {
+      "id": "E4.windows-abi-native",
+      "status": "not_run",
+      "commands": [],
+      "artifacts": {},
+      "reason": "A native caller/callee witness for argument, stack, nonvolatile register and return preservation on real Windows x64"
+    },
+    {
+      "id": "E5.three-path-differential",
+      "status": "not_run",
+      "commands": [],
+      "artifacts": {},
+      "reason": "Original guest Windows execution plus Forge Windows and Darwin integration paths, matching independent observations and CPU owner contracts"
+    }
+  ],
+  "forge_integration": false,
+  "native_target_execution": false
+}
