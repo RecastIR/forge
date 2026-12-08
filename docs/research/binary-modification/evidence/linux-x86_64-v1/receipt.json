@@ -1,0 +1,311 @@
+{
+  "version": "PATCH.0/research-v1",
+  "baseline": "800a1d745473c676c4ab978b728bf84ac67e60b2",
+  "producer_commit": "b6b73f563a9b8921a256526b09217b259a3f64ba",
+  "captured_utc": "2026-12-08T17:35:38Z",
+  "host": "linux/amd64",
+  "invocation": [
+    "/tmp/go-build3034960809/b001/exe/binary-modification",
+    "capture",
+    "-out",
+    "evidence/linux-x86_64-v1",
+    "-go",
+    "/workspace/scratch/70f382e54468/toolchains/go/bin/go"
+  ],
+  "contract": {
+    "size": 1310,
+    "sha256": "9bacc5f2c77b5f42a9445867906d8ec4ed81ae03d31675f462b2f74accf0cc85"
+  },
+  "producer_files": {
+    "capture.go": {
+      "size": 13866,
+      "sha256": "f142c124652e6f3f6cfd14bbe77a81b3e16a10f1e98dcb062f2be8bcd2d50d50"
+    },
+    "contract.json": {
+      "size": 1310,
+      "sha256": "9bacc5f2c77b5f42a9445867906d8ec4ed81ae03d31675f462b2f74accf0cc85"
+    },
+    "experiments_test.go": {
+      "size": 10522,
+      "sha256": "d975cc7d3461eae75936128c9544c56347283abd432f75637bb080dccc41be4b"
+    },
+    "fixture.go": {
+      "size": 9321,
+      "sha256": "e2c92753ec64f6b7f23e15e942a618418106ac924270eb3de1dd865a15f48c0b"
+    },
+    "fixtures/native-probe.c": {
+      "size": 2187,
+      "sha256": "69c388e96b6c15c1f1044088a991219eb5a67bf97524f341030ac18d467f153e"
+    },
+    "models.go": {
+      "size": 8849,
+      "sha256": "300a2f5f7dd7cf7893686c6793684679e01d112310c7d8fe883c7f57e16cfa5f"
+    },
+    "verify.go": {
+      "size": 19552,
+      "sha256": "b516b1b565fb7ced07390f889a08ad6ea0590cd6335463b1c7554b3d8274e06c"
+    }
+  },
+  "artifacts": {
+    "ambiguous.exe": {
+      "size": 2048,
+      "sha256": "8e28130e6e63087f80213e0c9921f187a6d342b6c4439b40a8542fddca68d17f"
+    },
+    "derived.exe": {
+      "size": 2048,
+      "sha256": "26e5f6c53298494b6ce9b219a94b682fd15742173d7ac64a7940133e12a0e061"
+    },
+    "gcc-version.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gcc-version.stdout": {
+      "size": 232,
+      "sha256": "4dc9a4e32fd9e06d42fb307688c59d6d889f0ff90ce034cbefed21b0d451fd81"
+    },
+    "go-version.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go-version.stdout": {
+      "size": 32,
+      "sha256": "a29205bd83967c2f70e6768fae009600038d6056499fa289de9d5f9b79beaef4"
+    },
+    "native-build.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-build.stdout": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-execute.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-execute.stdout": {
+      "size": 809,
+      "sha256": "435415b9186e73a050c76fadd58c6fb218edcd566d2b3e9544e44ea0abae4fde"
+    },
+    "native-probe": {
+      "size": 16128,
+      "sha256": "ab66e96ded1992d46392958cfaaf172b3132f7c4fc28a9d813a1060bcfe6c7e1"
+    },
+    "objdump-derived.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "objdump-derived.stdout": {
+      "size": 3262,
+      "sha256": "6022473ac5557aacbfd8022814c8935d61a82ddfa31b2d0e2dfb75cefedab03f"
+    },
+    "objdump-original.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "objdump-original.stdout": {
+      "size": 3264,
+      "sha256": "5d810339f7c835b6c3806998e88d35b7f545daeacf7c9d4d4dbaebeaf9917523"
+    },
+    "objdump-version.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "objdump-version.stdout": {
+      "size": 288,
+      "sha256": "aff897e4c6a85eef803f6dc0ed4a813e66726aa1ca6f3afc23280f1d655f32da"
+    },
+    "observations.json": {
+      "size": 56831,
+      "sha256": "cfdd95d25baaa89342e981e38f51c4092181b3e484abc5062ce49d9f1a3f3d48"
+    },
+    "original.exe": {
+      "size": 2048,
+      "sha256": "126be043ed2e5ebd937f79550656c394fa7808879b48c34f775ef9bd493aceba"
+    },
+    "platform.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "platform.stdout": {
+      "size": 13,
+      "sha256": "e0109ce4bb09317acfe73f0503e7a62845d527bbceef3fd629b64be2778a1c7c"
+    },
+    "prerequisites.json": {
+      "size": 201,
+      "sha256": "04e4962c23f2f298c896e01819f866b56a3ce93beb745f6b6b4691da37347a44"
+    },
+    "rebased.exe": {
+      "size": 2048,
+      "sha256": "22280935fc2340f065e7d43a0e8693c9a0ea0969e5febc3994ff8b341e526802"
+    },
+    "transformation.txt": {
+      "size": 165,
+      "sha256": "9185d59f61991ebf4fd1055a619f36300e9686b29da5815261b9f580c7c54ca7"
+    },
+    "wrong-version.exe": {
+      "size": 2048,
+      "sha256": "1dfa4b18e0979fd5171dff505810a22f86265c79a2a2321ba43a7e4dbc8fa107"
+    }
+  },
+  "commands": [
+    {
+      "name": "platform",
+      "argv": [
+        "uname",
+        "-sm"
+      ],
+      "tool_identity": {
+        "size": 43464,
+        "sha256": "458ea035850a5802a46ceb931e2864f9649a9030f43342156c54768f7ffddb3e"
+      },
+      "outcome": "completed",
+      "exit_status": 0,
+      "stdout": "platform.stdout",
+      "stderr": "platform.stderr"
+    },
+    {
+      "name": "go-version",
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "version"
+      ],
+      "tool_identity": {
+        "size": 17256487,
+        "sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050"
+      },
+      "outcome": "completed",
+      "exit_status": 0,
+      "stdout": "go-version.stdout",
+      "stderr": "go-version.stderr"
+    },
+    {
+      "name": "gcc-version",
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "tool_identity": {
+        "size": 1162264,
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+      },
+      "outcome": "completed",
+      "exit_status": 0,
+      "stdout": "gcc-version.stdout",
+      "stderr": "gcc-version.stderr"
+    },
+    {
+      "name": "objdump-version",
+      "argv": [
+        "objdump",
+        "--version"
+      ],
+      "tool_identity": {
+        "size": 396336,
+        "sha256": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f"
+      },
+      "outcome": "completed",
+      "exit_status": 0,
+      "stdout": "objdump-version.stdout",
+      "stderr": "objdump-version.stderr"
+    },
+    {
+      "name": "objdump-original",
+      "argv": [
+        "objdump",
+        "-x",
+        "-d",
+        "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification/evidence/linux-x86_64-v1/original.exe"
+      ],
+      "tool_identity": {
+        "size": 396336,
+        "sha256": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f"
+      },
+      "outcome": "completed",
+      "exit_status": 0,
+      "stdout": "objdump-original.stdout",
+      "stderr": "objdump-original.stderr"
+    },
+    {
+      "name": "objdump-derived",
+      "argv": [
+        "objdump",
+        "-x",
+        "-d",
+        "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification/evidence/linux-x86_64-v1/derived.exe"
+      ],
+      "tool_identity": {
+        "size": 396336,
+        "sha256": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f"
+      },
+      "outcome": "completed",
+      "exit_status": 0,
+      "stdout": "objdump-derived.stdout",
+      "stderr": "objdump-derived.stderr"
+    },
+    {
+      "name": "native-build",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification/evidence/linux-x86_64-v1/producer/fixtures/native-probe.c",
+        "-o",
+        "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification/evidence/linux-x86_64-v1/native-probe"
+      ],
+      "tool_identity": {
+        "size": 1162264,
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+      },
+      "outcome": "completed",
+      "exit_status": 0,
+      "stdout": "native-build.stdout",
+      "stderr": "native-build.stderr"
+    },
+    {
+      "name": "native-execute",
+      "argv": [
+        "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification/evidence/linux-x86_64-v1/native-probe"
+      ],
+      "tool_identity": {
+        "size": 16128,
+        "sha256": "ab66e96ded1992d46392958cfaaf172b3132f7c4fc28a9d813a1060bcfe6c7e1"
+      },
+      "outcome": "completed",
+      "exit_status": 0,
+      "stdout": "native-execute.stdout",
+      "stderr": "native-execute.stderr"
+    }
+  ],
+  "blocked_lanes": [
+    {
+      "id": "forge-original",
+      "classification": "unavailable-not-executed",
+      "reason": "Forge executable and LLVM development/build tools absent in the capture environment; PE inspect/lift integration was not run. GNU objdump and debug/pe do not substitute for Forge admission."
+    },
+    {
+      "id": "forge-derived",
+      "classification": "unavailable-not-executed",
+      "reason": "Forge executable and LLVM development/build tools absent in the capture environment; PE inspect/lift integration was not run. GNU objdump and debug/pe do not substitute for Forge admission."
+    },
+    {
+      "id": "windows-reference",
+      "classification": "unavailable-not-executed",
+      "reason": "No Windows execution environment in this Linux capture; no Windows reference was run."
+    },
+    {
+      "id": "darwin-translated-original",
+      "classification": "unavailable-not-executed",
+      "reason": "Linux x86_64 capture cannot execute macOS ARM64 artifacts; Forge native output and native runner unavailable."
+    },
+    {
+      "id": "darwin-translated-modified",
+      "classification": "unavailable-not-executed",
+      "reason": "Linux x86_64 capture cannot execute macOS ARM64 artifacts; Forge native output and native runner unavailable."
+    }
+  ]
+}

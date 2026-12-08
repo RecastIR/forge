@@ -1,0 +1,8 @@
+{
+  "clang": "not-found-in-PATH",
+  "forge": "not-found-in-PATH",
+  "llvm-config": "not-found-in-PATH",
+  "wine": "not-found-in-PATH",
+  "wine64": "not-found-in-PATH",
+  "xcrun": "not-found-in-PATH"
+}
