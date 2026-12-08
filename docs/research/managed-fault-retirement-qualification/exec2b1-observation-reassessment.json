@@ -1,0 +1,284 @@
+{
+  "reviewed_pr_head": "8defef4e0bee5b82d31ac74b3a2f870faa7a4ae2",
+  "integration_main": "49405676941d95289b7e6fd7d3993eed2519ae0f",
+  "scope": "Explicit immutable observation-contract succession; not native or independent reference qualification.",
+  "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence.",
+  "shared_source": "tests/CMakeLists.txt",
+  "source_sha256": "fd66b0d69d9be332f62970258975ed45c04d07f2714dda440a3f397fd3daa0f7",
+  "preserved_main_contracts": 33,
+  "historical_identifier_collisions": [
+    {
+      "id": "ordinary.arithmetic.flag_add.v6",
+      "reviewed_contract_sha256": "08220888bef76855176d28290be3c4b7ae73a707b8a73ab6433e136a936ff5db",
+      "main_contract_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0"
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v3",
+      "reviewed_contract_sha256": "3871f0d29a9568bfaf61818b25db58b551e3fdda4d31afe648bd3bf4de2224db",
+      "main_contract_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827"
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "reviewed_contract_sha256": "52bd2ae3db8b1ec533db87abd0a6b80b64c9ad5c8381c090842fb29dce275f0f",
+      "main_contract_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c"
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "reviewed_contract_sha256": "5debc80e69dee601ad20b1a78fb6c6fe6e99a148986a8ef46c5b85b8da5aed6f",
+      "main_contract_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9"
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "reviewed_contract_sha256": "5a2b2ddf52b6e7850fc722acd19b5e23a6a145cd2e3aa7db149f8a708e7cb745",
+      "main_contract_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a"
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "reviewed_contract_sha256": "1aeb7b0dd72eab0f6d9ced407ff6eeb6c2ee06a7bd17f8a0de67cf94f1be3db0",
+      "main_contract_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11"
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v6",
+      "reviewed_contract_sha256": "2047011e1f9531725b88ea0eb7a1ce8142ab1c83a566286f8fb3e93944a91083",
+      "main_contract_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef"
+    }
+  ],
+  "reviewed_archive": {
+    "path": "exec2b1-reviewed-contracts.zip",
+    "sha256": "f18f9a4a51b0373bbe1fa88ee3eb3776d6522e0bca8cb42201f6b94f3d536143",
+    "files": {
+      "tests/differential/qualification-associations.json": {
+        "sha256": "1c0212101910300de83c4866488605277d09639b88ebacd111409daba2f412da",
+        "bytes": 283362
+      },
+      "tests/differential/qualification-baseline.json": {
+        "sha256": "83c35f4018d317c413d641594f5da1b620bb71f9ffc89f0440f6a6b46dd99b38",
+        "bytes": 80372
+      },
+      "docs/research/managed-fault-retirement-qualification/observation-reassessment.json": {
+        "sha256": "f8b31e0feb1a05c299931349c38f2f2f336e454a0029fcf2cad68073725eac8a",
+        "bytes": 16103
+      }
+    }
+  },
+  "observation_transitions": [
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v6",
+      "from_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "to_id": "ordinary.arithmetic.flag_add.exec2b1.v1",
+      "to_sha256": "3b221faab4cb961b8072ca9a0519e29297accf3a0a1fcb114bd1ad3db92aff8b",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v3",
+      "from_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "to_id": "ordinary.arithmetic.observe_add_byte.exec2b1.v1",
+      "to_sha256": "33e64c9c7ed66cd825916e3fa13dea46bd61274caeb1846a61035402bc3c9371",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "from_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.exec2b1.v1",
+      "to_sha256": "95af3d9922cb7f6243a8fff87c1a0b95d1cdfcbe76ff212932b7a70360d45fe9",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "from_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.exec2b1.v1",
+      "to_sha256": "6122d46e6252073b2604d042054eff15e5df4b4a50d2fdbedf43560916797d71",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "from_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.exec2b1.v1",
+      "to_sha256": "7ca9db00af3715f4aca9230faec75c197b800507bcc42a7e70f6136dcc0dd632",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "from_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.exec2b1.v1",
+      "to_sha256": "d7268e42d56bc1bc5e10370c2c10f83af4efebfb33c0fa9e68889fb7ca881362",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v6",
+      "from_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "to_id": "ordinary.arithmetic.shift_dword.exec2b1.v1",
+      "to_sha256": "fd5d2f3b3f8ac1e71e2fe97168366279904810478df7d830ff3a041a38dd02b0",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.v1",
+      "from_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "to_id": "ordinary.arithmetic.sequence_alias.exec2b1.v1",
+      "to_sha256": "1c17c218c071fa6292714e90dc5f56982006ff254a3d4101597c862e3c296865",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "from_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.exec2b1.v1",
+      "to_sha256": "fbdbc0006b59005719d0051f110d0598b567540b594d631c90e6753a40aba221",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "from_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.exec2b1.v1",
+      "to_sha256": "b99a5864a0d611dee5646db5837f9f2713b0c7959e7c31f0ff52f89f603e35b9",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.v1",
+      "from_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "to_id": "ordinary.arithmetic.sequence_shift.exec2b1.v1",
+      "to_sha256": "eab896cc54037bbf79878136a170c490724335f32def59bdb9b527c7f699ddf5",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.v1",
+      "from_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "to_id": "ordinary.arithmetic.sequence_join.exec2b1.v1",
+      "to_sha256": "79f6e99fee90c5d43e85d48789f80d690a91e4bf2cc3c79aa1b972dd870432ab",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.v1",
+      "from_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "to_id": "ordinary.arithmetic.sequence_stack.exec2b1.v1",
+      "to_sha256": "5530e5a9f3185e1c16a240b1d9f422ebf5a0ffcfb2ea038371f76d5713d58827",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    }
+  ],
+  "form_transitions": [
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4",
+      "to_sha256": "26cc2df7755681915a278bf7f0acc87e8b7290a9eeff7f65aa5e8aa4f8d032c7",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be",
+      "to_sha256": "bb41a2963632c13056d2ba1f189889743f5115502a5a55c677d04dc69f8d8db3",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a",
+      "to_sha256": "a03df85119621bb113b799d2a63ec35f21ab4706b4cbc33a470cba6aed72b1d6",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3",
+      "to_sha256": "12ebff7f9318b70faec4db933e5c7d207a838c631ebc7c2a88bacbd9684d14c4",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80",
+      "to_sha256": "249aba8e1301aaf5d5f82f448e58b20864a83a64f30bbc22de341d288456e304",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf",
+      "to_sha256": "c83bf44c3651a96674c8676458aba638bbff6bf4ed00d942cc0a1d004e316c32",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05",
+      "to_sha256": "df1b98157b6e09e554ca3a49164b25cdcb0364cc5b8e51fe5b553653d6bdc26c",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979",
+      "to_sha256": "86c6627e0283fde1786b52f4289b5a43d80c74f6e5cbeeb745ad3f969954ec8c",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2",
+      "to_sha256": "a0d49f875f5d92df95d34c5e913d17d82a0c268dc00e0404912641bcb63db2b2",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169",
+      "to_sha256": "744773bfc420edf2f58f3de1ddaa24bbd67b52a9f671d7236865c6b8c0624398",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b",
+      "to_sha256": "08c8daddab9df2de4a958e2cf8d94afc60bc33b247e254cadb6118a1f0a81a02",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590",
+      "to_sha256": "2f4382f7a4351c89c09510d7122c9897220439bd6292ba7d9ed6d2b972d70db3",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060",
+      "to_sha256": "ab6dfd854eab5b8bfad05d739eeed53390e7e45e8c3f6f940a0a0b30e6778896",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f",
+      "to_sha256": "65431c581bdf3f7c729d704c9378589e1f5a0ef8eeda46b0ca7c21b780d70ad7",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c",
+      "to_sha256": "b0cbd102b4b2d5fa44f06aae8bbee4de26cd8a284d7edd7f39ef93c0e327bde8",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703",
+      "to_sha256": "2e446aa9c51c9423b04e72b86dca30337c59d2aacdba3e1b91ab94b276a91a08",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5",
+      "to_sha256": "d826ee8f300b943202fc0f56f17abc1f8b2e4ef5f2c909ab357fa49b2a59311c",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
+      "to_sha256": "d8e68d76890bc1b3d9ca3aec190875b428c164d932b366cd0bb682fdcb4b0cc5",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    }
+  ],
+  "merged_files_sha256": {
+    "tests/differential/qualification-associations.json": "124bc64a035d88b7832d95757f133d106b2972ef715833de803658418e8d4f3a",
+    "tests/differential/qualification-baseline.json": "280cda6ec81eac46cbbd9141acdd2c869befe523a6c22c911aa4156242b063c2"
+  }
+}

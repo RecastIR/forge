@@ -3,47 +3,47 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "396e7d3688774f88378cf09158a1e5b2748184730c332845365a8ef0da0b35d9"
+      "contract_sha256": "26cc2df7755681915a278bf7f0acc87e8b7290a9eeff7f65aa5e8aa4f8d032c7"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "d10ee345b4e4c8ab09de77cadd0b60adffbcfac499e6473c605d90d1b533e8e5"
+      "contract_sha256": "bb41a2963632c13056d2ba1f189889743f5115502a5a55c677d04dc69f8d8db3"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "7aa95a71c5a01605234872c5ba252038074d840a5bb4db71435995bfb6b4a923"
+      "contract_sha256": "a03df85119621bb113b799d2a63ec35f21ab4706b4cbc33a470cba6aed72b1d6"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "3ee612fabe36d66ec76f202643866270cadb94f02b364a96d8266be5f96d898f"
+      "contract_sha256": "12ebff7f9318b70faec4db933e5c7d207a838c631ebc7c2a88bacbd9684d14c4"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "780e6f72858cec6a624652339ca0e2a83002b05493f5a9f8acc94f059b82bb3d"
+      "contract_sha256": "249aba8e1301aaf5d5f82f448e58b20864a83a64f30bbc22de341d288456e304"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "48159c150c6e267a1cb0de81dc246534327ff8e536fe9330bf529389ffb3e7a3"
+      "contract_sha256": "c83bf44c3651a96674c8676458aba638bbff6bf4ed00d942cc0a1d004e316c32"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "24190ab9cebdd9cffa019a0cbd26f6953799a9a2a98fbebf8613187a683a8bea"
+      "contract_sha256": "df1b98157b6e09e554ca3a49164b25cdcb0364cc5b8e51fe5b553653d6bdc26c"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "15e73632154e3f47f32527cfa1c88865a6bdaaf83392b18301dffb2ebcf7ec8d"
+      "contract_sha256": "86c6627e0283fde1786b52f4289b5a43d80c74f6e5cbeeb745ad3f969954ec8c"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "6cfb5dd6518851c9180f9ecae2e10e2dc3d2db9703a5420e9b0e36590ef39427"
+      "contract_sha256": "a0d49f875f5d92df95d34c5e913d17d82a0c268dc00e0404912641bcb63db2b2"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "c1921d1db6a43f598f17cd879f525729a59d863bc255f3dacf64ad9c2479f081"
+      "contract_sha256": "744773bfc420edf2f58f3de1ddaa24bbd67b52a9f671d7236865c6b8c0624398"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "b3babb4a54a28556837ba0cf92209466d97b84f6107561b6a53bbb78b0f3b167"
+      "contract_sha256": "08c8daddab9df2de4a958e2cf8d94afc60bc33b247e254cadb6118a1f0a81a02"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -54,12 +54,36 @@
       "contract_sha256": "4e129fe8c75f427cd03274c21d415ee8137032126a77c2a6d776b66578c6a855"
     },
     {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "contract_sha256": "2f4382f7a4351c89c09510d7122c9897220439bd6292ba7d9ed6d2b972d70db3"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "contract_sha256": "ab6dfd854eab5b8bfad05d739eeed53390e7e45e8c3f6f940a0a0b30e6778896"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "contract_sha256": "65431c581bdf3f7c729d704c9378589e1f5a0ef8eeda46b0ca7c21b780d70ad7"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "contract_sha256": "b0cbd102b4b2d5fa44f06aae8bbee4de26cd8a284d7edd7f39ef93c0e327bde8"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "contract_sha256": "2e446aa9c51c9423b04e72b86dca30337c59d2aacdba3e1b91ab94b276a91a08"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "contract_sha256": "d826ee8f300b943202fc0f56f17abc1f8b2e4ef5f2c909ab357fa49b2a59311c"
+    },
+    {
       "id": "x86-64.shr.m32-cl.unsupported",
       "contract_sha256": "98578df1bd108bcaedc06eb9d93b966889d6e8d6f6804f52248150d3364b74f6"
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "2cfffeaab81e155283b6a7d49df598402b61cbd5a36f35a8f1118606c7ef047e"
+      "contract_sha256": "d8e68d76890bc1b3d9ca3aec190875b428c164d932b366cd0bb682fdcb4b0cc5"
     }
   ],
   "changes": [
@@ -426,77 +450,227 @@
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
       "from_sha256": "a57be6d8c67896954eda19f61215b2513c67eca7e3ee5ea31f68cf17e180edce",
-      "to_sha256": "396e7d3688774f88378cf09158a1e5b2748184730c332845365a8ef0da0b35d9",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
       "from_sha256": "3f356729094ed3f955ef7bc2b5f2c7ce43dcac7ceb7e5f8a997ea426fece75f4",
-      "to_sha256": "d10ee345b4e4c8ab09de77cadd0b60adffbcfac499e6473c605d90d1b533e8e5",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
       "from_sha256": "a54debd39e8c5879cde745f551d25963e90d3331e42ce16a2b046721c65cdd60",
-      "to_sha256": "7aa95a71c5a01605234872c5ba252038074d840a5bb4db71435995bfb6b4a923",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
       "from_sha256": "20f63b8246524b461a4b9d4ec453e12c5bef20662714cd8e6c379e29321565f0",
-      "to_sha256": "3ee612fabe36d66ec76f202643866270cadb94f02b364a96d8266be5f96d898f",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-flag-add",
       "from_sha256": "b41d9346673caa5faee7ca0260340b4e8dcd79e0ff67214e8bcf86ff692734b7",
-      "to_sha256": "780e6f72858cec6a624652339ca0e2a83002b05493f5a9f8acc94f059b82bb3d",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
       "from_sha256": "e71f35da5a3208b366b7147be8c62dece01db47a072141c39693fcb6ab303980",
-      "to_sha256": "48159c150c6e267a1cb0de81dc246534327ff8e536fe9330bf529389ffb3e7a3",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
       "from_sha256": "4a85275fa1d4abece9df59f3df0a806578eb2e1555325d90bafb40f5bca3bd36",
-      "to_sha256": "24190ab9cebdd9cffa019a0cbd26f6953799a9a2a98fbebf8613187a683a8bea",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
       "from_sha256": "1da01b80980f24223c8866162e5dcdd5fae6309740d8c2697f5f9e642bf41013",
-      "to_sha256": "15e73632154e3f47f32527cfa1c88865a6bdaaf83392b18301dffb2ebcf7ec8d",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
       "from_sha256": "fd0501daccc421c714a10997aaa132cc24b57c45fa1cfdf91c4e9343f3606ccb",
-      "to_sha256": "6cfb5dd6518851c9180f9ecae2e10e2dc3d2db9703a5420e9b0e36590ef39427",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
       "from_sha256": "03664dfcffc5de6bb9c1dd504c98e585009ec05bd6e17500d8de011996677899",
-      "to_sha256": "c1921d1db6a43f598f17cd879f525729a59d863bc255f3dacf64ad9c2479f081",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
       "from_sha256": "5a6d7732cc18c99b3cd4f928ac721302d3478a11a04336634e68a94bff3b8ae9",
-      "to_sha256": "b3babb4a54a28556837ba0cf92209466d97b84f6107561b6a53bbb78b0f3b167",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": null,
+      "to_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": null,
+      "to_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": null,
+      "to_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": null,
+      "to_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": null,
+      "to_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": null,
+      "to_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
       "from_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
-      "to_sha256": "2cfffeaab81e155283b6a7d49df598402b61cbd5a36f35a8f1118606c7ef047e",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4",
+      "to_sha256": "26cc2df7755681915a278bf7f0acc87e8b7290a9eeff7f65aa5e8aa4f8d032c7",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be",
+      "to_sha256": "bb41a2963632c13056d2ba1f189889743f5115502a5a55c677d04dc69f8d8db3",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a",
+      "to_sha256": "a03df85119621bb113b799d2a63ec35f21ab4706b4cbc33a470cba6aed72b1d6",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3",
+      "to_sha256": "12ebff7f9318b70faec4db933e5c7d207a838c631ebc7c2a88bacbd9684d14c4",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80",
+      "to_sha256": "249aba8e1301aaf5d5f82f448e58b20864a83a64f30bbc22de341d288456e304",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf",
+      "to_sha256": "c83bf44c3651a96674c8676458aba638bbff6bf4ed00d942cc0a1d004e316c32",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05",
+      "to_sha256": "df1b98157b6e09e554ca3a49164b25cdcb0364cc5b8e51fe5b553653d6bdc26c",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979",
+      "to_sha256": "86c6627e0283fde1786b52f4289b5a43d80c74f6e5cbeeb745ad3f969954ec8c",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2",
+      "to_sha256": "a0d49f875f5d92df95d34c5e913d17d82a0c268dc00e0404912641bcb63db2b2",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169",
+      "to_sha256": "744773bfc420edf2f58f3de1ddaa24bbd67b52a9f671d7236865c6b8c0624398",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b",
+      "to_sha256": "08c8daddab9df2de4a958e2cf8d94afc60bc33b247e254cadb6118a1f0a81a02",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590",
+      "to_sha256": "2f4382f7a4351c89c09510d7122c9897220439bd6292ba7d9ed6d2b972d70db3",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060",
+      "to_sha256": "ab6dfd854eab5b8bfad05d739eeed53390e7e45e8c3f6f940a0a0b30e6778896",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f",
+      "to_sha256": "65431c581bdf3f7c729d704c9378589e1f5a0ef8eeda46b0ca7c21b780d70ad7",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c",
+      "to_sha256": "b0cbd102b4b2d5fa44f06aae8bbee4de26cd8a284d7edd7f39ef93c0e327bde8",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703",
+      "to_sha256": "2e446aa9c51c9423b04e72b86dca30337c59d2aacdba3e1b91ab94b276a91a08",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5",
+      "to_sha256": "d826ee8f300b943202fc0f56f17abc1f8b2e4ef5f2c909ab357fa49b2a59311c",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
+      "to_sha256": "d8e68d76890bc1b3d9ca3aec190875b428c164d932b366cd0bb682fdcb4b0cc5",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
     }
   ],
   "observation_contracts": [
+    {
+      "id": "ordinary.arithmetic.flag_add.exec2b1.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "3b221faab4cb961b8072ca9a0519e29297accf3a0a1fcb114bd1ad3db92aff8b",
+      "active": true
+    },
     {
       "id": "ordinary.arithmetic.flag_add.v1",
       "case": "differential/arithmetic/flag_add",
@@ -530,7 +704,13 @@
     {
       "id": "ordinary.arithmetic.flag_add.v6",
       "case": "differential/arithmetic/flag_add",
-      "contract_sha256": "08220888bef76855176d28290be3c4b7ae73a707b8a73ab6433e136a936ff5db",
+      "contract_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.exec2b1.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "33e64c9c7ed66cd825916e3fa13dea46bd61274caeb1846a61035402bc3c9371",
       "active": true
     },
     {
@@ -548,7 +728,13 @@
     {
       "id": "ordinary.arithmetic.observe_add_byte.v3",
       "case": "differential/arithmetic/observe_add_byte",
-      "contract_sha256": "3871f0d29a9568bfaf61818b25db58b551e3fdda4d31afe648bd3bf4de2224db",
+      "contract_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.exec2b1.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "95af3d9922cb7f6243a8fff87c1a0b95d1cdfcbe76ff212932b7a70360d45fe9",
       "active": true
     },
     {
@@ -566,7 +752,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_ah.v3",
       "case": "differential/arithmetic/observe_mov_ah",
-      "contract_sha256": "52bd2ae3db8b1ec533db87abd0a6b80b64c9ad5c8381c090842fb29dce275f0f",
+      "contract_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.exec2b1.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "6122d46e6252073b2604d042054eff15e5df4b4a50d2fdbedf43560916797d71",
       "active": true
     },
     {
@@ -584,7 +776,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_ax.v3",
       "case": "differential/arithmetic/observe_mov_ax",
-      "contract_sha256": "5debc80e69dee601ad20b1a78fb6c6fe6e99a148986a8ef46c5b85b8da5aed6f",
+      "contract_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.exec2b1.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "7ca9db00af3715f4aca9230faec75c197b800507bcc42a7e70f6136dcc0dd632",
       "active": true
     },
     {
@@ -602,7 +800,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_eax.v3",
       "case": "differential/arithmetic/observe_mov_eax",
-      "contract_sha256": "5a2b2ddf52b6e7850fc722acd19b5e23a6a145cd2e3aa7db149f8a708e7cb745",
+      "contract_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.exec2b1.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "d7268e42d56bc1bc5e10370c2c10f83af4efebfb33c0fa9e68889fb7ca881362",
       "active": true
     },
     {
@@ -620,7 +824,85 @@
     {
       "id": "ordinary.arithmetic.observe_shr_dword.v3",
       "case": "differential/arithmetic/observe_shr_dword",
-      "contract_sha256": "1aeb7b0dd72eab0f6d9ced407ff6eeb6c2ee06a7bd17f8a0de67cf94f1be3db0",
+      "contract_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "1c17c218c071fa6292714e90dc5f56982006ff254a3d4101597c862e3c296865",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "fbdbc0006b59005719d0051f110d0598b567540b594d631c90e6753a40aba221",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "b99a5864a0d611dee5646db5837f9f2713b0c7959e7c31f0ff52f89f603e35b9",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "79f6e99fee90c5d43e85d48789f80d690a91e4bf2cc3c79aa1b972dd870432ab",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "eab896cc54037bbf79878136a170c490724335f32def59bdb9b527c7f699ddf5",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.exec2b1.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "5530e5a9f3185e1c16a240b1d9f422ebf5a0ffcfb2ea038371f76d5713d58827",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.exec2b1.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "fd5d2f3b3f8ac1e71e2fe97168366279904810478df7d830ff3a041a38dd02b0",
       "active": true
     },
     {
@@ -656,8 +938,8 @@
     {
       "id": "ordinary.arithmetic.shift_dword.v6",
       "case": "differential/arithmetic/shift_dword",
-      "contract_sha256": "2047011e1f9531725b88ea0eb7a1ce8142ab1c83a566286f8fb3e93944a91083",
-      "active": true
+      "contract_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "active": false
     }
   ],
   "observation_changes": [
@@ -898,56 +1180,208 @@
       "from_id": "ordinary.arithmetic.flag_add.v5",
       "from_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
       "to_id": "ordinary.arithmetic.flag_add.v6",
-      "to_sha256": "08220888bef76855176d28290be3c4b7ae73a707b8a73ab6433e136a936ff5db",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_add_byte",
       "from_id": "ordinary.arithmetic.observe_add_byte.v2",
       "from_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
       "to_id": "ordinary.arithmetic.observe_add_byte.v3",
-      "to_sha256": "3871f0d29a9568bfaf61818b25db58b551e3fdda4d31afe648bd3bf4de2224db",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_mov_ah",
       "from_id": "ordinary.arithmetic.observe_mov_ah.v2",
       "from_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
       "to_id": "ordinary.arithmetic.observe_mov_ah.v3",
-      "to_sha256": "52bd2ae3db8b1ec533db87abd0a6b80b64c9ad5c8381c090842fb29dce275f0f",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_mov_ax",
       "from_id": "ordinary.arithmetic.observe_mov_ax.v2",
       "from_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
       "to_id": "ordinary.arithmetic.observe_mov_ax.v3",
-      "to_sha256": "5debc80e69dee601ad20b1a78fb6c6fe6e99a148986a8ef46c5b85b8da5aed6f",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_mov_eax",
       "from_id": "ordinary.arithmetic.observe_mov_eax.v2",
       "from_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
       "to_id": "ordinary.arithmetic.observe_mov_eax.v3",
-      "to_sha256": "5a2b2ddf52b6e7850fc722acd19b5e23a6a145cd2e3aa7db149f8a708e7cb745",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_shr_dword",
       "from_id": "ordinary.arithmetic.observe_shr_dword.v2",
       "from_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
       "to_id": "ordinary.arithmetic.observe_shr_dword.v3",
-      "to_sha256": "1aeb7b0dd72eab0f6d9ced407ff6eeb6c2ee06a7bd17f8a0de67cf94f1be3db0",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/shift_dword",
       "from_id": "ordinary.arithmetic.shift_dword.v5",
       "from_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
       "to_id": "ordinary.arithmetic.shift_dword.v6",
-      "to_sha256": "2047011e1f9531725b88ea0eb7a1ce8142ab1c83a566286f8fb3e93944a91083",
-      "reason": "EXEC.2b test_registration: tests/CMakeLists.txt adds runtime_retirement.cpp to the existing runtime_process_admission executable and registers the execution_observation CTest. The ordinary arithmetic fixture targets, inputs, expected values, observation implementation, comparison policy and execution configurations are unchanged. Only this shared build-file source identity changes; this successor records explicit reassessment for review, not fresh execution evidence."
+      "to_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_alias.v1",
+      "to_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "to_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "to_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_shift.v1",
+      "to_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_join.v1",
+      "to_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_stack.v1",
+      "to_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v6",
+      "from_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "to_id": "ordinary.arithmetic.flag_add.exec2b1.v1",
+      "to_sha256": "3b221faab4cb961b8072ca9a0519e29297accf3a0a1fcb114bd1ad3db92aff8b",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v3",
+      "from_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "to_id": "ordinary.arithmetic.observe_add_byte.exec2b1.v1",
+      "to_sha256": "33e64c9c7ed66cd825916e3fa13dea46bd61274caeb1846a61035402bc3c9371",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "from_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.exec2b1.v1",
+      "to_sha256": "95af3d9922cb7f6243a8fff87c1a0b95d1cdfcbe76ff212932b7a70360d45fe9",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "from_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.exec2b1.v1",
+      "to_sha256": "6122d46e6252073b2604d042054eff15e5df4b4a50d2fdbedf43560916797d71",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "from_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.exec2b1.v1",
+      "to_sha256": "7ca9db00af3715f4aca9230faec75c197b800507bcc42a7e70f6136dcc0dd632",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "from_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.exec2b1.v1",
+      "to_sha256": "d7268e42d56bc1bc5e10370c2c10f83af4efebfb33c0fa9e68889fb7ca881362",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v6",
+      "from_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "to_id": "ordinary.arithmetic.shift_dword.exec2b1.v1",
+      "to_sha256": "fd5d2f3b3f8ac1e71e2fe97168366279904810478df7d830ff3a041a38dd02b0",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.v1",
+      "from_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "to_id": "ordinary.arithmetic.sequence_alias.exec2b1.v1",
+      "to_sha256": "1c17c218c071fa6292714e90dc5f56982006ff254a3d4101597c862e3c296865",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "from_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.exec2b1.v1",
+      "to_sha256": "fbdbc0006b59005719d0051f110d0598b567540b594d631c90e6753a40aba221",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "from_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.exec2b1.v1",
+      "to_sha256": "b99a5864a0d611dee5646db5837f9f2713b0c7959e7c31f0ff52f89f603e35b9",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.v1",
+      "from_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "to_id": "ordinary.arithmetic.sequence_shift.exec2b1.v1",
+      "to_sha256": "eab896cc54037bbf79878136a170c490724335f32def59bdb9b527c7f699ddf5",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.v1",
+      "from_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "to_id": "ordinary.arithmetic.sequence_join.exec2b1.v1",
+      "to_sha256": "79f6e99fee90c5d43e85d48789f80d690a91e4bf2cc3c79aa1b972dd870432ab",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.v1",
+      "from_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "to_id": "ordinary.arithmetic.sequence_stack.exec2b1.v1",
+      "to_sha256": "5530e5a9f3185e1c16a240b1d9f422ebf5a0ffcfb2ea038371f76d5713d58827",
+      "reason": "EXEC.2b.1 integration reassessment: retain current-main CPU.3d contracts unchanged and add track-scoped successors for the merged tests/CMakeLists.txt, which also registers the existing EXEC.2b runtime-retirement source and portable observer test. Ordinary fixture semantics, observations, expected values, comparison policies, requirements and configurations are unchanged relative to current main. The seven same-name but different-byte contracts from reviewed PR head 8defef4 are retained byte-for-byte in exec2b1-reviewed-contracts.zip with their original revision and digests; they are not silently substituted for main contracts or relabeled as new execution evidence."
     }
   ]
 }

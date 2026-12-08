@@ -674,6 +674,27 @@ class CoverageTests(ArtifactSetup):
         row = next(r for r in report["cases"] if r["config"] == "release" and r["fixture_id"] == name)
         self.assertIn("o2: variant identity", row["reason"])
 
+    def test_baseline_record_cannot_replace_o2_execution_evidence(self):
+        """Matching scalar outputs do not discharge the separate O2 obligation."""
+        folder = self.output / "release" / self.case["fixture_id"]
+        original = diff.read_json(folder / "result.json")
+        for relabel in (False, True):
+            with self.subTest(relabel=relabel):
+                record = copy.deepcopy(original)
+                record["variants"]["o2"] = copy.deepcopy(record["variants"]["baseline"])
+                if relabel:
+                    record["variants"]["o2"]["variant"] = "o2"
+                diff.write_json(folder / "result.json", record)
+                report = self.report()
+                self.assertEqual(report["gate"], "failed")
+                row = next(r for r in report["cases"] if r["config"] == "release"
+                           and r["fixture_id"] == self.case["fixture_id"])
+                reason = "compiler input IR digest mismatch" if relabel else "variant identity"
+                self.assertIn("o2: " + reason, row["reason"])
+
+        diff.write_json(folder / "result.json", original)
+        self.assertEqual(self.report()["gate"], "passed")
+
     def test_missing_or_changed_ir(self):
         work = self.output / "release" / self.case["fixture_id"]
         for path, variants in ((work / diff.CANONICAL_IR, diff.VARIANTS),
@@ -1100,6 +1121,33 @@ class HostedQualificationAcceptanceTests(unittest.TestCase):
         self.assertEqual(ordinary["qualification_acceptance"]["status"], "failed")
         self.assertEqual(len(report["acceptance"]["failures"]), 1)
         self.assertIn("differential-observe-mov-ax", report["acceptance"]["failures"][0])
+
+    def test_sequence_named_claims_keep_baseline_o2_and_reference_obligations_separate(self):
+        names = ["x86-64.sequence.differential-sequence-" + suffix
+                 for suffix in ("alias", "carry-borrow", "flag-preserve", "shift", "join", "stack")]
+        result, ordinary, report, _ = self.invoke(names)
+        self.assertEqual(result, 0)
+        self.assertEqual(ordinary["qualification_acceptance"]["status"], "passed")
+        self.assertEqual(len(report["acceptance"]["claims"]), 6)
+        self.assertTrue(all(row["kind"] == "sequence" and row["status"] == "qualified"
+                            for row in report["acceptance"]["claims"]))
+
+        for build in ("debug", "release"):
+            for variant in ("baseline", "o2", "wine"):
+                key = f"differential-{build}-{variant}"
+
+                def remove_required(cases):
+                    cases["differential/arithmetic/sequence_shift"]["configurations"].pop(key)
+
+                with self.subTest(missing=key):
+                    result, ordinary, report, _ = self.invoke(names, mutate_cases=remove_required)
+                    self.assertEqual(result, 1)
+                    self.assertEqual(ordinary["ordinary_gate"], "passed")
+                    self.assertEqual(ordinary["qualification_acceptance"]["status"], "failed")
+                    self.assertEqual(len(report["acceptance"]["failures"]), 1)
+                    self.assertIn("differential-sequence-shift", report["acceptance"]["failures"][0])
+                    other = [row for row in report["acceptance"]["claims"] if row["id"] != names[3]]
+                    self.assertTrue(all(row["status"] == "qualified" for row in other))
 
     def test_unknown_and_unsupported_selections_are_never_omitted(self):
         names = [self.CLAIMS[0], "synthetic-test-only.unknown", "x86-64.shr.m32-cl.unsupported"]

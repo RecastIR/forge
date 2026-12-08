@@ -87,6 +87,18 @@ ORDINARY_OBSERVATIONS = {
                                   "alias32-source-preservation", "alias32-r8-preservation", "alias32-preserved-arithmetic-flags"),
     "arithmetic/observe_shr_dword": ("shr-result32", "shr-flags-four", "shr-parent-register",
                                     "shr-count-preservation", "shr-r8-preservation"),
+    "arithmetic/sequence_alias": ("sequence-alias-composed-parent", "sequence-alias-source-preservation",
+                                   "sequence-alias-later-dword-replacement", "sequence-alias-word-flags-six"),
+    "arithmetic/sequence_carry_borrow": ("sequence-add-low-result", "sequence-adc-high-result",
+                                          "sequence-sub-low-result", "sequence-sbb-high-result"),
+    "arithmetic/sequence_flag_preserve": ("sequence-cmp-setb-parent", "sequence-cmp-source-preservation",
+                                          "sequence-cmp-cmovb-result", "sequence-cmp-jb-result"),
+    "arithmetic/sequence_shift": ("sequence-shr-parent", "sequence-shr-cmovz-result",
+                                   "sequence-shr-adc-result", "sequence-shr-flags-four"),
+    "arithmetic/sequence_join": ("sequence-join-merged-parent", "sequence-join-adc-result",
+                                  "sequence-join-source-preservation", "sequence-join-adc-flags-six"),
+    "arithmetic/sequence_stack": ("sequence-stack-call-readback", "sequence-stack-adjacent-slot",
+                                   "sequence-stack-adc-result", "sequence-stack-adc-flags-six"),
 }
 ORDINARY_LIMITATIONS = {
     "arithmetic/flag_add": "The ADD destination byte is not returned.",
@@ -96,6 +108,12 @@ ORDINARY_LIMITATIONS = {
     "arithmetic/observe_mov_ax": "Only AX <- DX, complete RAX, RDX source, initialized R8 and six incoming arithmetic flags are projected.",
     "arithmetic/observe_mov_eax": "Only EAX <- EDX, complete RAX, RDX source, initialized R8 and six incoming arithmetic flags are projected.",
     "arithmetic/observe_shr_dword": "Only SHR EAX,CL, complete RAX, RCX count source, initialized R8 and CF/PF/ZF/SF are projected; AF/OF remain unobserved.",
+    "arithmetic/sequence_alias": "Only the mixed-width composed parent, preserved source, later dword replacement and six ADD AX,1 flags are projected; no independent instruction certification.",
+    "arithmetic/sequence_carry_borrow": "Only the low/high ADD/ADC and SUB/SBB results observe carry and borrow transfer; final arithmetic flags and other state are not claimed.",
+    "arithmetic/sequence_flag_preserve": "Only CMP carry conveyed through MOV/LEA to SETB, CMOVB and JB, plus the named source, is observed; other flags and condition codes are outside scope.",
+    "arithmetic/sequence_shift": "Only the SHR parent, CMOVZ/ADC downstream effects and CF/PF/ZF/SF are projected; dynamic AF/OF and broader register preservation remain unobserved.",
+    "arithmetic/sequence_join": "Only the selected predecessor parent, downstream ADC result/flags and named source are projected; no general CFG or complete-state certificate.",
+    "arithmetic/sequence_stack": "Only the overlapping private-slot readback through the supported internal helper, one adjacent slot and CF-dependent ADC result/flags are projected; no physical-store, complete memory-event, fault or general call-state claim.",
 }
 ORDINARY_POLICY = "exact-exit-stdout-stderr; no normalization"
 PILOT_POLICY = "exact-u64-and-complete-stream; no result masks"

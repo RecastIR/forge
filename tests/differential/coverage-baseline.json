@@ -690,6 +690,66 @@
       "id": "arithmetic/observe_shr_dword",
       "config": "release",
       "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_alias",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_alias",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_carry_borrow",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_carry_borrow",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_flag_preserve",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_flag_preserve",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_shift",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_shift",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_join",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_join",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_stack",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/sequence_stack",
+      "config": "release",
+      "target": "macos-arm64"
     }
   ]
 }
