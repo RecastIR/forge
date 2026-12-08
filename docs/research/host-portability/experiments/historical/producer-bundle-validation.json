@@ -1,0 +1,203 @@
+{
+  "schema": "forge.host0.producer-bundle-validation.v1",
+  "recorded_utc": "2026-12-08T15:35:35.854405+00:00",
+  "scope": "Historical producer availability and unchanged receipt replay after importing a bundle into baseline-only history",
+  "baseline": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+  "producer": "1f2f0c7910e61b584a26c38791688e0b7ec7b20a",
+  "bundle": {
+    "path": "docs/research/host-portability/experiments/historical/producer.bundle",
+    "sha256": "e15e2195ac11cccf17c2ed43e01650ae62b9db5cf212d982321ad66b05a67335",
+    "bytes": 10780,
+    "advertised_ref": "refs/host0/producer",
+    "prerequisites": [
+      "20b0d8d984ec8a35e253c034d59194d252bf93bb"
+    ]
+  },
+  "validator_sha256": "85e2f08946b4f5c82faea2a9d70e7eb6fe754e01cb51fece3d5cd211a96e6b79",
+  "capture_receipt_sha256": "45858723b2c1360ed8ff91386968f4e83d8a4493a12bd3aa625f03b57abc7288",
+  "baseline_store_has_no_alternates": true,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "--quiet",
+        "--bare",
+        "/tmp/host0-bundle-mlfoh0pw/history.git"
+      ],
+      "cwd": "/workspace/scratch/7db00ffaf469/forge",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.003707863000272482,
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/tmp/host0-bundle-mlfoh0pw/history.git",
+        "fetch",
+        "--quiet",
+        "--no-tags",
+        "--depth=1",
+        "/workspace/scratch/7db00ffaf469/forge",
+        "20b0d8d984ec8a35e253c034d59194d252bf93bb:refs/heads/baseline"
+      ],
+      "cwd": "/workspace/scratch/7db00ffaf469/forge",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.34285151900076016,
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/tmp/host0-bundle-mlfoh0pw/history.git",
+        "cat-file",
+        "-e",
+        "20b0d8d984ec8a35e253c034d59194d252bf93bb^{commit}"
+      ],
+      "cwd": "/workspace/scratch/7db00ffaf469/forge",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.005450659999951313,
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/tmp/host0-bundle-mlfoh0pw/history.git",
+        "cat-file",
+        "-e",
+        "1f2f0c7910e61b584a26c38791688e0b7ec7b20a^{commit}"
+      ],
+      "cwd": "/workspace/scratch/7db00ffaf469/forge",
+      "timeout_seconds": 45,
+      "exit_code": 128,
+      "stdout": "",
+      "stderr": "fatal: Not a valid object name 1f2f0c7910e61b584a26c38791688e0b7ec7b20a^{commit}\n",
+      "elapsed_seconds": 0.001695611999821267,
+      "expected_exit_codes": [
+        128
+      ]
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/tmp/host0-bundle-mlfoh0pw/history.git",
+        "bundle",
+        "verify",
+        "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/historical/producer.bundle"
+      ],
+      "cwd": "/workspace/scratch/7db00ffaf469/forge",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "stdout": "The bundle contains this ref:\n1f2f0c7910e61b584a26c38791688e0b7ec7b20a refs/host0/producer\nThe bundle requires this ref:\n20b0d8d984ec8a35e253c034d59194d252bf93bb \nThe bundle uses this hash algorithm: sha1\n",
+      "stderr": "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/historical/producer.bundle is okay\n",
+      "elapsed_seconds": 0.005119774999911897,
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/tmp/host0-bundle-mlfoh0pw/history.git",
+        "fetch",
+        "--quiet",
+        "--no-tags",
+        "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/historical/producer.bundle",
+        "refs/host0/producer:refs/host0/producer"
+      ],
+      "cwd": "/workspace/scratch/7db00ffaf469/forge",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.011376283000572585,
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/tmp/host0-bundle-mlfoh0pw/history.git",
+        "cat-file",
+        "-e",
+        "1f2f0c7910e61b584a26c38791688e0b7ec7b20a^{commit}"
+      ],
+      "cwd": "/workspace/scratch/7db00ffaf469/forge",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0016616120001344825,
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/tmp/host0-bundle-mlfoh0pw/history.git",
+        "rev-list",
+        "--count",
+        "1f2f0c7910e61b584a26c38791688e0b7ec7b20a",
+        "^20b0d8d984ec8a35e253c034d59194d252bf93bb"
+      ],
+      "cwd": "/workspace/scratch/7db00ffaf469/forge",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "stdout": "1\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0017851339998742333,
+      "expected_exit_codes": [
+        0
+      ]
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/validate.py",
+        "--producer",
+        "1f2f0c7910e61b584a26c38791688e0b7ec7b20a",
+        "--capture",
+        "/workspace/scratch/7db00ffaf469/forge/docs/research/host-portability/experiments/evidence/linux-llvm19-attempt1",
+        "--history",
+        "/tmp/host0-bundle-mlfoh0pw/history.git"
+      ],
+      "cwd": "/workspace/scratch/7db00ffaf469/forge",
+      "timeout_seconds": 45,
+      "exit_code": 0,
+      "stdout": "{\n  \"integrity\": \"valid\",\n  \"producer\": \"1f2f0c7910e61b584a26c38791688e0b7ec7b20a\",\n  \"cross_compiled\": [\n    \"E1.windows-x64\",\n    \"E1.darwin-arm64\"\n  ],\n  \"failed\": [],\n  \"not_run\": [\n    \"E2.windows-executable\",\n    \"E3.windows-memory\",\n    \"E4.windows-abi-native\",\n    \"E5.three-path-differential\"\n  ],\n  \"native_target_qualified\": false,\n  \"forge_integration_qualified\": false\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.11559353599932365,
+      "expected_exit_codes": [
+        0
+      ]
+    }
+  ],
+  "result": "passed",
+  "native_target_qualified": false,
+  "forge_integration_qualified": false
+}
