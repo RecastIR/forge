@@ -217,6 +217,12 @@ def inspect_result(row, case, record, entry, folder, wanted, run_id, expected_fo
         require(record["status"] == "passed" and all(stages[s] == "passed" for s in diff.NATIVE_STAGES)
                 and not record.get("failure_categories"), "fixture result disagrees with variant evidence")
         row["status"] = "passed"
+        row["variant_artifacts"] = {
+            variant: {"canonical_ir_sha256": canonical_digest,
+                      "compiler_ir_sha256": variants[variant]["compiler_ir_sha256"]}
+            for variant in diff.VARIANTS}
+        row["validated_result_sha256"] = diff.sha256(
+            json.dumps(record, sort_keys=True, separators=(",", ":")).encode())
 
 
 def aggregate(run_id, revision, jobs, *, suite_root=diff.SUITE, binaries=diff.BINARIES,
@@ -558,6 +564,8 @@ def main():
     parser.add_argument("--jobs", help="JSON GitHub needs context for all required CI jobs")
     parser.add_argument("--local-jobs", nargs=3, choices=("success", "failure", "skipped"))
     parser.add_argument("--comparison", choices=("success", "failure"), default="success")
+    parser.add_argument("--qualification-report", type=Path,
+                        help="emit bounded ordinary qualification from fresh hosted owner validation")
     args = parser.parse_args()
     run_id = os.environ["FORGE_TEST_RUN_ID"]
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=diff.SUITE, text=True).strip()
@@ -571,6 +579,28 @@ def main():
     report["environment"] = "github-actions" if args.jobs is not None else "local"
     folder = diff.BUILD / "differential/coverage"
     folder.mkdir(parents=True, exist_ok=True)
+    if args.qualification_report is not None:
+        try:
+            require(args.jobs is not None, "--qualification-report requires fresh --jobs hosted validation")
+            require(args.qualification_report.resolve() != (folder / "coverage.json").resolve(),
+                    "instruction qualification report must be separate from coverage.json")
+            from qualification import ASSOCIATIONS, BASELINE, evaluate, read_json as read_qualification
+            from qualification_evidence import CONFIGURATIONS, load_hosted_cases
+            cases, metadata = load_hosted_cases(report)
+            qualification = evaluate(read_qualification(ASSOCIATIONS), cases, CONFIGURATIONS,
+                                     read_qualification(BASELINE))
+            qualification.update(mode="hosted-ordinary", evidence=metadata)
+        except (ValueError, OSError, KeyError, TypeError, LookupError, subprocess.SubprocessError) as error:
+            report["errors"].append(f"instruction qualification: {error}")
+            report["gate"] = "failed"
+            qualification = {"schema": "forge.instruction-qualification.v1", "mode": "hosted-ordinary",
+                             "validation_failures": [str(error)], "forms": []}
+        try:
+            args.qualification_report.parent.mkdir(parents=True, exist_ok=True)
+            diff.write_json(args.qualification_report, qualification)
+        except OSError as error:
+            report["errors"].append(f"instruction qualification report publication: {error}")
+            report["gate"] = "failed"
     diff.write_json(folder / "coverage.json", report)
     summary = markdown(report)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

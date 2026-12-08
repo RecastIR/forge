@@ -95,6 +95,35 @@ make test CONFIG=Debug BUILD_TESTING=ON CTEST_ARGS='-R "^(cli|lift_command)$$"'
 3. Trace each borrowed value back to its owner. Both the section and bytes returned by `ParsedImage::mapRva` borrow the image. Pass the image down while those views are in use. Reopening its path could read a replacement file. Reuse the parsed image and make the borrow explicit before considering shared ownership. Follow the [C++ style guide](cpp-style.md) and its [ownership and borrowed storage rules](cpp-style.md#ownership-and-borrowed-storage).
 4. Test the rule at the lowest level that can observe it. Add a contract or CLI test when data, errors, or side effects cross a boundary. For new lifting behavior, compare defined guest results against an independent reference. Preserve negative cases and enabled comparisons. An enabled case that starts returning “unsupported” is a regression. [Test layers](../AGENTS.md#test-layers) and [differential coverage rules](../tests/differential/README.md#regression-ci-and-local-reproduction)
 
+### Adding or changing instruction support
+
+The [instruction qualification contract](instruction-qualification.md) adopts
+CPU-QD1–CPU-QD12 and makes **CPU-D9** a development acceptance requirement. For a
+new or materially expanded instruction form, identify the exact encoding/width,
+admission conditions, architectural obligations, associated case observations,
+required execution configurations and independent references. Supply the actual
+applicable evidence and retain unsupported neighboring forms. A semantic change
+to an existing instruction must identify the affected existing obligations.
+[Required PR record](instruction-qualification.md#cpu-d9-instruction-support-pr-acceptance-gate)
+
+Implementation and LLVM verification alone do not establish semantic support.
+Reuse existing evidence when its form scope, observations, producer, comparison
+policy and configurations apply. Missing required evidence blocks that expansion;
+experimental paths remain explicitly isolated. Existing qualification debt stays
+visible without freezing unrelated work. Keep direct ISA-specific LLVM lowering,
+current execution ownership and the production selectors as the admission
+authority.
+
+Use the narrow companion to existing test manifests for form/obligation/case
+associations. Case definitions continue to own inputs and expected values;
+receipts own outcomes. Qualification status is derived. Changes to reviewed
+obligations, required configurations, references or comparison policies need an
+explicit contract diff and maintainer review. Structural validation checks these
+relationships; reviewers still assess completeness of the obligations, truthful
+scope, evidence sharing and architecturally valid exclusions.
+[Association ownership](instruction-qualification.md#association-model-and-ownership)
+· [Coverage protection](instruction-qualification.md#coverage-changes-and-execution-policy)
+
 ## When to introduce a component
 
 Extract a component when the change introduces a distinct responsibility or resource lifetime. For a new component or meaningful cross-stage change, a short note in the change description is enough. Small edits can follow the existing contract directly.
@@ -133,6 +162,12 @@ Keep helpers with the responsibility they serve. A long file or a new directory 
 Forge supports register-pair `IMUL`. Suppose we wanted to lift `imul rdx, rcx, -3` (Intel syntax). LLVM decodes it as `IMUL64rri8`. Today `x86::integerInstruction` excludes immediate multiply. Merely accepting the suffix would send it through a path in `Translator::integer` that reads the old destination. With RCX = 4 and RDX = 7, that would give −21. The guest result is −12. [Form recognition](../compiler/src/lift/integer.cpp) and [operand lowering](../compiler/src/lift/lift.cpp)
 
 The extension would read RCX and the signed immediate, reuse `IntegerSemantics::arithmetic` for the product and its carry and overflow flags, and write RDX. Instruction bytes would still borrow the analyzed image. A unit test could check form recognition, and a negative lift test should still get `LIFT_UNSUPPORTED_INSTRUCTION` for the neighboring memory form `IMUL64rmi8`. A differential fixture modeled on `multiply_flags` would use distinct register values and expose the product and defined flags. Compare baseline and optimized native runs with Wine for ordinary and overflowing inputs. [Integer unit tests](../tests/unit/integer.cpp) and [assembly fixtures](../tests/differential/fixtures/arithmetic/integer_cases.S)
+
+Under CPU-D9, that PR would also declare the immediate form's preservation and
+sign-extension obligations, associate each required observation/configuration with
+applicable evidence, and leave unobserved effects visibly incomplete. Merely
+reaching the new lowering branch or passing the selected arithmetic projection
+would not establish the entire form's qualification.
 
 ### Why publication warrants a component (implemented)
 
