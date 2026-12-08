@@ -3,7 +3,7 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "2b62ff3efcaaa2479150c33c569b385d7234abee1192daff4bcfc276ea3d6a3e"
+      "contract_sha256": "4d3f5d09d8d59c438e52fcecebd729d0291b3875c8d1656eab54fca1955d6e59"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
@@ -19,11 +19,11 @@
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "b4b9d15814ee94cab0e37c09250091f129ac5ec0ae63b8de369783cec306c54d"
+      "contract_sha256": "61e1cef7fdde5de0b331305bdfbe4fffa3b9b797a6c7020db75886c327f166bd"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "d209b7f1247a0219bf33cb0c1b60ed49ce3ffad98597d7cc1cfac5ac101d5d79"
+      "contract_sha256": "8b9940742da9e6352c335c263f64184809f706be8ac958e735c917a13fe52c73"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -39,7 +39,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b"
+      "contract_sha256": "3a41d3ac538b474fedaeae175a18c9b301b716794eb7e181161aae356ce4e578"
     }
   ],
   "changes": [
@@ -186,6 +186,30 @@
       "from_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2",
       "to_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b",
       "reason": "Net change from the main-branch contract: rebinds the existing ordinary observation association to its current successor contract; no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "2b62ff3efcaaa2479150c33c569b385d7234abee1192daff4bcfc276ea3d6a3e",
+      "to_sha256": "4d3f5d09d8d59c438e52fcecebd729d0291b3875c8d1656eab54fca1955d6e59",
+      "reason": "Rebinds the ordinary observation association from the v4 to the v5 contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "b4b9d15814ee94cab0e37c09250091f129ac5ec0ae63b8de369783cec306c54d",
+      "to_sha256": "61e1cef7fdde5de0b331305bdfbe4fffa3b9b797a6c7020db75886c327f166bd",
+      "reason": "Rebinds the ordinary observation association from the v4 to the v5 contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "d209b7f1247a0219bf33cb0c1b60ed49ce3ffad98597d7cc1cfac5ac101d5d79",
+      "to_sha256": "8b9940742da9e6352c335c263f64184809f706be8ac958e735c917a13fe52c73",
+      "reason": "Rebinds the ordinary observation association from the v4 to the v5 contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "4baf7bfb911acc4e2ac60b0c24415974fd319cb078059115de5c640657a4ce9b",
+      "to_sha256": "3a41d3ac538b474fedaeae175a18c9b301b716794eb7e181161aae356ce4e578",
+      "reason": "Rebinds the ordinary observation association from the v4 to the v5 contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
     }
   ],
   "observation_contracts": [
@@ -211,6 +235,12 @@
       "id": "ordinary.arithmetic.flag_add.v4",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "8036cd200f80d5fefa67532cba5cccb627262983d7e9dac5e48d168cf65fe5e8",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v5",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "46fe9225098df1f659b85d94b5c3731b15f76d6b87c70d01f3d416a27aa5c4c7",
       "active": true
     },
     {
@@ -235,6 +265,12 @@
       "id": "ordinary.arithmetic.shift_dword.v4",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v5",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "78b2b261523601317de25d079723990790b4af922ef3a5bac74d50ae7be7e7f6",
       "active": true
     }
   ],
@@ -334,6 +370,22 @@
       "to_id": "ordinary.arithmetic.shift_dword.v4",
       "to_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
       "reason": "Net change from the main-branch contract: CI.4 and CI.4a rebind the ordinary observation association, and the reference-process exit fix then registers the reference_process_exit guard test in tests/CMakeLists.txt and adds the process-exit entry decoder to tests/integration/pe_layout.py. The arithmetic fixtures, manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v4",
+      "from_sha256": "8036cd200f80d5fefa67532cba5cccb627262983d7e9dac5e48d168cf65fe5e8",
+      "to_id": "ordinary.arithmetic.flag_add.v5",
+      "to_sha256": "46fe9225098df1f659b85d94b5c3731b15f76d6b87c70d01f3d416a27aa5c4c7",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v4",
+      "from_sha256": "e29d28ac390907af0060d7e1358096864abc8db81fb3294cc1ad67154ea0a0e1",
+      "to_id": "ordinary.arithmetic.shift_dword.v5",
+      "to_sha256": "78b2b261523601317de25d079723990790b4af922ef3a5bac74d50ae7be7e7f6",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
     }
   ]
 }
