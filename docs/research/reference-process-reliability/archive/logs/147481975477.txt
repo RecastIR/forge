@@ -1,0 +1,49 @@
+﻿2026-12-08T13:12:55.7979292Z Current runner version: '2.338.2'
+2026-12-08T13:12:55.7999015Z ##[group]Runner Image Provisioner
+2026-12-08T13:12:55.7999609Z Hosted Compute Agent
+2026-12-08T13:12:55.8000009Z Version: 20261111.635
+2026-12-08T13:12:55.8000475Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T13:12:55.8001001Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T13:12:55.8001473Z Worker ID: {a40d8af0-42bb-4958-b04e-544cc2845983}
+2026-12-08T13:12:55.8001980Z Region: westus2
+2026-12-08T13:12:55.8002366Z Cloud: Azure
+2026-12-08T13:12:55.8002744Z ##[endgroup]
+2026-12-08T13:12:55.8003653Z ##[group]Operating System
+2026-12-08T13:12:55.8004127Z Microsoft Windows Server 2022
+2026-12-08T13:12:55.8004564Z 10.0.20348
+2026-12-08T13:12:55.8004923Z Datacenter
+2026-12-08T13:12:55.8005280Z ##[endgroup]
+2026-12-08T13:12:55.8005651Z ##[group]Runner Image
+2026-12-08T13:12:55.8006047Z Image: windows-2022
+2026-12-08T13:12:55.8006447Z Version: 20261129.381.1
+2026-12-08T13:12:55.8007465Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T13:12:55.8008624Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T13:12:55.8009658Z ##[endgroup]
+[forge-excerpt: 300 lines omitted]
+2026-12-08T13:13:18.4069939Z   BASELINE_REVISION: 4726d08f9c27431ac1067423f9a8346ac30bc6c6
+2026-12-08T13:13:18.4070198Z   ISOLATED_SECONDS: 600
+2026-12-08T13:13:18.4070383Z   PUSH_ARMS: windows-isolated
+2026-12-08T13:13:18.4070669Z   FORGE_LIFECYCLE_EVIDENCE: D:\a\forge\forge/evidence/lifecycle
+2026-12-08T13:13:18.4070970Z   FORGE_LIFECYCLE_DUMPS: D:\a\forge\forge/evidence/dumps
+2026-12-08T13:13:18.4071224Z   FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: 30
+2026-12-08T13:13:18.4071428Z ##[endgroup]
+2026-12-08T13:14:55.7342400Z retained forge.reference-lifecycle.v1 for executable-dynamic-tls: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:14:55.7350177Z {"label": "dynamic-tls", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.047}
+2026-12-08T13:15:50.5813218Z retained forge.reference-lifecycle.v1 for crt-stream-reference: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:15:50.5821324Z {"label": "stream-11-pipe", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.031}
+2026-12-08T13:17:05.7807587Z retained forge.reference-lifecycle.v1 for crt-stream-reference: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:17:05.7816045Z {"label": "stream-47-pipe", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.032}
+2026-12-08T13:17:06.8395402Z {"label": "stream-11-pipe", "outcome": "completed", "seconds": 1.015, "status": 42, "streams": "6621f9edb0cd025f1f673449cf0ec963858ea4be038ca93f4fac7cd5cd1bde3a"}
+2026-12-08T13:18:05.7939530Z retained forge.reference-lifecycle.v1 for crt-amsg-marker-control: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:18:05.7949442Z {"label": "amsg-marker-control", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.031}
+2026-12-08T13:19:07.0037475Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:19:07.0045293Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.046}
+2026-12-08T13:19:41.1066457Z {"label": "dynamic-tls", "outcome": "completed", "seconds": 1.016, "status": 42, "streams": "af1ec24c24d2935fadeba7cc8d7ffb2d5c9a5c492b2f5839321c11833455a84e"}
+2026-12-08T13:24:10.3398184Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T13:24:10.3405962Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 52.031}
+2026-12-08T13:24:10.5691520Z {"arm": "windows-isolated", "variant": "instrumented-vm3", "launches": 89240, "failures": 6, "unstable_labels": []}
+2026-12-08T13:24:10.5917807Z ##[error]Process completed with exit code 1.
+2026-12-08T13:24:10.6046067Z ##[group]Run $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+2026-12-08T13:24:10.6046718Z [36;1m$cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'[0m
+2026-12-08T13:24:10.6047234Z [36;1mif (-not (Test-Path $cdb)) { Write-Output 'cdb is not installed; locations stay unresolved'; exit 0 }[0m
+[forge-excerpt: 86 lines omitted]

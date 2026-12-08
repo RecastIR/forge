@@ -417,6 +417,8 @@ add_test(NAME windows_reference_lifecycle COMMAND "${Python3_EXECUTABLE}" -B
 set_tests_properties(windows_reference_lifecycle PROPERTIES TIMEOUT 120)
 add_test(NAME windows_reference_reliability COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_reliability.py")
+add_test(NAME windows_reference_symbolize COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_symbolize.py")
 add_test(NAME windows_differential_runner COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_differential.py")
 add_test(NAME differential_coverage COMMAND "${Python3_EXECUTABLE}" -B

@@ -3,8 +3,11 @@
 // Exit status: 0 = the fixture's status is in exit.bin; 1 = loader report on stderr
 // (the protocol provider_pair.py interprets); 2 = a Win32 operation of this helper
 // failed; 3 = a capture file could not be read or written; 64 = invalid arguments.
-// Before any nonzero exit the helper writes a `failure` record into its working
-// directory, so a nonzero status without that record did not come from this helper.
+// Before any nonzero exit the helper publishes a `failure` record into its working
+// directory: it writes `failure.tmp` completely, then renames it, so `failure` is
+// never partial. If publication itself fails, stderr says so. A nonzero status with
+// no record therefore leaves the failing component unattributed: the helper may not
+// have run, may have been killed, or may have lost both its record and its stderr.
 #define WIN32_LEAN_AND_MEAN
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,6 +22,44 @@ struct stream {
     size_t limit;
 };
 
+// Returns the name of the step that failed, with its Win32 error in *error, or NULL
+// once `failure` holds the whole record.
+static const char *publish_failure(const char *text, DWORD length, DWORD *error) {
+    HANDLE file = CreateFileW(L"failure.tmp", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS,
+                              FILE_ATTRIBUTE_NORMAL, NULL);
+    if (file == INVALID_HANDLE_VALUE) {
+        *error = GetLastError();
+        return "create";
+    }
+
+    DWORD total = 0;
+    while (total < length) {
+        DWORD written = 0;
+        if (!WriteFile(file, text + total, length - total, &written, NULL) || written == 0) {
+            *error = GetLastError();
+            CloseHandle(file);
+            return "write";
+        }
+        total += written;
+    }
+
+    if (!FlushFileBuffers(file)) {
+        *error = GetLastError();
+        CloseHandle(file);
+        return "flush";
+    }
+    if (!CloseHandle(file)) {
+        *error = GetLastError();
+        return "close";
+    }
+    if (!MoveFileExW(L"failure.tmp", L"failure",
+                     MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+        *error = GetLastError();
+        return "rename";
+    }
+    return NULL;
+}
+
 // Written with Win32 calls only, so it does not depend on the C runtime's streams.
 static void report_failure(const char *category, const char *detail, DWORD code) {
     char text[512];
@@ -27,12 +68,13 @@ static void report_failure(const char *category, const char *detail, DWORD code)
     if (length < 0 || length >= (int)sizeof(text)) {
         length = snprintf(text, sizeof(text), "category=%s code=0x%08lx\n", category, code);
     }
-    HANDLE file =
-        CreateFileW(L"failure", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-    if (file != INVALID_HANDLE_VALUE) {
-        DWORD written;
-        WriteFile(file, text, (DWORD)length, &written, NULL);
-        CloseHandle(file);
+
+    DWORD error = 0;
+    const char *failed = length < 0 || length >= (int)sizeof(text)
+                             ? "format"
+                             : publish_failure(text, (DWORD)length, &error);
+    if (failed) {
+        fprintf(stderr, "failure record not published: %s (Win32 %lu)\n", failed, error);
     }
 }
 

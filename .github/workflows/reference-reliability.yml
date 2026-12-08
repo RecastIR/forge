@@ -11,10 +11,12 @@ on:
     paths:
       - .github/workflows/reference-reliability.yml
       - tests/differential/reference/reliability.py
+      - tests/differential/reference/reliability_expectations.py
       - tests/differential/reference/lifecycle.py
       - tests/differential/reference/lifecycle_windows.py
       - tests/differential/reference/crt_streams.py
       - tests/differential/reference/symbolize.py
+      - tests/differential/reference/module_identity.py
       - tests/differential/reference/load-probes/**
       - tools/verify-windows-references.sh
   workflow_dispatch:

@@ -1,0 +1,48 @@
+﻿2026-12-08T03:38:21.6135057Z Current runner version: '2.338.2'
+2026-12-08T03:38:21.6403759Z ##[group]Runner Image Provisioner
+2026-12-08T03:38:21.6405036Z Hosted Compute Agent
+2026-12-08T03:38:21.6405775Z Version: 20261111.635
+2026-12-08T03:38:21.6406589Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T03:38:21.6407551Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T03:38:21.6409000Z Worker ID: {aee6f9fc-f508-4cac-840c-e8a11491a9b0}
+2026-12-08T03:38:21.6409944Z Region: eastus2
+2026-12-08T03:38:21.6410650Z Cloud: Azure
+2026-12-08T03:38:21.6411304Z ##[endgroup]
+2026-12-08T03:38:21.6414617Z ##[group]Operating System
+2026-12-08T03:38:21.6415492Z Microsoft Windows Server 2022
+2026-12-08T03:38:21.6416225Z 10.0.20348
+2026-12-08T03:38:21.6416887Z Datacenter
+2026-12-08T03:38:21.6417937Z ##[endgroup]
+2026-12-08T03:38:21.6418607Z ##[group]Runner Image
+2026-12-08T03:38:21.6431795Z Image: windows-2022
+2026-12-08T03:38:21.6432847Z Version: 20261129.381.1
+2026-12-08T03:38:21.6434873Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T03:38:21.6442457Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T03:38:21.6443868Z ##[endgroup]
+[forge-excerpt: 143 lines omitted]
+2026-12-08T03:38:38.8289814Z   FORGE_TEST_RUN_ID: 47980369285-1-b0f3add8aa431d5dd328a1f54f2bf4b4eef44bb8
+2026-12-08T03:38:38.8290438Z   MATHERR_PE_SHA256: 6f982deffe95d925d9b8f5402229261ba83c3564780d1eb4d5bfc924aedcc2b4
+2026-12-08T03:38:38.8290911Z ##[endgroup]
+2026-12-08T03:39:00.4262463Z Traceback (most recent call last):
+2026-12-08T03:39:00.4263660Z   File "D:\a\forge\forge\tests\differential\reference\matherr.py", line 121, in <module>
+2026-12-08T03:39:00.4265534Z     observe(Path(sys.argv[1]), Path(sys.argv[2]), os.environ.get("FORGE_WINE"))
+2026-12-08T03:39:00.4308937Z   File "D:\a\forge\forge\tests\differential\reference\matherr.py", line 97, in observe
+2026-12-08T03:39:00.4310761Z     child = launch(pe.resolve(), [], wine, capture_output=True)
+2026-12-08T03:39:00.4350803Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T03:39:00.4351756Z   File "D:\a\forge\forge\tests\differential\reference\crt_streams.py", line 65, in launch
+2026-12-08T03:39:00.4352820Z     return subprocess.run([pe, *args], stdin=stdin, timeout=20, **streams)
+2026-12-08T03:39:00.4353729Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T03:39:00.4354842Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 550, in run
+2026-12-08T03:39:00.4409852Z     stdout, stderr = process.communicate(input, timeout=timeout)
+2026-12-08T03:39:00.4410751Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T03:39:00.4411810Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 1209, in communicate
+2026-12-08T03:39:00.4465059Z     stdout, stderr = self._communicate(input, endtime, timeout)
+2026-12-08T03:39:00.4465836Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T03:39:00.4466798Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 1630, in _communicate
+2026-12-08T03:39:00.4478982Z     raise TimeoutExpired(self.args, orig_timeout)
+2026-12-08T03:39:00.4480258Z subprocess.TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/matherr/oracle.exe')]' timed out after 20 seconds
+2026-12-08T03:39:00.5490915Z ##[error]Process completed with exit code 1.
+2026-12-08T03:39:00.5686193Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T03:39:00.5686726Z with:
+2026-12-08T03:39:00.5687007Z   name: matherr-reference
+[forge-excerpt: 62 lines omitted]

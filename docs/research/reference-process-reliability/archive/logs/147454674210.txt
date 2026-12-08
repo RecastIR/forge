@@ -1,0 +1,38 @@
+﻿2026-12-08T12:27:47.2315637Z Current runner version: '2.338.2'
+2026-12-08T12:27:47.2349863Z ##[group]Runner Image Provisioner
+2026-12-08T12:27:47.2351162Z Hosted Compute Agent
+2026-12-08T12:27:47.2352102Z Version: 20261111.635
+2026-12-08T12:27:47.2353098Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T12:27:47.2354314Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T12:27:47.2355383Z Worker ID: {078bae6d-9b6d-416d-bf3b-e3be2a0e0085}
+2026-12-08T12:27:47.2356516Z Region: eastus
+2026-12-08T12:27:47.2357429Z Cloud: Azure
+2026-12-08T12:27:47.2358307Z ##[endgroup]
+2026-12-08T12:27:47.2360345Z ##[group]Operating System
+2026-12-08T12:27:47.2361371Z Microsoft Windows Server 2022
+2026-12-08T12:27:47.2362370Z 10.0.20348
+2026-12-08T12:27:47.2363188Z Datacenter
+2026-12-08T12:27:47.2363981Z ##[endgroup]
+2026-12-08T12:27:47.2364874Z ##[group]Runner Image
+2026-12-08T12:27:47.2365768Z Image: windows-2022
+2026-12-08T12:27:47.2366587Z Version: 20261129.381.1
+2026-12-08T12:27:47.2369029Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T12:27:47.2371786Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T12:27:47.2373398Z ##[endgroup]
+[forge-excerpt: 528 lines omitted]
+2026-12-08T12:28:02.7945931Z +provider-missing-export.dll
+2026-12-08T12:28:02.7946146Z +provider-pair.json
+2026-12-08T12:28:02.7946341Z +virtual-protect-reference.exe
+2026-12-08T12:28:02.8047773Z ##[error]Process completed with exit code 1.
+2026-12-08T12:28:02.8247892Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T12:28:02.8248238Z with:
+2026-12-08T12:28:02.8248481Z   name: reliability-windows-isolated-baseline-3-a1
+[forge-excerpt: 9 lines omitted]
+2026-12-08T12:28:02.8250678Z ##[endgroup]
+2026-12-08T12:28:03.0214668Z (node:6464) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T12:28:03.0216226Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T12:28:03.0361032Z ##[error]No files were found with the provided path: evidence. No artifacts will be uploaded.
+2026-12-08T12:28:03.0633288Z Post job cleanup.
+2026-12-08T12:28:03.2887509Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T12:28:03.3337230Z git version 2.56.1.windows.1
+[forge-excerpt: 47 lines omitted]

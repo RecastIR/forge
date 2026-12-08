@@ -1,0 +1,93 @@
+﻿2026-12-08T14:18:07.2995193Z Current runner version: '2.338.2'
+2026-12-08T14:18:07.3017576Z ##[group]Runner Image Provisioner
+2026-12-08T14:18:07.3018270Z Hosted Compute Agent
+2026-12-08T14:18:07.3018747Z Version: 20261111.635
+2026-12-08T14:18:07.3019211Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T14:18:07.3019740Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T14:18:07.3020216Z Worker ID: {827cc20d-6dc2-4b06-8173-54bacd153838}
+2026-12-08T14:18:07.3020728Z Region: westus2
+2026-12-08T14:18:07.3021194Z Cloud: Azure
+2026-12-08T14:18:07.3021677Z ##[endgroup]
+2026-12-08T14:18:07.3022762Z ##[group]Operating System
+2026-12-08T14:18:07.3023237Z Microsoft Windows Server 2022
+2026-12-08T14:18:07.3023675Z 10.0.20348
+2026-12-08T14:18:07.3024034Z Datacenter
+2026-12-08T14:18:07.3024396Z ##[endgroup]
+2026-12-08T14:18:07.3024995Z ##[group]Runner Image
+2026-12-08T14:18:07.3025500Z Image: windows-2022
+2026-12-08T14:18:07.3026025Z Version: 20261129.381.1
+2026-12-08T14:18:07.3027643Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T14:18:07.3028803Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T14:18:07.3029486Z ##[endgroup]
+[forge-excerpt: 327 lines omitted]
+2026-12-08T14:18:44.7110500Z   BASELINE_REVISION: 4726d08f9c27431ac1067423f9a8346ac30bc6c6
+2026-12-08T14:18:44.7110753Z   ISOLATED_SECONDS: 600
+2026-12-08T14:18:44.7110928Z   PUSH_ARMS: windows-load
+2026-12-08T14:18:44.7111180Z   FORGE_LIFECYCLE_EVIDENCE: D:\a\forge\forge/evidence/lifecycle
+2026-12-08T14:18:44.7111468Z   FORGE_LIFECYCLE_DUMPS: D:\a\forge\forge/evidence/dumps
+2026-12-08T14:18:44.7111701Z   FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: 0
+2026-12-08T14:18:44.7111892Z ##[endgroup]
+2026-12-08T14:19:09.8837406Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:19:09.8838672Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.453}
+2026-12-08T14:19:31.6650248Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:19:31.6651278Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.359}
+2026-12-08T14:19:54.3276597Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:19:54.3277844Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.343}
+2026-12-08T14:20:15.9289997Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:20:15.9291201Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.25}
+2026-12-08T14:20:38.1577252Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:20:38.1578543Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.312}
+2026-12-08T14:20:59.9485713Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:20:59.9486993Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.406}
+2026-12-08T14:21:22.9950666Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:21:22.9951962Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.281}
+2026-12-08T14:21:44.4765773Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:21:44.4768654Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.219}
+2026-12-08T14:22:06.6545821Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:22:06.6549753Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.328}
+2026-12-08T14:22:28.4471446Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:22:28.4472735Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.265}
+2026-12-08T14:22:50.4943570Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:22:50.4944886Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.203}
+2026-12-08T14:23:12.1878014Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:23:12.1879364Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.266}
+2026-12-08T14:23:34.8883409Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:23:34.8884701Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.312}
+2026-12-08T14:23:56.7538381Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:23:56.7539450Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.469}
+2026-12-08T14:24:19.4997420Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:24:19.4998743Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.344}
+2026-12-08T14:24:41.1098506Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:24:41.1099770Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.406}
+2026-12-08T14:24:43.4060054Z {"label": "probe-msvcrt", "outcome": "completed", "seconds": 1.5, "status": 42, "streams": "f8225832546b7b52a2451fcb04f63a19a1a1ae11270db4cbe8c5c90e5db4ba07"}
+2026-12-08T14:25:04.6551766Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:25:04.6553090Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.25}
+2026-12-08T14:25:26.4764008Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:25:26.4766274Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.234}
+2026-12-08T14:25:48.7552982Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:25:48.7554056Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.391}
+2026-12-08T14:26:10.5263651Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:26:10.5265432Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.25}
+2026-12-08T14:26:12.7045609Z {"label": "probe-msvcrt", "outcome": "completed", "seconds": 1.593, "status": 42, "streams": "f8225832546b7b52a2451fcb04f63a19a1a1ae11270db4cbe8c5c90e5db4ba07"}
+2026-12-08T14:26:33.8718447Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:26:33.8720869Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.266}
+2026-12-08T14:26:55.8100930Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:26:55.8102194Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.391}
+2026-12-08T14:27:17.9289022Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:27:17.9290356Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.25}
+2026-12-08T14:27:39.8041395Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:27:39.8042673Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.453}
+2026-12-08T14:28:02.7327901Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:28:02.7329200Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.531}
+2026-12-08T14:28:24.7747818Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:28:24.7749104Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.531}
+2026-12-08T14:28:47.0799785Z retained forge.reference-lifecycle.v1 for probe-msvcrt-return: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:28:47.0801074Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.297}
+2026-12-08T14:29:08.6808112Z retained forge.reference-lifecycle.v1 for crt-amsg-exit-unused: phase=awaiting-exit-and-eof, process_terminated=True, last_observation=eof-after-cleanup
+2026-12-08T14:29:08.6809365Z {"label": "amsg-unused", "outcome": "timeout", "phase": "awaiting-exit-and-eof", "seconds": 21.312}
+2026-12-08T14:29:09.0899169Z {"arm": "windows-load", "variant": "instrumented-load", "launches": 84, "failures": 28, "unstable_labels": []}
+2026-12-08T14:29:09.1131183Z ##[error]Process completed with exit code 1.
+2026-12-08T14:29:09.1270898Z ##[group]Run $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+2026-12-08T14:29:09.1271462Z [36;1m$cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'[0m
+2026-12-08T14:29:09.1271939Z [36;1mif (-not (Test-Path $cdb)) { Write-Output 'cdb is not installed; locations stay unresolved'; exit 0 }[0m
+[forge-excerpt: 86 lines omitted]

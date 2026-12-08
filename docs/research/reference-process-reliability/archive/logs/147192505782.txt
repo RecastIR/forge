@@ -1,0 +1,41 @@
+﻿2026-12-08T03:49:11.9019359Z Current runner version: '2.338.2'
+2026-12-08T03:49:11.9046124Z ##[group]Runner Image Provisioner
+2026-12-08T03:49:11.9047031Z Hosted Compute Agent
+2026-12-08T03:49:11.9047624Z Version: 20261111.635
+2026-12-08T03:49:11.9048305Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T03:49:11.9049134Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T03:49:11.9049917Z Worker ID: {cdbc6235-a6ff-47e8-9e60-ee53522cd94e}
+2026-12-08T03:49:11.9050754Z Region: westus2
+2026-12-08T03:49:11.9051354Z Cloud: Azure
+2026-12-08T03:49:11.9051899Z ##[endgroup]
+2026-12-08T03:49:11.9053345Z ##[group]Operating System
+2026-12-08T03:49:11.9054083Z Microsoft Windows Server 2022
+2026-12-08T03:49:11.9054761Z 10.0.20348
+2026-12-08T03:49:11.9055307Z Datacenter
+2026-12-08T03:49:11.9055831Z ##[endgroup]
+2026-12-08T03:49:11.9056433Z ##[group]Runner Image
+2026-12-08T03:49:11.9057037Z Image: windows-2022
+2026-12-08T03:49:11.9057624Z Version: 20261129.381.1
+2026-12-08T03:49:11.9059293Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T03:49:11.9061151Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T03:49:11.9062277Z ##[endgroup]
+[forge-excerpt: 257 lines omitted]
+2026-12-08T03:49:30.4181783Z -2147483648: recorded 6 capture modes
+2026-12-08T03:49:30.5688146Z unused: recorded 6 capture modes
+2026-12-08T03:49:46.7417943Z raw\marker-control-pipe: launcher exit 2
+2026-12-08T03:49:47.1747735Z Traceback (most recent call last):
+2026-12-08T03:49:47.1748504Z   File "D:\a\forge\forge\tests\differential\reference\amsg_exit.py", line 272, in <module>
+2026-12-08T03:49:47.1750070Z     main()
+2026-12-08T03:49:47.1864637Z   File "D:\a\forge\forge\tests\differential\reference\amsg_exit.py", line 265, in main
+2026-12-08T03:49:47.1866650Z     evidence = verify_windows(options.inputs, options.observer, options.observer_sha256,
+2026-12-08T03:49:47.1901519Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T03:49:47.1902336Z   File "D:\a\forge\forge\tests\differential\reference\amsg_exit.py", line 188, in verify_windows
+2026-12-08T03:49:47.1903339Z     subprocess.run([sys.executable, "-B", str(OBSERVER), "--sweep"], cwd=work, check=True, timeout=360)
+2026-12-08T03:49:47.1904249Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 571, in run
+2026-12-08T03:49:47.1947241Z     raise CalledProcessError(retcode, process.args,
+2026-12-08T03:49:47.1948579Z subprocess.CalledProcessError: Command '['C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe', '-B', 'D:\\a\\forge\\forge\\tests\\differential\\reference\\amsg-exit\\observe.py', '--sweep']' returned non-zero exit status 1.
+2026-12-08T03:49:47.2066505Z ##[error]Process completed with exit code 1.
+2026-12-08T03:49:47.2222456Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T03:49:47.2222751Z with:
+2026-12-08T03:49:47.2222948Z   name: windows-crt-stream-observations-a1
+[forge-excerpt: 65 lines omitted]
