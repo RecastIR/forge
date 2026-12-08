@@ -70,6 +70,37 @@ The C++ `lift_command` contract test checks opt-in profiling, unchanged emitted
 IR, measured counts and preservation of existing diagnostics/output on failure.
 The research driver is `EXCLUDE_FROM_ALL` and built only by explicit request.
 
+## Validation execution budgets
+
+The summary CTest's 30-second deadline is an infrastructure watchdog. It does
+not establish compilation speed, memory use, or scalability. All existing
+semantic and negative controls remain required. Each BUILD Git operation has
+a five-second deadline; expired source reads produce explicit incomplete
+history, never a successful verification. Historical source binding resolves
+one commit and reads its distinct source blobs in one batch. Every validation
+invocation reads fresh evidence; no successful result or parsed evidence is
+cached across calls.
+
+The [BUILD.0c investigation](../../../docs/research/compilation-validation-reliability.md)
+records the before/after measurements, source ownership, required coverage,
+hosted qualification and future evidence-growth limits. To measure this
+validator locally without compiling workloads:
+
+```sh
+python3 -B tests/benchmarks/compilation/profile_validation.py \
+  --repository . --suite summary --repetitions 3 --timeout 30 \
+  --condition 'idle requested; warmed evidence inputs; OS caches uncontrolled' \
+  --output build/tmp/validation-summary-profile
+```
+
+Use a fresh output directory. The tool retains every attempt, raw logs,
+source/input identities, wall/CPU/RSS observations, subprocess counts and
+validation counts. `--suite historical` measures the full-history replay;
+`--cprofile` adds a separately interpreted function profile. Input inventory
+hashing warms evidence caches before execution. A condition label does not
+flush caches or establish an idle machine. No profiling result substitutes
+for ordinary CI or changes the historical compilation experiment budgets.
+
 ## Native experiment
 
 Follow the [build prerequisites](../../../docs/building.md), then:

@@ -27,6 +27,17 @@ provenance authorities a record cites. Files inside the evidence directory, such
 receipts, producers, harnesses and fixtures, are the evidence under test. They are
 checked against the digests the records state.
 
+For validators that bind several files together, `History.read_many` resolves
+the requested revision once and reads all distinct blobs in one Git batch.
+The returned read-only mapping contains immutable bytes from that commit and
+belongs to that call's consumer. The reader retains no source or revision
+cache; later calls read again. It rejects incomplete, malformed, non-blob or
+content-identity-mismatched responses before returning any mapping.
+Callers can set `History(..., timeout=seconds)` to bound each Git operation;
+deadline expiration is unavailable history. BUILD validation supplies a
+five-second bound. Existing callers that omit it retain their own execution
+policy.
+
 The validator also binds each recorded revision to the rest of the evidence. For
 example, a receipt's revision must be the head of the capture run that produced it,
 and every capture must descend from the audited revision. A receipt therefore
