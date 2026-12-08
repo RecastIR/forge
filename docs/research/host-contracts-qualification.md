@@ -89,14 +89,17 @@ deterministic timestamp does not make different recipes or LLVM/linker versions
 interchangeable. Every R/W/D arm executes the same resulting PE, including any
 entry wrapper; there is no reference-only patch.
 
-The executable corpus is generated rather than checked into this plan. Its PE
-digests are therefore **not yet materialized by this document**. Before any
-R/W/D execution, the existing fixture producer must retain the exact PE,
-SHA-256 and length, emitted/imported entry metadata, complete producer/tool
-identity and fixture recipe. All arms must verify that same subject identity;
-a generated PE from a different build cannot be silently substituted. This
-missing materialization is an explicit downstream gate, not invented historical
-evidence. Changes to a pinned source, recipe or observer require a reviewed
+The executable corpus is generated. The [HOST.1 local capture](host-portability/host1-validation.md#retained-inputs-and-replay)
+now retains the five whole-process candidate PEs with exact SHA-256, lengths,
+tool/configuration identities and matching Debug/Release bytes. It supplies no
+native R/W/D execution. The separate `memory/overlap` differential supplement
+remains a downstream materialization gate.
+
+Before R/W/D execution, its owner must select the retained exact PE or a reviewed
+new materialization and bind emitted/imported entry metadata, the complete
+producer/tool identity and fixture recipe. Every arm must verify that same
+subject identity; a generated PE from another build cannot be silently
+substituted. Changes to a pinned source, recipe or observer require a reviewed
 contract transition through its existing owner.
 
 ## Initial workload contracts

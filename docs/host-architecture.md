@@ -359,6 +359,10 @@ BUILD.0 digest, result or historical acceptance gate is rewritten.
 
 ## Handoff and acceptance
 
+The [HOST.1 implementation validation record](research/host-portability/host1-validation.md)
+binds the actual local producer, source-publication tree, commands, artifacts,
+baseline comparisons and outstanding native/quality gates.
+
 The focused checks are registered with the existing CTest inventory:
 
 | Check | Observed boundary and limit |

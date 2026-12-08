@@ -52,6 +52,7 @@ the user guides above for current support.
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)
 - [Host platform portability and native Windows execution (HOST.0)](research/host-platform-portability.md)
 - [HOST.1 dependency disposition](research/host-contracts-inventory.md) and [cross-host qualification handoff](research/host-contracts-qualification.md)
+- [HOST.1 implementation validation](research/host-portability/host1-validation.md) records exact local producers, command outcomes and native qualification gaps.
 - [Guest resource identity, ownership and lifecycle (IO.1a)](research/guest-resource-architecture.md)
 - [Guest I/O execution, retention, cancellation and completion (IO.1b)](research/guest-io-execution-architecture.md)
 - [Compilation scalability and resource consumption (BUILD.0)](research/compilation-scalability.md)
