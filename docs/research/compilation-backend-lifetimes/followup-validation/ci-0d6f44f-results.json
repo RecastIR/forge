@@ -1,0 +1,255 @@
+{
+  "run": 48145824031,
+  "head": "0d6f44fad8d881f6d2593ea8a70435d13698ab32",
+  "tested_merge": "f24b8bcdb27796400d7516a9918527fb319934ac",
+  "conclusion": "failure",
+  "windows": {
+    "workflow_run": 48145824031,
+    "job_id": 147759386760,
+    "commit": "0d6f44fad8d881f6d2593ea8a70435d13698ab32",
+    "tested_merge": "f24b8bcdb27796400d7516a9918527fb319934ac",
+    "artifact": {
+      "id": 16208767773,
+      "name": "windows-diagnostics-a1",
+      "size_bytes": 16116145,
+      "sha256": "0be216d975cb44cda4cc88c406374a5c51e1d548b03951cba972da839c372fd7",
+      "api_digest_match": true
+    },
+    "passed_reference_counts": {
+      "debug": 82,
+      "release": 81
+    },
+    "retained_stream_digests_verified": true,
+    "failure": {
+      "fixture_id": "runner/exit_and_stderr",
+      "build_config": "release",
+      "error": "Wine container failed (1): Wine startup failure (launcher status 1)",
+      "binary_sha256": "d17e7572112ac95fff477f6f3ba172fda22944e436955742e11dfa478833d7bb",
+      "manifest_sha256": "ab548fc86ffb3febb58361cf1272096a7d88cc712f4377be71f1344abfd5b2c2",
+      "backend": {
+        "container_image_id": "sha256:6acce00e7c20415b23bdd694e9fea67c102af6d04be6574e68e5d0104e59fcff",
+        "container_platform": "linux/amd64",
+        "docker_host_arch": "x86_64",
+        "runner_version": "1+sha256.ec1b13151bc9ed6c2f58f6c45e4594accdde32b498b5a2fdc221c6867ab6545c"
+      }
+    },
+    "failed_binary_digest_verified": true,
+    "failure_phase": "before readiness; no fixture execution outcome observed",
+    "cause": "unattributed Wine startup failure; captured status alone does not establish the failing component",
+    "regression_gate": {
+      "job_id": 147801252071,
+      "conclusion": "failure",
+      "cause": "Required Windows fixture producer failed and published no trusted inputs; Dev failed and Sanitize was canceled without steps, leaving required stage evidence unavailable."
+    },
+    "source_change": "none: no deterministic implementation defect established",
+    "recommendation": "Keep failure and gates intact; observe the required fresh CI run after verified code corrections; use at most a targeted failed-job rerun if the same isolated launch failure recurs and raw evidence is retained."
+  },
+  "presets": {
+    "workflow_run": 48145824031,
+    "job_id": 147760225414,
+    "job_conclusion": "success",
+    "head_commit": "0d6f44fad8d881f6d2593ea8a70435d13698ab32",
+    "tested_merge": "f24b8bcdb27796400d7516a9918527fb319934ac",
+    "artifact": {
+      "id": 16209933389,
+      "name": "quality-presets-a1",
+      "size_bytes": 5484,
+      "sha256": "ed395e1f26b6a8207505ee466963fe18bfdcf019289e89ede11ba8fd762cb13e",
+      "api_digest_match": true
+    },
+    "host": {
+      "architecture": "arm64",
+      "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "cpu": 3,
+      "deployment_target": "generator-default",
+      "image": "macos26",
+      "image_version": "20261130.0538.1",
+      "label": "macos-26",
+      "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+      "memory": 7516192768,
+      "os": "26.7.2",
+      "os_build": "25G332",
+      "profile": "macos-arm64-appleclang",
+      "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76",
+      "sdk": "26.5",
+      "sdk_build": "25F70",
+      "system": "Darwin",
+      "toolchain": "baseline",
+      "xcode": "Xcode 26.6\nBuild version 17F113"
+    },
+    "llvm_version": "23.1.5",
+    "llvm_package_sha256": "503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b",
+    "preset_stages": {
+      "release": "success",
+      "xcode_debug": "success",
+      "xcode_release_build": "success",
+      "xcode_release_ctest": "success",
+      "layout": "success"
+    },
+    "ctest": {
+      "release": {
+        "passed": 2,
+        "failed": 0,
+        "names": [
+          "fixtures",
+          "cli"
+        ]
+      },
+      "xcode_debug": {
+        "passed": 2,
+        "failed": 0,
+        "names": [
+          "fixtures",
+          "cli"
+        ]
+      },
+      "xcode_release": {
+        "passed": 2,
+        "failed": 0,
+        "names": [
+          "fixtures",
+          "cli"
+        ]
+      }
+    },
+    "static_analysis": {
+      "status": "success",
+      "scope": "owned",
+      "force_full_macos_environment": false,
+      "translation_units": 139,
+      "compile_command_variants": 158,
+      "phase_counts": {
+        "whole": 139,
+        "changed": 139
+      },
+      "every_phase_exit_zero": true,
+      "source_sets_equal": true,
+      "entire_head_owner_inventory_match": true,
+      "all_head_compile_variants_match": true,
+      "owner_inventory_source_revision": "0d6f44fad8d881f6d2593ea8a70435d13698ab32",
+      "base": "f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+      "run_id": "48145824031-1-f24b8bcdb27796400d7516a9918527fb319934ac",
+      "relevant_sources": {
+        "tests/unit/backend_lifetime.cpp": {
+          "whole": {
+            "exit": 0,
+            "seconds": 4.812
+          },
+          "changed": {
+            "exit": 0,
+            "seconds": 1.031
+          }
+        },
+        "tests/unit/input.cpp": {
+          "whole": {
+            "exit": 0,
+            "seconds": 1.914
+          },
+          "changed": {
+            "exit": 0,
+            "seconds": 0.996
+          }
+        },
+        "tests/support/allocation_injection.cpp": {
+          "whole": {
+            "exit": 0,
+            "seconds": 1.699
+          },
+          "changed": {
+            "exit": 0,
+            "seconds": 0.919
+          }
+        },
+        "compiler/src/output/publication.cpp": {
+          "whole": {
+            "exit": 0,
+            "seconds": 2.366
+          },
+          "changed": {
+            "exit": 0,
+            "seconds": 1.029
+          }
+        },
+        "compiler/src/output/executable.cpp": {
+          "whole": {
+            "exit": 0,
+            "seconds": 2.489
+          },
+          "changed": {
+            "exit": 0,
+            "seconds": 1.186
+          }
+        },
+        "compiler/src/compilation_profile.cpp": {
+          "whole": {
+            "exit": 0,
+            "seconds": 7.281
+          },
+          "changed": {
+            "exit": 0,
+            "seconds": 1.705
+          }
+        },
+        "cli/src/commands/lift_execution.cpp": {
+          "whole": {
+            "exit": 0,
+            "seconds": 4.203
+          },
+          "changed": {
+            "exit": 0,
+            "seconds": 2.194
+          }
+        },
+        "tests/benchmarks/compilation/driver.cpp": {
+          "whole": {
+            "exit": 0,
+            "seconds": 4.32
+          },
+          "changed": {
+            "exit": 0,
+            "seconds": 1.204
+          }
+        }
+      },
+      "allocation_injection_variants": {
+        "runtime_process_admission": [],
+        "runtime_memory_qualification": [],
+        "backend_lifetime": []
+      },
+      "tested_merge_additions_no_native_inventory_changes": true,
+      "full_inventory_selection_reason": "Darwin owned_units retains the entire owner inventory when conservative build/source changes invalidate portable qualification or shared build inputs change. The report exactly covers all139units/158variants in head0d6f44f; mergebaseaddition d506ded changes none of compiler/cli/runtime/tests/owner-registry/lint-scope files."
+    },
+    "limitations": [
+      "These are exact tested-merge observations and do not qualify a later merge/fix commit.",
+      "The full platform inventory was selected through owned scope with invalidated portable qualification/shared-input changes, not the FORGE_FULL_MACOS_LINT override.",
+      "Preset CTests cover only CLI and fixtures; this job is not the complete native unit/differential/sanitizer suite.",
+      "Lint exit status is success; advisory warnings remain in the retained log.",
+      "Overall regression gate remains failed due independent missing/failed producer stages."
+    ]
+  },
+  "dev": {
+    "job": 147761280888,
+    "conclusion": "failure",
+    "ctest_passed": 63,
+    "ctest_total": 64,
+    "only_failure": "compilation_scalability_summary timed out at30.02seconds"
+  },
+  "sanitize": {
+    "job": 147761280513,
+    "conclusion": "cancelled",
+    "steps": [],
+    "cause": "not provided by retained API response"
+  },
+  "regression_gate": {
+    "job": 147801252071,
+    "conclusion": "failure",
+    "reason": "required fixture/native evidence unavailable after upstream failure/cancellation"
+  },
+  "archive": {
+    "path": "ci-0d6f44f-diagnostics.tar.xz",
+    "bytes": 309716,
+    "sha256": "4cf6be0c2344ea3f9679a51899744c898006bb0a9c97c0185455e3584cb65b3c",
+    "files": 511
+  }
+}

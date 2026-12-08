@@ -6,15 +6,22 @@ retained paired experiment. The accepted production ownership implementation is
 unchanged. This report distinguishes historical measurement revisions, the
 published implementation, and the later validator implementation.
 
-**The corrected consumers and retained evidence pass at source checkpoint
-`ff12dd362735be6103924b4bde3432d5317d94a3`.** The ordinary portable smoke completes
-all three selected object/IR cells. All four historical outcomes, sixty original
-object compilations and ten IR invocations retain their expected interpretation.
-The original numerical comparisons are unchanged. Existing native CI completed
-useful individual suites but failed overall; the separate bounded native
-comparison has been requested and is reported below by its actual observed state.
-**Full native qualification is incomplete:** the bounded run is queued, and no
-current native resource or CLI calibration result is available at this checkpoint.
+**The evidence corrections pass; full native qualification remains incomplete.**
+The original retained captures and portable smoke passed at source checkpoint
+`ff12dd362735be6103924b4bde3432d5317d94a3`. The completed bounded native run at that
+checkpoint produced forty successful compilations, twenty identical native
+output/count pairs and a successful ordinary native CLI/calibration capture.
+Its aggregate remains failed because all eight deep-workload executions exceed
+the existing guest-stack limit. The later ordinary offline replay passes with
+committed validator dependencies at `2c26ea82eb2929c60eefbdb147f193541098ab9c`.
+
+The CI repair at `2c26ea8` removes redundant immutable Git reads from the summary
+tests, retains their thirty-second deadline, and integrates main
+`9860bc2bac5a7536ffa863abd8b00b4685ccf24b` without reducing CPU.3c observation
+requirements. The preceding PR CI run failed on a summary-test timeout and one
+unattributed Wine startup failure; its canceled sanitizer job supplies no pass.
+Those outcomes and the native research failure remain preserved below. Fresh
+final-head native CI is required; no expensive research rerun was requested.
 
 ## Revisions and retained source
 
@@ -26,7 +33,8 @@ current native resource or CLI calibration result is available at this checkpoin
 | Original measured candidate | `22702b812bb3fee7601e657c45c53b39d4786cc5` |
 | Published BUILD.1a implementation | `115051746dd08de4f651d7d1724171ae62a23fac` |
 | Complete tree shared by measured and published implementations | `7bbc62270a88f4a4e79303768480ca7084d52e9d` |
-| Follow-up validator checkpoint | [`ff12dd362735be6103924b4bde3432d5317d94a3`](https://github.com/RecastIR/forge/commit/ff12dd362735be6103924b4bde3432d5317d94a3), tree `7fa73b883900a9e661f43d025d91a2ef4a00ca85` |
+| Original follow-up validator checkpoint | [`ff12dd362735be6103924b4bde3432d5317d94a3`](https://github.com/RecastIR/forge/commit/ff12dd362735be6103924b4bde3432d5317d94a3), tree `7fa73b883900a9e661f43d025d91a2ef4a00ca85` |
+| CI repair and integrated validator checkpoint | [`2c26ea82eb2929c60eefbdb147f193541098ab9c`](https://github.com/RecastIR/forge/commit/2c26ea82eb2929c60eefbdb147f193541098ab9c), tree `00f244bcb0b20ff82a1e5285e1d3c78339472059` |
 
 The retained [measured-source bundle](measured-source-22702b8.bundle) restores
 the original measurement commit relative to the baseline. Its SHA-256 is
@@ -145,7 +153,7 @@ no account restriction or billing failure was established.
 | Starting `1274cd8`, [Forge CI 48131596715](https://github.com/RecastIR/forge/actions/runs/48131596715) | `macos-sanitize` 147709642970 | Failed overall: 58/62 CTests passed, four failed, none skipped |
 | Same starting-head run | `macos-presets` 147709453351 | Release, Xcode Debug, Xcode Release and layout passed; lint failed at analysis ownership validation |
 | Same starting-head run | `macos-dev` 147709643218 | Subsequently canceled with no completed steps; cause not exposed by the API response |
-| Follow-up `ff12dd3`, [bounded native run 48141205585](https://github.com/RecastIR/forge/actions/runs/48141205585) | `qualify` 147743028911, workflow 445982212 | Requested once by the research-branch push; still queued with no steps or artifact at 14:42:18 EST on 2026-12-08 |
+| Follow-up `ff12dd3`, [bounded native run 48141205585](https://github.com/RecastIR/forge/actions/runs/48141205585) | `qualify` 147743028911, workflow 445982212 | Completed, failed overall: forty successful native compilations; twenty identical output/count pairs; twenty-four of thirty-two finite executions passed |
 
 The completed preset producer records macOS 26.7.2, image `20261130.0538.1`,
 Xcode 26.6, AppleClang 21, SDK 26.5 and LLVM 23.1.5. The tested PR merge is
@@ -193,21 +201,103 @@ semantic probe. Two repetitions support only descriptive observations; no RSS
 improvement is required and no allocator reclamation policy is introduced.
 
 The [native request record](followup-validation/native-request-ff12dd3.json)
-binds the one launched run to source `ff12dd3`, baseline `7cfd438`, the exact
-workflow, branch, run and job identities. Its resource and ordinary native CLI
-results remain pending. The [final pending observation](followup-validation/native-pending-ff12dd3.json)
-retains the run, job and artifact API responses at 14:42:18 EST on 2026-12-08
-(19:42:18 UTC in the raw record): the run and job are queued, no steps are reported,
-and the artifact list is empty. No queue cause is exposed. The one requested run
-continues on its research branch; no rerun or further allocation was requested.
-This observation establishes neither a native failure nor a native pass. Full
-native qualification, the bounded resource comparison and current native CLI
-profile-on/off calibration remain incomplete at this checkpoint.
+binds the single launched run to source `ff12dd3` and baseline `7cfd438`. Its
+[earlier queue observation](followup-validation/native-pending-ff12dd3.json)
+remains unchanged as historical evidence from 14:42:18 EST on December 8, 2026.
+The run subsequently acquired a runner and failed technically; the queued
+snapshot is not its current outcome.
 
-The completed old sanitizer passes do not
-establish success of the corrected aggregate, the canceled Debug job, blocked
-full-platform lint or skipped independent references. Portable sanitizer success
-does not establish native or leak qualification.
+## Completed bounded native run — failed deep execution applicability
+
+The [bounded native run 48141205585](https://github.com/RecastIR/forge/actions/runs/48141205585), job 147743028911, acquired a macOS 26 ARM64 runner and completed on December 8, 2026. Its producer remains exact source checkpoint `ff12dd362735be6103924b4bde3432d5317d94a3`; the run failed overall. Artifact 16209799965 is 2,736,804 bytes with SHA-256 `f7a2b8923e5c7bd7f99b336bf87c8f6c2954912aededdf0ca1c0bb80424f4287`. All 393 files covered by its complete workflow hash inventory match. The [original artifact](followup-validation/native-ff12dd3-attempt1.zip) and failed aggregate are retained without changes. The [independent inspection](followup-validation/native-ff12dd3-inspection.json) records its exact checks and limitations.
+
+All **40 native compilations succeeded**. The **20 baseline/candidate pairs have identical complete compiler count vectors and identical retained Mach-O bytes**; every candidate compilation records its three completed owner releases. Both clean builds and all recorded post-capture source/build/product/tool checks completed. A later offline inspection independently reconstructs the complete pinned source scopes (181 baseline files and 184 candidate files), verifies their committed bytes and nine producer dependency hashes, and rehashes every retained input and output. It does not claim to rehash the absent compiler/tool binaries or to rerun native executables on Linux.
+
+The runtime result remains **24 successful finite executions out of 32 attempts**, with eight dense cases excluded from execution as planned. All eight `deep-3000` executions failed identically across baseline/candidate, O0/O2 and repetitions: actual exit 125 versus the scalar oracle's 208, empty standard output, and exactly `forge: guest memory fault address=0x6fffffe8 access=2 reason=4` followed by a newline. The paired aggregate remains failed, with 16 of 20 successful pairs. These matching failures establish neither successful deep execution nor native guest qualification.
+
+The failure follows from the existing guest-stack bound. `runtime/include/forge/process.h` defines a 4,096-byte stack at `0x70000000` and entry RSP at base plus 4,056. The selected generator emits 150 deep frames; every non-leaf frame reserves 40 bytes and CALL installs an eight-byte return slot. The 85th nested call therefore attempts the return-slot write at `base + 4056 - 85 * 48 = 0x6fffffe8`. `GuestMemory::reserveReturn` rejects that write through the checked stack boundary, and `runtime/src/startup.cpp` renders the stack fault and exits 125. The arithmetic oracle describes a result the current bounded stack cannot reach. No stack bound, reference expectation, captured outcome or gate was changed to turn this failure into a pass.
+
+The ordinary current-producer native path did complete independently: two driver compilations and all twelve actual CLI profiling/sampling calibration cells passed, and the retained ordinary summary has zero measurement or calibration errors. Two driver and six profiled CLI records carry complete owner-release sequences; profiling-disabled cells carry none. The [clean ordinary replay](followup-validation/native-ordinary-replay-2c26ea8.json) at `2c26ea8` independently passes twenty-six checks through the current harness, shared lifetime/calibration validators and Git-history-bound summary. All fourteen validator dependencies match the committed bytes before and after replay; numerical groups and calibration reproduce exactly. Its [archive](followup-validation/native-ordinary-replay-2c26ea8.tar.xz) retains commands, fresh reports and the inspection script. Ordinary output binaries remain producer-declared hashes rather than independently retained bytes. The historical BUILD.0 archive wrapper correctly returns incomplete, exit 2, because this bounded capture lacks `capture.json`; no archive metadata was invented and that wrapper is not represented as passing.
+
+The compilation observations are useful despite the execution failure. For `large-body-10000`, the two-repetition paired median parent RSS at backend entry decreased by **10.367 MiB at O0** and **10.430 MiB at O2**; the corresponding non-atomic multi-process backend sample peaks decreased by **10.289 MiB** and **10.383 MiB**. Other selected workload/optimization parent-RSS median differences ranged from −0.047 to +0.156 MiB. These are bounded observations from this run, with two alternating repetitions and substantial host load. They do not establish a general speedup, a memory bound, independent guest correctness, or allocator page return. The earlier Linux measurement and conclusion remain unchanged.
+## CI failure repair and integration with current main
+
+The [completed CI record](followup-validation/ci-0d6f44f-results.json) and
+[selected raw diagnostic archive](followup-validation/ci-0d6f44f-diagnostics.tar.xz)
+retain run [48145824031](https://github.com/RecastIR/forge/actions/runs/48145824031)
+at PR head `0d6f44f`, tested merge `f24b8bcdb27796400d7516a9918527fb319934ac`.
+The archive retains all Windows result records and streams, both failed-case
+build executables and their build indexes, exact failure metadata, relevant job
+logs and the presets analysis artifact. Other Windows fixture executables remain
+in the original Actions artifact; the selected archive does not claim to include
+them.
+
+| Job | Actual result and implication |
+| --- | --- |
+| `quality-linux`, 147759385917 | Passed, including retained-evidence validation and formatting; Linux-owned lint was not selected |
+| `windows-fixtures`, 147759386760 | 163/164 references passed. Release `runner/exit_and_stderr` failed before readiness with Wine launcher status 1; no guest outcome was observed. The diagnostic provides no underlying component cause. Same-case Debug and following Release captures passed |
+| `macos-dev`, 147761280888 | 63/64 CTests passed; only `compilation_scalability_summary` timed out at 30.02 seconds. The log does not identify a stalled Python frame. Independent fixture comparison was not reached |
+| `macos-presets`, 147760225414 | Release, Xcode Debug and Xcode Release CLI/fixture checks each passed 2/2; layout passed. Whole-unit and changed-line analysis each covered all 139 source units, including all 158 compile-command variants, with every exit 0 |
+| `macos-sanitize`, 147761280513 | Canceled with no steps; the API supplies no cancellation cause or sanitizer result |
+| `regression-gate`, 147801252071 | Failed because required fixture/native evidence was absent after the producer failures and cancellation; the gate behaved as required |
+
+The presets report says `scope=owned` and `FORGE_FULL_MACOS_LINT=0`. Independent
+comparison with the owner registry nevertheless establishes complete 139-unit
+coverage: shared-input invalidation selected the full macOS inventory. This is
+a full static-analysis pass at the tested merge, not at the later repair commit.
+No fresh sanitizer or leak result is inferred from the canceled job.
+
+Profiling the same 188 summary controls found 1,429 subprocess launches before
+the repair and 687 afterward. `History` now reuses successful exact commit IDs
+and immutable committed blob bytes within one reader. Named refs still resolve
+on each call; missing objects, ancestry and shallow-history state remain live.
+Four new controls plus the extended shallow-fetch control verify those boundaries.
+The full historical reader suite passes 25/25 after fetching the six exact RTP.2a
+revisions. This removes 742 process launches, about 52%, without changing producer
+applicability, assertions, the thirty-second CTest limit or the summary result.
+The local unprofiled suite changed from 6.628 to 5.756 seconds; the integrated
+CTest run passed at 5.96 seconds. These single Linux timings do not establish a
+macOS pass. Main's verbose progress and twenty-five-second diagnostic traceback
+remain enabled for the next hosted run.
+
+Main advanced while the prior CI was queued. Integration preserves its complete
+CPU.3c, NET.1 and I/O changes, including all fifteen form definitions and their
+obligations. The two branches independently used the same ordinary v5 identifiers
+for different contracts. Both original BUILD.1a records, exact hashes, transitions
+and source revision are retained verbatim in
+[the branch-history record](followup-validation/pre-integration-observation-contracts-0d6f44f.json).
+All twenty main-line historical observation contracts remain unchanged. Seven
+new successors—v6 for the original arithmetic cases and v3 for the five CPU.3c
+observation cases—differ from main only in their ID and the combined
+`tests/CMakeLists.txt` hash. Twelve form projections update fourteen contract
+references; every other form field is identical to main. The existing seven
+bounded-observation gate selections remain unchanged. Fresh ordinary evidence
+and maintainer review are still required; the source reassessment does not
+certify instruction semantics or alias the two different historical v5 records.
+
+The [repair check record](followup-validation/ci-repair-2c26ea8-checks.json) and
+[raw local-check archive](followup-validation/ci-repair-2c26ea8-checks.tar.xz)
+retain the prepared-source commands and exact outcomes for the tree subsequently
+committed as `2c26ea8`:
+
+| Check | Result |
+| --- | --- |
+| Compilation consumer aggregate / history reader | 188/188 and 25/25 passed |
+| Historical BUILD replay / paired controls / retained IR controls / native-capture controls | 2/2, 28/28, 11/11, 13/13 passed |
+| Integrated Release CTest | 7/7 passed, including fixtures, ownership and evidence consumers |
+| Instruction qualification / architectural observation / coverage controls | 74/74, 5/5, 48/48 passed |
+| Qualification evidence controls | 63 passed; one real-reference integration control skipped because pinned Unicorn 2.1.4 is unavailable locally |
+| Independent-reference controls | 124/124 passed |
+| Structural qualification against integrated main | Passed with explicit nineteen review transitions |
+| Whole-tree `make format-check` | Passed with pinned LLVM 23.1.5 |
+| Local `make lint` | Blocked before analysis by missing configured dependencies; the earlier hosted analysis is recorded separately |
+| Independent merge audit | All historical records, semantic fields, expectations and existing gate selections preserved |
+
+No fixture expectation, guest-stack bound, test deadline or regression gate was
+relaxed. No research rerun was launched. The next ordinary PR run must establish
+whether the timeout repair succeeds on macOS and produce the missing current
+sanitizer and independent-reference evidence.
+
 
 ## Existing CI failures and the narrow metadata correction
 
@@ -257,7 +347,9 @@ output bytes. `PublicationIdentity` and production path behavior were not
 changed. The corrected test passes both ordinary and symlinked temporary roots
 in Release, Debug and local ASan/UBSan: six successful invocations. Its exact
 tested source hash matches `ff12dd3`. The original native failure remains a
-failure; the corrected native case needs the subsequent CI observation.
+failure. The subsequent `0d6f44f` Dev run passed the corrected native input test
+within its 63/64 completed CTests; its separate summary timeout still failed the
+aggregate.
 
 ## Validation and reproduction
 
@@ -291,8 +383,8 @@ corrected input test also passed the existing configured `cmake/lint.py`
 whole-unit and changed-line analysis without a suppression. Full lint
 required the configured dependency integration; its provisioning attempt
 rejected the unavailable pinned build environment. The repository's Linux lint
-configuration supports native ARM64, while this host is x86_64. Native full
-analysis remains a distinct CI obligation. No sanitizer default or static
+configuration supports native ARM64, while this host is x86_64. The later `0d6f44f` presets job completed the full native
+analysis inventory; final-head native analysis remains a distinct CI obligation. No sanitizer default or static
 analysis ownership gate was weakened.
 
 From a checkout containing the final validator, restore the original measured
@@ -328,3 +420,13 @@ dependencies match that revision. Changes to unrelated derived reports do not
 invalidate that dependency identity. Missing historical Git data remains an
 explicit failure; replay does not reconstruct an absent producer from a current
 working file.
+
+## Memory and Resource Safety of the CI repair
+
+The evidence reader owns immutable Python byte strings and commit IDs for its
+own lifetime. It retains no subprocess or file handles and introduces no global
+cache. Live refs and newly fetched history remain observable. Compiler ownership,
+source protection, atomic publication, the guest stack and native failure cleanup
+are unchanged. The native research record demonstrates the completed owner
+release sequences within its measured scope; matching stack faults are retained
+as failed executions. No new sanitizer or LeakSanitizer pass is claimed here.
