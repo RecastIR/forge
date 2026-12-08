@@ -21,6 +21,9 @@ The environment records `uname`, compiled architecture, compiler version,
 `sizeof(off_t)`, filesystem type and mount flags. Darwin also records the mount
 point. Q05 records actual case and canonical-equivalence behavior on the selected
 filesystem. The capture driver adds source revision/hash and build/run commands.
+Darwin builds record the selected SDK path and pass it explicitly as `-isysroot`,
+following the repository's IO.1a capture mechanism; a compiler version alone
+does not identify the header and SDK selection.
 See the [qualification record](README.md) for which profiles were actually run.
 Do not infer an APFS result from a Linux portability receipt.
 
@@ -191,6 +194,13 @@ creation/attachment commands and `diskutil info` output with the capture. Do not
 reformat an existing user volume. This package does not require broad disk access
 or a new permanent production workflow.
 
+The retained recipe uses an 8 GiB virtual sparse image, so Q06's large offset is
+within its virtual capacity while the sparse write consumes only a few blocks.
+Apple's archived APFS tool guide documents creating APFS disk images with
+`hdiutil`; the actual filesystem personality, attachment and detach outcome
+still require the capture log. The failed 128 MB request is preserved and is not
+interpreted as a documented minimum-size rule. [H14]
+
 ## Sources
 
 All links below were checked on 2026-12-07. Documentation is not a native
@@ -212,4 +222,5 @@ upstream implementation is imported.
 | H11 | [Apple: archived fsync(2)](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fsync.2.html) | Host/device synchronization distinction |
 | H12 | [Apple WWDC19: Optimizing Storage in Your App](https://developer.apple.com/videos/play/wwdc2019/419/) | `fsync`, `F_FULLFSYNC`, ordering and cost; no power-loss qualification |
 | H13 | [Apple: archived close(2)](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/close.2.html) | Native errors and close ownership question |
+| H14 | [Apple: archived APFS Tools and APIs](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/ToolsandAPIs/ToolsandAPIs.html) | APFS `hdiutil` image mechanism; actual size/personality support and cleanup are separately observed |
 | W01 | [Microsoft: Naming Files, Paths, and Namespaces](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file) | Guest namespace categories; host path helpers cannot replace guest parsing |

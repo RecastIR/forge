@@ -293,7 +293,10 @@ blocking work from logical exclusion. It is not a production lock hierarchy.
    release the short directory-registry mutex before native work. Every
    participating open, including nondestructive OPEN_EXISTING, must honor an
    active parent-name intent before using a newly visible binding; otherwise it
-   could bypass the creator's still-pending object/share admission.
+   could bypass the creator's still-pending object/share admission. Before an
+   exclusive native create, also register an unidentified-creation reservation
+   in the shared domain; opaque regular-file imports must honor this reservation
+   because their descriptors need not carry a usable parent/name provenance.
 3. For an existing file, acquire a native capability **without O_TRUNC**, then
    inspect type and identity from it. An unopened path stat is not authoritative.
    For absent creation, `O_CREAT|O_EXCL` atomically wins a new binding but already
@@ -302,6 +305,9 @@ blocking work from logical exclusion. It is not a production lock hierarchy.
    open/share reservations under short object metadata exclusion. Install a
    pending open/share claim before releasing that exclusion. An incompatible
    existing open rejects before truncation; release the unpublished capability.
+   For successful fresh-create admission, atomically replace the unidentified
+   reservation with the pinned object's pending claim under the same admission
+   synchronization used by import overlap checking and publication.
 5. Validate the retained name/object relationship required by this API while its
    logical intent remains active. Perform the selected effect on the **retained
    descriptor**. For an existing destructive open this is `ftruncate`, never
@@ -331,6 +337,7 @@ while waiting for that intent. Lock-order and progress details require IO.2a.
 | Name replaced during lookup | Capability still identifies its acquired object; compare the required binding under the cooperative intent. If the name no longer names it, abort/retry before destructive work. A later read through a published open remains on its original object. |
 | Uncooperative replacement after final check | No userspace recheck closes this race against arbitrary native actors. Initial profile excludes such namespace mutation; broader mediation/confinement is a gate. Do not claim a post-effect check can undo the wrong truncate. |
 | Identity known only after native open | Native owner exists privately before semantic admission. Hold it while identifying/checking the object. Do not publish first or count a path as identity. |
+| Opaque import races a fresh create before identity registration | Import publication waits/retries while any unidentified-creation reservation exists. Atomically replace that reservation with the object claim, or settle native work and committed effects before releasing it on abort. Retirement revokes publication but cannot remove the exclusion while creation can still complete. This protocol is an architectural prerequisite outside the current model. |
 | Fresh create then internal/share/publication failure | The exclusive creation may remain visible. Release fd/claims; record created-object identity and failure stage. Do not unlink by path as a universal rollback: it may now name another object, and a committed create was observable. |
 | Successful truncate then handle install failure | Original data is already lost. Close unpublished ownership and record `truncated=true`; never claim rollback from descriptor close. Reserve capacity ahead of effects to eliminate routine avoidable late allocation failures. |
 | Native error after some effect | Capture errno immediately; record committed count/size/name observations separately from return status. Native failure does not imply unchanged state. |
@@ -436,8 +443,23 @@ access, share mask or guest open-instance relationship. Therefore the first slic
 must exclude identity overlap between unqualified imported regular-file streams
 and ordinary opens in the shared filesystem domain. Enforce this in both
 directions: an ordinary acquisition rejects an existing import overlap before
-destructive effects; capture/import for a newly attached occurrence rejects live
-or pending ordinary-open overlap before publication. Track the exclusion by pinned
+existing-object destructive effects; capture/import for a newly attached
+occurrence rejects live or pending ordinary-open overlap before publication.
+Fresh exclusive creation has the distinct pre-identity effect boundary in
+section 5.1: an opaque import may privately capture/inspect its descriptor, but
+must wait/retry before guest publication while any unidentified creation exists.
+The creator installs its object claim before atomically removing that exclusion,
+or settles the acquisition and external effects before releasing it on abort.
+Retirement cannot drop the reservation while native creation can still complete;
+keeping the exclusion authorizes settlement, not renewed publication. This
+conservative rule can delay unrelated imports. Bounded retry or quiescent import
+admission is sufficient for the proposed first slice; progress policy belongs to
+IO.2a, and waits occur outside metadata/process locks. A narrower provenance
+mechanism would have to join the creator's retained reservation and ordering;
+a supplied path or asserted share mask alone is insufficient. This protocol has
+not been exercised by the bounded model.
+
+Track the exclusion by pinned
 volume/object incarnation across aliases and occurrences. Release it only after
 the import's live references, pending publication and admitted native-use
 obligations settle; a storage-only pin need not retain it. A path or fd-number
@@ -679,7 +701,7 @@ native fixtures unless the explicit capture recipe is installed for a capture.
 | FS-G12 | Devices/pipes and async file I/O. | Resource-family operations, nonseekability, native close/cancel completion and buffer authority from IO.1b/CONC/EXEC. |
 | FS-G13 | Native close errors, partial-failure mapping and durable flush. | Darwin ownership on interrupted/failed close; exact guest output/error contracts; injected late native/internal failures; flush-support/failure checks without false power-loss proof. |
 | FS-G14 | Production publication/lifetime implementation. | Failure sweep, preserved effect ledger, deterministic alias/retirement schedules, descriptor leak/ownership instrumentation and IO-I15 consumer qualification. Passing FS.1 model does not close it. |
-| FS-G15 | Imported regular-file overlap and generalized descriptor adoption. | Enforce the initial two-way identity-overlap exclusion, or qualify explicit imported grant/share/open-instance/transfer semantics. Native access flags never supply missing Windows sharing provenance. |
+| FS-G15 | Imported regular-file overlap and generalized descriptor adoption. | Enforce the initial two-way identity-overlap exclusion, including the pre-identity creation/import reservation, or qualify explicit imported grant/share/open-instance/transfer semantics. Native access flags never supply missing Windows sharing provenance. |
 
 ## 12. Explicit handoffs
 
@@ -779,8 +801,11 @@ into cross-process duplication/inheritance. If a smaller first cut is needed,
 admit only OPEN_EXISTING and CREATE_NEW, then gate OPEN_ALWAYS/truncating opens
 on the same reviewed admission/effect protocol. Error mapping, destructive
 publication failure and native-close ownership must be tested before admitting
-the corresponding API, not left to an unobservable destructor. This is planning
-input, not production implementation approval.
+the corresponding API, not left to an unobservable destructor. Prerequisites
+also include two-way imported-object exclusion through unidentified creation,
+and MEM authority tied to the original admitted buffer binding or a verified
+whole-call no-mutation precondition. Preserve cleanup before current public
+terminal results. This is planning input, not production implementation approval.
 
 ## 16. Qualification gaps and deferred capability gates
 
@@ -789,7 +814,9 @@ Native fixtures characterize the gap; the model qualifies its bounded protocol
 only. Outstanding production gates include real handle-table integration,
 allocation/native-failure injection, namespace mutation/alias races, exact partial
 error/count publication, native close-error ownership, durable-flush policy,
-metadata-only access and append atomicity. Wider Unicode, external actors,
+metadata-only access and append atomicity. Import admission during unidentified
+creation and original-binding MEM copyback remain unmodeled integration gates.
+Wider Unicode, external actors,
 deletion/mappings, relative paths, devices and remote filesystems keep the named
 FS-G01–FS-G15 gates. Linux portability runs do not qualify Darwin; no normal flush
 test proves persistence across power loss.
@@ -799,13 +826,16 @@ test proves persistence across power loss.
 1. Accept the bounded ASCII/mapped-drive/cooperative-actor profile or fund the
    additional namespace/Unicode/external-actor mechanisms it excludes.
 2. Select the composition API and lifetime of the shared filesystem domain;
-   define membership across process occurrences and repeated drive/root aliases.
+   define membership across process occurrences and repeated drive/root aliases,
+   plus unqualified-import exclusion or explicit imported sharing provenance.
 3. Choose pending-acquisition/semantic-cleanup ordering and its synchronization
-   contract, including how long sharing survives admitted operations/target cutoff.
+   contract, including how long sharing survives admitted operations/target cutoff
+   and how unidentified creation orders import publication without broad locks.
 4. Select explicit cursor with positioned I/O versus native open-description
    cursor; preserve imported-descriptor behavior and define append separately.
 5. Set API-specific unsupported/error/fault outputs, late-effect failure behavior,
    native-close ownership and strict/best-effort durability policies.
 6. Reconcile IO.1b blocking/buffer/settlement requirements with current synchronous
-   EXEC/MEM authority, then give IO.2b an implementation sequence with consumer
-   qualification gates. Do not make a full async engine a prerequisite.
+   EXEC/MEM authority, original-binding copyback and cleanup before public terminal
+   results, then give IO.2b an implementation sequence with consumer qualification
+   gates. Do not make a full async engine a prerequisite.

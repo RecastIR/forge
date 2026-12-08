@@ -31,6 +31,16 @@ execution. `windows-5aa4cbd-failed` executed and cleaned up successfully but fai
 semantic validation. Neither contributes a successful Windows native gate.
 `windows-f729bf0` passes that gate independently; no earlier receipt was relabeled.
 
+The subsequent Darwin producer `96260ece63fec881e421ecd0d17955d5cbf90c08`
+failed normal and sanitizer compilation before execution: the absolute Apple
+Clang executable lacked an explicit SDK sysroot. Its separate 128 MB APFSX image
+creation also failed before attachment. Both receipts and the setup log remain
+unaltered. The correction adopts IO.1a's existing recorded SDK-path lookup and
+exact `-isysroot` argument, with negative controls for a missing, mismatched or
+multiline SDK selection. The image retry uses 8 GiB of virtual sparse capacity,
+not an 8 GiB preallocated file. No semantic predicate was relaxed for either
+setup failure.
+
 ## Local repository checks
 
 Checks were performed on Linux x86_64. The runtime sources were unchanged from the
@@ -53,6 +63,38 @@ audited baseline. The runtime-only build and CTest execution used producer
 The absolute executable paths describe this execution environment. Reproduction
 on another machine should select the same required tool versions through the
 repository's normal provisioning rather than recreate these scratch paths.
+
+## Hosted repository checks and their exact scope
+
+The successful `macos-presets` job
+[`147073236431`](https://github.com/RecastIR/forge/actions/runs/47946304567/job/147073236431)
+tested synthetic merge `d9fc1493bdc46c810f429144fa31a22ed46fa3e3`: FS.1 head
+`f729bf035ecdcbdc2a8374544f63cb8853682658` merged with then-current main
+`b2a44e51a89b0093dcbe1584e7ca401eb0993846`. The audit still targets `34ce8cac`;
+the different CI merge revision does not silently advance it. Native FS captures
+check out their exact recorded producer separately rather than use this merge.
+
+The retained [repository-check ledger](repository-checks.json),
+[producer record](validation/ci-presets-f729bf0/producer.json) and
+[analysis record](validation/ci-presets-f729bf0/analysis.json) record:
+
+- Release, Xcode Debug, Xcode Release build/CTest, and layout stages: passed.
+- Selected `fixtures` and `cli` CTests: 2/2 passed in each of the three preset
+  executions. This is not a claim that the full native Dev regression suite ran.
+- Static analysis: passed under the repository's `owned` scope and default
+  filtering policy (`FORGE_FULL_MACOS_LINT=0`), LLVM/clang-tidy 23.1.5. The
+  standalone research fixtures are qualified by their native strict-warning
+  builds, not this compile-database analysis.
+- Host: macOS 26.7.2 (25G332), ARM64, Xcode 26.6 (17F113), SDK 26.5 (25F70),
+  Apple clang 21.0.0. These identify the preset job, not the as-yet separate
+  filesystem capture's volume or configuration.
+
+The same run's Linux formatting job passed. Its `macos-dev` and `macos-sanitize`
+jobs were cancelled when the capture was moved to the first macOS allocation;
+the aggregate `regression-gate` therefore failed on incomplete stages. No source
+test failure is inferred from that scheduling outcome, and the aggregate run is
+not reported as passed. The temporary wiring stays within the three ordinary
+macOS allocations and is removed from the final research diff.
 
 ## Capture and semantic validation
 

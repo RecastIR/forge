@@ -81,10 +81,12 @@ current producer scope; they do not overwrite the earlier observations.
 | --- | --- |
 | [Windows f925607](evidence/windows-f925607-failed/receipt.json) | Compilation succeeded; execution stopped in Q04 because the fixture incorrectly required classic replacement of an open target to succeed. Actual error 5 exposed the missing contract distinction. Partial Q01–Q03 output is retained; this is not a successful native profile. |
 | [Windows 5aa4cbd](evidence/windows-5aa4cbd-failed/receipt.json) | All native scenarios executed and cleaned up; semantic validation rejected the assumption that default DeleteFileW reopen must return 5. Actual error 2 led to the separate explicit-classic control and name-recreation probe. This failed receipt stays failed. |
+| Darwin 96260ec [normal](evidence/darwin-default-96260ec-failed/receipt.json) / [sanitizer](evidence/darwin-sanitize-96260ec-failed/receipt.json) | Both failed compilation before execution because the explicit Apple Clang command lacked the selected SDK sysroot and could not find `algorithm`. The correction reuses IO.1a's recorded `xcrun --sdk macosx --show-sdk-path` / `-isysroot` contract. No native filesystem observations or sanitizer pass are claimed. |
+| Darwin 96260ec [image setup](evidence/darwin-96260ec-setup/apfs-image.log) | `diskutil listFilesystems` listed APFSX, but the 128 MB image request returned `Invalid argument`. No image was attached and no case-sensitive probe started. The corrected recipe uses an 8 GiB virtual sparse image; this failure alone establishes neither a filesystem minimum nor lack of APFSX support. |
 
-Historical integrity passes for both unsuccessful attempts: their files agree
-with their recorded source/output provenance. That integrity result does not
-turn either attempt into successful native qualification.
+Historical integrity passes for the unsuccessful capture receipts: their files
+agree with their recorded source/output provenance. That integrity result does
+not turn a failed attempt into successful native qualification.
 
 ## Scenario scope and semantic predicates
 

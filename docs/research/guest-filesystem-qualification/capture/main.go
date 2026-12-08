@@ -153,6 +153,7 @@ func capture() (result error) {
 	if *sanitize && (*kind != "native" || *platform == "windows") {
 		return fmt.Errorf("this sanitizer profile is only for POSIX native fixture")
 	}
+	var sdkPath string
 	if *platform == "darwin" {
 		if _, err = r.run("darwin-os", root, 15, "sw_vers"); err != nil {
 			return err
@@ -160,6 +161,22 @@ func capture() (result error) {
 		if _, err = r.run("darwin-sdk", root, 15, "xcrun", "--sdk", "macosx", "--show-sdk-version"); err != nil {
 			return err
 		}
+		sdkOutput, sdkErr := r.run("darwin-sdk-path", root, 15, "xcrun", "--sdk", "macosx", "--show-sdk-path")
+		if sdkErr != nil {
+			return sdkErr
+		}
+		sdkPath = strings.TrimSpace(sdkOutput)
+		if !filepath.IsAbs(sdkPath) || strings.ContainsAny(sdkPath, "\r\n") {
+			return fmt.Errorf("selected macOS SDK path must be one absolute directory")
+		}
+		sdkInfo, sdkErr := os.Stat(sdkPath)
+		if sdkErr != nil {
+			return fmt.Errorf("inspect selected macOS SDK: %w", sdkErr)
+		}
+		if !sdkInfo.IsDir() {
+			return fmt.Errorf("selected macOS SDK path is not a directory")
+		}
+		r.Host["sdk_path"] = sdkPath
 	}
 	dir := filepath.Join(root, "docs", "research", "guest-filesystem-qualification")
 	identityArgs := []string{*python, filepath.Join(dir, "revision.py"), "--expected-revision", *revision,
@@ -191,6 +208,9 @@ func capture() (result error) {
 		}
 		compiler = []string{*cxx, "-std=c++20", "-Wall", "-Wextra", "-Werror", "-Wconversion", "-O2",
 			filepath.Join(dir, "posix.cpp"), "-o", binary}
+		if *platform == "darwin" {
+			compiler = append(compiler, "-isysroot", sdkPath)
+		}
 		if *sanitize {
 			compiler = append(compiler, "-g", "-O1", "-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer")
 			r.SanitizerScope = "only the standalone POSIX probe and paths it executes; no Forge/system-library instrumentation"

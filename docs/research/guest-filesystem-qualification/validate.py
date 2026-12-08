@@ -843,6 +843,15 @@ def receipt_contract(receipt):
             exact(env["architecture"], "arm64", "Darwin fixture architecture")
             exact(command("darwin-os")["argv"], ["sw_vers"], "Darwin OS identity command")
             exact(command("darwin-sdk")["argv"], ["xcrun", "--sdk", "macosx", "--show-sdk-version"], "Darwin SDK identity command")
+            sdk_command = command("darwin-sdk-path")
+            exact(sdk_command["argv"], ["xcrun", "--sdk", "macosx", "--show-sdk-path"], "Darwin SDK path command")
+            sdk_path = sdk_command["stdout"].strip()
+            require(sdk_path.startswith("/") and sdk_command["stdout"].splitlines() == [sdk_path],
+                    "Darwin SDK lookup must identify one absolute path")
+            exact(host.get("sdk_path"), sdk_path, "Darwin normalized SDK path")
+            require(argv.count("-isysroot") == 1 and argv.index("-isysroot") + 1 < len(argv),
+                    "Darwin compilation needs one recorded SDK sysroot")
+            exact(argv[argv.index("-isysroot") + 1], sdk_path, "Darwin compiler SDK differs from lookup")
         else:
             exact(env["os"], "Linux", "Linux fixture OS")
             machines = {"amd64": {"x86_64"}, "arm64": {"aarch64", "arm64"}}
@@ -878,6 +887,22 @@ def receipt_self_check(receipt):
     changed = copy.deepcopy(receipt)
     changed["binary_sha256"] = "not-a-binary-digest"
     mutations.append(("invalid-binary-digest", changed))
+    if receipt["platform"] == "darwin":
+        changed = copy.deepcopy(receipt)
+        argv = next(row for row in changed["commands"] if row["stage"] == "compile")["argv"]
+        index = argv.index("-isysroot")
+        del argv[index:index + 2]
+        mutations.append(("sdk-sysroot-missing", changed))
+        changed = copy.deepcopy(receipt)
+        argv = next(row for row in changed["commands"] if row["stage"] == "compile")["argv"]
+        argv[argv.index("-isysroot") + 1] = "/unrecorded/SDK"
+        mutations.append(("sdk-sysroot-disconnected-from-lookup", changed))
+        changed = copy.deepcopy(receipt)
+        changed["host"]["sdk_path"] = "/unrecorded/SDK"
+        mutations.append(("sdk-normalized-path-mismatch", changed))
+        changed = copy.deepcopy(receipt)
+        next(row for row in changed["commands"] if row["stage"] == "darwin-sdk-path")["stdout"] += "/unrecorded/second-sdk\n"
+        mutations.append(("sdk-multiline-lookup", changed))
     rejected = []
     for name, changed in mutations:
         try:

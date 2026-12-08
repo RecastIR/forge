@@ -575,7 +575,7 @@ jobs:
           capture_status=0
           go run "$driver" --kind native --platform darwin --profile darwin-apfs-default --expected-revision "$FS1_SOURCE_REVISION" --output "$RUNNER_TEMP/fs1-native/default" --cxx "$cxx" --parent "$RUNNER_TEMP" || capture_status=1
           ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 go run "$driver" --kind native --platform darwin --profile darwin-apfs-sanitize --expected-revision "$FS1_SOURCE_REVISION" --output "$RUNNER_TEMP/fs1-native/sanitize" --cxx "$cxx" --parent "$RUNNER_TEMP" --sanitize || capture_status=1
-          image="$RUNNER_TEMP/fs1-case-sensitive.dmg"
+          image="$RUNNER_TEMP/fs1-case-sensitive.sparseimage"
           mount="$RUNNER_TEMP/fs1-case-sensitive-mount"
           mkdir -p "$mount"
           mounted=0
@@ -593,7 +593,7 @@ jobs:
           {
             set -x
             diskutil listFilesystems
-            hdiutil create -size 128m -fs APFSX -volname ForgeFSCaseSensitive "$image"
+            hdiutil create -type SPARSE -size 8g -fs APFSX -volname ForgeFSCaseSensitive "$image"
             hdiutil attach "$image" -nobrowse -mountpoint "$mount"
             mounted=1
             diskutil info "$mount"
