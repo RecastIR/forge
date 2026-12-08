@@ -1,0 +1,616 @@
+{
+  "after_import": {
+    "applicability": {
+      "observation": "PATCH.1 selected historical producer",
+      "recorded_revision": "85657905a3389ed2dc8065b59076968edd10f7a6",
+      "scope": "Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation.",
+      "status": "unchanged"
+    },
+    "baseline": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+    "capture": "77327eff401cc129d09e692cc413d66849a65e80",
+    "evidence": "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+    "outcomes": {
+      "recorded_go_tests": 170,
+      "recorded_model_cases": 70
+    },
+    "producer": "85657905a3389ed2dc8065b59076968edd10f7a6",
+    "scope": "Retained source/capture integrity and recorded model outcomes only; no historical producer execution or native qualification.",
+    "status": "valid"
+  },
+  "baseline": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "before_import": {
+    "diagnostic": "historical commit object unavailable: 85657905a3389ed2dc8065b59076968edd10f7a6",
+    "status": "incomplete"
+  },
+  "branch": "docs/patch1-transformation-contracts",
+  "bundle": {
+    "length": 90733,
+    "path": "docs/research/binary-modification/patch1/history/producer-capture.bundle",
+    "sha256": "11b32d9816b1e23202ea7d86a7af3e8d963f511401852dc3bab72d91c447e893"
+  },
+  "capture": "77327eff401cc129d09e692cc413d66849a65e80",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--single-branch",
+        "--no-tags",
+        "--branch",
+        "docs/patch1-transformation-contracts",
+        "https://github.com/RecastIR/forge.git",
+        "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification",
+      "duration_seconds": 7.760825,
+      "exit_code": 128,
+      "expected_exit_code": 0,
+      "id": "clone-published-branch",
+      "stderr": "clone-published-branch.stderr",
+      "stdout": "clone-published-branch.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--depth",
+        "2",
+        "--no-checkout",
+        "--single-branch",
+        "--no-tags",
+        "--branch",
+        "docs/patch1-transformation-contracts",
+        "https://github.com/RecastIR/forge.git",
+        "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification",
+      "duration_seconds": 6.967826,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "clone-published-sparse-source",
+      "stderr": "clone-published-sparse-source.stderr",
+      "stdout": "clone-published-sparse-source.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "/docs/binary-transformation.md",
+        "/docs/research/evidence_revisions.py",
+        "/docs/research/binary-modification/historical_history.py",
+        "/docs/research/binary-modification/patch1/"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.003681,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "select-sparse-source",
+      "stderr": "select-sparse-source.stderr",
+      "stdout": "select-sparse-source.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "5297dc4eb040d81ee2a09046fdb8f9113fee1256"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.014326,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "checkout-published-source",
+      "stderr": "checkout-published-source.stderr",
+      "stdout": "checkout-published-source.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.004746,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "published-head",
+      "stderr": "published-head.stderr",
+      "stdout": "published-head.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.006477,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "published-tree",
+      "stderr": "published-tree.stderr",
+      "stdout": "published-tree.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+        "5297dc4eb040d81ee2a09046fdb8f9113fee1256"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.005691,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "baseline-publication-ancestry",
+      "stderr": "baseline-publication-ancestry.stderr",
+      "stdout": "baseline-publication-ancestry.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "85657905a3389ed2dc8065b59076968edd10f7a6^{commit}"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.006254,
+      "exit_code": 128,
+      "expected_exit_code": 128,
+      "id": "producer-missing-before-import",
+      "stderr": "producer-missing-before-import.stderr",
+      "stdout": "producer-missing-before-import.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "77327eff401cc129d09e692cc413d66849a65e80^{commit}"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.005285,
+      "exit_code": 128,
+      "expected_exit_code": 128,
+      "id": "capture-missing-before-import",
+      "stderr": "capture-missing-before-import.stderr",
+      "stdout": "capture-missing-before-import.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "e66ddc48dd773aada9eb22d9c6f51a10cf884433^{commit}"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.00468,
+      "exit_code": 128,
+      "expected_exit_code": 128,
+      "id": "retained-tip-missing-before-import",
+      "stderr": "retained-tip-missing-before-import.stderr",
+      "stdout": "retained-tip-missing-before-import.stdout"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "docs/research/binary-modification/patch1/verify_history.py",
+        "--history",
+        "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+        "--producer",
+        "85657905a3389ed2dc8065b59076968edd10f7a6",
+        "--capture",
+        "77327eff401cc129d09e692cc413d66849a65e80",
+        "--evidence",
+        "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+        "--applicability",
+        "5297dc4eb040d81ee2a09046fdb8f9113fee1256"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.269417,
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "id": "replay-incomplete-before-import",
+      "stderr": "replay-incomplete-before-import.stderr",
+      "stdout": "replay-incomplete-before-import.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "bundle",
+        "verify",
+        "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout/docs/research/binary-modification/patch1/history/producer-capture.bundle"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.009088,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "verify-published-bundle",
+      "stderr": "verify-published-bundle.stderr",
+      "stdout": "verify-published-bundle.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "bundle",
+        "list-heads",
+        "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout/docs/research/binary-modification/patch1/history/producer-capture.bundle"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.002196,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "published-bundle-heads",
+      "stderr": "published-bundle-heads.stderr",
+      "stdout": "published-bundle-heads.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout/docs/research/binary-modification/patch1/history/producer-capture.bundle",
+        "refs/heads/docs/patch1-transformation-contracts:refs/heads/retained-patch1-history"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.035678,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "import-published-bundle",
+      "stderr": "import-published-bundle.stderr",
+      "stdout": "import-published-bundle.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "85657905a3389ed2dc8065b59076968edd10f7a6^{commit}"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.002155,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "producer-after-import",
+      "stderr": "producer-after-import.stderr",
+      "stdout": "producer-after-import.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "77327eff401cc129d09e692cc413d66849a65e80^{commit}"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.001773,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "capture-after-import",
+      "stderr": "capture-after-import.stderr",
+      "stdout": "capture-after-import.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+        "85657905a3389ed2dc8065b59076968edd10f7a6"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.002505,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "baseline-producer-ancestry",
+      "stderr": "baseline-producer-ancestry.stderr",
+      "stdout": "baseline-producer-ancestry.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "85657905a3389ed2dc8065b59076968edd10f7a6",
+        "77327eff401cc129d09e692cc413d66849a65e80"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.002033,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "producer-capture-ancestry",
+      "stderr": "producer-capture-ancestry.stderr",
+      "stdout": "producer-capture-ancestry.stdout"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "docs/research/binary-modification/patch1/verify_history.py",
+        "--history",
+        "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+        "--producer",
+        "85657905a3389ed2dc8065b59076968edd10f7a6",
+        "--capture",
+        "77327eff401cc129d09e692cc413d66849a65e80",
+        "--evidence",
+        "docs/research/binary-modification/patch1/evidence/linux-amd64-v1",
+        "--applicability",
+        "5297dc4eb040d81ee2a09046fdb8f9113fee1256"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.446717,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "replay-valid-published-applicability",
+      "stderr": "replay-valid-published-applicability.stderr",
+      "stdout": "replay-valid-published-applicability.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.014975,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "final-status",
+      "stderr": "final-status.stderr",
+      "stdout": "final-status.stdout"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+      "duration_seconds": 0.002096,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "id": "final-head",
+      "stderr": "final-head.stderr",
+      "stdout": "final-head.stdout"
+    }
+  ],
+  "created_utc": "2026-12-08T21:28:28.170528+00:00",
+  "fresh_checkout": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout",
+  "independent_object_store": true,
+  "initial_attempt": "Full remote clone failed before checkout because the workspace device had no free space. Only disposable preflight checkout was removed; logs were retained. Shallow sparse retry completed successfully.",
+  "matches_reviewed_tree": true,
+  "producer": "85657905a3389ed2dc8065b59076968edd10f7a6",
+  "publication": "5297dc4eb040d81ee2a09046fdb8f9113fee1256",
+  "remote": "https://github.com/RecastIR/forge.git",
+  "retained_outputs": {
+    "baseline-producer-ancestry.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "baseline-producer-ancestry.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "baseline-publication-ancestry.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "baseline-publication-ancestry.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "capture-after-import.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "capture-after-import.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "capture-missing-before-import.stderr": {
+      "length": 81,
+      "sha256": "e8648df508d49bfb73f6eaae9370e11bfd38c140bc1d9226d771f4192bb2d4d1",
+      "utf8": "fatal: Not a valid object name 77327eff401cc129d09e692cc413d66849a65e80^{commit}\n"
+    },
+    "capture-missing-before-import.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "checkout-published-source.stderr": {
+      "length": 90,
+      "sha256": "08751284f7e0b3bbe84af2fb73a32ea4a5f6e245977735a92651333a408e47f2",
+      "utf8": "HEAD is now at 5297dc4 PATCH.1: binary identity and reproducible transformation contracts\n"
+    },
+    "checkout-published-source.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "clone-published-branch.stderr": {
+      "length": 193,
+      "sha256": "e94bbc1630924950938c20c4235c1205f5ec560000a77cdfb72d867165b269ef",
+      "utf8": "Cloning into '/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout'...\nfatal: write error: No space left on device\nfatal: fetch-pack: invalid index-pack output\n"
+    },
+    "clone-published-branch.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "clone-published-sparse-source.stderr": {
+      "length": 104,
+      "sha256": "ff2c3319ac54185b8cdf228f7c5fca9e57829c23f12b3c70c526e631509f4f65",
+      "utf8": "Cloning into '/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout'...\n"
+    },
+    "clone-published-sparse-source.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "final-head.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "final-head.stdout": {
+      "length": 41,
+      "sha256": "7eef4fac08f4e1d75acd37c4c1ef14331dc3dcb9a4cfdebf76a0658a9af007bd",
+      "utf8": "5297dc4eb040d81ee2a09046fdb8f9113fee1256\n"
+    },
+    "final-status.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "final-status.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "import-published-bundle.stderr": {
+      "length": 249,
+      "sha256": "c929222b0d513c2fbaa202b565f725e24e5b2c558b356fc20ec699379d9ab5ab",
+      "utf8": "From /workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout/docs/research/binary-modification/patch1/history/producer-capture.bundle\n * [new branch]      docs/patch1-transformation-contracts -> retained-patch1-history\n"
+    },
+    "import-published-bundle.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "producer-after-import.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "producer-after-import.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "producer-capture-ancestry.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "producer-capture-ancestry.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "producer-missing-before-import.stderr": {
+      "length": 81,
+      "sha256": "afcf01f45d9fb4c09bff4d559b0b39106b74c1ce2cd65efe0a89c47bb2b5db01",
+      "utf8": "fatal: Not a valid object name 85657905a3389ed2dc8065b59076968edd10f7a6^{commit}\n"
+    },
+    "producer-missing-before-import.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "published-bundle-heads.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "published-bundle-heads.stdout": {
+      "length": 89,
+      "sha256": "d8a699847b30fb0f8098fb2231a97f7695ea0df3d3deacd2bf0f037014ca0157",
+      "utf8": "e66ddc48dd773aada9eb22d9c6f51a10cf884433 refs/heads/docs/patch1-transformation-contracts\n"
+    },
+    "published-head.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "published-head.stdout": {
+      "length": 41,
+      "sha256": "7eef4fac08f4e1d75acd37c4c1ef14331dc3dcb9a4cfdebf76a0658a9af007bd",
+      "utf8": "5297dc4eb040d81ee2a09046fdb8f9113fee1256\n"
+    },
+    "published-tree.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "published-tree.stdout": {
+      "length": 41,
+      "sha256": "0665917bdb45dc2cabc18d6c43240d8616d44d99c11925cbef5efaf5b9fd62c9",
+      "utf8": "e662fb8ef40d78144547d3c855626cbb6f82dd9f\n"
+    },
+    "replay-incomplete-before-import.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "replay-incomplete-before-import.stdout": {
+      "length": 121,
+      "sha256": "ee52c42e89dba6246c5c0ff114cb073914cfe1f6134515d85dd42f532a6ec665",
+      "utf8": "{\"diagnostic\": \"historical commit object unavailable: 85657905a3389ed2dc8065b59076968edd10f7a6\", \"status\": \"incomplete\"}\n"
+    },
+    "replay-valid-published-applicability.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "replay-valid-published-applicability.stdout": {
+      "length": 958,
+      "sha256": "2cb65f0c952d1803cf687152a08a5ef2ce270d16571b913f87f35d123eec08c5",
+      "utf8": "{\"applicability\": {\"observation\": \"PATCH.1 selected historical producer\", \"recorded_revision\": \"85657905a3389ed2dc8065b59076968edd10f7a6\", \"scope\": \"Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation.\", \"status\": \"unchanged\"}, \"baseline\": \"9860bc2bac5a7536ffa863abd8b00b4685ccf24b\", \"capture\": \"77327eff401cc129d09e692cc413d66849a65e80\", \"evidence\": \"docs/research/binary-modification/patch1/evidence/linux-amd64-v1\", \"outcomes\": {\"recorded_go_tests\": 170, \"recorded_model_cases\": 70}, \"producer\": \"85657905a3389ed2dc8065b59076968edd10f7a6\", \"scope\": \"Retained source/capture integrity and recorded model outcomes only; no historical producer execution or native qualification.\", \"status\": \"valid\"}\n"
+    },
+    "retained-tip-missing-before-import.stderr": {
+      "length": 81,
+      "sha256": "6006c5fe4125405b413de8688335ab43e99a67ad23d0d9e52891ef7e9bbc5bc2",
+      "utf8": "fatal: Not a valid object name e66ddc48dd773aada9eb22d9c6f51a10cf884433^{commit}\n"
+    },
+    "retained-tip-missing-before-import.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "select-sparse-source.stderr": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "select-sparse-source.stdout": {
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8": ""
+    },
+    "verify-published-bundle.stderr": {
+      "length": 167,
+      "sha256": "80d1eab634bde7acaf3a3086909261520b6ed639a5312929e217d69be811a1c1",
+      "utf8": "/workspace/scratch/c887b3668e9c/patch1-work/published-verification/published-checkout/docs/research/binary-modification/patch1/history/producer-capture.bundle is okay\n"
+    },
+    "verify-published-bundle.stdout": {
+      "length": 233,
+      "sha256": "62236f9e18a940bde0c05739f2e9f12b097dc5d82984af74a37e47b8754b4d40",
+      "utf8": "The bundle contains this ref:\ne66ddc48dd773aada9eb22d9c6f51a10cf884433 refs/heads/docs/patch1-transformation-contracts\nThe bundle requires this ref:\n9860bc2bac5a7536ffa863abd8b00b4685ccf24b \nThe bundle uses this hash algorithm: sha1\n"
+    }
+  },
+  "retained_tip": "e66ddc48dd773aada9eb22d9c6f51a10cf884433",
+  "retention_note": "Raw command outputs are embedded with exact byte identities; no external log file is required. The initial failed full clone remains a failed attempt followed by a successful sparse retry.",
+  "schema": "PATCH.1/published-history-verification-v1",
+  "scope": "Fresh sparse checkout from actual GitHub publication, exact retained bundle transport, historical integrity and published-source applicability; no native execution, recapture or requalification.",
+  "shallow_depth": 2,
+  "sparse_paths": [
+    "docs/binary-transformation.md",
+    "docs/research/evidence_revisions.py",
+    "docs/research/binary-modification/historical_history.py",
+    "docs/research/binary-modification/patch1"
+  ],
+  "status": "valid",
+  "tree": "e662fb8ef40d78144547d3c855626cbb6f82dd9f",
+  "working_tree_clean": true
+}

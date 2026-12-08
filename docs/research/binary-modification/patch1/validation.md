@@ -122,6 +122,10 @@ The connected GitHub publication retains the exact producer and capture through
 the [bounded history bundle](history/README.md); import it before replay in a
 fresh published checkout. The publication commit does not replace either
 historical identity. Original source, capture and replay records remain unchanged.
+An independent checkout of the actual GitHub publication passed bundle import,
+historical replay and unchanged source-applicability checks; the separate
+[publication verification record](history/publication-verification.json) retains
+the complete command outcomes and raw outputs.
 Current source applicability can change without invalidating historical integrity.
 The tests also establish invalid/incomplete CLI return classifications and reject
 skipped/incomplete transcripts, alternate producer claims, inconsistent or omitted

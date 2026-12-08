@@ -41,3 +41,13 @@ bundle is imported. A GitHub publication commit is not relabeled as the original
 producer or capture. Applicability compares the original producer's source scope
 with the actual publication revision; historical integrity uses the original
 objects. Import and replay execute no retained native artifact.
+
+The [publication verification record](publication-verification.json) retains
+an independent checkout of actual GitHub commit
+`5297dc4eb040d81ee2a09046fdb8f9113fee1256`. Its tree exactly matched the reviewed
+local tree. Before importing the published bundle, historical verification was
+incomplete; after import it was valid, with unchanged source applicability and
+all 170 Go test/subtest outcomes and 70 model cases retained. Raw command outputs
+and the failed full-clone attempt followed by a successful sparse retry are
+embedded in that separate record. The record was added after the verified
+publication checkpoint and changes no original source or capture observation.
