@@ -47,16 +47,31 @@ class Capture:
     def run(self, label, argv, *, cwd=ROOT, timeout=120):
         argv = [str(value) for value in argv]
         before = time.monotonic()
-        completed = subprocess.run(argv, cwd=cwd, capture_output=True, timeout=timeout)
         logs = self.output / "logs"
         logs.mkdir(exist_ok=True)
         stem = f"{len(self.records):04d}-{label}"
         stdout, stderr = logs / (stem + ".stdout"), logs / (stem + ".stderr")
-        stdout.write_bytes(completed.stdout)
-        stderr.write_bytes(completed.stderr)
-        self.records.append({"stage": label, "argv": argv, "cwd": str(cwd),
-            "elapsed_seconds": time.monotonic() - before, "exit_code": completed.returncode,
-            "stdout": str(stdout.relative_to(self.output)), "stderr": str(stderr.relative_to(self.output))})
+        record = {"stage": label, "argv": argv, "cwd": str(cwd), "timeout_seconds": timeout,
+                  "exit_code": None, "timed_out": False,
+                  "stdout": str(stdout.relative_to(self.output)), "stderr": str(stderr.relative_to(self.output))}
+        try:
+            completed = subprocess.run(argv, cwd=cwd, capture_output=True, timeout=timeout)
+            stdout.write_bytes(completed.stdout)
+            stderr.write_bytes(completed.stderr)
+            record["exit_code"] = completed.returncode
+        except subprocess.TimeoutExpired as error:
+            stdout.write_bytes(error.stdout or b"")
+            stderr.write_bytes(error.stderr or b"")
+            record["timed_out"] = True
+            raise
+        except OSError as error:
+            stdout.write_bytes(b"")
+            stderr.write_text(str(error))
+            record["infrastructure_error"] = type(error).__name__
+            raise
+        finally:
+            record["elapsed_seconds"] = time.monotonic() - before
+            self.records.append(record)
         if completed.returncode:
             raise RuntimeError(f"{label} exited {completed.returncode}: {completed.stderr.decode(errors='replace')}")
         return completed.stdout.decode()
@@ -66,6 +81,7 @@ class Capture:
             "cli/src/report.cpp", "cli/src/report.h", "cli/src/tls_report.h", "tests/fixtures",
             "tests/support", "tests/integration", "tests/unit/lift.cpp", "cmake", "CMakeLists.txt",
             "tests/differential/fixtures/arithmetic/operand.h", "tests/differential/reference/amsg_exit.py",
+            "tests/differential/reference/crt_streams.py", "tests/differential/reference/lifecycle.py",
             "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json"], cwd=ROOT).decode().split("\0")
         paths = {path for path in tracked if path}
         paths.update(str(path.relative_to(ROOT)) for pattern in ("*.py", "*.cpp") for path in HERE.glob(pattern))
@@ -176,19 +192,22 @@ class Capture:
 
     def audit_variants(self, source, optimized, directory):
         for name, path in (("baseline", source), ("o2", optimized)):
-            shutil.copy2(path, directory / (name + ".ll"))
-            text = path.read_text()
-            self.current.setdefault("ir_audit", {})[name] = {
-                "identity": identity(path),
-                "scalar_resolver_calls": len(re.findall(r"call ptr @(?:probe_resolve_scalar|forge_rt_resolve_process_scalar)\(", text)),
-                "boundary_calls": len(re.findall(r"call void @(?:probe_scalar_boundary|forge_rt_report_scalar_boundary)\(", text)),
-                "inline_first_invalid_byte_searches": len(re.findall(r"call i\d+ @llvm.cttz", text)),
-                "native_integer_loads": len(re.findall(r"\bload i(?:8|16|32|64), ptr", text)),
-                "native_integer_stores": len(re.findall(r"\bstore i(?:8|16|32|64) ", text)),
-                "volatile": " volatile " in text,
-                "atomic": bool(re.search(r"\b(?:atomicrmw|cmpxchg)\b", text)),
-                "faulting_trap": "llvm.trap" in text,
-                "attributes": [line for line in text.splitlines() if line.startswith("attributes #")]}
+            self.audit_variant(name, path, directory)
+
+    def audit_variant(self, name, path, directory):
+        shutil.copy2(path, directory / (name + ".ll"))
+        text = path.read_text()
+        self.current.setdefault("ir_audit", {})[name] = {
+            "identity": identity(path),
+            "scalar_resolver_calls": len(re.findall(r"call ptr @(?:probe_resolve_scalar|forge_rt_resolve_process_scalar)\(", text)),
+            "boundary_calls": len(re.findall(r"call void @(?:probe_scalar_boundary|forge_rt_report_scalar_boundary)\(", text)),
+            "inline_first_invalid_byte_searches": len(re.findall(r"call i\d+ @llvm.cttz", text)),
+            "native_integer_loads": len(re.findall(r"\bload i(?:8|16|32|64), ptr", text)),
+            "native_integer_stores": len(re.findall(r"\bstore i(?:8|16|32|64) ", text)),
+            "volatile": " volatile " in text,
+            "atomic": bool(re.search(r"\b(?:atomicrmw|cmpxchg)\b", text)),
+            "faulting_trap": "llvm.trap" in text,
+            "attributes": [line for line in text.splitlines() if line.startswith("attributes #")]}
 
     def record_owner_command(self, row):
         logs = self.output / "logs"
@@ -223,10 +242,11 @@ class Capture:
             (directory / "generated.ll").write_text(output)
             shutil.copy2(argv[2], directory / "specimen.exe")
             self.current["lift_argv"] = argv
+        elif stage == "baseline-verification":
+            self.audit_variant("baseline", Path(argv[-1]), directory)
         elif stage == "optimization":
             optimized = Path(argv[-1])
-            source = Path(argv[-3])
-            self.audit_variants(source, optimized, directory)
+            self.audit_variant("o2", optimized, directory)
             self.run("llvm-optimize-uninstrumented", [self.llvm / "opt", "-S", "-passes=verify,default<O2>,verify",
                 directory / "generated.ll", "-o", directory / "generated.o2.ll"])
         elif stage in ("native-object", "native-link"):
@@ -355,7 +375,7 @@ class Capture:
         stages = {}
         for row in self.records:
             stages[row["stage"]] = stages.get(row["stage"], 0.0) + row["elapsed_seconds"]
-        record = {"schema": "forge.cpu3e-supplemental-inspection.v1", "status": "passed" if success and stable else "failed",
+        record = {"schema": "forge.cpu3e-supplemental-inspection.v2", "status": "passed" if success and stable else "failed",
             "qualification_evidence": False,
             "scope": "Actual production-generated managed Darwin IR, explicitly retargeted for supplemental Linux x86-64 execution; no native Darwin qualification",
             "source_revision": getattr(self, "revision", None), "source_snapshot_unchanged": stable,

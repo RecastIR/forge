@@ -30,7 +30,8 @@ STACK_BASE = 0x70000000
 ENTRY_RSP = STACK_BASE + PAGE - 40
 WINDOW_START = ENTRY_RSP - 8
 VALUE = 0x211223344
-SCHEMA = "forge-cpu3e-independent-memory-reference-v1"
+LEGACY_SCHEMA = "forge-cpu3e-independent-memory-reference-v1"
+SCHEMA = "forge-cpu3e-independent-memory-reference-v2"
 MASK64 = (1 << 64) - 1
 BODY_HEX = {
     "access_b": "8811b8000000008a01c3",
@@ -45,6 +46,7 @@ SOURCE_PATHS = ("tests/integration/memory_event_reference.py",
                 "tests/integration/test_memory_event_reference.py",
                 "tests/integration/unicorn_reference.py", "tests/integration/pe_layout.py",
                 "tests/fixtures/provider_pair.py", "tests/fixtures/image.s", "tests/fixtures/stack.s")
+LEGACY_SOURCE_PATHS = SOURCE_PATHS
 PROFILE = {"stack_base": STACK_BASE, "stack_size": PAGE, "entry_rsp": ENTRY_RSP,
            "stack_initialization": "zero bytes; mapped ordinary x86 memory without Forge marks",
            "completion": STOP, "incoming_gpr": INITIAL_GPR, "incoming_flags": 2,
@@ -103,6 +105,16 @@ class MemoryObservation:
         row["stack_window"] = self.stack_window.hex()
         row["data_regions"] = [value.hex() for value in self.data_regions]
         return row
+
+
+class MemoryReferenceFailure(ReferenceFailure):
+    """A started emulator attempt retains its copied state even without completion."""
+
+    def __init__(self, outcome, message, observation, *, error_code=None, events=(), timed_out=False):
+        super().__init__(outcome, message, observation.rip, observation.rsp)
+        self.observation = observation
+        self.evidence = {"kind": outcome, "message": message, "error_code": error_code,
+                         "events": [list(event) for event in events], "timed_out": timed_out}
 
 
 def execute(code, a, b, *, regions=(), instruction_limit=100):
@@ -179,23 +191,34 @@ def execute(code, a, b, *, regions=(), instruction_limit=100):
             failure = error
         rip = vm.reg_read(x86.UC_X86_REG_RIP)
         rsp = vm.reg_read(x86.UC_X86_REG_RSP)
+        observed = MemoryObservation(
+            "incomplete", vm.reg_read(x86.UC_X86_REG_RAX), rip, rsp,
+            vm.reg_read(x86.UC_X86_REG_RCX), vm.reg_read(x86.UC_X86_REG_RDI),
+            vm.reg_read(x86.UC_X86_REG_EFLAGS), bytes(vm.mem_read(WINDOW_START, 32)),
+            tuple(bytes(vm.mem_read(region.address, len(region.contents))) for region in regions))
+
+        def unsuccessful(kind, message, *, timed_out=False):
+            raise MemoryReferenceFailure(kind, message, observed,
+                                         error_code=failure.errno if failure is not None else None,
+                                         events=events, timed_out=timed_out)
+
         if vm.query(uc.UC_QUERY_TIMEOUT):
-            raise ReferenceFailure("timeout", "one-second execution deadline exceeded", rip, rsp)
+            unsuccessful("timeout", "one-second execution deadline exceeded", timed_out=True)
         fault = None
         if failure is not None:
             if len(events) != 1 or events[0][0] not in fault_kinds:
-                raise ReferenceFailure("execution-failure", str(failure), rip, rsp)
+                unsuccessful("execution-failure", str(failure))
             access, address, size, site = events[0]
             error_code, kind, reason = fault_kinds[access]
             if failure.errno != error_code or site != rip or size not in (1, 2, 4, 8):
-                raise ReferenceFailure("inconsistent-memory-event", str(failure), rip, rsp)
+                unsuccessful("inconsistent-memory-event", str(failure))
             fault = MemoryFault(kind, reason, address, size, site)
         elif events:
-            raise ReferenceFailure("inconsistent-memory-event", "fault hook without UcError", rip, rsp)
+            unsuccessful("inconsistent-memory-event", "fault hook without UcError")
         elif rip != STOP:
-            raise ReferenceFailure("instruction-budget-exhausted", str(instruction_limit), rip, rsp)
+            unsuccessful("instruction-budget-exhausted", str(instruction_limit))
         elif rsp != ENTRY_RSP + 8:
-            raise ReferenceFailure("completion-failure", "incorrect final stack position", rip, rsp)
+            unsuccessful("completion-failure", "incorrect final stack position")
         return MemoryObservation(
             "memory-fault" if fault else "returned", vm.reg_read(x86.UC_X86_REG_RAX), rip, rsp,
             vm.reg_read(x86.UC_X86_REG_RCX), vm.reg_read(x86.UC_X86_REG_RDI),
@@ -445,7 +468,7 @@ def exactly_equal(left, right):
     return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(right, sort_keys=True, allow_nan=False)
 
 
-def _validate_capture(record):
+def _validate_capture_v1(record, expected_sources=None):
     """Pure replay of complete outcomes, source bindings and independent formulas.
 
     Importing or validating this report requires neither Unicorn nor native tools.
@@ -455,7 +478,7 @@ def _validate_capture(record):
                 "readobj", "sources", "fixtures", "cases", "mutations", "managed_contract_formulas", "costs", "limitations"}
     if not isinstance(record, dict) or set(record) != required:
         raise ValueError("independent memory capture fields differ")
-    if (record["schema"] != SCHEMA or record["reference"] != "fresh-unicorn-2.1.4"
+    if (record["schema"] != LEGACY_SCHEMA or record["reference"] != "fresh-unicorn-2.1.4"
             or record["profile"] != PROFILE or record["limitations"] != LIMITATIONS
             or record["unicorn_version"] != "2.1.4" or record["unicorn_core_version"][:2] != [2, 1]):
         raise ValueError("independent memory capture profile differs")
@@ -468,7 +491,8 @@ def _validate_capture(record):
             or type(tool["size"]) is not int or tool["size"] <= 0
             or not isinstance(tool["version"], str) or "LLVM version 23.1.5" not in tool["version"]):
         raise ValueError("independent LLVM reader identity is incomplete or incompatible")
-    if record["sources"] != {path: identity(ROOT / path) for path in SOURCE_PATHS}:
+    sources = expected_sources if expected_sources is not None else {path: identity(ROOT / path) for path in LEGACY_SOURCE_PATHS}
+    if set(sources) != set(LEGACY_SOURCE_PATHS) or not exactly_equal(record["sources"], sources):
         raise ValueError("independent memory observer source changed; reassessment required")
     facts = record["fixtures"]
     if not isinstance(facts, dict) or set(facts) != {"image", "stack"}:
@@ -541,103 +565,485 @@ def _validate_capture(record):
                          for name, fact in facts.items()}}
 
 
-def validate_capture(record):
-    """Reject malformed evidence as a validation error without native dependencies."""
+TESTING_CONTROL = "prior-store-missing-prior-write"
+ROW_STATUSES = {"completed", "semantic-mismatch", "execution-failure", "unavailable", "timeout", "not-attempted"}
+
+
+def _case_ids():
+    return ([f"exact-width-{width}-{offset}" for width in (1, 2, 4, 8) for offset in (0, 1)]
+            + [f"prior-store-{value}-{address}" for value in (0, VALUE) for address in (ENTRY_RSP + 8, 1)]
+            + ["scalar-first", "scalar-second", "scalar-last-permitted", "scalar-unmapped", "scalar-readonly"])
+
+
+def _pending(identifier):
+    return {"id": identifier, "definition": None, "status": "not-attempted", "stage": "preparation",
+            "reason": "capture did not reach this case", "observation": None, "failure": None}
+
+
+def _code(facts, image, entry):
+    address, extent, section = fixture_section(facts[image], ".text")
+    data = bytes.fromhex(facts[image]["pe_hex"])
+    base, = struct.unpack_from("<Q", data, Layout(data).opt + 24)
+    return ReferenceCode(address, section, extent, base + facts[image]["exports"][entry])
+
+
+def _prepared_rows(facts, testing_control):
+    """Bind every actual execution to retained original bytes or a declared control."""
+    literal, _, contents = fixture_section(facts["image"], ".literal")
+    region = DataRegion(literal, contents)
+    cases, mutations = [], []
+    controlled = f"prior-store-{VALUE}-1"
+    for identifier, image, entry, a, b in reference_specs(facts):
+        code = _code(facts, image, entry)
+        if testing_control == TESTING_CONTROL and identifier == controlled:
+            code = mutated_code(code, mutation_specs()[0][1])
+        definition = {"image": image, "entry": entry, "entry_rva": facts[image]["exports"][entry],
+                      "inputs": [a, b], "code": {"address": code.address, "entry": code.entry,
+                                               "section_sha256": hashlib.sha256(code.contents).hexdigest()}}
+        cases.append((identifier, definition, code, (region,) if image == "image" else (),
+                      expected_reference(facts, image, entry, a, b).serialized()))
+    original = _code(facts, "stack", "store_then_load")
+    for kind, body, address in mutation_specs():
+        definition = {"original_entry": "store_then_load", "entry_address": original.entry,
+                      "mutated_body_hex": body, "inputs": [address, VALUE]}
+        mutations.append((kind, definition, mutated_code(original, body), (),
+                          expected_mutation(kind, original.entry).serialized()))
+    return cases, mutations
+
+
+def _aggregate(record):
+    states = [record["preparation"]["status"], *(row["status"] for row in record["cases"] + record["mutations"])]
+    if any(state in {"semantic-mismatch", "execution-failure", "timeout"} for state in states):
+        return "failed"
+    if "unavailable" in states:
+        return "unavailable"
+    if "not-attempted" in states or not record["collection_complete"]:
+        return "missing"
+    return "passed"
+
+
+def _validate_sources(record, expected_sources):
+    sources = expected_sources if expected_sources is not None else {path: identity(ROOT / path) for path in SOURCE_PATHS}
+    if not isinstance(sources, dict) or set(sources) != set(SOURCE_PATHS):
+        raise ValueError("independent memory source applicability scope is incomplete")
+    for item in sources.values():
+        if (not isinstance(item, dict) or set(item) != {"sha256", "size"}
+                or not isinstance(item["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", item["sha256"])
+                or type(item["size"]) is not int or item["size"] < 0):
+            raise ValueError("invalid applicable reference source identity")
+    if not exactly_equal(record["sources"], sources) or not exactly_equal(record["sources_after"], sources):
+        raise ValueError("independent memory observer source changed; reassessment required")
+
+
+def _validate_fixtures(record, partial):
+    tool = record["readobj"]
+    if tool is None:
+        if not partial or record["fixtures"]:
+            raise ValueError("independent LLVM reader is missing")
+    elif (not isinstance(tool, dict) or set(tool) != {"path", "sha256", "size", "version"}
+          or not isinstance(tool["path"], str) or not Path(tool["path"]).is_absolute()
+          or not isinstance(tool["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", tool["sha256"])
+          or type(tool["size"]) is not int or tool["size"] <= 0
+          or not isinstance(tool["version"], str) or not tool["version"]
+          or (not partial and "LLVM version 23.1.5" not in tool["version"])):
+        raise ValueError("independent LLVM reader identity is incomplete or incompatible")
+    facts = record["fixtures"]
+    if (not isinstance(facts, dict) or not set(facts) <= {"image", "stack"}
+            or (not partial and set(facts) != {"image", "stack"})):
+        raise ValueError("independent fixture inventory differs")
+    for name, fact in facts.items():
+        if not isinstance(fact, dict) or set(fact) != {"sha256", "size", "exports", "readobj_stdout", "pe_hex"}:
+            raise ValueError("fixture evidence fields differ")
+        data = bytes.fromhex(fact["pe_hex"])
+        if (type(fact["size"]) is not int or len(data) != fact["size"]
+                or hashlib.sha256(data).hexdigest() != fact["sha256"]
+                or read_exports(fact["readobj_stdout"]) != fact["exports"]):
+            raise ValueError("fixture original bytes or export evidence differ")
+        layout = Layout(data)
+        if struct.unpack_from("<H", data, layout.pe + 4)[0] != 0x8664:
+            raise ValueError("fixture is not an x64 PE")
+        entries = ["access_b", "access_w", "access_l", "access_q", "store_then_load"] if name == "stack" else ["load32", "write32"]
+        for entry in entries:
+            offset, wanted = layout.file_offset(fact["exports"][entry]), bytes.fromhex(BODY_HEX[entry])
+            if data[offset:offset + len(wanted)] != wanted:
+                raise ValueError("original instruction bytes differ for " + entry)
+    if "image" in facts:
+        literal, size, contents = fixture_section(facts["image"], ".literal")
+        if size != 16 or contents != bytes.fromhex("123456789abcdef0") + literal.to_bytes(8, "little"):
+            raise ValueError("independent literal fixture initialization differs")
+    return facts
+
+
+def _validate_observation(row, *, incomplete=False, regions=()):
+    fields = {"outcome", "result", "rip", "rsp", "rcx", "rdi", "rflags", "stack_window", "data_regions", "fault"}
+    if not isinstance(row, dict) or set(row) != fields:
+        raise ValueError("reference observation fields are incomplete")
+    for key in ("result", "rip", "rsp", "rcx", "rdi", "rflags"):
+        if type(row[key]) is not int or not 0 <= row[key] <= MASK64:
+            raise ValueError("reference register observation is invalid")
+    if (not isinstance(row["stack_window"], str) or len(bytes.fromhex(row["stack_window"])) != 32
+            or not isinstance(row["data_regions"], list) or len(row["data_regions"]) != len(regions)
+            or any(not isinstance(value, str) or len(bytes.fromhex(value)) != len(region.contents)
+                   for value, region in zip(row["data_regions"], regions))):
+        raise ValueError("reference memory observation extent differs")
+    fault = row["fault"]
+    if fault is not None:
+        if (not isinstance(fault, dict) or set(fault) != {"access", "reason", "address", "size", "instruction"}
+                or fault["access"] not in {"read", "write"} or fault["reason"] not in {"unmapped", "permission"}
+                or type(fault["size"]) is not int or fault["size"] not in (1, 2, 4, 8)
+                or any(type(fault[key]) is not int or not 0 <= fault[key] <= MASK64 for key in ("address", "instruction"))):
+            raise ValueError("reference fault identity is invalid")
+    if incomplete:
+        if row["outcome"] != "incomplete" or fault is not None:
+            raise ValueError("unfinished execution claims a completed architectural outcome")
+    elif not ((row["outcome"] == "returned" and fault is None)
+              or (row["outcome"] == "memory-fault" and fault is not None)):
+        raise ValueError("reference terminal outcome is invalid")
+
+
+def _exception(error, *, started):
+    detail = {"kind": "exception", "type": type(error).__name__, "message": str(error) or type(error).__name__,
+              "started": started, "details": {}}
+    if isinstance(error, MemoryReferenceFailure):
+        detail.update(kind="emulator", details=error.evidence)
+    elif isinstance(error, subprocess.TimeoutExpired):
+        detail.update(kind="subprocess-timeout", details={"command": [str(arg) for arg in error.cmd],
+                      "timeout": error.timeout, "stdout": _text(error.stdout), "stderr": _text(error.stderr)})
+    elif isinstance(error, subprocess.CalledProcessError):
+        detail.update(kind="subprocess-failure", details={"command": [str(arg) for arg in error.cmd],
+                      "returncode": error.returncode, "stdout": _text(error.stdout), "stderr": _text(error.stderr)})
+    elif isinstance(error, ModuleNotFoundError):
+        detail.update(kind="missing-module", details={"module": error.name})
+    elif isinstance(error, OSError):
+        detail.update(kind="os-error", details={"errno": error.errno, "filename": str(error.filename)})
+    return detail
+
+
+def _text(value):
+    return value.decode("utf-8", errors="replace") if isinstance(value, bytes) else value or ""
+
+
+def _failure_status(failure, observation, regions):
+    fields = {"kind", "type", "message", "started", "details"}
+    if (not isinstance(failure, dict) or set(failure) != fields
+            or any(not isinstance(failure[key], str) or not failure[key] for key in ("kind", "type", "message"))
+            or type(failure["started"]) is not bool or not isinstance(failure["details"], dict)):
+        raise ValueError("unsuccessful reference outcome has no actual failure information")
+    kind, details = failure["kind"], failure["details"]
+    if kind == "emulator":
+        if (not failure["started"] or set(details) != {"kind", "message", "error_code", "events", "timed_out"}
+                or type(details["timed_out"]) is not bool or not isinstance(details["message"], str)
+                or not isinstance(details["events"], list)
+                or (details["error_code"] is not None and type(details["error_code"]) is not int)):
+            raise ValueError("reference emulator failure evidence differs")
+        _validate_observation(observation, incomplete=True, regions=regions)
+        for event in details["events"]:
+            if (not isinstance(event, list) or len(event) != 4
+                    or any(type(value) is not int or value < 0 for value in event)):
+                raise ValueError("reference failure event is malformed")
+        label = details["kind"]
+        if label == "timeout":
+            if not details["timed_out"]:
+                raise ValueError("reference timeout contradicts actual timeout query")
+            return "timeout"
+        if details["timed_out"]:
+            raise ValueError("reference timeout was relabeled as another failure")
+        code, events = details["error_code"], details["events"]
+        # Constants belong to the pinned Unicorn 2.1.4 invalid-memory interface.
+        fault_errors = {19: 6, 20: 7, 22: 12, 23: 13}
+        valid_fault = (len(events) == 1 and events[0][0] in fault_errors
+                       and code == fault_errors[events[0][0]] and events[0][3] == observation["rip"]
+                       and events[0][2] in (1, 2, 4, 8))
+        valid = (
+            (label == "execution-failure" and code is not None and
+             (len(events) != 1 or events[0][0] not in fault_errors))
+            or (label == "inconsistent-memory-event" and not valid_fault and
+                ((code is not None and bool(events)) or (code is None and bool(events))))
+            or (label == "instruction-budget-exhausted" and code is None and not events and observation["rip"] != STOP)
+            or (label == "completion-failure" and code is None and not events and
+                observation["rip"] == STOP and observation["rsp"] != ENTRY_RSP + 8)
+            or (label == "interrupted" and code is None))
+        if not valid:
+            raise ValueError("reference execution failure contradicts its actual boundary")
+        return "execution-failure"
+    if observation is not None:
+        raise ValueError("non-emulator failure includes an unsupported state observation")
+    if kind in {"subprocess-failure", "subprocess-timeout"}:
+        common = {"command", "stdout", "stderr"}
+        extra = "returncode" if kind == "subprocess-failure" else "timeout"
+        if (set(details) != common | {extra} or not isinstance(details["command"], list) or not details["command"]
+                or any(type(arg) is not str or not arg for arg in details["command"])
+                or any(type(details[key]) is not str for key in ("stdout", "stderr"))):
+            raise ValueError("reference reader failure lost command evidence")
+        if kind == "subprocess-timeout":
+            if type(details["timeout"]) not in (int, float) or not 0 < details["timeout"] <= 30:
+                raise ValueError("reference reader timeout is invalid")
+            return "timeout"
+        if type(details["returncode"]) is not int or details["returncode"] == 0:
+            raise ValueError("reference reader failure has a successful exit status")
+        return "execution-failure"
+    if kind == "missing-module":
+        if set(details) != {"module"} or not isinstance(details["module"], str) or not details["module"]:
+            raise ValueError("reference unavailable module is not identified")
+        return "execution-failure" if failure["started"] else "unavailable"
+    if kind == "os-error":
+        if set(details) != {"errno", "filename"} or type(details["errno"]) is not int or not isinstance(details["filename"], str):
+            raise ValueError("reference OS failure is not identified")
+        return "execution-failure" if failure["started"] else "unavailable"
+    if kind == "incompatible-version":
+        if failure["started"] or set(details) != {"actual"} or details["actual"] == "2.1.4":
+            raise ValueError("reference unavailable version contradicts its identity")
+        return "unavailable"
+    if kind == "incompatible-reader":
+        if (failure["started"] or set(details) != {"actual"} or not isinstance(details["actual"], str)
+                or "LLVM version 23.1.5" in details["actual"]):
+            raise ValueError("reference unavailable reader contradicts its identity")
+        return "unavailable"
+    if kind != "exception" or details:
+        raise ValueError("unknown reference failure category")
+    return "execution-failure"
+
+
+def _validate_capture_v2(record, expected_sources):
+    required = {"schema", "reference", "profile", "host", "python", "unicorn_version", "unicorn_core_version",
+                "readobj", "sources", "sources_after", "fixtures", "cases", "mutations", "managed_contract_formulas",
+                "costs", "limitations", "preparation", "collection_complete", "status", "testing_control", "interruption"}
+    if not isinstance(record, dict) or set(record) != required:
+        raise ValueError("independent memory capture fields differ")
+    if (record["schema"] != SCHEMA or record["reference"] != "fresh-unicorn-2.1.4"
+            or not exactly_equal(record["profile"], PROFILE) or record["limitations"] != LIMITATIONS
+            or type(record["collection_complete"]) is not bool
+            or record["testing_control"] not in (None, TESTING_CONTROL)):
+        raise ValueError("independent memory capture profile differs")
+    if any(not isinstance(record[key], str) or not record[key] for key in ("host", "python")):
+        raise ValueError("independent reference host identity is missing")
+    _validate_sources(record, expected_sources)
+    preparation = record["preparation"]
+    if (not isinstance(preparation, dict) or set(preparation) != {"status", "stage", "failure"}
+            or preparation["stage"] not in {"preparation", "reader-version", "fixture-stack", "fixture-image", "unicorn"}
+            or preparation["status"] not in {"completed", "execution-failure", "unavailable", "timeout", "not-attempted"}):
+        raise ValueError("reference preparation boundary differs")
+    prepared = preparation["status"] == "completed"
+    if preparation["status"] in {"completed", "not-attempted"}:
+        if preparation["failure"] is not None or preparation["stage"] != "preparation":
+            raise ValueError("reference preparation contradicts failure evidence")
+    elif _failure_status(preparation["failure"], None, ()) != preparation["status"]:
+        raise ValueError("reference preparation status contradicts its actual failure")
+    facts = _validate_fixtures(record, partial=not prepared)
+    ready = set(facts) == {"image", "stack"}
+    version, core_version = record["unicorn_version"], record["unicorn_core_version"]
+    if ((version is not None and (not isinstance(version, str) or not version))
+            or (core_version is not None and (not isinstance(core_version, list) or len(core_version) != 3
+                or any(type(value) is not int or value < 0 for value in core_version)))
+            or ((version is None) != (core_version is None))):
+        raise ValueError("reference emulator identity is malformed")
+    if prepared and (record["unicorn_version"] != "2.1.4" or record["unicorn_core_version"][:2] != [2, 1]):
+        raise ValueError("completed reference preparation has an incompatible emulator")
+    if preparation["status"] == "unavailable":
+        failure = preparation["failure"]
+        if failure["kind"] == "incompatible-version" and failure["details"]["actual"] != version:
+            raise ValueError("unavailable emulator version differs from recorded identity")
+        if failure["kind"] == "incompatible-reader" and (
+                record["readobj"] is None or failure["details"]["actual"] != record["readobj"]["version"]):
+            raise ValueError("unavailable LLVM reader version differs from recorded identity")
+    if ready:
+        groups = _prepared_rows(facts, record["testing_control"])
+        if not exactly_equal(record["managed_contract_formulas"], managed_formulas(facts)):
+            raise ValueError("independent managed-contract formula differs")
+    else:
+        groups = (None, None)
+        if record["managed_contract_formulas"] is not None:
+            raise ValueError("reference formulas lack their independently bound fixture inputs")
+    interrupted = record["interruption"]
+    if interrupted is not None:
+        if (not isinstance(interrupted, dict) or set(interrupted) != {"type", "message", "stage"}
+                or any(not isinstance(value, str) for value in interrupted.values())
+                or not interrupted["type"] or not interrupted["stage"] or record["collection_complete"]):
+            raise ValueError("reference interruption boundary differs")
+    unattempted_seen = False
+    outcomes = {}
+    for name, identifiers, bindings in zip(("cases", "mutations"),
+            (_case_ids(), [row[0] for row in mutation_specs()]), groups):
+        rows = record[name]
+        if not isinstance(rows, list) or [row.get("id") for row in rows] != identifiers:
+            raise ValueError("independent reference execution matrix incomplete or reordered")
+        for index, row in enumerate(rows):
+            if set(row) != {"id", "definition", "status", "stage", "reason", "observation", "failure"}:
+                raise ValueError("reference case outcome fields differ")
+            if row["status"] not in ROW_STATUSES or not isinstance(row["reason"], str) or not row["reason"]:
+                raise ValueError("reference case outcome or reason is missing")
+            binding = bindings[index] if bindings is not None else None
+            if not exactly_equal(row["definition"], binding[1] if binding else None):
+                raise ValueError("independent reference input or executed-code binding differs")
+            if row["status"] in {"not-attempted", "unavailable"}:
+                unattempted_seen = True
+                if row["observation"] is not None or row["failure"] is not None:
+                    raise ValueError("unattempted reference case contains fabricated observations")
+                if row["status"] == "unavailable" and preparation["status"] != "unavailable":
+                    raise ValueError("unavailable case has no unavailable prerequisite")
+                if row["stage"] != ("execution" if prepared else "preparation"):
+                    raise ValueError("unattempted case stage contradicts preparation")
+            else:
+                if not prepared or unattempted_seen or binding is None:
+                    raise ValueError("reference execution bypasses an unattempted prerequisite or earlier case")
+                if row["status"] in {"completed", "semantic-mismatch"}:
+                    _validate_observation(row["observation"], regions=binding[3])
+                    matches = exactly_equal(row["observation"], binding[4])
+                    wanted = "completed" if matches else "semantic-mismatch"
+                    if row["status"] != wanted or row["stage"] != "comparison" or row["failure"] is not None:
+                        raise ValueError("reference comparison status contradicts actual observations")
+                elif (row["stage"] != "execution"
+                      or _failure_status(row["failure"], row["observation"], binding[3]) != row["status"]):
+                    raise ValueError("reference execution status contradicts actual failure")
+            outcomes[row["id"]] = dict(row)
+    if record["collection_complete"] and any(row["status"] == "not-attempted" for row in record["cases"] + record["mutations"]) and prepared:
+        raise ValueError("completed reference capture contains unattempted cases")
+    status = _aggregate(record)
+    if record["status"] != status:
+        raise ValueError("independent reference aggregate contradicts actual outcomes")
+    costs = record["costs"]
+    if (not isinstance(costs, dict) or set(costs) != {"reference_execution_seconds", "total_seconds"}
+            or any(type(value) not in (int, float) or not math.isfinite(value) or value < 0 for value in costs.values())
+            or costs["reference_execution_seconds"] > costs["total_seconds"]):
+        raise ValueError("independent reference costs invalid")
+    formulas = record["managed_contract_formulas"]
+    return {"schema": SCHEMA, "status": status, "cases": len(record["cases"]),
+            "executed_mutations": sum(row["status"] in {"completed", "semantic-mismatch"} for row in record["mutations"]),
+            "testing_control": record["testing_control"], "qualification_eligible": status == "passed" and record["testing_control"] is None,
+            "outcomes": outcomes,
+            "families": {name: {"status": status, "formula_cases": len(formulas["families"][name]) if formulas else 0,
+                                "reference": "specified-managed-contract-independent-formula",
+                                "executed_x86_cases": sum(row["status"] in {"completed", "semantic-mismatch"}
+                                    for row in record["cases"] if row["id"].startswith(
+                                        {"scalar-faults": "scalar-", "exact-width": "exact-width-",
+                                         "prior-store": "prior-store-", "rep-progress": "none", "crossing-rejection": "none"}[name])),
+                                "required_x86_cases": scope[0], "covered_fields": scope[1], "excluded_fields": scope[2],
+                                "native_target_execution": False} for name, scope in REFERENCE_SCOPE.items()},
+            "fixtures": {name: {"sha256": fact["sha256"], "exports": fact["exports"]} for name, fact in facts.items()}}
+
+
+def validate_capture(record, *, expected_sources=None, required_schema=None):
+    """Validate evidence without execution; historical callers supply committed sources.
+
+    The managed owner replays v1 with its recorded validator and seven dependencies.
+    Fresh hosted evidence explicitly requires SCHEMA; it cannot fall back to v1.
+    """
     try:
-        return _validate_capture(record)
-    except (KeyError, TypeError, IndexError, OverflowError, struct.error) as error:
+        schema = record.get("schema") if isinstance(record, dict) else None
+        if required_schema is not None and schema != required_schema:
+            raise ValueError("independent reference contract does not meet the required schema")
+        if schema == LEGACY_SCHEMA:
+            return _validate_capture_v1(record, expected_sources)
+        if schema == SCHEMA:
+            return _validate_capture_v2(record, expected_sources)
+        raise ValueError("unsupported independent memory capture schema")
+    except (AttributeError, KeyError, TypeError, IndexError, OverflowError, struct.error) as error:
         raise ValueError("malformed independent memory capture: " + str(error)) from error
 
 
-def capture(fixtures, readobj):
-    """Run the complete comparable reference subset before any target dependency.
+def capture(fixtures, readobj, *, checkpoint=None, testing_control=None):
+    """Retain every independent outcome, including failures and unattempted suffixes.
 
-    This is a supplemental reference report, not an additional qualification
-    registry. The existing managed-memory owner decides applicable claim scope.
+    Checkpoints belong to the existing recorder. External interruption publishes
+    the retained prefix and propagates; no reference result is borrowed from Forge.
     """
-    import unicorn as uc
-
+    if testing_control not in (None, TESTING_CONTROL):
+        raise ValueError("unknown bounded memory reference testing control")
     fixtures, readobj = Path(fixtures), Path(readobj)
     started = time.perf_counter()
-    facts = {name: fixture_facts(fixtures / (name + ".exe"), readobj) for name in ("stack", "image")}
-    cases = []
-    execution_seconds = 0.0
-
-    def observe(image, entry, identifier, a, b, regions=()):
-        nonlocal execution_seconds
-        code = ReferenceCode.from_image(fixtures / (image + ".exe"), facts[image]["exports"][entry])
-        before = time.perf_counter()
-        outcome = execute(code, a, b, regions=regions)
-        execution_seconds += time.perf_counter() - before
-        cases.append({"id": identifier, "image": image, "entry": entry,
-                      "entry_rva": facts[image]["exports"][entry], "inputs": [a, b],
-                      "code": {"address": code.address, "entry": code.entry,
-                               "section_sha256": hashlib.sha256(code.contents).hexdigest()},
-                      "observation": outcome.serialized()})
-        return code, outcome
-
-    for width, suffix in ((1, "b"), (2, "w"), (4, "l"), (8, "q")):
-        for offset in (0, 1):
-            address = ENTRY_RSP + 8 + offset
-            _, outcome = observe("stack", "access_" + suffix, f"exact-width-{width}-{offset}", address, VALUE)
-            check_exact_width(outcome, address, width, VALUE)
-    for value in (0, VALUE):
-        for succeeds, address in ((True, ENTRY_RSP + 8), (False, 1)):
-            code, outcome = observe("stack", "store_then_load", f"prior-store-{value}-{address}", address, value)
-            start = code.entry - code.address
-            expected = bytes.fromhex("48 89 54 24 08 48 8b 01 48 89 44 24 10 c3")
-            if code.contents[start:start + len(expected)] != expected:
-                raise ValueError("original store/load/sentinel instruction identity changed")
-            check_prior_store(outcome, value, load_site=code.entry + 5, succeeds=succeeds)
-
-    image = fixtures / "image.exe"
-    data = image.read_bytes()
-    layout = Layout(data)
-    base, = struct.unpack_from("<Q", data, layout.opt + 24)
-    selected = [row for row in layout.sections
-                if data[layout.section_header(row[1]):layout.section_header(row[1]) + 8].rstrip(b"\0") == b".literal"]
-    if len(selected) != 1:
-        raise ValueError("reference fixture must have exactly one literal section")
-    size, rva, raw_size, offset = selected[0]
-    if size != 16 or raw_size < size:
-        raise ValueError("literal fixture extent changed")
-    region = DataRegion(base + rva, data[offset:offset + size])
-    for label, relative in (("first", 0), ("second", 4), ("last-permitted", size - 4)):
-        _, outcome = observe("image", "load32", "scalar-" + label, region.address + relative, 0, (region,))
-        expected = int.from_bytes(region.contents[relative:relative + 4], "little")
-        if (outcome.outcome != "returned" or outcome.fault is not None or outcome.result != expected
-                or outcome.data_regions != (region.contents,)):
-            raise AssertionError("independent scalar little-endian read differs")
-    code, outcome = observe("image", "load32", "scalar-unmapped", 1, 0, (region,))
-    if (outcome.fault != MemoryFault("read", "unmapped", 1, 4, code.entry)
-            or outcome.result != INITIAL_GPR or outcome.stack_window != expected_window()):
-        raise AssertionError("independent scalar fault identity or preserved state differs")
-    code, outcome = observe("image", "write32", "scalar-readonly", region.address, VALUE, (region,))
-    if (outcome.outcome != "memory-fault" or outcome.fault is None
-            or (outcome.fault.access, outcome.fault.reason, outcome.fault.address, outcome.fault.size)
-            != ("write", "permission", region.address, 4)
-            or outcome.data_regions != (region.contents,)):
-        raise AssertionError("independent readonly store or preserved bytes differ")
-
-    version = subprocess.run([str(readobj), "--version"], check=True, capture_output=True, text=True, timeout=30)
-    code = ReferenceCode.from_image(fixtures / "stack.exe", facts["stack"]["exports"]["store_then_load"])
-    mutations = []
-    for kind, body, address in mutation_specs():
-        before = time.perf_counter()
-        observed = execute(mutated_code(code, body), address, VALUE)
-        execution_seconds += time.perf_counter() - before
-        mutations.append({"id": kind, "original_entry": "store_then_load", "entry_address": code.entry,
-                          "mutated_body_hex": body, "inputs": [address, VALUE],
-                          "observation": observed.serialized()})
+    sources = {path: identity(ROOT / path) for path in SOURCE_PATHS}
     report = {"schema": SCHEMA, "reference": "fresh-unicorn-2.1.4", "profile": PROFILE,
-            "host": platform.platform(), "python": platform.python_version(),
-            "unicorn_version": uc.__version__, "unicorn_core_version": list(uc.uc_version()),
-            "readobj": {"path": str(readobj.resolve()), **identity(readobj), "version": version.stdout},
-            "sources": {path: identity(ROOT / path) for path in SOURCE_PATHS}, "fixtures": facts,
-            "cases": cases, "mutations": mutations, "managed_contract_formulas": managed_formulas(facts),
-            "costs": {"reference_execution_seconds": execution_seconds,
-                                       "total_seconds": time.perf_counter() - started},
-            "limitations": LIMITATIONS}
+              "host": platform.platform(), "python": platform.python_version(),
+              "unicorn_version": None, "unicorn_core_version": None, "readobj": None,
+              "sources": sources, "sources_after": sources, "fixtures": {},
+              "cases": [_pending(name) for name in _case_ids()],
+              "mutations": [_pending(row[0]) for row in mutation_specs()],
+              "managed_contract_formulas": None, "costs": {"reference_execution_seconds": 0.0, "total_seconds": 0.0},
+              "limitations": LIMITATIONS, "preparation": {"status": "not-attempted", "stage": "preparation", "failure": None},
+              "collection_complete": False, "status": "missing", "testing_control": testing_control, "interruption": None}
+    phase = "preparation"
+
+    def publish():
+        report["costs"]["total_seconds"] = time.perf_counter() - started
+        report["sources_after"] = {path: identity(ROOT / path) for path in SOURCE_PATHS}
+        report["status"] = _aggregate(report)
+        if checkpoint is not None:
+            checkpoint(json.loads(json.dumps(report)))
+
+    def observe(row, binding):
+        nonlocal phase
+        identifier, _, code, regions, expected = binding
+        phase = identifier
+        before = time.perf_counter()
+        try:
+            observed = execute(code, *row["definition"]["inputs"], regions=regions)
+            row["observation"] = observed.serialized()
+            matches = exactly_equal(row["observation"], expected)
+            row.update(status="completed" if matches else "semantic-mismatch", stage="comparison",
+                       reason="actual observation matches the independent expectation" if matches else
+                              "actual observation contradicts the independent expectation")
+        except BaseException as error:
+            if not isinstance(error, Exception):
+                row.update(status="execution-failure", stage="execution", reason="reference attempt was interrupted",
+                           failure=_exception(error, started=True))
+                raise
+            row["failure"] = _exception(error, started=True)
+            row["observation"] = error.observation.serialized() if isinstance(error, MemoryReferenceFailure) else None
+            row.update(status=_failure_status(row["failure"], row["observation"], regions), stage="execution", reason=str(error))
+        finally:
+            report["costs"]["reference_execution_seconds"] += time.perf_counter() - before
+            publish()
+
+    try:
+        publish()
+        try:
+            phase = "reader-version"
+            version = subprocess.run([str(readobj), "--version"], check=True, capture_output=True, text=True, timeout=30)
+            report["readobj"] = {"path": str(readobj.resolve()), **identity(readobj), "version": version.stdout}
+            if "LLVM version 23.1.5" not in version.stdout:
+                raise ValueError("memory reference requires LLVM reader 23.1.5")
+            for name in ("stack", "image"):
+                phase = "fixture-" + name
+                (fixtures / (name + ".exe")).read_bytes()
+                report["fixtures"][name] = fixture_facts(fixtures / (name + ".exe"), readobj)
+            _validate_fixtures(report, partial=False)
+            groups = _prepared_rows(report["fixtures"], testing_control)
+            report["managed_contract_formulas"] = managed_formulas(report["fixtures"])
+            for name, bindings in zip(("cases", "mutations"), groups):
+                for row, binding in zip(report[name], bindings):
+                    row["definition"] = binding[1]
+            phase = "unicorn"
+            import unicorn as uc
+            report["unicorn_version"], report["unicorn_core_version"] = uc.__version__, list(uc.uc_version())
+            if uc.__version__ != "2.1.4":
+                report["preparation"] = {"status": "unavailable", "stage": phase,
+                    "failure": {"kind": "incompatible-version", "type": "ValueError",
+                                "message": "memory reference requires pinned Unicorn 2.1.4", "started": False,
+                                "details": {"actual": uc.__version__}}}
+            else:
+                report["preparation"] = {"status": "completed", "stage": "preparation", "failure": None}
+                for row in report["cases"] + report["mutations"]:
+                    row["stage"] = "execution"
+        except Exception as error:
+            failure = _exception(error, started=False)
+            if phase == "reader-version" and report["readobj"] is not None and "LLVM version 23.1.5" not in report["readobj"]["version"]:
+                failure.update(kind="incompatible-reader", details={"actual": report["readobj"]["version"]})
+            report["preparation"] = {"status": _failure_status(failure, None, ()), "stage": phase, "failure": failure}
+        if report["preparation"]["status"] != "completed":
+            for row in report["cases"] + report["mutations"]:
+                row.update(status="unavailable" if report["preparation"]["status"] == "unavailable" else "not-attempted",
+                           stage="preparation", reason="required reference preparation did not complete")
+        else:
+            publish()
+            for name, bindings in zip(("cases", "mutations"), groups):
+                for row, binding in zip(report[name], bindings):
+                    observe(row, binding)
+        report["collection_complete"] = True
+    except BaseException as error:
+        report["interruption"] = {"type": type(error).__name__, "message": str(error), "stage": phase}
+        publish()
+        raise
+    publish()
     validate_capture(report)
     return report
 
@@ -647,8 +1053,13 @@ if __name__ == "__main__":
     parser.add_argument("--fixtures", type=Path, required=True)
     parser.add_argument("--readobj", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--testing-control", choices=(TESTING_CONTROL,))
     arguments = parser.parse_args()
-    report = capture(arguments.fixtures, arguments.readobj)
-    arguments.output.write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps({"cases": len(report["cases"]), "output": str(arguments.output),
+
+    def save(report):
+        arguments.output.write_text(json.dumps(report, indent=2) + "\n")
+
+    report = capture(arguments.fixtures, arguments.readobj, checkpoint=save, testing_control=arguments.testing_control)
+    print(json.dumps({"status": report["status"], "cases": len(report["cases"]), "output": str(arguments.output),
                       "bytes": arguments.output.stat().st_size, "costs": report["costs"]}))
+    sys.exit(0 if report["status"] == "passed" and report["testing_control"] is None else 1)

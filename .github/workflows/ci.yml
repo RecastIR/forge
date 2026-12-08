@@ -648,10 +648,14 @@ jobs:
         env:
           FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          # Historical managed replay keeps its original producer after squash merges.
+          git fetch --no-tags origin b43a7c661fe509e428a76e63d3a5f15f6c14b603
           python3 -B tests/differential/test_qualification.py
           python3 -B tests/differential/test_qualification_evidence.py
           python3 -B tests/differential/test_memory_qualification.py
+          python3 -B tests/differential/test_memory_dependencies.py
           python3 -B tests/integration/test_memory_events.py
+          python3 -B tests/integration/test_memory_variants.py
           # Pure checks run without Unicorn; optional executions report explicit skips.
           python3 -B tests/integration/test_memory_event_reference.py
           python3 -B tests/differential/test_architectural_observations.py

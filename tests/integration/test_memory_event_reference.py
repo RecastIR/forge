@@ -4,13 +4,21 @@ import argparse
 import copy
 from dataclasses import replace
 import gc
+import io
 import json
+import lzma
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 import weakref
+import zipfile
+
+import memory_event_reference as reference
 
 from memory_event_reference import (DataRegion, ENTRY_RSP, INITIAL_GPR, MemoryFault, MemoryObservation, PAGE,
                                     ReferenceCode, ReferenceFailure, STACK_BASE, STOP, VALUE,
@@ -32,6 +40,22 @@ EXACT = {1: "88 11 b8 00 00 00 00 8a 01 c3",
          4: "89 11 b8 00 00 00 00 8b 01 c3",
          8: "48 89 11 b8 00 00 00 00 48 8b 01 c3"}
 CAPTURE = None
+
+
+def retained_fixtures(directory):
+    """Copy original PE bytes from the unchanged CPU.3e capture, without target code."""
+    bundle = Path(__file__).resolve().parents[2] / "docs/research/cpu3e-memory-events/evidence-linux.zip.xz"
+    with zipfile.ZipFile(io.BytesIO(lzma.decompress(bundle.read_bytes()))) as archive:
+        facts = json.loads(archive.read("managed-observations.json"))["reference"]["fixtures"]
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, fact in facts.items():
+        (directory / (name + ".exe")).write_bytes(bytes.fromhex(fact["pe_hex"]))
+    return directory, facts
+
+
+def reference_readobj():
+    return os.environ.get("FORGE_MEMORY_REFERENCE_READOBJ") or shutil.which("llvm-readobj")
 
 
 def specimen(encoded):
@@ -176,6 +200,37 @@ class PureReferenceControls(unittest.TestCase):
             with self.subTest(record=record), self.assertRaises(ValueError):
                 validate_capture(record)
 
+    def test_missing_or_incompatible_reader_is_structured_unavailable(self):
+        with tempfile.TemporaryDirectory() as directory:
+            reader = Path(directory) / "readobj"
+            absent = reference.capture(directory, reader)
+            self.assertEqual(reference.validate_capture(absent)["status"], "unavailable")
+            self.assertEqual(absent["preparation"]["failure"]["kind"], "os-error")
+            reader.write_text(f"#!{sys.executable}\nprint('LLVM version 0.0.0')\n")
+            reader.chmod(0o700)
+            incompatible = reference.capture(directory, reader)
+            self.assertEqual(reference.validate_capture(incompatible)["status"], "unavailable")
+            self.assertEqual(incompatible["preparation"]["failure"]["kind"], "incompatible-reader")
+        for record in (absent, incompatible):
+            self.assertTrue(all(row["status"] == "unavailable" and row["observation"] is None
+                                for row in record["cases"] + record["mutations"]))
+
+    def test_initial_checkpoint_is_incomplete_and_cannot_downgrade(self):
+        snapshots = []
+
+        def interrupt_first(snapshot):
+            snapshots.append(snapshot)
+            if len(snapshots) == 1:
+                raise KeyboardInterrupt("synthetic interruption before preparation")
+
+        with self.assertRaises(KeyboardInterrupt):
+            reference.capture("/missing/fixtures", "/missing/readobj", checkpoint=interrupt_first)
+        result = reference.validate_capture(snapshots[-1])
+        self.assertEqual(result["status"], "missing")
+        self.assertTrue(all(row["status"] == "not-attempted" for row in result["outcomes"].values()))
+        with self.assertRaisesRegex(ValueError, "required schema"):
+            reference.validate_capture({"schema": reference.LEGACY_SCHEMA}, required_schema=reference.SCHEMA)
+
     def test_validator_import_and_rejection_do_not_import_unicorn(self):
         source = """import importlib.abc, sys
 class BlockUnicorn(importlib.abc.MetaPathFinder):
@@ -194,6 +249,141 @@ else:
 """
         subprocess.run([sys.executable, "-c", source, str(Path(__file__).resolve().parent)],
                        check=True, capture_output=True, text=True, timeout=30)
+
+
+@unittest.skipIf(uc is None or reference_readobj() is None,
+                 "actual capture controls require pinned Unicorn and an LLVM reader")
+class CaptureOutcomeControls(unittest.TestCase):
+    """Public capture controls retain actual execution, not fabricated successes."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = tempfile.TemporaryDirectory()
+        cls.fixtures, _ = retained_fixtures(cls.directory.name)
+        cls.readobj = reference_readobj()
+        cls.completed = reference.capture(cls.fixtures, cls.readobj)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.directory.cleanup()
+
+    def test_actual_mutated_execution_retains_prefix_and_later_cases(self):
+        record = reference.capture(self.fixtures, self.readobj, testing_control=reference.TESTING_CONTROL)
+        validated = reference.validate_capture(record, required_schema=reference.SCHEMA)
+        index = next(i for i, row in enumerate(record["cases"]) if row["id"] == f"prior-store-{VALUE}-1")
+        self.assertTrue(all(row["status"] == "completed" for row in record["cases"][:index]))
+        wrong = record["cases"][index]
+        self.assertEqual((record["status"], wrong["status"]), ("failed", "semantic-mismatch"))
+        self.assertEqual(wrong["observation"]["fault"],
+                         {"access": "read", "reason": "unmapped", "address": 1, "size": 8,
+                          "instruction": wrong["definition"]["code"]["entry"] + 5})
+        self.assertEqual(wrong["observation"]["stack_window"], expected_window().hex())
+        self.assertTrue(all(row["status"] == "completed" for row in record["cases"][index + 1:] + record["mutations"]))
+        self.assertEqual((validated["cases"], validated["executed_mutations"]), (17, 5))
+        self.assertFalse(validated["qualification_eligible"])
+
+    def test_unavailable_before_execution_has_no_observations(self):
+        with patch.dict(sys.modules, {"unicorn": None}):
+            record = reference.capture(self.fixtures, self.readobj)
+        self.assertEqual(reference.validate_capture(record)["status"], "unavailable")
+        self.assertEqual(record["preparation"]["failure"]["kind"], "missing-module")
+        self.assertTrue(all(row["status"] == "unavailable" and row["observation"] is None
+                            for row in record["cases"] + record["mutations"]))
+        self.assertEqual(set(record["fixtures"]), {"stack", "image"})
+
+    def test_injected_timeout_preserves_actual_prefix_and_state(self):
+        query, count = uc.Uc.query, 0
+
+        def timeout_on_third(engine, what):
+            nonlocal count
+            if what == uc.UC_QUERY_TIMEOUT:
+                count += 1
+                if count == 3:
+                    return True
+            return query(engine, what)
+
+        with patch.object(uc.Uc, "query", timeout_on_third):
+            record = reference.capture(self.fixtures, self.readobj)
+        self.assertEqual(reference.validate_capture(record)["status"], "failed")
+        self.assertEqual([row["status"] for row in record["cases"][:3]], ["completed", "completed", "timeout"])
+        timed_out = record["cases"][2]
+        self.assertEqual(timed_out["observation"]["outcome"], "incomplete")
+        self.assertEqual(timed_out["observation"]["stack_window"],
+                         expected_window([(ENTRY_RSP + 8, 2, VALUE)]).hex())
+        self.assertTrue(all(row["status"] == "completed" for row in record["cases"][3:] + record["mutations"]))
+        changed = copy.deepcopy(record)
+        changed["cases"][2]["failure"]["details"]["timed_out"] = False
+        with self.assertRaisesRegex(ValueError, "timeout"):
+            reference.validate_capture(changed)
+
+    def test_interruption_checkpoint_retains_explicit_unattempted_suffix(self):
+        snapshots, interrupted = [], False
+
+        def stop_after_three(snapshot):
+            nonlocal interrupted
+            snapshots.append(snapshot)
+            completed = sum(row["status"] == "completed" for row in snapshot["cases"])
+            if completed == 3 and not interrupted:
+                interrupted = True
+                raise KeyboardInterrupt("synthetic interruption after completed observations")
+
+        with self.assertRaises(KeyboardInterrupt):
+            reference.capture(self.fixtures, self.readobj, checkpoint=stop_after_three)
+        record = snapshots[-1]
+        self.assertEqual(reference.validate_capture(record)["status"], "missing")
+        self.assertTrue(all(row["status"] == "completed" for row in record["cases"][:3]))
+        self.assertTrue(all(row["status"] == "not-attempted" and row["observation"] is None
+                            for row in record["cases"][3:] + record["mutations"]))
+        self.assertEqual(record["interruption"]["type"], "KeyboardInterrupt")
+        self.assertFalse(record["collection_complete"])
+
+    def test_execution_failure_continues_independent_cases(self):
+        execute, count = reference.execute, 0
+
+        def fail_third(*args, **kwargs):
+            nonlocal count
+            count += 1
+            if count == 3:
+                raise RuntimeError("synthetic failed emulator attempt")
+            return execute(*args, **kwargs)
+
+        with patch.object(reference, "execute", fail_third):
+            record = reference.capture(self.fixtures, self.readobj)
+        self.assertEqual(reference.validate_capture(record)["status"], "failed")
+        self.assertEqual(record["cases"][2]["status"], "execution-failure")
+        self.assertEqual(record["cases"][2]["failure"]["type"], "RuntimeError")
+        self.assertTrue(all(row["status"] == "completed" for row in record["cases"][3:] + record["mutations"]))
+
+    def test_wrong_aggregate_and_missing_outcomes_do_not_qualify(self):
+        mismatch = reference.capture(self.fixtures, self.readobj, testing_control=reference.TESTING_CONTROL)
+        mismatch["status"] = "passed"
+        with self.assertRaisesRegex(ValueError, "aggregate"):
+            reference.validate_capture(mismatch)
+        for edit in ("missing-row", "missing-observation", "capture-error", "false-mismatch", "missing-source"):
+            changed = copy.deepcopy(self.completed)
+            if edit == "missing-row":
+                changed["cases"].pop()
+            elif edit == "missing-observation":
+                changed["cases"][0]["observation"] = None
+            elif edit == "capture-error":
+                changed["capture_error"] = {"type": "RuntimeError", "reason": "synthetic orchestration failure"}
+            elif edit == "false-mismatch":
+                changed["cases"][0]["status"] = "semantic-mismatch"
+                changed["status"] = "failed"
+            else:
+                changed["sources"].pop("tests/integration/unicorn_reference.py")
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                reference.validate_capture(changed)
+
+    def test_source_applicability_is_supplied_not_inferred_from_current_files(self):
+        with patch.object(reference, "identity", side_effect=AssertionError("current working bytes are not historical provenance")):
+            result = reference.validate_capture(self.completed, expected_sources=self.completed["sources"],
+                                                required_schema=reference.SCHEMA)
+        self.assertEqual(result["status"], "passed")
+        incomplete = dict(self.completed["sources"])
+        incomplete.pop("tests/fixtures/provider_pair.py")
+        with self.assertRaisesRegex(ValueError, "scope"):
+            reference.validate_capture(self.completed, expected_sources=incomplete)
 
 
 class CaptureReplayControls(unittest.TestCase):

@@ -15,7 +15,8 @@ import subprocess
 import time
 
 
-SCHEMA = "forge-managed-memory-events-v1"
+LEGACY_SCHEMA = "forge-managed-memory-events-v1"
+SCHEMA = "forge-managed-memory-events-v2"
 COMPARISON_POLICY = "exact-managed-output-and-complete-matrix; no normalization"
 ROOT = Path(__file__).resolve().parents[2]
 STACK_END = 0x70001000
@@ -63,7 +64,7 @@ FAMILIES = {
     },
 }
 
-SOURCE_PATHS = (
+LEGACY_SOURCE_PATHS = (
     "tests/integration/memory_events.py", "tests/integration/test_process.py",
     "tests/integration/memory_event_reference.py",
     "tests/integration/native_inputs.py", "tests/integration/pe_layout.py",
@@ -72,6 +73,14 @@ SOURCE_PATHS = (
     "tests/differential/fixtures/arithmetic/operand.h", "tests/unit/lift.cpp",
     "tests/CMakeLists.txt", "CMakeLists.txt", "cmake/llvm.cmake",
     "compiler/CMakeLists.txt", "runtime/CMakeLists.txt", ".github/actions/native-test/action.yml",
+)
+SOURCE_PATHS = LEGACY_SOURCE_PATHS + (
+    "tests/integration/unicorn_reference.py", "tests/fixtures/provider_pair.py",
+    "tests/integration/test_memory_event_reference.py",
+    # test_process imports these before selecting its managed capture method.
+    "tests/differential/reference/amsg_exit.py", "tests/differential/reference/crt_streams.py",
+    "tests/differential/reference/lifecycle.py",
+    "tests/differential/fixtures/startup/amsg-exit/forge-stderr.json",
 )
 
 
@@ -275,15 +284,50 @@ class Recorder:
         temporary.replace(self.path)
 
     def artifact(self, source, name):
+        source = Path(source)
         target = self.artifacts / name
+        if target.exists():
+            raise ValueError("retained artifact destination must be fresh")
         target.parent.mkdir(parents=True, exist_ok=True)
+        before = file_identity(source)
         shutil.copyfile(source, target)
-        return {"path": str(target.relative_to(self.path.parent)), **file_identity(target)}
+        retained = file_identity(target)
+        if before != file_identity(source) or before != retained:
+            raise ValueError("artifact changed during evidence publication")
+        return {"path": str(target.relative_to(self.path.parent)), **retained,
+                "source": {"path": str(source), **before}}
+
+    @staticmethod
+    def command_files(stage, argv):
+        """Derive file boundaries from the command that will actually execute."""
+        if stage in ("fixture-inspection", "translation"):
+            return {"fixture": argv[2]}, {}
+        if stage == "baseline-verification":
+            return {"ir": argv[3]}, {}
+        if stage == "optimization":
+            return {"ir": argv[3]}, {"ir": argv[5]}
+        if stage == "native-object":
+            return {"ir": argv[-3]}, {"object": argv[-1]}
+        if stage == "native-link":
+            return dict(zip(("harness", "abi", "object", "runtime"), argv[-6:-2])), {"executable": argv[-1]}
+        if stage == "execution":
+            return {"executable": argv[0]}, {}
+        return {}, {}
 
     def run(self, commands, stage, args, timeout=30):
-        command = {"stage": stage, "argv": [str(arg) for arg in args], "timeout_seconds": timeout}
+        command = {"stage": stage, "argv": [str(arg) for arg in args], "timeout_seconds": timeout,
+                   "inputs": {}, "inputs_after": {}, "outputs": {}, "started": False,
+                   "returncode": None, "stdout": "", "stderr": "", "timed_out": False}
         started = time.perf_counter()
+        input_paths, output_paths = {}, {}
         try:
+            input_paths, output_paths = self.command_files(stage, command["argv"])
+            for role, path in input_paths.items():
+                command["inputs"][role] = {"path": path, **file_identity(path)}
+            for path in output_paths.values():
+                if Path(path).exists():
+                    raise ValueError("stage output must not preexist: " + path)
+            command["started"] = True
             result = subprocess.run(command["argv"], capture_output=True, text=True, timeout=timeout)
             command.update(returncode=result.returncode, stdout=result.stdout, stderr=result.stderr, timed_out=False)
         except subprocess.TimeoutExpired as error:
@@ -292,12 +336,32 @@ class Recorder:
             command.update(returncode=None, stdout=decoded(error.stdout), stderr=decoded(error.stderr), timed_out=True)
             raise
         except OSError as error:
-            command.update(returncode=None, stdout="", stderr=str(error), timed_out=False, infrastructure_error=type(error).__name__)
+            command.update(returncode=None, stdout="", stderr=str(error), timed_out=False, started=False,
+                           infrastructure_error=type(error).__name__)
+            raise
+        except (IndexError, ValueError) as error:
+            command["boundary_error"] = {"type": type(error).__name__, "reason": str(error)}
             raise
         finally:
+            try:
+                for role, path in input_paths.items():
+                    if Path(path).is_file():
+                        command["inputs_after"][role] = {"path": path, **file_identity(path)}
+                if command["started"]:
+                    for role, path in output_paths.items():
+                        if Path(path).is_file():
+                            command["outputs"][role] = {"path": path, **file_identity(path)}
+                if command["inputs"] != command["inputs_after"]:
+                    raise ValueError("stage input changed during execution")
+                if command["returncode"] == 0 and set(command["outputs"]) != set(output_paths):
+                    raise ValueError("successful stage did not produce its declared output")
+            except (OSError, ValueError) as error:
+                command["boundary_error"] = {"type": type(error).__name__, "reason": str(error)}
             command["seconds"] = time.perf_counter() - started
             commands.append(command)
             self.save()
+        if command.get("boundary_error"):
+            raise ValueError(command["boundary_error"]["reason"])
         if result.returncode:
             raise subprocess.CalledProcessError(result.returncode, command["argv"], result.stdout, result.stderr)
         return result.stdout
@@ -307,7 +371,10 @@ class Recorder:
         if family not in families:
             families[family] = {"definition_sha256": digest(definition(family)), "groups": []}
         record = {"definition": selected, "artifact_prefix": "groups/" + family + "/" + selected["id"],
-                  "setup_commands": [], "artifacts": {}, "variants": {}}
+                  "setup_commands": [], "artifacts": {},
+                  "variants": {name: {"commands": [], "artifacts": {},
+                                      "expected_lines": [item["expected"] for item in selected["cases"]]}
+                               for name in ("baseline", "o2")}}
         families[family]["groups"].append(record)
         self.save()
         return record

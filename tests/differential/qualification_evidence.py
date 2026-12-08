@@ -15,6 +15,7 @@ import re
 import struct
 import subprocess
 import sys
+import tempfile
 
 from manifests import field, load_catalog as manifest_catalog, unique_keys
 
@@ -379,9 +380,49 @@ def managed_cases():
     }
 
 
+# The reviewed v1 producer is retained for historical reading only. A supplied
+# schema label cannot downgrade a newer producer to that weaker contract.
+_MANAGED_V1_PRODUCER = "dec7e60fdc926f406a8fdc31353487dbfc23cf9bd13d57f3b9cf70e966538c67"
+# Updated only with the reviewed recorder/test_process source transition.
+_MANAGED_V2_EMITTERS = {
+    ("edb2a8a21ef9efc4834fa636078073f08b1741bc1c8fee162a7fcdc60f324265",
+     "60785c4dd82380387111fad9734bdc3a66fff206a600f445d8caf9071aba15e5"),
+}
+
+
+def memory_producer_contract(receipt):
+    """Recognize the source-bound format before dispatching its interpretation."""
+    owner = managed_owner()
+    sources = field(receipt, "source_files", dict)
+    pilot.require(all(type(value) is str and SHA256.fullmatch(value) for value in sources.values()),
+                  "managed producer has invalid source identities")
+    if owner.digest(sources) == _MANAGED_V1_PRODUCER:
+        expected = owner.LEGACY_SCHEMA
+    else:
+        emitter = tuple(sources.get(name) for name in
+                        ("tests/integration/memory_events.py", "tests/integration/test_process.py"))
+        if emitter not in _MANAGED_V2_EMITTERS:
+            raise MissingEvidence("managed producer contract requires review: unrecognized recorder source identity")
+        expected = owner.SCHEMA
+    pilot.require(receipt.get("schema") == expected,
+                  "managed producer source requires receipt schema " + expected)
+    return "v1" if expected == owner.LEGACY_SCHEMA else "v2"
+
+
+def memory_file_identity(item, label):
+    """A stage snapshot identifies its actual path and the bytes at that boundary."""
+    pilot.require(isinstance(item, dict) and set(item) == {"path", "sha256", "size"}
+                  and type(item["path"]) is str and bool(item["path"])
+                  and type(item["sha256"]) is str and SHA256.fullmatch(item["sha256"])
+                  and type(item["size"]) is int and item["size"] >= 0,
+                  f"{label}: incomplete managed file boundary")
+    return item
+
+
 def memory_artifact(receipt_path, item, label):
     """Read an artifact only inside this retained owner capture."""
-    pilot.require(isinstance(item, dict) and set(item) == {"path", "sha256", "size"},
+    pilot.require(isinstance(item, dict) and set(item) in
+                  ({"path", "sha256", "size"}, {"path", "sha256", "size", "source"}),
                   f"{label}: incomplete managed artifact identity")
     relative = Path(field(item, "path", str))
     pilot.require(not relative.is_absolute() and ".." not in relative.parts and str(relative) != ".",
@@ -392,7 +433,65 @@ def memory_artifact(receipt_path, item, label):
     data = path.read_bytes()
     pilot.require(type(item["size"]) is int and item["size"] == len(data)
                   and item["sha256"] == sha256(data), f"{label}: retained artifact identity differs")
+    if "source" in item:
+        source = memory_file_identity(item["source"], label + "/publication source")
+        pilot.require((source["sha256"], source["size"]) == (item["sha256"], item["size"]),
+                      f"{label}: publication source and retained copy differ")
     return data
+
+
+def memory_publication(path, item, label, produced=None):
+    """Bind a retained copy to a boundary snapshot, without equating archive paths."""
+    data = memory_artifact(path, item, label)
+    source = memory_file_identity(item.get("source"), label + "/publication source")
+    if produced is not None:
+        pilot.require(source == produced, f"{label}: publication differs from its producing stage")
+    return data, source
+
+
+def memory_command_files(row, inputs, outputs, label):
+    """Check observed file boundaries against the actual command argument roles."""
+    input_paths = {os.path.normpath(path) for path in inputs.values()}
+    output_paths = {os.path.normpath(path) for path in outputs.values()}
+    pilot.require(not input_paths & output_paths, f"{label}: stage input/output path collision")
+    pilot.require(type(row.get("started")) is bool, f"{label}: command launch outcome is missing")
+    pilot.require(row["started"] or (row["returncode"] is None and not row["timed_out"]
+                  and (row.get("boundary_error") or row.get("infrastructure_error"))),
+                  f"{label}: command result contradicts its launch outcome")
+    successful = (row["started"] and row["returncode"] == 0 and not row["timed_out"]
+                  and not row.get("infrastructure_error") and not row.get("boundary_error"))
+    before, after, produced = (field(row, name, dict) for name in ("inputs", "inputs_after", "outputs"))
+    pilot.require(not row["started"] or set(before) == set(inputs),
+                  f"{label}: launched command lacks complete input snapshots")
+    pilot.require(row["started"] or not produced, f"{label}: unlaunched command claims produced files")
+    pilot.require(not row["started"] or row.get("boundary_error") or set(after) == set(inputs),
+                  f"{label}: missing post-execution input has no boundary failure")
+    for recorded, expected, boundary in ((before, inputs, "input"), (after, inputs, "input after"),
+                                         (produced, outputs, "output")):
+        pilot.require(set(recorded) <= set(expected) and (not successful or set(recorded) == set(expected)),
+                      f"{label}: incomplete or unexpected {boundary} bindings")
+        for role, item in recorded.items():
+            actual = memory_file_identity(item, f"{label}/{boundary}/{role}")
+            pilot.require(actual["path"] == expected[role],
+                          f"{label}: {boundary} path differs from the actual command")
+    for boundary in (list(before.values()), [*after.values(), *produced.values()]):
+        identities = {}
+        for item in boundary:
+            path, identity = os.path.normpath(item["path"]), (item["sha256"], item["size"])
+            pilot.require(path not in identities or identities[path] == identity,
+                          f"{label}: inconsistent identities for the same path at a file boundary")
+            identities[path] = identity
+    pilot.require(not successful or before == after, f"{label}: input changed during the producing stage")
+    if not row.get("boundary_error"):
+        for role in set(before) & set(after):
+            pilot.require(before[role] == after[role], f"{label}: input changed during the producing stage")
+    return before, produced
+
+
+def memory_consumes(row, role, expected, label):
+    """A consumer must see the same path/content identity its producer established."""
+    if role in row["inputs"]:
+        pilot.require(row["inputs"][role] == expected, f"{label}: consumed bytes differ from their producing stage")
 
 
 def memory_commands(commands, stages, label):
@@ -414,21 +513,45 @@ def memory_commands(commands, stages, label):
                       f"{label}: incomplete command streams")
         code = row.get("returncode")
         pilot.require(code is None or type(code) is int, f"{label}: invalid exit status")
-        if row["timed_out"] or code != 0 or row.get("infrastructure_error"):
+        pilot.require(not row["timed_out"] or code is None, f"{label}: timeout contradicts completed exit status")
+        pilot.require(code is not None or row["timed_out"] or row.get("infrastructure_error") or row.get("boundary_error"),
+                      f"{label}: missing exit status has no execution failure")
+        if "started" in row:
+            pilot.require(type(row["started"]) is bool and (row["started"] or
+                          (code is None and not row["timed_out"] and
+                           (row.get("infrastructure_error") or row.get("boundary_error")))),
+                          f"{label}: command result contradicts its launch outcome")
+        if "infrastructure_error" in row:
+            pilot.require(type(row["infrastructure_error"]) is str and bool(row["infrastructure_error"])
+                          and code is None and not row["timed_out"],
+                          f"{label}: malformed infrastructure failure identity")
+        if "boundary_error" in row:
+            error = row["boundary_error"]
+            pilot.require(isinstance(error, dict) and set(error) == {"type", "reason"}
+                          and all(type(value) is str and value for value in error.values()),
+                          f"{label}: malformed file-boundary failure")
+        if row["timed_out"] or code != 0 or row.get("infrastructure_error") or row.get("boundary_error"):
+            kind = {"translation": "translation-failure", "baseline-verification": "verification-failure",
+                    "optimization": "optimization-failure", "native-object": "code-generation-failure",
+                    "native-link": "link-failure", "execution": "execution-failure"}.get(
+                        row["stage"], "infrastructure-failure")
             failure = {"stage": row["stage"], "kind": "timeout" if row["timed_out"] else
-                       "translation-failure" if row["stage"] == "translation" else "infrastructure-failure",
-                       "returncode": code, "stderr": row["stderr"]}
+                       "boundary-failure" if row.get("boundary_error") else kind,
+                       "returncode": code, "stderr": row["stderr"], "command": row}
     if failure:
         return "failed", failure
     if len(commands) != len(stages):
-        return "missing", {"kind": "incomplete-command-sequence"}
+        return "missing", {"kind": "not-attempted" if not commands else "incomplete-command-sequence",
+                           "stage": stages[len(commands)]}
     return "passed", None
 
 
 def memory_source_applicability(receipt, target, *, supplemental=False):
     owner = managed_owner()
+    legacy = receipt.get("schema") == owner.LEGACY_SCHEMA
+    scope = owner.LEGACY_SOURCE_PATHS if legacy else owner.SOURCE_PATHS
     before = field(receipt, "source_files", dict)
-    pilot.require(set(before) == set(owner.SOURCE_PATHS) and before == receipt.get("source_files_after"),
+    pilot.require(set(before) == set(scope) and before == receipt.get("source_files_after"),
                   "managed capture source scope is incomplete or changed during execution")
     revision = field(receipt, "source_revision", str)
     pilot.require(re.fullmatch(r"[0-9a-f]{40}", revision), "managed capture has no source revision")
@@ -437,16 +560,16 @@ def memory_source_applicability(receipt, target, *, supplemental=False):
     pilot.require(set(trees) == {"compiler", "runtime"}, "managed production scope differs")
     for name, value in trees.items():
         pilot.require(history.object_id(revision, name) == value, "managed recorded production tree differs: " + name)
-    # Supplemental development captures retain their actual working bytes and cannot
-    # fill target qualification. Hosted captures must bind every source to a commit.
-    if not supplemental:
-        for name, value in before.items():
-            pilot.require(SHA256.fullmatch(value) and sha256(history.read(revision, name)) == value,
-                          "managed recorded source does not match its commit: " + name)
+    # Supplemental captures cannot fill native cells, but their declared source
+    # revision still must identify the actual producer bytes in every format.
+    committed = history.read_many(revision, scope)
+    for name, value in before.items():
+        pilot.require(type(value) is str and SHA256.fullmatch(value) and sha256(committed[name]) == value,
+                      "managed recorded source does not match its commit: " + name)
     result = compare(history, Observation("CPU.3e managed memory owner", revision, before,
                                          ("compiler", "runtime")), target)
     if history.commit(target) == history.commit("HEAD"):
-        dirty = working_changes([*owner.SOURCE_PATHS, "compiler", "runtime"])
+        dirty = working_changes([*scope, "compiler", "runtime"])
         if dirty:
             result.update(status="changed", working_changes=dirty)
     return result
@@ -498,7 +621,7 @@ def memory_hosted_producer(path, receipt, target):
             "junit_sha256": sha256((path.parent / "required-tests.xml").read_bytes())}
 
 
-def memory_group_inputs(path, receipt, selected, record):
+def legacy_memory_group_inputs(path, receipt, selected, record):
     """Bind the chosen instruction/export and transformed bytes to original inputs."""
     from pe_layout import Layout
 
@@ -542,6 +665,61 @@ def memory_group_inputs(path, receipt, selected, record):
                   and optimize[3] == verify[3] and optimize[4] == "-o", "managed LLVM commands differ")
 
 
+def memory_group_inputs(path, receipt, selected, record):
+    """Bind the original/selected PE and production/observed IR at translation."""
+    from pe_layout import Layout
+
+    owner = managed_owner()
+    module = receipt["metadata"][selected["image"]]
+    original = bytearray(memory_publication(path, receipt["inputs"][selected["image"]], "original fixture")[0])
+    if selected["transform"]:
+        pilot.require(selected["transform"] == "abut_writable_literal_to_mutable", "unknown managed fixture transform")
+        sections = {row["name"]: row for row in module["sections"]}
+        Layout(original).abut_writable_sections(int(sections[".literal"]["rva"], 16),
+                                               int(sections[".mutable"]["rva"], 16))
+    actual, fixture = memory_publication(path, record["artifacts"]["fixture"], "selected fixture")
+    pilot.require(actual == original, "managed fixture bytes differ from the declared input/transform")
+    exports = {name: int(row["rva"], 16) for row in module["exports"] for name in row["names"]}
+    pilot.require(record["entry_rva"] == exports[selected["entry"]]
+                  and record["image_base"] == int(module["image_base_va"], 16)
+                  and record["pe_entry_rva"] == int(module["entry_point_rva"], 16),
+                  "managed guest instruction/export attribution differs")
+    mode = "observe-" + selected["observe"] if selected["observe"] else "run"
+    pilot.require(record["mode"] == mode and record["optimizer"] == owner.OPTIMIZER,
+                  "managed observation or optimizer configuration differs")
+    commands = record["setup_commands"]
+    if not commands:
+        return
+    translation = commands[0]
+    argv = translation["argv"]
+    pilot.require(argv == [receipt["tools"]["lift_contract"]["path"], "--emit-process", fixture["path"],
+                           hex(record["entry_rva"]), hex(record["image_base"])],
+                  "managed translation identity or selected PE path differs")
+    memory_command_files(translation, {"fixture": argv[2]}, {}, "translation")
+    memory_consumes(translation, "fixture", fixture, "translation fixture")
+    if (translation["returncode"] != 0 or translation["timed_out"] or translation.get("infrastructure_error")
+            or translation.get("boundary_error")):
+        return
+    if "unobserved_ir" not in record["artifacts"] or "baseline_ir" not in record["artifacts"]:
+        pilot.require(record.get("capture_error"), "managed translation/observer publication is missing")
+        return
+    raw, _ = memory_publication(path, record["artifacts"]["unobserved_ir"], "production IR")
+    pilot.require(raw == translation["stdout"].encode(), "managed production IR differs from raw translation output")
+    baseline, _ = memory_publication(path, record["artifacts"]["baseline_ir"], "baseline IR")
+    expected = owner.observe_ir(raw.decode()).encode() if selected["observe"] else raw
+    pilot.require(baseline == expected, "managed baseline includes an undeclared lowering/observer mutation")
+    memory_canonical_ir(raw, "production IR")
+    memory_canonical_ir(baseline, "baseline IR")
+
+
+def memory_canonical_ir(data, label):
+    ir = data.decode()
+    pilot.require(re.findall(r'^target triple = "([^"]+)"$', ir, re.M) == ["arm64-apple-macosx11.0.0"],
+                  f"{label}: managed canonical IR is not the production Darwin ARM64 target")
+    pilot.require("@forge_lifted_artifact" in ir and "llvm.trap" not in ir,
+                  f"{label}: managed canonical IR lost its artifact or contains a host trap")
+
+
 def memory_fixture_metadata(module, data):
     """Check the existing fixture layout fields used to resolve symbolic inputs."""
     from pe_layout import Layout
@@ -569,7 +747,7 @@ def memory_fixture_metadata(module, data):
         raise ValueError("invalid managed fixture metadata: " + str(error)) from error
 
 
-def memory_variant(path, receipt, selected, record, variant):
+def legacy_memory_variant(path, receipt, selected, record, variant):
     current = record["variants"].get(variant)
     if current is None:
         return "missing", {"kind": "missing-variant", "variant": variant}
@@ -609,24 +787,201 @@ def memory_variant(path, receipt, selected, record, variant):
     return "passed", None
 
 
-def validate_memory_receipt(path, target="HEAD", *, hosted=False):
-    """Validate raw managed integration outputs; asserted success fields are ignored."""
+def memory_variant(path, receipt, selected, record, variant):
+    """Validate one independently attempted variant and its complete file handoffs."""
+    current = record["variants"].get(variant)
+    if current is None:
+        return "missing", {"kind": "missing-variant", "variant": variant}
+    error = current.get("capture_error")
+    if error is not None:
+        pilot.require(isinstance(error, dict) and set(error) == {"type", "reason", "stage"}
+                      and all(type(value) is str and value for value in error.values())
+                      and error["stage"] in {"baseline-verification", "optimization", "optimized-ir-publication",
+                          "observer-verification", "native-object", "object-publication", "native-link",
+                          "executable-publication", "execution", "comparison"},
+                      "managed variant capture error is malformed")
+    detail = {"capture_error": error} if error is not None else {}
+    stages = ["baseline-verification" if variant == "baseline" else "optimization",
+              "native-object", "native-link", "execution"]
+    commands = current.get("commands")
+    status, failure = memory_commands(commands, stages, variant)
+    if not commands:
+        return status, {**failure, **detail}
+    owner = managed_owner()
+    if "baseline_ir" not in record["artifacts"]:
+        return "missing", {"kind": "missing-publication", "artifact": "baseline_ir", "commands": commands, **detail}
+    _, baseline = memory_publication(path, record["artifacts"]["baseline_ir"], "baseline IR")
+    prepare = commands[0]
+    argv = prepare["argv"]
+    if variant == "baseline":
+        pilot.require(argv == [receipt["tools"]["opt"]["path"], "-passes=verify", "-disable-output", baseline["path"]],
+                      "managed baseline LLVM commands differ")
+        memory_command_files(prepare, {"ir": argv[3]}, {}, "baseline verification")
+        selected_ir = baseline
+    else:
+        pilot.require(len(argv) == 6 and argv[:4] == [receipt["tools"]["opt"]["path"], *owner.OPTIMIZER, baseline["path"]]
+                      and argv[4] == "-o" and argv[5] != baseline["path"], "managed optimization LLVM commands differ")
+        _, outputs = memory_command_files(prepare, {"ir": argv[3]}, {"ir": argv[5]}, "optimization")
+        selected_ir = outputs.get("ir")
+        if "o2_ir" in record["artifacts"]:
+            pilot.require(selected_ir is not None, "managed optimized IR has no producing output snapshot")
+            data, _ = memory_publication(path, record["artifacts"]["o2_ir"], "O2 IR", selected_ir)
+            if prepare["returncode"] == 0 and not prepare["timed_out"] and not prepare.get("boundary_error"):
+                memory_canonical_ir(data, "O2 IR")
+        if (prepare["returncode"] == 0 and not prepare["timed_out"] and not prepare.get("infrastructure_error")
+                and not prepare.get("boundary_error")):
+            if "o2_ir" not in record["artifacts"]:
+                return "missing", {"kind": "missing-publication", "artifact": "o2_ir", "commands": commands, **detail}
+    memory_consumes(prepare, "ir", baseline, variant + " preparation")
+    if len(commands) > 1:
+        object_command = commands[1]
+        argv = object_command["argv"]
+        target_options = (["-mtriple=x86_64-unknown-linux-gnu", "-relocation-model=pic"]
+                          if receipt["configuration"] == "supplemental-linux" else [])
+        pilot.require(selected_ir is not None and argv == [receipt["tools"]["llc"]["path"], *target_options,
+                      "-filetype=obj", selected_ir["path"], "-o", argv[-1]], "managed object command differs")
+        _, outputs = memory_command_files(object_command, {"ir": argv[-3]}, {"object": argv[-1]}, variant + " object")
+        memory_consumes(object_command, "ir", selected_ir, variant + " object IR")
+        produced_object = outputs.get("object")
+        if "object" in current["artifacts"]:
+            pilot.require(produced_object is not None, "managed object has no producing output snapshot")
+            data, _ = memory_publication(path, current["artifacts"]["object"], variant + "/object", produced_object)
+            if object_command["returncode"] == 0 and not object_command["timed_out"] and not object_command.get("boundary_error"):
+                memory_native_artifact(receipt, data, "object")
+        if len(commands) > 2:
+            link = commands[2]
+            argv = link["argv"]
+            tools = receipt["tools"]
+            expected = [*receipt["linker_argv"], tools["process_harness"]["path"], tools["abi_harness"]["path"],
+                        object_command["argv"][-1], tools["runtime"]["path"], "-o", argv[-1]]
+            pilot.require(argv == expected, "managed native link inputs differ")
+            link_inputs = {role: argument for role, argument in zip(("harness", "abi", "object", "runtime"), argv[-6:-2])}
+            _, outputs = memory_command_files(link, link_inputs, {"executable": argv[-1]}, variant + " link")
+            pilot.require(produced_object is not None and "object" in current["artifacts"],
+                          "managed object producer/publication is missing")
+            memory_consumes(link, "object", produced_object, variant + " link object")
+            for role, tool in (("harness", "process_harness"), ("abi", "abi_harness"), ("runtime", "runtime")):
+                expected_tool = {key: tools[tool][key] for key in ("path", "sha256", "size")}
+                memory_consumes(link, role, expected_tool, variant + " link " + role)
+            executable = outputs.get("executable")
+            if "executable" in current["artifacts"]:
+                pilot.require(executable is not None, "managed executable has no producing output snapshot")
+                data, _ = memory_publication(path, current["artifacts"]["executable"], variant + "/executable", executable)
+                if link["returncode"] == 0 and not link["timed_out"] and not link.get("boundary_error"):
+                    memory_native_artifact(receipt, data, "executable")
+            if len(commands) > 3:
+                execution = commands[3]
+                args = [str(value) for case in selected["cases"] for value in case["inputs"]]
+                pilot.require(execution["argv"] == [argv[-1], record["mode"], *args], "managed execution input matrix differs")
+                memory_command_files(execution, {"executable": execution["argv"][0]}, {}, variant + " execution")
+                pilot.require(executable is not None and "executable" in current["artifacts"],
+                              "managed executable producer/publication is missing")
+                memory_consumes(execution, "executable", executable, variant + " executed binary")
+    if status != "passed":
+        return status, {**failure, **detail}
+    expected_lines = [case["expected"] for case in selected["cases"]]
+    expected = (f"entry {record['image_base']} {record['entry_rva']} {record['pe_entry_rva']}\n"
+                + "".join(line + "\n" for line in expected_lines))
+    actual = commands[-1]["stdout"]
+    if error is not None and any(name not in current for name in ("expected_stdout", "actual_stdout")):
+        return "missing", {"kind": "incomplete-comparison", "command": commands[-1], **detail}
+    pilot.require(current.get("expected_lines") == expected_lines and current.get("expected_stdout") == expected,
+                  "managed serialized expectations differ from the case owner")
+    pilot.require(current.get("actual_stdout") == actual, "managed observed stream differs from raw execution")
+    if actual != expected or commands[-1]["stderr"]:
+        return "failed", {"kind": "semantic-mismatch" if not commands[-1]["stderr"] else "execution-failure",
+                          "stage": "execution", "expected": expected, "actual": actual,
+                          "stderr": commands[-1]["stderr"], "command": commands[-1], **detail}
+    if error is not None:
+        return "missing", {"kind": "capture-error", **detail}
+    return "passed", None
+
+
+def memory_native_artifact(receipt, data, name):
+    if receipt["configuration"] != "supplemental-linux":
+        pilot.require(len(data) >= 16 and data[:4] == bytes.fromhex("cffaedfe")
+                      and int.from_bytes(data[4:8], "little") == 0x100000c
+                      and int.from_bytes(data[12:16], "little") == (1 if name == "object" else 2),
+                      "managed native artifact is not a matching Mach-O ARM64 " + name)
+
+
+def memory_reference_result(receipt, *, legacy=False):
+    """Validate independent outcomes against their committed producer dependencies."""
+    import memory_event_reference as reference_owner
+
+    reference = receipt.get("reference", {})
+    if legacy and reference.get("status") == "unavailable":
+        pilot.require(type(reference.get("reason")) is str and bool(reference["reason"]),
+                      "unavailable managed reference has no explanation")
+        return {"status": "unavailable", "reason": reference["reason"]}
+    scope = reference_owner.LEGACY_SOURCE_PATHS if legacy else reference_owner.SOURCE_PATHS
+    history = History(ROOT)
+    sources = history.read_many(receipt["source_revision"], scope)
+    expected = {name: {"sha256": sha256(data), "size": len(data)} for name, data in sources.items()}
+    pilot.require(reference.get("sources") == expected,
+                  "managed reference dependencies differ from their committed producer sources")
+    if not legacy:
+        pilot.require(all(receipt["source_files"].get(name) == value["sha256"] for name, value in expected.items()),
+                      "managed capture omits or contradicts an independent reference dependency")
+        checkpoint = dict(reference)
+        capture_error = checkpoint.pop("capture_error", None)
+        if capture_error is not None:
+            pilot.require(isinstance(capture_error, dict) and set(capture_error) == {"type", "reason"}
+                          and all(type(value) is str and value for value in capture_error.values()),
+                          "managed reference orchestration failure is malformed")
+        result = reference_owner.validate_capture(checkpoint, expected_sources=expected, required_schema=reference_owner.SCHEMA)
+        if capture_error is not None:
+            result.update(status="failed", qualification_eligible=False, capture_error=capture_error,
+                          reason="Reference producer orchestration failed after the retained checkpoint.")
+        elif result.get("status") == "passed" and result.get("qualification_eligible") is not True:
+            result.update(status="unavailable", historical_status="passed",
+                          reason="Reference diagnostic control is not eligible for qualification.")
+    else:
+        # The original helper and expectations execute only after the frozen v1
+        # producer fingerprint and all committed dependency identities agree.
+        with tempfile.TemporaryDirectory(prefix="forge-cpu3e-history-") as directory:
+            root = Path(directory)
+            for name, data in sources.items():
+                destination = root / name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(data)
+            program = ("import json,sys; sys.path.insert(0,sys.argv[1]); "
+                       "from memory_event_reference import validate_capture; "
+                       "print(json.dumps(validate_capture(json.load(sys.stdin))))")
+            try:
+                completed = subprocess.run([sys.executable, "-I", "-B", "-c", program,
+                                            str(root / "tests/integration")], input=json.dumps(reference),
+                                           capture_output=True, text=True, cwd=root, timeout=30)
+            except subprocess.TimeoutExpired as error:
+                raise MissingEvidence("historical managed reference validation exceeded 30 seconds") from error
+            pilot.require(completed.returncode == 0,
+                          "historical managed reference validation rejected: " + completed.stderr)
+            result = json.loads(completed.stdout)
+    for name, fact in result.get("fixtures", {}).items():
+        if name not in receipt.get("inputs", {}) or name not in receipt.get("metadata", {}):
+            continue
+        exports = {entry: int(row["rva"], 16) for row in receipt["metadata"][name]["exports"] for entry in row["names"]}
+        pilot.require(fact["sha256"] == receipt["inputs"][name]["sha256"]
+                      and all(exports.get(entry) == rva for entry, rva in fact["exports"].items()),
+                      "independent reference fixture or instruction attribution differs from the target")
+    return result
+
+
+def legacy_memory_receipt(path, receipt, target):
+    """Read original v1 facts with their recorded, explicitly weaker relationships."""
     owner = managed_owner()
     path = Path(path)
-    receipt = read_json(path)
-    pilot.require(receipt.get("schema") == owner.SCHEMA, "unsupported managed memory-event owner capture")
     pilot.require(receipt.get("comparison_policy") == owner.COMPARISON_POLICY, "managed comparison policy differs")
     preset = receipt.get("configuration")
     pilot.require(preset in {"dev", "sanitize", "supplemental-linux"}, "unknown managed native configuration")
     supplemental = preset == "supplemental-linux"
-    pilot.require(not hosted or not supplemental, "supplemental Linux evidence cannot supply hosted target qualification")
     if not supplemental:
         pilot.require(receipt.get("host") == {"system": "Darwin", "machine": "arm64"},
                       "managed target evidence requires the production native platform")
     pilot.require(receipt.get("catalog_sha256") == owner.digest({name: owner.definition(name) for name in owner.FAMILIES}),
                   "managed selected case catalog differs")
     applicability = memory_source_applicability(receipt, target, supplemental=supplemental)
-    producer = memory_hosted_producer(path, receipt, History(ROOT).commit(target)) if hosted else None
+    producer = None
     metadata = field(receipt, "metadata", dict)
     pilot.require(set(metadata) == set(receipt.get("inputs", {})) == {"image", "stack"},
                   "managed fixture metadata/input inventory differs")
@@ -667,32 +1022,142 @@ def validate_memory_receipt(path, target="HEAD", *, hosted=False):
             setup_status, setup_failure = memory_commands(record["setup_commands"],
                 ["translation", "baseline-verification", "optimization"], name + "/" + selected["id"])
             if setup_status == "passed":
-                memory_group_inputs(path, receipt, selected, record)
+                legacy_memory_group_inputs(path, receipt, selected, record)
                 pilot.require(set(record["variants"]) <= {"baseline", "o2"}, "unexpected managed execution variant")
             for variant in by_variant:
-                result = memory_variant(path, receipt, selected, record, variant) if setup_status == "passed" else (setup_status, setup_failure)
+                result = legacy_memory_variant(path, receipt, selected, record, variant) if setup_status == "passed" else (setup_status, setup_failure)
                 by_variant[variant].append(result)
         outcomes[name] = {}
         for variant, rows in by_variant.items():
             statuses = [row[0] for row in rows]
             outcome = "failed" if "failed" in statuses else "missing" if len(rows) != len(expected) or "missing" in statuses else "passed"
             outcomes[name][variant] = (outcome, [row[1] for row in rows if row[1] is not None])
-    from memory_event_reference import validate_capture
-    reference = receipt.get("reference", {})
-    if reference.get("status") == "unavailable":
-        pilot.require(type(reference.get("reason")) is str and bool(reference["reason"]),
-                      "unavailable managed reference has no explanation")
-        reference_result = {"status": "unavailable", "reason": reference["reason"]}
-    else:
-        reference_result = validate_capture(reference)
-        for name, fact in reference_result["fixtures"].items():
-            exports = {entry: int(row["rva"], 16) for row in receipt["metadata"][name]["exports"] for entry in row["names"]}
-            pilot.require(fact["sha256"] == receipt["inputs"][name]["sha256"]
-                          and all(exports.get(entry) == rva for entry, rva in fact["exports"].items()),
-                          "independent reference fixture or instruction attribution differs from the target")
+    reference_result = memory_reference_result(receipt, legacy=True)
     return {"receipt": receipt, "path": str(path), "sha256": sha256(path.read_bytes()), "outcomes": outcomes,
             "source_applicability": applicability, "producer": producer,
-            "reference": reference_result, "supplemental": supplemental}
+            "reference": reference_result, "supplemental": supplemental, "contract": "v1", "legacy": True,
+            "stage_binding": "historical-unbound: original v1 does not establish the v2 stage/publication relationships"}
+
+
+def memory_input_preparation(path, receipt):
+    """Retain a failed shared preparation without inventing downstream execution."""
+    setup = receipt.get("setup_commands")
+    status, failure = memory_commands(setup, ["opt-version", "llc-version", "linker-version",
+                                             "fixture-inspection", "fixture-inspection"], "managed input preparation")
+    metadata, inputs = field(receipt, "metadata", dict), field(receipt, "inputs", dict)
+    pilot.require(set(metadata) <= {"image", "stack"} and set(inputs) <= {"image", "stack"},
+                  "managed fixture metadata/input inventory differs")
+    for index, row in enumerate(setup):
+        if index < 3:
+            name = ("opt", "llc", "linker")[index]
+            tool = receipt["tools"][name]
+            argv = [*receipt["linker_argv"], "--version"] if name == "linker" else [tool["path"], "--version"]
+            pilot.require(row["argv"] == argv, "managed tool version command differs: " + name)
+            memory_command_files(row, {}, {}, "managed " + name + " version")
+            if row["returncode"] == 0 and not row["timed_out"] and not row.get("boundary_error"):
+                pilot.require(row["stdout"] == tool.get("version"), "managed tool version identity differs: " + name)
+                if name != "linker":
+                    pilot.require(re.search(r"(?<![0-9.])23\.1\.5(?![0-9.])", tool["version"]),
+                                  "managed LLVM version identity differs: " + name)
+            continue
+        name = ("image", "stack")[index - 3]
+        argv = row["argv"]
+        pilot.require(len(argv) == 5 and argv[:2] == [receipt["tools"]["forge"]["path"], "inspect"]
+                      and argv[-2:] == ["--format", "json"], "managed metadata producer differs")
+        memory_command_files(row, {"fixture": argv[2]}, {}, name + " fixture inspection")
+        if name in inputs:
+            data, original = memory_publication(path, inputs[name], name + "/input")
+            memory_consumes(row, "fixture", original, name + " inspected fixture")
+            if name in metadata:
+                pilot.require(json.loads(row["stdout"])["modules"][0] == metadata[name],
+                              "managed metadata differs from raw inspection")
+                memory_fixture_metadata(metadata[name], data)
+    if status == "passed":
+        pilot.require(set(metadata) == set(inputs) == {"image", "stack"},
+                      "managed completed preparation has incomplete fixture publications")
+    return status, failure
+
+
+def current_memory_receipt(path, receipt, target, *, hosted):
+    owner = managed_owner()
+    pilot.require(receipt.get("comparison_policy") == owner.COMPARISON_POLICY, "managed comparison policy differs")
+    preset = receipt.get("configuration")
+    pilot.require(preset in {"dev", "sanitize", "supplemental-linux"}, "unknown managed native configuration")
+    supplemental = preset == "supplemental-linux"
+    pilot.require(not hosted or not supplemental, "supplemental Linux evidence cannot supply hosted target qualification")
+    if not supplemental:
+        pilot.require(receipt.get("host") == {"system": "Darwin", "machine": "arm64"},
+                      "managed target evidence requires the production native platform")
+    pilot.require(receipt.get("catalog_sha256") == owner.digest({name: owner.definition(name) for name in owner.FAMILIES}),
+                  "managed selected case catalog differs")
+    applicability = memory_source_applicability(receipt, target, supplemental=supplemental)
+    producer = memory_hosted_producer(path, receipt, History(ROOT).commit(target)) if hosted else None
+    preparation, preparation_failure = memory_input_preparation(path, receipt)
+    families = field(receipt, "families", dict)
+    pilot.require(set(families) <= set(owner.FAMILIES), "managed receipt has unexpected families")
+    outcomes, shared_failures = {}, []
+    if preparation != "passed":
+        shared_failures.append({"stage": "input-preparation", "outcome": preparation, "failure": preparation_failure})
+        pilot.require(not families, "managed family execution continued after unsuccessful shared preparation")
+    for name in owner.FAMILIES:
+        if preparation != "passed":
+            outcomes[name] = {variant: ("missing", [{"kind": "not-attempted", "blocked_by": preparation_failure}])
+                              for variant in ("baseline", "o2")}
+            continue
+        expected = owner.case_groups(name, receipt["metadata"])
+        family = families.get(name)
+        if family is None:
+            outcomes[name] = {variant: ("missing", [{"kind": "missing-family"}]) for variant in ("baseline", "o2")}
+            continue
+        pilot.require(family.get("definition_sha256") == owner.digest(owner.definition(name)), "managed family definition differs")
+        records = field(family, "groups", list)
+        pilot.require([row["definition"] for row in records] == expected[:len(records)] and len(records) <= len(expected),
+                      "managed groups, access widths, observations or input matrix differ")
+        by_variant = {variant: [] for variant in ("baseline", "o2")}
+        for selected, record in zip(expected, records):
+            group = name + "/" + selected["id"]
+            setup_status, setup_failure = memory_commands(record["setup_commands"], ["translation"], group)
+            pilot.require(set(record["variants"]) <= {"baseline", "o2"}, "unexpected managed execution variant")
+            if record["setup_commands"]:
+                memory_group_inputs(path, receipt, selected, record)
+            if record.get("capture_error"):
+                error = record["capture_error"]
+                pilot.require(isinstance(error, dict) and set(error) == {"type", "reason"}
+                              and all(type(value) is str and value for value in error.values()),
+                              "managed group capture error is malformed")
+                shared_failures.append({"group": group, "outcome": "missing", "capture_error": error})
+            if setup_status != "passed":
+                pilot.require(all(not row.get("commands") for row in record["variants"].values()),
+                              "managed variant executed after unsuccessful shared translation")
+                shared_failures.append({"group": group, "outcome": setup_status, "failure": setup_failure})
+            for variant in by_variant:
+                result = (memory_variant(path, receipt, selected, record, variant) if setup_status == "passed" else
+                          ("missing", {"kind": "not-attempted", "variant": variant, "blocked_by": setup_failure}))
+                by_variant[variant].append(result)
+        outcomes[name] = {}
+        for variant, rows in by_variant.items():
+            statuses = [row[0] for row in rows]
+            outcome = "failed" if "failed" in statuses else "missing" if len(rows) != len(expected) or "missing" in statuses else "passed"
+            outcomes[name][variant] = (outcome, [row[1] for row in rows if row[1] is not None])
+    reference = memory_reference_result(receipt)
+    return {"receipt": receipt, "path": str(path), "sha256": sha256(path.read_bytes()), "outcomes": outcomes,
+            "source_applicability": applicability, "producer": producer, "reference": reference,
+            "supplemental": supplemental, "contract": "v2", "legacy": False,
+            "stage_binding": "validated-v2", "shared_failures": shared_failures}
+
+
+def validate_memory_receipt(path, target="HEAD", *, hosted=False):
+    """Bind producer format before validating outcomes; no asserted success is trusted."""
+    path = Path(path)
+    receipt = read_json(path)
+    try:
+        contract = memory_producer_contract(receipt)
+        pilot.require(not hosted or contract == "v2", "fresh hosted managed qualification requires producer contract v2")
+        if contract == "v1":
+            return legacy_memory_receipt(path, receipt, target)
+        return current_memory_receipt(path, receipt, target, hosted=hosted)
+    except (KeyError, TypeError, IndexError, UnicodeError, struct.error) as error:
+        raise ValueError("malformed managed memory-event capture: " + str(error)) from error
 
 
 def load_memory_cases(paths, target="HEAD", *, hosted=False):
@@ -714,9 +1179,13 @@ def load_memory_cases(paths, target="HEAD", *, hosted=False):
                       "native_producer": validated["producer"], "scope": "bounded existing guest_process owner; no full architectural snapshot"}
         metadata["managed_captures"].append({**provenance, "configuration": preset,
                                            "supplemental": validated["supplemental"], "outcomes": validated["outcomes"],
-                                           "reference": validated["reference"]})
-        if validated["supplemental"] or not hosted:
-            metadata["managed_captures"][-1]["qualification"] = "unavailable: existing hosted native producer binding required"
+                                           "reference": validated["reference"], "contract": validated.get("contract"),
+                                           "stage_binding": validated.get("stage_binding"),
+                                           "shared_failures": validated.get("shared_failures", [])})
+        if validated.get("legacy") or validated["supplemental"] or not hosted:
+            metadata["managed_captures"][-1]["qualification"] = (
+                "unavailable: historical v1 lacks the strengthened stage/publication contract" if validated.get("legacy")
+                else "unavailable: existing hosted native producer binding required")
             metadata["incomplete"] = True
             continue
         for family, outcomes in validated["outcomes"].items():
@@ -729,18 +1198,19 @@ def load_memory_cases(paths, target="HEAD", *, hosted=False):
                     "failures": failures}
                 metadata["incomplete"] |= execution_status != "passed"
             reference_status = validated["reference"].get("status")
-            pilot.require(reference_status in {"passed", "failed", "unavailable"}, "managed reference validation has no outcome")
+            pilot.require(reference_status in {"passed", "failed", "unavailable", "missing"}, "managed reference validation has no outcome")
             previous = case["configurations"]["managed-contract-reference"]
             # Independent fresh observations from both producers must agree; one
             # passing producer cannot erase another producer's reference failure.
             reference_current = (reference_status if applicability["status"] == "unchanged"
-                                 or reference_status in {"failed", "unavailable"} else "stale")
+                                 or reference_status in {"failed", "unavailable", "missing"} else "stale")
             severity = {"passed": 0, "stale": 1, "missing": 2, "unavailable": 3, "failed": 4}
             if not previous["provenance"] or severity[reference_current] > severity[previous["status"]]:
                 case["configurations"]["managed-contract-reference"] = {
                     "status": reference_current,
                     "historical_status": reference_status, "provenance": provenance,
                     "source_applicability": applicability,
+                    "outcomes": validated["reference"].get("outcomes", {}),
                     "reason": "Independent managed byte/effect formulas and explicitly bounded fresh Unicorn observations validated."}
             metadata["incomplete"] |= reference_status != "passed"
     if hosted and seen != {"dev", "sanitize"}:

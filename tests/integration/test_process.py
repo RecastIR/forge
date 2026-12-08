@@ -80,6 +80,10 @@ class ProcessExecution(unittest.TestCase):
         program = Layout(pe.read_bytes()).process_exit_entry() or pe_entry
         rva = program if entry is None else exports[entry]
         base = int(module["image_base_va"], 16) if base is None else base
+        mode = section_mode or ("fail-get" if fail_get else f"observe-{observe}" if observe
+                                else "atomic-backing" if atomic_backing else "run")
+        if recorder:
+            record.update(mode=mode, optimizer=list(memory_events.OPTIMIZER))
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "process.ll"
             if recorder:
@@ -118,70 +122,84 @@ class ProcessExecution(unittest.TestCase):
                 ir = ir.replace(ENTRY, ENTRY + "  call void @probe_process_view(ptr %0)\n")
                 ir += "\ndeclare void @probe_process_view(ptr)\n"
             source.write_text(ir)
-            mode = section_mode or ("fail-get" if fail_get else f"observe-{observe}" if observe
-                                    else "atomic-backing" if atomic_backing else "run")
             if recorder:
-                record["mode"] = mode
                 record["artifacts"]["baseline_ir"] = recorder.artifact(source, record["artifact_prefix"] + "/baseline.ll")
-                recorder.run(record["setup_commands"], "baseline-verification",
-                             [OPT, "-passes=verify", "-disable-output", source])
-                optimized = source.with_suffix(".o2.ll")
-                recorder.run(record["setup_commands"], "optimization", [OPT, *memory_events.OPTIMIZER, source, "-o", optimized])
-                variants = (source, optimized)
-                record["artifacts"]["o2_ir"] = recorder.artifact(optimized, record["artifact_prefix"] + "/o2.ll")
-                record["optimizer"] = memory_events.OPTIMIZER
+                variants = (source, source.with_suffix(".o2.ll"))
             else:
                 variants = verified_variants(OPT, source)
             for variant_index, variant in enumerate(variants):
+                variant_name = "baseline" if variant_index == 0 else "o2"
+                current = record["variants"][variant_name] if recorder else None
+                phase = "baseline-verification" if variant_name == "baseline" else "optimization"
                 with self.subTest(image=image, entry=entry, mode=variant.name):
-                    if observe:
-                        # Each variant must keep the observed failure edges and the entry capture.
-                        optimized = variant.read_text()
-                        for call in OBSERVED_CALLS:
-                            self.assertIn(call, optimized)
-                    obj, exe = variant.with_suffix(".o"), variant.with_suffix(".exe")
-                    variant_name = "baseline" if variant_index == 0 else "o2"
-                    if recorder:
-                        current = {"commands": [], "artifacts": {}, "expected_lines": [answer for _, _, answer in cases]}
-                        record["variants"][variant_name] = current
-                        recorder.run(current["commands"], "native-object", [LLC, "-filetype=obj", variant, "-o", obj])
-                        current["artifacts"]["object"] = recorder.artifact(obj, record["artifact_prefix"] + "/" + variant_name + ".o")
-                        recorder.run(current["commands"], "native-link", [*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe])
-                        current["artifacts"]["executable"] = recorder.artifact(exe, record["artifact_prefix"] + "/" + variant_name + ".exe")
-                    else:
-                        run(LLC, "-filetype=obj", variant, "-o", obj)
-                        run(*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe)
-                    args = [str(v) for a, b, _ in cases for v in (a, b)]
-                    command = [exe, mode, *args]
-                    if expected_stderr is None:
+                    try:
                         if recorder:
-                            output = recorder.run(current["commands"], "execution", command)
-                            lines = output.splitlines()
-                            current["actual_stdout"] = output
-                            current["expected_stdout"] = (f"entry {base} {rva} {pe_entry}\n"
-                                                          + "".join(f"import {dll} {name}\n" for dll, name in imports)
-                                                          + "".join(answer + "\n" for _, _, answer in cases))
-                            current["matches_expected"] = output == current["expected_stdout"]
-                            recorder.save()
-                            self.assertEqual(output, current["expected_stdout"])
-                            self.assertEqual(current["commands"][-1]["stderr"], "")
+                            if variant_name == "baseline":
+                                recorder.run(current["commands"], "baseline-verification",
+                                             [OPT, "-passes=verify", "-disable-output", source])
+                            else:
+                                recorder.run(current["commands"], "optimization",
+                                             [OPT, *memory_events.OPTIMIZER, source, "-o", variant])
+                                phase = "optimized-ir-publication"
+                                record["artifacts"]["o2_ir"] = recorder.artifact(variant, record["artifact_prefix"] + "/o2.ll")
+                        phase = "observer-verification"
+                        if observe:
+                            # Each variant must keep the observed failure edges and the entry capture.
+                            optimized = variant.read_text()
+                            for call in OBSERVED_CALLS:
+                                self.assertIn(call, optimized)
+                        obj, exe = variant.with_suffix(".o"), variant.with_suffix(".exe")
+                        if recorder:
+                            phase = "native-object"
+                            recorder.run(current["commands"], "native-object", [LLC, "-filetype=obj", variant, "-o", obj])
+                            phase = "object-publication"
+                            current["artifacts"]["object"] = recorder.artifact(obj, record["artifact_prefix"] + "/" + variant_name + ".o")
+                            phase = "native-link"
+                            recorder.run(current["commands"], "native-link", [*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe])
+                            phase = "executable-publication"
+                            current["artifacts"]["executable"] = recorder.artifact(exe, record["artifact_prefix"] + "/" + variant_name + ".exe")
                         else:
-                            lines = run(*command).splitlines()
-                    else:
-                        # A regular file exercises embedded CRT output under the host's signal policy.
-                        with tempfile.TemporaryFile() as stderr:
-                            lines = subprocess.check_output(command, text=True, stderr=stderr, timeout=30).splitlines()
-                            stderr.seek(0)
-                            self.assertEqual(stderr.read(), expected_stderr)
-                    self.assertEqual(lines[0], f"entry {base} {rva} {pe_entry}")
-                    actual_imports = []
-                    for line in lines[1:]:
-                        if not line.startswith("import "):
-                            break
-                        _, dll, symbol = line.split()
-                        actual_imports.append((dll.lower(), symbol))
-                    self.assertCountEqual(actual_imports, imports)
-                    self.assertEqual(lines[1 + len(imports):], [answer for _, _, answer in cases])
+                            run(LLC, "-filetype=obj", variant, "-o", obj)
+                            run(*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe)
+                        args = [str(v) for a, b, _ in cases for v in (a, b)]
+                        command = [exe, mode, *args]
+                        phase = "execution"
+                        if expected_stderr is None:
+                            if recorder:
+                                output = recorder.run(current["commands"], "execution", command)
+                                lines = output.splitlines()
+                                current["actual_stdout"] = output
+                                current["expected_stdout"] = (f"entry {base} {rva} {pe_entry}\n"
+                                                              + "".join(f"import {dll} {name}\n" for dll, name in imports)
+                                                              + "".join(answer + "\n" for _, _, answer in cases))
+                                current["matches_expected"] = output == current["expected_stdout"]
+                                recorder.save()
+                                phase = "comparison"
+                                self.assertEqual(output, current["expected_stdout"])
+                                self.assertEqual(current["commands"][-1]["stderr"], "")
+                            else:
+                                lines = run(*command).splitlines()
+                        else:
+                            # A regular file exercises embedded CRT output under the host's signal policy.
+                            with tempfile.TemporaryFile() as stderr:
+                                lines = subprocess.check_output(command, text=True, stderr=stderr, timeout=30).splitlines()
+                                stderr.seek(0)
+                                self.assertEqual(stderr.read(), expected_stderr)
+                        phase = "comparison"
+                        self.assertEqual(lines[0], f"entry {base} {rva} {pe_entry}")
+                        actual_imports = []
+                        for line in lines[1:]:
+                            if not line.startswith("import "):
+                                break
+                            _, dll, symbol = line.split()
+                            actual_imports.append((dll.lower(), symbol))
+                        self.assertCountEqual(actual_imports, imports)
+                        self.assertEqual(lines[1 + len(imports):], [answer for _, _, answer in cases])
+                    except Exception as error:
+                        if recorder:
+                            current["capture_error"] = {"type": type(error).__name__, "reason": str(error), "stage": phase}
+                            recorder.save()
+                        raise
 
     @unittest.skipUnless(os.environ.get("FORGE_MEMORY_EVENT_EVIDENCE"), "CPU.3e retained capture not requested")
     def test_memory_event_qualification(self):
@@ -194,14 +212,27 @@ class ProcessExecution(unittest.TestCase):
         try:
             # The reference producer reads the linked fixtures itself and executes before
             # any target inspect/translation. Failure cannot be filled from Forge output.
+            from memory_event_reference import SCHEMA as reference_schema, capture, validate_capture
+
+            def save_reference(reference):
+                recorder.data["reference"] = reference
+                recorder.save()
+
             try:
-                from memory_event_reference import capture
-                recorder.data["reference"] = capture(Path(FIXTURES), Path(OPT).resolve().with_name("llvm-readobj"))
+                save_reference(capture(Path(FIXTURES), Path(OPT).resolve().with_name("llvm-readobj"),
+                                       checkpoint=save_reference))
             except Exception as error:
-                # A missing reference remains a missing reference. Target outcomes are
-                # still useful retained evidence, and never fill this failed boundary.
-                recorder.data["reference"] = {"status": "unavailable", "error": type(error).__name__, "reason": str(error)}
-            recorder.save()
+                # Preserve the last completed checkpoint when an unexpected producer
+                # error escapes. It cannot establish reference success or erase targets.
+                reference = recorder.data.setdefault("reference", {})
+                reference["capture_error"] = {"type": type(error).__name__, "reason": str(error)}
+                recorder.save()
+            with self.subTest(memory_reference="independent"):
+                reference = recorder.data["reference"]
+                self.assertNotIn("capture_error", reference)
+                validated = validate_capture(reference, required_schema=reference_schema)
+                self.assertEqual(validated["status"], "passed")
+                self.assertTrue(validated["qualification_eligible"])
             recorder.data["linker_argv"] = list(LINKER)
             recorder.data["tools"]["linker"] = {"path": shutil.which(LINKER[0]),
                                                 **memory_events.file_identity(shutil.which(LINKER[0]))}
@@ -232,7 +263,12 @@ class ProcessExecution(unittest.TestCase):
                                 image = Path(directory) / "adjacent.exe"
                                 image.write_bytes(data)
                             cases = [(item["inputs"][0], item["inputs"][1], item["expected"]) for item in selected["cases"]]
-                            self.exercise(image, selected["entry"], cases, observe=selected["observe"], recorder=recorder, record=record)
+                            try:
+                                self.exercise(image, selected["entry"], cases, observe=selected["observe"], recorder=recorder, record=record)
+                            except Exception as error:
+                                record["capture_error"] = {"type": type(error).__name__, "reason": str(error)}
+                                recorder.save()
+                                raise
         finally:
             recorder.finish()
 
