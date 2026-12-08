@@ -15,6 +15,8 @@ from pathlib import Path
 
 
 SCENARIO_IDS = tuple(f"IO-M{index:02d}" for index in range(1, 22))
+LEGACY_CONTRACT = "bounded-lifecycle-v1"
+TRACE_CONTRACT = "bounded-lifecycle-traces-v2"
 
 
 def _base(**changes):
@@ -193,16 +195,151 @@ def _strict_equal(observed, expected, path):
         raise ValueError(f"{path}: expected {expected!r}, received {observed!r}")
 
 
-def validate(rows):
-    """Reject wrong identities, types, semantic outcomes and event order."""
+def _schedule_events(order):
+    """Derive this selected policy's causality from obligations, not C++ output."""
+    events = ["resource-create:1"] + _start()
+    terminal = False
+    process_admitting = True
+    published = False
+
+    for action in order:
+        events.append(f"action:{action}")
+        if action == "C":
+            events.append("cancel-not-accepted" if terminal else "cancel-accepted")
+        elif action == "T":
+            events.extend(["native-success:4", "native-cleanup"])
+            terminal = True
+            # Destruction needs BOTH last-handle retirement and no native borrow.
+            if not process_admitting:
+                events.append("resource-destroy:1")
+            events.append("native-buffer-destroy")
+        elif action == "P":
+            published = process_admitting
+            events.extend(["publish-result" if published else "publication-rejected",
+                           "notification-create"])
+        elif action == "D":
+            events.append("notification-deliver" if published and process_admitting
+                          else "notification-suppress")
+        elif action == "X":
+            process_admitting = False
+            events.extend(["process-retire", "handle-close:1"])
+            if terminal:
+                events.append("resource-destroy:1")
+
+    return events + ["operation-retire", "operation-destroy"]
+
+
+def _bound_event(schedule, name):
+    operation, resource, data_view, metadata_view = [19, 1], [7, 1], 1, 1
+    if name in ("resource-create:1", "resource-destroy:1", "handle-close:1"):
+        operation, data_view, metadata_view = [0, 0], 0, 0
+    elif name == "process-retire":
+        operation, resource, data_view, metadata_view = [0, 0], [0, 0], 0, 0
+    elif name in ("prepare:1", "native-buffer-destroy"):
+        resource, data_view, metadata_view = [0, 0], 0, 0
+    return dict(world=schedule, event=name, operation=operation, resource=resource,
+                data_view=data_view, metadata_view=metadata_view)
+
+
+def _transition_facts(events):
+    """Counters independently counted from emitted transitions, never summaries."""
+    names = {
+        "prepared": "prepare:1", "admitted": "admit-resource:1",
+        "native_terminals": "native-success:4", "native_cleanups": "native-cleanup",
+        "settlements": "operation-retire", "publications": "publish-result",
+        "publication_rejections": "publication-rejected", "cancel_requests": "action:C",
+        "cancel_accepted": "cancel-accepted", "notifications_created": "notification-create",
+        "notifications_delivered": "notification-deliver",
+        "notifications_suppressed": "notification-suppress",
+        "guest_executions": "notification-deliver", "semantic_cleanups": "handle-close:1",
+        "resource_destructions": "resource-destroy:1",
+        "native_buffer_destructions": "native-buffer-destroy",
+        "operation_destructions": "operation-destroy",
+    }
+    facts = {field: events.count(name) for field, name in names.items()}
+    facts["committed_effects"] = sum(int(name.rsplit(":", 1)[1]) for name in events
+                                   if name.startswith("native-success:"))
+    # Exact causal validation rejects every premature/duplicate destruction.
+    facts["destruction_violations"] = 0
+    return facts
+
+
+def _validate_schedule(row, schedule):
+    path = f"model.IO-M21.schedules.{schedule}"
+    if type(row) is not dict or row.keys() != {"id", "facts", "trace"}:
+        raise ValueError(f"{path}: unexpected or missing schedule fields")
+    _strict_equal(row["id"], schedule, f"{path}.id")
+    trace = row["trace"]
+    if type(trace) is not list or any(type(event) is not dict for event in trace):
+        raise ValueError(f"{path}: bound transition trace must be an object list")
+    actions = [event.get("event", "")[7:] for event in trace
+               if type(event.get("event")) is str
+               and event["event"].startswith("action:")]
+    _strict_equal(actions, list(schedule), f"{path}.actual-actions")
+    events = _schedule_events(schedule)
+    _strict_equal(trace, [_bound_event(schedule, event) for event in events],
+                  f"{path}.causal-transitions")
+
+    publication = int(schedule.index("P") < schedule.index("X"))
+    delivery = int(schedule.index("D") < schedule.index("X"))
+    cancellation = int(schedule.index("C") < schedule.index("T"))
+    expected = _base(
+        cancel_requests=1, cancel_accepted=cancellation, publications=publication,
+        publication_rejections=1 - publication, notifications_delivered=delivery,
+        notifications_suppressed=1 - delivery, guest_executions=delivery,
+        data_value=41 if publication else 0, metadata_value=4 if publication else 0)
+    _strict_equal(row["facts"], expected, f"{path}.independent-outcomes")
+    derived = _transition_facts([event["event"] for event in trace])
+    _strict_equal({name: row["facts"][name] for name in derived}, derived,
+                  f"{path}.transition-counters")
+    return derived
+
+
+def validate(rows, evidence_contract=TRACE_CONTRACT):
+    """The caller must explicitly admit a retained v1 producer's narrower scope."""
     if type(rows) is not list:
         raise ValueError("model observations must be a list")
-    _strict_equal(rows, list(_expected().values()), "model")
+    if evidence_contract not in (LEGACY_CONTRACT, TRACE_CONTRACT):
+        raise ValueError(f"unknown model evidence contract: {evidence_contract!r}")
+    expected = list(_expected().values())
+    if evidence_contract == LEGACY_CONTRACT:
+        _strict_equal(rows, expected, "model.v1")
+        return
+    if len(rows) != 21:
+        raise ValueError("model.v2: requires exactly 21 scenario families")
+    _strict_equal(rows[:20], expected[:20], "model.v2.ordinary")
+    aggregate = rows[20]
+    fields = {"id", "facts", "trace", "evidence_contract", "schedules"}
+    if type(aggregate) is not dict or aggregate.keys() != fields:
+        raise ValueError("model.v2.IO-M21: missing trace contract or schedule inventory")
+    _strict_equal(aggregate["evidence_contract"], TRACE_CONTRACT,
+                  "model.v2.IO-M21.evidence_contract")
+    _strict_equal({name: aggregate[name] for name in ("id", "facts", "trace")},
+                  expected[20], "model.v2.IO-M21.independent-outcomes")
+    schedules = ["".join(order) for order in itertools.permutations("CDPTX")
+                 if order.index("T") < order.index("P") < order.index("D")]
+    if type(aggregate["schedules"]) is not list or len(aggregate["schedules"]) != 20:
+        raise ValueError("model.v2.IO-M21: requires 20 actual schedule traces")
+    totals = dict.fromkeys(aggregate["facts"], 0)
+    for row, schedule in zip(aggregate["schedules"], schedules):
+        derived = _validate_schedule(row, schedule)
+        totals["schedules"] += 1
+        for name in totals.keys() - {"schedules"}:
+            totals[name] += derived[name]
+        # The historical summary is an independently derived expectation; the
+        # trace and facts must also agree with it for this individual schedule.
+        index = schedules.index(schedule)
+        summary = aggregate["trace"][index].split(";")[1:]
+        projected = {key: int(value) for key, value in
+                     (part.split("=", 1) for part in summary)}
+        _strict_equal({name: derived[name] for name in projected}, projected,
+                      f"model.IO-M21.{schedule}.summary-transition-agreement")
+    _strict_equal(totals, aggregate["facts"], "model.IO-M21.trace-aggregate-agreement")
 
 
-def corruption_controls(rows):
+def corruption_controls(rows, evidence_contract=TRACE_CONTRACT):
     """Coordinated row mutations to apply to raw and normalized observations."""
-    validate(rows)
+    validate(rows, evidence_contract=evidence_contract)
     cases = []
 
     def mutate(name, index, facts=None, trace=None):
@@ -230,6 +367,14 @@ def corruption_controls(rows):
            [event.replace("publication-rejected", "publish-result")
             .replace("notification-suppress", "notification-deliver")
             for event in rows[6]["trace"]])
+    mutate("model-replaced-scalar-output-binding", 8, replacement_publication,
+           [event.replace("publication-rejected", "publish-result")
+            .replace("notification-suppress", "notification-deliver")
+            for event in rows[7]["trace"]])
+    mutate("model-retained-backing-is-not-write-authority", 9, replacement_publication,
+           [event.replace("publication-rejected", "publish-result")
+            .replace("notification-suppress", "notification-deliver")
+            for event in rows[8]["trace"]])
     mutate("model-retired-process-delivery", 11, replacement_publication,
            [event.replace("publication-rejected", "publish-result")
             .replace("notification-suppress", "notification-deliver")
@@ -272,11 +417,83 @@ def corruption_controls(rows):
     mutate("model-cleanup-before-terminal", 1, trace=premature)
     cases.append(("model-missing-scenario", copy.deepcopy(rows[:-1])))
     cases.append(("model-duplicate-scenario", copy.deepcopy(rows + [rows[0]])))
+    if evidence_contract == TRACE_CONTRACT:
+        cases.extend(_trace_corruption_controls(rows))
     return cases
 
 
-def characterization_variations(rows):
-    validate(rows)
+def _trace_corruption_controls(rows):
+    """Keep counters and summaries intact; challenge the recorded transitions."""
+    cases = []
+
+    def changed_trace(schedule):
+        changed = copy.deepcopy(rows)
+        row = next(item for item in changed[20]["schedules"] if item["id"] == schedule)
+        return changed, row["trace"]
+
+    def move(trace, name, anchor, after=False):
+        source = next(index for index, entry in enumerate(trace) if entry["event"] == name)
+        entry = trace.pop(source)
+        target = next(index for index, item in enumerate(trace) if item["event"] == anchor)
+        trace.insert(target + int(after), entry)
+
+    changed = copy.deepcopy(rows)
+    before = next(item for item in changed[20]["schedules"] if item["id"] == "CTPDX")
+    after = next(item for item in changed[20]["schedules"] if item["id"] == "CXTPD")
+    before["trace"], after["trace"] = after["trace"], before["trace"]
+    # Preserve valid enclosing world labels so rejection reaches actual-action
+    # and causal predicates instead of failing only the identity wrapper.
+    for row in (before, after):
+        for event in row["trace"]:
+            event["world"] = row["id"]
+    cases.append(("IO-EN10-exchanged-actual-traces-preserve-counters", changed))
+
+    changed, trace = changed_trace("CTPDX")
+    move(trace, "cancel-accepted", "native-success:4", after=True)
+    cases.append(("IO-EN11-cancellation-accepted-after-terminal", changed))
+    changed, trace = changed_trace("CTPDX")
+    move(trace, "native-cleanup", "native-success:4")
+    cases.append(("IO-EN12-cleanup-before-terminal", changed))
+    changed, trace = changed_trace("CTPXD")
+    move(trace, "publish-result", "process-retire", after=True)
+    cases.append(("IO-EN13-publication-across-process-cutoff", changed))
+    changed, trace = changed_trace("CTPDX")
+    move(trace, "notification-deliver", "process-retire", after=True)
+    cases.append(("IO-EN14-delivery-after-cutoff-preserve-totals", changed))
+    changed, trace = changed_trace("CTPDX")
+    move(trace, "operation-retire", "notification-deliver")
+    cases.append(("IO-EN15-retirement-before-notification-settlement", changed))
+    changed, trace = changed_trace("CTPDX")
+    trace[:] = [event for event in trace if event["event"] != "action:C"]
+    cases.append(("IO-EN16-missing-actual-action-preserve-summary", changed))
+    changed, trace = changed_trace("CTPDX")
+    retirement = next(event for event in trace if event["event"] == "operation-retire")
+    trace.append(copy.deepcopy(retirement))
+    cases.append(("IO-EN17-duplicate-terminal-settlement", changed))
+    changed, trace = changed_trace("CTPDX")
+    move(trace, "native-buffer-destroy", "native-success:4")
+    cases.append(("IO-EN17-premature-native-buffer-destruction", changed))
+    changed, trace = changed_trace("CTPDX")
+    move(trace, "resource-destroy:1", "handle-close:1")
+    cases.append(("model-resource-destroyed-before-last-handle", changed))
+    changed, trace = changed_trace("CTPDX")
+    next(event for event in trace if event["event"] == "native-cleanup")["operation"] = [19, 2]
+    cases.append(("model-unrelated-operation-transition", changed))
+    changed, trace = changed_trace("CTPDX")
+    next(event for event in trace if event["event"] == "publish-result")["data_view"] = 2
+    cases.append(("model-unrelated-publication-binding", changed))
+    changed = copy.deepcopy(rows)
+    changed[20]["schedules"][-1] = copy.deepcopy(changed[20]["schedules"][0])
+    cases.append(("model-duplicate-actual-schedule-preserve-totals", changed))
+    changed = copy.deepcopy(rows)
+    del changed[20]["schedules"]
+    del changed[20]["evidence_contract"]
+    cases.append(("model-v1-observations-cannot-satisfy-v2", changed))
+    return cases
+
+
+def characterization_variations(rows, evidence_contract=TRACE_CONTRACT):
+    validate(rows, evidence_contract=evidence_contract)
     return []  # All schedules and outcomes in this model profile are prescribed.
 
 
@@ -287,7 +504,8 @@ if __name__ == "__main__":
     for name, changed in controls:
         try:
             validate(changed)
-        except ValueError:
+        except ValueError as error:
+            print(f"{name}: rejected by semantic validation: {error}")
             continue
         raise SystemExit(f"false pass: {name}")
     print(f"21 model scenarios and {len(controls)} semantic corruption controls passed")

@@ -3,7 +3,8 @@
 ## Status and recommendation
 
 **IO.1b — architectural research and experimental qualification. All IO.1b
-decisions and invariants below are proposed pending maintainer acceptance.**
+decisions and invariants below are proposed pending IO.2a architectural
+reconciliation and maintainer acceptance.**
 Merging the research does not adopt an asynchronous subsystem or admit a new
 Windows API. Windows x64 on macOS ARM64 remains the only implementation target.
 
@@ -19,9 +20,11 @@ interface.
 
 **Synchronous filesystem research and implementation need not wait for an async
 engine.** A bounded synchronous open/read/write/seek/close profile needs correct
-resource resolution, scoped checked memory, blocking discipline, native errors,
-partial-effect accounting and cleanup. It does not need IOCP, APCs, worker pools
-or heap-allocated per-call operation records.
+resource resolution, original-binding memory authority, blocking discipline,
+native errors, partial-effect accounting and cleanup. Every deferred memory
+operand must satisfy the [minimum synchronous memory contract](#54-minimum-synchronous-deferred-memory-contract),
+even when native work uses host-owned staging. It does not need IOCP, APCs,
+worker pools or heap-allocated per-call operation records.
 
 ### Evidence and baseline
 
@@ -31,14 +34,18 @@ the latest `main` fetched when this task began. It contains merged
 [IO.1a/IO.1a.1, PR #61](https://github.com/RecastIR/forge/pull/61). Its research is
 an available input, while IO-D01–IO-D16 remain proposals under that report's own
 status. Later independent MEM, CPU, FS and RTP work is not silently incorporated
-into this audit.
+into this audit. IO.1b.1 starts from research revision
+`157c745e3676e139b99261bb7104b8304ce0cf02` and clarifies the existing authority
+requirements without moving that production baseline. The separately inspected
+FS.1 proposal and its exact revision are recorded in the
+[handoff reconciliation](#fs1-synchronous-handoff-reconciliation).
 
 | Evidence class | Meaning and authority |
 | --- | --- |
 | Current implementation | Source inspection at the audited revision; [complete audit and source identities](guest-io-qualification/source-audit.md) |
 | Established input | Existing [MEM](../guest-memory-architecture.md), [EXEC](guest-execution-state-research.md), [CONC](concurrent-guest-execution-research.md) and [RTP](../runtime-provider-architecture.md) responsibilities; each retains its own adoption status |
 | Documented/source-audited platform behavior | [Windows contracts](guest-io-qualification/windows-contracts.md), [Darwin mechanisms](guest-io-qualification/darwin-mechanisms.md) and their pinned inventories |
-| Native observation | A retained platform-specific receipt passing integrity and scenario semantics in the [qualification record](guest-io-qualification/README.md) |
+| Native observation | A retained platform-specific receipt with stage-aware integrity and observation validation in the [qualification record](guest-io-qualification/README.md); success under a named predicate remains distinct from a valid historical semantic failure |
 | Independent model | A bounded candidate protocol, not Windows behavior or production correctness; [model scope](guest-io-qualification/lifecycle-model.md) |
 | Proposed / unresolved | Recommendations and named consumer gates in this report; no implied production support |
 
@@ -383,6 +390,82 @@ metadata may have different API-defined fault ordering; the model's paired
 publication preflight is a candidate safety protocol, not a universal Windows
 transaction rule.
 
+### 5.4 Minimum synchronous deferred-memory contract
+
+This requirement applies when a memory access occurs after initial admission,
+including later accesses inside one synchronous service call. A native call
+need not outlive the initiating invocation to create an identity hazard:
+
+1. Guest destination X is admitted as allocation/view A.
+2. Native work proceeds using owned staging while the guest-memory access scope
+   is no longer held.
+3. A is revoked or replaced and X now names unrelated allocation/view B.
+4. Native completion attempts to publish its result.
+
+A fresh writable-range check at X would establish B's current access, not the
+operation's right to publish into A. **Publication into B is prohibited.** The
+same reasoning applies to count/status/metadata fields and to later chunks of
+a write source. Process retention, resource retention and successful
+numeric-address validation are independent of this obligation.
+[IO.1a memory boundary](guest-resource-architecture.md#92-preserve-one-memory-authority)
+· [EXEC retained destinations](guest-execution-state-research.md#62-blocking-and-retained-operations)
+
+Before admitting each synchronous operation, select and qualify one of these
+approaches for every deferred operand:
+
+| Approach | Minimum admission and use contract |
+| --- | --- |
+| **A. Verified whole-call stability** | The admitted managed-execution and embedding contract excludes conflicting allocation, backing, view and permission mutations, together with relevant content mutations, throughout the actual service operation: admission, all input snapshots, native execution and final output publication. The operation's own defined writes remain ordered by its API contract. Verify the complete service/re-entry/host-mutation surface; do not infer exclusion from a single guest thread or an object pin. |
+| **B. Identity-bound checked access** | MEM supplies an admitted operation binding or equivalent capability for the original relevant allocation/view/backing incarnation, extent and authorized access. At each deferred access, MEM revalidates that binding and all current applicable authority under its synchronization contract, including applicable stack/execution-safety metadata. Validation and actual access participate in the same mutation ordering; a separate check followed by an unprotected store is insufficient. |
+
+This is a requirement on a first consumer, not a new production capability or
+a choice of representation. It prescribes neither a service-owned range table,
+a numeric ticket layout nor a universal lock/lease. If the selected profile
+cannot establish A and MEM does not supply the required B contract, that profile
+is not admitted. Existing instruction- or copy-scoped access is not silently
+extended to cover the entire service. MEM keeps revocation-before-success,
+backing-retirement and scoped-pointer authority.
+[MEM preserved contracts](../guest-memory-architecture.md#contracts-preserved-through-mem2-and-mem3)
+· [MEM current guarantees](../guest-memory-architecture.md#current-guarantees)
+· [CONC's separate obligations](concurrent-guest-execution-research.md#51-four-independent-obligations)
+
+**Mapping stability and content stability are separate.** Retaining the same
+allocation and its backing does not prevent another admitted actor from changing
+its bytes; keeping a process RUNNING does not, by itself, constrain an embedder's
+lent storage or every possible service/callback. Conversely, copying an input
+snapshot into owned native storage ends that snapshot's dependence on later
+guest content changes, but does not settle the binding/content policy for
+future chunks. The selected policy must identify which actors and mutations
+are excluded, which bytes are snapshotted when, and which permitted changes
+are observable. Broader concurrent content semantics require CPU/CONC/MEM
+qualification; host C++ data races are not an implementation of those semantics.
+
+| Synchronous operand | Required binding, access and effect contract |
+| --- | --- |
+| Read destination | Native staging is owned through the last native use. Publish only the actual valid transferred prefix into the original admitted destination under A or B. Staging protects native storage; it does not authorize guest copyback or retarget it after remap. |
+| Write source | Declare snapshot timing and the mutation policy for the actual consumed extent. A whole-request snapshot and a series of per-chunk snapshots have different observable access/fault boundaries. Each later chunk must still name the original admitted binding and have current read authority; do not expand pre-reading beyond the selected API's qualified behavior. Preserve chunk ordering and actual native progress. |
+| Transfer-count output | Admit its original binding separately from the data operand, with the correct width, extent and current write authority. Select the API-specific ordering of count initialization, data transfer, final count and error/fault publication; a valid data binding cannot substitute for a valid count binding. |
+| Status and metadata outputs | Treat every independently addressed output as its own binding/access obligation, including size, position or structured result fields. Decode guest ABI layout explicitly. State which fields are defined for each success, short result and error case; result publication need not be an atomic multi-output transaction. |
+| Overlapping guest outputs | Establish the selected API's order for overlapping data/count/status/metadata fields, or deliberately reject the overlap before native effects. Also qualify any permitted input/output aliasing and its snapshot order. Independently valid ranges do not resolve alias semantics. |
+| Direct native access | MEM authority must cover the actual duration, extent, direction, relevant content interactions and final native use. Retained backing or a pointer obtained during an expired checked scope is insufficient, including for synchronous blocking calls. Retire that authority before a mutation-capable callback or wait that requires its release. |
+| Stack-backed operands | Preserve invocation/stack incarnation, lifetime, byte-origin, protected-return-slot and current access rules. Completion inside a live synchronous invocation still obeys those checks. An expired stack or invocation is never revived by process/resource retention or by address reuse; no new pending-worker stack access is admitted here. |
+
+The operation retains its actual native outcome independently of guest
+publication. If a read consumes bytes or advances a cursor and copyback fails,
+preserve that committed effect and progress. If a write commits a prefix and
+count publication fails, preserve the prefix. Rejecting or suppressing any output
+does not authorize replay, undo already committed effects or fabricate a
+successful guest result. Preserve the selected API's error/count rules and
+existing tagged memory/lifecycle failures. Current public EXITED/FAULTED cleanup
+guarantees and callback-free native cleanup remain unchanged.
+[RTP effect and terminal boundaries](../runtime-provider-architecture.md#terminal-outcomes-and-provider-loops)
+
+The logical IO-M07–IO-M09 and IO-M18 controls distinguish original-binding
+publication, address-only replacement, retained storage without current write
+authority and independently replaced scalar outputs. They challenge those
+relationships in live model objects; they do not qualify production MEM
+capabilities, whole-call host exclusion or synchronous Win32 APIs.
+
 ## 6. Windows-to-Darwin execution assessment
 
 The [Darwin supplement](guest-io-qualification/darwin-mechanisms.md) assesses all
@@ -465,10 +548,13 @@ native operand instead needs MEM's explicit grant for the entire actual use;
 ending a checked scope and retaining its raw pointer is never sufficient. This
 does not prescribe a copy for every synchronous call.
 After the call, it captures native error and progress before cleanup changes
-them, reacquires checked guest output access, and returns through the existing
-invocation. Current managed single-run admission may prevent concurrent teardown;
-that restriction is a declared precondition, not a substitute for a future
-blocking-state protocol. No new public execution state is introduced here.
+them, and publishes only under the [original-binding contract](#54-minimum-synchronous-deferred-memory-contract)
+before returning through the existing invocation. A successful fresh check of
+the numeric output address does not establish that binding. Current managed
+single-run admission may prevent concurrent teardown; the selected service and
+embedding profile must establish the actual whole-call exclusion if it relies
+on that approach. A RUNNING pin alone is insufficient. No new public execution
+state or future blocking-state protocol is introduced here.
 
 A retained guest wait needs CONC's atomic observe-or-register decision and
 EXEC's continuation ownership. Signal, timeout, cancellation and retirement
@@ -781,14 +867,14 @@ race qualification follows from ASan/UBSan fixture success.
 
 | Track | Can proceed now without a complete async subsystem | Gate before retained/concurrent work |
 | --- | --- | --- |
-| FS.1 | Minimum synchronous profile below; concrete resource owners and file semantics under IO.1a | Per-operation memory policy, close vs pending behavior, cancel and carrier semantics only when async support is proposed |
+| FS.1 / FS.1a | Minimum synchronous profile below; concrete resource owners and file semantics under IO.1a; FS.1a evidence hardening proceeds independently | Qualify whole-call stability or original-binding deferred access before the first synchronous consumer; qualify cancel/carrier policy separately when async support is proposed |
 | NET.1 | Source/native research and bounded synchronous or nonblocking socket operations; actual syscall result is terminal for that call | Winsock-specific cancel/close/shutdown, readiness retry ownership, connect/accept, pending buffers and notifications; IO-EV06 |
 | MEM | Continue established backing/view/revocation/scoped-access work independently | Explicit retained native buffer/access and incarnation-safe deferred publication contracts; IO-EV02/12 |
 | EXEC | Preserve managed admission and terminal contracts; assess synchronous blocking transitions | Admitted callbacks/continuations, alertable waits and public-terminal/deferred cleanup decision; IO-EV04/09 |
 | CONC | Continue memory model, lease and bounded event/wait research independently | Lookup/admission/close ordering, terminal claims, lost wakeups, lock order, starvation and cleanup progress; IO-EV08/10/11 |
 | RTP | Continue coherent provider buffering/descriptor/state-domain integration | Distinguish buffer acceptance/native transfer/guest cleanup/native cleanup and occurrence retirement with pending work |
 | CPU | Continue ISA/ABI and memory-event research independently | Completion thread publication participates in CPU/MEM/CONC ordering; callback ABI is not established by native callback execution |
-| IO.2a | Reconcile IO-D01–IO-D16 with IO-ED01–IO-ED12 and authority owners | Resolve external access, terminal cleanup and concrete first async consumer before selecting common operation machinery |
+| IO.2a | Reconcile IO-D01–IO-D16, IO-ED01–IO-ED12 and IO-EI01–IO-EI16 with authority owners, including the synchronous FS.1 handoff | Resolve first-consumer access/publication and terminal-cleanup policies before IO.2b implementation planning; select common retained-operation machinery only for a concrete consumer |
 
 ### Minimum synchronous filesystem contract
 
@@ -796,33 +882,85 @@ race qualification follows from ASan/UBSan fixture success.
    resource/entry identity before releasing lookup exclusion. Preserve existing
    shared offset/flags and close ownership; no late native integer lookup.
 2. Decode Windows x64 arguments and checked sizes through the service catalogue.
-   Validate guest buffers and output fields through MEM with documented fault
-   ordering. Use a bounded scoped borrow only for its actual validity interval;
-   a staging buffer, if selected, has a concrete owner and count.
+   Before effects, establish [approach A or B](#54-minimum-synchronous-deferred-memory-contract)
+   for each deferred data, count, status and metadata access. Select the source
+   snapshot/chunk policy, content-mutation restrictions, output/fault ordering
+   and overlap handling explicitly. Numeric-address preflight alone is
+   insufficient; original-binding obligations last until the operand's actual
+   final access.
 3. Perform the native operation without broad registry locks. Define blocking
-   preconditions under current managed execution, capture native error
-   immediately, and account for EOF, short transfers, interruption and every
-   committed prefix. Do not retry a completed effect because later publication
-   failed. Preserve source/offset semantics when chunking.
-4. Publish outputs through current checked access and return the guest result
-   and last-error policy separately from a runtime memory/lifecycle failure.
-   Release local/native owners on all paths; close is a resource-family action
-   whose effects are not equivalent to C++ object destruction.
-5. Qualify bounded file operations, access denial, EOF, invalid buffer/handle,
-   partial/failure behavior and terminal cleanup against native Windows and the
-   translated Forge path. Existing pipe observations supply design constraints,
-   not file API conformance.
+   preconditions under the admitted managed and embedding contract. Owned
+   staging survives native use; any direct native access has MEM authority
+   covering its actual duration and extent. Capture native error immediately
+   and account for EOF, short transfers, interruption and every committed prefix.
+4. Publish only to the original admitted bindings with current applicable MEM
+   authority. Preserve API-specific data/count/metadata order and EXEC terminal
+   admission. Publication rejection preserves native effects and exact progress;
+   it never authorizes replay or retargeting. Return guest result/last-error
+   policy separately from a runtime memory/lifecycle failure.
+5. Release every local/native owner on all paths independently of guest callbacks.
+   Close retains its resource-family effects. Preserve native cleanup before
+   current public EXITED/FAULTED publication; process/resource retention grants
+   no extra memory or execution authority.
+6. Qualify bounded file operations, access denial, EOF, invalid buffer/handle,
+   original-binding and permission changes, scalar/alias faults, chunked input,
+   partial effects and terminal cleanup against the selected contract and the
+   translated Forge path. Existing pipe observations and logical model controls
+   supply constraints, not production file API or MEM conformance.
 
 This minimum does not require an operation registry, a new heap allocation for
 every syscall, IOCP/APC support, a worker pool, a dispatcher or concurrent guest
 threads. Decisions that actually cross an existing MEM/EXEC/RTP boundary must be
 reviewed by that authority; independent research need not pause for them.
 
+### FS.1 synchronous handoff reconciliation
+
+IO.1b.1 inspected FS.1 from PR #66 at
+[`58ed2223a9fac13e6e3b677a4fc815e193cdd4c7`](https://github.com/RecastIR/forge/commit/58ed2223a9fac13e6e3b677a4fc815e193cdd4c7),
+particularly [§6–6.2](https://github.com/RecastIR/forge/blob/58ed2223a9fac13e6e3b677a4fc815e193cdd4c7/docs/research/guest-filesystem-architecture.md#6-minimal-synchronous-operation-contract)
+and [§12–17](https://github.com/RecastIR/forge/blob/58ed2223a9fac13e6e3b677a4fc815e193cdd4c7/docs/research/guest-filesystem-architecture.md#12-explicit-handoffs).
+This is a separately versioned proposal, not an update to IO.1b's production
+source audit. IO.1b.1 does not edit FS.1's in-progress artifacts.
+
+The proposals share original-binding deferred access; separation of retained
+storage from current permission; data and scalar-output obligations; committed
+effect/cursor preservation; release of broad registry locks before blocking;
+and callback-free native cleanup before the existing public terminal result.
+FS.1 explicitly identifies the same whole-call stability or identity-bound
+access prerequisite. Clarifying IO.1b's minimum contract resolves its previous
+ambiguity; no different memory authority is needed.
+
+| Remaining policy choice | FS.1 first-slice proposal and IO.1b relationship | IO.2a decision |
+| --- | --- | --- |
+| Source content and chunking | FS.1 excludes concurrent mutation of admitted input and bindings, including by the embedder. IO.1b permits a broader snapshot policy only when separately specified and qualified; same-allocation retention is not content exclusion. | Accept and verify FS.1's conservative whole-call restriction for the first slice, or identify the MEM/CONC access and content policy required to admit a broader one. |
+| Staging versus direct access | FS.1 selects bounded owned staging and no guest pointer across blocking native work. IO.1b allows other concrete strategies only with MEM's actual-use grant. | Retain staging for the first file consumer unless a separately reviewed direct-access profile establishes authority, mutation and last-use conditions. |
+| Data, count, metadata and aliases | FS.1 preflights ranges and preserves late effects, but leaves overlapping outputs to a defined order or pre-effect rejection. IO.1b's paired-publication model is not a Windows multi-output transaction guarantee. | Choose exact per-API initialization, copyback, count/status, error and tagged-fault order; define or reject each admitted overlap before effects. |
+| Blocking and cursor ownership | FS.1 permits per-open serialization across the call and proposes one explicit cursor with positioned I/O. IO.1b forbids broad table/domain/process/MEM locks over blocking work. | Set lock/progress order and one cursor authority, including chunked operations and imports; no callback may be needed while a blocking per-open lock is held. |
+| Retirement and failure | Both preserve actual native progress and current public cleanup guarantees. Isolated native state after public terminal return is a separate future proposal. | Keep the existing terminal boundary for the first slice; specify late-publication failure and precise resource-close ownership without replay. |
+
+The following are **first-consumer gates**, not claims discharged by the
+independent lifecycle model:
+
+| Required qualification | Existing obligation carried forward |
+| --- | --- |
+| Verify the chosen whole-call stability contract across all admitted service/re-entry and embedding mutation paths, or demonstrate MEM-bound access rejecting replacement allocation/view/backing and revoked authority at every deferred access. | IO-EV01/02/12; FS.1 original-binding integration gate |
+| Exercise read copyback, each write chunk and independently addressed count/status/metadata outputs; preserve untouched replacement storage and native progress when publication fails. | IO-EI03/04/07; IO-EV01/12 |
+| Qualify stack lifetime/safety checks, allowed snapshot timing, input/output aliasing and API-specific partial-error/fault ordering; reject unsupported overlap before effects. | IO-EV01/02/12; MEM scoped access and stack contracts |
+| Demonstrate the selected per-open/cursor protocol with real owners and blocking boundaries, and preserve callback-free cleanup before public EXITED/FAULTED. | IO-EI06/11/12/16; IO-EV01/09/10 and FS.1 lifecycle gates |
+| Retain the applicable native Windows reference and translated Forge tests for each admitted API/subcase. Logical serial traces cannot qualify production synchronization or API behavior. | IO-ED11; IO-EV01/10 |
+
+IO.2a remains architectural reconciliation. IO.2b follows with an independently
+verifiable implementation sequence after those choices are accepted. NET.1 and
+FS.1a can proceed independently; this clarification neither admits production
+filesystem support nor makes asynchronous infrastructure a prerequisite.
+
 ## 14. Memory and resource safety assessment
 
 Current source safety depends on scoped invocation/checked-copy lifetimes,
-managed RUNNING retention and concrete descriptor owners. The proposed pending
-model replaces none of those authorities. It requires explicit owned native
+managed RUNNING retention and concrete descriptor owners. That retention alone
+does not establish whole-call memory-binding or content stability. The first
+synchronous consumer must qualify the explicit §5.4 contract. The proposed
+pending model replaces none of those authorities. It requires explicit owned native
 state across return, independently checked guest access/publication, incarnation
 matching and terminal execution admission. Each fixture records actual owner
 release or joins/callback quiescence; model destructors and settlement counts

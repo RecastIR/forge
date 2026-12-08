@@ -17,12 +17,31 @@
 namespace {
     using Value = std::variant<int, bool, std::string>;
 
+    struct Identity {
+        unsigned slot;
+        unsigned incarnation;
+        bool operator==(const Identity &) const = default;
+    };
+
+    struct Transition {
+        std::string world;
+        std::string event;
+        Identity operation;
+        Identity resource;
+        unsigned dataView;
+        unsigned metadataView;
+    };
+
     struct Record {
         std::string id;
         std::map<std::string, Value> facts;
         std::vector<std::string> trace;
+        std::vector<Transition> transitions;
+        std::vector<Record> schedules;
+        bool bindEvents;
 
-        explicit Record(std::string name) : id(std::move(name)) {}
+        explicit Record(std::string name, bool bound = false)
+            : id(std::move(name)), bindEvents(bound) {}
 
         void increment(const std::string &name, int amount = 1) {
             auto [entry, inserted] = facts.try_emplace(name, 0);
@@ -32,7 +51,21 @@ namespace {
 
         int count(const std::string &name) const { return std::get<int>(facts.at(name)); }
 
-        void event(std::string value) { trace.push_back(std::move(value)); }
+        // Capture identity at the transition, never reconstruct it from an
+        // expected schedule or a completed world's outcome counters.
+        void transition(std::string value, Identity operation = {}, Identity resource = {},
+                        unsigned dataView = 0, unsigned metadataView = 0) {
+            if (bindEvents) {
+                transitions.push_back(
+                    {id, std::move(value), operation, resource, dataView, metadataView});
+            }
+        }
+
+        void event(std::string value, Identity operation = {}, Identity resource = {},
+                   unsigned dataView = 0, unsigned metadataView = 0) {
+            transition(value, operation, resource, dataView, metadataView);
+            trace.push_back(std::move(value));
+        }
     };
 
     void require(bool condition, const char *message) {
@@ -40,12 +73,6 @@ namespace {
             throw std::runtime_error(message);
         }
     }
-
-    struct Identity {
-        unsigned slot;
-        unsigned incarnation;
-        bool operator==(const Identity &) const = default;
-    };
 
     struct Resource {
         Record &record;
@@ -55,13 +82,13 @@ namespace {
         unsigned operations = 0;
 
         Resource(Record &owner, unsigned generation) : record(owner), identity{7, generation} {
-            record.event("resource-create:" + std::to_string(generation));
+            record.event("resource-create:" + std::to_string(generation), {}, identity);
         }
 
         ~Resource() {
             record.increment("resource_destructions");
             record.increment("destruction_violations", handles != 0 || operations != 0 ? 1 : 0);
-            record.event("resource-destroy:" + std::to_string(identity.incarnation));
+            record.event("resource-destroy:" + std::to_string(identity.incarnation), {}, identity);
         }
     };
 
@@ -82,13 +109,14 @@ namespace {
 
     struct NativeBuffer {
         Record &record;
+        Identity operation;
         int value = 0;
 
-        explicit NativeBuffer(Record &owner) : record(owner) {}
+        NativeBuffer(Record &owner, Identity identity) : record(owner), operation(identity) {}
 
         ~NativeBuffer() {
             record.increment("native_buffer_destructions");
-            record.event("native-buffer-destroy");
+            record.event("native-buffer-destroy", operation);
         }
     };
 
@@ -99,6 +127,7 @@ namespace {
     struct Operation {
         Record &record;
         Identity identity;
+        Identity admittedResource{};
         Phase phase = Phase::Prepared;
         Publication publication = Publication::Pending;
         bool cancellationRequested = false;
@@ -119,11 +148,23 @@ namespace {
 
         Operation(Record &owner, unsigned generation, unsigned notifications)
             : record(owner), identity{19, generation}, notificationBudget(notifications),
-              nativeBuffer(std::make_unique<NativeBuffer>(owner)) {}
+              nativeBuffer(std::make_unique<NativeBuffer>(owner, identity)) {}
+
+        // These immutable admission identities label observations. They grant
+        // neither storage ownership nor access after the corresponding pin clears.
+        void event(std::string value) {
+            record.event(std::move(value), identity, admittedResource, dataIncarnation,
+                         metadataIncarnation);
+        }
+
+        void action(char value) {
+            record.transition(std::string("action:") + value, identity, admittedResource,
+                              dataIncarnation, metadataIncarnation);
+        }
 
         ~Operation() {
             record.increment("operation_destructions");
-            record.event("operation-destroy");
+            event("operation-destroy");
         }
     };
 
@@ -132,8 +173,8 @@ namespace {
     // to Operation, and no cleanup path requires a guest notification to execute.
     class World {
       public:
-        explicit World(std::string id)
-            : record(std::move(id)), handle(std::make_shared<Resource>(record, 1)),
+        explicit World(std::string id, bool bindEvents = false)
+            : record(std::move(id), bindEvents), handle(std::make_shared<Resource>(record, 1)),
               data{std::make_shared<Backing>(record)}, metadata{std::make_shared<Backing>(record)},
               originalResource(handle), originalData(data.backing),
               originalMetadata(metadata.backing) {
@@ -172,7 +213,7 @@ namespace {
             require(!operation, "overlapping operation slot preparation");
             operation = std::make_unique<Operation>(record, ++operationGeneration, notifications);
             record.increment("prepared");
-            record.event("prepare:" + std::to_string(operationGeneration));
+            operation->event("prepare:" + std::to_string(operationGeneration));
             return operation->identity;
         }
 
@@ -184,10 +225,10 @@ namespace {
 
             if (!authorized && !unsafe) {
                 record.increment("admission_rejections");
-                record.event("admission-rejected");
+                operation->event("admission-rejected");
                 operation->nativeBuffer.reset();
                 record.increment("settlements");
-                record.event("preparation-abort");
+                operation->event("preparation-abort");
                 operation.reset();
                 return false;
             }
@@ -196,12 +237,13 @@ namespace {
 
             if (!authorized) {
                 record.increment("unsafe_admissions");
-                record.event("unsafe-storage-admission");
+                operation->event("unsafe-storage-admission");
             }
 
             // This single model transition represents lookup and admission under
             // one ordering with close. A post-lookup generation check is insufficient.
             operation->resource = candidate;
+            operation->admittedResource = candidate->identity;
             ++candidate->operations;
             operation->dataBacking = data.backing;
             operation->metadataBacking = metadata.backing;
@@ -209,14 +251,14 @@ namespace {
             operation->metadataIncarnation = metadata.incarnation;
             operation->phase = Phase::Admitted;
             record.increment("admitted");
-            record.event("admit-resource:" + std::to_string(candidate->identity.incarnation));
+            operation->event("admit-resource:" + std::to_string(candidate->identity.incarnation));
             return true;
         }
 
         void submit(bool immediate = false) {
             require(operation && operation->phase == Phase::Admitted, "submission phase");
             operation->phase = Phase::Submitted;
-            record.event(immediate ? "submit-immediate" : "submit-pending");
+            operation->event(immediate ? "submit-immediate" : "submit-pending");
         }
 
         Identity begin(unsigned notifications = 1, bool immediate = false) {
@@ -225,7 +267,7 @@ namespace {
             submit(immediate);
 
             if (!immediate) {
-                record.event("guest-call-return");
+                operation->event("guest-call-return");
             }
 
             return identity;
@@ -233,6 +275,7 @@ namespace {
 
         void cancel(bool backendAccepts = true) {
             require(operation && operation->phase != Phase::Prepared, "cancellation phase");
+            operation->action('C');
             operation->cancellationRequested = true;
             record.increment("cancel_requests");
             const bool accepted = operation->phase == Phase::Submitted && backendAccepts;
@@ -242,7 +285,7 @@ namespace {
                 record.increment("cancel_accepted");
             }
 
-            record.event(accepted ? "cancel-accepted" : "cancel-not-accepted");
+            operation->event(accepted ? "cancel-accepted" : "cancel-not-accepted");
         }
 
         void nativeComplete(Identity identity, Outcome outcome = Outcome::Success,
@@ -265,6 +308,7 @@ namespace {
                 return;
             }
 
+            operation->action('T');
             require(operation->phase == Phase::Submitted, "native completion before submission");
             operation->phase = Phase::Terminal;
             operation->outcome = outcome;
@@ -280,8 +324,9 @@ namespace {
             } else if (outcome == Outcome::Failed) {
                 name = "failed";
             }
-            record.event(std::string("native-") + std::string(name) + ":" +
-                         std::to_string(transferred));
+
+            operation->event(std::string("native-") + std::string(name) + ":" +
+                             std::to_string(transferred));
         }
 
         void cleanupNative() {
@@ -289,7 +334,7 @@ namespace {
             require(!operation->nativeCleanupSettled, "duplicate native cleanup");
             operation->nativeCleanupSettled = true;
             record.increment("native_cleanups");
-            record.event("native-cleanup");
+            operation->event("native-cleanup");
             require(operation->resource->operations != 0, "lost native operation ownership");
             --operation->resource->operations;
             operation->resource.reset();
@@ -299,6 +344,7 @@ namespace {
         void publish(bool unsafe = false) {
             require(operation && operation->phase == Phase::Terminal,
                     "publication before terminal");
+            operation->action('P');
             require(operation->publication == Publication::Pending, "duplicate publication");
             const bool dataValid = data.backing == operation->dataBacking &&
                                    data.incarnation == operation->dataIncarnation && data.writable;
@@ -310,14 +356,14 @@ namespace {
             if (!authorized && !unsafe) {
                 operation->publication = Publication::Rejected;
                 record.increment("publication_rejections");
-                record.event("publication-rejected");
+                operation->event("publication-rejected");
             } else {
                 require(data.backing && metadata.backing,
                         "negative publication needs live storage");
 
                 if (!authorized) {
                     record.increment("unsafe_publications");
-                    record.event("unsafe-address-publication");
+                    operation->event("unsafe-address-publication");
                 }
 
                 operation->publication = Publication::Published;
@@ -328,7 +374,7 @@ namespace {
 
                 metadata.backing->value = static_cast<int>(operation->transferred);
                 record.increment("publications");
-                record.event("publish-result");
+                operation->event("publish-result");
             }
 
             operation->dataBacking.reset();
@@ -345,12 +391,13 @@ namespace {
 
             for (unsigned index = 0; index < operation->notificationBudget; ++index) {
                 record.increment("notifications_created");
-                record.event("notification-create");
+                operation->event("notification-create");
             }
         }
 
         void deliverNotifications() {
             require(operation != nullptr, "delivery needs operation obligation");
+            operation->action('D');
 
             while (operation->notificationOutstanding != 0) {
                 --operation->notificationOutstanding;
@@ -360,10 +407,10 @@ namespace {
                 if (allowed) {
                     record.increment("notifications_delivered");
                     record.increment("guest_executions");
-                    record.event("notification-deliver");
+                    operation->event("notification-deliver");
                 } else {
                     record.increment("notifications_suppressed");
-                    record.event("notification-suppress");
+                    operation->event("notification-suppress");
                 }
             }
         }
@@ -382,7 +429,7 @@ namespace {
             }
 
             record.increment("settlements");
-            record.event("operation-retire");
+            operation->event("operation-retire");
             operation.reset();
             return true;
         }
@@ -406,7 +453,8 @@ namespace {
             handle->handles = 0;
             handle->admitting = false;
             record.increment("semantic_cleanups");
-            record.event("handle-close:" + std::to_string(handle->identity.incarnation));
+            record.event("handle-close:" + std::to_string(handle->identity.incarnation), {},
+                         handle->identity);
             handle.reset();
         }
 
@@ -439,6 +487,10 @@ namespace {
         }
 
         void retireProcess() {
+            if (operation) {
+                operation->action('X');
+            }
+
             processAdmitting = false;
             originAdmitting = false;
             record.event("process-retire");
@@ -485,8 +537,8 @@ namespace {
         bool originAdmitting = true;
     };
 
-    void print(const Record &record) {
-        std::printf("{\"id\":\"%s\",\"facts\":{", record.id.c_str());
+    void printFacts(const Record &record) {
+        std::printf("{");
         bool first = true;
 
         for (const auto &[name, value] : record.facts) {
@@ -502,15 +554,55 @@ namespace {
             }
         }
 
-        std::printf("},\"trace\":[");
-        first = true;
+        std::printf("}");
+    }
+
+    void printSchedule(const Record &record) {
+        std::printf("{\"id\":\"%s\",\"facts\":", record.id.c_str());
+        printFacts(record);
+        std::printf(",\"trace\":[");
+        bool first = true;
+
+        for (const auto &entry : record.transitions) {
+            std::printf(
+                "%s{\"world\":\"%s\",\"event\":\"%s\",\"operation\":[%u,%u],"
+                "\"resource\":[%u,%u],\"data_view\":%u,\"metadata_view\":%u}",
+                first ? "" : ",", entry.world.c_str(), entry.event.c_str(), entry.operation.slot,
+                entry.operation.incarnation, entry.resource.slot, entry.resource.incarnation,
+                entry.dataView, entry.metadataView);
+            first = false;
+        }
+
+        std::printf("]}");
+    }
+
+    void print(const Record &record) {
+        std::printf("{\"id\":\"%s\",\"facts\":", record.id.c_str());
+        printFacts(record);
+        std::printf(",\"trace\":[");
+        bool first = true;
 
         for (const auto &event : record.trace) {
             std::printf("%s\"%s\"", first ? "" : ",", event.c_str());
             first = false;
         }
 
-        std::printf("]}\n");
+        std::printf("]");
+
+        if (!record.schedules.empty()) {
+            std::printf(",\"evidence_contract\":\"bounded-lifecycle-traces-v2\",\"schedules\":[");
+            first = true;
+
+            for (const auto &schedule : record.schedules) {
+                std::printf("%s", first ? "" : ",");
+                printSchedule(schedule);
+                first = false;
+            }
+
+            std::printf("]");
+        }
+
+        std::printf("}\n");
     }
 
     void basicScenarios() {
@@ -702,7 +794,8 @@ namespace {
                 continue;
             }
 
-            World world("bounded-schedule");
+            const std::string scheduleId(actions.begin(), actions.end());
+            World world(scheduleId, true);
             const auto id = world.begin();
 
             for (const auto action : actions) {
@@ -730,12 +823,12 @@ namespace {
             }
 
             require(world.retire(), "bounded schedule retirement");
-            const auto observed = world.finish();
+            auto observed = world.finish();
             aggregate.increment("schedules");
 
-            // Preserve each schedule's outcome. Aggregate totals alone can hide
-            // one illegal post-cutoff effect offset by a missing earlier effect.
-            std::string schedule(actions.begin(), actions.end());
+            // Preserve the original outcome summary and the actual transitions.
+            // Neither source substitutes for the other's independent validation.
+            std::string schedule = scheduleId;
 
             for (const auto *name :
                  {"publications", "publication_rejections", "notifications_delivered",
@@ -753,6 +846,8 @@ namespace {
                   "committed_effects", "resource_destructions", "destruction_violations"}) {
                 aggregate.increment(name, observed.count(name));
             }
+
+            aggregate.schedules.push_back(std::move(observed));
         } while (std::next_permutation(actions.begin(), actions.end()));
 
         print(aggregate);

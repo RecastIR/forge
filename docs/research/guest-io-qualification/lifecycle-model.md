@@ -15,6 +15,8 @@ operation-metadata views are distinct. Addresses are logical values; no native
 pointer is fabricated, dereferenced after free, or used as an operation identifier.
 All model transitions are serial, with explicit prescribed schedules. IO-M21
 enumerates bounded interleavings instead of relying on sleeps or native scheduling.
+The action order `T < P < D` is a selected policy of this model. It is not a
+universal ordering requirement for guest notification mechanisms.
 
 The selected model policy stages a symbolic result, requires both destination
 views to remain valid before publishing either one, and suppresses a guest-code
@@ -72,7 +74,7 @@ replacement storage. Transfer counts are symbolic model values, not real I/O.
 | IO-M05 | Cancellation request after native terminal success | Cancellation is not accepted; the already recorded success remains unchanged |
 | IO-M06 | Close handle, reuse its slot for resource incarnation two, complete original operation | Operation stays bound to original resource; each resource has exactly one semantic cleanup and destruction |
 | IO-M07 | Replace data backing at the same logical address while pending | Publication rejected; replacement marker `99` untouched; committed effects still four |
-| IO-M08 | Replace operation-metadata backing while pending | Publication rejected; replacement marker `88` and original data remain untouched |
+| IO-M08 | Replace the distinct scalar/result-metadata backing while pending | Publication rejected; replacement marker `88` and original data remain untouched; keeping the data binding cannot authorize an unrelated count/status destination |
 | IO-M09 | Revoke write permission without releasing backing | Publication rejected despite valid retained storage |
 | IO-M10 | Retire initiating execution context before native completion | Process result publication remains admitted; origin-bound guest execution is suppressed; native cleanup succeeds |
 | IO-M11 | Close process admission, decline cancellation, attempt early retirement, eventually complete | Isolated native state remains owned until terminal; publication/delivery suppressed; subsequent preparation aborts without native submission |
@@ -85,7 +87,7 @@ replacement storage. Transfer counts are symbolic model values, not real I/O.
 | IO-M18 | Deliberately bypass data-incarnation check after remapping | Negative control records one unsafe publication and overwrites the live replacement marker; no host UAF |
 | IO-M19 | Retain storage, close final handle, attempt new admission | Positive control rejects admission despite the live storage pin |
 | IO-M20 | Deliberately admit using storage retention alone | Negative control records one unauthorized admission after semantic cleanup; storage remains alive and cleanup still occurs once |
-| IO-M21 | Enumerate cancellation C, terminal T, publication P, delivery D, process cutoff X with T before P before D | Exactly twenty distinct legal schedules; each retains its own publication, delivery, cancellation, terminal, cleanup, settlement, destruction and effect outcomes |
+| IO-M21 | Enumerate cancellation C, terminal T, publication P, delivery D, process cutoff X with T before P before D | Exactly twenty distinct legal schedules; v2 retains each world's actual ordered bound transition trace and complete facts as well as the original outcome summary |
 
 IO-M21's aggregate acceptance predicates require **20** native cleanups,
 settlements and resource destructions, **80** committed effect units, **10**
@@ -93,13 +95,49 @@ accepted publications, **10** rejected publications, **5** admitted guest
 deliveries, **15** suppressed deliveries and **5** accepted cancellation requests.
 These totals follow from the complete permutation inventory and the cutoff
 rules, but totals are insufficient to establish correct individual outcomes.
-Every schedule's trace entry retains its observed counts. The validator
-independently enumerates the legal action orders and requires publication if
-and only if P precedes X, delivery if and only if D precedes X, and cancellation
-acceptance if and only if C precedes T. Each schedule must have exactly one
-native terminal, cleanup, settlement and resource destruction, zero destruction
-violations, and four committed effect units. There are no fairness, duration,
-throughput or concurrent-memory-ordering assertions.
+The original `bounded-lifecycle-v1` contract retained per-schedule outcome
+summaries in IO-M21's `trace` array. Those strings were not actual transition
+traces. Historical receipts remain qualified only to that original scope.
+
+The strengthened `bounded-lifecycle-traces-v2` contract preserves those summaries
+and adds an explicit `evidence_contract` plus a `schedules` array. Each entry has
+the legal schedule as `id`, the complete world's `facts`, and its actual `trace`.
+The recorder captures each event as it executes; the fixture never imports the
+predicate or reconstructs transitions afterward from a schedule or counters.
+
+Every bound event records the world identity, event name, operation slot and
+incarnation, admitted resource slot and incarnation, and original data and
+metadata view incarnations when relevant. Zero identities mean the event has no
+binding of that kind; for example, a resource destructor names its resource, and
+a native-buffer destructor names its owning operation. The original admission
+identities survive as observation labels after cleanup without retaining storage
+or granting authority. Recording identities does not introduce a production MEM
+capability.
+
+The C/T/P/D/X methods emit action-attempt events as they execute. The remaining
+trace records preparation, admission, submission, initiating-call return,
+cancellation acceptance or rejection, terminal outcome, native cleanup,
+publication or rejection, notification creation, delivery or suppression,
+process admission cutoff, last-handle semantic cleanup, resource and native
+buffer destruction, final settlement and operation destruction.
+
+The independent predicate enumerates legal schedules itself. It checks the
+actual action sequence against the declared schedule, then derives the permitted
+ordered transitions from the model's obligations. In particular, cancellation
+acceptance requires C before T; publication requires P before X; guest delivery
+requires D before X; resource destruction requires both handle retirement and
+native cleanup; native buffer destruction follows terminal outcome and cleanup;
+and operation settlement follows publication and notification settlement.
+Every terminal obligation occurs exactly once. Four committed effect units
+remain recorded even when cancellation was accepted or publication was rejected.
+
+The predicate separately compares full per-world facts with independently
+derived outcomes, counts events to verify their corresponding facts and
+per-schedule summaries, and sums those observations to check the unchanged
+aggregate totals. The exact 20 distinct legal schedule identities, typed event
+bindings and all transition inventories are required. Totals do not substitute
+for event causality. There are no fairness, duration, throughput, bounded drain,
+deadlock-freedom or concurrent-memory-ordering assertions.
 
 The two deliberate negative controls are successful experiments only when their
 semantic violations are observed. They preserve physical storage lifetime and
@@ -114,22 +152,43 @@ and floating-point substitutions for integers fail even where Python equality
 would otherwise consider them equal. A successful process exit or matching raw
 and normalized JSON is insufficient.
 
-Its **17** corruption controls include coordinated fact/trace changes that claim:
-early reclamation after cancellation; rebinding to a replacement resource;
-publication into reused memory; guest delivery after process cutoff; duplicate
-terminal settlement; reuse of an old operation identity; collapsing two required
-notifications into one; rollback of partial committed effects; and hiding the
-deliberate negative controls. Missing/duplicated scenarios, incomplete schedule
-inventories, wrong types and native cleanup before terminal outcome also fail.
-One control exchanges the per-schedule outcome payloads of CTPDX and CXTPD
-without changing their identities or any aggregate totals. It demonstrates
-rejection of a spurious post-cutoff publication/delivery offset by a missing
-valid publication/delivery in another schedule.
+The original 17 corruption controls remain. Two additional memory controls
+challenge IO-M08's replaced scalar/result-metadata binding and IO-M09's retained
+backing without current write authority. Together with IO-M07 and the deliberate
+address-only IO-M18 experiment, these distinguish original-binding publication,
+numeric-address rebinding, storage retention and current permission. IO-M08's
+paired data/metadata policy is a logical model choice; it proves neither atomic
+production output publication nor a particular synchronous API contract.
 
-These controls can be applied simultaneously to both raw and normalized rows by
-the common receipt validator. All model outcomes are prescribed, so this profile
-has no nondeterministic characterization variants. Native cancellation races have
-separate acceptance ranges in their own platform profiles.
+The v2 predicate adds 14 trace controls, for **33** semantic corruption controls
+in total. Historical v1 validation exercises the 19 controls supported by its
+recorded observations; it does not claim the 14 additional trace checks ran
+against information absent from those receipts.
+
+| Controls | Mutation | Intended rejection layer |
+| --- | --- | --- |
+| IO-EN10 | Exchange actual traces between CTPDX and CXTPD, preserving facts, summaries and totals; update enclosing world labels | Actual action sequence and schedule-specific causality |
+| IO-EN11 | Move cancellation acceptance after terminal outcome | Cancellation/terminal causal transition |
+| IO-EN12 | Move native cleanup before terminal outcome | Native borrow lifetime |
+| IO-EN13 | Move publication across process cutoff | Publication authority and selected event order |
+| IO-EN14 | Move guest delivery after cutoff while retaining all counters | Guest execution admission |
+| IO-EN15 | Move final retirement before notification settlement | Outstanding obligation ownership |
+| IO-EN16 | Remove an actual action while preserving its outcome summary | Complete action inventory |
+| IO-EN17 | Duplicate settlement or destroy the native buffer prematurely | Exactly-once settlement and native ownership |
+| Additional trace controls | Premature resource destruction, unrelated operation identity, unrelated data-view binding, duplicate actual schedule, v1 observations presented as v2 | Ownership, binding, inventory and evidence-version admission |
+
+All controls are applied to in-memory copies. The common receipt validator can
+apply coordinated mutations to both raw and normalized observations and recompute
+their digests, so semantic rejection cannot be credited to incidental byte
+integrity failure. The standalone predicate command prints each rejected
+control's reason. All model outcomes are prescribed; native cancellation races
+retain separate acceptance ranges in their platform profiles.
+
+`validate`, `corruption_controls` and `characterization_variations` default to
+`evidence_contract="bounded-lifecycle-traces-v2"`. Only the receipt validator's
+audited producer mapping may select `bounded-lifecycle-v1` for an original
+capture. Dropping v2 fields does not downgrade fresh validation. An unknown
+contract is rejected explicitly.
 
 ## Reproduction and instrumentation
 
@@ -169,7 +228,9 @@ IO-I08's exactly-once acquisition settlement remains unchanged: this specimen's
 separate operation-settlement counter covers preparation abort or terminal
 operation retirement and is not a replacement for a handle-publication token.
 
-It does not implement duplication, native descriptor ownership, guest rights,
+It does not establish actual Windows or Darwin cancellation behavior, production
+MEM access or EXEC callback admission. It does not qualify every notification
+ordering policy. It does not implement duplication, native descriptor ownership, guest rights,
 Windows handle encoding, actual memory pinning, MEM revocation synchronization,
 EXEC blocked/runnable transitions, CONC locking/progress, resource-specific
 notification ordering, APC alertability, IOCP, multishot kernel requests,
