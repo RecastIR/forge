@@ -101,6 +101,15 @@ hashing warms evidence caches before execution. A condition label does not
 flush caches or establish an idle machine. No profiling result substitutes
 for ordinary CI or changes the historical compilation experiment budgets.
 
+The v2 report separates execution, measured outcome and cleanup qualification.
+One root attempt owns the process group; nested workers inherit it and record
+delegated cleanup. Only confirmed root retirement can qualify a passing
+measurement. Python process creation and lifecycle operations use the guarded
+main-thread contract described in the investigation; external commands must
+remain in that group and retire their own descendants. Cleanup is bounded and
+does not require process listing. Earlier v1 reports retain their original
+outcomes and do not establish the new cleanup requirement.
+
 ## Native experiment
 
 Follow the [build prerequisites](../../../docs/building.md), then:

@@ -1,10 +1,15 @@
-# Compilation validation reliability (BUILD.0c)
+# Compilation validation reliability (BUILD.0c / BUILD.0c.1)
 
 BUILD.0c investigates the `compilation_scalability_summary` CTest watchdog at
 baseline `7cfd438fa77baa7feff14261b03a206b8738ffe5`, including merged PR #76.
 The test validates retained compilation measurements and exercises negative
 controls. It does not run a compiler scalability experiment. Its duration is
 not a measurement of Forge compilation performance.
+
+BUILD.0c.1 closes the profiler ownership findings on PR #78. Its ownership
+contract, new schema and qualification record are described below. Earlier
+measurements retain their original implementation identities and outcomes;
+they do not establish the new cleanup requirements.
 
 ## Baseline and responsibilities
 
@@ -341,7 +346,7 @@ ordinary observation-contract transition because those contracts bind the
 complete CMake test file. The narrow path correction does not need that
 transition and keeps all controls required.
 
-### Corrected implementation: ordinary run pending allocation
+### Alias-corrected implementation: retained allocation checkpoints
 
 [Run 48134620428, attempt 1](https://github.com/RecastIR/forge/actions/runs/48134620428)
 tests implementation `98458fa2c43e904f24eff8f9e3b9e553714c6fe0`, including the
@@ -351,7 +356,7 @@ following a retained failure; no workflow is manually retried.
 The [allocation checkpoint](compilation-validation/hosted-alias-allocation-checkpoint.json)
 retains timestamped incomplete observations. Linux quality job `147719828357`
 passed: historical BUILD replay ran two methods in 4.821 s and whole-tree
-formatting completed in 3.07 s. In the latest checkpoint, macOS Debug job
+formatting completed in 3.07 s. In that checkpoint, macOS Debug job
 `147722698944`, sanitizer job `147722698920` and presets job `147720622644`
 had no assigned runners or executed steps. At 2026-12-08 19:39:42 UTC,
 Debug and sanitizer had waited 46 minutes 42 seconds; presets had waited
@@ -359,12 +364,211 @@ Debug and sanitizer had waited 46 minutes 42 seconds; presets had waited
 validator time, and the queue alone does not identify the capacity cause.
 This is an environmental qualification block, not a passing native result.
 
-Corrected hosted Debug, sanitizer, macOS quality and the required regression
-gate remain pending until this run supplies valid outcomes. The
+At that checkpoint, corrected hosted Debug, sanitizer, macOS quality and the
+required regression gate still lacked valid outcomes. The
 [PR report](https://github.com/RecastIR/forge/pull/78) records each run/head/result;
 the local results do not substitute for hosted qualification. The evidence
-checkpoint is published separately while these jobs are queued, so recording
-the research does not cancel or restart their allocation wait.
+checkpoint was published separately while these jobs were queued, so recording
+that research did not cancel or restart their allocation wait.
+
+The [BUILD.0c.1 pre-mutation snapshot](compilation-validation/hosted-build-0c1-pre-mutation.json)
+retains the later status at 2026-12-08 20:29:05 UTC, before the ownership
+correction. Presets job `147720622644` was cancelled at 20:23:08 UTC and
+Debug job `147722698944` at 20:26:08 UTC, both without a runner or executed
+steps. Sanitizer job `147722698920` remained queued without a runner; no
+native timing artifacts or regression-gate execution were available. The
+accessible evidence does not identify the cancellation cause. No cancellation
+or rerun was requested as part of this investigation.
+
+The [retained complete Linux log](compilation-validation/hosted-build-0c1-quality-linux.json)
+also establishes that the successful Linux job actually checked out PR merge
+commit `6de38146213b2d91a89236c2bf488d6367707ef6`, tree
+`404111dbebf71ecc9f5b84df795b304506fb7072`, with parents
+`f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5` and `98458fa2c43e904f24eff8f9e3b9e553714c6fe0`.
+The workflow head and actual checkout are retained separately. This supplements
+the older record without changing its reported result or identity.
+
+## BUILD.0c.1: profiler ownership correction
+
+### Finding and actual process hierarchy
+
+The reviewed profiler at `98458fa2c43e904f24eff8f9e3b9e553714c6fe0`
+created a new session in every `run_attempt()`. During an instrumented summary,
+the outer worker executes profiler tests that call `run_attempt()` again.
+Those nested workers therefore escaped the outer process group. Killing the
+outer group and reaping its direct child did not retire them. Normal direct
+worker exit also supplied no descendant-retirement evidence, and an unexpected
+exception after process creation bypassed the former timeout-only cleanup.
+
+| Execution path | Ownership after the correction |
+| --- | --- |
+| Ordinary, uninstrumented summary | Each profiler fixture creates and owns its own root worker group |
+| Instrumented summary or historical replay | The profiler controller owns one root worker group |
+| Nested profiler tests | Nested workers inherit the root group and identify the same root owner |
+| Git and other supported subprocesses | The immediate Python worker tracks their direct Popen handles; they remain in the inherited group |
+| Identity and inventory setup | Runs in the controller outside measured suite time; identity Git reads retain their five-second timeout |
+| cProfile | Adds instrumentation overhead but does not change process topology |
+
+The retained [old-source negative control](compilation-validation/local/build-0c1-negative-control/README.md)
+synchronizes on nested-worker readiness before expiring the outer deadline.
+After the old `run_attempt()` returned `timeout` and reaped its direct worker,
+the escaped nested worker answered a new pipe ping. This proves active
+survival rather than merely a zombie or an uncertain PID probe. The
+reproduction explicitly retired its owned processes afterwards. Its
+Linux-only disposable subreaper belongs to that diagnostic fixture, not to
+the profiler implementation or its runtime requirements.
+
+### Owner, borrowers and retirement
+
+[`profile_ownership.py`](../../tests/benchmarks/compilation/profile_ownership.py)
+owns the process and lifecycle-descriptor lifetime for each attempt. The
+profiler borrows that owner while observing execution and calls its idempotent
+cleanup path in `finally`, including normal completion, timeout and unexpected
+observer exceptions. Logs remain regular files and cannot keep an observer
+waiting for a descendant's stdout pipe to close.
+
+One outer attempt is the sole owner of a process group. The inherited owner
+identifier and group are checked when a worker starts and when it launches
+children. Nested attempts inherit the group; they cannot silently create
+another session. Worker-side guards reject new-session and explicit group
+changes, `preexec_fn`, shell launches, descriptor inheritance that would copy
+the lifecycle writer, and unsupported direct Python process-creation or
+detachment APIs. Explicit child environments retain the owner identity.
+The guard and audit instrumentation live only in the disposable worker.
+
+Each immediate worker tracks its supported `Popen` children and retires and
+reaps outstanding handles before it returns, under a shared cleanup deadline.
+Normal synchronous Git calls already wait for their children. A stopped
+profiler worker is first asked to unwind, allowing nested owners and direct
+children to be settled. The outer owner then enforces the group boundary and
+records any failure to establish retirement.
+
+Each cleanup has a one-second monotonic budget, including a cooperative
+grace period of at most 250 ms. Worker child cleanup uses one common deadline
+across all tracked handles, not one timeout per child. The root deadline can
+enforce termination even when a nested cooperative unwind does not finish.
+Execution timeout and cleanup time are reported separately; the profiler's
+process wall time includes cleanup. Operating-system calls are not claimed
+to have real-time scheduling guarantees.
+
+A dedicated lifecycle pipe observes direct-worker exit without reaping the
+group leader. Its writer stays open until operating-system process exit and
+is not inherited by ordinary descendants. EOF is a direct-worker observation,
+not a claim that the group is empty. The still-unreaped leader reserves its
+PID while the root issues its final destructive group signal. After the
+bounded direct-child wait, the owner makes only nondestructive kernel
+`killpg(group, 0)` probes. It never signals that numeric group again after
+releasing the leader. Repeated cleanup returns the retained result.
+
+This ordering avoids signalling an unrelated group after PID reuse. The
+alternative `waitid(..., WNOWAIT)` is unavailable on the hosted Python 3.12
+macOS version; Python documents macOS support beginning in 3.13.
+([Python 3.12](https://docs.python.org/3.12/library/os.html#os.waitid),
+[Python 3.13](https://docs.python.org/3.13/library/os.html#os.waitid))
+
+Only a reaped direct child, kernel-reported root-group absence and successful
+required cleanup operations can confirm root cleanup. A group that remains
+present, a denied probe or missing evidence is unconfirmed. A failed required
+termination operation is retained as a cleanup failure even if later probes
+show absence. The mechanism never requires `ps` or `pgrep`, enumerates the
+host process table, or terminates an unrelated discovered PID.
+
+### Supported boundary and limits
+
+`run_attempt()` accepts only this profiler's guarded worker entry and the
+attempt's own metrics path, with optional cProfile instrumentation. The
+supported child-creation paths are guarded Python `subprocess.Popen`/`run`,
+nested profiler entry points, and ordinary synchronous external commands that
+remain in the inherited group and retire their own descendants. The current
+summary and historical validator use these paths. Raw Python fork/spawn/exec,
+shells, and session/group detachment through the guarded APIs are unsupported
+and rejected. The direct child's owner has exclusive reaping responsibility;
+default SIGCHLD handling is required. Worker signal guards reserve SIGCHLD and
+the cooperative SIGTERM handler. Child creation, waiting and signalling belong
+to the worker's main thread; no new launch is accepted after cleanup begins.
+The root group leader cannot be polled or waited before its owner's final
+destructive signals. These restrictions keep ownership exclusive and cleanup
+work finite. No general process supervisor, privilege,
+new runtime dependency or process-table fallback is introduced.
+
+These guards enforce the profiling infrastructure's creation contract; they
+are not a security sandbox for arbitrary native code, deliberately bypassed
+Python guards, or external executables that detach themselves. Group cleanup
+does not claim ownership of such escaped descendants. Abruptly orphaned
+grandchildren can also remain visible as zombies until the host reaps them.
+When kernel evidence cannot establish absence within the cleanup budget,
+cleanup remains unconfirmed and the measurement cannot pass. The code does
+not silently treat an inaccessible or occupied group as empty.
+
+CI.4's reference lifecycle supplied the separation of execution, cleanup and
+observer failures and the fail-closed kernel-probe principle. Importing its
+owner would still create independent nested sessions and would introduce an
+occupied-group `ps` dependency. The small profiler owner therefore remains
+local to this tool; Windows and Wine lifecycle code is unchanged.
+
+### Schema transition and qualification
+
+New reports use `forge.validation-profile.v2`; worker measurements use
+`forge.validation-attempt.v2`. No retained v1 report is rewritten. The reader
+can retain a v1 measured result, but absence of the new cleanup evidence cannot
+qualify it under v2.
+
+| Field | Meaning |
+| --- | --- |
+| Worker `status`, parent `measurement_status` | Measured test outcome, independent of cleanup and later input-identity checks |
+| Parent `execution` | Completion, timeout, worker exit failure, launch failure or observer exception, with the actual return code when available |
+| Worker `cleanup` | Retirement of tracked direct child handles; this scope alone does not prove group absence |
+| Parent `cleanup` | Confirmed, failed or unconfirmed retirement, with owner/scope information and operation errors |
+| Parent `status` | Final attempt outcome; `passed` additionally requires complete passing metrics, successful execution, both applicable cleanup checks and unchanged input identities |
+| `metrics_error` | Missing, partial or invalid metrics, kept separately from execution and cleanup |
+
+A nested observer cannot establish that the shared group is empty while its
+ancestor is alive. Its cleanup is therefore explicitly **delegated and
+unconfirmed**, and an otherwise passing nested measurement remains
+`incomplete` as an independently qualified attempt. Its measured result remains
+available. The outer summary can qualify its own measurement after all tests
+finish and its root owner confirms group retirement. Tests that intentionally
+exercise failed or delegated child attempts do not turn those child records
+into successful measurements.
+
+A timeout remains `execution.status = timeout` even if cleanup subsequently
+fails. Otherwise valid metrics remain available when cleanup fails. Input
+identity checking preserves the already qualified-or-unqualified attempt
+outcome; equal source endpoints cannot promote delegated or failed cleanup to
+success. The existing 30-second CTest watchdog, five-second BUILD Git bounds,
+fresh source snapshots, batched Git reads and complete historical validation
+contracts are unchanged.
+
+### Regression coverage and evidence consolidation
+
+The profiler module now contains 33 required controls, retaining the original
+13 controls' coverage and adding 20 ownership and schema controls. The complete
+summary entry contains 205 tests; no CTest registration or historical
+validation test was removed. FIFO readiness handshakes precede the deliberately
+short test deadlines. FIFO EOF establishes retirement of the blocked fixture;
+test cleanup releases and reaps its captured handles on failure as well.
+
+Real-worker controls cover outer and nested deadlines, an active nested worker
+at outer expiry, ordinary completion with an outstanding managed child,
+observer and constructor exceptions after spawning, cleanup failure combined
+with a timeout, repeated cleanup, and legacy or incomplete metrics. Mocked
+kernel operations separately exercise occupied groups, denied termination,
+unavailable group probes and exact signal-before-reap ordering without
+targeting host processes. Contract controls reject unsupported launch,
+descriptor, environment, signal-policy and thread-lifecycle operations.
+The same profiler controls also run within an actual instrumented worker to
+exercise the inherited ownership context.
+
+The [evidence audit](compilation-validation/build-0c1-evidence-audit.json)
+maps all BUILD.0c.1 F4 requirements to retained files and identities. All 116
+evidence files in checkpoint `d721732977016123657e3d8453f1a84e40fee97c`
+are preserved byte for byte. The four existing historical corpus archives and
+the original implementation source bundle retain their recorded hashes; no
+duplicate archive or bundle is added. Baseline, matched corrected, 184-test,
+185-test, contention, equivalence, historical hosted and first failed hosted
+records remain distinct. The final PR incorporates the checkpoint in its
+ancestry and contents, so required evidence does not depend on that temporary
+branch or an expiring Actions artifact.
 
 ## Future BUILD experiments
 

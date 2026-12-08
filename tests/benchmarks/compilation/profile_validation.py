@@ -20,7 +20,6 @@ from pathlib import Path
 import platform
 import resource
 import runpy
-import signal
 import subprocess
 import sys
 import tempfile
@@ -28,6 +27,8 @@ import time
 import traceback
 import unittest
 from zipfile import ZipFile
+
+from profile_ownership import AttemptOwner, install_worker
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -186,100 +187,157 @@ def worker(script, output, profile=False):
     sys.path.insert(0, str(script.parent))
     sys.argv = [str(script)]
     counts, operations, tests = Counter(), Counter(), Counter()
-    result = {"schema": "forge.validation-attempt.v1", "status": "incomplete", "script": str(script)}
+    result = {"schema": "forge.validation-attempt.v2", "status": "incomplete", "script": str(script)}
     profiler = cProfile.Profile() if profile else None
     code = 1
+    ownership = None
     try:
-        instrument(script.parent, operations, tests)
+        with install_worker() as ownership:
+            instrument(script.parent, operations, tests)
 
-        def audit(event, arguments):
-            if event == "subprocess.Popen":
-                counts["subprocess_launch_attempts"] += 1
-                operation = git_operation(arguments[1])
-                if operation:
-                    counts["git_launch_attempts"] += 1
-                    counts["git." + operation] += 1
+            def audit(event, arguments):
+                if event == "subprocess.Popen":
+                    counts["subprocess_launch_attempts"] += 1
+                    operation = git_operation(arguments[1])
+                    if operation:
+                        counts["git_launch_attempts"] += 1
+                        counts["git." + operation] += 1
 
-        sys.addaudithook(audit)
-        own_before = resource.getrusage(resource.RUSAGE_SELF)
-        children_before = resource.getrusage(resource.RUSAGE_CHILDREN)
-        suite_start = time.perf_counter()
-        result["instrumentation_setup_seconds"] = suite_start - started
-        if profiler:
-            profiler.enable()
-        try:
-            runpy.run_path(str(script), run_name="__main__")
-            code = 0
-        except SystemExit as error:
-            code = int(error.code) if isinstance(error.code, int) else (0 if error.code is None else 1)
-        except BaseException as error:
-            result["error"] = f"{type(error).__name__}: {error}"
-            traceback.print_exc()
-        finally:
+            sys.addaudithook(audit)
+            own_before = resource.getrusage(resource.RUSAGE_SELF)
+            children_before = resource.getrusage(resource.RUSAGE_CHILDREN)
+            suite_start = time.perf_counter()
+            result["instrumentation_setup_seconds"] = suite_start - started
             if profiler:
-                profiler.disable()
-            result["suite_wall_seconds"] = time.perf_counter() - suite_start
-            result["self_resources"] = usage_delta(own_before, resource.getrusage(resource.RUSAGE_SELF))
-            result["children_resources"] = usage_delta(children_before, resource.getrusage(resource.RUSAGE_CHILDREN))
-            if profiler:
-                profiler.dump_stats(str(output.with_suffix(".pstats")))
-        if tests["run"] > 0 and tests["run"] == tests["loaded"] and not tests["skipped"]:
-            result["status"] = "passed" if code == 0 and not (tests["failures"] or tests["errors"]
-                                or tests["unexpected_successes"]) else "failed"
+                profiler.enable()
+            try:
+                runpy.run_path(str(script), run_name="__main__")
+                code = 0
+            except SystemExit as error:
+                code = int(error.code) if isinstance(error.code, int) else (0 if error.code is None else 1)
+            except BaseException as error:
+                result["error"] = f"{type(error).__name__}: {error}"
+                traceback.print_exc()
+            finally:
+                if profiler:
+                    profiler.disable()
+                result["suite_wall_seconds"] = time.perf_counter() - suite_start
+                result["self_resources"] = usage_delta(own_before, resource.getrusage(resource.RUSAGE_SELF))
+                result["children_resources"] = usage_delta(children_before, resource.getrusage(resource.RUSAGE_CHILDREN))
+                if profiler:
+                    profiler.dump_stats(str(output.with_suffix(".pstats")))
+            if tests["run"] > 0 and tests["run"] == tests["loaded"] and not tests["skipped"]:
+                result["status"] = "passed" if code == 0 and not (tests["failures"] or tests["errors"]
+                                    or tests["unexpected_successes"]) else "failed"
     except BaseException as error:
         result["error"] = f"{type(error).__name__}: {error}"
         traceback.print_exc()
+    cleanup = ownership.cleanup_result if ownership is not None else None
+    result["cleanup"] = cleanup if isinstance(cleanup, dict) else {
+        "status": "unconfirmed", "scope": "direct_children", "errors": ["worker cleanup was not observed"]}
     result.update(exit_code=code, tests=dict(tests), operations=dict(sorted(operations.items())),
                   subprocesses=dict(sorted(counts.items())), cprofile=profile,
                   resource_scope="CPU deltas cover the instrumented suite; self RSS is the whole child-process "
                                  "high-water, children RSS is the platform RUSAGE_CHILDREN maximum. "
                                  "Neither is a simultaneous process-tree peak and they must not be added.")
     write_json(output, result)
-    return code if result["status"] != "incomplete" else 2
+    if code:
+        return code
+    return 0 if result["status"] == "passed" and result["cleanup"]["status"] == "confirmed" else 2
 
 
 def run_attempt(command, directory, timeout, *, cwd):
-    """Bound a fresh process group; logs never depend on pipe EOF or a retry."""
+    """Observe one worker, then settle ownership on every exit before qualification."""
     directory.mkdir()
-    result = {"status": "incomplete", "command": command, "watchdog_seconds": timeout,
+    result = {"status": "incomplete", "measurement_status": "incomplete", "command": command,
+              "execution": {"status": "not_started"},
+              "cleanup": {"status": "unconfirmed", "errors": ["no process owner was established"]},
+              "watchdog_seconds": timeout,
               "started_unix_ns": time.time_ns()}
     started = time.perf_counter()
+    owner = None
+    interrupted = None
     with (directory / "stdout.txt").open("wb") as stdout, (directory / "stderr.txt").open("wb") as stderr:
         try:
-            process = subprocess.Popen(command, cwd=cwd, stdout=stdout, stderr=stderr, start_new_session=True)
-            try:
-                result["returncode"] = process.wait(timeout=timeout)
-            except subprocess.TimeoutExpired:
-                result["status"] = "timeout"
+            # Only this entry installs the creation guards and child owner.
+            # Arbitrary commands are not supported profiling workers.
+            if (not isinstance(command, (list, tuple)) or len(command) not in (7, 8)
+                    or tuple(command[:2]) != (sys.executable, "-B")
+                    or Path(command[2]).resolve() != Path(__file__).resolve()
+                    or command[3] != "--worker-script" or command[5] != "--output"
+                    or Path(command[6]).resolve() != (directory / "metrics.json").resolve()
+                    or len(command) == 8 and command[7] != "--cprofile"):
+                raise ValueError("unsupported profiling command; use this profiler's guarded worker entry")
+            owner = AttemptOwner(command, cwd=cwd, stdout=stdout, stderr=stderr)
+            result["execution"]["status"] = "completed" if owner.observe(timeout) else "timeout"
+        except BaseException as error:
+            result["execution"] = {"status": "observer_error" if owner is not None else "launch_error",
+                                   "error": f"{type(error).__name__}: {error}"}
+            result["error"] = result["execution"]["error"]
+            if owner is None and hasattr(error, "cleanup"):
+                result["cleanup"] = error.cleanup
+            if not isinstance(error, Exception):
+                interrupted = error
+        finally:
+            # A worker exit, observer exception, or timeout all require the
+            # same owner retirement. Never let metrics stand in for cleanup.
+            if owner is not None:
                 try:
-                    os.killpg(process.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                result["returncode"] = process.wait(timeout=5)
-        except (OSError, subprocess.SubprocessError) as error:
-            result["error"] = f"{type(error).__name__}: {error}"
+                    result["cleanup"] = owner.close()
+                except BaseException as error:
+                    result["cleanup"] = {"status": "failed",
+                                         "errors": [f"{type(error).__name__}: {error}"]}
+                    if not isinstance(error, Exception) and interrupted is None:
+                        interrupted = error
+                result["returncode"] = owner.process.returncode
+                result["execution"]["returncode"] = owner.process.returncode
+                if result["execution"]["status"] == "completed" and owner.process.returncode != 0:
+                    result["execution"]["status"] = "failed"
     result["process_wall_seconds"] = time.perf_counter() - started
     metrics = directory / "metrics.json"
     if metrics.is_file():
         try:
             measured = json.loads(metrics.read_text())
-            if measured.get("schema") != "forge.validation-attempt.v1":
+            if measured.get("schema") not in {"forge.validation-attempt.v1", "forge.validation-attempt.v2"}:
                 raise ValueError("unexpected attempt schema")
             if measured.get("status") not in {"passed", "failed", "incomplete"}:
                 raise ValueError("missing or invalid measurement status")
             tests = measured.get("tests", {})
             if measured["status"] == "passed" and (not tests.get("run") or tests.get("run") != tests.get("loaded")
-                                                    or tests.get("skipped")):
-                raise ValueError("successful measurement lacks a complete test inventory")
+                                                    or tests.get("skipped") or tests.get("failures")
+                                                    or tests.get("errors") or tests.get("unexpected_successes")):
+                raise ValueError("successful measurement lacks a complete passing test inventory")
+            if measured["schema"] == "forge.validation-attempt.v2":
+                cleanup = measured.get("cleanup")
+                if not isinstance(cleanup, dict) or cleanup.get("status") not in {"confirmed", "failed", "unconfirmed"}:
+                    raise ValueError("missing or invalid worker cleanup")
             result["measurement"] = measured
-            if result["status"] != "timeout":
-                result["status"] = measured["status"]
-                if result.get("returncode") != 0 and result["status"] == "passed":
-                    result["status"] = "failed"
-        except (ValueError, KeyError, AttributeError) as error:
-            result["error"] = "incomplete metrics: " + str(error)
+            result["measurement_status"] = measured["status"]
+        except (OSError, ValueError, KeyError, AttributeError) as error:
+            result["metrics_error"] = "incomplete metrics: " + str(error)
+            result.setdefault("error", result["metrics_error"])
+    else:
+        result["metrics_error"] = "missing metrics"
+
+    execution = result["execution"]["status"]
+    measured = result.get("measurement", {})
+    if execution == "timeout":
+        result["status"] = "timeout"
+    elif result["measurement_status"] == "failed":
+        result["status"] = "failed"
+    elif result["measurement_status"] == "passed":
+        if execution == "failed":
+            result["status"] = "failed"
+        elif execution == "completed" and result["cleanup"]["status"] == "confirmed" \
+                and measured.get("schema") == "forge.validation-attempt.v2" \
+                and measured.get("cleanup", {}).get("status") == "confirmed":
+            result["status"] = "passed"
+        # v1 measurements remain readable, with their original measured
+        # outcome. They cannot establish the new worker cleanup requirement.
     result["logs_sha256"] = {name: digest(directory / name) for name in ("stdout.txt", "stderr.txt")}
     write_json(directory / "attempt.json", result)
+    if interrupted is not None:
+        raise interrupted
     return result
 
 
@@ -289,7 +347,8 @@ def measure_attempt(command, directory, timeout, *, repository, initial_identity
     try:
         before = input_identity(repository)
         result = run_attempt(command, directory, timeout, cwd=repository)
-        result["measurement_status"] = result["status"]
+        attempt_status = result["status"]
+        result.setdefault("measurement_status", attempt_status)
         result["status"] = "incomplete"
         result["inputs_before_sha256"] = identity_digest(before)
         if before != initial_identity:
@@ -300,7 +359,7 @@ def measure_attempt(command, directory, timeout, *, repository, initial_identity
         after = input_identity(repository)
         result["inputs_after_sha256"] = identity_digest(after)
         if before == after and before == initial_identity:
-            result["status"] = result["measurement_status"]
+            result["status"] = attempt_status
         elif before != after:
             result["inputs_after"] = after
             result["error"] = "validation sources, evidence, Git head or profiler changed during the attempt"
@@ -334,7 +393,7 @@ def main(argv=None):
     if output.is_relative_to(repository / "docs/research/compilation-scalability"):
         parser.error("measurements must be written outside historical evidence")
     output.mkdir(parents=True, exist_ok=False)
-    report = {"schema": "forge.validation-profile.v1", "status": "incomplete", "attempts": [],
+    report = {"schema": "forge.validation-profile.v2", "status": "incomplete", "attempts": [],
               "repository": str(repository), "suite": args.suite, "planned_repetitions": args.repetitions,
               "condition": args.condition, "watchdog_seconds": args.timeout, "cprofile": args.cprofile,
               "host": {"system": platform.system(), "release": platform.release(), "machine": platform.machine(),
@@ -342,6 +401,11 @@ def main(argv=None):
               "instrumentation": "Selected function wrappers and Python subprocess audit events. "
                                  "Counts include attempted launches. Parent identity/inventory setup is excluded. "
                                  "Optional cProfile adds overhead; compare separately from ordinary measurements.",
+              "ownership_scope": "One root process group; nested workers inherit it and delegate group cleanup. "
+                                 "Only the root can confirm group absence. Worker guards reject unsupported Python "
+                                 "creation/detachment routes and retire tracked direct children. External commands "
+                                 "must remain in the group and retire their own descendants. This is not a sandbox "
+                                 "for arbitrary native payloads. v1 reports do not establish v2 cleanup qualification.",
               "identity_scope": "Input/source/profiler hashes and Git head are read before and after each attempt, "
                                 "outside the timed child. Changed or unreadable endpoints, or differences from "
                                 "the initial plan, leave the attempt incomplete. Endpoint equality does not prove "
