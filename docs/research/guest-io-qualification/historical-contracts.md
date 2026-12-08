@@ -26,6 +26,12 @@ contract. Fixture and predicate identities are independently selected by
 requires review even when the fixture and predicate are unchanged. The preserved
 local model uses `c++`; the published model uses `g++`. Both are legitimate
 values of the audited driver's compiler argument, with the same command policy.
+The admitted local banners are Debian GCC 14.2.0-19; the new hosted model banner
+is Ubuntu GCC 13.3.0-6ubuntu2~24.04.1 with executable `g++`. Compiler name,
+identity-probe arguments, banner and build executable must agree. An unrelated
+executable cannot borrow a retained GCC identity merely by changing all three
+command arguments together. These compiler profiles are explicitly bounded;
+an additional compiler/banner requires an audit.
 
 Every retained completed command has a 60-second timeout and records elapsed
 time, raw stdout/stderr, an integer exit code, its argument array, working
@@ -33,7 +39,11 @@ directory, and configured environment overrides. The validator reconstructs the
 exact ordered inventory and native source/binary paths from that audited policy.
 It checks compiler identity consistency, absolute native paths, exact build
 flags, the permitted per-command exit codes, and finite nonnegative elapsed
-durations. Boolean exit codes and durations are rejected.
+durations. Boolean exit codes and durations are rejected. Native Windows requires the
+audited `cl` compiler identity. Darwin probes must substantively match the
+retained macOS 26.7.2/25G332, Darwin 25.6.0, Xcode 26.6, SDK 26.5 and Apple
+clang 21.0.0 profile; nonempty but unrelated OS, SDK or compiler output is not
+accepted.
 
 The historical driver omits `timed_out` on completion. Omission and explicit
 boolean false are accepted completed-command representations; zero, strings and
@@ -102,8 +112,11 @@ The raw execution reports IO-O06 closure error 109, while explicit cancellation
 reports 995. The original IO-O06 clause expected 995, so evaluating that original
 predicate must yield exactly
 `ValueError: IO-O06.packet_error: semantic mismatch`. The receipt must retain
-`status: failed` and `failure_stage: semantic-validation`. Promotion is rejected
-even when both the receipt and an in-memory ledger entry are changed together.
+`status: failed` and `failure_stage: semantic-validation`. The original predicate and original Windows producer are reserved for this
+failed evidence contract independently of mutable ledger names and paths.
+Promotion is rejected even when both statuses are changed, failure fields are
+removed, the ledger identity is renamed, and raw/normalized closure observations
+are coordinated to satisfy the original 995 hypothesis.
 
 A separately pinned corrected observation predicate checks all nine native
 scenarios and their allowed characterizations, including the observed closure
@@ -140,8 +153,11 @@ IO-EN24 exercises the audited producer-contract selector directly with an unknow
 driver identity. It is reported as an isolated selector test: an earlier source
 digest mismatch in the full provenance path is not counted as evidence that the
 selector works. Additional controls reject every unsupported failure category.
-Positive controls preserve omitted completed-command timeout fields and accept
-explicit boolean false, without altering retained receipts. Existing model,
+Positive controls preserve omitted completed-command timeout fields, accept
+explicit boolean false, and retain the audited Debian `c++`/`g++` argument
+variation, without altering retained receipts. Additional compiler controls
+reject nonsense identity output and coordinated executable substitution; Darwin
+controls also reject unrelated OS/SDK probe observations. Existing model,
 Windows and Darwin semantic controls and legitimate variations remain enabled.
 
 The final revision's executed results, capture registration and preservation

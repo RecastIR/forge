@@ -148,5 +148,43 @@
     "event_sha": "7ac242212ae3d159646d8580c6880d23efb2a188",
     "workflow": ".github/workflows/io-qualification-followup.yml",
     "workflow_sha256": "3a60f7a4fb4cb4d4f83edddb4c481cff3c8a6fda606827510001da82c0704c94"
+  },
+  {
+    "name": "model-traces-v2-release",
+    "receipt": "evidence/model-traces-v2-release.json",
+    "sha256": "35c59e407a60e77cde553f78a308a06d30065aa162340698ad302ef696dec8be",
+    "revision": "ced36e5e2c058d83439199dcc8b3ac57db0a4698",
+    "kind": "model",
+    "profile": "release",
+    "status": "passed",
+    "run_id": 47962311822,
+    "run_attempt": 1,
+    "job_id": 147127526238,
+    "job_name": "model-capture",
+    "artifact_id": 16122964630,
+    "artifact_digest": "sha256:73ddcfb6b3d54007a8d3e2af2576d425610f9f4508f82f09a469c5e80e11cb80",
+    "head_sha": "ced36e5e2c058d83439199dcc8b3ac57db0a4698",
+    "event_sha": "84e248ca15d6d6cd407cce9a7c92bb65c22a3cc5",
+    "workflow": ".github/workflows/io-qualification-followup.yml",
+    "workflow_sha256": "81beb454ab01ac8eb739aa05f27c6e94125b5126c4f9ca9bb488462448ac66f2"
+  },
+  {
+    "name": "model-traces-v2-sanitize",
+    "receipt": "evidence/model-traces-v2-sanitize.json",
+    "sha256": "5afe33d008ee66484d302a4ef1df3cb9dc3f9532518c6a5ef44da8351d327f05",
+    "revision": "ced36e5e2c058d83439199dcc8b3ac57db0a4698",
+    "kind": "model",
+    "profile": "sanitize",
+    "status": "passed",
+    "run_id": 47962311822,
+    "run_attempt": 1,
+    "job_id": 147127526120,
+    "job_name": "model-capture",
+    "artifact_id": 16122409946,
+    "artifact_digest": "sha256:dea30912999f87a63f18f9bc91d5a1ace0e8ea40a51a0237bdc080fc31969141",
+    "head_sha": "ced36e5e2c058d83439199dcc8b3ac57db0a4698",
+    "event_sha": "84e248ca15d6d6cd407cce9a7c92bb65c22a3cc5",
+    "workflow": ".github/workflows/io-qualification-followup.yml",
+    "workflow_sha256": "81beb454ab01ac8eb739aa05f27c6e94125b5126c4f9ca9bb488462448ac66f2"
   }
 ]

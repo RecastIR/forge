@@ -1,0 +1,37 @@
+{
+  "reviewed_revision": "2c4bdda56f08627b77ef40ca98346abdb5b84e4b",
+  "cases": [
+    {
+      "id": "renamed-coordinated-failed-capture-promotion",
+      "outcome": "false-pass",
+      "reason": "intermediate validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "7e0e4474eb11211efb1dc4a14363a96867b73d2dde2c7e8e91008cdc226a8e6b"
+    },
+    {
+      "id": "model-compiler-probe-nonsense",
+      "outcome": "false-pass",
+      "reason": "intermediate validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "16c259e8796f165e7437e46cfb5433ed0edac376ba4bc6dd6cd24aedb445357a"
+    },
+    {
+      "id": "model-unrelated-compiler-substitution",
+      "outcome": "false-pass",
+      "reason": "intermediate validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "d26ac41db508612a3cdb03e9e0f1b412a3b17f24324e2249f8da685083ad87a8"
+    },
+    {
+      "id": "darwin-sdk-probe-nonsense",
+      "outcome": "false-pass",
+      "reason": "intermediate validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "7ebd1873e3165f770cf69994ce99adcae0ce0b82fee8a3dc6eb86656e6ef1fbf"
+    },
+    {
+      "id": "darwin-os-probe-nonsense",
+      "outcome": "false-pass",
+      "reason": "intermediate validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "6f0a2b9b961c44a9a1d7f7fcfffec9d89b78876c26e24333ea5d85abc616129f"
+    }
+  ],
+  "false_passes": 5,
+  "method": "isolated reviewed worktree, in-memory copies and recomputed raw/receipt digests"
+}

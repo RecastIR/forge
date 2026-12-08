@@ -96,7 +96,12 @@ def main():
         "restored_producer": LOCAL,
         "restored_tree_matches": PUBLISHED,
         "verified_archive_objects": len(inventory["objects"]),
-        "restored_historical_validation": restored,
+        "restored_historical_validation": {
+            "command": restored["command"], "scope": restored["scope"],
+            "captures": [{key: row[key] for key in
+                          ("name", "status", "revision", "evidence_contract",
+                           "failure_stage", "rejected_controls", "accepted_variations") if key in row}
+                         for row in restored["captures"]]},
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
