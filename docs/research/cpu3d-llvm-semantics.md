@@ -17,6 +17,13 @@ ordinary scalar function path. The selected export's RVA comes from independent
 `llvm-readobj` inspection. The probe does not pretend to be the production CLI or
 an ordinary fixture producer.
 
+The final recorded producer and experiment use committed source revision
+**`bd57698d0634b262f9fa3701ce8b83fed11ce99c`**, the published source
+commit after integrating the documentation-only main update. The production files audited below remain
+identical to the baseline. The [final report](cpu3d-sequences/report.json) and
+[complete compact evidence archive](cpu3d-sequences/evidence-linux.zip) retain
+the actual source/tool/artifact identities and observed results.
+
 LLVM semantic references use the immutable upstream source revision
 **`392dfff97d29b59d77e5cac6d4b6ef2585fe7117`**, already selected by CPU.3a.
 The relevant [LangRef][L] sections were reread through GitHub at that revision
@@ -134,8 +141,8 @@ space; initialized qwords at offsets 40 and 48 fit below the caller's return
 slot. The word write at 42 replaces bits 16–31 of the first qword; the byte write
 at 47 replaces bits 56–63 with `0x5a`. The neighboring qword is independently
 projected. A load of the first qword becomes RCX for the existing direct helper,
-which executes only MOV RCX,RAX and RET. CMP's initialized carry must cross the
-loads, the call and the helper before ADC consumes it.
+which executes only Intel-syntax `MOV RAX, RCX; RET`. CMP's initialized carry must
+cross the loads, the call and the helper before ADC consumes it.
 
 `Translator::lowerCall` stores physical flags before calling the recovered body,
 uses `GuestMemory::pushReturn`/`popReturn` for the guest continuation, validates
@@ -161,7 +168,7 @@ exact commands, output artifacts and tool identities. Baseline runs
 machine-code pipeline. The standalone source build is Debug with the selected
 LLVM distribution's RTTI setting; it is not an ordinary Debug fixture receipt.
 
-The first successful inspection produced these whole-module counts. They are
+The final source-bound capture reproduced these whole-module counts. They are
 diagnostic observations, not shape requirements or proof that a particular pass
 must fire. Native compilation also generates a Darwin ARM64 object from every
 original IR module; this environment does not execute those objects.
@@ -229,7 +236,7 @@ retained modules and the override is recorded in every applicable command.
 | Independent reference agreement | 200/200 Unicorn scalar observations | Actual reference execution, independent of production success |
 | Production admission | Six of six accepted | Existing production proof/admission accepts this bounded slice |
 | LLVM verification | Six baseline and six O2 modules verify | Structural correctness only |
-| ARM64 object generation | Twelve original objects generated | Final capture checks each actual Mach-O ARM64 relocatable header; no Darwin link or execution was performed |
+| ARM64 object generation | Twelve original Mach-O ARM64 relocatable objects, with inspected headers | No Darwin link or execution was performed |
 | Supplementary baseline execution | 200/200 exact observations | Linux x64 retargeted code only |
 | Supplementary O2 execution | 200/200 exact observations | Separate optimized artifacts and executions |
 | Lowered-IR mutation | Both variants detect the intended 32-output mismatch | Test-only result corruption; not positive semantic observations |
@@ -248,6 +255,72 @@ research probe initially looked for exports in `FunctionAnalysis` metadata,
 which deliberately omits them. The latter failed before production admission;
 the earlier run still retained all 200 successful independent references. Those
 are harness/configuration corrections, not discovered production CPU defects.
+
+## Retained capture and measured cost
+
+The final report records all 200 ordered inputs and independent reference
+results before the production probe is queried. Its 84 experiment source
+identities match the recorded commit and remain unchanged at completion. The
+producer record separately binds the actual CMake configure, unchanged core
+build and probe link to their committed source snapshots and retained tool,
+configuration, archive and executable identities. All 64 report-listed artifact
+digests were rechecked when packaging the archive; the archive's CRC check also
+passed.
+
+The archive contains `final/report.json`, `final/producer-build-record.json`,
+the exact PE input, baseline/O2 IR, generated objects and supplemental native
+executables, complete command outputs, CMake configuration and producer logs.
+Its separate `setup/` directory preserves the original failed run's report and
+earlier configure/build logs unchanged. `setup/notes.json` identifies those
+earlier working-tree attempts and their limitations. No raw log was retained
+for the initial RTTI link failure, so that error is recorded as narrative
+metadata rather than a reconstructed log. The final successful capture never
+overwrites or relabels the failed attempt.
+
+Publication gave the source a new commit identity without changing its tree.
+The preceding successful capture remains unchanged at
+`setup/prepublication/report.json`, together with all of its raw artifacts.
+Its source commit `57e4617e19b1efbcc458d87246b9ccb0b7a0f1b5` and the published
+commit both have tree `731d39914053fbeeb932d055e0788b33776ff7f9`. The 331,327-byte
+`setup/prepublication-source-history.bundle` retains the original local history;
+its prerequisite public main commits, exact digest and successful Git bundle
+verification output are retained in the adjacent publication notes. Fetching
+those public prerequisites allows the older capture source IDs to be recovered.
+The final producer and inspection were nevertheless rerun from the published
+commit; the earlier capture was not relabeled with the new revision.
+
+| Measured local phase | Seconds |
+| --- | ---: |
+| Fresh recorded producer, total | 26.631057 |
+| CMake configure | 0.805338 |
+| Unchanged production core build | 21.344853 |
+| Probe link | 3.076692 |
+| Inspection, total | 4.865674 |
+| Input matrix/expectation validation | 0.002054 |
+| Independent fresh reference execution | 0.113147 |
+| Production analysis and IR translation | 0.042836 |
+| LLVM verification and O2 | 0.169460 |
+| ARM64 object generation | 0.197377 |
+| Supplemental native compilation | 1.014441 |
+| Supplemental native execution | 0.026943 |
+| Exact positive comparison | 0.000454 |
+| Mutation verification, compilation, execution and comparison | 0.173484 |
+| Committed producer-record validation | 0.901161 |
+
+The report keeps the finer stage costs, including source identity, tool queries,
+PE preparation and evidence inspection. These phase samples do not sum to the
+total: orchestration and additional digest work also cost time. Final report
+serialization falls outside the reported total's timing boundary. The existing
+core is built once, the guest PE once, and each native
+configuration once per family; all state/projection inputs reuse those
+artifacts. These Linux measurements do not estimate hosted macOS allocation or
+ordinary CI latency.
+
+Final experimental files occupy 616,583 bytes before the 180,857-byte JSON
+report. Including the separately retained setup attempts, the evidence archive
+has 149 entries, 2,030,054 uncompressed bytes and **698,589 compressed bytes**. Its
+SHA-256 is
+`a9ad7a57c16dd17d427f7f540328a1dc584d38029d893bad84b61d0743bf73b2`.
 
 ## Reproduction and remaining acceptance
 

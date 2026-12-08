@@ -1,0 +1,5263 @@
+{
+  "schema": "forge.cpu3d-ir-experiment.v1",
+  "status": "passed",
+  "scope": "supplemental Linux x64 production-core inspection; no native Darwin qualification",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64"
+  },
+  "source_revision": "bd57698d0634b262f9fa3701ce8b83fed11ce99c",
+  "commands": [
+    {
+      "label": "version/llvm-mc",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-mc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0034836849990824703
+    },
+    {
+      "label": "version/lld-link",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/lld-link",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "LLD 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\n",
+      "stderr": "",
+      "elapsed_seconds": 0.008399432001169771
+    },
+    {
+      "label": "version/llvm-readobj",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n",
+      "stderr": "",
+      "elapsed_seconds": 0.008605888000602135
+    },
+    {
+      "label": "assemble-sequences",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-mc",
+        "-triple=x86_64-pc-windows-msvc",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/tests/differential/fixtures/arithmetic/sequence_observations.S",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequences.obj"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.007626091999554774
+    },
+    {
+      "label": "link-sequences",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/lld-link",
+        "/threads:1",
+        "/nodefaultlib",
+        "/timestamp:0",
+        "/entry:sequence_alias",
+        "/subsystem:console",
+        "/out:/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequences.exe",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequences.obj"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.007866742998885456
+    },
+    {
+      "label": "read-exports",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--coff-exports",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequences.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequences.exe\nFormat: COFF-x86-64\nArch: x86_64\nAddressSize: 64bit\nExport {\n  Ordinal: 1\n  Name: sequence_alias\n  RVA: 0x1000\n}\nExport {\n  Ordinal: 2\n  Name: sequence_carry_borrow\n  RVA: 0x123C\n}\nExport {\n  Ordinal: 3\n  Name: sequence_flag_preserve\n  RVA: 0x1419\n}\nExport {\n  Ordinal: 4\n  Name: sequence_join\n  RVA: 0x1925\n}\nExport {\n  Ordinal: 5\n  Name: sequence_shift\n  RVA: 0x1666\n}\nExport {\n  Ordinal: 6\n  Name: sequence_stack\n  RVA: 0x1B72\n}\nExport {\n  Ordinal: 7\n  Name: sequence_stack_reload\n  RVA: 0x1DDC\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003491171999485232
+    },
+    {
+      "label": "version/opt",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n",
+      "stderr": "",
+      "elapsed_seconds": 0.01217206100045587
+    },
+    {
+      "label": "version/llc",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n",
+      "stderr": "",
+      "elapsed_seconds": 0.006723178998072399
+    },
+    {
+      "label": "version/clang++",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "clang version 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/bd13824c319e/llvm23/bin\n",
+      "stderr": "",
+      "elapsed_seconds": 0.010956359998090193
+    },
+    {
+      "label": "compile-existing-harness",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "-std=c++20",
+        "-O2",
+        "-c",
+        "/workspace/scratch/3ac7a7c284cc/forge/tests/support/native_harness.cpp",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.2456803659988509
+    },
+    {
+      "label": "lift/sequence_alias",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-producer/lift_probe",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequences.exe",
+        "1000",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"data_layout\":\"e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\",\"entry_rva\":\"0x1000\",\"schema\":\"forge.cpu3d-lift-inspection.v1\",\"status\":\"admitted-and-verified\",\"target_triple\":\"arm64-apple-macosx11.0.0\"}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0077075469998817425
+    },
+    {
+      "label": "verify/sequence_alias",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-passes=verify",
+        "-disable-output",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.008891049998055678
+    },
+    {
+      "label": "codegen-arm64/sequence_alias/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.01799795099941548
+    },
+    {
+      "label": "inspect-arm64/sequence_alias/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 4\n  SizeOfLoadCommands: 440\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0024859320001269225
+    },
+    {
+      "label": "codegen-linux/sequence_alias.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.013370065000344766
+    },
+    {
+      "label": "link-linux/sequence_alias.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.06355147899739677
+    },
+    {
+      "label": "execute-linux/sequence_alias.baseline",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455660000\n88776655443322ff\n443322ff\n5700\nffeeddccbbaa0110\n123456789abcd01\n89abcd01\n1200\n13579bdf24688000\nfedcba987654327f\n7654327f\n9601\n89abcdef01230101\n76543210fedcba01\nfedcba01\n200\n123456789ab8081\nfedcba9876543280\n76543280\n8600\nf0e1d2c3b4a50182\nf1e2d3c4b5a6901\n4b5a6901\n600\n800000000000ffff\n7fffffffffffffff\nffffffff\n8600\n7fffffffffffaa56\n80000000000000aa\naa\n8600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0020300169999245554
+    },
+    {
+      "label": "optimize/sequence_alias",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.O2.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.016825783997774124
+    },
+    {
+      "label": "codegen-arm64/sequence_alias/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.01399876600044081
+    },
+    {
+      "label": "inspect-arm64/sequence_alias/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.O2.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 5\n  SizeOfLoadCommands: 376\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002959143999760272
+    },
+    {
+      "label": "codegen-linux/sequence_alias.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.O2.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.010825124998518731
+    },
+    {
+      "label": "link-linux/sequence_alias.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.O2.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05000643399762339
+    },
+    {
+      "label": "execute-linux/sequence_alias.O2",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_alias.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455660000\n88776655443322ff\n443322ff\n5700\nffeeddccbbaa0110\n123456789abcd01\n89abcd01\n1200\n13579bdf24688000\nfedcba987654327f\n7654327f\n9601\n89abcdef01230101\n76543210fedcba01\nfedcba01\n200\n123456789ab8081\nfedcba9876543280\n76543280\n8600\nf0e1d2c3b4a50182\nf1e2d3c4b5a6901\n4b5a6901\n600\n800000000000ffff\n7fffffffffffffff\nffffffff\n8600\n7fffffffffffaa56\n80000000000000aa\naa\n8600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0018885169993154705
+    },
+    {
+      "label": "lift/sequence_carry_borrow",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-producer/lift_probe",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequences.exe",
+        "123c",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"data_layout\":\"e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\",\"entry_rva\":\"0x123c\",\"schema\":\"forge.cpu3d-lift-inspection.v1\",\"status\":\"admitted-and-verified\",\"target_triple\":\"arm64-apple-macosx11.0.0\"}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.009166267998807598
+    },
+    {
+      "label": "verify/sequence_carry_borrow",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-passes=verify",
+        "-disable-output",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.012156618002336472
+    },
+    {
+      "label": "codegen-arm64/sequence_carry_borrow/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.019180692001100397
+    },
+    {
+      "label": "inspect-arm64/sequence_carry_borrow/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 4\n  SizeOfLoadCommands: 440\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0028367320010147523
+    },
+    {
+      "label": "codegen-linux/sequence_carry_borrow.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.012183867998828646
+    },
+    {
+      "label": "link-linux/sequence_carry_borrow.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04767700299998978
+    },
+    {
+      "label": "execute-linux/sequence_carry_borrow.baseline",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "0\n999999999999999a\nfffffffffffffffe\n88aaccef11335577\n1\n9999999999999999\nffffffffffffffff\n88aaccef11335576\n8000000000000000\n7fffffffffffffff\n7ffffffffffffffe\n7fffffffffffffff\n8000000000000001\n8000000000000001\n7fffffffffffffff\n7fffffffffffffff\nfffffffffffffffe\n0\n0\nffffffffffffffff\n0\n0\n0\n0\nffffffffffffffff\n1111111111111100\n2468acf13579bdf\n159e26ad37c048bf\n7fffffffffffffff\n0\n8000000000000001\n0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0019268739997642115
+    },
+    {
+      "label": "optimize/sequence_carry_borrow",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.O2.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.027078592000179924
+    },
+    {
+      "label": "codegen-arm64/sequence_carry_borrow/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.012758148997818353
+    },
+    {
+      "label": "inspect-arm64/sequence_carry_borrow/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.O2.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 5\n  SizeOfLoadCommands: 376\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0026368559992988594
+    },
+    {
+      "label": "codegen-linux/sequence_carry_borrow.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.O2.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.011540545001480496
+    },
+    {
+      "label": "link-linux/sequence_carry_borrow.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.O2.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05743184300081339
+    },
+    {
+      "label": "execute-linux/sequence_carry_borrow.O2",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_carry_borrow.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "0\n999999999999999a\nfffffffffffffffe\n88aaccef11335577\n1\n9999999999999999\nffffffffffffffff\n88aaccef11335576\n8000000000000000\n7fffffffffffffff\n7ffffffffffffffe\n7fffffffffffffff\n8000000000000001\n8000000000000001\n7fffffffffffffff\n7fffffffffffffff\nfffffffffffffffe\n0\n0\nffffffffffffffff\n0\n0\n0\n0\nffffffffffffffff\n1111111111111100\n2468acf13579bdf\n159e26ad37c048bf\n7fffffffffffffff\n0\n8000000000000001\n0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0023693799994362053
+    },
+    {
+      "label": "lift/sequence_flag_preserve",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-producer/lift_probe",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequences.exe",
+        "1419",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"data_layout\":\"e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\",\"entry_rva\":\"0x1419\",\"schema\":\"forge.cpu3d-lift-inspection.v1\",\"status\":\"admitted-and-verified\",\"target_triple\":\"arm64-apple-macosx11.0.0\"}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.006578694999916479
+    },
+    {
+      "label": "verify/sequence_flag_preserve",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-passes=verify",
+        "-disable-output",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0098605069979385
+    },
+    {
+      "label": "codegen-arm64/sequence_flag_preserve/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.01707577399793081
+    },
+    {
+      "label": "inspect-arm64/sequence_flag_preserve/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 4\n  SizeOfLoadCommands: 440\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0028127859986852854
+    },
+    {
+      "label": "codegen-linux/sequence_flag_preserve.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.017418162002286408
+    },
+    {
+      "label": "link-linux/sequence_flag_preserve.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.049251537002419354
+    },
+    {
+      "label": "execute-linux/sequence_flag_preserve.baseline",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455667701\n88776655443322ff\n88776655443322ff\nfedcba9876543210\nffeeddccbbaa9900\n123456789abcd01\nffeeddccbbaa9917\n1020304050607080\n13579bdf2468ac01\nfedcba987654327f\nfedcba987654327f\nfedcba9876543210\n89abcdef01234500\n76543210fedcba01\n89abcdef01234508\n1020304050607080\n123456789abcd01\nfedcba9876543280\nfedcba9876543280\nfedcba9876543210\nf0e1d2c3b4a59600\nf1e2d3c4b5a6901\nf0e1d2c3b4a59689\n1020304050607080\n8000000000000000\n7fffffffffffffff\n8000000000000106\n1020304050607080\n7fffffffffffff01\n80000000000000aa\n80000000000000aa\nfedcba9876543210\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0031186999985948205
+    },
+    {
+      "label": "optimize/sequence_flag_preserve",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.O2.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.014591604001907399
+    },
+    {
+      "label": "codegen-arm64/sequence_flag_preserve/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0125393839989556
+    },
+    {
+      "label": "inspect-arm64/sequence_flag_preserve/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.O2.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 5\n  SizeOfLoadCommands: 376\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0030882649989507627
+    },
+    {
+      "label": "codegen-linux/sequence_flag_preserve.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.O2.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.01137320799898589
+    },
+    {
+      "label": "link-linux/sequence_flag_preserve.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.O2.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04806796300181304
+    },
+    {
+      "label": "execute-linux/sequence_flag_preserve.O2",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_flag_preserve.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455667701\n88776655443322ff\n88776655443322ff\nfedcba9876543210\nffeeddccbbaa9900\n123456789abcd01\nffeeddccbbaa9917\n1020304050607080\n13579bdf2468ac01\nfedcba987654327f\nfedcba987654327f\nfedcba9876543210\n89abcdef01234500\n76543210fedcba01\n89abcdef01234508\n1020304050607080\n123456789abcd01\nfedcba9876543280\nfedcba9876543280\nfedcba9876543210\nf0e1d2c3b4a59600\nf1e2d3c4b5a6901\nf0e1d2c3b4a59689\n1020304050607080\n8000000000000000\n7fffffffffffffff\n8000000000000106\n1020304050607080\n7fffffffffffff01\n80000000000000aa\n80000000000000aa\nfedcba9876543210\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002123715999914566
+    },
+    {
+      "label": "lift/sequence_shift",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-producer/lift_probe",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequences.exe",
+        "1666",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"data_layout\":\"e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\",\"entry_rva\":\"0x1666\",\"schema\":\"forge.cpu3d-lift-inspection.v1\",\"status\":\"admitted-and-verified\",\"target_triple\":\"arm64-apple-macosx11.0.0\"}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0069249680018401705
+    },
+    {
+      "label": "verify/sequence_shift",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-passes=verify",
+        "-disable-output",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.009219587002007756
+    },
+    {
+      "label": "codegen-arm64/sequence_shift/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.017329791000520345
+    },
+    {
+      "label": "inspect-arm64/sequence_shift/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 4\n  SizeOfLoadCommands: 440\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0026866000007430557
+    },
+    {
+      "label": "codegen-linux/sequence_shift.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.015311821000068448
+    },
+    {
+      "label": "link-linux/sequence_shift.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05890880700098933
+    },
+    {
+      "label": "execute-linux/sequence_shift.baseline",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "80000001\nc001d00d5a5a5a5a\n80000001\n10100\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000001\n0\n40000000\n40000000\n40000001\n101\n1\n1\n1\n0\n3fffffff\n3fffffff\n40000000\n101\n1\n1\n1\n0\n1999a222\n1999a222\n1999a222\n100\n0\n1122334455667788\n1\n10101\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0020857200033788104
+    },
+    {
+      "label": "optimize/sequence_shift",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.O2.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.016417107999586733
+    },
+    {
+      "label": "codegen-arm64/sequence_shift/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.01408100799744716
+    },
+    {
+      "label": "inspect-arm64/sequence_shift/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.O2.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 4\n  SizeOfLoadCommands: 280\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0024704489987925626
+    },
+    {
+      "label": "codegen-linux/sequence_shift.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.O2.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.010852926003281027
+    },
+    {
+      "label": "link-linux/sequence_shift.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.O2.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04676500300047337
+    },
+    {
+      "label": "execute-linux/sequence_shift.O2",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_shift.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "80000001\nc001d00d5a5a5a5a\n80000001\n10100\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000001\n0\n40000000\n40000000\n40000001\n101\n1\n1\n1\n0\n3fffffff\n3fffffff\n40000000\n101\n1\n1\n1\n0\n1999a222\n1999a222\n1999a222\n100\n0\n1122334455667788\n1\n10101\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003140572000120301
+    },
+    {
+      "label": "lift/sequence_join",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-producer/lift_probe",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequences.exe",
+        "1925",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"data_layout\":\"e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\",\"entry_rva\":\"0x1925\",\"schema\":\"forge.cpu3d-lift-inspection.v1\",\"status\":\"admitted-and-verified\",\"target_triple\":\"arm64-apple-macosx11.0.0\"}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.005951655999524519
+    },
+    {
+      "label": "verify/sequence_join",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-passes=verify",
+        "-disable-output",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.011741852998966351
+    },
+    {
+      "label": "codegen-arm64/sequence_join/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.017289120001805713
+    },
+    {
+      "label": "inspect-arm64/sequence_join/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 4\n  SizeOfLoadCommands: 440\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002643576000991743
+    },
+    {
+      "label": "codegen-linux/sequence_join.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.017865073998109438
+    },
+    {
+      "label": "link-linux/sequence_join.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04413408499749494
+    },
+    {
+      "label": "execute-linux/sequence_join.baseline",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "112233445566ffff\n1122334455670000\n88776655443322ff\n1600\n123456789abcd01\n123456789abcd01\n123456789abcd01\n200\n13579bdf24687fff\n13579bdf24688000\nfedcba987654327f\n1600\n76543210fedcba01\n76543210fedcba01\n76543210fedcba01\n200\n123456789ab8080\n123456789ab8081\nfedcba9876543280\n600\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\n200\n7fffffffffffffff\n7fffffffffffffff\n7fffffffffffffff\n600\n7fffffffffffaa55\n7fffffffffffaa56\n80000000000000aa\n600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0018770809983834624
+    },
+    {
+      "label": "optimize/sequence_join",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.O2.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.015708199000073364
+    },
+    {
+      "label": "codegen-arm64/sequence_join/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.01580664400171372
+    },
+    {
+      "label": "inspect-arm64/sequence_join/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.O2.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 5\n  SizeOfLoadCommands: 376\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002341358002013294
+    },
+    {
+      "label": "codegen-linux/sequence_join.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.O2.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.010377262002293719
+    },
+    {
+      "label": "link-linux/sequence_join.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.O2.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04511317600190523
+    },
+    {
+      "label": "execute-linux/sequence_join.O2",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_join.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "112233445566ffff\n1122334455670000\n88776655443322ff\n1600\n123456789abcd01\n123456789abcd01\n123456789abcd01\n200\n13579bdf24687fff\n13579bdf24688000\nfedcba987654327f\n1600\n76543210fedcba01\n76543210fedcba01\n76543210fedcba01\n200\n123456789ab8080\n123456789ab8081\nfedcba9876543280\n600\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\n200\n7fffffffffffffff\n7fffffffffffffff\n7fffffffffffffff\n600\n7fffffffffffaa55\n7fffffffffffaa56\n80000000000000aa\n600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0020435469996300526
+    },
+    {
+      "label": "lift/sequence_stack",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-producer/lift_probe",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequences.exe",
+        "1b72",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"data_layout\":\"e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32\",\"entry_rva\":\"0x1b72\",\"schema\":\"forge.cpu3d-lift-inspection.v1\",\"status\":\"admitted-and-verified\",\"target_triple\":\"arm64-apple-macosx11.0.0\"}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.006506678997538984
+    },
+    {
+      "label": "verify/sequence_stack",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-passes=verify",
+        "-disable-output",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.009184965998429107
+    },
+    {
+      "label": "codegen-arm64/sequence_stack/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.02276000500205555
+    },
+    {
+      "label": "inspect-arm64/sequence_stack/baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 4\n  SizeOfLoadCommands: 440\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002529766999941785
+    },
+    {
+      "label": "codegen-linux/sequence_stack.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.01668563600105699
+    },
+    {
+      "label": "link-linux/sequence_stack.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04559304700160283
+    },
+    {
+      "label": "execute-linux/sequence_stack.baseline",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "5a22334422ff77ff\n88776655443322ff\n5a22334422ff7800\n1600\n5aeeddcccd01990f\n123456789abcd01\n5aeeddcccd01990f\n600\n5a579bdf327facff\nfedcba987654327f\n5a579bdf327fad00\n1600\n5aabcdefba014500\n76543210fedcba01\n5aabcdefba014500\n600\n5a2345673280cd80\nfedcba9876543280\n5a2345673280cd81\n600\n5ae1d2c369019681\nf1e2d3c4b5a6901\n5ae1d2c369019681\n600\n5a000000ffff00fe\n7fffffffffffffff\n5a000000ffff00fe\n200\n5affffff00aaff55\n80000000000000aa\n5affffff00aaff56\n600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0023328460010816343
+    },
+    {
+      "label": "optimize/sequence_stack",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.O2.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.017784027997549856
+    },
+    {
+      "label": "codegen-arm64/sequence_stack/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.016559761003009044
+    },
+    {
+      "label": "inspect-arm64/sequence_stack/O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+        "--file-header",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.O2.arm64.o"
+      ],
+      "exit_code": 0,
+      "stdout": "\nFile: /workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.O2.arm64.o\nFormat: Mach-O arm64\nArch: aarch64\nAddressSize: 64bit\nMachHeader {\n  Magic: Magic64 (0xFEEDFACF)\n  CpuType: Arm64 (0x100000C)\n  CpuSubType: CPU_SUBTYPE_ARM64_ALL (0x0)\n  FileType: Relocatable (0x1)\n  NumOfLoadCommands: 5\n  SizeOfLoadCommands: 376\n  Flags [ (0x2000)\n    MH_SUBSECTIONS_VIA_SYMBOLS (0x2000)\n  ]\n  Reserved: 0x0\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002637707999383565
+    },
+    {
+      "label": "codegen-linux/sequence_stack.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.O2.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.014906791002431419
+    },
+    {
+      "label": "link-linux/sequence_stack.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.O2.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04955018900000141
+    },
+    {
+      "label": "execute-linux/sequence_stack.O2",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/sequence_stack.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "5a22334422ff77ff\n88776655443322ff\n5a22334422ff7800\n1600\n5aeeddcccd01990f\n123456789abcd01\n5aeeddcccd01990f\n600\n5a579bdf327facff\nfedcba987654327f\n5a579bdf327fad00\n1600\n5aabcdefba014500\n76543210fedcba01\n5aabcdefba014500\n600\n5a2345673280cd80\nfedcba9876543280\n5a2345673280cd81\n600\n5ae1d2c369019681\nf1e2d3c4b5a6901\n5ae1d2c369019681\n600\n5a000000ffff00fe\n7fffffffffffffff\n5a000000ffff00fe\n200\n5affffff00aaff55\n80000000000000aa\n5affffff00aaff56\n600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002006241000344744
+    },
+    {
+      "label": "verify-mutated-ir",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-passes=verify",
+        "-disable-output",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.baseline.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.007821134997357149
+    },
+    {
+      "label": "codegen-linux/wrong-result.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.baseline.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.023276669999177102
+    },
+    {
+      "label": "link-linux/wrong-result.baseline",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.baseline.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05232460800107219
+    },
+    {
+      "label": "execute-linux/wrong-result.baseline",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.baseline"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455660001\n88776655443322fe\n443322fe\n5701\nffeeddccbbaa0111\n123456789abcd00\n89abcd00\n1201\n13579bdf24688001\nfedcba987654327e\n7654327e\n9600\n89abcdef01230100\n76543210fedcba00\nfedcba00\n201\n123456789ab8080\nfedcba9876543281\n76543281\n8601\nf0e1d2c3b4a50183\nf1e2d3c4b5a6900\n4b5a6900\n601\n800000000000fffe\n7ffffffffffffffe\nfffffffe\n8601\n7fffffffffffaa57\n80000000000000ab\nab\n8601\n",
+      "stderr": "",
+      "elapsed_seconds": 0.005213984000874916
+    },
+    {
+      "label": "optimize-mutated-ir",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+        "-S",
+        "-passes=verify,default<O2>,verify",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.baseline.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.O2.ll"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.018809893997968175
+    },
+    {
+      "label": "codegen-linux/wrong-result.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+        "-O=2",
+        "-mtriple=x86_64-unknown-linux-gnu",
+        "-relocation-model=pic",
+        "-filetype=obj",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.O2.ll",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.O2.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.012172710998129332
+    },
+    {
+      "label": "link-linux/wrong-result.O2",
+      "argv": [
+        "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/harness.o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.O2.o",
+        "-o",
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04917892899902654
+    },
+    {
+      "label": "execute-linux/wrong-result.O2",
+      "argv": [
+        "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-ir/wrong-result.O2"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455660001\n88776655443322fe\n443322fe\n5701\nffeeddccbbaa0111\n123456789abcd00\n89abcd00\n1201\n13579bdf24688001\nfedcba987654327e\n7654327e\n9600\n89abcdef01230100\n76543210fedcba00\nfedcba00\n201\n123456789ab8080\nfedcba9876543281\n76543281\n8601\nf0e1d2c3b4a50183\nf1e2d3c4b5a6900\n4b5a6900\n601\n800000000000fffe\n7ffffffffffffffe\nfffffffe\n8601\n7fffffffffffaa57\n80000000000000ab\nab\n8601\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0045313320006243885
+    }
+  ],
+  "cases": [
+    {
+      "name": "sequence_alias",
+      "entry_rva": 4096,
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "expected": [
+        1234605616436477952,
+        9833440827789222655,
+        1144201983,
+        22272,
+        18441921395520307472,
+        81985529216486657,
+        2309737729,
+        4608,
+        1393753992385298432,
+        18364758544493064831,
+        1985229439,
+        38401,
+        9920249030613598465,
+        8526495043095935489,
+        4275878401,
+        512,
+        81985529216467073,
+        18364758544493064832,
+        1985229440,
+        34304,
+        17357386176853770626,
+        1089357896855742721,
+        1264216321,
+        1536,
+        9223372036854841343,
+        9223372036854775807,
+        4294967295,
+        34304,
+        9223372036854753878,
+        9223372036854775978,
+        170,
+        34304
+      ],
+      "outcomes": {
+        "guest_input": "valid-section-local-profile",
+        "reference": "agrees",
+        "admission": "succeeds"
+      },
+      "variants": {
+        "baseline": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "98efe2229f89ad18c5319b6ee58201536fd4e4b5bf2c01307077177fb0d8cd5f",
+            "bytes": 28277,
+            "path": "sequence_alias.baseline.ll"
+          },
+          "shape": {
+            "lines": 706,
+            "load": 45,
+            "store": 83,
+            "phi": 132,
+            "select": 0,
+            "alloca": 2,
+            "branches": 23,
+            "guest_bodies": 1,
+            "freeze": 0,
+            "nsw": 0,
+            "nuw": 4,
+            "exact": 0,
+            "inbounds": 127,
+            "attributes": [
+              "attributes #0 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_1000"
+          },
+          "darwin_object": {
+            "sha256": "863955309f02aa0b9b7a1d9a6348624a14e89e58d1008890331a3b2a1db42d10",
+            "bytes": 1608,
+            "path": "sequence_alias.baseline.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+            "stdout": "1122334455660000\n88776655443322ff\n443322ff\n5700\nffeeddccbbaa0110\n123456789abcd01\n89abcd01\n1200\n13579bdf24688000\nfedcba987654327f\n7654327f\n9601\n89abcdef01230101\n76543210fedcba01\nfedcba01\n200\n123456789ab8081\nfedcba9876543280\n76543280\n8600\nf0e1d2c3b4a50182\nf1e2d3c4b5a6901\n4b5a6901\n600\n800000000000ffff\n7fffffffffffffff\nffffffff\n8600\n7fffffffffffaa56\n80000000000000aa\naa\n8600\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "8cc41bb8c4ce330009bda4044944c129fca6cc24410b9b987108920901ff20ba",
+              "bytes": 2304,
+              "path": "sequence_alias.baseline.o"
+            },
+            "executable": {
+              "sha256": "8d770b033fecb327687dc55e3ab1bc57fd41cbefd0cc0692bab9fe29360d5e0c",
+              "bytes": 16824,
+              "path": "sequence_alias.baseline"
+            }
+          }
+        },
+        "O2": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "570acb0af31980c93648f9442095302211214d98590e769fb99c27e30bdf794b",
+            "bytes": 5567,
+            "path": "sequence_alias.O2.ll"
+          },
+          "shape": {
+            "lines": 116,
+            "load": 5,
+            "store": 8,
+            "phi": 3,
+            "select": 2,
+            "alloca": 1,
+            "branches": 5,
+            "guest_bodies": 0,
+            "freeze": 0,
+            "nsw": 0,
+            "nuw": 12,
+            "exact": 0,
+            "inbounds": 11,
+            "attributes": [
+              "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) }",
+              "attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }",
+              "attributes #2 = { mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }",
+              "attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_1000"
+          },
+          "darwin_object": {
+            "sha256": "eb290d6423e04204c533563e68a35eee3375f850489cbcd862c5fdd8a5a90f79",
+            "bytes": 1072,
+            "path": "sequence_alias.O2.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+            "stdout": "1122334455660000\n88776655443322ff\n443322ff\n5700\nffeeddccbbaa0110\n123456789abcd01\n89abcd01\n1200\n13579bdf24688000\nfedcba987654327f\n7654327f\n9601\n89abcdef01230101\n76543210fedcba01\nfedcba01\n200\n123456789ab8081\nfedcba9876543280\n76543280\n8600\nf0e1d2c3b4a50182\nf1e2d3c4b5a6901\n4b5a6901\n600\n800000000000ffff\n7fffffffffffffff\nffffffff\n8600\n7fffffffffffaa56\n80000000000000aa\naa\n8600\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "cc11421be19a07aa5f34dbfe197cae491740a331fefe8fcd92ceaedd2b00aaa1",
+              "bytes": 1400,
+              "path": "sequence_alias.O2.o"
+            },
+            "executable": {
+              "sha256": "563448a0d1a5d1961eb868a9ae09385e22566f589e779e549b85d97bab00a2fd",
+              "bytes": 16784,
+              "path": "sequence_alias.O2"
+            }
+          }
+        }
+      },
+      "reference_code": {
+        "address": 5368713216,
+        "entry": 5368713216,
+        "memory_size": 3552,
+        "section_sha256": "536cfe10170909c9a488a9fed77260394b02d32b0b355f89dafae70110702ba5",
+        "section_bytes": 3552,
+        "incoming_flags": 2,
+        "instruction_limit": 1000
+      },
+      "reference": [
+        {
+          "result": 1234605616436477952,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9833440827789222655,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1144201983,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 22272,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18441921395520307472,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 81985529216486657,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 2309737729,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 4608,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1393753992385298432,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064831,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1985229439,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 38401,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9920249030613598465,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 8526495043095935489,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 4275878401,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 512,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 81985529216467073,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064832,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1985229440,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 34304,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 17357386176853770626,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1089357896855742721,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1264216321,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1536,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854841343,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775807,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 4294967295,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 34304,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854753878,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775978,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 170,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 34304,
+          "rip": 9437184,
+          "rsp": 8390656
+        }
+      ],
+      "production_lift": {
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "entry_rva": "0x1000",
+        "schema": "forge.cpu3d-lift-inspection.v1",
+        "status": "admitted-and-verified",
+        "target_triple": "arm64-apple-macosx11.0.0"
+      },
+      "ir_identity": {
+        "target_triple": "arm64-apple-macosx11.0.0",
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "source_filename": "forge_1000"
+      },
+      "baseline_ir": {
+        "sha256": "98efe2229f89ad18c5319b6ee58201536fd4e4b5bf2c01307077177fb0d8cd5f",
+        "bytes": 28277,
+        "path": "sequence_alias.baseline.ll"
+      }
+    },
+    {
+      "name": "sequence_carry_borrow",
+      "entry_rva": 4668,
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "expected": [
+        0,
+        11068046444225730970,
+        18446744073709551614,
+        9847908862356837751,
+        1,
+        11068046444225730969,
+        18446744073709551615,
+        9847908862356837750,
+        9223372036854775808,
+        9223372036854775807,
+        9223372036854775806,
+        9223372036854775807,
+        9223372036854775809,
+        9223372036854775809,
+        9223372036854775807,
+        9223372036854775807,
+        18446744073709551614,
+        0,
+        0,
+        18446744073709551615,
+        0,
+        0,
+        0,
+        0,
+        18446744073709551615,
+        1229782938247303424,
+        163971058432973791,
+        1557725046523316415,
+        9223372036854775807,
+        0,
+        9223372036854775809,
+        0
+      ],
+      "outcomes": {
+        "guest_input": "valid-section-local-profile",
+        "reference": "agrees",
+        "admission": "succeeds"
+      },
+      "variants": {
+        "baseline": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "6a88c5882592a56efe45ea7539e68f9c75be01d563178397ac6ba11dfd1d6ef7",
+            "bytes": 26900,
+            "path": "sequence_carry_borrow.baseline.ll"
+          },
+          "shape": {
+            "lines": 678,
+            "load": 41,
+            "store": 71,
+            "phi": 132,
+            "select": 0,
+            "alloca": 2,
+            "branches": 23,
+            "guest_bodies": 1,
+            "freeze": 0,
+            "nsw": 0,
+            "nuw": 4,
+            "exact": 0,
+            "inbounds": 115,
+            "attributes": [
+              "attributes #0 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_123c"
+          },
+          "darwin_object": {
+            "sha256": "40b415e2531c12227ebc176508ae2687105a03ed9642000e23769df3e54c2219",
+            "bytes": 1520,
+            "path": "sequence_carry_borrow.baseline.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+            "stdout": "0\n999999999999999a\nfffffffffffffffe\n88aaccef11335577\n1\n9999999999999999\nffffffffffffffff\n88aaccef11335576\n8000000000000000\n7fffffffffffffff\n7ffffffffffffffe\n7fffffffffffffff\n8000000000000001\n8000000000000001\n7fffffffffffffff\n7fffffffffffffff\nfffffffffffffffe\n0\n0\nffffffffffffffff\n0\n0\n0\n0\nffffffffffffffff\n1111111111111100\n2468acf13579bdf\n159e26ad37c048bf\n7fffffffffffffff\n0\n8000000000000001\n0\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "0ad48f8b731e1ef78b6f4111e97aa169c23f17bd00429dbd1511f121f7e26b40",
+              "bytes": 2048,
+              "path": "sequence_carry_borrow.baseline.o"
+            },
+            "executable": {
+              "sha256": "b95f00de9d9048b59db19df317db08c12934da900fa1c959416203441f55543f",
+              "bytes": 16824,
+              "path": "sequence_carry_borrow.baseline"
+            }
+          }
+        },
+        "O2": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "a9f08fa4cd4dcc07c1780f984551d75e14bee9b2a08a61a9943a107f1258a4ae",
+            "bytes": 7014,
+            "path": "sequence_carry_borrow.O2.ll"
+          },
+          "shape": {
+            "lines": 132,
+            "load": 10,
+            "store": 7,
+            "phi": 10,
+            "select": 0,
+            "alloca": 0,
+            "branches": 10,
+            "guest_bodies": 0,
+            "freeze": 0,
+            "nsw": 0,
+            "nuw": 14,
+            "exact": 0,
+            "inbounds": 14,
+            "attributes": [
+              "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) }",
+              "attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_123c"
+          },
+          "darwin_object": {
+            "sha256": "f895cfc43b6c21a46edda6e0a7188e26fee8380c62c000a35bc600a7a1300859",
+            "bytes": 1392,
+            "path": "sequence_carry_borrow.O2.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+            "stdout": "0\n999999999999999a\nfffffffffffffffe\n88aaccef11335577\n1\n9999999999999999\nffffffffffffffff\n88aaccef11335576\n8000000000000000\n7fffffffffffffff\n7ffffffffffffffe\n7fffffffffffffff\n8000000000000001\n8000000000000001\n7fffffffffffffff\n7fffffffffffffff\nfffffffffffffffe\n0\n0\nffffffffffffffff\n0\n0\n0\n0\nffffffffffffffff\n1111111111111100\n2468acf13579bdf\n159e26ad37c048bf\n7fffffffffffffff\n0\n8000000000000001\n0\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "b69bd83f4b935b8fda8f0b03b8d30b4d301546215c2aa934b1c1b8c385eba2b6",
+              "bytes": 1576,
+              "path": "sequence_carry_borrow.O2.o"
+            },
+            "executable": {
+              "sha256": "da6ba48776a3d9c950462a1243c37f535f6eff594fe456cc13f13f6fb99f274f",
+              "bytes": 16784,
+              "path": "sequence_carry_borrow.O2"
+            }
+          }
+        }
+      },
+      "reference_code": {
+        "address": 5368713216,
+        "entry": 5368713788,
+        "memory_size": 3552,
+        "section_sha256": "536cfe10170909c9a488a9fed77260394b02d32b0b355f89dafae70110702ba5",
+        "section_bytes": 3552,
+        "incoming_flags": 2,
+        "instruction_limit": 1000
+      },
+      "reference": [
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 11068046444225730970,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18446744073709551614,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9847908862356837751,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 11068046444225730969,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18446744073709551615,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9847908862356837750,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775808,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775807,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775806,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775807,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775809,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775809,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775807,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775807,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18446744073709551614,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18446744073709551615,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18446744073709551615,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1229782938247303424,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 163971058432973791,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1557725046523316415,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775807,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775809,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        }
+      ],
+      "production_lift": {
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "entry_rva": "0x123c",
+        "schema": "forge.cpu3d-lift-inspection.v1",
+        "status": "admitted-and-verified",
+        "target_triple": "arm64-apple-macosx11.0.0"
+      },
+      "ir_identity": {
+        "target_triple": "arm64-apple-macosx11.0.0",
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "source_filename": "forge_123c"
+      },
+      "baseline_ir": {
+        "sha256": "6a88c5882592a56efe45ea7539e68f9c75be01d563178397ac6ba11dfd1d6ef7",
+        "bytes": 26900,
+        "path": "sequence_carry_borrow.baseline.ll"
+      }
+    },
+    {
+      "name": "sequence_flag_preserve",
+      "entry_rva": 5145,
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "expected": [
+        1234605616436508417,
+        9833440827789222655,
+        9833440827789222655,
+        18364758544493064720,
+        18441921395520346368,
+        81985529216486657,
+        18441921395520346391,
+        1161981756646125696,
+        1393753992385309697,
+        18364758544493064831,
+        18364758544493064831,
+        18364758544493064720,
+        9920249030613615872,
+        8526495043095935489,
+        9920249030613615880,
+        1161981756646125696,
+        81985529216486657,
+        18364758544493064832,
+        18364758544493064832,
+        18364758544493064720,
+        17357386176853808640,
+        1089357896855742721,
+        17357386176853808777,
+        1161981756646125696,
+        9223372036854775808,
+        9223372036854775807,
+        9223372036854776070,
+        1161981756646125696,
+        9223372036854775553,
+        9223372036854775978,
+        9223372036854775978,
+        18364758544493064720
+      ],
+      "outcomes": {
+        "guest_input": "valid-section-local-profile",
+        "reference": "agrees",
+        "admission": "succeeds"
+      },
+      "variants": {
+        "baseline": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "070631f7e1b21a299fbd5f91031c419b8e51523439ab3698bf22ef0bdd26ab3f",
+            "bytes": 28067,
+            "path": "sequence_flag_preserve.baseline.ll"
+          },
+          "shape": {
+            "lines": 689,
+            "load": 41,
+            "store": 80,
+            "phi": 150,
+            "select": 1,
+            "alloca": 2,
+            "branches": 26,
+            "guest_bodies": 1,
+            "freeze": 0,
+            "nsw": 0,
+            "nuw": 4,
+            "exact": 0,
+            "inbounds": 123,
+            "attributes": [
+              "attributes #0 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_1419"
+          },
+          "darwin_object": {
+            "sha256": "7fc2dd2bdd2f9d6ad2e0ca0ed89e970c476b67a10a3fc36dd0dbcf9d9cdf69c3",
+            "bytes": 1656,
+            "path": "sequence_flag_preserve.baseline.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+            "stdout": "1122334455667701\n88776655443322ff\n88776655443322ff\nfedcba9876543210\nffeeddccbbaa9900\n123456789abcd01\nffeeddccbbaa9917\n1020304050607080\n13579bdf2468ac01\nfedcba987654327f\nfedcba987654327f\nfedcba9876543210\n89abcdef01234500\n76543210fedcba01\n89abcdef01234508\n1020304050607080\n123456789abcd01\nfedcba9876543280\nfedcba9876543280\nfedcba9876543210\nf0e1d2c3b4a59600\nf1e2d3c4b5a6901\nf0e1d2c3b4a59689\n1020304050607080\n8000000000000000\n7fffffffffffffff\n8000000000000106\n1020304050607080\n7fffffffffffff01\n80000000000000aa\n80000000000000aa\nfedcba9876543210\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "278231394690214cff7f7b7f3df528b7c7ffb79c5300997ef120a9aa50030eb5",
+              "bytes": 2224,
+              "path": "sequence_flag_preserve.baseline.o"
+            },
+            "executable": {
+              "sha256": "974146d9cce2789e27c43187033460c5e62615058bf6bc8c159e6de7bc0aa326",
+              "bytes": 16824,
+              "path": "sequence_flag_preserve.baseline"
+            }
+          }
+        },
+        "O2": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "0173d6f529b42b9703c0a57024ac5a70d788be367a56230360ef9936b6536e3e",
+            "bytes": 6109,
+            "path": "sequence_flag_preserve.O2.ll"
+          },
+          "shape": {
+            "lines": 116,
+            "load": 7,
+            "store": 7,
+            "phi": 7,
+            "select": 4,
+            "alloca": 0,
+            "branches": 10,
+            "guest_bodies": 0,
+            "freeze": 0,
+            "nsw": 0,
+            "nuw": 11,
+            "exact": 0,
+            "inbounds": 11,
+            "attributes": [
+              "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) }",
+              "attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_1419"
+          },
+          "darwin_object": {
+            "sha256": "28f9625ed8560b340496c0c0b23b3aa9d292f4c833de9d379b85df6f3391a65a",
+            "bytes": 1264,
+            "path": "sequence_flag_preserve.O2.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+            "stdout": "1122334455667701\n88776655443322ff\n88776655443322ff\nfedcba9876543210\nffeeddccbbaa9900\n123456789abcd01\nffeeddccbbaa9917\n1020304050607080\n13579bdf2468ac01\nfedcba987654327f\nfedcba987654327f\nfedcba9876543210\n89abcdef01234500\n76543210fedcba01\n89abcdef01234508\n1020304050607080\n123456789abcd01\nfedcba9876543280\nfedcba9876543280\nfedcba9876543210\nf0e1d2c3b4a59600\nf1e2d3c4b5a6901\nf0e1d2c3b4a59689\n1020304050607080\n8000000000000000\n7fffffffffffffff\n8000000000000106\n1020304050607080\n7fffffffffffff01\n80000000000000aa\n80000000000000aa\nfedcba9876543210\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "cbd246637059bbacb3a2a5a4fa6500b21f0f1b3764086647e3953cb4086150e4",
+              "bytes": 1488,
+              "path": "sequence_flag_preserve.O2.o"
+            },
+            "executable": {
+              "sha256": "450fc022ad263d6506300ecd22ce32a7b2ff5315d445b031ae2de45778348a35",
+              "bytes": 16784,
+              "path": "sequence_flag_preserve.O2"
+            }
+          }
+        }
+      },
+      "reference_code": {
+        "address": 5368713216,
+        "entry": 5368714265,
+        "memory_size": 3552,
+        "section_sha256": "536cfe10170909c9a488a9fed77260394b02d32b0b355f89dafae70110702ba5",
+        "section_bytes": 3552,
+        "incoming_flags": 2,
+        "instruction_limit": 1000
+      },
+      "reference": [
+        {
+          "result": 1234605616436508417,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9833440827789222655,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9833440827789222655,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064720,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18441921395520346368,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 81985529216486657,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18441921395520346391,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1161981756646125696,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1393753992385309697,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064831,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064831,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064720,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9920249030613615872,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 8526495043095935489,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9920249030613615880,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1161981756646125696,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 81985529216486657,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064832,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064832,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064720,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 17357386176853808640,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1089357896855742721,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 17357386176853808777,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1161981756646125696,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775808,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775807,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854776070,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1161981756646125696,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775553,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775978,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775978,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064720,
+          "rip": 9437184,
+          "rsp": 8390656
+        }
+      ],
+      "production_lift": {
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "entry_rva": "0x1419",
+        "schema": "forge.cpu3d-lift-inspection.v1",
+        "status": "admitted-and-verified",
+        "target_triple": "arm64-apple-macosx11.0.0"
+      },
+      "ir_identity": {
+        "target_triple": "arm64-apple-macosx11.0.0",
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "source_filename": "forge_1419"
+      },
+      "baseline_ir": {
+        "sha256": "070631f7e1b21a299fbd5f91031c419b8e51523439ab3698bf22ef0bdd26ab3f",
+        "bytes": 28067,
+        "path": "sequence_flag_preserve.baseline.ll"
+      }
+    },
+    {
+      "name": "sequence_shift",
+      "entry_rva": 5734,
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "expected": [
+        2147483649,
+        13835568286027897434,
+        2147483649,
+        65792,
+        2147483649,
+        2147483649,
+        2147483650,
+        16777473,
+        2147483649,
+        2147483649,
+        2147483650,
+        16777473,
+        2147483649,
+        2147483649,
+        2147483649,
+        0,
+        1073741824,
+        1073741824,
+        1073741825,
+        257,
+        1,
+        1,
+        1,
+        0,
+        1073741823,
+        1073741823,
+        1073741824,
+        257,
+        1,
+        1,
+        1,
+        0,
+        429498914,
+        429498914,
+        429498914,
+        256,
+        0,
+        1234605616436508552,
+        1,
+        65793
+      ],
+      "outcomes": {
+        "guest_input": "valid-section-local-profile",
+        "reference": "agrees",
+        "admission": "succeeds"
+      },
+      "variants": {
+        "baseline": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "34ca48a6b41c3003e464021b5560e4d7d6b2800723a4869fe5326c95f078583f",
+            "bytes": 35263,
+            "path": "sequence_shift.baseline.ll"
+          },
+          "shape": {
+            "lines": 891,
+            "load": 55,
+            "store": 99,
+            "phi": 156,
+            "select": 5,
+            "alloca": 2,
+            "branches": 27,
+            "guest_bodies": 1,
+            "freeze": 0,
+            "nsw": 0,
+            "nuw": 4,
+            "exact": 0,
+            "inbounds": 153,
+            "attributes": [
+              "attributes #0 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_1666"
+          },
+          "darwin_object": {
+            "sha256": "87e62dffe2e67fa45edbffedc5a6b33ee5e1fd190d5c5c8b3c6bd80390aba9d8",
+            "bytes": 1832,
+            "path": "sequence_shift.baseline.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n8 0\n8 1\n8 2\n8 3\n9 0\n9 1\n9 2\n9 3\n",
+            "stdout": "80000001\nc001d00d5a5a5a5a\n80000001\n10100\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000001\n0\n40000000\n40000000\n40000001\n101\n1\n1\n1\n0\n3fffffff\n3fffffff\n40000000\n101\n1\n1\n1\n0\n1999a222\n1999a222\n1999a222\n100\n0\n1122334455667788\n1\n10101\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "1b2f24855bbf0ab37f45117d446d353370c7880faa342a830977e06041f088a7",
+              "bytes": 2512,
+              "path": "sequence_shift.baseline.o"
+            },
+            "executable": {
+              "sha256": "eec2a66641e9948660a8bf85be79d5492256779911bb986f5f14b64ea14e9c91",
+              "bytes": 16824,
+              "path": "sequence_shift.baseline"
+            }
+          }
+        },
+        "O2": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "ef4ed288d07852f80bc5b22617c4835c5d9a7d564b5528939778e48e31d7aafe",
+            "bytes": 6646,
+            "path": "sequence_shift.O2.ll"
+          },
+          "shape": {
+            "lines": 150,
+            "load": 3,
+            "store": 9,
+            "phi": 13,
+            "select": 1,
+            "alloca": 1,
+            "branches": 13,
+            "guest_bodies": 0,
+            "freeze": 0,
+            "nsw": 4,
+            "nuw": 13,
+            "exact": 0,
+            "inbounds": 9,
+            "attributes": [
+              "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) }",
+              "attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }",
+              "attributes #2 = { mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }",
+              "attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_1666"
+          },
+          "darwin_object": {
+            "sha256": "b11b66d5886810584174d0c1243f25391f4fb596865053d36bdf2d1b1edb060b",
+            "bytes": 952,
+            "path": "sequence_shift.O2.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n8 0\n8 1\n8 2\n8 3\n9 0\n9 1\n9 2\n9 3\n",
+            "stdout": "80000001\nc001d00d5a5a5a5a\n80000001\n10100\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000001\n0\n40000000\n40000000\n40000001\n101\n1\n1\n1\n0\n3fffffff\n3fffffff\n40000000\n101\n1\n1\n1\n0\n1999a222\n1999a222\n1999a222\n100\n0\n1122334455667788\n1\n10101\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "5e54cfce1eb73312a87bb3112059a809d4d2e5ad0942a2cfef57c970bc74aed9",
+              "bytes": 1760,
+              "path": "sequence_shift.O2.o"
+            },
+            "executable": {
+              "sha256": "43a4d8c28ca316e7304bfac1106ddfbe72f8a42827dc1b7cf59c278f5b97963b",
+              "bytes": 16784,
+              "path": "sequence_shift.O2"
+            }
+          }
+        }
+      },
+      "reference_code": {
+        "address": 5368713216,
+        "entry": 5368714854,
+        "memory_size": 3552,
+        "section_sha256": "536cfe10170909c9a488a9fed77260394b02d32b0b355f89dafae70110702ba5",
+        "section_bytes": 3552,
+        "incoming_flags": 2,
+        "instruction_limit": 1000
+      },
+      "reference": [
+        {
+          "result": 2147483649,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 13835568286027897434,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 2147483649,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 65792,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 2147483649,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 2147483649,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 2147483650,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 16777473,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 2147483649,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 2147483649,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 2147483650,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 16777473,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 2147483649,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 2147483649,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 2147483649,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1073741824,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1073741824,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1073741825,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 257,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1073741823,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1073741823,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1073741824,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 257,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 429498914,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 429498914,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 429498914,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 256,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 0,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1234605616436508552,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 65793,
+          "rip": 9437184,
+          "rsp": 8390656
+        }
+      ],
+      "production_lift": {
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "entry_rva": "0x1666",
+        "schema": "forge.cpu3d-lift-inspection.v1",
+        "status": "admitted-and-verified",
+        "target_triple": "arm64-apple-macosx11.0.0"
+      },
+      "ir_identity": {
+        "target_triple": "arm64-apple-macosx11.0.0",
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "source_filename": "forge_1666"
+      },
+      "baseline_ir": {
+        "sha256": "34ca48a6b41c3003e464021b5560e4d7d6b2800723a4869fe5326c95f078583f",
+        "bytes": 35263,
+        "path": "sequence_shift.baseline.ll"
+      }
+    },
+    {
+      "name": "sequence_join",
+      "entry_rva": 6437,
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "expected": [
+        1234605616436543487,
+        1234605616436543488,
+        9833440827789222655,
+        5632,
+        81985529216486657,
+        81985529216486657,
+        81985529216486657,
+        512,
+        1393753992385298431,
+        1393753992385298432,
+        18364758544493064831,
+        5632,
+        8526495043095935489,
+        8526495043095935489,
+        8526495043095935489,
+        512,
+        81985529216467072,
+        81985529216467073,
+        18364758544493064832,
+        1536,
+        1089357896855742721,
+        1089357896855742721,
+        1089357896855742721,
+        512,
+        9223372036854775807,
+        9223372036854775807,
+        9223372036854775807,
+        1536,
+        9223372036854753877,
+        9223372036854753878,
+        9223372036854775978,
+        1536
+      ],
+      "outcomes": {
+        "guest_input": "valid-section-local-profile",
+        "reference": "agrees",
+        "admission": "succeeds"
+      },
+      "variants": {
+        "baseline": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "a571faf63f96f6dd9bd9180a291437cc6ca591d6cfac8e8e83212ec564777ff2",
+            "bytes": 30213,
+            "path": "sequence_join.baseline.ll"
+          },
+          "shape": {
+            "lines": 755,
+            "load": 47,
+            "store": 84,
+            "phi": 150,
+            "select": 0,
+            "alloca": 2,
+            "branches": 26,
+            "guest_bodies": 1,
+            "freeze": 0,
+            "nsw": 0,
+            "nuw": 4,
+            "exact": 0,
+            "inbounds": 131,
+            "attributes": [
+              "attributes #0 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_1925"
+          },
+          "darwin_object": {
+            "sha256": "c66ef4931b73e9047f1c08de4a53e05564b4a29f5ff6b1a46d1086e61682e0fe",
+            "bytes": 1752,
+            "path": "sequence_join.baseline.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+            "stdout": "112233445566ffff\n1122334455670000\n88776655443322ff\n1600\n123456789abcd01\n123456789abcd01\n123456789abcd01\n200\n13579bdf24687fff\n13579bdf24688000\nfedcba987654327f\n1600\n76543210fedcba01\n76543210fedcba01\n76543210fedcba01\n200\n123456789ab8080\n123456789ab8081\nfedcba9876543280\n600\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\n200\n7fffffffffffffff\n7fffffffffffffff\n7fffffffffffffff\n600\n7fffffffffffaa55\n7fffffffffffaa56\n80000000000000aa\n600\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "b944c8f2ad595ed84eb8f4ccf10339aed439725d7297384a510e80ea9123b4c8",
+              "bytes": 2304,
+              "path": "sequence_join.baseline.o"
+            },
+            "executable": {
+              "sha256": "91e3334f682f2ce21d957e511e1eb2edd1fe57587f609d2428ea18b9d682bc70",
+              "bytes": 16824,
+              "path": "sequence_join.baseline"
+            }
+          }
+        },
+        "O2": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "b35a49d144373bf2d74d3c013565a1c3a81501abfdf6d2c5fabab867b0339e34",
+            "bytes": 5716,
+            "path": "sequence_join.O2.ll"
+          },
+          "shape": {
+            "lines": 116,
+            "load": 5,
+            "store": 9,
+            "phi": 3,
+            "select": 4,
+            "alloca": 1,
+            "branches": 5,
+            "guest_bodies": 0,
+            "freeze": 0,
+            "nsw": 1,
+            "nuw": 12,
+            "exact": 0,
+            "inbounds": 11,
+            "attributes": [
+              "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) }",
+              "attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }",
+              "attributes #2 = { mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }",
+              "attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_1925"
+          },
+          "darwin_object": {
+            "sha256": "74332b567f1b221c45f1fcf31f05119bdee5a69c14909be0b1be3f10b480a027",
+            "bytes": 1056,
+            "path": "sequence_join.O2.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+            "stdout": "112233445566ffff\n1122334455670000\n88776655443322ff\n1600\n123456789abcd01\n123456789abcd01\n123456789abcd01\n200\n13579bdf24687fff\n13579bdf24688000\nfedcba987654327f\n1600\n76543210fedcba01\n76543210fedcba01\n76543210fedcba01\n200\n123456789ab8080\n123456789ab8081\nfedcba9876543280\n600\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\n200\n7fffffffffffffff\n7fffffffffffffff\n7fffffffffffffff\n600\n7fffffffffffaa55\n7fffffffffffaa56\n80000000000000aa\n600\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "98a0620d4a961360edbecf433556ca90c7423e46efcf66c2b96da7e9c8b3111a",
+              "bytes": 1416,
+              "path": "sequence_join.O2.o"
+            },
+            "executable": {
+              "sha256": "e8ae7bd74316aa05af9d8d55527f3a87a2ff47e1d65616ae1f38e18ee92ce2fa",
+              "bytes": 16784,
+              "path": "sequence_join.O2"
+            }
+          }
+        }
+      },
+      "reference_code": {
+        "address": 5368713216,
+        "entry": 5368715557,
+        "memory_size": 3552,
+        "section_sha256": "536cfe10170909c9a488a9fed77260394b02d32b0b355f89dafae70110702ba5",
+        "section_bytes": 3552,
+        "incoming_flags": 2,
+        "instruction_limit": 1000
+      },
+      "reference": [
+        {
+          "result": 1234605616436543487,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1234605616436543488,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9833440827789222655,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 5632,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 81985529216486657,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 81985529216486657,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 81985529216486657,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 512,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1393753992385298431,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1393753992385298432,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064831,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 5632,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 8526495043095935489,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 8526495043095935489,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 8526495043095935489,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 512,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 81985529216467072,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 81985529216467073,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064832,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1536,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1089357896855742721,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1089357896855742721,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1089357896855742721,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 512,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775807,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775807,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775807,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1536,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854753877,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854753878,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775978,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1536,
+          "rip": 9437184,
+          "rsp": 8390656
+        }
+      ],
+      "production_lift": {
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "entry_rva": "0x1925",
+        "schema": "forge.cpu3d-lift-inspection.v1",
+        "status": "admitted-and-verified",
+        "target_triple": "arm64-apple-macosx11.0.0"
+      },
+      "ir_identity": {
+        "target_triple": "arm64-apple-macosx11.0.0",
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "source_filename": "forge_1925"
+      },
+      "baseline_ir": {
+        "sha256": "a571faf63f96f6dd9bd9180a291437cc6ca591d6cfac8e8e83212ec564777ff2",
+        "bytes": 30213,
+        "path": "sequence_join.baseline.ll"
+      }
+    },
+    {
+      "name": "sequence_stack",
+      "entry_rva": 7026,
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "expected": [
+        6494809980359636991,
+        9833440827789222655,
+        6494809980359636992,
+        5632,
+        6552418379553151247,
+        81985529216486657,
+        6552418379553151247,
+        1536,
+        6509843169314581759,
+        18364758544493064831,
+        6509843169314581760,
+        5632,
+        6533542113932559616,
+        8526495043095935489,
+        6533542113932559616,
+        1536,
+        6495111397129637248,
+        18364758544493064832,
+        6495111397129637249,
+        1536,
+        6548747069895579265,
+        1089357896855742721,
+        6548747069895579265,
+        1536,
+        6485183467708416254,
+        9223372036854775807,
+        6485183467708416254,
+        512,
+        6557241053167681365,
+        9223372036854775978,
+        6557241053167681366,
+        1536
+      ],
+      "outcomes": {
+        "guest_input": "valid-section-local-profile",
+        "reference": "agrees",
+        "admission": "succeeds"
+      },
+      "variants": {
+        "baseline": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "3f1797c83a0d10015e5ebca38712493278787994b80e9c1b50ccf54e932f33f9",
+            "bytes": 43789,
+            "path": "sequence_stack.baseline.ll"
+          },
+          "shape": {
+            "lines": 1058,
+            "load": 83,
+            "store": 113,
+            "phi": 138,
+            "select": 2,
+            "alloca": 2,
+            "branches": 42,
+            "guest_bodies": 2,
+            "freeze": 0,
+            "nsw": 0,
+            "nuw": 12,
+            "exact": 0,
+            "inbounds": 202,
+            "attributes": [
+              "attributes #0 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }",
+              "attributes #1 = { cold noreturn nounwind memory(inaccessiblemem: write) }",
+              "attributes #2 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_1b72"
+          },
+          "darwin_object": {
+            "sha256": "c9139776e300f7b552d332d72cceafb3836b0673b0c1a7350c023893cbd6d340",
+            "bytes": 2888,
+            "path": "sequence_stack.baseline.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+            "stdout": "5a22334422ff77ff\n88776655443322ff\n5a22334422ff7800\n1600\n5aeeddcccd01990f\n123456789abcd01\n5aeeddcccd01990f\n600\n5a579bdf327facff\nfedcba987654327f\n5a579bdf327fad00\n1600\n5aabcdefba014500\n76543210fedcba01\n5aabcdefba014500\n600\n5a2345673280cd80\nfedcba9876543280\n5a2345673280cd81\n600\n5ae1d2c369019681\nf1e2d3c4b5a6901\n5ae1d2c369019681\n600\n5a000000ffff00fe\n7fffffffffffffff\n5a000000ffff00fe\n200\n5affffff00aaff55\n80000000000000aa\n5affffff00aaff56\n600\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "6d7bf8c57b8dae0307523f1c8de3528b76f145ff93d1172224c50ee2a59f1c60",
+              "bytes": 3848,
+              "path": "sequence_stack.baseline.o"
+            },
+            "executable": {
+              "sha256": "d28f2c6b5fb0a877ff6fcd73b0e56fd97595a9e496898d5c6c18d369b2569f44",
+              "bytes": 16920,
+              "path": "sequence_stack.baseline"
+            }
+          }
+        },
+        "O2": {
+          "status": "matches",
+          "verification": "succeeds",
+          "ir": {
+            "sha256": "dc4ad41189976858d5f62e47f07d60482a90a1db90a8ebea767979e2ca0fab94",
+            "bytes": 7484,
+            "path": "sequence_stack.O2.ll"
+          },
+          "shape": {
+            "lines": 136,
+            "load": 6,
+            "store": 7,
+            "phi": 6,
+            "select": 2,
+            "alloca": 0,
+            "branches": 10,
+            "guest_bodies": 0,
+            "freeze": 0,
+            "nsw": 4,
+            "nuw": 14,
+            "exact": 0,
+            "inbounds": 10,
+            "attributes": [
+              "attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) }",
+              "attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) }",
+              "attributes #2 = { mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }"
+            ]
+          },
+          "target": {
+            "target_triple": "arm64-apple-macosx11.0.0",
+            "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+            "source_filename": "forge_1b72"
+          },
+          "darwin_object": {
+            "sha256": "e4c6b40e9d68c0e72dcb4e1e8e0b9da5b4dc7ec5f4c8239f3f6d87992ab70cc8",
+            "bytes": 1184,
+            "path": "sequence_stack.O2.arm64.o"
+          },
+          "darwin_object_header": {
+            "format": "Mach-O arm64",
+            "arch": "aarch64",
+            "address_size": "64bit",
+            "Magic": 4277009103,
+            "CpuType": 16777228,
+            "FileType": 1
+          },
+          "darwin_execution": "not-run",
+          "linux_execution": {
+            "status": "matches",
+            "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+            "stdout": "5a22334422ff77ff\n88776655443322ff\n5a22334422ff7800\n1600\n5aeeddcccd01990f\n123456789abcd01\n5aeeddcccd01990f\n600\n5a579bdf327facff\nfedcba987654327f\n5a579bdf327fad00\n1600\n5aabcdefba014500\n76543210fedcba01\n5aabcdefba014500\n600\n5a2345673280cd80\nfedcba9876543280\n5a2345673280cd81\n600\n5ae1d2c369019681\nf1e2d3c4b5a6901\n5ae1d2c369019681\n600\n5a000000ffff00fe\n7fffffffffffffff\n5a000000ffff00fe\n200\n5affffff00aaff55\n80000000000000aa\n5affffff00aaff56\n600\n",
+            "stderr": "",
+            "exit_code": 0,
+            "comparison_errors": [],
+            "object": {
+              "sha256": "a278ea08fa5168c7daf230eba47e106c2ccd09d5d51cec218131078510f4eecb",
+              "bytes": 1432,
+              "path": "sequence_stack.O2.o"
+            },
+            "executable": {
+              "sha256": "0fcbb14c1b85b626bc240980e756d0d3473eca1aaa508851935daf3774963a6d",
+              "bytes": 16784,
+              "path": "sequence_stack.O2"
+            }
+          }
+        }
+      },
+      "reference_code": {
+        "address": 5368713216,
+        "entry": 5368716146,
+        "memory_size": 3552,
+        "section_sha256": "536cfe10170909c9a488a9fed77260394b02d32b0b355f89dafae70110702ba5",
+        "section_bytes": 3552,
+        "incoming_flags": 2,
+        "instruction_limit": 1000
+      },
+      "reference": [
+        {
+          "result": 6494809980359636991,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9833440827789222655,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6494809980359636992,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 5632,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6552418379553151247,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 81985529216486657,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6552418379553151247,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1536,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6509843169314581759,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064831,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6509843169314581760,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 5632,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6533542113932559616,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 8526495043095935489,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6533542113932559616,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1536,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6495111397129637248,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 18364758544493064832,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6495111397129637249,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1536,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6548747069895579265,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1089357896855742721,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6548747069895579265,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1536,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6485183467708416254,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775807,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6485183467708416254,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 512,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6557241053167681365,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 9223372036854775978,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 6557241053167681366,
+          "rip": 9437184,
+          "rsp": 8390656
+        },
+        {
+          "result": 1536,
+          "rip": 9437184,
+          "rsp": 8390656
+        }
+      ],
+      "production_lift": {
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "entry_rva": "0x1b72",
+        "schema": "forge.cpu3d-lift-inspection.v1",
+        "status": "admitted-and-verified",
+        "target_triple": "arm64-apple-macosx11.0.0"
+      },
+      "ir_identity": {
+        "target_triple": "arm64-apple-macosx11.0.0",
+        "data_layout": "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32",
+        "source_filename": "forge_1b72"
+      },
+      "baseline_ir": {
+        "sha256": "3f1797c83a0d10015e5ebca38712493278787994b80e9c1b50ccf54e932f33f9",
+        "bytes": 43789,
+        "path": "sequence_stack.baseline.ll"
+      }
+    }
+  ],
+  "mutation_controls": [
+    {
+      "case": "sequence_alias",
+      "variant": "baseline",
+      "kind": "test-only-lowered-ir-result-xor-1",
+      "verification": "succeeds",
+      "ir": {
+        "sha256": "37684fd7afb1d945a911de09b2c5b4c73ffb9a2e194084592e50f9089b379ed5",
+        "bytes": 28332,
+        "path": "wrong-result.baseline.ll"
+      },
+      "execution": {
+        "status": "detected-semantic-mismatch",
+        "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+        "stdout": "1122334455660001\n88776655443322fe\n443322fe\n5701\nffeeddccbbaa0111\n123456789abcd00\n89abcd00\n1201\n13579bdf24688001\nfedcba987654327e\n7654327e\n9600\n89abcdef01230100\n76543210fedcba00\nfedcba00\n201\n123456789ab8080\nfedcba9876543281\n76543281\n8601\nf0e1d2c3b4a50183\nf1e2d3c4b5a6900\n4b5a6900\n601\n800000000000fffe\n7ffffffffffffffe\nfffffffe\n8601\n7fffffffffffaa57\n80000000000000ab\nab\n8601\n",
+        "stderr": "",
+        "exit_code": 0,
+        "comparison_errors": [
+          {
+            "field": "stdout",
+            "offset": 15,
+            "expected_size": 373,
+            "actual_size": 373,
+            "expected": "b'2334455660000\\n88776655443322ff\\n4'",
+            "actual": "b'2334455660001\\n88776655443322fe\\n4'"
+          }
+        ],
+        "object": {
+          "sha256": "374aa88512c59a06c8554159a772d4dbf67e557021c6237e0d03ab41dd79af85",
+          "bytes": 2304,
+          "path": "wrong-result.baseline.o"
+        },
+        "executable": {
+          "sha256": "4679a53d2f5db6d616eb57ff7dbc564f9f36bc13674cbf46fec9ab37a0e3a427",
+          "bytes": 16824,
+          "path": "wrong-result.baseline"
+        }
+      },
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "case": "sequence_alias",
+      "variant": "O2",
+      "kind": "test-only-lowered-ir-result-xor-1",
+      "verification": "succeeds",
+      "ir": {
+        "sha256": "3c5895867c71d8e3c373c9e721773aff9787ee641f9a1c5c2237a68dcf0e9f78",
+        "bytes": 5620,
+        "path": "wrong-result.O2.ll"
+      },
+      "execution": {
+        "status": "detected-semantic-mismatch",
+        "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+        "stdout": "1122334455660001\n88776655443322fe\n443322fe\n5701\nffeeddccbbaa0111\n123456789abcd00\n89abcd00\n1201\n13579bdf24688001\nfedcba987654327e\n7654327e\n9600\n89abcdef01230100\n76543210fedcba00\nfedcba00\n201\n123456789ab8080\nfedcba9876543281\n76543281\n8601\nf0e1d2c3b4a50183\nf1e2d3c4b5a6900\n4b5a6900\n601\n800000000000fffe\n7ffffffffffffffe\nfffffffe\n8601\n7fffffffffffaa57\n80000000000000ab\nab\n8601\n",
+        "stderr": "",
+        "exit_code": 0,
+        "comparison_errors": [
+          {
+            "field": "stdout",
+            "offset": 15,
+            "expected_size": 373,
+            "actual_size": 373,
+            "expected": "b'2334455660000\\n88776655443322ff\\n4'",
+            "actual": "b'2334455660001\\n88776655443322fe\\n4'"
+          }
+        ],
+        "object": {
+          "sha256": "0b3cfee38e9f56b0f978ad77ef1b5c227b59da71960c12ceb7c7ea09f5a2d332",
+          "bytes": 1400,
+          "path": "wrong-result.O2.o"
+        },
+        "executable": {
+          "sha256": "4b2358ae2f440739f52fbd8e28214499b08bffab3f20aa061fdef66c259d9d09",
+          "bytes": 16784,
+          "path": "wrong-result.O2"
+        }
+      },
+      "status": "detected-semantic-mismatch"
+    }
+  ],
+  "artifacts": {
+    "sequences.obj": {
+      "sha256": "6a7ba25afddf44e841299e19fe1933ea1e222b0f0c7399fb6376f62d5399068e",
+      "bytes": 4834,
+      "path": "sequences.obj"
+    },
+    "sequences.exe": {
+      "sha256": "a140763b55d938cb3f188073295130c66ea83d8d14800792395942bbe83473a8",
+      "bytes": 5632,
+      "path": "sequences.exe"
+    },
+    "producer-build-record.json": {
+      "sha256": "42deb940eca8608e962d1951bef89f73f943ab2d17156a73ba3b8b221ef19680",
+      "bytes": 30869,
+      "path": "producer-build-record.json"
+    },
+    "producer-configure.stdout": {
+      "sha256": "e6c3ff64cc121a01e25ee45d058e8009b08940b678e329e89a9ce6ce85ae5298",
+      "bytes": 1214,
+      "path": "producer-configure.stdout"
+    },
+    "producer-configure.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "path": "producer-configure.stderr"
+    },
+    "producer-build-core.stdout": {
+      "sha256": "5b6b68d4b591c6712056deefc465da48787e965f1a881512de0e92405ce95dbf",
+      "bytes": 2648,
+      "path": "producer-build-core.stdout"
+    },
+    "producer-build-core.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "path": "producer-build-core.stderr"
+    },
+    "producer-link-probe.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "path": "producer-link-probe.stdout"
+    },
+    "producer-link-probe.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "path": "producer-link-probe.stderr"
+    },
+    "producer-CMakeCache.txt": {
+      "sha256": "15dae3e7c5c194a4112d4968a832d80f7b7929a2bcb1cb4beb5f6bb15b9e53f9",
+      "bytes": 19741,
+      "path": "producer-CMakeCache.txt"
+    },
+    "sequence_alias.baseline.ll": {
+      "sha256": "98efe2229f89ad18c5319b6ee58201536fd4e4b5bf2c01307077177fb0d8cd5f",
+      "bytes": 28277,
+      "path": "sequence_alias.baseline.ll"
+    },
+    "sequence_alias.baseline.arm64.o": {
+      "sha256": "863955309f02aa0b9b7a1d9a6348624a14e89e58d1008890331a3b2a1db42d10",
+      "bytes": 1608,
+      "path": "sequence_alias.baseline.arm64.o"
+    },
+    "sequence_alias.baseline.o": {
+      "sha256": "8cc41bb8c4ce330009bda4044944c129fca6cc24410b9b987108920901ff20ba",
+      "bytes": 2304,
+      "path": "sequence_alias.baseline.o"
+    },
+    "sequence_alias.baseline": {
+      "sha256": "8d770b033fecb327687dc55e3ab1bc57fd41cbefd0cc0692bab9fe29360d5e0c",
+      "bytes": 16824,
+      "path": "sequence_alias.baseline"
+    },
+    "sequence_alias.O2.ll": {
+      "sha256": "570acb0af31980c93648f9442095302211214d98590e769fb99c27e30bdf794b",
+      "bytes": 5567,
+      "path": "sequence_alias.O2.ll"
+    },
+    "sequence_alias.O2.arm64.o": {
+      "sha256": "eb290d6423e04204c533563e68a35eee3375f850489cbcd862c5fdd8a5a90f79",
+      "bytes": 1072,
+      "path": "sequence_alias.O2.arm64.o"
+    },
+    "sequence_alias.O2.o": {
+      "sha256": "cc11421be19a07aa5f34dbfe197cae491740a331fefe8fcd92ceaedd2b00aaa1",
+      "bytes": 1400,
+      "path": "sequence_alias.O2.o"
+    },
+    "sequence_alias.O2": {
+      "sha256": "563448a0d1a5d1961eb868a9ae09385e22566f589e779e549b85d97bab00a2fd",
+      "bytes": 16784,
+      "path": "sequence_alias.O2"
+    },
+    "sequence_carry_borrow.baseline.ll": {
+      "sha256": "6a88c5882592a56efe45ea7539e68f9c75be01d563178397ac6ba11dfd1d6ef7",
+      "bytes": 26900,
+      "path": "sequence_carry_borrow.baseline.ll"
+    },
+    "sequence_carry_borrow.baseline.arm64.o": {
+      "sha256": "40b415e2531c12227ebc176508ae2687105a03ed9642000e23769df3e54c2219",
+      "bytes": 1520,
+      "path": "sequence_carry_borrow.baseline.arm64.o"
+    },
+    "sequence_carry_borrow.baseline.o": {
+      "sha256": "0ad48f8b731e1ef78b6f4111e97aa169c23f17bd00429dbd1511f121f7e26b40",
+      "bytes": 2048,
+      "path": "sequence_carry_borrow.baseline.o"
+    },
+    "sequence_carry_borrow.baseline": {
+      "sha256": "b95f00de9d9048b59db19df317db08c12934da900fa1c959416203441f55543f",
+      "bytes": 16824,
+      "path": "sequence_carry_borrow.baseline"
+    },
+    "sequence_carry_borrow.O2.ll": {
+      "sha256": "a9f08fa4cd4dcc07c1780f984551d75e14bee9b2a08a61a9943a107f1258a4ae",
+      "bytes": 7014,
+      "path": "sequence_carry_borrow.O2.ll"
+    },
+    "sequence_carry_borrow.O2.arm64.o": {
+      "sha256": "f895cfc43b6c21a46edda6e0a7188e26fee8380c62c000a35bc600a7a1300859",
+      "bytes": 1392,
+      "path": "sequence_carry_borrow.O2.arm64.o"
+    },
+    "sequence_carry_borrow.O2.o": {
+      "sha256": "b69bd83f4b935b8fda8f0b03b8d30b4d301546215c2aa934b1c1b8c385eba2b6",
+      "bytes": 1576,
+      "path": "sequence_carry_borrow.O2.o"
+    },
+    "sequence_carry_borrow.O2": {
+      "sha256": "da6ba48776a3d9c950462a1243c37f535f6eff594fe456cc13f13f6fb99f274f",
+      "bytes": 16784,
+      "path": "sequence_carry_borrow.O2"
+    },
+    "sequence_flag_preserve.baseline.ll": {
+      "sha256": "070631f7e1b21a299fbd5f91031c419b8e51523439ab3698bf22ef0bdd26ab3f",
+      "bytes": 28067,
+      "path": "sequence_flag_preserve.baseline.ll"
+    },
+    "sequence_flag_preserve.baseline.arm64.o": {
+      "sha256": "7fc2dd2bdd2f9d6ad2e0ca0ed89e970c476b67a10a3fc36dd0dbcf9d9cdf69c3",
+      "bytes": 1656,
+      "path": "sequence_flag_preserve.baseline.arm64.o"
+    },
+    "sequence_flag_preserve.baseline.o": {
+      "sha256": "278231394690214cff7f7b7f3df528b7c7ffb79c5300997ef120a9aa50030eb5",
+      "bytes": 2224,
+      "path": "sequence_flag_preserve.baseline.o"
+    },
+    "sequence_flag_preserve.baseline": {
+      "sha256": "974146d9cce2789e27c43187033460c5e62615058bf6bc8c159e6de7bc0aa326",
+      "bytes": 16824,
+      "path": "sequence_flag_preserve.baseline"
+    },
+    "sequence_flag_preserve.O2.ll": {
+      "sha256": "0173d6f529b42b9703c0a57024ac5a70d788be367a56230360ef9936b6536e3e",
+      "bytes": 6109,
+      "path": "sequence_flag_preserve.O2.ll"
+    },
+    "sequence_flag_preserve.O2.arm64.o": {
+      "sha256": "28f9625ed8560b340496c0c0b23b3aa9d292f4c833de9d379b85df6f3391a65a",
+      "bytes": 1264,
+      "path": "sequence_flag_preserve.O2.arm64.o"
+    },
+    "sequence_flag_preserve.O2.o": {
+      "sha256": "cbd246637059bbacb3a2a5a4fa6500b21f0f1b3764086647e3953cb4086150e4",
+      "bytes": 1488,
+      "path": "sequence_flag_preserve.O2.o"
+    },
+    "sequence_flag_preserve.O2": {
+      "sha256": "450fc022ad263d6506300ecd22ce32a7b2ff5315d445b031ae2de45778348a35",
+      "bytes": 16784,
+      "path": "sequence_flag_preserve.O2"
+    },
+    "sequence_shift.baseline.ll": {
+      "sha256": "34ca48a6b41c3003e464021b5560e4d7d6b2800723a4869fe5326c95f078583f",
+      "bytes": 35263,
+      "path": "sequence_shift.baseline.ll"
+    },
+    "sequence_shift.baseline.arm64.o": {
+      "sha256": "87e62dffe2e67fa45edbffedc5a6b33ee5e1fd190d5c5c8b3c6bd80390aba9d8",
+      "bytes": 1832,
+      "path": "sequence_shift.baseline.arm64.o"
+    },
+    "sequence_shift.baseline.o": {
+      "sha256": "1b2f24855bbf0ab37f45117d446d353370c7880faa342a830977e06041f088a7",
+      "bytes": 2512,
+      "path": "sequence_shift.baseline.o"
+    },
+    "sequence_shift.baseline": {
+      "sha256": "eec2a66641e9948660a8bf85be79d5492256779911bb986f5f14b64ea14e9c91",
+      "bytes": 16824,
+      "path": "sequence_shift.baseline"
+    },
+    "sequence_shift.O2.ll": {
+      "sha256": "ef4ed288d07852f80bc5b22617c4835c5d9a7d564b5528939778e48e31d7aafe",
+      "bytes": 6646,
+      "path": "sequence_shift.O2.ll"
+    },
+    "sequence_shift.O2.arm64.o": {
+      "sha256": "b11b66d5886810584174d0c1243f25391f4fb596865053d36bdf2d1b1edb060b",
+      "bytes": 952,
+      "path": "sequence_shift.O2.arm64.o"
+    },
+    "sequence_shift.O2.o": {
+      "sha256": "5e54cfce1eb73312a87bb3112059a809d4d2e5ad0942a2cfef57c970bc74aed9",
+      "bytes": 1760,
+      "path": "sequence_shift.O2.o"
+    },
+    "sequence_shift.O2": {
+      "sha256": "43a4d8c28ca316e7304bfac1106ddfbe72f8a42827dc1b7cf59c278f5b97963b",
+      "bytes": 16784,
+      "path": "sequence_shift.O2"
+    },
+    "sequence_join.baseline.ll": {
+      "sha256": "a571faf63f96f6dd9bd9180a291437cc6ca591d6cfac8e8e83212ec564777ff2",
+      "bytes": 30213,
+      "path": "sequence_join.baseline.ll"
+    },
+    "sequence_join.baseline.arm64.o": {
+      "sha256": "c66ef4931b73e9047f1c08de4a53e05564b4a29f5ff6b1a46d1086e61682e0fe",
+      "bytes": 1752,
+      "path": "sequence_join.baseline.arm64.o"
+    },
+    "sequence_join.baseline.o": {
+      "sha256": "b944c8f2ad595ed84eb8f4ccf10339aed439725d7297384a510e80ea9123b4c8",
+      "bytes": 2304,
+      "path": "sequence_join.baseline.o"
+    },
+    "sequence_join.baseline": {
+      "sha256": "91e3334f682f2ce21d957e511e1eb2edd1fe57587f609d2428ea18b9d682bc70",
+      "bytes": 16824,
+      "path": "sequence_join.baseline"
+    },
+    "sequence_join.O2.ll": {
+      "sha256": "b35a49d144373bf2d74d3c013565a1c3a81501abfdf6d2c5fabab867b0339e34",
+      "bytes": 5716,
+      "path": "sequence_join.O2.ll"
+    },
+    "sequence_join.O2.arm64.o": {
+      "sha256": "74332b567f1b221c45f1fcf31f05119bdee5a69c14909be0b1be3f10b480a027",
+      "bytes": 1056,
+      "path": "sequence_join.O2.arm64.o"
+    },
+    "sequence_join.O2.o": {
+      "sha256": "98a0620d4a961360edbecf433556ca90c7423e46efcf66c2b96da7e9c8b3111a",
+      "bytes": 1416,
+      "path": "sequence_join.O2.o"
+    },
+    "sequence_join.O2": {
+      "sha256": "e8ae7bd74316aa05af9d8d55527f3a87a2ff47e1d65616ae1f38e18ee92ce2fa",
+      "bytes": 16784,
+      "path": "sequence_join.O2"
+    },
+    "sequence_stack.baseline.ll": {
+      "sha256": "3f1797c83a0d10015e5ebca38712493278787994b80e9c1b50ccf54e932f33f9",
+      "bytes": 43789,
+      "path": "sequence_stack.baseline.ll"
+    },
+    "sequence_stack.baseline.arm64.o": {
+      "sha256": "c9139776e300f7b552d332d72cceafb3836b0673b0c1a7350c023893cbd6d340",
+      "bytes": 2888,
+      "path": "sequence_stack.baseline.arm64.o"
+    },
+    "sequence_stack.baseline.o": {
+      "sha256": "6d7bf8c57b8dae0307523f1c8de3528b76f145ff93d1172224c50ee2a59f1c60",
+      "bytes": 3848,
+      "path": "sequence_stack.baseline.o"
+    },
+    "sequence_stack.baseline": {
+      "sha256": "d28f2c6b5fb0a877ff6fcd73b0e56fd97595a9e496898d5c6c18d369b2569f44",
+      "bytes": 16920,
+      "path": "sequence_stack.baseline"
+    },
+    "sequence_stack.O2.ll": {
+      "sha256": "dc4ad41189976858d5f62e47f07d60482a90a1db90a8ebea767979e2ca0fab94",
+      "bytes": 7484,
+      "path": "sequence_stack.O2.ll"
+    },
+    "sequence_stack.O2.arm64.o": {
+      "sha256": "e4c6b40e9d68c0e72dcb4e1e8e0b9da5b4dc7ec5f4c8239f3f6d87992ab70cc8",
+      "bytes": 1184,
+      "path": "sequence_stack.O2.arm64.o"
+    },
+    "sequence_stack.O2.o": {
+      "sha256": "a278ea08fa5168c7daf230eba47e106c2ccd09d5d51cec218131078510f4eecb",
+      "bytes": 1432,
+      "path": "sequence_stack.O2.o"
+    },
+    "sequence_stack.O2": {
+      "sha256": "0fcbb14c1b85b626bc240980e756d0d3473eca1aaa508851935daf3774963a6d",
+      "bytes": 16784,
+      "path": "sequence_stack.O2"
+    },
+    "wrong-result.baseline.ll": {
+      "sha256": "37684fd7afb1d945a911de09b2c5b4c73ffb9a2e194084592e50f9089b379ed5",
+      "bytes": 28332,
+      "path": "wrong-result.baseline.ll"
+    },
+    "wrong-result.baseline.o": {
+      "sha256": "374aa88512c59a06c8554159a772d4dbf67e557021c6237e0d03ab41dd79af85",
+      "bytes": 2304,
+      "path": "wrong-result.baseline.o"
+    },
+    "wrong-result.baseline": {
+      "sha256": "4679a53d2f5db6d616eb57ff7dbc564f9f36bc13674cbf46fec9ab37a0e3a427",
+      "bytes": 16824,
+      "path": "wrong-result.baseline"
+    },
+    "wrong-result.O2.ll": {
+      "sha256": "3c5895867c71d8e3c373c9e721773aff9787ee641f9a1c5c2237a68dcf0e9f78",
+      "bytes": 5620,
+      "path": "wrong-result.O2.ll"
+    },
+    "wrong-result.O2.o": {
+      "sha256": "0b3cfee38e9f56b0f978ad77ef1b5c227b59da71960c12ceb7c7ea09f5a2d332",
+      "bytes": 1400,
+      "path": "wrong-result.O2.o"
+    },
+    "wrong-result.O2": {
+      "sha256": "4b2358ae2f440739f52fbd8e28214499b08bffab3f20aa061fdef66c259d9d09",
+      "bytes": 16784,
+      "path": "wrong-result.O2"
+    }
+  },
+  "cost_seconds": {
+    "source_identity": 0.23478715699820896,
+    "tool_identity": 0.05034060499747284,
+    "guest_fixture_preparation": 0.018984006997925462,
+    "evidence_validation": 0.04111342598844203,
+    "input_vector_generation": 0.0020542439924611244,
+    "reference_execution": 0.1131470970067312,
+    "producer_validation": 0.9011609769986535,
+    "native_compilation": 1.0144414150090597,
+    "translation": 0.04283581299750949,
+    "llvm_verification_optimization": 0.16945989599480527,
+    "arm64_object_generation": 0.19737704500221298,
+    "native_execution": 0.026943210999888834,
+    "comparison": 0.00045382100506685674,
+    "mutation_verification": 0.026631028995325323,
+    "mutation_native_compilation": 0.13695291799740517,
+    "mutation_native_execution": 0.009745316001499305,
+    "mutation_comparison": 0.0001544700025988277
+  },
+  "outstanding": [
+    "native macOS ARM64 baseline and O2 execution",
+    "ordinary Debug and Release receipts",
+    "ordinary Wine reference receipts",
+    "fresh v3 CPU.3c native captures",
+    "combined hosted named qualification acceptance"
+  ],
+  "sources": {
+    "compiler/CMakeLists.txt": {
+      "sha256": "70f309554953f3b882b5f6b8c496762a36ba846fa873811e56122b58456523b1",
+      "bytes": 1446,
+      "matches_source_revision": true
+    },
+    "compiler/src/analysis/analysis.cpp": {
+      "sha256": "68d4b87f6894088ef8f0a06459e75bc3d38dea421927b9a3d4c202e7f1db1b89",
+      "bytes": 11683,
+      "matches_source_revision": true
+    },
+    "compiler/src/analysis/analysis.h": {
+      "sha256": "682ef8f3fc1f54826ca8cfd9001ea12cc8c06bd308c2d6b9a1b7940a07d19a60",
+      "bytes": 2837,
+      "matches_source_revision": true
+    },
+    "compiler/src/analysis/exception_scope.cpp": {
+      "sha256": "8b3aa70ac77f9c941790c7b264b108ab66ccddde96b77c683f90b8e0d4c730ae",
+      "bytes": 5372,
+      "matches_source_revision": true
+    },
+    "compiler/src/analysis/exception_scope.h": {
+      "sha256": "99bb188f6b422a8756acd96c7e34d40caa87246e55a726f777ef1dae4786e882",
+      "bytes": 595,
+      "matches_source_revision": true
+    },
+    "compiler/src/compilation_profile.cpp": {
+      "sha256": "e151c29a85b23b065f131dd1519e1c419ba2d9f3c0f03cc0c0a873d1a68f060d",
+      "bytes": 10677,
+      "matches_source_revision": true
+    },
+    "compiler/src/compilation_profile.h": {
+      "sha256": "9ae803b344a07bac32cb36e5cda32912458c699ad62057f8ba509442958f83a2",
+      "bytes": 3103,
+      "matches_source_revision": true
+    },
+    "compiler/src/diagnostic.cpp": {
+      "sha256": "73ef6c2622283351d140044f9cf6ddc9a6e3da8679bea0af203e330b312394ab",
+      "bytes": 669,
+      "matches_source_revision": true
+    },
+    "compiler/src/diagnostic.h": {
+      "sha256": "926c2be8f3cd8aa8cd9f0c743c497ebfd2e059e06da0323e288f80c3d77f7025",
+      "bytes": 2012,
+      "matches_source_revision": true
+    },
+    "compiler/src/diagnostics.def": {
+      "sha256": "69277165e984ab2aa3c93d8a8e66e31be4abd957e68d4e1212ca44945b3f78df",
+      "bytes": 3932,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/address_fact.cpp": {
+      "sha256": "4dc8ed3c9235a09d6fb95f2f8e212c4bed5a041607e580f313262b2d52e4f513",
+      "bytes": 14612,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/address_fact.h": {
+      "sha256": "8af6b1028c712934ccb21a1522584d4204509618f362c5d0938a6ee12ab4efaf",
+      "bytes": 4936,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/asm_info.h": {
+      "sha256": "59a60cf0548e9b305025320b4008869302f7ff98b58f4b8b2cf130f1bea402ba",
+      "bytes": 698,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/bounded_table.cpp": {
+      "sha256": "2b36cdc819337742e236dda916c9373af94dcf3b6b96df57fabd72ea5fcebf46",
+      "bytes": 34498,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/bounded_table.h": {
+      "sha256": "1b751e88d29fccf0c932102f46c6dfc9bac5b7ae586c46b192528e76890f8a53",
+      "bytes": 1316,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/branch_proof.cpp": {
+      "sha256": "498316777f04d39e2c0145a7341f217f8912f90e672c04759ccd763ccb69f938",
+      "bytes": 8295,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/branch_proof.h": {
+      "sha256": "295343506a928d98790810da7f0e481249c222179b72bfdcdd074358befe2547",
+      "bytes": 2025,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/call_flow.cpp": {
+      "sha256": "86ca9cc511f4125a767eb738b5f0d0f7450ef6e3e5252c08b82a45891a53f21f",
+      "bytes": 7804,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/call_flow.h": {
+      "sha256": "0457544db8857539ef9ac769d292b74d44980c7e9a803bd4875f280ddb4b438b",
+      "bytes": 2143,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/call_inputs.cpp": {
+      "sha256": "63783e4a266a9aa59e7c74d7f3f7612bb8314a1133321c01bdf443e63dba7f42",
+      "bytes": 8559,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/call_inputs.h": {
+      "sha256": "e3c6ac6539ea4f10ea63dca3ae41a7377667ce53fd744bb3b828cfb280cb8d61",
+      "bytes": 2786,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/cfg.cpp": {
+      "sha256": "8a33b0738c79068af3ff420cd160ccd1a9569f98cc9fad9b82e6dd2e63ac1e1a",
+      "bytes": 41049,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/cfg.h": {
+      "sha256": "aa49b503bab9fd4b3fcdd0dba8b0d1adb9e3ba986ac8c31020200728ad633172",
+      "bytes": 5619,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/executable.cpp": {
+      "sha256": "4f4c568cc41e34a894ad5bca1dfeb698cd6075e6614ec28efd1c9ff2f9246683",
+      "bytes": 16588,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/executable.h": {
+      "sha256": "d239459c40e63f7e50ca28231c30cbb52edf263a7bd3dcd7d71c3f52d11cc4c1",
+      "bytes": 751,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/execution_checks.cpp": {
+      "sha256": "2ba8e47fe02dc3e8820fabb7c1282a94c56e02a8749e55341a6456babdaeadc2",
+      "bytes": 9325,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/execution_checks.h": {
+      "sha256": "ba334e06b8080b289b2b3aeb80df85775d26817ab3b3d9a365995ab4ed7373d5",
+      "bytes": 2050,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/execution_context.cpp": {
+      "sha256": "030c551250e963d16ef898a2b8523424cfbc6162c3ce01cbe519858a1d098f83",
+      "bytes": 19770,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/execution_context.h": {
+      "sha256": "b8e723f13d3957595383b818b5a5cd5f8b60525e2946f70a094a5fc77b137f20",
+      "bytes": 2700,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/group_analysis.cpp": {
+      "sha256": "dcac1b1ba324ca0f55258d96da5031ba4372c47f7672f39504ae5e46b5cbb9f7",
+      "bytes": 53647,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/group_analysis.h": {
+      "sha256": "6c78a4e90ba43932f2edbb24be6fc09a27cff42a8461609c795439ee335dfe93",
+      "bytes": 1545,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/guarded_call.cpp": {
+      "sha256": "724c72b97105f0e26d68f3418c9a9d91c2a1a1c026806d8aa2e75245b2c02e13",
+      "bytes": 10016,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/guarded_call.h": {
+      "sha256": "53827a40230ecc0a95eb7072b78e3993f1fefa532052d371a4e6112edd9abca8",
+      "bytes": 1849,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/image_memory.cpp": {
+      "sha256": "37fc6d11d0aa7d5b06103df13672521ede87cb0d5011145bd2a964882c1ee48a",
+      "bytes": 60760,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/image_memory.h": {
+      "sha256": "f2a464a432be0526ada795857bfdb853c4fa70855e14c5861fe76b3f374a9cd7",
+      "bytes": 5816,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/initializer_table.cpp": {
+      "sha256": "608b15bb8641c18786bf4e57cd5c5231c76de631c8d386624d91babc0b421682",
+      "bytes": 13610,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/initializer_table.h": {
+      "sha256": "0a6af780697bce2dd29be24339b7b985bab3f25db8b571c01fbf6919fe128c47",
+      "bytes": 1210,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/integer.cpp": {
+      "sha256": "535d14495360a52d0e39bcd5404b2ed09d322f3c1ad6d38bdd22a9da9aded1f2",
+      "bytes": 13864,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/integer.h": {
+      "sha256": "5677edff7364e78c716251c1c2bf93361d6234a9263d3f6d70810b74562501b5",
+      "bytes": 2416,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/jump_table.cpp": {
+      "sha256": "50d0bd33ff22ec4be6bbdf85889c263fab40a36ba0233be81f1cc3a2ae3dcf41",
+      "bytes": 8687,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/jump_table.h": {
+      "sha256": "3b94addc5cdecceb0abc39340872db3fffb4b670207f5574cbfd50133bf8233f",
+      "bytes": 788,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/leaf_recovery.cpp": {
+      "sha256": "9715d7ef1d550f3625e760537eaaa73457746f827aba15dbea083902ff1c363b",
+      "bytes": 15368,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/leaf_recovery.h": {
+      "sha256": "91f421c46bbfa7b1e2279a38922cf5350799977e55598b072e75032020e826b9",
+      "bytes": 1240,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/lift.cpp": {
+      "sha256": "165d0afdf068bd47f784fda4c098bd5cd9be4270f90456eab45943e4a43be135",
+      "bytes": 66055,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/lift.h": {
+      "sha256": "1c5ff9c67e76b299b0a5d858a09d9d1d9d9873fbc7bf056e62d69ed9be3ee757",
+      "bytes": 5531,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/memory.cpp": {
+      "sha256": "c0ed7eaa701d7c17b9d0447b01a0c752348e0cd91f9d9b027875cefb42c00bec",
+      "bytes": 13755,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/memory.h": {
+      "sha256": "853c6c8c042ab2d4294de5292cb1f2b9ae07ee2974c39fe93a13c250eb3519ae",
+      "bytes": 4226,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/operands.cpp": {
+      "sha256": "6bd4c0943ab3b25bb5bd0ca89e4289763f5d0c9f41d78bd827b927fd65d019c3",
+      "bytes": 10218,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/operands.h": {
+      "sha256": "cbd3215a0ecd9851d9ca687f93f3371cc7ddd58a571fb4689c11424476e1d845",
+      "bytes": 2901,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/recovery.cpp": {
+      "sha256": "d5be2a88c785b1a70fc87f542783a51ac34e318462212c4a1d8ac86c32efb10a",
+      "bytes": 75769,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/recovery.h": {
+      "sha256": "c95a42c507b965d5ff6810710d9ecfebf5521711206db906f56ff0f1a77be7ec",
+      "bytes": 11363,
+      "matches_source_revision": true
+    },
+    "compiler/src/lift/service_location.h": {
+      "sha256": "52d64d2544ef6fb838f8d089317752b4c10b4de6e669247c9d61490fd95ed0bd",
+      "bytes": 527,
+      "matches_source_revision": true
+    },
+    "compiler/src/output/executable.cpp": {
+      "sha256": "7f872b6f6a2ba41cc769715a0deae1ca0a485508d668e877a2b66ccd7af04470",
+      "bytes": 11869,
+      "matches_source_revision": true
+    },
+    "compiler/src/output/executable.h": {
+      "sha256": "bac16aeba97eb08996a2abc588a09f1c0a51af130247b2ec1b1c258b0eef2f7c",
+      "bytes": 1090,
+      "matches_source_revision": true
+    },
+    "compiler/src/output/publication.cpp": {
+      "sha256": "6d72bce6df7aebcf307c493848aec9350af856f6c75065f11c22d2baeff0e735",
+      "bytes": 6330,
+      "matches_source_revision": true
+    },
+    "compiler/src/output/publication.h": {
+      "sha256": "3ef8e7fa9d29723dd480582fbd33a42751d3c22904a145ecae3d7802f35eebd5",
+      "bytes": 503,
+      "matches_source_revision": true
+    },
+    "compiler/src/pe/dependencies.cpp": {
+      "sha256": "539621d5019c543324641ee4743c90caa338c3f7afa928b3fa5c9d5da4cfd930",
+      "bytes": 10165,
+      "matches_source_revision": true
+    },
+    "compiler/src/pe/dependencies.h": {
+      "sha256": "59cef0a243f8ef7204bf52d769d264e58f4aeb4e1196e320fddd3bf11b6e090c",
+      "bytes": 870,
+      "matches_source_revision": true
+    },
+    "compiler/src/pe/image.h": {
+      "sha256": "5e0ef585b1687d471b4e7eb02f12b0b08cb04d47c8007feda31d16d40ff098fc",
+      "bytes": 8554,
+      "matches_source_revision": true
+    },
+    "compiler/src/pe/input.cpp": {
+      "sha256": "45f617d3c34c7cdde462e899381c35b1a8e993844dc6ea000249a414df4559a3",
+      "bytes": 2880,
+      "matches_source_revision": true
+    },
+    "compiler/src/pe/input.h": {
+      "sha256": "92aef19d3ceef56a2b40872295f0595a3a7745639c6c0462aefe0ed2fe8bce23",
+      "bytes": 979,
+      "matches_source_revision": true
+    },
+    "compiler/src/pe/pe.cpp": {
+      "sha256": "861263f28d43201336052529ed2e9867dac061834277145dda834bdefed81d82",
+      "bytes": 68541,
+      "matches_source_revision": true
+    },
+    "docs/research/cpu3d-sequences/capture_producer.py": {
+      "sha256": "f3eb46727842fed32e96910ba6d26d97f05314970a1ba8666bf30f0cf650a84c",
+      "bytes": 10241,
+      "matches_source_revision": true
+    },
+    "docs/research/cpu3d-sequences/inspect_ir.py": {
+      "sha256": "2f673c042dd0fc5d0e4afd5ef3ff3acb1963b029fe01ebf06a3ab3da4577b9f1",
+      "bytes": 24342,
+      "matches_source_revision": true
+    },
+    "docs/research/cpu3d-sequences/lift_probe.cpp": {
+      "sha256": "3a6b5ecc9df49a6ef966009581a993a840aae509c7daac4a2db4d648f830e8ac",
+      "bytes": 2985,
+      "matches_source_revision": true
+    },
+    "runtime/include/forge/guest_range.h": {
+      "sha256": "3b7a7986ad6d3c90e817a6524868db58a176bed78aa1f283ffe2b3569459b259",
+      "bytes": 1313,
+      "matches_source_revision": true
+    },
+    "runtime/include/forge/msvcrt_process.h": {
+      "sha256": "0f48e3d4ece53702e528b8f5204e2263f0b15e4c22e031ce9bc20d2b489737ad",
+      "bytes": 5751,
+      "matches_source_revision": true
+    },
+    "runtime/include/forge/process.h": {
+      "sha256": "af98dc08563f1ec4ee1822921cb150608471ac566e6fc395ce15791ff78e2c32",
+      "bytes": 13529,
+      "matches_source_revision": true
+    },
+    "runtime/include/forge/runtime.h": {
+      "sha256": "55ec57a82e7c2994019fe9d1ccc85278294c0e27b16a15362902e02897d5fb52",
+      "bytes": 19198,
+      "matches_source_revision": true
+    },
+    "runtime/include/forge/service_memory.h": {
+      "sha256": "ac03f079b8253bf0c8e146616a47b43641dac080176108c77c6660c5efd33384",
+      "bytes": 6831,
+      "matches_source_revision": true
+    },
+    "runtime/include/forge/service_signature.h": {
+      "sha256": "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1",
+      "bytes": 27012,
+      "matches_source_revision": true
+    },
+    "tests/differential/comparison.py": {
+      "sha256": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+      "bytes": 1512,
+      "matches_source_revision": true
+    },
+    "tests/differential/fixtures/arithmetic/sequence_observations.S": {
+      "sha256": "242da564dcd0ec385a0a63f5ce0d82e50d6dcb6615f979198c3999fc20f120ad",
+      "bytes": 7819,
+      "matches_source_revision": true
+    },
+    "tests/differential/manifests/arithmetic_sequence_alias.json": {
+      "sha256": "9991ed20bbebce6a35f6f496dca8104e942d0474fca08856f43a4edf379c0134",
+      "bytes": 1422,
+      "matches_source_revision": true
+    },
+    "tests/differential/manifests/arithmetic_sequence_carry_borrow.json": {
+      "sha256": "0a461b462e8d5c3088fe8735de77c9e937888056231b8199e6e312b901a56a74",
+      "bytes": 1351,
+      "matches_source_revision": true
+    },
+    "tests/differential/manifests/arithmetic_sequence_flag_preserve.json": {
+      "sha256": "d8333bde8b3421476c7d5a1a7297502660353e296806610a99c418040ae69f5c",
+      "bytes": 1603,
+      "matches_source_revision": true
+    },
+    "tests/differential/manifests/arithmetic_sequence_join.json": {
+      "sha256": "91e7342340a6ac6699f8a9c0b1b5a52babe449b92ad770600f0908db6e3d94fb",
+      "bytes": 1481,
+      "matches_source_revision": true
+    },
+    "tests/differential/manifests/arithmetic_sequence_shift.json": {
+      "sha256": "db6e0f981fd54445e473ff1952ae193d9cca4e8aa291d20fe86ab5f11ade47c3",
+      "bytes": 1437,
+      "matches_source_revision": true
+    },
+    "tests/differential/manifests/arithmetic_sequence_stack.json": {
+      "sha256": "4dd447d990ffb7e5f9e0e5d8fc9a588ff6ea2698a038684664050f2e66ddb1a6",
+      "bytes": 1510,
+      "matches_source_revision": true
+    },
+    "tests/differential/test_sequence_observations.py": {
+      "sha256": "26b416cd1d2bee825da107c9312794a3e56111b4eb2e65a90ebf0ee5230c9836",
+      "bytes": 25970,
+      "matches_source_revision": true
+    },
+    "tests/fixtures/provider_pair.py": {
+      "sha256": "eb73af667f86d37a5f7aa2a82c6964058f2cb725e197f7350968da516b1bbe3f",
+      "bytes": 24339,
+      "matches_source_revision": true
+    },
+    "tests/integration/pe_layout.py": {
+      "sha256": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+      "bytes": 4476,
+      "matches_source_revision": true
+    },
+    "tests/integration/unicorn_reference.py": {
+      "sha256": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845",
+      "bytes": 5760,
+      "matches_source_revision": true
+    },
+    "tests/support/native_harness.cpp": {
+      "sha256": "32ac376d26d6dbae28d7dbf7a2009cb69f0d93f2ebf223fe07308a4a297057e1",
+      "bytes": 754,
+      "matches_source_revision": true
+    }
+  },
+  "tools": {
+    "llvm-mc": {
+      "path": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-mc",
+      "sha256": "9abab613a9424c2f2e7ec64c48b4d051337bd232d6959bc9f71af3cf81b2627a",
+      "bytes": 57766840,
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n"
+    },
+    "lld-link": {
+      "path": "/workspace/scratch/bd13824c319e/llvm23/bin/lld-link",
+      "sha256": "6f4b80ec87e2f2aca80a90564b0cbff2e223ba95cba1c8a40f288ae4e74f6337",
+      "bytes": 213113960,
+      "version": "LLD 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\n"
+    },
+    "llvm-readobj": {
+      "path": "/workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+      "sha256": "cf0bcfc310992da94f3d64a50bf2587a10d3cee4bf1c349c084e9ab891a4755d",
+      "bytes": 13104584,
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n"
+    },
+    "unicorn": {
+      "version": "2.1.4",
+      "module": "/workspace/scratch/9d22a12b88c0/cpu3c-python/unicorn/__init__.py"
+    },
+    "opt": {
+      "path": "/workspace/scratch/bd13824c319e/llvm23/bin/opt",
+      "sha256": "ef6d08878c193f7599e7c253d9e436d8d315837d1687cd737e529c4c224f8f2d",
+      "bytes": 200036656,
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n"
+    },
+    "llc": {
+      "path": "/workspace/scratch/bd13824c319e/llvm23/bin/llc",
+      "sha256": "460af1df31022547712078fdb7a5c41020f0e8b825b7ed7084b6c7ac97af7f63",
+      "bytes": 191075792,
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n"
+    },
+    "clang++": {
+      "path": "/workspace/scratch/bd13824c319e/llvm23/bin/clang++",
+      "sha256": "2033aa32d783adec2a3d30a5d9229b60d9a7594ad73e19e87c3fd2b5ed21a9c2",
+      "bytes": 282474496,
+      "version": "clang version 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /workspace/scratch/bd13824c319e/llvm23/bin\n"
+    },
+    "lift_probe": {
+      "path": "/workspace/scratch/3ac7a7c284cc/forge/build/tmp/publication-producer/lift_probe",
+      "sha256": "d73cdbd49f219ccce3d2f6e64fee8014e9d119c5b1c555e6772dc381e0cc47f0",
+      "bytes": 32805816
+    }
+  },
+  "producer_build": {
+    "record": {
+      "sha256": "42deb940eca8608e962d1951bef89f73f943ab2d17156a73ba3b8b221ef19680",
+      "bytes": 30869,
+      "path": "producer-build-record.json"
+    },
+    "source_revision": "bd57698d0634b262f9fa3701ce8b83fed11ce99c",
+    "validation": "current-committed-inputs-and-artifacts-match"
+  },
+  "source_unchanged_during_capture": true,
+  "elapsed_seconds": 4.865673784002865,
+  "evidence_storage_bytes_without_report": 616583
+}
