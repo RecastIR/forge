@@ -1,0 +1,769 @@
+{
+  "applicability": null,
+  "historical_integrity": {
+    "api_provenance": {
+      "scope": "Original API declarations remain ledger-bound; raw API responses were not retained.",
+      "status": "historical-limitation"
+    },
+    "archive_verification": "Declared hosted metadata/digests only; archive bytes are not implicitly fetched or rehashed.",
+    "artifact": {
+      "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16121871218/zip",
+      "archive_sha256": "d725408ac49f9aff0a84ec701c133dd6d89b1f1085ae2f27cae694938cdf4888",
+      "created_at": "2026-12-08T00:43:22Z",
+      "digest": "sha256:d725408ac49f9aff0a84ec701c133dd6d89b1f1085ae2f27cae694938cdf4888",
+      "expired": false,
+      "expires_at": "2027-01-07T00:43:19Z",
+      "id": 16121871218,
+      "name": "compilation-scalability-native-177c453b4dca0a7f27564e66b593a573ac11a276-a1",
+      "size_in_bytes": 25412632,
+      "updated_at": "2026-12-08T00:43:22Z",
+      "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16121871218",
+      "workflow_run": {
+        "head_branch": "research/build-0-compilation-scalability",
+        "head_repository_id": 1454654117,
+        "head_sha": "177c453b4dca0a7f27564e66b593a573ac11a276",
+        "id": 47952198496,
+        "repository_id": 1454654117
+      }
+    },
+    "audited_baseline": "2f27727a35f56a1d9977e38c3af7a4a58bffe594",
+    "committed_producers_verified": 10,
+    "execution_ledger": {
+      "outcome": "completed-native-experiment-with-summary-validation-failure",
+      "reconciliation": {
+        "admission_failures": 10,
+        "attempted_cells": 188,
+        "calibration_cells": 24,
+        "calibration_successes": 24,
+        "expected_cells": 188,
+        "expected_workloads": 42,
+        "field_interpretations": [
+          "Expected workload/cell counts are absent from the original attempt records; inventory.py derives their identities and counts from the applicable hosted workflow and historical producer contract.",
+          "benchmark_cells counts retained compiler attempts, not successful compilations. These named completed matrices contain no input-build failures or unattempted cells.",
+          "benchmark_status_counts and reported_status_counts describe the original compiler outcomes. Neither establishes independent measurement integrity; validation failures remain failures.",
+          "Resource stops and admission failures have no separate original ledger fields; they are derived from the complete status map using the inventory owner's outcome classification.",
+          "The calibration string's leading successful/attempted counts are historical observations; independent calibration validation and its configured inventory must also pass.",
+          "live_observer_tests describes a separate workflow test step. Its success does not qualify the measurement observer receipts or override summary validation errors.",
+          "used_for_resource_models means inclusion in the canonical performance baseline. Separate scenario calculations for final observer qualification do not imply canonical inclusion.",
+          "native_environment is absent in this failed-repeat ledger entry. Its completed-native outcome supplies the native claim; retained manifest, completion, platform and architecture observations must agree.",
+          "Build, focused CTest and live observer test summaries are retained historical workflow observations. This offline measurement replay does not rerun those tests or reconstruct missing per-test logs from successful job metadata."
+        ],
+        "independently_validated_compilation_successes": 162,
+        "measurement_integrity": "failed",
+        "native_environment": true,
+        "outcome_counts": {
+          "admission_failure": 10,
+          "successful_compilation": 162,
+          "timeout": 16
+        },
+        "reported_status_counts": {
+          "passed": 162,
+          "timeout": 16,
+          "unsupported": 10
+        },
+        "reported_successful_native_cells": 162,
+        "resource_stop_cells": 16,
+        "status": "passed",
+        "used_for_canonical_resource_models": false
+      },
+      "run_id": 47952198496,
+      "status": "matched",
+      "used_for_resource_models": false
+    },
+    "limitations": [
+      "Calibration input/compiler/product hashes identify producer observations. Omitted binary bytes cannot be rehashed or checked as native executables by this offline verifier, and no translated executable is run.",
+      "Calibration ratios are descriptive observed median ratios; observer/polling overhead, scheduler noise, cache warming and small sample size remain. No overhead is subtracted from performance measurements.",
+      "Compiler counters, steady-clock durations and parent resource readings remain direct producer observations; retained evidence cannot independently count unretained IR/artifact bytes or reconstruct steady-clock boundaries.",
+      "Historical observer did not retain cleanup state scans or accepted-signal flags; absence of sampling errors is not an independently reconstructed teardown trace.",
+      "Process scans retain per-scan sums and per-process maxima, not every process row in every scan; the sums cannot be independently rebuilt from maxima. Non-atomic scans can miss short-lived processes and count shared pages repeatedly. Root wait4 CPU is not complete process-tree CPU.",
+      "This exact historical producer retained no cleanup state scans or signal-acceptance record; cleanup success and the cause of observer errors cannot be reconstructed beyond its receipt.",
+      "Unsampled cells retain RUSAGE_CHILDREN CPU deltas and cleanup error observations, but no process-group RSS scans, parent wait4 maximum or cleanup state/signal trace. None are inferred from profiled/sampled cells."
+    ],
+    "measurement_revision": "177c453b4dca0a7f27564e66b593a573ac11a276",
+    "producer_contract": {
+      "calibration": {
+        "committed_workflow_verified": true,
+        "repetitions": 3,
+        "sample_interval_seconds": 0.02,
+        "targets": [
+          1000,
+          10000
+        ],
+        "timeout_seconds": 60,
+        "workflow": ".github/workflows/compilation-scalability-native.yml",
+        "workflow_sha256": "07f9f266aa4f1be880b40844b0f50aefa50a3b5bee3becd70c7295b96da31d50"
+      },
+      "cleanup_required": false,
+      "committed_source_contract_verified": true,
+      "contract_id": "forge.compilation-observer.legacy",
+      "hosted_matrix": {
+        "committed_workflow_verified": true,
+        "external_source_revision": "0784374d561435f7c787a555aeab8ede699ed298",
+        "external_workloads": [
+          "musl-strcmp-source-O0",
+          "musl-strcmp-source-O2"
+        ],
+        "optimization_configurations": [
+          "O0",
+          "O2"
+        ],
+        "optimization_order": "O0,O2 on odd repetitions; O2,O0 on even repetitions",
+        "producer_defaults": {
+          "body": 0,
+          "data_bytes": 0,
+          "families": "independent,wide,deep,dense,large-body,branches,data,recursive",
+          "fanout": 0,
+          "functions": 0,
+          "interval": 0.02,
+          "mode": "native",
+          "repeat_max_target": 10000
+        },
+        "producer_sha256": {
+          "components.py": "1563844125a4ebb4b284def0f45c9ad2a0477195dc693002be37ea1c065dedba",
+          "run.py": "b85d86bd6219f60a6074e04602ad9a0d480fc76339ef7077b6bbe45dd4c57122",
+          "workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+        },
+        "workflow": ".github/workflows/compilation-scalability-native.yml",
+        "workflow_sha256": "07f9f266aa4f1be880b40844b0f50aefa50a3b5bee3becd70c7295b96da31d50",
+        "workflow_values": {
+          "inputs": "build/tmp/compilation-scalability-components/inputs.json",
+          "memory_limit_mib": 4096,
+          "repetitions": 3,
+          "sizes": "1000,3000,10000,100000,1000000",
+          "timeout": 30,
+          "total_seconds": 1200
+        }
+      },
+      "profile_contract": "forge.compilation-observations.build0",
+      "source_sha256": {
+        "cli/src/analysis_input.cpp": "b7d644d1a5b8c4e6c37d070b8d9c01c30a7e4d1f44f882830fc9ba19af74f7c1",
+        "cli/src/commands/lift.cpp": "db951216bced4affb689644ec6ceec2bb1833bb685a8f6fe694135e6c1adf5e5",
+        "cli/src/diagnostic.cpp": "cb3985c11ee937df42a3df552a39cb6c9f59f50a13af167a0182433ce4b11674",
+        "compiler/src/compilation_profile.cpp": "e151c29a85b23b065f131dd1519e1c419ba2d9f3c0f03cc0c0a873d1a68f060d",
+        "compiler/src/compilation_profile.h": "9ae803b344a07bac32cb36e5cda32912458c699ad62057f8ba509442958f83a2",
+        "compiler/src/diagnostics.def": "69277165e984ab2aa3c93d8a8e66e31be4abd957e68d4e1212ca44945b3f78df",
+        "compiler/src/lift/lift.cpp": "165d0afdf068bd47f784fda4c098bd5cd9be4270f90456eab45943e4a43be135",
+        "compiler/src/output/executable.cpp": "7f872b6f6a2ba41cc769715a0deae1ca0a485508d668e877a2b66ccd7af04470",
+        "compiler/src/output/publication.cpp": "6d72bce6df7aebcf307c493848aec9350af856f6c75065f11c22d2baeff0e735",
+        "tests/benchmarks/compilation/driver.cpp": "c65786b7fea3ce1e9361d22466264dadc43c5045089885c1447e6a614a7f214d"
+      }
+    },
+    "products_not_retained": [
+      "calibration-1000/input.exe",
+      "calibration-1000/repeat-01_profile-off_sampling-off/work/program",
+      "calibration-1000/repeat-01_profile-off_sampling-on/work/program",
+      "calibration-1000/repeat-01_profile-on_sampling-off/work/program",
+      "calibration-1000/repeat-01_profile-on_sampling-on/work/program",
+      "calibration-1000/repeat-02_profile-off_sampling-off/work/program",
+      "calibration-1000/repeat-02_profile-off_sampling-on/work/program",
+      "calibration-1000/repeat-02_profile-on_sampling-off/work/program",
+      "calibration-1000/repeat-02_profile-on_sampling-on/work/program",
+      "calibration-1000/repeat-03_profile-off_sampling-off/work/program",
+      "calibration-1000/repeat-03_profile-off_sampling-on/work/program",
+      "calibration-1000/repeat-03_profile-on_sampling-off/work/program",
+      "calibration-1000/repeat-03_profile-on_sampling-on/work/program",
+      "calibration-10000/input.exe",
+      "calibration-10000/repeat-01_profile-off_sampling-off/work/program",
+      "calibration-10000/repeat-01_profile-off_sampling-on/work/program",
+      "calibration-10000/repeat-01_profile-on_sampling-off/work/program",
+      "calibration-10000/repeat-01_profile-on_sampling-on/work/program",
+      "calibration-10000/repeat-02_profile-off_sampling-off/work/program",
+      "calibration-10000/repeat-02_profile-off_sampling-on/work/program",
+      "calibration-10000/repeat-02_profile-on_sampling-off/work/program",
+      "calibration-10000/repeat-02_profile-on_sampling-on/work/program",
+      "calibration-10000/repeat-03_profile-off_sampling-off/work/program",
+      "calibration-10000/repeat-03_profile-off_sampling-on/work/program",
+      "calibration-10000/repeat-03_profile-on_sampling-off/work/program",
+      "calibration-10000/repeat-03_profile-on_sampling-on/work/program",
+      "components/O0/entry.obj",
+      "components/O0/input.exe",
+      "components/O0/strcmp.obj",
+      "components/O2/entry.obj",
+      "components/O2/input.exe",
+      "components/O2/strcmp.obj",
+      "inputs/branches-1000/input.exe",
+      "inputs/branches-1000/input.obj",
+      "inputs/branches-1000/input.s",
+      "inputs/branches-10000/input.exe",
+      "inputs/branches-10000/input.obj",
+      "inputs/branches-10000/input.s",
+      "inputs/branches-100000/input.exe",
+      "inputs/branches-100000/input.obj",
+      "inputs/branches-100000/input.s",
+      "inputs/branches-1000000/input.exe",
+      "inputs/branches-1000000/input.obj",
+      "inputs/branches-1000000/input.s",
+      "inputs/branches-3000/input.exe",
+      "inputs/branches-3000/input.obj",
+      "inputs/branches-3000/input.s",
+      "inputs/data-1000/input.exe",
+      "inputs/data-1000/input.obj",
+      "inputs/data-1000/input.s",
+      "inputs/data-10000/input.exe",
+      "inputs/data-10000/input.obj",
+      "inputs/data-10000/input.s",
+      "inputs/data-100000/input.exe",
+      "inputs/data-100000/input.obj",
+      "inputs/data-100000/input.s",
+      "inputs/data-1000000/input.exe",
+      "inputs/data-1000000/input.obj",
+      "inputs/data-1000000/input.s",
+      "inputs/data-3000/input.exe",
+      "inputs/data-3000/input.obj",
+      "inputs/data-3000/input.s",
+      "inputs/deep-1000/input.exe",
+      "inputs/deep-1000/input.obj",
+      "inputs/deep-1000/input.s",
+      "inputs/deep-10000/input.exe",
+      "inputs/deep-10000/input.obj",
+      "inputs/deep-10000/input.s",
+      "inputs/deep-100000/input.exe",
+      "inputs/deep-100000/input.obj",
+      "inputs/deep-100000/input.s",
+      "inputs/deep-1000000/input.exe",
+      "inputs/deep-1000000/input.obj",
+      "inputs/deep-1000000/input.s",
+      "inputs/deep-3000/input.exe",
+      "inputs/deep-3000/input.obj",
+      "inputs/deep-3000/input.s",
+      "inputs/dense-1000/input.exe",
+      "inputs/dense-1000/input.obj",
+      "inputs/dense-1000/input.s",
+      "inputs/dense-10000/input.exe",
+      "inputs/dense-10000/input.obj",
+      "inputs/dense-10000/input.s",
+      "inputs/dense-100000/input.exe",
+      "inputs/dense-100000/input.obj",
+      "inputs/dense-100000/input.s",
+      "inputs/dense-1000000/input.exe",
+      "inputs/dense-1000000/input.obj",
+      "inputs/dense-1000000/input.s",
+      "inputs/dense-3000/input.exe",
+      "inputs/dense-3000/input.obj",
+      "inputs/dense-3000/input.s",
+      "inputs/independent-1000/input.exe",
+      "inputs/independent-1000/input.obj",
+      "inputs/independent-1000/input.s",
+      "inputs/independent-10000/input.exe",
+      "inputs/independent-10000/input.obj",
+      "inputs/independent-10000/input.s",
+      "inputs/independent-100000/input.exe",
+      "inputs/independent-100000/input.obj",
+      "inputs/independent-100000/input.s",
+      "inputs/independent-1000000/input.exe",
+      "inputs/independent-1000000/input.obj",
+      "inputs/independent-1000000/input.s",
+      "inputs/independent-3000/input.exe",
+      "inputs/independent-3000/input.obj",
+      "inputs/independent-3000/input.s",
+      "inputs/large-body-1000/input.exe",
+      "inputs/large-body-1000/input.obj",
+      "inputs/large-body-1000/input.s",
+      "inputs/large-body-10000/input.exe",
+      "inputs/large-body-10000/input.obj",
+      "inputs/large-body-10000/input.s",
+      "inputs/large-body-100000/input.exe",
+      "inputs/large-body-100000/input.obj",
+      "inputs/large-body-100000/input.s",
+      "inputs/large-body-1000000/input.exe",
+      "inputs/large-body-1000000/input.obj",
+      "inputs/large-body-1000000/input.s",
+      "inputs/large-body-3000/input.exe",
+      "inputs/large-body-3000/input.obj",
+      "inputs/large-body-3000/input.s",
+      "inputs/musl-strcmp-source-O0/input.exe",
+      "inputs/musl-strcmp-source-O2/input.exe",
+      "inputs/recursive-1000/input.exe",
+      "inputs/recursive-1000/input.obj",
+      "inputs/recursive-1000/input.s",
+      "inputs/recursive-10000/input.exe",
+      "inputs/recursive-10000/input.obj",
+      "inputs/recursive-10000/input.s",
+      "inputs/recursive-100000/input.exe",
+      "inputs/recursive-100000/input.obj",
+      "inputs/recursive-100000/input.s",
+      "inputs/recursive-1000000/input.exe",
+      "inputs/recursive-1000000/input.obj",
+      "inputs/recursive-1000000/input.s",
+      "inputs/recursive-3000/input.exe",
+      "inputs/recursive-3000/input.obj",
+      "inputs/recursive-3000/input.s",
+      "inputs/wide-1000/input.exe",
+      "inputs/wide-1000/input.obj",
+      "inputs/wide-1000/input.s",
+      "inputs/wide-10000/input.exe",
+      "inputs/wide-10000/input.obj",
+      "inputs/wide-10000/input.s",
+      "inputs/wide-100000/input.exe",
+      "inputs/wide-100000/input.obj",
+      "inputs/wide-100000/input.s",
+      "inputs/wide-1000000/input.exe",
+      "inputs/wide-1000000/input.obj",
+      "inputs/wide-1000000/input.s",
+      "inputs/wide-3000/input.exe",
+      "inputs/wide-3000/input.obj",
+      "inputs/wide-3000/input.s",
+      "runs/branches-1000-O0-r1/work/program",
+      "runs/branches-1000-O0-r2/work/program",
+      "runs/branches-1000-O0-r3/work/program",
+      "runs/branches-1000-O2-r1/work/program",
+      "runs/branches-1000-O2-r2/work/program",
+      "runs/branches-1000-O2-r3/work/program",
+      "runs/branches-10000-O0-r1/work/program",
+      "runs/branches-10000-O0-r2/work/program",
+      "runs/branches-10000-O0-r3/work/program",
+      "runs/branches-10000-O2-r1/work/program",
+      "runs/branches-10000-O2-r2/work/program",
+      "runs/branches-10000-O2-r3/work/program",
+      "runs/branches-3000-O0-r1/work/program",
+      "runs/branches-3000-O0-r2/work/program",
+      "runs/branches-3000-O0-r3/work/program",
+      "runs/branches-3000-O2-r1/work/program",
+      "runs/branches-3000-O2-r2/work/program",
+      "runs/branches-3000-O2-r3/work/program",
+      "runs/data-1000-O0-r1/work/program",
+      "runs/data-1000-O0-r2/work/program",
+      "runs/data-1000-O0-r3/work/program",
+      "runs/data-1000-O2-r1/work/program",
+      "runs/data-1000-O2-r2/work/program",
+      "runs/data-1000-O2-r3/work/program",
+      "runs/data-10000-O0-r1/work/program",
+      "runs/data-10000-O0-r2/work/program",
+      "runs/data-10000-O0-r3/work/program",
+      "runs/data-10000-O2-r1/work/program",
+      "runs/data-10000-O2-r2/work/program",
+      "runs/data-10000-O2-r3/work/program",
+      "runs/data-100000-O0-r1/work/program",
+      "runs/data-100000-O2-r1/work/program",
+      "runs/data-1000000-O0-r1/work/program",
+      "runs/data-1000000-O2-r1/work/program",
+      "runs/data-3000-O0-r1/work/program",
+      "runs/data-3000-O0-r2/work/program",
+      "runs/data-3000-O0-r3/work/program",
+      "runs/data-3000-O2-r1/work/program",
+      "runs/data-3000-O2-r2/work/program",
+      "runs/data-3000-O2-r3/work/program",
+      "runs/deep-1000-O0-r1/work/program",
+      "runs/deep-1000-O0-r2/work/program",
+      "runs/deep-1000-O0-r3/work/program",
+      "runs/deep-1000-O2-r1/work/program",
+      "runs/deep-1000-O2-r2/work/program",
+      "runs/deep-1000-O2-r3/work/program",
+      "runs/deep-10000-O0-r1/work/program",
+      "runs/deep-10000-O0-r2/work/program",
+      "runs/deep-10000-O0-r3/work/program",
+      "runs/deep-10000-O2-r1/work/program",
+      "runs/deep-10000-O2-r2/work/program",
+      "runs/deep-10000-O2-r3/work/program",
+      "runs/deep-100000-O0-r1/work/program",
+      "runs/deep-3000-O0-r1/work/program",
+      "runs/deep-3000-O0-r2/work/program",
+      "runs/deep-3000-O0-r3/work/program",
+      "runs/deep-3000-O2-r1/work/program",
+      "runs/deep-3000-O2-r2/work/program",
+      "runs/deep-3000-O2-r3/work/program",
+      "runs/dense-1000-O0-r1/work/program",
+      "runs/dense-1000-O0-r2/work/program",
+      "runs/dense-1000-O0-r3/work/program",
+      "runs/dense-1000-O2-r1/work/program",
+      "runs/dense-1000-O2-r2/work/program",
+      "runs/dense-1000-O2-r3/work/program",
+      "runs/dense-10000-O0-r1/work/program",
+      "runs/dense-10000-O0-r2/work/program",
+      "runs/dense-10000-O0-r3/work/program",
+      "runs/dense-3000-O0-r1/work/program",
+      "runs/dense-3000-O0-r2/work/program",
+      "runs/dense-3000-O0-r3/work/program",
+      "runs/dense-3000-O2-r1/work/program",
+      "runs/dense-3000-O2-r2/work/program",
+      "runs/dense-3000-O2-r3/work/program",
+      "runs/independent-1000-O0-r1/work/program",
+      "runs/independent-1000-O0-r2/work/program",
+      "runs/independent-1000-O0-r3/work/program",
+      "runs/independent-1000-O2-r1/work/program",
+      "runs/independent-1000-O2-r2/work/program",
+      "runs/independent-1000-O2-r3/work/program",
+      "runs/independent-10000-O0-r1/work/program",
+      "runs/independent-10000-O0-r2/work/program",
+      "runs/independent-10000-O0-r3/work/program",
+      "runs/independent-10000-O2-r1/work/program",
+      "runs/independent-10000-O2-r2/work/program",
+      "runs/independent-10000-O2-r3/work/program",
+      "runs/independent-100000-O0-r1/work/program",
+      "runs/independent-100000-O2-r1/work/program",
+      "runs/independent-1000000-O0-r1/work/program",
+      "runs/independent-1000000-O2-r1/work/program",
+      "runs/independent-3000-O0-r1/work/program",
+      "runs/independent-3000-O0-r2/work/program",
+      "runs/independent-3000-O0-r3/work/program",
+      "runs/independent-3000-O2-r1/work/program",
+      "runs/independent-3000-O2-r2/work/program",
+      "runs/independent-3000-O2-r3/work/program",
+      "runs/large-body-1000-O0-r1/work/program",
+      "runs/large-body-1000-O0-r2/work/program",
+      "runs/large-body-1000-O0-r3/work/program",
+      "runs/large-body-1000-O2-r1/work/program",
+      "runs/large-body-1000-O2-r2/work/program",
+      "runs/large-body-1000-O2-r3/work/program",
+      "runs/large-body-10000-O0-r1/work/program",
+      "runs/large-body-10000-O0-r2/work/program",
+      "runs/large-body-10000-O0-r3/work/program",
+      "runs/large-body-10000-O2-r1/work/program",
+      "runs/large-body-10000-O2-r2/work/program",
+      "runs/large-body-10000-O2-r3/work/program",
+      "runs/large-body-3000-O0-r1/work/program",
+      "runs/large-body-3000-O0-r2/work/program",
+      "runs/large-body-3000-O0-r3/work/program",
+      "runs/large-body-3000-O2-r1/work/program",
+      "runs/large-body-3000-O2-r2/work/program",
+      "runs/large-body-3000-O2-r3/work/program",
+      "runs/musl-strcmp-source-O0-O0-r1/work/program",
+      "runs/musl-strcmp-source-O0-O0-r2/work/program",
+      "runs/musl-strcmp-source-O0-O0-r3/work/program",
+      "runs/musl-strcmp-source-O0-O2-r1/work/program",
+      "runs/musl-strcmp-source-O0-O2-r2/work/program",
+      "runs/musl-strcmp-source-O0-O2-r3/work/program",
+      "runs/musl-strcmp-source-O2-O0-r1/work/program",
+      "runs/musl-strcmp-source-O2-O0-r2/work/program",
+      "runs/musl-strcmp-source-O2-O0-r3/work/program",
+      "runs/musl-strcmp-source-O2-O2-r1/work/program",
+      "runs/musl-strcmp-source-O2-O2-r2/work/program",
+      "runs/musl-strcmp-source-O2-O2-r3/work/program",
+      "runs/recursive-1000-O0-r1/work/program",
+      "runs/recursive-1000-O0-r2/work/program",
+      "runs/recursive-1000-O0-r3/work/program",
+      "runs/recursive-1000-O2-r1/work/program",
+      "runs/recursive-1000-O2-r2/work/program",
+      "runs/recursive-1000-O2-r3/work/program",
+      "runs/recursive-10000-O0-r1/work/program",
+      "runs/recursive-10000-O0-r2/work/program",
+      "runs/recursive-10000-O0-r3/work/program",
+      "runs/recursive-10000-O2-r1/work/program",
+      "runs/recursive-10000-O2-r2/work/program",
+      "runs/recursive-10000-O2-r3/work/program",
+      "runs/recursive-100000-O0-r1/work/program",
+      "runs/recursive-3000-O0-r1/work/program",
+      "runs/recursive-3000-O0-r2/work/program",
+      "runs/recursive-3000-O0-r3/work/program",
+      "runs/recursive-3000-O2-r1/work/program",
+      "runs/recursive-3000-O2-r2/work/program",
+      "runs/recursive-3000-O2-r3/work/program",
+      "runs/wide-1000-O0-r1/work/program",
+      "runs/wide-1000-O0-r2/work/program",
+      "runs/wide-1000-O0-r3/work/program",
+      "runs/wide-1000-O2-r1/work/program",
+      "runs/wide-1000-O2-r2/work/program",
+      "runs/wide-1000-O2-r3/work/program",
+      "runs/wide-10000-O0-r1/work/program",
+      "runs/wide-10000-O0-r2/work/program",
+      "runs/wide-10000-O0-r3/work/program",
+      "runs/wide-10000-O2-r2/work/program",
+      "runs/wide-100000-O0-r1/work/program",
+      "runs/wide-3000-O0-r1/work/program",
+      "runs/wide-3000-O0-r2/work/program",
+      "runs/wide-3000-O0-r3/work/program",
+      "runs/wide-3000-O2-r1/work/program",
+      "runs/wide-3000-O2-r2/work/program",
+      "runs/wide-3000-O2-r3/work/program"
+    ],
+    "reason": "measurement evidence failed validation: [{\"run\": \"recursive-100000-O2-r1\", \"error\": \"resource sampling: [Errno 3] No such process\"}]",
+    "retained_files_verified": 770,
+    "run": {
+      "attempt": 1,
+      "conclusion": "failure",
+      "head_sha": "177c453b4dca0a7f27564e66b593a573ac11a276",
+      "id": 47952198496,
+      "job_id": 147092886241,
+      "started_at": "2026-12-08T00:16:17Z",
+      "updated_at": "2026-12-08T00:43:29Z",
+      "url": "https://github.com/RecastIR/forge/actions/runs/47952198496",
+      "workflow": ".github/workflows/compilation-scalability-native.yml"
+    },
+    "scope": "Retained records are internally consistent and bound to their recorded Git revisions. This does not requalify a later implementation, execute binaries, authenticate remote API metadata, establish performance/corpus acceptance, or verify bytes of products/archives that are not retained.",
+    "status": "failed"
+  },
+  "history_verifier_sha256": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+  "measurement_outcomes": {
+    "calibration": {
+      "calibrations": [
+        {
+          "calibration": "calibration-1000",
+          "cells": 12,
+          "status": "passed",
+          "successful_cells": 12,
+          "summary": {
+            "configurations": {
+              "profile-off_sampling-off": {
+                "compiler_cpu_seconds": {
+                  "max": 0.586509,
+                  "median": 0.25249999999999995,
+                  "min": 0.21671700000000005
+                },
+                "complete": true,
+                "passed": 3,
+                "recorded": 3,
+                "requested": 3,
+                "wall_seconds": {
+                  "max": 1.09872529200004,
+                  "median": 0.33402108300003874,
+                  "min": 0.2550767499999438
+                }
+              },
+              "profile-off_sampling-on": {
+                "compiler_cpu_seconds": {
+                  "max": 0.224459,
+                  "median": 0.217033,
+                  "min": 0.187705
+                },
+                "complete": true,
+                "passed": 3,
+                "recorded": 3,
+                "requested": 3,
+                "wall_seconds": {
+                  "max": 0.2273254579999957,
+                  "median": 0.2184189580000293,
+                  "min": 0.1842578329999469
+                }
+              },
+              "profile-on_sampling-off": {
+                "compiler_cpu_seconds": {
+                  "max": 0.23339299999999996,
+                  "median": 0.1808959999999999,
+                  "min": 0.1732459999999998
+                },
+                "complete": true,
+                "passed": 3,
+                "recorded": 3,
+                "requested": 3,
+                "wall_seconds": {
+                  "max": 0.33856487499997456,
+                  "median": 0.2891642919998958,
+                  "min": 0.2524148749999995
+                }
+              },
+              "profile-on_sampling-on": {
+                "compiler_cpu_seconds": {
+                  "max": 0.35346599999999995,
+                  "median": 0.236796,
+                  "min": 0.184662
+                },
+                "complete": true,
+                "passed": 3,
+                "recorded": 3,
+                "requested": 3,
+                "wall_seconds": {
+                  "max": 0.411282124999957,
+                  "median": 0.26341424999998253,
+                  "min": 0.20135175000007166
+                }
+              }
+            },
+            "ratios": {
+              "combined_effect": {
+                "compiler_cpu_seconds_median_ratio": 0.9378059405940596,
+                "denominator": "profile-off_sampling-off",
+                "numerator": "profile-on_sampling-on",
+                "wall_seconds_median_ratio": 0.7886156395701285
+              },
+              "profile_effect_with_sampling": {
+                "compiler_cpu_seconds_median_ratio": 1.0910598849022959,
+                "denominator": "profile-off_sampling-on",
+                "numerator": "profile-on_sampling-on",
+                "wall_seconds_median_ratio": 1.2060045172450058
+              },
+              "profile_effect_without_sampling": {
+                "compiler_cpu_seconds_median_ratio": 0.7164198019801977,
+                "denominator": "profile-off_sampling-off",
+                "numerator": "profile-on_sampling-off",
+                "wall_seconds_median_ratio": 0.865706707501042
+              },
+              "sampling_effect_with_profile": {
+                "compiler_cpu_seconds_median_ratio": 1.3090173359278268,
+                "denominator": "profile-on_sampling-off",
+                "numerator": "profile-on_sampling-on",
+                "wall_seconds_median_ratio": 0.9109501321140906
+              },
+              "sampling_effect_without_profile": {
+                "compiler_cpu_seconds_median_ratio": 0.8595366336633665,
+                "denominator": "profile-off_sampling-off",
+                "numerator": "profile-off_sampling-on",
+                "wall_seconds_median_ratio": 0.6539076995927349
+              }
+            }
+          }
+        },
+        {
+          "calibration": "calibration-10000",
+          "cells": 12,
+          "status": "passed",
+          "successful_cells": 12,
+          "summary": {
+            "configurations": {
+              "profile-off_sampling-off": {
+                "compiler_cpu_seconds": {
+                  "max": 1.03871,
+                  "median": 0.9982659999999999,
+                  "min": 0.8897589999999997
+                },
+                "complete": true,
+                "passed": 3,
+                "recorded": 3,
+                "requested": 3,
+                "wall_seconds": {
+                  "max": 1.0570355419999942,
+                  "median": 1.0342743339999743,
+                  "min": 0.9826743339999666
+                }
+              },
+              "profile-off_sampling-on": {
+                "compiler_cpu_seconds": {
+                  "max": 1.445597,
+                  "median": 1.247014,
+                  "min": 1.021747
+                },
+                "complete": true,
+                "passed": 3,
+                "recorded": 3,
+                "requested": 3,
+                "wall_seconds": {
+                  "max": 1.6576133749999826,
+                  "median": 1.2782855410000593,
+                  "min": 1.0155147919999763
+                }
+              },
+              "profile-on_sampling-off": {
+                "compiler_cpu_seconds": {
+                  "max": 1.027171000000001,
+                  "median": 1.023889,
+                  "min": 0.8888139999999991
+                },
+                "complete": true,
+                "passed": 3,
+                "recorded": 3,
+                "requested": 3,
+                "wall_seconds": {
+                  "max": 1.1144786669999576,
+                  "median": 1.0368357090000018,
+                  "min": 0.9105315000000473
+                }
+              },
+              "profile-on_sampling-on": {
+                "compiler_cpu_seconds": {
+                  "max": 1.306972,
+                  "median": 1.2166080000000001,
+                  "min": 1.210127
+                },
+                "complete": true,
+                "passed": 3,
+                "recorded": 3,
+                "requested": 3,
+                "wall_seconds": {
+                  "max": 1.3012761659999796,
+                  "median": 1.2458220829998936,
+                  "min": 1.2158947919999719
+                }
+              }
+            },
+            "ratios": {
+              "combined_effect": {
+                "compiler_cpu_seconds_median_ratio": 1.2187212626694692,
+                "denominator": "profile-off_sampling-off",
+                "numerator": "profile-on_sampling-on",
+                "wall_seconds_median_ratio": 1.2045373669689503
+              },
+              "profile_effect_with_sampling": {
+                "compiler_cpu_seconds_median_ratio": 0.9756169537791878,
+                "denominator": "profile-off_sampling-on",
+                "numerator": "profile-on_sampling-on",
+                "wall_seconds_median_ratio": 0.9746039073752113
+              },
+              "profile_effect_without_sampling": {
+                "compiler_cpu_seconds_median_ratio": 1.0256675074579322,
+                "denominator": "profile-off_sampling-off",
+                "numerator": "profile-on_sampling-off",
+                "wall_seconds_median_ratio": 1.002476494790431
+              },
+              "sampling_effect_with_profile": {
+                "compiler_cpu_seconds_median_ratio": 1.1882225514679814,
+                "denominator": "profile-on_sampling-off",
+                "numerator": "profile-on_sampling-on",
+                "wall_seconds_median_ratio": 1.2015617056644907
+              },
+              "sampling_effect_without_profile": {
+                "compiler_cpu_seconds_median_ratio": 1.2491800782556957,
+                "denominator": "profile-off_sampling-off",
+                "numerator": "profile-off_sampling-on",
+                "wall_seconds_median_ratio": 1.2359250335995393
+              }
+            }
+          }
+        }
+      ],
+      "cells": 24,
+      "errors": [],
+      "limitations": [
+        "Calibration input/compiler/product hashes identify producer observations. Omitted binary bytes cannot be rehashed or checked as native executables by this offline verifier, and no translated executable is run.",
+        "Calibration ratios are descriptive observed median ratios; observer/polling overhead, scheduler noise, cache warming and small sample size remain. No overhead is subtracted from performance measurements.",
+        "Historical observer did not retain cleanup state scans or accepted-signal flags; absence of sampling errors is not an independently reconstructed teardown trace.",
+        "Unsampled cells retain RUSAGE_CHILDREN CPU deltas and cleanup error observations, but no process-group RSS scans, parent wait4 maximum or cleanup state/signal trace. None are inferred from profiled/sampled cells."
+      ],
+      "passed": true,
+      "successful_cells": 24
+    },
+    "experiment_inventory": {
+      "accounted_cells": 188,
+      "attempted_cells": 188,
+      "compilation_success": false,
+      "errors": [],
+      "expected_cells": 188,
+      "expected_workloads": 42,
+      "inventory_complete": true,
+      "limitations": [],
+      "matrix_complete": true,
+      "missing_cells": [],
+      "outcome_counts": {
+        "admission_failure": 10,
+        "successful_compilation": 162,
+        "timeout": 16
+      },
+      "schema": "forge.compilation-inventory.v1",
+      "unattempted_cells": [],
+      "workload_outcomes": []
+    },
+    "native_environment": true,
+    "qualification": {
+      "calibration_integrity": "passed",
+      "compilation_successes": 162,
+      "interpretation": "A complete matrix may contain admission failures and resource stops. Source provenance requires historical verification; native environment observations do not establish successful guest execution or application-scale performance.",
+      "inventory_complete": true,
+      "matrix_complete": true,
+      "measurement_integrity": "failed",
+      "native_environment": "recorded_native_darwin_arm64",
+      "performance_model_applicability": "withheld_due_to_evidence_validation_errors"
+    },
+    "scope": "Observed outcomes only. Passing historical integrity does not require successful native cells and does not establish performance or corpus acceptance.",
+    "status_counts": {
+      "passed": 162,
+      "timeout": 16,
+      "unsupported": 10
+    },
+    "successful_native_cells": 162,
+    "validation_errors": [
+      {
+        "error": "resource sampling: [Errno 3] No such process",
+        "run": "recursive-100000-O2-r1"
+      }
+    ]
+  },
+  "schema": "forge.compilation-capture-verification.v1",
+  "status": "failed",
+  "validation_producer_sha256": {
+    "contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+    "inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+    "summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+    "validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+    "validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+    "validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+    "verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9"
+  }
+}

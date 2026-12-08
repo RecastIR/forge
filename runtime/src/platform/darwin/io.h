@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../host/output.h"
+
 #include <cerrno>
 #include <cstddef>
 #include <cstdint>
@@ -7,7 +9,7 @@
 #include <span>
 
 namespace forge::runtime::darwin {
-    enum class StreamKind : uint8_t { RegularFile, TerminalOrNull, Pipe, Socket, OtherDevice };
+    using StreamKind = host::StreamKind;
 
     struct CaptureResult {
         enum class Status : uint8_t { Captured, Unavailable, ResourceExhausted, NativeFailure };

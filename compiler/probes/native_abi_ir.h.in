@@ -1,0 +1,5 @@
+#pragma once
+
+namespace forge::native_abi_observation {
+    inline constexpr char ir[] = R"FORGE_NATIVE_ABI(@FORGE_NATIVE_ABI_IR@)FORGE_NATIVE_ABI";
+}

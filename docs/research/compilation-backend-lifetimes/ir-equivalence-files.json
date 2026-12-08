@@ -1,0 +1,10 @@
+{
+  "archive": "ir-equivalence-22702b8.tar.xz",
+  "archive_bytes": 608424,
+  "archive_sha256": "e8a65625060846c68187dfa50653ce0423b7292500b518c7cb392cc6ba1356dc",
+  "complete": true,
+  "passed": true,
+  "raw_files_verified": 37,
+  "report": "ir-equivalence.json",
+  "report_sha256": "a0333fe2c9713d47b3ea792c5c3f6e721147ebbe68a2eea17603269a5d3c0f11"
+}

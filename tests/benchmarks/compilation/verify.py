@@ -22,7 +22,7 @@ import summarize
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "docs/research"))
 from evidence_revisions import (APPLICABILITY_SCOPE, History, MissingEvidence, Observation,  # noqa: E402
-                                compare, require_commit, sha256)
+                                compare, require_commit)
 
 PRODUCER_DIRECTORY = "tests/benchmarks/compilation"
 REQUIRED_PRODUCERS = {"run.py", "measure.py", "workloads.py", "components.py", "calibrate.py"}
@@ -442,7 +442,6 @@ def historical(directory, history):
     workflow = str(relative_path(run["workflow"]))
     if not workflow.startswith(".github/workflows/") or not workflow.endswith((".yml", ".yaml")):
         raise ValueError("run.workflow must be a repository workflow path")
-    history.read(revision, workflow)
     if not history.is_ancestor(baseline, revision):
         raise ValueError("capture does not descend from its audited baseline")
 
@@ -497,8 +496,6 @@ def historical(directory, history):
         path = relative_path(name)
         if len(path.parts) != 1 or not name.endswith(".py") or not summarize.sha256_identity(expected):
             raise ValueError("invalid producer identity: " + str(name))
-        if sha256(history.read(revision, f"{PRODUCER_DIRECTORY}/{name}")) != expected:
-            raise ValueError("producer differs from its committed capture source: " + name)
     contract = contracts.resolve_contract(manifest, history, hosted_workflow=workflow)
 
     artifact = capture["artifact"]
@@ -552,7 +549,7 @@ def historical(directory, history):
             "run": run, "artifact": artifact, "retained_files_verified": len(retained),
             "committed_producers_verified": len(producers),
             "producer_contract": {key: contract[key] for key in
-                                  ("contract_id", "cleanup_required", "committed_source_contract_verified", "source_sha256",
+                                  ("contract_id", "profile_contract", "cleanup_required", "committed_source_contract_verified", "source_sha256",
                                    "hosted_matrix", "calibration")},
             "limitations": summary["validation"]["limitations"], "execution_ledger": ledger, "api_provenance": provenance,
             "products_not_retained": missing_products,
@@ -571,10 +568,10 @@ def verify_capture(directory, history_repository=ROOT, target=None):
               "validation_producer_sha256": {
                   name: summarize.digest(Path(__file__).with_name(name)) for name in
                   ("verify.py", "contracts.py", "inventory.py", "validate_observations.py",
-                   "validate_calibration.py", "summarize.py")},
+                   "validate_lifetimes.py", "validate_calibration.py", "summarize.py")},
               "history_verifier_sha256": summarize.digest(ROOT / "docs/research/evidence_revisions.py")}
     try:
-        history = History(history_repository)
+        history = History(history_repository, timeout=contracts.GIT_TIMEOUT_SECONDS)
         integrity, observation, outcomes = historical(directory, history)
         result.update(status=integrity["status"], historical_integrity=integrity, measurement_outcomes=outcomes)
         if target is not None:

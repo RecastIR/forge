@@ -1,0 +1,42 @@
+[
+  {
+    "archive": "native-177c453-validation-failure.zip",
+    "archive_sha256": "cca012efa1ee4cbce5c3594a5da1857936c34276a8b2014a53631804d04eb8c9",
+    "calibration_cells": 24,
+    "expected_cells": 188,
+    "expected_workloads": 42,
+    "status": "failed",
+    "summary_sha256_excluding_validator_identity": "4f1c00a0d7d171c426bb3df37464618ead59af0c41d9b4a73c2bb200f93e5017",
+    "verification_sha256_excluding_validator_identity": "6f79e1fba81e551ea3b5becfc0455ea5aee7f00892cfcc4dc266d73f180710db"
+  },
+  {
+    "archive": "native-2eeb9eb-evidence.zip",
+    "archive_sha256": "4039ef4b01a4668e69ed7cd419e07113f436bb1c57a7b05e1b48ebfb4752eb0c",
+    "calibration_cells": 24,
+    "expected_cells": 188,
+    "expected_workloads": 42,
+    "status": "passed",
+    "summary_sha256_excluding_validator_identity": "6c39685d2a5a38510afb1ba69fdbc0c41692a001716356fc18537166fa08d597",
+    "verification_sha256_excluding_validator_identity": "93e3c6a3d1a4f2332087ac0fc5c22923f958953f0b035accdc2c87ceccaa9184"
+  },
+  {
+    "archive": "native-673631e-validation-failure.zip",
+    "archive_sha256": "95be54631502318add145989266f9cea708c5c66ad6da4c5a28abfb3e61b0ae1",
+    "calibration_cells": 24,
+    "expected_cells": 188,
+    "expected_workloads": 42,
+    "status": "failed",
+    "summary_sha256_excluding_validator_identity": "15319c4b0e73c4cf5fbbd562fe6fb83ae7b1ec9bc663e00b160db05011c8c92e",
+    "verification_sha256_excluding_validator_identity": "57ff4ac56196fa97e570e9bb0586af0a48d16523a618cd3c73d6627abb0fe6a3"
+  },
+  {
+    "archive": "native-a36f45f-observer-qualification.zip",
+    "archive_sha256": "7e0bdce7f847d1726c271fc779b7a65379d301b7a0f38dedad57791fd6193e89",
+    "calibration_cells": 24,
+    "expected_cells": 188,
+    "expected_workloads": 42,
+    "status": "passed",
+    "summary_sha256_excluding_validator_identity": "1fba08f477bfbae45b06607586fae10bf5e9c3c307ca0994f663e6c18c45ffb7",
+    "verification_sha256_excluding_validator_identity": "1c3f8d6790dd1782d320bad4d36afae3dd836131cb6a8d9eebde5651bc3f261a"
+  }
+]

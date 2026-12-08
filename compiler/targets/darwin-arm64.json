@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "profile": "darwin-arm64-v1",
+  "triple": "arm64-apple-macosx11.0.0",
+  "cpu": "generic",
+  "features": "",
+  "deployment": "11.0.0",
+  "abi": "darwin-arm64",
+  "object_format": "Mach-O",
+  "relocation": "pic",
+  "code_model": "small"
+}

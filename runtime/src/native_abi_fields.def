@@ -1,0 +1,120 @@
+/* Field inventory only. The target C compiler observes every size, alignment and
+ * offset from the public definitions; this file contains no native layout values. */
+FORGE_NATIVE_LAYOUT(forge_rt_memory_fault,
+    FORGE_NATIVE_FIELD(forge_rt_memory_fault, address),
+    FORGE_NATIVE_FIELD(forge_rt_memory_fault, access),
+    FORGE_NATIVE_FIELD(forge_rt_memory_fault, reason))
+FORGE_NATIVE_LAYOUT(forge_rt_image_region,
+    FORGE_NATIVE_FIELD(forge_rt_image_region, start),
+    FORGE_NATIVE_FIELD(forge_rt_image_region, size),
+    FORGE_NATIVE_FIELD(forge_rt_image_region, bytes),
+    FORGE_NATIVE_FIELD(forge_rt_image_region, permissions),
+    FORGE_NATIVE_FIELD(forge_rt_image_region, claim))
+FORGE_NATIVE_LAYOUT(forge_rt_image,
+    FORGE_NATIVE_FIELD(forge_rt_image, base),
+    FORGE_NATIVE_FIELD(forge_rt_image, size),
+    FORGE_NATIVE_FIELD(forge_rt_image, regions),
+    FORGE_NATIVE_FIELD(forge_rt_image, count))
+FORGE_NATIVE_LAYOUT(forge_rt_stack,
+    FORGE_NATIVE_FIELD(forge_rt_stack, base),
+    FORGE_NATIVE_FIELD(forge_rt_stack, size),
+    FORGE_NATIVE_FIELD(forge_rt_stack, bytes),
+    FORGE_NATIVE_FIELD(forge_rt_stack, marks),
+    FORGE_NATIVE_FIELD(forge_rt_stack, outerReturn))
+FORGE_NATIVE_LAYOUT(forge_rt_process_result,
+    FORGE_NATIVE_FIELD(forge_rt_process_result, kind),
+    FORGE_NATIVE_FIELD(forge_rt_process_result, status),
+    FORGE_NATIVE_FIELD(forge_rt_process_result, value),
+    FORGE_NATIVE_FIELD(forge_rt_process_result, memory),
+    FORGE_NATIVE_FIELD(forge_rt_process_result, fault))
+FORGE_NATIVE_LAYOUT(forge_rt_entry_inputs,
+    FORGE_NATIVE_FIELD(forge_rt_entry_inputs, rcx),
+    FORGE_NATIVE_FIELD(forge_rt_entry_inputs, rdx))
+FORGE_NATIVE_LAYOUT(forge_rt_execution,
+    FORGE_NATIVE_FIELD(forge_rt_execution, instance),
+    FORGE_NATIVE_FIELD(forge_rt_execution, thread),
+    FORGE_NATIVE_FIELD(forge_rt_execution, regions),
+    FORGE_NATIVE_FIELD(forge_rt_execution, stackBytes),
+    FORGE_NATIVE_FIELD(forge_rt_execution, stackMarks),
+    FORGE_NATIVE_FIELD(forge_rt_execution, rcx),
+    FORGE_NATIVE_FIELD(forge_rt_execution, rdx),
+    FORGE_NATIVE_FIELD(forge_rt_execution, result),
+    FORGE_NATIVE_FIELD(forge_rt_execution, registers),
+    FORGE_NATIVE_FIELD(forge_rt_execution, registerMarks),
+    FORGE_NATIVE_FIELD(forge_rt_execution, flags),
+    FORGE_NATIVE_FIELD(forge_rt_execution, directionFlag))
+FORGE_NATIVE_LAYOUT(forge_rt_fragment,
+    FORGE_NATIVE_FIELD(forge_rt_fragment, offset),
+    FORGE_NATIVE_FIELD(forge_rt_fragment, size),
+    FORGE_NATIVE_FIELD(forge_rt_fragment, bytes))
+FORGE_NATIVE_LAYOUT(forge_rt_backing,
+    FORGE_NATIVE_FIELD(forge_rt_backing, size),
+    FORGE_NATIVE_FIELD(forge_rt_backing, immutableBytes),
+    FORGE_NATIVE_FIELD(forge_rt_backing, fragments),
+    FORGE_NATIVE_FIELD(forge_rt_backing, fragmentCount))
+FORGE_NATIVE_LAYOUT(forge_rt_region_template,
+    FORGE_NATIVE_FIELD(forge_rt_region_template, start),
+    FORGE_NATIVE_FIELD(forge_rt_region_template, size),
+    FORGE_NATIVE_FIELD(forge_rt_region_template, backing),
+    FORGE_NATIVE_FIELD(forge_rt_region_template, offset),
+    FORGE_NATIVE_FIELD(forge_rt_region_template, permissions))
+FORGE_NATIVE_LAYOUT(forge_rt_import,
+    FORGE_NATIVE_FIELD(forge_rt_import, dll),
+    FORGE_NATIVE_FIELD(forge_rt_import, name))
+FORGE_NATIVE_LAYOUT(forge_rt_artifact,
+    FORGE_NATIVE_FIELD(forge_rt_artifact, version),
+    FORGE_NATIVE_FIELD(forge_rt_artifact, base),
+    FORGE_NATIVE_FIELD(forge_rt_artifact, size),
+    FORGE_NATIVE_FIELD(forge_rt_artifact, entryRva),
+    FORGE_NATIVE_FIELD(forge_rt_artifact, peEntryRva),
+    FORGE_NATIVE_FIELD(forge_rt_artifact, backings),
+    FORGE_NATIVE_FIELD(forge_rt_artifact, backingCount),
+    FORGE_NATIVE_FIELD(forge_rt_artifact, regions),
+    FORGE_NATIVE_FIELD(forge_rt_artifact, regionCount),
+    FORGE_NATIVE_FIELD(forge_rt_artifact, imports),
+    FORGE_NATIVE_FIELD(forge_rt_artifact, importCount),
+    FORGE_NATIVE_FIELD(forge_rt_artifact, entry))
+FORGE_NATIVE_LAYOUT(forge_rt_named_artifact,
+    FORGE_NATIVE_FIELD(forge_rt_named_artifact, artifact),
+    FORGE_NATIVE_FIELD(forge_rt_named_artifact, executableName))
+FORGE_NATIVE_LAYOUT(forge_rt_data_import,
+    FORGE_NATIVE_FIELD(forge_rt_data_import, slotRva),
+    FORGE_NATIVE_FIELD(forge_rt_data_import, kind))
+FORGE_NATIVE_LAYOUT(forge_rt_crt_artifact,
+    FORGE_NATIVE_FIELD(forge_rt_crt_artifact, named),
+    FORGE_NATIVE_FIELD(forge_rt_crt_artifact, dataImports),
+    FORGE_NATIVE_FIELD(forge_rt_crt_artifact, dataImportCount))
+FORGE_NATIVE_LAYOUT(forge_rt_function_import,
+    FORGE_NATIVE_FIELD(forge_rt_function_import, slotRva),
+    FORGE_NATIVE_FIELD(forge_rt_function_import, target))
+FORGE_NATIVE_LAYOUT(forge_rt_function_import_artifact,
+    FORGE_NATIVE_FIELD(forge_rt_function_import_artifact, crt),
+    FORGE_NATIVE_FIELD(forge_rt_function_import_artifact, functionImports),
+    FORGE_NATIVE_FIELD(forge_rt_function_import_artifact, functionImportCount))
+FORGE_NATIVE_LAYOUT(forge_rt_pe_artifact,
+    FORGE_NATIVE_FIELD(forge_rt_pe_artifact, functions),
+    FORGE_NATIVE_FIELD(forge_rt_pe_artifact, subsystem))
+FORGE_NATIVE_LAYOUT(forge_rt_section_protection,
+    FORGE_NATIVE_FIELD(forge_rt_section_protection, rva),
+    FORGE_NATIVE_FIELD(forge_rt_section_protection, size),
+    FORGE_NATIVE_FIELD(forge_rt_section_protection, attributes))
+FORGE_NATIVE_LAYOUT(forge_rt_protection_artifact,
+    FORGE_NATIVE_FIELD(forge_rt_protection_artifact, pe),
+    FORGE_NATIVE_FIELD(forge_rt_protection_artifact, sections),
+    FORGE_NATIVE_FIELD(forge_rt_protection_artifact, sectionCount))
+FORGE_NATIVE_LAYOUT(forge_rt_query_header_artifact,
+    FORGE_NATIVE_FIELD(forge_rt_query_header_artifact, protection),
+    FORGE_NATIVE_FIELD(forge_rt_query_header_artifact, sizeOfHeaders))
+FORGE_NATIVE_LAYOUT(forge_rt_loader_pages,
+    FORGE_NATIVE_FIELD(forge_rt_loader_pages, firstRva),
+    FORGE_NATIVE_FIELD(forge_rt_loader_pages, lastRva))
+FORGE_NATIVE_LAYOUT(forge_rt_loader_pages_artifact,
+    FORGE_NATIVE_FIELD(forge_rt_loader_pages_artifact, header),
+    FORGE_NATIVE_FIELD(forge_rt_loader_pages_artifact, pages),
+    FORGE_NATIVE_FIELD(forge_rt_loader_pages_artifact, pageRunCount))
+FORGE_NATIVE_LAYOUT(forge_rt_process_startup,
+    FORGE_NATIVE_FIELD(forge_rt_process_startup, executablePath),
+    FORGE_NATIVE_FIELD(forge_rt_process_startup, argumentCount),
+    FORGE_NATIVE_FIELD(forge_rt_process_startup, arguments),
+    FORGE_NATIVE_FIELD(forge_rt_process_startup, environmentCount),
+    FORGE_NATIVE_FIELD(forge_rt_process_startup, environment))

@@ -393,7 +393,7 @@ class RepositoryContractTests(unittest.TestCase):
         cases, metadata = evidence.load_catalog()
         result = q.evaluate(q.read_json(q.ASSOCIATIONS), cases, evidence.CONFIGURATIONS, q.read_json(q.BASELINE))
         self.assertEqual(metadata["pilot"]["status"], "not-run")
-        self.assertEqual(len(result["forms"]), 15)
+        self.assertEqual(len(result["forms"]), 21)
         self.assertFalse(any(form["status"] == "qualified" for form in result["forms"]))
         self.assertEqual(set(name for name in cases if name.startswith("cpu3a/")),
                          {"cpu3a/" + name for name in evidence.PILOT_OBSERVATIONS})
@@ -412,6 +412,22 @@ class RepositoryContractTests(unittest.TestCase):
         shr = next(form for form in document["forms"] if form["id"] == "x86-64.shr.r32-cl.leaf")
         for name in ("shr32.af", "shr32.of"):
             self.assertEqual(next(row for row in shr["obligations"] if row["id"] == name)["classification"], "unresolved")
+
+    def test_sequence_claims_keep_every_required_target_and_reference_configuration(self):
+        document = q.read_json(q.ASSOCIATIONS)
+        sequences = [form for form in document["forms"]
+                     if form["id"].startswith("x86-64.sequence.differential-sequence-")]
+        self.assertEqual(len(sequences), 6)
+        required = {f"differential-{build}-{variant}" for build in ("debug", "release")
+                    for variant in ("baseline", "o2", "wine")}
+        for form in sequences:
+            with self.subTest(form=form["id"]):
+                self.assertEqual(form["kind"], "sequence")
+                effects = [row for row in form["obligations"] if row["classification"] == "required"]
+                self.assertEqual(len(effects), 4)
+                self.assertTrue(all(set(row["required_configurations"]) == required for row in effects))
+                self.assertTrue(all(row["required"] and set(row["configurations"]) == required
+                                    for row in form["associations"]))
 
     def test_review_base_reads_committed_baseline_and_rejects_missing_history(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -571,6 +587,21 @@ class ObservationContractTests(unittest.TestCase):
         report = self.evaluate()
         self.assertEqual(self.form(report)["status"], "stale")
         self.assertIn("source:" + self.ASSEMBLY, self.changed(report))
+
+    def test_sequence_projection_change_is_stale_even_with_fresh_matching_results(self):
+        source = "tests/differential/fixtures/arithmetic/sequence_observations.S"
+        self.mutate(source, ".macro sequence_six_flags\n    seto %al",
+                    ".macro sequence_six_flags\n    movb $0, %al")
+        report = self.evaluate()
+        sequences = [row for row in report["forms"]
+                     if row["id"].startswith("x86-64.sequence.differential-sequence-")]
+        self.assertEqual(len(sequences), 6)
+        for form in sequences:
+            self.assertEqual(form["status"], "stale")
+            outcomes = form["associations"][0]["outcomes"].values()
+            self.assertTrue(all(row["execution_status"] == "passed" for row in outcomes))
+        self.assertIn("source:" + source, self.changed(report))
+        self.assertEqual(self.form(report)["status"], "qualified")
 
     def test_case_manifest_and_input_changes_are_named(self):
         self.edit_json("tests/differential/manifests/arithmetic_flag_add.json",

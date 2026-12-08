@@ -1,0 +1,845 @@
+{
+  "artifact_downloads": {
+    "performed": [],
+    "reason": "No new native timing, producer or inventory artifact existed. Existing prerequisite artifacts are recorded by metadata. The original failed sanitizer ZIP remains at its existing path and is not duplicated."
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16202351277/zip",
+        "created_at": "2026-12-08T18:52:55Z",
+        "digest": "sha256:76d9be0dab5217da4e6b99591ee540d6eed109f143cc3ecd8fb372bbdcb3a7d3",
+        "expired": false,
+        "expires_at": "2026-12-15T18:52:53Z",
+        "id": 16202351277,
+        "name": "windows-x64-inputs",
+        "node_id": "MDg6QXJ0aWZhY3QxNjIwMjM1MTI3Nw==",
+        "size_in_bytes": 16116709,
+        "updated_at": "2026-12-08T18:52:55Z",
+        "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16202351277",
+        "workflow_run": {
+          "head_branch": "fix/build-0c-validation-budgets",
+          "head_repository_id": 1454654117,
+          "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+          "id": 48134620428,
+          "repository_id": 1454654117
+        }
+      },
+      {
+        "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16201736259/zip",
+        "created_at": "2026-12-08T18:49:56Z",
+        "digest": "sha256:9c6dd43db4a5f1a12581d72f173731d54b8532e390c7fd281ebf4c83ea0c5e6d",
+        "expired": false,
+        "expires_at": "2026-12-15T18:49:55Z",
+        "id": 16201736259,
+        "name": "quality-diagnostics-linux",
+        "node_id": "MDg6QXJ0aWZhY3QxNjIwMTczNjI1OQ==",
+        "size_in_bytes": 302,
+        "updated_at": "2026-12-08T18:49:56Z",
+        "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16201736259",
+        "workflow_run": {
+          "head_branch": "fix/build-0c-validation-budgets",
+          "head_repository_id": 1454654117,
+          "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+          "id": 48134620428,
+          "repository_id": 1454654117
+        }
+      },
+      {
+        "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16201402791/zip",
+        "created_at": "2026-12-08T18:49:15Z",
+        "digest": "sha256:02dca7cc5e80978de767a9c9e5ad0ab1dbef33fb468dbbdcceb031fff9e9c56f",
+        "expired": false,
+        "expires_at": "2027-03-08T18:48:34Z",
+        "id": 16201402791,
+        "name": "matherr-reference-a1",
+        "node_id": "MDg6QXJ0aWZhY3QxNjIwMTQwMjc5MQ==",
+        "size_in_bytes": 7854,
+        "updated_at": "2026-12-08T18:49:15Z",
+        "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16201402791",
+        "workflow_run": {
+          "head_branch": "fix/build-0c-validation-budgets",
+          "head_repository_id": 1454654117,
+          "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+          "id": 48134620428,
+          "repository_id": 1454654117
+        }
+      },
+      {
+        "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16201383693/zip",
+        "created_at": "2026-12-08T18:52:52Z",
+        "digest": "sha256:d4cae2c85499e486c7f92540a7b7fbace707b064a2525ba39ceb4efbe67251b0",
+        "expired": false,
+        "expires_at": "2026-12-15T18:52:51Z",
+        "id": 16201383693,
+        "name": "amsg-observer",
+        "node_id": "MDg6QXJ0aWZhY3QxNjIwMTM4MzY5Mw==",
+        "size_in_bytes": 106954,
+        "updated_at": "2026-12-08T18:52:52Z",
+        "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16201383693",
+        "workflow_run": {
+          "head_branch": "fix/build-0c-validation-budgets",
+          "head_repository_id": 1454654117,
+          "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+          "id": 48134620428,
+          "repository_id": 1454654117
+        }
+      },
+      {
+        "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16200923646/zip",
+        "created_at": "2026-12-08T18:49:11Z",
+        "digest": "sha256:b44f6929d2bd032152ec5f9369e4119b2f04116f78991fa0b31170efdb99802e",
+        "expired": false,
+        "expires_at": "2027-03-08T18:48:34Z",
+        "id": 16200923646,
+        "name": "dynamic-tls-windows-a1",
+        "node_id": "MDg6QXJ0aWZhY3QxNjIwMDkyMzY0Ng==",
+        "size_in_bytes": 19707,
+        "updated_at": "2026-12-08T18:49:11Z",
+        "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16200923646",
+        "workflow_run": {
+          "head_branch": "fix/build-0c-validation-budgets",
+          "head_repository_id": 1454654117,
+          "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+          "id": 48134620428,
+          "repository_id": 1454654117
+        }
+      },
+      {
+        "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199914171/zip",
+        "created_at": "2026-12-08T18:49:10Z",
+        "digest": "sha256:fa7bd68a5cb343da2497b7dc768b5d6519d6daa6d72071e884e0c7d4ba73416a",
+        "expired": false,
+        "expires_at": "2027-03-08T18:48:34Z",
+        "id": 16199914171,
+        "name": "critical-section-windows-a1",
+        "node_id": "MDg6QXJ0aWZhY3QxNjE5OTkxNDE3MQ==",
+        "size_in_bytes": 7023,
+        "updated_at": "2026-12-08T18:49:10Z",
+        "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199914171",
+        "workflow_run": {
+          "head_branch": "fix/build-0c-validation-budgets",
+          "head_repository_id": 1454654117,
+          "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+          "id": 48134620428,
+          "repository_id": 1454654117
+        }
+      },
+      {
+        "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199793525/zip",
+        "created_at": "2026-12-08T18:50:13Z",
+        "digest": "sha256:0e4b0d89d540643382944787a88ee596d098e27760fd83238b2e4b3cb102750c",
+        "expired": false,
+        "expires_at": "2027-03-08T18:48:34Z",
+        "id": 16199793525,
+        "name": "dynamic-tls-wine-a1",
+        "node_id": "MDg6QXJ0aWZhY3QxNjE5OTc5MzUyNQ==",
+        "size_in_bytes": 12043,
+        "updated_at": "2026-12-08T18:50:13Z",
+        "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16199793525",
+        "workflow_run": {
+          "head_branch": "fix/build-0c-validation-budgets",
+          "head_repository_id": 1454654117,
+          "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+          "id": 48134620428,
+          "repository_id": 1454654117
+        }
+      },
+      {
+        "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198979763/zip",
+        "created_at": "2026-12-08T18:50:16Z",
+        "digest": "sha256:f5094e9bc85dedc3ca8218f01cc3b3e49f758f28e212582c19cdbe699878537b",
+        "expired": false,
+        "expires_at": "2027-03-08T18:48:34Z",
+        "id": 16198979763,
+        "name": "critical-section-wine-a1",
+        "node_id": "MDg6QXJ0aWZhY3QxNjE5ODk3OTc2Mw==",
+        "size_in_bytes": 945,
+        "updated_at": "2026-12-08T18:50:16Z",
+        "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16198979763",
+        "workflow_run": {
+          "head_branch": "fix/build-0c-validation-budgets",
+          "head_repository_id": 1454654117,
+          "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+          "id": 48134620428,
+          "repository_id": 1454654117
+        }
+      }
+    ],
+    "total_count": 8
+  },
+  "historical_preservation": {
+    "evidence_commit": "d721732977016123657e3d8453f1a84e40fee97c",
+    "first_failed_attempt": "docs/research/compilation-validation/hosted-first-attempt.json",
+    "first_failed_attempt_file_sha256": "3a93613996b71eb3ec137bdad5b43710dc544907fe52a870d875baad95bcf02e",
+    "first_failed_bundle": "docs/research/compilation-validation/hosted-first-sanitize-timings.zip",
+    "first_failed_bundle_file_sha256": "3ea5b69439327f25cea9de5e16d52841ce3cd1bfc35ae8c99f8c3b7376ddbe39",
+    "first_failed_final_status": "docs/research/compilation-validation/hosted-first-final-status.json",
+    "first_failed_final_status_file_sha256": "74d75fedb28d51f80d9fd28c8ffcb0c1508868d305d5625e4865926399d531a4",
+    "historical_outcomes_reinterpreted": false,
+    "prior_allocation_checkpoint": "docs/research/compilation-validation/hosted-alias-allocation-checkpoint.json",
+    "prior_allocation_checkpoint_file_sha256": "3fa28f811c985ead6ded06d5122a31d0458c8b731b36a4de39f2b9b0d39c5066",
+    "prior_checkpoint_sha256": "3fa28f811c985ead6ded06d5122a31d0458c8b731b36a4de39f2b9b0d39c5066"
+  },
+  "job_list_total_count": 15,
+  "jobs": [
+    {
+      "completed_at": "2026-12-08T18:49:00Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719827724",
+      "id": 147719827724,
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "name": "runners",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000005203,
+      "runner_name": "GitHub Actions 1000005203",
+      "started_at": "2026-12-08T18:48:55Z",
+      "status": "completed",
+      "step_count": 5
+    },
+    {
+      "completed_at": "2026-12-08T18:49:59Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828357",
+      "id": 147719828357,
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "name": "quality-linux",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000005204,
+      "runner_name": "GitHub Actions 1000005204",
+      "started_at": "2026-12-08T18:48:55Z",
+      "status": "completed",
+      "step_count": 15,
+      "steps": [
+        {
+          "completed_at": "2026-12-08T18:48:57Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-08T18:48:56Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:00Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v6",
+          "number": 2,
+          "started_at": "2026-12-08T18:48:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:07Z",
+          "conclusion": "success",
+          "name": "Validate instruction qualification associations",
+          "number": 3,
+          "started_at": "2026-12-08T18:49:00Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:12Z",
+          "conclusion": "success",
+          "name": "Verify retained BUILD compilation evidence",
+          "number": 4,
+          "started_at": "2026-12-08T18:49:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:51Z",
+          "conclusion": "success",
+          "name": "Run ./.github/actions/llvm",
+          "number": 5,
+          "started_at": "2026-12-08T18:49:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:55Z",
+          "conclusion": "success",
+          "name": "Check whole-tree formatting",
+          "number": 6,
+          "started_at": "2026-12-08T18:49:51Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:55Z",
+          "conclusion": "success",
+          "name": "Determine whether Linux owns static analysis",
+          "number": 7,
+          "started_at": "2026-12-08T18:49:55Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:55Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-python@v5",
+          "number": 8,
+          "started_at": "2026-12-08T18:49:55Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:55Z",
+          "conclusion": "skipped",
+          "name": "Provision Linux lint dependencies",
+          "number": 9,
+          "started_at": "2026-12-08T18:49:55Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:55Z",
+          "conclusion": "skipped",
+          "name": "Analyze Linux-owned sources",
+          "number": 10,
+          "started_at": "2026-12-08T18:49:55Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:55Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 11,
+          "started_at": "2026-12-08T18:49:55Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:56Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 12,
+          "started_at": "2026-12-08T18:49:55Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:56Z",
+          "conclusion": "success",
+          "name": "Post Run ./.github/actions/llvm",
+          "number": 23,
+          "started_at": "2026-12-08T18:49:56Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:56Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v6",
+          "number": 24,
+          "started_at": "2026-12-08T18:49:56Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-08T18:49:56Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 25,
+          "started_at": "2026-12-08T18:49:56Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-08T18:53:00Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828385",
+      "id": 147719828385,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "windows-fixtures",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000005208,
+      "runner_name": "GitHub Actions 1000005208",
+      "started_at": "2026-12-08T18:48:53Z",
+      "status": "completed",
+      "step_count": 11
+    },
+    {
+      "completed_at": "2026-12-08T18:49:15Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828414",
+      "id": 147719828414,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "dynamic-tls-windows",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000005205,
+      "runner_name": "GitHub Actions 1000005205",
+      "started_at": "2026-12-08T18:48:52Z",
+      "status": "completed",
+      "step_count": 8
+    },
+    {
+      "completed_at": "2026-12-08T18:49:18Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828436",
+      "id": 147719828436,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "matherr-windows",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000005207,
+      "runner_name": "GitHub Actions 1000005207",
+      "started_at": "2026-12-08T18:48:52Z",
+      "status": "completed",
+      "step_count": 8
+    },
+    {
+      "completed_at": "2026-12-08T18:49:13Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:48:51Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828520",
+      "id": 147719828520,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "critical-section-windows",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000005206,
+      "runner_name": "GitHub Actions 1000005206",
+      "started_at": "2026-12-08T18:48:52Z",
+      "status": "completed",
+      "step_count": 8
+    },
+    {
+      "completed_at": "2026-12-08T18:50:19Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:49:14Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147720095867",
+      "id": 147720095867,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "critical-section-wine",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000005209,
+      "runner_name": "GitHub Actions 1000005209",
+      "started_at": "2026-12-08T18:49:15Z",
+      "status": "completed",
+      "step_count": 8
+    },
+    {
+      "completed_at": "2026-12-08T18:50:18Z",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:49:16Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147720118233",
+      "id": 147720118233,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "dynamic-tls-wine",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000005210,
+      "runner_name": "GitHub Actions 1000005210",
+      "started_at": "2026-12-08T18:49:18Z",
+      "status": "completed",
+      "step_count": 8
+    },
+    {
+      "completed_at": "2026-12-08T20:23:08Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-08T18:49:59Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147720622644",
+      "id": 147720622644,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-presets",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": 0,
+      "runner_group_name": "",
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-08T18:49:59Z",
+      "status": "completed",
+      "step_count": 0,
+      "steps": []
+    },
+    {
+      "completed_at": null,
+      "conclusion": null,
+      "created_at": "2026-12-08T18:53:00Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147722698920",
+      "id": 147722698920,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-sanitize",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": 0,
+      "runner_group_name": "",
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-08T18:53:00Z",
+      "status": "queued",
+      "step_count": 0,
+      "steps": []
+    },
+    {
+      "completed_at": "2026-12-08T20:26:08Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-08T18:53:00Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147722698944",
+      "id": 147722698944,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-dev",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": 0,
+      "runner_group_name": "",
+      "runner_id": 0,
+      "runner_name": "",
+      "started_at": "2026-12-08T18:53:00Z",
+      "status": "completed",
+      "step_count": 0,
+      "steps": []
+    },
+    {
+      "completed_at": "2026-12-08T20:26:08Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-08T20:26:08Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147787336315",
+      "id": 147787336315,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "windows-integer-reference",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": null,
+      "runner_group_name": null,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-08T20:26:08Z",
+      "status": "completed",
+      "step_count": 0
+    },
+    {
+      "completed_at": "2026-12-08T20:26:08Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-08T20:26:08Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147787336361",
+      "id": 147787336361,
+      "labels": [
+        "windows-2022"
+      ],
+      "name": "legacy-windows-capture",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": null,
+      "runner_group_name": null,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-08T20:26:08Z",
+      "status": "completed",
+      "step_count": 0
+    },
+    {
+      "completed_at": "2026-12-08T20:26:08Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-08T20:26:08Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147787336660",
+      "id": 147787336660,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "windows-executable-reference",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": null,
+      "runner_group_name": null,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-08T20:26:08Z",
+      "status": "completed",
+      "step_count": 0
+    },
+    {
+      "completed_at": "2026-12-08T20:26:08Z",
+      "conclusion": "skipped",
+      "created_at": "2026-12-08T20:26:08Z",
+      "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147787336772",
+      "id": 147787336772,
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "name": "wine-query-capture",
+      "run_attempt": 1,
+      "run_id": 48134620428,
+      "runner_group_id": null,
+      "runner_group_name": null,
+      "runner_id": null,
+      "runner_name": null,
+      "started_at": "2026-12-08T20:26:08Z",
+      "status": "completed",
+      "step_count": 0
+    }
+  ],
+  "limitations": [
+    "Cancellation cause is not established by job metadata; no user/agent/API cancellation is attributed from these observations.",
+    "No runner, executed step, native duration, test count, producer or inventory exists for the three macOS jobs in this snapshot.",
+    "Queued or cancelled native jobs do not constitute passing native qualification.",
+    "Linux historical replay is distinct from compilation_scalability_summary CTest and supplies no native watchdog margin.",
+    "The first failed native observation remains failed; old measurements do not establish the BUILD.0c.1 cleanup contract."
+  ],
+  "linux": {
+    "checkout_commit": "6de38146213b2d91a89236c2bf488d6367707ef6",
+    "checkout_parents": [
+      "f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+      "98458fa2c43e904f24eff8f9e3b9e553714c6fe0"
+    ],
+    "checkout_tree": "404111dbebf71ecc9f5b84df795b304506fb7072",
+    "conclusion": "success",
+    "decoded_log_note": "The retained JSON log stores text_lines whose concatenated UTF-8 encoding exactly reproduces the decoded GitHub app log. The decoded digest applies to these reconstructed bytes, not to the JSON container or a GitHub binary ZIP artifact.",
+    "decoded_log_sha256": "f55842f09b59a5c27f7903f3a7792919638f29b2b9b7239f683d217c9b63c087",
+    "format_check": {
+      "result": "success",
+      "wall_seconds": 3.07
+    },
+    "historical_build_replay": {
+      "result": "OK",
+      "tests": 2,
+      "wall_seconds": 4.821
+    },
+    "image": "ubuntu-24.04-arm",
+    "image_version": "20261129.199.1",
+    "job_id": 147719828357,
+    "os": "Ubuntu 24.04.5 LTS",
+    "runner_name": "GitHub Actions 1000005204",
+    "source_identity_note": "The workflow run is associated with PR head 98458fa. The Linux checkout log explicitly records PR merge commit 6de3814, whose tree and parents were verified separately through the GitHub commit endpoint. Native jobs did not execute a checkout.",
+    "static_analysis": {
+      "reason": "No Linux-owned units selected by the existing workflow; setup, provisioning and analysis steps are explicitly skipped.",
+      "result": "skipped"
+    },
+    "url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147719828357"
+  },
+  "linux_checkout_identity": {
+    "acquired_between_utc": [
+      "2026-12-08 20:29:05 UTC",
+      "2026-12-08 20:30:36 UTC"
+    ],
+    "checkout_commit": "6de38146213b2d91a89236c2bf488d6367707ef6",
+    "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+    "job_id": 147719828357,
+    "message": "Merge 98458fa2c43e904f24eff8f9e3b9e553714c6fe0 into f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+    "parents": [
+      {
+        "html_url": "https://github.com/RecastIR/forge/commit/f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+        "sha": "f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+        "url": "https://api.github.com/repos/RecastIR/forge/commits/f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5"
+      },
+      {
+        "html_url": "https://github.com/RecastIR/forge/commit/98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+        "sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+        "url": "https://api.github.com/repos/RecastIR/forge/commits/98458fa2c43e904f24eff8f9e3b9e553714c6fe0"
+      }
+    ],
+    "provenance": {
+      "client": "GitHub app GET",
+      "endpoint": "https://api.github.com/repos/RecastIR/forge/commits/6de38146213b2d91a89236c2bf488d6367707ef6"
+    },
+    "run_attempt": 1,
+    "run_id": 48134620428,
+    "schema": "build-0c1-hosted-checkout-identity/v1",
+    "tree": {
+      "sha": "404111dbebf71ecc9f5b84df795b304506fb7072",
+      "url": "https://api.github.com/repos/RecastIR/forge/git/trees/404111dbebf71ecc9f5b84df795b304506fb7072"
+    }
+  },
+  "linux_log": {
+    "bytes": 84543,
+    "decoded_utf8_bytes": 76588,
+    "decoded_utf8_sha256": "f55842f09b59a5c27f7903f3a7792919638f29b2b9b7239f683d217c9b63c087",
+    "excerpts": [
+      "2026-12-08T18:48:56.1869574Z Image: ubuntu-24.04-arm",
+      "2026-12-08T18:48:56.1870299Z Version: 20261129.199.1",
+      "2026-12-08T18:48:56.1870299Z Version: 20261129.199.1",
+      "2026-12-08T18:48:56.1871869Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261129.199/images/ubuntu/Ubuntu2404-Arm64-Readme.md",
+      "2026-12-08T18:49:00.3958433Z HEAD is now at 6de3814 Merge 98458fa2c43e904f24eff8f9e3b9e553714c6fe0 into f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+      "2026-12-08T18:49:00.3966448Z ##[endgroup]",
+      "2026-12-08T18:49:12.9041630Z Ran 2 tests in 4.821s",
+      "2026-12-08T18:49:12.9041812Z ",
+      "2026-12-08T18:49:55.0650951Z real 3.07",
+      "2026-12-08T18:49:55.0651182Z user 1.75"
+    ],
+    "format": "UTF-8 decoded GitHub job log; join text_lines without a separator to recover every original text byte, including the BOM, trailing spaces and newlines. JSON escaping preserves the evidence without adding whitespace-check failures.",
+    "path": "docs/research/compilation-validation/hosted-build-0c1-quality-linux.json",
+    "sha256": "a33dafff7d5ca27dd5244f51f14e7d58d451532ffab0480ef81686857c5396b5"
+  },
+  "native": [
+    {
+      "completed_at": "2026-12-08T20:23:08Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-08T18:49:59Z",
+      "executed_step_count": 0,
+      "inventory": null,
+      "job_id": 147720622644,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-presets",
+      "producer": null,
+      "runner_id": 0,
+      "runner_name": "",
+      "status": "completed",
+      "summary_test_count": null,
+      "summary_test_wall_seconds": null,
+      "url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147720622644",
+      "watchdog_margin_seconds": null
+    },
+    {
+      "completed_at": null,
+      "conclusion": null,
+      "created_at": "2026-12-08T18:53:00Z",
+      "executed_step_count": 0,
+      "inventory": null,
+      "job_id": 147722698920,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-sanitize",
+      "producer": null,
+      "runner_id": 0,
+      "runner_name": "",
+      "status": "queued",
+      "summary_test_count": null,
+      "summary_test_wall_seconds": null,
+      "url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147722698920",
+      "watchdog_margin_seconds": null
+    },
+    {
+      "completed_at": "2026-12-08T20:26:08Z",
+      "conclusion": "cancelled",
+      "created_at": "2026-12-08T18:53:00Z",
+      "executed_step_count": 0,
+      "inventory": null,
+      "job_id": 147722698944,
+      "labels": [
+        "macos-26"
+      ],
+      "name": "macos-dev",
+      "producer": null,
+      "runner_id": 0,
+      "runner_name": "",
+      "status": "completed",
+      "summary_test_count": null,
+      "summary_test_wall_seconds": null,
+      "url": "https://github.com/RecastIR/forge/actions/runs/48134620428/job/147722698944",
+      "watchdog_margin_seconds": null
+    }
+  ],
+  "observed_at": "2026-12-08 20:29:05 UTC",
+  "provenance": {
+    "client": "GitHub app, read-only GET and decoded job log retrieval",
+    "normalization": "This durable record retains run, PR, complete job statuses and runner identities, all applicable Linux/macOS steps, artifact and checkout identities from the acquisition snapshot. Unrelated prerequisite step details and redundant repository/actor API boilerplate were omitted. The original scratch snapshot digest is an acquisition audit value, not a substitute for the evidence retained here.",
+    "raw_acquisition_snapshot_bytes": 59260,
+    "raw_acquisition_snapshot_sha256": "2577182c857c7cc1a8a1672a028975141f3767ddd57202a73d45515af90fb0d3",
+    "urls": [
+      "https://api.github.com/repos/RecastIR/forge/actions/runs/48134620428",
+      "https://api.github.com/repos/RecastIR/forge/actions/runs/48134620428/jobs?per_page=100",
+      "https://api.github.com/repos/RecastIR/forge/actions/runs/48134620428/artifacts?per_page=100",
+      "https://api.github.com/repos/RecastIR/forge/actions/jobs/147719828357/logs",
+      "https://api.github.com/repos/RecastIR/forge/commits/6de38146213b2d91a89236c2bf488d6367707ef6"
+    ],
+    "workflow_or_branch_mutations_performed": false
+  },
+  "pull_request": {
+    "base_sha": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+    "head": "fix/build-0c-validation-budgets",
+    "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+    "merged": false,
+    "number": 78,
+    "state": "open",
+    "updated_at": "2026-12-08T19:41:34Z",
+    "url": "https://github.com/RecastIR/forge/pull/78"
+  },
+  "regression_gate": {
+    "conclusion": null,
+    "job_id": null,
+    "status": "not present in returned job list"
+  },
+  "run": {
+    "check_suite_id": 130126470616,
+    "conclusion": null,
+    "created_at": "2026-12-08T18:48:34Z",
+    "event": "pull_request",
+    "head_branch": "fix/build-0c-validation-budgets",
+    "head_commit": {
+      "author": {
+        "email": "ziflex@users.noreply.github.com",
+        "name": "Tim Voronov"
+      },
+      "committer": {
+        "email": "ziflex@users.noreply.github.com",
+        "name": "Tim Voronov"
+      },
+      "id": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "message": "Fix profiler repository aliases and retain first hosted attempt",
+      "timestamp": "2026-12-08T18:48:24Z",
+      "tree_id": "25bcd06303908e06b23590d8721b1736d5401636"
+    },
+    "head_sha": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+    "html_url": "https://github.com/RecastIR/forge/actions/runs/48134620428",
+    "id": 48134620428,
+    "name": "Forge CI",
+    "path": ".github/workflows/ci.yml",
+    "run_attempt": 1,
+    "run_number": 439,
+    "run_started_at": "2026-12-08T18:48:34Z",
+    "status": "queued",
+    "updated_at": "2026-12-08T18:50:00Z",
+    "workflow_id": 416279159
+  },
+  "schema": "forge.build0c1.hosted-pre-mutation.v1",
+  "scope": "Read-only observations of the previous BUILD.0c implementation before the BUILD.0c.1 correction. No new cleanup qualification is assigned to historical observations.",
+  "status": "incomplete"
+}

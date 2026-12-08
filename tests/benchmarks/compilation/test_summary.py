@@ -21,7 +21,7 @@ import unittest
 from unittest import mock
 
 import contracts
-from evidence_fixtures import completion, write_json, write_native_experiment, write_rows
+from evidence_fixtures import completion, synthetic_build1a_history_sources, write_json, write_native_experiment, write_rows
 import summarize
 import verify
 
@@ -409,8 +409,8 @@ class CaptureVerifierTests(unittest.TestCase):
         self.fixture_configuration = copy.deepcopy(self.manifest["configuration"])
         production_matrix_contract = contracts.hosted_matrix_contract
 
-        def fixture_matrix_contract(workflow_hash, committed):
-            contract = production_matrix_contract(workflow_hash, committed)
+        def fixture_matrix_contract(workflow_hash, committed, producers=contracts.PRODUCERS):
+            contract = production_matrix_contract(workflow_hash, committed, producers)
             for origin in ("workflow_values", "producer_defaults"):
                 contract[origin] = {key: self.fixture_configuration[key] for key in contract[origin]}
             contract["external_workloads"] = []
@@ -419,24 +419,30 @@ class CaptureVerifierTests(unittest.TestCase):
         patch = mock.patch.object(contracts, "hosted_matrix_contract", side_effect=fixture_matrix_contract)
         patch.start()
         self.addCleanup(patch.stop)
-        producer_names = self.manifest["producer_sha256"]
-        paths = {f"{verify.PRODUCER_DIRECTORY}/{name}" for name in producer_names}
-        paths.update(contracts.SOURCE_CONTRACT)
-        # The fixture is a new capture with real, unchanged current producers.
-        # Fake sources cannot authorize a historical schema exemption.
-        sources = {name: (verify.ROOT / name).read_text() for name in paths}
+        producer_names = set(self.manifest["producer_sha256"]) | set(contracts.BUILD1A_PRODUCERS)
+        # Synthetic captures use the reviewed BUILD.1a source bytes and explicit
+        # release records. Today's compiler cannot replace that pinned contract.
+        sources = {name: raw.decode() for name, raw in synthetic_build1a_history_sources(producer_names).items()}
         sources.update({"compiler/probe.cpp": "baseline compiler\n",
-                        "tests/CMakeLists.txt": "add_executable(driver driver.cpp)\n",
-                        self.workflow: (verify.ROOT / self.workflow).read_text()})
+                        "tests/CMakeLists.txt": "add_executable(driver driver.cpp)\n"})
         self.baseline = self.commit(sources, "audited baseline")
         self.revision = self.commit({"compiler/probe.cpp": "measured compiler\n"}, "capture")
         self.manifest.update({
             "schema": "forge.compilation-experiment.v1", "measurement_revision": self.revision,
             "audited_baseline": self.baseline, "native_darwin_arm64": True,
             "run_id": "123", "run_attempt": "2", "git_status": {"returncode": 0, "stdout": ""},
+            "source_sha256": dict(contracts.BUILD1A_SOURCE_CONTRACT),
             "producer_sha256": {name: hashlib.sha256(sources[f"{verify.PRODUCER_DIRECTORY}/{name}"].encode()).hexdigest()
                                 for name in producer_names}})
         (self.directory / "manifest.json").write_text(json.dumps(self.manifest))
+        from test_profile_compatibility import release_record
+        for row in rows:
+            stream = self.directory / "runs" / row["id"] / "stderr.txt"
+            profile = next(value for value in map(json.loads, stream.read_text().splitlines())
+                           if value.get("schema") == "forge.compilation-profile.v1")
+            row["lifetimes"] = release_record(profile)
+            stream.write_text(json.dumps(row["lifetimes"]) + "\n" + stream.read_text())
+        write_rows(self.directory, rows)
         self.capture = {
             "schema": "forge.compilation-capture.v1", "audited_baseline": self.baseline,
             "measurement_revision": self.revision,
@@ -461,7 +467,8 @@ class CaptureVerifierTests(unittest.TestCase):
                        "GIT_AUTHOR_NAME": "Forge", "GIT_AUTHOR_EMAIL": "forge@example.invalid",
                        "GIT_COMMITTER_NAME": "Forge", "GIT_COMMITTER_EMAIL": "forge@example.invalid"}
         return subprocess.run(["git", "-C", str(self.repository), *args], env=environment,
-                              capture_output=True, check=True, text=True).stdout.strip()
+                              capture_output=True, check=True, text=True,
+                              timeout=contracts.GIT_TIMEOUT_SECONDS).stdout.strip()
 
     def commit(self, files, message):
         for name, text in files.items():
@@ -494,13 +501,15 @@ class CaptureVerifierTests(unittest.TestCase):
         self.assertTrue(result["measurement_outcomes"]["native_environment"])
 
     def test_new_capture_summary_binds_its_workflow_from_history(self):
-        with mock.patch.object(summarize, "History", return_value=verify.History(self.repository)):
+        with mock.patch.object(summarize, "History", return_value=verify.History(
+                self.repository, timeout=contracts.GIT_TIMEOUT_SECONDS)):
             result = summarize.summarize(self.directory)
         self.assertTrue(result["validation"]["passed"], result["validation"]["errors"])
         changed = self.commit({self.workflow: "name: unqualified calibration configuration\n"}, "unknown workflow")
         self.manifest["measurement_revision"] = changed
         write_json(self.directory / "manifest.json", self.manifest)
-        with mock.patch.object(summarize, "History", return_value=verify.History(self.repository)):
+        with mock.patch.object(summarize, "History", return_value=verify.History(
+                self.repository, timeout=contracts.GIT_TIMEOUT_SECONDS)):
             result = summarize.summarize(self.directory)
         self.assertFalse(result["validation"]["passed"])
         self.assertTrue(any("workflow contract" in item["error"] for item in result["validation"]["errors"]))
@@ -642,6 +651,8 @@ if __name__ == "__main__":
     try:
         unittest.main(module=None, argv=[sys.argv[0], "test_summary", "test_inventory", "test_observations",
                                          "test_verification", "test_ledger_evidence", "test_calibration_evidence",
+                                         "test_profile_compatibility",
+                                         "test_validation_budget", "test_profile_validation",
                                          *sys.argv[1:]])
     finally:
         faulthandler.cancel_dump_traceback_later()

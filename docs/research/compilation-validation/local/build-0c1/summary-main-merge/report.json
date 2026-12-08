@@ -1,0 +1,437 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "cleanup": {
+        "delegated": false,
+        "direct_reaped": true,
+        "errors": [],
+        "group": 15,
+        "group_empty": true,
+        "operations": [
+          {
+            "error": null,
+            "operation": "SIGKILL process group"
+          },
+          {
+            "error": null,
+            "operation": "SIGKILL direct worker"
+          }
+        ],
+        "owner_id": "45a0762149ac446caf6633b4343b86e7",
+        "scope": "process-group",
+        "seconds": 0.00013277700054459274,
+        "status": "confirmed",
+        "worker_pid": 15
+      },
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/profile_validation.py",
+        "--worker-script",
+        "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+        "--output",
+        "/workspace/scratch/e2c35d460145/build-0c1-measurements/summary-final/attempt-1/metrics.json"
+      ],
+      "execution": {
+        "returncode": 0,
+        "status": "completed"
+      },
+      "inputs_after_sha256": "330893118dddbcc755e8822ab78d4ebca4664ca252ede3cf00be13291451324a",
+      "inputs_before_sha256": "330893118dddbcc755e8822ab78d4ebca4664ca252ede3cf00be13291451324a",
+      "logs_sha256": {
+        "stderr.txt": "6cb5c8aa139c65787a1f578f877e7b7b0a55349c99f05e7a6c6dd3aba97d67c6",
+        "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "measurement": {
+        "children_resources": {
+          "peak_rss_bytes": 111136768,
+          "system_seconds": 0.828383,
+          "user_seconds": 2.317714
+        },
+        "cleanup": {
+          "errors": [],
+          "group": 15,
+          "owner_id": "45a0762149ac446caf6633b4343b86e7",
+          "reaped": 712,
+          "scope": "direct_children",
+          "seconds": 0.0014510900000459515,
+          "status": "confirmed",
+          "tracked": 712
+        },
+        "cprofile": false,
+        "exit_code": 0,
+        "instrumentation_setup_seconds": 0.02842591799708316,
+        "operations": {
+          "contracts.resolve_contract": 101,
+          "inventory.inspect_inventory": 108,
+          "summarize.digest": 4229,
+          "summarize.summarize": 27,
+          "summarize.validate_row": 815,
+          "validate_calibration.validate_calibrations": 53,
+          "validate_observations.validate_run": 838,
+          "verify.historical": 25,
+          "verify.reconcile_ledger": 49,
+          "verify.verify_capture": 26
+        },
+        "resource_scope": "CPU deltas cover the instrumented suite; self RSS is the whole child-process high-water, children RSS is the platform RUSAGE_CHILDREN maximum. Neither is a simultaneous process-tree peak and they must not be added.",
+        "schema": "forge.validation-attempt.v2",
+        "script": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+        "self_resources": {
+          "peak_rss_bytes": 111136768,
+          "system_seconds": 0.680148,
+          "user_seconds": 4.428113
+        },
+        "status": "passed",
+        "subprocesses": {
+          "git.add": 53,
+          "git.cat-file": 28,
+          "git.commit": 53,
+          "git.diff": 2,
+          "git.init": 29,
+          "git.merge-base": 24,
+          "git.rev-parse": 501,
+          "git_launch_attempts": 690,
+          "subprocess_launch_attempts": 712
+        },
+        "suite_wall_seconds": 8.338569449002534,
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 205,
+          "run": 205,
+          "skipped": 0,
+          "unexpected_successes": 0
+        }
+      },
+      "measurement_status": "passed",
+      "process_wall_seconds": 8.485123305999878,
+      "returncode": 0,
+      "started_unix_ns": 1796764095438473626,
+      "status": "passed",
+      "watchdog_seconds": 30.0
+    },
+    {
+      "attempt": 2,
+      "cleanup": {
+        "delegated": false,
+        "direct_reaped": true,
+        "errors": [],
+        "group": 854,
+        "group_empty": true,
+        "operations": [
+          {
+            "error": null,
+            "operation": "SIGKILL process group"
+          },
+          {
+            "error": null,
+            "operation": "SIGKILL direct worker"
+          }
+        ],
+        "owner_id": "183bc337b2d347f3a82756c45714f9a9",
+        "scope": "process-group",
+        "seconds": 0.0001247649997822009,
+        "status": "confirmed",
+        "worker_pid": 854
+      },
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/profile_validation.py",
+        "--worker-script",
+        "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+        "--output",
+        "/workspace/scratch/e2c35d460145/build-0c1-measurements/summary-final/attempt-2/metrics.json"
+      ],
+      "execution": {
+        "returncode": 0,
+        "status": "completed"
+      },
+      "inputs_after_sha256": "330893118dddbcc755e8822ab78d4ebca4664ca252ede3cf00be13291451324a",
+      "inputs_before_sha256": "330893118dddbcc755e8822ab78d4ebca4664ca252ede3cf00be13291451324a",
+      "logs_sha256": {
+        "stderr.txt": "9ed3475f35287a544a07d3abbc65afdb054db0271be8ea7098954411058a7df9",
+        "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "measurement": {
+        "children_resources": {
+          "peak_rss_bytes": 110538752,
+          "system_seconds": 0.8174089999999999,
+          "user_seconds": 2.267369
+        },
+        "cleanup": {
+          "errors": [],
+          "group": 854,
+          "owner_id": "183bc337b2d347f3a82756c45714f9a9",
+          "reaped": 712,
+          "scope": "direct_children",
+          "seconds": 0.0014912789993104525,
+          "status": "confirmed",
+          "tracked": 712
+        },
+        "cprofile": false,
+        "exit_code": 0,
+        "instrumentation_setup_seconds": 0.02500083400082076,
+        "operations": {
+          "contracts.resolve_contract": 101,
+          "inventory.inspect_inventory": 108,
+          "summarize.digest": 4229,
+          "summarize.summarize": 27,
+          "summarize.validate_row": 815,
+          "validate_calibration.validate_calibrations": 53,
+          "validate_observations.validate_run": 838,
+          "verify.historical": 25,
+          "verify.reconcile_ledger": 49,
+          "verify.verify_capture": 26
+        },
+        "resource_scope": "CPU deltas cover the instrumented suite; self RSS is the whole child-process high-water, children RSS is the platform RUSAGE_CHILDREN maximum. Neither is a simultaneous process-tree peak and they must not be added.",
+        "schema": "forge.validation-attempt.v2",
+        "script": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+        "self_resources": {
+          "peak_rss_bytes": 110538752,
+          "system_seconds": 0.525004,
+          "user_seconds": 3.9497549999999997
+        },
+        "status": "passed",
+        "subprocesses": {
+          "git.add": 53,
+          "git.cat-file": 28,
+          "git.commit": 53,
+          "git.diff": 2,
+          "git.init": 29,
+          "git.merge-base": 24,
+          "git.rev-parse": 501,
+          "git_launch_attempts": 690,
+          "subprocess_launch_attempts": 712
+        },
+        "suite_wall_seconds": 7.653678927999863,
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 205,
+          "run": 205,
+          "skipped": 0,
+          "unexpected_successes": 0
+        }
+      },
+      "measurement_status": "passed",
+      "process_wall_seconds": 7.783459032998508,
+      "returncode": 0,
+      "started_unix_ns": 1796764103995347920,
+      "status": "passed",
+      "watchdog_seconds": 30.0
+    },
+    {
+      "attempt": 3,
+      "cleanup": {
+        "delegated": false,
+        "direct_reaped": true,
+        "errors": [],
+        "group": 1693,
+        "group_empty": true,
+        "operations": [
+          {
+            "error": null,
+            "operation": "SIGKILL process group"
+          },
+          {
+            "error": null,
+            "operation": "SIGKILL direct worker"
+          }
+        ],
+        "owner_id": "57507aba055247f49108645e1ae0b81c",
+        "scope": "process-group",
+        "seconds": 0.00023192399748950265,
+        "status": "confirmed",
+        "worker_pid": 1693
+      },
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/profile_validation.py",
+        "--worker-script",
+        "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+        "--output",
+        "/workspace/scratch/e2c35d460145/build-0c1-measurements/summary-final/attempt-3/metrics.json"
+      ],
+      "execution": {
+        "returncode": 0,
+        "status": "completed"
+      },
+      "inputs_after_sha256": "330893118dddbcc755e8822ab78d4ebca4664ca252ede3cf00be13291451324a",
+      "inputs_before_sha256": "330893118dddbcc755e8822ab78d4ebca4664ca252ede3cf00be13291451324a",
+      "logs_sha256": {
+        "stderr.txt": "f9bc7755d4914230e678d2b82ed0c5297edd50fef99e3e97adc846af261a27bf",
+        "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "measurement": {
+        "children_resources": {
+          "peak_rss_bytes": 110923776,
+          "system_seconds": 0.867439,
+          "user_seconds": 2.29161
+        },
+        "cleanup": {
+          "errors": [],
+          "group": 1693,
+          "owner_id": "57507aba055247f49108645e1ae0b81c",
+          "reaped": 712,
+          "scope": "direct_children",
+          "seconds": 0.0015433570006280206,
+          "status": "confirmed",
+          "tracked": 712
+        },
+        "cprofile": false,
+        "exit_code": 0,
+        "instrumentation_setup_seconds": 0.02093078500183765,
+        "operations": {
+          "contracts.resolve_contract": 101,
+          "inventory.inspect_inventory": 108,
+          "summarize.digest": 4229,
+          "summarize.summarize": 27,
+          "summarize.validate_row": 815,
+          "validate_calibration.validate_calibrations": 53,
+          "validate_observations.validate_run": 838,
+          "verify.historical": 25,
+          "verify.reconcile_ledger": 49,
+          "verify.verify_capture": 26
+        },
+        "resource_scope": "CPU deltas cover the instrumented suite; self RSS is the whole child-process high-water, children RSS is the platform RUSAGE_CHILDREN maximum. Neither is a simultaneous process-tree peak and they must not be added.",
+        "schema": "forge.validation-attempt.v2",
+        "script": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_summary.py",
+        "self_resources": {
+          "peak_rss_bytes": 110923776,
+          "system_seconds": 0.504448,
+          "user_seconds": 4.458869
+        },
+        "status": "passed",
+        "subprocesses": {
+          "git.add": 53,
+          "git.cat-file": 28,
+          "git.commit": 53,
+          "git.diff": 2,
+          "git.init": 29,
+          "git.merge-base": 24,
+          "git.rev-parse": 501,
+          "git_launch_attempts": 690,
+          "subprocess_launch_attempts": 712
+        },
+        "suite_wall_seconds": 8.193656112998724,
+        "tests": {
+          "errors": 0,
+          "failures": 0,
+          "loaded": 205,
+          "run": 205,
+          "skipped": 0,
+          "unexpected_successes": 0
+        }
+      },
+      "measurement_status": "passed",
+      "process_wall_seconds": 8.315009326001018,
+      "returncode": 0,
+      "started_unix_ns": 1796764111847206574,
+      "status": "passed",
+      "watchdog_seconds": 30.0
+    }
+  ],
+  "condition": "Final source merged with main 9860bc2; ordinary shared Linux host; evidence warmed by inventory hashing; OS caches and background load uncontrolled; no deliberate contention",
+  "cprofile": false,
+  "host": {
+    "cpu_count": 9,
+    "machine": "x86_64",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "release": "6.18.64",
+    "system": "Linux"
+  },
+  "identity_scope": "Input/source/profiler hashes and Git head are read before and after each attempt, outside the timed child. Changed or unreadable endpoints, or differences from the initial plan, leave the attempt incomplete. Endpoint equality does not prove the absence of edits later reverted.",
+  "inputs_sha256": "330893118dddbcc755e8822ab78d4ebca4664ca252ede3cf00be13291451324a",
+  "instrumentation": "Selected function wrappers and Python subprocess audit events. Counts include attempted launches. Parent identity/inventory setup is excluded. Optional cProfile adds overhead; compare separately from ordinary measurements.",
+  "inventory": {
+    "archives": [
+      {
+        "archive_bytes": 2260063,
+        "files": 771,
+        "path": "docs/research/compilation-scalability/native-177c453-validation-failure.zip",
+        "sha256": "cca012efa1ee4cbce5c3594a5da1857936c34276a8b2014a53631804d04eb8c9",
+        "uncompressed_bytes": 23465593
+      },
+      {
+        "archive_bytes": 2012624,
+        "files": 771,
+        "path": "docs/research/compilation-scalability/native-2eeb9eb-evidence.zip",
+        "sha256": "4039ef4b01a4668e69ed7cd419e07113f436bb1c57a7b05e1b48ebfb4752eb0c",
+        "uncompressed_bytes": 19532612
+      },
+      {
+        "archive_bytes": 2039846,
+        "files": 771,
+        "path": "docs/research/compilation-scalability/native-673631e-validation-failure.zip",
+        "sha256": "95be54631502318add145989266f9cea708c5c66ad6da4c5a28abfb3e61b0ae1",
+        "uncompressed_bytes": 18945226
+      },
+      {
+        "archive_bytes": 2040256,
+        "files": 774,
+        "path": "docs/research/compilation-scalability/native-a36f45f-observer-qualification.zip",
+        "sha256": "7e0bdce7f847d1726c271fc779b7a65379d301b7a0f38dedad57791fd6193e89",
+        "uncompressed_bytes": 19394675
+      }
+    ],
+    "scope": "Available retained native archives; operation counts describe which validation ran. Archive inventory is not a count of filesystem reads or bytes actually processed.",
+    "sources_sha256": {
+      ".github/workflows/ci.yml": "a3c2d5e9a4e510801bdfcf3c45f11eaee71c2aa55a339b23c375714f0b2bb8d2",
+      ".github/workflows/compilation-scalability-native.yml": "07f9f266aa4f1be880b40844b0f50aefa50a3b5bee3becd70c7295b96da31d50",
+      "cli/src/analysis_input.cpp": "b7d644d1a5b8c4e6c37d070b8d9c01c30a7e4d1f44f882830fc9ba19af74f7c1",
+      "cli/src/commands/lift.cpp": "db951216bced4affb689644ec6ceec2bb1833bb685a8f6fe694135e6c1adf5e5",
+      "cli/src/diagnostic.cpp": "cb3985c11ee937df42a3df552a39cb6c9f59f50a13af167a0182433ce4b11674",
+      "compiler/src/compilation_profile.cpp": "e151c29a85b23b065f131dd1519e1c419ba2d9f3c0f03cc0c0a873d1a68f060d",
+      "compiler/src/compilation_profile.h": "9ae803b344a07bac32cb36e5cda32912458c699ad62057f8ba509442958f83a2",
+      "compiler/src/diagnostics.def": "69277165e984ab2aa3c93d8a8e66e31be4abd957e68d4e1212ca44945b3f78df",
+      "compiler/src/lift/lift.cpp": "165d0afdf068bd47f784fda4c098bd5cd9be4270f90456eab45943e4a43be135",
+      "compiler/src/output/executable.cpp": "7f872b6f6a2ba41cc769715a0deae1ca0a485508d668e877a2b66ccd7af04470",
+      "compiler/src/output/publication.cpp": "6d72bce6df7aebcf307c493848aec9350af856f6c75065f11c22d2baeff0e735",
+      "docs/research/compilation-scalability/execution-ledger.json": "9b0ca154c62bf61ad9dd5386ff377a382546e673d7952bc66e363429eaf4558b",
+      "docs/research/evidence_revisions.py": "38b3af492820063d6ca6aa5f77fd8cd635c34bf11e94b47adf33ce8805fe4e34",
+      "tests/CMakeLists.txt": "643a7146a1fba23fd46207f7bfa30fbcf39704dda53185fa77d0d6826f4d9435",
+      "tests/benchmarks/compilation/calibrate.py": "ce458b99b1efbbc979a7643b447af932f141319fb4df760565b59aac3639fb09",
+      "tests/benchmarks/compilation/components.py": "1563844125a4ebb4b284def0f45c9ad2a0477195dc693002be37ea1c065dedba",
+      "tests/benchmarks/compilation/contracts.py": "b37b3263fc8936e87824f806267abc6f670d83fb0a93401170da445d1861f808",
+      "tests/benchmarks/compilation/driver.cpp": "c65786b7fea3ce1e9361d22466264dadc43c5045089885c1447e6a614a7f214d",
+      "tests/benchmarks/compilation/evidence_fixtures.py": "0eefd7800e4ba00718e2e3bd65d91f79dd520f2115b67d526f830fe4254e1ce8",
+      "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+      "tests/benchmarks/compilation/measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+      "tests/benchmarks/compilation/profile_ownership.py": "03b44f4b22a74a0dcbec3a338652b2ecf2f9f749465157ea758af3a4499cbdbd",
+      "tests/benchmarks/compilation/profile_validation.py": "08abe035ea09a03e1e5cafdbeb7af736df0edb5a76b1e90fa4b434a14cec247f",
+      "tests/benchmarks/compilation/run.py": "b85d86bd6219f60a6074e04602ad9a0d480fc76339ef7077b6bbe45dd4c57122",
+      "tests/benchmarks/compilation/summarize.py": "f2f56033b1b484b914486d93529db4237efcadbe8e30ee96957cceb98b2df7d9",
+      "tests/benchmarks/compilation/test_calibration_evidence.py": "a5819089ce30895342ec449f55f05c5e35ea1f4b4c78f789cdcf7d505c005ca8",
+      "tests/benchmarks/compilation/test_harness.py": "1c32ca05123669fecbac7b32d659ae005478999174fd9129b8bc159f5bcbd128",
+      "tests/benchmarks/compilation/test_historical_evidence.py": "5f03f68a32e491b4ef5f92929c4e1a2eed303be7c89d870a275737e4b57b3334",
+      "tests/benchmarks/compilation/test_inventory.py": "30b5d3ecf1081f6668d054ce772602f05a3daf431a3267aedceab0113828cebc",
+      "tests/benchmarks/compilation/test_ledger_evidence.py": "172c67853af1e740dc6438df43352e4ae4d439bd7799c041143f23992299e021",
+      "tests/benchmarks/compilation/test_observations.py": "c6ad5deacac0eaf0994ce2fd81fad61b0e9181c72a085ae6b76a3568e8878490",
+      "tests/benchmarks/compilation/test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
+      "tests/benchmarks/compilation/test_profile_validation.py": "895c9b39b1c033e7bc95082a7cabbea3cb6876cd8015ce204fe4e3e56fc5a337",
+      "tests/benchmarks/compilation/test_summary.py": "75d255aeefbd9dc572dbfd2d0c0b8ad3550ed18e75a650d163aafc586659b33c",
+      "tests/benchmarks/compilation/test_validation_budget.py": "fb98e9af72a6ee06a7762dfb8fa03de6a599535b702d3b13d4ce36a726e6028f",
+      "tests/benchmarks/compilation/test_verification.py": "4185d1f1273fd7ba98ca0f04eff749eb55c90a859592e0a9b3b9871f67bd6d33",
+      "tests/benchmarks/compilation/validate_calibration.py": "d2d50cf7066f3daf72dd33923b75ff0d7a2d6ef6980f9baa305851ead8914cc7",
+      "tests/benchmarks/compilation/validate_observations.py": "8be70a2e7b284720fe2598e5a1cdfdc18adc3effbf2c1af3560735b5a8b20997",
+      "tests/benchmarks/compilation/verify.py": "17d6d1427714766b7bad944f4e87b42f19af01d0a55268f03cc92a4e1554e986",
+      "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+    }
+  },
+  "ownership_scope": "One root process group; nested workers inherit it and delegate group cleanup. Only the root can confirm group absence. Worker guards reject unsupported Python creation/detachment routes and retire tracked direct children. External commands must remain in the group and retire their own descendants. This is not a sandbox for arbitrary native payloads. v1 reports do not establish v2 cleanup qualification.",
+  "planned_repetitions": 3,
+  "profiler_sha256": "08abe035ea09a03e1e5cafdbeb7af736df0edb5a76b1e90fa4b434a14cec247f",
+  "repository": "/workspace/scratch/e2c35d460145/forge",
+  "revision": {
+    "head": "cbfaa72cd428bd5645e0c64881d89667f1241a38",
+    "worktree_status": "?? docs/research/compilation-validation/hosted-build-0c1-pre-publication.json\n?? docs/research/compilation-validation/hosted-build-0c1-prior-gate-a1.zip"
+  },
+  "schema": "forge.validation-profile.v2",
+  "setup_wall_seconds": 0.03808296400166,
+  "status": "passed",
+  "suite": "summary",
+  "watchdog_seconds": 30.0
+}

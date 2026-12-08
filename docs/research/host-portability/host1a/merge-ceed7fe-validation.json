@@ -1,0 +1,55 @@
+{
+  "checked_at_utc": "2026-12-08T22:58:32.700485+00:00",
+  "parents": {
+    "host": "de3d06d2542925f236906ecd606aeddaff51f010",
+    "incoming_main": "ceed7fee20c645d8aeece248975974538b4447d6",
+    "merge_base": "9922c203d352dc5d20288d81103f142a4a7515ce"
+  },
+  "tested_source": "668562a195a8fafc7aa23ca24cbf865003cef59a",
+  "scope": "Read-only byte, mode, additive-documentation and local-link preservation checks; no PATCH model, reproduction, compiler, guest, or native execution.",
+  "incoming_exact_files": {
+    "paths": [
+      "docs/binary-transformation.md",
+      "docs/research/binary-modification/patch1/"
+    ],
+    "count": 136,
+    "all_bytes_and_modes_match": true,
+    "inventory_sha256": "6e8509520a5a556eb95e12b7c27dc53bb782d173800cb6775f914dad4b524ef3"
+  },
+  "documentation_unions": {
+    "docs/design-guide.md": {
+      "incoming_blocks_retained": 1,
+      "host_parent_bytes_recovered_by_removing_only_incoming_blocks": true,
+      "current_sha256": "9935b60480b0707deb167a26cd74b81a7a211d96e1fbb9415d677a2dd6dd9564"
+    },
+    "docs/program-architecture.md": {
+      "incoming_blocks_retained": 1,
+      "host_parent_bytes_recovered_by_removing_only_incoming_blocks": true,
+      "current_sha256": "a9f3f15d1f8ff9da6a571ac892520abcfcca9e4823743d832937fce81166d018"
+    },
+    "docs/README.md": {
+      "incoming_blocks_retained": 1,
+      "host_parent_bytes_recovered_by_removing_only_incoming_blocks": true,
+      "current_sha256": "cf8c12a28870d05d2db415c166552c6c1180fa03f8b5ff13ca118ed4d0a9b46b"
+    }
+  },
+  "index_links": {
+    "host_platform_contracts": true,
+    "binary_transformation_contracts": true
+  },
+  "tested_source_preservation": {
+    "excluded_prefix": "docs/",
+    "tracked_file_count": 761,
+    "inventory_bytes_modes_unchanged": true,
+    "expected_tree_inventory_sha256": "4d539684613fa0ecc7ccb8fbd7a27265244bde0add1d372636e844ffbd6f6945",
+    "qualification_registry_unchanged": true
+  },
+  "relative_file_links": {
+    "markdown_files": 8,
+    "checked": 344,
+    "missing": [],
+    "scope": "Local file targets; heading-only fragments are not part of this file-existence check."
+  },
+  "native_qualification": "Unchanged and outstanding; this documentation/research merge supplies no new native or instruction execution evidence.",
+  "result": "passed"
+}

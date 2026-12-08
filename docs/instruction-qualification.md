@@ -41,6 +41,7 @@ the original inventory and evidence are unchanged.
 | Direct ISA-specific LLVM lowering, current proof transfer, execution ownership and memory authority | Preserved production contracts |
 | Fresh per-input Unicorn isolation, independent prepared-input captures and bounded ADD/MOV/SHR register/flag projections | CPU.3c implementation; actual qualification remains evidence-derived, with required hosted acceptance reported separately |
 | Independent native prerequisite validation, actual LLVM tool compatibility and supplementary Linux body/bridge binding | CPU.3c.1 hardening of the existing evidence owners; versioned fresh records preserve historical contract limits |
+| Mixed-width, carry/borrow, flag, shift, join and stack/call sequence projections | CPU.3d bounded sequence claims through the existing ordinary owners; supplemental experiments do not fill missing native/hosted evidence |
 | General definedness-mask engine, input generator, fuzzer, complete state observer or dependency graph | Deferred; no current implementation claim |
 | Fault, partial commitment and retry observations | Concrete CPU.3e consumers coordinated with CPU.2/EXEC, CPU.4 and MEM |
 | Overall x64 certification or retrospective qualification of existing admission | Not established |
@@ -213,6 +214,16 @@ SHR EAX,CL. They use multiple ordinary scalar projections with declared identica
 initial state to observe complete destination/source registers, initialized R8
 and applicable arithmetic flags. Dynamic SHR AF/OF and full-state preservation
 remain unresolved. [Scope and evidence](research/cpu3c-implementation.md)
+
+CPU.3d adds six `arithmetic/sequence_*` ordinary cases with 200 ordered scalar
+projections per execution configuration. Their `kind: sequence` claims identify
+exact dependencies, complete input matrices and projection boundaries. Alias
+composition, carry/borrow, preserved flags, dynamic shifts, joins and a bounded
+stack/internal-call sequence remain separate from full certification of their
+participating instructions. Both fixture configurations, both target IR variants
+and matching Wine references are required. Existing instruction-form debt and
+fresh v3 CPU.3c capture requirements remain.
+[Scope, controls and evidence](research/cpu3d-implementation.md)
 
 The shared
 assembly file is bound in full so changes to its initialization and projection

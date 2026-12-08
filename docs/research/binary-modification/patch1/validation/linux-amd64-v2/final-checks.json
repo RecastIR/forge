@@ -1,0 +1,123 @@
+{
+  "schema": "PATCH.1a/final-documentation-checks-v1",
+  "source_revision": "192dba43a347735aa2d706a488228a1c7410daca",
+  "reconciled_main": "7fbe6166c1f8680f4a3e404ddbaa07da5f6475bf",
+  "scope": "Final report and subsequent validation records; original and corrected captures remain unchanged. Commands compare the complete working/index tree against the named main revision.",
+  "commands": [
+    {
+      "id": "documentation",
+      "argv": [
+        "python3",
+        "-B",
+        "docs/research/binary-modification/patch1/validation/linux-amd64-v2/documentation-checker.py",
+        "/workspace/scratch/c887b3668e9c/forge"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "exit_code": 0,
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 129,
+        "sha256": "6856930d43ee284ccd0f8c798f01d7a1c241a07d067e09aa0479a30d1cf0615e",
+        "text": "{\n  \"base\": \"7fbe6166c1f8680f4a3e404ddbaa07da5f6475bf\",\n  \"markdown_files\": 8,\n  \"relative_links_checked\": 337,\n  \"errors\": []\n}\n"
+      },
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "id": "complete-diff-whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "7fbe6166c1f8680f4a3e404ddbaa07da5f6475bf"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "exit_code": 2,
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 159,
+        "sha256": "0c3d4da7e29bb3fa85975b558808d29ef6e5cc6f7bf08c4037b289a342936ff4",
+        "text": "docs/research/binary-modification/patch1/evidence/linux-amd64-v2/bundle-verification.stdout:4: trailing whitespace.\n+9860bc2bac5a7536ffa863abd8b00b4685ccf24b \n"
+      },
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    {
+      "id": "authored-diff-whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "7fbe6166c1f8680f4a3e404ddbaa07da5f6475bf",
+        "--",
+        ".",
+        ":!docs/research/binary-modification/patch1/evidence/linux-amd64-v2/bundle-verification.stdout"
+      ],
+      "cwd": "/workspace/scratch/c887b3668e9c/forge",
+      "exit_code": 0,
+      "stdout": {
+        "encoding": "utf-8",
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "stderr": {
+        "encoding": "utf-8",
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    }
+  ],
+  "finished_at_utc": "2026-12-08T22:25:46.749162+00:00",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1"
+  },
+  "documentation_inputs": {
+    "docs/README.md": {
+      "length": 8774,
+      "sha256": "a6fbcbc0168f040118256670c7ca66626e9713909be1f253f089f1393f620415"
+    },
+    "docs/binary-transformation.md": {
+      "length": 58262,
+      "sha256": "3eaadba88aeb01b8202bee3f31461b7eb67dcd6c52bdf5d4789c405b8af9b90a"
+    },
+    "docs/design-guide.md": {
+      "length": 25842,
+      "sha256": "5a1a06d40fd8f2be84f55a8abf07746987ac8f4b04620777abdb5eb54813577c"
+    },
+    "docs/program-architecture.md": {
+      "length": 91507,
+      "sha256": "e3e2913ac3626737ab5fc68bd781acd9e68b2ddd958f246093d2cd1e9a70fab3"
+    },
+    "docs/research/binary-modification/patch1/README.md": {
+      "length": 17995,
+      "sha256": "94bb39725726cc3d2c253f92441e04a5c0235287104f9bcc01d63b8476c48ea2"
+    },
+    "docs/research/binary-modification/patch1/history/README.md": {
+      "length": 3006,
+      "sha256": "3137cbd09f7bed49ead0fbf7777e8f74787573378e7854bf415b7c83cd28d7e4"
+    },
+    "docs/research/binary-modification/patch1/validation-patch1a.md": {
+      "length": 16194,
+      "sha256": "3bf3213ef4d4b220296de6ad258a44eae33ccdf2635aea031255793e1776dcb2"
+    },
+    "docs/research/binary-modification/patch1/validation.md": {
+      "length": 11165,
+      "sha256": "6bd5e82a3c8cad8d733d8e189db8b785bd5080e82c0439ad66c23688cfee2d8c"
+    }
+  },
+  "checker_sha256": "7c57c591ef390d959560b51da263cee4f2e19e7ec267f2963e6b41a406d3e6bb",
+  "raw_output_exception": "Only the original captured bundle-verification.stdout is excluded from authored whitespace checks. Its trailing space and the full-diff diagnostic are preserved exactly.",
+  "status": "passed-with-documented-raw-output-whitespace"
+}

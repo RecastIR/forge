@@ -14,6 +14,9 @@ import sys
 import time
 
 from measure import measure
+from contracts import BUILD1A_SOURCE_CONTRACT, resolve_contract
+from validate_lifetimes import BUILD1A, LIFETIME_SCHEMA, profile_contract, validate_lifetimes
+from validate_observations import compiler_records
 from workloads import FAMILIES, Workload, build, pe_inventory
 
 
@@ -45,24 +48,29 @@ def write_json(path, value):
     temporary.replace(path)
 
 
-def records(text):
-    result = []
-    for line in text.splitlines():
-        try:
-            value = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        if isinstance(value, dict) and str(value.get("schema", "")).startswith("forge.compilation-"):
-            result.append(value)
-    return result
+def records(text, contract=None):
+    return compiler_records(text, contract)
 
 
-def qualify(receipt, stderr, workload, mode=None, optimization=None):
-    found = records(stderr)
+def qualify(receipt, stderr, workload, mode=None, optimization=None, *, contract=None):
+    result = {"status": "measurement-error", "profile": None, "diagnostics": [], "validation_errors": []}
+    try:
+        found = records(stderr, contract)
+    except ValueError as error:
+        result["validation_errors"].append(str(error))
+        return result
     profiles = [row for row in found if row.get("schema") == "forge.compilation-profile.v1"]
     diagnostics = [row for row in found if row.get("schema") == "forge.compilation-diagnostic.v1"]
-    result = {"status": "measurement-error", "profile": profiles[0] if len(profiles) == 1 else None,
-              "diagnostics": diagnostics, "validation_errors": []}
+    result.update(profile=profiles[0] if len(profiles) == 1 else None, diagnostics=diagnostics)
+    if profile_contract(contract) == BUILD1A:
+        lifetimes = [row for row in found if row["schema"] == LIFETIME_SCHEMA]
+        try:
+            lifetime = validate_lifetimes(lifetimes, result["profile"], receipt, contract=contract,
+                                          execution="driver", mode=mode, optimization=optimization)
+            result["lifetimes"] = lifetime["record"]
+        except ValueError as error:
+            result["validation_errors"].append(str(error))
+            return result
     if receipt["stop_reason"]:
         result["status"] = receipt["stop_reason"]
         return result
@@ -171,6 +179,7 @@ def inventory(args):
               "load_before": list(os.getloadavg()), "python": sys.version,
               "toolchain": [capture(command) for command in commands],
               "producer_sha256": {path.name: digest(path) for path in Path(__file__).parent.glob("*.py")},
+              "source_sha256": {name: digest(ROOT / name) for name in BUILD1A_SOURCE_CONTRACT},
               "binary_sha256": {str(path): digest(path) for path in (args.driver, args.startup, args.runtime)},
               "configuration": {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()},
               "run_id": os.environ.get("GITHUB_RUN_ID"), "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT")}
@@ -229,6 +238,7 @@ def main():
         parser.error("input IDs must be unique safe basenames of at most 100 characters")
     args.out.mkdir(parents=True)
     manifest = inventory(args)
+    contract = resolve_contract(manifest)
     write_json(args.out / "manifest.json", manifest)
     results = []
     begun = time.monotonic()
@@ -276,7 +286,7 @@ def main():
                 receipt = measure(argv, directory, timeout=args.timeout, interval=args.interval,
                                   memory_limit=args.memory_limit_mib * 1024**2)
                 outcome = qualify(receipt, (directory / "stderr.txt").read_text(errors="replace"),
-                                  workload, args.mode, optimization)
+                                  workload, args.mode, optimization, contract=contract)
                 row = {"id": cell, "workload": name, "target": target,
                        "optimization": optimization, "repetition": repetition + 1,
                        "input_sha256": workload["pe"]["sha256"], "mode": args.mode,

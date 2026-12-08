@@ -7,7 +7,6 @@
 #include "../string_scan.h"
 
 #include <algorithm>
-#include <cerrno>
 #include <cstring>
 
 using namespace forge::runtime;
@@ -45,7 +44,7 @@ forge_rt_status CrtStandardStreams::initialize(forge_rt_instance &instance,
 
     for (size_t i = 0; i < files.size(); ++i) {
         files[i].flags = i == 0 ? 0x101 : 2;
-        files[i].file = handles.streams[i].descriptor ? static_cast<int32_t>(i) : -2;
+        files[i].file = handles.streams[i].resource ? static_cast<int32_t>(i) : -2;
     }
 
     const std::array sources{streamBytes(std::span(files)), streamBytes(std::span(stdinBytes))};
@@ -146,8 +145,8 @@ namespace {
     }
 
     bool supportedOutput(const StandardStream &stream) {
-        return !stream.descriptor || stream.descriptor->kind() == darwin::StreamKind::RegularFile ||
-               stream.descriptor->kind() == darwin::StreamKind::Pipe;
+        return !stream.resource || stream.resource->kind() == host::StreamKind::RegularFile ||
+               stream.resource->kind() == host::StreamKind::Pipe;
     }
 
     bool aliasesOutput(const CrtStandardStreams &streams, size_t index, uint64_t source,
@@ -165,7 +164,7 @@ namespace {
         size_t accepted = 0;
         size_t inserted = 0;
         forge_rt_status status = FORGE_RT_OK;
-        int error = 0;
+        host::ErrorCategory error = host::ErrorCategory::None;
         bool shortWrite = false;
     };
 
@@ -194,12 +193,12 @@ namespace {
     template <class Reader>
     Progress writeText(const StandardStream &stream, bool hostSignals, uint64_t length,
                        Reader read) {
-        if (!stream.descriptor) {
-            return {.error = EBADF, .shortWrite = true};
+        if (!stream.resource) {
+            return {.error = host::ErrorCategory::InvalidResource, .shortWrite = true};
         }
-        const auto &output = *stream.descriptor;
+        const auto &output = *stream.resource;
         if (!output.writable()) {
-            return {.error = EACCES, .shortWrite = true};
+            return {.error = host::ErrorCategory::AccessDenied, .shortWrite = true};
         }
         if (!output.outputSignalsSafe(hostSignals)) {
             return {.status = FORGE_RT_HOST_CONFIGURATION};
@@ -224,14 +223,13 @@ namespace {
             const auto written = output.writeSome(std::span(physical).first(block.physical));
             progress.accepted += written.count;
             if (written.inspectionFailed) {
-                progress.status =
-                    written.error == EMFILE || written.error == ENFILE || written.error == ENOMEM
-                        ? FORGE_RT_RESOURCE_EXHAUSTED
-                        : FORGE_RT_HOST_CONFIGURATION;
+                progress.status = written.error.category == host::ErrorCategory::ResourceExhausted
+                                      ? FORGE_RT_RESOURCE_EXHAUSTED
+                                      : FORGE_RT_HOST_CONFIGURATION;
                 break;
             }
             if (written.count != block.physical) {
-                progress.error = written.error;
+                progress.error = written.error.category;
                 progress.shortWrite = true;
                 break;
             }
@@ -267,28 +265,23 @@ namespace {
         uint32_t last = 0;
         int crt;
         switch (progress.error) {
-        case 0:
-        case EAGAIN:
+        case host::ErrorCategory::None:
+        case host::ErrorCategory::WouldBlock:
             crt = 28;
             break;
-        case EBADF:
+        case host::ErrorCategory::InvalidResource:
             crt = 9;
             last = file.file == -2 ? 0 : 6;
             break;
-        case EPIPE:
-        case ECONNRESET:
+        case host::ErrorCategory::Disconnected:
             crt = 22;
             last = 232;
             break;
-        case EACCES:
-        case EPERM:
-        case EROFS:
+        case host::ErrorCategory::AccessDenied:
             crt = 9;
             last = 5;
             break;
-        case EFBIG:
-        case ENOSPC:
-        case EDQUOT:
+        case host::ErrorCategory::CapacityExhausted:
             crt = 28;
             last = 112;
             break;
@@ -337,8 +330,8 @@ namespace {
             if (status != FORGE_RT_OK) {
                 return status;
             }
-        } else if (stream.descriptor) {
-            if (stream.descriptor->writable()) {
+        } else if (stream.resource) {
+            if (stream.resource->writable()) {
                 return FORGE_RT_UNSUPPORTED_CRT_STREAM;
             }
 
@@ -521,7 +514,7 @@ namespace {
         }
 
         // _stbuf checks _isatty(_fileno(stdout)) before scanning, even with a live buffer.
-        if (!handles.streams[stdoutIndex].descriptor) {
+        if (!handles.streams[stdoutIndex].resource) {
             windows.crtErrno = 9;
         }
 
@@ -728,7 +721,7 @@ extern "C" forge_rt_status forge_rt_msvcrt_vfprintf(forge_rt_instance *instance,
     }
 
     // _stbuf checks the descriptor before _output reads the format or any operand.
-    if (!handles->streams[*index].descriptor) {
+    if (!handles->streams[*index].resource) {
         windows.crtErrno = 9;
     }
 

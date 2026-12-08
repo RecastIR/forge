@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -76,6 +77,43 @@ class MechanismTests(unittest.TestCase):
         self.assertEqual(self.history.read(self.capture, "runtime/a.c"), b"a1")
         self.assertEqual(self.history.read(self.later, "runtime/a.c"), b"a1")
 
+    def test_batch_snapshot_bounds_git_work_without_retaining_reader_sources(self):
+        # BUILD.0c replaces the earlier reader cache with a fresh, bounded
+        # snapshot. Each invocation owns its immutable bytes and rechecks Git.
+        for paths in (["runtime/a.c"], ["runtime/a.c", "runtime/b.c", "runtime/a.c"]):
+            with mock.patch.object(self.history, "_git", wraps=self.history._git) as query:
+                snapshot = self.history.read_many(self.capture, paths)
+            self.assertEqual(snapshot["runtime/a.c"], b"a1")
+            self.assertEqual(query.call_count, 2)
+            self.assertEqual(query.call_args_list[0].args[:2], ("rev-parse", "--verify"))
+            self.assertEqual(query.call_args_list[1].args, ("cat-file", "--batch"))
+            with self.assertRaises(TypeError):
+                snapshot["runtime/a.c"] = b"changed"
+
+    def test_committed_reads_do_not_freeze_named_refs_or_other_paths(self):
+        self.assertEqual(self.history.read("HEAD", "runtime/a.c"), b"a1")
+        changed = self.repo.commit({"runtime/a.c": "a2"}, "move HEAD")
+        self.assertEqual(self.history.commit("HEAD"), changed)
+        self.assertEqual(self.history.read("HEAD", "runtime/a.c"), b"a2")
+        self.assertEqual(self.history.read(self.capture, "runtime/a.c"), b"a1")
+        self.assertEqual(self.history.read(changed, "runtime/b.c"), b"b1")
+
+    def test_missing_commit_can_be_fetched_into_the_same_history_reader(self):
+        clone = Path(self.temp.name) / "clone"
+        git(self.repo.path, "clone", "-q", "--no-local", self.repo.path.as_uri(), str(clone))
+        history = History(clone)
+        changed = self.repo.commit({"runtime/a.c": "a2"}, "new committed source")
+        with self.assertRaises(MissingHistory):
+            history.read(changed, "runtime/a.c")
+        git(clone, "fetch", "-q", "origin", changed)
+        self.assertEqual(history.read(changed, "runtime/a.c"), b"a2")
+
+    def test_missing_blob_is_not_cached_as_a_success(self):
+        for _ in range(2):
+            with self.assertRaisesRegex(ValueError, "not a file at recorded revision"):
+                self.history.read(self.capture, "tests/CMakeLists.txt")
+        self.assertEqual(self.history.read(self.later, "tests/CMakeLists.txt"), b"later")
+
     def test_missing_revision_is_missing_evidence_not_contradiction(self):
         with self.assertRaises(MissingHistory) as raised:
             self.history.read("0" * 40, "runtime/a.c")
@@ -94,8 +132,11 @@ class MechanismTests(unittest.TestCase):
         subprocess.run(["git", "clone", "-q", "--depth", "1", self.repo.path.as_uri(), str(shallow)],
                        env=GIT_ENV, check=True, capture_output=True)
         git(shallow, "fetch", "-q", "--depth", "1", "origin", self.capture)
+        history = History(shallow)
         with self.assertRaisesRegex(MissingHistory, "shallow"):
-            History(shallow).is_ancestor(self.capture, self.later)
+            history.is_ancestor(self.capture, self.later)
+        git(shallow, "fetch", "-q", "--unshallow", "origin")
+        self.assertTrue(history.is_ancestor(self.capture, self.later))
 
     def test_compare_distinguishes_unchanged_changed_and_unknown(self):
         files = {"runtime/a.c": digest(b"a1"), "runtime/b.c": digest(b"b1")}
