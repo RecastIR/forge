@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "legacy-only-strengthened-gate-check",
+  "source_producer": "9b12d6a164404687d0150ed7fbbcfacb30792610",
+  "ledger_at_execution": "original11 unchanged entries",
+  "argv": [
+    "env",
+    "GOWORK=off",
+    "GOFLAGS=",
+    "GOENV=off",
+    "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+    "-C",
+    "docs/research/guest-networking-qualification/tool",
+    "run",
+    ".",
+    "validate",
+    "--ledger",
+    "../captures.json",
+    "--require-native",
+    "--require-strengthened-model"
+  ],
+  "cwd": "/workspace/scratch/9fbb274d3252/forge",
+  "exit": 1,
+  "stdout": "",
+  "stderr": "missing required successful strengthened model contract: network-lifecycle-v3 with net1a-explicit-go-v1\nexit status 1\n",
+  "expected_reason": "missing required successful strengthened model contract: network-lifecycle-v3 with net1a-explicit-go-v1",
+  "timing": "Executed from the matching working source bytes before producer commit; this is a gate check, not an authoritative capture."
+}

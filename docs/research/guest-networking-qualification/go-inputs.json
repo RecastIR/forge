@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "contract": "net1a-explicit-go-v1",
+  "files": [
+    "execution_policy.go",
+    "model.go",
+    "model_v3.go",
+    "native_semantics.go",
+    "qualify.go",
+    "source_contract.go"
+  ]
+}

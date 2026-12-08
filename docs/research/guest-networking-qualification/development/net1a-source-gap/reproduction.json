@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "finding": "NET.1a original Go source-inventory admission gap",
+  "baseline": "51441f27fefc1b92aca82694b93d811118979075",
+  "scope": "Isolated local development captures; no authoritative registration or native networking execution. Additional benign init writes only the explicitly selected temporary marker.",
+  "go": "go version go1.26.5 linux/amd64",
+  "checkout": "/tmp/net1a-source-gap-m6qslhlc/forge",
+  "probe_source": "package main\n\nimport (\"fmt\"; \"os\")\n\nfunc init() {\n if p := os.Getenv(\"NET1A_INVENTORY_MARKER\"); p != \"\" {\n  f, err := os.OpenFile(p, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0600)\n  if err != nil { panic(err) }; if _, err = fmt.Fprintln(f, os.Args[0]); err != nil { panic(err) }; if err = f.Close(); err != nil { panic(err) }\n }\n}\n",
+  "probe_sha256": "c04682c6977aff595dacc842fc16a7e0cb28e15eea282e6264c24ee58eb04cb4",
+  "setup": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "/workspace/scratch/9fbb274d3252/forge",
+        "/tmp/net1a-source-gap-m6qslhlc/forge"
+      ],
+      "cwd": "/tmp/net1a-source-gap-m6qslhlc",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Cloning into '/tmp/net1a-source-gap-m6qslhlc/forge'...\ndone.\n",
+      "wall_seconds": 0.01027
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "51441f27fefc1b92aca82694b93d811118979075"
+      ],
+      "cwd": "/tmp/net1a-source-gap-m6qslhlc/forge",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "HEAD is now at 51441f2 NET.1: qualify native profiles and finalize networking research\n",
+      "wall_seconds": 0.22125
+    }
+  ],
+  "cases": [
+    {
+      "case": "uncommitted",
+      "producer": "51441f27fefc1b92aca82694b93d811118979075",
+      "working_status": "?? docs/research/guest-networking-qualification/tool/net1a_unrecorded.go\n",
+      "eligible_go_files": [
+        "model.go",
+        "native_semantics.go",
+        "net1a_unrecorded.go",
+        "qualify.go"
+      ],
+      "recorded_sources": {
+        "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+        "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+        "docs/research/guest-networking-qualification/tool/native_semantics.go": "098489e23f38467fd8510d855119025cb3ce04b3999c0ef004a64b41ee441f6c",
+        "docs/research/guest-networking-qualification/tool/qualify.go": "d11ce329dee0009d0cb00b2a65ab1be29daffc11e217444ab374031dd9562170"
+      },
+      "extra_file_recorded": false,
+      "outcome": "passed",
+      "capture_stdout": "captured model-go at 51441f27fefc1b92aca82694b93d811118979075\n",
+      "executed_programs": [
+        "/tmp/go-build2594940705/b001/exe/net1qualification",
+        "/tmp/net1a-source-gap-m6qslhlc/capture-uncommitted/net1-probe"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "/tmp/net1a-source-gap-m6qslhlc/forge",
+          "exit": 0,
+          "stdout": "51441f27fefc1b92aca82694b93d811118979075\n",
+          "stderr": "",
+          "wall_seconds": 0.002191
+        },
+        {
+          "argv": [
+            "git",
+            "status",
+            "--short"
+          ],
+          "cwd": "/tmp/net1a-source-gap-m6qslhlc/forge",
+          "exit": 0,
+          "stdout": "?? docs/research/guest-networking-qualification/tool/net1a_unrecorded.go\n",
+          "stderr": "",
+          "wall_seconds": 0.111937
+        },
+        {
+          "argv": [
+            "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+            "list",
+            "-f",
+            "{{join .GoFiles \"\\n\"}}",
+            "."
+          ],
+          "cwd": "/tmp/net1a-source-gap-m6qslhlc/forge/docs/research/guest-networking-qualification/tool",
+          "exit": 0,
+          "stdout": "model.go\nnative_semantics.go\nnet1a_unrecorded.go\nqualify.go\n",
+          "stderr": "",
+          "wall_seconds": 0.139696
+        },
+        {
+          "argv": [
+            "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+            "run",
+            ".",
+            "capture",
+            "--profile",
+            "model-go",
+            "--output",
+            "/tmp/net1a-source-gap-m6qslhlc/capture-uncommitted"
+          ],
+          "cwd": "/tmp/net1a-source-gap-m6qslhlc/forge/docs/research/guest-networking-qualification/tool",
+          "exit": 0,
+          "stdout": "captured model-go at 51441f27fefc1b92aca82694b93d811118979075\n",
+          "stderr": "",
+          "wall_seconds": 2.508602
+        }
+      ],
+      "receipt_path": "/tmp/net1a-source-gap-m6qslhlc/capture-uncommitted/receipt.json",
+      "receipt_sha256": "a0763563351e91a72e2ab9b3218098330c2300222b1270e6735e06bf14af65b9"
+    },
+    {
+      "case": "committed",
+      "producer": "e6aa9aae581bed81f57bf222cf138220c3e157b8",
+      "working_status": "",
+      "eligible_go_files": [
+        "model.go",
+        "native_semantics.go",
+        "net1a_unrecorded.go",
+        "qualify.go"
+      ],
+      "recorded_sources": {
+        "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+        "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+        "docs/research/guest-networking-qualification/tool/native_semantics.go": "098489e23f38467fd8510d855119025cb3ce04b3999c0ef004a64b41ee441f6c",
+        "docs/research/guest-networking-qualification/tool/qualify.go": "d11ce329dee0009d0cb00b2a65ab1be29daffc11e217444ab374031dd9562170"
+      },
+      "extra_file_recorded": false,
+      "outcome": "passed",
+      "capture_stdout": "captured model-go at e6aa9aae581bed81f57bf222cf138220c3e157b8\n",
+      "executed_programs": [
+        "/home/agent/.cache/go-build/b1/b1b8eff26b29bcf5660b3e610ee9049d26c2c28bd2d2c5c68eacdb6d88823101-d/net1qualification",
+        "/tmp/net1a-source-gap-m6qslhlc/capture-committed/net1-probe"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "/tmp/net1a-source-gap-m6qslhlc/forge",
+          "exit": 0,
+          "stdout": "e6aa9aae581bed81f57bf222cf138220c3e157b8\n",
+          "stderr": "",
+          "wall_seconds": 0.005974
+        },
+        {
+          "argv": [
+            "git",
+            "status",
+            "--short"
+          ],
+          "cwd": "/tmp/net1a-source-gap-m6qslhlc/forge",
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "wall_seconds": 0.005026
+        },
+        {
+          "argv": [
+            "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+            "list",
+            "-f",
+            "{{join .GoFiles \"\\n\"}}",
+            "."
+          ],
+          "cwd": "/tmp/net1a-source-gap-m6qslhlc/forge/docs/research/guest-networking-qualification/tool",
+          "exit": 0,
+          "stdout": "model.go\nnative_semantics.go\nnet1a_unrecorded.go\nqualify.go\n",
+          "stderr": "",
+          "wall_seconds": 0.031227
+        },
+        {
+          "argv": [
+            "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+            "run",
+            ".",
+            "capture",
+            "--profile",
+            "model-go",
+            "--output",
+            "/tmp/net1a-source-gap-m6qslhlc/capture-committed"
+          ],
+          "cwd": "/tmp/net1a-source-gap-m6qslhlc/forge/docs/research/guest-networking-qualification/tool",
+          "exit": 0,
+          "stdout": "captured model-go at e6aa9aae581bed81f57bf222cf138220c3e157b8\n",
+          "stderr": "",
+          "wall_seconds": 0.836897
+        }
+      ],
+      "receipt_path": "/tmp/net1a-source-gap-m6qslhlc/capture-committed/receipt.json",
+      "receipt_sha256": "d013f565d957a90e5fcb779bb9b8a2367f49e764cb0ac8d838ab0bbc8a33a4f7"
+    }
+  ]
+}
