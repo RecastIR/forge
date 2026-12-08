@@ -522,5 +522,66 @@
       "python3 -B tests/benchmarks/compilation/verify.py --directory FRESH_CAPTURE --history . --target e31e531a02f95bf0058f349bfa93e3e9c313e933 --output VERIFICATION_OUTSIDE_CAPTURE",
       "python3 -B tests/benchmarks/compilation/summarize.py --experiment FRESH_CAPTURE --output SUMMARY_OUTSIDE_CAPTURE"
     ]
+  },
+  "build_0a_ci_follow_up": {
+    "initial_ci_revision": "2c204728a61429692bf734215840b3a24723da15",
+    "workflow_run": 47975676438,
+    "attempts": [
+      {
+        "attempt": 1,
+        "status": "failed",
+        "failure": "Windows CRT observer launcher failure; dependent regression gate failed"
+      },
+      {
+        "attempt": 2,
+        "status": "failed",
+        "failure": "Windows CRT stream case 47 timeout; dependent regression gate failed"
+      }
+    ],
+    "retained_evidence": {
+      "docs/research/compilation-scalability/build-0a-ci-history.json": {
+        "sha256": "f3f6812671bccda9a8081447c357d5d9f008eb291cec560d4a79b1caa0a0c43b",
+        "size_bytes": 12475
+      },
+      "docs/research/compilation-scalability/build-0a-ci-attempt-2-evidence.zip": {
+        "sha256": "f0fd2d927a6d87c0ce744af6419425a8b495f5ab024e5913410944f5723ed792",
+        "size_bytes": 36130
+      },
+      "docs/research/compilation-scalability/build-0a-ci-failures.json": {
+        "sha256": "88b8dda2cfae7aeb4b78de121b4ef0097d6f77665061be42ab45a43db90711cf",
+        "size_bytes": 49383
+      }
+    },
+    "diagnostic_follow_up": {
+      "conditions": "No fixture, compiler/runtime, expected reference result or timeout limit changes. Exceptions remain failures; private diagnostic bytes remain omitted.",
+      "local_validation": [
+        {
+          "command": "python3 -B tests/differential/reference/test_amsg_exit.py",
+          "result": "passed",
+          "tests": 15
+        },
+        {
+          "command": "python3 -B tests/differential/reference/test_runner.py",
+          "result": "passed",
+          "tests": 17
+        },
+        {
+          "command": "python3 -B tests/differential/test_coverage.py CoverageTests.test_required_jobs_fail_closed",
+          "result": "passed",
+          "tests": 1
+        },
+        {
+          "command": "Python 3.9 grammar parse of changed reference modules; git diff --check",
+          "result": "passed"
+        }
+      ],
+      "producer_sha256": {
+        ".github/workflows/ci.yml": "a019e3745ed12a00b1dd90ef783cf6d5de196f06bebfe612da1a40698cb02a1d",
+        "tests/differential/reference/amsg_exit.py": "6061fa40ef13f03093759e918a360780c85fb5a51ce48ca7ca81e83385369011",
+        "tests/differential/reference/crt_streams.py": "0daaeb2377251f1ee3b5fa3d899c6c0b025e75e39a5471a0f4efe8c9344748b0",
+        "tests/differential/reference/test_amsg_exit.py": "f338f76bd33562cd439e6ba8fb2be3d8cd897ce6fd8bbe32653db4563d45284f"
+      }
+    },
+    "interpretation": "Both CI failures remain unresolved historical observations. Diagnostic retention and attempt-specific artifact names preserve future failure evidence without changing probe conditions. Final hosted validation is recorded on the published PR head. The four compilation captures and canonical performance findings remain unchanged."
   }
 }

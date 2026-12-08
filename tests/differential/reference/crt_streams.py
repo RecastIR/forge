@@ -121,27 +121,58 @@ def producer_inputs(directory):
     return {name: sha for sha, name in (line.split("  ", 1) for line in manifest.decode().splitlines())}
 
 
+def retain_stream_timeout(prefix, case, redirect, wine, error):
+    """Preserve available timeout observations without publishing fatal prose."""
+    private = not wine and case in (36, 37)
+    command = error.cmd
+    command = [str(arg) for arg in command] if isinstance(command, (tuple, list)) else str(command)
+    detail = {"schema": "forge.crt-stream-timeout.v1", "case": case, "redirect": redirect,
+              "backend": "wine" if wine else "windows", "command": command,
+              "timeout_seconds": error.timeout, "status": "timeout", "streams": {}}
+    for stream, captured in (("stdout", error.output), ("stderr", error.stderr)):
+        path = prefix.with_suffix("." + stream)
+        if private:
+            detail["streams"][stream] = {"retained": False, "reason": "Windows fatal diagnostic capture suppressed"}
+            continue
+        if redirect == "pipe" and captured is not None:
+            path.write_bytes(captured)
+        if path.is_file():
+            raw = path.read_bytes()
+            detail["streams"][stream] = {"retained": True, "path": path.name, "size": len(raw),
+                                           "sha256": hashlib.sha256(raw).hexdigest()}
+        else:
+            detail["streams"][stream] = {"retained": False, "reason": "partial stream unavailable"}
+    prefix.with_suffix(".timeout.json").write_text(json.dumps(detail, indent=2) + "\n", encoding="utf-8")
+
+
 def observe_stream_case(pe, case, redirect, destination, expected, wine):
     args = [f"{case:02}"]
     prefix = destination / f"{redirect}-{case:02}"
     out, err = prefix.with_suffix(".stdout"), prefix.with_suffix(".stderr")
     private = not wine and case in (36, 37)
-    if redirect == "pipe":
-        run = launch(pe, args, wine, capture_output=True)
-        stdout, stderr = run.stdout, run.stderr
-        if not private:
-            out.write_bytes(stdout)
-            err.write_bytes(stderr)
-    elif private:
-        with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
-            run = launch(pe, args, wine, stdout=output, stderr=errors)
-            output.seek(0)
-            errors.seek(0)
-            stdout, stderr = output.read(), errors.read()
-    else:
-        with out.open("wb") as output, err.open("wb") as errors:
-            run = launch(pe, args, wine, stdout=output, stderr=errors)
-        stdout, stderr = out.read_bytes(), err.read_bytes()
+    try:
+        if redirect == "pipe":
+            run = launch(pe, args, wine, capture_output=True)
+            stdout, stderr = run.stdout, run.stderr
+            if not private:
+                out.write_bytes(stdout)
+                err.write_bytes(stderr)
+        elif private:
+            with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
+                run = launch(pe, args, wine, stdout=output, stderr=errors)
+                output.seek(0)
+                errors.seek(0)
+                stdout, stderr = output.read(), errors.read()
+        else:
+            with out.open("wb") as output, err.open("wb") as errors:
+                run = launch(pe, args, wine, stdout=output, stderr=errors)
+            stdout, stderr = out.read_bytes(), err.read_bytes()
+    except subprocess.TimeoutExpired as error:
+        try:
+            retain_stream_timeout(prefix, case, redirect, wine, error)
+        except OSError as retention_error:
+            print(f"Could not retain timeout evidence for {prefix.name}: {retention_error}", file=sys.stderr)
+        raise
     status = run.returncode & 0xffffffff
     try:
         row = stream_observation(case, status, stdout, stderr, expected, wine)

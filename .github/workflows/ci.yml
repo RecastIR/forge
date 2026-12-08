@@ -765,7 +765,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.evidence.outcome == 'success'
         with:
-          name: windows-crt-stream-observations
+          # Keep unsuccessful observations when this job is retried.
+          name: windows-crt-stream-observations-a${{ github.run_attempt }}
           path: |
             windows-crt-evidence/
             !windows-crt-evidence/stream-observations/file-36.std*

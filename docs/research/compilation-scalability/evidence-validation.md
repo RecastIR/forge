@@ -195,3 +195,26 @@ historical capture must continue to give verifier exit status 1.
 The validator changes no compiler or measurement-observer behavior. Existing
 native evidence supplies the essential observations; BUILD.0a does not repeat
 the full scalability experiment.
+
+### Required CI reference observations
+
+The first two CI attempts at `2c204728` passed the compilation evidence replay,
+formatting, static analysis, both 52-test native suites and both 64-case
+differential comparisons. Each failed the separate Windows reference job and
+its dependent regression gate. The first attempt reported an `_amsg_exit`
+observer launcher error; the second passed that observation but timed out on
+CRT stream case 47. Neither cause is established by the retained records.
+
+[CI attempt history](build-0a-ci-history.json) preserves the distinct outcomes,
+[selected original job logs](build-0a-ci-failures.json), and the unchanged
+[partial second-attempt artifact](build-0a-ci-attempt-2-evidence.zip). Missing
+temporary launcher diagnostics and missing timed-out pipe output are explicit
+limits; absent files do not establish that a process emitted nothing.
+
+The reference helpers now retain operational failure diagnostics before
+propagating their original exceptions. Existing private diagnostic exclusions,
+probe inputs, expected results and timeout limits remain in force. Attempt
+suffixes keep Windows reference artifacts distinct across retries. These are
+CI evidence-retention changes, separate from compiler/resource observations and
+the four historical capture interpretations. The PR records subsequent hosted
+results against the published head; the two failed attempts remain failures.
