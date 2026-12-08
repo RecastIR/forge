@@ -400,7 +400,7 @@ Before cleanup, the observer records the exit state, every job process, each thr
 
 Each failure writes a `forge.reference-lifecycle.v1` record to `FORGE_LIFECYCLE_EVIDENCE` and prints a one-line summary. CI retains these records in each job's attempt-specific artifact. Windows observations use `windows-crt-stream-observations-a<attempt>` (`lifecycle/`), and the Wine stages use `wine-crt-stream-observations-a<attempt>` and `matherr-wine-a<attempt>`. The SDK oracle jobs use `matherr-reference-a<attempt>`, `dynamic-tls-*-a<attempt>` and `critical-section-*-a<attempt>`, and consumers download them by artifact ID.
 
-The Wine capture parent writes a `failure` record (`category=<loader|operation|capture|usage> code=0x… detail=…`) into its working directory before any nonzero exit:
+The Wine capture parent publishes a `failure` record (`category=<loader|operation|capture|usage> code=0x… detail=…`) into its working directory before any nonzero exit. It writes `failure.tmp`, checks creation, every write, the flush and the close, and then renames it to `failure`. If publication fails, it prints `failure record not published: <stage> (Win32 <error>)` on stderr and keeps the category status:
 
 | Status | Category | Meaning |
 | --- | --- | --- |
@@ -409,7 +409,7 @@ The Wine capture parent writes a `failure` record (`category=<loader|operation|c
 | 3 | `capture` | A capture file could not be read or written. |
 | 64 | `usage` | Invalid arguments. |
 
-`crt_streams.launch` retains a `forge.wine-capture-failure.v1` record. It holds the parent's status, the readiness and exit records, the parent's `failure` record and the stream digests. A nonzero status without a `failure` record came from below the capture parent, in Wine. The fatal CRT observer (`amsg-exit/capture.c`) drains its child's pipes while it waits. It records the wait, termination and stream-drain results in `lifecycle.txt`, which failure retention keeps. It exits 2 for an observer failure, 3 for a child that did not terminate and 64 for invalid arguments.
+`crt_streams.launch` retains a `forge.wine-capture-failure.v2` record. It holds the parent's status, the readiness and exit records, the parent's `failure` record and its parsed `failure_record.state`, an `attribution`, and the stream digests. The record is `valid` only when it matches the format exactly and its category agrees with the status. Other states are `inconsistent`, `malformed`, `missing`, `incomplete-publication` (a `failure.tmp` was left) and `publication-failed` (the stderr report). `attribution` is `capture-parent` for a valid record or a reported publication failure, and `unresolved` otherwise. A missing record does not show that the failure came from below the capture parent: the parent may have died before publishing it. Attributing a failure to Wine needs independent positive evidence, such as a Wine diagnostic that names the fault. The fatal CRT observer (`amsg-exit/capture.c`) drains its child's pipes while it waits. It records the wait, termination and stream-drain results in `lifecycle.txt`, which failure retention keeps. It exits 2 for an observer failure, 3 for a child that did not terminate and 64 for invalid arguments.
 
 None of this retries, extends a deadline or relaxes a comparison. The [reproduction workflow](../../.github/workflows/reference-reliability.yml) repeats the launches on hosted runners for research only. [CI.4 investigation](../../docs/research/reference-process-reliability.md)
 

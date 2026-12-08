@@ -3,7 +3,7 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "0687bd77c5d89e370aad3dcf9ce15b0e8d47c396ac1e05890003968eecc04f4e"
+      "contract_sha256": "304c18357331896ea1df7bd96b6bd0fa3ff8f4a5993c36151053e7aa1544f2a7"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
@@ -19,11 +19,11 @@
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "bcd54a8ca999352812839cfe8b2a5f7746362b3c0d28cc64d3c20abacf888e87"
+      "contract_sha256": "7bf4f733d06453e09fbd058e4b849c6303f669c950fc2b95625fa7ea16af084e"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "ec8eeaf2bc725a2fea79691fcafbf5504001636b1c5ff0774bd5b1f0a3fb76d2"
+      "contract_sha256": "1aea354b553c6edf1767599dedd95a98b78f04b6f750b6acf62393af959a8484"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -39,7 +39,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "f8f4b1bbfdd700ad34d7a7063dd48a9aa70e6372291241bff952d5620557fc34"
+      "contract_sha256": "5fe2759e5dc7aea35a90b253a4f8a20ea30444870ed91eaa08aacba560f201ff"
     }
   ],
   "changes": [
@@ -90,6 +90,54 @@
       "from_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2",
       "to_sha256": "f8f4b1bbfdd700ad34d7a7063dd48a9aa70e6372291241bff952d5620557fc34",
       "reason": "CI.4 rebinds the existing ordinary observation association to its successor contract; no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "0687bd77c5d89e370aad3dcf9ce15b0e8d47c396ac1e05890003968eecc04f4e",
+      "to_sha256": "304c18357331896ea1df7bd96b6bd0fa3ff8f4a5993c36151053e7aa1544f2a7",
+      "reason": "CI.4a rebinds the existing ordinary observation association to its successor contract (v3); no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "e07c1d62f7dcf2d366f5e6f292e278010dc0dac017987e02eaa2064fa59bb24c",
+      "to_sha256": "304c18357331896ea1df7bd96b6bd0fa3ff8f4a5993c36151053e7aa1544f2a7",
+      "reason": "Net change from the main-branch contract: CI.4 and CI.4a rebind the existing ordinary observation association to its successor contract (v3); no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "bcd54a8ca999352812839cfe8b2a5f7746362b3c0d28cc64d3c20abacf888e87",
+      "to_sha256": "7bf4f733d06453e09fbd058e4b849c6303f669c950fc2b95625fa7ea16af084e",
+      "reason": "CI.4a rebinds the existing ordinary observation association to its successor contract (v3); no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "79f361e4175c47559dbed2119a3eb257c4227739d04740e5f8d7dfe8d7a5611b",
+      "to_sha256": "7bf4f733d06453e09fbd058e4b849c6303f669c950fc2b95625fa7ea16af084e",
+      "reason": "Net change from the main-branch contract: CI.4 and CI.4a rebind the existing ordinary observation association to its successor contract (v3); no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "ec8eeaf2bc725a2fea79691fcafbf5504001636b1c5ff0774bd5b1f0a3fb76d2",
+      "to_sha256": "1aea354b553c6edf1767599dedd95a98b78f04b6f750b6acf62393af959a8484",
+      "reason": "CI.4a rebinds the existing ordinary observation association to its successor contract (v3); no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "d4e70587b9f59187efb7a0de3f154bafb722c7e993d8ec966d086721fead6d59",
+      "to_sha256": "1aea354b553c6edf1767599dedd95a98b78f04b6f750b6acf62393af959a8484",
+      "reason": "Net change from the main-branch contract: CI.4 and CI.4a rebind the existing ordinary observation association to its successor contract (v3); no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "f8f4b1bbfdd700ad34d7a7063dd48a9aa70e6372291241bff952d5620557fc34",
+      "to_sha256": "5fe2759e5dc7aea35a90b253a4f8a20ea30444870ed91eaa08aacba560f201ff",
+      "reason": "CI.4a rebinds the existing ordinary observation association to its successor contract (v3); no semantic scope or obligation change."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2",
+      "to_sha256": "5fe2759e5dc7aea35a90b253a4f8a20ea30444870ed91eaa08aacba560f201ff",
+      "reason": "Net change from the main-branch contract: CI.4 and CI.4a rebind the existing ordinary observation association to its successor contract (v3); no semantic scope or obligation change."
     }
   ],
   "observation_contracts": [
@@ -103,6 +151,12 @@
       "id": "ordinary.arithmetic.flag_add.v2",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "ee9b9f6c1d7bfb765ddc7c591a0ee08a38da5bb5b864525f7065bea861224e4b",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v3",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "ba40460847adcc618157e01468368fe5b31fd18f61ee7a9dff7c19e56541fb55",
       "active": true
     },
     {
@@ -115,6 +169,12 @@
       "id": "ordinary.arithmetic.shift_dword.v2",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "1b942aacf1c7585ee8148694ba378b8a53be3e76769ac4966c6c34bba0bc31e6",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v3",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "9c1f3bc861fcb3918ab08c91fc75a529158c191b7b4f5d3da917b59355575a72",
       "active": true
     }
   ],
@@ -150,6 +210,38 @@
       "to_id": "ordinary.arithmetic.shift_dword.v2",
       "to_sha256": "1b942aacf1c7585ee8148694ba378b8a53be3e76769ac4966c6c34bba0bc31e6",
       "reason": "CI.4 changes two files in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers new reference-reliability tests, and the Wine capture parent (tests/differential/reference/capture.c) writes a failure record and category-specific exit statuses before a nonzero exit. A successful capture still writes the same ready and exit.bin records and the same fixture streams. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v2",
+      "from_sha256": "ee9b9f6c1d7bfb765ddc7c591a0ee08a38da5bb5b864525f7065bea861224e4b",
+      "to_id": "ordinary.arithmetic.flag_add.v3",
+      "to_sha256": "ba40460847adcc618157e01468368fe5b31fd18f61ee7a9dff7c19e56541fb55",
+      "reason": "CI.4a changes two files in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the reference symbolizer test, and the Wine capture parent (tests/differential/reference/capture.c) now checks failure-record publication (file creation, complete writes, flush, close and atomic rename of failure.tmp) and reports an unpublished record on stderr. Only a capture-parent failure path changes; its category exit statuses are unchanged, and a successful capture still writes the same ready and exit.bin records and the same fixture streams. Fresh Debug and Release ordinary evidence from the pinned Wine reference image is required for the successor contract; native qualification of the changed parent is outstanding."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v1",
+      "from_sha256": "fb978c1471570b58bcb9d52c611b286f49b8a054316206aced8ac4be82441c95",
+      "to_id": "ordinary.arithmetic.flag_add.v3",
+      "to_sha256": "ba40460847adcc618157e01468368fe5b31fd18f61ee7a9dff7c19e56541fb55",
+      "reason": "Net review transition from the main-branch contract: combines the CI.4 successor (v2: failure records and category-specific exit statuses in the Wine capture parent, new reference-reliability test registrations) with the CI.4a successor (v3: checked failure-record publication, symbolizer test registration). The ordinary observation, its comparison policy and scope are unchanged. Fresh Debug and Release ordinary evidence is required; native qualification of the changed parent is outstanding."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v2",
+      "from_sha256": "1b942aacf1c7585ee8148694ba378b8a53be3e76769ac4966c6c34bba0bc31e6",
+      "to_id": "ordinary.arithmetic.shift_dword.v3",
+      "to_sha256": "9c1f3bc861fcb3918ab08c91fc75a529158c191b7b4f5d3da917b59355575a72",
+      "reason": "CI.4a changes two files in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the reference symbolizer test, and the Wine capture parent (tests/differential/reference/capture.c) now checks failure-record publication (file creation, complete writes, flush, close and atomic rename of failure.tmp) and reports an unpublished record on stderr. Only a capture-parent failure path changes; its category exit statuses are unchanged, and a successful capture still writes the same ready and exit.bin records and the same fixture streams. Fresh Debug and Release ordinary evidence from the pinned Wine reference image is required for the successor contract; native qualification of the changed parent is outstanding."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v1",
+      "from_sha256": "aaa89dfc228702d6ee6936c9c2fa9b7fd4ed353e60be553fe5fe07fdf61f4fd8",
+      "to_id": "ordinary.arithmetic.shift_dword.v3",
+      "to_sha256": "9c1f3bc861fcb3918ab08c91fc75a529158c191b7b4f5d3da917b59355575a72",
+      "reason": "Net review transition from the main-branch contract: combines the CI.4 successor (v2: failure records and category-specific exit statuses in the Wine capture parent, new reference-reliability test registrations) with the CI.4a successor (v3: checked failure-record publication, symbolizer test registration). The ordinary observation, its comparison policy and scope are unchanged. Fresh Debug and Release ordinary evidence is required; native qualification of the changed parent is outstanding."
     }
   ]
 }

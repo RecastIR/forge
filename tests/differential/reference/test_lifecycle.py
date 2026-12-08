@@ -185,15 +185,15 @@ class Retention(unittest.TestCase):
 
 
 class CaptureParentAttribution(unittest.TestCase):
-    """The Wine capture parent's own failure record separates its failures from Wine's."""
+    """The capture parent's failure record attributes a failure only when the parent reported it."""
 
-    def launch(self, status, files):
+    def launch(self, status, files, stderr=b""):
         import crt_streams
 
         def parent(command, timeout, cwd, **streams):
             for name, data in files.items():
                 (Path(cwd) / name).write_bytes(data)
-            return subprocess.CompletedProcess(command, status, b"", b"")
+            return subprocess.CompletedProcess(command, status, b"", stderr)
 
         with tempfile.TemporaryDirectory() as evidence, \
                 mock.patch.dict(os.environ, {"FORGE_LIFECYCLE_EVIDENCE": evidence}), \
@@ -206,20 +206,54 @@ class CaptureParentAttribution(unittest.TestCase):
             "Wine capture parent failed before reporting case.exe ['24']: exit "))
         return caught.exception.record
 
+    def classified(self, record):
+        return record["failure_record"]["state"], record["attribution"]
+
     def test_reported_loader_failure(self):
-        record = self.launch(1, {"failure": b"category=loader code=0x00000002 detail=create-process"})
+        record = self.launch(1, {"failure": b"category=loader code=0x00000002 detail=create-process\n"})
         self.assertEqual((record["schema"], record["parent_exit"], record["ready"], record["exit_record"]),
-                         ("forge.wine-capture-failure.v1", 1, False, False))
-        self.assertEqual(record["parent_failure"], "category=loader code=0x00000002 detail=create-process")
+                         ("forge.wine-capture-failure.v2", 1, False, False))
+        self.assertEqual(record["parent_failure"], "category=loader code=0x00000002 detail=create-process\n")
+        self.assertEqual(self.classified(record), ("valid", "capture-parent"))
+        self.assertEqual(record["failure_record"]["code"], 2)
         self.assertEqual(record["stderr"]["size"], 0)
 
-    def test_unreported_exit_is_attributed_below_the_parent(self):
+    def test_unreported_exit_is_unresolved(self):
+        # Without positive evidence the failing component is unknown; it is never attributed to Wine.
         record = self.launch(1, {})
         self.assertEqual((record["parent_exit"], record["ready"], record["parent_failure"]), (1, False, None))
+        self.assertEqual(self.classified(record), ("missing", "unresolved"))
+
+    def test_malformed_records_are_unresolved(self):
+        for text in (b"category=loader code=0x00000002 detail=create-process",  # no newline: incomplete
+                     b"category=loader code=0x2\n", b"category=crash code=0x00000002\n", b"",
+                     b"category=loader code=0x00000002\ncategory=usage code=0x00000000\n"):
+            with self.subTest(text=text):
+                self.assertEqual(self.classified(self.launch(1, {"failure": text})), ("malformed", "unresolved"))
+
+    def test_record_for_another_status_is_inconsistent(self):
+        record = self.launch(3, {"failure": b"category=loader code=0x00000002\n"})
+        self.assertEqual(self.classified(record), ("inconsistent", "unresolved"))
+
+    def test_leftover_temporary_record_is_an_incomplete_publication(self):
+        record = self.launch(2, {"failure.tmp": b"category=oper"})
+        self.assertEqual(self.classified(record), ("incomplete-publication", "unresolved"))
+
+    def test_reported_publication_failure_is_attributed_to_the_parent(self):
+        stderr = b"failure record not published: create (Win32 5)\r\ncannot open command: command.bin\r\n"
+        record = self.launch(3, {}, stderr)
+        self.assertEqual(self.classified(record), ("publication-failed", "capture-parent"))
+        self.assertEqual((record["failure_record"]["step"], record["failure_record"]["win32_error"]), ("create", 5))
+
+    def test_publication_report_with_a_foreign_status_is_unresolved(self):
+        # The parent never exits 0xc0000005; text on stderr alone does not show it reported.
+        record = self.launch(0xc0000005, {}, b"failure record not published: write (Win32 112)\n")
+        self.assertEqual(self.classified(record), ("publication-failed", "unresolved"))
 
     def test_missing_readiness_is_a_failure_even_with_status_zero(self):
         record = self.launch(0, {"exit.bin": bytes(4)})
         self.assertEqual((record["parent_exit"], record["ready"], record["exit_record"]), (0, False, True))
+        self.assertEqual(self.classified(record), ("missing", "unresolved"))
 
 
 class FakeJob:

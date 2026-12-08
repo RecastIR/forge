@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import struct
 import subprocess
 import sys
@@ -51,9 +52,11 @@ class CaptureParentFailure(RuntimeError):
     The message is the established one. The parent's own exit status, whether it
     wrote its readiness record, and its complete captured streams (None when not
     captured) are kept so that a caller can interpret the parent's protocol itself.
-    `record` is the forge.wine-capture-failure.v1 record: it also says whether the
-    parent wrote its own failure record, which separates a failure the parent
-    reported from one that happened below it, in Wine.
+    `record` is the forge.wine-capture-failure.v2 record. Its `failure_record`
+    classifies the parent's own report, and `attribution` is `capture-parent` only
+    when the parent demonstrably reported; otherwise it is `unresolved`. A missing
+    record never attributes the failure to Wine: the parent may not have run, may
+    have been killed, or may have lost its record and stderr together.
     """
 
     def __init__(self, message, returncode, ready, stdout, stderr, record=None):
@@ -69,13 +72,55 @@ def stream_identity(data):
     return None if data is None else {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
+# capture.c's report_failure() format and each category's exit status.
+FAILURE_RECORD = re.compile(r"category=(usage|operation|capture|loader) code=0x([0-9a-f]{8})(?: detail=([^\n]*))?\n")
+CATEGORY_STATUS = {"loader": 1, "operation": 2, "capture": 3, "usage": 64}
+PUBLICATION_FAILURE = re.compile(rb"failure record not published: (create|write|flush|close|rename|format) "
+                                 rb"\(Win32 (\d+)\)")
+
+
+def classify_failure_record(status, text, temporary_left, stderr):
+    """Classify the capture parent's failure report and attribute the failure.
+
+    States: `valid` (complete, well-formed and consistent with the exit status),
+    `inconsistent` (well-formed but for another status), `malformed` (present but
+    not one complete record), `publication-failed` (the parent reported on stderr
+    that it could not publish), `incomplete-publication` (only its temporary file
+    remains) and `missing`. Only `valid`, or `publication-failed` with one of the
+    parent's category statuses, shows that the parent itself reported; every other
+    state leaves the failure unresolved.
+    """
+    published = PUBLICATION_FAILURE.search(stderr or b"")
+    if text is not None:
+        match = FAILURE_RECORD.fullmatch(text)
+        if match is None:
+            state = {"state": "malformed"}
+        else:
+            category, code, detail = match.groups()
+            state = {"state": "valid" if CATEGORY_STATUS[category] == status else "inconsistent",
+                     "category": category, "code": int(code, 16), "detail": detail}
+    elif published:
+        state = {"state": "publication-failed", "step": published.group(1).decode(),
+                 "win32_error": int(published.group(2))}
+    elif temporary_left:
+        state = {"state": "incomplete-publication"}
+    else:
+        state = {"state": "missing"}
+    reported_by_parent = state["state"] == "valid" or (state["state"] == "publication-failed"
+                                                       and status in CATEGORY_STATUS.values())
+    attribution = "capture-parent" if reported_by_parent else "unresolved"
+    return state, attribution
+
+
 def capture_failure_record(pe, args, run, work):
     """Describe a failed capture parent from its work directory and exit status."""
     reported = work / "failure"
-    return {"schema": "forge.wine-capture-failure.v1", "pe": pe.name, "args": list(args),
+    text = reported.read_text("utf-8", "replace") if reported.is_file() else None
+    state, attribution = classify_failure_record(run.returncode, text, (work / "failure.tmp").is_file(), run.stderr)
+    return {"schema": "forge.wine-capture-failure.v2", "pe": pe.name, "args": list(args),
             "parent_exit": run.returncode, "ready": (work / "ready").is_file(),
             "exit_record": (work / "exit.bin").is_file(),
-            "parent_failure": reported.read_text("utf-8", "replace") if reported.is_file() else None,
+            "parent_failure": text, "failure_record": state, "attribution": attribution,
             "stdout": stream_identity(run.stdout), "stderr": stream_identity(run.stderr),
             "lifecycle": getattr(run, "lifecycle", None)}
 
