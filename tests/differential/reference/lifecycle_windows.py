@@ -10,6 +10,8 @@ import ctypes
 from ctypes import wintypes
 import struct
 
+from lifecycle import Membership
+
 
 STILL_ACTIVE = 259
 PROCESS_INFORMATION_CLASS = 5  # SystemProcessInformation
@@ -18,6 +20,10 @@ THREAD_ACCESS = 0x0002 | 0x0008 | 0x0040  # SUSPEND_RESUME | GET_CONTEXT | QUERY
 PROCESS_INSPECT = 0x0400 | 0x0010  # QUERY_INFORMATION | VM_READ
 PROCESS_AWAIT = 0x00100000 | 0x1000  # SYNCHRONIZE | QUERY_LIMITED_INFORMATION
 WAIT_OBJECT_0 = 0
+WAIT_TIMEOUT = 0x102
+ERROR_INVALID_PARAMETER = 87
+ERROR_MORE_DATA = 234
+JOB_LIST_CAPACITY = 64
 CONTEXT_CONTROL = 0x00100001
 CONTEXT_SIZE = 0x4D0
 CONTEXT_FLAGS_OFFSET = 0x30
@@ -127,42 +133,54 @@ class Win32:
         return ctypes.get_last_error()
 
     def job_processes(self, job):
-        capacity = 64
-        buffer = (ctypes.c_size_t * (capacity + 1))()
+        """List the job's processes; a failed or truncated query is an incomplete Membership."""
+        buffer = (ctypes.c_size_t * (JOB_LIST_CAPACITY + 1))()
         if not self.kernel32.QueryInformationJobObject(job, 3, buffer, ctypes.sizeof(buffer), None):
-            return {"error": ctypes.get_last_error()}
-        assigned, listed = struct.unpack_from("<II", bytes(buffer)[:8])
-        return sorted(buffer[1:1 + min(listed, capacity)]) if assigned else []
+            error = ctypes.get_last_error()
+            reason = "more members than the list holds" if error == ERROR_MORE_DATA else "query failed"
+            return Membership((), False, f"QueryInformationJobObject {reason} (Win32 {error})")
+        return parse_process_list(bytes(buffer))
 
     def open_members(self, job):
         """Open a waitable handle to every process the job lists.
 
         The job stops listing a terminating process before that process's handle is
         signalled, so only these handles can confirm termination. Membership is
-        checked through the handle, which excludes a reused process ID.
+        checked through the handle, which excludes a reused process ID. Returns the
+        handles, the listing they came from, and every member that could be neither
+        opened nor shown to be gone: such a member's termination cannot be confirmed.
         """
         listed = self.job_processes(job)
-        handles = {}
-        for pid in listed if isinstance(listed, list) else []:
+        handles, errors = {}, []
+        for pid in listed.pids:
             handle = self.kernel32.OpenProcess(PROCESS_AWAIT, False, pid)
             if not handle:
-                continue  # Already gone: no object remains to wait for.
+                error = ctypes.get_last_error()
+                if error != ERROR_INVALID_PARAMETER:  # 87: no such process, so nothing remains to wait for.
+                    errors.append(f"OpenProcess {pid} (Win32 {error})")
+                continue
             member = wintypes.BOOL()
-            if self.kernel32.IsProcessInJob(handle, job, ctypes.byref(member)) and member.value:
+            if not self.kernel32.IsProcessInJob(handle, job, ctypes.byref(member)):
+                errors.append(f"IsProcessInJob {pid} (Win32 {ctypes.get_last_error()})")
+                self.kernel32.CloseHandle(handle)
+            elif member.value:
                 handles[pid] = handle
             else:
-                self.kernel32.CloseHandle(handle)
-        return handles
+                self.kernel32.CloseHandle(handle)  # A reused process ID outside the job.
+        return handles, listed, errors
 
     def await_handles(self, handles, seconds):
-        """Return the process IDs whose handles were not signalled within the bound."""
+        """Return {pid: reason} for every handle not signalled within the bound."""
         import time
         deadline = time.monotonic() + seconds
-        pending = []
+        pending = {}
         for pid, handle in sorted(handles.items()):
             remaining = max(0, int((deadline - time.monotonic()) * 1000))
-            if self.kernel32.WaitForSingleObject(handle, remaining) != WAIT_OBJECT_0:
-                pending.append(pid)
+            result = self.kernel32.WaitForSingleObject(handle, remaining)
+            if result == WAIT_TIMEOUT:
+                pending[pid] = "not signalled"
+            elif result != WAIT_OBJECT_0:
+                pending[pid] = f"wait failed (result {result:#x}, Win32 {ctypes.get_last_error()})"
         return pending
 
     def close(self, handle):
@@ -269,9 +287,11 @@ class Win32:
         snapshot = {"exit_code": self.exit_code(process)}
         members = [pid]
         if job is not None:
-            listed = snapshot["job_processes"] = self.job_processes(job)
-            if isinstance(listed, list):
-                members += [member for member in listed if member != pid]
+            listed = self.job_processes(job)
+            snapshot["job_processes"] = sorted(listed.pids)
+            if not listed.complete:
+                snapshot["job_processes_error"] = listed.error
+            members += [member for member in listed.pids if member != pid]
         try:
             first = self.system_processes()
         except OSError as error:
@@ -290,7 +310,10 @@ class Win32:
             finally:
                 if handle != process:
                     self.kernel32.CloseHandle(handle)
-        snapshot["host_cpu"] = self.host_activity(first)
+        try:
+            snapshot["host_cpu"] = self.host_activity(first)
+        except OSError as error:
+            snapshot["host_cpu"] = {"error": str(error)}
         return snapshot
 
     def process_snapshot(self, process, pid, system):
@@ -338,3 +361,20 @@ class Win32:
             path.unlink()
             return {"error": error}
         return {"path": path.name, "size": path.stat().st_size}
+
+
+def parse_process_list(raw):
+    """Decode JOBOBJECT_BASIC_PROCESS_ID_LIST from its buffer.
+
+    The list is incomplete when the job holds more processes than were listed.
+    """
+    if len(raw) < 8:
+        return Membership((), False, "process list header truncated")
+    assigned, listed = struct.unpack_from("<II", raw)
+    width = struct.calcsize("<Q")
+    available = (len(raw) - width) // width
+    count = min(listed, available)
+    pids = tuple(sorted(struct.unpack_from(f"<{count}Q", raw, width))) if count else ()
+    if assigned > count:
+        return Membership(pids, False, f"job lists {count} of {assigned} assigned processes")
+    return Membership(pids, True)

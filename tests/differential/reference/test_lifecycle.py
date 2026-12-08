@@ -61,6 +61,8 @@ class Completion(unittest.TestCase):
         self.assertEqual((result.returncode, result.stdout, result.stderr), (3, b"ok", b""))
         self.assertEqual(result.lifecycle["phase"], "completed")
         self.assertEqual(result.lifecycle["guest_status"], 3)
+        self.assertEqual((result.lifecycle["schema"], result.lifecycle["outcome"]), (lifecycle.SCHEMA, "completed"))
+        self.assertEqual(result.lifecycle["cleanup"]["status"], "not-required")
         events = [entry["event"] for entry in result.lifecycle["observations"]]
         self.assertEqual(events[:3], ["created", "running", "exited"])
         self.assertEqual(events.count("eof"), 2)
@@ -88,6 +90,7 @@ class Completion(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn(grandchild, result.lifecycle["descendants_at_completion"])
         self.assertEqual(result.lifecycle["cleanup"]["surviving"], [])
+        self.assertEqual(result.lifecycle["cleanup"]["status"], "confirmed")
         self.assertFalse(alive(grandchild))
 
 
@@ -146,6 +149,16 @@ class Deadlines(unittest.TestCase):
         events = [entry["event"] for entry in record["observations"]]
         self.assertIn("late-exit", events)
         self.assertLess(events.index("deadline"), events.index("late-exit"))
+        self.assertEqual(record["termination"]["window_outcome"], "late-exit")
+        self.assertEqual((record["termination"]["ended_by"], record["termination"]["late_status"]),
+                         ("guest-after-deadline", 0))
+
+    def test_stall_through_the_diagnostic_window_is_persistence_not_permanence(self):
+        _, record = self.expire(child("import time; time.sleep(60)"), timeout=0.5, diagnostic_seconds=0.5)
+        termination = record["termination"]
+        self.assertEqual((termination["window_outcome"], termination["ended_by"]), ("persisted", "observer"))
+        self.assertGreaterEqual(termination["observed_alive_seconds"], 1.0)
+        self.assertEqual(record["outcome"], "timeout")
 
 
 class Retention(unittest.TestCase):
@@ -210,52 +223,269 @@ class CaptureParentAttribution(unittest.TestCase):
 
 
 class FakeJob:
-    """Win32 job mechanisms for JobOwner.terminate, with a member whose exit lags its job listing."""
+    """Win32 job mechanisms for JobOwner, with injectable faults.
 
-    def __init__(self, unsignalled):
-        self.unsignalled = unsignalled
+    By default one member (101) is listed before termination and the job is empty
+    afterwards, as Windows reports it while the member's exit still lags.
+    """
+
+    def __init__(self, unsignalled=(), terminate_error=None, before=None, after=None, open_errors=()):
+        self.unsignalled = set(unsignalled)
+        self.terminate_error = terminate_error
+        self.before = before or lifecycle.Membership((101,), True)
+        self.after = after or lifecycle.Membership((), True)
+        self.open_errors = list(open_errors)
         self.closed = []
+        self.calls = []
 
     def open_members(self, job):
-        return {101: "member-101"}
+        return {pid: f"member-{pid}" for pid in self.before.pids}, self.before, self.open_errors
 
     def terminate_job(self, job, status):
-        return None
+        self.calls.append(("terminate_job", status))
+        return self.terminate_error
 
     def await_handles(self, handles, seconds):
-        return [pid for pid in handles if pid in self.unsignalled]
+        return {pid: "not signalled" for pid in handles if pid in self.unsignalled}
 
     def job_processes(self, job):
-        return []  # The job no longer lists the member.
+        return self.after
 
     def close(self, handle):
         self.closed.append(handle)
 
+    def create_job(self, flags):
+        self.calls.append(("create_job", flags))
+        return "job"
+
+    def assign(self, job, process):
+        self.calls.append(("assign", job))
+
+    def resume(self, process):
+        self.calls.append(("resume", process))
+
 
 class FakeGuest:
+    """A tracked guest whose handle is signalled unless it is told to hang."""
+
+    pid = 4242
+    _handle = 7
+
+    def __init__(self, hangs=False):
+        self.hangs = hangs
+        self.killed = False
+
     def wait(self, timeout):
+        if self.hangs:
+            raise subprocess.TimeoutExpired("guest", timeout)
         return 0
+
+    def poll(self):
+        return None if self.hangs else 0
+
+    def kill(self):
+        self.killed = True
 
 
 class JobCleanup(unittest.TestCase):
-    def terminate(self, win32):
+    """Windows cleanup postconditions, with the Win32 calls replaced by FakeJob."""
+
+    def owner(self, win32, job="job"):
         owner = lifecycle.JobOwner.__new__(lifecycle.JobOwner)
-        owner.win32, owner.job = win32, "job"
+        owner.win32, owner.job = win32, job
+        return owner
+
+    def terminate(self, win32, guest=None):
         record = {"errors": []}
-        owner.terminate(FakeGuest(), record)
-        return record
+        self.owner(win32).terminate(guest or FakeGuest(), record)
+        return record["cleanup"]
 
     def test_an_emptied_job_list_does_not_confirm_termination(self):
         win32 = FakeJob(unsignalled={101})
-        record = self.terminate(win32)
-        self.assertEqual(record["cleanup"]["surviving"], [101])
+        cleanup = self.terminate(win32)
+        self.assertEqual((cleanup["surviving"], cleanup["status"]), ([101], "unconfirmed"))
+        self.assertEqual(cleanup["unsignalled"], {"101": "not signalled"})
         self.assertEqual(win32.closed, ["member-101"])
 
     def test_signalled_members_are_confirmed_terminated(self):
-        win32 = FakeJob(unsignalled=set())
-        record = self.terminate(win32)
-        self.assertEqual((record["cleanup"]["surviving"], record["errors"]), ([], []))
+        win32 = FakeJob()
+        cleanup = self.terminate(win32)
+        self.assertEqual((cleanup["surviving"], cleanup["status"]), ([], "confirmed"))
+        self.assertEqual(win32.calls, [("terminate_job", lifecycle.TERMINATION_STATUS)])
         self.assertEqual(win32.closed, ["member-101"])
+
+    def test_failed_job_termination_is_unconfirmed(self):
+        cleanup = self.terminate(FakeJob(terminate_error=5))
+        self.assertEqual(cleanup["status"], "unconfirmed")
+        self.assertIn({"operation": "TerminateJobObject", "error": 5}, cleanup["operations"])
+
+    def test_failed_membership_query_is_not_an_empty_job(self):
+        failed = lifecycle.Membership((), False, "QueryInformationJobObject query failed (Win32 6)")
+        cleanup = self.terminate(FakeJob(after=failed))
+        self.assertEqual(cleanup["status"], "unconfirmed")
+        self.assertEqual(cleanup["membership"], {"pids": [], "complete": False, "error": failed.error})
+
+    def test_truncated_listing_before_termination_is_unconfirmed(self):
+        truncated = lifecycle.Membership((101,), False, "job lists 1 of 65 assigned processes")
+        cleanup = self.terminate(FakeJob(before=truncated))
+        self.assertEqual(cleanup["status"], "unconfirmed")
+        self.assertFalse(cleanup["membership"]["complete"])
+
+    def test_empty_job_with_an_unsignalled_guest_is_unconfirmed(self):
+        cleanup = self.terminate(FakeJob(before=lifecycle.Membership((), True)), FakeGuest(hangs=True))
+        self.assertEqual((cleanup["guest_terminated"], cleanup["status"]), (False, "unconfirmed"))
+
+    def test_member_that_cannot_be_opened_is_unconfirmed(self):
+        cleanup = self.terminate(FakeJob(open_errors=["OpenProcess 101 (Win32 5)"]))
+        self.assertEqual(cleanup["status"], "unconfirmed")
+        self.assertIn({"operation": "open member", "error": "OpenProcess 101 (Win32 5)"}, cleanup["operations"])
+
+    def test_unowned_guest_is_terminated_directly(self):
+        guest = FakeGuest()
+        record = {"errors": []}
+        self.owner(FakeJob(), job=None).terminate(guest, record)
+        self.assertTrue(guest.killed)
+        self.assertEqual((record["cleanup"]["method"], record["cleanup"]["status"]), ("TerminateProcess", "confirmed"))
+
+    def test_failed_assignment_releases_the_job_and_leaves_the_guest_unowned(self):
+        win32 = FakeJob()
+        win32.assign = mock.Mock(side_effect=OSError("assignment refused"))
+        owner = self.owner(win32, job=None)
+        with self.assertRaises(OSError):
+            owner.adopt(FakeGuest())
+        self.assertEqual((owner.job, win32.closed), (None, ["job"]))
+
+    def test_failed_resume_keeps_the_job_so_cleanup_terminates_it(self):
+        win32 = FakeJob()
+        win32.resume = mock.Mock(side_effect=OSError("NtResumeProcess failed"))
+        owner = self.owner(win32, job=None)
+        with self.assertRaises(OSError):
+            owner.adopt(FakeGuest())
+        self.assertEqual(owner.job, "job")
+        record = {"errors": []}
+        owner.terminate(FakeGuest(), record)
+        self.assertEqual(record["cleanup"]["method"], "TerminateJobObject")
+
+    def test_close_kills_a_guest_that_was_never_adopted(self):
+        guest = FakeGuest(hangs=True)
+        self.owner(FakeJob(), job=None).close(guest)
+        self.assertTrue(guest.killed)
+
+    def test_truncated_process_list_is_incomplete(self):
+        import lifecycle_windows
+        import struct
+        listed = lifecycle_windows.parse_process_list(struct.pack("<IIQ", 65, 1, 101))
+        self.assertEqual((listed.pids, listed.complete), ((101,), False))
+        whole = lifecycle_windows.parse_process_list(struct.pack("<IIQQ", 2, 2, 9, 7))
+        self.assertEqual((whole.pids, whole.complete), ((7, 9), True))
+        self.assertFalse(lifecycle_windows.parse_process_list(b"\0" * 4).complete)
+
+
+class FaultyOwner(lifecycle.GroupOwner):
+    """A POSIX owner whose ownership transition fails after the guest was created."""
+
+    def adopt(self, process):
+        raise RuntimeError("ownership transition interrupted")
+
+
+class ReaderFault:
+    """An os module whose read fails, injected only into the observer's reader threads."""
+
+    def __getattr__(self, name):
+        return getattr(os, name)
+
+    @staticmethod
+    def read(descriptor, size):
+        raise ValueError("I/O operation on closed file")
+
+
+@unittest.skipIf(sys.platform == "win32", "POSIX process-group fault injection")
+class CleanupPostconditions(unittest.TestCase):
+    """Cleanup, membership and diagnostic failures never produce a successful observation."""
+
+    def setUp(self):
+        patcher = mock.patch.object(lifecycle, "CLEANUP_SECONDS", 0.3)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_failed_membership_query_after_completion_is_an_observer_failure(self):
+        failed = lifecycle.Membership((), False, "ps exited 1: ")
+        with mock.patch.object(lifecycle.GroupOwner, "membership", return_value=failed):
+            with self.assertRaises(lifecycle.ObserverFailure) as caught:
+                lifecycle.run(child("import sys; sys.exit(5)"), 20, capture_output=True)
+        record = caught.exception.lifecycle
+        self.assertEqual(caught.exception.kind, "cleanup-unconfirmed")
+        self.assertEqual((record["outcome"], record["guest_status"]), ("observer-failure", 5))
+        self.assertEqual(record["cleanup"]["status"], "unconfirmed")
+        self.assertTrue(any(error.startswith("cleanup unconfirmed") for error in record["errors"]))
+
+    def test_surviving_descendant_after_completion_is_an_observer_failure(self):
+        survivor = lifecycle.Membership((999999,), True)
+        with mock.patch.object(lifecycle.GroupOwner, "membership", return_value=survivor):
+            with self.assertRaises(lifecycle.ObserverFailure) as caught:
+                lifecycle.run(child("pass"), 20, capture_output=True)
+        record = caught.exception.lifecycle
+        self.assertEqual((record["guest_status"], record["descendants_at_completion"]), (0, [999999]))
+        self.assertEqual((record["cleanup"]["surviving"], record["cleanup"]["status"]), ([999999], "unconfirmed"))
+
+    def test_cleanup_failure_after_a_timeout_keeps_the_timeout(self):
+        failed = lifecycle.Membership((), False, "ps: OSError: unavailable")
+        with mock.patch.object(lifecycle.GroupOwner, "membership", return_value=failed):
+            with self.assertRaises(lifecycle.LifecycleTimeout) as caught:
+                lifecycle.run(child("import time; time.sleep(60)"), 0.5, capture_output=True)
+        record = caught.exception.lifecycle
+        self.assertEqual((record["outcome"], record["failure_kinds"]), ("timeout", ["deadline", "cleanup-unconfirmed"]))
+        self.assertEqual(record["termination"]["ended_by"], "observer")
+        self.assertTrue(record["process_terminated"])
+
+    def test_failed_snapshot_keeps_the_timeout_and_cleanup(self):
+        with mock.patch.object(lifecycle.GroupOwner, "snapshot", side_effect=RuntimeError("snapshot broke")):
+            with self.assertRaises(lifecycle.LifecycleTimeout) as caught:
+                lifecycle.run(child("import time; time.sleep(60)"), 0.5, capture_output=True)
+        record = caught.exception.lifecycle
+        self.assertEqual(record["diagnostic_errors"], ["snapshot: RuntimeError: snapshot broke"])
+        self.assertEqual((record["cleanup"]["status"], record["failure_kinds"]), ("confirmed", ["deadline"]))
+
+    def test_stream_reader_failure_is_an_observer_failure_not_eof(self):
+        with mock.patch.object(lifecycle, "os", ReaderFault()):
+            with self.assertRaises(lifecycle.ObserverFailure) as caught:
+                lifecycle.run(child("print('x')"), 20, capture_output=True)
+        record = caught.exception.lifecycle
+        self.assertEqual(caught.exception.kind, "stream-reader")
+        self.assertIsNone(record["streams"]["stdout"]["eof_seconds"])
+        self.assertIn("stdout: ValueError: I/O operation on closed file", record["errors"])
+
+    def test_exception_during_ownership_transition_terminates_the_guest(self):
+        with mock.patch.object(lifecycle, "owner_class", return_value=FaultyOwner):
+            with self.assertRaises(lifecycle.ObserverFailure) as caught:
+                lifecycle.run(child("import time; time.sleep(60)"), 20, capture_output=True)
+        record = caught.exception.lifecycle
+        self.assertEqual((caught.exception.kind, record["outcome"]), ("ownership", "observer-failure"))
+        self.assertEqual(record["errors"], ["adopt: ownership transition interrupted"])
+        self.assertFalse(alive(record["pid"]))
+
+    def test_failed_process_listing_is_an_incomplete_membership(self):
+        owner = lifecycle.GroupOwner()
+        owner.group = 1
+        failures = [subprocess.CompletedProcess(["ps"], 1, "", "ps: unavailable"), OSError("no ps"),
+                    subprocess.CompletedProcess(["ps"], 0, "garbage\n", "")]
+        for failure in failures:
+            with self.subTest(failure=failure), mock.patch.object(lifecycle.subprocess, "run", side_effect=[failure]):
+                membership = owner.membership()
+                self.assertFalse(membership.complete)
+                self.assertFalse(membership.confirmed_empty)
+
+    def test_terminated_but_unreaped_members_are_not_survivors(self):
+        owner = lifecycle.GroupOwner()
+        owner.group = 77
+        listing = subprocess.CompletedProcess(["ps"], 0, "  77    77 Z\n  78    77 S\n  79    80 S\n", "")
+        with mock.patch.object(lifecycle.subprocess, "run", return_value=listing):
+            self.assertEqual(owner.membership(), lifecycle.Membership((78,), True))
+
+    def test_retention_failure_does_not_raise(self):
+        with tempfile.NamedTemporaryFile() as blocker, mock.patch("sys.stderr") as stderr:
+            self.assertIsNone(lifecycle.retain({"phase": "awaiting-exit"}, "x", Path(blocker.name) / "under-a-file"))
+        self.assertIn("could not retain", "".join(call.args[0] for call in stderr.write.call_args_list))
 
 
 @unittest.skipUnless(sys.platform == "win32", "Windows snapshot mechanism")

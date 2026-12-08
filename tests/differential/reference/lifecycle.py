@@ -8,16 +8,26 @@ kills only the direct child and then drains the pipes without a deadline.
 `run` keeps these completion conditions apart:
 
 1. guest termination: the process object is signalled;
-2. stream completion: each captured pipe reached EOF;
+2. stream completion: each captured pipe reached EOF without a reader error;
 3. exit status: read only from a process that terminated by itself;
 4. descendant cleanup: every process the guest created is owned by a Windows Job
-   object (or a POSIX process group) and is terminated with it;
+   object (or a POSIX process group), and its termination is confirmed;
 5. observer success: none of the above failed.
 
+Cleanup is confirmed only when every termination operation succeeded, every tracked
+process is known to have terminated, and a membership query succeeded and found the
+ownership boundary empty. A failed query is never read as an empty one. A POSIX
+descendant that leaves the process group (setsid or setpgid) is outside the boundary
+and cannot be observed; Windows Job objects have no such escape for descendants
+created after assignment.
+
 A missed deadline always raises `LifecycleTimeout`, a `subprocess.TimeoutExpired`,
-and never returns an observation. The exception carries a `forge.reference-lifecycle.v1`
-record. The record holds stream lengths and digests but never stream bytes, so it
-is safe to retain for cases whose output is private.
+and never returns an observation. Unconfirmed cleanup after an otherwise complete
+observation raises `ObserverFailure`. Both carry a `forge.reference-lifecycle.v2`
+record, which keeps the primary classification and every later failure. The record
+holds stream lengths and digests but never stream bytes, so it is safe to retain
+for cases whose output is private. Version 1 records stay readable; they lack the
+cleanup status, termination summary and module identities.
 """
 import hashlib
 import json
@@ -27,9 +37,11 @@ import subprocess
 import sys
 import threading
 import time
+from typing import NamedTuple
 
 
-SCHEMA = "forge.reference-lifecycle.v1"
+SCHEMA = "forge.reference-lifecycle.v2"
+READABLE_SCHEMAS = ("forge.reference-lifecycle.v1", SCHEMA)
 # Exit status written by the observer when it terminates a job. Distinct from every
 # expected guest status in the reference fixtures.
 TERMINATION_STATUS = 0xF0
@@ -37,7 +49,27 @@ CLEANUP_SECONDS = 5.0
 EVIDENCE_VARIABLE = "FORGE_LIFECYCLE_EVIDENCE"
 DIAGNOSTIC_VARIABLE = "FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS"
 DUMP_VARIABLE = "FORGE_LIFECYCLE_DUMPS"
-SUMMARY_KEYS = ("phase", "process_terminated", "last_observation", "parent_exit", "ready", "parent_failure")
+SUMMARY_KEYS = ("phase", "outcome", "failure_kinds", "process_terminated", "last_observation", "parent_exit",
+                "ready", "parent_failure")
+
+
+class Membership(NamedTuple):
+    """The processes inside an ownership boundary, as one query observed them.
+
+    `complete` is False when the query failed or could not list every member; the
+    listed `pids` are then a lower bound and an empty list proves nothing.
+    """
+
+    pids: tuple
+    complete: bool
+    error: object = None
+
+    @property
+    def confirmed_empty(self):
+        return self.complete and not self.pids and self.error is None
+
+    def summary(self):
+        return {"pids": sorted(self.pids), "complete": self.complete, "error": self.error}
 
 
 class LifecycleTimeout(subprocess.TimeoutExpired):
@@ -52,11 +84,16 @@ class LifecycleTimeout(subprocess.TimeoutExpired):
 
 
 class ObserverFailure(RuntimeError):
-    """The observer could not establish ownership or observation of the guest."""
+    """The observer could not establish ownership, observation or cleanup of the guest.
 
-    def __init__(self, message, lifecycle):
+    `kind` is the first failure: `ownership`, `stream-reader` or `cleanup-unconfirmed`.
+    The record's `guest_status` keeps a status the guest did report.
+    """
+
+    def __init__(self, message, lifecycle, kind="ownership"):
         super().__init__(message)
         self.lifecycle = lifecycle
+        self.kind = kind
 
 
 def digest(data):
@@ -84,11 +121,15 @@ class StreamReader:
                     break
                 self.chunks.append(chunk)
             self.eof_at = time.monotonic() - self.start
-        except OSError as error:
+        except Exception as error:  # Any reader failure is an observation failure, never EOF.
             self.error = f"{type(error).__name__}: {error}"
 
     def join(self, seconds):
         self.thread.join(max(0.0, seconds))
+        return not self.thread.is_alive()
+
+    @property
+    def finished(self):
         return not self.thread.is_alive()
 
     def data(self):
@@ -130,6 +171,7 @@ def run(argv, timeout, stdin=None, stdout=None, stderr=None, capture_output=Fals
     try:
         record = {"schema": SCHEMA, "command": [str(arg) for arg in argv], "pid": process.pid,
                   "platform": sys.platform, "timeout_seconds": timeout, "private": private,
+                  "ownership": owner.boundary(),
                   "redirection": {"stdout": redirection(stdout), "stderr": redirection(stderr)},
                   "observations": [], "errors": []}
 
@@ -137,13 +179,7 @@ def run(argv, timeout, stdin=None, stdout=None, stderr=None, capture_output=Fals
             record["observations"].append({"event": event, "seconds": round(time.monotonic() - start, 6), **detail})
 
         observe("created")
-        try:
-            owner.adopt(process)
-        except OSError as error:
-            record["errors"].append(f"adopt: {error}")
-            observe("ownership-failed")
-            owner.terminate(process, record)
-            raise ObserverFailure(f"could not own {argv[0]}: {error}", finalize(record, process, [])) from error
+        adopt(owner, process, record, observe, argv)
         observe("running")
 
         readers.extend(StreamReader(name, pipe, start)
@@ -156,61 +192,144 @@ def run(argv, timeout, stdin=None, stdout=None, stderr=None, capture_output=Fals
             if reader.join(deadline - time.monotonic()):
                 observe("eof", stream=reader.name)
 
-        if exit_at is not None and all(not reader.thread.is_alive() for reader in readers):
-            record["phase"] = "completed"
-            record["guest_status"] = process.returncode & 0xffffffff
-            for reader in readers:
-                if reader.error:
-                    record["errors"].append(f"{reader.name}: {reader.error}")
-            residual = owner.residual()
-            if residual:
-                # The guest's own observation is complete; its descendants are not part of it.
-                record["descendants_at_completion"] = residual
-                record["snapshot"] = owner.snapshot(process, private)
-                owner.terminate(process, record)
-                observe("descendants-terminated")
-            finalize(record, process, readers)
-            if record["errors"]:
-                raise ObserverFailure(f"stream observation failed for {argv[0]}", record)
-            outputs = {reader.name: reader.data() for reader in readers}
-            result = subprocess.CompletedProcess(argv, process.returncode, outputs.get("stdout"), outputs.get("stderr"))
-            result.lifecycle = record
-            return result
-
-        # The deadline expired. Attribute it before anything changes the process state.
-        open_streams = [reader.name for reader in readers if reader.thread.is_alive()]
-        if exit_at is None:
-            record["phase"] = "awaiting-exit-and-eof" if open_streams else "awaiting-exit"
-        else:
-            record["phase"] = "awaiting-eof-after-exit"
-        record["open_streams"] = open_streams
-        observe("deadline", phase=record["phase"])
-        record["snapshot"] = owner.snapshot(process, private)
-        observe("snapshot")
-
-        if diagnostic_seconds:
-            # Observation only: a late termination is recorded but never accepted.
-            late = wait_for_exit(process, time.monotonic() + diagnostic_seconds)
-            if late is not None:
-                observe("late-exit", status=process.returncode & 0xffffffff)
-            else:
-                observe("diagnostic-window-expired", seconds_waited=diagnostic_seconds)
-                record["late_snapshot"] = owner.snapshot(process, private)
-
-        owner.terminate(process, record)
-        observe("terminated" if process.poll() is not None else "termination-unconfirmed")
-        for reader in readers:
-            if reader.join(CLEANUP_SECONDS):
-                observe("eof-after-cleanup", stream=reader.name)
-            else:
-                observe("eof-unobserved-after-cleanup", stream=reader.name)
-        finalize(record, process, readers)
-        outputs = {reader.name: reader.data() for reader in readers}
-        raise LifecycleTimeout(argv, timeout, outputs.get("stdout"), outputs.get("stderr"), record)
+        if exit_at is not None and all(reader.finished for reader in readers):
+            return complete(owner, process, record, readers, observe, argv, private, exit_at - start)
+        expire(owner, process, record, readers, observe, argv, timeout, private, diagnostic_seconds, start,
+               exit_at is not None)
     finally:
         # Every exit, including an observer error, releases the pipe ends and the job.
         release(process, readers)
-        owner.close()
+        owner.close(process)
+
+
+def adopt(owner, process, record, observe, argv):
+    """Establish ownership of the suspended (Windows) or newly grouped (POSIX) guest.
+
+    Any failure, not only an OSError, leaves the guest outside the boundary: it is
+    terminated directly before ObserverFailure is raised.
+    """
+    try:
+        owner.adopt(process)
+    except Exception as error:
+        record["errors"].append(f"adopt: {error}")
+        observe("ownership-failed")
+        owner.terminate(process, record)
+        observe("terminated" if process.poll() is not None else "termination-unconfirmed")
+        finalize(record, process, [], "observer-failure", ["ownership"])
+        raise ObserverFailure(f"could not own {argv[0]}: {error}", record, "ownership") from error
+
+
+def complete(owner, process, record, readers, observe, argv, private, exited_seconds):
+    """The guest exited and every stream reached EOF: verify the boundary is empty."""
+    record["phase"] = "completed"
+    record["guest_status"] = process.returncode & 0xffffffff
+    record["termination"] = {"deadline_expired": False, "diagnostic_window_seconds": None,
+                             "window_outcome": "not-observed", "late_status": None,
+                             "ended_by": "guest-before-deadline", "observed_alive_seconds": round(exited_seconds, 6)}
+    failures = reader_failures(record, readers)
+
+    membership = owner.membership()
+    if membership.confirmed_empty:
+        record["cleanup"] = {"required": False, "status": "not-required", "membership": membership.summary()}
+    else:
+        # The guest's own observation is complete; its descendants are not part of it,
+        # but they must not outlive it.
+        if membership.pids:
+            record["descendants_at_completion"] = sorted(membership.pids)
+            record["snapshot"] = diagnose(record, "snapshot", owner.snapshot, process, private)
+        owner.terminate(process, record)
+        record["cleanup"]["required"] = True
+        observe("descendants-terminated" if record["cleanup"]["status"] == "confirmed" else "cleanup-unconfirmed")
+    if record["cleanup"]["status"] == "unconfirmed":
+        failures.append("cleanup-unconfirmed")
+        record["errors"].append(f"cleanup unconfirmed: {cleanup_detail(record['cleanup'])}")
+
+    finalize(record, process, readers, "observer-failure" if failures else "completed", failures)
+    if failures:
+        message = {"stream-reader": "stream observation failed", "cleanup-unconfirmed": "cleanup is unconfirmed"}
+        raise ObserverFailure(f"{message[failures[0]]} for {argv[0]}", record, failures[0])
+    outputs = {reader.name: reader.data() for reader in readers}
+    result = subprocess.CompletedProcess(argv, process.returncode, outputs.get("stdout"), outputs.get("stderr"))
+    result.lifecycle = record
+    return result
+
+
+def expire(owner, process, record, readers, observe, argv, timeout, private, diagnostic_seconds, start,
+           exited_before_deadline):
+    """The deadline expired. Attribute it before anything changes the process state."""
+    open_streams = [reader.name for reader in readers if not reader.finished]
+    if not exited_before_deadline:
+        record["phase"] = "awaiting-exit-and-eof" if open_streams else "awaiting-exit"
+    else:
+        record["phase"] = "awaiting-eof-after-exit"
+    record["open_streams"] = open_streams
+    observe("deadline", phase=record["phase"])
+    record["snapshot"] = diagnose(record, "snapshot", owner.snapshot, process, private)
+    observe("snapshot")
+
+    termination = record["termination"] = {
+        "deadline_expired": True, "diagnostic_window_seconds": diagnostic_seconds or None,
+        "window_outcome": "not-observed", "late_status": None, "ended_by": None, "observed_alive_seconds": None}
+    if exited_before_deadline:
+        termination["ended_by"] = "guest-before-deadline"
+    elif diagnostic_seconds:
+        # Observation only: a late termination is recorded but never accepted.
+        late = wait_for_exit(process, time.monotonic() + diagnostic_seconds)
+        if late is not None:
+            observe("late-exit", status=process.returncode & 0xffffffff)
+            termination.update(window_outcome="late-exit", late_status=process.returncode & 0xffffffff,
+                               ended_by="guest-after-deadline", observed_alive_seconds=round(late - start, 6))
+        else:
+            observe("diagnostic-window-expired", seconds_waited=diagnostic_seconds)
+            termination["window_outcome"] = "persisted"
+            record["late_snapshot"] = diagnose(record, "late_snapshot", owner.snapshot, process, private)
+
+    alive_at_cleanup = process.poll() is None
+    if alive_at_cleanup:
+        termination["observed_alive_seconds"] = round(time.monotonic() - start, 6)
+    owner.terminate(process, record)
+    record["cleanup"]["required"] = True
+    terminated = process.poll() is not None
+    observe("terminated" if terminated else "termination-unconfirmed")
+    if alive_at_cleanup:
+        termination["ended_by"] = "observer" if terminated else "unconfirmed"
+    for reader in readers:
+        if reader.join(CLEANUP_SECONDS):
+            observe("eof-after-cleanup", stream=reader.name)
+        else:
+            observe("eof-unobserved-after-cleanup", stream=reader.name)
+
+    failures = ["deadline", *reader_failures(record, readers)]
+    if record["cleanup"]["status"] == "unconfirmed":
+        failures.append("cleanup-unconfirmed")
+        record["errors"].append(f"cleanup unconfirmed: {cleanup_detail(record['cleanup'])}")
+    finalize(record, process, readers, "timeout", failures)
+    outputs = {reader.name: reader.data() for reader in readers}
+    raise LifecycleTimeout(argv, timeout, outputs.get("stdout"), outputs.get("stderr"), record)
+
+
+def reader_failures(record, readers):
+    failed = [reader for reader in readers if reader.error]
+    for reader in failed:
+        record["errors"].append(f"{reader.name}: {reader.error}")
+    return ["stream-reader"] if failed else []
+
+
+def cleanup_detail(cleanup):
+    failed = [f"{op['operation']}: {op['error']}" for op in cleanup.get("operations", []) if op.get("error")]
+    detail = {"surviving": cleanup.get("surviving"), "guest_terminated": cleanup.get("guest_terminated"),
+              "membership": cleanup.get("membership"), "operations": failed}
+    return json.dumps(detail, sort_keys=True, default=str)
+
+
+def diagnose(record, label, function, *arguments):
+    """Collect diagnostic evidence; a failure is recorded and never replaces the outcome."""
+    try:
+        return function(*arguments)
+    except Exception as error:
+        message = f"{label}: {type(error).__name__}: {error}"
+        record.setdefault("diagnostic_errors", []).append(message)
+        return {"error": message}
 
 
 def release(process, readers):
@@ -220,7 +339,7 @@ def release(process, readers):
     keeps its end: closing a descriptor under a blocked read would let the number
     be reused while the thread still reads from it.
     """
-    in_use = {id(reader.pipe) for reader in readers if reader.thread.is_alive()}
+    in_use = {id(reader.pipe) for reader in readers if not reader.finished}
     for pipe in (process.stdin, process.stdout, process.stderr):
         if pipe is not None and id(pipe) not in in_use:
             pipe.close()
@@ -247,7 +366,27 @@ def wait_for_exit(process, deadline):
     return time.monotonic()
 
 
-def finalize(record, process, readers):
+def await_guest(process, cleanup):
+    """Wait, bounded, for the tracked guest itself; record whether it terminated."""
+    try:
+        process.wait(CLEANUP_SECONDS)
+        cleanup["guest_terminated"] = True
+    except subprocess.TimeoutExpired:
+        cleanup["guest_terminated"] = False
+
+
+def settle(cleanup, membership, extra_pending=()):
+    """Derive the cleanup status from its operations, tracked processes and membership."""
+    cleanup["membership"] = membership.summary()
+    cleanup["surviving"] = sorted(set(membership.pids) | set(extra_pending))
+    confirmed = (cleanup.get("guest_terminated") and membership.confirmed_empty and not extra_pending
+                 and not any(op.get("error") for op in cleanup["operations"]))
+    cleanup["status"] = "confirmed" if confirmed else "unconfirmed"
+
+
+def finalize(record, process, readers, outcome, failure_kinds):
+    record["outcome"] = outcome
+    record["failure_kinds"] = failure_kinds
     record["process_terminated"] = process.poll() is not None
     record.setdefault("guest_status", None)
     record["streams"] = {reader.name: reader.summary() for reader in readers}
@@ -261,7 +400,19 @@ def owner_class():
 
 
 class GroupOwner:
-    """POSIX ownership: the guest leads a new session, so its group can be killed."""
+    """POSIX ownership: the guest leads a new session, so its group can be killed.
+
+    The boundary is the process group. A descendant that creates its own session or
+    group escapes it and is neither listed nor terminated.
+    """
+
+    def __init__(self):
+        self.group = None
+
+    @staticmethod
+    def boundary():
+        return {"mechanism": "process-group",
+                "limitation": "descendants that call setsid or setpgid leave the observed boundary"}
 
     def spawn(self, argv, **streams):
         return subprocess.Popen(argv, start_new_session=True, **streams)
@@ -269,49 +420,69 @@ class GroupOwner:
     def adopt(self, process):
         self.group = process.pid
 
-    def members(self):
+    def membership(self):
+        """List the live members of the group; a zombie has terminated and is excluded."""
+        if self.group is None:
+            return Membership((), False, "no process group was established")
         try:
-            listed = subprocess.run(["pgrep", "-g", str(self.group)], capture_output=True, text=True, timeout=5)
+            listed = subprocess.run(["ps", "-A", "-o", "pid=,pgid=,stat="], capture_output=True, text=True,
+                                    timeout=5)
         except (OSError, subprocess.TimeoutExpired) as error:
-            return {"error": str(error)}
-        return sorted(int(pid) for pid in listed.stdout.split())
-
-    def residual(self):
-        members = self.members()
-        return members if isinstance(members, list) else []
+            return Membership((), False, f"ps: {type(error).__name__}: {error}")
+        if listed.returncode != 0:
+            return Membership((), False, f"ps exited {listed.returncode}: {listed.stderr.strip()[:200]}")
+        pids = []
+        for line in listed.stdout.splitlines():
+            fields = line.split()
+            if len(fields) < 3 or not fields[0].isdigit() or not fields[1].isdigit():
+                return Membership(tuple(pids), False, f"unparseable ps line: {line[:200]!r}")
+            if int(fields[1]) == self.group and not fields[2].startswith("Z"):
+                pids.append(int(fields[0]))
+        return Membership(tuple(sorted(pids)), True)
 
     def snapshot(self, process, private):
-        return {"exit_status": process.poll(), "members": self.members()}
+        return {"exit_status": process.poll(), "members": self.membership().summary()}
 
     def terminate(self, process, record):
         import signal
-        try:
-            os.killpg(self.group, signal.SIGKILL)
-            record["cleanup"] = {"signal": "SIGKILL", "group": self.group}
-        except ProcessLookupError:
-            record["cleanup"] = {"signal": "SIGKILL", "group": self.group, "result": "no surviving members"}
-        except (AttributeError, OSError) as error:
-            # adopt() failed before the group was recorded.
-            process.kill()
-            record["cleanup"] = {"signal": "SIGKILL", "error": str(error)}
-        try:
-            process.wait(CLEANUP_SECONDS)
-        except subprocess.TimeoutExpired:
-            record["errors"].append("guest did not terminate after SIGKILL")
+        cleanup = record["cleanup"] = {"method": "SIGKILL process group", "group": self.group, "operations": []}
+        if self.group is None:
+            cleanup["method"] = "SIGKILL guest"
+            cleanup["operations"].append(kill(process, "kill"))
+        else:
+            try:
+                os.killpg(self.group, signal.SIGKILL)
+                cleanup["operations"].append({"operation": "killpg", "error": None})
+            except ProcessLookupError:
+                cleanup["operations"].append({"operation": "killpg", "error": None, "result": "no members"})
+            except OSError as error:
+                cleanup["operations"].append({"operation": "killpg", "error": str(error)})
+        await_guest(process, cleanup)
         deadline = time.monotonic() + CLEANUP_SECONDS
-        while time.monotonic() < deadline:
-            if self.members() == []:
-                break
+        membership = self.membership()
+        while not membership.confirmed_empty and time.monotonic() < deadline:
             time.sleep(0.05)
-        record["cleanup"]["surviving"] = self.members()
+            membership = self.membership()
+        settle(cleanup, membership)
 
-    def close(self):
+    def close(self, process):
         # Mirror KILL_ON_JOB_CLOSE: no member outlives the observation, even after an observer error.
         import signal
         try:
-            os.killpg(self.group, signal.SIGKILL)
-        except (AttributeError, ProcessLookupError):
+            if self.group is not None:
+                os.killpg(self.group, signal.SIGKILL)
+            elif process.poll() is None:
+                process.kill()
+        except OSError:
             pass
+
+
+def kill(process, operation):
+    try:
+        process.kill()
+        return {"operation": operation, "error": None}
+    except OSError as error:
+        return {"operation": operation, "error": str(error)}
 
 
 class JobOwner:
@@ -329,6 +500,10 @@ class JobOwner:
         self.win32 = Win32()
         self.job = None
 
+    @staticmethod
+    def boundary():
+        return {"mechanism": "job-object", "limitation": None}
+
     def spawn(self, argv, **streams):
         return subprocess.Popen(argv, creationflags=self.CREATE_SUSPENDED, **streams)
 
@@ -337,16 +512,17 @@ class JobOwner:
         try:
             # Popen keeps the process handle with full access in its private _handle.
             self.win32.assign(job, int(process._handle))
-        except OSError:
+        except BaseException:
             # The guest is outside the job, so terminate() must kill it directly.
             self.win32.close(job)
             raise
         self.job = job
         self.win32.resume(int(process._handle))
 
-    def residual(self):
-        members = self.win32.job_processes(self.job)
-        return members if isinstance(members, list) else []
+    def membership(self):
+        if self.job is None:
+            return Membership((), False, "no job was established")
+        return self.win32.job_processes(self.job)
 
     def snapshot(self, process, private):
         dumps = os.environ.get(DUMP_VARIABLE)
@@ -354,47 +530,56 @@ class JobOwner:
         return self.win32.snapshot(int(process._handle), process.pid, self.job, dump_directory)
 
     def terminate(self, process, record):
-        cleanup = record["cleanup"] = {}
+        cleanup = record["cleanup"] = {"operations": []}
         if self.job is None:
-            process.kill()
+            # The guest never ran inside a job: it is still suspended, or was never resumed.
             cleanup["method"] = "TerminateProcess"
-            self.await_guest(process, record)
+            cleanup["operations"].append(kill(process, "TerminateProcess"))
+            await_guest(process, cleanup)
+            settle(cleanup, Membership((), True))
             return
         cleanup["method"] = "TerminateJobObject"
         # Opened before termination: an emptied job list does not mean its members have exited.
-        members = self.win32.open_members(self.job)
+        members, listed, open_errors = self.win32.open_members(self.job)
+        pending = {}
         try:
-            cleanup["error"] = self.win32.terminate_job(self.job, TERMINATION_STATUS)
-            self.await_guest(process, record)
-            surviving = set(self.win32.await_handles(members, CLEANUP_SECONDS))
+            error = self.win32.terminate_job(self.job, TERMINATION_STATUS)
+            cleanup["operations"].append({"operation": "TerminateJobObject", "error": error})
+            await_guest(process, cleanup)
+            pending = self.win32.await_handles(members, CLEANUP_SECONDS)
         finally:
             for handle in members.values():
                 self.win32.close(handle)
-        listed = self.win32.job_processes(self.job)
-        if isinstance(listed, list):
-            surviving.update(listed)
-        else:
-            record["errors"].append(f"job query after termination: {listed}")
-        cleanup["surviving"] = sorted(surviving)
+        cleanup["members_before"] = listed.summary()
+        for message in open_errors:
+            cleanup["operations"].append({"operation": "open member", "error": message})
+        if pending:
+            cleanup["unsignalled"] = {str(pid): reason for pid, reason in sorted(pending.items())}
+        final = self.win32.job_processes(self.job)
+        if not listed.complete:
+            # A member missing from the first listing was never tracked by a handle.
+            final = Membership(final.pids, False, final.error or f"listing before termination: {listed.error}")
+        settle(cleanup, final, pending)
 
-    @staticmethod
-    def await_guest(process, record):
+    def close(self, process):
         try:
-            process.wait(CLEANUP_SECONDS)
-        except subprocess.TimeoutExpired:
-            record["errors"].append("guest did not terminate after job termination")
-
-    def close(self):
-        if self.job is not None:
-            self.win32.close(self.job)
-            self.job = None
+            if self.job is not None:
+                self.win32.close(self.job)
+                self.job = None
+            elif process.poll() is None:
+                # Never adopted: a suspended guest would otherwise outlive the observer.
+                process.kill()
+                process.wait(CLEANUP_SECONDS)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
 
 
 def retain(record, label, directory=None):
     """Persist a lifecycle record where CI retains it, and summarize it in the log.
 
     The directory defaults to FORGE_LIFECYCLE_EVIDENCE; without either, only the
-    one-line summary is written to stderr.
+    one-line summary is written to stderr. A record that cannot be written returns
+    None after reporting why: publication never replaces the caller's failure.
     """
     summary = f"retained {record.get('schema')} for {label}: " + ", ".join(
         f"{key}={record[key]}" for key in SUMMARY_KEYS if key in record)
@@ -402,8 +587,13 @@ def retain(record, label, directory=None):
     directory = directory or os.environ.get(EVIDENCE_VARIABLE)
     if not directory:
         return None
-    path = Path(directory)
-    path.mkdir(parents=True, exist_ok=True)
-    target = path / f"{label}-{os.getpid()}-{time.time_ns()}.lifecycle.json"
-    target.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    try:
+        path = Path(directory)
+        path.mkdir(parents=True, exist_ok=True)
+        target = path / f"{label}-{os.getpid()}-{time.time_ns()}.lifecycle.json"
+        target.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    except (OSError, TypeError, ValueError) as error:
+        print(f"could not retain lifecycle record for {label}: {type(error).__name__}: {error}",
+              file=sys.stderr, flush=True)
+        return None
     return target
