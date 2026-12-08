@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import sys
@@ -234,6 +235,25 @@ class Resolution(Fixture):
     def test_wine_has_no_expectation_for_windows_only_fixtures(self):
         with self.assertRaisesRegex(expectations.ExpectationError, "no wine expectation"):
             expectations.resolve([("x", "crt-matherr-direct.exe", [], "pipe")], "wine", self.executables)
+
+    def test_owners_keep_repository_paths_when_only_the_harness_is_mounted(self):
+        # The Wine arm runs reliability.py from a read-only /suite mount of this directory alone.
+        suite = self.root / "suite"
+        shutil.copytree(HERE, suite, ignore=shutil.ignore_patterns("__pycache__"))
+        (self.executables / "crt-stream-reference.exe").write_bytes(b"MZ")
+        script = textwrap.dedent("""
+            import json, sys
+            from unittest import mock
+            import reliability, reliability_expectations as expectations
+            with mock.patch.object(expectations, "bind_identity", lambda *arguments: {"bound_to": "test"}):
+                resolved = expectations.resolve(reliability.ARMS["wine-isolated"], "wine", __import__("pathlib").Path(sys.argv[1]))
+            print(json.dumps(sorted({row.source["path"] for row in resolved.values()})))
+        """)
+        result = subprocess.run([sys.executable, "-B", "-c", script, str(self.executables)], cwd=suite,
+                                capture_output=True, text=True, check=False,
+                                env={**os.environ, "PYTHONPATH": str(suite)})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), ["tests/differential/reference/crt-stream-wine.json"])
 
     def test_every_arm_resolves_from_existing_owners(self):
         for name in ("probe-crt.exe", "probe-nocrt.exe", "probe-nocrt-return.exe", "probe-msvcrt.exe",

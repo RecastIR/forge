@@ -31,6 +31,9 @@ REPOSITORY = DIFFERENTIAL.parent.parent
 INTEGRATION = REPOSITORY / "tests/integration/test_executable.py"
 AMSG = DIFFERENTIAL / "fixtures/startup/amsg-exit/windows-observations.json"
 PROBES = HERE / "load-probes/expectations.json"
+# Owners are recorded by repository path, also where only this directory is mounted
+# (the Wine container's /suite), so the summary never names a mount point.
+HARNESS_PATH = "tests/differential/reference"
 UINT32 = 0xffffffff
 
 # Classifications of one launch. Only the first counts as a reliable observation.
@@ -73,9 +76,15 @@ def file_digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def repository_path(path):
+    if path.is_relative_to(HERE):
+        return f"{HARNESS_PATH}/{path.relative_to(HERE).as_posix()}"
+    return path.relative_to(REPOSITORY).as_posix()
+
+
 def owner(path, key):
     try:
-        return {"path": path.relative_to(REPOSITORY).as_posix(), "key": key, "file_sha256": file_digest(path)}
+        return {"path": repository_path(path), "key": key, "file_sha256": file_digest(path)}
     except OSError as error:
         raise ExpectationError(f"expectation owner {path} is unavailable: {error}") from error
 
