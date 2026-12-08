@@ -286,7 +286,8 @@ describes. A run prints the ordinals and native acquisitions of each sweep, the
 descriptor positions, the trace and sequence counts, and how often each
 operation reached each outcome with the fault's access. A managed retirement
 check refuses one host-mapping return and requires the close to report it.
-MEM.2b.1 measured about 12 seconds in Debug on an Apple M2 Max. MEM.2a.4 measured about
+MEM.2b.1 measured about 12 seconds in Debug and 47 seconds with sanitizers, in a
+runtime-only build, on an Apple M2 Max. MEM.2a.4 measured about
 7 seconds in Debug and 28 seconds with sanitizers on an Apple M2 Max. At
 MEM.2a.4a a runtime-only Debug build took about 11 seconds on a Linux x86-64
 container. The CTest timeout is 120 seconds.
