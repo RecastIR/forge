@@ -1,0 +1,158 @@
+{
+  "command": "applicability",
+  "captures": [
+    {
+      "name": "model-release",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "evidence_contract": "bounded-lifecycle-v1",
+      "applicability": {
+        "observation": "model-release",
+        "recorded_revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-io-qualification/lifecycle.cpp",
+          "docs/research/guest-io-qualification/model_semantics.py"
+        ]
+      }
+    },
+    {
+      "name": "model-sanitize",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "evidence_contract": "bounded-lifecycle-v1",
+      "applicability": {
+        "observation": "model-sanitize",
+        "recorded_revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-io-qualification/lifecycle.cpp",
+          "docs/research/guest-io-qualification/model_semantics.py"
+        ]
+      }
+    },
+    {
+      "name": "windows-closure-predicate-failed",
+      "status": "failed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "failure_stage": "semantic-validation",
+      "historical_validation": "valid record of a failed experiment",
+      "observation": "verified profile-specific closure hypothesis contradiction",
+      "qualifies_as_success": false
+    },
+    {
+      "name": "darwin-release",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "evidence_contract": "darwin-pipe-dispatch-v1",
+      "applicability": {
+        "observation": "darwin-release",
+        "recorded_revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "status": "unchanged"
+      }
+    },
+    {
+      "name": "darwin-sanitize",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "evidence_contract": "darwin-pipe-dispatch-v1",
+      "applicability": {
+        "observation": "darwin-sanitize",
+        "recorded_revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "status": "unchanged"
+      }
+    },
+    {
+      "name": "windows-release",
+      "status": "passed",
+      "revision": "a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6",
+      "evidence_contract": "windows-named-pipe-v2-closure109",
+      "applicability": {
+        "observation": "windows-release",
+        "recorded_revision": "a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6",
+        "status": "unchanged"
+      }
+    },
+    {
+      "name": "model-local-release",
+      "status": "passed",
+      "revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+      "evidence_contract": "bounded-lifecycle-v1",
+      "applicability": {
+        "observation": "model-local-release",
+        "recorded_revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-io-qualification/lifecycle.cpp",
+          "docs/research/guest-io-qualification/model_semantics.py"
+        ]
+      }
+    },
+    {
+      "name": "model-local-sanitize",
+      "status": "passed",
+      "revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+      "evidence_contract": "bounded-lifecycle-v1",
+      "applicability": {
+        "observation": "model-local-sanitize",
+        "recorded_revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-io-qualification/lifecycle.cpp",
+          "docs/research/guest-io-qualification/model_semantics.py"
+        ]
+      }
+    },
+    {
+      "name": "model-traces-v2-initial-release",
+      "status": "passed",
+      "revision": "2c4bdda56f08627b77ef40ca98346abdb5b84e4b",
+      "evidence_contract": "bounded-lifecycle-traces-v2",
+      "applicability": {
+        "observation": "model-traces-v2-initial-release",
+        "recorded_revision": "2c4bdda56f08627b77ef40ca98346abdb5b84e4b",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-io-qualification/lifecycle.cpp"
+        ]
+      }
+    },
+    {
+      "name": "model-traces-v2-initial-sanitize",
+      "status": "passed",
+      "revision": "2c4bdda56f08627b77ef40ca98346abdb5b84e4b",
+      "evidence_contract": "bounded-lifecycle-traces-v2",
+      "applicability": {
+        "observation": "model-traces-v2-initial-sanitize",
+        "recorded_revision": "2c4bdda56f08627b77ef40ca98346abdb5b84e4b",
+        "status": "changed",
+        "changed_paths": [
+          "docs/research/guest-io-qualification/lifecycle.cpp"
+        ]
+      }
+    },
+    {
+      "name": "model-traces-v2-release",
+      "status": "passed",
+      "revision": "ced36e5e2c058d83439199dcc8b3ac57db0a4698",
+      "evidence_contract": "bounded-lifecycle-traces-v2",
+      "applicability": {
+        "observation": "model-traces-v2-release",
+        "recorded_revision": "ced36e5e2c058d83439199dcc8b3ac57db0a4698",
+        "status": "unchanged"
+      }
+    },
+    {
+      "name": "model-traces-v2-sanitize",
+      "status": "passed",
+      "revision": "ced36e5e2c058d83439199dcc8b3ac57db0a4698",
+      "evidence_contract": "bounded-lifecycle-traces-v2",
+      "applicability": {
+        "observation": "model-traces-v2-sanitize",
+        "recorded_revision": "ced36e5e2c058d83439199dcc8b3ac57db0a4698",
+        "status": "unchanged"
+      }
+    }
+  ],
+  "scope": "Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation."
+}

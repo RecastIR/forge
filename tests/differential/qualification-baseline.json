@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "required_forms": [
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "contract_sha256": "e07c1d62f7dcf2d366f5e6f292e278010dc0dac017987e02eaa2064fa59bb24c"
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "contract_sha256": "c8ebdc111ac21c1b0545cb8970f8caa943ddd2c9a1328bc97558b5cb60a6f7f2"
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "contract_sha256": "0048c500f328f0cd7076f9bb47a83ee887a901b3c412cd144b8cc47de7f73dcf"
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "contract_sha256": "ae819631e8b1a05765365d8dbd3bcd0f2baf60ad9ae536f083c49d0898352d83"
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "contract_sha256": "79f361e4175c47559dbed2119a3eb257c4227739d04740e5f8d7dfe8d7a5611b"
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "contract_sha256": "d4e70587b9f59187efb7a0de3f154bafb722c7e993d8ec966d086721fead6d59"
+    },
+    {
+      "id": "x86-64.observation.stack-overlap-readback.leaf",
+      "contract_sha256": "83f39be559f173b11c2847929c69ee9490053d733333872da6190cc69d78d043"
+    },
+    {
+      "id": "x86-64.sequence.cmp-mov-lea-jb.leaf",
+      "contract_sha256": "4e129fe8c75f427cd03274c21d415ee8137032126a77c2a6d776b66578c6a855"
+    },
+    {
+      "id": "x86-64.shr.m32-cl.unsupported",
+      "contract_sha256": "98578df1bd108bcaedc06eb9d93b966889d6e8d6f6804f52248150d3364b74f6"
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "contract_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2"
+    }
+  ],
+  "changes": [
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "27ff2cb8576bb959cbd8482051985031031eea389e9335dcfdfbabea922a0f5e",
+      "to_sha256": "e07c1d62f7dcf2d366f5e6f292e278010dc0dac017987e02eaa2064fa59bb24c",
+      "reason": "CPU.3b.1 binds the existing ordinary observation association to its reviewed implementation, inputs, case definitions and comparison contract, including the preserved native build rules after integration with current main; no semantic scope expansion."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "e6318ef6ce38127df5711c062ea6f3b4bd906725e820a61d1b4bb61fee9b2d27",
+      "to_sha256": "79f361e4175c47559dbed2119a3eb257c4227739d04740e5f8d7dfe8d7a5611b",
+      "reason": "CPU.3b.1 binds the existing ordinary observation association to its reviewed implementation, inputs, case definitions and comparison contract, including the preserved native build rules after integration with current main; no semantic scope expansion."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "d81bacb5d9c4faeccdd3f2050da905dad4908d1c8138a8ef6c9b2065d33a69e5",
+      "to_sha256": "d4e70587b9f59187efb7a0de3f154bafb722c7e993d8ec966d086721fead6d59",
+      "reason": "CPU.3b.1 binds the existing ordinary observation association to its reviewed implementation, inputs, case definitions and comparison contract, including the preserved native build rules after integration with current main; no semantic scope expansion."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "adc59452f02b655bc1ce05b159ad8643ab8734dbfcd50e9571e858f5d4fcdb64",
+      "to_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2",
+      "reason": "CPU.3b.1 binds the existing ordinary observation association to its reviewed implementation, inputs, case definitions and comparison contract, including the preserved native build rules after integration with current main; no semantic scope expansion."
+    }
+  ],
+  "observation_contracts": [
+    {
+      "id": "ordinary.arithmetic.flag_add.v1",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "fb978c1471570b58bcb9d52c611b286f49b8a054316206aced8ac4be82441c95",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "aaa89dfc228702d6ee6936c9c2fa9b7fd4ed353e60be553fe5fe07fdf61f4fd8",
+      "active": true
+    }
+  ],
+  "observation_changes": [
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.flag_add.v1",
+      "to_sha256": "fb978c1471570b58bcb9d52c611b286f49b8a054316206aced8ac4be82441c95",
+      "reason": "CPU.3b.1 initial reviewed observation identity binding for the existing bounded projection after integration with current main; implementation and expectations remain with the case owner."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.shift_dword.v1",
+      "to_sha256": "aaa89dfc228702d6ee6936c9c2fa9b7fd4ed353e60be553fe5fe07fdf61f4fd8",
+      "reason": "CPU.3b.1 initial reviewed observation identity binding for the existing bounded projection after integration with current main; implementation and expectations remain with the case owner."
+    }
+  ]
+}

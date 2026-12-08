@@ -581,12 +581,23 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      # The BUILD.0 captures record revisions that exist only on the pull-request
-      # head. Fetch that history explicitly; without it the check is incomplete.
-      - name: Fetch recorded BUILD capture revisions
-        run: git fetch --no-tags origin refs/pull/63/head:refs/remotes/origin/build-0-evidence
+      - name: Validate instruction qualification associations
+        env:
+          FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python3 -B tests/differential/test_qualification.py
+          python3 -B tests/differential/test_qualification_evidence.py
+          /usr/bin/time -p python3 -B tests/differential/qualification.py --structural-only
       - name: Verify retained BUILD compilation evidence
-        run: python3 -B tests/benchmarks/compilation/test_historical_evidence.py
+        # Squash merges do not retain the capture producers in main's ancestry.
+        # Fetch their exact ledger revisions; missing history must still fail.
+        run: |
+          git fetch --no-tags origin \
+            2eeb9ebf71a980068490abc70602b061ef30b84e \
+            177c453b4dca0a7f27564e66b593a573ac11a276 \
+            673631e7b10f39d49969e6c7e7625307581adc48 \
+            a36f45fc547cafec611944129648a08d11ed9e95
+          python3 -B tests/benchmarks/compilation/test_historical_evidence.py
       - uses: ./.github/actions/llvm
       - name: Check whole-tree formatting
         id: formatting
@@ -931,12 +942,18 @@ jobs:
         env:
           JOBS: ${{ toJSON(needs) }}
           FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: python3 -B tests/differential/coverage_report.py --jobs "$JOBS"
+        # Support-expansion PRs add the exact instruction-form IDs here. These
+        # bounded observations do not qualify their enclosing ADD or SHR forms.
+        run: >-
+          python3 -B tests/differential/coverage_report.py --jobs "$JOBS"
+          --qualification-report build/differential/coverage/qualification.json
+          --require-qualified x86-64.observation.differential-flag-add
+          --require-qualified x86-64.observation.differential-shift-dword
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:
           name: regression-coverage
-          path: build/differential/coverage/coverage.json
+          path: build/differential/coverage
           if-no-files-found: error
           retention-days: 7
           overwrite: true

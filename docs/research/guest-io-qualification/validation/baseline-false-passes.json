@@ -1,0 +1,142 @@
+{
+  "starting_revision": "157c745e3676e139b99261bb7104b8304ce0cf02",
+  "audited_production_baseline": "2f27727a35f56a1d9977e38c3af7a4a58bffe594",
+  "method": "in-memory copies; recomputed receipt and selected raw digests; retained evidence untouched",
+  "cases": [
+    {
+      "id": "IO-EN01-raw",
+      "intended_layer": "raw/normalized equality",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "682c8e990ce512f3e9e2ebb7c158250c8b92a274cc64cccc216679645ebcb894"
+    },
+    {
+      "id": "IO-EN01-normalized",
+      "intended_layer": "raw/normalized equality",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "163cbe2d189c1a7664c155f7db7de47e96d0a202557bbfa4669187e52119089d"
+    },
+    {
+      "id": "IO-EN02",
+      "intended_layer": "original closure observation and predicate",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "db0dde6ddbdc9381bdd1ae64a39f68d86b4a6e7b2c6016cf25774eeb4d0ec37b"
+    },
+    {
+      "id": "IO-EN03",
+      "intended_layer": "raw output digest",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "3da56604abfebea171fa893d49a00687d4c5e11eb6b4a30e680242486cd6b7dd"
+    },
+    {
+      "id": "IO-EN04-system",
+      "intended_layer": "native host admission",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "af140b6f299e5c259f7c89a29c22c94925e17ac89bb9889d035b6a4965d24131"
+    },
+    {
+      "id": "IO-EN04-architecture",
+      "intended_layer": "native architecture admission",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "4bd91e22e1938f5c735be481c5c0e88d6cad34a9988e6205f9d7a0b9fd7afef9"
+    },
+    {
+      "id": "IO-EN05-build",
+      "intended_layer": "historical build target",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "147ee58087388dc6e6b5e3438e36c65f9a0a5932c5feb0d42ec48b15632d2e4e"
+    },
+    {
+      "id": "IO-EN05-execute",
+      "intended_layer": "historical execution target",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "2182c95c6220f055913168e1560b168e99438dc1f210dfb3b7dfcff7caba2cb1"
+    },
+    {
+      "id": "IO-EN06",
+      "intended_layer": "completed command outcome",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "8e6510102280dd6a6c13b55f2f56c236956d898c63f4c8b4b6bfb14bf7ced5a8"
+    },
+    {
+      "id": "IO-EN07",
+      "intended_layer": "failure-stage classification",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "5410d595b81fb9b4e3dbae472688474ae0fc87e610f4dd953c5cdcd075c50d53"
+    },
+    {
+      "id": "IO-EN08",
+      "intended_layer": "original predicate rejection",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "1a3817d5c2615eb056ee5f85244e85c364286f30555a4cfa24bbca37f3700214"
+    },
+    {
+      "id": "IO-EN09-ledger",
+      "intended_layer": "ledger status",
+      "outcome": "rejected",
+      "reason": "capture status differs from ledger",
+      "mutated_receipt_sha256": "a709d662183ce06536f19f8c5ffa54d2a84472c09238ce41f3fc8e82e5918755"
+    },
+    {
+      "id": "IO-EN18",
+      "intended_layer": "exact historical timeout",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "6360993efdd558983f18867ad1534a3231a9508c827c3f558c5ec488234a71ca"
+    },
+    {
+      "id": "IO-EN19-number",
+      "intended_layer": "timeout boolean type",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "da6e07aa087e716d1d9cb6e7892ea6e8a8cce9f145302dd3774a15a09f21640c"
+    },
+    {
+      "id": "IO-EN19-string",
+      "intended_layer": "timeout boolean type",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "5520418c30a08969f96e8f95776f10bb343548b8e8b9dce93f12b3e29106c64c"
+    },
+    {
+      "id": "IO-EN20",
+      "intended_layer": "finite nonnegative duration",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "b0ce0859c0ba77a824074dc6b1b149ee45cafeb9a78e89c66c625e210b443651"
+    },
+    {
+      "id": "IO-EN21",
+      "intended_layer": "exact instrumentation scope",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "0a81a0253b73fb041221a70908248fe2fa312ade51662acec199fc9eda0e9683"
+    },
+    {
+      "id": "IO-EN22",
+      "intended_layer": "command environment policy",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "8fa7208b407799f22076270c64de1701d0b8bff2215aebfa0c978b6b1c391c3b"
+    },
+    {
+      "id": "IO-EN23",
+      "intended_layer": "native/model receipt scope",
+      "outcome": "false-pass",
+      "reason": "reviewed validator accepted contradictory evidence",
+      "mutated_receipt_sha256": "800b737ced3355633b59b966910f0848bdb07aaf8cf8f29e48bbe3543512b7d3"
+    }
+  ],
+  "false_passes": 18,
+  "existing_rejections": 1
+}

@@ -46,15 +46,7 @@ explicitly. This follows the existing native CTest qualification observer's
 placement. A denied observation fails the live check; it is not skipped or
 replaced by empty measurements. The compiler/test sandbox policy is unchanged.
 
-`test_historical_evidence.py` separately requires a full-history checkout that
-also contains the capture revisions recorded by the archives. Those revisions
-exist only on the BUILD.0 pull-request head, so fetch it first:
-
-```sh
-git fetch --no-tags origin refs/pull/63/head:refs/remotes/origin/build-0-evidence
-```
-
-Without that history each archive reports `incomplete`, not `passed`. The test
+`test_historical_evidence.py` separately requires a full-history checkout. It
 verifies all four retained capture categories and expects the two historical
 observer failures to remain failures. The existing Linux quality job runs it
 as a mandatory, lightweight step; no scale experiment is launched. Full unittest

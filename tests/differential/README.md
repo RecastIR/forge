@@ -357,6 +357,25 @@ GitHub can reuse successful jobs from earlier attempts of the same run and revis
 
 The gate publishes a job summary and `build/differential/coverage/coverage.json`. Each row identifies its configuration, target, scope, reference and case report. Stage artifacts are named `macos-arm64-differential-<stage>-a<attempt>` and retained for seven days. Extract Debug and Release into `build/differential/windows-x64/<config>/` and negative evidence into `build/differential/negative-tests/`. The native harness in the downloaded diagnostics can be made executable with `chmod +x`. Failed Windows captures are available in `windows-diagnostics`.
 
+The same hosted gate enforces the explicitly selected qualification claims in
+its `coverage_report.py` invocation using repeatable `--require-qualified FORM_ID`
+arguments. It currently selects the two bounded ADD/SHR observation claims.
+Instruction-support PRs add their actual instruction-form IDs to that visible
+workflow argument list; an observation claim cannot substitute for an instruction
+claim. The owner passes its freshly validated in-memory evidence to qualification,
+which also checks each ordinary case's reviewed observation contract. There is
+no imported qualification-summary file and no additional native job.
+
+Both `coverage.json` and `qualification.json` remain in `regression-coverage`
+when named acceptance fails. They retain selected IDs, claim kinds, unresolved
+obligations and exact failures; `ordinary_gate` distinguishes ordinary regression
+success from qualification acceptance. Failed overall coverage imports no positive
+ordinary qualification. Validated mismatches, stage failures, unavailable evidence
+and incompatible identities remain distinct at the scope actually established.
+Fixture/helper/manifest/comparison changes require a reviewed observation-contract
+transition even after fresh execution matches updated expectations.
+[Authoritative contract and workflow](../../docs/instruction-qualification.md#existing-hosted-evidence-producer)
+
 | Coverage status | Evidence |
 | --- | --- |
 | `passed` | A completed native execution matched the validated Windows observation in all fields. |
