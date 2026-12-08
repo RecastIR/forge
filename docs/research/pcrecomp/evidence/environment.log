@@ -1,0 +1,43 @@
+{
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "cpu": "",
+  "distribution_metadata_sha256": {
+    "capstone": "7a753a5544c7764c65e76138d258b8889d2141583d8b2edc672ff3164260f8a6",
+    "pefile": "8ad83a5f8659e8da6eeaabf2dafa0eebb8c05832a3def16a5db4dd0d52e72474",
+    "unicorn": "8acbd1947833c00cfcfddcfc49659f6a906c6f81b54b26674303683a80563f9e"
+  },
+  "logical_cpus": 9,
+  "machine": "x86_64",
+  "make": "GNU Make 4.4.1\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2023 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+  "packages": {
+    "capstone": "5.0.6",
+    "pefile": "2024.8.26",
+    "unicorn": "2.1.3"
+  },
+  "physical_memory_bytes": 10451402752,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python_implementation": "CPython",
+  "schema": "forge.comp2.environment.v2",
+  "system": "Linux",
+  "tools": {
+    "gcc": {
+      "bytes": 1162264,
+      "path": "/usr/bin/gcc",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version": "14.2.0"
+    },
+    "make": {
+      "bytes": 278448,
+      "path": "/usr/bin/make",
+      "sha256": "8a229baf64671988cfb5af43ba3070c6ce7214cf32bcf96155115559d1466fa7",
+      "version": "GNU Make 4.4.1"
+    },
+    "python": {
+      "bytes": 31028464,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version": "3.12.16"
+    }
+  },
+  "unavailable_dependencies": {}
+}

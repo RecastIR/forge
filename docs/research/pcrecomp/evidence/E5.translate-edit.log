@@ -1,0 +1,26 @@
+[*] Analyzing PE: /workspace/scratch/99352da6c123/comp2a-complete-work/scale/input.exe
+[*] Image base: 0x00400000
+[*] Code: 0x00401000 - 0x00401800
+[*] Data: 0x00402000 - 0x00402200
+[*] IAT entries: 0
+
+[*] Phase 2: Function discovery...
+[*] Scanning for call targets in 0x00401000-0x00401800...
+[*] Found 63 potential call targets
+[*] Found 64 prologue patterns
+[*] Total unique function candidates: 64
+[*] Disassembling 64 initial candidates...
+[*] Successfully disassembled 64 functions (1 discovery rounds)
+[*] Exported 64 functions to /workspace/scratch/99352da6c123/comp2a-complete-work/scale/functions.json
+
+[*] Phase 3: Code generation...
+[*] Generating C code for 64 functions...
+[*] Generated 40/64 functions (5 files)...
+[*] Generated 8 source files in /workspace/scratch/99352da6c123/comp2a-complete-work/scale/gen
+[*] Generated dispatch table with 64 entries
+
+[*] Complete! 64 functions recompiled in 0.0s
+[*] Output: /workspace/scratch/99352da6c123/comp2a-complete-work/scale/gen
+[*] Generated files: 9 source + dispatch + header
+
+[*] Total time: 0.0s

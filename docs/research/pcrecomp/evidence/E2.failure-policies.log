@@ -1,0 +1,23 @@
+{
+  "decoded": "rdrand",
+  "emitted_sha256": "c1213f9c1f6cace42d734811b20e8d2e769fa1740b63f10fbaf7cb0a2daf7d5b",
+  "emitted_text": "; /* UNIMPLEMENTED: rdrand eax */ /* 0x00401000: rdrand eax */",
+  "empty_failed_body_emitted": true,
+  "failed_body_count": 1,
+  "generated_sha256": "f5d8af066e4e020c18f1f56751d18871d27345940c6de558c0445fd7a71636ef",
+  "injected_failure": "COMP2 deliberately injected emission failure",
+  "injected_failure_calls": 1,
+  "injected_failure_returned_entries": 1,
+  "instruction_hex": "0fc7f0",
+  "instruction_size": 3,
+  "operand": "eax",
+  "returned_entries": [
+    {
+      "address": 4198400,
+      "name": "sub_00401000"
+    }
+  ],
+  "todo_marker": false,
+  "unimplemented_marker": true,
+  "upstream_stdout": "[*] Generating C code for 1 functions...\n[*] Generated 1 source files in /workspace/scratch/99352da6c123/comp2a-complete-work/injected-generation\n[*] Generated dispatch table with 1 entries\n"
+}
