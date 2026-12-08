@@ -1,6 +1,6 @@
 # Binary identity and reproducible transformation contracts
 
-**PATCH.1 — architectural contract for review; no production patch support.**
+**PATCH.1 with PATCH.1a corrections — contract for review; no production patch support.**
 This is the authoritative PATCH contract proposed for adoption by this change.
 The initial implementation remains PATCH.2 work. Windows x64 → macOS ARM64 is
 the sole production target; the research model below admits no executable.
@@ -27,6 +27,17 @@ The source audit against PATCH.0's `800a1d745473c676c4ab978b728bf84ac67e60b2`
 finds the relevant PE input/parser, recovery, image-memory, publication and
 runtime memory/VirtualProtect implementations unchanged. Later owner research
 and CPU qualification infrastructure retain their own revisions and scope.
+
+PATCH.1a continues from reviewed PR head
+`9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67` and reconciles main through
+`49405676941d95289b7e6fd7d3993eed2519ae0f` (ARCH.2 guest composition and CPU.3d
+sequence qualification).
+Those changes do not alter the audited production PE, recovery, publication or
+runtime memory implementations. Their guest/target and CPU qualification owners
+remain authoritative. The original PATCH.1 producer, capture, case inventory and
+observations retain their historical identities; the corrected capture is
+separate. PATCH.1a fixes independent qualification provenance and bounds work
+before input acquisition without expanding the transformation profile.
 
 | Owner | Implemented behavior at this baseline | Requirement or proposal consumed here |
 | --- | --- | --- |
@@ -139,7 +150,7 @@ and stage provenance, equal final content, and no implied BUILD reuse decision.
 | Recovered function/instruction | REC: image, roots, entry kinds, extents, decoder, CFG and evidence | Same RVA or body bytes do not establish equivalent recovery. |
 | Semantic analysis snapshot | Analysis: complete recovery, caller/proof/effect dependencies and completeness | Recompute; unchanged bodies can receive different caller facts. |
 | Compilation unit/native object/link artifact | BUILD with HOST/RTP: snapshot, plan, target, providers, toolchain, dependencies, exact products | Whole-request regeneration initially; no PATCH artifact key. |
-| Qualification configuration | CPU/application owners: exact input/artifact, state, observer, references and comparison policy | Original and modified observations are separately applicable. |
+| Qualification configuration | CPU/application owners: exact original/derived input, applicable plan and successful receipt, transformation contract, artifact, state, observer, references and comparison policy | Original and modified observations are separately applicable; equal derived content does not erase provenance requirements. |
 
 ## 4. First finite transformation profile
 
@@ -189,9 +200,14 @@ complete extent in both directions.
 
 Resolution is deterministic and uses this order:
 
-1. Validate contract/profile, bounded inventory, explicit selections and
-   preceding selected prerequisites. Reject malformed/unknown operations.
-2. Check exact original image, observed machine/format and selected guest facts.
+1. Validate constant-size contract/profile/guest and resource-policy values,
+   then input length and bounded description inventory before acquiring content
+   identity. Reject unsupported policies and oversized input without hashing,
+   parsing, copying, candidate allocation or target resolution. Validate explicit
+   selections and preceding selected prerequisites within the admitted bounds.
+2. Acquire exact original content identity only after its byte bound passes;
+   then inspect observed machine/format and selected guest facts. A malformed but
+   bounded input may have acquired content identity without an admitted image.
 3. For each selected stage, check the declared identity against the actual
    privately prepared stage input; do not resolve against a stale original.
 4. Check nonzero equal byte lengths and extent limits before indexing or copying.
@@ -284,6 +300,17 @@ fixed-vector tests are part of the contract review.
   receipt remains evidence of its old version; a new validator must not silently
   reinterpret it under changed semantics.
 
+PATCH.1a retains `PATCH.1/model-v1` and `PATCH.1/identity-v1` for successful
+transformation identities: their admitted profile, canonical fields, ordering and
+successful receipt meaning do not change. Existing fixed vectors remain valid.
+Qualification configuration gains independently required and observed original,
+derived, plan, successful-receipt and transformation-contract identities, so its
+contract and observer use explicit v2 successors. Failure processing uses
+`PATCH.1a/processing-v2`; unavailable identities and phase/work observations are
+not silently substituted into historical v1 records. The corrected report and
+case inventory also use v2 schemas. These model versions do not version or
+replace any CPU, application qualification or BUILD authority.
+
 Equivalent resolved inputs produce identical canonical bytes/identities despite
 different source paths and descriptive metadata. Material changes to bytes,
 kind, input interpretation, address mechanism, order, prerequisites or selection
@@ -295,12 +322,13 @@ publisher trust, semantic correctness or execution attestation.
 
 | Transition | Owner and retained state | Failure rule |
 | --- | --- | --- |
+| Check request and input extent | PATCH validates fixed policy values and bounded lengths before content-dependent processing. | Record observed length and pre-admission phase; content identity is unavailable. No hash, parse, candidate or resolution work. |
 | Acquire original | `InputFile`/snapshot owner captures bytes and publication protections from the same descriptor. | No candidate or success receipt. Preserve source/path observations. |
 | Resolve selections | PATCH reads immutable original and prepares private bounded stages; plan owns copies. | Keep classified failed resolution observations; destroy candidates. No partially prepared candidate is published to ordinary downstream compilation. |
 | Prepare execution | PATCH rechecks original and plan identities; creates private candidate. | Original remains unchanged; no derived publication. |
 | Apply each operation | Check stage input, prerequisites, expected extent and identity; apply exact bounded replacement; validate stage output. | Discard entire candidate on any late failure. Earlier prepared stages remain failed-attempt evidence only. |
 | Revalidate final image | PE → analysis/REC → CPU/MEM gate owners validate the complete immutable derived input using normal rules. | No usable derived-input handle, successful receipt, compilation evidence or replacement output. |
-| Publish derived input internally | Transfer one fully validated immutable owner plus successful receipt to the ordinary compilation request. | Caller receives either a complete result or failure, never a partially initialized owner. |
+| Publish derived input internally | Transfer one fully validated immutable owner plus its applicable successful receipt and actual resolved plan to the ordinary compilation request. | Caller receives either a complete result or failure, never a partially initialized owner or a caller-asserted plan identifier. |
 | Compile and publish native output | Existing generation/output owners retain original protections and BUILD dependencies. | Translation/link/write/close/rename failure preserves existing native output under current publication guarantees. |
 | Retain outcomes | PATCH receipt links actual transformation; downstream owners attach their own results. | Failed evidence stays failed; missing retention cannot be called a fully retained successful transformation. |
 
@@ -440,10 +468,14 @@ authority; checking a self-consistent receipt hash alone is insufficient. Missin
 reordered, contradictory or fabricated stage identities reject. Missing required
 evidence stays incomplete rather than silently passing.
 
-A failed attempt may retain original/plan identity, completed private stage
-observations, attempted target and classified failure. Its candidate content
-hashes are diagnostic only. It exposes no successful derived handle or success
-receipt and cannot establish reusable compilation/qualification evidence.
+A failed attempt retains only observations actually acquired within its admitted
+bounds: observed length, processing phase, optional original/plan identity,
+completed private stages, attempted target and classified failure. Before
+identity acquisition, identity is explicitly unavailable; an empty-input digest
+is not a substitute. An unchanged-original claim requires the relevant original
+content observations. A bounded private candidate's acquired hashes remain
+diagnostic only. No failed attempt exposes a successful derived handle or success
+receipt or establishes reusable compilation/qualification evidence.
 
 Receipts need not redistribute complete original/proprietary images. They retain
 the byte extents needed for the declared transformation, identities and references
@@ -452,6 +484,35 @@ the original, modified image, native output or embedded third-party bytes.
 Reproducible transformation does not imply reproducible native compilation.
 
 ### Qualification configurations
+
+Expected qualification, actual transformation and actual observation are separate
+authorities. The expected contract selects the role, required input/provenance,
+initial state, intended difference, preserved observations, observer and comparison
+policy. It supplies no facts that the observation is required to establish.
+
+For modified behavior, the model's owned validated transformation result binds
+the independently supplied original, actual resolved plan, applicable successful
+receipt, final image identity and owned derived bytes. Construction reconstructs
+the transformation through the existing plan/receipt verifier, checks the actual
+plan and final bytes, and rejects failed, missing, unrelated or contradictory
+receipts. A caller-supplied plan identifier is insufficient. This boundary uses
+the existing transformation receipt; it adds no second receipt authority.
+
+The original observation path independently identifies original bytes and carries
+no modified provenance. The modified observation path consumes the validated
+result and derives its observed provenance from that result. Neither path receives
+the expected contract as a source of observed facts or silently changes role.
+Assessment compares actual provenance and actual observer/initial/final state with
+the independently selected contract. Relabeling visible identifiers without valid
+underlying result evidence cannot authorize modified qualification.
+
+The applicable modified configuration binds original image, derived image,
+resolved plan, successful transformation receipt and transformation-contract
+version. Two valid plans can yield identical final bytes while retaining distinct
+plan and receipt identities. Their observations pass their own configurations and
+fail cross-plan substitution even when the observed behavior is identical.
+Any future evidence reuse is an explicit CPU/application/BUILD owner policy;
+PATCH.1a establishes no semantic equivalence between plans.
 
 | Configuration | Independent purpose and expectation |
 | --- | --- |
@@ -495,7 +556,8 @@ runner accepts no arbitrary recipe or file-transformation command.
 | Individual target | **64 bytes** maximum; complete instruction target is exactly five. |
 | Total selected target bytes | **1,024 bytes**, conservatively counting full expected/replacement extents, not only differing bytes. |
 | Resolved canonical plan | **64 KiB** conservative budget: encoded plan plus owned expected/replacement bytes, prerequisite entries and a fixed per-operation allowance; check before retaining/publishing it. This is not a public serialized-manifest size. |
-| Resolution work | No scanning or graphs: at most 32 ordered stages and bounded metadata/section inventory; each stage uses at most one bounded image copy/validation plus fixed locator checks. Arithmetic and allocation bounds precede work. |
+| Resolution work | No scanning or graphs: at most 32 ordered stages and bounded metadata/section inventory. Target resolution, stage validation, plan reconstruction, execution and final validation each perform bounded inspections/copies; the work witnesses distinguish these calls. Arithmetic and allocation bounds precede work. |
+| Retained transformation receipt | **64 KiB** fixed conservative storage budget, with selection/stage counts bounded by the applicable operation policy; identity/metadata strings, hex byte observations and changed-extent counts are bounded before hashing, cloning or comparison. A reduced canonical-plan budget restricts planning, not this separate receipt ceiling. |
 | Retained diagnostic text | **4,096 bytes** per failure; structured stage/selection records bounded by the same 32-row and byte limits. No unbounded input echo. |
 
 Limit values belong to the contract version. A lower resource policy may reject
@@ -510,6 +572,31 @@ implementation must additionally bound section/directory/record traversal and
 diagnostic retention before applying this profile to arbitrary untrusted PE
 files; the 1 MiB byte bound alone does not qualify a general parser. This remains
 PE owner's validation, not a new PATCH parsing framework.
+
+### Pre-admission and failure work
+
+Processing follows explicit boundaries: fixed request/policy validation; input
+length and description bounds; original content identity; structural inspection;
+private candidate preparation; resolution/execution; and result retention.
+Length reads are permitted before admission. Complete-input hashes, PE parsing,
+metadata traversal, candidate allocation/copy, target resolution and full-input
+diagnostic serialization are not. Unsupported policies reject before these
+operations, including policies supplied to execution or receipt reconstruction.
+
+Failure retention cannot restart prohibited input work. Pre-acquisition failures
+record identity as unavailable and make no independently verified unchanged-byte
+claim. Later failures distinguish acquired original content from admitted image
+interpretation, and private candidate observations from published output. Work on
+bounded candidates may be retained only when it actually occurred; final validation
+failure still produces no successful receipt or derived publication.
+
+Narrow internal model witnesses count complete-content hashes, PE inspections,
+candidate allocations/copies and target resolution. Deterministic negative controls
+require zero such work for pre-admission rejection, rather than comparing timings.
+The research harness can independently construct or identify its own bounded
+fixture; those harness observations do not claim that a rejected transformation
+path hashed an inadmissible input. The counters describe this finite model and
+do not establish general production parser complexity or resource accounting.
 
 ## 14. Bounded specifications and evidence
 
@@ -528,6 +615,8 @@ CPU ledger or old evidence.
 | **E4 atomicity** | One and multiple independent operations; overlap, prerequisite, late stage identity/applicability and post-preparation validation failure; original and published result preserved on every failure. |
 | **E5 reproducibility** | Equivalent resolved identities; changed semantic identities; deterministic bytes; complete chain; missing/contradictory/reordered stage rejection; path independence and owned plan bytes. |
 | **E6 qualification** | Separate original/modified success; intended fix plus preservation regression; incorrect edit; missing observation; original-evidence relabel rejection. |
+| **F1 provenance correction** | Original observer accepts crossed plan provenance for equal final bytes; corrected original/result boundaries, reconstructed provenance, own-plan acceptance, both cross-plan rejections and missing/failed/contradictory receipt controls. |
+| **F2 bounded-work correction** | Original oversized-failure path hashes rejected input; corrected policy/length/contract/profile rejection performs zero prohibited work; later bounded failures retain only acquired observations and no successful publication. |
 
 The retained record fixes exact baseline and committed producer, source
 identities, contract versions, complete case inventory, synthetic input and
@@ -538,6 +627,14 @@ current requalification under the existing
 [evidence policy](research/evidence-revisions.md). Later changes must keep this
 record and create a separate capture; matching current source is not the definition
 of historical correctness.
+
+The successor historical verifier reads each inventory and source contract from
+the independently selected producer Git objects. Original v1 capture integrity
+remains valid even when current applicability changes. Corrected evidence retains
+and checks substantive plan/receipt/content/provenance relations and bounded-work
+phase/counter relations, in addition to complete case IDs and raw test outcomes.
+Contradictory records reject even when a mutation recomputes artifact digests.
+No historical producer executable or receipt-supplied command is run during replay.
 
 Unavailable here: ordinary Forge admission of original/derived PE, Windows
 reference execution, macOS ARM64 original/modified native execution, real
@@ -560,6 +657,9 @@ ownership are reviewed. It need not invent a general public manifest.
    and only data ranges with a complete owner-certified metadata exclusion
    inventory. Keep unsupported data classification disabled. Qualify offset/RVA
    agreement, overflow, ambiguity, unbacked extents and every excluded neighbor.
+   Apply fixed policy and length checks before hashing, parsing or allocating;
+   qualify absence of prohibited work on rejected inputs and preserve explicit
+   unavailable identity in early failure diagnostics.
 3. **REC/CPU:** resolve complete instruction boundaries on applicable stage inputs;
    admit both encodings normally; parse/analyze/recover the complete result.
    Test changed decoding, conflicting entries, malformed original/derived inputs
@@ -573,6 +673,8 @@ ownership are reviewed. It need not invent a general public manifest.
    compilation, link and output failure controls. Verify original bytes and the
    previously published native destination remain intact. Retain failure records
    without success artifacts; state receipt/output durability separately.
+   Bind the owned completed result to its actual original, resolved plan and
+   successfully verified receipt before qualification or downstream use.
 6. **BUILD/HOST/RTP:** regenerate all derived dependencies conservatively, consume
    existing owner target/provider identities, preserve the current platform and
    execution contract. Add no cache, partition policy or native extension path.
@@ -580,6 +682,9 @@ ownership are reviewed. It need not invent a general public manifest.
    Forge cases with independent changed-behavior expectations and required
    preservation observations. Include a fix that succeeds while preserved state
    regresses. Use CPU/application evidence owners and actual configuration gates.
+   Acquire observed provenance independently from the completed result, bind the
+   required original/derived/plan/receipt/version configuration, and reject
+   equal-content cross-plan substitution or manufactured expected provenance.
 
 Admission is blocked until every applicable owner prerequisite is implemented
 and qualified. Contract/model completion, a merged research PR or passing

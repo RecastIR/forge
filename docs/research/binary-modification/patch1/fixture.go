@@ -80,6 +80,13 @@ type modelSection struct {
 }
 
 func inspectFixture(image []byte) ([]modelSection, error) {
+	return inspectFixtureWithWork(image, nil)
+}
+
+func inspectFixtureWithWork(image []byte, work *modelProcessing) ([]modelSection, error) {
+	if work != nil {
+		work.record.Work.StructuralInspections++
+	}
 	if len(image) != 2048 {
 		return nil, failure("unsupported-image-structure")
 	}
@@ -99,6 +106,9 @@ func inspectFixture(image []byte) ([]modelSection, error) {
 		if !bytes.Equal(image[at:at+8], canonical[at:at+8]) || !bytes.Equal(image[at+24:at+40], canonical[at+24:at+40]) {
 			return nil, failure("unsupported-image-structure")
 		}
+	}
+	if work != nil {
+		work.record.Work.PEParses++
 	}
 	parsed, err := pe.NewFile(bytes.NewReader(image))
 	if err != nil {

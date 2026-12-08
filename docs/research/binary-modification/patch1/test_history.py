@@ -2,6 +2,7 @@
 """Hermetic validator controls; synthetic records are never execution evidence."""
 
 import contextlib
+import base64
 import copy
 import io
 import json
@@ -19,6 +20,206 @@ GIT_ENV = {
     "GIT_AUTHOR_NAME": "Forge test", "GIT_AUTHOR_EMAIL": "forge@example.invalid",
     "GIT_COMMITTER_NAME": "Forge test", "GIT_COMMITTER_EMAIL": "forge@example.invalid",
 }
+
+
+def specimen():
+    """Independently assemble the reviewed 2 KiB fixture; never run Go here."""
+    raw = bytearray(2048)
+    def put(offset, value, width=4):
+        raw[offset:offset + width] = value.to_bytes(width, "little")
+    raw[:2], raw[128:132] = b"MZ", b"PE\0\0"
+    put(60, 128)
+    for at, value in ((132, 0x8664), (134, 3), (148, 240), (150, 0x23),
+                      (152, 0x20b), (192, 6), (200, 6), (220, 3)):
+        put(at, value, 2)
+    for at, value in ((156, 512), (160, 1024), (168, 0x1000), (172, 0x1000),
+                      (184, 4096), (188, 512), (208, 0x4000), (212, 512),
+                      (260, 16), (288, 0x2000), (292, 12)):
+        put(at, value)
+    for at, value in ((176, 0x140000000), (224, 0x100000), (232, 0x1000),
+                      (240, 0x100000), (248, 0x1000)):
+        put(at, value, 8)
+    for index, (name, rva, offset, virtual, flags) in enumerate((
+        (b".text", 0x1000, 0x200, 0x200, 0x60000020),
+        (b".pdata", 0x2000, 0x400, 0x200, 0x40000040),
+        (b".data", 0x3000, 0x600, 0x300, 0xc0000040),
+    )):
+        at = 392 + 40 * index
+        raw[at:at + len(name)] = name
+        for relative, value in ((8, virtual), (12, rva), (16, 512), (20, offset), (36, flags)):
+            put(at + relative, value)
+    raw[512:518] = b"\xb8\x28\0\0\0\xc3"
+    put(1024, 4096)
+    put(1028, 4102)
+    put(1032, 0x2020)
+    raw[1056], raw[1536:1539] = 1, b"\1\2\3"
+    return bytes(raw)
+
+
+def result_view(domain="file"):
+    original = specimen()
+    derived = original[:513] + b"\x2a" + original[514:]
+    original_id, derived_id = verifier.image_identity(original), verifier.image_identity(derived)
+    locator = {"domain": domain, "file_offset": 512} if domain == "file" else {"domain": domain, "rva": 4096}
+    operation = {"inventory_index": 0, "kind": "instruction", "input": original_id,
+                 "output": derived_id, "locator": locator, "region": ".text", "file_offset": 512,
+                 "rva": 4096, "expected": "uCgAAAA=", "replacement": "uCoAAAA=",
+                 "prerequisite_inventory_indices": []}
+    operation["id"] = verifier.operation_identity(operation)
+    selection = [{"optional": False, "selected": True}]
+    plan = {"original": original_id, "limits": verifier.DEFAULT_LIMITS.copy(),
+            "selection": selection, "operations": [operation]}
+    plan["id"] = verifier.plan_identity(plan)
+    stage = {"order": 0, "inventory_index": 0, "operation_id": operation["id"],
+             "input": original_id, "output": derived_id, "locator": locator, "region": ".text",
+             "file_offset": 512, "rva": 4096, "expected_hex": "b828000000",
+             "observed_hex": "b828000000", "replacement_hex": "b82a000000",
+             "changed_byte_extents": [{"file_offset": 513, "length": 1}], "validation": "synthetic-stage-valid"}
+    stage["id"] = verifier.stage_identity(stage)
+    receipt = {"contract": verifier.TRANSFORMATION_CONTRACT, "profile": verifier.MODEL_PROFILE,
+               "guest": verifier.MODEL_GUEST, "original": original_id, "plan_id": plan["id"],
+               "selection": selection, "stages": [stage], "final": derived_id,
+               "outcome": "model-transformation-complete"}
+    receipt["id"] = verifier.receipt_identity(receipt)
+    provenance = {"contract": verifier.TRANSFORMATION_CONTRACT, "original": original_id,
+                  "derived": derived_id, "plan_id": plan["id"], "receipt_id": receipt["id"]}
+    return {"original_bytes": base64.b64encode(original).decode(), "derived_bytes": base64.b64encode(derived).decode(),
+            "derived_identity": derived_id, "plan": plan, "receipt": receipt, "provenance": provenance}
+
+
+def correction_fixtures():
+    """Synthetic validator controls, built from the independently pinned bytes.
+
+    These metadata constructors are not Go executions or historical evidence.
+    Mutation tests below change reviewed, rehashed captures of these controls.
+    """
+    first, second = result_view(), result_view("rva")
+    contracts = [verifier.qualification_contract(first["provenance"]["original"], view["provenance"])
+                 for view in (first, second)]
+    original_contract = verifier.qualification_contract(first["provenance"]["original"])
+    observations = [verifier.modeled_observation(first["original_bytes"], view) for view in (first, second)]
+    original_observation = verifier.modeled_observation(first["original_bytes"])
+    rows = []
+    def add(name, classification, boundary="qualification", required=None, observed=None,
+            actual=None, alternate=None, attempted=None, legacy=None):
+        rows.append({"case": name, "expected_assessment": classification, "actual_assessment": classification,
+                     "meets_expectation": True, "boundary": boundary, "required_contract": required,
+                     "observation": observed, "actual_result": actual, "alternate_result": alternate,
+                     "attempted_result": attempted, "legacy_reproduction": legacy})
+    accepted, rejected = "accepted-model-observations", "rejected-qualification-applicability"
+    add("F1.original-independent", accepted, required=original_contract, observed=original_observation)
+    for name, selected, expected in (("F1.plan-a-own-contract", 0, 0), ("F1.plan-b-own-contract", 1, 1),
+                                     ("F1.plan-a-under-b", 0, 1), ("F1.plan-b-under-a", 1, 0)):
+        add(name, accepted if selected == expected else rejected, required=contracts[expected],
+            observed=observations[selected], actual=(first, second)[selected], alternate=(second, first)[selected])
+    add("F1.reconstructed-result", accepted, required=contracts[0], observed=observations[0], actual=first, alternate=first)
+    coordinated = copy.deepcopy(observations[1])
+    coordinated["binding"] = verifier.qualification_binding(contracts[0])
+    add("F1.coordinated-observation-identifiers", rejected, required=contracts[0], observed=coordinated, actual=second, alternate=first)
+    missing = copy.deepcopy(observations[0])
+    missing["actual_authority"] = None
+    add("F1.expected-cannot-supply-actual-provenance", "rejected-observation-provenance", required=contracts[0], observed=missing, alternate=first)
+    relabeled = copy.deepcopy(original_observation)
+    relabeled["binding"], relabeled["final"] = verifier.qualification_binding(contracts[0]), observations[0]["final"]
+    add("F1.original-relabeled-modified", rejected, required=contracts[0], observed=relabeled, alternate=first)
+    carrying = copy.deepcopy(original_observation)
+    carrying["binding"]["transformation"] = first["provenance"]
+    add("F1.original-carrying-modified-provenance", rejected, required=original_contract, observed=carrying, alternate=first)
+    attempts = []
+    view = copy.deepcopy(first)
+    view["receipt"] = None
+    attempts.append(("missing-receipt", "missing-transformation-receipt", view))
+    view = copy.deepcopy(first)
+    view["receipt"].update(id="", outcome="failed", final=verifier.empty_image_identity())
+    view["derived_bytes"], view["derived_identity"] = None, verifier.empty_image_identity()
+    attempts.append(("failed-receipt", "unsuccessful-transformation-receipt", view))
+    view = copy.deepcopy(first)
+    view["receipt"]["id"] = "0" * 64
+    attempts.append(("incorrect-receipt-identity", "incorrect-receipt-identity", view))
+    view = copy.deepcopy(first)
+    view["receipt"] = second["receipt"]
+    attempts.append(("unrelated-successful-receipt", "receipt-plan-mismatch", view))
+    view = copy.deepcopy(first)
+    raw = bytearray(specimen())
+    raw[1536] += 1
+    view["original_bytes"] = base64.b64encode(raw).decode()
+    attempts.append(("wrong-original-input", "receipt-original-mismatch", view))
+    view = copy.deepcopy(first)
+    raw = bytearray(base64.b64decode(view["derived_bytes"]))
+    raw[513] = 43
+    view["derived_bytes"] = base64.b64encode(raw).decode()
+    attempts.append(("wrong-derived-bytes", "derived-image-mismatch", view))
+    view = copy.deepcopy(first)
+    view["receipt"]["contract"] = "PATCH.1/unrelated-contract"
+    attempts.append(("contradictory-contract-version", "contradictory-transformation-contract", view))
+    view = copy.deepcopy(second)
+    view["provenance"] = first["provenance"]
+    attempts.append(("rewritten-result-identifiers", "contradictory-result-provenance", view))
+    for name, classification, view in attempts:
+        add("F1." + name, classification, boundary="transformation-result", required=contracts[0], alternate=first, attempted=view)
+    add("F1.modified-without-result", "missing-transformation-provenance", boundary="modified-observer", required=contracts[0])
+    legacy_contract = {
+        "version": "PATCH.1/qualification-model-v1", "scope": "research-only-single-MOV-state-model",
+        "role": "modified-behavior", "input": first["provenance"]["derived"], "plan_id": first["plan"]["id"],
+        "observer": "PATCH.1/state-observer-model-v1", "comparison": "exact-typed-model-state-v1",
+        "initial": verifier.initial_state(), "expected": verifier.expected_state("modified-behavior"),
+        "required_observations": verifier.OBSERVATIONS,
+    }
+    legacy_contract["configuration_id"] = verifier.canonical_identity("qualification-configuration", b"".join(verifier.text(value) for value in (
+        legacy_contract["version"], legacy_contract["scope"], legacy_contract["role"], legacy_contract["input"]["id"],
+        legacy_contract["plan_id"], legacy_contract["observer"], legacy_contract["comparison"],
+    )))
+    legacy_contract["id"] = verifier.canonical_identity("qualification-contract", verifier.text(legacy_contract["configuration_id"]) +
+        verifier.encoded_state(legacy_contract["initial"]) + verifier.encoded_state(legacy_contract["expected"]) +
+        verifier.number(len(verifier.OBSERVATIONS)) + b"".join(verifier.text(name) for name in verifier.OBSERVATIONS))
+    legacy_observation = {
+        "binding": {"contract_id": legacy_contract["id"], "contract_version": legacy_contract["version"],
+                    **{key: legacy_contract[key] for key in ("configuration_id", "input", "plan_id", "role", "scope", "observer", "comparison")}},
+        "initial": legacy_contract["initial"], "final": legacy_contract["expected"], "observed": verifier.OBSERVATIONS,
+    }
+    legacy = {"source_revision": verifier.REPRODUCTION_SOURCE, "required_contract": legacy_contract,
+              "observed_under_a_from_b": legacy_observation, "actual_plan_id": second["plan"]["id"],
+              "actual_receipt_id": second["receipt"]["id"], "assessment": accepted}
+    add("F1.historical-v1-observer-acceptance", "reproduced-v1-provenance-acceptance", boundary="legacy-v1-observer",
+        required=contracts[0], actual=second, alternate=first, legacy=legacy)
+    reproduced_f1 = {**legacy, "schema": "PATCH.1a/historical-f1-reproduction-v1", "original_bytes": first["original_bytes"],
+                     "derived_bytes": first["derived_bytes"], "plan_a": first["plan"], "plan_b": second["plan"],
+                     "receipt_a": first["receipt"], "receipt_b": second["receipt"]}
+    qualification = []
+    def qualify(name, classification, contract, observation):
+        qualification.append({"case": name, "expected_assessment": classification, "actual_assessment": classification,
+                              "meets_expectation": True, "contract": contract, "observation": observation})
+    qualify("E6-original-behavior", accepted, original_contract, original_observation)
+    qualify("E6-correct-modified-behavior", accepted, contracts[0], observations[0])
+    corrupt = copy.deepcopy(observations[0])
+    corrupt["final"][verifier.GPR_FIELD][3] ^= 1
+    qualify("E6-intended-fix-preserved-RBX-corruption", "mismatch-preserved-register", contracts[0], corrupt)
+    corrupt = copy.deepcopy(observations[0])
+    corrupt["final"][verifier.GPR_FIELD][0] = 43
+    qualify("E6-incorrect-modified-result", "mismatch-intended-result", contracts[0], corrupt)
+    corrupt = copy.deepcopy(observations[0])
+    corrupt["observed"].remove("flags")
+    qualify("E6-missing-required-flags", "incomplete-required-observation", contracts[0], corrupt)
+    corrupt = copy.deepcopy(original_observation)
+    corrupt["binding"]["role"] = "modified-behavior"
+    qualify("E6-original-evidence-relabeled-modified", rejected, contracts[0], corrupt)
+    corrupt = copy.deepcopy(observations[0])
+    corrupt["final"][verifier.GPR_FIELD][0] |= 0xfedcba9800000000
+    qualify("E6-correct-EAX-uncleared-RAX", "mismatch-intended-result", contracts[0], corrupt)
+    corrupt = copy.deepcopy(observations[0])
+    corrupt["final"]["pc"] += 1
+    qualify("E6-correct-result-wrong-continuation", "mismatch-control-or-completion", contracts[0], corrupt)
+    bounded = list(verifier.bounded_work_expectations(specimen()).values())
+    legacy_work = next(row for row in bounded if row["legacy_reproduction"])["processing"]
+    reproduced_f2 = {
+        "schema": "PATCH.1a/reproduction-f2-v1", "source_revision": verifier.REPRODUCTION_SOURCE,
+        "case": "F2.legacy-v1-oversized-rejection", "applicable_limits": verifier.DEFAULT_LIMITS,
+        "observed_input_bytes": 1048577, "failure": "resource-limit-image", "content_hash_extents": [0, 1048577],
+        "content_hash_operations": 2, "content_hash_bytes": 1048577, "original_after": legacy_work["original_after"],
+        "candidate_observation": verifier.identity(b""), "successful_receipt": False, "derived_published": False,
+        "weakness_reproduced": True, "scope": "Synthetic verifier control; never executed.",
+    }
+    return {"qualification_cases": qualification, "provenance_cases": rows, "bounded_work_cases": bounded}, {"f1": reproduced_f1, "f2": reproduced_f2}
 
 
 class HistoricalCaptureTests(unittest.TestCase):
@@ -123,6 +324,108 @@ class HistoricalCaptureTests(unittest.TestCase):
                   "evidence": self.evidence, "applicability": None}
         values.update(overrides)
         return verifier.verify(**values)
+
+    def install_correction_capture(self):
+        """Add a second synthetic version while retaining its predecessor."""
+        parts, _ = correction_fixtures()
+        old_inventory = json.loads((self.root / verifier.PREFIX / "inventory-v1.json").read_bytes())
+        old_inventory["qualification_cases"] = {row["case"]: row["expected_assessment"] for row in parts["qualification_cases"]}
+        self.write(verifier.PREFIX + "/inventory-v1.json", json.dumps(old_inventory).encode())
+        self.write(verifier.PREFIX + "/identity.go",
+                   b"package main\nfunc contentIdentity(value []byte) ContentIdentity {\n\treturn ContentIdentity{}\n}\n")
+        self.review = self.commit("synthetic reviewed predecessor; never executed")
+        selected_review = patch.object(verifier, "REPRODUCTION_SOURCE", self.review)
+        selected_review.start()
+        self.addCleanup(selected_review.stop)
+        selected_main = patch.object(verifier, "RECONCILED_MAIN", self.baseline)
+        selected_main.start()
+        self.addCleanup(selected_main.stop)
+        parts, reproductions = correction_fixtures()
+        archived_sources = {path: (self.root / path).read_bytes() for path in self.source_files if path.endswith(".go")}
+        for name in ("f1", "f2"):
+            prefix = "repro-" + name + "/"
+            source_records = {}
+            for path, original in archived_sources.items():
+                retained = original
+                instrumented = name == "f2" and path.endswith("/identity.go")
+                if instrumented:
+                    retained = original.replace(b"func contentIdentity(value []byte) ContentIdentity {\n",
+                        b"func contentIdentity(value []byte) ContentIdentity {\n\tlegacyContentHashExtents = append(legacyContentHashExtents, uint64(len(value)))\n")
+                self.artifacts[prefix + "source/" + Path(path).name] = retained
+                object_id = self.git("rev-parse", self.review + ":" + path)
+                source_records[path] = ({**verifier.identity(original), "git_blob": object_id} if name == "f1" else {
+                    "path": path, "git_blob": object_id, "original_sha256": verifier.sha256(original), "original_length": len(original),
+                    "retained_sha256": verifier.sha256(retained), "retained_length": len(retained), "instrumented": instrumented,
+                })
+            test = "TestHistoricalF1ObserverMismatch" if name == "f1" else "TestHistoricalF2OversizedRejectionHashesInput"
+            test_path = "source/reproduction_f1_test.go" if name == "f1" else "source/historical_f2_test.go"
+            authored = ("package main\nfunc " + test + "(t *testing.T) {\n}\n").encode()
+            self.artifacts[prefix + test_path] = authored
+            directory = "/synthetic/reproduction-" + name + "/source"
+            command = {"argv": ["/tools/go", "test", "-count=1", "-run", "^" + test + "$", "-json", "."],
+                       "cwd": directory, "exit_code": 0, "stdout": "go-test.jsonl", "stderr": "go-test.stderr",
+                       "environment": {"GO111MODULE": "off", "GOTOOLCHAIN": "local", "GOPROXY": "off", "GOSUMDB": "off"}}
+            if name == "f1":
+                manifest = {"source_revision": self.review, "producer_files": source_records}
+                command.update(test_source=verifier.identity(authored), report="reproduction.json",
+                               tool={"path": "/tools/go", "version": "synthetic compiler identity; not executed", "sha256": "1" * 64})
+                command["environment"]["F1_REPRO_REPORT"] = str(Path(directory).parent / "reproduction.json")
+            else:
+                manifest = {"schema": "PATCH.1a/reproduction-source-identities-v1", "source_revision": self.review,
+                            "files": list(source_records.values()), "instrumentation": {
+                                "file": "identity.go", "exact_original": "func contentIdentity(value []byte) ContentIdentity {\n",
+                                "exact_replacement": "func contentIdentity(value []byte) ContentIdentity {\n\tlegacyContentHashExtents = append(legacyContentHashExtents, uint64(len(value)))\n",
+                                "effect": "Synthetic entry-only length hook control.",
+                            }}
+                command.update(schema="PATCH.1a/reproduction-command-v1", source_revision=self.review,
+                               go_version="synthetic compiler identity; not executed", authored_test={"path": test_path, **verifier.identity(authored)})
+                command["argv"] = ["/tools/go", "test", "-count=1", "-json", "-run", "^" + test + "$", "."]
+            self.artifacts[prefix + "command.json"] = json.dumps(command).encode()
+            self.artifacts[prefix + "producer-source-identities.json"] = json.dumps(manifest).encode()
+            self.artifacts[prefix + "reproduction.json"] = json.dumps(reproductions[name]).encode()
+            self.artifacts[prefix + "go-test.jsonl"] = b"\n".join(json.dumps(event).encode() for event in (
+                {"Action": "run", "Test": test}, {"Action": "pass", "Test": test}, {"Action": "pass"},
+            )) + b"\n"
+            self.artifacts[prefix + "go-test.stderr"] = b""
+        inventory = {**old_inventory, "schema": "PATCH.1a/case-inventory-v2"}
+        for key in ("provenance_cases", "bounded_work_cases"):
+            field = "expected_assessment" if key == "provenance_cases" else "expected"
+            inventory[key] = {row["case"]: row[field] for row in parts[key]}
+        self.write(verifier.INVENTORY_V2, json.dumps(inventory).encode())
+        self.source_files.add(verifier.INVENTORY_V2)
+        for filename, parent in (("provenance_test.go", "TestProvenanceFiniteInventory"),
+                                 ("bounded_work_test.go", "TestBoundedWorkFiniteInventory")):
+            self.write(verifier.PREFIX + "/" + filename, ("package main\nfunc " + parent + "(t *testing.T) {}\n").encode())
+            self.source_files.add(verifier.PREFIX + "/" + filename)
+        self.producer = self.commit("synthetic v2 producer; never executed")
+        self.record.update(schema="PATCH.1a/evidence-v2", producer=self.producer,
+                           correction_review=self.review, reconciled_main=self.baseline,
+                           producer_files={path: verifier.identity((self.root / path).read_bytes()) for path in self.source_files},
+                           reproductions={name: {"source_revision": self.review, "directory": "repro-" + name} for name in ("f1", "f2")})
+        self.report.update(parts)
+        for row in self.report["core_cases"]:
+            row["original_observation_scope"] = "independent-known-bounded-harness-fixture"
+        self.report.update(schema="PATCH.1a/observations-v2", qualification_contract="PATCH.1a/qualification-model-v2",
+                           processing_contract=verifier.PROCESSING_VERSION,
+                           correction_review=self.review, reconciled_main=self.baseline)
+        self.events = []
+        parents = [("core_cases", "TestCoreE1ThroughE5"), ("qualification_cases", "TestQualificationFiniteInventory"),
+                   ("provenance_cases", "TestProvenanceFiniteInventory"), ("bounded_work_cases", "TestBoundedWorkFiniteInventory")]
+        names = ["TestIndependentCompleteIdentityVectors"]
+        for key, parent in parents:
+            names += [parent] + [parent + "/" + row["case"] for row in self.report[key]]
+        for name in names:
+            self.events += [{"Action": "run", "Test": name}, {"Action": "pass", "Test": name}]
+        self.events.append({"Action": "pass"})
+        self.artifacts["go-test.jsonl"] = self.event_bytes()
+        formatter = next(row for row in self.commands if row["id"] == "gofmt")
+        formatter["argv"] = ["/tools/gofmt", "-l", *sorted(Path(path).name for path in self.source_files if path.endswith(".go"))]
+        self.artifacts["report.json"] = json.dumps(self.report).encode()
+        self.capture = self.publish("synthetic corrected capture; not execution evidence")
+
+    def republish_report(self, message):
+        self.artifacts["report.json"] = json.dumps(self.report).encode()
+        self.capture = self.publish(message)
 
     def test_valid_history_and_current_source_are_separate(self):
         result = self.verify(applicability=self.producer)
@@ -288,6 +591,253 @@ class HistoricalCaptureTests(unittest.TestCase):
         path.write_bytes(raw)
         self.capture = self.commit("ambiguous receipt")
         with self.assertRaisesRegex(ValueError, "duplicate JSON member"):
+            self.verify()
+
+    def test_retained_transformation_matches_independent_v1_vectors(self):
+        view = result_view()
+        provenance = verifier.validate_transformation(view)
+        self.assertEqual(provenance["original"]["id"], "69e065410081134c1a1e430c6b0a35ee63789824aae32462ce0311da6c034433")
+        self.assertEqual(provenance["derived"]["content"]["sha256"], "4e9ce09048b3a080e65c9b0c067d6557140cd034f6223469c9986693ccb0f47c")
+        self.assertEqual(view["plan"]["operations"][0]["id"], "fa0f0f4b6197a6d742c9f864395a656909ec533da4ddbbc60e09fca0117a4f82")
+        self.assertEqual(provenance["plan_id"], "0384f9d367692b9458fa47e6e6cf01afd08c1230b5dd9b1920a64b35b0912fe0")
+        self.assertEqual(view["receipt"]["stages"][0]["id"], "d841077c52345fab9c7b56e6afe433be7365435516c3bd123dab5eb64840de5e")
+        self.assertEqual(provenance["receipt_id"], "afa0f7eef7577325d7ffad761592ba75f8588c49b3e90dcc735e10d2d69a5147")
+        alternate = result_view("rva")
+        other = verifier.validate_transformation(alternate)
+        self.assertEqual(other["derived"], provenance["derived"])
+        self.assertNotEqual(other["plan_id"], provenance["plan_id"])
+        self.assertNotEqual(other["receipt_id"], provenance["receipt_id"])
+
+    def test_retained_transformation_rejects_substantive_mutations(self):
+        mutations = {
+            "missing-receipt": lambda row: row.update(receipt={}),
+            "failed-receipt": lambda row: row["receipt"].update(outcome="failed"),
+            "wrong-plan": lambda row: row["receipt"].update(plan_id=result_view("rva")["plan"]["id"]),
+            "changed-extent": lambda row: row["receipt"]["stages"][0].update(changed_byte_extents=[]),
+            "changed-provenance": lambda row: row["provenance"].update(receipt_id="0" * 64),
+            "different-bytes": lambda row: row.update(derived_bytes=row["original_bytes"]),
+            "incomplete-stage": lambda row: row["receipt"].update(stages=[]),
+            "unsupported-form": lambda row: row["plan"]["operations"][0].update(replacement="uSoAAAA="),
+        }
+        for name, mutate in mutations.items():
+            with self.subTest(name=name):
+                view = result_view()
+                mutate(view)
+                with self.assertRaises((ValueError, KeyError)):
+                    verifier.validate_transformation(view)
+
+        # Coordinate all easy hashes: reconstructed bytes still determine the
+        # actual stage output, so a self-consistent substituted final rejects.
+        view = result_view()
+        view["receipt"]["final"] = view["plan"]["original"]
+        view["receipt"]["stages"][0]["output"] = view["plan"]["original"]
+        view["receipt"]["stages"][0]["id"] = verifier.stage_identity(view["receipt"]["stages"][0])
+        view["receipt"]["id"] = verifier.receipt_identity(view["receipt"])
+        view["provenance"]["receipt_id"] = view["receipt"]["id"]
+        view["provenance"]["derived"] = view["plan"]["original"]
+        with self.assertRaisesRegex(ValueError, "receipt stage"):
+            verifier.validate_transformation(view)
+
+        view = result_view()
+        view["plan"]["limits"]["canonical_plan_bytes"] = 512
+        view["plan"]["id"] = verifier.plan_identity(view["plan"])
+        view["receipt"]["plan_id"] = view["plan"]["id"]
+        view["receipt"]["id"] = verifier.receipt_identity(view["receipt"])
+        view["provenance"].update(plan_id=view["plan"]["id"], receipt_id=view["receipt"]["id"])
+        with self.assertRaisesRegex(ValueError, "storage exceed policy"):
+            verifier.validate_transformation(view)
+
+    def test_current_v2_inventory_does_not_reinterpret_historical_v1(self):
+        self.write(verifier.INVENTORY_V2, b'{"schema":"new current source is not historical authority"}\n')
+        self.write(verifier.PREFIX + "/qualification.go", b"corrected current source\n")
+        changed = self.commit("later correction source, original capture unchanged")
+        result = self.verify(applicability=changed)
+        self.assertEqual((result["status"], result["applicability"]["status"]), ("valid", "changed"))
+        self.assertEqual(result["outcomes"]["recorded_model_cases"], 3)
+
+    def test_corrected_capture_validates_proof_state_work_and_reproductions(self):
+        self.install_correction_capture()
+        result = self.verify(applicability=self.producer)
+        self.assertEqual((result["status"], result["applicability"]["status"]), ("valid", "unchanged"))
+        self.assertEqual(result["outcomes"], {"recorded_go_tests": 57, "recorded_model_cases": 52, "historical_reproductions": 2})
+
+    def test_v2_cannot_downgrade_schema_or_drop_original_objectives(self):
+        self.install_correction_capture()
+        for field, selected in (("correction_review", self.review), ("reconciled_main", self.baseline)):
+            with self.subTest(field=field):
+                self.report[field], self.record[field] = "0" * 40, "0" * 40
+                self.republish_report("coordinated rehashed review/main relabel")
+                with self.assertRaisesRegex(ValueError, "reviewed/main provenance"):
+                    self.verify()
+                self.report[field], self.record[field] = selected, selected
+        unrelated = self.git("commit-tree", self.git("rev-parse", "HEAD^{tree}"), "-m", "unrelated synthetic main anchor")
+        self.report["reconciled_main"], self.record["reconciled_main"] = unrelated, unrelated
+        self.republish_report("self-consistent report cannot invent main ancestry")
+        with patch.object(verifier, "RECONCILED_MAIN", unrelated):
+            with self.assertRaisesRegex(ValueError, "reconciled main is not an ancestor"):
+                self.verify()
+        self.report["reconciled_main"], self.record["reconciled_main"] = self.baseline, self.baseline
+        self.artifacts["report.json"] = json.dumps(self.report).encode()
+        self.record["schema"] = "PATCH.1/evidence-v1"
+        self.capture = self.publish("rehashed downgrade")
+        with self.assertRaisesRegex(ValueError, "schema disagrees"):
+            self.verify()
+        self.record["schema"] = "PATCH.1a/evidence-v2"
+        inventory = json.loads((self.root / verifier.INVENTORY_V2).read_bytes())
+        del inventory["core_cases"]["E2.fixture"]
+        self.write(verifier.INVENTORY_V2, json.dumps(inventory).encode())
+        self.producer = self.commit("altered v2 inventory")
+        self.record["producer"] = self.producer
+        self.record["producer_files"][verifier.INVENTORY_V2] = verifier.identity((self.root / verifier.INVENTORY_V2).read_bytes())
+        self.capture = self.publish("rehashed capture for altered inventory")
+        with self.assertRaisesRegex(ValueError, "original finite objectives"):
+            self.verify()
+
+    def test_f1_rehashed_capture_cannot_replace_provenance_or_assessment(self):
+        self.install_correction_capture()
+        saved = json.loads(json.dumps(self.report))
+        def case(name):
+            return next(row for row in self.report["provenance_cases"] if row["case"] == name)
+        def equal_provenance():
+            case("F1.plan-b-own-contract")["actual_result"] = copy.deepcopy(case("F1.plan-a-own-contract")["actual_result"])
+        def replace_receipt():
+            view = case("F1.plan-a-own-contract")["actual_result"]
+            view["receipt"]["final"] = view["plan"]["original"]
+            view["receipt"]["stages"][0]["output"] = view["plan"]["original"]
+            view["receipt"]["stages"][0]["id"] = verifier.stage_identity(view["receipt"]["stages"][0])
+            view["receipt"]["id"] = verifier.receipt_identity(view["receipt"])
+            view["provenance"]["receipt_id"] = view["receipt"]["id"]
+            view["provenance"]["derived"] = view["plan"]["original"]
+        def inherited_binding():
+            row = case("F1.plan-b-under-a")
+            row["observation"]["binding"] = verifier.qualification_binding(row["required_contract"])
+        def reselected_requirement():
+            row = case("F1.plan-a-under-b")
+            row["required_contract"] = copy.deepcopy(case("F1.plan-a-own-contract")["required_contract"])
+        def fabricated_rejection():
+            row = case("F1.failed-receipt")
+            row["attempted_result"] = copy.deepcopy(row["alternate_result"])
+        mutations = {
+            "equal-content-collapses-provenance": equal_provenance,
+            "missing-successful-receipt": lambda: case("F1.plan-a-own-contract")["actual_result"].update(receipt=None),
+            "rehashed-contradictory-receipt": replace_receipt,
+            "missing-changed-extents": lambda: case("F1.plan-a-own-contract")["actual_result"]["receipt"]["stages"][0].update(changed_byte_extents=[]),
+            "wrong-derived-identity": lambda: case("F1.plan-a-own-contract")["actual_result"].update(derived_identity=result_view()["plan"]["original"]),
+            "expected-contract-supplies-actual-binding": inherited_binding,
+            "self-selected-requirement": reselected_requirement,
+            "successful-result-labeled-failed": fabricated_rejection,
+            "invented-original-rejection-observation": lambda: case("F1.modified-without-result").update(observation=case("F1.original-independent")["observation"]),
+            "legacy-weakness-not-reproduced": lambda: case("F1.historical-v1-observer-acceptance")["legacy_reproduction"].update(assessment="rejected-qualification-applicability"),
+        }
+        for name, mutate in mutations.items():
+            with self.subTest(name=name):
+                self.report = copy.deepcopy(saved)
+                mutate()
+                self.republish_report("rehashed F1 mutation " + name)
+                with self.assertRaises((ValueError, KeyError, TypeError)):
+                    self.verify()
+
+    def test_e6_rehashed_capture_must_substantiate_preservation_and_result(self):
+        self.install_correction_capture()
+        saved = json.loads(json.dumps(self.report))
+        def row(name):
+            return next(row for row in self.report["qualification_cases"] if row["case"] == name)
+        def corrupt_register():
+            row("E6-correct-modified-behavior")["observation"]["final"][verifier.GPR_FIELD][3] ^= 1
+        def corrupt_upper_bits():
+            row("E6-correct-modified-behavior")["observation"]["final"][verifier.GPR_FIELD][0] |= 1 << 32
+        def redefine_expected():
+            selected = row("E6-correct-modified-behavior")
+            selected["contract"]["expected"][verifier.GPR_FIELD][0] = 43
+            selected["observation"]["final"][verifier.GPR_FIELD][0] = 43
+            selected["contract"]["id"] = verifier.canonical_identity("qualification-contract", verifier.text(selected["contract"]["configuration_id"]) +
+                verifier.encoded_state(selected["contract"]["initial"]) + verifier.encoded_state(selected["contract"]["expected"]) +
+                verifier.number(len(verifier.OBSERVATIONS)) + b"".join(verifier.text(name) for name in verifier.OBSERVATIONS))
+        mutations = {
+            "preserved-rbx": corrupt_register, "full-rax": corrupt_upper_bits, "reauthored-result": redefine_expected,
+            "missing-observation-claim": lambda: row("E6-missing-required-flags")["observation"].update(observed=verifier.OBSERVATIONS),
+            "unexpected-memory-read": lambda: row("E6-correct-modified-behavior")["observation"]["final"].update(memory_reads=1),
+            "lost-actual-authority": lambda: row("E6-correct-modified-behavior")["observation"].update(actual_authority=None),
+        }
+        for name, mutate in mutations.items():
+            with self.subTest(name=name):
+                self.report = copy.deepcopy(saved)
+                mutate()
+                self.republish_report("rehashed E6 mutation " + name)
+                with self.assertRaises(ValueError):
+                    self.verify()
+
+    def test_f2_rehashed_capture_must_substantiate_bounds_and_no_publication(self):
+        self.install_correction_capture()
+        saved = json.loads(json.dumps(self.report))
+        def row(name):
+            return next(row for row in self.report["bounded_work_cases"] if row["case"] == "F2." + name)
+        mutations = {
+            "fixture-hash-mislabeled-as-processing": lambda: self.report["core_cases"][0].update(original_observation_scope="processing-path"),
+            "hash-after-rejection": lambda: row("default-limit-exceeded")["processing"]["work"].update(content_hashes=1, content_hash_bytes=1048577),
+            "oversized-bound-validated": lambda: row("default-limit-exceeded")["processing"].update(input_bound_validated=True),
+            "enlarged-applicable-policy": lambda: row("reduced-limit-exceeded")["processing"]["applicable_limits"].update(image_bytes=2048),
+            "unsupported-policy-acquired": lambda: row("unsupported-policy")["processing"].update(applicable_limits=verifier.DEFAULT_LIMITS),
+            "early-empty-hash-is-not-unavailable": lambda: row("verify-oversized")["processing"].update(original_after=verifier.identity(b"")),
+            "excluded-input-copied": lambda: row("oversized-excluded-target")["processing"]["work"].update(candidate_copies=1, candidate_copied_bytes=2048),
+            "malformed-identity-erased": lambda: row("bounded-malformed")["processing"].update(original_before=None, original_after=None),
+            "late-execution-progress-lost": lambda: row("late-execution-failure")["processing"].update(completed_private_stages=0),
+            "late-private-candidate-replaced": lambda: row("late-execution-failure")["processing"].update(private_candidate=verifier.identity(specimen())),
+            "late-failure-published": lambda: row("late-execution-failure").update(published=True),
+            "failed-success-receipt": lambda: row("final-validation-failure").update(successful_receipt=True),
+            "final-copy-unaccounted": lambda: row("final-validation-failure")["processing"]["work"].update(candidate_copied_bytes=4096),
+            "full-hash-extent-lost": lambda: row("valid-bounded")["processing"]["work"].update(content_hash_bytes=9),
+            "legacy-rejection-sanitized": lambda: row("legacy-v1-oversized-rejection")["processing"].update(original_after=None),
+        }
+        for name, mutate in mutations.items():
+            with self.subTest(name=name):
+                self.report = copy.deepcopy(saved)
+                mutate()
+                self.republish_report("rehashed F2 mutation " + name)
+                with self.assertRaisesRegex(ValueError, "F2|harness scope"):
+                    self.verify()
+
+    def test_rehashed_reproductions_cannot_rewrite_source_or_raw_witness(self):
+        self.install_correction_capture()
+        saved = self.artifacts.copy()
+        def rewrite(name, mutate):
+            value = json.loads(self.artifacts[name])
+            mutate(value)
+            self.artifacts[name] = json.dumps(value).encode()
+        def changed_original():
+            name = "repro-f1/source/fixture.go"
+            self.artifacts[name] += b"// changed original\n"
+            rewrite("repro-f1/producer-source-identities.json", lambda value:
+                    value["producer_files"][verifier.PREFIX + "/fixture.go"].update(verifier.identity(self.artifacts[name])))
+        def widened_hook():
+            self.artifacts["repro-f2/source/identity.go"] += b"// unrelated instrumentation\n"
+            rewrite("repro-f2/producer-source-identities.json", lambda value: value["instrumentation"].update(exact_replacement="replacement hash implementation"))
+        mutations = {
+            "changed-original-source": changed_original, "widened-instrumentation": widened_hook,
+            "legacy-actual-plan-relabel": lambda: rewrite("repro-f1/reproduction.json", lambda value: value.update(actual_plan_id=value["plan_a"]["id"])),
+            "legacy-v1-acceptance-erased": lambda: rewrite("repro-f1/reproduction.json", lambda value: value.update(assessment="rejected-qualification-applicability")),
+            "rejected-input-hash-extent-erased": lambda: rewrite("repro-f2/reproduction.json", lambda value: value.update(content_hash_extents=[0, 0], content_hash_bytes=0)),
+            "invented-original-observation": lambda: rewrite("repro-f2/reproduction.json", lambda value: value.update(original_after=verifier.identity(b""))),
+            "selected-test-changed": lambda: rewrite("repro-f2/command.json", lambda value: value.update(argv=["/tools/go", "test", "."])),
+            "test-completion-omitted": lambda: self.artifacts.update({"repro-f1/go-test.jsonl": b'{"Action":"pass"}\n'}),
+            "receipt-selects-source": lambda: self.record["reproductions"]["f1"].update(source_revision=self.producer),
+        }
+        for name, mutate in mutations.items():
+            with self.subTest(name=name):
+                self.artifacts = saved.copy()
+                self.record["reproductions"]["f1"]["source_revision"] = self.review
+                mutate()
+                self.capture = self.publish("rehashed historical reproduction mutation " + name)
+                with self.assertRaisesRegex(ValueError, "reproduction|F1|F2"):
+                    self.verify()
+
+    def test_missing_required_reproduction_is_incomplete(self):
+        self.install_correction_capture()
+        missing = "repro-f2/reproduction.json"
+        del self.artifacts[missing]
+        (self.root / self.evidence / missing).unlink()
+        self.capture = self.publish("selected capture missing a required reproduction")
+        with self.assertRaisesRegex(verifier.MissingEvidence, "reproduction artifacts"):
             self.verify()
 
     def test_cli_exit_classifications(self):

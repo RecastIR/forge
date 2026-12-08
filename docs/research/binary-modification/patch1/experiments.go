@@ -9,30 +9,40 @@ import (
 )
 
 type CoreCase struct {
-	Case              string                 `json:"case"`
-	Expected          string                 `json:"expected"`
-	Actual            string                 `json:"actual"`
-	Passed            bool                   `json:"passed"`
-	OriginalBefore    ContentIdentity        `json:"original_before"`
-	OriginalAfter     ContentIdentity        `json:"original_after"`
-	OriginalUnchanged bool                   `json:"original_unchanged"`
-	Published         bool                   `json:"model_derived_output_returned"`
-	Plan              *PlanView              `json:"plan,omitempty"`
-	Receipt           *TransformationReceipt `json:"receipt,omitempty"`
-	Failure           *FailureObservation    `json:"failure,omitempty"`
-	RelatedIdentities []string               `json:"related_identities,omitempty"`
+	Case                     string                 `json:"case"`
+	Expected                 string                 `json:"expected"`
+	Actual                   string                 `json:"actual"`
+	Passed                   bool                   `json:"passed"`
+	OriginalBefore           ContentIdentity        `json:"original_before"`
+	OriginalAfter            ContentIdentity        `json:"original_after"`
+	OriginalUnchanged        bool                   `json:"original_unchanged"`
+	Published                bool                   `json:"model_derived_output_returned"`
+	Plan                     *PlanView              `json:"plan,omitempty"`
+	Receipt                  *TransformationReceipt `json:"receipt,omitempty"`
+	Failure                  *FailureObservation    `json:"failure,omitempty"`
+	RelatedIdentities        []string               `json:"related_identities,omitempty"`
+	OriginalObservationScope string                 `json:"original_observation_scope"`
 }
 
 func runCoreCase(id, expected string, image []byte, request PlanRequest, gate FinalValidator) CoreCase {
+	if uint64(len(image)) > DefaultLimits().ImageBytes {
+		return CoreCase{Case: id, Expected: expected, Actual: "harness-fixture-bound", OriginalObservationScope: "not-acquired"}
+	}
 	row := CoreCase{Case: id, Expected: expected, OriginalBefore: contentIdentity(image)}
+	row.OriginalObservationScope = "independent-known-bounded-harness-fixture"
 	plan, failed, err := ResolvePlan(image, request)
 	if err != nil {
 		row.Failure = &failed
 	} else {
 		view := plan.View()
 		row.Plan = &view
-		derived, receipt, executeError := ExecutePlan(image, plan, gate)
+		work := newProcessing(image, planRequestHeader(plan))
+		derived, receipt, executeError := executePlanWithWork(image, plan, gate, work)
 		err, row.Receipt, row.Published = executeError, &receipt, derived != nil
+		if err != nil {
+			failed := work.last
+			row.Failure = &failed
+		}
 		if err == nil {
 			err = VerifyReceipt(image, request, receipt)
 		}
@@ -63,11 +73,14 @@ func dataRequest(image []byte, offsets ...uint64) PlanRequest {
 }
 
 func booleanCoreCase(id, expected string, condition bool, image []byte, identities ...string) CoreCase {
+	if uint64(len(image)) > DefaultLimits().ImageBytes {
+		return CoreCase{Case: id, Expected: expected, Actual: "harness-fixture-bound", OriginalObservationScope: "not-acquired"}
+	}
 	actual := expected
 	if !condition {
 		actual = "contract-assertion-failed"
 	}
-	return CoreCase{Case: id, Expected: expected, Actual: actual, Passed: condition, OriginalBefore: contentIdentity(image), OriginalAfter: contentIdentity(image), OriginalUnchanged: true, RelatedIdentities: identities}
+	return CoreCase{Case: id, Expected: expected, Actual: actual, Passed: condition, OriginalBefore: contentIdentity(image), OriginalAfter: contentIdentity(image), OriginalUnchanged: true, RelatedIdentities: identities, OriginalObservationScope: "independent-known-bounded-harness-fixture"}
 }
 
 // CoreExperiments has a fixed E1–E5 inventory. The case expectations below are
@@ -243,6 +256,9 @@ func resourceExperiments(image []byte) []CoreCase {
 }
 
 func provenanceExperiments(image []byte) []CoreCase {
+	if uint64(len(image)) > DefaultLimits().ImageBytes {
+		return []CoreCase{booleanCoreCase("E5.fixture", "success", false, image)}
+	}
 	request, _ := DefaultRequest(image)
 	plan, _, err := ResolvePlan(image, request)
 	if err != nil {
@@ -286,7 +302,7 @@ func provenanceExperiments(image []byte) []CoreCase {
 		_, altered, _ := ExecutePlan(image, plan, nil)
 		mutation.change(&altered)
 		actual := FailureCode(VerifyReceipt(image, request, altered))
-		rows = append(rows, CoreCase{Case: "E5." + mutation.name, Expected: "contradictory-transformation-receipt", Actual: actual, Passed: actual == "contradictory-transformation-receipt", OriginalBefore: contentIdentity(image), OriginalAfter: contentIdentity(image), OriginalUnchanged: true, Receipt: &altered})
+		rows = append(rows, CoreCase{Case: "E5." + mutation.name, Expected: "contradictory-transformation-receipt", Actual: actual, Passed: actual == "contradictory-transformation-receipt", OriginalBefore: contentIdentity(image), OriginalAfter: contentIdentity(image), OriginalUnchanged: true, Receipt: &altered, OriginalObservationScope: "independent-known-bounded-harness-fixture"})
 	}
 	orderedRequest := dataRequest(image, 0x600, 0x601)
 	orderedPlan, _, orderError := ResolvePlan(image, orderedRequest)
@@ -304,6 +320,6 @@ func provenanceExperiments(image []byte) []CoreCase {
 	}
 	reordered.ID = receiptIdentity(reordered)
 	actual := FailureCode(VerifyReceipt(image, orderedRequest, reordered))
-	rows = append(rows, CoreCase{Case: "E5.rehashed-reordered-stage-chain", Expected: "contradictory-transformation-receipt", Actual: actual, Passed: actual == "contradictory-transformation-receipt", OriginalBefore: contentIdentity(image), OriginalAfter: contentIdentity(image), OriginalUnchanged: true, Receipt: &reordered})
+	rows = append(rows, CoreCase{Case: "E5.rehashed-reordered-stage-chain", Expected: "contradictory-transformation-receipt", Actual: actual, Passed: actual == "contradictory-transformation-receipt", OriginalBefore: contentIdentity(image), OriginalAfter: contentIdentity(image), OriginalUnchanged: true, Receipt: &reordered, OriginalObservationScope: "independent-known-bounded-harness-fixture"})
 	return rows
 }

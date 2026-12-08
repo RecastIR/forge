@@ -132,11 +132,9 @@ type TransformationReceipt struct {
 }
 
 type FailureObservation struct {
-	Code           string          `json:"code"`
-	Completed      uint64          `json:"completed_private_stages"`
-	Candidate      ContentIdentity `json:"private_candidate_observation"`
-	OriginalAfter  ContentIdentity `json:"original_after"`
-	SuccessReceipt bool            `json:"successful_receipt"`
+	ProcessingRecord
+	Code           string `json:"code"`
+	SuccessReceipt bool   `json:"successful_receipt"`
 }
 
 type DerivedImage struct {
@@ -184,61 +182,33 @@ func normalizeLimits(limits ResourceLimits) (ResourceLimits, error) {
 	return limits, nil
 }
 
-func validateRequest(original []byte, request PlanRequest) (ResourceLimits, error) {
-	if request.Contract != ContractVersion || request.Profile != ModelProfile || request.Guest != ModelGuest {
-		return ResourceLimits{}, failure("unsupported-contract-profile")
-	}
-	limits, err := normalizeLimits(request.Limits)
-	if err != nil {
-		return limits, err
-	}
-	if uint64(len(original)) > limits.ImageBytes {
-		return limits, failure("resource-limit-image")
-	}
-	if len(request.Operations) == 0 || uint64(len(request.Operations)) > limits.Operations {
-		return limits, failure("resource-limit-operations")
-	}
-	if uint64(len(request.Label)) > limits.DiagnosticBytes {
-		return limits, failure("resource-limit-metadata")
-	}
-	// Even excluded optional descriptions have finite parse/storage cost. They
-	// may name an absent target, but cannot hide oversized bytes or commands.
-	descriptionBytes := uint64(len(request.Label))
-	for _, operation := range request.Operations {
-		if uint64(len(operation.Name)) > limits.DiagnosticBytes || len(operation.AppliesTo) > 64 || len(operation.Locator.Domain) > 16 || uint64(len(operation.Prerequisites)) > limits.Operations {
-			return limits, failure("resource-limit-metadata")
-		}
-		if uint64(len(operation.Expected)) > limits.TargetBytes || uint64(len(operation.Replacement)) > limits.TargetBytes {
-			return limits, failure("resource-limit-target")
-		}
-		descriptionBytes += uint64(len(operation.Name)+len(operation.AppliesTo)+len(operation.Locator.Domain)+len(operation.Expected)+len(operation.Replacement)) + 128 + 8*uint64(len(operation.Prerequisites))
-		if descriptionBytes > limits.PlanBytes {
-			return limits, failure("resource-limit-plan")
-		}
-	}
-	identity, err := IdentifyImage(original)
-	if err != nil {
-		return limits, err
-	}
-	if request.Original != identity {
-		return limits, failure("incorrect-image-identity")
-	}
-	return limits, nil
+func ResolvePlan(original []byte, request PlanRequest) (*ResolvedPlan, FailureObservation, error) {
+	return resolvePlanWithWork(original, request, newProcessing(original, request))
 }
 
-func ResolvePlan(original []byte, request PlanRequest) (*ResolvedPlan, FailureObservation, error) {
+func resolvePlanWithWork(original []byte, request PlanRequest, work *modelProcessing) (*ResolvedPlan, FailureObservation, error) {
 	// Source input is never written. Candidate is private even when resolution
 	// computes deterministic output identities for a later immutable plan.
 	candidate := []byte(nil)
 	completed := uint64(0)
 	fail := func(err error) (*ResolvedPlan, FailureObservation, error) {
-		return nil, FailureObservation{Code: FailureCode(err), Completed: completed, Candidate: contentIdentity(candidate), OriginalAfter: contentIdentity(original)}, err
+		return nil, work.retain(original, candidate, completed, FailureCode(err), false), err
 	}
-	limits, err := validateRequest(original, request)
+	limits, err := preflightRequest(original, request, work)
 	if err != nil {
 		return fail(err)
 	}
-	candidate = bytes.Clone(original)
+	work.record.Phase = "original-identity"
+	originalContent := work.hash(original)
+	work.record.OriginalBefore = &originalContent
+	if request.Original != imageIdentityFromContent(originalContent) {
+		return fail(failure("incorrect-image-identity"))
+	}
+	work.record.Phase = "structural-inspection"
+	if _, err := inspectFixtureWithWork(original, work); err != nil {
+		return fail(err)
+	}
+	candidate = work.prepareCandidate(original)
 	plan := &ResolvedPlan{original: request.Original, limits: limits}
 	selectedIndices := make(map[uint64]bool)
 	total, requestBytes := uint64(0), uint64(0)
@@ -274,11 +244,12 @@ func ResolvePlan(original []byte, request PlanRequest) (*ResolvedPlan, FailureOb
 		if bytes.Equal(operation.Expected, operation.Replacement) {
 			return fail(failure("no-op-excluded"))
 		}
-		input := imageIdentity(candidate)
+		work.record.Phase = "target-resolution"
+		input := work.identify(candidate)
 		if operation.AppliesTo != input.ID {
 			return fail(failure("incorrect-stage-input"))
 		}
-		resolved, err := resolveOperation(candidate, operation)
+		resolved, err := resolveOperation(candidate, operation, work)
 		if err != nil {
 			return fail(err)
 		}
@@ -290,10 +261,10 @@ func ResolvePlan(original []byte, request PlanRequest) (*ResolvedPlan, FailureOb
 		resolved.InventoryIndex = uint64(index)
 		resolved.Input = input
 		copy(candidate[resolved.Offset:], resolved.Replacement)
-		if _, err := inspectFixture(candidate); err != nil {
+		if _, err := inspectFixtureWithWork(candidate, work); err != nil {
 			return fail(failure("intermediate-image-validation"))
 		}
-		resolved.Output = imageIdentity(candidate)
+		resolved.Output = work.identify(candidate)
 		resolved.ID = operationIdentity(resolved)
 		plan.operations = append(plan.operations, resolved)
 		selectedIndices[uint64(index)] = true
@@ -312,11 +283,13 @@ func ResolvePlan(original []byte, request PlanRequest) (*ResolvedPlan, FailureOb
 		return fail(failure("resource-limit-plan"))
 	}
 	plan.id = newIdentity("resolved-plan", encoded)
-	return plan, FailureObservation{}, nil
+	work.record.Phase = "resolved"
+	return plan, work.retain(original, candidate, completed, "success", false), nil
 }
 
-func resolveOperation(candidate []byte, operation Operation) (ResolvedOperation, error) {
-	sections, err := inspectFixture(candidate)
+func resolveOperation(candidate []byte, operation Operation, work *modelProcessing) (ResolvedOperation, error) {
+	work.record.Work.TargetResolutions++
+	sections, err := inspectFixtureWithWork(candidate, work)
 	if err != nil {
 		return ResolvedOperation{}, err
 	}
@@ -450,48 +423,68 @@ func requestFromPlan(plan *ResolvedPlan) PlanRequest {
 type FinalValidator func([]byte) error
 
 func ExecutePlan(original []byte, plan *ResolvedPlan, additional FinalValidator) (*DerivedImage, TransformationReceipt, error) {
+	return executePlanWithWork(original, plan, additional, newProcessing(original, planRequestHeader(plan)))
+}
+
+func executePlanWithWork(original []byte, plan *ResolvedPlan, additional FinalValidator, work *modelProcessing) (*DerivedImage, TransformationReceipt, error) {
 	receipt := TransformationReceipt{Contract: ContractVersion, Profile: ModelProfile, Guest: ModelGuest, Outcome: "failed"}
-	if plan == nil {
-		return nil, receipt, failure("missing-resolved-plan")
+	var candidate []byte
+	completed := uint64(0)
+	fail := func(err error) (*DerivedImage, TransformationReceipt, error) {
+		work.retain(original, candidate, completed, FailureCode(err), false)
+		return nil, receipt, err
+	}
+	if err := preflightResolvedPlan(original, plan, work); err != nil {
+		return fail(err)
 	}
 	receipt.Original, receipt.PlanID = plan.original, plan.id
 	receipt.Selection = append([]Selection{}, plan.selection...)
-	// Independently reconstruct all resolved facts before execution. A private
-	// plan is not an authority to bypass applicability if storage was corrupted.
-	rebuilt, _, err := ResolvePlan(original, requestFromPlan(plan))
+	work.record.Work.PlanReconstructions++
+	rebuilt, observed, err := resolvePlanWithWork(original, requestFromPlan(plan), work)
 	if err != nil {
+		work.last = observed
 		return nil, receipt, err
 	}
 	if !reflect.DeepEqual(plan.View(), rebuilt.View()) {
-		return nil, receipt, failure("contradictory-resolved-plan")
+		return fail(failure("contradictory-resolved-plan"))
 	}
-	candidate := bytes.Clone(original)
+	candidate = work.prepareCandidate(original)
 	for order, op := range rebuilt.operations {
+		work.record.Phase = "transformation-execution"
 		before := bytes.Clone(candidate[op.Offset : op.Offset+uint64(len(op.Expected))])
 		copy(candidate[op.Offset:], op.Replacement)
-		if _, err := inspectFixture(candidate); err != nil {
-			return nil, receipt, failure("intermediate-image-validation")
+		if _, err := inspectFixtureWithWork(candidate, work); err != nil {
+			return fail(failure("intermediate-image-validation"))
 		}
 		stage := StageReceipt{
 			Order: uint64(order), InventoryIndex: op.InventoryIndex, OperationID: op.ID,
-			Input: op.Input, Output: imageIdentity(candidate), Locator: cloneLocator(op.Locator),
+			Input: op.Input, Output: work.identify(candidate), Locator: cloneLocator(op.Locator),
 			Region: op.Region, Offset: op.Offset, RVA: op.RVA,
 			Expected: hex.EncodeToString(op.Expected), Observed: hex.EncodeToString(before), Replacement: hex.EncodeToString(op.Replacement),
 			Changed: changedExtents(op.Offset, before, op.Replacement), Validation: "synthetic-stage-valid",
 		}
 		stage.ID = stageIdentity(stage)
 		receipt.Stages = append(receipt.Stages, stage)
-	}
-	if _, err := IdentifyImage(candidate); err != nil {
-		return nil, receipt, failure("derived-image-validation")
-	}
-	if additional != nil {
-		if err := additional(bytes.Clone(candidate)); err != nil {
-			return nil, receipt, failure("downstream-validation-failed")
+		completed++
+		if work.failAfterStage != 0 && completed == work.failAfterStage {
+			return fail(failure("injected-execution-failure"))
 		}
 	}
-	receipt.Final, receipt.Outcome = imageIdentity(candidate), "model-transformation-complete"
+	work.record.Phase = "final-validation"
+	if _, err := inspectFixtureWithWork(candidate, work); err != nil {
+		return fail(failure("derived-image-validation"))
+	}
+	if additional != nil {
+		observation := work.prepareCandidate(candidate)
+		work.record.Phase = "final-validation"
+		if err := additional(observation); err != nil {
+			return fail(failure("downstream-validation-failed"))
+		}
+	}
+	receipt.Final, receipt.Outcome = work.identify(candidate), "model-transformation-complete"
 	receipt.ID = receiptIdentity(receipt)
+	work.record.Phase = "complete"
+	work.retain(original, candidate, completed, "success", true)
 	return &DerivedImage{identity: receipt.Final, data: candidate}, receipt, nil
 }
 
@@ -514,16 +507,31 @@ func changedExtents(base uint64, before, after []byte) []ByteExtent {
 // Verification is selected by independent original bytes and requested plan.
 // Self-consistent hashes in a supplied receipt are not sufficient authority.
 func VerifyReceipt(original []byte, request PlanRequest, receipt TransformationReceipt) error {
-	plan, _, err := ResolvePlan(original, request)
+	return verifyReceiptWithWork(original, request, receipt, newProcessing(original, request))
+}
+
+func verifyReceiptWithWork(original []byte, request PlanRequest, receipt TransformationReceipt, work *modelProcessing) error {
+	limits, err := preflightRequest(original, request, work)
+	if err == nil {
+		err = validateReceiptStorage(receipt, limits)
+	}
+	if err != nil {
+		work.retain(original, nil, 0, FailureCode(err), false)
+		return err
+	}
+	plan, _, err := resolvePlanWithWork(original, request, work)
 	if err != nil {
 		return err
 	}
-	_, expected, err := ExecutePlan(original, plan, nil)
+	_, expected, err := executePlanWithWork(original, plan, nil, work)
 	if err != nil {
 		return err
 	}
+	work.record.Phase = "receipt-verification"
 	if !reflect.DeepEqual(expected, receipt) {
+		work.retain(original, nil, uint64(len(expected.Stages)), "contradictory-transformation-receipt", false)
 		return failure("contradictory-transformation-receipt")
 	}
+	work.retain(original, nil, uint64(len(expected.Stages)), "success", true)
 	return nil
 }

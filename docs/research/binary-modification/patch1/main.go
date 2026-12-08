@@ -9,6 +9,8 @@ import (
 )
 
 const ResearchBaseline = "9860bc2bac5a7536ffa863abd8b00b4685ccf24b"
+const CorrectionReview = "9a3a1a770b0b8c5a5fa6fd0235464c1737d0fc67"
+const ReconciledMain = "49405676941d95289b7e6fd7d3993eed2519ae0f"
 
 type IntegrationLane struct {
 	ID     string `json:"id"`
@@ -19,14 +21,19 @@ type IntegrationLane struct {
 type ModelReport struct {
 	Schema             string              `json:"schema"`
 	Baseline           string              `json:"baseline"`
+	Reviewed           string              `json:"correction_review"`
+	ReconciledMain     string              `json:"reconciled_main"`
 	Contract           string              `json:"contract"`
 	Identity           string              `json:"identity_version"`
 	Qualification      string              `json:"qualification_contract"`
+	Processing         string              `json:"processing_contract"`
 	Profile            string              `json:"profile"`
 	Guest              string              `json:"guest"`
 	Limits             ResourceLimits      `json:"limits"`
 	Core               []CoreCase          `json:"core_cases"`
 	QualificationCases []QualificationCase `json:"qualification_cases"`
+	ProvenanceCases    []ProvenanceCase    `json:"provenance_cases"`
+	BoundedWorkCases   []BoundedWorkCase   `json:"bounded_work_cases"`
 	Lanes              []IntegrationLane   `json:"unexecuted_lanes"`
 	Passed             bool                `json:"all_model_expectations_met"`
 	Limitations        []string            `json:"limitations"`
@@ -49,18 +56,32 @@ func buildModelReport() (ModelReport, error) {
 	if err != nil {
 		return ModelReport{}, err
 	}
+	provenance, err := ProvenanceExperiments()
+	if err != nil {
+		return ModelReport{}, err
+	}
+	boundedWork, err := BoundedWorkExperiments()
+	if err != nil {
+		return ModelReport{}, err
+	}
+
 	report := ModelReport{
-		Schema: "PATCH.1/observations-v1", Baseline: ResearchBaseline,
+		Schema: "PATCH.1a/observations-v2", Baseline: ResearchBaseline,
+		Reviewed: CorrectionReview, ReconciledMain: ReconciledMain,
 		Contract: ContractVersion, Identity: IdentityVersion,
 		Qualification: QualificationContractVersion, Profile: ModelProfile,
-		Guest: ModelGuest, Limits: DefaultLimits(), Core: CoreExperiments(),
+		Processing: ProcessingContractVersion,
+		Guest:      ModelGuest, Limits: DefaultLimits(), Core: CoreExperiments(),
 		QualificationCases: qualification, Lanes: fixedIntegrationLanes(), Passed: true,
+		ProvenanceCases: provenance, BoundedWorkCases: boundedWork,
 		Limitations: []string{
 			"All instruction, transaction and qualification observations are bounded Go models, not native guest execution.",
 			"The independent synthetic PE specimen and finite metadata inventory do not establish general PE parsing or ordinary-data classification.",
 			"Original and modified modeled observations remain separate; no CPU support ledger or production admission is updated.",
 			"Transformation identity and reproducible bytes do not establish reproducible native compilation, execution attestation or distribution rights.",
 			"No production compiler/runtime, workflow, public manifest, cache, dynamic mutation or new target support is introduced.",
+			"Legacy reproductions describe the original observer and failure-path defects; corrected v2 observations do not reinterpret v1 evidence.",
+			"Deterministic work counters cover the finite model processing path; they do not qualify general PE parser complexity or native resource enforcement.",
 		},
 	}
 	for _, row := range report.Core {
@@ -69,7 +90,13 @@ func buildModelReport() (ModelReport, error) {
 	for _, row := range report.QualificationCases {
 		report.Passed = report.Passed && row.MeetsExpectation
 	}
-	if len(report.Core) == 0 || len(report.QualificationCases) == 0 {
+	for _, row := range report.ProvenanceCases {
+		report.Passed = report.Passed && row.MeetsExpectation
+	}
+	for _, row := range report.BoundedWorkCases {
+		report.Passed = report.Passed && row.Passed
+	}
+	if len(report.Core) == 0 || len(report.QualificationCases) == 0 || len(report.ProvenanceCases) == 0 || len(report.BoundedWorkCases) == 0 {
 		report.Passed = false
 	}
 	return report, nil
@@ -77,7 +104,7 @@ func buildModelReport() (ModelReport, error) {
 
 func main() {
 	if len(os.Args) != 1 {
-		fmt.Fprintln(os.Stderr, "PATCH.1 runs a fixed research inventory; no image or recipe arguments are accepted")
+		fmt.Fprintln(os.Stderr, "PATCH.1a runs a fixed research inventory; no image or recipe arguments are accepted")
 		os.Exit(2)
 	}
 	report, err := buildModelReport()

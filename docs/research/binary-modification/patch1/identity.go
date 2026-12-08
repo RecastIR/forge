@@ -72,8 +72,12 @@ type ImageIdentity struct {
 }
 
 func imageIdentity(value []byte) ImageIdentity {
+	return imageIdentityFromContent(contentIdentity(value))
+}
+
+func imageIdentityFromContent(content ContentIdentity) ImageIdentity {
 	image := ImageIdentity{
-		Content: contentIdentity(value), Module: "main-executable", Format: "PE32+",
+		Content: content, Module: "main-executable", Format: "PE32+",
 		Machine: 0x8664, Guest: ModelGuest, Interpretation: ModelProfile,
 	}
 	var e identityEncoder

@@ -23,7 +23,7 @@ func TestCoreE1ThroughE5(t *testing.T) {
 			}
 			seen[row.Case] = true
 			want, known := expected[row.Case]
-			if !known || row.Expected != want || !row.Passed || row.Actual != want || !row.OriginalUnchanged {
+			if !known || row.Expected != want || !row.Passed || row.Actual != want || !row.OriginalUnchanged || row.OriginalObservationScope != "independent-known-bounded-harness-fixture" {
 				t.Fatalf("expected %s, got %+v", row.Expected, row)
 			}
 		})
@@ -36,11 +36,13 @@ type reviewedCaseInventory struct {
 	Schema        string            `json:"schema"`
 	Core          map[string]string `json:"core_cases"`
 	Qualification map[string]string `json:"qualification_cases"`
+	Provenance    map[string]string `json:"provenance_cases"`
+	BoundedWork   map[string]string `json:"bounded_work_cases"`
 }
 
 func loadReviewedInventory(t *testing.T) reviewedCaseInventory {
 	t.Helper()
-	raw, err := os.ReadFile("inventory-v1.json")
+	raw, err := os.ReadFile("inventory-v2.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -50,8 +52,19 @@ func loadReviewedInventory(t *testing.T) reviewedCaseInventory {
 	if err := decoder.Decode(&inventory); err != nil {
 		t.Fatal(err)
 	}
-	if inventory.Schema != "PATCH.1/case-inventory-v1" || len(inventory.Core) != 62 || len(inventory.Qualification) != 8 {
+	if inventory.Schema != "PATCH.1a/case-inventory-v2" || len(inventory.Core) != 62 || len(inventory.Qualification) != 8 || len(inventory.Provenance) != 20 || len(inventory.BoundedWork) != 22 {
 		t.Fatal("reviewed fixed case inventory changed; update the versioned contract explicitly")
+	}
+	oldRaw, err := os.ReadFile("inventory-v1.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var original reviewedCaseInventory
+	if err := json.Unmarshal(oldRaw, &original); err != nil {
+		t.Fatal(err)
+	}
+	if original.Schema != "PATCH.1/case-inventory-v1" || !reflect.DeepEqual(inventory.Core, original.Core) || !reflect.DeepEqual(inventory.Qualification, original.Qualification) {
+		t.Fatal("corrected inventory lost an original reviewed case or expectation")
 	}
 	return inventory
 }
@@ -204,7 +217,7 @@ func TestStageInputsOrderingAndLateFailure(t *testing.T) {
 	if FailureCode(err) != "unexpected-original-bytes" || bad != nil || observed.Completed != 1 || observed.SuccessReceipt || !bytes.Equal(image, before) {
 		t.Fatal("late applicability failure lost atomicity or its private-stage observation")
 	}
-	if observed.Candidate != contentIdentity(candidateForData(image, 0x600)) {
+	if observed.Candidate == nil || *observed.Candidate != contentIdentity(candidateForData(image, 0x600)) {
 		t.Fatal("retained failed candidate observation is not the actual private image")
 	}
 }

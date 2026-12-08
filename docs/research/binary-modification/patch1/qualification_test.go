@@ -118,14 +118,16 @@ func TestQualificationBindsAllConfigurationDimensions(t *testing.T) {
 		name   string
 		mutate func(*QualificationBinding)
 	}{
-		{"contract", func(b *QualificationBinding) { b.ContractID = "other" }},
+		{"contract", func(b *QualificationBinding) { b.ContractVersion = "other" }},
 		{"version", func(b *QualificationBinding) { b.ContractVersion += ".future" }},
 		{"configuration", func(b *QualificationBinding) { b.ConfigurationID = "other" }},
 		{"input", func(b *QualificationBinding) { b.Input.ID = "other" }},
 		{"content", func(b *QualificationBinding) { b.Input.Content.SHA256 = "other" }},
 		{"length", func(b *QualificationBinding) { b.Input.Content.Length++ }},
 		{"guest", func(b *QualificationBinding) { b.Input.Guest = "windows-x86" }},
-		{"plan", func(b *QualificationBinding) { b.PlanID = "other" }},
+		{"plan", func(b *QualificationBinding) { b.Transformation.PlanID = "other" }},
+		{"receipt", func(b *QualificationBinding) { b.Transformation.ReceiptID = "other" }},
+		{"original", func(b *QualificationBinding) { b.Original.ID = "other" }},
 		{"role", func(b *QualificationBinding) { b.Role = "original-behavior" }},
 		{"scope", func(b *QualificationBinding) { b.Scope = "native-execution" }},
 		{"observer", func(b *QualificationBinding) { b.Observer = "return-value-only" }},
@@ -134,17 +136,19 @@ func TestQualificationBindsAllConfigurationDimensions(t *testing.T) {
 	for _, mutation := range mutations {
 		t.Run(mutation.name, func(t *testing.T) {
 			corrupt := positive
+			provenance := *positive.Binding.Transformation
+			corrupt.Binding.Transformation = &provenance
 			mutation.mutate(&corrupt.Binding)
 			if got := AssessQualification(contract, corrupt); got != "rejected-qualification-applicability" {
 				t.Fatal(got)
 			}
 		})
 	}
-	original, _, _, err := qualificationFixture()
+	original, _, err := qualificationFixture()
 	if err != nil {
 		t.Fatal(err)
 	}
-	wrongInput, err := qualificationObserve(original, contract)
+	wrongInput, err := ObserveOriginal(original)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -195,7 +199,6 @@ func TestQualificationOriginalContractCannotBecomeModifiedOracle(t *testing.T) {
 	changed.ID = qualificationContractID(changed)
 	observation := original.Observation
 	observation.Final.GPR[0] = 42
-	observation.Binding.ContractID = changed.ID
 	if got := AssessQualification(changed, observation); got != "rejected-qualification-contract" {
 		t.Fatalf("rehashing an altered original expectation hid semantic mismatch: %s", got)
 	}
@@ -203,7 +206,7 @@ func TestQualificationOriginalContractCannotBecomeModifiedOracle(t *testing.T) {
 		t.Fatal("original contract or observation was mutated")
 	}
 	for _, role := range []string{"", "native-windows", "forge-baseline", "forge-o2", "future"} {
-		if _, err := qualificationContract(before.Input, "", role); err == nil {
+		if _, err := qualificationContract(before.Input, nil, role); err == nil {
 			t.Fatalf("modeled profile admitted %q", role)
 		}
 	}

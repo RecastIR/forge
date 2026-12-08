@@ -1,13 +1,15 @@
 package main
 
 import (
+	"bytes"
 	"encoding/binary"
+	"encoding/json"
 	"fmt"
 	"reflect"
 )
 
-const QualificationContractVersion = "PATCH.1/qualification-model-v1"
-const QualificationObserverVersion = "PATCH.1/state-observer-model-v1"
+const QualificationContractVersion = "PATCH.1a/qualification-model-v2"
+const QualificationObserverVersion = "PATCH.1a/state-observer-model-v2"
 const qualificationComparison = "exact-typed-model-state-v1"
 const qualificationScope = "research-only-single-MOV-state-model"
 
@@ -29,37 +31,66 @@ type QualificationState struct {
 }
 
 type QualificationContract struct {
-	ID                   string             `json:"id"`
-	Version              string             `json:"version"`
-	Scope                string             `json:"scope"`
-	Role                 string             `json:"role"`
-	Input                ImageIdentity      `json:"input"`
-	PlanID               string             `json:"plan_id"`
-	ConfigurationID      string             `json:"configuration_id"`
-	Observer             string             `json:"observer"`
-	Comparison           string             `json:"comparison"`
-	Initial              QualificationState `json:"initial"`
-	Expected             QualificationState `json:"expected"`
-	RequiredObservations []string           `json:"required_observations"`
+	ID                   string                    `json:"id"`
+	Version              string                    `json:"version"`
+	Scope                string                    `json:"scope"`
+	Role                 string                    `json:"role"`
+	Input                ImageIdentity             `json:"input"`
+	Original             ImageIdentity             `json:"original"`
+	Transformation       *TransformationProvenance `json:"transformation"`
+	ConfigurationID      string                    `json:"configuration_id"`
+	Observer             string                    `json:"observer"`
+	Comparison           string                    `json:"comparison"`
+	Initial              QualificationState        `json:"initial"`
+	Expected             QualificationState        `json:"expected"`
+	RequiredObservations []string                  `json:"required_observations"`
 }
 
 type QualificationBinding struct {
-	ContractID      string        `json:"contract_id"`
-	ContractVersion string        `json:"contract_version"`
-	ConfigurationID string        `json:"configuration_id"`
-	Input           ImageIdentity `json:"input"`
-	PlanID          string        `json:"plan_id"`
-	Role            string        `json:"role"`
-	Scope           string        `json:"scope"`
-	Observer        string        `json:"observer"`
-	Comparison      string        `json:"comparison"`
+	ContractVersion string                    `json:"contract_version"`
+	ConfigurationID string                    `json:"configuration_id"`
+	Input           ImageIdentity             `json:"input"`
+	Original        ImageIdentity             `json:"original"`
+	Transformation  *TransformationProvenance `json:"transformation"`
+	Role            string                    `json:"role"`
+	Scope           string                    `json:"scope"`
+	Observer        string                    `json:"observer"`
+	Comparison      string                    `json:"comparison"`
 }
 
 type QualificationObservation struct {
-	Binding  QualificationBinding `json:"binding"`
-	Initial  QualificationState   `json:"initial"`
-	Final    QualificationState   `json:"final"`
-	Observed []string             `json:"observed"`
+	Binding   QualificationBinding `json:"binding"`
+	Initial   QualificationState   `json:"initial"`
+	Final     QualificationState   `json:"final"`
+	Observed  []string             `json:"observed"`
+	authority *qualificationAuthority
+}
+
+type qualificationAuthority struct {
+	original       []byte
+	transformation *TransformationResult
+}
+
+type QualificationAuthorityView struct {
+	Kind           string                    `json:"kind"`
+	OriginalBytes  []byte                    `json:"original_bytes,omitempty"`
+	Transformation *TransformationResultView `json:"transformation,omitempty"`
+}
+
+func (observation QualificationObservation) MarshalJSON() ([]byte, error) {
+	type view QualificationObservation
+	var authority *QualificationAuthorityView
+	if observation.authority != nil {
+		authority = &QualificationAuthorityView{Kind: "original-input", OriginalBytes: bytes.Clone(observation.authority.original)}
+		if observation.authority.transformation != nil {
+			transformation := observation.authority.transformation.View()
+			authority = &QualificationAuthorityView{Kind: "successful-transformation", Transformation: &transformation}
+		}
+	}
+	return json.Marshal(struct {
+		view
+		Authority *QualificationAuthorityView `json:"actual_authority"`
+	}{view(observation), authority})
 }
 
 type QualificationCase struct {
@@ -119,8 +150,16 @@ func qualificationConfigurationID(contract QualificationContract) string {
 	e.text(contract.Version)
 	e.text(contract.Scope)
 	e.text(contract.Role)
+	e.text(contract.Original.ID)
 	e.text(contract.Input.ID)
-	e.text(contract.PlanID)
+	e.boolean(contract.Transformation != nil)
+	if contract.Transformation != nil {
+		e.text(contract.Transformation.Contract)
+		e.text(contract.Transformation.Original.ID)
+		e.text(contract.Transformation.Derived.ID)
+		e.text(contract.Transformation.PlanID)
+		e.text(contract.Transformation.ReceiptID)
+	}
 	e.text(contract.Observer)
 	e.text(contract.Comparison)
 	return newIdentity("qualification-configuration", e.bytes)
@@ -141,12 +180,29 @@ func qualificationContractID(contract QualificationContract) string {
 // Expectations are authored independently from the observed instruction bytes.
 // The original remains 40; only the separately selected modified contract says
 // 42. Neither a recorded outcome nor the transformed immediate chooses it.
-func qualificationContract(image ImageIdentity, planID, role string) (QualificationContract, error) {
+func qualificationContract(image ImageIdentity, transformation *TransformationProvenance, role string) (QualificationContract, error) {
 	if role != "original-behavior" && role != "modified-behavior" {
-		return QualificationContract{}, fmt.Errorf("unsupported qualification role %q", role)
+		return QualificationContract{}, fmt.Errorf("unsupported qualification role")
 	}
-	if image.ID == "" || role == "modified-behavior" && planID == "" || role == "original-behavior" && planID != "" {
+	if err := validateIdentityStorage(image); err != nil {
+		return QualificationContract{}, err
+	}
+	if image.ID == "" || role == "modified-behavior" && transformation == nil || role == "original-behavior" && transformation != nil {
 		return QualificationContract{}, fmt.Errorf("incomplete or contradictory qualification identity")
+	}
+	original := image
+	if transformation != nil {
+		if err := validateIdentityStorage(transformation.Original); err != nil {
+			return QualificationContract{}, err
+		}
+		if err := validateIdentityStorage(transformation.Derived); err != nil {
+			return QualificationContract{}, err
+		}
+		if transformation.Contract != ContractVersion || transformation.Original.ID == "" || transformation.Derived != image || len(transformation.PlanID) != 64 || len(transformation.ReceiptID) != 64 {
+			return QualificationContract{}, fmt.Errorf("incomplete or contradictory transformation requirement")
+		}
+		owned := *transformation
+		transformation, original = &owned, owned.Original
 	}
 	initial := qualificationInitialState()
 	expected := initial
@@ -158,7 +214,7 @@ func qualificationContract(image ImageIdentity, planID, role string) (Qualificat
 	expected.Completion = "instruction-boundary"
 	contract := QualificationContract{
 		Version: QualificationContractVersion, Scope: qualificationScope, Role: role,
-		Input: image, PlanID: planID, Observer: QualificationObserverVersion,
+		Input: image, Original: original, Transformation: transformation, Observer: QualificationObserverVersion,
 		Comparison: qualificationComparison, Initial: initial, Expected: expected,
 		RequiredObservations: qualificationRequiredObservations(),
 	}
@@ -168,10 +224,15 @@ func qualificationContract(image ImageIdentity, planID, role string) (Qualificat
 }
 
 func qualificationBinding(contract QualificationContract) QualificationBinding {
+	var transformation *TransformationProvenance
+	if contract.Transformation != nil {
+		owned := *contract.Transformation
+		transformation = &owned
+	}
 	return QualificationBinding{
-		ContractID: contract.ID, ContractVersion: contract.Version,
+		ContractVersion: contract.Version,
 		ConfigurationID: contract.ConfigurationID, Input: contract.Input,
-		PlanID: contract.PlanID, Role: contract.Role, Scope: contract.Scope,
+		Original: contract.Original, Transformation: transformation, Role: contract.Role, Scope: contract.Scope,
 		Observer: contract.Observer, Comparison: contract.Comparison,
 	}
 }
@@ -179,35 +240,90 @@ func qualificationBinding(contract QualificationContract) QualificationBinding {
 // This fixture-specific evaluator models one bounded transition; it is not an
 // x86 decoder or execution engine. Input identity is observed from the actual
 // supplied bytes rather than copied from the expected contract.
-func qualificationObserve(image []byte, contract QualificationContract) (QualificationObservation, error) {
+func ObserveOriginal(image []byte) (QualificationObservation, error) {
 	identity, err := IdentifyImage(image)
 	if err != nil {
 		return QualificationObservation{}, err
 	}
-	if image[ModelTextOffset] != 0xb8 {
-		return QualificationObservation{}, fmt.Errorf("unsupported modeled encoding")
+	authority := &qualificationAuthority{original: bytes.Clone(image)}
+	binding := actualQualificationBinding(identity, nil, "original-behavior")
+	return observeModeledState(image, binding, authority), nil
+}
+
+func ObserveModified(result *TransformationResult) (QualificationObservation, error) {
+	if result == nil {
+		return QualificationObservation{}, failure("missing-transformation-provenance")
 	}
+	owned, err := ValidateTransformationResult(result.original, result.plan, result.derived, &result.receipt)
+	if err != nil {
+		return QualificationObservation{}, err
+	}
+	provenance := owned.Provenance()
+	authority := &qualificationAuthority{transformation: owned}
+	binding := actualQualificationBinding(provenance.Derived, &provenance, "modified-behavior")
+	return observeModeledState(owned.derived.data, binding, authority), nil
+}
+
+// Configuration facts come only from actual input/result authority. No expected
+// contract, expected result or selected plan label enters either observer.
+func actualQualificationBinding(input ImageIdentity, transformation *TransformationProvenance, role string) QualificationBinding {
+	original := input
+	if transformation != nil {
+		original = transformation.Original
+	}
+	configuration := QualificationContract{Version: QualificationContractVersion, Scope: qualificationScope,
+		Role: role, Input: input, Original: original, Transformation: transformation,
+		Observer: QualificationObserverVersion, Comparison: qualificationComparison}
+	configuration.ConfigurationID = qualificationConfigurationID(configuration)
+	return qualificationBinding(configuration)
+}
+
+func observeModeledState(image []byte, binding QualificationBinding, authority *qualificationAuthority) QualificationObservation {
 	state := qualificationInitialState()
 	observation := QualificationObservation{
-		Binding: qualificationBinding(contract), Initial: state,
-		Observed: qualificationRequiredObservations(),
+		Binding: binding, Initial: state, Observed: qualificationRequiredObservations(), authority: authority,
 	}
-	observation.Binding.Input = identity
 	state.GPR[0] = uint64(binary.LittleEndian.Uint32(image[ModelTextOffset+1 : ModelTextOffset+5]))
 	state.PC += 5
 	state.Completion = "instruction-boundary"
 	observation.Final = state
-	return observation, nil
+	return observation
+}
+
+func (authority *qualificationAuthority) binding() (QualificationBinding, error) {
+	if authority == nil {
+		return QualificationBinding{}, failure("missing-observation-provenance")
+	}
+	if authority.transformation != nil {
+		if len(authority.original) != 0 {
+			return QualificationBinding{}, failure("contradictory-observation-role")
+		}
+		actual, err := ValidateTransformationResult(authority.transformation.original, authority.transformation.plan, authority.transformation.derived, &authority.transformation.receipt)
+		if err != nil {
+			return QualificationBinding{}, err
+		}
+		provenance := actual.Provenance()
+		return actualQualificationBinding(provenance.Derived, &provenance, "modified-behavior"), nil
+	}
+	identity, err := IdentifyImage(authority.original)
+	if err != nil {
+		return QualificationBinding{}, err
+	}
+	return actualQualificationBinding(identity, nil, "original-behavior"), nil
 }
 
 // The caller supplies the independently selected expected contract. A receipt
 // cannot select its own comparison by relabeling its role, image or contract.
 func AssessQualification(expected QualificationContract, observation QualificationObservation) string {
-	canonical, err := qualificationContract(expected.Input, expected.PlanID, expected.Role)
+	canonical, err := qualificationContract(expected.Input, expected.Transformation, expected.Role)
 	if err != nil || !reflect.DeepEqual(expected, canonical) {
 		return "rejected-qualification-contract"
 	}
-	if observation.Binding != qualificationBinding(expected) {
+	actualBinding, err := observation.authority.binding()
+	if err != nil {
+		return "rejected-observation-provenance"
+	}
+	if !reflect.DeepEqual(observation.Binding, actualBinding) || !reflect.DeepEqual(actualBinding, qualificationBinding(expected)) {
 		return "rejected-qualification-applicability"
 	}
 	if len(observation.Observed) > len(expected.RequiredObservations) {
@@ -215,6 +331,9 @@ func AssessQualification(expected QualificationContract, observation Qualificati
 	}
 	seen := make(map[string]bool, len(observation.Observed))
 	for _, name := range observation.Observed {
+		if len(name) > 64 {
+			return "rejected-observation-schema"
+		}
 		if seen[name] {
 			return "rejected-observation-schema"
 		}
@@ -255,28 +374,21 @@ func AssessQualification(expected QualificationContract, observation Qualificati
 	return "accepted-model-observations"
 }
 
-func qualificationFixture() ([]byte, []byte, string, error) {
+func qualificationFixture() ([]byte, *TransformationResult, error) {
 	original := SyntheticImage()
 	request, err := DefaultRequest(original)
 	if err != nil {
-		return nil, nil, "", err
+		return nil, nil, err
 	}
-	plan, _, err := ResolvePlan(original, request)
-	if err != nil {
-		return nil, nil, "", err
-	}
-	derived, _, err := ExecutePlan(original, plan, nil)
-	if err != nil {
-		return nil, nil, "", err
-	}
-	return original, derived.Bytes(), plan.ID(), nil
+	result, err := resultFromRequest(original, request)
+	return original, result, err
 }
 
 // QualificationExperiments retains the complete finite E6 inventory, including
 // raw modeled state for failures. None of these outcomes is native execution,
 // original Windows evidence or Forge instruction qualification.
 func QualificationExperiments() ([]QualificationCase, error) {
-	original, derived, planID, err := qualificationFixture()
+	original, result, err := qualificationFixture()
 	if err != nil {
 		return nil, err
 	}
@@ -284,23 +396,20 @@ func QualificationExperiments() ([]QualificationCase, error) {
 	if err != nil {
 		return nil, err
 	}
-	derivedID, err := IdentifyImage(derived)
+	originalContract, err := qualificationContract(originalID, nil, "original-behavior")
 	if err != nil {
 		return nil, err
 	}
-	originalContract, err := qualificationContract(originalID, "", "original-behavior")
+	provenance := result.Provenance()
+	modifiedContract, err := qualificationContract(provenance.Derived, &provenance, "modified-behavior")
 	if err != nil {
 		return nil, err
 	}
-	modifiedContract, err := qualificationContract(derivedID, planID, "modified-behavior")
+	originalObservation, err := ObserveOriginal(original)
 	if err != nil {
 		return nil, err
 	}
-	originalObservation, err := qualificationObserve(original, originalContract)
-	if err != nil {
-		return nil, err
-	}
-	modifiedObservation, err := qualificationObserve(derived, modifiedContract)
+	modifiedObservation, err := ObserveModified(result)
 	if err != nil {
 		return nil, err
 	}
