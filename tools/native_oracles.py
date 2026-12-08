@@ -12,7 +12,8 @@ REQUIRED = (
     "independent_cpu_reference", "input_lifetime", "integer_semantics", "lift", "lift_command", "lift_contract", "malformed", "metadata",
     "native", "native_console", "native_executable", "recovery_contract", "runtime_c_smoke", "runtime_contract",
     "runtime_ir_smoke", "runtime_memory_qualification", "runtime_process_admission", "runtime_reservation",
-    "runtime_sleep_adapter", "unicorn_reference_reset", "windows_differential_runner", "windows_fatal_reference", "windows_fixture_manifest_validation",
+    "runtime_sleep_adapter", "sequence_observations", "unicorn_reference_reset", "windows_differential_runner",
+    "windows_fatal_reference", "windows_fixture_manifest_validation",
     "windows_fixture_manifests", "windows_fixture_shape", "windows_reference_runner",
 )
 

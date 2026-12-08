@@ -3,47 +3,47 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "12762d3f56745792aec9000a2dc38c34e330f608901e7775b261bb95bd28ee9f"
+      "contract_sha256": "1dffdb0e70f0f424abb7cbdce688fffde978b31d73f538668fbbe82d9993518a"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "7673ecf8d1f3c419b186f6dae52b8263c1f6c56ff7209e2294011d3aa0c232dd"
+      "contract_sha256": "ab75d74d653846cfb17a3b248dcdc94ad75b50f95c49a954517e3b41a1e7a999"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "1cfdceb50c5090db3c64fa8bebcf420dcec2566da9e62873d86338db323198d5"
+      "contract_sha256": "de97bd3fcaaf2026744b9ebf204776e55335a2b509d55a7e60fa249744ec04b5"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "030b94fdb716dd8a954728db42cdc5126b7cc52edde659f3e8a663a29b17438c"
+      "contract_sha256": "4d918857af9a7b2ffae49320a165644e40865846b418c286026903524facc713"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "11c9706028229eeb8c589722f0c6b46a7e128ca2f94d39b277a0272e5c581b19"
+      "contract_sha256": "1098810ac638e21602637e802c66e26496ad22f44fa953d390c783135f02fffc"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "b2dbe750e57a5e982171d9c221c341d11000e11dd2466edb57495c5270927ea1"
+      "contract_sha256": "03ea4d41d5b0aadd78c5807fd7f2ad1881390fcad912fdb4d2abccccd4c2d9e2"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "f904a5b6279d818d7c15cfc8e11cb99937f3c70c61d86701205de496a98e20b8"
+      "contract_sha256": "b86cb09293390a4301ad12924ede59bf8780b252b561424d3048e66be93f1f0f"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "0dfc25fd3eff919bf6f327c75731131feef845116055b97e2c78e45b7c63f201"
+      "contract_sha256": "e57709768a3910ef34b4eeebd5870143bbaa5991808419bcdf7747881f8b25b2"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "4f27bbee31bfcbc4d0ceeb1d91fce76f90398e496a29df3d355c54c28b03ccac"
+      "contract_sha256": "b7325079ec0f40d34ea3c6daec3337b1e62adff4977fa11d309593fe8e299217"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "afa3a59157c4411ca90d928a9292237cb41556672a161a59de839548a15acaca"
+      "contract_sha256": "0be5b568e8c2d1d7f6ec24a1a1710cced1ae05c6d1a24fa512277162df3ca67e"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "aa0176005455352fc1e1b8b3f9f777ac9fab55cb70f93423e325079531f8216a"
+      "contract_sha256": "69635b7732e21d69fd1cf954954b75fb276179f057a7d122bec9048f635cf496"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -54,12 +54,36 @@
       "contract_sha256": "4e129fe8c75f427cd03274c21d415ee8137032126a77c2a6d776b66578c6a855"
     },
     {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "contract_sha256": "591a301968d8913a04524eb1fbb1dd6532b67fe0f8b6adbb595173044bc6349e"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "contract_sha256": "91e48daa6d8da60153ebadf9cc1fbb632b8d5c97c8fe2944bf71ac718334e7d3"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "contract_sha256": "fa567c15a9703862d4514b16c3fbde48ecc236fc44ac5cb02ef7c82d68abd34e"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "contract_sha256": "07604e37a1a03c90c713e0d8c2aee9c04ba686161894dea6f740f1b869c604f1"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "contract_sha256": "a63387a5a96e692927b11090de2942d61a89c78d34fd6505c706b91d804ea335"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "contract_sha256": "e4f19992910f3f3ee7b47493006fae8f6bce375996efca20fa98dd82c0387c0f"
+    },
+    {
       "id": "x86-64.shr.m32-cl.unsupported",
       "contract_sha256": "98578df1bd108bcaedc06eb9d93b966889d6e8d6f6804f52248150d3364b74f6"
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "9eb870c19c41e27289368d1c3fe1ae83cadd415926add26a27f5a4f1f5daddf4"
+      "contract_sha256": "40b16056c8613b50aa7d00118550a26a653f288e410e88b1fa55b30ea958a5de"
     }
   ],
   "changes": [
@@ -426,73 +450,217 @@
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
       "from_sha256": "a57be6d8c67896954eda19f61215b2513c67eca7e3ee5ea31f68cf17e180edce",
-      "to_sha256": "12762d3f56745792aec9000a2dc38c34e330f608901e7775b261bb95bd28ee9f",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
       "from_sha256": "3f356729094ed3f955ef7bc2b5f2c7ce43dcac7ceb7e5f8a997ea426fece75f4",
-      "to_sha256": "7673ecf8d1f3c419b186f6dae52b8263c1f6c56ff7209e2294011d3aa0c232dd",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
       "from_sha256": "a54debd39e8c5879cde745f551d25963e90d3331e42ce16a2b046721c65cdd60",
-      "to_sha256": "1cfdceb50c5090db3c64fa8bebcf420dcec2566da9e62873d86338db323198d5",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
       "from_sha256": "20f63b8246524b461a4b9d4ec453e12c5bef20662714cd8e6c379e29321565f0",
-      "to_sha256": "030b94fdb716dd8a954728db42cdc5126b7cc52edde659f3e8a663a29b17438c",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-flag-add",
       "from_sha256": "b41d9346673caa5faee7ca0260340b4e8dcd79e0ff67214e8bcf86ff692734b7",
-      "to_sha256": "11c9706028229eeb8c589722f0c6b46a7e128ca2f94d39b277a0272e5c581b19",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
       "from_sha256": "e71f35da5a3208b366b7147be8c62dece01db47a072141c39693fcb6ab303980",
-      "to_sha256": "b2dbe750e57a5e982171d9c221c341d11000e11dd2466edb57495c5270927ea1",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
       "from_sha256": "4a85275fa1d4abece9df59f3df0a806578eb2e1555325d90bafb40f5bca3bd36",
-      "to_sha256": "f904a5b6279d818d7c15cfc8e11cb99937f3c70c61d86701205de496a98e20b8",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
       "from_sha256": "1da01b80980f24223c8866162e5dcdd5fae6309740d8c2697f5f9e642bf41013",
-      "to_sha256": "0dfc25fd3eff919bf6f327c75731131feef845116055b97e2c78e45b7c63f201",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
       "from_sha256": "fd0501daccc421c714a10997aaa132cc24b57c45fa1cfdf91c4e9343f3606ccb",
-      "to_sha256": "4f27bbee31bfcbc4d0ceeb1d91fce76f90398e496a29df3d355c54c28b03ccac",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
       "from_sha256": "03664dfcffc5de6bb9c1dd504c98e585009ec05bd6e17500d8de011996677899",
-      "to_sha256": "afa3a59157c4411ca90d928a9292237cb41556672a161a59de839548a15acaca",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
       "from_sha256": "5a6d7732cc18c99b3cd4f928ac721302d3478a11a04336634e68a94bff3b8ae9",
-      "to_sha256": "aa0176005455352fc1e1b8b3f9f777ac9fab55cb70f93423e325079531f8216a",
-      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": null,
+      "to_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": null,
+      "to_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": null,
+      "to_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": null,
+      "to_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": null,
+      "to_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": null,
+      "to_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
       "from_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
-      "to_sha256": "9eb870c19c41e27289368d1c3fe1ae83cadd415926add26a27f5a4f1f5daddf4",
+      "to_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4",
+      "to_sha256": "1dffdb0e70f0f424abb7cbdce688fffde978b31d73f538668fbbe82d9993518a",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be",
+      "to_sha256": "ab75d74d653846cfb17a3b248dcdc94ad75b50f95c49a954517e3b41a1e7a999",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a",
+      "to_sha256": "de97bd3fcaaf2026744b9ebf204776e55335a2b509d55a7e60fa249744ec04b5",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3",
+      "to_sha256": "4d918857af9a7b2ffae49320a165644e40865846b418c286026903524facc713",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80",
+      "to_sha256": "1098810ac638e21602637e802c66e26496ad22f44fa953d390c783135f02fffc",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf",
+      "to_sha256": "03ea4d41d5b0aadd78c5807fd7f2ad1881390fcad912fdb4d2abccccd4c2d9e2",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05",
+      "to_sha256": "b86cb09293390a4301ad12924ede59bf8780b252b561424d3048e66be93f1f0f",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979",
+      "to_sha256": "e57709768a3910ef34b4eeebd5870143bbaa5991808419bcdf7747881f8b25b2",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2",
+      "to_sha256": "b7325079ec0f40d34ea3c6daec3337b1e62adff4977fa11d309593fe8e299217",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169",
+      "to_sha256": "0be5b568e8c2d1d7f6ec24a1a1710cced1ae05c6d1a24fa512277162df3ca67e",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b",
+      "to_sha256": "69635b7732e21d69fd1cf954954b75fb276179f057a7d122bec9048f635cf496",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590",
+      "to_sha256": "591a301968d8913a04524eb1fbb1dd6532b67fe0f8b6adbb595173044bc6349e",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060",
+      "to_sha256": "91e48daa6d8da60153ebadf9cc1fbb632b8d5c97c8fe2944bf71ac718334e7d3",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f",
+      "to_sha256": "fa567c15a9703862d4514b16c3fbde48ecc236fc44ac5cb02ef7c82d68abd34e",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c",
+      "to_sha256": "07604e37a1a03c90c713e0d8c2aee9c04ba686161894dea6f740f1b869c604f1",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703",
+      "to_sha256": "a63387a5a96e692927b11090de2942d61a89c78d34fd6505c706b91d804ea335",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5",
+      "to_sha256": "e4f19992910f3f3ee7b47493006fae8f6bce375996efca20fa98dd82c0387c0f",
+      "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
+      "to_sha256": "40b16056c8613b50aa7d00118550a26a653f288e410e88b1fa55b30ea958a5de",
       "reason": "Rebinds the ordinary observation association to the successor contract. MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
     }
   ],
@@ -530,7 +698,13 @@
     {
       "id": "ordinary.arithmetic.flag_add.v6",
       "case": "differential/arithmetic/flag_add",
-      "contract_sha256": "ca0282f793e84630a94122e7ab7252ad72b0d90f3359f35a9888c688955988ed",
+      "contract_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v7",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "c952c4e72c8416fd328e8e53484d58a16d3599f56d7403b1fe1bd02ca5c3aa5e",
       "active": true
     },
     {
@@ -548,7 +722,13 @@
     {
       "id": "ordinary.arithmetic.observe_add_byte.v3",
       "case": "differential/arithmetic/observe_add_byte",
-      "contract_sha256": "c0ca5921b48e3c4a8e12f4f9c0fcda952f5a5e72204cf8046c1b7814d4efe240",
+      "contract_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v4",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "5fc217f8d495a409bccb38d0de39e6e60858a5572a1aa13fb496d5c028da4045",
       "active": true
     },
     {
@@ -566,7 +746,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_ah.v3",
       "case": "differential/arithmetic/observe_mov_ah",
-      "contract_sha256": "63a2d75f3cad2b0655d4d0978c25be938327b0ace233cb441009041969ee84b9",
+      "contract_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v4",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "53083b9c332197ba1dd01cd3c1b51f920b39753a171a70e41e0e479c0eac5ceb",
       "active": true
     },
     {
@@ -584,7 +770,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_ax.v3",
       "case": "differential/arithmetic/observe_mov_ax",
-      "contract_sha256": "ac8afe437515bf58fae6e51f682be87548bde9578bd4ee2156530814222ae7f6",
+      "contract_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v4",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "38b25e7074b9db7ebdb28416338b3dfffc32e27345ee7b358a9c93d06c58c998",
       "active": true
     },
     {
@@ -602,7 +794,13 @@
     {
       "id": "ordinary.arithmetic.observe_mov_eax.v3",
       "case": "differential/arithmetic/observe_mov_eax",
-      "contract_sha256": "93b865b610d2df2b84e267fce012641f5747520794f9ff051e0044f1a79ccc81",
+      "contract_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v4",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "dc681fc94288bd6bad138fa1ec9830c00d14937b2bbfb381b2b7eb2f64fbaa9e",
       "active": true
     },
     {
@@ -620,7 +818,85 @@
     {
       "id": "ordinary.arithmetic.observe_shr_dword.v3",
       "case": "differential/arithmetic/observe_shr_dword",
-      "contract_sha256": "88354cd62c51e6f89bf6a72e97525bf2ebdc4b4295ab31b62ba38503be1c3b68",
+      "contract_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v4",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "5313cde278e3a56501421edf6a3384a66d8300afda548cdf4d4b69aa53653e2f",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.v2",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "89bcbc1f0b3c93e2ea451d2f3d966bd905f31ccbe9b3d92beeb04c73397f3c8f",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.v2",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "d535d803d81d2c5b80175c5d93d2510009a6a2c7d58ca7db68c1337a1ea24b44",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.v2",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "0bc69f986daf442a728a7f89f6347f5592562be5026579f632aca1de7e0e98c2",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.v2",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "fd2e2985f8a8f7139cb0ce5f21efaf12a7e97dc5b2d032c113c4f4d1ca23aad3",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.v2",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "8b6a649cb70d03e826c2eba16745230e12a18e13ab29bd08c632e1622111b8ef",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.v2",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "857bb7198d6afd14d4f9455333678d6941a0ca2e3666707ea1a8fdef8b7e6b6e",
       "active": true
     },
     {
@@ -656,7 +932,13 @@
     {
       "id": "ordinary.arithmetic.shift_dword.v6",
       "case": "differential/arithmetic/shift_dword",
-      "contract_sha256": "c383631d9ecd6e4507419ce10e0c2eea54ea5b23819ba5c1b567186d5805429e",
+      "contract_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v7",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "645ab6eaa2fce60ad5d919206eeea9951cec1a28468adbe591177ca044756ed6",
       "active": true
     }
   ],
@@ -898,55 +1180,207 @@
       "from_id": "ordinary.arithmetic.flag_add.v5",
       "from_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
       "to_id": "ordinary.arithmetic.flag_add.v6",
-      "to_sha256": "ca0282f793e84630a94122e7ab7252ad72b0d90f3359f35a9888c688955988ed",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_add_byte",
       "from_id": "ordinary.arithmetic.observe_add_byte.v2",
       "from_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
       "to_id": "ordinary.arithmetic.observe_add_byte.v3",
-      "to_sha256": "c0ca5921b48e3c4a8e12f4f9c0fcda952f5a5e72204cf8046c1b7814d4efe240",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_mov_ah",
       "from_id": "ordinary.arithmetic.observe_mov_ah.v2",
       "from_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
       "to_id": "ordinary.arithmetic.observe_mov_ah.v3",
-      "to_sha256": "63a2d75f3cad2b0655d4d0978c25be938327b0ace233cb441009041969ee84b9",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_mov_ax",
       "from_id": "ordinary.arithmetic.observe_mov_ax.v2",
       "from_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
       "to_id": "ordinary.arithmetic.observe_mov_ax.v3",
-      "to_sha256": "ac8afe437515bf58fae6e51f682be87548bde9578bd4ee2156530814222ae7f6",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_mov_eax",
       "from_id": "ordinary.arithmetic.observe_mov_eax.v2",
       "from_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
       "to_id": "ordinary.arithmetic.observe_mov_eax.v3",
-      "to_sha256": "93b865b610d2df2b84e267fce012641f5747520794f9ff051e0044f1a79ccc81",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/observe_shr_dword",
       "from_id": "ordinary.arithmetic.observe_shr_dword.v2",
       "from_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
       "to_id": "ordinary.arithmetic.observe_shr_dword.v3",
-      "to_sha256": "88354cd62c51e6f89bf6a72e97525bf2ebdc4b4295ab31b62ba38503be1c3b68",
-      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+      "to_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
     },
     {
       "case": "differential/arithmetic/shift_dword",
       "from_id": "ordinary.arithmetic.shift_dword.v5",
       "from_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
       "to_id": "ordinary.arithmetic.shift_dword.v6",
-      "to_sha256": "c383631d9ecd6e4507419ce10e0c2eea54ea5b23819ba5c1b567186d5805429e",
+      "to_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_alias.v1",
+      "to_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "to_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "to_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_shift.v1",
+      "to_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_join.v1",
+      "to_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_stack.v1",
+      "to_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v6",
+      "from_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "to_id": "ordinary.arithmetic.flag_add.v7",
+      "to_sha256": "c952c4e72c8416fd328e8e53484d58a16d3599f56d7403b1fe1bd02ca5c3aa5e",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v3",
+      "from_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "to_id": "ordinary.arithmetic.observe_add_byte.v4",
+      "to_sha256": "5fc217f8d495a409bccb38d0de39e6e60858a5572a1aa13fb496d5c028da4045",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "from_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v4",
+      "to_sha256": "53083b9c332197ba1dd01cd3c1b51f920b39753a171a70e41e0e479c0eac5ceb",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "from_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v4",
+      "to_sha256": "38b25e7074b9db7ebdb28416338b3dfffc32e27345ee7b358a9c93d06c58c998",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "from_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v4",
+      "to_sha256": "dc681fc94288bd6bad138fa1ec9830c00d14937b2bbfb381b2b7eb2f64fbaa9e",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "from_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v4",
+      "to_sha256": "5313cde278e3a56501421edf6a3384a66d8300afda548cdf4d4b69aa53653e2f",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.v1",
+      "from_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "to_id": "ordinary.arithmetic.sequence_alias.v2",
+      "to_sha256": "89bcbc1f0b3c93e2ea451d2f3d966bd905f31ccbe9b3d92beeb04c73397f3c8f",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "from_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.v2",
+      "to_sha256": "d535d803d81d2c5b80175c5d93d2510009a6a2c7d58ca7db68c1337a1ea24b44",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "from_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.v2",
+      "to_sha256": "0bc69f986daf442a728a7f89f6347f5592562be5026579f632aca1de7e0e98c2",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.v1",
+      "from_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "to_id": "ordinary.arithmetic.sequence_join.v2",
+      "to_sha256": "fd2e2985f8a8f7139cb0ce5f21efaf12a7e97dc5b2d032c113c4f4d1ca23aad3",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.v1",
+      "from_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "to_id": "ordinary.arithmetic.sequence_shift.v2",
+      "to_sha256": "8b6a649cb70d03e826c2eba16745230e12a18e13ab29bd08c632e1622111b8ef",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.v1",
+      "from_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "to_id": "ordinary.arithmetic.sequence_stack.v2",
+      "to_sha256": "857bb7198d6afd14d4f9455333678d6941a0ca2e3666707ea1a8fdef8b7e6b6e",
+      "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v6",
+      "from_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "to_id": "ordinary.arithmetic.shift_dword.v7",
+      "to_sha256": "645ab6eaa2fce60ad5d919206eeea9951cec1a28468adbe591177ca044756ed6",
       "reason": "MEM.2b.1 changes one file in the conservative source scope without changing the ordinary observation: tests/CMakeLists.txt registers the runtime_reservation test and links the native-acquisition seam (a test copy of runtime/src/platform/darwin/host_memory.cpp and tests/support/native_injection.cpp) into runtime_memory_qualification. The arithmetic fixtures, their manifests, case definitions, observer and comparison are unchanged. Fresh ordinary evidence is required for the successor contract."
     }
   ]

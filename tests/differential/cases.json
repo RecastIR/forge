@@ -490,5 +490,47 @@
     "export": "observe_shr_dword",
     "signature": "i64(i64,i64)",
     "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/sequence_alias",
+    "scope": "function",
+    "export": "sequence_alias",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/sequence_carry_borrow",
+    "scope": "function",
+    "export": "sequence_carry_borrow",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/sequence_flag_preserve",
+    "scope": "function",
+    "export": "sequence_flag_preserve",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/sequence_shift",
+    "scope": "function",
+    "export": "sequence_shift",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/sequence_join",
+    "scope": "function",
+    "export": "sequence_join",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/sequence_stack",
+    "scope": "function",
+    "export": "sequence_stack",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
   }
 ]
