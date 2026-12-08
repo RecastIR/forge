@@ -206,6 +206,24 @@ keeps the receipt failed; it does not satisfy a successful native-profile gate.
 The same narrowly selected contract applies to the original producer's Darwin
 release and sanitizer captures if both record that exact first failure.
 
+The second producer, `1bb869aef76ee64ef7f4260243d65ec5bba1a964`, has a
+separate explicit Darwin contract for its H02b peer-query rejection. Its
+original predicate expected `getpeername` to fail with `ENOTCONN` (57);
+the retained terminal-refusal observation instead returned `EINVAL` (22).
+The corrected selected contract permits H02b's post-refusal peer query to
+return either 22 or 57 only after independently establishing refusal through
+the retained endpoint, readiness and connection-error observations. Pending
+H02 still requires 57. Qualification pins the second producer's original specimen,
+validator and driver hashes, requires its exact original failure reason and
+null normalized claim, checks all eleven schema-2 rows, and independently
+replays the original `return == -1 && error == 57` guard to prove the
+recorded rejection. Changing this original failed receipt's peer error to 57
+would remove its original rejection, so the historical control must reject
+that change even though 57 is a legitimate current characterization outcome
+after independently proven refusal. Later-progress and missing-row controls
+also reject. Both release and sanitizer receipts retain failed status when
+they match this contract; they cannot satisfy successful-profile gates.
+
 Native row schema is also bound to the committed specimen. The exact first
 specimen hash selects schema 1. The current inspected specimen declares
 `constexpr int observationSchema = 2;`; every row must agree with that
@@ -222,6 +240,17 @@ Provider run/attempt reassociation and ZIP/member controls test that separate
 layer. The historical Darwin failure controls leave its normalized null claim
 and failed outcome intact while changing raw rows and recomputing the receipt
 envelope digest, so rejection must come from the audited failure contract.
+
+The final validator also strengthens the Windows failed-connect readiness
+predicate: the selected `select` observation must contain the exception bit
+and no write bit. A direct native control and a coordinated raw/normalized/
+digest control reject adding write readiness while retaining exception
+readiness and the native refusal error. The published
+`1bb869aef76ee64ef7f4260243d65ec5bba1a964` Windows receipt already records
+exception-only readiness and passes this stronger check. This is a validator
+correction against existing recorded fields; the native specimen, capture
+commands, original producer identities, source maps and receipt bytes remain
+unchanged. It requires revalidation of retained evidence, not native recapture.
 
 ## Sequential networking ownership model
 
@@ -296,3 +325,18 @@ This is a small, deterministic sequential model of proposed IO.1a/IO.1b
 composition. It does not run Winsock, Darwin sockets, concurrent schedules or
 production Forge. Native closure behavior, wait interruption, actual concurrent
 linearization and MEM/EXEC integration remain consumer qualification gates.
+
+### Final Darwin recapture ordering
+
+The last native producer keeps the same standalone C++ specimen as
+`1bb869aef76ee64ef7f4260243d65ec5bba1a964` and records the reviewed post-refusal
+peer-query contract. Its temporary CI recipe invokes the existing
+`cmake/ci_host.py record`, then captures and uploads the native receipt before
+the ordinary `native-test` composite runs. The same two Dev/Sanitize allocations,
+qualified runner labels, Apple toolchain, loopback fixture, native commands and
+profile gates apply. The ordinary build/test and regression steps remain intact.
+This prevents an independent native specimen from waiting for the full Forge
+build. The original after-build ordering remains pinned in the earlier producer
+workflows. Windows already has its successful retained profile, so the completed
+Windows capture trigger is removed; its recipe and exact historical workflow
+remain retained. All temporary Darwin wiring is removed at final publication.

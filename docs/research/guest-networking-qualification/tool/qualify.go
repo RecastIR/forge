@@ -434,6 +434,7 @@ func commandOK(c commandRecord) bool { return c.Exit == 0 && !c.TimedOut }
 
 const firstNetworkingProducer = "f4cfc249ea77f25c4431c8571d36a0ea489fad23"
 const firstNativeSourceSHA256 = "edcfd4ef9d1c48678b5844041ed4a16140b93fa838700c59f87204f634a3a67e"
+const secondNetworkingProducer = "1bb869aef76ee64ef7f4260243d65ec5bba1a964"
 
 func nativeSourceSchema(source []byte, recordedHash string) (int, error) {
 	if digest(source) != recordedHash {
@@ -533,6 +534,55 @@ func validateFirstDarwinSemanticFailure(r receipt, raw []byte) (int, error) {
 	// Nonzero native Boolean bit representation must not rewrite that failure.
 	if value == 0 || value == 1 {
 		return 0, errors.New("first-Darwin original Boolean rejection no longer reproduced")
+	}
+	return count, nil
+}
+
+func isSecondDarwinSemanticFailure(r receipt) bool {
+	return r.Producer == secondNetworkingProducer && (r.Profile == "darwin-release" || r.Profile == "darwin-asan") && r.FailureStage == "semantics"
+}
+func validateSecondDarwinSemanticFailure(r receipt, raw []byte) (int, error) {
+	hashes := map[string]string{
+		scopeRoot + "/native.cpp":               "83b2a9878a9bdb046f3c204c28872545dae00887db22b43be8d353459dd5b986",
+		scopeRoot + "/tool/native_semantics.go": "00e9956915367b2cff8b1505d63b9cd22f5123388c133740837824a0ddf489c6",
+		scopeRoot + "/tool/qualify.go":          "72d0b16dae963839202989dd6ccc7689dffc2fdbb279d2d3c02bf79878b4c0ad",
+	}
+	for name, hash := range hashes {
+		if r.Sources[name] != hash {
+			return 0, errors.New("unsupported second-Darwin historical producer contract")
+		}
+	}
+	const originalReason = "NET-H02b: failed_getpeername does not report the expected native failure"
+	if !isSecondDarwinSemanticFailure(r) || r.Outcome != "failed" || r.Failure != originalReason || string(r.Observations) != "null" {
+		return 0, errors.New("second-Darwin original semantic-failure outcome/reason")
+	}
+	count, e := validateNative(raw, r.Profile, true)
+	if e != nil {
+		return 0, fmt.Errorf("second-Darwin failed-capture characterization: %w", e)
+	}
+	if count != 11 {
+		return 0, errors.New("second-Darwin original eleven-row inventory")
+	}
+	lines := bytes.Split(raw[:len(raw)-1], []byte{'\n'})
+	var refusal nativeRow
+	if e = decodeExact(lines[4], &refusal); e != nil {
+		return 0, e
+	}
+	if refusal.Schema != 2 || refusal.Scenario != "NET-H02b" {
+		return 0, errors.New("second-Darwin original first-failing scenario/schema")
+	}
+	var result, nativeError int64
+	if e = decodeExact(refusal.Values["failed_getpeername_return"], &result); e != nil {
+		return 0, e
+	}
+	if e = decodeExact(refusal.Values["failed_getpeername_error"], &nativeError); e != nil {
+		return 0, e
+	}
+	// Original 1bb errorIs("failed_getpeername", 57) required exactly -1/57.
+	// The recorded terminal refusal returned -1/22; all other rows and fields
+	// are independently checked above. The original failed outcome survives.
+	if result == -1 && nativeError == 57 {
+		return 0, errors.New("second-Darwin original peer-error rejection no longer reproduced")
 	}
 	return count, nil
 }
@@ -975,6 +1025,9 @@ func validateReceipt(root string, r receipt, contract producerContract) (int, er
 	}
 	if isFirstDarwinSemanticFailure(r) {
 		return validateFirstDarwinSemanticFailure(r, []byte(execution.Stdout))
+	}
+	if isSecondDarwinSemanticFailure(r) {
+		return validateSecondDarwinSemanticFailure(r, []byte(execution.Stdout))
 	}
 	decoded, n, semanticError := normalized([]byte(execution.Stdout), r.Profile, true)
 	if r.FailureStage == "semantics" {
@@ -1596,6 +1649,15 @@ func coordinatedNativeControls(root string, original receipt, contract producerC
 		connectionErrorField = "nonlistener_so_error"
 	}
 	values := []json.RawMessage{json.RawMessage("1"), json.RawMessage(`"414244"`), json.RawMessage("0"), json.RawMessage("2")}
+	if windows {
+		writeMaskField := "failure_ready_write"
+		if first.Schema == 2 {
+			writeMaskField = "nonlistener_ready_write"
+		}
+		scenarios = append(scenarios, "NET-W04")
+		fields = append(fields, writeMaskField)
+		values = append(values, json.RawMessage("true"))
+	}
 	var controls []controlResult
 	for i, scenario := range scenarios {
 		originalRaw, _ := json.Marshal(original)
@@ -1632,9 +1694,13 @@ func coordinatedNativeControls(root string, original receipt, contract producerC
 	return controls, nil
 }
 
-func firstDarwinFailureControls(root string, original receipt, contract producerContract) ([]controlResult, error) {
+func historicalDarwinFailureControls(root string, original receipt, contract producerContract) ([]controlResult, error) {
 	var controls []controlResult
-	for _, scenario := range []string{"NET-H01", "NET-H08", "inventory"} {
+	firstScenario := "NET-H01"
+	if isSecondDarwinSemanticFailure(original) {
+		firstScenario = "NET-H02b"
+	}
+	for _, scenario := range []string{firstScenario, "NET-H08", "inventory"} {
 		originalBytes, _ := json.Marshal(original)
 		var changed receipt
 		if e := decodeExact(originalBytes, &changed); e != nil {
@@ -1651,6 +1717,8 @@ func firstDarwinFailureControls(root string, original receipt, contract producer
 			raw, e = changeNative(raw, scenario, func(values map[string]json.RawMessage) {
 				if scenario == "NET-H01" {
 					values["accepted_nodelay"] = json.RawMessage("0")
+				} else if scenario == "NET-H02b" {
+					values["failed_getpeername_error"] = json.RawMessage("57")
 				} else {
 					values["send_total"] = json.RawMessage("0")
 				}
@@ -1661,6 +1729,8 @@ func firstDarwinFailureControls(root string, original receipt, contract producer
 			expectedReason = scenario
 			if scenario == "NET-H01" {
 				expectedReason = "original Boolean rejection"
+			} else if scenario == "NET-H02b" {
+				expectedReason = "original peer-error rejection"
 			}
 		}
 		changed.Commands[index].Stdout = string(raw)
@@ -1668,9 +1738,13 @@ func firstDarwinFailureControls(root string, original receipt, contract producer
 		entry := ledgerEntry{ID: changed.CaptureID, Path: "evidence/control/receipt.json", SHA256: digest(encoded), Producer: changed.Producer, Profile: changed.Profile, Outcome: changed.Outcome}
 		_, rejected := validateBoundReceipt(root, encoded, entry, contract)
 		if rejected == nil || !strings.Contains(rejected.Error(), expectedReason) {
-			return nil, fmt.Errorf("first-Darwin failed-capture control %s did not reach intended layer: %v", scenario, rejected)
+			return nil, fmt.Errorf("historical Darwin failed-capture control %s did not reach intended layer: %v", scenario, rejected)
 		}
-		controls = append(controls, controlResult{Name: original.CaptureID + "/historical-failure/" + scenario, Result: "rejected", Reason: rejected.Error()})
+		name := original.CaptureID + "/historical-failure/" + scenario
+		if scenario == "NET-H02b" {
+			name += "/removed-original-rejection"
+		}
+		controls = append(controls, controlResult{Name: name, Result: "rejected", Reason: rejected.Error()})
 	}
 	return controls, nil
 }
@@ -1743,8 +1817,8 @@ func receiptControls(root string, original receipt, contract producerContract) (
 		}
 		controls = append(controls, coordinated...)
 	}
-	if isFirstDarwinSemanticFailure(original) {
-		items, e := firstDarwinFailureControls(root, original, contract)
+	if isFirstDarwinSemanticFailure(original) || isSecondDarwinSemanticFailure(original) {
+		items, e := historicalDarwinFailureControls(root, original, contract)
 		if e != nil {
 			return nil, e
 		}

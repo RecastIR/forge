@@ -187,12 +187,12 @@ explicit design limits for review, not inferred OS limits or performance claims.
 | --- | --- | --- |
 | Execution | Current managed primary guest thread; synchronous calls, no callback re-entry | General concurrency remains CONC-owned |
 | Winsock | Version request 2.2, bounded balanced startup count, one built-in ordinary TCP/UDP provider | Other negotiation requests/results require their exact Windows reference profile; never pretend Windows rejects them generally |
-| Creation | `AF_INET`; `(SOCK_STREAM, 0 or IPPROTO_TCP)` and `(SOCK_DGRAM, 0 or IPPROTO_UDP)` | Validate exact combinations natively; no raw/provider-specific forms |
-| `WSASocketW` | Null protocol-info, group 0, explicitly selected overlapped-capable creation flag for synchronous use | No WSA protocol-info imports, multipoint flags or overlapped API admission |
+| Creation via `socket` | `AF_INET`; `(SOCK_STREAM, 0 or IPPROTO_TCP)` and `(SOCK_DGRAM, 0 or IPPROTO_UDP)` | The four tuples are observed in NET-W08; no raw/provider-specific forms |
+| `WSASocketW` | `AF_INET`, explicit `(SOCK_STREAM, IPPROTO_TCP)` or `(SOCK_DGRAM, IPPROTO_UDP)`, null protocol-info, group 0, selected `WSA_FLAG_OVERLAPPED` creation for synchronous use | Its zero-protocol/flag cross-products need their own qualification. No protocol-info imports, multipoint flags or overlapped API admission. The separately tested flags-zero creation does not broaden this selected first consumer. |
 | Blocking mode | Guest nonblocking sockets for first transport slice; `ioctlsocket(FIONBIO)` explicitly maintains guest mode | Blocking mode is a distinct reviewed extension; creation starts with Windows default mode, and use must be configured before an operation that would block |
-| TCP calls | `connect`, `send`, `recv`, `shutdown(SD_SEND)`, `closesocket`, local/peer queries; transfer flags 0 | SD_RECEIVE/SD_BOTH, MSG_PEEK/OOB/WAITALL and broader close/timeout behavior need individual gates |
+| TCP calls | `connect`, `send`, `recv`, `shutdown(SD_SEND)`, `closesocket`, local/peer queries; positive transfer-request lengths and flags 0 | Zero-length requests need their state-specific contract; SD_RECEIVE/SD_BOTH, MSG_PEEK/OOB/WAITALL and broader close/timeout behavior need individual gates |
 | Server | IPv4 loopback or policy-admitted local address; `bind`, `listen`, `accept`; native-assigned ephemeral port allowed | Wildcard/external listeners require explicit embedding permission and binding-semantics evidence |
-| UDP | Unconnected `bind`, `sendto`/`recvfrom`; flags 0 | Connected UDP `connect`/`send`/`recv`, filtering, destination override, ICMP errors and UDP shutdown require a separately qualified extension |
+| UDP | Unconnected `bind`, `sendto`/`recvfrom`; flags 0, qualified controlled-peer exchange | Connected UDP `connect`/`send`/`recv`, filtering, destination override and UDP shutdown are extensions. ICMP/asynchronous error reporting needs NET-V14 qualification for both unconnected and connected modes. |
 | Readiness | Windows fd_set decoding, at most 64 entries per set, null or distinct buffers, poll with zero timeout first | Positive/indefinite waits need EXEC/MEM drain and timeout contracts; custom larger FD_SETSIZE remains a profile extension |
 | Resource budgets | Candidate 1,024 live socket bindings per occurrence; at most 64 KiB stream staging per call and IPv4 UDP payload at most 65,507 bytes | These are configurable profile bounds, not fabricated native errors. Exact exhaustion translation requires qualification |
 | Configuration | `SOL_SOCKET/SO_TYPE` get; `SO_ERROR` get-and-clear; `SO_RCVBUF` and `SO_SNDBUF` get/set for TCP and UDP; `SO_KEEPALIVE` get/set for TCP; `IPPROTO_TCP/TCP_NODELAY` get/set for TCP. Exact returned widths, defaults and mutation effects require the matrix qualification. | All other options, including positive linger, address reuse/exclusivity, broadcast, timeout policy and advanced keepalive, gated separately |
@@ -268,6 +268,29 @@ qualified error/reset. Zero-length request results are their own cases, not
 proof of connection EOF. A later output fault preserves all already sent or
 consumed data. Never retry a successful partial transfer as if no effect occurred.
 
+The following conceptual view separates directions within one connected TCP
+incarnation. Keep only compatibility state needed by the selected API; native
+kernel transport state remains with its native owner. Reset transitions are
+documented requirements with separate native/translated qualification gates.
+
+```mermaid
+flowchart TD
+  subgraph Read["Receive direction"]
+    R0["Read open"] -->|"Peer FIN"| R1["Buffered bytes may remain"]
+    R1 -->|"Remaining bytes consumed"| R2["EOF on positive-length receive"]
+    R0 -->|"Connection reset"| R3["Read error"]
+    R1 -->|"Connection reset"| R3
+  end
+  subgraph Write["Send direction"]
+    W0["Write open"] -->|"Local SD_SEND"| W1["Local send shutdown"]
+    W0 -->|"Connection reset"| W2["Write error"]
+  end
+```
+
+A read-side FIN leaves the write side usable under the selected transport
+contract. Removing a guest binding, draining operations and releasing the last
+native reference follow the separate ownership protocol in §2 and §5.3.
+
 ### 5.2 UDP is message-oriented
 
 An unbound send can bind an ephemeral endpoint; connected UDP records a peer
@@ -283,9 +306,14 @@ metadata) rather than assuming `count == capacity` proves truncation.
 For submission, a datagram success represents one whole admitted message;
 failure/oversize must not become an invented successful short datagram. Record
 the actual return/error and committed effect. Fragmentation, ICMP-derived
-connected UDP errors, source filtering after connect/reconnect, broadcast and
-shutdown require individual tests. A TCP byte-stream helper is not reusable as
-the guest UDP transfer policy.
+errors in both unconnected and connected UDP, source filtering after
+connect/reconnect, broadcast and shutdown require individual tests. In
+particular, Windows recvfrom/sendto can report an earlier datagram's ICMP error
+on a later call. Controlled live-peer fixtures do not qualify that behavior;
+NET-V14 must establish the reporting API, consumption/readiness and native
+mediation before claiming the corresponding production error profile. Do not
+discard an unexpected native result, fabricate success or replay the earlier
+send. A TCP byte-stream helper is not reusable as the guest UDP transfer policy.
 
 ### 5.3 Transport closure and native retention
 
@@ -347,6 +375,24 @@ state must still remain tied to the original socket and admitted attempt.
 Exact duplicate-set cardinality, empty sets, invalid timevals, pending errors
 and failure-state re-observation are explicit consumer tests. A readiness
 notification does not complete an overlapped transfer. [Microsoft select]
+
+The native experiments separate a bound nonlistener from a refused connection.
+Darwin NET-H02 retains a bound nonlistener and observes a still-pending attempt:
+no selected readiness, zero SO_ERROR and ENOTCONN from getpeername. NET-H02b
+retains an established endpoint after closing its listener, verifies ordinary
+bind exclusion, and observes writability with ECONNREFUSED while the original
+connection remains usable. Its subsequent getpeername returns EINVAL. Windows
+NET-W04 instead observes exception membership without write membership on
+refusal and WSAENOTCONN from the peer query. These are operation-and-state
+contracts; neither EINVAL nor SO_ERROR zero has a context-free interpretation.
+The [retained native findings](guest-networking-qualification/native-scenarios.md)
+preserve the original validator failures and their complete observations.
+
+Pinned XNU source explains both EINVAL for closed directions and ENOTCONN
+before that native close state settles. The H02b predicate admits those two
+peer-query failures only after the independent refusal proof; the alternative
+ENOTCONN is source-supported variability, not an additional claimed observation.
+The pending H02 case retains its own distinct predicate. [Winsock semantics]
 
 ### 6.1 Concrete Darwin mechanisms
 
@@ -481,6 +527,12 @@ architecturally decisive:
   native values are characterization, not hardcoded portable expectations.
 - Keepalive enabled state is distinct from advanced timing/probe options;
   TCP_NODELAY belongs to TCP, broadcast to UDP and V6ONLY to a later IPv6 gate.
+
+The qualified Windows specimen offers four bytes to its named Boolean queries
+but observes a one-byte returned extent. Darwin exposes enabled TCP_NODELAY as
+the native flag value four. Decode type, offered capacity, returned extent and
+semantic value separately; copying a host integer wholesale cannot preserve
+the selected Windows output contract. [Winsock semantics]
 
 | Failure domain | Preserve | Guest-facing decision |
 | --- | --- | --- |
@@ -724,7 +776,7 @@ MEM/EXEC/CONC invariants or create parallel authorities.
 | NET-K11: cancellation/read-write conflation | Premature buffer release or lost committed send | NET-V11: separate pending read/write carrier cases and exactly-once terminal arbitration |
 | NET-K12: ABI width/layout mistakes | Out-of-bounds access, wrong address/timeout | NET-V12: native SDK size/offset assertions plus translated malformed/overlap/overflow tests |
 | NET-K13: consistent forged evidence | False qualification despite altered producer/trace | NET-V13: ledger + audited contract + semantic corruption controls and source applicability |
-| NET-K14: unsupported arbitrary error mapping | Plausible but false compatibility | NET-V14: operation/mode/state-specific error ledger and fail-closed profile admission |
+| NET-K14: unsupported arbitrary error mapping | Plausible but false compatibility | NET-V14: operation/mode/state-specific error ledger, including ICMP/asynchronous errors on unconnected and connected UDP, and fail-closed profile admission |
 
 Native fixture coverage closes only the bounded questions recorded in its
 matrix. Gates involving production access authority, synchronization, translated
@@ -755,9 +807,9 @@ mechanism. These are **candidate slices**, not approved implementation tasks.
 | --- | --- | --- | --- |
 | N1: occurrence foundation, tiny startup client | WSAStartup/WSACleanup, WSA error APIs, explicit profile/provider admission; NET-D03 and RTP ownership | Balance/count/isolation, negotiation output, thread error preservation/alias profile, final cleanup | General provider catalogue, legacy versions |
 | N2: owned socket lifecycle | socket/selected WSASocketW, FIONBIO, selected options, closesocket; IO-I14/15 and policy grants | Acquisition/publication failures, fd/socket reuse, nonconsuming errors, exact-once cleanup | Dup/import, positive linger |
-| N3: TCP client with bounded readiness | Nonblocking connect/send/recv, select poll, shutdown(SD_SEND) and endpoint queries; NET-D06/08 | Pending/success/refusal + SO_ERROR consumption, short progress/EOF, MEM original bindings, no replay | Other shutdown directions, indefinite waits, OOB, scatter/gather |
-| N4: TCP loopback server | bind/listen/accept, accepted mode/options and reference publication; NET-D02/09 | Pending accept, endpoint relations, independent accepted connection, unpublished cleanup and retired target | Registration inheritance until event APIs; wildcard/external policy extensions |
-| N5: UDP consumer | Bound/unbound unconnected ordinary datagrams, sendto/recvfrom; NET-I13 | Zero messages, truncation, source publication and atomic submission | Connected filtering/destination override/errors, shutdown, broadcast/multicast, ancillary data |
+| N3: translated loopback TCP echo client | Nonblocking connect/send/recv, select poll, shutdown(SD_SEND) and endpoint queries; NET-D06/08 | Pending/success/refusal + SO_ERROR consumption, short progress/EOF, MEM original bindings, no replay | Other shutdown directions, indefinite waits, OOB, scatter/gather |
+| N4: translated loopback TCP echo server | bind/listen/accept, accepted mode/options and reference publication; NET-D02/09 | Pending accept, endpoint relations, independent accepted connection, unpublished cleanup and retired target | Registration inheritance until event APIs; wildcard/external policy extensions |
+| N5: translated UDP request/reply client | Bound/unbound unconnected ordinary datagrams, sendto/recvfrom; NET-I13 and the selected NET-V14 error profile | Zero messages, truncation, source publication, atomic submission and required asynchronous-error behavior | Connected filtering/destination override, broader ICMP/error policy, shutdown, broadcast/multicast, ancillary data |
 | N6: synchronous blocking extension | Selected positive-time waits/timeout options and blocking transfer semantics; NET-V05/06, EXEC/CONC | Deadline/interruption/partial effect, host retirement, no broad registry/process lock across waits, reviewed MEM/EXEC lifetime capability, repeated native/translated tests | Universal worker pool or async engine |
 | N7: resolver and IPv6 consumers | Owned address graphs/free and explicit host resolver policy; separately qualified IPv6 ABI/options | Controlled localhost, allocation failure/free/retirement, address scope/byte order/dual-stack policy | General DNS service, legacy resolver reuse, public Internet-dependent tests |
 | N8: retained operation consumer | Named WSASend/Recv profile and notification carrier, IO.1b+MEM+EXEC+CONC gates | Immediate vs pending notification, read/write cancellation races, buffer last use, cutoff and native settlement | Full IOCP/APC ecosystem, registered I/O |

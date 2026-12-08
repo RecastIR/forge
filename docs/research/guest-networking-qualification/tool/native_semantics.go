@@ -333,7 +333,8 @@ func validateConnect(f *nativeFacts, platform string, schema int) {
 			"bound nonlistener connection was incorrectly admitted")
 		f.check(probeReady.count > 0 && !probeReady.read, "failed connect lacks bounded error readiness")
 		if windows {
-			f.check(probeReady.exception, "Winsock failed connect lost exception readiness")
+			f.check(probeReady.exception && !probeReady.write,
+				"Winsock failed connect did not return exception-only readiness")
 		}
 		f.check(probeError == errors.refused || (probeStartError == errors.refused && probeError == 0),
 			"readiness was mistaken for successful connection or its terminal error was lost")
@@ -375,7 +376,12 @@ func validateRetainedPortRefusal(f *nativeFacts) {
 	connectError := f.integer("failure_so_error")
 	f.check(connectError == 61 || (startError == 61 && connectError == 0),
 		"retained-port refusal lost its terminal connection error")
-	f.errorIs("failed_getpeername", 57)
+	// XNU tests both closed directions before its merely-unconnected branch.
+	// Deferred TCP close can expose either phase after the independently proven
+	// refusal. SO_ERROR consumption does not reopen the closed directions.
+	peerResult, peerError := f.call("failed_getpeername")
+	f.check(peerResult == -1 && (peerError == 22 || peerError == 57),
+		"retained-port peer query lacks an admitted post-refusal phase")
 	f.callIs("control_send", 1)
 	f.callIs("anchor_receive", 1)
 	f.exact("anchor_byte", 'A')
@@ -691,9 +697,9 @@ func nativeControls(raw []byte, profile string) ([]controlResult, error) {
 	if err := decodeExact(bytes.SplitN(raw, []byte{'\n'}, 2)[0], &first); err != nil {
 		return nil, err
 	}
-	connectField, errorField := "refused_connect_return", "failure_so_error"
+	connectField, errorField, failureWriteField := "refused_connect_return", "failure_so_error", "failure_ready_write"
 	if first.Schema == 2 {
-		connectField, errorField = "nonlistener_connect_return", "nonlistener_so_error"
+		connectField, errorField, failureWriteField = "nonlistener_connect_return", "nonlistener_so_error", "nonlistener_ready_write"
 	}
 	windows := profile == "windows-release"
 	choose := func(w, h string) string {
@@ -727,6 +733,7 @@ func nativeControls(raw []byte, profile string) ([]controlResult, error) {
 		changes = append(changes, change{"NET-N15-invalid-flags-as-observation", "NET-W09", "terminal_flags_valid", true})
 		changes = append(changes, change{"NET-N17-invalid-Boolean-option-width", "NET-W02", "accepted_nodelay_query_returned_length", int64(2)})
 		changes = append(changes, change{"NET-N18-Boolean-option-raw-decoded-mismatch", "NET-W02", "accepted_nodelay_query_storage_hex", "00000000"})
+		changes = append(changes, change{"NET-N26-failed-Winsock-connect-write-readiness", "NET-W04", failureWriteField, true})
 	} else {
 		changes = append(changes, change{"NET-N13-reused-descriptor-reassociation", "NET-H06", "replacement_identity", "99999999"})
 	}
@@ -738,7 +745,8 @@ func nativeControls(raw []byte, profile string) ([]controlResult, error) {
 				change{"NET-N21-retained-port-failure-as-success", "NET-H02b", "refused_connect_return", int64(0)},
 				change{"NET-N22-retained-anchor-reassociation", "NET-H02b", "anchor", "INVALID"},
 				change{"NET-N23-Darwin-enabled-option-cleared", "NET-H07", "nodelay_enabled", int64(0)},
-				change{"NET-N24-retained-port-reassociation", "NET-H02b", "anchor_local_port", int64(0)})
+				change{"NET-N24-retained-port-reassociation", "NET-H02b", "anchor_local_port", int64(0)},
+				change{"NET-N27-unrelated-refusal-peer-error", "NET-H02b", "failed_getpeername_error", int64(9)})
 		}
 	}
 	var results []controlResult
@@ -799,6 +807,25 @@ func nativeControls(raw []byte, profile string) ([]controlResult, error) {
 		return nil, fmt.Errorf("valid stream segmentation rejected: %w", err)
 	}
 	results = append(results, controlResult{Name: "NET-P02-valid-stream-segmentation", Result: "accepted", Reason: "progress and payload preserved"})
+	if first.Schema == 2 && (profile == "darwin-release" || profile == "darwin-asan") {
+		positive, err = changeNative(raw, "NET-H02b", func(values map[string]json.RawMessage) {
+			var observed int64
+			_ = json.Unmarshal(values["failed_getpeername_error"], &observed)
+			alternative := int64(57)
+			if observed == 57 {
+				alternative = 22
+			}
+			encoded, _ := json.Marshal(alternative)
+			values["failed_getpeername_error"] = encoded
+		})
+		if err != nil {
+			return nil, err
+		}
+		if _, err := validateNative(positive, profile, true); err != nil {
+			return nil, fmt.Errorf("source-backed post-refusal phase variation rejected: %w", err)
+		}
+		results = append(results, controlResult{Name: "NET-P03-refusal-peer-query-phase-variation", Result: "accepted", Reason: "source-backed EINVAL/ENOTCONN phases preserve independent refusal proof; not native execution evidence"})
+	}
 	return results, nil
 }
 

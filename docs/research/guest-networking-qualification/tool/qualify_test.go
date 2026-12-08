@@ -437,3 +437,62 @@ func TestHistoricalDarwinSemanticFailure(t *testing.T) {
 		t.Fatalf("historical later row omitted: %v", e)
 	}
 }
+
+func TestSecondHistoricalDarwinSemanticFailure(t *testing.T) {
+	receiptBytes, e := os.ReadFile("../evidence/darwin-release-1bb869a-failed/receipt.json")
+	if e != nil {
+		t.Fatal(e)
+	}
+	var r receipt
+	if e = decodeExact(receiptBytes, &r); e != nil {
+		t.Fatal(e)
+	}
+	raw := []byte(r.Commands[len(r.Commands)-1].Stdout)
+	if count, e := validateSecondDarwinSemanticFailure(r, raw); e != nil || count != 11 {
+		t.Fatalf("historical eleven-row failed characterization: n=%d err=%v", count, e)
+	}
+	if r.Outcome != "failed" || string(r.Observations) != "null" {
+		t.Fatal("historical replay promoted original outcome")
+	}
+	for _, field := range []string{"outcome", "reason", "source"} {
+		var changed receipt
+		if e = decodeExact(receiptBytes, &changed); e != nil {
+			t.Fatal(e)
+		}
+		switch field {
+		case "outcome":
+			changed.Outcome = "passed"
+		case "reason":
+			changed.Failure = "different original failure"
+		case "source":
+			changed.Sources[scopeRoot+"/tool/native_semantics.go"] = strings.Repeat("0", 64)
+		}
+		if _, e := validateSecondDarwinSemanticFailure(changed, raw); e == nil {
+			t.Errorf("accepted changed second historical %s", field)
+		}
+	}
+	for _, scenario := range []string{"NET-H02b", "NET-H08"} {
+		changed, e := changeNative(raw, scenario, func(values map[string]json.RawMessage) {
+			if scenario == "NET-H02b" {
+				values["failed_getpeername_error"] = json.RawMessage("57")
+			} else {
+				values["send_total"] = json.RawMessage("0")
+			}
+		})
+		if e != nil {
+			t.Fatal(e)
+		}
+		expectedReason := scenario
+		if scenario == "NET-H02b" {
+			expectedReason = "original peer-error rejection"
+		}
+		if _, e = validateSecondDarwinSemanticFailure(r, changed); e == nil || !strings.Contains(e.Error(), expectedReason) {
+			t.Errorf("second historical raw mutation %s: %v", scenario, e)
+		}
+	}
+	lines := bytes.Split(raw[:len(raw)-1], []byte{'\n'})
+	short := append(bytes.Join(lines[:len(lines)-1], []byte{'\n'}), '\n')
+	if _, e := validateSecondDarwinSemanticFailure(r, short); e == nil || !strings.Contains(e.Error(), "inventory") {
+		t.Fatalf("second historical later row omitted: %v", e)
+	}
+}

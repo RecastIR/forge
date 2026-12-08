@@ -36,7 +36,7 @@ it. Unexpected results report all these fields in the failure diagnostic.
 This corrects the first Windows producer's four-byte-only assumption without
 weakening the Boolean default, inheritance or enabled-value predicates.
 The [pinned Wine test matrix](upstream-sources.md) informed the experiment;
-new native captures determine its actual returned widths.
+the qualified Windows capture below now records its actual returned widths.
 
 No public network service or DNS resolver is involved. Every endpoint binds to
 IPv4 loopback with port zero, and `getsockname` supplies the assigned port. A
@@ -204,6 +204,96 @@ while applying the reviewed characterization predicates to every recorded row.
 Neither the new predicates nor the proposed additional experiment convert the
 original receipt into a successful native profile.
 
+### Retained second Darwin semantic failure
+
+The [second Darwin release receipt](evidence/darwin-release-1bb869a-failed/receipt.json),
+`darwin-release-1bb869aef76e-run48092052839-attempt1`, records producer
+`1bb869aef76ee64ef7f4260243d65ec5bba1a964`. Native execution returned zero and
+emitted all eleven schema-2 rows. The original validator rejected `NET-H02b`
+because it required getpeername to report ENOTCONN (57), while the actual
+post-refusal result was `-1/EINVAL (22)`. The receipt remains a semantic failure.
+
+The other H02b observations establish the targeted behavior independently:
+the accepted connection retained its original listener port, closing the
+listener succeeded, the competing ordinary bind reported EADDRINUSE (48), and
+the fresh connection began with EINPROGRESS (36). Select returned one write
+membership without exception readiness; SO_ERROR reported ECONNREFUSED (61).
+The original control connection still transferred `A`. The failed peer query
+is not the sole evidence of refusal. `NET-H02` separately retained the pending
+nonlistener result: no readiness, SO_ERROR zero and getpeername ENOTCONN (57).
+Independent per-row replay found no other predicate mismatch in the capture.
+
+The [pinned XNU sources](upstream-sources.md) explain the phase distinction.
+getpeername checks whether both directions are closed before its ordinary
+unconnected-state check, returning EINVAL for the former and ENOTCONN for the
+latter. TCP refusal records ECONNREFUSED and enters transport disconnection;
+consuming SO_ERROR does not reopen the directions. The revised selected H02b
+predicate admits a failed query with EINVAL or ENOTCONN only alongside the
+independent retained-port, readiness, ECONNREFUSED and control-transfer proof.
+H02's pending case retains its strict ENOTCONN predicate. The native specimen
+and its observations are unchanged.
+
+XNU has deferred TCP-close paths, so the interval between recorded refusal and
+settlement of closed-direction flags can expose either peer-query phase. The
+retained receipt observed EINVAL (22); the ENOTCONN (57) alternative is
+source-backed characterization, not an additional native observation. A positive
+control varies only that error while preserving all independent refusal facts;
+a negative control substitutes unrelated EBADF (9). This admits the named
+phase variability without treating every error as compatible. Native descriptor
+ownership survives these transport-state changes until its owner closes it.
+
+Historical validation must retain the exact original rejection and failed
+outcome, validate all eleven rows under the reviewed characterization, and
+independently reproduce the old expected-ENOTCONN predicate. A subsequent
+successful capture is required for the current complete Darwin profile gate;
+the historical correction does not turn this failed receipt into a pass.
+Changing that historical receipt's peer error to 57 still invalidates its
+recorded failure, because the original rejecting predicate would then pass,
+even though 57 is an admitted alternative for a new current-profile observation.
+
+### Qualified Windows schema-2 observations
+
+The [Windows schema-2 receipt](evidence/windows-1bb869a/receipt.json),
+`windows-release-1bb869aef76e-run48092052698-attempt1`, records producer
+`1bb869aef76ee64ef7f4260243d65ec5bba1a964`, successful execution and semantic
+qualification of all eleven rows. The following are observations of that
+selected native Windows x64 profile. They do not establish translated Forge
+behavior or qualify a different Winsock provider.
+
+| Case | Retained native result | Architectural implication and limit |
+| --- | --- | --- |
+| W01 initialization and errors | Both startup calls returned zero; the first recorded version/highest fields were `0x0202`. Nonfinal cleanup left SO_TYPE usable; final cleanup followed by reinitialization left the old socket invalid. WSA and Win32 setters affected the other API's read while parent and child values remained independent. | Occurrence startup accounting, thread-facing error policy and socket retirement have distinct scopes. This cleanup case contained no pending operation. |
+| W02 accepted state | Accepted TCP_NODELAY was one. The query offered four bytes, returned one, and retained storage `01a5a5a5`. An empty receive on the accepted socket returned `-1/WSAEWOULDBLOCK (10035)` after its listener had been made nonblocking. Local/peer ports matched their original listener/client relationships. | Selected mode/option inheritance is observed. The three bytes outside the returned extent are not a returned integer payload; notification inheritance is untested. |
+| W03 stream progress and EOF | Send returned five; receives returned `[2,3]` with payload `abcde`. Write shutdown succeeded, the next positive-length receive returned zero, and a subsequent zero-length receive at EOF also returned zero. Zero-length send returned zero. | Preserve stream progress and distinguish EOF using the operation/state contract. This does not settle zero-length receive behavior in other states or demonstrate a short native send. |
+| W04 connection completion | Both connect initiations returned `-1/10035`. Success produced write-only readiness, SO_ERROR zero and the expected peer. The retained nonlistener produced exception-only readiness, SO_ERROR `10061` and getpeername `-1/10057`. | Pending initiation, successful establishment and refusal require separate observations. The Windows failure mask differs from ordinary native write/error readiness. Recorded timevals were unchanged; they are not elapsed-time measurements. |
+| W05 readiness invalidation | After reading the one available `R`, the next receive returned `-1/10035` and left its destination unchanged; zero-time select returned zero with empty sets. | Readiness is consumed by intervening work and cannot reserve a successful subsequent receive. The schedule is sequential, not a synchronization test. |
+| W06 datagrams | A zero-length datagram returned zero with the correct sender port and source length 16. Receiving `ABCDEFGH` into three bytes returned `-1/WSAEMSGSIZE (10040)` while publishing `ABC` and the sender port. The remainder was absent; `PQ` could then be peeked and consumed intact. | Failure can coexist with committed receive effects. A zero UDP result is a message, not stream EOF. Connected UDP, UDP shutdown and general datagram submission failures remain outside this case. |
+| W07 duplicate and shutdown | Same-process WSADuplicateSocketW/WSASocketW succeeded. Closing the original returned zero; its duplicate still sent `D`. SD_SEND caused peer EOF while reverse `B` transfer remained usable; closing the duplicate returned zero. | Reference removal, transport half-close and connection lifetime differ. This does not qualify cross-process duplication, shared event registrations, positive-linger close failure or the wire effects of the final close. |
+| W08 options and binds | TCP_NODELAY default/enabled and SO_KEEPALIVE default queries returned one byte from four offered, with `00a5a5a5` or `01a5a5a5` raw storage. Ordinary conflicting bind returned `10048`; two SO_REUSEADDR binds succeeded; exclusive use rejected a competing reuse bind with `10013`. Stream/UDP mismatch returned `10043`. | Decode the returned extent and preserve operation-specific errors. The bind observations describe the controlled loopback actors; they do not promise host-wide isolation or general wildcard/address-reuse equivalence. |
+| W08b backpressure | Thirty-four 65,536-byte sends succeeded before `-1/10035`; total reported progress and subsequent peer receive total were both 2,228,224 bytes. Every received byte matched; no short send was observed. Both socket buffer queries reported 4,096. | Buffer option values do not supply a hard upper bound on aggregate reported send progress. Preserve actual positive counts; this case makes no throughput or Windows short-send claim. |
+| W09 cancellation | Empty WSARecv returned `WSA_IO_PENDING (997)` with an unsignaled event. Targeted CancelIoEx succeeded; the event signaled; WSAGetOverlappedResult returned false with `995`. The byte-count storage changed to zero, while flag storage retained its sentinel. Both outputs remained marked invalid; the receive buffer was unchanged and a later `C` transfer succeeded. | Terminal cancellation, output validity and continued socket usability are separate facts. A written zero in an invalid output is not an established transfer count. Pending writes, cancellation races and close/process-driven cancellation remain gated. |
+
+The creation observations distinguish APIs and flags. `socket` admitted the
+four tested IPv4 combinations: stream with protocol zero or TCP, and datagram
+with protocol zero or UDP. WSASocketW with zero flags was tested with explicit
+TCP and UDP; ordinary fixtures used WSA_FLAG_OVERLAPPED with explicit transport
+protocols. This is not native qualification of every Cartesian combination of
+API, zero/explicit protocol and creation flags.
+
+The raw three-byte `a5` suffixes above happened to remain unchanged in this
+capture. The predicates do not require that suffix for a one-byte result: those
+bytes lie outside the returned extent. Conversely, W09's changed byte-count
+storage is retained as a raw effect even though the failed result does not
+authorize interpreting it as a valid count.
+
+After this capture, the selected Windows refusal predicate was strengthened
+to require exception readiness without write readiness. A focused corruption
+control changes the recorded write flag to true. The original receipt already
+has the required exception-only result; stronger historical revalidation does
+not change its producer, native bytes or outcome and requires no native recapture.
+This mask rule applies to the controlled failed-connect case, not every socket
+state or a socket with independently pending out-of-band data.
+
 ## Controls and scope limits
 
 Native controls cover live-identity aliasing, reused-descriptor reassociation,
@@ -214,14 +304,17 @@ ABI, payload corruption with preserved counters, premature successful
 overlapped completion, and invalid failed-query outputs promoted into valid
 byte-count/flag observations. Additional controls reject an invented readiness
 count, an unadmitted Windows Boolean result width, and raw/decoded option
-disagreement. Positive controls change ports/identities coherently and
-change valid stream segmentation. Their intended semantic rejection reasons are
+disagreement. The selected Windows refusal control rejects invented write
+readiness alongside its failure exception. Positive controls change ports and
+identities coherently and change valid stream segmentation. Their intended semantic rejection reasons are
 retained by the qualification driver. Receipt/provenance and full-envelope
 controls are separate layers.
 Schema-2 controls also reject a connection-state tag unsupported by its native
 observations. The Darwin retained-port controls reject lost bind exclusion,
 invented connection success, reassociation of the retained anchor, and a cleared
-enabled-option flag.
+enabled-option flag. They also reject an unrelated post-refusal peer-query
+error while accepting the source-backed EINVAL/ENOTCONN phase variation only
+with the complete independent refusal proof intact.
 
 This is a bounded reference campaign, not exhaustive Winsock conformance. It
 does not qualify IPv6, DNS, raw/multicast/OOB traffic, imported sockets, connected

@@ -43,10 +43,13 @@ NET-W01 in the retained [first Windows receipt][first-windows-receipt] observes
 both setter directions affecting the other API's value while parent/child
 threads preserve independent values. That receipt failed during a later
 scenario: its completed NET-ABI/NET-W01 prefix is the scope of this observation,
-not a successful whole-profile capture. Shared underlying storage in that
-selected Windows profile still needs different typed error policies and must
-never alias CRT/native errno by accident. Broader provider/version applicability
-and translated occurrence/thread behavior remain consumer qualification gates.
+not a successful whole-profile capture. The registered [schema-2 Windows
+release capture][windows-qualified-receipt] repeats those observations in its
+qualified eleven-row inventory and confirms the tested startup/cleanup sequence;
+§11 records the bounded findings. Shared underlying storage in that selected
+Windows profile still needs different typed error policies and must never alias
+CRT/native errno by accident. Broader provider/version applicability and
+translated occurrence/thread behavior remain consumer qualification gates.
 
 **Admission recommendation.** First implement exact MAKEWORD(2,2) startup,
 balanced repeated startup/cleanup, initialized/uninitialized calls and
@@ -59,9 +62,11 @@ silently drops the caller's requested contract.
 ## 2. Candidate API boundary
 
 The candidate ordinary transport tuples are `(AF_INET, SOCK_STREAM, 0|IPPROTO_TCP)`
-and `(AF_INET, SOCK_DGRAM, 0|IPPROTO_UDP)`. Native Windows reference must establish
-the exact selected combinations; mismatched protocols and other families/types
-remain separate negative cases. `socket` and `WSASocketW` differ:
+and `(AF_INET, SOCK_DGRAM, 0|IPPROTO_UDP)`. Qualified NET-W08 admits those four
+socket combinations and rejects its selected stream/UDP mismatch in the
+captured Windows profile; other protocols and families/types remain separate
+negative cases. [Windows receipt][windows-qualified-receipt]
+`socket` and `WSASocketW` differ:
 the former defaults to overlapped capability, while the latter needs
 WSA_FLAG_OVERLAPPED explicitly. The attribute may be preserved even when no
 overlapped operation is admitted. An initial WSASocketW consumer can restrict
@@ -150,11 +155,26 @@ Do not return the copied count as Winsock success, retain a fictitious remaining
 message, or retry the receive. Datagram send too large is a failure without a
 partial successful message. [W14][W14], [W13][W13], [H03][H03]
 
-Connected UDP ICMP-error behavior, receive filtering, destination overrides,
-disconnect/reconnect, broadcast and shutdown need explicit native observations.
-WSAECONNRESET after an unreachable UDP destination is not TCP stream reset.
-UDP receive-shutdown may continue accepting/queuing datagrams at the transport
-layer while disallowing later guest receives. [W14][W14], [W15][W15]
+UDP ICMP/asynchronous-error behavior needs qualification for **both unconnected
+and connected sockets**. Microsoft's recvfrom contract associates UDP
+WSAECONNRESET with an ICMP Port Unreachable caused by a previous send; it does
+not require that the socket was connected. The sendto contract also documents
+this prior-datagram error while describing sendto's ordinary connectionless
+use. A failed later receive or send can therefore report an earlier datagram's
+external outcome. It must not be treated as TCP stream reset, evidence that the
+current datagram was sent, or permission to replay an earlier successful send.
+[W13][W13], [W14][W14]
+
+The proposed first UDP consumer is consequently a bounded controlled-peer
+exchange, not a claim of general Windows/Darwin asynchronous-error fidelity.
+Before broader admission, qualify which later API reports the error, socket
+pending-error consumption/readiness, mode/provider differences and post-error
+usability. An unexpected native result remains a diagnostic or compatibility
+failure, never silently discarded or converted into success. Connected receive
+filtering, destination overrides, disconnect/reconnect, broadcast and shutdown
+remain additional gates. UDP receive-shutdown may continue accepting/queuing
+datagrams at the transport layer while disallowing later guest receives.
+[W14][W14], [W15][W15]
 
 ### Closure, sharing and duplication
 
@@ -241,14 +261,55 @@ the experiment; it is not a requirement for native refusal timing.
 
 Darwin asynchronous-refusal observation remains a separate qualification gate.
 Do not close a reserved endpoint and race an unrelated actor to its now-free
-port. A candidate future fixture can keep an established accepted connection
-and its peer alive while removing only its listener: the port remains owned,
-while another client's tuple does not match that established connection.
+port. The schema-2 NET-H02b specimen keeps an established accepted connection
+and its peer alive while removing only its listener, verifies an ordinary
+competing bind fails, and attempts a new connection to the held local port.
 [X07][X07] supports this distinction between connection lookup and local bind
-ownership, but this fixture remains unobserved and must verify its own port
-reservation and bounded outcome. Connecting to port zero is not a substitute:
+ownership. The [second Darwin release receipt][second-darwin-receipt] records
+ordinary competing bind/EADDRINUSE (48), nonblocking connect/EINPROGRESS (36),
+write readiness, SO_ERROR/ECONNREFUSED (61), and successful traffic on the
+retained original connection. Its peer query returns EINVAL (22); the capture
+remains failed at semantic qualification because its producer expected ENOTCONN
+(57). This is an actual bounded refusal observation in a failed capture, not a
+successful native-profile receipt. Connecting to port zero is not a substitute:
 the inspected native path rejects it as EADDRNOTAVAIL before a deferred
 transport refusal.
+
+### Peer-query errors depend on connection state
+
+Darwin getpeername/EINVAL after that refusal is explained by the inspected
+state ordering. A SYN_SENT reset calls `tcp_drop(ECONNREFUSED)` [X06][X06];
+`tcp_drop` stores the error and calls `tcp_close`, which on completed cleanup
+calls `soisdisconnected` [X08][X08]. That function sets both receive/send-closed
+flags [X09][X09]. The getpeername syscall checks those flags first and returns
+EINVAL; only afterward does it test an otherwise unconnected socket and
+return ENOTCONN [X02][X02]. The protocol peer-address helper is not needed to
+explain this earlier rejection. SO_ERROR consumption clears the pending error
+without restoring the connection/direction state [X10][X10]. Apple's manual
+documents EINVAL for a shut-down socket and ENOTCONN for an unconnected one.
+[H08][H08]
+
+The pending NET-H02 predicate therefore still requires ENOTCONN (57). For
+NET-H02b, the revised predicate first requires independent refusal evidence:
+the retained endpoint/bind exclusion, the selected readiness result, native
+ECONNREFUSED and preserved control connection. Only after those conditions are
+established may a failed peer query report EINVAL (22) or ENOTCONN (57). The
+source permits deferred close cleanup while native output remains in progress,
+so forcing one cleanup phase would constrain native scheduling. The actual
+retained H02b result is 22; the 57 alternative is source-supported and has not
+been observed in that scenario. Other errors and a successful peer query remain
+rejected. Neither allowed peer-query error independently proves refusal, and
+neither may turn the pending H02 tuple into success or terminal failure.
+
+This revised acceptance does not rewrite the second receipt's historical
+failure: its original predicate required 57 and rejected the recorded 22.
+Substituting 57 into that failed receipt would remove the recorded failure
+condition and must fail historical validation, even though a later producer's
+refusal predicate can admit both native cleanup phases. Never infer bad guest
+arguments from EINVAL alone. Windows NET-W04 reports WSAENOTCONN after its
+refused attempt, so translating every native EINVAL into WSAEINVAL would lose
+this state-dependent compatibility boundary.
+[Windows receipt][windows-qualified-receipt]
 
 ### select layout and result policy
 
@@ -359,6 +420,14 @@ profile. Other integer options retain their own four-byte contract. The first
 failed Windows capture did not record the offending option or returned extent,
 so it cannot independently establish either Boolean width.
 
+The [qualified schema-2 Windows receipt][windows-qualified-receipt] now observes
+one returned byte from each four-byte offered TCP_NODELAY query (default,
+enabled and accepted socket) and the default SO_KEEPALIVE query. The other
+three bytes retain their `a5` sentinels in these observations. These exact
+option/profile results independently support the distinction; they do not
+retroactively identify the first producer's failing query or justify treating
+every Winsock Boolean option as a one-byte output.
+
 Darwin has a different Boolean-representation issue. Pinned [X04][X04] returns
 `t_flags & TF_NODELAY`, and [X05][X05] defines that internal flag as `0x00004`.
 Consequently an enabled native TCP_NODELAY can be the integer 4; a decoder that
@@ -398,9 +467,11 @@ inputs are invalid.
 | Closed admission or process/thread retirement | EXEC-controlled terminal result / rejected operation admission | Not WSAEWOULDBLOCK; no guest publication after cutoff |
 | Nonblocking transfer/empty accept would wait | WSAEWOULDBLOCK | Actual no-progress result, not admitted asynchronous completion |
 | Native connect EINPROGRESS / repeated pending EALREADY | Initial guest WSAEWOULDBLOCK / qualified repeat WSAEALREADY | Same operation context; EINPROGRESS is not WSAEINPROGRESS simply by name |
+| Native getpeername after pending/refused TCP connect | Qualified Windows WSAENOTCONN policy for the selected unconnected/failed guest state | Darwin pending case requires ENOTCONN; independently proven refusal permits shutdown-state EINVAL or deferred-cleanup ENOTCONN. Only EINVAL is observed in retained H02b. Retain operation, validated arguments, attempt state and original SO_ERROR instead of global EINVAL-to-WSAEINVAL translation |
 | Blocking receive timeout represented natively as EAGAIN | Qualified WSAETIMEDOUT | Same native number can mean ordinary would-block in nonblocking mode |
 | Host EINTR | Retry only according to call progress, deadline and retirement policy | A host signal is not automatically a guest cancellation; never replay committed bytes |
 | Connection refused/reset/abort; broken pipe | API/state-specific WSAECONNREFUSED, WSAECONNRESET, WSAECONNABORTED, WSAESHUTDOWN or WSAENOTCONN | TCP versus UDP and local shutdown versus remote failure affect interpretation |
+| Prior UDP datagram's ICMP/asynchronous error | Qualified operation/provider-specific reporting, including documented WSAECONNRESET on recvfrom/sendto | Applies to unconnected and connected UDP; current call, earlier committed datagram, error consumption and post-error usability remain distinct |
 | Datagram truncation | SOCKET_ERROR/WSAEMSGSIZE with the qualified copied-prefix effect | Native copied count can coexist with guest failure; message was consumed |
 | Bind collision / host-access denial | Qualified WSAEADDRINUSE / WSAEACCES policy | Preserve native diagnostics and host-policy rejection as distinct causes |
 | Resource exhaustion | API-specific WSAEMFILE / WSAENOBUFS / memory error | Guest quotas, host descriptor limits and buffer allocation failures are not identical |
@@ -518,7 +589,12 @@ The representative NET-W09 [specimen](native-scenarios.md) targets one pending
 WSARecv with CancelIoEx, waits for its event, queries the terminal result and
 checks subsequent socket usability. It retains failed-query output storage as
 raw observations, without treating it as a valid transferred-byte count.
-Only a ledger-qualified native receipt establishes that scenario's outcome.
+The [qualified schema-2 Windows receipt][windows-qualified-receipt] establishes
+pending submission, targeted cancellation, terminal event/error and subsequent
+socket usability for this one case. The failed result query sets its byte-count
+storage to zero and leaves flag storage unchanged, while neither output is
+valid; zero storage is not evidence of a successful zero-byte transfer. §11
+records the exact outcome and its limits.
 The scenario does not qualify retained sends, scatter/gather, IOCP/APC,
 close-driven cancellation, cancellation races or arbitrary providers. Reuse
 IO.1b's lifecycle; add socket state and API policy, not a second asynchronous
@@ -562,6 +638,7 @@ parse must retain its API-specific return distinction. [W38][W38]
 | --- | --- |
 | IPv6/dual stack | Qualified sockaddr_in6/scope handling, family constants, IPV6_V6ONLY default/mutation, wildcard port conflicts and mapped addresses |
 | DNS and hostname identity | Resolver allocation/free, error domains, host configuration presentation, bounded blocking and occurrence retirement |
+| UDP ICMP/asynchronous errors | Unconnected and connected cases; prior-send effect, later reporting API, pending-error/readiness consumption, provider/mode differences and post-error usability |
 | Raw sockets | Explicit embedding privilege/policy, protocol/header contract and native security behavior |
 | Multicast/broadcast | Interface selection, membership ownership, delivery/reuse rules and separate host permission |
 | OOB/ancillary data | Protocol-specific readiness, flags, control-buffer layouts and truncation |
@@ -592,13 +669,50 @@ change. This supports ordinary static ABI conversion helpers and concrete
 resource-family composition; it does not require speculative guest plugins,
 mandatory virtual dispatch or one universal socket interface.
 
+## 11. Retained Windows reference findings
+
+The registered receipt
+`windows-release-1bb869aef76e-run48092052698-attempt1`, producer
+`1bb869aef76ee64ef7f4260243d65ec5bba1a964`, records a passed schema-2 inventory
+of eleven rows on Windows x64. Its host identity is Windows NT 10.0.20348.0;
+the recorded compiler is MSVC 19.44.35230 and instrumentation is none.
+These are native reference observations for the bounded specimen, not
+production Forge tests, a general Windows provider guarantee or a claim about
+pending Darwin captures. Exact commands, SDK/environment, raw bytes and
+normalized observations remain in the [receipt][windows-qualified-receipt]
+and registered qualification records.
+
+| Scenario | Observed result | Architectural limit |
+| --- | --- | --- |
+| NET-W01 startup/cleanup | Two 2.2 startups succeed; one cleanup leaves the socket usable. Final cleanup is followed by WSANOTINITIALISED on close; after startup again, that stale socket reports WSAENOTSOCK. | Establishes this balanced sequence and stale-value outcome; not arbitrary concurrent cleanup, pending-notification suppression or Forge occurrence isolation. |
+| NET-W01 error scope | Win32 SetLastError(5) is read as 5 by WSAGetLastError; WSASetLastError(10035) is read as 10035 by GetLastError. Parent and child retain their separately set values across the handshake. | Confirms cross-API aliasing and native thread isolation in this profile; typed error policies and translated thread/occurrence ownership remain separate obligations. |
+| NET-W02 accepted state | Accepted socket has its own native identity and correct peer/local endpoint relationships; its empty receive reports WSAEWOULDBLOCK after nonblocking listener acceptance. TCP_NODELAY is enabled on the accepted socket. | Event/message registration inheritance remains documented but untested by this eventless case. |
+| NET-W03/05 stream and readiness | All five sent bytes are recovered through bounded prefix receives; write shutdown produces EOF. Consuming a readable byte makes the next receive return WSAEWOULDBLOCK and a zero-time select empty. Zero-length receive at already-established EOF returns zero. | Readiness reserves no data. The zero-length-at-EOF result does not settle zero-length receive in other connection states. |
+| NET-W04 connection observation | Success reports write readiness and SO_ERROR zero with the expected peer. The held bound nonlistener attempt reports exception readiness, SO_ERROR WSAECONNREFUSED and getpeername/WSAENOTCONN. | This refusal mechanism is not portable to Darwin's bound-CLOSED endpoint; no writability-only success classifier is established. Duplicate-set cardinality remains gated. |
+| NET-W06 UDP | Empty datagram receives zero with sender output. Eight bytes into a three-byte buffer retain `ABC`, report WSAEMSGSIZE and publish the sender; the remainder is discarded. The next two-byte message remains intact. | Copied prefix plus failure is a committed datagram effect; zero bytes are not EOF. ICMP/asynchronous errors for both unconnected and connected UDP, connected filtering and broader flag cases remain outside this controlled-peer result. |
+| NET-W07 duplication/half-close | Same-process WSADuplicateSocketW/WSASocketW produces a distinct descriptor which sends after the original closes. Send shutdown produces peer EOF while reverse traffic remains usable. | No ordinary HANDLE equivalence, cross-process qualification or shared-notification guarantee follows. |
+| NET-W08 options/binding | Ordinary duplicate bind reports WSAEADDRINUSE; the selected two-reuse bind succeeds; exclusive first bind rejects the competing reuse bind with WSAEACCES. Tested default TCP_NODELAY, keepalive, reuse and broadcast are disabled; receive timeout round-trips 200 ms. | These are bounded loopback actors/configurations. Timeout expiration, wildcard/dual-stack binds, unrelated-actor exclusion and enabled linger remain unqualified. Boolean returned extents are the named one-byte observations in §6. |
+| NET-W09 retained read | WSARecv reports WSA_IO_PENDING with an initially unsignaled event. CancelIoEx succeeds; the event becomes signaled and WSAGetOverlappedResult returns false with operation-aborted (995). Its byte-count storage becomes 0 but is invalid; flags retain their sentinel and are invalid. The receive buffer stays unchanged and a subsequent ordinary transfer succeeds. | Cancellation request, terminal signal, result status, output validity and native ownership are separate. This case does not qualify cancellation races, pending sends, close-driven cancellation, IOCP/APCs or post-cutoff delivery. |
+
+The earlier [Windows failure][first-windows-receipt] remains a failed producer
+capture with its own completed prefix and unresolved offending-query detail.
+The [Darwin semantic failure][first-darwin-receipt] likewise retains its recorded
+stage and raw observations. Neither historical receipt is replaced by this
+Windows success.
+
 [first-windows-receipt]: evidence/windows-f4cfc24-failed/receipt.json
+[windows-qualified-receipt]: evidence/windows-1bb869a/receipt.json
 [first-darwin-receipt]: evidence/darwin-release-f4cfc24-failed/receipt.json
+[second-darwin-receipt]: evidence/darwin-release-1bb869a-failed/receipt.json
 [U04]: https://github.com/wine-mirror/wine/blob/b073859675060c9211fcbccfd90e4e87520dc2c2/dlls/ws2_32/tests/sock.c
 [X04]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/netinet/tcp_usrreq.c
 [X05]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/netinet/tcp_var.h
 [X06]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/netinet/tcp_input.c
 [X07]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/netinet/in_pcb.c
+[X08]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/netinet/tcp_subr.c
+[X09]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/uipc_socket2.c
+[X10]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/uipc_socket.c
+[H08]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/man/man2/getpeername.2
 [W01]: https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/winsock2/nf-winsock2-wsastartup.md
 [W02]: https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/winsock2/nf-winsock2-wsacleanup.md
 [W03]: https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/winsock2/nf-winsock2-wsagetlasterror.md

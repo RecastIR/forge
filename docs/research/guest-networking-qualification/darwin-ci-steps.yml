@@ -1,6 +1,13 @@
-# Temporary recipes; full original ci.yml is pinned in each producer scope.
-# Inserted after native-test preset dev
-      # NET.1 temporary native research: reuse the ordinary allocation.
+# Temporary recipe for the final Darwin producer.
+# Earlier after-build recipes remain at f4cfc249 and 1bb869ae.
+# The complete authoritative ci.yml is pinned in each producer contract.
+
+# Before native-test preset dev: record the existing qualified host, capture, retain.
+      # NET.1 temporary native research: capture before the ordinary build.
+      - name: Validate NET.1 selected native host before capture
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: python3 -B cmake/ci_host.py record
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         if: ${{ !cancelled() }}
         with:
@@ -18,13 +25,6 @@
           cd "$RUNNER_TEMP/net1-source"
           export PATH="/usr/bin:$PATH"
           go -C docs/research/guest-networking-qualification/tool run . capture --profile darwin-release --output "$RUNNER_TEMP/net1-darwin-release"
-      - name: Check NET.1 native specimen formatting
-        if: ${{ !cancelled() }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          formatter="$("$LLVM_CONFIG" --bindir)/clang-format"
-          "$formatter" --dry-run --Werror "$RUNNER_TEMP/net1-source/docs/research/guest-networking-qualification/native.cpp"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -35,8 +35,21 @@
           if-no-files-found: error
           retention-days: 30
 
-# Inserted after native-test preset sanitize
-      # NET.1 temporary native research: reuse the ordinary allocation.
+# After native-test supplies LLVM_CONFIG: explicit standalone specimen formatting.
+      - name: Check NET.1 native specimen formatting
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          formatter="$("$LLVM_CONFIG" --bindir)/clang-format"
+          "$formatter" --dry-run --Werror "$RUNNER_TEMP/net1-source/docs/research/guest-networking-qualification/native.cpp"
+
+# Before native-test preset sanitize: record the existing qualified host, capture, retain.
+      # NET.1 temporary native research: capture before the ordinary build.
+      - name: Validate NET.1 selected native host before capture
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: python3 -B cmake/ci_host.py record
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         if: ${{ !cancelled() }}
         with:
@@ -54,13 +67,6 @@
           cd "$RUNNER_TEMP/net1-source"
           export PATH="/usr/bin:$PATH"
           go -C docs/research/guest-networking-qualification/tool run . capture --profile darwin-asan --output "$RUNNER_TEMP/net1-darwin-asan"
-      - name: Check NET.1 native specimen formatting
-        if: ${{ !cancelled() }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          formatter="$("$LLVM_CONFIG" --bindir)/clang-format"
-          "$formatter" --dry-run --Werror "$RUNNER_TEMP/net1-source/docs/research/guest-networking-qualification/native.cpp"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -70,3 +76,12 @@
             ${{ runner.temp }}/forge-host.json
           if-no-files-found: error
           retention-days: 30
+
+# After native-test supplies LLVM_CONFIG: explicit standalone specimen formatting.
+      - name: Check NET.1 native specimen formatting
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          formatter="$("$LLVM_CONFIG" --bindir)/clang-format"
+          "$formatter" --dry-run --Werror "$RUNNER_TEMP/net1-source/docs/research/guest-networking-qualification/native.cpp"
