@@ -1,5 +1,6 @@
 #pragma once
 
+#include "../platform/darwin/host_memory.h"
 #include "forge/process.h"
 #include "forge/runtime.h"
 
@@ -20,6 +21,16 @@ namespace forge::runtime {
     constexpr uint64_t guestPageSize = FORGE_RT_GUEST_PAGE_SIZE;
     constexpr uint64_t guestPageMask = guestPageSize - 1;
     static_assert(std::has_single_bit(guestPageSize));
+
+    // The Windows x64 allocation granularity: every reservation starts at a multiple of it. It is
+    // a guest policy value that core enforces as data, unrelated to the host page size.
+    constexpr uint64_t guestAllocationGranularity = 65536;
+    static_assert(std::has_single_bit(guestAllocationGranularity));
+
+    // The inclusive Windows x64 user-mode envelope that a reservation must lie in. Registration
+    // keeps its own descriptor admission, and placement search keeps its own ceiling.
+    constexpr uint64_t guestUserFirst = 0x10000;
+    constexpr uint64_t guestUserLast = UINT64_C(0x7ffffffeffff);
 
     // An inclusive range of guest VAs, or of backing-relative bytes where a record says so.
     struct PageInterval {
@@ -44,18 +55,21 @@ namespace forge::runtime {
         CrtStreamStorage,
         ImportAddresses,
         ExternalStorage,
+        // A sparse private anonymous reservation that core places, backs and releases itself.
+        PrivateReservation,
     };
 
     // The party that keeps an allocation's descriptor and lent storage alive until release.
     enum class AllocationOwner : uint8_t {
-        Host,       // An embedding host, through the public registration ABI.
-        Occurrence, // The managed process occurrence, including its Windows state.
-        Heap,       // The instance's heap block table. Allocation policy stays with its caller.
+        Host,         // An embedding host, through the public registration ABI.
+        Occurrence,   // The managed process occurrence, including its Windows state.
+        Heap,         // The instance's heap block table. Allocation policy stays with its caller.
+        AddressSpace, // The address space itself, which owns the reservation's native mapping.
     };
 
     // The one lifecycle operation that removes an allocation. Retiring a quiescent address
     // space also removes every allocation that is still published.
-    enum class ReleaseRule : uint8_t { Detach, Leave, HeapFree, Retirement };
+    enum class ReleaseRule : uint8_t { Detach, Leave, HeapFree, Retirement, Release };
 
     // One entry of the allocation index. It covers the whole image, including holes, or one
     // active stack. Its views refer to no backing, one or several.
@@ -112,6 +126,9 @@ namespace forge::runtime {
         Artifact,   // The linked artifact. Every occurrence of it shares these bytes.
         Occurrence, // The managed process occurrence, including its Windows state.
         Heap,       // The instance's heap block table.
+        // The address space, which owns the native mapping of a private reservation and retires
+        // it after the reservation's records. No other storage is owned by core.
+        AddressSpace,
     };
 
     // One backing record. The address space publishes it with the allocation whose publication
@@ -291,6 +308,15 @@ namespace forge::runtime {
     // a write or probe of those bytes, which lie in the view, realizes through it.
     PageInterval realizedPlacement(const View &view, PageInterval bytes) noexcept;
 
+    // A private anonymous reservation that the caller has already normalized: the caller applies
+    // Windows rounding and flag rules, and core enforces the invariants. A size is a nonzero
+    // multiple of the guest page. An explicit base is a multiple of the allocation granularity.
+    // Without one, core selects the lowest vacant granule inside the user envelope.
+    struct ReservationRequest {
+        std::optional<uint64_t> base;
+        uint64_t size;
+    };
+
     // Stack publication requires a descriptor that passes this check.
     bool validStack(const forge_rt_stack &stack) noexcept;
 
@@ -303,6 +329,9 @@ namespace forge::runtime {
         AddressSpace() = default;
         AddressSpace(const AddressSpace &) = delete;
         AddressSpace &operator=(const AddressSpace &) = delete;
+        // An owner retires the address space explicitly to report a native failure. This only
+        // returns mappings that are still owned.
+        ~AddressSpace();
 
         // Sorted by base and disjoint. A mutation invalidates the view and what it yielded.
         std::span<const Allocation> allocations() const noexcept { return index; }
@@ -401,14 +430,32 @@ namespace forge::runtime {
         // Also publish the active stack. Both allocations are prepared before either appears.
         forge_rt_status publish(const ImagePublication &image, const StackPublication &stack);
 
+        // Reserve a private anonymous range whose every page starts reserved and inaccessible. It
+        // charges no commitment. Records are prepared before one anonymous host mapping covering
+        // the reservation is acquired, and nothing is published unless both succeed. Invalid
+        // geometry, a conflicting explicit base, no vacant range, an unusable host page size,
+        // record or identity exhaustion and a refused mapping each leave every record, identity,
+        // account and owned mapping unchanged. Record growth may throw, as for publish.
+        forge_rt_status reserve(const ReservationRequest &request, uint64_t &outBase);
+        // Release the whole reservation that starts at base. The records leave before the
+        // mapping is returned to the host. If the host refuses the mapping, the reservation stays
+        // released, its range is abandoned and never reused, and the result is an internal error.
+        forge_rt_status releaseReservation(uint64_t base) noexcept;
+
+        // The host bytes of every native mapping that the address space owns, padding included.
+        // It is derived from the owners, not a guest quantity and not resident memory.
+        uint64_t mappedExtent() const noexcept;
+
         // Detach or free the allocation this descriptor published. A record made for another
         // operation stays in place. Removal never resets a claim and never allocates.
         bool release(const forge_rt_image &image, ReleaseRule rule) noexcept;
         // Remove the stack published for this thread's activation, before its storage expires.
         bool releaseStack(const Thread &thread) noexcept;
         // Remove every record of a quiescent address space while the descriptors, stacks, claim
-        // words and bytes they borrow are still alive. Identities are not reissued.
-        void retire() noexcept;
+        // words and bytes they borrow are still alive, then return every owned native mapping.
+        // Identities are not reissued. A mapping the host refuses to unmap is abandoned and the
+        // result is an internal error. A repeated call finds nothing left to retire.
+        [[nodiscard]] forge_rt_status retire() noexcept;
 
       private:
         // Defined once, in tests/support/address_space_test_access.h, for identity exhaustion,
@@ -424,6 +471,14 @@ namespace forge::runtime {
         void insertRealized(RealizedRange range) noexcept;
         void insertOmitted(OmittedRealization pages) noexcept;
         void remove(std::vector<Allocation>::const_iterator allocation) noexcept;
+        void publishReservation(uint64_t base, uint64_t size, uint64_t alignment,
+                                darwin::AnonymousMapping &&mapping) noexcept;
+
+        // The owner of one reservation's mapping, named by its backing identity.
+        struct OwnedMapping {
+            BackingId backing;
+            darwin::AnonymousMapping mapping;
+        };
 
         std::vector<Allocation> index;
         std::vector<Backing> backingRecords;
@@ -431,6 +486,8 @@ namespace forge::runtime {
         std::vector<PageRun> runRecords;
         std::vector<RealizedRange> realized;
         std::vector<OmittedRealization> omitted;
+        // Sorted by backing identity. Each entry's backing record names its canonical bytes.
+        std::vector<OwnedMapping> mappings;
         uint64_t lastIdentity = 0;
         uint64_t lastBacking = 0;
         uint64_t committedBytes = 0;

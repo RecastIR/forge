@@ -279,6 +279,8 @@ forge_rt_process_allow_host_output_signals(forge_rt_process *process) FORGE_PROC
 forge_rt_status forge_rt_process_run(forge_rt_process *process, const forge_rt_entry_inputs *inputs,
                                      forge_rt_process_result *outResult) FORGE_PROCESS_NOEXCEPT;
 /* Close releases the process payload, is idempotent, and returns BUSY during execution.
+ * INTERNAL_ERROR reports that the host refused to return native storage. The payload is
+ * still released and the process is closed, so a repeated close or destroy succeeds.
  * Destroy also closes a live process. Quiesce all other callers before destroying.
  * The handle expires on successful destroy. */
 forge_rt_status forge_rt_process_close(forge_rt_process *process) FORGE_PROCESS_NOEXCEPT;

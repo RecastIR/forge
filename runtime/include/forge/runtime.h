@@ -129,7 +129,9 @@ forge_rt_status forge_rt_create(uint32_t expectedVersion,
 
 /* Before destruction the caller must stop new uses and wait for all runtime calls and lifted
  * invocations using the instance to finish. Destroy releases all remaining guest thread records.
- * The instance pointer expires on successful destruction. */
+ * The instance pointer expires on successful destruction. INTERNAL_ERROR reports that the host
+ * refused to return native storage. The instance then holds nothing, and a repeated destroy
+ * releases it. */
 forge_rt_status forge_rt_destroy(forge_rt_instance *instance) FORGE_RT_NOEXCEPT;
 
 /* Thread operations on a live instance may be called concurrently. A token identifies one guest
