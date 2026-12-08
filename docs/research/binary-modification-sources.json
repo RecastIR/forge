@@ -1,0 +1,485 @@
+{
+  "record_kind": "PATCH.0 source-inspection register; research data, not a public patch manifest or qualification ledger",
+  "forge_baseline": "800a1d745473c676c4ab978b728bf84ac67e60b2",
+  "inspection_date": "2026-12-08",
+  "upstream_code_copied_into_forge": false,
+  "commercial_inputs_acquired": false,
+  "scope": "Six mechanism representatives; selected source paths, no complete dependency audit or game execution",
+  "projects": [
+    {
+      "id": "silentpatch",
+      "repository": "https://github.com/CookiePLMonster/SilentPatch",
+      "revision": "74976544adc196fa664831ddc59778e684cf6af0",
+      "source_commit_time": "2026-09-01T19:27:37+02:00",
+      "source_kind": "public Git repository",
+      "license_assessment": "MIT (root); dependencies separately licensed",
+      "mechanism": "Application-specific engine/script/data fixes",
+      "retrieval": {
+        "method": "git clone --depth 1; recorded actual HEAD; no submodule recursion",
+        "observed_at": "2026-12-08",
+        "exit_status": 0,
+        "reproduce": [
+          "git clone --no-checkout https://github.com/CookiePLMonster/SilentPatch.git silentpatch",
+          "git -C silentpatch checkout --detach 74976544adc196fa664831ddc59778e684cf6af0"
+        ]
+      },
+      "execution": {
+        "status": "not-run",
+        "reason": "source inspection only; no commercial software acquired or executed"
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/CookiePLMonster/SilentPatch/blob/74976544adc196fa664831ddc59778e684cf6af0/README.md",
+          "sha256": "feaa3bee6b898ad3f4690870384259d4448c2c8a7f74def3ae4a99ef5ff52147",
+          "bytes": 2279,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "documented profile, build requirements and contribution scope"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/CookiePLMonster/SilentPatch/blob/74976544adc196fa664831ddc59778e684cf6af0/LICENSE",
+          "sha256": "24aeff80a8dab805c2f455cae59e56af12637e50b404ab31988b7024e6dc2c63",
+          "bytes": 1092,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "root license notice"
+        },
+        {
+          "path": "SilentPatchSA/SilentPatchSA.vcxproj",
+          "url": "https://github.com/CookiePLMonster/SilentPatch/blob/74976544adc196fa664831ddc59778e684cf6af0/SilentPatchSA/SilentPatchSA.vcxproj",
+          "sha256": "a605c602f51c582cb306b9a118f570ac6c3e02dacad7ca1f5df10950e91f8844",
+          "bytes": 15176,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "Win32 ASI build target"
+        },
+        {
+          "path": "SilentPatch/MemoryMgr.GTA.h",
+          "url": "https://github.com/CookiePLMonster/SilentPatch/blob/74976544adc196fa664831ddc59778e684cf6af0/SilentPatch/MemoryMgr.GTA.h",
+          "sha256": "4faf62673a18423812f4c49bc8b1fb75b6d19cd1a0defbe65c5407bb73c80db4",
+          "bytes": 8990,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "version probes, address variants and masked-pattern cardinality"
+        },
+        {
+          "path": "SilentPatchSA/SilentPatchSA.cpp",
+          "url": "https://github.com/CookiePLMonster/SilentPatch/blob/74976544adc196fa664831ddc59778e684cf6af0/SilentPatchSA/SilentPatchSA.cpp",
+          "sha256": "49929176aa8fba715b1064cea6a895f0977482e696744796f8ddca2f33744138",
+          "bytes": 365717,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "script data replacements; instruction/call patches; DllMain memory protection"
+        }
+      ]
+    },
+    {
+      "id": "asi-loader",
+      "repository": "https://github.com/ThirteenAG/Ultimate-ASI-Loader",
+      "revision": "717f4f12a4bd226cdb0dc50b6d1634038f82a329",
+      "source_commit_time": "2026-12-03T22:36:19+03:00",
+      "source_kind": "public Git repository",
+      "license_assessment": "MIT (root); dependencies separately licensed",
+      "mechanism": "Proxy DLL and guest plugin loading",
+      "retrieval": {
+        "method": "git clone --depth 1; recorded actual HEAD; no submodule recursion",
+        "observed_at": "2026-12-08",
+        "exit_status": 0,
+        "reproduce": [
+          "git clone --no-checkout https://github.com/ThirteenAG/Ultimate-ASI-Loader.git asi-loader",
+          "git -C asi-loader checkout --detach 717f4f12a4bd226cdb0dc50b6d1634038f82a329"
+        ]
+      },
+      "execution": {
+        "status": "not-run",
+        "reason": "source inspection only; no commercial software acquired or executed"
+      },
+      "files": [
+        {
+          "path": "readme.md",
+          "url": "https://github.com/ThirteenAG/Ultimate-ASI-Loader/blob/717f4f12a4bd226cdb0dc50b6d1634038f82a329/readme.md",
+          "sha256": "aac9d42e256d36c982b71ee98b6ac937b4eca5dd8de8fab87dc69070c67267a1",
+          "bytes": 32391,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "documented DLL profiles, entry constraints, overlays and snippets"
+        },
+        {
+          "path": "license",
+          "url": "https://github.com/ThirteenAG/Ultimate-ASI-Loader/blob/717f4f12a4bd226cdb0dc50b6d1634038f82a329/license",
+          "sha256": "ceca73c504e39084b0b80d2a437aea9988313d1915418d3c629c3e4a8313f5a1",
+          "bytes": 1067,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "root license notice"
+        },
+        {
+          "path": "source/loader/plugins/plugins.cpp",
+          "url": "https://github.com/ThirteenAG/Ultimate-ASI-Loader/blob/717f4f12a4bd226cdb0dc50b6d1634038f82a329/source/loader/plugins/plugins.cpp",
+          "sha256": "f4450f5974ba809ad0995223ea1abc12eaaf469b3c1c67e6d056b8552295fe14",
+          "bytes": 11345,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "plugin enumeration, Windows module loading, InitializeASI, early resource marker and per-plugin failures"
+        }
+      ]
+    },
+    {
+      "id": "minhook",
+      "repository": "https://github.com/TsudaKageyu/minhook",
+      "revision": "1e2fe868bfae031db0013b4a51b73bd294ec23d6",
+      "source_commit_time": "2026-11-30T13:56:59+02:00",
+      "source_kind": "public Git repository",
+      "license_assessment": "BSD-2-Clause; included disassembler notices in same license file",
+      "mechanism": "Inline detours and displaced-code continuation",
+      "retrieval": {
+        "method": "git clone --depth 1; recorded actual HEAD; no submodule recursion",
+        "observed_at": "2026-12-08",
+        "exit_status": 0,
+        "reproduce": [
+          "git clone --no-checkout https://github.com/TsudaKageyu/minhook.git minhook",
+          "git -C minhook checkout --detach 1e2fe868bfae031db0013b4a51b73bd294ec23d6"
+        ]
+      },
+      "execution": {
+        "status": "not-run",
+        "reason": "source inspection only; no commercial software acquired or executed"
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/TsudaKageyu/minhook/blob/1e2fe868bfae031db0013b4a51b73bd294ec23d6/README.md",
+          "sha256": "e26659120c32b46c391c83cfc8c50f733409ad687e3374b809a9ac609309886d",
+          "bytes": 4665,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "Windows x86/x64 library profile"
+        },
+        {
+          "path": "LICENSE.txt",
+          "url": "https://github.com/TsudaKageyu/minhook/blob/1e2fe868bfae031db0013b4a51b73bd294ec23d6/LICENSE.txt",
+          "sha256": "d5c2224982b0b95a16b098a561335fa93f3eaf4d0aa964b7843edb986df78dc8",
+          "bytes": 4365,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "MinHook and HDE license notices"
+        },
+        {
+          "path": "src/hook.c",
+          "url": "https://github.com/TsudaKageyu/minhook/blob/1e2fe868bfae031db0013b4a51b73bd294ec23d6/src/hook.c",
+          "sha256": "3060d3c42f03a2f11324cbee95d853071757ed0fe4b1bc9eb5f0d8fc9e346a37",
+          "bytes": 26645,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "creation failure statuses, hook publication, trampoline original pointer, peer-thread handling"
+        },
+        {
+          "path": "src/trampoline.c",
+          "url": "https://github.com/TsudaKageyu/minhook/blob/1e2fe868bfae031db0013b4a51b73bd294ec23d6/src/trampoline.c",
+          "sha256": "aee88d109365cbbd91184f9bfb06be529ff7954bd6536b5a4a017cd178427831",
+          "bytes": 10902,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "instruction decoding, relative fixups, jump-back, relay and unsupported forms"
+        },
+        {
+          "path": "src/buffer.c",
+          "url": "https://github.com/TsudaKageyu/minhook/blob/1e2fe868bfae031db0013b4a51b73bd294ec23d6/src/buffer.c",
+          "sha256": "75a789eb718bd5ed2de039ccd330736a31d0a2d14e43d8e15e6cd2332432482d",
+          "bytes": 9827,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "executable buffer allocation and address validation"
+        }
+      ]
+    },
+    {
+      "id": "xnvse",
+      "repository": "https://github.com/xNVSE/NVSE",
+      "revision": "dfb7928077fd86e6498cb90af690547d1dd70de6",
+      "source_commit_time": "2026-11-13T16:10:32Z",
+      "source_kind": "public Git repository",
+      "license_assessment": "Unresolved repository-wide grant; scoped common notice and Algohol MIT notice",
+      "mechanism": "Engine/script extension and native plugins",
+      "retrieval": {
+        "method": "git clone --depth 1; recorded actual HEAD; no submodule recursion",
+        "observed_at": "2026-12-08",
+        "exit_status": 0,
+        "reproduce": [
+          "git clone --no-checkout https://github.com/xNVSE/NVSE.git xnvse",
+          "git -C xnvse checkout --detach dfb7928077fd86e6498cb90af690547d1dd70de6"
+        ]
+      },
+      "execution": {
+        "status": "not-run",
+        "reason": "source inspection only; no commercial software acquired or executed"
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/xNVSE/NVSE/blob/dfb7928077fd86e6498cb90af690547d1dd70de6/README.md",
+          "sha256": "630c8614bce23137756c195e7d6479419da1f61959e685c8ee5f1294f3cfc70c",
+          "bytes": 2870,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "documented game/storefront profile and distribution"
+        },
+        {
+          "path": "common/common_license.txt",
+          "url": "https://github.com/xNVSE/NVSE/blob/dfb7928077fd86e6498cb90af690547d1dd70de6/common/common_license.txt",
+          "sha256": "b1f32bb920613e3b3f3b72558a063306557f031e9a6c2a55b3ed450da1e71410",
+          "bytes": 927,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "license explicitly scoped to common files"
+        },
+        {
+          "path": "nvse/Algohol/license.txt",
+          "url": "https://github.com/xNVSE/NVSE/blob/dfb7928077fd86e6498cb90af690547d1dd70de6/nvse/Algohol/license.txt",
+          "sha256": "a8af759b4930aa6d17955f343cde329939bacd99c15dfc8a6dfee32f97ccc599",
+          "bytes": 1064,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "separate dependency MIT notice"
+        },
+        {
+          "path": "nvse/loader_common/IdentifyEXE.cpp",
+          "url": "https://github.com/xNVSE/NVSE/blob/dfb7928077fd86e6498cb90af690547d1dd70de6/nvse/loader_common/IdentifyEXE.cpp",
+          "sha256": "87d83746ba55bd53a94ea72216843fcf64d1776b84147df20ba57f501d233dc7",
+          "bytes": 11597,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "version-resource and PE profile detection; fixed injection addresses"
+        },
+        {
+          "path": "nvse/nvse/Hooks_Script.cpp",
+          "url": "https://github.com/xNVSE/NVSE/blob/dfb7928077fd86e6498cb90af690547d1dd70de6/nvse/nvse/Hooks_Script.cpp",
+          "sha256": "35b6bd3891ed8ef316204b0b7eddbfeb4fade5955be696d660d9d3442400e2d0",
+          "bytes": 45587,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "engine-address instruction/call patches"
+        },
+        {
+          "path": "nvse/nvse/SafeWrite.cpp",
+          "url": "https://github.com/xNVSE/NVSE/blob/dfb7928077fd86e6498cb90af690547d1dd70de6/nvse/nvse/SafeWrite.cpp",
+          "sha256": "af527c41867ce06e21c0fa1013d57381ecb18c29b2ce8ce04eb5cbf23426bb9a",
+          "bytes": 2195,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "page protection and runtime machine-code writes"
+        },
+        {
+          "path": "nvse/nvse/PluginManager.cpp",
+          "url": "https://github.com/xNVSE/NVSE/blob/dfb7928077fd86e6498cb90af690547d1dd70de6/nvse/nvse/PluginManager.cpp",
+          "sha256": "f9f6befa5f2efe21a29205b98a6c3fb20a55ed0cdf67ffa51aaefe33567fea90",
+          "bytes": 33525,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "DLL query/load lifecycle and per-plugin outcomes"
+        },
+        {
+          "path": "nvse/nvse/PluginAPI.h",
+          "url": "https://github.com/xNVSE/NVSE/blob/dfb7928077fd86e6498cb90af690547d1dd70de6/nvse/nvse/PluginAPI.h",
+          "sha256": "bc07f783fd90425e192dbbc026a48aa73f1639983b0267aeb24a43a5a5e191f9",
+          "bytes": 71597,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "runtime version, command registration and native callbacks"
+        }
+      ]
+    },
+    {
+      "id": "cnc-ddraw",
+      "repository": "https://github.com/FunkyFr3sh/cnc-ddraw",
+      "revision": "279a057ee7e1e4d584b56141c014ab01f3c6ee6d",
+      "source_commit_time": "2026-08-30T14:28:00+02:00",
+      "source_kind": "public Git repository",
+      "license_assessment": "MIT (root); vendored components retain notices",
+      "mechanism": "DirectDraw API/subsystem replacement",
+      "retrieval": {
+        "method": "git clone --depth 1; recorded actual HEAD; no submodule recursion",
+        "observed_at": "2026-12-08",
+        "exit_status": 0,
+        "reproduce": [
+          "git clone --no-checkout https://github.com/FunkyFr3sh/cnc-ddraw.git cnc-ddraw",
+          "git -C cnc-ddraw checkout --detach 279a057ee7e1e4d584b56141c014ab01f3c6ee6d"
+        ]
+      },
+      "execution": {
+        "status": "not-run",
+        "reason": "source inspection only; no commercial software acquired or executed"
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/FunkyFr3sh/cnc-ddraw/blob/279a057ee7e1e4d584b56141c014ab01f3c6ee6d/README.md",
+          "sha256": "df4e3d3fc38147915346826cf386027ed37911a21d239a24d7ed47904450b6eb",
+          "bytes": 14100,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "documented DirectDraw software game profile and Wine route"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/FunkyFr3sh/cnc-ddraw/blob/279a057ee7e1e4d584b56141c014ab01f3c6ee6d/LICENSE",
+          "sha256": "699c21484d3f673548fac87deddb64d688669a851c084ef87b6e1a0454c6f73c",
+          "bytes": 1078,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "root license notice"
+        },
+        {
+          "path": "Makefile",
+          "url": "https://github.com/FunkyFr3sh/cnc-ddraw/blob/279a057ee7e1e4d584b56141c014ab01f3c6ee6d/Makefile",
+          "sha256": "270ffb53b16c406ec6fdd93a450e23cea517e29a1f5ba5acd51c5df3332462a3",
+          "bytes": 1371,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "i686-w64-mingw32 build target"
+        },
+        {
+          "path": "exports.def",
+          "url": "https://github.com/FunkyFr3sh/cnc-ddraw/blob/279a057ee7e1e4d584b56141c014ab01f3c6ee6d/exports.def",
+          "sha256": "b88f2868dd003a2db7e718d197b6beecc656a63512d0bdbee7ac34551c58cbed",
+          "bytes": 1029,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "DirectDraw DLL exports"
+        },
+        {
+          "path": "src/dllmain.c",
+          "url": "https://github.com/FunkyFr3sh/cnc-ddraw/blob/279a057ee7e1e4d584b56141c014ab01f3c6ee6d/src/dllmain.c",
+          "sha256": "f54bfd66179479fb6a3f887a14e119b353a07c6d98732ec0f8b874d8961dab3b",
+          "bytes": 10785,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "DirectDraw entry implementations"
+        },
+        {
+          "path": "src/IDirectDraw/IDirectDraw.c",
+          "url": "https://github.com/FunkyFr3sh/cnc-ddraw/blob/279a057ee7e1e4d584b56141c014ab01f3c6ee6d/src/IDirectDraw/IDirectDraw.c",
+          "sha256": "01ec6cd1fe74dc7b1788abe51af23b2e1440a26113dda612f581023800c238b3",
+          "bytes": 19281,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "interface methods and vtables"
+        },
+        {
+          "path": "src/dd.c",
+          "url": "https://github.com/FunkyFr3sh/cnc-ddraw/blob/279a057ee7e1e4d584b56141c014ab01f3c6ee6d/src/dd.c",
+          "sha256": "0acd57e773a37e262031e4aed963826309aa5acc581bdec54ce8931016b23cf9",
+          "bytes": 64120,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "renderer selection, render-thread creation and object lifetime"
+        },
+        {
+          "path": "src/config.c",
+          "url": "https://github.com/FunkyFr3sh/cnc-ddraw/blob/279a057ee7e1e4d584b56141c014ab01f3c6ee6d/src/config.c",
+          "sha256": "643c754ee116be09077d0b48e70212f0826d790b67f70d02de234467b12d2d94",
+          "bytes": 70772,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "executable-name configuration and checkfile matching"
+        },
+        {
+          "path": "src/hook.c",
+          "url": "https://github.com/FunkyFr3sh/cnc-ddraw/blob/279a057ee7e1e4d584b56141c014ab01f3c6ee6d/src/hook.c",
+          "sha256": "f1d6c9a46349767569248799ee80d308ef495637297de05ac44d2cc56fd219d6",
+          "bytes": 29624,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "IAT writes and optional MSVC Detours paths"
+        },
+        {
+          "path": "src/detours/LICENSE.md",
+          "url": "https://github.com/FunkyFr3sh/cnc-ddraw/blob/279a057ee7e1e4d584b56141c014ab01f3c6ee6d/src/detours/LICENSE.md",
+          "sha256": "b301808b732cfaa60df2b4b422d78cd97d2a15058b207e7e33f0535ba5170dd6",
+          "bytes": 1099,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "vendored Detours license notice"
+        }
+      ]
+    },
+    {
+      "id": "xdelta",
+      "repository": "https://github.com/jmacd/xdelta",
+      "revision": "84f69b76611b2740f53e8a851cebe8f6c24269c4",
+      "source_commit_time": "2026-12-06T13:45:06-08:00",
+      "source_kind": "public Git repository",
+      "license_assessment": "Apache-2.0 for xdelta3; historical xdelta1 separately licensed",
+      "mechanism": "Offline byte reconstruction with VCDIFF",
+      "retrieval": {
+        "method": "git clone --depth 1; recorded actual HEAD; no submodule recursion",
+        "observed_at": "2026-12-08",
+        "exit_status": 0,
+        "reproduce": [
+          "git clone --no-checkout https://github.com/jmacd/xdelta.git xdelta",
+          "git -C xdelta checkout --detach 84f69b76611b2740f53e8a851cebe8f6c24269c4"
+        ]
+      },
+      "execution": {
+        "status": "not-run",
+        "reason": "source inspection only; no commercial software acquired or executed"
+      },
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/jmacd/xdelta/blob/84f69b76611b2740f53e8a851cebe8f6c24269c4/README.md",
+          "sha256": "ac5b344c884a8e77764d239ff0c7ab68cbfbb0b4763f6dbf79556ecc83322d6c",
+          "bytes": 2593,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "3.2.x series, distribution and license lineage"
+        },
+        {
+          "path": "xdelta3/LICENSE",
+          "url": "https://github.com/jmacd/xdelta/blob/84f69b76611b2740f53e8a851cebe8f6c24269c4/xdelta3/LICENSE",
+          "sha256": "6cf63d87586c7c25c3ab8e62eef5c75bbaa982b0a6f9c00c59e2720255aac9ec",
+          "bytes": 9156,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "xdelta3 Apache-2.0 notice"
+        },
+        {
+          "path": "xdelta3/xdelta3-decode.h",
+          "url": "https://github.com/jmacd/xdelta/blob/84f69b76611b2740f53e8a851cebe8f6c24269c4/xdelta3/xdelta3-decode.h",
+          "sha256": "cc7b57449fae6f9ad0602092d357d80f6c8c576ddde46bc457226648a7012b91",
+          "bytes": 35788,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "ADD/RUN/COPY decode and range/window/checksum validation"
+        },
+        {
+          "path": "xdelta3/xdelta3-main.h",
+          "url": "https://github.com/jmacd/xdelta/blob/84f69b76611b2740f53e8a851cebe8f6c24269c4/xdelta3/xdelta3-main.h",
+          "sha256": "ba5112b00697a4a74e36aedd5365f61589f67631d7925647cbf372478a4c79b5",
+          "bytes": 142876,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "armor source verification, skipped streaming check, checksum warnings and options"
+        },
+        {
+          "path": "site/docs/armor.md",
+          "url": "https://github.com/jmacd/xdelta/blob/84f69b76611b2740f53e8a851cebe8f6c24269c4/site/docs/armor.md",
+          "sha256": "030a7d1e1f49bf98b457c1a388da3046c5bb9125b8a46008c3d30b79a087559f",
+          "bytes": 2942,
+          "inspection": "selected relevant passages; complete fetched file hashed",
+          "purpose": "default armor, source/target digest domain and build options"
+        }
+      ]
+    }
+  ],
+  "external_documents": [
+    {
+      "id": "pe-coff",
+      "title": "PE/COFF format",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format",
+      "retrieved_at": "2026-12-08",
+      "retrieval": "primary web documentation inspected by root investigator",
+      "revision": "dated documentation reference; no source commit pin or retained content snapshot",
+      "purpose": "file offsets, RVAs, VAs and PE image structure"
+    },
+    {
+      "id": "virtual-protect",
+      "title": "VirtualProtect",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect",
+      "retrieved_at": "2026-12-08",
+      "retrieval": "primary web documentation inspected by root investigator",
+      "revision": "dated documentation reference; no source commit pin or retained content snapshot",
+      "purpose": "native executable-page protection/cache-coherence obligation"
+    },
+    {
+      "id": "rfc3284",
+      "title": "RFC 3284: The VCDIFF Generic Differencing and Compression Data Format",
+      "url": "https://www.rfc-editor.org/rfc/rfc3284",
+      "retrieved_at": "2026-12-08",
+      "retrieval": "primary web documentation inspected by root investigator",
+      "revision": "dated documentation reference; no source commit pin or retained content snapshot",
+      "purpose": "byte reconstruction independent of executable semantics"
+    }
+  ],
+  "reuse": [
+    {
+      "path": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+      "available_at_forge_baseline": "800a1d745473c676c4ab978b728bf84ac67e60b2",
+      "purpose": "reuse COMP.2 application substitutions, missing-target acceptance, overlays, coarse invalidation and observer limitations"
+    }
+  ],
+  "limitations": [
+    "File digests establish the fetched content identity, not publisher trust or implementation correctness.",
+    "No upstream executable release or commercial application behavior was independently observed.",
+    "Submodule and transitive dependency licenses/builds were not exhaustively audited.",
+    "The xNVSE root tree was inspected with git ls-tree --name-only HEAD; no repository-wide root license grant was identified. Scoped notices do not settle whole-project reuse.",
+    "Future upstream changes are not covered by these pins."
+  ]
+}

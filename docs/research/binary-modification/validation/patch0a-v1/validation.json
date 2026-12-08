@@ -1,0 +1,298 @@
+{
+  "version": "PATCH.0a/validation-record-v1",
+  "observation_kind": "subsequent-offline-validation-no-new-execution",
+  "verifier_revision": "3da3d8e5e1ed0fa22f9fb6995a2915391f274047",
+  "replay_contract": "PATCH.0a/historical-v1",
+  "environment": {
+    "GO111MODULE": "off",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CGO_ENABLED": "0"
+  },
+  "historical_replay": "replay.json",
+  "test_summary": {
+    "top_level_passed": 27,
+    "subtests_passed": 117,
+    "original_top_level_preserved": 7,
+    "original_evidence_mutations_preserved": 11,
+    "skipped": 0,
+    "failed": 0,
+    "top_level_tests": [
+      "TestSyntheticPEAndMalformedStructure",
+      "TestTargetIdentityBoundariesAndCardinality",
+      "TestTransactionalCompositionPreservesOriginalOnLateFailure",
+      "TestStaleCodeObservationAndNoDispatchAfterInvalidation",
+      "TestStaticTransformationRejectsBeforePublishing",
+      "TestChangedBehaviorObserverRejectsPreservedPropertyRegressions",
+      "TestRetainedEvidenceRejectsMissingAndRehashedContradictions",
+      "TestHistoricalReplaySeparatesCurrentSourceRepresentations",
+      "TestHistoricalReplaySeparatesWorkingTreeSourceSymlink",
+      "TestHistoricalConfigurationBindsReviewedToolsAndObservations",
+      "TestHistoricalConfigurationMissingObservationIsIncomplete",
+      "TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers",
+      "TestHistoricalInventoryMissingFileIsIncomplete",
+      "TestHistoricalInventoryRejectsRootAndAncestorSymlinks",
+      "TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths",
+      "TestHistoricalReportRejectsCaptureAndSymlinkDestinations",
+      "TestHistoricalReportCreatesSeparateRecordWithoutOverwrite",
+      "TestHistoricalReplayRejectsDifferentProducerWithIdenticalSources",
+      "TestHistoricalReplayDistinguishesUnavailableObjects",
+      "TestHistoricalReplayRejectsSourceContradictions",
+      "TestHistoricalReplayKeepsApplicabilitySeparate",
+      "TestHistoricalReplaySurvivesRelocationAndCompiledProducerChanges",
+      "TestHistoricalReplayDoesNotModifyRetainedEvidence",
+      "TestHistoricalNativeSpecimenInspection",
+      "TestNativeArtifactSubstitutionRequiresIndependentIdentity",
+      "TestNativeEvidenceRejectsCoordinatedArtifactAndExecutionSubstitution",
+      "TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry"
+    ]
+  },
+  "verifier_executable_identity": {
+    "size": 5770854,
+    "sha256": "bd56c94c28c95d33d80688a5e538ff5cd42715baf64b4a29a85a6b1b874f3251"
+  },
+  "commands": [
+    {
+      "name": "go-version",
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "version"
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification",
+      "started_utc": "2026-12-08T18:16:11.023898+00:00",
+      "elapsed_seconds": 0.008,
+      "exit_status": 0,
+      "stdout": "go-version.stdout",
+      "stdout_identity": {
+        "size": 32,
+        "sha256": "a29205bd83967c2f70e6768fae009600038d6056499fa289de9d5f9b79beaef4"
+      },
+      "stderr": "go-version.stderr",
+      "stderr_identity": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "go-test",
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "test",
+        "-count=1",
+        "-v",
+        "."
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification",
+      "started_utc": "2026-12-08T18:16:11.032840+00:00",
+      "elapsed_seconds": 17.159,
+      "exit_status": 0,
+      "stdout": "go-test.stdout",
+      "stdout_identity": {
+        "size": 26825,
+        "sha256": "aa8fe67701f1d5afb030f94ef4b37a39e086e5838450430bf22ec337db9e3f25"
+      },
+      "stderr": "go-test.stderr",
+      "stderr_identity": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "go-vet",
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "vet",
+        "."
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification",
+      "started_utc": "2026-12-08T18:16:28.192091+00:00",
+      "elapsed_seconds": 0.153,
+      "exit_status": 0,
+      "stdout": "go-vet.stdout",
+      "stdout_identity": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": "go-vet.stderr",
+      "stderr_identity": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "go-build",
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "build",
+        "-o",
+        "/workspace/scratch/2a961974d331/patch0a-work/patch0-replay",
+        "."
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification",
+      "started_utc": "2026-12-08T18:16:28.345331+00:00",
+      "elapsed_seconds": 0.519,
+      "exit_status": 0,
+      "stdout": "go-build.stdout",
+      "stdout_identity": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": "go-build.stderr",
+      "stderr_identity": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "historical-replay",
+      "argv": [
+        "/workspace/scratch/2a961974d331/patch0a-work/patch0-replay",
+        "verify",
+        "-source",
+        "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification",
+        "-out",
+        "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification/evidence/linux-x86_64-v1",
+        "-history",
+        "/workspace/scratch/2a961974d331/forge",
+        "-applicability",
+        "3da3d8e5e1ed0fa22f9fb6995a2915391f274047",
+        "-report",
+        "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification/validation/patch0a-v1/replay.json"
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification",
+      "started_utc": "2026-12-08T18:16:28.866169+00:00",
+      "elapsed_seconds": 0.418,
+      "exit_status": 0,
+      "stdout": "historical-replay.stdout",
+      "stdout_identity": {
+        "size": 186,
+        "sha256": "401ca621838e7190e0d4d9a5b2cdd68935d778918a2b9de940706c7091f616e1"
+      },
+      "stderr": "historical-replay.stderr",
+      "stderr_identity": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "producer-bundle",
+      "argv": [
+        "git",
+        "bundle",
+        "verify",
+        "docs/research/binary-modification/producer.bundle"
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/forge",
+      "started_utc": "2026-12-08T18:16:29.285703+00:00",
+      "elapsed_seconds": 0.01,
+      "exit_status": 0,
+      "stdout": "producer-bundle.stdout",
+      "stdout_identity": {
+        "size": 215,
+        "sha256": "afe220a0baa700ba9614c702ebc89e35b4f14e921f4a54adc6e7232c251c3585"
+      },
+      "stderr": "producer-bundle.stderr",
+      "stderr_identity": {
+        "size": 58,
+        "sha256": "5fdf0856ece9f51ff6a19b3d9856fd229fb8c341cb36b64cc874c6db32179e19"
+      }
+    },
+    {
+      "name": "preservation",
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "b95fd0b1277b5ac79233b6fa5bedec29e55f7d84",
+        "--",
+        "docs/research/binary-modification/evidence",
+        "docs/research/binary-modification/producer.bundle",
+        "docs/research/binary-modification/contract.json",
+        "docs/research/binary-modification/experiments_test.go",
+        "docs/research/binary-modification/fixtures/native-probe.c",
+        "docs/research/binary-modification-validation.md",
+        "docs/research/binary-modification-preservation.md",
+        "docs/research/binary-modification-contracts.md",
+        "docs/research/binary-modification-ecosystem.md"
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/forge",
+      "started_utc": "2026-12-08T18:16:29.295865+00:00",
+      "elapsed_seconds": 0.004,
+      "exit_status": 0,
+      "stdout": "preservation.stdout",
+      "stdout_identity": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": "preservation.stderr",
+      "stderr_identity": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "gofmt",
+      "argv": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/gofmt",
+        "-l",
+        "capture.go",
+        "experiments_test.go",
+        "fixture.go",
+        "historical_applicability_test.go",
+        "historical_configuration.go",
+        "historical_configuration_test.go",
+        "historical_errors.go",
+        "historical_json.go",
+        "historical_v1_fixture.go",
+        "historical_v1_models.go",
+        "historical_verification.go",
+        "historical_verification_test.go",
+        "models.go",
+        "native_artifact.go",
+        "native_artifact_test.go",
+        "verify.go"
+      ],
+      "cwd": "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification",
+      "started_utc": "2026-12-08T18:16:29.300238+00:00",
+      "elapsed_seconds": 0.028,
+      "exit_status": 0,
+      "stdout": "gofmt.stdout",
+      "stdout_identity": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": "gofmt.stderr",
+      "stderr_identity": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "preserved_paths_against_reviewed_capture": [
+    "docs/research/binary-modification/evidence",
+    "docs/research/binary-modification/producer.bundle",
+    "docs/research/binary-modification/contract.json",
+    "docs/research/binary-modification/experiments_test.go",
+    "docs/research/binary-modification/fixtures/native-probe.c",
+    "docs/research/binary-modification-validation.md",
+    "docs/research/binary-modification-preservation.md",
+    "docs/research/binary-modification-contracts.md",
+    "docs/research/binary-modification-ecosystem.md"
+  ],
+  "limits": [
+    "No native specimen execution or native recompilation.",
+    "Production integration, Windows reference and macOS translated lanes remain unavailable.",
+    "Source and recorded artifact identity plus bounded inspection are not execution attestation, reproducible compilation or full toolchain provenance."
+  ],
+  "publication_review": {
+    "local_document_references": 85,
+    "json_records_parse": true,
+    "staged_whitespace_check": "passed with a narrow raw bundle-output exception",
+    "source_files_unchanged_since_checkpoint": true,
+    "hosted_ci_snapshot": "hosted-ci.json"
+  }
+}

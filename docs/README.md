@@ -53,6 +53,8 @@ the user guides above for current support.
 - [Host platform portability and native Windows execution (HOST.0)](research/host-platform-portability.md)
 - [HOST.1 dependency disposition](research/host-contracts-inventory.md) and [cross-host qualification handoff](research/host-contracts-qualification.md)
 - [HOST.1 implementation validation](research/host-portability/host1-validation.md) records exact local producers, command outcomes and native qualification gaps.
+- [Binary modification, community mods and software preservation (PATCH.0)](research/binary-modification-preservation.md)
+- [Historical PATCH evidence and native artifact validation (PATCH.0a)](research/binary-modification-replay-validation.md)
 - [Guest resource identity, ownership and lifecycle (IO.1a)](research/guest-resource-architecture.md)
 - [Guest I/O execution, retention, cancellation and completion (IO.1b)](research/guest-io-execution-architecture.md)
 - [Compilation scalability and resource consumption (BUILD.0)](research/compilation-scalability.md)

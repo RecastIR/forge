@@ -43,6 +43,12 @@ and its ancestor `800a1d7` as prerequisites. Its verification transcript and the
 publication/tree record are in the raw capture. A later documentation commit
 does not change this execution identity.
 
+At PR publication, `main` advanced to `f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5`
+with accepted PATCH.0/PATCH.0a research. The integration preserves all incoming
+research bytes and both sets of documentation index links. That main change
+touches only `docs/`; it changes no production, test or build source captured
+above. The original capture identities and qualification limits remain intact.
+
 ## Environment and configuration
 
 Captures ran on December 8, 2026 on Linux x86-64, kernel `6.18.64`, with CMake
