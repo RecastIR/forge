@@ -10,6 +10,16 @@ Windows x64 to native macOS ARM64 remains the implementation target. Single
 managed execution, one-shot process admission and existing callback/instruction
 restrictions are unchanged. There are no production changes in this task.
 
+**Integration checkpoint:** implementation commit
+[`cfbd855b5df69f14428b7f09d105160007fe5b47`](https://github.com/RecastIR/forge/commit/cfbd855b5df69f14428b7f09d105160007fe5b47)
+is based on newer `main`
+[`9860bc2bac5a7536ffa863abd8b00b4685ccf24b`](https://github.com/RecastIR/forge/commit/9860bc2bac5a7536ffa863abd8b00b4685ccf24b),
+which incorporates CPU.3c and IO.2a. The compiler and runtime Git subtrees are
+identical at the original audit base, integration base and implementation commit.
+Historical producer records below remain unchanged; they do not become final-head
+receipts merely because production source is unchanged.
+[Integration validation record](managed-fault-retirement-qualification/final-validation.json)
+
 The mechanism is an explicit tagged execution result propagated through ordinary
 native returns. A failing translated body returns a control indicator while the
 shared execution record retains its outcome. The caller tests the indicator
@@ -343,6 +353,55 @@ The O2 variant is LLVM IR optimization; `llc` has its own code-generation level.
 Native Debug/Release/sanitizer results remain distinct. C++ runtime/harness
 instrumentation does not automatically instrument `llc`-generated guest objects.
 
+### Integration checkpoint and initial broader failures
+
+The complete configured Linux core/runtime/test build passed at the integration
+checkpoint. The local compiler build required `-fno-rtti` to match the available
+LLVM distribution; this is a disposable local configuration, not a production
+build-policy change. The first broader CTest run had **34 passed and 4 failed out
+of 38**. Those failures remain in the original log and are not reclassified as a
+passing suite. [Build output](managed-fault-retirement-qualification/core-build.log)
+· [Initial CTest output](managed-fault-retirement-qualification/core-ctest.log)
+
+| Check | Initial outcome and classification | Correction / acceptance boundary |
+| --- | --- | --- |
+| `differential_coverage` | Failed: new CMake test registration changes seven reviewed observation source contracts. The gate correctly rejects stale identities. | Retain predecessor contracts and add explicit successor/reassessment records without changing expectations or comparison policy; rerun the existing gate. |
+| `instruction_qualification_evidence` | Failed for the same reviewed source-contract mismatch. | Fresh digests alone are insufficient. The reviewed associations and baseline must explain the CMake-only reassessment. |
+| `build_config` | Failed: nested configure selected GCC, then linked against LLVM built without RTTI and encountered missing typeinfo symbols. | Rerun with Clang 23.1.5 selected explicitly and `CXXFLAGS=-fno-rtti`; this is host toolchain provisioning, not guest semantics. |
+| `cpp_style` | Failed because test subprocess PATH did not contain `cmake`. | Rerun with the CMake and LLVM bin directories available; do not alter style expectations. |
+| `make format-check` | Passed using LLVM/clang-format 23.1.5. | [Exact retained output](managed-fault-retirement-qualification/format-check.log). |
+| `make lint` | Blocked by unprovisioned lint preset/compilation database. | [Exact retained output](managed-fault-retirement-qualification/make-lint.log); no full repository lint pass claimed. |
+| Targeted clang-tidy | Completed for the changed process harness and runtime-retirement test with advisory diagnostics. | Harness `main` cognitive complexity 28 and included-header style/naming diagnostics remain; this check does not replace `make lint`. [Output](managed-fault-retirement-qualification/changed-cpp-tidy.log). |
+
+**Corrected targeted reruns passed.** With the declared compiler/tool PATH and
+no-RTTI flag, `build_config`, `cpp_style` and their `fixtures` dependency passed
+3/3 (124.85 seconds total). This is a targeted rerun, not a claim of a newly run
+38/38 suite. [Rerun output](managed-fault-retirement-qualification/build-style-recheck.log)
+
+The source-contract reassessment retains all 20 predecessor contracts and their
+order. Seven successor observation records change only their identity and the
+`tests/CMakeLists.txt` source digest. Twelve associated form digests are rebound
+without changing obligations, inputs, expected observations, comparison policy
+or execution requirements. The existing structural check accepts all 19 declared
+review transitions and reports seven active observation applicability records
+unchanged. This is explicit contract reassessment for review, not fresh native
+or independent reference evidence.
+[Exact predecessor/successor identities and reasons](managed-fault-retirement-qualification/observation-reassessment.json)
+
+| Reassessment check | Actual result |
+| --- | --- |
+| `test_coverage.py` | 48/48 passed. |
+| `test_qualification_evidence.py` | 63 passed and one skipped out of 64; pinned Unicorn unavailable for its real-reference control. No skipped reference is counted as a pass. |
+| `test_qualification.py` | 74/74 passed. |
+| `qualification.py --structural-only --base-ref 9860bc2 --format json` | Passed; 19 explicit review transitions, seven active observations with unchanged applicability. |
+
+The initial failed log remains retained. No dedicated PR native CI result existed
+at the checkpoint; queued unrelated main CI is not evidence for this implementation.
+The [validation record](managed-fault-retirement-qualification/final-validation.json)
+binds the implementation checkpoint, subsequent qualification-manifest hashes,
+exact recorded commands, results and retained log digests. Native generated-path
+rows remain blocked until actual results exist.
+
 ## Cross-track reconciliation
 
 | Track | Consequence and required handoff |
@@ -377,9 +436,10 @@ Inputs: [EXEC.1](guest-execution-state-research.md),
 | P1 | Optimized native activations differ from guest call depth. | Publication contracts stay independent of native frame geometry; inspect actual generated variants. |
 | P2 | Arbitrary exceptions/signals, foreign-thread callbacks and async work lack qualified cleanup bridges. | Defer to named EXEC/CONC/IO/HOST consumers; no speculative machinery here. |
 
-**Readiness:** continue only to a bounded EXEC.2c investigation of publication and
-reconstruction boundaries. Experimental acceptance of EXEC.2b's generated paths
-still depends on the native rows above. Runtime retirement tests do not authorize
+**EXEC.2c readiness is blocked pending native EXEC.2b qualification.** Source-only
+planning of publication/reconstruction boundaries can proceed, but the generated
+paths still require the native rows above before their architectural dependency
+is accepted. Runtime retirement tests do not authorize
 resumption, guest handler dispatch, cleanup-error recovery or reuse of a faulted
 occurrence. EXEC.2c should distinguish diagnostic inspection from permission to
 edit state or execute a continuation and keep blocked dependencies visible.
@@ -395,3 +455,6 @@ authority rejection and bounded independent-occurrence allocation balance.
 ASan/UBSan covers the exercised C++ runtime and runtime test; generated code,
 LeakSanitizer, arbitrary native cleanup errors and nonlocal abandonment are not
 qualified by that result.
+
+The complete structural reassessment output is retained as lossless gzip; the
+validation manifest records both compressed and original byte identities.
