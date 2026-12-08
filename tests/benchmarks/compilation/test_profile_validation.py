@@ -630,6 +630,38 @@ class ProfileValidationTests(unittest.TestCase):
                 self.assertEqual(result["measurement"], measurement)
                 self.assertEqual(result["status"], "incomplete")
 
+    def test_worker_shutdown_preserves_the_process_creation_guard(self):
+        root = self.temporary_root()
+        receipt = root / "shutdown.json"
+        text = (
+            "import atexit, json, subprocess, sys\n"
+            "from pathlib import Path\n"
+            "import profile_ownership as ownership\n"
+            "def shutdown():\n"
+            "    child = None\n"
+            "    blocked = False\n"
+            "    try:\n"
+            "        child = subprocess.Popen([sys.executable, '-c', 'pass'], start_new_session=True)\n"
+            "    except ownership.OwnershipError:\n"
+            "        blocked = True\n"
+            "    finally:\n"
+            "        if child is not None:\n"
+            "            try:\n"
+            "                child.wait(timeout=1)\n"
+            "            except subprocess.TimeoutExpired:\n"
+            "                child.kill()\n"
+            "                child.wait(timeout=1)\n"
+            f"        Path({str(receipt)!r}).write_text(json.dumps({{'blocked': blocked, "
+            "'child_reaped': child is None or child.returncode is not None}))\n"
+            "atexit.register(shutdown)\n"
+            + PASSING_SUITE
+        )
+        result, _ = self.run_script(text, root=root)
+        self.assert_measured_success(result)
+        observed = json.loads(receipt.read_text())
+        self.assertTrue(observed["child_reaped"], observed)
+        self.assertTrue(observed["blocked"], observed)
+
     def test_worker_rejects_process_creation_that_escapes_the_supported_contract(self):
         result, _ = self.run_script(
             "import os, signal, subprocess, sys, threading, unittest\n"

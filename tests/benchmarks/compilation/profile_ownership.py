@@ -283,7 +283,7 @@ class AttemptOwner:
 
 
 class WorkerOwnership:
-    """Guard this disposable worker and retire its direct Popen children."""
+    """Retire direct children, retaining the disposable worker's guards until OS exit."""
 
     def __init__(self):
         _main_thread()
@@ -296,13 +296,7 @@ class WorkerOwnership:
             raise OwnershipError("worker lifecycle descriptor is not a pipe writer")
         self.children = []
         self.cleanup_result = None
-        self.active = False
         self.stopping = False
-        self._patches = []
-
-    def _patch(self, module, name, replacement):
-        self._patches.append((module, name, getattr(module, name)))
-        setattr(module, name, replacement)
 
     def __enter__(self):
         global _ACTIVE
@@ -312,7 +306,6 @@ class WorkerOwnership:
             raise OwnershipError("profiler ownership requires default SIGCHLD")
         os.environ[OWNER_GROUP] = str(self.context.group)
         os.set_inheritable(self.context.lifecycle_fd, False)
-        self.active = True
         _ACTIVE = self
 
         def stopped(signum, frame):
@@ -378,21 +371,19 @@ class WorkerOwnership:
                 return super().send_signal(signum)
 
         def audit(event, arguments):
-            if not self.active:
-                return
             if event == "subprocess.Popen" or event in {"os.fork", "os.forkpty", "os.posix_spawn"}:
-                if not getattr(_STATE, "popen_depth", 0):
+                if self.stopping or not getattr(_STATE, "popen_depth", 0):
                     denied()
             elif event in {"os.exec", "os.system"}:
                 denied()
 
         try:
             _SIGNAL(signal.SIGTERM, stopped)
-            self._patch(subprocess, "Popen", OwnedPopen)
-            self._patch(signal, "signal", guarded_signal)
+            subprocess.Popen = OwnedPopen
+            signal.signal = guarded_signal
             for module in (os, sys.modules[os.name]):
                 for name in ("setsid", "setpgid"):
-                    self._patch(module, name, denied)
+                    setattr(module, name, denied)
             sys.addaudithook(audit)
         except BaseException:
             self.__exit__(*sys.exc_info())
@@ -400,27 +391,20 @@ class WorkerOwnership:
         return self
 
     def __exit__(self, exception_type, exception, traceback):
-        global _ACTIVE
         self.stopping = True
         _SIGNAL(signal.SIGTERM, signal.SIG_IGN)
         try:
-            try:
-                self.cleanup_result = self._retire_children()
-            except BaseException as error:
-                self.cleanup_result = {"status": "failed", "scope": "direct_children",
-                                       "owner_id": self.context.owner_id, "group": self.context.group,
-                                       "errors": [f"child retirement: {type(error).__name__}: {error}"]}
-                if not isinstance(error, Exception) and exception is None:
-                    raise
-        finally:
-            self.active = False
-            for module, name, original in reversed(self._patches):
-                setattr(module, name, original)
-            self._patches.clear()
-            _ACTIVE = None
-            # This process is disposable. Keep cancellation ignored while the
-            # caller publishes its final metrics, then let OS exit close the
-            # lifecycle writer. The owner can still enforce its SIGKILL bound.
+            self.cleanup_result = self._retire_children()
+        except BaseException as error:
+            self.cleanup_result = {"status": "failed", "scope": "direct_children",
+                                   "owner_id": self.context.owner_id, "group": self.context.group,
+                                   "errors": [f"child retirement: {type(error).__name__}: {error}"]}
+            if not isinstance(error, Exception) and exception is None:
+                raise
+        # Metrics publication is followed by atexit callbacks and other Python
+        # finalizers. Keep the owner, guarded APIs and audit hook installed so
+        # none can create an untracked child after this final retirement. OS
+        # exit closes the lifecycle writer; the parent retains its SIGKILL bound.
         return False
 
     def _retire_children(self):
