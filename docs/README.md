@@ -52,6 +52,7 @@ the user guides above for current support.
 - [Guest I/O execution, retention, cancellation and completion (IO.1b)](research/guest-io-execution-architecture.md)
 - [Compilation scalability and resource consumption (BUILD.0)](research/compilation-scalability.md)
 - [Guest filesystem identity, namespace, sharing and synchronous files (FS.1)](research/guest-filesystem-architecture.md)
+- [Guest networking, Winsock socket semantics and native execution (NET.1)](research/guest-networking-architecture.md)
 - [Managed fault and effect boundary qualification](research/managed-fault-effect-qualification.md)
 - [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
 - [Multibyte NOP admission audit](research/multibyte-nop-admission.md)

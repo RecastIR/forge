@@ -1,0 +1,10 @@
+{
+  "schema": "forge-net-development-archive-v1",
+  "producer": "1b172af74789ebae9459282cc91e7dc7a5a56c0d",
+  "qualification": "standalone development only; excluded from authoritative native/model gates",
+  "files": {
+    "linux-1b172af/receipt.json": "35c3641f3720ac771ed3737e1ddac1fe0760d2581974c7fab4bed0d3b72b02f2",
+    "model-1b172af/receipt.json": "51fd963eb7e06c30eb3ec4bf5f5e92f7ff58cb26c1e7094cf5bba39dece459c5",
+    "producer-1b172af.bundle": "1bf478a1341363c7cca471a252487ded74692aa2951b39f05729a35f359ca9b8"
+  }
+}
