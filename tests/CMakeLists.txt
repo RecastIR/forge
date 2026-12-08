@@ -419,6 +419,8 @@ add_test(NAME windows_reference_reliability COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_reliability.py")
 add_test(NAME windows_reference_symbolize COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_symbolize.py")
+add_test(NAME windows_entry_lifecycle COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_entry_lifecycle.py")
 add_test(NAME windows_differential_runner COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_differential.py")
 add_test(NAME differential_coverage COMMAND "${Python3_EXECUTABLE}" -B
@@ -442,6 +444,9 @@ add_test(NAME provider_pair_evidence COMMAND "${Python3_EXECUTABLE}" -B
 # CI.4 incident, scan and reproduction counts are recomputed from the retained files.
 add_test(NAME reference_reliability_evidence COMMAND "${Python3_EXECUTABLE}" -B
   "${PROJECT_SOURCE_DIR}/docs/research/reference-process-reliability/test_validate_evidence.py")
+# CI.4c lifecycle observations, findings and runner use are recounted from the retained files.
+add_test(NAME entry_lifecycle_evidence COMMAND "${Python3_EXECUTABLE}" -B
+  "${PROJECT_SOURCE_DIR}/docs/research/entry-lifecycle/test_validate_evidence.py")
 foreach(tool llvm-mc lld-link llvm-dlltool clang)
   forge_llvm_tool("${tool}")
 endforeach()

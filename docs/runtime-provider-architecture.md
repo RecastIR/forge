@@ -632,7 +632,7 @@ Guest-visible termination procedures therefore run **before** final publication,
 | `_cexit` | The same handlers. | None. It returns to the guest. |
 | A returning guest callback | The callback itself. | None. The dispatcher validates the return and the service continues. |
 | A terminal guest callback | The callback's own terminal action. | The result that action published stands. The dispatch loop stops. `exit` publishes no second result. |
-| Return from the original entry | None. | The entry publishes `FORGE_RT_RETURNED` with RAX. |
+| Return from the original entry | None. | The entry publishes `FORGE_RT_RETURNED` with RAX. On Windows this is thread exit with EAX, not process exit ([CI.4c](research/entry-lifecycle-semantics.md)). |
 | `abort`, `_amsg_exit` | None. Registered handlers are skipped. | Each publishes its exit code. |
 | A guest fault or unsupported outcome | None. | The fault or unsupported result. Earlier effects remain. Later ones do not run. |
 

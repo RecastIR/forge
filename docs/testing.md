@@ -382,3 +382,9 @@ to provision the full Apple Silicon regression workflow and run
 native tools, use `--differential-debug`, `--differential-release` or
 `--differential-negative` with the same script to reproduce an individual
 stage. The fixture guide describes the evidence each stage publishes.
+
+Every ordinary Windows reference ends through process exit, and
+`reference_process_exit` checks it. Fixtures that return from their entry point
+on purpose are admitted only through the entry-lifecycle manifest and run only in
+the manual research workflow, never as a required check.
+[Entry-lifecycle admission](research/entry-lifecycle-semantics.md#3-fixture-admission)

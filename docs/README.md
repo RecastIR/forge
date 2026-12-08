@@ -63,5 +63,6 @@ the user guides above for current support.
 - [Backing storage and sparse commitment measurements (MEM.1b.2)](research/backing-storage-measurements.md)
 - [CI performance and test isolation audit](research/ci-performance-audit.md)
 - [Windows and Wine reference-process reliability (CI.4)](research/reference-process-reliability.md)
+- [Guest entry-point return and process termination semantics (CI.4c)](research/entry-lifecycle-semantics.md)
 - [Historical function verification and fastgron probe](research/early-lifting-verification.md)
 

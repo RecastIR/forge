@@ -150,7 +150,7 @@ The fix belongs to the reference programs, and it needs review because it change
    - The `windows-load` arm is the acceptance test. With the program changed, the fixtures should complete under load as `probe-msvcrt` does.
 2. **Keep the programs and make the reference process deterministic.** For example, prevent loader worker threads for these images. This is a host or registry configuration: it would need approval as a system-setting change, and its effect on observed semantics would need its own qualification. It has not been evaluated.
 
-Forge's own runtime should also be checked for how it models a returning entry point. Windows exits only the thread, so modelling that return as process exit would diverge from the reference.
+Forge's own runtime should also be checked for how it models a returning entry point. Windows exits only the thread, so modelling that return as process exit would diverge from the reference. [CI.4c](entry-lifecycle-semantics.md) takes up this obligation.
 
 ## Corrections
 
