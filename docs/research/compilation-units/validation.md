@@ -12,14 +12,61 @@ admission, semantic ABI or required production CI gate changes.
 The exact Go1.27.4 Linux AMD64 archive was obtained from the official Go release
 service and matched its published SHA-256:
 `7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840`.
-The corrected package compiles and its focused tests and vet pass under that
-exact toolchain. This clears the local pinned-toolchain prerequisite; historical
-blocked attempts keep their original meaning.
+The corrected package compiles and passes tests and vet under that exact toolchain.
+Published producer revision:
+[`afe666e06457added4eb79a376232891ffb9f9ee`](https://github.com/RecastIR/forge/commit/afe666e06457added4eb79a376232891ffb9f9ee),
+source tree `0432d144cc4d63de0f8b8a7bd35bff2783c048fe`.
 
-The narrowly selected native qualification workflow provisions the repository's
-LLVM23.1.5 and macOS ARM64 environment. Native O0/O2 results, producing revision,
-run/job/artifact IDs and replay outcomes will be retained here after execution.
-Until that evidence exists, BUILD1-NATIVE-1–7 and BUILD.1-V remain unqualified.
+| Check at the published source | Result | Evidence/scope |
+| --- | --- | --- |
+| Pinned Go `test .` | Passed | Also repeated with `-count=1 -json`: 43 top-level tests, 141 passing test/subtest events. Test events include nested controls, not 141 independent native mechanisms. |
+| Pinned Go `vet .` | Passed | Exact Go1.27.4; raw stdout/stderr and exit 0 retained. |
+| `-prepare-build` | Passed | Clean committed source, pre-build snapshot, embedded source/revision/tree identity, executable digest and actual Go build metadata. |
+| Execute the compiled runner on Linux | Correctly blocked, exit 2 | Producer binding validated; unsupported native host and unavailable selected Apple/LLVM tools do not become negative-control success. |
+| Offline replay of the Linux capture | Valid blocked capture, exit 2 | `native_qualified: false`, complete eight-experiment inventory, O0/O2 both unattempted. |
+| Historical Python and Go preflights | Preserved; replay remains blocked | All original receipt, source archive and raw observation bytes unchanged. |
+| Go formatting and `git diff --check` | Passed | Exact pinned `gofmt`; no production C++ changes. |
+| `make format-check` | Blocked before formatter launch | CMake unavailable in this Linux environment. |
+| `make lint` | Blocked before analysis | Existing lint preset/dependencies unprovisioned. |
+
+The portable results and complete retained compiled producer are in
+[`linux-pinned-runner.tar.gz`](evidence/build1v/linux-pinned-runner.tar.gz),
+with an external [archive identity and outcome record](evidence/build1v/linux-pinned-runner.json).
+Extract the archive into a fresh directory and run the source-bound runner or
+`go run . -verify` against its `capture/` directory using this trusted producer
+source checkout. Offline replay does not execute the archived binary; it reads
+its Go build metadata and verifies its exact bytes.
+
+The first bootstrap development attempt compiled successfully but failed its
+metadata qualification because Go omits `-ldflags` metadata under `-trimpath`.
+The original attempt is retained in
+[`linux-bootstrap-failed.tar.gz`](evidence/build1v/linux-bootstrap-failed.tar.gz)
+and [its outcome record](evidence/build1v/linux-bootstrap-failed.json), including
+its unpublished local commit bytes and complete source snapshot. The correction
+removes `-trimpath` from this research producer build and adds a real pinned-build
+metadata regression. It does not change the module pin or substitute an older
+Go compiler. The failed attempt remains failed.
+
+### Native execution ledger
+
+[Native qualification run 48095521342](https://github.com/RecastIR/forge/actions/runs/48095521342)
+was selected for the published producer above. Job `147580425201` requests native
+`macos-26` ARM64 with the existing host/LLVM provisioning and exact Go1.27.4.
+At the retained observation (December 8, 2026, 10:45:38 AM EST), GitHub still
+reported the job **queued**, with no assigned runner and no executed steps.
+The [hosted attempt record](evidence/build1v/native-attempt-1.json) binds this
+observation to the actual run, job, source tree and workflow. No native result
+exists yet. BUILD.1-V is therefore **incomplete**, and BUILD1-NATIVE-1–7 remain
+**not run/unqualified**. A queued job, source inspection, Linux success or a
+synthetic parser control cannot close them.
+
+The hosted test and vet stages qualify the exact clean checkout used by the
+snapshot build. Their raw logs, exits and stage outcomes are retained alongside
+the native capture. `-verify native/` reconstructs native mechanism evidence and
+producer compilation; full runner qualification also requires those separate
+hosted test/vet outcomes. The workflow refuses native execution if either fails.
+No required production gate, Windows/Wine reference behavior or BUILD.0
+performance experiment is changed or rerun here.
 
 ### Memory and Resource Safety
 

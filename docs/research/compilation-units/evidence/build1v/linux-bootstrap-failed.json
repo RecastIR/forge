@@ -1,0 +1,12 @@
+{
+  "schema": "forge-build1v-build-attempt-v1",
+  "producer_revision": "b76021b08cde9cd5d51c72e0952e4c381277fda0",
+  "publication": "unpublished local development commit; exact source snapshot and commit bytes retained",
+  "archive": "linux-bootstrap-failed.tar.gz",
+  "sha256": "b18500a85941eac268130b3ec9047e76a0691ff8044330e0b46a792257161842",
+  "size": 3555768,
+  "status": "failed",
+  "reason": "Go suppresses -ldflags in executable build metadata with -trimpath; source relationship was not observable by the proposed check",
+  "correction": "Retain build flags by omitting -trimpath and add a real pinned-build metadata regression",
+  "native_qualified": false
+}

@@ -3,9 +3,12 @@
 **Status: BUILD.1-V corrects the runner and evidence contract; native qualification
 is pending the explicitly selected macOS ARM64 workflow.** The pinned Go
 1.27.4 toolchain has now been provisioned on Linux and the corrected package has
-compiled and passed focused tests and vet. Native O0/O2 mechanisms are still
+compiled and passed focused tests and vet (43 top-level tests). Native O0/O2 mechanisms are still
 unqualified until a complete retained capture passes independent replay. The
 original blocked Python and Go preflights remain unchanged historical attempts.
+[Selected native run](https://github.com/RecastIR/forge/actions/runs/48095521342)
+and [retained status](evidence/build1v/native-attempt-1.json): queued with no
+assigned runner at the recorded observation; BUILD.1-V remains **incomplete**.
 
 This appendix supports the [compilation-unit architecture](../compilation-unit-architecture.md)
 and [cross-unit contracts](../compilation-unit-contracts.md). It supplies a small,
