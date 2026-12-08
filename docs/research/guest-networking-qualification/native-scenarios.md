@@ -25,6 +25,15 @@ error is retained even on success; it is not assumed to be meaningful guest erro
 state. Winsock startup returns its error directly. Socket identifiers are
 canonical decimal strings so pointer-width `SOCKET` values are not truncated to
 signed integers. Native descriptor values are observations, not resource IDs.
+Their representation is profile-specific: Darwin and Linux descriptors must
+fit a nonnegative signed 32-bit integer; Windows SOCKET preserves its unsigned
+64-bit representation and excludes INVALID_SOCKET. A coordinated oversized
+descriptor control preserves distinct identities while exceeding the POSIX
+width, and is rejected. Its historical-envelope counterpart updates raw stdout
+and normalized observations and recomputes the receipt digest; rejection must
+reach the native descriptor-width predicate. A separate Windows variability control preserves the
+wider SOCKET representation; it is synthetic validator input, not evidence
+that the native provider allocated those particular values.
 
 Windows TCP_NODELAY and SO_KEEPALIVE queries additionally retain the API
 level/option, four-byte offered extent, actual returned extent, raw four-byte
@@ -38,8 +47,9 @@ weakening the Boolean default, inheritance or enabled-value predicates.
 The [pinned Wine test matrix](upstream-sources.md) informed the experiment;
 the qualified Windows capture below now records its actual returned widths.
 
-No public network service or DNS resolver is involved. Every endpoint binds to
-IPv4 loopback with port zero, and `getsockname` supplies the assigned port. A
+No public network service or DNS resolver is involved. All traffic stays on
+IPv4 loopback. Initial endpoint reservations bind with port zero; `getsockname`
+supplies the assigned ports used by connection and competing-bind probes. A
 bound non-listening socket retains its endpoint throughout the connection
 attempt; Darwin can leave this attempt pending. The additional Darwin refusal
 case retains an established accepted connection's local port after its listener
@@ -63,7 +73,7 @@ bounds are failure limits, not throughput measurements or timing predicates.
 | `NET-W04` | `NET-H02` | Empty nonblocking accept fails; nonblocking connect may complete immediately or return the platform's pending error; successful completion requires write readiness, zero `SO_ERROR`, and the original listener's peer port. A separate retained bound nonlistener characterizes refusal or, on Darwin, an attempt still pending at the bounded observation. Initiation, readiness sets, `SO_ERROR`, and failed `getpeername` independently support the schema-2 observation tag. Zero `SO_ERROR` without readiness or a peer does not establish success. |
 | None | `NET-H02b` (Darwin, schema 2) | Keep an established accepted socket and its original control peer; close only the listener. Verify an ordinary competing bind still reports EADDRINUSE, then attempt a fresh nonblocking connection to that retained local port. Require actual native refusal, write readiness, the terminal socket error and no peer. A control transfer proves the established connection remains usable. No unowned-port window or timing retry is used; an unexpected result fails qualification. |
 | `NET-W05` | `NET-H03` | A one-byte send makes the socket readable; an intervening receive consumes that byte; a second receive returns would-block and leaves its destination unchanged; a zero-timeout readiness check is empty. This sequential experiment establishes consumption, not concurrent synchronization. |
-| `NET-W06` | `NET-H04` | A zero-length UDP datagram returns zero and publishes its source address; an eight-byte datagram received into three bytes preserves prefix `ABC`. Windows must report `WSAEMSGSIZE`; the selected POSIX profile reports three. A following empty receive proves the remainder was discarded. Peeking `PQ` and then consuming it proves the next datagram and message boundary remain intact. |
+| `NET-W06` | `NET-H04` | A zero-length UDP datagram returns zero and reports its sender port and address length; an eight-byte datagram received into three bytes preserves prefix `ABC`. Windows must report `WSAEMSGSIZE`; the selected POSIX profile reports three. A following empty receive proves the remainder was discarded. Peeking `PQ` and then consuming it proves the next datagram and message boundary remain intact. |
 | `NET-W07` | `NET-H05` | Windows uses same-process `WSADuplicateSocketW`/`WSASocketW`; POSIX uses `dup`. After the original native reference closes, the duplicate still sends one byte. Write shutdown produces peer EOF while reverse traffic remains usable. The duplicate is then explicitly closed. No ordinary `DuplicateHandle` assumption is made. |
 | None | `NET-H06` | Retain the original endpoint through `dup`, close its original descriptor, and deliberately reuse that integer for an unconnected replacement using acquisition/`dup2` as necessary. Replacement `getpeername` fails while retained-original transfer reaches the original peer. This proves why an integer lookup cannot replace retained identity; it does not model a production readiness registration. |
 | `NET-W08` | `NET-H07` | Native `socket` admits AF_INET stream/TCP and datagram/UDP with explicit and zero protocols. Stream/UDP mismatch is rejected. Observe socket type, TCP_NODELAY, reuse, keepalive, broadcast, buffer-size adjustment, disabled linger representation and receive timeout round-trip. Conflicting ordinary binds fail. Two SO_REUSEADDR binds characterize the host result. Windows additionally probes zero-flag `WSASocketW` and exclusive-address-use against a competing reuse bind. |
@@ -294,6 +304,13 @@ not change its producer, native bytes or outcome and requires no native recaptur
 This mask rule applies to the controlled failed-connect case, not every socket
 state or a socket with independently pending out-of-band data.
 
+Historical identity validation was also strengthened after producer
+`4c8fdb42c71f4bb07a7f857620c34bd5ce498108` was published: canonical decimal text
+alone is insufficient when a Darwin/Linux native descriptor exceeds INT32_MAX.
+The recorded identities already satisfy their native profile's bounds. This
+validator-only check changes neither the native producer nor retained receipt
+bytes and does not require native recapture.
+
 ## Controls and scope limits
 
 Native controls cover live-identity aliasing, reused-descriptor reassociation,
@@ -304,7 +321,8 @@ ABI, payload corruption with preserved counters, premature successful
 overlapped completion, and invalid failed-query outputs promoted into valid
 byte-count/flag observations. Additional controls reject an invented readiness
 count, an unadmitted Windows Boolean result width, and raw/decoded option
-disagreement. The selected Windows refusal control rejects invented write
+disagreement. Native identity controls also reject values outside the selected
+descriptor representation while preserving Windows SOCKET width. The selected Windows refusal control rejects invented write
 readiness alongside its failure exception. Positive controls change ports and
 identities coherently and change valid stream segmentation. Their intended semantic rejection reasons are
 retained by the qualification driver. Receipt/provenance and full-envelope

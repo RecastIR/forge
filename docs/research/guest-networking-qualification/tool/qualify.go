@@ -1657,6 +1657,10 @@ func coordinatedNativeControls(root string, original receipt, contract producerC
 		scenarios = append(scenarios, "NET-W04")
 		fields = append(fields, writeMaskField)
 		values = append(values, json.RawMessage("true"))
+	} else {
+		scenarios = append(scenarios, "NET-H01")
+		fields = append(fields, "client")
+		values = append(values, json.RawMessage(`"4294967297"`))
 	}
 	var controls []controlResult
 	for i, scenario := range scenarios {
@@ -1670,6 +1674,11 @@ func coordinatedNativeControls(root string, original receipt, contract producerC
 			v[fields[i]] = values[i]
 			if i == 2 {
 				v[connectionErrorField] = json.RawMessage("0")
+			}
+			if !windows && scenario == "NET-H01" && fields[i] == "client" {
+				v["listener"] = json.RawMessage(`"4294967296"`)
+				v["client"] = json.RawMessage(`"4294967297"`)
+				v["accepted"] = json.RawMessage(`"4294967298"`)
 			}
 		})
 		if err != nil {
@@ -1688,6 +1697,9 @@ func coordinatedNativeControls(root string, original receipt, contract producerC
 		}
 		if !strings.Contains(rejected.Error(), scenario) {
 			return nil, fmt.Errorf("coordinated control did not reach intended semantic layer: %s: %w", scenario, rejected)
+		}
+		if !windows && scenario == "NET-H01" && fields[i] == "client" && !strings.Contains(rejected.Error(), "native signed 32-bit descriptor range") {
+			return nil, fmt.Errorf("coordinated descriptor-width control missed its semantic predicate: %w", rejected)
 		}
 		controls = append(controls, controlResult{Name: original.CaptureID + "/coordinated-envelope/" + scenario + "/" + fields[i], Result: "rejected", Reason: rejected.Error()})
 	}

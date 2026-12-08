@@ -316,10 +316,11 @@ reassociation, rejection of valid readiness, and reversal of the already
 accepted external effect. The unchanged model
 is a positive control. Native semantic controls and full receipt command/source
 controls are reported separately by `validate --self-check` so their validation
-layer is explicit. Four additional native controls coordinate raw and normalized
+layer is explicit. Additional native controls coordinate raw and normalized
 changes, recompute the enclosing receipt/ledger digest, and exercise the same
-ledger-bound validation path for stale readiness, UDP truncation and failed
-connection classification and invented select counts.
+ledger-bound validation path for stale readiness, UDP truncation, failed
+connection classification, invented select counts and profile-specific
+descriptor width or Windows failed-connect readiness.
 
 This is a small, deterministic sequential model of proposed IO.1a/IO.1b
 composition. It does not run Winsock, Darwin sockets, concurrent schedules or

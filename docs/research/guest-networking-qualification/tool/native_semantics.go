@@ -20,9 +20,10 @@ type nativeRow struct {
 }
 
 type nativeFacts struct {
-	values map[string]json.RawMessage
-	used   map[string]bool
-	issues []string
+	values   map[string]json.RawMessage
+	used     map[string]bool
+	issues   []string
+	platform string
 }
 
 func (f *nativeFacts) check(condition bool, explanation string) {
@@ -93,6 +94,14 @@ func (f *nativeFacts) identity(name string) string {
 	number, err := strconv.ParseUint(value, 10, 64)
 	f.check(err == nil && number != ^uint64(0) && strconv.FormatUint(number, 10) == value,
 		name+" is not a valid canonical native identity")
+	switch f.platform {
+	case "windows-x64":
+		// SOCKET is unsigned pointer-sized; do not apply the POSIX descriptor cap.
+	case "darwin-arm64", "linux-portability":
+		f.check(number <= 0x7fffffff, name+" exceeds the native signed 32-bit descriptor range")
+	default:
+		f.check(false, name+" lacks an admitted native identity profile")
+	}
 	return value
 }
 
@@ -650,7 +659,7 @@ func validateNative(raw []byte, profile string, complete bool) (int, error) {
 		if row.Schema != schema || row.Scenario != inventory[index] || row.Platform != platform {
 			return index, fmt.Errorf("native row %d: scenario/schema/platform identity mismatch", index)
 		}
-		facts := nativeFacts{values: row.Values, used: map[string]bool{}}
+		facts := nativeFacts{values: row.Values, used: map[string]bool{}, platform: platform}
 		switch row.Scenario {
 		case "NET-ABI":
 			validateABI(&facts, platform)
@@ -736,6 +745,7 @@ func nativeControls(raw []byte, profile string) ([]controlResult, error) {
 		changes = append(changes, change{"NET-N26-failed-Winsock-connect-write-readiness", "NET-W04", failureWriteField, true})
 	} else {
 		changes = append(changes, change{"NET-N13-reused-descriptor-reassociation", "NET-H06", "replacement_identity", "99999999"})
+		changes = append(changes, change{"NET-N28-native-descriptor-width-substitution", "NET-H01", "client", "4294967297"})
 	}
 	if first.Schema == 2 {
 		changes = append(changes, change{"NET-N19-nonlistener-state-substitution", choose("NET-W04", "NET-H02"), "nonlistener_observation", "connected"})
@@ -770,6 +780,11 @@ func nativeControls(raw []byte, profile string) ([]controlResult, error) {
 			}
 			if control.name == "NET-N24-retained-port-reassociation" {
 				values["anchor_local_port"] = values["control_local_port"]
+			}
+			if control.name == "NET-N28-native-descriptor-width-substitution" {
+				values["listener"] = json.RawMessage(`"4294967296"`)
+				values["client"] = json.RawMessage(`"4294967297"`)
+				values["accepted"] = json.RawMessage(`"4294967298"`)
 			}
 		})
 		if err != nil {
@@ -807,6 +822,20 @@ func nativeControls(raw []byte, profile string) ([]controlResult, error) {
 		return nil, fmt.Errorf("valid stream segmentation rejected: %w", err)
 	}
 	results = append(results, controlResult{Name: "NET-P02-valid-stream-segmentation", Result: "accepted", Reason: "progress and payload preserved"})
+	if windows {
+		positive, err = changeNative(raw, "NET-W02", func(values map[string]json.RawMessage) {
+			values["listener"] = json.RawMessage(`"4294967296"`)
+			values["client"] = json.RawMessage(`"4294967297"`)
+			values["accepted"] = json.RawMessage(`"4294967298"`)
+		})
+		if err != nil {
+			return nil, err
+		}
+		if _, err := validateNative(positive, profile, true); err != nil {
+			return nil, fmt.Errorf("valid Windows SOCKET representation rejected: %w", err)
+		}
+		results = append(results, controlResult{Name: "NET-P04-Windows-SOCKET-width-variation", Result: "accepted", Reason: "unsigned 64-bit representation retained; synthetic identity variation is not native execution evidence"})
+	}
 	if first.Schema == 2 && (profile == "darwin-release" || profile == "darwin-asan") {
 		positive, err = changeNative(raw, "NET-H02b", func(values map[string]json.RawMessage) {
 			var observed int64
