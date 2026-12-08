@@ -423,6 +423,15 @@ add_test(NAME instruction_qualification_validation COMMAND "${Python3_EXECUTABLE
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_qualification.py")
 add_test(NAME instruction_qualification_evidence COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_qualification_evidence.py")
+add_test(NAME unicorn_reference_reset COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_unicorn_reference.py")
+set_tests_properties(unicorn_reference_reset PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 60)
+add_test(NAME architectural_observations COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_architectural_observations.py")
+set_tests_properties(architectural_observations PROPERTIES TIMEOUT 60)
+add_test(NAME independent_cpu_reference COMMAND "${Python3_EXECUTABLE}" -B
+  "${PROJECT_SOURCE_DIR}/docs/research/guest-instruction-qualification/test_independent_reference.py")
+set_tests_properties(independent_cpu_reference PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 60)
 # Historical evidence binding uses throwaway Git repositories. Retained-evidence mutations
 # also run when the checkout holds the recorded RTP.2a revisions, and are skipped otherwise.
 add_test(NAME research_evidence COMMAND "${Python3_EXECUTABLE}" -B

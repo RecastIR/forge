@@ -3,27 +3,47 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "e07c1d62f7dcf2d366f5e6f292e278010dc0dac017987e02eaa2064fa59bb24c"
+      "contract_sha256": "b004ce391eb6ca265e213ac6895b1d4c39b5cfef3a6c4bce0fc239d18c597d32"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "c8ebdc111ac21c1b0545cb8970f8caa943ddd2c9a1328bc97558b5cb60a6f7f2"
+      "contract_sha256": "e11b44a13773e2531d391c8dc77c45944db0e787be4e6c630b833386bd2d8d13"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "0048c500f328f0cd7076f9bb47a83ee887a901b3c412cd144b8cc47de7f73dcf"
+      "contract_sha256": "acf1d4bd17138a6f1c937251d01f87167ef8b59ea4535e86717464b910fd9bdd"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "ae819631e8b1a05765365d8dbd3bcd0f2baf60ad9ae536f083c49d0898352d83"
+      "contract_sha256": "ac01e7913cacd79124dcad2c68c456cf8bb6b2434fb03c3b34beef1a05e28ba8"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "79f361e4175c47559dbed2119a3eb257c4227739d04740e5f8d7dfe8d7a5611b"
+      "contract_sha256": "0020bece193a3a99bab944ec9c235eb4db3ea43b6c00b0fc0ee7dbc8b8b06534"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "contract_sha256": "413d4c962ba78fa8df479967a2d4cec1815002faf04a91c8080550775652c044"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "contract_sha256": "fd757b3dc52a28477fb4bbb12e0242eb2698f3e34a529e9f314c36a6e6603905"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "contract_sha256": "d0d5640fc13689a6b6688ccb80dac6d5a1413cda805b11ae5256e53d3ac79c0a"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "contract_sha256": "87d0848c00fa737c241611ae1c06fad47c4559ad4fca8f5fb2e243bbec24a72f"
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "contract_sha256": "2b57d1fad5e85066c200d9fca72c32332c7561b413176b65264034f249ceffbd"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "d4e70587b9f59187efb7a0de3f154bafb722c7e993d8ec966d086721fead6d59"
+      "contract_sha256": "cef8edfd869496c3f74e72b6a06b0285f971e34750bfd28296699a9dbbb48e53"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -39,7 +59,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2"
+      "contract_sha256": "b7faa02506836e4c55f3993f0a08aaab63eb38cb3d47871fb2fda1168337cb80"
     }
   ],
   "changes": [
@@ -66,6 +86,78 @@
       "from_sha256": "adc59452f02b655bc1ce05b159ad8643ab8734dbfcd50e9571e858f5d4fcdb64",
       "to_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2",
       "reason": "CPU.3b.1 binds the existing ordinary observation association to its reviewed implementation, inputs, case definitions and comparison contract, including the preserved native build rules after integration with current main; no semantic scope expansion."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "e07c1d62f7dcf2d366f5e6f292e278010dc0dac017987e02eaa2064fa59bb24c",
+      "to_sha256": "b004ce391eb6ca265e213ac6895b1d4c39b5cfef3a6c4bce0fc239d18c597d32",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "c8ebdc111ac21c1b0545cb8970f8caa943ddd2c9a1328bc97558b5cb60a6f7f2",
+      "to_sha256": "e11b44a13773e2531d391c8dc77c45944db0e787be4e6c630b833386bd2d8d13",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "0048c500f328f0cd7076f9bb47a83ee887a901b3c412cd144b8cc47de7f73dcf",
+      "to_sha256": "acf1d4bd17138a6f1c937251d01f87167ef8b59ea4535e86717464b910fd9bdd",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "ae819631e8b1a05765365d8dbd3bcd0f2baf60ad9ae536f083c49d0898352d83",
+      "to_sha256": "ac01e7913cacd79124dcad2c68c456cf8bb6b2434fb03c3b34beef1a05e28ba8",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "79f361e4175c47559dbed2119a3eb257c4227739d04740e5f8d7dfe8d7a5611b",
+      "to_sha256": "0020bece193a3a99bab944ec9c235eb4db3ea43b6c00b0fc0ee7dbc8b8b06534",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": null,
+      "to_sha256": "413d4c962ba78fa8df479967a2d4cec1815002faf04a91c8080550775652c044",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": null,
+      "to_sha256": "fd757b3dc52a28477fb4bbb12e0242eb2698f3e34a529e9f314c36a6e6603905",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": null,
+      "to_sha256": "d0d5640fc13689a6b6688ccb80dac6d5a1413cda805b11ae5256e53d3ac79c0a",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": null,
+      "to_sha256": "87d0848c00fa737c241611ae1c06fad47c4559ad4fca8f5fb2e243bbec24a72f",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": null,
+      "to_sha256": "2b57d1fad5e85066c200d9fca72c32332c7561b413176b65264034f249ceffbd",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "d4e70587b9f59187efb7a0de3f154bafb722c7e993d8ec966d086721fead6d59",
+      "to_sha256": "cef8edfd869496c3f74e72b6a06b0285f971e34750bfd28296699a9dbbb48e53",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "b0cb9e243a16bba208de028b2c84d9abb0aad0eed2abbc5cd08c361d6293cdc2",
+      "to_sha256": "b7faa02506836e4c55f3993f0a08aaab63eb38cb3d47871fb2fda1168337cb80",
+      "reason": "CPU.3c adds reviewed register/flag observations and required ordinary configuration coverage. Original requirements and unresolved full-state effects are retained; qualification is derived from fresh evidence."
     }
   ],
   "observation_contracts": [
@@ -73,12 +165,54 @@
       "id": "ordinary.arithmetic.flag_add.v1",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "fb978c1471570b58bcb9d52c611b286f49b8a054316206aced8ac4be82441c95",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v2",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "b0d5ec770a799f50b670289bbf661eceddb432cc309ec416a15574e1a2cdffef",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v1",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "8d5fb5553bc0a877fa19e73573626d9b492e62100b29098f63331df3e9fc176f",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v1",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "da1637f5a45a399d1767a470cef38579ace95d53a219a673288c37e1e843a786",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v1",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "f3633a30a174b2753c867f5e5bdfb8a1cf57a98d18f11626a1a435b500060497",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v1",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "f11e2dfbdd39dbb710e7df6f7b542e9c5b8c59104aa218c5beeca80b72ff8e82",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v1",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "81042f1463f70cc09df9e0e867c2217e3e15a93cd665c3ff5b75412287f3719c",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.shift_dword.v1",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "aaa89dfc228702d6ee6936c9c2fa9b7fd4ed353e60be553fe5fe07fdf61f4fd8",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v2",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "f5d159d13978f8df829a1602519f58b75563be6181077caec6589822fde62bf6",
       "active": true
     }
   ],
@@ -98,6 +232,62 @@
       "to_id": "ordinary.arithmetic.shift_dword.v1",
       "to_sha256": "aaa89dfc228702d6ee6936c9c2fa9b7fd4ed353e60be553fe5fe07fdf61f4fd8",
       "reason": "CPU.3b.1 initial reviewed observation identity binding for the existing bounded projection after integration with current main; implementation and expectations remain with the case owner."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v1",
+      "from_sha256": "fb978c1471570b58bcb9d52c611b286f49b8a054316206aced8ac4be82441c95",
+      "to_id": "ordinary.arithmetic.flag_add.v2",
+      "to_sha256": "b0d5ec770a799f50b670289bbf661eceddb432cc309ec416a15574e1a2cdffef",
+      "reason": "CPU.3c review transition: preserve the original observation scope and immutable v1 contract while binding the added fixture routing, shape controls and native test registration. Fresh execution remains mandatory."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v1",
+      "from_sha256": "aaa89dfc228702d6ee6936c9c2fa9b7fd4ed353e60be553fe5fe07fdf61f4fd8",
+      "to_id": "ordinary.arithmetic.shift_dword.v2",
+      "to_sha256": "f5d159d13978f8df829a1602519f58b75563be6181077caec6589822fde62bf6",
+      "reason": "CPU.3c review transition: preserve the original observation scope and immutable v1 contract while binding the added fixture routing, shape controls and native test registration. Fresh execution remains mandatory."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_add_byte.v1",
+      "to_sha256": "8d5fb5553bc0a877fa19e73573626d9b492e62100b29098f63331df3e9fc176f",
+      "reason": "CPU.3c initial observation-contract review for exact register and flag projections; case inputs and expectations remain with the ordinary owner. This record requests review and is not a qualification result."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v1",
+      "to_sha256": "da1637f5a45a399d1767a470cef38579ace95d53a219a673288c37e1e843a786",
+      "reason": "CPU.3c initial observation-contract review for exact register and flag projections; case inputs and expectations remain with the ordinary owner. This record requests review and is not a qualification result."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v1",
+      "to_sha256": "f3633a30a174b2753c867f5e5bdfb8a1cf57a98d18f11626a1a435b500060497",
+      "reason": "CPU.3c initial observation-contract review for exact register and flag projections; case inputs and expectations remain with the ordinary owner. This record requests review and is not a qualification result."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v1",
+      "to_sha256": "f11e2dfbdd39dbb710e7df6f7b542e9c5b8c59104aa218c5beeca80b72ff8e82",
+      "reason": "CPU.3c initial observation-contract review for exact register and flag projections; case inputs and expectations remain with the ordinary owner. This record requests review and is not a qualification result."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v1",
+      "to_sha256": "81042f1463f70cc09df9e0e867c2217e3e15a93cd665c3ff5b75412287f3719c",
+      "reason": "CPU.3c initial observation-contract review for exact register and flag projections; case inputs and expectations remain with the ordinary owner. This record requests review and is not a qualification result."
     }
   ]
 }

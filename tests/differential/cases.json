@@ -455,5 +455,40 @@
     "signature": "i64(i64,i64)",
     "harness": "runtime_pairs",
     "checked_memory": true
+  },
+  {
+    "fixture_id": "arithmetic/observe_add_byte",
+    "scope": "function",
+    "export": "observe_add_byte",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/observe_mov_ah",
+    "scope": "function",
+    "export": "observe_mov_ah",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/observe_mov_ax",
+    "scope": "function",
+    "export": "observe_mov_ax",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/observe_mov_eax",
+    "scope": "function",
+    "export": "observe_mov_eax",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
+  },
+  {
+    "fixture_id": "arithmetic/observe_shr_dword",
+    "scope": "function",
+    "export": "observe_shr_dword",
+    "signature": "i64(i64,i64)",
+    "harness": "decimal_pairs"
   }
 ]

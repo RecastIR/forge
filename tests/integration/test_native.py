@@ -1,18 +1,20 @@
 """Compile lifted PE bytes with LLVM. Exercise a native C call on Apple Silicon."""
 import itertools
 import json
+import faulthandler
 from pathlib import Path
 import platform
 import operator
 import os
 import random
 import re
-import struct
 import subprocess
 import sys
 import tempfile
+import time
 
 from pe_layout import Layout
+from unicorn_reference import original_results
 
 MODE, FORGE, FIXTURES, OPT, LLC, READOBJ, HARNESS_OBJECT, *HARNESS_LINKER = sys.argv[1:]
 MASK = (1 << 64) - 1
@@ -25,6 +27,17 @@ def run(*args, **kwargs):
 def check(condition, message):
     if not condition:
         raise AssertionError(message)
+
+
+def record_reference_batch(path, name, rva, inputs, status, elapsed_seconds=None):
+    # Keep nondeterministic timings out of the CTest behavioral output, which
+    # the native concurrency qualification compares byte-for-byte. The existing
+    # failed-native artifact already retains Testing/Temporary/*.log.
+    row = {"case": name, "rva": hex(rva), "inputs": inputs, "status": status}
+    if elapsed_seconds is not None:
+        row["elapsed_seconds"] = elapsed_seconds
+    with path.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(row, sort_keys=True) + "\n")
 
 
 def check_ir(path, rva, wrapper):
@@ -127,35 +140,6 @@ def cases(work):
     yield "patched addition", image, exports["entry"], lambda a, b: a+b
 
 
-def original_results(image, rva, vectors):
-    import unicorn as uc
-    from unicorn import x86_const as x86
-    pe = image.read_bytes()
-    layout = Layout(pe)
-    base, = struct.unpack_from("<Q", pe, layout.opt+24)
-    vm = uc.Uc(uc.UC_ARCH_X86, uc.UC_MODE_64)
-    size, start, raw_size, offset = next(s for s in layout.sections if s[1] <= rva < s[1]+s[0])
-    vm.mem_map(base+start, (size+4095) & ~4095)
-    vm.mem_write(base+start, pe[offset:offset+min(size,raw_size)])
-    stack = 0x800000
-    stop = 0x900000
-    vm.mem_map(stack, 4096)
-    vm.mem_map(stop, 4096)
-    rsp = stack + 2040  # entry RSP is 8 mod 16, with space for the Windows shadow store
-    vm.mem_write(rsp, struct.pack("<Q", stop))
-    results = []
-    for a, b in vectors:
-        vm.reg_write(x86.UC_X86_REG_RSP, rsp)
-        vm.reg_write(x86.UC_X86_REG_RCX, a)
-        vm.reg_write(x86.UC_X86_REG_RDX, b)
-        vm.reg_write(x86.UC_X86_REG_RAX, 0xdeadbeefdeadbeef)
-        vm.emu_start(base+rva, stop, count=100)
-        check(vm.reg_read(x86.UC_X86_REG_RIP) == stop and vm.reg_read(x86.UC_X86_REG_RSP) == rsp+8,
-              f"original function at {rva:#x} did not return for {(a, b)}")
-        results.append(vm.reg_read(x86.UC_X86_REG_RAX))
-    return results
-
-
 def check_harness_input(exe, directory):
     empty = subprocess.run([exe], input=b"", capture_output=True, timeout=45)
     check((empty.returncode, empty.stdout, empty.stderr) == (0, b"", b""), ("empty input", empty))
@@ -175,6 +159,9 @@ def check_harness_input(exe, directory):
 
 
 def main():
+    # A timed-out process must leave its last entered case visible in CTest's
+    # retained log instead of losing buffered progress when CTest terminates it.
+    sys.stdout.reconfigure(line_buffering=True)
     if MODE != "codegen" and (platform.system(), platform.machine()) != ("Darwin", "arm64"):
         print("Native execution requires an Apple Silicon host.")
         return 77
@@ -185,6 +172,9 @@ def main():
             print("Optional Unicorn x86 oracle unavailable.")
             return 77
         print("Unicorn", unicorn.__version__)
+        reference_timings = Path(FIXTURES).resolve().parents[1] / "Testing/Temporary/reference-batches.log"
+        reference_timings.parent.mkdir(parents=True, exist_ok=True)
+        reference_timings.write_text("", encoding="utf-8")
     edges = [0, 1, 2, 0x7fffffff, 0x80000000, 0xffffffff, 1 << 32,
              (1 << 63)-2, (1 << 63)-1, 1 << 63, MASK-1, MASK]
     vectors = list(itertools.product(edges, repeat=2))
@@ -195,24 +185,36 @@ def main():
         work = Path(temp)
         ir, optimized, obj, exe = (work / f for f in ["lift.ll", "opt.ll", "func.o", "harness"])
         for name, image, rva, reference in cases(work):
+            expected = [reference(a, b) & MASK for a, b in vectors]
+            if MODE == "differential":
+                print(name, hex(rva), "unicorn", len(vectors), "starting; fresh engine per input")
+                record_reference_batch(reference_timings, name, rva, len(vectors), "starting")
+                begin = time.monotonic()
+                status = "failed"
+                try:
+                    expected = original_results(image, rva, vectors)
+                    status = "completed"
+                finally:
+                    record_reference_batch(reference_timings, name, rva, len(vectors), status,
+                                           time.monotonic() - begin)
+                print(name, hex(rva), "unicorn", len(expected), "completed; fresh engine per input")
             cmd = [FORGE, "lift", image, "--rva", hex(rva), "--output", ir]
             if MODE == "codegen":
                 run(*cmd)
                 check_ir(ir, rva, wrapper=False)
                 run(OPT, "-S", "-passes=default<O2>", ir, "-o", optimized)
                 check_ir(optimized, rva, wrapper=False)
-                run(LLC, "-filetype=obj", optimized, "-o", obj)
+                run(LLC, "-O=2", "-filetype=obj", optimized, "-o", obj)
                 check(b"Mach-O arm64" in run(READOBJ, "--file-headers", obj), name)
             run(*cmd, "--signature", "i64(i64,i64)")
             check_ir(ir, rva, wrapper=True)
             run(OPT, "-passes=verify", "-disable-output", ir)
             run(OPT, "-S", "-passes=default<O2>", ir, "-o", optimized)
             check_ir(optimized, rva, wrapper=True)
-            expected = [reference(a, b) & MASK for a, b in vectors]
-            if MODE == "differential":
-                expected = original_results(image, rva, vectors)
-            for source in ([ir, optimized] if MODE == "native" else [optimized]):
-                run(LLC, "-filetype=obj", source, "-o", obj)
+            for source in ([optimized] if MODE == "codegen" else [ir, optimized]):
+                # Both IR configurations use the same explicit machine-code
+                # optimization level. Baseline IR does not mean -O0 codegen.
+                run(LLC, "-O=2", "-filetype=obj", source, "-o", obj)
                 check(b"Mach-O arm64" in run(READOBJ, "--file-headers", obj), name)
                 if MODE == "codegen":
                     continue
@@ -224,13 +226,23 @@ def main():
                 for pair, got, want in zip(vectors, actual, expected):
                     if got != want:
                         raise AssertionError((name, source.name, pair, hex(got), hex(want)))
+                print(name, hex(rva), "baseline" if source == ir else "o2", len(actual),
+                      "compared; llc -O=2")
             print(name, hex(rva), MODE, len(vectors) if MODE != "codegen" else "OK")
     return 0
 
 
 if __name__ == "__main__":
     try:
+        if MODE == "differential":
+            # Dump the stalled Python/native-call boundary before CTest's
+            # 180-second deadline. This watchdog only writes a traceback; it
+            # does not interrupt the emulator or alter its execution limits.
+            faulthandler.dump_traceback_later(150)
         sys.exit(main())
     except subprocess.CalledProcessError as error:
         print(error.stderr, file=sys.stderr)
         raise
+    finally:
+        if MODE == "differential":
+            faulthandler.cancel_dump_traceback_later()

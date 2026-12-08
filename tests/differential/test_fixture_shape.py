@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from build import call_padding, check_call_group, check_frame, check_global_leaf, check_image_leaf, check_leaf, check_nested_exits, leaf_instructions, register_call_targets
+from build import INTEGER_WITNESSES, call_padding, check_call_group, check_frame, check_global_leaf, check_image_leaf, check_leaf, check_nested_exits, leaf_instructions, register_call_targets
 from lstrlen_shape import check_listing as check_string_listing
 
 
@@ -24,6 +24,29 @@ NESTED = """
 
 
 class FixtureShapeTests(unittest.TestCase):
+    def test_architectural_observation_boundary_preserves_captured_state(self):
+        for name in ("observe_add_byte", "observe_mov_ah", "observe_mov_ax", "observe_mov_eax", "observe_shr_dword"):
+            body = [*INTEGER_WITNESSES[name], "mov rax,r10", "mov rax,r9", "mov rax,rdx", "mov rax,r8", "ret"]
+
+            def inspect(rows):
+                listing = f"10 <{name}>:\n" + "".join(f"{0x10 + index:x}: {text}\n" for index, text in enumerate(rows))
+                with patch("build.subprocess.check_output", return_value=listing):
+                    check_leaf(Path(name + ".exe"))
+
+            with self.subTest(name=name):
+                inspect(body)
+                with self.assertRaisesRegex(ValueError, "missing"):
+                    inspect([line for line in body if line != "mov rdx,0x0"])
+                boundary = body.index("cmp r9,r10")
+                with self.assertRaisesRegex(ValueError, "boundary or capture"):
+                    inspect([*body[:boundary + 3], "cmp r8,r8", *body[boundary + 3:]])
+                with self.assertRaisesRegex(ValueError, "full-width projection"):
+                    inspect([line.replace("mov rax,r8", "mov eax,r8d") for line in body])
+                with self.assertRaisesRegex(ValueError, "missing"):
+                    inspect([line.replace("shr eax,cl", "shr edx,cl").replace("mov ah,dl", "mov al,dl")
+                             .replace("mov ax,dx", "mov ax,cx").replace("mov eax,edx", "mov eax,ecx")
+                             .replace("add cl,dl", "add dl,cl") for line in body])
+
     def test_lstrlen_import_slots_and_helper(self):
         pe = ("ImageBase 00000000\n 00003000 00003020 00000000 00000000 00003040 00002000\n"
               " DLL Name: KERNEL32.dll\n vma hint name\n"

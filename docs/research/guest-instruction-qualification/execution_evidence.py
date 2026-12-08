@@ -361,3 +361,255 @@ def validate_execution(receipt, assembly_source=None):
     return {"status": "incomplete" if unicorn and unicorn["status"] == "unavailable" else "validated",
             "scope": "Recorded stage, input, artifact identity and observation relationships",
             "backends": backends, "limitations": limits}
+
+
+def _independent_unicorn(receipt):
+    """Validate the reference's own profile without requiring a target producer."""
+    from applicability import UNICORN_CORE_VERSION, UNICORN_MODEL_POLICY, UNICORN_VERSION
+    reference = receipt.get("reference_identity", {})
+    require(reference.get("backend") == "unicorn-and-independent-formulas", "independent Unicorn backend differs")
+    rows = receipt["runs"]["unicorn"]
+    if all(row["status"] == "unavailable" for row in rows.values()):
+        require(reference.get("version") is None and "unicorn_core_version" not in reference and
+                "unicorn_cpu_model_policy" not in reference, "unavailable independent Unicorn has contradictory profile")
+    else:
+        require(reference.get("version") == UNICORN_VERSION, "applicability: Unicorn version requires 2.1.4")
+        core = reference.get("unicorn_core_version")
+        require(isinstance(core, list) and all(type(value) is int for value in core) and
+                core == UNICORN_CORE_VERSION and reference.get("unicorn_cpu_model_policy") == UNICORN_MODEL_POLICY,
+                "applicability: Unicorn core/model policy differs")
+    for row in rows.values():
+        if row["status"] == "completed":
+            require(row.get("instruction_limit") == 100 and
+                    row.get("boundary_checks") == "RIP=sentinel, RSP=initial+8 on every input",
+                    "independent Unicorn execution contract differs")
+        else:
+            require(row["status"] == "unavailable" or row.get("stage") == "reference", "independent Unicorn failure boundary differs")
+
+
+def _independent_target_setup(receipt):
+    setup = receipt.get("target_setup")
+    require(isinstance(setup, dict) and setup.get("stage") == "tested-native-producer" and
+            setup.get("expected_revision") == receipt["source_revision"] and setup.get("expected_role") == "dev",
+            "independent target setup identity differs")
+    require(isinstance(setup.get("forge_path"), str) and isinstance(setup.get("producer_path"), str),
+            "independent target setup paths missing")
+    forge, producer = PurePosixPath(setup["forge_path"]), PurePosixPath(setup["producer_path"])
+    require(forge.is_absolute() and ".." not in forge.parts and producer == forge.parent / "producer.json",
+            "independent target setup producer path differs")
+    return setup
+
+
+def _independent_unavailable_target(receipt):
+    """An absent tested producer permits no target commands or target observations."""
+    setup = _independent_target_setup(receipt)
+    require(set(setup) == {"status", "stage", "forge_path", "producer_path", "expected_revision", "expected_role", "operation", "error"} and
+            setup.get("status") == "unavailable" and setup.get("operation") == "read_bytes",
+            "independent unavailable target setup contract differs")
+    error = setup.get("error")
+    require(isinstance(error, dict) and set(error) == {"type", "errno", "filename", "message"} and
+            error.get("type") == "FileNotFoundError" and type(error.get("errno")) is int and error["errno"] == 2 and
+            error.get("filename") == setup["producer_path"] and isinstance(error.get("message"), str) and error["message"] and
+            receipt.get("failure") == error["message"], "independent unavailable producer lacks its actual read error")
+    require(receipt.get("commands") == [], "unavailable tested producer cannot have native command attempts")
+    require(receipt.get("artifact_sha256") == {} and receipt.get("artifact_bytes_before_receipt") == 0,
+            "unavailable tested producer cannot have native artifacts")
+    require(not any(key in receipt for key in ("forge_path", "forge_sha256", "forge_producer", "forge_producer_sha256", "tool_sha256", "configuration")),
+            "unavailable tested producer has contradictory target identity")
+    for backend in ("forge-baseline", "forge-o2"):
+        for row in receipt["runs"][backend].values():
+            require(set(row) == {"status", "stage", "reason", "case_sha256"} and
+                    row.get("status") == "not-run" and row.get("stage") == "target-setup" and
+                    row.get("reason") == "Required tested native Dev producer is unavailable; no native stage was attempted.",
+                    "unavailable tested producer cannot have native execution observations")
+    injection = receipt.get("testing_control")
+    permitted = {"lift/" + name for name in FUNCTIONS}
+    permitted.update(backend + "/" + name + "/" + stage for backend, stages in
+                     (("forge-baseline", ("verify", "codegen", "link")), ("forge-o2", ("optimize", "codegen", "link")))
+                     for name in FUNCTIONS for stage in stages)
+    require(injection is None or injection in permitted, "unrecognized independent failure control request")
+    # A requested injection is not an applied injection. --require-control still
+    # rejects all of these captures because its selected target never ran.
+
+
+def validate_independent_execution(receipt, provenance):
+    """CPU.3c's v2 branch: check successful and failed attempts against their stages.
+
+    The v1 replay above remains unchanged. This branch binds the bounded original
+    pilot's independently prepared inputs, commands and artifacts; it is not a
+    general evidence format or a replacement qualification evaluator.
+    """
+    require(receipt.get("execution_limit_seconds") == 45, "independent execution deadline differs")
+    _duration(receipt.get("elapsed_seconds"), "independent capture")
+    windows = receipt["mode"] == "windows-reference"
+    path_type = PureWindowsPath if windows else PurePosixPath
+    paths = {}
+    for key in ("source_root", "output_directory", "input_directory", "python_executable"):
+        require(isinstance(receipt.get(key), str), f"independent missing path: {key}")
+        paths[key] = path_type(receipt[key])
+        require(paths[key].is_absolute() and ".." not in paths[key].parts, f"invalid independent path: {key}")
+    root, output, inputs, python = (paths[key] for key in ("source_root", "output_directory", "input_directory", "python_executable"))
+    pilot = root / "docs/research/guest-instruction-qualification/pilot.py"
+    harness_source = root / "tests/support/native_harness.cpp"
+    expected = {}
+    prerequisites = {}
+    artifacts = {}
+    mode = receipt["mode"]
+    if mode == "darwin":
+        require(receipt.get("host", {}).get("system") == "Darwin" and receipt["host"].get("machine") == "arm64",
+                "independent target host differs")
+        _independent_unicorn(receipt)
+        require("target_setup" not in receipt or isinstance(receipt["target_setup"], dict), "invalid independent target setup record")
+        if receipt.get("target_setup", {}).get("status") == "unavailable":
+            _independent_unavailable_target(receipt)
+            return
+        llvm, forge = path_type(receipt.get("llvm_bin", "")), path_type(receipt.get("forge_path", ""))
+        require(llvm.is_absolute() and forge.is_absolute(), "independent target tool paths missing")
+        if "target_setup" in receipt:
+            setup = _independent_target_setup(receipt)
+            require(set(setup) == {"status", "stage", "forge_path", "producer_path", "expected_revision", "expected_role"} and
+                    setup.get("status") == "completed" and setup["forge_path"] == str(forge),
+                    "independent native commands require completed target setup")
+        producer = receipt.get("forge_producer", {})
+        require(producer.get("revision") == receipt["source_revision"] and producer.get("role") == "dev" and
+                producer.get("llvm_version") == "23.1.5" and
+                re.fullmatch(r"[0-9a-f]{64}", producer.get("products", {}).get("forge", {}).get("sha256", "")),
+                "independent native producer differs")
+        require(receipt.get("forge_producer_sha256") == sha256((json.dumps(producer, indent=2) + "\n").encode()),
+                "independent native producer digest differs")
+        require(set(receipt.get("tool_sha256", {})) == {"opt", "llc"} and
+                all(re.fullmatch(r"[0-9a-f]{64}", value) for value in receipt["tool_sha256"].values()),
+                "independent target tool identity missing")
+        require(receipt.get("configuration") == {
+            "forge-baseline": "opt -passes=verify; llc -O=2; harness -O2",
+            "forge-o2": "opt -passes=verify,default<O2>,verify; llc -O=2; harness -O2"}, "independent optimizer configuration differs")
+        expected.update({"host-cxx-version": ["xcrun", "clang++", "--version"],
+                         "host-sdk-version": ["xcrun", "--sdk", "macosx", "--show-sdk-version"],
+                         "compile-target-harness": ["xcrun", "clang++", "-std=c++20", "-O2", "-c", harness_source, "-o", output / "harness.o"]})
+        common = ["host-cxx-version", "host-sdk-version", "compile-target-harness"]
+        for name in FUNCTIONS:
+            ir = output / (name + ".ll")
+            expected["lift/" + name] = [forge, "lift", inputs / "pilot.exe", "--rva", hex(provenance["images"]["exe"]["code"][name]["rva"]),
+                                        "--signature", "i64(i64,i64)", "--output", ir]
+            for backend, passes in (("forge-baseline", "verify"), ("forge-o2", "verify,default<O2>,verify")):
+                prefix = backend + "/" + name + "/"
+                source = output / (name + "." + backend + ".ll")
+                obj, exe = output / (name + backend + ".o"), output / (name + backend)
+                stage = "verify" if backend == "forge-baseline" else "optimize"
+                expected[prefix + stage] = [llvm / "opt", "-S", "-passes=" + passes, ir, "-o", source]
+                expected[prefix + "codegen"] = [llvm / "llc", "-O=2", "-filetype=obj", source, "-o", obj]
+                expected[prefix + "link"] = ["xcrun", "clang++", output / "harness.o", obj, "-o", exe]
+                expected[prefix + "execute"] = [exe]
+                prerequisites[(backend, name)] = common + ["lift/" + name, prefix + stage, prefix + "codegen", prefix + "link", prefix + "execute"]
+                artifacts[(backend, name)] = ["harness.o", ir.name, source.name, obj.name, exe.name]
+    elif mode == "windows-reference":
+        require(receipt.get("host", {}).get("system") == "Windows" and receipt["host"].get("machine", "").lower() in ("amd64", "x86_64"),
+                "independent Windows reference host differs")
+        require(receipt.get("reference_identity", {}).get("backend") == "native-windows-x64", "independent Windows backend differs")
+        version = receipt["reference_identity"].get("version")
+        require(isinstance(version, list) and len(version) == 4 and all(isinstance(value, str) for value in version) and
+                version[:2] == [receipt["host"].get("release"), receipt["host"].get("version")],
+                "independent Windows reference version differs")
+        for name in FUNCTIONS:
+            label = "native-windows-x64/" + name + "/execute"
+            expected[label] = [python, "-B", pilot, "windows-worker", inputs / "pilot.dll", name]
+            prerequisites[("native-windows-x64", name)] = [label]
+            artifacts[("native-windows-x64", name)] = []
+    else:
+        require(receipt.get("host", {}).get("system") == "Linux" and receipt["host"].get("machine") == "x86_64",
+                "independent Linux reference host differs")
+        require(receipt.get("reference_identity", {}).get("backend") == "native-linux-x64", "independent Linux backend differs")
+        expected.update({"reference-compiler": ["g++", "--version"],
+                         "assemble-reference": ["as", "--64", root / "docs/research/guest-instruction-qualification/pilot.s", "-o", output / "pilot.o"],
+                         "reference-text": ["objcopy", "--only-section=.text", "-O", "binary", output / "pilot.o", output / "text.bin"],
+                         "reference-symbols": ["nm", "--format=posix", "--print-size", output / "pilot.o"],
+                         "compile-reference-harness": ["g++", "-std=c++20", "-O2", "-c", harness_source, "-o", output / "harness.o"]})
+        common = list(expected)
+        for name in FUNCTIONS:
+            bridge, exe = output / (name + "-bridge.s"), output / name
+            expected["link-reference/" + name] = ["g++", output / "harness.o", output / "pilot.o", bridge, "-o", exe]
+            label = "native-linux-x64/" + name + "/execute"
+            expected[label] = [exe]
+            prerequisites[("native-linux-x64", name)] = common + ["link-reference/" + name, label]
+            artifacts[("native-linux-x64", name)] = ["pilot.o", "text.bin", "harness.o", bridge.name, exe.name]
+    injection = receipt.get("testing_control")
+    require(injection is None or mode == "darwin" and injection in expected and
+            (injection.startswith("lift/") or injection.endswith(("/verify", "/optimize", "/codegen", "/link"))),
+            "unrecognized independent failure control")
+    commands = receipt.get("commands", [])
+    require(isinstance(commands, list) and all(isinstance(row, dict) for row in commands), "independent command inventory missing")
+    by_label = {}
+    for command in commands:
+        label = command.get("label")
+        require(label in expected and label not in by_label, "unknown or duplicate independent command")
+        by_label[label] = command
+        wanted = expected[label]
+        if label == injection:
+            wanted = [python, "-c", "raise SystemExit(97)"]
+            require(command.get("testing_control") == "deliberate-target-stage-failure" and command.get("exit_code") == 97,
+                    "injected command lost its testing-control identity")
+        else:
+            require("testing_control" not in command, "unexpected injected-command marker")
+        _arguments(command, wanted, "independent execution-binding")
+        _duration(command.get("elapsed_seconds"), label, 45 if command.get("status") == "completed" else None)
+        require(command["elapsed_seconds"] <= receipt["elapsed_seconds"], "independent command exceeds capture duration")
+        require(all(isinstance(command.get(field), str) for field in ("stdout", "stderr")), "independent command streams missing")
+        status, code = command.get("status"), command.get("exit_code")
+        require(status in ("completed", "failed", "unavailable", "timeout"), "unknown independent command outcome")
+        require((status == "completed" and type(code) is int and code == 0) or
+                (status == "failed" and type(code) is int and code != 0) or
+                (status in ("timeout", "unavailable") and code is None), "independent command exit contradicts outcome")
+        if not label.endswith("/execute"):
+            require(command.get("stdin") is None, "unexpected independent build input")
+        else:
+            case = next(case for case in provenance["catalog"] if case["name"] == label.split("/")[1])
+            require(command.get("stdin") == stdin_for(case), "independent execution input differs from selected case")
+    if injection:
+        require(injection in by_label, "requested independent failure injection never executed")
+    order = {command["label"]: index for index, command in enumerate(commands)}
+    if mode == "linux-reference":
+        require("reference-compiler" in by_label and by_label["reference-compiler"].get("status") == "completed" and
+                receipt["reference_identity"].get("compiler") == by_label["reference-compiler"]["stdout"],
+                "independent Linux compiler identity differs")
+    for (backend, name), needed in prerequisites.items():
+        row = receipt["runs"][backend][name]
+        existing = [label for label in needed if label in by_label]
+        require(existing == needed[:len(existing)], "independent downstream stage bypassed a missing prerequisite")
+        require([order[label] for label in existing] == sorted(order[label] for label in existing), "independent stage order differs")
+        failures = [label for label in existing if by_label[label]["status"] != "completed"]
+        if failures:
+            require(len(failures) == 1 and existing[-1] == failures[0], "independent stage continued after its prerequisite failed")
+        status = row["status"]
+        if needed[-1] in by_label:
+            command = by_label[needed[-1]]
+            require(all(command.get(field) == row.get(field) for field in ("exit_code", "stdout", "stderr", "elapsed_seconds")),
+                    "independent execution observation differs from raw command")
+        if status in ("completed", "semantic-mismatch"):
+            require(existing == needed and not failures, "independent successful observation has incomplete/failed stages")
+            command = by_label[needed[-1]]
+            require(all(command.get(field) == row.get(field) for field in ("exit_code", "stdout", "stderr")), "independent observation differs from raw command")
+            for artifact in artifacts[(backend, name)]:
+                _artifact(receipt, artifact)
+        elif status != "not-run":
+            require(failures, "independent failure has no unsuccessful command")
+            failure = failures[0]
+            actual_stage = "lift" if failure.startswith("lift/") else "reference-build" if failure.startswith("link-reference/") else failure.rsplit("/", 1)[-1]
+            actual_stage = "execution" if actual_stage == "execute" else actual_stage
+            require(row.get("stage") == actual_stage, "independent failure stage contradicts command")
+            require(row.get("status") == (by_label[failure]["status"] if actual_stage == "execution" else "failed"), "independent failure outcome contradicts command")
+        else:
+            require(receipt.get("failure") and (failures or not existing), "independent unattempted case lacks an established setup failure")
+    if mode == "darwin":
+        # Reuse the reviewed native producer and emulator profile. Preparation
+        # owns llvm-mc/lld-link and their version query; target capture owns
+        # opt/llc and its independent native compiler/SDK queries.
+        from applicability import validate_darwin
+        profile = dict(receipt)
+        profile["commands"] = [row for row in provenance.get("commands", []) if row.get("label") == "llvm-version"] + commands
+        profile["tool_sha256"] = {**provenance["tool_sha256"], **receipt["tool_sha256"]}
+        profile["reference_identity"] = {**receipt.get("reference_identity", {}), "llvm": provenance["llvm_version"]}
+        require(profile["reference_identity"].get("backend") == "unicorn-and-independent-formulas",
+                "independent Unicorn backend differs")
+        if all(row["status"] == "unavailable" for row in receipt["runs"]["unicorn"].values()):
+            profile["runs"] = {**receipt["runs"], "unicorn": {"status": "unavailable", "reason": "optional Unicorn package unavailable"}}
+        validate_darwin(profile)
