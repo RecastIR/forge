@@ -6,8 +6,10 @@ The recommendation is a Windows-owned namespace and open/share model backed by
 concrete Darwin file and directory capabilities. Start with synchronous regular
 files in explicitly mapped, cooperatively controlled local directories. Separate
 the file object from an open instance, a guest handle binding and a native
-descriptor. Delay destructive native effects until the relevant open has passed
-sharing admission. A failed publication can release internal ownership without
+descriptor. Delay destructive effects on existing objects until the relevant
+open has passed sharing admission. Exclusive creation has a separate pre-identity
+reservation and committed-name boundary. A failed publication can release
+internal ownership without
 undoing a file that has already been created or truncated.
 
 Windows x64 → macOS ARM64 is the only implementation target. Linux-guest and
@@ -603,6 +605,13 @@ contract. Enumeration state must not keep a process invocable after retirement.
 | FS-I10 | No domain registry, handle-table, process or MEM mutex spans blocking native work or guest execution. Per-open sequencing is narrow and has a defined non-callback progress rule. |
 | FS-I11 | Host status/error and guest status/error are captured and classified independently; unspecified outputs never become assertions. |
 | FS-I12 | Namespace equality, access rights, Windows sharing/disposition, guest error mapping and CRT state remain guest/provider-owned; native capabilities do not embed those policies. |
+
+FS-I01 protects admitted identity and authority; it does not promise that raw
+Windows handle integers never recycle. General handle decoding, sentinels,
+reuse and exhaustion must be qualified before the ordinary-handle consumer,
+following IO.1a IO-I05/IO-I14 and IO-V02. Every admitted lookup binds its actual
+entry incarnation before native use; it must not later re-resolve a stale integer.
+The model's generation example tests that retained-identity rule only.
 
 Proposed ordering: process/table admission is short; obtain object/directory
 references before unlocking; acquire multiple domain intent keys in a stable

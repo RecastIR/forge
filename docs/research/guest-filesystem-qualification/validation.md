@@ -15,7 +15,7 @@ and is not accepted production architecture.
 The initial experimental producer was
 `f925607bf2532e6e5f93f9b584d8ace5a4b98682`. The first correction,
 `5aa4cbd3546a60032271209c25585af1420dddf7`, separated classic replacement of an
-open target from closed-target replacement. The final Windows/model/Linux
+open target from closed-target replacement. The next Windows/model/Linux
 producer, `f729bf035ecdcbdc2a8374544f63cb8853682658`, additionally separates
 default DeleteFileW behavior from explicitly selected classic disposition and
 tests recreation while old data handles survive. Existing failed evidence
@@ -40,6 +40,23 @@ exact `-isysroot` argument, with negative controls for a missing, mismatched or
 multiline SDK selection. The image retry uses 8 GiB of virtual sparse capacity,
 not an 8 GiB preallocated file. No semantic predicate was relaxed for either
 setup failure.
+
+The corrected capture producer is
+`1462b8028bf65d3974fb23c1f60a63d743751041`. Windows, model and both Linux profiles
+were recaptured successfully at that exact revision. The Windows/POSIX/model
+fixture sources themselves did not change for the SDK correction; the capture
+driver and receipt predicates did, so their full source scopes were requalified
+rather than silently attributed to the earlier producer.
+
+Darwin normal and ASan/UBSan captures at `1462b80` also passed on the default
+case-insensitive APFS volume. They record macOS 26.7.2 (25G332), ARM64, kernel
+25.6.0, Apple clang 21.0.0 and SDK 26.5, with matching SDK lookup/compile paths.
+Each passes sixteen semantic corruption controls, three legitimate-variation
+controls and eight receipt controls. Native execution and cleanup emitted no
+diagnostics. The separate 8 GiB image request still failed with `-fs APFSX`, so
+the run is not an aggregate CI pass and supplies no case-sensitive observation.
+That setup log is retained; a recipe-only retry uses the full filesystem
+personality name without changing the fixture, capture driver or predicates.
 
 ## Local repository checks
 

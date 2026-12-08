@@ -38,7 +38,10 @@
     {
       set -x
       diskutil listFilesystems
-      hdiutil create -type SPARSE -size 8g -fs APFSX -volname ForgeFSCaseSensitive "$image"
+      help_status=0
+      hdiutil create -help || help_status=$?
+      printf 'hdiutil create help exit=%s (diagnostic only)\n' "$help_status"
+      hdiutil create -type SPARSE -size 8g -fs "Case-sensitive APFS" -volname ForgeFSCaseSensitive "$image"
       hdiutil attach "$image" -nobrowse -mountpoint "$mount"
       mounted=1
       diskutil info "$mount"

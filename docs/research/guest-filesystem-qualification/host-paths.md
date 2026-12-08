@@ -171,11 +171,13 @@ does not make a licensing suitability conclusion for future reuse.
 
 ## Reproduction
 
-Build the standalone probe with the capture driver's recorded compiler and
-flags, then execute it with the selected existing temporary parent directory:
+For an unretained Darwin development run, build the standalone probe with an
+explicit compiler and SDK, then execute it with the selected existing temporary
+parent directory. Use the capture driver for qualification receipts:
 
 ```sh
-c++ -std=c++20 -Wall -Wextra -Werror -Wconversion -O2 -g \
+"$(xcrun -f clang++)" -isysroot "$(xcrun --sdk macosx --show-sdk-path)" \
+  -std=c++20 -Wall -Wextra -Werror -Wconversion -O2 -g \
   docs/research/guest-filesystem-qualification/posix.cpp -o /tmp/fs1-posix
 /tmp/fs1-posix /path/on/the/selected/volume
 ```
