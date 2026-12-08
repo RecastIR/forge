@@ -37,6 +37,130 @@
         "2026-12-07T23:18:25.3790680Z ##[error]Process completed with exit code 1."
       ],
       "interpretation": "Retained setup/test evidence only; establishes no compilation workload measurement."
+    },
+    {
+      "source_revision": "2eeb9ebf71a980068490abc70602b061ef30b84e",
+      "run_id": 47943319433,
+      "run_attempt": 1,
+      "job_id": 147062200663,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47943319433",
+      "workflow": ".github/workflows/compilation-scalability-native.yml",
+      "started_at": "2026-12-07T23:20:05Z",
+      "completed_at": "2026-12-07T23:42:35Z",
+      "outcome": "completed-native-experiment-with-explicit-cell-outcomes",
+      "build": "passed",
+      "focused_ctest": "4/4 passed",
+      "focused_ctest_names": [
+        "fixtures",
+        "lift_command",
+        "compilation_scalability_harness",
+        "compilation_scalability_summary"
+      ],
+      "benchmark_cells": 188,
+      "benchmark_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "successful_native_cells": 158,
+      "matrix_wall_seconds": 913.020269292,
+      "native_environment": true,
+      "calibration": "24/24 native compilations passed; generated products not executed",
+      "artifact": {
+        "id": 16115883851,
+        "name": "compilation-scalability-native-2eeb9ebf71a980068490abc70602b061ef30b84e-a1",
+        "size_bytes": 25164036,
+        "api_digest": "sha256:965b965932e50302284e186ddc8e1a84eace85a0e52da68c07fde0567b668f76",
+        "downloaded_sha256": "965b965932e50302284e186ddc8e1a84eace85a0e52da68c07fde0567b668f76",
+        "expires_at": "2027-01-06T23:42:09Z"
+      },
+      "retained_archive": {
+        "path": "docs/research/compilation-scalability/native-2eeb9eb-evidence.zip",
+        "size_bytes": 2012624,
+        "sha256": "4039ef4b01a4668e69ed7cd419e07113f436bb1c57a7b05e1b48ebfb4752eb0c",
+        "original_files_retained": 770,
+        "capture_metadata_added": true,
+        "original_files_omitted": 154
+      },
+      "interpretation": "Native hosted Darwin ARM64 baseline. Cell completion is not a claim of complete-application compatibility, physical consumer hardware qualification or million-instruction success."
     }
-  ]
+  ],
+  "postprocessing": {
+    "summary_model_revision": "a54c379b061c7661e793ead8a428cab9b3a7c3b6",
+    "source_applicability_target": "a54c379b061c7661e793ead8a428cab9b3a7c3b6",
+    "commands": [
+      "python3 -B tests/benchmarks/compilation/summarize.py --experiment CAPTURE_DIRECTORY --output SUMMARY_OUTSIDE_CAPTURE",
+      "python3 -B tests/benchmarks/compilation/verify.py --directory CAPTURE_DIRECTORY --history . --target a54c379b061c7661e793ead8a428cab9b3a7c3b6 --output VERIFICATION_OUTSIDE_CAPTURE"
+    ],
+    "producer_sha256": {
+      "tests/benchmarks/compilation/summarize.py": "2028ccd0b7ede789a98aaaa995aee30a297aa1f5316866350db9565ccd67b958",
+      "tests/benchmarks/compilation/verify.py": "c30f961b3cf2131f922d83686fc0061ba6193ca375ad73d40678724aeb3de313",
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9"
+    },
+    "outputs": {
+      "docs/research/compilation-scalability/native-2eeb9eb-summary.json": {
+        "sha256": "bde55e3bf6a818bac2e6260595cba3fb9ddeb72d3b94b873a0ccace8a9d1163a",
+        "size_bytes": 2831592
+      },
+      "docs/research/compilation-scalability/native-2eeb9eb-verification.json": {
+        "sha256": "2f9583e7a41530cf399a9ee120107aa94971657f10c7c3d93b02400f35c2fc61",
+        "size_bytes": 18427
+      }
+    },
+    "summary_validation": "passed; 84 groups; zero validation errors",
+    "capture_verification": "passed; 770 retained records; 8 committed producer identities",
+    "source_applicability": "unchanged for the listed production/build/measurement-producer scope at the exact target",
+    "calibration_product_audit_before_binary_omission": [
+      {
+        "input_target": 1000,
+        "products_verified": 12,
+        "file_format": "Mach-O 64-bit ARM64 MH_EXECUTE",
+        "all_product_bytes_identical": true,
+        "size_bytes": 193256,
+        "sha256": "a923a8aed787da7baef392ff5253b17d7682600cc7b4d2da1b7b255796777219",
+        "executed": false,
+        "products_retained_in_text_archive": false
+      },
+      {
+        "input_target": 10000,
+        "products_verified": 12,
+        "file_format": "Mach-O 64-bit ARM64 MH_EXECUTE",
+        "all_product_bytes_identical": true,
+        "size_bytes": 226328,
+        "sha256": "ddf7b5726c9bec3664014e664df00cd35cdbe3e432225fceb08049213f3df915",
+        "executed": false,
+        "products_retained_in_text_archive": false
+      }
+    ],
+    "limitations": "Offline verification does not authenticate remote API metadata or verify unretained binary bytes. The independently performed original archive and calibration-product audits are recorded separately here. No translated guest program was executed.",
+    "original_artifact_files_independently_verified": 923
+  },
+  "main_advance": {
+    "observed_revision": "b2a44e51a89b0093dcbe1584e7ca401eb0993846",
+    "changes_since_audited_baseline": "CPU.0 documentation, then MEM.2a.3 runtime sparse page state and associated build/test ownership",
+    "compiler_sources_and_public_runtime_abi_headers": "unchanged",
+    "interpretation": "The captured source and runtime archives remain pinned. New-main runtime changes can alter final artifacts/link resource costs; PR integration CI is not a repeated scalability capture."
+  },
+  "ci_tracking": {
+    "pull_request": "https://github.com/RecastIR/forge/pull/63",
+    "checks": "https://github.com/RecastIR/forge/pull/63/checks",
+    "interpretation": "Final integration, sanitizer and quality checks are bound to published revisions by GitHub Actions. Native capture/focused checks above apply only to the stated measurement revision."
+  },
+  "local_checks": {
+    "host": "Linux x86_64; postprocessing/harness checks only, no native compilation claim",
+    "hermetic_tests": {
+      "command": "python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'",
+      "outcome": "44 passed"
+    },
+    "format": {
+      "command": "python3 -B cmake/style.py format-check PATH_TO_LLVM_23_1_5_CLANG_FORMAT",
+      "outcome": "passed; whole-tree formatter, exact provisioned 23.1.5 binary"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "outcome": "passed"
+    },
+    "fresh_archive_extraction": "verification passed; recalculated summary byte-identical to retained corrected summary",
+    "scope": "These checks cover the producers with the digests recorded above and the final report candidate; hosted PR CI owns native integration, static analysis and sanitizers."
+  }
 }

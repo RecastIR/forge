@@ -180,8 +180,17 @@ def verify_capture(directory, history_repository=ROOT, target=None):
         integrity, observation, outcomes = historical(directory, history)
         result.update(status="passed", historical_integrity=integrity, measurement_outcomes=outcomes)
         if target is not None:
-            applicability = compare(history, observation, target)
-            result["applicability"] = {**applicability, "scope": list(observation.trees),
+            resolved_target = None
+            try:
+                resolved_target = history.commit(target)
+            except MissingEvidence as error:
+                applicability = {"observation": observation.name, "recorded_revision": observation.revision,
+                                 "status": "unknown", "reason": str(error)}
+            else:
+                # Resolve a movable name once, then compare and record that same commit.
+                applicability = compare(history, observation, resolved_target)
+            result["applicability"] = {**applicability, "requested_target": target,
+                                       "target_revision": resolved_target, "scope": list(observation.trees),
                                        "interpretation": APPLICABILITY_SCOPE,
                                        "build_file_policy": "tests/CMakeLists.txt is included because it controls driver construction; test-only edits there can change source identity without proving a semantic difference."}
             if applicability["status"] == "unknown":

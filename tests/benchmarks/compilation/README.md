@@ -106,12 +106,19 @@ of these scripts executes the translated synthetic application.
 
 ## Retained hosted evidence
 
-For a capture directory identified by the main report:
+The committed native capture can be extracted and checked without LLVM or a
+Darwin host. From the repository root, using a fresh extraction directory:
 
 ```sh
+python3 -m zipfile -e \
+  docs/research/compilation-scalability/native-2eeb9eb-evidence.zip \
+  build/tmp/compilation-scalability-evidence
 python3 -B tests/benchmarks/compilation/verify.py \
-  --directory CAPTURE_DIRECTORY --history . --target HEAD \
+  --directory build/tmp/compilation-scalability-evidence --history . --target HEAD \
   --output build/tmp/compilation-capture-verification.json
+python3 -B tests/benchmarks/compilation/summarize.py \
+  --experiment build/tmp/compilation-scalability-evidence \
+  --output build/tmp/compilation-capture-summary.json
 ```
 
 This follows the shared [historical evidence conventions](../../../docs/research/evidence-revisions.md).

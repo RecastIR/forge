@@ -6,7 +6,7 @@ This supporting investigation accompanies the [compilation scalability report](c
 
 The Forge baseline is `2f27727a35f56a1d9977e38c3af7a4a58bffe594`. It requires stable LLVM 23.x; hosted qualification selects **23.1.5**. The upstream annotated tag `llvmorg-23.1.5` resolves through tag object `604d7ddfacefc074968a9ba0d88c667ab31b42bd` to commit **`392dfff97d29b59d77e5cac6d4b6ef2585fe7117`**. LLVM implementation claims below use that commit. Online documentation was retrieved on December 7, 2026 and remains explicitly mutable; some current pages describe the development version. [Forge build configuration][F-BUILD] · [LLVM tag resolution][LLVM-TAG]
 
-All external findings here are **source or documentation observations**. No ThinLTO, rev.ng, McSema, or Daisy performance experiment was executed for this supporting report. Upstream performance anecdotes do not supply Forge amplification factors. No external implementation code is incorporated in this change.
+All external findings here are **source or documentation observations**. No ThinLTO, rev.ng, McSema, or Daisy performance experiment was executed for this supporting report. Upstream performance anecdotes do not supply Forge amplification factors. No upstream implementation is adopted into production Forge; separately licensed musl probe source is retained as research evidence.
 
 ### Darwin resource accounting
 
@@ -15,6 +15,8 @@ The inspected Apple source is **XNU `xnu-12377.1.9`**, commit `f6217f891ac0bb64f
 `getrusage(RUSAGE_SELF)` reads the process's own record. Forge's stage CPU and lifetime RSS counters therefore describe the parent; they exclude external LLVM and linker processes. On normal exit, XNU combines the process record with accumulated child usage. `wait4` returns that saved record, while reaping propagates it into the parent's `RUSAGE_CHILDREN` record. CPU time can consequently include waited descendants across the reaping chain. This is not an unconditional descendant census: `P_NOCLDWAIT`, orphaned or unwaited descendants, and abnormal termination require separate treatment. [Usage selection and aggregation][XNU-RESOURCE] · [Exit, wait and reaping][XNU-EXIT]
 
 The aggregation function `ruadd` **adds user/system CPU time but takes the maximum of `ru_maxrss`**. A completed compiler's `wait4` memory value is therefore a maximum of the contributing lifetime process peaks, not simultaneous process-tree RSS. `calcru` copies Mach's `resident_size_max` directly into `ru_maxrss`; the Mach interface explicitly defines that field in **bytes**. Keep parent lifetime peaks, this reaped-process maximum and externally sampled process-group RSS as distinct measurements. Neither adding independent process peaks nor treating a non-atomic RSS scan as an exact simultaneous peak is justified by these interfaces. [Aggregation and RSS assignment][XNU-RESOURCE] · [Mach byte units][XNU-TASK-INFO]
+
+The [native capture](compilation-scalability.md#achieved-memory-sampling-and-cpu-scope) supplies a concrete limitation: one `xcrun` initialization showed 0.98 seconds of descendant `xcodebuild` CPU while root `wait4` reported only 0.149428 seconds. The recorded root usage therefore must not be presented as complete process-tree CPU. The exact helper/reaping cause was not established.
 
 ## Reuse assessment
 
@@ -86,7 +88,7 @@ The following experiments remain **unrun** in this external-source investigation
 | BUILD-LLVM-4 | Mutate a callee body, exported summary, guest semantics version, target option and runtime ABI independently, then interrupt publication. | Appropriate cache misses/rebuilds; no incomplete artifact accepted; same-key concurrent writers produce equivalent validated results. |
 | BUILD-LLVM-5 | Sweep backend job limits under a reserved memory budget, including one exceptionally large function. | Record aggregate simultaneous RSS, throughput, estimate error and explicit oversize admission outcome. No claim that a nominal unit size or job count is a hard memory cap. |
 
-BUILD.1 should settle semantic summaries and ABI identities now. BUILD.2 can first use ordinary objects with a bounded number of workers; ThinLTO need not block that prototype. BUILD.3 must define conservative invalidation and publication before cache reuse becomes authoritative. BUILD.4 adds measured admission/scheduling; BUILD.5 evaluates importing and backend caching against that budget. Final sequencing remains subject to the [main report](compilation-scalability.md), including its outstanding native measurements.
+BUILD.1 should settle semantic summaries and ABI identities now. BUILD.2 can first use ordinary objects with a bounded number of workers; ThinLTO need not block that prototype. BUILD.3 must define conservative invalidation and publication before cache reuse becomes authoritative. BUILD.4 adds measured admission/scheduling; BUILD.5 evaluates importing and backend caching against that budget. Final sequencing remains subject to the [main report](compilation-scalability.md), including its native observations and remaining measurement obligations.
 
 [F-BUILD]: https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/docs/building.md
 [F-PROGRAM]: https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/docs/program-architecture.md

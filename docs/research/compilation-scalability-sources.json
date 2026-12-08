@@ -4,7 +4,7 @@
   "task": "BUILD.0",
   "research_date": "2026-12-07",
   "research_timezone": "America/New_York",
-  "scope": "LLVM, external compilation architecture and Darwin resource-accounting sources. Source identities do not certify translation, native execution or performance. Current online documentation is explicitly unpinned; pinned source is authoritative for LLVM 23.1.5-specific claims. No upstream implementation code is incorporated in Forge. Pinned public XNU source explains accounting semantics but does not identify or experimentally qualify the hosted kernel.",
+  "scope": "LLVM, external compilation architecture and Darwin resource-accounting sources. Source identities do not certify translation, native execution or performance. Current online documentation is explicitly unpinned; pinned source is authoritative for LLVM 23.1.5-specific claims. No upstream implementation is adopted into production Forge. Separately licensed musl probe source is retained only as research evidence. Pinned public XNU source explains accounting semantics but does not identify or experimentally qualify the hosted kernel.",
   "host": {
     "os": "Linux-6.18.64-x86_64-with-glibc2.41",
     "machine": "x86_64",

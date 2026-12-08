@@ -423,6 +423,8 @@ class CaptureVerifierTests(unittest.TestCase):
         result = self.inspect("HEAD")
         self.assertEqual(result["status"], "passed")
         self.assertEqual(result["applicability"]["status"], "unchanged")
+        self.assertEqual(result["applicability"]["requested_target"], "HEAD")
+        self.assertEqual(result["applicability"]["target_revision"], self.revision)
         self.assertTrue(result["historical_integrity"]["products_not_retained"])
         self.assertEqual(result["measurement_outcomes"]["successful_native_cells"], 1)
         self.assertTrue(result["measurement_outcomes"]["native_environment"])
@@ -459,10 +461,13 @@ class CaptureVerifierTests(unittest.TestCase):
         result = self.inspect("HEAD")
         self.assertEqual(result["historical_integrity"]["status"], "passed")
         self.assertEqual(result["applicability"]["status"], "unchanged")
-        self.commit({"tests/CMakeLists.txt": "# test-only registration change\n"}, "build identity change")
+        changed_revision = self.commit({"tests/CMakeLists.txt": "# test-only registration change\n"},
+                                       "build identity change")
         result = self.inspect("HEAD")
         self.assertEqual(result["status"], "passed")
         self.assertEqual(result["applicability"]["status"], "changed")
+        self.assertEqual(result["applicability"]["requested_target"], "HEAD")
+        self.assertEqual(result["applicability"]["target_revision"], changed_revision)
         self.assertIn("tests/CMakeLists.txt", result["applicability"]["changed_paths"])
 
     def test_recorded_workflow_is_in_source_applicability_scope(self):
@@ -489,6 +494,8 @@ class CaptureVerifierTests(unittest.TestCase):
         self.assertEqual(result["status"], "incomplete")
         self.assertEqual(result["historical_integrity"]["status"], "passed")
         self.assertEqual(result["applicability"]["status"], "unknown")
+        self.assertEqual(result["applicability"]["requested_target"], missing)
+        self.assertIsNone(result["applicability"]["target_revision"])
 
     def test_missing_retained_record_is_incomplete(self):
         (self.directory / "completion.json").unlink()

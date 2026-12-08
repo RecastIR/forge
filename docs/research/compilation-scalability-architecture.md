@@ -340,17 +340,38 @@ consumer warrants implementing generalized platform registries in BUILD.0.
 | Preserve direct native calls where possible | Proposed | Partitioning alone does not require runtime dispatch. Measure call/optimization effects and verify relocation/tail legality. |
 | Use conservative toolchain invalidation first | Proposed for BUILD.3 | Fine-grained semantic and negative dependencies are not established. Correctness precedes hit rate. |
 | Keep shared image ownership canonical | Required invariant | Duplicate per-unit writable image initialization would change guest identity and observable state. |
-| Treat release-before-backend as a separate measured change | Proposed follow-up if measurements justify it | Source proves parent/child lifetime overlap, not its magnitude. Preserve publication alias protection and compare peak memory. |
+| Treat release-before-backend as a separate measured change | Proposed follow-up | The wide 100k O0 capture enters codegen with about 554 MiB parent RSS and reaches a 1,190 MiB group estimate. Source proves owner overlap; RSS changes do not attribute allocations. Preserve publication alias protection and measure the actual effect. |
 | Defer ThinLTO importing and aggressive parallelism until unit correctness | Proposed sequencing | Optimizer importing can erase a naive unit-size bound; more workers can increase peak memory. |
 
 ### 6.1 Recommended sequence
 
+The [completed native series](compilation-scalability.md#observed-compilation-costs)
+changes the priorities within this sequence. O2 wide/deep/dense workloads already
+time out at the 10k target, while O0 wide/deep/recursive complete near 100k.
+Dense O0 produces about 84 LLVM instructions per guest instruction compared with
+about 22–26 in the latter workloads. BUILD.1 therefore needs a cost vocabulary
+including estimated LLVM expansion, call edges, blocks and optimization mode;
+a guest-instruction cap alone is inadequate. BUILD.2 should start with serial
+O0 units and retain O2 as a separately measured configuration, including tiny
+units where optimization already dominates.
+
+The wide-root group-analysis time grows from 0.0233 s near 10k to 3.074 s near
+100k in this capture. Attribute worklist and revisit costs in a separate recovery
+investigation before assuming LLVM partitioning removes the first scaling
+constraint. Do not bundle a production optimization into this baseline. The
+resource scenarios retain globally growing frontend state and unmodelled final
+link costs; BUILD.4 depends on measured unit ownership and peak behavior, not a
+memory budget inferred from guest instruction count alone. The illustrative
+10k unit size is not a qualified production budget. Improve observer overhead,
+external-tool CPU accounting and phase receipts that survive termination
+alongside BUILD.1/2 so those experiments can identify costs more precisely.
+
 | Milestone | Concrete result and gate | Dependencies |
 | --- | --- | --- |
 | BUILD.1 — unit and summary contracts | Specify artifact/body ABI, owned summary format, shared-support owner, stable symbols, completeness and deterministic partition rules. Set an explicit oversize policy. Prove paper invariants against the current root/caller-sensitive recovery. | Current recovery/CPU admission, MEM memory contracts, EXEC call/result/frame contracts, CONC boundaries and runtime ABI. These tracks inform the contract; implementing all their future features is not a prerequisite. |
-| BUILD.2 — serial partitioned AOT prototype | Emit a small admitted group into independent contexts/modules and objects with one shared image artifact. Compare monolithic and partitioned behavior at O0/O2, including ordinary recursion, caller aliases, flags, tail transfers, callbacks and terminal propagation. Measure full-process-tree memory. | Accepted BUILD.1. Start serially to isolate ownership/correctness from scheduling. Existing instruction and executable admission remains unchanged. |
+| BUILD.2 — serial partitioned AOT prototype | Emit a small admitted group into independent contexts/modules and objects with one shared image artifact. Compare monolithic and partitioned behavior at O0/O2, including ordinary recursion, caller aliases, flags, tail transfers, callbacks and terminal propagation. Measure process-tree resources through the full final link. | Accepted BUILD.1. Start serially to isolate ownership/correctness from scheduling. Existing instruction and executable admission remains unchanged. |
 | BUILD.3 — persistent artifacts and invalidation | Add immutable products, conservative exact-toolchain keys, verified stage receipts, safe interruption/restart and atomic final publication. Test stale/mixed summaries and objects as failures. | BUILD.2 artifact boundaries; exact toolchain/version inventory; CPU/MEM/EXEC/runtime contract identifiers. Fine-grained invalidation is a later subtask. |
-| BUILD.4 — memory-budgeted parallel work | Schedule bounded backend tasks against measured estimates, shared costs and OS reserve; handle underestimated tasks, cancellation and failures without publishing partial results. | BUILD.2 measured units and BUILD.3 ownership/receipt rules. Compilation concurrency is independent of enabling concurrent guest execution. |
+| BUILD.4 — memory-budgeted parallel work | Schedule bounded backend tasks against measured estimates, shared costs and OS reserve; handle underestimated tasks, cancellation and failures without publishing partial results. | BUILD.2 measured units and artifact ownership/receipt contracts developed with BUILD.3; a persistent cache implementation is not intrinsically required. Compilation concurrency is independent of enabling concurrent guest execution. |
 | BUILD.5 — cross-unit optimization and ThinLTO | Qualify summaries/imports/cache/backend jobs under the guest contracts and a memory budget. Compare runtime effects and compile resources with no importing. | Stable BUILD.1/2 ABI, BUILD.4 resource accounting and relevant MEM/CONC LLVM-semantic qualification. Upstream features do not supply Forge's recovery proofs. |
 | BUILD.6 — application-scale qualification | Run a licensed, pinned open-source corpus and large synthetic matrices on native Darwin ARM64 with repeated measurements, admission accounting and interrupted builds. Evaluate 8–128 GiB budgets using available memory, not installed capacity. | Earlier BUILD results and sufficient CPU/recovery/RTP/IO compatibility for the selected corpus. Start smaller corpus expansion in parallel rather than waiting to discover all compatibility barriers at this milestone. |
 
