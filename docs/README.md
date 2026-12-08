@@ -58,6 +58,7 @@ provide the trace from source recommendations to the proposed composition.
 - [Guest instruction semantics, coverage and qualification (CPU.3a)](research/guest-instruction-qualification.md)
 - [Reference isolation, independent execution and architectural observations (CPU.3c)](research/cpu3c-implementation.md)
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
+- [Shared-scalar LLVM representation qualification (CONC.2a)](research/shared-scalar-memory/README.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)
 - [Host platform portability and native Windows execution (HOST.0)](research/host-platform-portability.md)

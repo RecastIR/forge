@@ -1,0 +1,62 @@
+name: Capture shared-scalar research evidence
+description: Qualify isolated CONC.2a fixtures within an existing native allocation
+runs:
+  using: composite
+  steps:
+    - name: Select shared-scalar changes
+      id: selection
+      shell: bash
+      run: |
+        set -euo pipefail
+        base="${FORGE_STYLE_BASE:-}"
+        # A manual full compatibility trial has no PR comparison base.
+        if [[ -z "$base" ]]; then
+          echo 'requested=true' >> "$GITHUB_OUTPUT"
+        else
+          changes=$(git diff --name-only "$base" HEAD -- \
+            tools/shared-scalar tools/internal/research tools/go.mod \
+            docs/research/shared-scalar-memory cmake/ci_host.py \
+            .github/actions/llvm .github/actions/presets-quality \
+            .github/actions/shared-scalar-qualification)
+          if [[ -n "$changes" ]]; then
+            echo 'requested=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'requested=false' >> "$GITHUB_OUTPUT"
+          fi
+        fi
+    - uses: actions/setup-go@v6
+      if: ${{ steps.selection.outputs.requested == 'true' }}
+      with:
+        go-version: '1.27.4'
+        cache: false
+    - name: Verify evidence rejection paths
+      if: ${{ steps.selection.outputs.requested == 'true' }}
+      shell: bash
+      working-directory: tools
+      run: |
+        set -euo pipefail
+        shared_scalar_llvm_bin=$(dirname "${LLVM_CONFIG:?missing pinned LLVM}")
+        "$shared_scalar_llvm_bin/clang-format" --dry-run --Werror \
+          ../docs/research/shared-scalar-memory/fixtures/*.cpp \
+          ../docs/research/shared-scalar-memory/fixtures/*.h
+        go test ./shared-scalar
+    - name: Capture native scalar experiments
+      id: capture
+      if: ${{ steps.selection.outputs.requested == 'true' }}
+      shell: bash
+      working-directory: tools
+      run: |
+        set -euo pipefail
+        go run ./shared-scalar capture --root .. \
+          --llvm-bin "$(dirname "${LLVM_CONFIG:?missing pinned LLVM}")" \
+          --out "$RUNNER_TEMP/shared-scalar" --iterations 2000
+        go run ./shared-scalar validate --root .. \
+          --evidence "$RUNNER_TEMP/shared-scalar" --require-native
+    - name: Retain shared-scalar evidence
+      uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() && steps.selection.outputs.requested == 'true' }}
+      with:
+        name: ${{ env.FORGE_ARTIFACT_PREFIX }}shared-scalar-a${{ github.run_attempt }}
+        path: ${{ runner.temp }}/shared-scalar
+        if-no-files-found: error
+        retention-days: 14

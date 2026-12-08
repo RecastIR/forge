@@ -1,0 +1,70 @@
+{
+  "schema": "forge.shared-scalar.v1",
+  "created_utc": "2026-12-08T21:26:18Z",
+  "revision": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "tree_status": "M  .github/actions/presets-quality/action.yml\nA  .github/actions/shared-scalar-qualification/action.yml\nM  docs/README.md\nM  docs/research/concurrent-guest-execution-research.md\nAM docs/research/shared-scalar-memory/README.md\nAM docs/research/shared-scalar-memory/evidence/README.md\nA  docs/research/shared-scalar-memory/evidence/development-timeout/atomic-access.ll\nA  docs/research/shared-scalar-memory/evidence/development-timeout/helpers.cpp\nA  docs/research/shared-scalar-memory/evidence/development-timeout/helpers.h\nA  docs/research/shared-scalar-memory/evidence/development-timeout/native.cpp\nA  docs/research/shared-scalar-memory/evidence/development-timeout/note.json\nA  docs/research/shared-scalar-memory/evidence/development-timeout/o2.jsonl\nA  docs/research/shared-scalar-memory/evidence/development-timeout/sources.sha256\nA  docs/research/shared-scalar-memory/evidence/linux-O0-observations.jsonl\nA  docs/research/shared-scalar-memory/evidence/linux-O2-observations.jsonl\nA  docs/research/shared-scalar-memory/evidence/linux-x86_64-llvm23.1.5.tar.gz\nA  docs/research/shared-scalar-memory/evidence/optimized-probes-arm64-O2.ll\nA  docs/research/shared-scalar-memory/evidence/scalar-arm64-O2-disassembly.txt\nA  docs/research/shared-scalar-memory/evidence/summary.json\nAM docs/research/shared-scalar-memory/fixtures/atomic-access.ll\nA  docs/research/shared-scalar-memory/fixtures/helpers.cpp\nA  docs/research/shared-scalar-memory/fixtures/helpers.h\nA  docs/research/shared-scalar-memory/fixtures/native.cpp\nAM docs/research/shared-scalar-memory/fixtures/optimization.ll\nA  docs/research/shared-scalar-memory/semantics.md\nA  tools/shared-scalar/README.md\nA  tools/shared-scalar/capture.go\nA  tools/shared-scalar/evidence_test.go\nA  tools/shared-scalar/main.go\nA  tools/shared-scalar/process.go\nA  tools/shared-scalar/process_test.go\nA  tools/shared-scalar/protocol.go\nA  tools/shared-scalar/protocol_test.go\nA  tools/shared-scalar/validate.go\n?? docs/research/shared-scalar-memory/evidence/development-timeout/sources.tar.gz",
+  "goos": "linux",
+  "goarch": "amd64",
+  "go_version": "go1.27.4",
+  "native_target": "x86_64-unknown-linux-gnu",
+  "iterations": 2000,
+  "result": "CAPTURED",
+  "bundle": {
+    "file": "linux-x86_64-llvm23.1.5.tar.gz",
+    "sha256": "c91f138a14446ca084c008111ce218d6def8efbe063fbbcaa2c133f854e1e425",
+    "bytes": 919464
+  },
+  "commands": 53,
+  "sources": 20,
+  "artifacts": 152,
+  "configurations": {
+    "O0": {
+      "records": 200,
+      "trial_outcomes": 392024,
+      "forbidden": 0,
+      "all_passed": true,
+      "case_records": {
+        "atomicity": 48,
+        "authority": 4,
+        "lb": 12,
+        "mp": 12,
+        "polling": 32,
+        "publication": 32,
+        "sb": 12,
+        "sequential": 48
+      },
+      "store_buffering_00": {
+        "acqrel": 83,
+        "relaxed": 8,
+        "seq_cst": 0
+      }
+    },
+    "O2": {
+      "records": 200,
+      "trial_outcomes": 392024,
+      "forbidden": 0,
+      "all_passed": true,
+      "case_records": {
+        "atomicity": 48,
+        "authority": 4,
+        "lb": 12,
+        "mp": 12,
+        "polling": 32,
+        "publication": 32,
+        "sb": 12,
+        "sequential": 48
+      },
+      "store_buffering_00": {
+        "acqrel": 9,
+        "relaxed": 133,
+        "seq_cst": 0
+      }
+    }
+  },
+  "review_copies": {
+    "linux-O0-observations.jsonl": "f95ec84fee343ea77608f16e1df42ce9df7caae7dc2f43a6fb43a7ba6a886c1e",
+    "linux-O2-observations.jsonl": "eabda5f77d9c5766a8df2d9ad99f793f0db7e8b6d785610b2706463ac8c72d27",
+    "optimized-probes-arm64-O2.ll": "b86f2b71952f5cb3a13103f5633740041f09cd029d79b4071dd2ea87fbd1125c",
+    "scalar-arm64-O2-disassembly.txt": "d364e4b3e9aea2af12afc510644112fa97058fff1b81c9ecbdd344c9b63bfaef"
+  }
+}
