@@ -173,3 +173,105 @@ def validate_applicability(receipt):
     return {"profile": "cpu3a-retained-pilot.v1",
             "status": "unavailable-reference" if unavailable else "applicable",
             "unavailable_backends": unavailable}
+
+
+# CPU.3c.1 keeps the functions above frozen. These requirements belong only to
+# the explicit v3 capture contract; they never invent queries for v1/v2 evidence.
+INDEPENDENT_LLVM_DISTRIBUTION = {
+    "archive": "LLVM-23.1.5-macOS-ARM64.tar.zst",
+    "sha256": LLVM_ARCHIVE_SHA256,
+    "version": LLVM_VERSION,
+    "source": "FORGE_LLVM_SHA256",
+}
+
+
+def independent_tool_version(name, command):
+    """Read this executable's successful query, with an exact release match."""
+    require(name in LLVM_TOOLS and isinstance(command, dict), "v3 applicability: unknown LLVM tool")
+    argv = command.get("argv")
+    require(isinstance(argv, list) and len(argv) == 2 and isinstance(argv[0], str) and
+            PurePosixPath(argv[0]).is_absolute() and PurePosixPath(argv[0]).name == name and
+            argv[1] == "--version", "v3 applicability: LLVM tool version command differs")
+    require(command.get("status") == "completed" and type(command.get("exit_code")) is int and
+            command["exit_code"] == 0 and command.get("stdin") is None and
+            isinstance(command.get("stdout"), str) and command.get("stderr") == "",
+            "v3 applicability: LLVM tool identity query did not complete")
+    pattern = r"^\s*LLD (\S+)(?: \(compatible with [^\n]+\))?\s*$" if name == "lld-link" else r"^\s*LLVM version (\S+)\s*$"
+    versions = re.findall(pattern, command["stdout"], re.MULTILINE)
+    require(versions == [LLVM_VERSION], f"v3 applicability: {name} version requires {LLVM_VERSION}")
+    return LLVM_VERSION
+
+
+def validate_independent_tool(name, command, digest, distribution, producer=None):
+    independent_tool_version(name, command)
+    require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest),
+            "v3 applicability: missing actual LLVM tool content identity")
+    require(distribution == INDEPENDENT_LLVM_DISTRIBUTION,
+            "v3 applicability: provisioned LLVM distribution differs")
+    if producer is not None:
+        require(producer.get("llvm") == distribution["sha256"] and
+                producer.get("llvm_version") == distribution["version"],
+                "v3 applicability: selected tool and tested Forge LLVM profile differ")
+
+
+def validate_independent_preparation(provenance):
+    commands = {row["label"]: row for row in provenance["commands"]}
+    for name, label in (("llvm-mc", "llvm-version"), ("lld-link", "lld-link-version")):
+        require(label in commands, f"v3 applicability: missing {name} identity query")
+        validate_independent_tool(name, commands[label], provenance.get("tool_sha256", {}).get(name),
+                                  provenance.get("llvm_distribution"))
+    require(provenance.get("llvm_version") == commands["llvm-version"]["stdout"],
+            "v3 applicability: preparation LLVM identity differs from actual query")
+
+
+def validate_independent_native_producer(producer, revision):
+    """The native producer's own obligations, before reading target binaries."""
+    require(isinstance(producer, dict), "v3 applicability: malformed native producer identity")
+    require(isinstance(revision, str) and re.fullmatch(r"[0-9a-f]{40}", revision) and
+            producer.get("revision") == revision and producer.get("role") == "dev",
+            "v3 applicability: Forge Dev producer revision or role differs")
+    require(isinstance(producer.get("run_id"), str) and
+            re.fullmatch(r"[1-9][0-9]*-[1-9][0-9]*-" + re.escape(revision), producer["run_id"]),
+            "v3 applicability: Forge Dev producer run identity differs")
+    require(producer.get("llvm_version") == LLVM_VERSION and producer.get("llvm") == LLVM_ARCHIVE_SHA256,
+            "v3 applicability: tested Forge LLVM profile differs")
+    host, products = producer.get("host"), producer.get("products")
+    require(isinstance(host, dict) and isinstance(products, dict) and isinstance(products.get("forge"), dict),
+            "v3 applicability: missing Forge native product identity")
+    product = products["forge"]
+    require(host.get("system") == "Darwin" and host.get("architecture") == "arm64" and product.get("arch") == "arm64",
+            "v3 applicability: native platform differs")
+    require(isinstance(product.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", product["sha256"]),
+            "v3 applicability: missing tested Forge content identity")
+    versions = [host.get("os"), host.get("sdk"), product.get("minos"), product.get("sdk")]
+    require(all(isinstance(value, str) and re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", value) for value in versions),
+            "v3 applicability: incomplete native deployment identity")
+    os_version, _, minimum, _ = [tuple(map(int, value.split("."))) for value in versions]
+    require(minimum + (0,) * (3 - len(minimum)) <= os_version + (0,) * (3 - len(os_version)) and
+            product["sdk"] == host["sdk"], "v3 applicability: incompatible native deployment identity")
+    require(isinstance(host.get("compiler"), str) and host["compiler"] and
+            isinstance(producer.get("build_tools"), dict) and producer["build_tools"].get("unicorn") == UNICORN_VERSION,
+            "v3 applicability: native producer build identity differs")
+
+
+def validate_independent_forge(producer, digest):
+    require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest) and
+            producer["products"]["forge"]["sha256"] == digest,
+            "v3 applicability: Forge differs from the tested native product")
+
+
+def validate_independent_host_compiler(producer, command):
+    require(command.get("argv") == ["xcrun", "clang++", "--version"] and
+            command.get("status") == "completed" and command.get("exit_code") == 0 and
+            command.get("stderr") == "" and isinstance(command.get("stdout"), str) and
+            command["stdout"].strip() == producer["host"]["compiler"] and
+            re.search(r"^Target: arm64-apple-darwin[^\s]*$", command["stdout"], re.MULTILINE),
+            "v3 applicability: native compiler target or identity differs")
+
+
+def validate_independent_host_sdk(producer, command):
+    require(command.get("argv") == ["xcrun", "--sdk", "macosx", "--show-sdk-version"] and
+            command.get("status") == "completed" and command.get("exit_code") == 0 and
+            command.get("stderr") == "" and isinstance(command.get("stdout"), str) and
+            command["stdout"].strip() == producer["host"]["sdk"],
+            "v3 applicability: native SDK identity differs")

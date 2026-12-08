@@ -40,6 +40,7 @@ the original inventory and evidence are unchanged.
 | Existing case definitions, comparison policies, native/differential runners and historical receipt validators | Reused owners; expectations and observations stay with them |
 | Direct ISA-specific LLVM lowering, current proof transfer, execution ownership and memory authority | Preserved production contracts |
 | Fresh per-input Unicorn isolation, independent prepared-input captures and bounded ADD/MOV/SHR register/flag projections | CPU.3c implementation; actual qualification remains evidence-derived, with required hosted acceptance reported separately |
+| Independent native prerequisite validation, actual LLVM tool compatibility and supplementary Linux body/bridge binding | CPU.3c.1 hardening of the existing evidence owners; versioned fresh records preserve historical contract limits |
 | General definedness-mask engine, input generator, fuzzer, complete state observer or dependency graph | Deferred; no current implementation claim |
 | Fault, partial commitment and retry observations | Concrete CPU.3e consumers coordinated with CPU.2/EXEC, CPU.4 and MEM |
 | Overall x64 certification or retrospective qualification of existing admission | Not established |
@@ -308,6 +309,33 @@ baseline/O2 outcomes remain `unavailable`; the association's `owner_outcomes`
 records the scope that caused the form to fail.
 An incompatible cell is retained as such even where the existing form summary
 uses `failed` to express that complete qualification is blocked.
+
+### Independent reference and native prerequisites
+
+CPU-QI6–CPU-QI10 also apply when a reference finishes before native preparation.
+Validated guest provenance remains mandatory for both paths. Reference-specific
+applicability is checked independently of target producer, tool, compiler, SDK
+and harness success. A valid native setup failure retains its actual operation
+or command evidence and its completed prerequisites; downstream native work
+remains unattempted. Passing reference observations cannot satisfy those missing
+target requirements. Contradictory records and unsupported downstream execution
+are rejected by the existing receipt owner before accounting.
+
+Fresh CPU.3c.1 records bind the actual `llvm-mc`, `lld-link`, `opt` and `llc`
+identities and version queries to their respective stages and the required
+LLVM 23.1.5 profile. A preparation tool's version cannot establish the version
+of a separately selected optimizer or code generator. Baseline and O2 pipeline
+bindings remain distinct. Supplementary Linux evidence must bind symbol
+extents, exact body bytes and the selected ABI bridge to the prepared specimen.
+Optional unavailability does not add a required configuration, while an actual
+contradictory observation remains visible.
+
+The existing pilot distinguishes fresh v3 records from the frozen v1/v2
+contracts. New requirements do not reconstruct missing historical operations
+or upgrade an older receipt. See the
+[CPU.3c.1 prerequisite and version contract](research/cpu3c-reference-independence.md#cpu3c1-independent-prerequisite-validation)
+for the bounded implementation and historical limitations. No new instruction
+claim, observation scope or architectural decision is introduced by this correction.
 
 ## Historical evidence and present applicability
 

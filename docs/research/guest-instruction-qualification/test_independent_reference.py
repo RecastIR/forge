@@ -77,6 +77,18 @@ def provenance(directory):
             "images": {kind: pilot.independent_image((directory / ("pilot." + kind)).read_bytes(), kind) for kind in ("exe", "dll")}}
 
 
+def provenance_v3(directory):
+    """Explicit synthetic v3 preparation, never supplemental historical evidence."""
+    from applicability import INDEPENDENT_LLVM_DISTRIBUTION
+    value = provenance(directory)
+    value["schema"] = "forge.cpu3a-input.v3"
+    value["llvm_distribution"] = copy.deepcopy(INDEPENDENT_LLVM_DISTRIBUTION)
+    linker = copy.deepcopy(value["commands"][0])
+    linker.update(label="lld-link-version", argv=["/test/llvm/lld-link", "--version"], stdout="LLD 23.1.5\n")
+    value["commands"].insert(1, linker)
+    return value
+
+
 class InputProvenance(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -544,6 +556,289 @@ class FailureIndependence(unittest.TestCase):
         # downloaded Darwin input remains the original LF byte identity.
         restored = json.loads((json.dumps(receipt, indent=2) + "\n").replace("\n", "\r\n"))
         self.assertTrue(pilot.validate_independent_receipt(restored, self.provenance, require_complete=True))
+
+
+class NativePrerequisites(unittest.TestCase):
+    """Hermetic v3 operations and commands; synthetic streams are controls only."""
+
+    def setUp(self):
+        FailureIndependence.setUp(self)
+        self.provenance = provenance_v3(self.inputs)
+
+    def capture(self, injection=None, missing_producer=False, command_failure=None,
+                command_timeout=None, command_unavailable=None, command_outputs=None,
+                distribution=None, validate=True):
+        from applicability import LLVM_ARCHIVE_SHA256
+        for path in self.output.iterdir():
+            path.unlink()
+        if missing_producer:
+            (self.directory / "producer.json").unlink()
+        receipt = {"schema": "forge.cpu3a-pilot.v3", "mode": "darwin", "status": "failed", "commands": [],
+                   "source_revision": "1" * 40, "source_files": self.provenance["source_files"],
+                   "producer_sha256": self.provenance["producer_sha256"],
+                   "production_source_objects": copy.deepcopy(self.provenance["production_source_objects"]),
+                   "committed_source": True, "dirty_source_files": [],
+                   "input_sha256": pilot.sha256((json.dumps(self.provenance, indent=2) + "\n").encode()),
+                   "testing_control": injection, "execution_limit_seconds": 45, "elapsed_seconds": 10,
+                   "host": {"system": "Darwin", "machine": "arm64"}, "source_root": str(pilot.ROOT),
+                   "output_directory": str(self.output), "input_directory": str(self.inputs), "llvm_bin": str(self.llvm),
+                   "python_executable": pilot.sys.executable,
+                   "reference_identity": {"backend": "unicorn-and-independent-formulas", "version": "2.1.4",
+                                          "unicorn_core_version": [2, 1, 33621247],
+                                          "unicorn_cpu_model_policy": "Unicorn 2.1.4 x86-64 default; no explicit CPU model override"}}
+        receipt["runs"] = {backend: {case["name"]: {"status": "not-run", "reason": "not attempted",
+                                  "case_sha256": pilot.sha256(pilot.canonical(case))} for case in pilot.catalog()}
+                           for backend in ("forge-baseline", "forge-o2", "unicorn")}
+        for case in pilot.catalog():
+            receipt["runs"]["unicorn"][case["name"]] = {"status": "completed", "case_sha256": pilot.sha256(pilot.canonical(case)),
+                    "observations": len(case["inputs"]), "exit_code": 0, "stdout": pilot.raw_expected(case), "stderr": "",
+                    "instruction_limit": 100, "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"}
+        args = SimpleNamespace(forge=self.forge, llvm_bin=self.llvm, expected_revision="1" * 40,
+                               output=self.output, input_directory=self.inputs, inject_failure=injection)
+
+        def command(argv, **kwargs):
+            label = receipt["commands"][-1]["label"]
+            if command_timeout == label:
+                raise subprocess.TimeoutExpired(argv, 45, output=b"test-only partial output", stderr=b"test-only timeout")
+            if command_unavailable == label:
+                raise FileNotFoundError(2, "test-only unavailable command", argv[0])
+            if command_failure == label or label == injection:
+                return subprocess.CompletedProcess(argv, 97 if label == injection else 9, b"", b"test-only failed command")
+            if label.endswith("/execute"):
+                case = next(case for case in pilot.catalog() if case["name"] == label.split("/")[1])
+                return subprocess.CompletedProcess(argv, 0, pilot.raw_expected(case).encode(), b"")
+            text = "LLVM version 23.1.5\n" if label in ("target-opt-version", "target-llc-version") else \
+                   self.producer["host"]["compiler"] if label == "host-cxx-version" else \
+                   self.producer["host"]["sdk"] if label == "host-sdk-version" else ""
+            text = (command_outputs or {}).get(label, text)
+            if "-o" in argv:
+                Path(argv[argv.index("-o") + 1]).write_bytes(("test-only generated " + label).encode())
+            elif "--output" in argv:
+                Path(argv[argv.index("--output") + 1]).write_bytes(("test-only generated " + label).encode())
+            return subprocess.CompletedProcess(argv, 0, text.encode(), b"")
+
+        with patch.object(pilot.platform, "system", return_value="Darwin"), \
+             patch.object(pilot.platform, "machine", return_value="arm64"), \
+             patch.dict(pilot.os.environ, {"FORGE_LLVM_SHA256": distribution or LLVM_ARCHIVE_SHA256}), \
+             patch.object(pilot.subprocess, "run", side_effect=command):
+            pilot.independent_targets(receipt, args, self.provenance)
+        receipt["artifact_sha256"] = {path.name: pilot.sha256(path.read_bytes()) for path in self.output.iterdir()}
+        receipt["artifact_bytes_before_receipt"] = sum(path.stat().st_size for path in self.output.iterdir())
+        receipt["status"] = "completed" if all(row["status"] == "completed" for rows in receipt["runs"].values() for row in rows.values()) else "failed"
+        if validate:
+            pilot.validate_independent_receipt(receipt, self.provenance, artifact_directory=self.output)
+        return receipt
+
+    def check_incomplete(self, receipt, stage, status):
+        self.assertFalse(pilot.validate_independent_receipt(receipt, self.provenance, artifact_directory=self.output))
+        self.assertEqual((receipt["target_setup"]["stage"], receipt["target_setup"]["status"]), (stage, status))
+        self.assertEqual(sum(row["observations"] for row in receipt["runs"]["unicorn"].values()), 464)
+        self.assertTrue(all(row["status"] == "not-run" for backend in ("forge-baseline", "forge-o2") for row in receipt["runs"][backend].values()))
+        with self.assertRaisesRegex(ValueError, "incomplete independent"):
+            pilot.validate_independent_receipt(receipt, self.provenance, require_complete=True)
+
+    def test_v3_preparation_binds_independent_linker_version(self):
+        pilot.validate_input_provenance(self.provenance, self.inputs, check_sources=False)
+        for version in ("LLD 23.1.50", "LLD 22.1.5", "LLVM version 23.1.5"):
+            value = copy.deepcopy(self.provenance)
+            value["commands"][1]["stdout"] = version
+            with self.subTest(version=version), self.assertRaisesRegex(ValueError, "lld-link version requires"):
+                pilot.validate_input_provenance(value, self.inputs, check_sources=False)
+
+    def test_v3_preparation_requires_observed_distribution(self):
+        value = copy.deepcopy(self.provenance)
+        value["llvm_distribution"]["sha256"] = "9" * 64
+        with self.assertRaisesRegex(ValueError, "provisioned LLVM distribution"):
+            pilot.validate_input_provenance(value, self.inputs, check_sources=False)
+
+    def test_relabeling_v2_cannot_invent_v3_queries(self):
+        value = provenance(self.inputs)
+        value["schema"] = "forge.cpu3a-input.v3"
+        with self.assertRaisesRegex(ValueError, "preparation command inventory"):
+            pilot.validate_input_provenance(value, self.inputs, check_sources=False)
+
+    def test_complete_native_prerequisites_and_different_installation_paths(self):
+        receipt = self.capture()
+        self.assertTrue(pilot.validate_independent_receipt(receipt, self.provenance, require_complete=True, artifact_directory=self.output))
+        self.assertNotEqual(Path(self.provenance["commands"][0]["argv"][0]).parent, self.llvm)
+        self.assertEqual(receipt["target_setup"]["status"], "completed")
+        self.assertTrue(all(receipt["runs"][backend]["cpuq_alias8"]["status"] == "completed"
+                            for backend in ("forge-baseline", "forge-o2", "unicorn")))
+
+    def test_missing_native_files_preserve_reference(self):
+        for name, path in (("producer", self.directory / "producer.json"), ("forge", self.forge),
+                           ("opt", self.llvm / "opt"), ("llc", self.llvm / "llc")):
+            raw = path.read_bytes()
+            try:
+                path.unlink()
+                with self.subTest(file=name):
+                    receipt = self.capture()
+                    self.check_incomplete(receipt, name + "-read", "unavailable")
+                    self.assertEqual(receipt["target_setup"]["steps"][-1]["error"]["type"], "FileNotFoundError")
+            finally:
+                path.write_bytes(raw)
+
+    def test_malformed_producer_is_revalidated_from_actual_bytes(self):
+        path = self.directory / "producer.json"
+        for data, stage in ((b"{not JSON", "producer-parse"), (b"\xff", "producer-parse"),
+                            (b'{"role":"dev","role":"sanitize"}', "producer-parse"), (b"[]", "producer-identity")):
+            path.write_bytes(data)
+            with self.subTest(data=data):
+                self.check_incomplete(self.capture(), stage, "incompatible")
+
+    def test_incompatible_producer_keeps_reference(self):
+        producer = copy.deepcopy(self.producer)
+        producer["role"] = "sanitize"
+        (self.directory / "producer.json").write_text(json.dumps(producer))
+        self.check_incomplete(self.capture(), "producer-identity", "incompatible")
+
+    def test_forge_mismatch_keeps_reference(self):
+        self.forge.write_bytes(b"untested replacement Forge")
+        self.check_incomplete(self.capture(), "forge-identity", "incompatible")
+
+    def test_incompatible_actual_target_versions_keep_reference(self):
+        for name in ("opt", "llc"):
+            with self.subTest(tool=name):
+                self.check_incomplete(self.capture(command_outputs={"target-" + name + "-version": "LLVM version 22.1.5\n"}),
+                                      name + "-identity", "incompatible")
+
+    def test_rehashed_wrong_target_version_cannot_validate_native_success(self):
+        for name in ("opt", "llc"):
+            receipt = self.capture()
+            next(row for row in receipt["commands"] if row["label"] == "target-" + name + "-version")["stdout"] = "LLVM version 23.1.50\n"
+            receipt["tool_sha256"][name] = "f" * 64
+            next(row for row in receipt["target_setup"]["steps"] if row["name"] == name + "-read")["sha256"] = "f" * 64
+            with self.subTest(tool=name), self.assertRaisesRegex(ValueError, "identity failure differs"):
+                pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_missing_tool_identity_rejects_native_success(self):
+        receipt = self.capture()
+        del receipt["tool_sha256"]["opt"]
+        with self.assertRaisesRegex(ValueError, "identities differ from actual prerequisites"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_command_failures_preserve_actual_prerequisite_and_reference(self):
+        for label in ("target-opt-version", "target-llc-version", "host-cxx-version", "host-sdk-version", "compile-target-harness"):
+            with self.subTest(command=label):
+                self.check_incomplete(self.capture(command_failure=label), label, "failed")
+
+    def test_identity_query_timeout_and_launch_error_keep_reference(self):
+        self.check_incomplete(self.capture(command_timeout="target-opt-version"), "target-opt-version", "timeout")
+        self.check_incomplete(self.capture(command_unavailable="target-llc-version"), "target-llc-version", "unavailable")
+
+    def test_harness_timeout_keeps_reference_and_no_native_cases(self):
+        self.check_incomplete(self.capture(command_timeout="compile-target-harness"), "compile-target-harness", "timeout")
+
+    def test_compiler_and_sdk_incompatibilities_keep_reference(self):
+        for label, output, stage in (("host-cxx-version", "incompatible compiler", "host-cxx-identity"),
+                                     ("host-sdk-version", "99.1", "host-sdk-identity")):
+            with self.subTest(identity=label):
+                self.check_incomplete(self.capture(command_outputs={label: output}), stage, "incompatible")
+
+    def test_target_distribution_mismatch_keeps_reference(self):
+        self.check_incomplete(self.capture(distribution="f" * 64), "opt-identity", "incompatible")
+
+    def test_failed_setup_rejects_native_execution_claim(self):
+        receipt = self.capture(command_failure="host-cxx-version")
+        receipt["runs"]["forge-baseline"]["cpuq_alias8"] = copy.deepcopy(receipt["runs"]["unicorn"]["cpuq_alias8"])
+        with self.assertRaises(ValueError):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_failed_setup_rejects_downstream_command(self):
+        receipt = self.capture(command_failure="host-sdk-version")
+        receipt["commands"].append({"label": "lift/cpuq_add8"})
+        with self.assertRaisesRegex(ValueError, "commands bypassed"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_failed_harness_partial_artifact_requires_a_valid_digest(self):
+        receipt = self.capture(command_failure="compile-target-harness")
+        receipt["artifact_sha256"]["harness.o"] = "not-a-digest"
+        receipt["artifact_bytes_before_receipt"] = 4
+        with self.assertRaisesRegex(ValueError, "invalid artifact identity"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_failed_setup_requires_operation_evidence(self):
+        receipt = self.capture(missing_producer=True)
+        del receipt["target_setup"]["steps"][0]["error"]
+        with self.assertRaisesRegex(ValueError, "failed native read lacks"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_failed_setup_does_not_waive_reference_profile(self):
+        receipt = self.capture(command_failure="compile-target-harness")
+        receipt["reference_identity"]["unicorn_core_version"] = [9, 9, 9]
+        with self.assertRaisesRegex(ValueError, "Unicorn core/model"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_failed_setup_requires_previous_successful_identities(self):
+        receipt = self.capture(command_failure="compile-target-harness")
+        next(row for row in receipt["commands"] if row["label"] == "target-opt-version")["stdout"] = "LLVM version 22.1.5\n"
+        with self.assertRaisesRegex(ValueError, "identity failure differs"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_claimed_parse_failure_must_reproduce_from_retained_bytes(self):
+        path = self.directory / "producer.json"
+        original = path.read_bytes()
+        path.write_bytes(b"{not JSON")
+        receipt = self.capture()
+        read = receipt["target_setup"]["steps"][0]
+        read.update(content_hex=original.hex(), sha256=pilot.sha256(original), size_bytes=len(original))
+        with self.assertRaisesRegex(ValueError, "failed native identity contradicts"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_claimed_identity_failure_must_reproduce_from_actual_query(self):
+        receipt = self.capture(command_outputs={"target-opt-version": "LLVM version 22.1.5\n"})
+        receipt["commands"][-1]["stdout"] = "LLVM version 23.1.5\n"
+        with self.assertRaisesRegex(ValueError, "failed native identity contradicts"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_failed_query_requires_timeout_or_launch_exception_evidence(self):
+        for keyword in ("command_timeout", "command_unavailable"):
+            receipt = self.capture(**{keyword: "host-cxx-version"})
+            del receipt["commands"][-1]["error"]
+            with self.subTest(failure=keyword), self.assertRaises(ValueError):
+                pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_unbound_target_executable_is_rejected(self):
+        for suffix in ("/verify", "/codegen"):
+            receipt = self.capture()
+            next(row for row in receipt["commands"] if row["label"].endswith(suffix))["argv"][0] = "/unbound/tool"
+            with self.subTest(stage=suffix), self.assertRaisesRegex(ValueError, "command arguments differ"):
+                pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_tool_version_query_must_name_the_consumed_tool(self):
+        receipt = self.capture()
+        next(row for row in receipt["commands"] if row["label"] == "target-opt-version")["argv"][0] = "/unbound/opt"
+        with self.assertRaisesRegex(ValueError, "command arguments differ"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_baseline_and_o2_pipeline_substitution_is_rejected(self):
+        for stage, replacement in (("/verify", "-passes=verify,default<O2>,verify"), ("/optimize", "-passes=verify")):
+            receipt = self.capture()
+            next(row for row in receipt["commands"] if row["label"].endswith(stage))["argv"][2] = replacement
+            with self.subTest(stage=stage), self.assertRaisesRegex(ValueError, "command arguments differ"):
+                pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_deliberate_native_failure_preserves_o2_and_reference(self):
+        receipt = self.capture(injection="forge-baseline/cpuq_alias8/codegen")
+        pilot.validate_independence_control(receipt)
+        self.assertEqual(receipt["runs"]["forge-baseline"]["cpuq_alias8"]["status"], "failed")
+        self.assertEqual(receipt["runs"]["forge-o2"]["cpuq_alias8"]["status"], "completed")
+        with self.assertRaisesRegex(ValueError, "incomplete independent"):
+            pilot.validate_independent_receipt(receipt, self.provenance, require_complete=True)
+
+    def test_unreached_injection_cannot_satisfy_control(self):
+        receipt = self.capture(injection="forge-baseline/cpuq_alias8/codegen", command_failure="host-cxx-version")
+        self.check_incomplete(receipt, "host-cxx-version", "failed")
+        with self.assertRaisesRegex(ValueError, "independent control lacks"):
+            pilot.validate_independence_control(receipt)
+
+
+def load_tests(loader, standard_tests, pattern):
+    import test_independent_history
+    import test_independent_linux
+    standard_tests.addTests(loader.loadTestsFromModule(test_independent_history))
+    standard_tests.addTests(loader.loadTestsFromModule(test_independent_linux))
+    return standard_tests
 
 
 if __name__ == "__main__":

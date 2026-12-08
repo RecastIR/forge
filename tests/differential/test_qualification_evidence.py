@@ -1,4 +1,4 @@
-"""Hermetic adapter controls; mocked validation results are never real evidence."""
+"""Owner/adapter controls; synthetic records are never qualification evidence."""
 
 import copy
 import contextlib
@@ -6,6 +6,7 @@ import io
 import json
 import os
 import subprocess
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -736,7 +737,8 @@ class IndependentCaptureAccountingTests(unittest.TestCase):
 
     def receipt(self, mode, control=None):
         backends = {"darwin": ("forge-baseline", "forge-o2", "unicorn"),
-                    "windows-reference": ("native-windows-x64",)}[mode]
+                    "windows-reference": ("native-windows-x64",),
+                    "linux-reference": ("native-linux-x64",)}[mode]
         return dict(schema="synthetic-adapter-test-only", input_sha256=evidence.sha256(self.input_raw),
                     mode=mode, status="completed", testing_control=control,
                     source_revision="a" * 40, producer_sha256="b" * 64,
@@ -766,7 +768,40 @@ class IndependentCaptureAccountingTests(unittest.TestCase):
         self.assertEqual(metadata["pilot"]["status"], "not-imported")
         actual = cases["cpu3a/cpuq_alias8"]["configurations"]["forge-baseline"]
         self.assertEqual(actual["status"], "passed")
-        self.assertEqual(actual["provenance"]["validation_policy"], "forge.cpu3a-pilot.v2 owner validation")
+        self.assertEqual(actual["provenance"]["validation_policy"], "synthetic-adapter-test-only owner validation")
+
+    def test_owner_contract_version_is_preserved_without_upgrading_historical_evidence(self):
+        for schema in ("forge.cpu3a-pilot.v2", "forge.cpu3a-pilot.v3"):
+            with self.subTest(schema=schema):
+                target = self.receipt("darwin")
+                target["schema"] = schema
+                cases, metadata = self.project(target, self.receipt("windows-reference"))
+                observed = cases["cpu3a/cpuq_alias8"]["configurations"]["forge-baseline"]
+                self.assertEqual(observed["provenance"]["validation_policy"], schema + " owner validation")
+                self.assertEqual(metadata["independent_captures"][0]["receipt_schema"], schema)
+
+    def test_unattempted_target_retains_actual_setup_failure_and_completed_reference(self):
+        for status in ("unavailable", "incompatible", "failed", "timeout"):
+            with self.subTest(setup=status):
+                target = self.receipt("darwin")
+                target["status"] = "failed"
+                target["target_setup"] = {"status": status, "stage": "synthetic-setup-control"}
+                for backend in ("forge-baseline", "forge-o2"):
+                    for row in target["runs"][backend].values():
+                        row.update(status="not-run", stage="target-setup", reason="Recorded native prerequisite did not complete.")
+                self.reader.side_effect = lambda value, *args, **kwargs: value["mode"] != "darwin"
+                cases, metadata = self.project(target, self.receipt("windows-reference"))
+                observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+                for backend in ("forge-baseline", "forge-o2"):
+                    self.assertEqual(observed[backend]["status"], "missing")
+                    self.assertEqual(observed[backend]["execution_status"], "missing")
+                    self.assertEqual(observed[backend]["provenance"]["target_setup"], target["target_setup"])
+                for backend in ("unicorn", "native-windows-x64"):
+                    self.assertEqual(observed[backend]["status"], "passed")
+                    self.assertNotIn("target_setup", observed[backend]["provenance"])
+                self.assertEqual(metadata["independent_captures"][0]["target_setup"], target["target_setup"])
+                self.assertTrue(metadata["incomplete"])
+                self.assertNotEqual(self.form(cases)["status"], "qualified")
 
     def test_failed_target_and_passing_reference_remain_distinct(self):
         target = self.receipt("darwin")
@@ -779,6 +814,39 @@ class IndependentCaptureAccountingTests(unittest.TestCase):
         self.assertEqual(observed["native-windows-x64"]["status"], "passed")
         self.assertEqual(self.form(cases)["status"], "failed")
         self.assertTrue(metadata["incomplete"])
+
+    def test_unavailable_supplementary_linux_does_not_require_a_fifth_configuration(self):
+        reference = self.receipt("linux-reference")
+        reference["status"] = "failed"
+        for row in reference["runs"]["native-linux-x64"].values():
+            row.update(status="unavailable", reason="Synthetic unavailable supplementary observation")
+        self.reader.side_effect = lambda value, *args, **kwargs: value["mode"] != "linux-reference"
+        cases, metadata = self.project(self.receipt("darwin"), self.receipt("windows-reference"), reference)
+        self.assertFalse(metadata["incomplete"])
+        self.assertEqual(metadata["missing_independent_configurations"], [])
+        observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+        self.assertEqual(observed["native-linux-x64"]["status"], "unavailable")
+        self.assertNotEqual(self.form(cases)["status"], "failed")
+
+    def test_supplementary_linux_mismatch_remains_a_failed_observation(self):
+        reference = self.receipt("linux-reference")
+        reference["status"] = "failed"
+        reference["runs"]["native-linux-x64"]["cpuq_alias8"].update(
+            status="semantic-mismatch", failure="Synthetic original Linux mismatch")
+        self.reader.side_effect = lambda value, *args, **kwargs: value["mode"] != "linux-reference"
+        cases, metadata = self.project(self.receipt("darwin"), self.receipt("windows-reference"), reference)
+        self.assertTrue(metadata["incomplete"])
+        self.assertEqual(metadata["missing_independent_configurations"], [])
+        self.assertEqual(self.form(cases)["status"], "failed")
+
+    def test_invalid_supplementary_linux_is_rejected_before_accounting(self):
+        def validate(value, *args, **kwargs):
+            if value["mode"] == "linux-reference":
+                raise ValueError("Linux body identity is invalid")
+            return True
+        self.reader.side_effect = validate
+        with self.assertRaisesRegex(ValueError, "Linux body identity is invalid"):
+            self.project(self.receipt("darwin"), self.receipt("windows-reference"), self.receipt("linux-reference"))
 
     def test_reference_failure_cannot_erase_target_failure(self):
         target, reference = self.receipt("darwin"), self.receipt("windows-reference")
@@ -839,6 +907,106 @@ class IndependentCaptureAccountingTests(unittest.TestCase):
         self.reader.side_effect = ValueError("Unbound execution command")
         with self.assertRaisesRegex(ValueError, "Unbound execution command"):
             self.project(self.receipt("darwin"))
+
+
+class IndependentSetupOwnerIntegration(unittest.TestCase):
+    """Real Unicorn/file failure, synthetic input preparation and Git repository.
+
+    This crosses the actual owner/adapter boundary without mocking a validation
+    verdict. It is a testing control, not a new Darwin or Windows capture.
+    """
+
+    def test_completed_reference_survives_actual_missing_producer_through_adapter(self):
+        if sys.version_info < (3, 10):
+            self.skipTest("The original pilot catalog requires Python 3.10 or newer")
+        try:
+            import unicorn
+        except ImportError:
+            self.skipTest("Pinned Unicorn is unavailable for the real reference control")
+        self.assertEqual(unicorn.__version__, "2.1.4")
+        from test_independent_reference import provenance_v3
+
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary).resolve()
+            repository, inputs, output = (directory / name for name in ("repository", "inputs", "capture"))
+            repository.mkdir()
+            inputs.mkdir()
+            for name in evidence.pilot.INDEPENDENT_PRODUCERS:
+                path = repository / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((evidence.pilot.ROOT / name).read_bytes())
+            for name in (*evidence.pilot.SOURCE_SCOPE, *evidence.ADDITIONAL_APPLICABILITY_SCOPE):
+                path = repository / name
+                if path.exists():
+                    continue
+                if "." in path.name and not path.name.startswith("."):
+                    path.write_text("Synthetic owner-integration source scope; never a build.\n")
+                else:
+                    path.mkdir(parents=True)
+                    (path / "scope.txt").write_text("Synthetic source identity for this control.\n")
+
+            def git(*arguments):
+                return subprocess.check_output(
+                    ["git", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false",
+                     "-c", "user.name=Owner integration control", "-c", "user.email=control@example.invalid", *arguments],
+                    cwd=repository, stderr=subprocess.PIPE, text=True).strip()
+
+            git("init", "--quiet")
+            git("add", ".")
+            git("commit", "--quiet", "-m", "Synthetic owner integration source snapshot")
+            revision = git("rev-parse", "HEAD")
+            working_changes = evidence.working_changes
+            with mock.patch.object(evidence.pilot, "ROOT", repository), \
+                    mock.patch.object(evidence.pilot, "BASELINE", revision), \
+                    mock.patch.object(evidence, "ROOT", repository), \
+                    mock.patch.object(evidence, "working_changes", side_effect=lambda paths: working_changes(paths, repository)):
+                provenance = provenance_v3(inputs)
+                provenance.update(evidence.pilot.independent_sources(revision))
+                (inputs / "input.json").write_text(json.dumps(provenance, indent=2) + "\n")
+                args = SimpleNamespace(mode="darwin", output=output, input_directory=inputs,
+                                       forge=directory / "absent-native" / "forge", llvm_bin=directory / "absent-llvm",
+                                       expected_revision=revision, allow_dirty=False, inject_failure=None)
+                # Only the declared host is simulated. Unicorn runs and the
+                # nonexistent producer read raises its actual OS exception.
+                with mock.patch.object(evidence.pilot.platform, "system", return_value="Darwin"), \
+                        mock.patch.object(evidence.pilot.platform, "machine", return_value="arm64"), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    self.assertFalse(evidence.pilot.independent_capture(args))
+                path = output / "receipt.json"
+                receipt = json.loads(path.read_bytes())
+                self.assertNotIn("validation_failure", receipt)
+                self.assertEqual(receipt["target_setup"]["stage"], "producer-read")
+                self.assertEqual(receipt["target_setup"]["status"], "unavailable")
+                self.assertEqual(receipt["commands"], [])
+                self.assertEqual(sum(row["observations"] for row in receipt["runs"]["unicorn"].values()), 464)
+
+                cases, metadata = evidence.load_independent_cases(inputs, [path])
+                observed = cases["cpu3a/cpuq_alias8"]["configurations"]
+                self.assertEqual(observed["unicorn"]["status"], "passed")
+                self.assertEqual(observed["forge-baseline"]["status"], "missing")
+                self.assertEqual(observed["forge-o2"]["status"], "missing")
+                self.assertEqual(observed["forge-baseline"]["provenance"]["target_setup"], receipt["target_setup"])
+                self.assertTrue(metadata["incomplete"])
+
+                missing_operation = copy.deepcopy(receipt)
+                del missing_operation["target_setup"]["steps"][0]["error"]
+                invalid_reference = copy.deepcopy(receipt)
+                invalid_reference["reference_identity"]["version"] = "incompatible-test-version"
+                downstream = copy.deepcopy(receipt)
+                case = next(case for case in evidence.pilot.catalog() if case["name"] == "cpuq_alias8")
+                row = copy.deepcopy(downstream["runs"]["unicorn"][case["name"]])
+                downstream["runs"]["forge-baseline"][case["name"]] = row
+                downstream["commands"].append({
+                    "label": "forge-baseline/cpuq_alias8/execute", "status": "completed", "exit_code": 0,
+                    "argv": [str(output / "cpuq_alias8forge-baseline")], "stdin": evidence.pilot.stdin_for(case),
+                    "stdout": row["stdout"], "stderr": row["stderr"], "elapsed_seconds": row["elapsed_seconds"]})
+                for changed, diagnostic in ((missing_operation, "operation evidence"),
+                                            (invalid_reference, "Unicorn version"),
+                                            (downstream, "prerequisite boundary")):
+                    with self.subTest(invariant=diagnostic):
+                        path.write_text(json.dumps(changed, indent=2) + "\n")
+                        with self.assertRaisesRegex(ValueError, diagnostic):
+                            evidence.load_independent_cases(inputs, [path])
 
 
 if __name__ == "__main__":

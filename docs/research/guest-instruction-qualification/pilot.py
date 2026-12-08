@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import itertools
 import json
 import math
+import os
 from pathlib import Path
 import platform
 import re
@@ -605,8 +606,9 @@ def independent_sources(revision, allow_dirty=False):
 
 
 def validate_input_provenance(provenance, directory, check_sources=True, allow_dirty=False):
-    require(provenance.get("schema") == "forge.cpu3a-input.v2" and provenance.get("status") == "prepared",
+    require(provenance.get("schema") in ("forge.cpu3a-input.v2", "forge.cpu3a-input.v3") and provenance.get("status") == "prepared",
             "independent input provenance is unavailable")
+    v3 = provenance["schema"] == "forge.cpu3a-input.v3"
     require(provenance.get("catalog") == catalog() and provenance.get("catalog_sha256") == sha256(canonical(catalog())),
             "independent input or comparison policy differs")
     require(provenance.get("profile") == INDEPENDENT_PROFILE, "independent execution context differs")
@@ -639,14 +641,15 @@ def validate_input_provenance(provenance, directory, check_sources=True, allow_d
     require(isinstance(commands, list) and all(isinstance(row, dict) and isinstance(row.get("argv"), list) and
             row["argv"] and all(isinstance(value, str) and value for value in row["argv"]) for row in commands),
             "invalid independent preparation commands")
-    require([row.get("label") for row in commands] == ["llvm-version", "assemble-pe", "link-forge-exe", "link-reference-dll"],
+    labels = ["llvm-version", *(["lld-link-version"] if v3 else []), "assemble-pe", "link-forge-exe", "link-reference-dll"]
+    require([row.get("label") for row in commands] == labels,
             "independent preparation command inventory differs")
     path_type = PureWindowsPath if ":" in commands[0]["argv"][0] else PurePosixPath
     llvm = path_type(commands[0]["argv"][0]).parent
-    prepared = path_type(commands[1]["argv"][-1]).parent
+    prepared = path_type(commands[2 if v3 else 1]["argv"][-1]).parent
     require(llvm.is_absolute() and prepared.is_absolute() and ".." not in prepared.parts, "independent preparation path differs")
     common = [llvm / "lld-link", "/threads:1", "/nodefaultlib", "/timestamp:0", *["/export:" + name for name in FUNCTIONS]]
-    expected = [[llvm / "llvm-mc", "--version"],
+    expected = [[llvm / "llvm-mc", "--version"], *([[llvm / "lld-link", "--version"]] if v3 else []),
                 [llvm / "llvm-mc", "-triple=x86_64-pc-windows-msvc", "-filetype=obj", prepared / "coff.s", "-o", prepared / "pilot.obj"],
                 [*common, "/entry:cpuq_add8", "/subsystem:console", "/out:" + str(prepared / "pilot.exe"), prepared / "pilot.obj"],
                 [*common, "/dll", "/noentry", "/out:" + str(prepared / "pilot.dll"), prepared / "pilot.obj"]]
@@ -657,6 +660,9 @@ def validate_input_provenance(provenance, directory, check_sources=True, allow_d
                 type(row.get("elapsed_seconds")) in (int, float) and math.isfinite(row["elapsed_seconds"]) and row["elapsed_seconds"] >= 0,
                 "independent preparation command binding differs")
     require(commands[0]["stdout"] == provenance["llvm_version"], "independent preparation version command differs")
+    if v3:
+        from applicability import validate_independent_preparation
+        validate_independent_preparation(provenance)
     artifacts = provenance.get("artifact_sha256", {})
     require(all(name in artifacts for name in ("coff.s", "pilot.obj", "pilot.exe", "pilot.dll")), "independent preparation artifact inventory differs")
     for name, digest in artifacts.items():
@@ -684,8 +690,13 @@ def independent_command(receipt, label, command, input_text=None):
     except subprocess.TimeoutExpired as error:
         row.update(status="timeout", exit_code=None, stdout=(error.stdout or b"").decode(errors="replace"),
                    stderr=(error.stderr or b"").decode(errors="replace"))
+        if receipt.get("schema") == "forge.cpu3a-pilot.v3":
+            row["error"] = {"type": "TimeoutExpired", "timeout_seconds": error.timeout}
     except OSError as error:
         row.update(status="unavailable", exit_code=None, stdout="", stderr=str(error))
+        if receipt.get("schema") == "forge.cpu3a-pilot.v3":
+            row["error"] = {"type": type(error).__name__, "errno": error.errno,
+                            "filename": error.filename, "message": str(error)}
     finally:
         row["elapsed_seconds"] = time.monotonic() - begin
     require(row["status"] == "completed", f"{label}: {row['status']}: {row['stderr']}")
@@ -697,6 +708,13 @@ def prepare_independent(args, receipt):
     llvm, output = args.llvm_bin.resolve(), args.output.resolve()
     version = independent_command(receipt, "llvm-version", [llvm / "llvm-mc", "--version"])
     require("LLVM version 23.1.5" in version["stdout"], "independent preparation requires pinned LLVM 23.1.5")
+    v3 = receipt.get("schema") == "forge.cpu3a-pilot.v3"
+    if v3:
+        from applicability import INDEPENDENT_LLVM_DISTRIBUTION, validate_independent_tool
+        linker = independent_command(receipt, "lld-link-version", [llvm / "lld-link", "--version"])
+        distribution = {**INDEPENDENT_LLVM_DISTRIBUTION, "sha256": os.environ.get("FORGE_LLVM_SHA256")}
+        for name, command in (("llvm-mc", version), ("lld-link", linker)):
+            validate_independent_tool(name, command, sha256((llvm / name).read_bytes()), distribution)
     assembly = output / "coff.s"
     assembly.write_text(".set COFF, 1\n" + (HERE / "pilot.s").read_text())
     obj = output / "pilot.obj"
@@ -704,12 +722,14 @@ def prepare_independent(args, receipt):
     common = [llvm / "lld-link", "/threads:1", "/nodefaultlib", "/timestamp:0", *["/export:" + name for name in FUNCTIONS]]
     independent_command(receipt, "link-forge-exe", [*common, "/entry:cpuq_add8", "/subsystem:console", "/out:" + str(output / "pilot.exe"), obj])
     independent_command(receipt, "link-reference-dll", [*common, "/dll", "/noentry", "/out:" + str(output / "pilot.dll"), obj])
-    provenance = {"schema": "forge.cpu3a-input.v2", "status": "prepared", "profile": INDEPENDENT_PROFILE,
+    provenance = {"schema": "forge.cpu3a-input.v3" if v3 else "forge.cpu3a-input.v2", "status": "prepared", "profile": INDEPENDENT_PROFILE,
                   "catalog": catalog(), "catalog_sha256": sha256(canonical(catalog())),
                   "images": {kind: independent_image((output / ("pilot." + kind)).read_bytes(), kind) for kind in ("exe", "dll")},
                   "tool_sha256": {name: sha256((llvm / name).read_bytes()) for name in ("llvm-mc", "lld-link")},
                   "artifact_sha256": {path.name: sha256(path.read_bytes()) for path in output.iterdir() if path.is_file()},
                   "llvm_version": version["stdout"], "commands": receipt["commands"], **independent_sources(args.expected_revision, args.allow_dirty)}
+    if v3:
+        provenance["llvm_distribution"] = distribution
     validate_input_provenance(provenance, output, allow_dirty=args.allow_dirty)
     (output / "input.json").write_text(json.dumps(provenance, indent=2) + "\n")
     receipt["input_sha256"] = sha256((output / "input.json").read_bytes())
@@ -736,6 +756,8 @@ def independent_observe(receipt, backend, case, command):
 
 
 def independent_targets(receipt, args, provenance):
+    if receipt.get("schema") == "forge.cpu3a-pilot.v3":
+        return independent_targets_v3(receipt, args, provenance)
     require((platform.system(), platform.machine()) == ("Darwin", "arm64"), "independent target requires native Darwin ARM64")
     require(args.forge and args.llvm_bin, "independent target requires --forge and --llvm-bin")
     output, llvm = args.output.resolve(), args.llvm_bin.resolve()
@@ -804,6 +826,138 @@ def independent_targets(receipt, args, provenance):
                 receipt["runs"][backend][name].update(status="failed", stage=stage, failure=str(error))
 
 
+class _NativePrerequisiteFailure(Exception):
+    """Stop this bounded native preparation without discarding its references."""
+
+
+def _native_setup_read(receipt, name, path, retain=False):
+    row = {"name": name, "operation": "read_bytes", "path": str(path), "status": "pending"}
+    receipt["target_setup"]["steps"].append(row)
+    begin = time.monotonic()
+    try:
+        data = path.read_bytes()
+        row.update(status="completed", sha256=sha256(data), size_bytes=len(data))
+        if retain:
+            row["content_hex"] = data.hex()
+        return data
+    except OSError as error:
+        row.update(status="unavailable", error={"type": type(error).__name__, "errno": error.errno,
+                   "filename": error.filename, "message": str(error)})
+        raise _NativePrerequisiteFailure(str(error)) from error
+    finally:
+        row["elapsed_seconds"] = time.monotonic() - begin
+
+
+def _native_setup_check(receipt, name, operation, check):
+    row = {"name": name, "operation": operation, "status": "pending"}
+    receipt["target_setup"]["steps"].append(row)
+    begin = time.monotonic()
+    try:
+        result = check()
+        row["status"] = "completed"
+        return result
+    except (ValueError, TypeError, UnicodeError, RecursionError) as error:
+        row.update(status="incompatible", error={"type": type(error).__name__, "message": str(error)})
+        raise _NativePrerequisiteFailure(str(error)) from error
+    finally:
+        row["elapsed_seconds"] = time.monotonic() - begin
+
+
+def _native_setup_command(receipt, name, argv):
+    row = {"name": name, "operation": "command", "command": name, "status": "pending"}
+    receipt["target_setup"]["steps"].append(row)
+    begin = time.monotonic()
+    try:
+        result = independent_command(receipt, name, argv)
+        row["status"] = "completed"
+        return result
+    except ValueError as error:
+        row["status"] = receipt["commands"][-1]["status"]
+        raise _NativePrerequisiteFailure(str(error)) from error
+    finally:
+        row["elapsed_seconds"] = time.monotonic() - begin
+
+
+def independent_targets_v3(receipt, args, provenance):
+    """The fixed CPU.3c.1 prerequisites precede every native case attempt."""
+    from applicability import (INDEPENDENT_LLVM_DISTRIBUTION, validate_independent_forge,
+                               validate_independent_host_compiler, validate_independent_host_sdk,
+                               validate_independent_native_producer, validate_independent_tool)
+    require((platform.system(), platform.machine()) == ("Darwin", "arm64"), "independent target requires native Darwin ARM64")
+    require(args.forge and args.llvm_bin, "independent target requires --forge and --llvm-bin")
+    output, llvm, forge = args.output.resolve(), args.llvm_bin.resolve(), args.forge.resolve()
+    producer_path = forge.parent / "producer.json"
+    distribution = {**INDEPENDENT_LLVM_DISTRIBUTION, "sha256": os.environ.get("FORGE_LLVM_SHA256")}
+    setup = {"status": "pending", "steps": [], "forge_path": str(forge), "producer_path": str(producer_path),
+             "llvm_bin": str(llvm), "expected_revision": args.expected_revision, "expected_role": "dev",
+             "llvm_distribution": distribution}
+    receipt["target_setup"] = setup
+    try:
+        producer_bytes = _native_setup_read(receipt, "producer-read", producer_path, retain=True)
+        producer = _native_setup_check(receipt, "producer-parse", "parse_json",
+                                       lambda: json.loads(producer_bytes, object_pairs_hook=unique_keys))
+        _native_setup_check(receipt, "producer-identity", "identity",
+                            lambda: validate_independent_native_producer(producer, args.expected_revision))
+        forge_digest = sha256(_native_setup_read(receipt, "forge-read", forge))
+        _native_setup_check(receipt, "forge-identity", "identity", lambda: validate_independent_forge(producer, forge_digest))
+        tools = {}
+        for name in ("opt", "llc"):
+            tools[name] = sha256(_native_setup_read(receipt, name + "-read", llvm / name))
+            command = _native_setup_command(receipt, "target-" + name + "-version", [llvm / name, "--version"])
+            _native_setup_check(receipt, name + "-identity", "identity",
+                                lambda: validate_independent_tool(name, command, tools[name], distribution, producer))
+        compiler = _native_setup_command(receipt, "host-cxx-version", ["xcrun", "clang++", "--version"])
+        _native_setup_check(receipt, "host-cxx-identity", "identity", lambda: validate_independent_host_compiler(producer, compiler))
+        sdk = _native_setup_command(receipt, "host-sdk-version", ["xcrun", "--sdk", "macosx", "--show-sdk-version"])
+        _native_setup_check(receipt, "host-sdk-identity", "identity", lambda: validate_independent_host_sdk(producer, sdk))
+        _native_setup_command(receipt, "compile-target-harness",
+                              ["xcrun", "clang++", "-std=c++20", "-O2", "-c", ROOT / "tests/support/native_harness.cpp",
+                               "-o", output / "harness.o"])
+    except _NativePrerequisiteFailure as error:
+        failed = setup["steps"][-1]
+        setup.update(status=failed["status"], stage=failed["name"], failure=str(error))
+        receipt["failure"] = str(error)
+        for backend in ("forge-baseline", "forge-o2"):
+            for row in receipt["runs"][backend].values():
+                row.update(status="not-run", stage="target-setup",
+                           reason=f"Native prerequisite {failed['name']} is {failed['status']}; no native case was attempted.")
+        return
+    setup.update(status="completed", stage="compile-target-harness")
+    receipt.update(forge_producer=producer, forge_producer_sha256=sha256(producer_bytes), forge_sha256=forge_digest,
+                   forge_path=str(forge), tool_sha256=tools, llvm_distribution=distribution,
+                   configuration={"forge-baseline": "opt -passes=verify; llc -O=2; harness -O2",
+                                  "forge-o2": "opt -passes=verify,default<O2>,verify; llc -O=2; harness -O2"})
+    for case in catalog():
+        name = case["name"]
+        ir = output / (name + ".ll")
+        try:
+            command = [forge, "lift", args.input_directory / "pilot.exe", "--rva",
+                       hex(provenance["images"]["exe"]["code"][name]["rva"]), "--signature", "i64(i64,i64)", "--output", ir]
+            if args.inject_failure == "lift/" + name:
+                command = [sys.executable, "-c", "raise SystemExit(97)"]
+            independent_command(receipt, "lift/" + name, command)
+        except ValueError as error:
+            for backend in ("forge-baseline", "forge-o2"):
+                receipt["runs"][backend][name].update(status="failed", stage="lift", failure=str(error))
+            continue
+        for backend, passes in (("forge-baseline", "verify"), ("forge-o2", "verify,default<O2>,verify")):
+            source = output / (name + "." + backend + ".ll")
+            obj, exe = output / (name + backend + ".o"), output / (name + backend)
+            stage = "verify" if backend == "forge-baseline" else "optimize"
+            try:
+                commands = [(stage, [llvm / "opt", "-S", "-passes=" + passes, ir, "-o", source]),
+                            ("codegen", [llvm / "llc", "-O=2", "-filetype=obj", source, "-o", obj]),
+                            ("link", ["xcrun", "clang++", output / "harness.o", obj, "-o", exe])]
+                for stage, command in commands:
+                    label = backend + "/" + name + "/" + stage
+                    if args.inject_failure == label:
+                        command = [sys.executable, "-c", "raise SystemExit(97)"]
+                    independent_command(receipt, label, command)
+                independent_observe(receipt, backend, case, [exe])
+            except ValueError as error:
+                receipt["runs"][backend][name].update(status="failed", stage=stage, failure=str(error))
+
+
 def independent_unicorn(receipt, provenance, directory):
     for case in catalog():
         scratch = {"catalog": [case], "code": provenance["images"]["exe"]["code"], "runs": {}, "reference_identity": {}}
@@ -832,6 +986,13 @@ def independent_unicorn(receipt, provenance, directory):
                                               "version": None, **scratch["reference_identity"]}
 
 
+def independent_linux_bridge(name):
+    """The bounded System V to Windows x64 bridge, unchanged from CPU.3c."""
+    require(name in FUNCTIONS, "unknown independent Linux bridge probe")
+    return (".text\n.globl forge_lifted\nforge_lifted:\n movq %rdi, %rcx\n movq %rsi, %rdx\n subq $40, %rsp\n"
+            f" call {name}\n addq $40, %rsp\n retq\n.section .note.GNU-stack,\"\",@progbits\n")
+
+
 def independent_linux(receipt, args, provenance):
     require((platform.system(), platform.machine()) == ("Linux", "x86_64"), "independent Linux reference requires Linux x64")
     output = args.output.resolve()
@@ -839,20 +1000,27 @@ def independent_linux(receipt, args, provenance):
     obj, raw, harness = output / "pilot.o", output / "text.bin", output / "harness.o"
     independent_command(receipt, "assemble-reference", ["as", "--64", HERE / "pilot.s", "-o", obj])
     independent_command(receipt, "reference-text", ["objcopy", "--only-section=.text", "-O", "binary", obj, raw])
+    if receipt.get("schema") == "forge.cpu3a-pilot.v3":
+        receipt["linux_text_hex"] = raw.read_bytes().hex()
     symbols = independent_command(receipt, "reference-symbols", ["nm", "--format=posix", "--print-size", obj])["stdout"]
-    bodies = {}
-    for line in symbols.splitlines():
-        fields = line.split()
-        if fields[0] in FUNCTIONS:
-            bodies[fields[0]] = raw.read_bytes()[int(fields[2], 16):int(fields[2], 16) + int(fields[3], 16)].hex()
-    require(bodies == {name: body["hex"] for name, body in provenance["images"]["exe"]["code"].items()},
-            "independent Linux bytes differ from validated guest inputs")
+    if receipt.get("schema") == "forge.cpu3a-pilot.v3":
+        from execution_evidence import _linux_text
+        _linux_text({"code": provenance["images"]["exe"]["code"],
+                     "artifact_sha256": {"text.bin": sha256(bytes.fromhex(receipt["linux_text_hex"]))}}, symbols)
+    else:
+        # Preserve the original v2 capture and its narrower historical contract.
+        bodies = {}
+        for line in symbols.splitlines():
+            fields = line.split()
+            if fields[0] in FUNCTIONS:
+                bodies[fields[0]] = raw.read_bytes()[int(fields[2], 16):int(fields[2], 16) + int(fields[3], 16)].hex()
+        require(bodies == {name: body["hex"] for name, body in provenance["images"]["exe"]["code"].items()},
+                "independent Linux bytes differ from validated guest inputs")
     independent_command(receipt, "compile-reference-harness", ["g++", "-std=c++20", "-O2", "-c", ROOT / "tests/support/native_harness.cpp", "-o", harness])
     for case in catalog():
         name = case["name"]
         bridge, exe = output / (name + "-bridge.s"), output / name
-        bridge.write_text(".text\n.globl forge_lifted\nforge_lifted:\n movq %rdi, %rcx\n movq %rsi, %rdx\n subq $40, %rsp\n"
-                          f" call {name}\n addq $40, %rsp\n retq\n.section .note.GNU-stack,\"\",@progbits\n")
+        bridge.write_text(independent_linux_bridge(name))
         try:
             independent_command(receipt, "link-reference/" + name, ["g++", harness, obj, bridge, "-o", exe])
             independent_observe(receipt, "native-linux-x64", case, [exe])
@@ -862,7 +1030,11 @@ def independent_linux(receipt, args, provenance):
 
 def validate_independent_receipt(receipt, provenance, require_complete=False, artifact_directory=None):
     """Validate actual independent outcomes; failure is evidence, never qualification."""
-    require(receipt.get("schema") == "forge.cpu3a-pilot.v2", "wrong independent receipt schema")
+    require(receipt.get("schema") in ("forge.cpu3a-pilot.v2", "forge.cpu3a-pilot.v3"), "wrong independent receipt schema")
+    if receipt["schema"] == "forge.cpu3a-pilot.v3":
+        require(provenance.get("schema") == "forge.cpu3a-input.v3", "v3 receipt requires v3 prepared inputs")
+    else:
+        require(provenance.get("schema") == "forge.cpu3a-input.v2", "v2 receipt requires its original prepared-input contract")
     require(receipt.get("input_sha256") == sha256((json.dumps(provenance, indent=2) + "\n").encode()),
             "independent receipt input binding differs")
     require(receipt.get("source_files") == provenance["source_files"] and receipt.get("source_revision") == provenance["source_revision"],
@@ -944,7 +1116,7 @@ def independent_capture(args):
         args.forge = args.forge.resolve()
     if args.llvm_bin:
         args.llvm_bin = args.llvm_bin.resolve()
-    receipt = {"schema": "forge.cpu3a-pilot.v2", "mode": args.mode, "status": "failed", "commands": [], "runs": {},
+    receipt = {"schema": "forge.cpu3a-pilot.v3", "mode": args.mode, "status": "failed", "commands": [], "runs": {},
                "started_utc": datetime.now(timezone.utc).isoformat(), "execution_limit_seconds": 45,
                "host": {"system": platform.system(), "machine": platform.machine(), "release": platform.release(),
                         "version": platform.version(), "python": platform.python_version()},

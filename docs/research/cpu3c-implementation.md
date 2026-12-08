@@ -8,16 +8,20 @@ Windows x64 to macOS ARM64 remains the sole target. All changes are test,
 qualification, evidence and documentation changes; production admission,
 instruction semantics and guest-state ownership are unchanged.
 
-**Implementation and bounded experiments are complete; hosted acceptance is
-not met.** Run 415 completes nominal independent execution and the deliberate
+**CPU.3c and the CPU.3c.1 validation correction are implemented and locally
+validated; combined hosted acceptance is not met.** Fresh v3 native capture
+has not been established in the local Linux workspace. The follow-up baseline,
+review closure, validation and historical limits are recorded below.
+Run 415 completes the original nominal independent execution and deliberate
 failure experiment. Dev passes all 59 CTests and the Release ordinary suite,
 but queued macOS cancellations leave Debug/Sanitize and preset acceptance
 outstanding. The same-head retry was still queued when the maintainer directed
 publication without waiting for the known CI issue on December 8, 2026.
-The final evidence/documentation commit does not change the tested
-implementation. Its hosted results are not assumed: the PR records the
-latest final-head run separately, and this report retains the exact captured
-source identities below. No queued, cancelled or unexecuted check is a pass.
+The original final evidence/documentation commit did not change that tested
+implementation. CPU.3c.1 changes the evidence owner and requires fresh producer
+identities for its stronger contract. Hosted results are not assumed: the PR
+records the latest final-head run separately, and this report retains the exact
+captured source identities below. No queued, cancelled or unexecuted check is a pass.
 PR #68's merge does not discharge its
 outstanding successful hosted named-claim acceptance. The two original names
 remain mandatory, with five new bounded observation names added. A failed
@@ -27,10 +31,154 @@ completion reliability issue is outside CPU.3c; its actual outcome remains
 visible rather than being waived.
 
 The original CPU.3a six receipts, capture ledger, support/source inventory,
-supplemental report and producer replay remain unchanged. New independent
-captures use v2 input/receipt identities and the same immutable seven case
-definitions; they do not overwrite the original captures or infer current
-qualification from historical success.
+supplemental report and producer replay remain unchanged. Original CPU.3c
+independent captures use v2 input/receipt identities. Fresh CPU.3c.1 captures
+use paired v3 identities and the same immutable seven case definitions. They
+do not overwrite original captures or infer current qualification from
+historical success.
+
+## CPU.3c.1 review correction
+
+### Updated branch and preserved scope
+
+The reviewed CPU.3c head was
+`c972ba3dcb74f35a3fcce82c573ff9d62c903637`. Before follow-up implementation,
+the branch incorporated main
+`7cfd438fa77baa7feff14261b03a206b8738ffe5` in published integration commit
+`f686b2a071684f612f9a61afbb0aa65c2ef4b71d`. That merge preserves accepted
+COMP.2, HOST.0, BUILD.1 and CI.4/process-exit changes from PRs #74, #75, #73 and
+#76. No production compiler, runtime or CLI change is added relative to main.
+
+The two qualification JSON conflicts were reconciled through the existing
+baseline-transition mechanism. Main's eight v1-v4 observation contracts and
+transitions retain their original bodies. The seven active merged contracts
+are `ordinary.arithmetic.flag_add.v5`, `ordinary.arithmetic.shift_dword.v5`
+and the five `ordinary.arithmetic.observe_*.v2` contracts. All 20 retained
+contract entries remain reviewable. The old CPU.3c v2 identities that collide
+with main's distinct v2 names are explicitly recorded with exact hashes and
+immutable source locations in the associations and transition reasons; they
+are not relabelled as main's contracts. The merged dependencies were reassessed
+without weakening an obligation or removing another track's transition.
+
+CPU.3c.1 subsequently changes only independent capture validation, its adapter,
+tests and documentation. It introduces no further ordinary observer identity
+change. The five architectural fixtures and their 168 scalar projections per
+configuration are unchanged. The inventory remains **15 claims and 96
+obligations**; all seven explicit hosted claim selections and all 16 existing
+workflow jobs retain their identities, runner assignments and matrix policy.
+Complete register preservation, SHR AF/OF, DF, broader memory effects,
+fault/retry behavior and full state observation remain unresolved.
+
+### Closure matrix
+
+| Review finding | Resolution | Evidence | Status |
+| --- | --- | --- | --- |
+| Reference independence across native setup failures | V3 separates validated inputs and the Unicorn profile from one ordered native prerequisite sequence. File reads, parsing, identity decisions and subprocess attempts retain their actual evidence; a stopped sequence prohibits native results. | Native failure controls plus the real owner/adapter integration: 464 Unicorn observations survive an actual missing-producer read. Unsupported operation proof, invalid Unicorn identity and fabricated downstream execution are rejected. | Implemented; local controls pass. Fresh applicable native v3 capture remains unavailable locally. |
+| Target LLVM toolchain applicability | Preparation records each `llvm-mc` and `lld-link` query; target setup records each actual `opt` and `llc` read, digest and query. Each requires LLVM/LLD 23.1.5 and the existing provisioned archive relationship. Commands bind the selected tools and exact baseline/O2 pipelines. | Incompatible versions, rehashed incompatible identities, missing identities, unbound commands and substituted pipelines reject; compatible separate installation paths accept. | Implemented; local controls pass. Historical receipts do not supply the newly required queries. |
+| Supplementary Linux byte and bridge equivalence | V3 retains extracted text bytes and reuses `_linux_text()` to bind PE bodies, symbols, offsets/extents and `text.bin`. Every attempted probe link binds the exact existing SysV-to-Win64 bridge. Payload files use the existing artifact rehash path. | Fifteen Linux controls reject body, symbol, extent, text identity, bridge mapping/stack/probe and payload mutations, and validate Linux evidence without target success. | Implemented; hermetic controls pass. Linux remains supplementary and adds no required fifth configuration. |
+
+The [independence report](cpu3c-reference-independence.md#cpu3c1-independent-prerequisite-validation)
+is the canonical explanation of the fixed prerequisites and retained fields.
+Its bounded sequence covers producer read/parse/applicability, Forge identity,
+actual optimizer/code-generator identity, compiler/SDK discovery and harness
+compilation. Unavailable operations, incompatible identities, failed commands,
+timeouts and unattempted native cases remain distinct. Validation independently
+repeats parse/identity decisions from the observed inputs. A failure string
+alone does not prove an attempted operation.
+
+The actual tools compose through the existing provisioned
+`LLVM-23.1.5-macOS-ARM64.tar.zst` identity, SHA-256
+`503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b`,
+which the LLVM action verifies and exposes as `FORGE_LLVM_SHA256`.
+Preparation and native execution keep separate tool paths, content identities
+and version commands. No assembler version stands in for `opt` or `llc`, and
+no synthetic v1 applicability record combines separate stages. Baseline still
+uses `opt -passes=verify`; O2 uses `opt -passes=verify,default<O2>,verify`.
+Both use `llc -O=2` and the shared `-O2` harness.
+
+The adapter keeps the actual receipt schema and native setup outcome alongside
+each native configuration. Passing references cannot fill missing target
+evidence. An unavailable or stale supplementary Linux capture does not make
+Linux mandatory; a failed, timed-out or mismatching per-case Linux outcome
+remains visible and prevents a complete successful cohort. Invalid Linux evidence is rejected
+by its owner before accounting.
+
+### Historical compatibility and control interpretation
+
+Fresh inputs and receipts use `forge.cpu3a-input.v3` and
+`forge.cpu3a-pilot.v3`, with strict paired versions. V1 producer replay remains
+frozen. V2 execution retains its original validator body and interpretation.
+Four original applicability functions, fourteen original pilot functions and
+fifteen original execution helpers remain unchanged. Renaming the existing v2
+execution function for dispatch does not change its body.
+
+All **49 retained evidence and measurement files** were checked byte-for-byte
+against the reviewed CPU.3c head. The new history tests freeze the thirteen
+run 415 capture files, check six readable records against their original ZIP
+members (including Windows line endings), and run the actual v2 owner against
+extracted artifacts. They preserve nominal 464 observations in each of four
+configurations, the baseline AH codegen control's exit 97 and 400 observations,
+and its independently complete O2/Unicorn observations. The same 464 Windows
+observations are shared with the nominal capture; they are not counted twice.
+
+Retained-record tests deliberately omit Git source applicability so they can
+replay historical bytes hermetically. The separate original CPU.3a.1 validator
+and its full producer/source replay also passed. Neither validation upgrades
+historical source applicability or invents the absent v3 `lld-link`, `opt` and
+`llc` queries. Earlier rejected setup failures remain rejected under their
+recorded contract; CPU.3c.1 does not reconstruct them as new observed operations.
+
+New native and Linux mutation records are explicitly synthetic testing
+controls. The owner/adapter integration uses a temporary synthetic Git source
+snapshot with real Unicorn 2.1.4 execution and a real missing-file error. It
+does not mock owner or adapter verdicts and leaves source validation enabled.
+Its declared Darwin host is test input, not evidence that a native Darwin
+producer ran. These controls add no instruction-semantic observations to the
+qualification inventory.
+
+### Follow-up validation and unavailable environments
+
+The following commands ran after integration and the correction, using
+Python 3.12.16 on Linux x64. Reference tests used pinned Unicorn 2.1.4
+(`PYTHONPATH=/workspace/scratch/9d22a12b88c0/cpu3c-python`). Paths below are
+relative to the repository root.
+
+| Command | Actual result |
+| --- | --- |
+| `python3 -B docs/research/guest-instruction-qualification/test_independent_reference.py` | 99 passed in 2.891 s: 50 original, 30 native/preparation, 15 Linux and 4 retained-history tests |
+| `python3 -B tests/differential/test_qualification_evidence.py` | 58 passed in 5.714 s, including the real 464-input owner/adapter setup-failure control |
+| `python3 -B tests/differential/test_qualification.py` | 74 passed |
+| `python3 -B tests/differential/test_coverage.py` | 48 passed |
+| `python3 -B tests/integration/test_unicorn_reference.py` | 16 passed |
+| `python3 -B tests/differential/test_architectural_observations.py` | 5 passed, including 13 scalar mutation controls |
+| `python3 -B tests/differential/test_manifests.py` | 6 passed |
+| `python3 -B tests/differential/test_fixture_shape.py` | 26 passed |
+| `python3 -B tests/differential/reference/test_runner.py` | 17 passed |
+| `python3 -B tests/differential/test_differential.py` | 50 passed; one existing filesystem-specific control skipped |
+| `python3 -B docs/research/guest-instruction-qualification/test_validate_evidence.py` | 27 passed, zero skipped |
+| `python3 -B docs/research/guest-instruction-qualification/validate_evidence.py` | Passed full original producer/source replay; zero new instruction observations |
+| `python3 -B tests/differential/qualification.py --structural-only --base-ref origin/main` | Passed; seven active observation identities unchanged; structural validation makes no execution claim |
+| Python 3.9 grammar and compilation checks for the eight changed Python files; qualification JSON/workflow parsing | Passed; all sixteen main workflow job assignments preserved |
+| `git diff --check origin/main` | Passed |
+| `make format-check` | Unavailable: CMake absent (make exit 2, nested command 127) |
+| `make lint` | Unavailable: lint preset unprovisioned (exit 2) |
+| `make test CONFIG=Debug` | Unavailable: Dev preset unprovisioned (exit 2) |
+| `make sanitize` | Unavailable: Sanitize preset unprovisioned (exit 2) |
+
+The local workspace has no provisioned Darwin ARM64 producer or LLVM
+23.1.5 tools. Its controls do not establish fresh native v3 identities or a
+new Windows capture. Those newly required facts must come from fresh applicable
+producers under their own source and receipt identities. Existing CI consumes
+the updated capture command and the expanded test loader without a new job.
+Final-head hosted status is recorded in PR #72 without waiting for the known
+unrelated CI bottleneck. CPU.3b.1's combined named acceptance and any unexecuted
+native/build/lint/sanitizer checks remain outstanding.
+
+The correction changes no production instruction semantics and discovers no
+new production miscompilation. Its findings concern evidence validation.
+Additional local test durations above measure validation controls only; they
+do not update the original execution-cost measurements below or establish a
+fresh native v3 capture cost.
 
 ## Decisions and implementation
 
@@ -144,12 +292,13 @@ Five separate observation claims cover only the new projections. They can qualif
 without promoting the enclosing instruction. Fresh incomplete, failed,
 unavailable, stale or incompatible evidence cannot satisfy the named gate.
 
-The original v1 ordinary contracts remain immutable. Explicit v1-to-v2 transitions
-bind changed shared build/shape registration for the original two observations;
-five initial contracts bind the new assembly, initialization/projection helpers,
+The original v1 ordinary contracts remain immutable. CPU.3c's initial transitions
+bound changed shared build/shape registration for the original two observations;
+five initial contracts bound the new assembly, initialization/projection helpers,
 input/expected-stream owner, independent arithmetic review, native/reference
 observer and transitive build/comparison sources. Exact previous/replacement
-digests and reasons are in the existing baseline. These are review requests,
+digests and reasons, including the later main-integration reassessments above,
+are in the existing baseline. These are review requests,
 not automated assertions of maintainer approval.
 
 `qualification.py --independent-inputs ... --independent-receipt ...` uses the
@@ -161,7 +310,7 @@ raw successful execution status but supply no additional positive semantic
 qualification. The original target failure remains failed with an independently
 passing Windows reference.
 
-## Validation and retained observations
+## Original CPU.3c validation and retained observations
 
 | Check | Local outcome |
 | --- | --- |
@@ -652,3 +801,11 @@ context and introduce no retained runtime state.
 Python and native Linux observer controls are not sanitizer evidence. The
 existing macOS Sanitize producer remains responsible for its instrumented
 compiler/runtime/native suite, and its actual outcome must be recorded separately.
+
+CPU.3c.1 retains producer bytes only for repeatable parse/identity validation;
+Forge and tool contents are read, hashed and released without a retained borrow.
+Command captures retain the existing 45-second deadline. The owner/adapter
+control confines its Git repository, files and patched host declarations to a
+temporary-directory scope with cleanup; it changes no global Git configuration.
+Historical archive extraction checks the immutable archive hash before using
+its members. These Python controls do not exercise instrumented native code.

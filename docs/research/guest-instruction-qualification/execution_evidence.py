@@ -432,7 +432,7 @@ def _independent_unavailable_target(receipt):
     # rejects all of these captures because its selected target never ran.
 
 
-def validate_independent_execution(receipt, provenance):
+def _validate_independent_execution_v2(receipt, provenance):
     """CPU.3c's v2 branch: check successful and failed attempts against their stages.
 
     The v1 replay above remains unchanged. This branch binds the bounded original
@@ -613,3 +613,309 @@ def validate_independent_execution(receipt, provenance):
         if all(row["status"] == "unavailable" for row in receipt["runs"]["unicorn"].values()):
             profile["runs"] = {**receipt["runs"], "unicorn": {"status": "unavailable", "reason": "optional Unicorn package unavailable"}}
         validate_darwin(profile)
+
+
+def validate_independent_execution(receipt, provenance):
+    """Select the recorded producer contract without upgrading old evidence."""
+    if receipt["schema"] == "forge.cpu3a-pilot.v2":
+        return _validate_independent_execution_v2(receipt, provenance)
+    require(receipt["schema"] == "forge.cpu3a-pilot.v3", "unknown independent execution contract")
+    if receipt["mode"] == "darwin":
+        return _independent_native_v3(receipt, provenance)
+    if receipt["mode"] == "linux-reference":
+        return _independent_linux_v3(receipt, provenance)
+    return _validate_independent_execution_v2(receipt, provenance)
+
+
+def _v3_os_error(error, filename):
+    require(isinstance(error, dict) and set(error) == {"type", "errno", "filename", "message"} and
+            type(error.get("errno")) is int and error["errno"] > 0 and
+            error.get("filename") == filename and isinstance(error.get("message"), str) and error["message"],
+            "v3 native prerequisite lacks its structured operating-system error")
+    error_types = {"FileNotFoundError": {2}, "PermissionError": {1, 13}, "IsADirectoryError": {21},
+                   "NotADirectoryError": {20}, "TimeoutError": {60, 110}, "BlockingIOError": {11, 35},
+                   "InterruptedError": {4}, "OSError": None}
+    require(error.get("type") in error_types and
+            (error_types[error["type"]] is None or error["errno"] in error_types[error["type"]]),
+            "v3 native prerequisite error category contradicts errno")
+
+
+def _v3_native_command(receipt, row, expected, input_text=None):
+    _arguments(row, expected, "v3 native execution-binding")
+    _duration(row.get("elapsed_seconds"), row["label"], 45 if row.get("status") == "completed" else None)
+    require(row["elapsed_seconds"] <= receipt["elapsed_seconds"], "v3 native command exceeds capture duration")
+    require(row.get("stdin") == input_text and all(isinstance(row.get(key), str) for key in ("stdout", "stderr")),
+            "v3 native command input or streams differ")
+    status, code = row.get("status"), row.get("exit_code")
+    require((status == "completed" and type(code) is int and code == 0) or
+            (status == "failed" and type(code) is int and code != 0) or
+            (status in ("unavailable", "timeout") and code is None), "v3 native command exit contradicts outcome")
+    if status == "unavailable":
+        _v3_os_error(row.get("error"), str(expected[0]))
+        require(row["stderr"] == row["error"]["message"] and row["stdout"] == "",
+                "v3 unavailable command differs from its actual operating-system error")
+    elif status == "timeout":
+        require(row.get("error") == {"type": "TimeoutExpired", "timeout_seconds": 45},
+                "v3 native timeout lacks its actual exception boundary")
+    else:
+        require("error" not in row, "v3 completed process has a contradictory launch error")
+
+
+def _native_setup_v3(receipt, root, output, llvm, forge):
+    """Validate one fixed prerequisite prefix, including its actual first failure."""
+    from applicability import (validate_independent_forge, validate_independent_host_compiler,
+                               validate_independent_host_sdk, validate_independent_native_producer,
+                               validate_independent_tool)
+    setup = receipt.get("target_setup")
+    required = {"status", "stage", "steps", "forge_path", "producer_path", "llvm_bin", "expected_revision", "expected_role", "llvm_distribution"}
+    require(isinstance(setup, dict) and set(setup) in (required, required | {"failure"}) and
+            setup.get("forge_path") == str(forge) and setup.get("producer_path") == str(forge.parent / "producer.json") and
+            setup.get("llvm_bin") == str(llvm) and setup.get("expected_revision") == receipt["source_revision"] and
+            setup.get("expected_role") == "dev", "v3 native prerequisite identity differs")
+    specification = (("producer-read", "read_bytes"), ("producer-parse", "parse_json"), ("producer-identity", "identity"),
+                     ("forge-read", "read_bytes"), ("forge-identity", "identity"),
+                     ("opt-read", "read_bytes"), ("target-opt-version", "command"), ("opt-identity", "identity"),
+                     ("llc-read", "read_bytes"), ("target-llc-version", "command"), ("llc-identity", "identity"),
+                     ("host-cxx-version", "command"), ("host-cxx-identity", "identity"),
+                     ("host-sdk-version", "command"), ("host-sdk-identity", "identity"), ("compile-target-harness", "command"))
+    steps = setup.get("steps")
+    require(isinstance(steps, list) and steps and all(isinstance(row, dict) for row in steps) and
+            [(row.get("name"), row.get("operation")) for row in steps] == list(specification[:len(steps)]) and
+            len(steps) <= len(specification), "v3 native prerequisite sequence differs")
+    require(all(row.get("status") == "completed" for row in steps[:-1]),
+            "v3 native prerequisite continued after failure")
+    complete = len(steps) == len(specification) and steps[-1].get("status") == "completed"
+    require(complete or steps[-1].get("status") in ("unavailable", "incompatible", "failed", "timeout"),
+            "v3 native prerequisite lacks an established stopping outcome")
+    commands = receipt.get("commands")
+    require(isinstance(commands, list) and all(isinstance(row, dict) for row in commands), "v3 native commands missing")
+    labels = [row.get("label") for row in commands]
+    require(all(isinstance(label, str) for label in labels) and len(labels) == len(set(labels)),
+            "v3 native commands have invalid or duplicate labels")
+    by_label = {row["label"]: row for row in commands}
+    command_names = [row["name"] for row in steps if row["operation"] == "command"]
+    require(labels[:len(command_names)] == command_names and (complete or labels == command_names),
+            "v3 native commands bypassed a prerequisite boundary")
+    expected_commands = {"target-opt-version": [llvm / "opt", "--version"], "target-llc-version": [llvm / "llc", "--version"],
+                         "host-cxx-version": ["xcrun", "clang++", "--version"],
+                         "host-sdk-version": ["xcrun", "--sdk", "macosx", "--show-sdk-version"],
+                         "compile-target-harness": ["xcrun", "clang++", "-std=c++20", "-O2", "-c",
+                                                    root / "tests/support/native_harness.cpp", "-o", output / "harness.o"]}
+    files = {"producer-read": forge.parent / "producer.json", "forge-read": forge,
+             "opt-read": llvm / "opt", "llc-read": llvm / "llc"}
+    reads, producer, terminal_failure = {}, None, None
+    for row in steps:
+        name, operation, status = row["name"], row["operation"], row.get("status")
+        base = {"name", "operation", "status", "elapsed_seconds"}
+        _duration(row.get("elapsed_seconds"), name)
+        require(row["elapsed_seconds"] <= receipt["elapsed_seconds"], "v3 native prerequisite exceeds capture duration")
+        if operation == "read_bytes":
+            require(row.get("path") == str(files[name]), "v3 native prerequisite read path differs")
+            if status == "completed":
+                keys = base | {"path", "sha256", "size_bytes"} | ({"content_hex"} if name == "producer-read" else set())
+                require(set(row) == keys and isinstance(row.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) and
+                        type(row.get("size_bytes")) is int and row["size_bytes"] >= 0, "v3 native prerequisite read identity differs")
+                reads[name] = row
+                if name == "producer-read":
+                    require(isinstance(row.get("content_hex"), str) and re.fullmatch(r"(?:[0-9a-f]{2})*", row["content_hex"]),
+                            "v3 native producer bytes missing")
+                    raw = bytes.fromhex(row["content_hex"])
+                    require(len(raw) == row["size_bytes"] and sha256(raw) == row["sha256"], "v3 native producer bytes differ from read identity")
+            else:
+                require(status == "unavailable" and set(row) == base | {"path", "error"}, "v3 failed native read lacks operation evidence")
+                _v3_os_error(row["error"], row["path"])
+                terminal_failure = row["error"]["message"]
+        elif operation == "command":
+            require(set(row) == base | {"command"} and row.get("command") == name and name in by_label,
+                    "v3 native prerequisite lacks its actual command")
+            command = by_label[name]
+            require("testing_control" not in command, "v3 native prerequisites cannot carry instruction failure injection")
+            _v3_native_command(receipt, command, expected_commands[name])
+            require(status == command["status"], "v3 native prerequisite outcome differs from actual command")
+            if status != "completed":
+                terminal_failure = f"{name}: {status}: {command['stderr']}"
+        else:
+            actual_error = None
+            try:
+                if name == "producer-parse":
+                    producer = json.loads(bytes.fromhex(reads["producer-read"]["content_hex"]), object_pairs_hook=unique_keys)
+                elif name == "producer-identity":
+                    validate_independent_native_producer(producer, receipt["source_revision"])
+                elif name == "forge-identity":
+                    validate_independent_forge(producer, reads["forge-read"]["sha256"])
+                elif name in ("opt-identity", "llc-identity"):
+                    tool = name.split("-")[0]
+                    validate_independent_tool(tool, by_label["target-" + tool + "-version"], reads[tool + "-read"]["sha256"],
+                                              setup["llvm_distribution"], producer)
+                elif name == "host-cxx-identity":
+                    validate_independent_host_compiler(producer, by_label["host-cxx-version"])
+                else:
+                    validate_independent_host_sdk(producer, by_label["host-sdk-version"])
+            except (ValueError, TypeError, UnicodeError, RecursionError) as error:
+                actual_error = {"type": type(error).__name__, "message": str(error)}
+            if actual_error is None:
+                require(status == "completed" and set(row) == base, "v3 failed native identity contradicts its observed policy inputs")
+            else:
+                require(status == "incompatible" and set(row) == base | {"error"} and row.get("error") == actual_error,
+                        "v3 native identity failure differs from independently checked policy")
+                terminal_failure = actual_error["message"]
+    require(setup["stage"] == steps[-1]["name"] and setup["status"] == ("completed" if complete else steps[-1]["status"]),
+            "v3 native prerequisite aggregate differs")
+    target_fields = {"forge_path", "forge_sha256", "forge_producer", "forge_producer_sha256", "tool_sha256", "configuration", "llvm_distribution"}
+    if complete:
+        require("failure" not in setup and receipt.get("forge_producer") == producer and
+                receipt.get("forge_producer_sha256") == reads["producer-read"]["sha256"] and
+                receipt.get("forge_sha256") == reads["forge-read"]["sha256"] and receipt.get("forge_path") == str(forge) and
+                receipt.get("tool_sha256") == {tool: reads[tool + "-read"]["sha256"] for tool in ("opt", "llc")} and
+                receipt.get("llvm_distribution") == setup["llvm_distribution"], "v3 successful native identities differ from actual prerequisites")
+        return command_names
+    require(setup.get("failure") == terminal_failure == receipt.get("failure"), "v3 native setup failure lacks its actual cause")
+    require(not target_fields.intersection(receipt), "v3 failed native setup has contradictory qualified target identity")
+    for backend in ("forge-baseline", "forge-o2"):
+        for row in receipt["runs"][backend].values():
+            require(set(row) == {"status", "stage", "reason", "case_sha256"} and row.get("status") == "not-run" and
+                    row.get("stage") == "target-setup" and
+                    row.get("reason") == f"Native prerequisite {setup['stage']} is {setup['status']}; no native case was attempted.",
+                    "v3 failed prerequisite cannot have native execution observations")
+    allowed = {"harness.o"} if "compile-target-harness" in command_names else set()
+    require(isinstance(receipt.get("artifact_sha256"), dict) and set(receipt["artifact_sha256"]) <= allowed,
+            "v3 failed prerequisite has downstream native artifacts")
+    for artifact in receipt["artifact_sha256"]:
+        _artifact(receipt, artifact)
+    require(type(receipt.get("artifact_bytes_before_receipt")) is int and receipt["artifact_bytes_before_receipt"] >= 0,
+            "v3 failed prerequisite artifact size differs")
+    if not receipt["artifact_sha256"]:
+        require(receipt.get("artifact_bytes_before_receipt") == 0, "v3 failed prerequisite has unrecorded artifact bytes")
+    return None
+
+
+def _independent_native_v3(receipt, provenance):
+    require(receipt.get("execution_limit_seconds") == 45, "v3 native execution deadline differs")
+    _duration(receipt.get("elapsed_seconds"), "v3 native capture")
+    require(receipt.get("host", {}).get("system") == "Darwin" and receipt["host"].get("machine") == "arm64",
+            "v3 native target host differs")
+    _independent_unicorn(receipt)
+    paths = {}
+    setup = receipt.get("target_setup", {})
+    require(isinstance(setup, dict), "v3 native prerequisite record missing")
+    for key, value in ((key, receipt.get(key)) for key in
+                       ("source_root", "output_directory", "input_directory", "python_executable", "llvm_bin")):
+        require(isinstance(value, str), f"v3 native path missing: {key}")
+        paths[key] = PurePosixPath(value)
+        require(paths[key].is_absolute() and ".." not in paths[key].parts, f"v3 native path differs: {key}")
+    require(isinstance(setup.get("forge_path"), str), "v3 native requested Forge path missing")
+    forge = PurePosixPath(setup["forge_path"])
+    require(forge.is_absolute() and ".." not in forge.parts, "v3 native requested Forge path differs")
+    root, output, inputs, python, llvm = (paths[key] for key in
+                                        ("source_root", "output_directory", "input_directory", "python_executable", "llvm_bin"))
+    injection = receipt.get("testing_control")
+    permitted = {"lift/" + name for name in FUNCTIONS}
+    permitted.update(backend + "/" + name + "/" + stage for backend, stages in
+                     (("forge-baseline", ("verify", "codegen", "link")), ("forge-o2", ("optimize", "codegen", "link")))
+                     for name in FUNCTIONS for stage in stages)
+    require(injection is None or injection in permitted, "unrecognized v3 native failure control")
+    common = _native_setup_v3(receipt, root, output, llvm, forge)
+    if common is None:
+        return
+    require(receipt.get("configuration") == {
+        "forge-baseline": "opt -passes=verify; llc -O=2; harness -O2",
+        "forge-o2": "opt -passes=verify,default<O2>,verify; llc -O=2; harness -O2"},
+        "v3 native optimizer configuration differs")
+    require(receipt["llvm_distribution"] == provenance.get("llvm_distribution"),
+            "v3 preparation and native toolchain profiles differ")
+    commands = receipt["commands"]
+    by_label = {row["label"]: row for row in commands}
+    expected, prerequisites, produced = {}, {}, {"compile-target-harness": "harness.o"}
+    for name in FUNCTIONS:
+        ir = output / (name + ".ll")
+        lift = "lift/" + name
+        expected[lift] = [forge, "lift", inputs / "pilot.exe", "--rva", hex(provenance["images"]["exe"]["code"][name]["rva"]),
+                          "--signature", "i64(i64,i64)", "--output", ir]
+        produced[lift] = ir.name
+        for backend, passes in (("forge-baseline", "verify"), ("forge-o2", "verify,default<O2>,verify")):
+            prefix = backend + "/" + name + "/"
+            source = output / (name + "." + backend + ".ll")
+            obj, exe = output / (name + backend + ".o"), output / (name + backend)
+            stage = "verify" if backend == "forge-baseline" else "optimize"
+            expected[prefix + stage] = [llvm / "opt", "-S", "-passes=" + passes, ir, "-o", source]
+            expected[prefix + "codegen"] = [llvm / "llc", "-O=2", "-filetype=obj", source, "-o", obj]
+            expected[prefix + "link"] = ["xcrun", "clang++", output / "harness.o", obj, "-o", exe]
+            expected[prefix + "execute"] = [exe]
+            prerequisites[(backend, name)] = [lift, prefix + stage, prefix + "codegen", prefix + "link", prefix + "execute"]
+            produced.update({prefix + stage: source.name, prefix + "codegen": obj.name, prefix + "link": exe.name})
+    for command in commands[len(common):]:
+        label = command["label"]
+        require(label in expected, "v3 native unknown target command")
+        wanted = expected[label]
+        if label == injection:
+            wanted = [python, "-c", "raise SystemExit(97)"]
+            require(command.get("testing_control") == "deliberate-target-stage-failure" and command.get("exit_code") == 97,
+                    "v3 injected command lost its actual testing-control identity")
+        else:
+            require("testing_control" not in command, "v3 unexpected injected-command marker")
+        case = next((case for case in provenance["catalog"] if label.endswith("/execute") and case["name"] == label.split("/")[1]), None)
+        _v3_native_command(receipt, command, wanted, stdin_for(case) if case else None)
+    artifacts = receipt.get("artifact_sha256")
+    require(isinstance(artifacts, dict) and set(artifacts) <= {produced[label] for label in produced if label in by_label},
+            "v3 native artifacts lack an attempted producing command")
+    for label, artifact in produced.items():
+        if label in by_label and by_label[label]["status"] == "completed":
+            _artifact(receipt, artifact)
+    order = {row["label"]: index for index, row in enumerate(commands)}
+    for (backend, name), needed in prerequisites.items():
+        row = receipt["runs"][backend][name]
+        existing = [label for label in needed if label in by_label]
+        require(existing == needed[:len(existing)] and
+                [order[label] for label in existing] == sorted(order[label] for label in existing),
+                "v3 native case bypassed a prerequisite or stage order")
+        failures = [label for label in existing if by_label[label]["status"] != "completed"]
+        if failures:
+            require(len(failures) == 1 and failures[0] == existing[-1], "v3 native case continued after its failed prerequisite")
+        if needed[-1] in by_label:
+            command = by_label[needed[-1]]
+            require(all(row.get(field) == command.get(field) for field in ("exit_code", "stdout", "stderr", "elapsed_seconds")),
+                    "v3 native execution observation differs from actual command")
+        if row["status"] in ("completed", "semantic-mismatch"):
+            require(existing == needed and not failures, "v3 native observation lacks successful execution prerequisites")
+        else:
+            require(failures and row["status"] != "not-run", "v3 native case lacks its actual unsuccessful command")
+            failure = failures[0]
+            stage = "lift" if failure.startswith("lift/") else failure.rsplit("/", 1)[-1]
+            stage = "execution" if stage == "execute" else stage
+            require(row.get("stage") == stage and
+                    row["status"] == (by_label[failure]["status"] if stage == "execution" else "failed"),
+                    "v3 native failure category or stage contradicts actual command")
+
+
+def _independent_linux_v3(receipt, provenance):
+    """Bind supplementary Linux execution to the retained original text and bridge.
+
+    V2 records keep their frozen stage/identity interpretation. V3 additionally
+    retains the extracted bytes, so symbols and artifact identities can be
+    checked against the independently validated PE bodies without replaying a
+    target. The public receipt owner rehashes payload files when supplied.
+    """
+    _validate_independent_execution_v2(receipt, provenance)
+    commands = {row["label"]: row for row in receipt["commands"]}
+    extracted = commands.get("reference-text", {}).get("status") == "completed"
+    if extracted:
+        text_hex = receipt.get("linux_text_hex")
+        code = provenance["images"]["exe"]["code"]
+        expected_hex_size = sum(len(body["hex"]) for body in code.values())
+        require(isinstance(text_hex, str) and len(text_hex) == expected_hex_size and
+                re.fullmatch(r"[0-9a-f]+", text_hex) is not None,
+                "independent Linux retained text is malformed or has an incorrect extent")
+        require(sha256(bytes.fromhex(text_hex)) == _artifact(receipt, "text.bin"),
+                "independent Linux retained text differs from text.bin identity")
+        symbols = commands.get("reference-symbols")
+        if symbols is not None and symbols["status"] == "completed":
+            _linux_text({"code": code, "artifact_sha256": receipt["artifact_sha256"]}, symbols["stdout"])
+    else:
+        require("linux_text_hex" not in receipt,
+                "independent Linux retained text lacks a successful extraction")
+
+    from pilot import independent_linux_bridge
+    for name in FUNCTIONS:
+        if "link-reference/" + name in commands:
+            require(_artifact(receipt, name + "-bridge.s") == sha256(independent_linux_bridge(name).encode()),
+                    f"independent Linux bridge differs from the selected probe and ABI: {name}")

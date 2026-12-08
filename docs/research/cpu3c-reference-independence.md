@@ -1,11 +1,19 @@
 # CPU.3c — Independent reference execution
 
 Implementation baseline: `20b0d8d984ec8a35e253c034d59194d252bf93bb`, which contains
-merged CPU.3b/CPU.3b.1. This document describes the new capture path; it does not
+merged CPU.3b/CPU.3b.1. This document describes the independent capture path; it does not
 reinterpret the original CPU.3a receipts. The original
 [seven-function catalog](guest-instruction-qualification/README.md), 464 vectors,
 formulas, encoded specimens, v1 producer, capture ledger and historical replay
 remain unchanged.
+
+CPU.3c.1 continues from reviewed `c972ba3dcb74f35a3fcce82c573ff9d62c903637`
+after integration with main `7cfd438fa77baa7feff14261b03a206b8738ffe5` in
+`f686b2a071684f612f9a61afbb0aa65c2ef4b71d`. Fresh captures use the explicit
+v3 input/receipt contract described under
+[independent prerequisite validation](#cpu3c1-independent-prerequisite-validation).
+The run 415 and earlier receipts retain their original v2 interpretation and
+limitations; no missing operation or tool query is added to historical evidence.
 
 ## Decision and data flow
 
@@ -15,7 +23,7 @@ Forge invocation. Target and reference consumers each validate that prepared
 input and retain their own outcome. A target result is never an input
 prerequisite for a native reference run.
 
-The new `forge.cpu3a-input.v2` record binds the committed producer/source scope,
+The original `forge.cpu3a-input.v2` record binds the committed producer/source scope,
 original input catalog and exact comparison policy, LLVM tool identities,
 assembly and link commands, generated artifacts, full images and their export,
 unwind, section, entry and instruction-body identities. The existing
@@ -121,13 +129,17 @@ reason string alone is insufficient. A successful row requires all its own
 build and execution stages and the named artifact identities. Missing baseline,
 O2 or reference records are rejected rather than inferred from a sibling.
 
-The validator reuses the existing reviewed `applicability.validate_darwin`
+The v2 validator reuses the existing reviewed `applicability.validate_darwin`
 requirements for the exact native Dev producer, run and source revision,
 Darwin/ARM64 product, LLVM 23.1.5 archive, native compiler, SDK/deployment
 relationship, and Unicorn 2.1.4 package/core/default-model policy. Preparation
 owns the LLVM assembler/linker identities and version query; target execution
-owns the optimizer/code-generator identities and host queries. This separation
-does not weaken the original profile.
+owns the optimizer/code-generator content identities and host queries. The
+CPU.3c.1 review identified two limits: target setup failures beyond the recorded
+missing-producer case could invalidate otherwise completed Unicorn evidence,
+and v2 did not independently query the selected `opt`, `llc` or `lld-link`
+versions. V3 establishes those facts directly; historical v2 records do not
+establish them retroactively.
 
 The execution receipt must retain the full prepared production-source scope,
 producer digest, committed-source state and dirty-source inventory. Removing a
@@ -142,6 +154,98 @@ payload check to consumers. Without that optional directory, its scope is
 recorded stage/artifact relationships, not a claim that discarded payloads
 were freshly rehashed. These records are reproducible capture evidence, not
 cryptographic execution attestation.
+
+## CPU.3c.1 independent prerequisite validation
+
+### Contract versions and separate prerequisites
+
+| Contract | Interpretation |
+| --- | --- |
+| `forge.cpu3a-pilot.v1` | Frozen CPU.3a/CPU.3a.1 producer, applicability and historical replay contract. |
+| `forge.cpu3a-input.v2` with `forge.cpu3a-pilot.v2` | Original CPU.3c input and execution records, including run 415. Original validation remains available; newly required tool queries and Linux byte records are absent. |
+| `forge.cpu3a-input.v3` with `forge.cpu3a-pilot.v3` | Fresh CPU.3c.1 captures with explicit native prerequisites, actual-tool version bindings and retained Linux text/bridge validation. |
+
+The input and execution versions must match. A new receipt cannot upgrade an
+old prepared input by changing its schema label. Every consumer still validates
+the guest images, exact seven bodies, EXE/DLL context relation, original vectors,
+comparison policy, source identities and preparation artifacts.
+
+Unicorn validation reads its own pinned package/core/model and per-input
+completion contract independently of native producer, compiler and SDK success.
+Native validation requires a fixed ordered prefix of setup operations. These
+are the prerequisites of this existing pilot, not a general execution-stage
+framework or a new qualification-status owner.
+
+| Native prerequisite | Retained evidence and failure boundary |
+| --- | --- |
+| Tested producer | Exact `producer.json` read; raw bytes permit parse and identity validation. Missing files, malformed contents and incompatible producer identities remain distinct. |
+| Forge executable | Actual file identity must match the tested Dev product, source revision, platform and deployment profile. |
+| Optimizer and code generator | Each actual `opt` and `llc` has its own file identity and `--version` command, checked against LLVM 23.1.5 and the provisioned native profile. |
+| Host compiler | Actual `xcrun clang++ --version` command and compatibility with the tested producer. |
+| SDK | Actual `xcrun --sdk macosx --show-sdk-version` command and deployment compatibility. |
+| Native harness | Actual compilation command, streams, exit status or timeout. No guest lift or native execution may bypass it. |
+
+File and identity operations retain structured evidence; unsuccessful
+subprocesses retain their actual command records. The validator checks the
+completed prefix, terminal outcome and absence of downstream execution. A
+failure string without an operation or command does not prove an attempt.
+Identity incompatibility is re-evaluated against the observed facts rather
+than accepted from its reported category alone.
+
+A valid failed setup remains readable together with independently valid
+Unicorn observations. Both native configurations remain `not-run`, with the
+exact setup outcome preserved separately in qualification provenance. This is
+missing required target evidence, not a failed execution of every instruction.
+Actual per-case native-stage failures retain their original failed outcomes.
+Fabricated downstream execution or a contradictory setup record is rejected.
+Invalid reference profile evidence is rejected even when native setup also
+failed.
+
+### Actual LLVM tools and the native producer
+
+Preparation independently queries `llvm-mc` and `lld-link`; target setup
+independently queries `opt` and `llc`. Each query binds the actual executable
+path and content identity consumed by that stage. Exact version checks reject
+an incompatible release even when every claimed digest is recomputed.
+
+The existing provisioning identity is the LLVM 23.1.5 macOS ARM64 archive,
+SHA-256 `503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b`,
+exported as `FORGE_LLVM_SHA256`. The native target must also match the tested
+Forge producer's recorded LLVM archive and version. Preparation and target
+records remain separate; the v3 validator does not assemble a synthetic v1
+profile that substitutes the assembler's reported version for another tool's.
+Installation paths may differ between preparation and execution. Each stage
+must bind its own actual paths, commands and content identities.
+
+The existing baseline/O2 pipelines remain exact: verified baseline IR versus
+`verify,default<O2>,verify`, with `llc -O=2` for both pilot variants. Substituting
+one pipeline or an unbound executable rejects applicability. File hashes and
+provisioning records preserve execution provenance; they are not a claim of
+cryptographic execution attestation.
+
+### Supplementary Linux specimen and bridge equivalence
+
+V3 retains the extracted `text.bin` bytes and original `nm` symbol output.
+Validation reuses the v1 `_linux_text()` checks to establish every original
+symbol, offset and extent and the complete text identity against the validated
+PE bodies. It independently binds the retained text bytes to that identity.
+Malformed, duplicate or substituted symbols, bodies, extents and text hashes
+are rejected.
+
+Each attempted link also binds the original bridge source to its selected
+probe: System V RDI/RSI map to Windows x64 RCX/RDX, the bridge reserves 40 bytes
+for call alignment and shadow space, calls that probe and restores the stack.
+The existing bridge bytes are reused. The retained bridge digest, link command,
+executable identity and executed observation must agree. When artifact payloads
+are supplied, the existing artifact path rehashes their actual bytes; without
+payloads, validation establishes only the narrower retained-record relationships.
+
+Linux remains supplementary x64 instruction-body evidence. It does not establish
+Windows loader, exception or platform behavior and is not a fifth required
+configuration. Valid unavailable supplementary observations remain visible
+without making an otherwise complete four-configuration cohort incomplete.
+An actual Linux mismatch still blocks successful qualification; invalid Linux
+records are rejected rather than treated as absent optional evidence.
 
 ## Deliberate failure experiment
 

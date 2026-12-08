@@ -362,7 +362,7 @@ def load_cases(target="HEAD"):
 def load_independent_cases(input_directory, receipt_paths, target="HEAD"):
     """Use fresh pilot captures through their owner, without importing history.
 
-    The cpu3a/ identifiers name the unchanged seven case definitions. These v2
+    The cpu3a/ identifiers name the unchanged seven case definitions. Independent
     executions have new source/producer/receipt identities; the historical
     ledger and receipts are neither read nor replaced by this path. A deliberate
     failure control retains every execution outcome but supplies no positive
@@ -396,12 +396,21 @@ def load_independent_cases(input_directory, receipt_paths, target="HEAD"):
         seen.update(backends)
         applicability = source_applicability(receipt, target, History(ROOT))
         control = receipt.get("testing_control")
-        complete = complete and owner_complete and not control and applicability["status"] == "unchanged"
+        if backends & required:
+            complete = complete and owner_complete and not control and applicability["status"] == "unchanged"
+        else:
+            # Linux is supplementary. Its absence, unavailability or stale
+            # success cannot make the four-configuration cohort incomplete;
+            # an actual unsuccessful observation still remains a blocker.
+            complete = complete and not any(
+                run["status"] in ("failed", "semantic-mismatch", "timeout")
+                for rows in receipt["runs"].values() for run in rows.values())
         metadata["independent_captures"].append({
             "receipt": str(path), "receipt_sha256": sha256(raw), "mode": receipt["mode"],
+            "receipt_schema": receipt["schema"],
             "status": receipt["status"], "testing_control": control,
             "source_revision": receipt["source_revision"], "producer_sha256": receipt["producer_sha256"],
-            "source_applicability": applicability,
+            "source_applicability": applicability, "target_setup": receipt.get("target_setup"),
         })
         for configuration, runs in receipt["runs"].items():
             for name, run in runs.items():
@@ -425,7 +434,9 @@ def load_independent_cases(input_directory, receipt_paths, target="HEAD"):
                         "source_revision": receipt["source_revision"], "producer_sha256": receipt["producer_sha256"],
                         "input_sha256": receipt["input_sha256"], "case_sha256": run["case_sha256"],
                         "execution_outcome": run, "testing_control": control,
-                        "validation_policy": "forge.cpu3a-pilot.v2 owner validation",
+                        "validation_policy": f"{receipt['schema']} owner validation",
+                        **({"target_setup": receipt["target_setup"]}
+                           if configuration in ("forge-baseline", "forge-o2") and "target_setup" in receipt else {}),
                     },
                 }
     metadata["missing_independent_configurations"] = sorted(required - seen)
