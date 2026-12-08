@@ -243,7 +243,11 @@ namespace {
             }
         }
 
-        image.reservePrimaryStackSlot();
+        const auto slot = image.reservePrimaryStackSlot();
+        if (slot != FORGE_RT_OK) {
+            return slot;
+        }
+
         image.instance.windows = &windows;
         image.instance.managedExecution = &image.execution.view;
         return FORGE_RT_OK;

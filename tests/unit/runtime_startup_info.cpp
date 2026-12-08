@@ -322,7 +322,7 @@ namespace {
             REQUIRE(windows.initializeParameters(image.instance, input, launch, true, {{}, true}) ==
                     FORGE_RT_OK);
             REQUIRE(image.prepare() == FORGE_RT_OK);
-            image.reservePrimaryStackSlot();
+            REQUIRE(image.reservePrimaryStackSlot() == FORGE_RT_OK);
             image.instance.windows = &windows;
             image.instance.managedExecution = &image.execution.view;
             image.execution.view.rcx = tag;

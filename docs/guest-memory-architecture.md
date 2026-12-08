@@ -4,7 +4,7 @@ This document specifies how Forge represents and accesses the memory of a transl
 
 ## Status and scope
 
-**Status.** Architecture and semantic contracts, written as MEM.1a and reconciled by MEM.1b.3. Those two revisions changed no compiler or runtime behavior. Implementation stages update this document as they land. [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities), [MEM.2a.2](#mem2a2--explicit-backing-ownership-and-canonical-views) and [MEM.2a.3](#mem2a3--authoritative-sparse-page-state) have landed. The MEM.1a text was written against Forge `cf96dde`, the revision audited by the research report and the head of `main` at that time, and it re-audits the runtime and compiler sources at that revision. [Reconciliation with the research](#reconciliation-with-the-research)
+**Status.** Architecture and semantic contracts, written as MEM.1a and reconciled by MEM.1b.3. Those two revisions changed no compiler or runtime behavior. Implementation stages update this document as they land. [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities), [MEM.2a.2](#mem2a2--explicit-backing-ownership-and-canonical-views), [MEM.2a.3](#mem2a3--authoritative-sparse-page-state) and [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting) have landed. The MEM.1a text was written against Forge `cf96dde`, the revision audited by the research report and the head of `main` at that time, and it re-audits the runtime and compiler sources at that revision. [Reconciliation with the research](#reconciliation-with-the-research)
 
 The MEM.1a text also incorporates the bounded memory requirements of the concurrent-execution investigation (CONC.1). It separates access resolution and authority from memory-event semantics, scopes direct-access proofs to their observers, and states the interoperability, conformance and stack-metadata obligations that future concurrency must meet. It does not enable concurrent execution or select a shared-memory implementation. [Reconciliation with CONC.1](#reconciliation-with-conc1)
 
@@ -23,7 +23,9 @@ The MEM.1a text also incorporates the bounded memory requirements of the concurr
 
 **MEM.2a.2 implementation.** The address space now also records each backing object with a non-recycled backing identity and each published row as a view, and core readers resolve guest bytes through those views. It started from `main` at [`c132822`](https://github.com/RecastIR/forge/commit/c132822cc94e363bc4d6167fc7e714a1b109095e). That revision relabeled only what that stage implements and left page-state ownership to MEM.2a.3. [What MEM.2a.2 implements](#implemented-backing-and-view-boundary)
 
-**MEM.2a.3 implementation.** The address space now also owns logical page state, as sparse runs of commitment and guest permission inside each allocation, and write realization, keyed by backing identity and backing-relative range. `ProcessImage` keeps only immutable source facts. It started from `main` at [`9f19919`](https://github.com/RecastIR/forge/commit/9f19919e39b1c236339aaa8182a42477f34cd2a6). This revision relabels only what that stage implements, plus one reviewed contract change for [alias realization](#alias-realization-contract-change). Commit accounting, the counted failure sweep and the reference model remain **Planned** for MEM.2a.4. [What MEM.2a.3 implements](#implemented-page-state-boundary)
+**MEM.2a.3 implementation.** The address space now also owns logical page state, as sparse runs of commitment and guest permission inside each allocation, and write realization, keyed by backing identity and backing-relative range. `ProcessImage` keeps only immutable source facts. It started from `main` at [`9f19919`](https://github.com/RecastIR/forge/commit/9f19919e39b1c236339aaa8182a42477f34cd2a6). This revision relabels only what that stage implements, plus one reviewed contract change for [alias realization](#alias-realization-contract-change). It left commit accounting, the counted failure sweep and the reference model to MEM.2a.4. [What MEM.2a.3 implements](#implemented-page-state-boundary)
+
+**MEM.2a.4 implementation.** The address space now also keeps a guest commitment account, which publication checks against a named ceiling. `VirtualQuery` and `VirtualProtect` decide every result that discards realization before staging it. Counted failure sweeps, an independent reference model, versioned traces and seeded property sequences qualify every MEM.2a mutation. It started from `main` at [`b2a44e5`](https://github.com/RecastIR/forge/commit/b2a44e51a89b0093dcbe1584e7ca401eb0993846). This revision relabels only what that stage implements, and it replaces the planned ceiling claim with a [documented limitation](#commit-ceiling). [What MEM.2a.4 implements](#implemented-transactional-boundary)
 
 Every contract below carries one of four labels.
 
@@ -237,16 +239,16 @@ stateDiagram-v2
 
 Windows separates reserving address space from committing charge and guarantees zero-filled newly committed memory, while physical pages need not be resident. [Research §5.4](research/guest-memory-investigation.md#54-commitment-and-host-resource-failure)
 
-- **Planned (MEM.2a):** each process has an explicit guest commit budget charged on commit and released on decommit or release, independent of host residency.
-- **Current** budgets are different limits and remain so. The compiler limits emitted artifacts to 32 MiB of embedded initialized bytes, 32 MiB of immutable extent, 256 MiB of writable virtual extent and 8 MiB per executable section mapped as data (`image_memory.cpp:18-20`). The CRT limits its heap to 64 MiB including a 256-byte charge per allocation (`process_heap.cpp:11-13`). Neither is a guest commit budget. Planned: the CRT budget stays CRT policy and is also charged against the commit budget, and the image budgets stay compiler limits.
+- **Current (MEM.2a.4):** each managed process has an explicit guest commitment account, charged at publication and released at removal and retirement, independent of host residency. Publication checks it against a [named ceiling](#commit-ceiling). **Planned (MEM.2b):** commit and decommit charge and release it too. [Account contract](#commitment-account)
+- **Current** budgets are different limits and remain so. The compiler limits emitted artifacts to 32 MiB of embedded initialized bytes, 32 MiB of immutable extent, 256 MiB of writable virtual extent and 8 MiB per executable section mapped as data (`image_memory.cpp:18-20`). The CRT limits its heap to 64 MiB including a 256-byte charge per allocation (`process_heap.cpp:11-13`). Neither is a guest commit budget. The CRT budget stays CRT policy, and the bytes of each heap block are also charged to the guest account. The image budgets stay compiler limits.
 - A host allocation failure during commit or publication is a runtime status (`FORGE_RT_RESOURCE_EXHAUSTED`), or a Windows API error where the guest policy defines one and Win32 maps it. Resources are staged before publication, so failure leaves no partial state.
-- **Planned (MEM.2a):** every fallible step of a transaction happens before publication. That includes bookkeeping allocation and capacity reservation as well as native acquisition and host protection changes. Publication neither allocates nor fails. A step that can fail after publication begins cannot be rolled back without loss, because earlier steps may already have cleared contents or published state. The [mutation transaction contract](#mutation-transaction-contract) states the phases, the rollback rule and the failure classes. [MEM.1b.2 follow-up](research/backing-storage-measurements.md#follow-up-corrections)
+- **Current (MEM.2a), qualified by MEM.2a.4:** every fallible step of a transaction happens before publication. That includes bookkeeping allocation and capacity reservation as well as native acquisition and host protection changes. Publication neither allocates nor fails. A step that can fail after publication begins cannot be rolled back without loss, because earlier steps may already have cleared contents or published state. The [mutation transaction contract](#mutation-transaction-contract) states the phases, the rollback rule and the failure classes. [MEM.1b.2 follow-up](research/backing-storage-measurements.md#follow-up-corrections)
 - Three accounts stay separate: guest commitment, retained backing and host residency. None is derived from another. Retained backing is storage that [D-P7](#initial-backing-strategy) keeps after a decommit. Host residency is a statistic only.
 - Darwin's overcommit and memory-pressure behavior does not reproduce Windows commit accounting. Forge does not claim precise Windows out-of-memory behavior, and host termination under extreme memory pressure is outside what the runtime can guarantee.
 
 ### Mutation transaction contract
 
-**Current (MEM.2a.1)** for the mutations that exist today: image, stack and heap-block publication and their removal. MEM.2a.3 adds page-state runs to publication and applies the contract to protection changes and write realization. **Planned (MEM.2a onward)** for the rest. Every operation that changes authoritative memory state is a transaction: registration and removal, reserve, commit, decommit, protect, release, view creation and stack publication. The contract applies from the first production mutation that [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities) introduces. [Publication phases](../runtime/src/core/address_space.cpp) It uses the corrected [MEM.1b.2 findings](research/backing-storage-measurements.md#follow-up-corrections). That evidence comes from a research harness and does not establish the contract for production code, which is qualified by [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting).
+**Current (MEM.2a.1)** for the mutations that exist today: image, stack and heap-block publication and their removal. MEM.2a.3 adds page-state runs to publication and applies the contract to protection changes and write realization. MEM.2a.4 adds the commitment account and qualifies each of these mutations. Its [transaction inventory](#transaction-inventory) records their phases. **Planned (MEM.2b onward)** for the rest. Every operation that changes authoritative memory state is a transaction: registration and removal, reserve, commit, decommit, protect, release, view creation and stack publication. The contract applies from the first production mutation that [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities) introduces. [Publication phases](../runtime/src/core/address_space.cpp) It uses the corrected [MEM.1b.2 findings](research/backing-storage-measurements.md#follow-up-corrections). That evidence comes from a research harness and does not establish the contract for production code, which is qualified by [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting).
 
 Every mutation distinguishes five phases, in this order.
 
@@ -282,8 +284,9 @@ Production transactions are qualified with deterministic failure injection for b
 - Injection is counted and reproducible. It never depends on real host exhaustion or on timing.
 - A sweep that finds nothing to inject fails. It never passes vacuously.
 - A planted partial-publication defect is detected, as a negative control.
-- The seam exists in test builds. It changes no production behavior, and the mechanism is MEM.2a.4's choice.
-- The existing [admission tests](../tests/unit/runtime_process_admission.cpp) already reject allocations through replaced allocation functions. MEM.2a.1 to MEM.2a.3 use that technique for each mutation they add. MEM.2a.4 adds the counted sweep and the reference model.
+- The seam exists only in test executables and changes no production behavior.
+- The [admission tests](../tests/unit/runtime_process_admission.cpp) reject allocations through replaced allocation functions. MEM.2a.1 to MEM.2a.3 use that technique for each mutation they add.
+- **Current (MEM.2a.4):** shared test support replaces the global allocation functions and fails one counted ordinal. No host backend exists yet, so a native acquisition is an owner allocation, classified by the backing bytes its block holds. The sweeps fail every ordinal, not only the first, a middle and the last native acquisition. The host-backend seam arrives with MEM.2b. [Failure injection](#failure-injection-and-native-acquisitions)
 
 #### Commit during outstanding ownership
 
@@ -1012,15 +1015,15 @@ Every memory implementation shares one conformance strategy. It extends the exis
 
 | Element | Requirement |
 | --- | --- |
-| Independent reference model | A deliberately simple model using byte arrays, per-page state and a linear scan, sharing no index or resolution code with the implementation it checks. **Planned (MEM.2a).** |
-| Operation traces | A versioned trace format covering reserve, commit, protect, decommit, release, alias, scalar and string access with width and kind, and service transfers. Each trace states the required values, bytes, fault address, access and reason, progress, status and any permitted platform variation. The same trace runs on the reference model, the checked runtime, each host backend, and generated baseline and O2 code. |
+| Independent reference model | A deliberately simple model using byte arrays, per-page state and a linear scan, sharing no index or resolution code with the implementation it checks. **Current (MEM.2a.4)** for the memory core, with [stated domain limits](#reference-model-and-traces). |
+| Operation traces | A versioned trace format covering reserve, commit, protect, decommit, release, alias, scalar and string access with width and kind, and service transfers. Each trace states the required values, bytes, fault address, access and reason, progress, status and any permitted platform variation. The same trace runs on the reference model, the checked runtime, each host backend, and generated baseline and O2 code. **Current (MEM.2a.4)** on the reference model and the checked runtime, for publication, release, checked access, scalar resolution, protection, query, heap, ceiling, identity and failure operations. VM transitions, host backends and generated code join as they exist. |
 | Checked and optimized equivalence | Proven, cached and general paths produce identical outcomes on every shared trace. Shared traces are deterministic: single execution or a controlled schedule. See the [equivalence requirement](#equivalence-requirement). |
 | Forced access-path selection | Test builds force each strategy, including cache hits, misses, specialized loops and crossing slow paths. Counters show that the intended path ran, so a test cannot pass because every candidate fell back to the same path. |
 | Deterministic boundary and failure tests | Address arithmetic at zero length, the final representable byte, policy-rejected addresses and sparse gaps. Every VM transition. Queries independent of host layout and residency. Alias and copy-on-write behavior. Width, alignment and boundary sweeps with flags and first fault. Stack geometry, guard sequence, skipped guard, exhaustion, callbacks, reuse and return integrity. Lifetime under validation, protection, release and reuse. [Research §13.2](research/guest-memory-investigation.md#132-required-deterministic-tests) |
-| Property-based state transitions | Generated valid and invalid operation sequences checked against the reference model, with recorded seeds, shrinking and addresses biased toward boundaries rather than uniformly random faults. |
+| Property-based state transitions | Generated valid and invalid operation sequences checked against the reference model, with recorded seeds, shrinking and addresses biased toward boundaries rather than uniformly random faults. **Current (MEM.2a.4).** |
 | Metamorphic tests | Rebasing equivalent traces to several guest bases, including values unrelated to host layout and values near policy limits. Splitting and merging homogeneous runs. Adding read-only aliases. None of these changes supported observations. |
 | Mixed page granularity | The same traces with 4 KiB and 16 KiB host page models, fragmented backing and alternating subpage states. |
-| Failure injection | Allocation and publication failures at each step of a transaction leave the previous state intact. Allocation failures include bookkeeping growth, not only native acquisition. This extends the existing admission rollback tests. [Admission tests](../tests/unit/runtime_process_admission.cpp) |
+| Failure injection | Allocation and publication failures at each step of a transaction leave the previous state intact. Allocation failures include bookkeeping growth, not only native acquisition. This extends the existing admission rollback tests. **Current (MEM.2a.4)** as counted sweeps of every transaction. [Admission tests](../tests/unit/runtime_process_admission.cpp) · [Counted sweeps](#failure-injection-and-native-acquisitions) |
 | Windows differential verification | Windows Server 2022 is the primary OS-behavior oracle, recorded with OS build, producer toolchain, options, hashes and raw observations through the existing reference workflows. [Wine and Windows workflows](testing.md#wine-and-windows-reference-workflows) |
 | Pinned Wine | Wine 8 is a supplementary oracle, with each difference from Windows recorded rather than adopted. |
 | Instruction-level verification | The existing function-level `differential` CTest and Intel architectural references distinguish instruction behavior from OS API behavior. [Function-level verification](testing.md#function-level-verification) |
@@ -1145,7 +1148,7 @@ Each outstanding investigation is classified by what actually depends on it. A d
 **Blocking decisions.** The MEM.1b.3 review looked for a semantic or safety decision that a conservative implementation could not proceed without. It found none for [MEM.2a.1](#mem2a1--authoritative-address-space-ownership-and-identities). Two decisions are bounded inside later tasks instead of being left open:
 
 - **Alias realization reports (MEM.2a.3).** Keying realization by backing can change what an alias of a written page reports. The task treats any such change as an explicit contract change. **Resolved:** a writable alias of realized bytes now reports `PAGE_READWRITE`. See [the contract change](#alias-realization-contract-change).
-- **Commit budget ceiling (MEM.2a.4).** The budget needs an initial value. The task selects one that admits everything the existing compiler and CRT limits admit. See [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting).
+- **Commit budget ceiling (MEM.2a.4).** The budget needs an initial value. The task planned one that admits everything the existing compiler and CRT limits admit. **Resolved with a limitation:** 16 GiB admits every compiler-emitted artifact and every CRT workload, and no finite ceiling admits every hand-made descriptor accepted before. MEM.2a.4a derives the bound from the enforced limits, process parameters included. See [the commit ceiling](#commit-ceiling).
 
 ### Research evidence ledger
 
@@ -1180,7 +1183,7 @@ The native host was `VirtualMac2,1`, Apple M1 (Virtual), 3 vCPUs and 7 GiB, macO
 - The target remains `EXCLUDE_FROM_ALL` and outside CTest. Ordinary hosted CI is not substituted for the explicit native runs.
 - The capture retains exact revisions, build flags, command exits, raw verification and timing output, host identities and executable digests. Historical results are unchanged. The full benchmark matrix was not repeated.
 - D-P5–D-P7 and the accepted backing strategy remain unchanged. Native conformance is decisive for this harness; noisy fragmented timings do not establish performance equivalence.
-- Production does not reuse the research harness. The [mutation transaction contract](#mutation-transaction-contract) remains a requirement on production, and [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting) must qualify it independently. No production memory files were changed by MEM.1b.2-V.
+- Production does not reuse the research harness. The [mutation transaction contract](#mutation-transaction-contract) remains a requirement on production, and [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting) qualified it independently. No production memory files were changed by MEM.1b.2-V.
 
 This closes the outstanding native research-verification obligation. The original-host rerun and a more precise performance-effect estimate are recorded limitations, not blockers for MEM.2a or MEM.2b.
 
@@ -1290,7 +1293,7 @@ Shared-access lowering, execution leases and their duration, shared-stack policy
 | --- | --- | --- | --- |
 | **MEM.1a** | Architecture and semantic contracts | This document, the committed research input and links from existing architecture documents | Reviewed decisions, explicit unsupported cases, trace and test schema |
 | **MEM.1b** | Performance experiments and access-strategy selection | Standalone research harness for the candidates above on an ordinary 16 KiB host, under single managed execution. MEM.1b.1 measured resolvers and region caches, MEM.1b.2 measured backing storage, and MEM.1b.3 reconciled the architecture. | Reproducible measurements and the simplest justified initial strategy for that profile: the [initial backing](#initial-backing-strategy) and [access](#initial-access-strategy) strategies. The native 4 KiB mode remains unqualified. The [native research-verification obligation](#outstanding-research-verification) was subsequently completed by MEM.1b.2-V. |
-| **MEM.2a** | Common address space, page state and backing foundation | Allocation identity and type independent of backing cardinality, sparse page-state runs, explicit backing objects and views, congruence where the allocation and view contract establishes it, commit budget, transactional publication, reference model and traces. The single-run lifetime model and existing descriptors stay. It is staged as MEM.2a.1 to MEM.2a.4 in the [implementation plan](#mem2a-implementation-plan). MEM.2a.1 and MEM.2a.2 are implemented. | Existing tests preserved. Model, transaction, alias and rollback tests. Each stage has its own exit evidence. |
+| **MEM.2a** | Common address space, page state and backing foundation | Allocation identity and type independent of backing cardinality, sparse page-state runs, explicit backing objects and views, congruence where the allocation and view contract establishes it, commit budget, transactional publication, reference model and traces. The single-run lifetime model and existing descriptors stay. It is staged as MEM.2a.1 to MEM.2a.4 in the [implementation plan](#mem2a-implementation-plan). MEM.2a.1 to MEM.2a.4 are implemented. | Existing tests preserved. Model, transaction, alias and rollback tests. Each stage has its own exit evidence. |
 | **MEM.2b** | Unified access resolution and minimal VM operations | One general path for service and scalar access, supported crossing loads, scoped borrows, core reserve, commit, decommit and release with only the adapters a consumer needs | Checked and optimized equivalence, Windows reference cases and mixed-subpage tests |
 | **MEM.3** | Managed guest stacks and guard growth | PE stack geometry, runtime-selected bounds, sparse commitment, guard growth, separated byte-state dimensions, native recursion limit | Fixtures with already recoverable probe instructions, exhaustion and callback tests at several guest bases, return and origin guarantees preserved |
 | **MEM.4** | General stack-balanced recovery and startup verification | Recovery of stack-balanced functions without unwind metadata, ordinary probe lowering, rerun of the original startup inputs | The exact new boundary for each startup input, with independent native receipts where reached. Stack support alone is not claimed to finish startup. |
@@ -1301,7 +1304,7 @@ MEM.2 needs enough generic mechanism that the stack is not another disconnected 
 
 ## MEM.2a implementation plan
 
-MEM.2a is four small, independently reviewable tasks. **MEM.2a.1 and MEM.2a.2 are implemented.** MEM.2a.3 and MEM.2a.4 are **Planned**. The order follows the dependencies in the current source: identities come first, because backing objects, page state and accounting all refer to them. The existing sequence then continues unchanged: MEM.2b (unified memory access and minimal VM operations), MEM.3 (managed guest stacks and guard growth) and MEM.4 (stack-balanced recovery and original startup verification).
+MEM.2a is four small, independently reviewable tasks. **MEM.2a.1 to MEM.2a.4 are implemented.** The order follows the dependencies in the current source: identities come first, because backing objects, page state and accounting all refer to them. The existing sequence then continues unchanged: MEM.2b (unified memory access and minimal VM operations), MEM.3 (managed guest stacks and guard growth) and MEM.4 (stack-balanced recovery and original startup verification).
 
 These rules apply to every task:
 
@@ -1355,7 +1358,7 @@ The owner is the party that keeps the descriptor and the lent storage alive unti
 
 **Borrowing.** A record borrows its descriptor, rows, bytes, claim words and, for a managed image, the occurrence's `PageProtections`, whose ownership is unchanged until MEM.2a.3. MEM.2a.3 replaced that borrow with the occurrence's immutable `ImagePageFacts`. A stack record borrows its thread record. A view from `allocations()` and a pointer from `find` are valid until the next mutation of that address space and are not retained across one. Planning inputs are not allocations: the image and stack ranges that parameter placement avoids are `PlannedRange` values with no identity, and nothing keeps them.
 
-**Limits.** Allocation-failure coverage is targeted at the changed mutations. The counted sweep and the reference model belong to MEM.2a.4. Function-level hosts use the same interface and gain no new semantics.
+**Limits.** Allocation-failure coverage is targeted at the changed mutations. The counted sweep and the reference model were left to [MEM.2a.4](#implemented-transactional-boundary). Function-level hosts use the same interface and gain no new semantics.
 
 ### MEM.2a.2 — Explicit backing ownership and canonical views
 
@@ -1455,7 +1458,7 @@ The harness reads each native phase from the materialized template rather than a
 
 **Starting point for MEM.2a.3.** Views carry the backing identity and backing-relative offset that realization needs. Realization keyed by backing identity must still allow two borrowed records to name the same native bytes. `PageProtections` stays with `ProcessImage` and remains the authority for page state, and realization stays keyed by guest VA.
 
-**Limits.** Host descriptors keep the legacy boundary above, and immutable templates identify declared ranges rather than storage objects. Allocation-failure coverage remains targeted at the changed mutations. The counted sweep and the reference model belong to MEM.2a.4.
+**Limits.** Host descriptors keep the legacy boundary above, and immutable templates identify declared ranges rather than storage objects. Allocation-failure coverage remains targeted at the changed mutations. The counted sweep and the reference model were left to [MEM.2a.4](#implemented-transactional-boundary).
 
 ### MEM.2a.3 — Authoritative sparse page state
 
@@ -1528,9 +1531,9 @@ A row on `Reserved` bytes contradicts its own descriptor. Admission rejects it w
 
 Where each backing byte has one guest VA, this agrees with the previous overlay keyed by guest VA: a page is private exactly when a write touched it. Every compiled artifact has that shape. The compiler's rows of one backing translate guest VAs to offsets by one constant, and import slots are read-only rows of their own backing. The [alias contract change](#alias-realization-contract-change) covers views that place the same bytes at different VAs.
 
-**Omitted pages.** A committed image page can have no byte mapping. A `VirtualQuery` output probe beyond the 48 result bytes can still reach it, and Windows makes such a page private. Core records it as an `OmittedRealization` of page-aligned guest VAs in one allocation. It lends no bytes, adds no view or backing and grants no access. A probe that crosses from a materialized page to an omitted one realizes the materialized part through its view and the omitted part by page. The probe's staged realization is visible to the query that follows it.
+**Omitted pages.** A committed image page can have no byte mapping. A `VirtualQuery` output probe beyond the 48 result bytes can still reach it, and Windows makes such a page private. Core records it as an `OmittedRealization` of page-aligned guest VAs in one allocation. It lends no bytes, adds no view or backing and grants no access. A probe that crosses from a materialized page to an omitted one realizes the materialized part through its view and the omitted part by page. The probe's pending realization is visible to the query that follows it.
 
-**Sparse queries.** A query derives a private stretch from interval boundaries. For one page it takes the furthest realized omitted range on that page, and for each writable view on the page the furthest realized backing range that the view places there, projected back through the view and rounded to its page end. Published and staged entries both count. Every page up to that end is private, because one view lends contiguous realized bytes to each, so the stretch continues from the next page. The projection clips the realized range to the bytes the view places before rounding, so a partial or noncongruent alias becomes private only on the pages its realized bytes reach. Adjacent or overlapping contributions of different views, backings, and published or staged entries join, because each step starts on the page after the previous reach. The stretch ends at the first page that no contribution reaches. The steps grow with the realization records and views the stretch crosses, not with its guest pages. The stretch stays within the run, source geometry and allocation that the query already bounds it by, so permission, commitment, unsupported geometry and loader-write uncertainty end it exactly as before. Read-only and execute-read runs report first, so realization never widens them. A pristine stretch ends before the first realized byte of a writable view or the first realized omitted page. Nothing caches the derived extents, and a query changes no record.
+**Sparse queries.** A query derives a private stretch from interval boundaries. For one page it takes the furthest realized omitted range on that page, and for each writable view on the page the furthest realized backing range that the view places there, projected back through the view and rounded to its page end. Published and pending entries both count. Every page up to that end is private, because one view lends contiguous realized bytes to each, so the stretch continues from the next page. The projection clips the realized range to the bytes the view places before rounding, so a partial or noncongruent alias becomes private only on the pages its realized bytes reach. Adjacent or overlapping contributions of different views, backings, and published or pending entries join, because each step starts on the page after the previous reach. The stretch ends at the first page that no contribution reaches. The steps grow with the realization records and views the stretch crosses, not with its guest pages. The stretch stays within the run, source geometry and allocation that the query already bounds it by, so permission, commitment, unsupported geometry and loader-write uncertainty end it exactly as before. Read-only and execute-read runs report first, so realization never widens them. A pristine stretch ends before the first realized byte of a writable view or the first realized omitted page. Nothing caches the derived extents, and a query changes no record.
 
 **Transactions.** Every mutation validates, then stages, prepares capacity, and finally publishes without allocating. Validation allocates nothing, so a guest fault or unsupported result that validation can establish takes precedence over a resource failure of later staging.
 
@@ -1539,8 +1542,8 @@ Where each backing byte has one guest VA, this agrees with the previous overlay 
 | Image or stack publication | Descriptor, layout and occupancy checks. A counting pass sizes the initial runs and rejects contradictions. | Capacity for allocations, backings, views and runs. Identity checks. | Claims, then records and runs |
 | Checked copy, multi-output service | Preflight of every byte of every output | Each write's realization, then realization capacity for every staged entry of the operation | Realization, then the byte transfer |
 | Scalar resolver write | Resolution and access check | Realization and its capacity | Realization, then the returned pointer |
-| `VirtualProtect` | Arguments and output admission, then the zero-size and range checks | The output's realization, `queryProtection`, two run slots and the output's realization capacity | Output realization, old-protection store, `assignPages` |
-| `VirtualQuery` | A probe traversal that only classifies, then admission of the 48 result bytes | The same traversal staging the probed prefix, the target description, which sees it, and realization capacity | Realization, then the 48 result bytes |
+| `VirtualProtect` | Arguments and output admission, the zero-size and range checks, then, since MEM.2a.4, `queryProtection` with the output's pending realization | The output's realization, two run slots and the output's realization capacity | Output realization, old-protection store, `assignPages` |
+| `VirtualQuery` | A probe traversal that only classifies, then, since MEM.2a.4, the target description, which reads the pending probe, and admission of the 48 result bytes | The probed realization and realization capacity | Realization, then the 48 result bytes |
 
 - A staged entry names its backing or allocation only by identity and borrows no record, so it stays valid across unrelated mutations. Publication skips an entry whose backing or allocation has retired. Identities are never recycled.
 - Each staged entry adds at most one record however entries merge, so one slot per entry suffices.
@@ -1548,7 +1551,7 @@ Where each backing byte has one guest VA, this agrees with the previous overlay 
 - No mapping revision exists, and none is added, because no cache or proof consumes page state yet. A failed update therefore leaves the runs, realization and guest bytes unchanged.
 - Windows realizes a probed output page on two failing paths: a zero-size `VirtualProtect`, and a `VirtualQuery` whose output probe or target fails after a successful probe prefix. Each prepares and publishes only that realization before reporting the error. A resource failure while preparing it is an internal failure instead: it publishes nothing and leaves the result and last error unchanged.
 - A `VirtualQuery` result that discards the probed prefix is decided by allocation-free validation before the prefix is staged: an unsupported page start of the probe, an unsupported byte inside the 48 result bytes, which the page-start probe does not sample, or a target outside every describable image. Only published allocations decide that last result, so no realization can change it. A `VirtualProtect` range rejection likewise precedes staging of the output.
-- **Remaining precedence gap.** Two results depend on the staged realization itself: the `VirtualQuery` target description and the `VirtualProtect` previous protection, where realization can resolve loader-write uncertainty. Where those report unsupported and allocation fails while staging, the call reports `FORGE_RT_RESOURCE_EXHAUSTED`, while `9f19919`, whose probe interval did not allocate, reported unsupported. A guest fault in the result bytes outside a describable image page, with a target inside an image, follows that target's description and is displaced in the same way. It is reachable: a heap block that ends within the page directly below an image's writable first page, queried with a length that carries the probe onto that page. Both outcomes publish nothing. Preserving that precedence without allocation needs either an allocation-free staged representation or a second query that derives probe realization implicitly, so it is an acceptance requirement of [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting).
+- **Precedence gap, closed by [MEM.2a.4](#validation-precedence).** Two results depend on the staged realization itself: the `VirtualQuery` target description and the `VirtualProtect` previous protection, where realization can resolve loader-write uncertainty. Where those report unsupported and allocation fails while staging, the call reports `FORGE_RT_RESOURCE_EXHAUSTED`, while `9f19919`, whose probe interval did not allocate, reported unsupported. A guest fault in the result bytes outside a describable image page, with a target inside an image, follows that target's description and is displaced in the same way. It is reachable: a heap block that ends within the page directly below an image's writable first page, queried with a length that carries the probe onto that page. Both outcomes publish nothing. Preserving that precedence without allocation needs either an allocation-free staged representation or a second query that derives probe realization implicitly, so it is an acceptance requirement of [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting). MEM.2a.4 reads the realization pending from the classified traversal without allocating, and both adapters decide these results before staging.
 
 **Failure coverage.** The [admission tests](../tests/unit/runtime_process_admission.cpp) exercise these allocation paths:
 
@@ -1560,12 +1563,12 @@ The same tests register an image with a writable page, a read-only page, a page 
 
 - a checked write from the writable page into the read-only page, `__getmainargs` with `argv` on the writable page and the environment output on the read-only page, and two `VirtualQuery` output probes whose pristine prefix meets an unsupported output page each report the result of an ordinary call, including the first failing VA and the reason, and change no byte, run or realization;
 - a `VirtualQuery` whose first output byte lies on a writable row that ends 32 bytes before its page end reports unsupported, as an ordinary call does, although its result bytes fault only past the probed byte. The header-page target is described the same with or without the staged probe, and the target on the probed page is supported either way. The fault output, result and last error are unchanged. A query whose result lies inside that row still reports `FORGE_RT_RESOURCE_EXHAUSTED`, and without rejection it succeeds and realizes only the row's bytes;
-- a `VirtualQuery` whose output is a heap block ending 32 bytes before the page below an image's writable first page, with a length that probes that page, reports unsupported for a heap target, as an ordinary call does, before staging the probe. With an image target an ordinary call reports the output fault. Under rejection it reports either that fault or `FORGE_RT_RESOURCE_EXHAUSTED`, which is the remaining gap above, and changes nothing;
+- a `VirtualQuery` whose output is a heap block ending 32 bytes before the page below an image's writable first page, with a length that probes that page, reports unsupported for a heap target, as an ordinary call does, before staging the probe. With an image target an ordinary call reports the output fault. Under rejection it reported either that fault or `FORGE_RT_RESOURCE_EXHAUSTED`, the gap above, and changed nothing. Since MEM.2a.4 it requires the fault;
 - a fully accessible write still reports `FORGE_RT_RESOURCE_EXHAUSTED`, and its retry realizes exactly the bytes its view places on the page.
 
 Ported to `9f19919` with the realization checks removed, the three precedence cases pass. Against the MEM.2a.3 head before this correction, `71f1131`, each fails under rejection with `FORGE_RT_RESOURCE_EXHAUSTED`. The result-byte case also failed that way after `1551502`, which staged the probe before deciding the result bytes. Ported to `9f19919` with only public observations, the result-byte case and its supported and exhausted follow-ups give the results the tests require. On the heap-output layout, `9f19919` reported unsupported for the heap target and the output fault for the image target, with and without rejection. Before the target check moved ahead of staging, the heap target reported `FORGE_RT_RESOURCE_EXHAUSTED` under rejection.
 
-Systematic sweeps of every allocation point and native acquisition of each transaction kind, comparison with a reference model, versioned traces and commitment accounting remain [MEM.2a.4](#mem2a4--transactional-publication-and-resource-accounting).
+Systematic sweeps of every allocation point and native acquisition of each transaction kind, comparison with a reference model, versioned traces and commitment accounting were left to MEM.2a.4, which [adds them](#implemented-transactional-boundary).
 
 A `VirtualQuery` through the public service probes from the materialized half page into the page without a row. One call realizes exactly the bytes the partial row places on its page and the omitted page, and its own result describes both pages as one `PAGE_READWRITE` region of two pages. No backing or view is added, the pristine page stays pristine, and the omitted bytes still fault. An invalid target after the same probes publishes the same realization, returns zero and sets error 87. Each of the seven allocations of the successful call is failed in turn, each in a fresh occurrence, so that capacity retained by an earlier attempt cannot bypass a later point. Each reports `FORGE_RT_RESOURCE_EXHAUSTED` and leaves the result, the output bytes, last error, runs, realization, allocations, backings and views unchanged. The sweep ends exactly one ordinal after the allocation count of an uninjected call.
 
@@ -1585,7 +1588,7 @@ A `VirtualQuery` through the public service probes from the materialized half pa
 
 Through the public service, the [query tests](../tests/unit/runtime_memory_query.cpp) register a 256 MiB writable section whose first page alone has a row. One `VirtualQuery` with its output on that page and a length covering the section realizes the page and one omitted interval through the section end. Later queries with a 48-byte stack output at the first, middle and last page report `PAGE_READWRITE` through the section end and leave both realization records unchanged.
 
-**Limits.** Allocation-failure coverage targets the changed mutations. The counted sweep, the reference model and the versioned traces belong to MEM.2a.4. No reserve, commit, decommit or release operation exists, and stack marks are unchanged.
+**Limits.** Allocation-failure coverage targets the changed mutations. The counted sweep, the reference model and the versioned traces were left to [MEM.2a.4](#implemented-transactional-boundary). No reserve, commit, decommit or release operation exists, and stack marks are unchanged.
 
 #### Alias realization contract change
 
@@ -1617,6 +1620,8 @@ The [alias regression](../tests/unit/runtime_page_protection.cpp) asserts scenar
 
 ### MEM.2a.4 — Transactional publication and resource accounting
 
+**Status: implemented.** The table records the task as planned, except for the bounded decision, which the implementation amended. [Implemented transactional boundary](#implemented-transactional-boundary) describes what the runtime and its qualification now do, including the MEM.2a.4a completion of the qualification.
+
 **Starting point.** The compiler and the CRT each enforce their own limits, and neither is a guest commit budget. The [admission tests](../tests/unit/runtime_process_admission.cpp) reject allocations with a switch, not with a counted sweep. No reference model exists outside the research harness. [Commitment accounting](#commitment-accounting-and-resource-failure)
 
 | Aspect | Content |
@@ -1624,17 +1629,283 @@ The [alias regression](../tests/unit/runtime_page_protection.cpp) asserts scenar
 | Dependencies | MEM.2a.1, MEM.2a.2 and MEM.2a.3. |
 | Owned invariants | Every rule of the [mutation transaction contract](#mutation-transaction-contract). [Outcome separation](#invariants). [Clean reuse](#invariants). [Determinism](#invariants). Commitment accounting that is independent of host residency. |
 | Expected changes | Establish explicit commitment accounting: a guest commit budget for each process, charged at publication and released at release, kept apart from the retained-backing and host-residency accounts. The CRT heap budget stays CRT policy and is also charged. Qualify transactional mutation and rollback for every mutation of MEM.2a.1 to MEM.2a.3. Introduce deterministic failure injection for native acquisition and for bookkeeping allocation. Complete the independent reference model and the versioned operation traces. Verify clean reuse and retirement. |
-| Bounded decision | The budget needs an initial ceiling. The task selects one that admits everything the existing compiler and CRT limits admit, so no input that is accepted today newly fails. The ceiling is a named enforcement parameter. It is not claimed to match a Windows commit limit. |
+| Bounded decision | The budget needs an initial ceiling. The task selects one that admits everything the existing compiler and CRT limits admit, so no input that is accepted today newly fails. The ceiling is a named enforcement parameter. It is not claimed to match a Windows commit limit. **Amended:** no finite ceiling admits every hand-made descriptor accepted before MEM.2a.4, so the ceiling admits every compiler-emitted artifact and every CRT workload instead. See [the commit ceiling](#commit-ceiling). |
 | Preserved behavior | The compiler image limits and the CRT heap limit remain separate limits with their current values. Result kinds and statuses are unchanged. |
 | Non-goals | No general VM API. No host VM call. No new result kind and no ABI change. No performance gate. No concurrent schedule test. The injection seam changes no production behavior. |
 | Exit evidence | 1. A counted sweep fails every allocation point and every native acquisition of each transaction kind. After each failure the state equals the previous state by comparison with the reference model, the retried operation succeeds and teardown leaves no acquisition. 2. A sweep with nothing to inject fails. 3. Planted defects are detected: partial publication, a recycled identity and stale state after reuse. 4. The reference model shares no index, run or resolution code with the implementation. 5. Versioned traces run on the model and the runtime at several guest bases, and property-based sequences record their seeds and shrink. 6. Accounting: charges return to zero at retirement, a failed transaction charges nothing, and a test ceiling that is too low rejects the transaction in validation with nothing changed. 7. A reused allocation or page inherits no realization, origin or protected-return state. 8. A sanitizer run reports the components both instrumented and exercised. 9. Validation precedence under resource failure: an unsupported `VirtualQuery` target description or `VirtualProtect` previous protection that depends on staged realization, and a `VirtualQuery` result-byte fault reported after an image target's description, keep their `9f19919` results when staging cannot allocate ([remaining gap](#implemented-page-state-boundary)). |
 
+#### Implemented transactional boundary
+
+**Current (MEM.2a.4).** It started from `main` at [`b2a44e5`](https://github.com/RecastIR/forge/commit/b2a44e51a89b0093dcbe1584e7ca401eb0993846). The address space keeps a commitment account checked against a named ceiling. `VirtualQuery` and `VirtualProtect` decide every result that discards realization before staging it. Each mutation of MEM.2a.1 to MEM.2a.3 is qualified with counted allocation-failure sweeps, an independent reference model, versioned traces and seeded property sequences. The task adds no public ABI, result kind, host VM call or production injection seam.
+
+**Completion (MEM.2a.4a).** It started from [`b25805a`](https://github.com/RecastIR/forge/commit/b25805ada3a2a37be56b3ff0f17fee9c2792659d). The service sweeps now compare the complete observable state of the occurrence, and an independent check establishes each reference success. The trace oracle distinguishes every outcome the memory services report. Standard-handle capture is qualified at every position. The parameter charge is bounded by the enforced input limits, which justifies the ceiling. No production code changed. [Account and admission](../runtime/src/core/address_space.cpp) · [Ceiling](../runtime/src/core/process_image.h) · [Pending realization](../runtime/src/core/realization_replay.cpp) · [Commitment tests](../tests/unit/runtime_commitment.cpp) · [Qualification](../tests/unit/runtime_memory_qualification.cpp) · [Service state](../tests/unit/runtime_service_state.h) · [Reference model](../tests/support/memory_model.h) · [Trace corpus](../tests/unit/memory_traces/)
+
+##### Transaction inventory
+
+Each row is one transaction that changes authoritative memory state. Validation allocates nothing in every row. *Ordinals* counts the allocation attempts of one uninjected call in the qualification fixture, and *native* counts the attempts whose block holds a runtime-owned backing that the call published. The standard library's small-string capacity changes the counts: they were measured with libc++, and libstdc++ makes 46 attempts for registration with the same 10 native. Each sweep counts its N at run time. Accounting is described [below](#commitment-account).
+
+| Transaction | Validation | Preparation and acquisition | Publication, `noexcept` | Failure result and rollback | Account | Ordinals (native) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Managed registration, `forge_rt_process_register` and `forge_rt_process_register_with_startup` | Descriptor version and tables, layout, rows against sections, slots and imports. The image's charge, then the stack slot's, against the ceiling. | The occurrence block, which holds the primary stack and Windows state. Three standard-handle duplicates when an import uses the standard streams. Writable template copies, parameter strings, CRT stream storage, record capacity for each publication. | Image, parameters, CRT streams, imported-function range and data slots, each through the address space into an occurrence that nothing else observes | `FORGE_RT_RESOURCE_EXHAUSTED`. The unpublished occurrence retires whole, releasing every acquisition and descriptor, and the handle stays retryable. A retry starts a fresh address space whose identities restart at one. | Charges committed image, parameter and stream bytes. Checks the stack's charge. | 44 (10) |
+| Managed entry | None after registration | None. The stack bytes are in the occurrence block, and registration reserved capacity. | Stack allocation, backing, view and run | Infallible after admission | Charges the 4 KiB stack | 0 |
+| Host registration, `forge_rt_register_image` | Rows, layout and occupancy | Record capacity | Claims, then records and runs | `FORGE_RT_RESOURCE_EXHAUSTED`. Nothing is claimed or published, and the retry succeeds. | Charges lent bytes. The ceiling is unenforced. | 4 (0) |
+| Host entry, `forge_rt_enter` | Thread, busy invocation, then an invocation token | Capacity for the image, if not attached, and the stack | Image, stack and invocation | `FORGE_RT_RESOURCE_EXHAUSTED`. Nothing is published, and the issued token is never reused. | Charges the stack and any newly published image bytes | 4 (0) |
+| Host leave and detach, `forge_rt_leave` and `forge_rt_detach_image` | Ownership and busy state | None | Removal of the stack or image | Infallible after admission. A successful writable claim stays consumed. | Returns the removed charge | 0 |
+| Heap allocation: `malloc`, `calloc` and `__getmainargs` argument vectors | CRT budget, VA placement, then the ceiling | Block storage, then record capacity | Allocation, backing, view and run, then the placement hint | NULL with `ENOMEM` for storage, bookkeeping, VA and ceiling refusals. The block is released and the hint kept. An identity space with no identity left reports `FORGE_RT_RESOURCE_EXHAUSTED`. | Charges the block's bytes | 3 (1) |
+| Heap free | A live block start | None | Removal, then release of the storage | Infallible after admission. Another address is an invalid argument and changes nothing. | Returns the block's charge | 0 |
+| Checked copy and multi-output services: `memcpy`, `GetStartupInfoA`, `GetStartupInfoW`, `InitializeCriticalSection`, `__getmainargs` | Preflight of every byte of every output | Each output's realization and its capacity, and service state such as the critical-section record or the argument vector | Realization, then the bytes | `FORGE_RT_RESOURCE_EXHAUSTED` with no byte, realization, last error or Windows state changed. `__getmainargs` maps a failed argument vector to -1 with `ENOMEM` and no output. | None | 3, 4, 4, 3 and 6 (1) |
+| Checked read and `DeleteCriticalSection` | Access, or a live critical section | None | None, or removal of the critical section | Infallible after admission | None | 0 |
+| Scalar write resolution, `forge_rt_resolve_process_scalar` | Resolution and access | Realization and its capacity | Realization, then the returned pointer | A null pointer with a terminal `FORGE_RT_RESOURCE_EXHAUSTED` diagnostic | None | 2 |
+| `VirtualProtect` | Arguments, output admission, the zero-size and range checks, then `queryProtection` with the output's pending realization: every unsupported result | The output's realization and two run slots | Output realization, the old-protection store, `assignPages` | `FORGE_RT_RESOURCE_EXHAUSTED`, publishing nothing | None. Assignment keeps commitment, which it asserts. | 2, and 1 for run growth |
+| `VirtualQuery` | The classifying probe, the target, its description with the pending probe, and the result bytes | Probe and result realization and their capacity | Realization, then the 48 result bytes | `FORGE_RT_RESOURCE_EXHAUSTED`, publishing nothing | None | 7 for a mixed omitted probe |
+| CRT stream buffer, at the first write to a stream | Stream state and the guest bytes | Buffer storage and record capacity | CRT stream storage allocation | `FORGE_RT_RESOURCE_EXHAUSTED`, with last error unchanged | Charges the buffer | 1 (1) |
+| Retirement, `forge_rt_process_destroy` | None | None | Every record cleared | Infallible | Returns to zero | 0 |
+
+Failures fall into three classes.
+
+- **Internal failure.** Preparation or acquisition reports `FORGE_RT_RESOURCE_EXHAUSTED`. The records, identities, claims, account, guest bytes, results, last error and CRT `errno` are unchanged, and every native acquisition of the attempt, block or descriptor, is released before the call returns. A managed service reports it as a run failure.
+- **Windows failure with intended side effects.** The CRT heap returns NULL with `ENOMEM`, including for a request the ceiling refuses, and `__getmainargs` returns -1 with `ENOMEM`. A `VirtualQuery` whose output probe fails after a successful prefix, or whose target is invalid after a full probe, publishes the probed realization. A zero-size `VirtualProtect` realizes its output, and a range rejection after the output probe stores `PAGE_NOACCESS`. Each prepares that side effect first, so its own preparation fails as an internal failure.
+- **Infallible after admission.** Managed entry, host leave and detach, heap free, `DeleteCriticalSection`, checked reads and retirement. Removal erases from vectors without growing them, retirement clears them, a read stages nothing, and managed entry publishes into capacity and within a charge that registration checked. Their sweeps require zero allocations.
+
+**Observations.** None of these is a defect in the supported scope.
+
+- Host entry issues its invocation token before publishing the image and stack. A publication failure consumes the token without activating an invocation. Tokens are opaque, are never reused and are not memory state, so the next entry succeeds with a later token.
+- Managed registration writes CRT data-slot values into the occurrence's private backing before it checks the stack slot, which can still fail. The occurrence is unpublished until registration returns, so a failure discards those bytes with it, and a retry materializes fresh templates. Registration is one transaction at the process handle.
+- `__getmainargs` prepares output realization capacity under one instance lock, reads `__initenv` through the checked interface, then allocates the argument vector and publishes under the next lock. Capacity is never released, and staged entries name identities only, which publication skips once retired. Under single managed execution only this service's thread can mutate the process between the two locks.
+
+##### Commitment account
+
+The address space keeps `committed()`, the committed guest bytes of every live allocation. It is derived state: it always equals the bytes of the committed page-state runs, and it exists so that validation checks a charge in constant time. [Address space](../runtime/src/core/address_space.h)
+
+- Charges are byte-exact, like the runs. A heap or parameter block that shares a guest page with another allocation is charged for its own bytes. These blocks are not Windows reservations, and rounding them would charge one page several times.
+- `Reserved` header padding and `Unknown` bytes, including the imported-function range, charge nothing. Committed pages without byte mappings are charged: commitment promises contents, not materialization.
+- The account follows page state, never views or backings. Several views or backings on one committed page charge it once. An alias at another guest range is charged because that range is itself committed.
+- Publication sums the charge in the counting pass that sizes the runs, and the image and stack charges with a checked addition. It refuses a charge above the ceiling's remaining bytes after that pass and before preparing capacity, consuming an identity or claiming storage. The refusal is `FORGE_RT_RESOURCE_EXHAUSTED` with nothing changed.
+- Removal subtracts the charge of the runs it erases, and retirement returns the account to zero. Realization never charges. `assignPages` changes only the permissions of committed pages.
+- Disjoint allocations reach 2^64 committed bytes only when every VA, zero included, is committed, which no real lent storage can back. The account refuses that charge even when unenforced.
+- Retained backing ([D-P7](#initial-backing-strategy)) does not exist until MEM.2b adds decommit, and host residency is never observed. The CRT heap budget stays CRT policy. Its 256-byte charge per block is not guest commitment.
+
+##### Commit ceiling
+
+A managed occurrence applies `processCommitLimit`, 2^34 bytes (16 GiB), to its fresh address space before the first publication. It is an enforcement parameter, not a Windows commit limit. Function-level host instances keep the account without a ceiling: they are not guest processes, and host-lent rows have no contract bound. [Ceiling](../runtime/src/core/process_image.h)
+
+| Committed by | Bound |
+| --- | --- |
+| A v6 image with sections, or any v7 or v8 image | Below 2^33 + 4 KiB. Rows lie in the headers or in sections, whose 32-bit RVA and size end below 2^33. |
+| A compiler-emitted image | Below its PE `SizeOfImage`, which is below 2^32. The compiler also limits lent bytes to 288 MiB. |
+| The CRT heap, argument vectors included | Below 64 MiB, the CRT budget |
+| The primary stack | 4 KiB |
+| CRT stream storage | 4,240 bytes at registration: three 48-byte stream records and the 4 KiB stdin buffer. At most two 4 KiB output buffers follow, for stdout and stderr, because writes to stdin are rejected. 12,432 bytes in all. |
+| The imported-function range | Nothing |
+| Process parameters | At most 2,326,633 bytes, derived below |
+
+**Process parameters.** Registration lends one row for each Windows-state object and charges those rows. The reserved 64 KiB TEB hole and the alignment between rows lend nothing. Registration enforces a limit on every input that sizes a row. [Command line](../runtime/src/compat/win32/process_parameters.cpp) · [CRT block](../runtime/src/compat/crt/crt_parameters.cpp) · [Startup strings](../runtime/src/compat/win32/startup_info.cpp)
+
+| Rows | Present when an import uses | Largest charge | Enforced limit |
+| --- | --- | --- | --- |
+| TIB stack bounds and self pointer, and the `errno` cell | Always | 16 + 8 + 4 = 28 | Fixed |
+| Narrow and wide command lines | `GetCommandLineA` or `GetCommandLineW` | 32,767 + 65,534 = 98,301 | 32,766 characters |
+| CRT block: four cells, `_acmdln`, then the aligned `__initenv` table and its strings | `__getmainargs`, `_acmdln` or `__initenv` | 24 + 32,767, aligned to 32,792, + 131,073 × 8 + 1,048,576 = 2,129,952 | A 1 MiB environment of at most 131,072 entries |
+| Shell, desktop and title, each in both encodings | `GetStartupInfoA` or `GetStartupInfoW` | 3 + 48 + 3 × 32,767 = 98,352 | A 32,766-character executable path |
+| Total | | 2,326,633 | |
+
+A 32,766-character executable path is also the whole command line, so one registration reaches every row's largest charge. The startup reserved buffer has no ABI input. The [commitment tests](../tests/unit/runtime_commitment.cpp) register that maximal input and require exactly this charge.
+
+**Derivation.** An occurrence of a v6 image with sections, or of any v7 or v8 image, commits less than 2^33 + 4 KiB + 2,326,633 + 12,432 + 64 MiB + 4 KiB = 8,659,390,713 bytes, about 8.07 GiB. Every bound in it is a limit that registration, the CRT or the descriptor format enforces. The 16 GiB ceiling admits it, so the ceiling is unchanged. The margin is not reserved for any consumer. A new consumer of committed bytes extends this derivation.
+
+**Limitation.** No finite ceiling preserves every input accepted before MEM.2a.4. A v6 descriptor may declare no sections, which leaves the image `Unknown`, so every lent row commits. A hand-made v1 to v5 descriptor has no section bound and may alias immutable bytes through any number of rows, each of which is charged. Such an input that commits more than the ceiling now fails registration with `FORGE_RT_RESOURCE_EXHAUSTED`. Every compiler-emitted artifact and every CRT workload stays admitted. This replaces the planned claim that no accepted input newly fails.
+
+**Result mappings.** No result kind or status is new.
+
+- A publication of the image, parameters or CRT streams that the ceiling refuses reports `FORGE_RT_RESOURCE_EXHAUSTED`, the existing registration and stream-buffer status.
+- The heap checks the ceiling after VA placement and before acquiring block storage. A refusal is NULL with `ENOMEM`, like an exhausted range. Without that check, publication would report `FORGE_RT_RESOURCE_EXHAUSTED`, which the CRT passes through as a run failure.
+- `reservePrimaryStackSlot` refuses, during registration, an occurrence whose 4 KiB stack the ceiling cannot admit. Nothing else publishes between registration and entry, so managed entry cannot newly fail.
+
+**Tests.** The [commitment tests](../tests/unit/runtime_commitment.cpp) compare the account with the committed runs after each publication, removal and retirement. They cover:
+
+- host rows that together reach 2^64 bytes, refused while the ceiling is unenforced;
+- the stack-slot refusal, and the account returning to zero when the occurrence retires;
+- an image that lends exactly the admitted bytes, which fills the account to the ceiling. The heap then refuses one byte as NULL with `ENOMEM`, leaving no block, placement or CRT charge. One lent byte more is refused at the stack slot during registration;
+- two v1 rows aliasing one immutable template, each charged, and a sectionless v6 image lending past the ceiling, both refused with nothing published or claimed;
+- a v8 image with two sections of the largest disjoint 32-bit extents, almost 8 GiB committed, beside a full CRT heap. Every NULL comes from the CRT budget, and a write and a protection change charge nothing;
+- the Windows state of an artifact without a consuming import, which charges exactly the 28 bytes of the TIB cells and `errno`;
+- the parameter charge of modest and of maximal inputs. The parameters allocation commits exactly the bytes derived from the inputs, less than its extent. One character or entry beyond a limit is refused.
+
+The `commit-ceiling` trace replays charges, refusals and releases against the reference model.
+
+##### Validation precedence
+
+MEM.2a.3 left one [precedence gap](#implemented-page-state-boundary): `VirtualQuery` and `VirtualProtect` staged realization, which allocates, before deciding results that discard it. The gap was wider than recorded. Every unsupported `VirtualProtect` result and every unsupported `VirtualQuery` description was decided after staging. MEM.2a.4 closes it without a second page-state representation.
+
+- **One traversal, read twice.** The classifying traversal admits each probe point, or each byte of a write, without allocating. The address space cannot change under the lock, so the realization that staging would produce is a function of the admitted interval. `PendingRealization` replays the interval with the traversal's cursor and step rule and reports each view's placed bytes and each unlent stretch of omitted pages. Staging consumes the replay to build a `StagedRealization`. The readers fold it into the first and last realized byte of a backing range and the first and last omitted page of an allocation range, and allocate nothing. [Cursor](../runtime/src/core/guest_cursor.h) · [Replay](../runtime/src/core/realization_replay.cpp)
+- **Same answers.** The image query, `isPrivatePage` and `queryProtection` read a `PendingRealization` where they read a `StagedRealization`. Staging's skip of published ranges changes no fold, and an omitted stretch that staging no longer splits changes no published record or query result. The mixed omitted query still makes seven allocations.
+- **Sparse, with a lookup cost.** A replay steps once per view or gap crossed. A probe replay also reads page-state runs through `deniedAccess`, and a stack probe steps once per page. Every pending lookup replays the whole admitted interval. `privateExtent` makes one lookup for the omitted pages and one for each writable view at every privacy step, so a long write across fragmented views costs about views × lookups replays. The [page-state tests](../tests/unit/runtime_page_state.cpp) establish only that replay invocations and privacy steps stay equal over a uniform range, at 32 pages and at 3.75 GiB. Fragmented layouts are not measured. MEM.2a.4a changes no code here: an index or cache needs a workload that shows the cost.
+- **Adapters.** `VirtualQuery` decides an unsupported description, a result-byte fault and every other discarding result first, and stages only where the call publishes. `VirtualProtect` reads the output's pending realization in `queryProtection` and decides every unsupported result first: `PAGE_EXECUTE`, a target without page facts, an ineligible range and a loader-uncertain first page. It stages the output only on the success and error paths that store it.
+
+**Evidence.** A program using only the public process and CRT ABI registered a v8 image with a probed loader page, a read-only page, an unreached loader page, a fixed-protection page and two writable pages. Its `VirtualQuery` output was a heap block ending 32 bytes before the image, with a 64-byte probe that reaches the first loader page. It ran each call normally and with every allocation rejected, against `9f19919`, `b2a44e5` and this change, built on macOS ARM64 with Apple Clang 21. Each cell is the status under rejection. The ordinary call gave the `9f19919` value at all three revisions.
+
+| Call | `9f19919` | `b2a44e5` | MEM.2a.4 |
+| --- | --- | --- | --- |
+| Query of the fixed-protection page | Unsupported | Exhausted | Unsupported |
+| Query of the unreached loader page | Unsupported | Exhausted | Unsupported |
+| Query of the probed loader page, whose result bytes cross the heap block's end | Guest fault at the block end | Exhausted | Guest fault at the block end |
+| `VirtualProtect` with `PAGE_EXECUTE` | Unsupported | Exhausted | Unsupported |
+| `VirtualProtect` of a heap target, without page facts | Unsupported | Exhausted | Unsupported |
+| `VirtualProtect` of the read-only page | Unsupported | Exhausted | Unsupported |
+| `VirtualProtect` of the unreached loader page | Unsupported | Exhausted | Unsupported |
+| `VirtualProtect` of a writable page to `PAGE_READONLY`, which publishes | Exhausted | Exhausted | Exhausted |
+
+MEM.2a.4 matched `9f19919` in every reported field: status, result, fault, last error and output bytes. In the [admission tests](../tests/unit/runtime_process_admission.cpp), `nonImageOutputPrecedence` now requires the guest fault alone, without the `FORGE_RT_RESOURCE_EXHAUSTED` alternative. `loaderTargetPrecedence` adds the remaining query and protection cases. Ported to `b2a44e5`, the tightened assertion and each new case fail with `FORGE_RT_RESOURCE_EXHAUSTED`. The `precedence` trace replays the same results through the reference model at four bases.
+
+##### Failure injection and native acquisitions
+
+The test-only [allocation injection](../tests/support/allocation_injection.h) replaces every form of the global allocation functions in the executables that link it: plain, array, nothrow and aligned. Thread-local controls fail exactly one ordinal, count attempts, record each block with its release, and track live blocks. The production archive has no seam. A runtime allocation fails as it would when the host refuses it. The admission tests use the same replacement through a rejection hook.
+
+**Native acquisitions.** No host backend exists yet ([G12](#current-implementation-gaps)), so owners acquire storage with ordinary allocation before admission. After the uninjected reference call, an ordinal is a native acquisition when its block is still live and contains the canonical bytes of a runtime-owned backing that the call published. Artifact templates and host-lent rows are excluded. Every other ordinal is bookkeeping. Consequences:
+
+- One occurrence block holds the primary stack and the Windows-state objects, so it classifies as native, as does the block holding the CRT stream records and buffer.
+- A string is its own acquisition only beyond its inline small-string capacity. The fixture's parameters exceed it.
+- A block that grows and is freed within the call is bookkeeping.
+- Registration makes 10 native acquisitions: the occurrence block, two writable template copies, five parameter strings, the CRT parameter block and the CRT stream block. The heap makes one per block, the first stream write one, and `__getmainargs` one for its argument vector.
+
+The host-backend seam for native acquisition belongs to MEM.2b, when the first `mmap` arrives.
+
+**Acquisition inventory.** Every acquisition a qualified transaction can make, by class. The qualification adds no production injection hook.
+
+| Class | Acquisitions | Evidence |
+| --- | --- | --- |
+| Memory owners | The occurrence block, writable template copies, parameter strings and the CRT parameter block, stream records and buffers, heap blocks and argument vectors | Counted sweeps |
+| Native descriptors | Three standard-handle duplicates, made at registration with `F_DUPFD_CLOEXEC` from 3 when an import uses the standard streams, and retired by the run | The [descriptor sweep](#service-observation), the registration sweep, and the [console tests](../tests/unit/runtime_console_process.cpp) `checkNoDescriptorBudget`, `checkCaptureExhaustion`, `checkRegistrationRetry` and `checkCaptureCleanup` |
+| Fallible inspection | `fstat` of each duplicate, which fails on Darwin for a semaphore descriptor | `checkNativeCaptureFailure`, at the capture and at registration, on Darwin only |
+| Fallible inspection, not inducible | `F_GETFL` of each duplicate, owned by the same local descriptor as `fstat` | Not exercised. No supported descriptor passes `fstat` and fails it. |
+| Infallible in the admitted domain | Process-token issuance, below 2^63 | None needed |
+| Bookkeeping | Every other ordinal: record capacity, staging, vectors and maps | Counted sweeps |
+| Borrowed | Host descriptors 0 to 2, artifact templates and host-lent rows | The runtime never releases them |
+| At run time | The Darwin `kqueue` that inspects pipe space | `checkPipeInspectionBudget` in the [write tests](../tests/unit/runtime_write.cpp) |
+| Outside MEM.2a | Host VM `mmap` | MEM.2b |
+
+**Sweeps.** Each sweep runs one discarded warm-up, which initializes function-local statics, then an uninjected reference call that counts N ordinals and classifies them. The reference must itself succeed by the transaction's independent check, so a failing reference cannot qualify a retry that fails the same way. For each k from 1 to N, a fresh equivalent occurrence runs the transaction with ordinal k failing. The sweep requires:
+
+- that the failure was reached;
+- the documented failure result. Where the reference call publishes nothing, the failure leaves the reference result itself, which is the [precedence rule](#validation-precedence);
+- the state after the failure equal to the state before the call plus exactly the effects its documented result intends. Model-domain transactions compare every record and tracked byte with the reference model. Registration and service transactions compare the [complete observable state](#service-observation);
+- no native acquisition of the attempt, block or descriptor, still live when the call returns;
+- a retry that reaches the reference call's result and state;
+- no live allocation after the occurrence closes.
+
+Ordinal N + 1 must succeed without being reached, and its state must equal the reference's. A sweep with N = 0 fails unless the transaction is declared infallible after admission, and an infallible one must have N = 0. Total live blocks are not compared immediately after a failure, because a failed preparation can keep spare capacity. The inventory gives N for each transaction.
+
+##### Service observation
+
+A service or registration sweep captures the whole state that a managed occurrence exposes to the transaction. Capture reads the runtime's records and predicts nothing. [State capture](../tests/unit/runtime_service_state.h)
+
+- every address-space record: allocations, backings and their claims, views, page-state runs, realized and omitted ranges, and the account;
+- the bytes of every backing. They hold guest outputs and sources, CRT `FILE` records and buffers, the `errno` cell, process parameters and the stack;
+- the stack marks, the CRT heap's usage, placement hint and blocks, the critical-section records, CRT `errno` and the thread's last error;
+- the state no swept service changes: the invocation chain, the exception filter, the math error handler, dynamic TLS, termination handlers, the application type and the stream abort mode;
+- the bytes that the captured standard handles wrote to their sink.
+
+Before each call, outside the counted window, the last error, `errno`, the fault record and each host output hold distinct sentinels. The fixture's data section holds a position-dependent pattern, so an output written early, or a copy from the wrong source, differs from the pristine bytes.
+
+**Independent success.** Each service has a check that builds the expected state from the state before the call and the call's declared effects, then requires the state after the call to equal it. A guest write realizes each page it touches in an image view. A new allocation must have the declared kind, the base that first fit gives from the documented hint, a newer identity, one backing and one view covering it, one committed run, and a charge of its size.
+
+| Service | Declared success effects | Ordinary failure | Internal failure |
+| --- | --- | --- | --- |
+| CRT stream buffer: the first 16-byte `fwrite` to stdout | A 4 KiB unclaimed CRT stream allocation with a read-only view, first fit from 64 KiB. Its first 16 bytes hold the source. The stdout `FILE` record's `_ptr`, `_cnt`, `_base`, `_bufsiz` and the `_IOMYBUF` flag. Nothing reaches the descriptor. | None | The element count keeps its sentinel |
+| `__getmainargs` | A claimed read-write heap block, first fit from the heap hint, holding argv[0], argv[1], a null and both strings. argc 2, argv and the `__initenv` table at the outputs. Heap usage grows by the size and 256, and the hint moves to the block's aligned end. Result 0. | Result -1, with `errno` 12 in the CRT state and its guest cell | The result keeps its sentinel |
+| `GetStartupInfoA` and `GetStartupInfoW` | `cb` 104. Shell, desktop and title pointers that reach "", `winsta0\default` and the executable path in the view's encoding. A zero window and reserved field. Three `INVALID_HANDLE_VALUE` handles for the ANSI view. The holes at offsets 4 and 68, and the wide view's handles, keep their bytes. | None | Nothing changes |
+| `InitializeCriticalSection` | 40 zero bytes and a record with no owner and depth 0 | None | Nothing changes |
+| `DeleteCriticalSection` | The record is removed and no byte changes | None | Infallible |
+| Checked `memcpy` into a pristine page | The destination holds the source pattern, and the result is the destination | None | The result keeps its sentinel |
+| Checked read | The value is the template pattern, and nothing changes | None | Infallible |
+
+**Comparison across occurrences.** A failure is compared with the state before it in the same occurrence, without normalization. Its intended effects then return to their sentinels, the state must equal the state before the call, and the retry runs in the same occurrence. The retry and each unreached ordinal are compared with the reference occurrence after two normalizations. The CRT stream-record lane, which the process token selects, is made relative to its base, together with the `FILE` pointers into it. The thread's invocation tokens are cleared. Nothing else differs between equivalent occurrences.
+
+**Registration.** The reference registration is checked independently: its image allocation's records equal the model's publication of the same descriptor, one parameters, one stream and one import allocation exist, and the account equals the committed run bytes. Each retried or repeated registration reaches the reference state. A reached registration failure publishes nothing at the handle. The handle stays `CREATED`, refuses to run and leaves the result untouched. Every block the attempt recorded is released, and the open descriptors equal those before the attempt, again after the run and after destruction.
+
+**Descriptor sweep.** Registration duplicates stdin, stdout and stderr in that order. The sweep opens `/dev/null` for any closed standard handle, then lowers the descriptor soft limit so that exactly zero, one or two duplicates succeed, and probes that they do. Registration then fails at that position with the earlier duplicates held. It must report `FORGE_RT_RESOURCE_EXHAUSTED` and leave the open descriptors and live blocks as `forge_rt_process_create` left them. The handle stays `CREATED` and refuses to run. The retry captures all three, runs and retires them, and destruction returns the live blocks to the baseline. With three descriptors, registration succeeds. The console tests reach position 1, or position 2 with stdin closed, through the lowest free descriptor. `checkCaptureCleanup` rejects its row while binding regions, before any capture.
+
+**Services without their own sweep.** `calloc` shares `malloc`'s allocation path. `puts` and `vfprintf` share the stream buffer's preparation. `EnterCriticalSection` and `LeaveCriticalSection` share deletion's record update and allocate nothing. Existing tests cover their semantics. `VirtualQuery`, `VirtualProtect`, checked writes, scalar resolution and heap free are swept in the model's domain. The runtime has no `realloc`.
+
+##### Reference model and traces
+
+The [reference model](../tests/support/memory_model.h) is deliberately simple. It keeps lists of allocations, backings and views, per-byte commitment and permissions, per-backing realized bitmaps and per-allocation omitted pages, and it scans them linearly. It derives initial page state from the documented table, places heap blocks first-fit and computes its account by summing. It shares only public constants, ABI descriptor types and the trace operations with the runtime. It shares no index, run, view-resolution, realization, transaction or accounting code.
+
+- Runtime records are read through `AddressSpace` accessors and normalized to semantics: per-allocation runs, per-backing realized ranges, omitted pages, tracked contents and the account. Identities compare exactly. Only native pointers and the token-dependent CRT stream lane are normalized.
+- **Domain.** Each allocation is at most 1 MiB. Parameters, CRT streams and the imported-function range enter the model as observed records after registration, because Win32 and CRT policy place them. The model charges them itself. It models `VirtualQuery` and `VirtualProtect` results only where the Windows rule is unambiguous in its domain: it treats a region that ends at an `Unknown` page as unsupported, and it admits an unlent probe point only beyond the 48 result bytes. A v7 trace whose header padding is reserved declares the section alignment that registration checks.
+- **Precedence rule.** When an injected failure is reached, the expected outcome is the documented failure only if the model's prediction publishes a record or changes tracked contents. Otherwise the prediction stands.
+- **Outcomes.** The replay reads each result in full. A scalar resolution is a pointer only with the execution result still pending, and the pointer must be the canonical byte. Otherwise it is a fault, unsupported or exhausted, by the complete diagnostic. A fault carries its address, the access the operation implies, and its reason. A described `VirtualQuery` returns exactly 48 and writes the model's 48 bytes. `VirtualProtect` is changed only for result 1 and failed only for result 0. Every other combination, and any change to the fault, host outputs, last error or `errno` that the result does not document, is a contract violation, reported with the operation. The [testing guide](testing.md#guest-memory-qualification) states the rules.
+
+**Traces.** The `forge-memory-trace 1` format declares images and their rows, then operations with expected outcomes and symbolic addresses, so a trace means the same at every base. Every trace replays at four bases: the lowest Windows user address, `0x140000000`, a high base that is not 64 KiB aligned, and the window that ends at the highest user address. After every operation the replay compares the outcome and every record with the model. The [testing guide](testing.md#guest-memory-qualification) describes the format and reproduction.
+
+| Trace | Covers |
+| --- | --- |
+| `realization` | Writes realize each touched page of every view they cross. Reads realize nothing. |
+| `reserved-and-committed` | Reserved header padding, committed sections and holes |
+| `aliases` | Several backings in one allocation, and partial and noncongruent aliases |
+| `protection` | Assignment, splitting and merging, the lost output, and rejections |
+| `omitted-pages` | Probes into pages without rows, and unsupported probe points |
+| `heap-reuse` | First-fit reuse of freed addresses without reused identities, and invalid frees |
+| `failed-publication` | An injected failure in each operation kind, then its retry |
+| `identity-exhaustion` | Refusal when no allocation or backing identity remains |
+| `commit-ceiling` | Charges, refusals at the ceiling and releases |
+| `precedence` | Exit evidence 9 through the model |
+| `scalar-diagnostics` | Each resolution outcome: unmapped and permission faults for each access, spanning resolutions, exhaustion and its retry, read and write faults on one byte, described queries, and changed, failed and unsupported protection |
+
+**Properties.** A recorded list of 96 seeds drives a splitmix64 generator. Each seed yields an image and a sequence of 20 to 49 operations, which replays at the four bases, so each run makes 384 replays. The generator biases addresses toward page, section and row boundaries, rows and heap blocks, and it mixes valid and invalid operations, injected failures, ceiling changes and identity limits. On a mismatch it shrinks by delta debugging over operations, then over rows, then by halving sizes, and prints the seed and the minimized trace. `FORGE_MEMORY_PROPERTY_SEED` replays one seed. Minimized failures are kept under [`regressions`](../tests/unit/memory_traces/regressions/) and replayed with the corpus. Development found two model-domain errors this way, the probe-point and `Unknown` region rules above, and no runtime defect. Named corpus traces preserve both. Each run prints how many times each operation reached each outcome class, so a generator change that stops reaching a class is visible.
+
+##### Clean reuse and retirement
+
+- Three occurrences of one artifact run in turn. Each starts with the reference records and identities from one, no realization or protection change carried over, and a fresh stack whose marks are uninitialized except for the return slot, which holds the return marker. Before it ends, each writes an image page, allocates a heap block, protects a page, and dirties stack bytes and marks.
+- Every registration failure is followed by a retry, or by retirement of the failed occurrence alone. Both leave no live allocation.
+- Heap traces free and reuse the same VAs. The reused allocation receives a new identity, the initial run state and no realization.
+- Retirement and managed process destruction make no allocation, and the account returns to zero.
+
+##### Negative controls
+
+Each defect was planted in the runtime, detected, then removed. None is in the published history.
+
+| Planted defect | Detected by |
+| --- | --- |
+| Partial publication: `admit` claims the writable backing before preparing capacity | The host registration sweep, at the check that records, claim and invocation are unchanged after a failure, and the [admission test's](../tests/unit/runtime_process_admission.cpp) claim check |
+| A recycled identity: removal returns the last allocation identity | The `commit-ceiling` trace at base `0x10000`, where the model expects allocation 5 and the runtime publishes allocation 4, and the [address-space identity test](../tests/unit/runtime_address_space.cpp) |
+| Stale state after reuse: removal keeps the removed allocation's runs | The heap-free sweep, where the runtime keeps a run of a freed block, and the [heap reuse test](../tests/unit/runtime_memory.cpp) |
+| An accounting error: removal skips the account decrement | The heap-free sweep, where the account differs by the freed block's 16 bytes, and the [commitment test](../tests/unit/runtime_commitment.cpp) |
+| A precedence error: `VirtualQuery` stages the probe before deciding the description | The `precedence` trace, where the model reports unsupported and the runtime exhausted, and the admission precedence test |
+
+MEM.2a.4a planted seven more against the strengthened checks, and against the checks at `b25805a`. The earlier checks missed every one, except that the console test `checkCaptureExhaustion` also detects the leaked duplicate.
+
+| Planted defect | Detected by |
+| --- | --- |
+| A premature write: `InitializeCriticalSection` publishes its 40 bytes before preparing them | The `InitializeCriticalSection` sweep at ordinal 1, after the failure: the pattern byte at the section's address reads zero |
+| An incomplete retry: after a failure, `GetStartupInfoA` reports success without publishing its third output range | The `GetStartupInfoA` sweep at ordinal 1, after the retry: offset 72 of the output keeps the data pattern where the reference wrote zero |
+| Scalar exhaustion reported as unsupported | The `failed-publication` and `scalar-diagnostics` traces at their injected resolution: the model expects exhausted and the runtime reports unsupported. Also the scalar write-resolution sweep. |
+| `VirtualQuery` returns length 40 | The `VirtualQuery` sweep's reference call, and each trace with a described query: the contract check reports length 40 |
+| A write fault reports read access | The first write fault of six traces, the first in `aliases`: a fault with access r where the model expects w |
+| An unsupported `VirtualProtect` stores result 0 | The `precedence`, `protection` and `scalar-diagnostics` traces at their first unsupported protection: a host output changed under a non-OK status |
+| A leaked duplicate: capture keeps the stdin duplicate when a later duplicate is exhausted | The descriptor sweep, where the open descriptors differ after the failure, and `checkCaptureExhaustion` |
+
+##### Exit evidence
+
+1. **Counted sweeps.** Every transaction in the inventory is swept over every ordinal, native acquisitions included, as [above](#failure-injection-and-native-acquisitions). Model-domain transactions compare with the reference model. Registration and service transactions compare the [complete observable state](#service-observation) with the state before the call plus the failure's intended effects, and each retry with a reference that an independent check establishes, because their Windows-policy placement is outside the model's domain. Each retry succeeds, and each occurrence closes with no live allocation. Standard-handle capture fails at every position and releases every descriptor. Native memory acquisitions are owner allocations until MEM.2b introduces the host backend.
+2. **Vacuous sweeps fail.** N = 0 fails unless the transaction is declared infallible, and N + 1 must succeed unreached.
+3. **Planted defects** are detected: see [negative controls](#negative-controls).
+4. **Independence.** The model shares no index, run, resolution, realization, transaction or accounting code.
+5. **Traces and properties.** Eleven versioned traces and 96 seeded sequences replay at four bases, and a failing sequence shrinks to a trace that can be kept. Every outcome is read in full, with the fault's access and the documented last error and `errno`.
+6. **Accounting.** The account returns to zero at retirement. A failed transaction charges nothing, which every sweep checks through the account. A test ceiling below the charge refuses in validation with nothing changed. The enforced input limits bound every charge of a v6 image with sections, or of any v7 or v8 image, below the ceiling.
+7. **Clean reuse.** A reused allocation or page inherits no realization, origin or protected-return state.
+8. **Sanitizers.** The completion report lists the components both instrumented and exercised.
+9. **Validation precedence.** The `9f19919` results hold under allocation failure: see [validation precedence](#validation-precedence).
+
+**Limits.** Native-acquisition injection fails owner allocations, not host VM calls. The model covers the memory core's domain. It does not classify `VirtualQuery` and `VirtualProtect` results beyond its stated rules, which the existing tests and Windows evidence classify. No reserve, commit, decommit or release operation exists, so the account changes only at publication, removal and retirement.
+
 ### What MEM.2b starts from
 
-After MEM.2a.4, MEM.2b has authoritative identities, backing objects and views, page-state runs, qualified transactions and a reference model. It adds, in its own staged tasks:
+After MEM.2a.4, MEM.2b has authoritative identities, backing objects and views, page-state runs, a commitment account with a named ceiling, qualified transactions, shared allocation injection, a reference model and versioned traces. It adds, in its own staged tasks:
 
-- the first sparse reservation, and with it the host backend's `mmap` and `munmap` (D-P6);
-- reserve, commit, decommit and release in core, with retained backing, explicit zeroing and the needs-clear record (D-P7);
+- the first sparse reservation, and with it the host backend's `mmap` and `munmap` (D-P6), and a test seam at that backend for native-acquisition injection;
+- reserve, commit, decommit and release in core, with retained backing, explicit zeroing and the needs-clear record (D-P7). Commit and decommit charge and release the [commitment account](#commitment-account), and retained backing gets its own account;
+- those operations in the reference model and the trace format, so that the counted sweeps and traces cover them;
 - the [bounded refusal](#commit-during-outstanding-ownership) for a commit during outstanding ownership;
 - the general checked access path, crossing scalar loads and [fault attribution](#fault-attribution-in-mem2b);
 - scoped borrows and service summaries;

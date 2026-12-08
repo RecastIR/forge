@@ -3,6 +3,7 @@ add_library(forge_runtime STATIC
   src/core/address_space.cpp
   src/core/registration.cpp
   src/core/guest_memory.cpp
+  src/core/realization_replay.cpp
   src/core/page_protection.cpp
   src/core/image_query.cpp
   src/compat/win32/critical_section.cpp

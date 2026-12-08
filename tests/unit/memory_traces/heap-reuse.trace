@@ -1,0 +1,26 @@
+forge-memory-trace 1
+name heap-reuse
+# Heap blocks are placed first-fit from the hint, released by free, and their addresses reused
+# without reusing identities. Invalid frees change nothing.
+image 6 0x3000
+section 0x1000 0x2000 rw
+template 0x1000 writable fill 0x00
+row 0x1000 0x1000 0 0 rw
+malloc a 32 -> ok
+malloc b 0 -> ok
+malloc c 0x1000 -> ok
+write a+0x1f 11 -> ok
+write a+0x20 11
+free b -> ok
+free b -> invalid
+free c+8 -> invalid
+free 0 -> ok
+malloc d 1 -> ok
+read d 1 -> ok
+free a -> ok
+malloc e 32 -> ok
+read e 32 -> ok
+free e -> ok
+free d -> ok
+free c -> ok
+read c 1

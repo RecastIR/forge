@@ -6,6 +6,7 @@
 #include <bit>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <optional>
 #include <span>
 #include <vector>
@@ -284,16 +285,11 @@ namespace forge::runtime {
         // Staging allocates. It precedes every observable effect of the operation.
         void append(const StagedRealization &other);
         bool covers(BackingId id, PageInterval bytes) const noexcept;
-        // The first staged byte of this backing range, if any.
-        std::optional<uint64_t> firstRealized(BackingId id, PageInterval bytes) const noexcept;
-        // The first staged omitted page in this range of the allocation, if any.
-        std::optional<uint64_t> firstOmitted(AllocationId id, PageInterval pages) const noexcept;
-        // The last byte of the staged range of this backing that overlaps bytes and ends last.
-        std::optional<uint64_t> realizedReach(BackingId id, PageInterval bytes) const noexcept;
-        // The last VA of the staged omitted range of this allocation that overlaps pages and ends
-        // last.
-        std::optional<uint64_t> omittedReach(AllocationId id, PageInterval pages) const noexcept;
     };
+
+    // The backing-relative bytes that this view places on the guest pages that bytes touch: what
+    // a write or probe of those bytes, which lie in the view, realizes through it.
+    PageInterval realizedPlacement(const View &view, PageInterval bytes) noexcept;
 
     // Stack publication requires a descriptor that passes this check.
     bool validStack(const forge_rt_stack &stack) noexcept;
@@ -375,6 +371,20 @@ namespace forge::runtime {
         // The live allocation that this descriptor published, or null. A mutation invalidates it.
         const Allocation *find(const forge_rt_image &image) const noexcept;
 
+        // The commitment account: the committed guest bytes of every live allocation, which is
+        // the sum of the bytes of its committed runs. Reserved and unknown bytes, realization,
+        // views and backings never charge it.
+        uint64_t committed() const noexcept { return committedBytes; }
+
+        // The ceiling that publication enforces. The maximum leaves the account unenforced,
+        // although it never exceeds the representable range.
+        uint64_t commitLimit() const noexcept { return ceiling; }
+
+        // Whether committing this many further bytes keeps the account within the ceiling.
+        bool admitsCommitment(uint64_t bytes) const noexcept;
+        // Set the ceiling of an address space that holds no allocation.
+        void setCommitLimit(uint64_t limit) noexcept;
+
         // Select a vacant, aligned range at or above the hint. Zero denotes exhaustion.
         uint64_t findVacant(uint64_t size, uint64_t alignment,
                             uint64_t hint = 65536) const noexcept;
@@ -385,7 +395,8 @@ namespace forge::runtime {
         // Publish the image unless this descriptor is already attached. A repeated registration
         // keeps the recorded identities and classification. A failure, including an exception
         // from capacity preparation, leaves the records, the identities and every claim as they
-        // were. Nothing can fail once the image's writable backing has been claimed.
+        // were. A publication whose committed bytes the ceiling cannot admit is refused before
+        // any preparation. Nothing can fail once the image's writable backing has been claimed.
         forge_rt_status publish(const ImagePublication &image);
         // Also publish the active stack. Both allocations are prepared before either appears.
         forge_rt_status publish(const ImagePublication &image, const StackPublication &stack);
@@ -400,8 +411,8 @@ namespace forge::runtime {
         void retire() noexcept;
 
       private:
-        // Defined once, in tests/support/address_space_test_access.h, for identity exhaustion and
-        // the run capacity that failure injection depends on.
+        // Defined once, in tests/support/address_space_test_access.h, for identity exhaustion,
+        // test ceilings and the run capacity that failure injection depends on.
         friend struct AddressSpaceTestAccess;
 
         forge_rt_status admit(const ImagePublication &image, const StackPublication *stack);
@@ -422,5 +433,7 @@ namespace forge::runtime {
         std::vector<OmittedRealization> omitted;
         uint64_t lastIdentity = 0;
         uint64_t lastBacking = 0;
+        uint64_t committedBytes = 0;
+        uint64_t ceiling = std::numeric_limits<uint64_t>::max();
     };
 } // namespace forge::runtime

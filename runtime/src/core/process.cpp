@@ -379,10 +379,18 @@ namespace forge::runtime {
                                          AllocationOwner::Occurrence, ReleaseRule::Retirement});
     }
 
-    void ProcessImage::reservePrimaryStackSlot() {
-        // All persistent mappings are now registered. Admission inserts the active stack with
-        // its backing, view and page run, so prepare one of each.
+    forge_rt_status ProcessImage::reservePrimaryStackSlot() {
+        // All persistent mappings are now registered, and nothing else publishes before entry.
+        // The stack commits its whole extent, so registration refuses an occurrence whose entry
+        // the ceiling could not admit.
+        if (!instance.addressSpace.admitsCommitment(execution.stack.size)) {
+            return FORGE_RT_RESOURCE_EXHAUSTED;
+        }
+
+        // Admission inserts the active stack with its backing, view and page run, so prepare
+        // one of each.
         instance.addressSpace.prepareCapacity({1, 1, 1, 1});
+        return FORGE_RT_OK;
     }
 
     void ProcessImage::retire() noexcept {

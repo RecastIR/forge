@@ -13,6 +13,7 @@
 
 void testRuntimeMemory();
 void testRuntimeAddressSpace();
+void testRuntimeCommitment();
 void testRuntimeProcess();
 void testRuntimeConsoleProcess();
 void testRuntimeWrite();
@@ -210,6 +211,7 @@ int main() {
     bool passed = sleepContract(runtime);
     testRuntimeMemory();
     testRuntimeAddressSpace();
+    testRuntimeCommitment();
     testRuntimeProcess();
     testRuntimeConsoleProcess();
     testRuntimeWrite();

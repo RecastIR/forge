@@ -15,11 +15,12 @@ namespace forge::runtime {
     // The test-only copy of the image query, which counts private-stretch steps.
     std::optional<ImageRegion> forgeTestQueryImageRegion(const AddressSpace &space,
                                                          uint64_t address,
-                                                         const StagedRealization *probe);
+                                                         const PendingRealization *probe);
 } // namespace forge::runtime
 
 namespace {
     uint64_t privacySteps = 0;
+    uint64_t replaySteps = 0;
 
     using namespace forge::runtime;
     constexpr uint64_t page = guestPageSize;
@@ -248,12 +249,10 @@ namespace {
         REQUIRE(space.deniedAccess({base + 120, base + 140}, FORGE_RT_READ) == base + 132);
         REQUIRE(!space.deniedAccess({base + 100, base + 131}, FORGE_RT_WRITE));
 
-        const StagedRealization none;
-
         for (const auto address : {base + 100, base + 150, base + 4095}) {
             ProtectionUpdate update;
             const PageInterval pages{base, base + page - 1};
-            REQUIRE(queryProtection(space, address, pages, none, update) ==
+            REQUIRE(queryProtection(space, address, pages, nullptr, update) ==
                     ProtectionResult::Unsupported);
             REQUIRE(update.allocation == AllocationId{} && !queryImageRegion(space, address));
         }
@@ -380,19 +379,20 @@ namespace {
         REQUIRE(accessAt(space, base + page) == PageAccess::ImageCopy &&
                 sizeAt(space, base + page) == 4 * page);
 
-        // A probe reaches the materialized part of page 1, then page 2, which has no row.
-        StagedRealization probe;
-        space.stageRealization(viewAt(space, base + page + 0x100),
-                               {base + page + 0x100, base + page + 0x1ff}, probe);
-        const auto end =
-            probeOmittedImagePages(space, base + 2 * page, base + 2 * page + 8, &probe);
-        REQUIRE(end == base + 3 * page - 1 && probe.backing.size() == 1 &&
-                probe.omitted.size() == 1);
+        // A probe reaches the materialized part of page 1, then page 2, which has no row. Its
+        // unlent page start decides a stretch that ends before the next row.
+        REQUIRE(probeOmittedImagePages(space, base + 2 * page, base + 2 * page + 8) ==
+                base + 3 * page - 1);
+        const PendingRealization pending{{base + page + 0x100, base + 2 * page + 8},
+                                         PendingRealization::Mode::Probe};
 
-        // The staged probe is visible to the query that follows it, then published.
-        const auto staged = queryImageRegion(space, base + page, &probe);
+        // The pending probe is visible to the query that follows it, then staged and published.
+        const auto staged = queryImageRegion(space, base + page, &pending);
         REQUIRE(staged && staged->access == PageAccess::ReadWrite && staged->size == 2 * page);
         REQUIRE(accessAt(space, base + page) == PageAccess::ImageCopy);
+        StagedRealization probe;
+        pending.stage(space, probe);
+        REQUIRE(probe.backing.size() == 1 && probe.omitted.size() == 1);
         space.prepareRealization(probe.backing.size(), probe.omitted.size());
         space.publishRealization(probe);
         REQUIRE(accessAt(space, base + page) == PageAccess::ReadWrite &&
@@ -475,33 +475,30 @@ namespace {
         space.publishRealization(stage);
     }
 
-    // Stage realization of these guest bytes through the view that lends the first one.
-    void realizeGuest(AddressSpace &space, uint64_t first, uint64_t last,
-                      StagedRealization *pending = nullptr) {
+    // Realize these guest bytes through the view that lends the first one.
+    void realizeGuest(AddressSpace &space, uint64_t first, uint64_t last) {
         StagedRealization stage;
         space.stageRealization(viewAt(space, first), {first, last}, stage);
-
-        if (pending) {
-            pending->append(stage);
-        } else {
-            publishStage(space, stage);
-        }
+        publishStage(space, stage);
     }
 
     // The counted query. A step is one evaluation of the privacy of a page. A private stretch
     // takes one per realization record it crosses plus one that ends it, and the query adds
-    // the steps that describe a neighbouring run. None of that grows with the guest pages of
-    // a homogeneous stretch.
+    // the steps that describe a neighbouring run. A replay is one read of pending realization,
+    // which walks only the views and gaps of the pending bytes. None of that grows with the
+    // guest pages of a homogeneous stretch.
     struct Counted {
         std::optional<ImageRegion> region;
         uint64_t steps;
+        uint64_t replays;
     };
 
     Counted counted(const AddressSpace &space, uint64_t address,
-                    const StagedRealization *staged = nullptr) {
+                    const PendingRealization *pending = nullptr) {
         privacySteps = 0;
-        auto region = forgeTestQueryImageRegion(space, address, staged);
-        return {region, privacySteps};
+        replaySteps = 0;
+        auto region = forgeTestQueryImageRegion(space, address, pending);
+        return {region, privacySteps, replaySteps};
     }
 
     bool describes(const Counted &query, PageAccess access, uint64_t size) {
@@ -509,18 +506,22 @@ namespace {
     }
 
     // One metadata shape at a small and at a multi-gigabyte extent. Each scenario returns the
-    // steps of its private queries, which must be equal at both extents and stay small. A PE
-    // section size is 32 bits, so the large extent is 3.75 GiB, 983,040 pages.
+    // steps and replays of its private queries, which must be equal at both extents. Steps stay
+    // small. A PE section size is 32 bits, so the large extent is 3.75 GiB, 983,040 pages.
     constexpr uint64_t smallExtent = 32 * page, largeExtent = 0xf0000000;
     constexpr uint64_t stepBound = 3;
-    using Steps = std::vector<uint64_t>;
+    using Steps = std::vector<std::pair<uint64_t, uint64_t>>;
+
+    void record(Steps &steps, const Counted &query) {
+        steps.emplace_back(query.steps, query.replays);
+    }
 
     void checkScaling(Steps (*scenario)(uint64_t)) {
         static_assert(largeExtent <= UINT32_MAX && largeExtent % (2 * page) == 0);
         const auto small = scenario(smallExtent);
         const auto large = scenario(largeExtent);
         REQUIRE(!small.empty() && small == large);
-        REQUIRE(std::ranges::all_of(small, [](auto steps) { return steps <= stepBound; }));
+        REQUIRE(std::ranges::all_of(small, [](auto steps) { return steps.first <= stepBound; }));
     }
 
     // Every record a query could change. Queries and alias projections only observe.
@@ -577,14 +578,14 @@ namespace {
         REQUIRE(describes(counted(space, start), PageAccess::ImageCopy, 9 * page));
         const auto middle = counted(space, start + 9 * page);
         REQUIRE(describes(middle, PageAccess::ReadWrite, size - 19 * page));
-        steps.push_back(middle.steps);
+        record(steps, middle);
         REQUIRE(
             describes(counted(space, start + size - 10 * page), PageAccess::ImageCopy, 10 * page));
 
         // A query inside the stretch reports its remaining suffix.
         const auto interior = counted(space, start + (pages / 2) * page + 0x123);
         REQUIRE(describes(interior, PageAccess::ReadWrite, size - (pages / 2 + 10) * page));
-        steps.push_back(interior.steps);
+        record(steps, interior);
 
         // Completing the realization gives one homogeneous region of every page. Repeating
         // the query changes no record.
@@ -595,7 +596,7 @@ namespace {
         for (int repeat = 0; repeat < 3; ++repeat) {
             const auto whole = counted(space, start);
             REQUIRE(describes(whole, PageAccess::ReadWrite, size));
-            steps.push_back(whole.steps);
+            record(steps, whole);
         }
 
         REQUIRE(records(space) == settled);
@@ -607,15 +608,16 @@ namespace {
         space.assignPages(id, {readOnly, readOnly + page - 1}, committed(r));
         const auto before = counted(space, start);
         REQUIRE(describes(before, PageAccess::ReadWrite, (pages / 2) * page));
-        steps.push_back(before.steps);
+        record(steps, before);
         REQUIRE(describes(counted(space, readOnly), PageAccess::ReadOnly, page));
         const auto after = counted(space, readOnly + page);
         REQUIRE(describes(after, PageAccess::ReadWrite, size - (pages / 2 + 1) * page));
-        steps.push_back(after.steps);
+        record(steps, after);
         return steps;
     }
 
-    // A realized omitted interval needs no backing, no view and no page walk.
+    // A realized omitted interval needs no backing, no view and no page walk. No probe can
+    // stage it here, because a probe's first byte is lent, so it is published directly.
     Steps omittedStretch(uint64_t size) {
         constexpr uint64_t base = 0x300000000;
         Image image(base, page + size, {{page, static_cast<uint32_t>(size), rw}}, {}, {});
@@ -628,13 +630,13 @@ namespace {
 
         StagedRealization omitted;
         space.stageOmitted(space.allocations().front().id, {start, start + size - 1}, omitted);
-        const auto staged = counted(space, start, &omitted);
-        REQUIRE(describes(staged, PageAccess::ReadWrite, size));
-        steps.push_back(staged.steps);
         publishStage(space, omitted);
         const auto published = counted(space, start);
         REQUIRE(describes(published, PageAccess::ReadWrite, size));
-        steps.push_back(published.steps);
+        record(steps, published);
+        const auto suffix = counted(space, start + size / 2);
+        REQUIRE(describes(suffix, PageAccess::ReadWrite, size / 2));
+        record(steps, suffix);
         REQUIRE(space.views().empty() && space.backings().empty() &&
                 space.realizedRanges().empty());
         return steps;
@@ -657,27 +659,32 @@ namespace {
         REQUIRE(describes(prefix, PageAccess::ReadWrite, page));
         REQUIRE(describes(counted(space, tail), PageAccess::ImageCopy, size - page));
 
-        StagedRealization omitted;
-        space.stageOmitted(id, {tail, start + size - 1}, omitted);
+        // A probe from the lent page realizes the omitted tail. Pending, it is visible only to
+        // the queries that carry it.
+        const PendingRealization probe{{start, start + size - 1}, PendingRealization::Mode::Probe};
         const auto published = records(space);
 
         for (int repeat = 0; repeat < 2; ++repeat) {
-            const auto staged = counted(space, start, &omitted);
-            REQUIRE(describes(staged, PageAccess::ReadWrite, size));
-            steps.push_back(staged.steps);
+            const auto pending = counted(space, start, &probe);
+            REQUIRE(describes(pending, PageAccess::ReadWrite, size));
+            record(steps, pending);
         }
 
-        // The staged tail is visible only to the queries that carry it.
         REQUIRE(records(space) == published);
         REQUIRE(describes(counted(space, start), PageAccess::ReadWrite, page));
 
+        StagedRealization omitted;
+        probe.stage(space, omitted);
+        REQUIRE(omitted.backing.empty() && omitted.omitted.size() == 1 &&
+                omitted.omitted[0].allocation == id && omitted.omitted[0].first == tail &&
+                omitted.omitted[0].last == start + size - 1);
         publishStage(space, omitted);
         const auto whole = counted(space, start);
         REQUIRE(describes(whole, PageAccess::ReadWrite, size));
-        steps.push_back(whole.steps);
+        record(steps, whole);
         const auto suffix = counted(space, start + size / 2);
         REQUIRE(describes(suffix, PageAccess::ReadWrite, size / 2));
-        steps.push_back(suffix.steps);
+        record(steps, suffix);
         REQUIRE(space.views().size() == 1 && space.backings().size() == 1 &&
                 space.realizedRanges().size() == 1 && space.omittedRealizations().size() == 1);
         return steps;
@@ -720,11 +727,10 @@ namespace {
         const auto adjacent = counted(space, base + 2 * page);
         REQUIRE(describes(adjacent, PageAccess::ReadWrite, 4 * page) && adjacent.steps <= 4);
 
-        // A pristine page stops the stretch. A staged range that abuts a published one of the
-        // same backing extends it only while it is staged.
+        // A pristine page stops the stretch. A pending range that abuts a published one of the
+        // same backing extends it only while it is pending.
         REQUIRE(describes(counted(space, base + 6 * page), PageAccess::ImageCopy, 3 * page));
-        StagedRealization pending;
-        realizeGuest(space, base + 6 * page, base + 7 * page - 1, &pending);
+        const PendingRealization pending{{base + 6 * page, base + 7 * page - 1}};
         const auto joined = counted(space, base + 2 * page, &pending);
         REQUIRE(describes(joined, PageAccess::ReadWrite, 5 * page) && joined.steps <= 5);
         REQUIRE(
@@ -804,6 +810,8 @@ namespace {
 
 // Linked only to the instrumented copy of the image query.
 void forgeQueryPrivacyStep() noexcept { ++privacySteps; }
+
+void forgeQueryReplayStep() noexcept { ++replaySteps; }
 
 void testRuntimePageState() {
     checkInitialState();
