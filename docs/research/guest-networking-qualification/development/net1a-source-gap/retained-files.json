@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "scope": "Isolated source-admission reproduction, never authoritative capture qualification",
+  "files": {
+    "benign-extra.go.txt": {
+      "sha256": "c04682c6977aff595dacc842fc16a7e0cb28e15eea282e6264c24ee58eb04cb4",
+      "bytes": 327
+    },
+    "committed-executed.txt": {
+      "sha256": "ea97a42fe53a7572211ddc414b23fa9b338b6fa774905927e90f6b8e83948f80",
+      "bytes": 176
+    },
+    "committed-receipt.json": {
+      "sha256": "d013f565d957a90e5fcb779bb9b8a2367f49e764cb0ac8d838ab0bbc8a33a4f7",
+      "bytes": 416891
+    },
+    "isolated-producer.bundle": {
+      "sha256": "c0d50a5252625700061dce5220616f32c120854ada107cb8064e0ba257894b0e",
+      "bytes": 954
+    },
+    "reproduction.json": {
+      "sha256": "552edbf939aee2efd83adefcd85a95ce192425af4ef79315fc313e12afbdc2fb",
+      "bytes": 8087
+    },
+    "uncommitted-executed.txt": {
+      "sha256": "756b6124207f19be8f71215f0204fbe65b880b8c43ea989c7e9d80d5725e1d86",
+      "bytes": 113
+    },
+    "uncommitted-receipt.json": {
+      "sha256": "a0763563351e91a72e2ab9b3218098330c2300222b1270e6735e06bf14af65b9",
+      "bytes": 416899
+    }
+  }
+}

@@ -1,0 +1,10 @@
+package main
+
+import ("fmt"; "os")
+
+func init() {
+ if p := os.Getenv("NET1A_INVENTORY_MARKER"); p != "" {
+  f, err := os.OpenFile(p, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0600)
+  if err != nil { panic(err) }; if _, err = fmt.Fprintln(f, os.Args[0]); err != nil { panic(err) }; if err = f.Close(); err != nil { panic(err) }
+ }
+}

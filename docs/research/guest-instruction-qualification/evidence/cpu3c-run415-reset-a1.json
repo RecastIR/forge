@@ -1,0 +1,570 @@
+{
+  "schema": "forge-cpu3c-reference-reset-measurements-v1",
+  "captured_at": "2026-12-08T16:59:16.173510+00:00",
+  "baseline_revision": "969e0cd0d7c79149a04904da04ae337d6fc43312",
+  "sources_sha256": {
+    "tests/integration/test_unicorn_reference.py": "20c0b4090a952c23f0a6eec1164db985170eea1086c35670fc5bae3fd8fe9fcd",
+    "tests/integration/unicorn_reference.py": "31b2d224009dd40840d23cfda4c57f5e5373cc832d2c13e6e21390a27bd32845"
+  },
+  "python": "3.12.10",
+  "host": "macOS-26.7.2-arm64-arm-64bit",
+  "unicorn_package_version": "2.1.4",
+  "unicorn_core_version": [
+    2,
+    1,
+    33621247
+  ],
+  "cpu_model_policy": "Unicorn 2.1.4 x86-64 default; no explicit CPU model override",
+  "specimen_hex": "488b4424f848894c24f84889d34901cac3",
+  "inputs": [
+    [
+      1,
+      23115
+    ],
+    [
+      2,
+      23160
+    ],
+    [
+      3,
+      23145
+    ],
+    [
+      4,
+      23070
+    ],
+    [
+      5,
+      23055
+    ],
+    [
+      6,
+      23100
+    ],
+    [
+      7,
+      23085
+    ],
+    [
+      8,
+      23250
+    ],
+    [
+      9,
+      23235
+    ],
+    [
+      10,
+      23280
+    ],
+    [
+      11,
+      23265
+    ],
+    [
+      12,
+      23190
+    ],
+    [
+      13,
+      23175
+    ],
+    [
+      14,
+      23220
+    ],
+    [
+      15,
+      23205
+    ],
+    [
+      16,
+      23370
+    ],
+    [
+      17,
+      23419
+    ],
+    [
+      18,
+      23400
+    ],
+    [
+      19,
+      23321
+    ],
+    [
+      20,
+      23310
+    ],
+    [
+      21,
+      23359
+    ],
+    [
+      22,
+      23340
+    ],
+    [
+      23,
+      23517
+    ],
+    [
+      24,
+      23490
+    ],
+    [
+      25,
+      23539
+    ],
+    [
+      26,
+      23520
+    ],
+    [
+      27,
+      23441
+    ],
+    [
+      28,
+      23430
+    ],
+    [
+      29,
+      23479
+    ],
+    [
+      30,
+      23460
+    ],
+    [
+      31,
+      22613
+    ],
+    [
+      32,
+      22650
+    ],
+    [
+      33,
+      22635
+    ],
+    [
+      34,
+      22552
+    ],
+    [
+      35,
+      22537
+    ],
+    [
+      36,
+      22590
+    ],
+    [
+      37,
+      22575
+    ],
+    [
+      38,
+      22748
+    ],
+    [
+      39,
+      22733
+    ],
+    [
+      40,
+      22770
+    ],
+    [
+      41,
+      22755
+    ],
+    [
+      42,
+      22672
+    ],
+    [
+      43,
+      22657
+    ],
+    [
+      44,
+      22710
+    ],
+    [
+      45,
+      22695
+    ],
+    [
+      46,
+      22868
+    ],
+    [
+      47,
+      22853
+    ],
+    [
+      48,
+      22890
+    ],
+    [
+      49,
+      22811
+    ],
+    [
+      50,
+      22792
+    ],
+    [
+      51,
+      22841
+    ],
+    [
+      52,
+      22830
+    ],
+    [
+      53,
+      23007
+    ],
+    [
+      54,
+      22988
+    ],
+    [
+      55,
+      23037
+    ],
+    [
+      56,
+      23010
+    ],
+    [
+      57,
+      22931
+    ],
+    [
+      58,
+      22912
+    ],
+    [
+      59,
+      22961
+    ],
+    [
+      60,
+      22950
+    ],
+    [
+      61,
+      24151
+    ],
+    [
+      62,
+      24132
+    ],
+    [
+      63,
+      24181
+    ],
+    [
+      64,
+      24090
+    ],
+    [
+      65,
+      24075
+    ],
+    [
+      66,
+      24120
+    ],
+    [
+      67,
+      24105
+    ],
+    [
+      68,
+      24286
+    ],
+    [
+      69,
+      24271
+    ],
+    [
+      70,
+      24316
+    ],
+    [
+      71,
+      24301
+    ],
+    [
+      72,
+      24210
+    ],
+    [
+      73,
+      24195
+    ],
+    [
+      74,
+      24240
+    ],
+    [
+      75,
+      24225
+    ],
+    [
+      76,
+      24406
+    ],
+    [
+      77,
+      24391
+    ],
+    [
+      78,
+      24436
+    ],
+    [
+      79,
+      24421
+    ],
+    [
+      80,
+      24330
+    ],
+    [
+      81,
+      24379
+    ],
+    [
+      82,
+      24360
+    ],
+    [
+      83,
+      24537
+    ],
+    [
+      84,
+      24526
+    ],
+    [
+      85,
+      24575
+    ],
+    [
+      86,
+      24556
+    ],
+    [
+      87,
+      24477
+    ],
+    [
+      88,
+      24450
+    ],
+    [
+      89,
+      24499
+    ],
+    [
+      90,
+      24480
+    ],
+    [
+      91,
+      23633
+    ],
+    [
+      92,
+      23622
+    ],
+    [
+      93,
+      23671
+    ],
+    [
+      94,
+      23652
+    ],
+    [
+      95,
+      23573
+    ],
+    [
+      96,
+      23610
+    ]
+  ],
+  "samples": [
+    {
+      "strategy": "fresh-per-input",
+      "repetition": 1,
+      "inputs": 96,
+      "setup_seconds": 0.02555117500094184,
+      "reset_seconds": 0.0007747889995926016,
+      "execution_seconds": 0.010068159000297783,
+      "observation_seconds": 0.002079748000028303,
+      "total_seconds": 0.03854529200009438,
+      "mismatches": 0
+    },
+    {
+      "strategy": "fresh-per-input",
+      "repetition": 2,
+      "inputs": 96,
+      "setup_seconds": 0.030747290000817884,
+      "reset_seconds": 0.0009214209990204836,
+      "execution_seconds": 0.010991004999823417,
+      "observation_seconds": 0.0022481219995142965,
+      "total_seconds": 0.04506883400006245,
+      "mismatches": 0
+    },
+    {
+      "strategy": "fresh-per-input",
+      "repetition": 3,
+      "inputs": 96,
+      "setup_seconds": 0.03336045599962745,
+      "reset_seconds": 0.0007577880001008452,
+      "execution_seconds": 0.010019034999686482,
+      "observation_seconds": 0.0018987109989438977,
+      "total_seconds": 0.046189875000095526,
+      "mismatches": 0
+    },
+    {
+      "strategy": "fresh-per-batch-four-register-reset",
+      "repetition": 1,
+      "inputs": 96,
+      "setup_seconds": 0.0001381370005901772,
+      "reset_seconds": 0.0006407939996506684,
+      "execution_seconds": 0.006037120000655705,
+      "observation_seconds": 0.0013243330002978837,
+      "total_seconds": 0.008244542000056754,
+      "mismatches": 95
+    },
+    {
+      "strategy": "fresh-per-batch-four-register-reset",
+      "repetition": 2,
+      "inputs": 96,
+      "setup_seconds": 0.00023612400013917068,
+      "reset_seconds": 0.001109786999222706,
+      "execution_seconds": 0.014417955999761034,
+      "observation_seconds": 0.002541792000215537,
+      "total_seconds": 0.01851291700006641,
+      "mismatches": 95
+    },
+    {
+      "strategy": "fresh-per-batch-four-register-reset",
+      "repetition": 3,
+      "inputs": 96,
+      "setup_seconds": 0.0002880839994077178,
+      "reset_seconds": 0.0008767940004190677,
+      "execution_seconds": 0.01090774699969188,
+      "observation_seconds": 0.0028202940002302057,
+      "total_seconds": 0.01507554199997685,
+      "mismatches": 95
+    },
+    {
+      "strategy": "context-and-stack-reset",
+      "repetition": 1,
+      "inputs": 96,
+      "setup_seconds": 0.0003593720002754708,
+      "reset_seconds": 0.0010625809993598523,
+      "execution_seconds": 0.008838492000222686,
+      "observation_seconds": 0.0019406350002100226,
+      "total_seconds": 0.01239508300000125,
+      "mismatches": 0
+    },
+    {
+      "strategy": "context-and-stack-reset",
+      "repetition": 2,
+      "inputs": 96,
+      "setup_seconds": 0.0003165869999293136,
+      "reset_seconds": 0.002182122000590425,
+      "execution_seconds": 0.015042325999047534,
+      "observation_seconds": 0.0035586660002309145,
+      "total_seconds": 0.021447707999982413,
+      "mismatches": 0
+    },
+    {
+      "strategy": "context-and-stack-reset",
+      "repetition": 3,
+      "inputs": 96,
+      "setup_seconds": 0.0023886279996077064,
+      "reset_seconds": 0.002688041000510566,
+      "execution_seconds": 0.03135812299956342,
+      "observation_seconds": 0.0044490499996072685,
+      "total_seconds": 0.041312167000000954,
+      "mismatches": 0
+    },
+    {
+      "strategy": "explicit-gpr-flags-stack-reset",
+      "repetition": 1,
+      "inputs": 96,
+      "setup_seconds": 0.00037729300026967394,
+      "reset_seconds": 0.006021290000148838,
+      "execution_seconds": 0.011095412999452492,
+      "observation_seconds": 0.0026563380001789483,
+      "total_seconds": 0.020365167000022666,
+      "mismatches": 0
+    },
+    {
+      "strategy": "explicit-gpr-flags-stack-reset",
+      "repetition": 2,
+      "inputs": 96,
+      "setup_seconds": 0.00024475399970924627,
+      "reset_seconds": 0.005043283999839332,
+      "execution_seconds": 0.009478122999894367,
+      "observation_seconds": 0.0021973760003675125,
+      "total_seconds": 0.017176333999941562,
+      "mismatches": 0
+    },
+    {
+      "strategy": "explicit-gpr-flags-stack-reset",
+      "repetition": 3,
+      "inputs": 96,
+      "setup_seconds": 0.000359497999170344,
+      "reset_seconds": 0.004354711999212668,
+      "execution_seconds": 0.009730297000828614,
+      "observation_seconds": 0.002029040000365967,
+      "total_seconds": 0.016673875000037697,
+      "mismatches": 0
+    }
+  ],
+  "emulator_creation_samples": [
+    {
+      "inputs": 96,
+      "creation_seconds": 0.0009600860000773537
+    },
+    {
+      "inputs": 96,
+      "creation_seconds": 0.0004378370000495124
+    },
+    {
+      "inputs": 96,
+      "creation_seconds": 0.00047370999982376816
+    }
+  ],
+  "selected_helper_samples": [
+    {
+      "total_seconds": 0.1636230000000296,
+      "comparison_seconds": 2.7917000011257187e-05
+    },
+    {
+      "total_seconds": 0.04382187500004875,
+      "comparison_seconds": 1.6957999946498603e-05
+    },
+    {
+      "total_seconds": 0.04978770799993981,
+      "comparison_seconds": 1.9875000020874722e-05
+    }
+  ],
+  "selected_helper_median_seconds": 0.04978770799993981,
+  "limits": "100 instructions and 1000000 microseconds per input",
+  "interpretation": "Local reset control, not native target qualification or whole-ISA throughput."
+}

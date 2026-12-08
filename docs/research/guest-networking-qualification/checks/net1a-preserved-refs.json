@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "preserved-commit-ref-observations",
+  "records": [
+    {
+      "ref": "evidence/net1-initial-event-80e5945",
+      "url": "https://api.github.com/repos/RecastIR/forge/git/ref/heads/evidence/net1-initial-event-80e5945",
+      "response": {
+        "ref": "refs/heads/evidence/net1-initial-event-80e5945",
+        "node_id": "REF_kwDOVrRCpdoALnJlZnMvaGVhZHMvZXZpZGVuY2UvbmV0MS1pbml0aWFsLWV2ZW50LTgwZTU5NDU",
+        "url": "https://api.github.com/repos/RecastIR/forge/git/refs/heads/evidence/net1-initial-event-80e5945",
+        "object": {
+          "sha": "80e59457e542be6b2f7a288acb42a5525884e9b7",
+          "type": "commit",
+          "url": "https://api.github.com/repos/RecastIR/forge/git/commits/80e59457e542be6b2f7a288acb42a5525884e9b7"
+        }
+      }
+    },
+    {
+      "ref": "evidence/net1-second-event-5ad2a75",
+      "url": "https://api.github.com/repos/RecastIR/forge/git/ref/heads/evidence/net1-second-event-5ad2a75",
+      "response": {
+        "ref": "refs/heads/evidence/net1-second-event-5ad2a75",
+        "node_id": "REF_kwDOVrRCpdoALXJlZnMvaGVhZHMvZXZpZGVuY2UvbmV0MS1zZWNvbmQtZXZlbnQtNWFkMmE3NQ",
+        "url": "https://api.github.com/repos/RecastIR/forge/git/refs/heads/evidence/net1-second-event-5ad2a75",
+        "object": {
+          "sha": "5ad2a758d5b99a99ef97a0bc3099c1f06210d600",
+          "type": "commit",
+          "url": "https://api.github.com/repos/RecastIR/forge/git/commits/5ad2a758d5b99a99ef97a0bc3099c1f06210d600"
+        }
+      }
+    },
+    {
+      "ref": "evidence/net1-third-event-e647be1",
+      "url": "https://api.github.com/repos/RecastIR/forge/git/ref/heads/evidence/net1-third-event-e647be1",
+      "response": {
+        "ref": "refs/heads/evidence/net1-third-event-e647be1",
+        "node_id": "REF_kwDOVrRCpdoALHJlZnMvaGVhZHMvZXZpZGVuY2UvbmV0MS10aGlyZC1ldmVudC1lNjQ3YmUx",
+        "url": "https://api.github.com/repos/RecastIR/forge/git/refs/heads/evidence/net1-third-event-e647be1",
+        "object": {
+          "sha": "e647be18521fe1b70f71b3619fc9f5e550e9dec7",
+          "type": "commit",
+          "url": "https://api.github.com/repos/RecastIR/forge/git/commits/e647be18521fe1b70f71b3619fc9f5e550e9dec7"
+        }
+      }
+    },
+    {
+      "ref": "evidence/net1-qualified-publication",
+      "url": "https://api.github.com/repos/RecastIR/forge/git/ref/heads/evidence/net1-qualified-publication",
+      "response": {
+        "ref": "refs/heads/evidence/net1-qualified-publication",
+        "node_id": "REF_kwDOVrRCpdoALnJlZnMvaGVhZHMvZXZpZGVuY2UvbmV0MS1xdWFsaWZpZWQtcHVibGljYXRpb24",
+        "url": "https://api.github.com/repos/RecastIR/forge/git/refs/heads/evidence/net1-qualified-publication",
+        "object": {
+          "sha": "51441f27fefc1b92aca82694b93d811118979075",
+          "type": "commit",
+          "url": "https://api.github.com/repos/RecastIR/forge/git/commits/51441f27fefc1b92aca82694b93d811118979075"
+        }
+      }
+    },
+    {
+      "ref": "evidence/net1a-model-producer",
+      "url": "https://api.github.com/repos/RecastIR/forge/git/ref/heads/evidence/net1a-model-producer",
+      "response": {
+        "ref": "refs/heads/evidence/net1a-model-producer",
+        "node_id": "REF_kwDOVrRCpdoAKHJlZnMvaGVhZHMvZXZpZGVuY2UvbmV0MWEtbW9kZWwtcHJvZHVjZXI",
+        "url": "https://api.github.com/repos/RecastIR/forge/git/refs/heads/evidence/net1a-model-producer",
+        "object": {
+          "sha": "9b12d6a164404687d0150ed7fbbcfacb30792610",
+          "type": "commit",
+          "url": "https://api.github.com/repos/RecastIR/forge/git/commits/9b12d6a164404687d0150ed7fbbcfacb30792610"
+        }
+      }
+    },
+    {
+      "ref": "evidence/net1a-qualified-model",
+      "url": "https://api.github.com/repos/RecastIR/forge/git/ref/heads/evidence/net1a-qualified-model",
+      "response": {
+        "ref": "refs/heads/evidence/net1a-qualified-model",
+        "node_id": "REF_kwDOVrRCpdoAKXJlZnMvaGVhZHMvZXZpZGVuY2UvbmV0MWEtcXVhbGlmaWVkLW1vZGVs",
+        "url": "https://api.github.com/repos/RecastIR/forge/git/refs/heads/evidence/net1a-qualified-model",
+        "object": {
+          "sha": "b7dafb6b1232479bf12e2825f3f1fdcc8d13e80a",
+          "type": "commit",
+          "url": "https://api.github.com/repos/RecastIR/forge/git/commits/b7dafb6b1232479bf12e2825f3f1fdcc8d13e80a"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "repository-quality-outcomes",
+  "source_working_parent": "51441f27fefc1b92aca82694b93d811118979075",
+  "interpretation": "Observed outcomes collected before the intervening main merge; applicable runtime/quality sources did not change in f903bfa. Source-specific formatting is rerun after the final correction.",
+  "checks": [
+    {
+      "name": "runtime-only-build",
+      "argv": [
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/cmake",
+        "--build",
+        "build/tmp/net1-runtime",
+        "-j3"
+      ],
+      "cwd": "/workspace/scratch/9fbb274d3252/forge",
+      "exit": 0,
+      "result": "passed"
+    },
+    {
+      "name": "runtime-only-ctest",
+      "argv": [
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/ctest",
+        "--test-dir",
+        "build/tmp/net1-runtime",
+        "--output-on-failure"
+      ],
+      "cwd": "/workspace/scratch/9fbb274d3252/forge",
+      "exit": 0,
+      "tests_passed": 5,
+      "raw_log": "net1a-runtime-ctest.log"
+    },
+    {
+      "name": "runtime-only-format-check",
+      "argv": [
+        "env",
+        "PATH=/workspace/scratch/9fbb274d3252/net1-tools/clang_format/data/bin:$PATH",
+        "/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin/cmake",
+        "-DACTION=format-check",
+        "-DFORGE_RUNTIME_ONLY=ON",
+        "-P",
+        "cmake/quality.cmake"
+      ],
+      "cwd": "/workspace/scratch/9fbb274d3252/forge",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "result": "passed"
+    },
+    {
+      "name": "full-format-check",
+      "argv": [
+        "env",
+        "PATH=/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:/workspace/scratch/9fbb274d3252/net1-tools/clang_format/data/bin:$PATH",
+        "make",
+        "format-check"
+      ],
+      "cwd": "/workspace/scratch/9fbb274d3252/forge",
+      "exit": 2,
+      "combined_output": "CMake Error at cmake/llvm.cmake:65 (message):\n  Forge requires stable LLVM 23.x.  Set LLVM_DIR or LLVM_CONFIG to your LLVM\n  23 installation.\nCall Stack (most recent call first):\n  cmake/quality.cmake:5 (include)\n\n\nmake: *** [Makefile:15: format-check] Error 1\n",
+      "result": "unavailable: required LLVM23 installation"
+    },
+    {
+      "name": "full-lint",
+      "argv": [
+        "env",
+        "PATH=/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin:$PATH",
+        "make",
+        "lint"
+      ],
+      "cwd": "/workspace/scratch/9fbb274d3252/forge",
+      "exit": 2,
+      "combined_output": "Forge: Run make provision PRESET=lint BUILD_DIR=/workspace/scratch/9fbb274d3252/forge/build/lint first.\nmake: *** [Makefile:9: lint] Error 1\n",
+      "result": "unavailable: lint preset not provisioned"
+    }
+  ]
+}

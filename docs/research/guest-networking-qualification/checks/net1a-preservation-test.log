@@ -1,0 +1,5 @@
+=== RUN   TestNET1HistoricalEvidencePreserved
+    net1a_preservation_test.go:79: preserved 51 historical files and both original ledger/contract inventories
+--- PASS: TestNET1HistoricalEvidencePreserved (0.13s)
+PASS
+ok  	recastir.local/net1qualification	0.129s

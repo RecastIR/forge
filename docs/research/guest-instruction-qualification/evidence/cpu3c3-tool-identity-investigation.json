@@ -1,0 +1,240 @@
+{
+  "classification": "CPU.3c.3 tool-identity investigation; diagnostic research only, not prepared guest inputs or instruction-semantic qualification",
+  "reviewed_pr_head": "2e53ea617050cf922422372b8e369127352b8916",
+  "updated_main": "d506ded76d20c8575bbf78373a9eb147659e0770",
+  "integration_commit": "52c0496be060472d6a319441e162e6340c15a2ad",
+  "original_hosted_failure": {
+    "run_id": 48134913060,
+    "run_number": 440,
+    "attempt": 1,
+    "job_id": 147723436699,
+    "job": "macos-dev",
+    "url": "https://github.com/RecastIR/forge/actions/runs/48134913060/job/147723436699",
+    "tested_merge_revision": "2fca5c243bc34e7be86a17219a1840cbc4f9afe5",
+    "platform": {
+      "system": "Darwin",
+      "architecture": "arm64",
+      "os": "26.7.2",
+      "runner_label": "macos-26",
+      "image_version": "20261130.0538.1"
+    },
+    "preparation_command": "python3 -B docs/research/guest-instruction-qualification/pilot.py independent --mode prepare --expected-revision \"$GITHUB_SHA\" --llvm-bin \"$(\"$LLVM_CONFIG\" --bindir)\" --output \"$RUNNER_TEMP/cpu3c-inputs\"",
+    "preparation_exit_code": 1,
+    "reported_status": "failed",
+    "reported_failure": "v3 applicability: lld-link version requires 23.1.5",
+    "tool_path_observed_by_cmake": "/Users/runner/work/_temp/forge-llvm/bin/lld-link",
+    "version_query_argv_from_reviewed_source": [
+      "/Users/runner/work/_temp/forge-llvm/bin/lld-link",
+      "--version"
+    ],
+    "raw_version_query": null,
+    "original_failed_preparation_receipt": null,
+    "actual_hosted_executable_sha256": null,
+    "limitation": "The existing native diagnostic upload completed before CPU preparation. The success-only validated-input upload was skipped. Neither original failed receipt nor raw lld-link query output/content hash is recoverable from the published artifacts. No substitute receipt or stdout was constructed.",
+    "validation_path_inference": "The reported version-requires error occurs after the reviewed owner checks a completed query, exit 0, absolute lld-link --version argv and empty stderr. This is a source-path inference, not retained raw query evidence.",
+    "raw_log_sha256": "cb12e3614207d20c3b9b958c8d5d8826bb8e41f64b4fa61244bb6f1d422ed622",
+    "raw_log_bytes": 203364,
+    "selected_raw_log_lines": [
+      "2026-12-08T19:49:22.7015550Z HEAD is now at 2fca5c2 Merge 2e53ea617050cf922422372b8e369127352b8916 into f7d9e7ea27f207ab4211fbd38c323e2362dbf0e5",
+      "2026-12-08T19:49:55.6312420Z LLVM-23.1.5-macOS-ARM64.tar.zst: OK",
+      "2026-12-08T19:50:59.9602020Z --   lld-link: /Users/runner/work/_temp/forge-llvm/bin/lld-link",
+      "2026-12-08T20:00:17.5952940Z Artifact native-diagnostics-dev-a1.zip successfully finalized. Artifact ID 16208991709",
+      "2026-12-08T20:00:22.8696570Z {\"mode\": \"prepare\", \"status\": \"failed\", \"failure\": \"v3 applicability: lld-link version requires 23.1.5\", \"elapsed_seconds\": 4.780986625000082}"
+    ],
+    "diagnostic_artifact_id": 16208991709,
+    "diagnostic_archive_members": [
+      "dev/CMakeFiles/CMakeConfigureLog.yaml",
+      "dev/Testing/Temporary/LastTest.log",
+      "dev/Testing/Temporary/LastTestsFailed.log",
+      "dev/Testing/Temporary/reference-batches.log",
+      "dev/required-tests.xml"
+    ],
+    "unrelated_failure": "compilation_scalability_summary timed out after 30.03 seconds; BUILD timeout policy is unchanged"
+  },
+  "pinned_macos_distribution": {
+    "archive_url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-macOS-ARM64.tar.zst",
+    "release_asset_id": 705801926,
+    "inventory": {
+      "archive": "LLVM-23.1.5-macOS-ARM64.tar.zst",
+      "sha256": "503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b",
+      "size_bytes": 870686518,
+      "members": [
+        {
+          "member": "LLVM-23.1.5-macOS-ARM64/bin/llvm-config",
+          "size": 646992,
+          "type": "0",
+          "linkname": "",
+          "sha256": "73ec2189ce7b737638da6c05c0510aa686ea70c4638ef4eba02930b34f2b5c95"
+        },
+        {
+          "member": "LLVM-23.1.5-macOS-ARM64/bin/lld",
+          "size": 146162912,
+          "type": "0",
+          "linkname": "",
+          "sha256": "f5969770a63ce52e1626bdecb0bc24c14a862a698fa52e66e35754034aa7294a"
+        },
+        {
+          "member": "LLVM-23.1.5-macOS-ARM64/bin/llc",
+          "size": 135050640,
+          "type": "0",
+          "linkname": "",
+          "sha256": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411"
+        },
+        {
+          "member": "LLVM-23.1.5-macOS-ARM64/bin/llvm-mc",
+          "size": 46805376,
+          "type": "0",
+          "linkname": "",
+          "sha256": "bf2ceee542c55daac9531440d042e5e175c50497f4fad653984288f2dcb9fa2b"
+        },
+        {
+          "member": "LLVM-23.1.5-macOS-ARM64/bin/opt",
+          "size": 139442048,
+          "type": "0",
+          "linkname": "",
+          "sha256": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae"
+        },
+        {
+          "member": "LLVM-23.1.5-macOS-ARM64/bin/lld-link",
+          "size": 0,
+          "type": "2",
+          "linkname": "lld"
+        }
+      ]
+    },
+    "version_strings": [
+      {
+        "tool": "lld",
+        "sha256": "f5969770a63ce52e1626bdecb0bc24c14a862a698fa52e66e35754034aa7294a",
+        "strings": [
+          {
+            "offset": 118931962,
+            "text": "23.1.5",
+            "terminated_by": "NUL"
+          },
+          {
+            "offset": 118954556,
+            "text": "LLD 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)",
+            "terminated_by": "NUL"
+          },
+          {
+            "offset": 119577229,
+            "text": "LLVM version 23.1.5 (392dfff97d29b59d77e5cac6d4b6ef2585fe7117)",
+            "terminated_by": "NUL"
+          },
+          {
+            "offset": 119905825,
+            "text": "23.1.5",
+            "terminated_by": "NUL"
+          }
+        ]
+      },
+      {
+        "tool": "llvm-mc",
+        "sha256": "bf2ceee542c55daac9531440d042e5e175c50497f4fad653984288f2dcb9fa2b",
+        "strings": [
+          {
+            "offset": 44379079,
+            "text": "23.1.5",
+            "terminated_by": "NUL"
+          }
+        ]
+      },
+      {
+        "tool": "opt",
+        "sha256": "1781f7a04e80a160a0ec35ea056404dc19fa90d38d3ab715e9974bca29e0e6ae",
+        "strings": [
+          {
+            "offset": 114138747,
+            "text": "23.1.5",
+            "terminated_by": "NUL"
+          },
+          {
+            "offset": 114450033,
+            "text": "23.1.5",
+            "terminated_by": "NUL"
+          },
+          {
+            "offset": 115194055,
+            "text": "LLVM version 23.1.5 (392dfff97d29b59d77e5cac6d4b6ef2585fe7117)",
+            "terminated_by": "NUL"
+          }
+        ]
+      },
+      {
+        "tool": "llc",
+        "sha256": "4c8328f3f3f5dc0337c5672339706dbfa9b61393041ea3dd6e49a75326214411",
+        "strings": [
+          {
+            "offset": 111168937,
+            "text": "LLVM version 23.1.5 (392dfff97d29b59d77e5cac6d4b6ef2585fe7117)",
+            "terminated_by": "NUL"
+          },
+          {
+            "offset": 111594543,
+            "text": "23.1.5",
+            "terminated_by": "NUL"
+          },
+          {
+            "offset": 111750215,
+            "text": "23.1.5",
+            "terminated_by": "NUL"
+          }
+        ]
+      }
+    ],
+    "lld_link_relationship": "Archive member bin/lld-link is a relative symlink to bin/lld; executable bytes have SHA256 f5969770a63ce52e1626bdecb0bc24c14a862a698fa52e66e35754034aa7294a. The existing run415 input record retains this same lld-link digest.",
+    "embedded_lld_identity": "LLD 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)",
+    "legacy_parser_matches": [],
+    "basis": "Exact verified release archive bytes plus the matching release source establish the emitted LLD identity format. This string is not represented as recovered run440 stdout."
+  },
+  "upstream_release": {
+    "tag": "llvmorg-23.1.5",
+    "tag_object": "604d7ddfacefc074968a9ba0d88c667ab31b42bd",
+    "commit": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+    "sources": [
+      {
+        "repository": "llvm/llvm-project",
+        "revision": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+        "path": "lld/Common/Version.cpp",
+        "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/lld/Common/Version.cpp",
+        "sha256": "bc264e06ba52cbb587618fd77d04ab579614efdbc40ad394efecefaf87d593cd",
+        "git_blob_sha1": "59183c79f7a3c8345201edf8050912ac084fcb16"
+      },
+      {
+        "repository": "llvm/llvm-project",
+        "revision": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+        "path": "lld/COFF/Driver.cpp",
+        "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/lld/COFF/Driver.cpp",
+        "sha256": "cc71055f3be5ab066e45b30c89b342d44ef5dc1f96c48299c5b458e9cce20771",
+        "git_blob_sha1": "6583e43271ad6554e21fc6d31bfc5bc4619c45bc"
+      },
+      {
+        "repository": "llvm/llvm-project",
+        "revision": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+        "path": "llvm/lib/Support/CommandLine.cpp",
+        "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/llvm/lib/Support/CommandLine.cpp",
+        "sha256": "42fa0419766b833ba301ba3f8a6d6381c6322495b3dbc52654686e615a72852f",
+        "git_blob_sha1": "a9102fe30efe336db9808d44df8ffff9bbf19c7c"
+      }
+    ],
+    "printing_path": "lld/COFF/Driver.cpp handles --version by sending getLLDVersion() to Msg. lld/Common/Version.cpp constructs LLD <release> (<repository> <revision>). The version-only LLVM tools use the shared VersionPrinter in llvm/lib/Support/CommandLine.cpp."
+  },
+  "actual_query_record": "cpu3c3-tool-version-queries.json",
+  "actual_query_scope": "Four successful Linux x64 release-tool version queries corroborate the formats only. Four macOS ARM64 executable attempts on this Linux host are unavailable with OSError errno 8 and have no exit status/stdout/stderr. Linux distribution identity remains incompatible with the Darwin native profile.",
+  "retained_files": {
+    "cpu3c3-run440-native-diagnostics-dev-a1.zip": {
+      "bytes": 68361,
+      "sha256": "eada0ac5ba797e1e91f8df39c5579b66fdb8e5658eb22c13ae5be89f282ce7e9"
+    },
+    "cpu3c3-run440-dev-log.zip": {
+      "bytes": 38289,
+      "sha256": "ca3c0fbedfc0315ea2e34e69b37e032febaea27c5c9aff7ef2e4520bc0c9066c"
+    },
+    "cpu3c3-tool-version-queries.json": {
+      "bytes": 14120,
+      "sha256": "437d06f3b0699a7e62a678bb9a2a60d68f3958c39faca3e047597501e0f9371d"
+    }
+  },
+  "qualification_effect": "None. Fifteen claims, 96 obligations, seven active ordinary contracts, five architectural fixtures and 168 projections per configuration remain unchanged."
+}
