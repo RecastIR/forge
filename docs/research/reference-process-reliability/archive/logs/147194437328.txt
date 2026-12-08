@@ -1,0 +1,67 @@
+﻿2026-12-08T03:53:53.2635920Z Current runner version: '2.338.2'
+2026-12-08T03:53:53.2670890Z ##[group]Runner Image Provisioner
+2026-12-08T03:53:53.2672131Z Hosted Compute Agent
+2026-12-08T03:53:53.2673117Z Version: 20261111.635
+2026-12-08T03:53:53.2674091Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T03:53:53.2675318Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T03:53:53.2676436Z Worker ID: {6bf5d548-88b3-4bd9-a817-130184f35e23}
+2026-12-08T03:53:53.2677610Z Region: eastus
+2026-12-08T03:53:53.2678488Z Cloud: Azure
+2026-12-08T03:53:53.2680055Z ##[endgroup]
+2026-12-08T03:53:53.2682150Z ##[group]Operating System
+2026-12-08T03:53:53.2683139Z Microsoft Windows Server 2022
+2026-12-08T03:53:53.2684040Z 10.0.20348
+2026-12-08T03:53:53.2684821Z Datacenter
+2026-12-08T03:53:53.2685582Z ##[endgroup]
+2026-12-08T03:53:53.2686406Z ##[group]Runner Image
+2026-12-08T03:53:53.2687328Z Image: windows-2022
+2026-12-08T03:53:53.2688142Z Version: 20261129.381.1
+2026-12-08T03:53:53.2690381Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T03:53:53.2693103Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T03:53:53.2694746Z ##[endgroup]
+[forge-excerpt: 300 lines omitted]
+2026-12-08T03:54:11.5599707Z executable-import-tail.exe sha256=ef51d3ef913e1089f30a216c27fc4d4e54706d5de507f9a2784e244d049d2b73 args=() exit=42 stdout=5743 stderr=
+2026-12-08T03:54:11.5601557Z executable-import-tail-terminal.exe sha256=42e8512671013e9d24cb2735f8a415466d24385e1c5a835a5948bdb526062bf9 args=() exit=57 stdout=57 stderr=
+2026-12-08T03:54:11.5603449Z executable-import-tail-callback-exit.exe sha256=3d3df3cd7c57b37a4fbb3e0d5094cd74a0b6bdfca2e5718b466406db40da92b1 args=() exit=57 stdout=57 stderr=
+2026-12-08T03:54:11.7685602Z test_lifecycle (__main__.WindowsCriticalSection.test_lifecycle) ... ok
+2026-12-08T03:54:11.7686398Z 
+2026-12-08T03:54:11.7686787Z ----------------------------------------------------------------------
+2026-12-08T03:54:11.7687466Z Ran 1 test in 0.008s
+2026-12-08T03:54:11.7687788Z 
+2026-12-08T03:54:11.7687997Z OK
+2026-12-08T03:54:11.7708887Z critical-section.exe sha256=a8ed1b0b2053dc81850df81dd1633069f3af6e5bd15c3bcd90fac565a4636f65 args=() exit=42 stdout= stderr=
+2026-12-08T03:54:11.9924747Z test_lifecycle_and_abi (__main__.WindowsDynamicTLS.test_lifecycle_and_abi) ... ok
+2026-12-08T03:54:11.9925671Z 
+2026-12-08T03:54:11.9926050Z ----------------------------------------------------------------------
+2026-12-08T03:54:11.9926677Z Ran 1 test in 0.015s
+[forge-excerpt: 109 lines omitted]
+2026-12-08T03:54:16.6473204Z file-08 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+2026-12-08T03:54:16.6515627Z file-09 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+2026-12-08T03:54:16.6558065Z file-10 0x2a [(4095, 37, 91, 1, 1, 4095, 1, 10, 1, 0, 4096, 0), (0, 37, 91, 1, 1, 4095, 1, 10, 1, 0, 4096, 0)] 4099 bytes sha256=785522e5c3050e125056ac054fd627bba09a31655f4004382eed903078c72d55
+2026-12-08T03:54:36.6507901Z Traceback (most recent call last):
+2026-12-08T03:54:36.6509093Z   File "D:\a\forge\forge\tests\differential\reference\crt_streams.py", line 319, in <module>
+2026-12-08T03:54:36.6510355Z     observe(Path(sys.argv[1]), Path(sys.argv[2]), os.environ.get("FORGE_WINE"))
+2026-12-08T03:54:36.6553908Z   File "D:\a\forge\forge\tests\differential\reference\crt_streams.py", line 208, in observe
+[forge-excerpt: 3 lines omitted]
+2026-12-08T03:54:36.6598130Z     run = launch(pe, args, wine, stdout=output, stderr=errors)
+2026-12-08T03:54:36.6599169Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T03:54:36.6600386Z   File "D:\a\forge\forge\tests\differential\reference\crt_streams.py", line 65, in launch
+2026-12-08T03:54:36.6601843Z     return subprocess.run([pe, *args], stdin=stdin, timeout=20, **streams)
+2026-12-08T03:54:36.6602743Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T03:54:36.6603530Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 550, in run
+2026-12-08T03:54:36.6656068Z     stdout, stderr = process.communicate(input, timeout=timeout)
+2026-12-08T03:54:36.6656945Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T03:54:36.6657986Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 1228, in communicate
+2026-12-08T03:54:36.6711229Z     sts = self.wait(timeout=self._remaining_time(endtime))
+2026-12-08T03:54:36.6712154Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T03:54:36.6713132Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 1264, in wait
+2026-12-08T03:54:36.6716910Z     return self._wait(timeout=timeout)
+2026-12-08T03:54:36.6717576Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T03:54:36.6718560Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 1593, in _wait
+2026-12-08T03:54:36.6731099Z     raise TimeoutExpired(self.args, timeout)
+2026-12-08T03:54:36.6732420Z subprocess.TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-reference.exe'), '11']' timed out after 20.0 seconds
+2026-12-08T03:54:36.6866309Z ##[error]Process completed with exit code 1.
+2026-12-08T03:54:36.7093454Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T03:54:36.7093835Z with:
+2026-12-08T03:54:36.7094065Z   name: windows-crt-stream-observations-a2
+[forge-excerpt: 65 lines omitted]

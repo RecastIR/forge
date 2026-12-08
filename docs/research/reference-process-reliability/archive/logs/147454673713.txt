@@ -1,0 +1,46 @@
+﻿2026-12-08T12:27:29.9670694Z Current runner version: '2.338.2'
+2026-12-08T12:27:29.9701587Z ##[group]Runner Image Provisioner
+2026-12-08T12:27:29.9702557Z Hosted Compute Agent
+2026-12-08T12:27:29.9703143Z Version: 20261111.635
+2026-12-08T12:27:29.9703879Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T12:27:29.9704674Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T12:27:29.9705672Z Worker ID: {3ca41f09-91c1-4383-9f75-17c032ed9884}
+2026-12-08T12:27:29.9706435Z Region: us-east-1
+2026-12-08T12:27:29.9707000Z Cloud: AWS
+2026-12-08T12:27:29.9707576Z ##[endgroup]
+2026-12-08T12:27:29.9709269Z ##[group]Operating System
+2026-12-08T12:27:29.9709942Z Ubuntu
+2026-12-08T12:27:29.9710462Z 24.04.5
+2026-12-08T12:27:29.9710976Z LTS
+2026-12-08T12:27:29.9711566Z ##[endgroup]
+2026-12-08T12:27:29.9712324Z ##[group]Runner Image
+2026-12-08T12:27:29.9712961Z Image: ubuntu-24.04
+2026-12-08T12:27:29.9713513Z Version: 20261129.29.1
+2026-12-08T12:27:29.9714913Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-08T12:27:29.9716774Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-08T12:27:29.9717795Z ##[endgroup]
+[forge-excerpt: 1159 lines omitted]
+2026-12-08T12:28:10.1367479Z #7 9.680 Processing triggers for libc-bin (2.36-9+deb12u9) ...
+2026-12-08T12:28:15.2393377Z #7 DONE 14.9s
+2026-12-08T12:28:15.3526721Z 
+2026-12-08T12:28:15.3556619Z #8 [wine-runtime 2/2] RUN timeout 120 /usr/lib/wine/wine64 wineboot --init && timeout 120 /usr/lib/wine/wineserver64 -w     && mkdir -p "/home/runner/prefix/drive_c/work"
+2026-12-08T12:28:15.3563351Z #8 0.112 wine: created the configuration directory '/home/runner/prefix'
+2026-12-08T12:28:18.7478286Z #8 3.507 wine: failed to open L"C:\\windows\\syswow64\\rundll32.exe": c0000135
+2026-12-08T12:28:18.9500408Z #8 3.559 wine: configuration in L"/home/runner/prefix" has been updated.
+[forge-excerpt: 26 lines omitted]
+2026-12-08T12:28:27.4882394Z [36;1mwine_run() {[0m
+2026-12-08T12:28:27.4882764Z [36;1m  docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \[0m
+2026-12-08T12:28:27.4883227Z [36;1m    --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 \[0m
+2026-12-08T12:28:27.4883829Z [36;1m    -e FORGE_LIFECYCLE_EVIDENCE=/evidence/lifecycle -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA \[0m
+2026-12-08T12:28:27.4884327Z [36;1m    -v "$PWD/executables:/input:ro" -v "$PWD/tests/differential/reference:/suite:ro" \[0m
+2026-12-08T12:28:27.4884784Z [36;1m    -v "$harness:/harness:ro" -v "$PWD/evidence:/evidence" --entrypoint /bin/sh "$image" -ec '[0m
+2026-12-08T12:28:27.4885410Z [36;1m      /usr/lib/wine/wineserver64 -p[0m
+[forge-excerpt: 25 lines omitted]
+2026-12-08T12:28:27.4921543Z   CONTAINER: reused
+2026-12-08T12:28:27.4921788Z ##[endgroup]
+2026-12-08T12:38:28.6028320Z {"arm": "wine-isolated", "variant": "baseline-reused", "launches": 6900, "failures": 0, "unstable_labels": ["stream-24-file", "stream-24-pipe"]}
+2026-12-08T12:38:28.6490650Z ##[error]Process completed with exit code 1.
+2026-12-08T12:38:28.6670403Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T12:38:28.6670620Z with:
+2026-12-08T12:38:28.6670809Z   name: reliability-wine-isolated-baseline-reused-a1
+[forge-excerpt: 56 lines omitted]

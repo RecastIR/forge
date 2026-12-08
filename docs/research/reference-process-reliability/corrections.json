@@ -1,0 +1,190 @@
+{
+ "schema": "forge.reference-process-corrections.v1",
+ "corrected_revision": "6d2b4c88fd4857080256217d7574211b0eae44f3",
+ "policy": "Historical ledgers (incidents.json, reproductions.json, ci-scan.json, reproductions/) stay byte-unchanged; each correction quotes the original exactly. The narrative in the research document is corrected in place and links here.",
+ "corrections": [
+  {
+   "id": "C1",
+   "kind": "overstated",
+   "target": {
+    "path": "incidents.json",
+    "pointer": "/incidents/2/correction"
+   },
+   "original": "which places the stall inside process termination before msvcrt's detach flush",
+   "correction": "The missing detach-time tail is consistent with a stall during process termination, before msvcrt's detach flush. It does not locate the stall: the guest may also have stopped before reaching its exit path, and the record holds no thread state for this occurrence.",
+   "evidence": [
+    "archive/47980369285/16133421122/stream-observations/file-11.timeout.json"
+   ]
+  },
+  {
+   "id": "C2",
+   "kind": "overstated",
+   "target": {
+    "path": "../reference-process-reliability.md",
+    "section": "Status and scope"
+   },
+   "original": "The stall is indefinite, not a slow exit.",
+   "correction": "Each stalled guest persisted through the whole 30 s diagnostic window after its deadline and was then terminated by the observer. Whether it would have ended later is not established; the record shows persistence for at least 30 s, not permanence.",
+   "evidence": [
+    "reproductions/48059787128/reliability-windows-suite-1-a1/suite-3/lifecycle/critical-section-7408-1796732935099380600.lifecycle.json",
+    "reproductions/48059787128/reliability-windows-suite-2-a1/suite-1/lifecycle/crt-vfprintf-errno_slot-4012-1796732932034170500.lifecycle.json",
+    "reproductions/48059787128/reliability-windows-suite-2-a1/suite-2/lifecycle/crt-vfprintf-boundary-1044-1796732990624118100.lifecycle.json",
+    "reproductions/48059787128/reliability-windows-suite-3-a1/suite-3/lifecycle/executable-bounded-cleanup-4608-1796732938479007600.lifecycle.json"
+   ]
+  },
+  {
+   "id": "C3",
+   "kind": "overstated",
+   "target": {
+    "path": "../reference-process-reliability.md",
+    "section": "Findings"
+   },
+   "original": "The Windows incidents share one failure class: a guest that never completes termination.",
+   "correction": "The Windows incidents share one failure class: a guest that did not terminate within its deadline. In the reproduction it also persisted through the 30 s diagnostic window. The WrQueue wait and the ntdll.dll+0xa3ec4 offset are observations of that state, not a cause.",
+   "evidence": [
+    "reproductions/48059787128"
+   ]
+  },
+  {
+   "id": "C4",
+   "kind": "unsupported-inference",
+   "target": {
+    "path": "incidents.json",
+    "pointer": "/incidents/3/candidate_mechanisms/0"
+   },
+   "original": "Wine loader or launcher failure below capture.c (status 1 without a capture.c report)",
+   "correction": "Status 1 without a capture-parent report is not positive evidence of a failure below the parent: the parent may have failed to publish, or been killed. Such an exit is unresolved. Attributing it to Wine needs independent positive evidence. The parent now reports publication failures on stderr, and the harness classifies the record (forge.wine-capture-failure.v2).",
+   "evidence": [
+    "repository:tests/differential/reference/crt_streams.py",
+    "repository:tests/differential/reference/capture.c"
+   ]
+  },
+  {
+   "id": "C5",
+   "kind": "unsupported-inference",
+   "target": {
+    "path": "../reference-process-reliability.md",
+    "section": "Findings"
+   },
+   "original": "A record means the parent reported; status 1 without one means a failure below it, in Wine.",
+   "correction": "A valid record, or the parent's stderr report that publication failed, means the parent reported. Status 1 with neither is unresolved.",
+   "evidence": [
+    "repository:tests/differential/reference/crt_streams.py"
+   ]
+  },
+  {
+   "id": "C6",
+   "kind": "unsupported-inference",
+   "target": {
+    "path": "../reference-process-reliability.md",
+    "section": "Status and scope"
+   },
+   "original": "A recurrence can therefore be attributed either to the parent or to Wine below it, which the old harness could not do.",
+   "correction": "A recurrence with a valid record or a reported publication failure is attributed to the parent. Without one it stays unresolved; Wine is named only on independent positive evidence.",
+   "evidence": [
+    "repository:tests/differential/reference/crt_streams.py"
+   ]
+  },
+  {
+   "id": "C7",
+   "kind": "verified-later",
+   "target": {
+    "path": "../reference-process-reliability.md",
+    "section": "Qualification"
+   },
+   "original": "Every completed Wine launch had its expected exit status: 42, or `0xC0000005` for case 24.",
+   "correction": "Not derivable from the retained run-1 summaries, which kept only distinct_observations. Verified afterwards from the archived launch records: 14,333 completed Wine launches in the four arms all had the status pinned in crt-stream-wine.json (42, or 0xc0000005 for case 24), and the one other launch was the I4 reproduction. Stream bytes were recorded only as digests, so stream correctness is not verified by these records.",
+   "evidence": [
+    "archive/48059787128/16166443974/isolated/launches.jsonl",
+    "archive/48059787128/16168033536/isolated/launches.jsonl",
+    "archive/48059787128/16167926858/rounds.json",
+    "archive/48059787128/16168196171/rounds.json"
+   ],
+   "derivation": {
+    "records": [
+     "archive/48059787128/16166443974/isolated/launches.jsonl",
+     "archive/48059787128/16168033536/isolated/launches.jsonl",
+     "archive/48059787128/16167926858/rounds.json",
+     "archive/48059787128/16168196171/rounds.json"
+    ],
+    "expected_status": {
+     "24": 3221225477,
+     "04": 42,
+     "19": 42
+    },
+    "completed": 14333,
+    "not_completed": 1
+   }
+  },
+  {
+   "id": "C8",
+   "kind": "superseded",
+   "target": {
+    "path": "../reference-process-reliability.md",
+    "section": "Qualification"
+   },
+   "original": "The driver now compares statuses only and records stream variation separately.",
+   "correction": "The driver now judges every launch against the observation the repository pins for it, including streams through each owner's own comparison (forge.reference-reliability-run.v2), and fails closed when an expectation is missing.",
+   "evidence": [
+    "repository:tests/differential/reference/reliability_expectations.py"
+   ]
+  },
+  {
+   "id": "C9",
+   "kind": "additional-observation",
+   "target": {
+    "path": "incidents.json",
+    "pointer": "/incidents"
+   },
+   "original": null,
+   "correction": "The reproduction source run 48057348286 (job 147454209255, attempt 1, created after the scan window) also failed the amsg observer with 'child did not terminate failed 0' for crt-amsg-exit-unused.exe (console). It belongs to the I1/I6 observer class. It is recorded here, not added to the scan-bounded ledger.",
+   "evidence": [
+    "archive/48057348286/16167815461/amsg-windows-observations-failure/raw/unused-console/launcher-stderr.bin",
+    "archive/48057348286/16167815461/amsg-windows-observations-failure/failure.json",
+    "archive/logs/147454209255.txt"
+   ]
+  },
+  {
+   "id": "C10",
+   "kind": "overstated",
+   "target": {
+    "path": "../reference-process-reliability.md",
+    "section": "Incidents"
+   },
+   "original": "That places the stall inside process termination, after `_cexit()` and the final snapshot, and before msvcrt's detach flush.",
+   "correction": "The missing tail is consistent with a stall during process termination, after `_cexit()` and the final snapshot and before msvcrt's detach flush. It does not locate the stall.",
+   "evidence": [
+    "archive/47980369285/16133421122/stream-observations/file-11.timeout.json"
+   ]
+  },
+  {
+   "id": "C11",
+   "kind": "overstated",
+   "target": {
+    "path": "../reference-process-reliability.md",
+    "section": "Findings"
+   },
+   "original": "I3's missing detach flush places this inside process exit.",
+   "correction": "I3's missing detach flush is consistent with a stall during process exit; it does not establish where the guest stopped.",
+   "evidence": [
+    "archive/47980369285/16133421122/stream-observations/file-11.timeout.json"
+   ]
+  },
+  {
+   "id": "C12",
+   "kind": "overstated",
+   "target": {
+    "path": "../reference-process-reliability.md",
+    "section": "Findings"
+   },
+   "original": "No timeout change is justified: the measured stalls did not end.",
+   "correction": "No measured stall ended within the 30 s diagnostic window; each was then terminated by the observer. That still justifies no timeout change, but it does not show that the stalls never end.",
+   "evidence": [
+    "reproductions/48059787128/reliability-windows-suite-1-a1/suite-3/lifecycle/critical-section-7408-1796732935099380600.lifecycle.json",
+    "reproductions/48059787128/reliability-windows-suite-2-a1/suite-1/lifecycle/crt-vfprintf-errno_slot-4012-1796732932034170500.lifecycle.json",
+    "reproductions/48059787128/reliability-windows-suite-2-a1/suite-2/lifecycle/crt-vfprintf-boundary-1044-1796732990624118100.lifecycle.json",
+    "reproductions/48059787128/reliability-windows-suite-3-a1/suite-3/lifecycle/executable-bounded-cleanup-4608-1796732938479007600.lifecycle.json"
+   ]
+  }
+ ]
+}

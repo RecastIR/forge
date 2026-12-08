@@ -1,0 +1,280 @@
+test_cmp16mi (__main__.WindowsComparison.test_cmp16mi) ... Windows-2022Server-10.0.20348-SP0 19b6cdda1cf0f07807fdec86cb31247511628b7913406331de987291de553829 exit=42 stdout=00460112018700120086 stderr=
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.056s
+
+OK
+test_prefixed_nop (__main__.WindowsPrefixedNop.test_prefixed_nop) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+OK
+executable-prefixed-nop.exe sha256=9809f8091f8a0cc0cd186d91d0c8c08969ffd2c9442bd6360d35b5c03b7147c5 args=() exit=42 stdout= stderr=
+test_system_crt (__main__.WindowsAppType.test_system_crt) ... Windows-2022Server-10.0.20348-SP0 msvcrt.dll sha256=dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e timestamp=EE390ECB size=a3000
+crt-app-type-console 9ed4898f74605518328d1fcd67f7be201d0f2e2df8bef9dd3d39eef282abc27e exit=42 stdout={'size': 48, 'sha256': 'bacd46b30ca56f8af9ebe316da57501df17ef684299b5ddd899f88c87907a06e'} stderr={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
+crt-app-type-gui 9e944a7aadbe00b7216b1d5eac656e1b16966a3bd62b6909df85665054323f91 exit=42 stdout={'size': 48, 'sha256': 'bacd46b30ca56f8af9ebe316da57501df17ef684299b5ddd899f88c87907a06e'} stderr={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
+crt-amsg-exit-8 426029371f0d5f583e2a61a78335bf14accc378878f1cdba90ca27231a2a1ace exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 57, 'sha256': 'af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7'}
+crt-app-type-fatal-console 0c6eb5cadd25cb3087edf80b2ab0a8c4c21cb176c01b2c9616fd02184787fed5 exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 57, 'sha256': 'af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7'}
+crt-app-type-fatal-conflict 8033bf28d9ec2cdf74e9629599df33858970aaddeb9b383a779c83cbda215811 exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 57, 'sha256': 'af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7'}
+crt-app-type-fatal-unusual a8d9a8c7396f23b7fbaf6ecec000a2450b712003240a912dab316ebe0c5aa806 exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 57, 'sha256': 'af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7'}
+crt-app-type-fatal-gui-unknown ceaee75151f22b886e764c54cc9b81de6b2c693521f2f8928ec83c8f73502318 exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
+crt-app-type-fatal-gui-newline f6055c75053ac8e5b11988904956e8c791029b80b03defea7298d77b3d671c49 exit=255 stdout={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'} stderr={'size': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.074s
+
+OK
+31: recorded 6 capture modes
+8: recorded 6 capture modes
+-1: recorded 6 capture modes
+-2147483648: recorded 6 capture modes
+unused: recorded 6 capture modes
+Windows _amsg_exit: verified original executable cases and full error-ID sweep
+test_bounded_call (__main__.WindowsBoundedCall.test_bounded_call) ... ok
+test_branch_proofs (__main__.WindowsBoundedCall.test_branch_proofs) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.030s
+
+OK
+executable-cursor-call.exe sha256=335c5a1cebdd02835832ff3076ae9fa31174ef4f2ea8d88cdf896cbc8334b17d args=() exit=42 stdout=31323333 stderr=
+executable-forward-call.exe sha256=075cc462472df820b34a960c00f890d855c17411c670014bcf24f9402aa09452 args=() exit=42 stdout= stderr=
+executable-bounded-call.exe sha256=fda21cfeadf04d6993743bdcc5bb8511f097228fb42873252d8f299d4e042f17 args=() exit=42 stdout= stderr=
+executable-bounded-cleanup.exe sha256=1511f01f0b666ab59a09fe8b85ad7494020fd4dd84c8b9b23b9b7e40288aa0f7 args=() exit=42 stdout= stderr=
+executable-call-input.exe sha256=26fd4ddb8b09734dd31c8daee9467ef47d84713f1f5e60b2621e43a3adda97bc args=() exit=42 stdout=4b stderr=
+executable-branch-proof.exe sha256=3f40e899f359a5a1a0ea45d491b4604d02638a2e5627087a86de5548a89dcce9 args=() exit=42 stdout= stderr=
+executable-branch-boundaries.exe sha256=99a89729ad42ff1966f5d4bf8d995e78d971d809660ef43b8efab74d9be03840 args=() exit=42 stdout= stderr=
+test_dynamic_buffers (__main__.WindowsGuestBuffers.test_dynamic_buffers) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.049s
+
+OK
+crt-argv-strlen.exe sha256=ff2d206e30f1f6267ac04e57d51da45bc8bad41824b5a7813cfe840bfe6a04ca args=('',) exit=3221225477 stdout= stderr=
+crt-argv-strlen.exe sha256=ff2d206e30f1f6267ac04e57d51da45bc8bad41824b5a7813cfe840bfe6a04ca args=('a',) exit=3221225477 stdout= stderr=
+crt-argv-strlen.exe sha256=ff2d206e30f1f6267ac04e57d51da45bc8bad41824b5a7813cfe840bfe6a04ca args=('four',) exit=3221225477 stdout= stderr=
+crt-argv-strlen.exe sha256=ff2d206e30f1f6267ac04e57d51da45bc8bad41824b5a7813cfe840bfe6a04ca args=('two words',) exit=3221225477 stdout= stderr=
+crt-argv-strlen-startup-info.exe sha256=6c8cead569e73f0b715e96f7a80949049badda548aafb653c4be22cb67c170e9 args=('',) exit=0 stdout= stderr=
+crt-argv-strlen-startup-info.exe sha256=6c8cead569e73f0b715e96f7a80949049badda548aafb653c4be22cb67c170e9 args=('a',) exit=1 stdout= stderr=
+crt-argv-strlen-startup-info.exe sha256=6c8cead569e73f0b715e96f7a80949049badda548aafb653c4be22cb67c170e9 args=('four',) exit=4 stdout= stderr=
+crt-argv-strlen-startup-info.exe sha256=6c8cead569e73f0b715e96f7a80949049badda548aafb653c4be22cb67c170e9 args=('two words',) exit=9 stdout= stderr=
+crt-argv-copy.exe sha256=68120507154829aa0165b0418f2a120bb51c508899462f85431acb8641fae4b4 args=('', 'replacement') exit=42 stdout= stderr=
+crt-argv-copy.exe sha256=68120507154829aa0165b0418f2a120bb51c508899462f85431acb8641fae4b4 args=('two words', 'x') exit=42 stdout= stderr=
+crt-argv-copy.exe sha256=68120507154829aa0165b0418f2a120bb51c508899462f85431acb8641fae4b4 args=('first', '') exit=42 stdout= stderr=
+crt-service-buffers.exe sha256=907d157cdbbd6ab7f8c4996738d7e6b4dd5b965a4d2d3b23acf92e0f3ffa3d1e args=() exit=11 stdout= stderr=
+test_tail_jump (__main__.WindowsTailJump.test_tail_jump) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+OK
+executable-tail-jump.exe sha256=cac893e16d2ad49cfa8abab3ad887861714ecdc3073bf6c6cc0843d4bf5f07bc args=() exit=42 stdout= stderr=
+executable-forward-args.exe sha256=042baffe8ca7e59eebb6f7ce4f05310a2eebd67f12e55a8aa077bf197fcab048 args=() exit=42 stdout= stderr=
+executable-import-tail.exe sha256=ef51d3ef913e1089f30a216c27fc4d4e54706d5de507f9a2784e244d049d2b73 args=() exit=42 stdout=5743 stderr=
+executable-import-tail-terminal.exe sha256=42e8512671013e9d24cb2735f8a415466d24385e1c5a835a5948bdb526062bf9 args=() exit=57 stdout=57 stderr=
+executable-import-tail-callback-exit.exe sha256=3d3df3cd7c57b37a4fbb3e0d5094cd74a0b6bdfca2e5718b466406db40da92b1 args=() exit=57 stdout=57 stderr=
+test_lifecycle (__main__.WindowsCriticalSection.test_lifecycle) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+OK
+critical-section.exe sha256=a8ed1b0b2053dc81850df81dd1633069f3af6e5bd15c3bcd90fac565a4636f65 args=() exit=42 stdout= stderr=
+test_lifecycle_and_abi (__main__.WindowsDynamicTLS.test_lifecycle_and_abi) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.017s
+
+OK
+executable-dynamic-tls.exe sha256=9f1823eff8b1e6f4e588cfff9579b88dfebf8a22836b71573dc6d9c558c8fdab args=() exit=42 stdout= stderr=
+executable-dynamic-tls-abi.exe sha256=e06e45b8ac916c17db3c7b910fd1a1c31d545800ef704454eede4be1b0de47f9 args=() exit=42 stdout= stderr=
+test_math_error_registration (__main__.WindowsMathErr.test_math_error_registration) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.023s
+
+OK
+crt-matherr-install.exe sha256=4b52d7f03f60873c33a21a8a5f147813fc6b0f269595dad46e62fe6315a49f55 args=() exit=42 stdout= stderr=
+crt-matherr-replace.exe sha256=b119ce4560caa2a351503d1c43beea1dfa3e673514d6075ff1773d51dbe720a7 args=() exit=42 stdout= stderr=
+crt-matherr-clear.exe sha256=a3860f5bd927fb2db61abb2e5d0a80d2a3803af764c32ca38902f16244d3bcb1 args=() exit=42 stdout= stderr=
+crt-matherr-direct.exe sha256=8698247db2dfe1e54130a977aa6ec402910ee5847a82814899890a0c878a050a args=() exit=42 stdout= stderr=
+puts windows direct-broken d1a999e018f8cd3b0a7435734b5b2eca357193e8c318547c8be28e181781d5ab {'status': 42, 'stdout': '', 'stderr': 'ffffffff16000000e80000002200000000000000000000000000000001000000'}
+puts windows direct-file d1a999e018f8cd3b0a7435734b5b2eca357193e8c318547c8be28e181781d5ab {'status': 42, 'stdout': '8196 bytes sha256=a1249281bf7d88548e918e869698bd972a52dbde60a1358d947f08456d8f2bd6', 'stderr': '00000000250000005b0000000a0000000100000000000000ff0f000001000000'}
+puts windows direct-full d1a999e018f8cd3b0a7435734b5b2eca357193e8c318547c8be28e181781d5ab {'status': 42, 'stdout': '', 'stderr': 'ffffffff1c0000005b0000002200000000000000000000000000000001000000'}
+puts windows direct-missing d1a999e018f8cd3b0a7435734b5b2eca357193e8c318547c8be28e181781d5ab {'status': 42, 'stdout': '', 'stderr': 'ffffffff090000005b00000022000000000000000000000000000000feffffff'}
+puts windows direct-pipe d1a999e018f8cd3b0a7435734b5b2eca357193e8c318547c8be28e181781d5ab {'status': 42, 'stdout': '8196 bytes sha256=a1249281bf7d88548e918e869698bd972a52dbde60a1358d947f08456d8f2bd6', 'stderr': '00000000250000005b0000000a0000000100000000000000ff0f000001000000'}
+puts windows direct-prefix d1a999e018f8cd3b0a7435734b5b2eca357193e8c318547c8be28e181781d5ab {'status': 42, 'stdout': '5119 bytes sha256=e77ddfb5f6d1a562f012dc95fa5f002500b9140e21ffb139085c669623a9e472', 'stderr': 'ffffffff250000005b0000002200000000000000000000000000000001000000'}
+puts windows direct-readonly d1a999e018f8cd3b0a7435734b5b2eca357193e8c318547c8be28e181781d5ab {'status': 42, 'stdout': '', 'stderr': 'ffffffff09000000050000002200000000000000000000000000000001000000'}
+puts windows direct-short d1a999e018f8cd3b0a7435734b5b2eca357193e8c318547c8be28e181781d5ab {'status': 42, 'stdout': '', 'stderr': 'ffffffff1c0000005b0000002200000000000000000000000000000001000000'}
+puts windows exit-file c1c1a5be7dda3e0c44fe64cc69c1557f5dd3775bfd3349f6de19bc12fbc64167 {'status': 42, 'stdout': '235b0d0a510d0a410d0d0a420d0a0d0a5b4d0d0a414243440d0a', 'stderr': '00000000250000005b0000000a0000001200000000000000ee0f0000010000005b'}
+puts windows exit-pipe c1c1a5be7dda3e0c44fe64cc69c1557f5dd3775bfd3349f6de19bc12fbc64167 {'status': 42, 'stdout': '235b0d0a510d0a410d0d0a420d0a0d0a5b4d0d0a414243440d0a', 'stderr': '00000000250000005b0000000a0000001200000000000000ee0f0000010000005b'}
+puts windows exitprocess-file 591b6436abfad717b15c9f042e9a512e65d2ea5a7cf5cc43553b99f93cd2c6a5 {'status': 42, 'stdout': '235b0d0a510d0a410d0d0a420d0a0d0a5b4d0d0a414243440d0a', 'stderr': '00000000250000005b0000000a0000001200000000000000ee0f0000010000005b'}
+puts windows exitprocess-pipe 591b6436abfad717b15c9f042e9a512e65d2ea5a7cf5cc43553b99f93cd2c6a5 {'status': 42, 'stdout': '235b0d0a510d0a410d0d0a420d0a0d0a5b4d0d0a414243440d0a', 'stderr': '00000000250000005b0000000a0000001200000000000000ee0f0000010000005b'}
+puts windows fault-file 09d3c3de5b3edce63bb82f63894025ee09074da7a3a98b5b41e839f4b77ab808 {'status': 3221225477, 'stdout': '', 'stderr': ''}
+puts windows fault-pipe 09d3c3de5b3edce63bb82f63894025ee09074da7a3a98b5b41e839f4b77ab808 {'status': 3221225477, 'stdout': '', 'stderr': ''}
+puts windows heap-file c47f65c1f701e702c43c029cc48f77b5607c0f0b634fb737223eafff1b4fc5ad {'status': 0, 'stdout': '42430d0a42430d0a', 'stderr': ''}
+puts windows heap-pipe c47f65c1f701e702c43c029cc48f77b5607c0f0b634fb737223eafff1b4fc5ad {'status': 0, 'stdout': '42430d0a42430d0a', 'stderr': ''}
+puts windows hello-file 3fd9d9bcd050a364ec013204c29f8be83b48d24e9781f853c9ae3bff3bd35cb8 {'status': 0, 'stdout': '48656c6c6f2066726f6d2043210d0a', 'stderr': ''}
+puts windows hello-pipe 3fd9d9bcd050a364ec013204c29f8be83b48d24e9781f853c9ae3bff3bd35cb8 {'status': 0, 'stdout': '48656c6c6f2066726f6d2043210d0a', 'stderr': ''}
+puts windows immutable-file dd73c29a05463052cece30e704cf052a7ab8f470dcd770978a278c782097d416 {'status': 0, 'stdout': '4f4b0d0a', 'stderr': ''}
+puts windows immutable-pipe dd73c29a05463052cece30e704cf052a7ab8f470dcd770978a278c782097d416 {'status': 0, 'stdout': '4f4b0d0a', 'stderr': ''}
+puts windows mixed-broken 7ac27e2377d41a06edf0b852d5655e7f8ff9eb59b5f99e3441393b9c063a5889 {'status': 42, 'stdout': '', 'stderr': '00000000250000005b0000000a0000001200000000000000ee0f0000010000005b'}
+puts windows mixed-file 7ac27e2377d41a06edf0b852d5655e7f8ff9eb59b5f99e3441393b9c063a5889 {'status': 42, 'stdout': '235b0d0a510d0a410d0d0a420d0a0d0a5b4d0d0a414243440d0a', 'stderr': '00000000250000005b0000000a0000001200000000000000ee0f0000010000005b'}
+puts windows mixed-full 7ac27e2377d41a06edf0b852d5655e7f8ff9eb59b5f99e3441393b9c063a5889 {'status': 42, 'stdout': '', 'stderr': '00000000250000005b0000000a0000001200000000000000ee0f0000010000005b'}
+puts windows mixed-missing 7ac27e2377d41a06edf0b852d5655e7f8ff9eb59b5f99e3441393b9c063a5889 {'status': 42, 'stdout': '', 'stderr': '00000000090000005b0000000a0000001200000000000000ee0f0000feffffff5b'}
+puts windows mixed-pipe 7ac27e2377d41a06edf0b852d5655e7f8ff9eb59b5f99e3441393b9c063a5889 {'status': 42, 'stdout': '235b0d0a510d0a410d0d0a420d0a0d0a5b4d0d0a414243440d0a', 'stderr': '00000000250000005b0000000a0000001200000000000000ee0f0000010000005b'}
+puts windows mixed-prefix 7ac27e2377d41a06edf0b852d5655e7f8ff9eb59b5f99e3441393b9c063a5889 {'status': 42, 'stdout': '235b0d0a510d0a410d0d0a420d0a0d0a5b4d0d0a414243440d0a', 'stderr': '00000000250000005b0000000a0000001200000000000000ee0f0000010000005b'}
+puts windows mixed-readonly 7ac27e2377d41a06edf0b852d5655e7f8ff9eb59b5f99e3441393b9c063a5889 {'status': 42, 'stdout': '', 'stderr': '00000000250000005b0000000a0000001200000000000000ee0f0000010000005b'}
+puts windows mixed-short 7ac27e2377d41a06edf0b852d5655e7f8ff9eb59b5f99e3441393b9c063a5889 {'status': 42, 'stdout': '23', 'stderr': '00000000250000005b0000000a0000001200000000000000ee0f0000010000005b'}
+puts windows newline-broken 959ed71a5441d5d1d0e1b58e2b5e951632e8d2fa03ed9cab5e8803ac88e4aa5d {'status': 42, 'stdout': '', 'stderr': '0000000016000000e80000002a0000000100000000000000ff0f000001000000'}
+puts windows newline-file 959ed71a5441d5d1d0e1b58e2b5e951632e8d2fa03ed9cab5e8803ac88e4aa5d {'status': 42, 'stdout': '4098 bytes sha256=a8533faefca0639038101d567914cbc8efec495fdbc43a4063be67a795adba9b', 'stderr': '00000000250000005b0000000a0000000100000000000000ff0f000001000000'}
+puts windows newline-full 959ed71a5441d5d1d0e1b58e2b5e951632e8d2fa03ed9cab5e8803ac88e4aa5d {'status': 42, 'stdout': '', 'stderr': '000000001c0000005b0000002a0000000100000000000000ff0f000001000000'}
+puts windows newline-missing 959ed71a5441d5d1d0e1b58e2b5e951632e8d2fa03ed9cab5e8803ac88e4aa5d {'status': 42, 'stdout': '', 'stderr': '00000000090000005b0000002a0000000100000000000000ff0f0000feffffff'}
+puts windows newline-pipe 959ed71a5441d5d1d0e1b58e2b5e951632e8d2fa03ed9cab5e8803ac88e4aa5d {'status': 42, 'stdout': '4098 bytes sha256=a8533faefca0639038101d567914cbc8efec495fdbc43a4063be67a795adba9b', 'stderr': '00000000250000005b0000000a0000000100000000000000ff0f000001000000'}
+puts windows newline-prefix 959ed71a5441d5d1d0e1b58e2b5e951632e8d2fa03ed9cab5e8803ac88e4aa5d {'status': 42, 'stdout': '4098 bytes sha256=a8533faefca0639038101d567914cbc8efec495fdbc43a4063be67a795adba9b', 'stderr': '00000000250000005b0000000a0000000100000000000000ff0f000001000000'}
+puts windows newline-readonly 959ed71a5441d5d1d0e1b58e2b5e951632e8d2fa03ed9cab5e8803ac88e4aa5d {'status': 42, 'stdout': '', 'stderr': '0000000009000000050000002a0000000100000000000000ff0f000001000000'}
+puts windows newline-short 959ed71a5441d5d1d0e1b58e2b5e951632e8d2fa03ed9cab5e8803ac88e4aa5d {'status': 42, 'stdout': '0d0a', 'stderr': '000000001c0000005b0000002a0000000100000000000000ff0f000001000000'}
+puts windows null-file 007883a0ca378f45001a099fab85c383c6952d5d9ca7cbfca09c2596b4ef466e {'status': 42, 'stdout': '', 'stderr': 'ffffffff160000005b0000000200000000000000000000000000000001000000'}
+puts windows null-pipe 007883a0ca378f45001a099fab85c383c6952d5d9ca7cbfca09c2596b4ef466e {'status': 42, 'stdout': '', 'stderr': 'ffffffff160000005b0000000200000000000000000000000000000001000000'}
+Windows MSVCRT 7.0.20348.5756 (WinBuild.160101.0800) dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e eb3a1cd042d22f6d8fba68f11ececff5e27a34bdff6d4f00e3b6da1fe586362a
+pipe-00 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0), (0, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 237c41000d0a0d0d0a5a
+pipe-01 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0), (0, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 237c41000d0a0d0d0a5a
+pipe-02 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+pipe-03 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+pipe-04 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+pipe-05 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+pipe-06 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+pipe-07 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+pipe-08 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+pipe-09 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+pipe-10 0x2a [(4095, 37, 91, 1, 1, 4095, 1, 10, 1, 0, 4096, 0), (0, 37, 91, 1, 1, 4095, 1, 10, 1, 0, 4096, 0)] 4099 bytes sha256=785522e5c3050e125056ac054fd627bba09a31655f4004382eed903078c72d55
+pipe-11 0x2a [(4095, 37, 91, 1, 1, 4095, 1, 10, 2, 0, 4096, 0), (0, 37, 91, 1, 1, 4095, 1, 10, 2, 0, 4096, 0)] 4099 bytes sha256=785522e5c3050e125056ac054fd627bba09a31655f4004382eed903078c72d55
+pipe-12 0x2a [(4096, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 4100 bytes sha256=1ed31dd3aaea991a45c30edd97506f2a520c2dea7848fc07db67c700bec04efc
+pipe-13 0x2a [(4096, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 4100 bytes sha256=1ed31dd3aaea991a45c30edd97506f2a520c2dea7848fc07db67c700bec04efc
+pipe-14 0x2a [(4097, 37, 91, 1, 1, 1, 4095, 10, 1, 0, 4096, 0), (0, 37, 91, 1, 1, 1, 4095, 10, 1, 0, 4096, 0)] 4101 bytes sha256=ee4843e115fa82beadf631917b151b286467da6c369347b57096cee9b721724f
+pipe-15 0x2a [(4097, 37, 91, 1, 1, 1, 4095, 10, 2, 0, 4096, 0), (0, 37, 91, 1, 1, 1, 4095, 10, 2, 0, 4096, 0)] 4101 bytes sha256=ee4843e115fa82beadf631917b151b286467da6c369347b57096cee9b721724f
+pipe-16 0x2a [(4096, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 8196 bytes sha256=d7324cd1c2ba7b4ea23d9a2f475a31937836a5435bccea5c7e159e2b06a26396
+pipe-17 0x2a [(4096, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 8196 bytes sha256=d7324cd1c2ba7b4ea23d9a2f475a31937836a5435bccea5c7e159e2b06a26396
+pipe-18 0x2a [(0, 9, 91, 1, 1, 0, 0, 289, 0, 0, 4096, 0), (0, 9, 91, 1, 1, 0, 0, 289, 0, 0, 4096, 0)] 237c
+pipe-19 0x2a [(0, 9, 91, 1, 1, 0, 0, 289, 0, 0, 4096, 0), (0, 9, 91, 1, 1, 0, 0, 289, 0, 0, 4096, 0)] 237c
+pipe-20 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0), (0, 37, 6, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 
+pipe-21 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0), (0, 37, 6, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 
+pipe-22 0x2a [(0, 9, 6, 0, 0, 0, 0, 34, 1, 0, 0, 0), (0, 9, 6, 0, 0, 0, 0, 34, 1, 0, 0, 0)] 
+pipe-23 0x2a [(0, 9, 6, 0, 0, 0, 0, 34, 2, 0, 0, 0), (0, 9, 6, 0, 0, 0, 0, 34, 2, 0, 0, 0)] 
+pipe-24 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+pipe-25 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+pipe-26 0xc0000005 [] 
+pipe-27 0xc0000005 [] 
+pipe-28 0xc0000005 [] 
+pipe-29 0xc0000005 [] 
+pipe-30 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 2341000d0a0d0d0a5a
+pipe-31 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 2341000d0a0d0d0a5a
+pipe-32 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 2341000d0a0d0d0a5a
+pipe-33 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 2341000d0a0d0d0a5a
+pipe-34 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 2341000d0a0d0d0a5a
+pipe-35 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 2341000d0a0d0d0a5a
+pipe-36 0xff [[3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0]] 9 bytes sha256=1ce50e8fbffb9c10317c218da005432004a81d6f2f305c1c73a34299ab145e1a
+pipe-37 0xff [[3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0]] 66 bytes sha256=bcb3bc81aacab6117f110d052157529e1c8d9931d5952bb0f24a3030d7652a4c
+pipe-38 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+pipe-39 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+pipe-40 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+pipe-41 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+pipe-42 0xc0000005 [] 
+pipe-43 0xc0000005 [] 
+pipe-44 0x2a [(0, 9, 5, 1, 1, 0, 0, 289, 0, 0, 4096, 0), (0, 9, 5, 1, 1, 0, 0, 289, 0, 0, 4096, 0)] 237c
+pipe-45 0x2a [(0, 9, 5, 1, 1, 0, 0, 289, 0, 0, 4096, 0), (0, 9, 5, 1, 1, 0, 0, 289, 0, 0, 4096, 0)] 237c
+pipe-46 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+pipe-47 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+file-00 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0), (0, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 237c41000d0a0d0d0a5a
+file-01 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0), (0, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 237c41000d0a0d0d0a5a
+file-02 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+file-03 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+file-04 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+file-05 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+file-06 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+file-07 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+file-08 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+file-09 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+file-10 0x2a [(4095, 37, 91, 1, 1, 4095, 1, 10, 1, 0, 4096, 0), (0, 37, 91, 1, 1, 4095, 1, 10, 1, 0, 4096, 0)] 4099 bytes sha256=785522e5c3050e125056ac054fd627bba09a31655f4004382eed903078c72d55
+file-11 0x2a [(4095, 37, 91, 1, 1, 4095, 1, 10, 2, 0, 4096, 0), (0, 37, 91, 1, 1, 4095, 1, 10, 2, 0, 4096, 0)] 4099 bytes sha256=785522e5c3050e125056ac054fd627bba09a31655f4004382eed903078c72d55
+file-12 0x2a [(4096, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 4100 bytes sha256=1ed31dd3aaea991a45c30edd97506f2a520c2dea7848fc07db67c700bec04efc
+file-13 0x2a [(4096, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 4100 bytes sha256=1ed31dd3aaea991a45c30edd97506f2a520c2dea7848fc07db67c700bec04efc
+file-14 0x2a [(4097, 37, 91, 1, 1, 1, 4095, 10, 1, 0, 4096, 0), (0, 37, 91, 1, 1, 1, 4095, 10, 1, 0, 4096, 0)] 4101 bytes sha256=ee4843e115fa82beadf631917b151b286467da6c369347b57096cee9b721724f
+file-15 0x2a [(4097, 37, 91, 1, 1, 1, 4095, 10, 2, 0, 4096, 0), (0, 37, 91, 1, 1, 1, 4095, 10, 2, 0, 4096, 0)] 4101 bytes sha256=ee4843e115fa82beadf631917b151b286467da6c369347b57096cee9b721724f
+file-16 0x2a [(4096, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 8196 bytes sha256=d7324cd1c2ba7b4ea23d9a2f475a31937836a5435bccea5c7e159e2b06a26396
+file-17 0x2a [(4096, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 8196 bytes sha256=d7324cd1c2ba7b4ea23d9a2f475a31937836a5435bccea5c7e159e2b06a26396
+file-18 0x2a [(0, 9, 91, 1, 1, 0, 0, 289, 0, 0, 4096, 0), (0, 9, 91, 1, 1, 0, 0, 289, 0, 0, 4096, 0)] 237c
+file-19 0x2a [(0, 9, 91, 1, 1, 0, 0, 289, 0, 0, 4096, 0), (0, 9, 91, 1, 1, 0, 0, 289, 0, 0, 4096, 0)] 237c
+file-20 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0), (0, 37, 6, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 
+file-21 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0), (0, 37, 6, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 
+file-22 0x2a [(0, 9, 6, 0, 0, 0, 0, 34, 1, 0, 0, 0), (0, 9, 6, 0, 0, 0, 0, 34, 1, 0, 0, 0)] 
+file-23 0x2a [(0, 9, 6, 0, 0, 0, 0, 34, 2, 0, 0, 0), (0, 9, 6, 0, 0, 0, 0, 34, 2, 0, 0, 0)] 
+file-24 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+file-25 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+file-26 0xc0000005 [] 
+file-27 0xc0000005 [] 
+file-28 0xc0000005 [] 
+file-29 0xc0000005 [] 
+file-30 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 2341000d0a0d0d0a5a
+file-31 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 2341000d0a0d0d0a5a
+file-32 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 2341000d0a0d0d0a5a
+file-33 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 2341000d0a0d0d0a5a
+file-34 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 2341000d0a0d0d0a5a
+file-35 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 2341000d0a0d0d0a5a
+file-36 0xff [[3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0]] 9 bytes sha256=1ce50e8fbffb9c10317c218da005432004a81d6f2f305c1c73a34299ab145e1a
+file-37 0xff [[3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0]] 66 bytes sha256=bcb3bc81aacab6117f110d052157529e1c8d9931d5952bb0f24a3030d7652a4c
+file-38 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+file-39 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+file-40 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+file-41 0x2a [(0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 22, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+file-42 0xc0000005 [] 
+file-43 0xc0000005 [] 
+file-44 0x2a [(0, 9, 5, 1, 1, 0, 0, 289, 0, 0, 4096, 0), (0, 9, 5, 1, 1, 0, 0, 289, 0, 0, 4096, 0)] 237c
+file-45 0x2a [(0, 9, 5, 1, 1, 0, 0, 289, 0, 0, 4096, 0), (0, 9, 5, 1, 1, 0, 0, 289, 0, 0, 4096, 0)] 237c
+file-46 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+file-47 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 237c
+crt-stream-return.exe b08d802d295755eb7a2ebca88c4923c36612a8786d4426d4e2affde427268161 {'status': 42, 'stdout': '2341000d0a420d0d0a5a', 'stderr': '0d0d0a5a23'}
+crt-stream-return.exe-merged b08d802d295755eb7a2ebca88c4923c36612a8786d4426d4e2affde427268161 {'status': 42, 'stdout': '2341000d0a420d0d0a5a0d0d0a5a23', 'stderr': ''}
+crt-stream-exit.exe ac4f5cebf4ac486a6f2629f0e3e042986ba30b2368f3fb113531827e126ed4f1 {'status': 42, 'stdout': '2341000d0a420d0d0a5a', 'stderr': '0d0d0a5a23'}
+crt-stream-exit.exe-merged ac4f5cebf4ac486a6f2629f0e3e042986ba30b2368f3fb113531827e126ed4f1 {'status': 42, 'stdout': '2341000d0a420d0d0a5a0d0d0a5a23', 'stderr': ''}
+crt-stream-state.exe f1810895db71a20d5b50fe836be63534ca4822c7446658f550f1c5c16d0cd049 {'status': 42, 'stdout': '41000d0a42', 'stderr': '0000000000000000000000000101000000000000001000000000000000000000000000000200000001000000000000000000000000000000000000000200000002000000000000000200000000000000250000005b0000000400000000000000fc0f00000a00000001000000001000000000000000000000000000000200000002000000000000000400000000000000fc0f00000a0000000100000000100000'}
+crt-stream-state.exe-merged f1810895db71a20d5b50fe836be63534ca4822c7446658f550f1c5c16d0cd049 {'status': 42, 'stdout': '0000000000000000000000000101000000000000001000000000000000000000000000000200000001000000000000000000000000000000000000000200000002000000000000000200000000000000250000005b0000000400000000000000fc0f00000a00000001000000001000000000000000000000000000000200000002000000000000000400000000000000fc0f00000a000000010000000010000041000d0a42', 'stderr': ''}
+crt-stream-sections.exe cf38223afffba962db29380d9267c6929caa914ab47addb229fbe9484a06570e {'status': 42, 'stdout': '', 'stderr': '41424344'}
+crt-stream-sections.exe-merged cf38223afffba962db29380d9267c6929caa914ab47addb229fbe9484a06570e {'status': 42, 'stdout': '41424344', 'stderr': ''}
+missing-0 {'status': 42, 'records': [(0, 0, 0, 1, 1, 0, 0, 257, 4294967294, 0, 4096, 0), (0, 0, 0, 0, 0, 0, 0, 2, 4294967294, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0), (3, 9, 91, 1, 1, 6, 4090, 10, 4294967294, 0, 4096, 0), (0, 9, 6, 1, 1, 6, 4090, 10, 4294967294, 0, 4096, 0)], 'output': ''}
+missing-16 {'status': 42, 'records': [(0, 0, 0, 1, 1, 0, 0, 257, 4294967294, 0, 4096, 0), (0, 0, 0, 0, 0, 0, 0, 2, 4294967294, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 9, 91, 0, 0, 0, 0, 34, 4294967294, 0, 0, 0), (0, 9, 6, 0, 0, 0, 0, 34, 4294967294, 0, 0, 0)], 'output': ''}
+broken-0 {'status': 42, 'records': [(0, 0, 0, 1, 1, 0, 0, 257, 0, 0, 4096, 0), (0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0), (3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0), (0, 37, 232, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)], 'output': ''}
+broken-16 {'status': 42, 'records': [(0, 0, 0, 1, 1, 0, 0, 257, 0, 0, 4096, 0), (0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 22, 232, 0, 0, 0, 0, 34, 1, 0, 0, 0), (0, 22, 232, 0, 0, 0, 0, 34, 1, 0, 0, 0)], 'output': ''}
+short-0 {'status': 42, 'records': [(0, 0, 0, 1, 1, 0, 0, 257, 0, 0, 4096, 0), (0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0), (3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0), (0, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)], 'output': '237c'}
+short-16 {'status': 42, 'records': [(0, 0, 0, 1, 1, 0, 0, 257, 0, 0, 4096, 0), (0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 28, 91, 0, 0, 0, 0, 34, 1, 0, 0, 0), (0, 28, 91, 0, 0, 0, 0, 34, 1, 0, 0, 0)], 'output': '237c'}
+prefix-16 {'status': 42, 'records': [(0, 0, 0, 1, 1, 0, 0, 257, 0, 0, 4096, 0), (0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0), (2558, 37, 91, 0, 0, 0, 0, 34, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 34, 1, 0, 0, 0)], 'output': '5119 bytes sha256=e0b8f7297664de52b0529fd324b2fde6a96e8bcd0d195b857479b6d303fbf630'}
+windows: verified 111 observations
+vfprintf empty-pipe {'pe': '6fa0123042a8f44e12518ba9aa8920ee8ea2cfd694bd94177308e3801932110a', 'status': 42, 'stdout': '', 'stderr': '00000000250000005b000000020000000000000000000000'}
+vfprintf empty-file {'pe': '6fa0123042a8f44e12518ba9aa8920ee8ea2cfd694bd94177308e3801932110a', 'status': 42, 'stdout': '', 'stderr': '00000000250000005b000000020000000000000000000000'}
+vfprintf empty-broken {'pe': '6fa0123042a8f44e12518ba9aa8920ee8ea2cfd694bd94177308e3801932110a', 'status': 42, 'stdout': '', 'stderr': '00000000250000005b000000020000000000000000000000'}
+vfprintf empty-short {'pe': '6fa0123042a8f44e12518ba9aa8920ee8ea2cfd694bd94177308e3801932110a', 'status': 42, 'stdout': '', 'stderr': '00000000250000005b000000020000000000000000000000'}
+vfprintf empty-missing {'pe': '6fa0123042a8f44e12518ba9aa8920ee8ea2cfd694bd94177308e3801932110a', 'status': 42, 'stdout': '', 'stderr': '00000000090000005b000000020000000000000000000000'}
+vfprintf empty-full {'pe': '6fa0123042a8f44e12518ba9aa8920ee8ea2cfd694bd94177308e3801932110a', 'status': 42, 'stdout': '', 'stderr': '00000000250000005b000000020000000000000000000000'}
+vfprintf mixed-pipe {'pe': 'f640d04318bc57e41a248d45dcae0ef0b4670eb2046459ee05963ad52decc4a9', 'status': 42, 'stdout': '82 bytes sha256=e37b6845d5e49f1fe6d3907e99e6038a237ce5ddb5b564e6f6b28e3d79d86f44', 'stderr': '4c000000250000005b0000000a0000004d000000b30f0000737464657272'}
+vfprintf mixed-file {'pe': 'f640d04318bc57e41a248d45dcae0ef0b4670eb2046459ee05963ad52decc4a9', 'status': 42, 'stdout': '82 bytes sha256=e37b6845d5e49f1fe6d3907e99e6038a237ce5ddb5b564e6f6b28e3d79d86f44', 'stderr': '4c000000250000005b0000000a0000004d000000b30f0000737464657272'}
+vfprintf numbers-pipe {'pe': '300f517343c5580c18519b18a9df5f1690a1c9f0372d00ab66c23dbbea26063d', 'status': 42, 'stdout': '88 bytes sha256=47bb4e137045e71e5a31606cffb678155754251576986f5d6f20afff6df2abeb', 'stderr': '58000000250000005b0000000a00000058000000a80f0000'}
+vfprintf numbers-file {'pe': '300f517343c5580c18519b18a9df5f1690a1c9f0372d00ab66c23dbbea26063d', 'status': 42, 'stdout': '88 bytes sha256=47bb4e137045e71e5a31606cffb678155754251576986f5d6f20afff6df2abeb', 'stderr': '58000000250000005b0000000a00000058000000a80f0000'}
+vfprintf pointer-pipe {'pe': 'b2fc09ba6baede2b2c5f414276933f44db2f72c94ebc8c94b95180d52bcadf71', 'status': 42, 'stdout': '303030303030303134303030333030307c303030303030303030303030303030307c46454443424139383736353433323130', 'stderr': '32000000250000005b0000000a00000032000000ce0f0000'}
+vfprintf pointer-file {'pe': 'b2fc09ba6baede2b2c5f414276933f44db2f72c94ebc8c94b95180d52bcadf71', 'status': 42, 'stdout': '303030303030303134303030333030307c303030303030303030303030303030307c46454443424139383736353433323130', 'stderr': '32000000250000005b0000000a00000032000000ce0f0000'}
+vfprintf boundary-pipe {'pe': 'f6f3c6255d120a3ec92bb0283fb2da34b1d70670ce479e73c02a831fb4ca021b', 'status': 42, 'stdout': '4097 bytes sha256=2a8a173e9abc0b4b6683b52cae8a36233a112f0bf1e6f3485da137bacae3d239', 'stderr': '01100000250000005b0000000a00000001000000ff0f0000'}
+retained forge.reference-lifecycle.v1 for crt-vfprintf-boundary: phase=awaiting-exit, process_terminated=True, last_observation=terminated
+Traceback (most recent call last):
+  File "D:\a\forge\forge\tests\differential\reference\crt_vfprintf.py", line 90, in <module>
+    observe(Path(sys.argv[1]), Path(sys.argv[2]), os.environ.get("FORGE_WINE"))
+  File "D:\a\forge\forge\tests\differential\reference\crt_vfprintf.py", line 73, in observe
+    run = launch(pe, [], wine, stdout=stdout, stderr=stderr)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\a\forge\forge\tests\differential\reference\crt_streams.py", line 92, in launch
+    return lifecycle.run([pe, *args], 20, stdin=stdin, private=private, **streams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\a\forge\forge\tests\differential\reference\lifecycle.py", line 209, in run
+    raise LifecycleTimeout(argv, timeout, outputs.get("stdout"), outputs.get("stderr"), record)
+lifecycle.LifecycleTimeout: Command '[WindowsPath('D:/a/forge/forge/executables/crt-vfprintf-boundary.exe')]' timed out after 20 seconds [awaiting-exit]

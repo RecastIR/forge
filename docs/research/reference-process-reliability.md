@@ -8,6 +8,8 @@
 
 This investigation therefore has no complete qualification. Its pull request is left unmerged.
 
+**CI.4a (observer correctness and evidence hardening).** A review found that the observer itself could report misleading results. CI.4a corrects that without touching the stall: expected outcomes now come from the repository's pinned observations, cleanup must be confirmed before a launch counts, captured locations are bound to exact module builds, Wine attributions need positive evidence, and expiring artifacts are preserved as text. Statements that overreached are corrected in place below; each correction quotes the original in [corrections.json](reference-process-reliability/corrections.json), and the historical ledgers are unchanged. See [CI.4a](#ci4a-observer-correctness-and-evidence).
+
 **What this change does.** It adds lifecycle observation that survives cleanup, removes three observer defects that the source demonstrates, and makes every reference-process failure attributable. It does not:
 - retry;
 - extend a deadline;
@@ -19,10 +21,10 @@ Audited `main`: [`4726d08f9c27431ac1067423f9a8346ac30bc6c6`](https://github.com/
 
 **Result in brief.**
 
-- **Windows stalls.** Seven incidents fall into two independent failure classes. The six Windows incidents (I1–I3, I5–I7) are one class: a guest process that has finished its observable work does not terminate. It involves different executables, both producers (MinGW and MSVC), and both harnesses (Python and the C observer). Every 2026-12-08 incident run, the passing run 47963705436, and the reproduction measured byte-identical executables (`SHA256SUMS` digest `6930c930…f5ed`). Input bytes are therefore not the variable.
-- **Windows reproduction.** That class reproduced on hosted Windows Server 2022. Four of nine instrumented suite repetitions stalled. Every stalled guest had exactly one thread, waiting with reason `WrQueue` at `ntdll.dll+0xa3ec4`, and was still alive 30 s after its deadline. The host was idle, with no busy security process. The stall is indefinite, not a slow exit. The symbol at that offset was not resolved before hosted execution stopped.
+- **Windows stalls.** Seven incidents fall into two independent failure classes. The six Windows incidents (I1–I3, I5–I7) are one class: a guest process that has finished its observable work did not terminate within its deadline. It involves different executables, both producers (MinGW and MSVC), and both harnesses (Python and the C observer). Every 2026-12-08 incident run, the passing run 47963705436, and the reproduction measured byte-identical executables (`SHA256SUMS` digest `6930c930…f5ed`). Input bytes are therefore not the variable.
+- **Windows reproduction.** That class reproduced on hosted Windows Server 2022. Four of nine instrumented suite repetitions stalled. Every stalled guest had exactly one thread, waiting with reason `WrQueue` at `ntdll.dll+0xa3ec4`, and was still alive when the 30 s diagnostic window after its deadline ended; the observer then terminated it. Whether it would have ended later is not established (C2). The wait reason and offset are observations of the stalled state, not a cause. The host was idle, with no busy security process. The symbol at that offset was not resolved before hosted execution stopped.
 - **Same-day CI rate.** With the unchanged launcher, 13 of 38 `windows-integer-reference` jobs stalled on 2026-12-08, up from 1 of 54 on 2026-12-07. The same image (`20261129.381.1`) shows 23 stall jobs in 770 since it appeared. That is consistent with a time-varying host condition. The cause is **unresolved**.
-- **Wine (I4).** I4 is a separate class and also **reproduced**. The capture parent exited 1 within 8–9 ms, before readiness, in 1 of 14,334 Wine launches. That launch used the pre-CI.4 harness in a fresh container. Every other launch completed with its expected status. The capture parent now writes a `failure` record before every nonzero exit. A recurrence can therefore be attributed either to the parent or to Wine below it, which the old harness could not do.
+- **Wine (I4).** I4 is a separate class and also **reproduced**. The capture parent exited 1 within 8–9 ms, before readiness, in 1 of 14,334 Wine launches. That launch used the pre-CI.4 harness in a fresh container. Every other launch completed with its expected status, as the archived launch records now verify (C7). The capture parent now publishes a `failure` record before every nonzero exit and reports on stderr when it cannot. A recurrence with a valid record or such a report is attributed to the parent; without one it stays unresolved, and Wine is named only on independent positive evidence (C6).
 - **Observer defects corrected.** Three were demonstrated in source:
   - `amsg-exit/capture.c` waited for exit before draining pipes.
   - The Python launcher owned no descendants and drained without bound after a kill.
@@ -53,7 +55,7 @@ Audited `main`: [`4726d08f9c27431ac1067423f9a8346ac30bc6c6`](https://github.com/
 
 "Class" means another executable in the same suite reproduced the same failure class. The specific executable was not repeated (see [Qualification](#qualification)).
 
-**Correction to the earlier I3 description.** The BUILD.0 retention notes and the CI.4 plan called the case-11 output complete. It is not: the detach-time tail is missing. That places the stall inside process termination, after `_cexit()` and the final snapshot, and before msvcrt's detach flush.
+**Correction to the earlier I3 description.** The BUILD.0 retention notes and the CI.4 plan called the case-11 output complete. It is not: the detach-time tail is missing. That is consistent with a stall during process termination, after `_cexit()` and the final snapshot and before msvcrt's detach flush, but it does not locate the stall (C1, C10).
 
 **Correction to the I4 inference.** `CaptureParentFailure` quotes the stderr the launcher captured. In file mode that is always empty, because the stream goes to the file. I4's CI failure was the pipe run (traceback line 155, `capture_output=True`), so its empty stderr is genuine. The reproduced event was a file run, so its stderr is unknown. The reproduction driver now keeps the redirected stderr tail of a failed launch.
 
@@ -86,12 +88,12 @@ The observer itself follows the [ownership guide](../cpp-style.md#ownership-and-
 
 **Confirmed:**
 
-1. The Windows incidents share one failure class: a guest that never completes termination. In the reproduction:
+1. The Windows incidents share one failure class: a guest that did not terminate within its deadline (C3). In the reproduction:
    - each stalled guest had one remaining thread, waiting (`WrQueue`) at `ntdll.dll+0xa3ec4`;
-   - none terminated within 30 s after its deadline;
+   - none terminated within the 30 s diagnostic window after its deadline, and each was then terminated by the observer;
    - the host showed no CPU contention or busy security process.
 
-   I3's missing detach flush places this inside process exit. The same failure class occurred with MinGW and MSVC producers and under both harnesses.
+   `WrQueue` and the offset describe the stalled state; they are not a cause. I3's missing detach flush is consistent with a stall during process exit (C11). The same failure class occurred with MinGW and MSVC producers and under both harnesses.
 2. Fixture bytes are not the variable. The failing and passing runs and the reproduction measured the same executable manifest.
 3. The instrumentation is not shown to cause the stall. Instrumented: 4 of 9 suite repetitions. Unchanged launcher on the same day: 13 of 38 jobs. With these counts the difference is not significant.
 4. I4 is reproducible and independent of the Windows class.
@@ -101,9 +103,9 @@ The observer itself follows the [ownership guide](../cpp-style.md#ownership-and-
 
 - What the remaining thread waits for. `WrQueue` is a kernel-queue wait: an I/O completion port or a worker-factory queue. Its symbol, the stack and a minidump are needed. The reproduction workflow now resolves offsets with `cdb` against Microsoft's public symbols and enables dumps. No run reached that step before hosted execution was refused.
 - Why the rate rose on 2026-12-08, on an unchanged runner image.
-- I4's origin. With the capture parent's `failure` record, the next occurrence will show whether the parent reported. A record means the parent reported; status 1 without one means a failure below it, in Wine.
+- I4's origin. With the capture parent's checked `failure` record, the next occurrence will show whether the parent reported. A valid record, or the parent's stderr report that publication failed, means the parent reported. Status 1 with neither is unresolved (C5).
 
-No root cause is confirmed. No timeout change is justified: the measured stalls did not end. A host mitigation, such as excluding the workspace from Defender or changing the runner image, needs measured stall distributions under each configuration, and explicit approval for any security setting. None was applied.
+No root cause is confirmed. No timeout change is justified: no measured stall ended within the 30 s diagnostic window (C12). A host mitigation, such as excluding the workspace from Defender or changing the runner image, needs measured stall distributions under each configuration, and explicit approval for any security setting. None was applied.
 
 ## Corrections
 
@@ -124,6 +126,8 @@ The Windows verification sequence moved unchanged into [`tools/verify-windows-re
 
 **Qualification-contract transition.** CPU.3b binds the ADD and SHR ordinary observation contracts to exact digests of `tests/CMakeLists.txt` and the Wine capture parent, and this change modifies both. Following the [documented procedure](../instruction-qualification-implementation.md), `.v2` successors carry the new digests. The `.v1` contracts are retained unchanged and inactive. The transitions and their reasons are recorded in `qualification-baseline.json`, which requires code-owner review. A successful capture writes the same records and streams as before. Fresh ordinary evidence is still required for `.v2`.
 
+CI.4a changes the same two files again: the capture parent's failure-record publication and the symbolizer test registration. `.v3` successors carry the new digests, and `.v1` and `.v2` stay unchanged and inactive. The baseline records a `v2→v3` step and the net `v1→v3` transition that the validator compares against `main`, with matching per-form records. Only a capture-parent failure path changed. Native qualification of the changed parent (fresh Debug and Release ordinary evidence from the pinned Wine image) is **outstanding**.
+
 **BUILD.0 evidence check.** At the start of CI.4, `main` failed `quality-linux` because the BUILD.0 capture revisions were not in its history. This branch fixed it in [`f9fc02f558ab7a5e9ebed51092726b6dc239b490`](https://github.com/RecastIR/forge/commit/f9fc02f558ab7a5e9ebed51092726b6dc239b490). `main` then fixed it independently in `c75ee7f` (#68) by fetching the four exact revisions. The merge keeps `main`'s fix, so this change carries no BUILD.0 edits.
 
 ## Qualification
@@ -142,7 +146,7 @@ The Windows verification sequence moved unchanged into [`tools/verify-windows-re
 
 Two runs (48059995729 and 48060098479) were cancelled while pending and never started. The recorded hosted use is 53.25 runner-minutes of the 300 agreed.
 
-Every completed Wine launch had its expected exit status: 42, or `0xC0000005` for case 24. Wine's page-fault text for case 24 differs on every launch, and CI normalizes it. The run-1 driver compared stream digests and so marked case 24 "unstable". The driver now compares statuses only and records stream variation separately. The retained run-1 summaries keep their original fields.
+The 14,333 completed Wine launches all had the status pinned in `crt-stream-wine.json`: 42, or `0xC0000005` for case 24. The retained run-1 summaries could not show this; the archived launch records do, and `validate_evidence.py` recounts them (C7). Stream bytes were recorded only as digests, so stream correctness is not verified by these records. Wine's page-fault text for case 24 differs on every launch, and CI normalizes it. The run-1 driver compared stream digests and so marked case 24 "unstable". The driver now judges each launch against the observation pinned for it, streams included (C8). The retained run-1 summaries keep their original fields.
 
 **Rates, with rule-of-three 95% bounds where nothing failed:**
 - **Windows suite:** 4/9 repetitions with the instrumented harness.
@@ -164,7 +168,63 @@ All three need hosted runners, which GitHub stopped starting.
 - The `ntdll.dll` offset is specific to the runner's build. Without symbols it names a location, not a function.
 - `mmap_rnd_bits` was unreadable inside the Ubuntu job; the step recorded it empty. The ASLR hypothesis for Wine is untested. Changing that setting needs approval first.
 - The CI scan covers jobs whose runner image the API recorded. Wine-backend jobs are not in its stall tables. Their incidents are cited individually.
-- Per-launch logs, minidumps and stream bytes stay in the 30-day workflow artifacts. The repository retains summaries, suite logs, lifecycle records and identities.
+- Minidumps, executables and stream bytes stayed in the workflow artifacts and expire with them. The repository retains summaries, suite logs, lifecycle records, launch records, failure records, executable manifests, job-log excerpts and every artifact's digest ([archive](#evidence-preservation)).
+
+## CI.4a observer correctness and evidence
+
+CI.4a hardens the observer and the evidence. It makes no Windows stall mitigation, adds no retry, extends no deadline, accepts no late exit and changes no production Forge semantics.
+
+| Finding | Change | Tests |
+| --- | --- | --- |
+| F1. The reliability driver checked only that a label's status stayed the same, so a stable wrong status passed. `combine()` let any guest failure explain any nonzero container status. | [`reliability_expectations.py`](../../tests/differential/reference/reliability_expectations.py) resolves each label's expected outcome from its existing owner: `crt-stream-<backend>.json` through `crt_streams.stream_observation`; the Windows integration suite's `check_image` default for `crt-matherr-direct.exe` and `executable-dynamic-tls.exe`; and the amsg `pipe` observations. It binds each executable to its authoritative digest, or else to the producer manifest. A missing, ambiguous or wrong-backend expectation exits 2 before any launch. Each launch is classified as one of: expected or unexpected completion, timeout, launch failure, observer failure, infrastructure failure, or incomplete observation. A round must record every launch, and its container status must be the one its own records imply. Summaries are `forge.reference-reliability-run.v2`. | `test_reliability.py` (33) |
+| F2. A failed membership query read as an empty job or group, and cleanup failures never reached the outcome. A snapshot or retention exception could replace the primary classification, and a dead reader counted as EOF. | `forge.reference-lifecycle.v2` adds `outcome`, `failure_kinds`, `termination` and a `cleanup` record. `cleanup.status` is `confirmed` only when every tracked handle is signalled and a post-cleanup membership query succeeded and was empty. A completed guest with unconfirmed cleanup is an `ObserverFailure`. On Windows, `OpenProcess` `ERROR_INVALID_PARAMETER` means the process is gone, while any other failure, `WAIT_FAILED` or a truncated job listing leaves cleanup unconfirmed. On POSIX, membership comes from `ps`, zombies are excluded, and a failed query is incomplete. A descendant that calls `setsid` or `setpgid` escapes the group, and this is documented, not hidden. | `test_lifecycle.py` (`JobCleanup`, `CleanupPostconditions`; Windows-only cases skip elsewhere) |
+| F3. Captured locations were bare `module+0xoff` strings, and the symbolizer resolved them against whatever `System32` the host had. | Each v2 process entry carries a module table with the PE identity: COFF machine, `TimeDateStamp`, `SizeOfImage`, and CodeView GUID, age and PDB name. These are the symbol-store keys. `symbolize.py` writes `forge.reference-symbols.v2`, with per-location `authority` and a `status` of `resolved`, `symbols-unavailable`, `missing-identity` (every v1 record), `identity-mismatch`, `binary-unavailable`, `unsupported-capture` or `symbolization-failed`. Heuristic stack candidates are hints, never resolved frames. | `test_symbolize.py` (18) |
+| F4. Termination and attribution statements overreached. `capture.c` ignored failed record creation, failed writes and short writes. | `termination` separates `deadline_expired`, the diagnostic window (`late-exit`, `persisted`, `not-observed`) and `ended_by`. `capture.c` publishes `failure.tmp` with checked writes, flush, close and an atomic rename, and reports a failed step on stderr. `forge.wine-capture-failure.v2` classifies the record as `valid`, `inconsistent`, `malformed`, `missing`, `incomplete-publication` or `publication-failed`. Its attribution is `capture-parent` only on positive evidence and `unresolved` otherwise. | `test_lifecycle.py` (`CaptureParentAttribution`); `wine_capture_contract.py` (pinned image; not run locally) |
+| F5. Seven-day producer artifacts and job logs expire. | [Evidence preservation](#evidence-preservation) | `test_validate_evidence.py` (23) |
+
+**Confirmed** (from source, tests or retained records):
+- The F1 to F4 observer defects above.
+- The 14,333 completed Wine launches of run 48059787128 all had their pinned status (C7). Every fresh-container status is explained by its round's records.
+- Each retained v1 stall record shows the guest alive at its deadline and through the 30 s window, then terminated by the observer (C2, C12).
+- The reproduction's source run also failed the amsg observer with `child did not terminate` (C9).
+
+**Supported hypotheses** (consistent with the evidence, not established):
+- The Windows stall occurs during process termination. I3's missing detach tail and the single remaining thread are consistent with it (C1, C10, C11).
+- `WrQueue` there is a worker-factory or I/O-completion wait.
+
+**Unresolved:**
+- The Windows stall's cause and its 2026-12-08 rate rise.
+- I4's origin.
+- Whether the stalled guests would have ended later.
+- The load probes' expected output. [`load-probes/expectations.json`](../../tests/differential/reference/load-probes/expectations.json) is derived from source and not yet observed natively, including the CRLF assumption for `probe-crt.exe`.
+
+### Evidence preservation
+
+[`build_archive.py`](reference-process-reliability/build_archive.py) preserved the text evidence of every artifact and cited job of the 15 runs before they expire. The seven-day producer artifacts expire on 2026-12-14/15 and the reproduction artifacts on 2027-01-07. The fetch time and the selection rules are recorded in [artifacts.json](reference-process-reliability/artifacts.json) (`forge.reference-process-artifact-inventory.v1`). It covers 382 artifacts, each identified by its API digest:
+- 25 preserved;
+- 155 excluded (no failure-relevant text member);
+- 202 metadata-only (build, quality, coverage or timing products).
+
+It also covers 36 job logs: 35 excerpts with the full log's SHA-256 and size, and one log that never existed because its job never started.
+
+[archive/](reference-process-reliability/archive/), about 4 MB of text, holds:
+- the Wine launch records, with fresh-container rounds consolidated verbatim;
+- the amsg failure records and launcher stderr;
+- I3's timeout record;
+- the failed suite repetitions' logs;
+- the two distinct `SHA256SUMS` manifests, including `6930c930…f5ed`;
+- the log excerpts.
+
+Files already under `reproductions/` are referenced, not copied. Executables, DLLs, minidumps, raw stream bytes and private-case material are never copied. Each artifact counts its excluded members by class.
+
+[corrections.json](reference-process-reliability/corrections.json) (`forge.reference-process-corrections.v1`) records each corrected statement with its exact original, the correction and its evidence. `validate_evidence.py` checks:
+- that the historical ledgers still hold each original and this document does not;
+- that the archive manifest and inventory digests match;
+- that every cited run and job is inventoried;
+- that a `below-capture-parent` attribution cites positive evidence;
+- the v1 and v2 lifecycle and summary readers.
+
+It also recounts C7 from the archived records.
 
 ## Memory and Resource Safety
 
@@ -183,7 +243,8 @@ The changed host-resource owners are Python and C test infrastructure. None is a
   - The child is waited for after termination, with a bound.
   - Thread creation failure is an observer failure (status 2).
   - The amsg sweep exercises this only on Windows; it compiles under `-Wall -Wextra -Werror` with the pinned MinGW image.
-- **Wine capture parent.** The `failure` file handle is closed after one bounded write. The record buffer is formatted with a checked `snprintf` length, and the detail is dropped if it would not fit. Tests: `wine_capture_contract.py` against the pinned image.
+- **Wine capture parent.** `publish_failure()` owns the `failure.tmp` handle. It writes in a loop that rejects zero progress, then flushes and closes, checking each step. `GetLastError()` is read before the handle closes, so the reported error is the failing step's. The handle is closed on every path, and only a closed, complete file is renamed. The record buffer is formatted with a checked `snprintf` length, and an invalid length is reported as `format` without writing. Tests: `wine_capture_contract.py` against the pinned image, including an unwritable working directory. Not run locally: the pinned image was unavailable.
+- **CI.4a lifecycle changes.** `adopt()` closes the job and kills a guest it could not adopt, on any exception. `close()` is idempotent and never raises over a primary exception. Member handles from `open_members` are closed in `finally`. `read_memory` reads only within the mapped module size. `module_identity` bounds every header, directory and CodeView read before use. Tests: the fault-injection classes in `test_lifecycle.py` on POSIX, and `test_symbolize.py` with malformed and truncated images. Windows Job-object paths beyond the fakes run only on Windows CI.
 
 No sanitizer run covers these components: they are not built into instrumented Forge targets.
 
@@ -193,6 +254,8 @@ No sanitizer run covers these components: they are not built into instrumented F
   - Incidents: [incidents.json](reference-process-reliability/incidents.json)
   - CI scan: [ci-scan.json](reference-process-reliability/ci-scan.json)
   - Reproductions and retained summaries: [reproductions.json](reference-process-reliability/reproductions.json) and [reproductions/](reference-process-reliability/reproductions/)
+  - Preserved artifacts and logs: [artifacts.json](reference-process-reliability/artifacts.json) and [archive/](reference-process-reliability/archive/)
+  - Corrections: [corrections.json](reference-process-reliability/corrections.json)
 - **Validate the ledgers:** `python3 -B docs/research/reference-process-reliability/validate_evidence.py`
 - **Rerun the reproduction:**
   - On a push to the research branch, the arms in `PUSH_ARMS` run.
