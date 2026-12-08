@@ -1,0 +1,99 @@
+130 warnings generated.
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:41:24: warning: function 'recover' exceeds recommended size/complexity thresholds [readability-function-size]
+   41 |     llvm::json::Object recover(const std::filesystem::path &path, uint32_t entry) {
+      |                        ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:53:70: note: nesting level 4 starts here (threshold 3)
+   53 |                 for (const auto &[blockRva, block] : function.graph) {
+      |                                                                      ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:96:5: warning: function 'main' exceeds recommended size/complexity thresholds [readability-function-size]
+   96 | int main(int argc, char **argv) try {
+      |     ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:133:78: note: nesting level 4 starts here (threshold 3)
+  133 |                  {start + (reverse ? 4U : 0U), start + (reverse ? 0U : 4U)}) {
+      |                                                                              ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:148:27: note: nesting level 4 starts here (threshold 3)
+  148 |             if (!written) {
+      |                           ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:163:67: note: nesting level 4 starts here (threshold 3)
+  163 |                 (!shared && (!status || *status != "recovered"))) {
+      |                                                                   ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:96:5: warning: function 'main' has cognitive complexity of 46 (threshold 25) [readability-function-cognitive-complexity]
+   96 | int main(int argc, char **argv) try {
+      |     ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:97:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+   97 |     if (argc != 3) {
+      |     ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:106:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+  106 |     for (const auto &symbol : original.module().exports) {
+      |     ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:107:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+  107 |         if (std::find(symbol.names.begin(), symbol.names.end(), "call_leaves") !=
+      |         ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:112:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+  112 |     for (const auto &section : original.module().sections) {
+      |     ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:113:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+  113 |         if (section.name == ".probe") {
+      |         ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:117:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+  117 |     if (!caller || !start || start > UINT32_MAX - 8) {
+      |     ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:117:27: note: +1
+  117 |     if (!caller || !start || start > UINT32_MAX - 8) {
+      |                           ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:122:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+  122 |     if (!callerBytes || !probeBytes) {
+      |     ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:122:22: note: +1
+  122 |     if (!callerBytes || !probeBytes) {
+      |                      ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:128:5: note: +1, including nesting penalty of 0, nesting level increased to 1
+  128 |     for (const bool shared : {false, true}) {
+      |     ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:129:9: note: +2, including nesting penalty of 1, nesting level increased to 2
+  129 |         for (const bool reverse : {false, true}) {
+      |         ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:132:13: note: +3, including nesting penalty of 2, nesting level increased to 3
+  132 |             for (const uint32_t target :
+      |             ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:133:36: note: +4, including nesting penalty of 3, nesting level increased to 4
+  133 |                  {start + (reverse ? 4U : 0U), start + (reverse ? 0U : 4U)}) {
+      |                                    ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:133:65: note: +4, including nesting penalty of 3, nesting level increased to 4
+  133 |                  {start + (reverse ? 4U : 0U), start + (reverse ? 0U : 4U)}) {
+      |                                                                 ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:138:43: note: +3, including nesting penalty of 2, nesting level increased to 3
+  138 |                                           ? std::string("\xeb\x06\xcc\xcc\xeb\x02\xcc\xcc\xc3", 9)
+      |                                           ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:142:57: note: +3, including nesting penalty of 2, nesting level increased to 3
+  142 |             const std::string name = std::string(shared ? "shared" : "disjoint") +
+      |                                                         ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:143:47: note: +3, including nesting penalty of 2, nesting level increased to 3
+  143 |                                      (reverse ? "-reverse.exe" : "-forward.exe");
+      |                                               ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:148:13: note: +3, including nesting penalty of 2, nesting level increased to 3
+  148 |             if (!written) {
+      |             ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:160:13: note: +3, including nesting penalty of 2, nesting level increased to 3
+  160 |             if ((shared && (!status || *status != "rejected" || !message ||
+      |             ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:162:72: note: +1
+  162 |                             *code != "LIFT_UNSUPPORTED_CONTROL_FLOW")) ||
+      |                                                                        ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:160:25: note: +1
+  160 |             if ((shared && (!status || *status != "rejected" || !message ||
+      |                         ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:161:86: note: +1
+  161 |                             !message->contains("overlaps decoded function") || !code ||
+      |                                                                                      ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:163:26: note: +1
+  163 |                 (!shared && (!status || *status != "recovered"))) {
+      |                          ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:163:38: note: +1
+  163 |                 (!shared && (!status || *status != "recovered"))) {
+      |                                      ^
+/workspace/scratch/5338e03f2960/forge/docs/research/block-recovery/specimens/recover.cpp:172:3: note: +1, including nesting penalty of 0, nesting level increased to 1
+  172 | } catch (const std::exception &error) {
+      |   ^
+Suppressed 177 warnings (127 in non-user code, 50 NOLINT).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

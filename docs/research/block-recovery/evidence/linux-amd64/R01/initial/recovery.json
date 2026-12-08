@@ -1,0 +1,201 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "853973b54f2a987407ca098ed8b64df94d2184fd65820558c703ef63d105a411",
+  "recovery_key": "8cf3cfb8af970b7d7be4f30145f42fcada2c53bf7bf2472d5050bcabadab0868",
+  "fragment_sha256": "c5b83db2691a0e151d62446da0aa02fb968b3960bca5a14a6d332adade763267",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored byte layout"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "1c1fa306674ed51b59840390db48a9c0376d76cdc819b93f195ef3376a7a387d",
+      "rva": 4096,
+      "size": 5,
+      "bytes_hex": "b801000000",
+      "mnemonic": "mov",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "7b5ca54fc896719dbfe99445f4753b8601d7d3a3c27ef05584c5608eb69dead5",
+      "rva": 4101,
+      "size": 2,
+      "bytes_hex": "7402",
+      "mnemonic": "je",
+      "flow": "conditional",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "decoded-sequential",
+          "source": "1c1fa306674ed51b59840390db48a9c0376d76cdc819b93f195ef3376a7a387d"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "95d4355b3d9c52c5c12ed89cebba41f9a991dd5ea0610fd272d0112151457697",
+      "rva": 4103,
+      "size": 1,
+      "bytes_hex": "90",
+      "mnemonic": "nop",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4101,
+          "kind": "decoded-conditional-fallthrough",
+          "source": "7b5ca54fc896719dbfe99445f4753b8601d7d3a3c27ef05584c5608eb69dead5"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "3877c596649b8b40fdbdfe85f312c5c6d149617110b58befaae68ced8e91ca7b",
+      "rva": 4104,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4103,
+          "kind": "decoded-sequential",
+          "source": "95d4355b3d9c52c5c12ed89cebba41f9a991dd5ea0610fd272d0112151457697"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "dd148e2a94c43a321f37f8fe330f6b632f00a9ab38b7f9e91bdc46aedd29f673",
+      "rva": 4105,
+      "size": 5,
+      "bytes_hex": "b802000000",
+      "mnemonic": "mov",
+      "flow": "sequential",
+      "provenance": [
+        {
+          "rva": 4101,
+          "kind": "decoded-conditional-taken",
+          "source": "7b5ca54fc896719dbfe99445f4753b8601d7d3a3c27ef05584c5608eb69dead5"
+        }
+      ],
+      "semantic_status": "not-established"
+    },
+    {
+      "id": "b410d480e191ff735d57a03ebb814afbc2db4ebe3b156ad55e3387be0ec6e3d1",
+      "rva": 4110,
+      "size": 1,
+      "bytes_hex": "c3",
+      "mnemonic": "ret",
+      "flow": "return",
+      "provenance": [
+        {
+          "rva": 4105,
+          "kind": "decoded-sequential",
+          "source": "dd148e2a94c43a321f37f8fe330f6b632f00a9ab38b7f9e91bdc46aedd29f673"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "45d78af2702b39012596ea4ec84b3d35683f52df790749e686aa63f05a766d20",
+      "start_rva": 4096,
+      "end_rva": 4103,
+      "instruction_rvas": [
+        4096,
+        4101
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "badfaa7a3e5c6c87cde61c45908f379b3916ce53e09050cf3d391f15c07aac43",
+      "start_rva": 4103,
+      "end_rva": 4105,
+      "instruction_rvas": [
+        4103,
+        4104
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    },
+    {
+      "id": "a294a8d3b716fdfba3ff5a1814987fe4bd7ddb673006d3c0f5dfddf62db2420d",
+      "start_rva": 4105,
+      "end_rva": 4111,
+      "instruction_rvas": [
+        4105,
+        4110
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "sequential",
+      "target_rva": 4101,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4101,
+      "kind": "conditional-fallthrough",
+      "target_rva": 4103,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4101,
+      "kind": "conditional-taken",
+      "target_rva": 4105,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4103,
+      "kind": "sequential",
+      "target_rva": 4104,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4104,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    },
+    {
+      "source_rva": 4105,
+      "kind": "sequential",
+      "target_rva": 4110,
+      "target_status": "recovered"
+    },
+    {
+      "source_rva": 4110,
+      "kind": "return",
+      "target_rva": null,
+      "target_status": "continuation-required"
+    }
+  ],
+  "conflicts": [],
+  "failures": [],
+  "unclaimed": [],
+  "local_validity": "valid",
+  "coverage": "closed-static",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "not-established",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 6,
+  "repeated_requests": 0,
+  "unresolved_destinations": 0
+}

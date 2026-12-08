@@ -1,0 +1,1718 @@
+{
+  "kind": "REC.1-isolated-producer-history-check",
+  "status": "passed",
+  "baseline_prerequisite": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+  "pilot_producer_revision": "3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd",
+  "production_probe_revision": "d82e9b4ee58310348c8a45172f9d40174c8fc782",
+  "working_tree_snapshot_revision": "70fbbdd276b9c9371f175adbb82fa9391731fcdc",
+  "working_tree_overlay_paths": [
+    "tools",
+    "docs/research/block-recovery"
+  ],
+  "bundle": "docs/research/block-recovery/producer.bundle",
+  "bundle_sha256": "574646fb6ae8ab2f05936fab697ffe4adf225d19d5962db3e9deb0889fd73769",
+  "isolated_checkout": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+  "environment": {
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1"
+  },
+  "prior_attempts": [
+    {
+      "status": "incomplete-storage-exhaustion",
+      "command": [
+        "git",
+        "clone",
+        "--no-local",
+        "--single-branch",
+        "--branch",
+        "main",
+        "/workspace/scratch/5338e03f2960/forge",
+        "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-7g5p36vi/checkout"
+      ],
+      "reason": "Workspace ENOSPC during full working-tree clone and check-record write; no valid result was retained. Only that disposable clone and its empty check record were removed. Retry omits unrelated working-tree checkout; Git history remains complete and independent."
+    }
+  ],
+  "commands": [
+    {
+      "name": "independent-baseline-clone",
+      "arguments": [
+        "git",
+        "clone",
+        "--no-local",
+        "--no-checkout",
+        "--single-branch",
+        "--branch",
+        "main",
+        "/workspace/scratch/5338e03f2960/forge",
+        "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 655160444,
+      "stderr": "Cloning into '/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout'...\n",
+      "stdout": ""
+    },
+    {
+      "name": "baseline-head",
+      "arguments": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1967453,
+      "stderr": "",
+      "stdout": "9860bc2bac5a7536ffa863abd8b00b4685ccf24b\n"
+    },
+    {
+      "name": "initial-pilot-producer-absent",
+      "arguments": [
+        "git",
+        "cat-file",
+        "-e",
+        "3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd^{commit}"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 128,
+      "expected_exit_codes": [
+        128
+      ],
+      "duration_nanoseconds": 1564286,
+      "stderr": "fatal: Not a valid object name 3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd^{commit}\n",
+      "stdout": ""
+    },
+    {
+      "name": "initial-production-producer-absent",
+      "arguments": [
+        "git",
+        "cat-file",
+        "-e",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782^{commit}"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 128,
+      "expected_exit_codes": [
+        128
+      ],
+      "duration_nanoseconds": 1614510,
+      "stderr": "fatal: Not a valid object name d82e9b4ee58310348c8a45172f9d40174c8fc782^{commit}\n",
+      "stdout": ""
+    },
+    {
+      "name": "independent-git-common-directory",
+      "arguments": [
+        "git",
+        "rev-parse",
+        "--git-common-dir"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1449416,
+      "stderr": "",
+      "stdout": ".git\n"
+    },
+    {
+      "name": "export-content-only-snapshot",
+      "arguments": [
+        "git",
+        "archive",
+        "--format=tar",
+        "70fbbdd276b9c9371f175adbb82fa9391731fcdc",
+        "--",
+        "tools",
+        "docs/research/block-recovery"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 21572258,
+      "stderr": "",
+      "stdout_bytes": 1740800,
+      "stdout_sha256": "0aec54d55532cb9504833fdb139072db66014deef190c4d40bbacb7f8c6f3c69"
+    },
+    {
+      "name": "overlay-committed-source-and-evidence",
+      "arguments": [
+        "tar",
+        "-xf",
+        "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/source-and-evidence-snapshot.tar",
+        "-C",
+        "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 12435310,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "name": "bundle-heads",
+      "arguments": [
+        "git",
+        "bundle",
+        "list-heads",
+        "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout/docs/research/block-recovery/producer.bundle"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2046540,
+      "stderr": "",
+      "stdout": "3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd refs/research/rec1-pilot-producer\nd82e9b4ee58310348c8a45172f9d40174c8fc782 refs/research/rec1-production-producer\n"
+    },
+    {
+      "name": "bundle-prerequisite-validation",
+      "arguments": [
+        "git",
+        "bundle",
+        "verify",
+        "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout/docs/research/block-recovery/producer.bundle"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 4933995,
+      "stderr": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout/docs/research/block-recovery/producer.bundle is okay\n",
+      "stdout": "The bundle contains these 2 refs:\n3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd refs/research/rec1-pilot-producer\nd82e9b4ee58310348c8a45172f9d40174c8fc782 refs/research/rec1-production-producer\nThe bundle requires this ref:\n9860bc2bac5a7536ffa863abd8b00b4685ccf24b \nThe bundle uses this hash algorithm: sha1\n"
+    },
+    {
+      "name": "import-retained-producers",
+      "arguments": [
+        "git",
+        "fetch",
+        "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout/docs/research/block-recovery/producer.bundle",
+        "refs/research/rec1-pilot-producer:refs/research/rec1-pilot-producer",
+        "refs/research/rec1-production-producer:refs/research/rec1-production-producer"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 22337386,
+      "stderr": "From /workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout/docs/research/block-recovery/producer.bundle\n * [new ref]         refs/research/rec1-pilot-producer -> refs/research/rec1-pilot-producer\n * [new ref]         refs/research/rec1-production-producer -> refs/research/rec1-production-producer\n",
+      "stdout": ""
+    },
+    {
+      "name": "postimport-pilot-identity",
+      "arguments": [
+        "git",
+        "rev-parse",
+        "refs/research/rec1-pilot-producer"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1781537,
+      "stderr": "",
+      "stdout": "3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd\n"
+    },
+    {
+      "name": "postimport-production-identity",
+      "arguments": [
+        "git",
+        "rev-parse",
+        "refs/research/rec1-production-producer"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1547941,
+      "stderr": "",
+      "stdout": "d82e9b4ee58310348c8a45172f9d40174c8fc782\n"
+    },
+    {
+      "name": "baseline-ancestor-of-pilot",
+      "arguments": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "9860bc2bac5a7536ffa863abd8b00b4685ccf24b",
+        "3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1448724,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "name": "pilot-ancestor-of-production",
+      "arguments": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "3cc14d0178d79b58b12e62d47bca02a5c0b1c0bd",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 3322213,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "name": "pinned-go-version",
+      "arguments": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "version"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 14699904,
+      "stderr": "",
+      "stdout": "go version go1.27.4 linux/amd64\n"
+    },
+    {
+      "name": "historical-integrity-replay",
+      "arguments": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-verify",
+        "docs/research/block-recovery/evidence/linux-amd64"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 485826930,
+      "stderr": "",
+      "stdout": "REC.1 requested research check passed; CPU and execution qualification remain not established.\n"
+    },
+    {
+      "name": "current-applicability-and-fresh-engine-replay",
+      "arguments": [
+        "/workspace/scratch/70f382e54468/toolchains/go/bin/go",
+        "-C",
+        "tools",
+        "run",
+        "./block-recovery",
+        "-root",
+        "..",
+        "-reproduce",
+        "docs/research/block-recovery/evidence/linux-amd64"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 111988734,
+      "stderr": "",
+      "stdout": "REC.1 requested research check passed; CPU and execution qualification remain not established.\n"
+    },
+    {
+      "name": "production-source-object:compiler/CMakeLists.txt",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/CMakeLists.txt"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1921424,
+      "stderr": "",
+      "stdout_bytes": 1446,
+      "stdout_sha256": "70f309554953f3b882b5f6b8c496762a36ba846fa873811e56122b58456523b1"
+    },
+    {
+      "name": "production-source-object:compiler/src/analysis/analysis.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/analysis/analysis.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1733546,
+      "stderr": "",
+      "stdout_bytes": 11683,
+      "stdout_sha256": "68d4b87f6894088ef8f0a06459e75bc3d38dea421927b9a3d4c202e7f1db1b89"
+    },
+    {
+      "name": "production-source-object:compiler/src/analysis/analysis.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/analysis/analysis.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1676681,
+      "stderr": "",
+      "stdout_bytes": 2837,
+      "stdout_sha256": "682ef8f3fc1f54826ca8cfd9001ea12cc8c06bd308c2d6b9a1b7940a07d19a60"
+    },
+    {
+      "name": "production-source-object:compiler/src/analysis/exception_scope.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/analysis/exception_scope.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1974543,
+      "stderr": "",
+      "stdout_bytes": 5372,
+      "stdout_sha256": "8b3aa70ac77f9c941790c7b264b108ab66ccddde96b77c683f90b8e0d4c730ae"
+    },
+    {
+      "name": "production-source-object:compiler/src/analysis/exception_scope.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/analysis/exception_scope.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1855576,
+      "stderr": "",
+      "stdout_bytes": 595,
+      "stdout_sha256": "99bb188f6b422a8756acd96c7e34d40caa87246e55a726f777ef1dae4786e882"
+    },
+    {
+      "name": "production-source-object:compiler/src/compilation_profile.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/compilation_profile.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1665725,
+      "stderr": "",
+      "stdout_bytes": 10677,
+      "stdout_sha256": "e151c29a85b23b065f131dd1519e1c419ba2d9f3c0f03cc0c0a873d1a68f060d"
+    },
+    {
+      "name": "production-source-object:compiler/src/compilation_profile.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/compilation_profile.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1793375,
+      "stderr": "",
+      "stdout_bytes": 3103,
+      "stdout_sha256": "9ae803b344a07bac32cb36e5cda32912458c699ad62057f8ba509442958f83a2"
+    },
+    {
+      "name": "production-source-object:compiler/src/diagnostic.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/diagnostic.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1482074,
+      "stderr": "",
+      "stdout_bytes": 669,
+      "stdout_sha256": "73ef6c2622283351d140044f9cf6ddc9a6e3da8679bea0af203e330b312394ab"
+    },
+    {
+      "name": "production-source-object:compiler/src/diagnostic.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/diagnostic.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1662251,
+      "stderr": "",
+      "stdout_bytes": 2012,
+      "stdout_sha256": "926c2be8f3cd8aa8cd9f0c743c497ebfd2e059e06da0323e288f80c3d77f7025"
+    },
+    {
+      "name": "production-source-object:compiler/src/diagnostics.def",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/diagnostics.def"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1941324,
+      "stderr": "",
+      "stdout_bytes": 3932,
+      "stdout_sha256": "69277165e984ab2aa3c93d8a8e66e31be4abd957e68d4e1212ca44945b3f78df"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/address_fact.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/address_fact.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 3333494,
+      "stderr": "",
+      "stdout_bytes": 14612,
+      "stdout_sha256": "4dc8ed3c9235a09d6fb95f2f8e212c4bed5a041607e580f313262b2d52e4f513"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/address_fact.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/address_fact.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 3560310,
+      "stderr": "",
+      "stdout_bytes": 4936,
+      "stdout_sha256": "8af6b1028c712934ccb21a1522584d4204509618f362c5d0938a6ee12ab4efaf"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/asm_info.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/asm_info.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 4015294,
+      "stderr": "",
+      "stdout_bytes": 698,
+      "stdout_sha256": "59a60cf0548e9b305025320b4008869302f7ff98b58f4b8b2cf130f1bea402ba"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/bounded_table.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/bounded_table.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 28771576,
+      "stderr": "",
+      "stdout_bytes": 34498,
+      "stdout_sha256": "2b36cdc819337742e236dda916c9373af94dcf3b6b96df57fabd72ea5fcebf46"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/bounded_table.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/bounded_table.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 8743202,
+      "stderr": "",
+      "stdout_bytes": 1316,
+      "stdout_sha256": "1b751e88d29fccf0c932102f46c6dfc9bac5b7ae586c46b192528e76890f8a53"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/branch_proof.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/branch_proof.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 4183602,
+      "stderr": "",
+      "stdout_bytes": 8295,
+      "stdout_sha256": "498316777f04d39e2c0145a7341f217f8912f90e672c04759ccd763ccb69f938"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/branch_proof.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/branch_proof.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2479230,
+      "stderr": "",
+      "stdout_bytes": 2025,
+      "stdout_sha256": "295343506a928d98790810da7f0e481249c222179b72bfdcdd074358befe2547"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/call_flow.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/call_flow.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 3631696,
+      "stderr": "",
+      "stdout_bytes": 7804,
+      "stdout_sha256": "86ca9cc511f4125a767eb738b5f0d0f7450ef6e3e5252c08b82a45891a53f21f"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/call_flow.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/call_flow.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1921384,
+      "stderr": "",
+      "stdout_bytes": 2143,
+      "stdout_sha256": "0457544db8857539ef9ac769d292b74d44980c7e9a803bd4875f280ddb4b438b"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/call_inputs.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/call_inputs.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 4501013,
+      "stderr": "",
+      "stdout_bytes": 8559,
+      "stdout_sha256": "63783e4a266a9aa59e7c74d7f3f7612bb8314a1133321c01bdf443e63dba7f42"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/call_inputs.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/call_inputs.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1735669,
+      "stderr": "",
+      "stdout_bytes": 2786,
+      "stdout_sha256": "e3c6ac6539ea4f10ea63dca3ae41a7377667ce53fd744bb3b828cfb280cb8d61"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/cfg.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/cfg.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2590735,
+      "stderr": "",
+      "stdout_bytes": 41049,
+      "stdout_sha256": "8a33b0738c79068af3ff420cd160ccd1a9569f98cc9fad9b82e6dd2e63ac1e1a"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/cfg.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/cfg.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1728409,
+      "stderr": "",
+      "stdout_bytes": 5619,
+      "stdout_sha256": "aa49b503bab9fd4b3fcdd0dba8b0d1adb9e3ba986ac8c31020200728ad633172"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/executable.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/executable.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1829678,
+      "stderr": "",
+      "stdout_bytes": 16588,
+      "stdout_sha256": "4f4c568cc41e34a894ad5bca1dfeb698cd6075e6614ec28efd1c9ff2f9246683"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/executable.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/executable.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 3189912,
+      "stderr": "",
+      "stdout_bytes": 751,
+      "stdout_sha256": "d239459c40e63f7e50ca28231c30cbb52edf263a7bd3dcd7d71c3f52d11cc4c1"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/execution_checks.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/execution_checks.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1633879,
+      "stderr": "",
+      "stdout_bytes": 9325,
+      "stdout_sha256": "2ba8e47fe02dc3e8820fabb7c1282a94c56e02a8749e55341a6456babdaeadc2"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/execution_checks.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/execution_checks.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 4080240,
+      "stderr": "",
+      "stdout_bytes": 2050,
+      "stdout_sha256": "ba334e06b8080b289b2b3aeb80df85775d26817ab3b3d9a365995ab4ed7373d5"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/execution_context.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/execution_context.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 7412922,
+      "stderr": "",
+      "stdout_bytes": 19770,
+      "stdout_sha256": "030c551250e963d16ef898a2b8523424cfbc6162c3ce01cbe519858a1d098f83"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/execution_context.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/execution_context.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1604194,
+      "stderr": "",
+      "stdout_bytes": 2700,
+      "stdout_sha256": "b8e723f13d3957595383b818b5a5cd5f8b60525e2946f70a094a5fc77b137f20"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/group_analysis.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/group_analysis.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2154699,
+      "stderr": "",
+      "stdout_bytes": 53647,
+      "stdout_sha256": "dcac1b1ba324ca0f55258d96da5031ba4372c47f7672f39504ae5e46b5cbb9f7"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/group_analysis.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/group_analysis.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1885060,
+      "stderr": "",
+      "stdout_bytes": 1545,
+      "stdout_sha256": "6c78a4e90ba43932f2edbb24be6fc09a27cff42a8461609c795439ee335dfe93"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/guarded_call.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/guarded_call.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2084956,
+      "stderr": "",
+      "stdout_bytes": 10016,
+      "stdout_sha256": "724c72b97105f0e26d68f3418c9a9d91c2a1a1c026806d8aa2e75245b2c02e13"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/guarded_call.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/guarded_call.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2003436,
+      "stderr": "",
+      "stdout_bytes": 1849,
+      "stdout_sha256": "53827a40230ecc0a95eb7072b78e3993f1fefa532052d371a4e6112edd9abca8"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/image_memory.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/image_memory.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1906422,
+      "stderr": "",
+      "stdout_bytes": 60760,
+      "stdout_sha256": "37fc6d11d0aa7d5b06103df13672521ede87cb0d5011145bd2a964882c1ee48a"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/image_memory.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/image_memory.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1666858,
+      "stderr": "",
+      "stdout_bytes": 5816,
+      "stdout_sha256": "f2a464a432be0526ada795857bfdb853c4fa70855e14c5861fe76b3f374a9cd7"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/initializer_table.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/initializer_table.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1895325,
+      "stderr": "",
+      "stdout_bytes": 13610,
+      "stdout_sha256": "608b15bb8641c18786bf4e57cd5c5231c76de631c8d386624d91babc0b421682"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/initializer_table.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/initializer_table.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1611465,
+      "stderr": "",
+      "stdout_bytes": 1210,
+      "stdout_sha256": "0a6af780697bce2dd29be24339b7b985bab3f25db8b571c01fbf6919fe128c47"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/integer.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/integer.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1967102,
+      "stderr": "",
+      "stdout_bytes": 13864,
+      "stdout_sha256": "535d14495360a52d0e39bcd5404b2ed09d322f3c1ad6d38bdd22a9da9aded1f2"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/integer.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/integer.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1615060,
+      "stderr": "",
+      "stdout_bytes": 2416,
+      "stdout_sha256": "5677edff7364e78c716251c1c2bf93361d6234a9263d3f6d70810b74562501b5"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/jump_table.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/jump_table.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1760245,
+      "stderr": "",
+      "stdout_bytes": 8687,
+      "stdout_sha256": "50d0bd33ff22ec4be6bbdf85889c263fab40a36ba0233be81f1cc3a2ae3dcf41"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/jump_table.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/jump_table.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1653808,
+      "stderr": "",
+      "stdout_bytes": 788,
+      "stdout_sha256": "3b94addc5cdecceb0abc39340872db3fffb4b670207f5574cbfd50133bf8233f"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/leaf_recovery.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/leaf_recovery.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1708760,
+      "stderr": "",
+      "stdout_bytes": 15368,
+      "stdout_sha256": "9715d7ef1d550f3625e760537eaaa73457746f827aba15dbea083902ff1c363b"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/leaf_recovery.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/leaf_recovery.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2142512,
+      "stderr": "",
+      "stdout_bytes": 1240,
+      "stdout_sha256": "91f421c46bbfa7b1e2279a38922cf5350799977e55598b072e75032020e826b9"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/lift.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/lift.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 4926672,
+      "stderr": "",
+      "stdout_bytes": 66055,
+      "stdout_sha256": "165d0afdf068bd47f784fda4c098bd5cd9be4270f90456eab45943e4a43be135"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/lift.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/lift.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1608631,
+      "stderr": "",
+      "stdout_bytes": 5531,
+      "stdout_sha256": "1c5ff9c67e76b299b0a5d858a09d9d1d9d9873fbc7bf056e62d69ed9be3ee757"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/memory.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/memory.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1800465,
+      "stderr": "",
+      "stdout_bytes": 13755,
+      "stdout_sha256": "c0ed7eaa701d7c17b9d0447b01a0c752348e0cd91f9d9b027875cefb42c00bec"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/memory.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/memory.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1772353,
+      "stderr": "",
+      "stdout_bytes": 4226,
+      "stdout_sha256": "853c6c8c042ab2d4294de5292cb1f2b9ae07ee2974c39fe93a13c250eb3519ae"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/operands.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/operands.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1684734,
+      "stderr": "",
+      "stdout_bytes": 10218,
+      "stdout_sha256": "6bd4c0943ab3b25bb5bd0ca89e4289763f5d0c9f41d78bd827b927fd65d019c3"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/operands.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/operands.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1772243,
+      "stderr": "",
+      "stdout_bytes": 2901,
+      "stdout_sha256": "cbd3215a0ecd9851d9ca687f93f3371cc7ddd58a571fb4689c11424476e1d845"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/recovery.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/recovery.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2419512,
+      "stderr": "",
+      "stdout_bytes": 75769,
+      "stdout_sha256": "d5be2a88c785b1a70fc87f542783a51ac34e318462212c4a1d8ac86c32efb10a"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/recovery.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/recovery.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2025508,
+      "stderr": "",
+      "stdout_bytes": 11363,
+      "stdout_sha256": "c95a42c507b965d5ff6810710d9ecfebf5521711206db906f56ff0f1a77be7ec"
+    },
+    {
+      "name": "production-source-object:compiler/src/lift/service_location.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/lift/service_location.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1532518,
+      "stderr": "",
+      "stdout_bytes": 527,
+      "stdout_sha256": "52d64d2544ef6fb838f8d089317752b4c10b4de6e669247c9d61490fd95ed0bd"
+    },
+    {
+      "name": "production-source-object:compiler/src/output/executable.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/output/executable.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1564325,
+      "stderr": "",
+      "stdout_bytes": 11869,
+      "stdout_sha256": "7f872b6f6a2ba41cc769715a0deae1ca0a485508d668e877a2b66ccd7af04470"
+    },
+    {
+      "name": "production-source-object:compiler/src/output/executable.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/output/executable.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1474182,
+      "stderr": "",
+      "stdout_bytes": 1090,
+      "stdout_sha256": "bac16aeba97eb08996a2abc588a09f1c0a51af130247b2ec1b1c258b0eef2f7c"
+    },
+    {
+      "name": "production-source-object:compiler/src/output/publication.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/output/publication.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1732324,
+      "stderr": "",
+      "stdout_bytes": 6330,
+      "stdout_sha256": "6d72bce6df7aebcf307c493848aec9350af856f6c75065f11c22d2baeff0e735"
+    },
+    {
+      "name": "production-source-object:compiler/src/output/publication.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/output/publication.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1489745,
+      "stderr": "",
+      "stdout_bytes": 503,
+      "stdout_sha256": "3ef8e7fa9d29723dd480582fbd33a42751d3c22904a145ecae3d7802f35eebd5"
+    },
+    {
+      "name": "production-source-object:compiler/src/pe/dependencies.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/pe/dependencies.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1971969,
+      "stderr": "",
+      "stdout_bytes": 10165,
+      "stdout_sha256": "539621d5019c543324641ee4743c90caa338c3f7afa928b3fa5c9d5da4cfd930"
+    },
+    {
+      "name": "production-source-object:compiler/src/pe/dependencies.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/pe/dependencies.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1507411,
+      "stderr": "",
+      "stdout_bytes": 870,
+      "stdout_sha256": "59cef0a243f8ef7204bf52d769d264e58f4aeb4e1196e320fddd3bf11b6e090c"
+    },
+    {
+      "name": "production-source-object:compiler/src/pe/image.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/pe/image.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2033430,
+      "stderr": "",
+      "stdout_bytes": 8554,
+      "stdout_sha256": "5e0ef585b1687d471b4e7eb02f12b0b08cb04d47c8007feda31d16d40ff098fc"
+    },
+    {
+      "name": "production-source-object:compiler/src/pe/input.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/pe/input.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1591866,
+      "stderr": "",
+      "stdout_bytes": 2880,
+      "stdout_sha256": "45f617d3c34c7cdde462e899381c35b1a8e993844dc6ea000249a414df4559a3"
+    },
+    {
+      "name": "production-source-object:compiler/src/pe/input.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/pe/input.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1862557,
+      "stderr": "",
+      "stdout_bytes": 979,
+      "stdout_sha256": "92aef19d3ceef56a2b40872295f0595a3a7745639c6c0462aefe0ed2fe8bce23"
+    },
+    {
+      "name": "production-source-object:compiler/src/pe/pe.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:compiler/src/pe/pe.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2026670,
+      "stderr": "",
+      "stdout_bytes": 68541,
+      "stdout_sha256": "861263f28d43201336052529ed2e9867dac061834277145dda834bdefed81d82"
+    },
+    {
+      "name": "production-source-object:docs/research/block-recovery/specimens/recover.cpp",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:docs/research/block-recovery/specimens/recover.cpp"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1741098,
+      "stderr": "",
+      "stdout_bytes": 7992,
+      "stdout_sha256": "0223e2d7827c77301bc373f8541582fca1945c894d239c588897bb4166a59405"
+    },
+    {
+      "name": "production-source-object:docs/research/block-recovery/specimens/reproduce.go",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:docs/research/block-recovery/specimens/reproduce.go"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1861315,
+      "stderr": "",
+      "stdout_bytes": 11173,
+      "stdout_sha256": "f0ad1f7b9e5d09abc3399ec8c85b1e60cdd4b3e535890005f4fa79e1ba2c7939"
+    },
+    {
+      "name": "production-source-object:runtime/include/forge/guest_range.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:runtime/include/forge/guest_range.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1687998,
+      "stderr": "",
+      "stdout_bytes": 1313,
+      "stdout_sha256": "3b7a7986ad6d3c90e817a6524868db58a176bed78aa1f283ffe2b3569459b259"
+    },
+    {
+      "name": "production-source-object:runtime/include/forge/msvcrt_process.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:runtime/include/forge/msvcrt_process.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1585076,
+      "stderr": "",
+      "stdout_bytes": 5751,
+      "stdout_sha256": "0f48e3d4ece53702e528b8f5204e2263f0b15e4c22e031ce9bc20d2b489737ad"
+    },
+    {
+      "name": "production-source-object:runtime/include/forge/process.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:runtime/include/forge/process.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1663873,
+      "stderr": "",
+      "stdout_bytes": 13529,
+      "stdout_sha256": "af98dc08563f1ec4ee1822921cb150608471ac566e6fc395ce15791ff78e2c32"
+    },
+    {
+      "name": "production-source-object:runtime/include/forge/runtime.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:runtime/include/forge/runtime.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1786734,
+      "stderr": "",
+      "stdout_bytes": 19198,
+      "stdout_sha256": "55ec57a82e7c2994019fe9d1ccc85278294c0e27b16a15362902e02897d5fb52"
+    },
+    {
+      "name": "production-source-object:runtime/include/forge/service_memory.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:runtime/include/forge/service_memory.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1559919,
+      "stderr": "",
+      "stdout_bytes": 6831,
+      "stdout_sha256": "ac03f079b8253bf0c8e146616a47b43641dac080176108c77c6660c5efd33384"
+    },
+    {
+      "name": "production-source-object:runtime/include/forge/service_signature.h",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:runtime/include/forge/service_signature.h"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1678394,
+      "stderr": "",
+      "stdout_bytes": 27012,
+      "stdout_sha256": "b7180d5c72da6b772628688587a554be3fd976ca26818e872f9b93a3a8e98cf1"
+    },
+    {
+      "name": "production-source-object:tests/differential/fixtures/functions/call_leaves.S",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:tests/differential/fixtures/functions/call_leaves.S"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2251203,
+      "stderr": "",
+      "stdout_bytes": 784,
+      "stdout_sha256": "f5e96150652985bce58273fe727ccfe75039eae386d7065b5ead1ce139121794"
+    },
+    {
+      "name": "production-source-object:tests/fixtures/generate.py",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:tests/fixtures/generate.py"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1888145,
+      "stderr": "",
+      "stdout_bytes": 41490,
+      "stdout_sha256": "9ab4a5161975d4a34c9ccc66c5a2678a04af801fd8cbda58da9962a95f8389c6"
+    },
+    {
+      "name": "production-source-object:tests/integration/test_functions.py",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:tests/integration/test_functions.py"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1823999,
+      "stderr": "",
+      "stdout_bytes": 72997,
+      "stdout_sha256": "fa4cd6e58b6cdeb4b59c0f8a526937e5f311b52ab35521b812091ca86dcd0437"
+    },
+    {
+      "name": "production-source-object:docs/research/block-recovery/specimens/inputs/leaves.exe",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:docs/research/block-recovery/specimens/inputs/leaves.exe"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1922305,
+      "stderr": "",
+      "stdout_bytes": 69120,
+      "stdout_sha256": "ff8aa73b7f12b400d70df91bca817f00739d1ec7728ce4f733d8e907b8e950fb"
+    },
+    {
+      "name": "production-source-object:docs/research/block-recovery/specimens/inputs/shared-forward.exe",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:docs/research/block-recovery/specimens/inputs/shared-forward.exe"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 3066548,
+      "stderr": "",
+      "stdout_bytes": 69120,
+      "stdout_sha256": "d6916c8c5bf9e138390ceb6bf77a7f8e73bf3dd15c9a204168244ee37a78666b"
+    },
+    {
+      "name": "production-source-object:docs/research/block-recovery/specimens/inputs/shared-reverse.exe",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:docs/research/block-recovery/specimens/inputs/shared-reverse.exe"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2335256,
+      "stderr": "",
+      "stdout_bytes": 69120,
+      "stdout_sha256": "2bd6c93beb433fccf33867b693e466b71981abb6ed7a772b4e9988eac32cf1c1"
+    },
+    {
+      "name": "production-source-object:docs/research/block-recovery/specimens/inputs/disjoint-forward.exe",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:docs/research/block-recovery/specimens/inputs/disjoint-forward.exe"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 2353594,
+      "stderr": "",
+      "stdout_bytes": 69120,
+      "stdout_sha256": "3261bce83d545a66390be485ef7f54d303f4fa8ba5c3da06f0ef402112521d01"
+    },
+    {
+      "name": "production-source-object:docs/research/block-recovery/specimens/inputs/disjoint-reverse.exe",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:docs/research/block-recovery/specimens/inputs/disjoint-reverse.exe"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1891370,
+      "stderr": "",
+      "stdout_bytes": 69120,
+      "stdout_sha256": "2afc2d84fb8c8402b94d2b3ac7cf276b91432954036206cf38993cef52f82018"
+    },
+    {
+      "name": "production-source-object:docs/research/block-recovery/specimens/inputs/leaves.s",
+      "arguments": [
+        "git",
+        "show",
+        "d82e9b4ee58310348c8a45172f9d40174c8fc782:docs/research/block-recovery/specimens/inputs/leaves.s"
+      ],
+      "directory": "/workspace/scratch/5338e03f2960/forge/build/tmp/rec1-history-check-oc3124bg/checkout",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "duration_nanoseconds": 1621399,
+      "stderr": "",
+      "stdout_bytes": 963,
+      "stdout_sha256": "6cc30e814f27831f54b305e716b9af07b151dd223ab901e0b01d63911d988907"
+    }
+  ],
+  "limit": "Prepublication packaging rehearsal: committed source/evidence files are overlaid as ordinary files on an independent complete baseline-only Git clone with --no-checkout. No producer Git objects are copied except through the retained bundle. This does not attest to historical execution or replace the final remote-publication check.",
+  "bundle_bytes": 108154,
+  "initial_producer_absence_proved": true,
+  "object_store": {
+    "clone_no_local": true,
+    "clone_no_checkout": true,
+    "git_common_directory": ".git",
+    "alternates_file_exists": false,
+    "git_object_directory_override": false,
+    "git_alternate_object_directories_override": false
+  },
+  "bundle_copy_sha256": "574646fb6ae8ab2f05936fab697ffe4adf225d19d5962db3e9deb0889fd73769",
+  "accepted_production_source_audit": {
+    "receipt": "docs/research/block-recovery/specimens/evidence-linux-qualified/receipt.json",
+    "receipt_sha256": "752306ca51cbcb28c161e2d06e37b2099a3e8cd55b91b519cf674d3ccf9a9909",
+    "count": 79,
+    "all_source_sha256_and_byte_counts_match_receipt": true,
+    "per_source_command_outputs": "Each production-source-object command above records the independently read Git object byte count and SHA-256; expected identities are bound by the accepted receipt SHA-256."
+  },
+  "summary": {
+    "initial_producers_absent": true,
+    "no_alternates": true,
+    "bundle_identity_matches": true,
+    "both_producers_imported_exactly": true,
+    "baseline_and_producer_ancestry": true,
+    "historical_integrity_passed": true,
+    "current_applicability_and_fresh_engine_passed": true,
+    "production_source_hashes_matched": 79
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "decoder_version": "rec1-bounded-x86_64-v1",
+  "source_key": "ee683aceb9716e1c0296f06bd4f760526820f886ff546ddf0acf855a77ae0cb7",
+  "recovery_key": "8c45a0bdc2ea301c441114ad50d59f986a4e10583df605b0a6fa2a3d4095b567",
+  "fragment_sha256": "e2df8511cc6782ac888d6a79a143d3e2f4509c29f161dfa3b56001f1e42ffdab",
+  "entries": [
+    {
+      "rva": 4096,
+      "kind": "fixture-entry",
+      "source": "authored byte layout"
+    }
+  ],
+  "instructions": [
+    {
+      "id": "cf23e453edef3064898c6319a1f128453dedf1f611aaa5aa7254605d4c89873e",
+      "rva": 4096,
+      "size": 5,
+      "bytes_hex": "e9fb0f0000",
+      "mnemonic": "jmp",
+      "flow": "direct-jump",
+      "provenance": [
+        {
+          "rva": 4096,
+          "kind": "fixture-entry",
+          "source": "authored byte layout"
+        }
+      ],
+      "semantic_status": "not-established"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "158cb501e5d857d7b70ba34dcbd8b79d89807ad7c2304f08fbbdacb74786c06b",
+      "start_rva": 4096,
+      "end_rva": 4101,
+      "instruction_rvas": [
+        4096
+      ],
+      "local_validity": "valid",
+      "translation_eligibility": "not-established"
+    }
+  ],
+  "edges": [
+    {
+      "source_rva": 4096,
+      "kind": "direct-jump",
+      "target_rva": 8192,
+      "target_status": "outside-region"
+    }
+  ],
+  "conflicts": [],
+  "failures": [],
+  "unclaimed": [],
+  "local_validity": "valid",
+  "coverage": "open",
+  "cpu_qualification": "not-established",
+  "translation_eligibility": "blocked-unresolved-control-flow",
+  "execution_eligibility": "not-established",
+  "decode_attempts": 1,
+  "repeated_requests": 0,
+  "unresolved_destinations": 1
+}
