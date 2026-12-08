@@ -521,6 +521,19 @@ class Observations(unittest.TestCase):
         self.assertEqual(result["unobserved"], ["process_exit", "stdout_hex"])
         self.assertEqual(driver.compare({"outcome": None}, summary)["result"], "not-predicted")
 
+    def test_a_guest_outliving_a_faulted_cleanup_needs_the_observers_own_report(self):
+        text = drop(edit(SURVIVED, fault="cleanup-terminate", cleanup__terminate=0, cleanup__wait=258,
+                         cleanup_confirmed=0, observer_status=3),
+                    "cleanup__process_exit", "cleanup__initial_final_exit", "cleanup__worker_exit.4108")
+        text = insert(text, "cleanup__terminate", "observer_failure=cleanup-terminate:536874767")
+        terminated = {"process_terminated": True}
+        self.assertTrue(driver.outlived_observer({"observation": text, "lifecycle": terminated}, "cleanup-terminate"))
+        self.assertFalse(driver.outlived_observer({"observation": text, "lifecycle": None}, "cleanup-terminate"))
+        self.assertFalse(driver.outlived_observer({"observation": text, "lifecycle": terminated}, "cleanup.wait"))
+        self.assertFalse(driver.outlived_observer({"observation": None, "lifecycle": terminated}, "cleanup-terminate"))
+        self.assertFalse(driver.outlived_observer({"observation": SURVIVED, "lifecycle": terminated},
+                                                  "cleanup-terminate"))
+
     def test_fixture_verdicts(self):
         verdict = driver.fixture_verdict
         self.assertEqual(verdict({"observed": 3}, {"consistent": 3}), "consistent")

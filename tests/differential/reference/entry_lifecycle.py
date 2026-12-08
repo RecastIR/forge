@@ -1118,6 +1118,21 @@ def observe(inputs, out, environment, arm, only=(), host_record=None, environ=os
     return 0 if report["complete"] else 1
 
 
+def outlived_observer(raw, operation):
+    """Whether a faulted cleanup left a guest that only lifecycle.run could end. The guest still
+    holds the observer's inherited output, so the launch is an infrastructure failure. That is
+    acceptable only if the observer itself reported the fault and unconfirmed cleanup, and
+    lifecycle.run confirms that it terminated the process tree."""
+    try:
+        facts = parse_observation(raw.get("observation") or "")
+        check_observation(facts, OBSERVER_UNCONFIRMED)
+    except ObservationError:
+        return False
+    named = [item["operation"] for item in facts["observer_failure"]]
+    return operation in named and not facts["cleanup_confirmed"] and \
+        bool((raw.get("lifecycle") or {}).get("process_terminated"))
+
+
 def fault_matrix(inputs, out, environment, environ=os.environ):
     """Fail each observer operation once; every result must be a well-formed fault-injected
     observation naming that operation (publish: no observation and exit 4). Never evidence."""
@@ -1133,6 +1148,8 @@ def fault_matrix(inputs, out, environment, environ=os.environ):
         named = [item["operation"] for item in derived.get("failures", [])]
         if operation == "publish":
             ok = raw["observer_exit"] == OBSERVER_UNPUBLISHED and derived["status"] == "infrastructure-failure"
+        elif derived["status"] == "infrastructure-failure":
+            ok = outlived_observer(raw, operation)
         else:
             ok = derived["status"] == "fault-injected" and operation in named
         results.append({"operation": operation, "fixture": fixture_id, "observer_exit": raw["observer_exit"],

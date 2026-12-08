@@ -289,8 +289,10 @@ No production memory or resource ownership changes. In the research tooling:
   atomics: the initial thread, the DLL (serialised by the loader lock) and the one worker. The
   fixture uses a per-call event-name buffer. A shared static buffer raced between threads during
   development (Wine exit 112) and was removed.
-- **Not verified.** Handle release on Windows and under Wine is exercised only by the CI.4c.2
-  runs and the local fault matrix; the host harness proves the observer's own bookkeeping.
+- **Not verified.** Handle release on Windows is exercised only by the CI.4c.2 runs. Under
+  Wine it was exercised by a local, non-retained development run of the idle arm and the
+  24-operation fault matrix. The host harness, also built with AddressSanitizer and UBSan in the
+  sanitize preset, proves the observer's own bookkeeping.
 
 ## 12. Experiment integrity (CI.4c.1)
 
@@ -340,9 +342,16 @@ contradiction is evidence, not a failed package.
   IDs, a missing worker exit code, or termination without the action.
 - **Guest records.** Each record carries `{tag, stream, sequence}`. Missing required tags,
   sequence gaps, torn tails or unknown tags make the launch `incomplete-records`.
-- **Fault injection.** `fault=<operation>` fails one operation deterministically. Every injected
-  operation is classified `fault-injected` and is never evidence. The matrix runs in the host
-  harness (CTest) and under the local pinned Wine image.
+- **Fault injection.** `fault=<operation>` fails one operation deterministically, and an
+  injected launch is never evidence. Each injected operation is classified `fault-injected`,
+  with two exceptions:
+  - A publication fault is an `infrastructure-failure` (exit 4).
+  - A faulted cleanup termination leaves a guest that still holds the observer's inherited
+    output, so CI.4's `lifecycle.run` ends it at its deadline. That is an
+    `infrastructure-failure`, accepted by the matrix only when the observer reported the fault
+    and `cleanup_confirmed=0` itself, and `lifecycle.run` confirms that it terminated the tree.
+
+  The matrix runs in the host harness (CTest) and under the local pinned Wine image.
 
 ### 12.4 Retention
 
