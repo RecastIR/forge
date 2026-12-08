@@ -31,16 +31,24 @@ STDERR_TAIL = 2048
 # (label, executable, arguments, redirection). Case numbers are crt-stream-reference
 # cases; the Windows set covers the executables of incidents I1-I3, I5-I7 and the
 # Wine set the cases of I4 and its earlier occurrences (04, 19).
+WINDOWS_ISOLATED = [
+    ("stream-11-file", "crt-stream-reference.exe", ["11"], "file"),
+    ("stream-11-pipe", "crt-stream-reference.exe", ["11"], "pipe"),
+    ("stream-47-file", "crt-stream-reference.exe", ["47"], "file"),
+    ("stream-47-pipe", "crt-stream-reference.exe", ["47"], "pipe"),
+    ("matherr-direct", "crt-matherr-direct.exe", [], "pipe"),
+    ("dynamic-tls", "executable-dynamic-tls.exe", [], "pipe"),
+    ("amsg-unused", "crt-amsg-exit-unused.exe", [], "pipe"),
+    ("amsg-marker-control", "crt-amsg-marker-control.exe", [], "pipe"),
+]
 ARMS = {
-    "windows-isolated": [
-        ("stream-11-file", "crt-stream-reference.exe", ["11"], "file"),
-        ("stream-11-pipe", "crt-stream-reference.exe", ["11"], "pipe"),
-        ("stream-47-file", "crt-stream-reference.exe", ["47"], "file"),
-        ("stream-47-pipe", "crt-stream-reference.exe", ["47"], "pipe"),
-        ("matherr-direct", "crt-matherr-direct.exe", [], "pipe"),
-        ("dynamic-tls", "executable-dynamic-tls.exe", [], "pipe"),
-        ("amsg-unused", "crt-amsg-exit-unused.exe", [], "pipe"),
-        ("amsg-marker-control", "crt-amsg-marker-control.exe", [], "pipe"),
+    "windows-isolated": WINDOWS_ISOLATED,
+    # The same labels under synthetic load, led by two probes built in the job from
+    # load-probes/: they separate the fixtures and the CRT from process exit itself.
+    "windows-load": [
+        ("probe-nocrt", "probe-nocrt.exe", [], "pipe"),
+        ("probe-crt", "probe-crt.exe", [], "pipe"),
+        *WINDOWS_ISOLATED,
     ],
     "wine-isolated": [
         (f"stream-{case}-{redirection}", "crt-stream-reference.exe", [case], redirection)

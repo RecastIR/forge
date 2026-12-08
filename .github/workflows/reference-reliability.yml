@@ -2,8 +2,9 @@ name: Reference-process reliability research
 
 # CI.4 reproduction arms (docs/research/reference-process-reliability.md). This
 # workflow measures; it is never a required check and never replaces a CI stage.
-# It uses only Windows and Ubuntu runners. Each job's timeout-minutes bounds the
-# whole workflow at 295 runner-minutes, the budget recorded in the research ledger.
+# It uses only Windows and Ubuntu runners. Job timeouts bound each arm: windows-isolated
+# 140, windows-suite 75, windows-load 40 and wine-isolated 80 runner-minutes, plus 5 for
+# source selection. The research ledger records actual use against the agreed budget.
 on:
   push:
     branches: [research/ci-4-reference-process-reliability]
@@ -14,6 +15,7 @@ on:
       - tests/differential/reference/lifecycle_windows.py
       - tests/differential/reference/crt_streams.py
       - tests/differential/reference/symbolize.py
+      - tests/differential/reference/load-probes/**
       - tools/verify-windows-references.sh
   workflow_dispatch:
     inputs:
@@ -42,7 +44,7 @@ env:
   # Arms a push runs. Each run's arms and runner-minutes are recorded in
   # docs/research/reference-process-reliability/reproductions.json, so a
   # rerun can be limited to the arms it needs without exceeding the budget.
-  PUSH_ARMS: windows-isolated
+  PUSH_ARMS: windows-load
 
 jobs:
   source:
@@ -153,6 +155,89 @@ jobs:
         if: always()
         with:
           name: reliability-windows-isolated-${{ matrix.harness }}-${{ matrix.vm }}-a${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: error
+          retention-days: 30
+
+  windows-load:
+    # Both launchers under the same synthetic load, with probes that need neither the
+    # fixtures nor (probe-nocrt) a C runtime. No diagnostic window: more launches per job.
+    if: contains(format(' {0} ', needs.source.outputs.arms), ' windows-load ')
+    needs: source
+    runs-on: windows-2022
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        harness: [baseline, instrumented]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.BASELINE_REVISION }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: executable-reference-inputs
+          run-id: ${{ needs.source.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: executables
+      - name: Verify the measured executables and build the probes
+        shell: bash
+        run: |
+          mkdir -p evidence
+          list=tests/differential/reference/executable-inputs.txt
+          (cd executables && find . -mindepth 1 -maxdepth 1 ! -name SHA256SUMS -printf '%f\n' | LC_ALL=C sort | diff -u --strip-trailing-cr "../$list" - && sha256sum --strict --check --quiet SHA256SUMS)
+          probes=tests/differential/reference/load-probes
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -o executables/probe-crt.exe "$probes/probe-crt.c"
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -nostdlib -e probe_start -o executables/probe-nocrt.exe \
+            "$probes/probe-nocrt.c" -lkernel32
+          {
+            echo "executables_sha256=$(sha256sum executables/SHA256SUMS | cut -d' ' -f1)"
+            echo "source_run=${{ needs.source.outputs.run_id }}"
+            echo "compiler=$(gcc --version | head -n 1)"
+            echo "compiler_target=$(gcc -dumpmachine)"
+            (cd executables && sha256sum probe-crt.exe probe-nocrt.exe) | sed 's/^/probe /'
+            echo "probe_imports_crt=$(objdump -p executables/probe-crt.exe | grep 'DLL Name' | tr -d '\t' | tr '\n' ' ')"
+            echo "probe_imports_nocrt=$(objdump -p executables/probe-nocrt.exe | grep 'DLL Name' | tr -d '\t' | tr '\n' ' ')"
+          } > evidence/inputs.txt
+          cat evidence/inputs.txt
+      - name: Record Windows host state
+        shell: pwsh
+        run: |
+          $defender = Get-MpComputerStatus | Select-Object AMServiceEnabled, RealTimeProtectionEnabled, AntivirusSignatureVersion, AMProductVersion
+          [ordered]@{
+            image = $env:ImageVersion
+            os = (Get-CimInstance Win32_OperatingSystem | Select-Object Version, BuildNumber, LastBootUpTime)
+            processors = [Environment]::ProcessorCount
+            defender = $defender
+          } | ConvertTo-Json -Depth 4 | Set-Content evidence/host.json
+      - name: Repeat the launches under load
+        shell: bash
+        env:
+          FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/evidence/lifecycle
+          FORGE_LIFECYCLE_DUMPS: ${{ github.workspace }}/evidence/dumps
+          FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: '0'
+        run: |
+          harness=tests/differential/reference
+          if [ "${{ matrix.harness }}" = baseline ]; then harness=baseline/tests/differential/reference; fi
+          python -B tests/differential/reference/reliability.py run --arm windows-load --harness "$harness" \
+            --executables executables --output evidence/isolated --seconds "$ISOLATED_SECONDS" \
+            --load 4 --label "${{ matrix.harness }}-load"
+      - name: Symbolize retained stall evidence
+        if: always()
+        shell: pwsh
+        run: |
+          $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+          if (-not (Test-Path $cdb)) { Write-Output 'cdb is not installed; locations stay unresolved'; exit 0 }
+          python -B tests/differential/reference/symbolize.py evidence $cdb "srv*$env:RUNNER_TEMP\symbols*https://msdl.microsoft.com/download/symbols"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reliability-windows-load-${{ matrix.harness }}-a${{ github.run_attempt }}
           path: evidence
           if-no-files-found: error
           retention-days: 30
