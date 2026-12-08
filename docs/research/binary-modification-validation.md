@@ -47,6 +47,7 @@ dependency downloads occur. Reproduction instructions are in the
 | Upstream source register verification | **Passed.** All 36 inspected file SHA-256 digests and sizes matched their pinned checkouts; 33 immutable source-file links, including cited line ranges, were checked. No upstream execution is claimed. |
 | Existing `evidence_revisions.History` / `compare` | **Passed.** The shared historical mechanism independently read all 7 producer files from recorded Git objects, matched archive bytes/digests/sizes, checked baseline ancestry and reported source applicability `unchanged` at HEAD. This is historical/source binding, not native qualification. |
 | `git bundle verify docs/research/binary-modification/producer.bundle` | **Passed.** Retains exact producer `b6b73f5` with baseline `800a1d7` as prerequisite. Fresh checkouts import this history before evidence replay; API publication uses a different outer commit identity. |
+| Fresh clone of published branch history, bundle import and retained replay | **Passed.** A `--no-local --single-branch` clone initially lacked producer `b6b73f5`. Importing the bundle by absolute path supplied the exact objects, and the retained Go verifier passed. |
 | `make format-check` from repository root | **Unavailable / exit 2.** Exact failure: `make: cmake: No such file or directory`, followed by Makefile line 15 error 127. No production C++ source is changed. This is not reported as a format pass. |
 | `make lint` from repository root | **Unavailable / exit 2.** Workflow requested `make provision PRESET=lint BUILD_DIR=/workspace/scratch/2a961974d331/forge/build/lint` first. The required provisioned lint toolchain/database is absent; no lint result is claimed. |
 | Production CTest / native macOS checks | **Not run.** Production code is unchanged and the pinned native build environment is absent. The isolated research tests above are the applicable executable checks available locally. |
@@ -59,6 +60,13 @@ GCC's exact retained `--version` stdout ends with a blank line. A capture-specif
 `.gitattributes` entry exempts that one raw file from Git's `blank-at-eof` warning;
 the capture and its digest were not rewritten to satisfy a prose formatting
 rule. Other whitespace checks remain enabled.
+
+The first fresh-clone replay exposed a documentation error: `git fetch
+producer.bundle` did not resolve the bundle from the nested experiment directory
+and exited 128. The instructions now use `git fetch "$PWD/producer.bundle" ...`.
+The corrected import and retained replay passed; no producer or observation was
+changed. This failed setup attempt is distinct from the successful experiment
+capture.
 
 The additional shared-mechanism corroboration uses the existing API directly;
 no new history helper or ledger is introduced. Import the retained producer as

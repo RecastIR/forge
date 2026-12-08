@@ -135,7 +135,7 @@ from `origin`; do not replace it with current `main`.
 
 ```sh
 git bundle verify producer.bundle
-git fetch producer.bundle refs/research/patch0-producer:refs/research/patch0-producer
+git fetch "$PWD/producer.bundle" refs/research/patch0-producer:refs/research/patch0-producer
 ```
 
 Use the actual Go toolchain executable (the capture host's `/usr/bin/go` is an
