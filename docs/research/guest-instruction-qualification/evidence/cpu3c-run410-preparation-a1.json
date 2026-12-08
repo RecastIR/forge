@@ -1,0 +1,144 @@
+{
+  "schema": "forge.cpu3a-pilot.v2",
+  "mode": "prepare",
+  "status": "prepared",
+  "commands": [
+    {
+      "label": "llvm-version",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llvm-mc",
+        "--version"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n",
+      "stderr": "",
+      "elapsed_seconds": 0.030892915999970683
+    },
+    {
+      "label": "assemble-pe",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/llvm-mc",
+        "-triple=x86_64-pc-windows-msvc",
+        "-filetype=obj",
+        "/Users/runner/work/_temp/cpu3c-inputs/coff.s",
+        "-o",
+        "/Users/runner/work/_temp/cpu3c-inputs/pilot.obj"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.11212070800002039
+    },
+    {
+      "label": "link-forge-exe",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/lld-link",
+        "/threads:1",
+        "/nodefaultlib",
+        "/timestamp:0",
+        "/export:cpuq_add8",
+        "/export:cpuq_alias8",
+        "/export:cpuq_alias16",
+        "/export:cpuq_alias32",
+        "/export:cpuq_shift32",
+        "/export:cpuq_sequence",
+        "/export:cpuq_memory",
+        "/entry:cpuq_add8",
+        "/subsystem:console",
+        "/out:/Users/runner/work/_temp/cpu3c-inputs/pilot.exe",
+        "/Users/runner/work/_temp/cpu3c-inputs/pilot.obj"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.2781850830000394
+    },
+    {
+      "label": "link-reference-dll",
+      "argv": [
+        "/Users/runner/work/_temp/forge-llvm/bin/lld-link",
+        "/threads:1",
+        "/nodefaultlib",
+        "/timestamp:0",
+        "/export:cpuq_add8",
+        "/export:cpuq_alias8",
+        "/export:cpuq_alias16",
+        "/export:cpuq_alias32",
+        "/export:cpuq_shift32",
+        "/export:cpuq_sequence",
+        "/export:cpuq_memory",
+        "/dll",
+        "/noentry",
+        "/out:/Users/runner/work/_temp/cpu3c-inputs/pilot.dll",
+        "/Users/runner/work/_temp/cpu3c-inputs/pilot.obj"
+      ],
+      "stdin": null,
+      "status": "completed",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.020789915999898767
+    }
+  ],
+  "runs": {},
+  "started_utc": "2026-12-08T16:30:33.547350+00:00",
+  "execution_limit_seconds": 45,
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "release": "25.6.0",
+    "version": "Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE",
+    "python": "3.12.10"
+  },
+  "testing_control": null,
+  "source_root": "/Users/runner/work/forge/forge",
+  "output_directory": "/Users/runner/work/_temp/cpu3c-inputs",
+  "input_directory": null,
+  "llvm_bin": "/Users/runner/work/_temp/forge-llvm/bin",
+  "python_executable": "/Users/runner/work/_temp/forge-python/bin/python3",
+  "source_revision": "739317360b467ab867bfc66e6315d80637b33b00",
+  "source_files": {
+    "docs/research/guest-instruction-qualification/pilot.py": "d9db509904242b535e86147a5ba4bb9e7767d40b1a669d659fca078de3025936",
+    "docs/research/guest-instruction-qualification/pilot.s": "8e8d352da0d3e1c90ada27b956c84d7dc9b7a3fd382e82d07e42062cf667a5fe",
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+    "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b",
+    "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+    "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+    "tests/support/native_harness.cpp": "32ac376d26d6dbae28d7dbf7a2009cb69f0d93f2ebf223fe07308a4a297057e1",
+    "tools/host_evidence.py": "472f3a44cd3e11132e61cffb62c737cf3fd3416112e8cf70af3378d556946cf0",
+    "docs/research/guest-instruction-qualification/execution_evidence.py": "555c87b109d9050e06fcaf752e117e78d13122781d3f11ca60b1daee764c6016",
+    "docs/research/guest-instruction-qualification/applicability.py": "2f291a4fb3322942e4983d577734b23f6552893272015a544f6c7796fc77cc35"
+  },
+  "producer_sha256": "d3759ae9ced7e81331213c1a6e067ad33ce4526c033342e1cb07138ee652c07d",
+  "committed_source": true,
+  "dirty_source_files": [],
+  "production_source_objects": {
+    "compiler": "c11267d61fa8d53fc87ef5f4d7451027c8a78c8e",
+    "runtime": "01c851c2694925a746638033d0bf53a21c6abdb4",
+    "cmake": "35c3da25583ceccb31c82cafca290edf87ea9b3f",
+    "tests": "6f4ee33eb15a2b52e38fafbc17d14eb933fd751b",
+    "cli": "8c80ea8dcd4405dc04ee2e1e25a6a84adb22e281",
+    "CMakeLists.txt": "ac991fab7f5c7bdb54cd3f6bf103ed5c0583c2fb",
+    "CMakePresets.json": "bc477c3c807e5dae64fd326126b83b80d140f41e",
+    "conanfile.py": "9239be409699ce939ab2d0a26ae5733ff7271f1e",
+    "conan.lock": "7966770edf17d873aa49ba1d400e2b1877a499f8"
+  },
+  "input_sha256": "debec3b7db940bb82e1e318602908313d51709c2c9d3d993bba2cfee45f7aee7",
+  "elapsed_seconds": 5.407612459000006,
+  "artifact_sha256": {
+    "pilot.obj": "3b585422e38c7d9afeed1b1f1d5771c6871392aaec59c7f280880933995254d5",
+    "input.json": "debec3b7db940bb82e1e318602908313d51709c2c9d3d993bba2cfee45f7aee7",
+    "pilot.dll": "27a09733331b279b4abf97c1099b5705a78a2e8275ffabd093fe26336be4ac1a",
+    "pilot.lib": "e765d8307c0c19dbf8af7273c821dc6659c1e7725ff79e9aecda0f94b534da1d",
+    "coff.s": "3bff7c97060f0b78917325c3debac616479e57f745cd37ef675b9659176b960f",
+    "pilot.exe": "179ce5696ab4a4f58993b26ffd738b90a7040df596df4ebe90118549756dbef7"
+  },
+  "artifact_bytes_before_receipt": 65452
+}

@@ -640,6 +640,56 @@
       "id": "imports/lstrlen",
       "config": "release",
       "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/observe_add_byte",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/observe_add_byte",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/observe_mov_ah",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/observe_mov_ah",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/observe_mov_ax",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/observe_mov_ax",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/observe_mov_eax",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/observe_mov_eax",
+      "config": "release",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/observe_shr_dword",
+      "config": "debug",
+      "target": "macos-arm64"
+    },
+    {
+      "id": "arithmetic/observe_shr_dword",
+      "config": "release",
+      "target": "macos-arm64"
     }
   ]
 }

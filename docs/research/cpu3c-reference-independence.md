@@ -1,0 +1,264 @@
+# CPU.3c — Independent reference execution
+
+Implementation baseline: `20b0d8d984ec8a35e253c034d59194d252bf93bb`, which contains
+merged CPU.3b/CPU.3b.1. This document describes the new capture path; it does not
+reinterpret the original CPU.3a receipts. The original
+[seven-function catalog](guest-instruction-qualification/README.md), 464 vectors,
+formulas, encoded specimens, v1 producer, capture ledger and historical replay
+remain unchanged.
+
+## Decision and data flow
+
+The existing `pilot.py` now has a bounded `independent` action. Preparation
+produces the exact guest executable and its sibling reference DLL before any
+Forge invocation. Target and reference consumers each validate that prepared
+input and retain their own outcome. A target result is never an input
+prerequisite for a native reference run.
+
+The new `forge.cpu3a-input.v2` record binds the committed producer/source scope,
+original input catalog and exact comparison policy, LLVM tool identities,
+assembly and link commands, generated artifacts, full images and their export,
+unwind, section, entry and instruction-body identities. The existing
+`forge.cpu3a-pilot.v2` capture extension retains separate per-case outcomes and
+commands. These are local research records under the existing pilot owner,
+not a new differential runner or instruction-support registry. The existing
+qualification evaluator and adapter consume them.
+
+Preparation deliberately performs no Forge inspection, analysis, admission or
+lifting. It uses the existing `pe_layout.Layout` fixture reader to validate the
+small original containers. It accepts only AMD64 PE32+, the seven original
+exports with exact recorded function extents, readable executable nonwritable
+bodies, and the original no-entry DLL relationship. Import, relocation, TLS,
+delay-import and all other directories except exports and exception metadata
+must be absent. Forwarded exports, unexpected unwind records, incomplete spans
+and altered entry points are rejected.
+
+Equal bytes alone are insufficient. The context proof is limited to the
+original reviewed assembly: registers, private local stack memory and one
+branch wholly within its function. Its exact source and aggregate body-set
+fingerprints are checked independently of the claimed image digests. It has no
+image-relative data reference, external address or call, relocation-dependent
+operand, DLL entry callback or TLS action. Both containers are linked from the
+same recorded object and their actual bytes and execution contexts are
+revalidated by every consumer. The distinct EXE/DLL image bases are retained,
+not normalized into an assumed equal address space. Different initial image
+addresses are valid for these bodies because no selected computation observes
+those addresses. Any source/body change requires a newly reviewed context
+profile; a digest refresh cannot extend this profile.
+
+The fingerprints are an input restriction, not a successful observation. The
+implementation does not reuse the historical pilot's results as new evidence.
+
+## Independent execution and actual outcomes
+
+On Darwin ARM64, Unicorn observes the prepared executable before target setup.
+The original fresh-VM pilot observer remains the reference implementation for
+this path: one VM per input, known GPR initialization, RFLAGS=2, private stack,
+100-instruction budget, expected return sentinel and final RSP. The independent
+path continues attempting the target even when a reference case fails.
+
+The existing tested native Dev producer supplies Forge. Each case is lifted
+once. Its baseline and optimized variants then run separate verification,
+code generation, linking and execution stages. Failure of baseline code
+generation does not skip an otherwise valid O2 attempt; O2 is recorded only
+when its own commands execute. A shared lift failure records that failure for
+both dependent variants. Later cases still run. The selected settings are:
+
+| Configuration | IR processing | Native code generation | Harness |
+| --- | --- | --- | --- |
+| `forge-baseline` | `opt -S -passes=verify` | `llc -O=2 -filetype=obj` | Apple Clang C++20 `-O2` |
+| `forge-o2` | `opt -S -passes=verify,default<O2>,verify` | `llc -O=2 -filetype=obj` | Apple Clang C++20 `-O2` |
+
+Baseline therefore means baseline **IR**, not unoptimized machine code.
+The original pilot used llc's default code-generation optimization; v2 records
+it explicitly.
+
+Windows x64 validates the prepared EXE/DLL artifacts and source identity, then
+uses the original short-lived `windows-worker` and `ctypes` invocation contract.
+It receives no target receipt. The supplementary Linux x64 mode reuses the
+original GNU assembler, System V-to-Win64 bridge and native pair harness. It
+checks its assembled function bodies against the validated guest bodies before
+executing. Linux results do not establish Windows loader behavior or Darwin
+translation correctness.
+
+The actual outcomes are `completed`, `failed`, `semantic-mismatch`, `timeout`,
+`unavailable` or `not-run`. Every selected backend/case has a record. Native
+commands retain their arguments, exact input, exit status, stdout, stderr and
+elapsed time, including unsuccessful executions. A nonzero exit is not
+silently reclassified as a semantic mismatch or discarded. The aggregate is
+failed whenever a selected required configuration does not complete. A passing
+reference cannot make that aggregate pass.
+
+A missing tested native Dev producer is an unavailable **setup dependency**.
+The capture records `target_setup` with the exact requested Forge/producer path,
+revision, role and actual `FileNotFoundError` from reading `producer.json`.
+Both native configurations remain `not-run`; no native command, result,
+artifact or validated producer identity may accompany this state. Unicorn is
+validated using its own input and pinned reference profile. Every attempted
+native stage still requires the full tested Dev producer, toolchain and native
+host contract. A requested failure injection which never reached its stage
+cannot satisfy `--require-control`.
+
+The first hosted attempt at merge revision
+`d348c54c19a6338cb6e644e839487b1f881af1dd` exposed this distinction: the Dev
+producer receipt was absent, all native pilot stages remained unattempted, and
+the ordinary/control captures retained 464 completed Unicorn observations each.
+The independent Windows capture completed and its original receipt passes
+owner validation. The original Darwin receipts predate the structured setup
+record and retain their original validator rejection (`independent target tool
+paths missing`). They are preserved unchanged as failed diagnostic captures;
+they do not establish the intended injected code-generation control. The new
+setup record is emitted only by fresh captures, never reconstructed into those
+historical receipt bytes.
+
+## Execution and source validation
+
+The new branch in the existing `execution_evidence.py` checks the prerequisite
+sequence and actual command for each outcome. Both successful and failed
+execution records bind their input, exit, streams and elapsed time. A failed
+record must identify an actual unsuccessful command at its stated stage; a
+reason string alone is insufficient. A successful row requires all its own
+build and execution stages and the named artifact identities. Missing baseline,
+O2 or reference records are rejected rather than inferred from a sibling.
+
+The validator reuses the existing reviewed `applicability.validate_darwin`
+requirements for the exact native Dev producer, run and source revision,
+Darwin/ARM64 product, LLVM 23.1.5 archive, native compiler, SDK/deployment
+relationship, and Unicorn 2.1.4 package/core/default-model policy. Preparation
+owns the LLVM assembler/linker identities and version query; target execution
+owns the optimizer/code-generator identities and host queries. This separation
+does not weaken the original profile.
+
+The execution receipt must retain the full prepared production-source scope,
+producer digest, committed-source state and dirty-source inventory. Removing a
+compiler/runtime scope from a new receipt cannot bypass current-source
+applicability. The independent producer inventory additionally binds the
+execution-evidence and applicability validators used by the new path.
+
+`verify-independent` validates the raw prepared artifacts and rehashes retained
+target/reference artifacts from each receipt's directory. The in-memory
+`validate_independent_receipt(..., artifact_directory=...)` API offers the same
+payload check to consumers. Without that optional directory, its scope is
+recorded stage/artifact relationships, not a claim that discarded payloads
+were freshly rehashed. These records are reproducible capture evidence, not
+cryptographic execution attestation.
+
+## Deliberate failure experiment
+
+The selected control injects an actual process exit 97 at
+`forge-baseline/cpuq_alias8/codegen`. The command retains the explicit
+`deliberate-target-stage-failure` marker and the receipt identifies the requested
+control. It is not a discovered Forge miscompilation.
+
+`verify-independent --require-control` requires this exact baseline failure,
+all other target cases/configurations completed, and independently completed
+Unicorn observations. Windows executes the same prepared reference DLL in its
+separate existing producer. The qualification adapter excludes positive
+control observations from new semantic qualification while retaining the
+actual failed target result. Reference failure and target failure remain
+separate facts; neither replaces the other.
+
+A control exits nonzero by design. CI must assert that exit and inspect the
+exact failed outcome before declaring the control successful. A generic
+`continue-on-error` or accepting any failed capture is insufficient.
+
+## Reproduction in existing producers
+
+Commit all relevant producer sources before capture. Use fresh output
+directories. The baseline's pinned LLVM is 23.1.5.
+
+```sh
+python3 -B docs/research/guest-instruction-qualification/pilot.py independent \
+  --mode prepare --llvm-bin "$LLVM_BINDIR" --expected-revision "$GITHUB_SHA" \
+  --output "$RUNNER_TEMP/cpu3c-inputs"
+
+python3 -B docs/research/guest-instruction-qualification/pilot.py independent \
+  --mode darwin --input-directory "$RUNNER_TEMP/cpu3c-inputs" \
+  --forge build/dev/forge --llvm-bin "$LLVM_BINDIR" \
+  --expected-revision "$GITHUB_SHA" --output "$RUNNER_TEMP/cpu3c-target"
+
+python3 -B docs/research/guest-instruction-qualification/pilot.py verify-independent \
+  --input-directory "$RUNNER_TEMP/cpu3c-inputs" \
+  --receipt "$RUNNER_TEMP/cpu3c-target/receipt.json" --require-complete
+```
+
+Repeat the Darwin capture with a separate output directory and
+`--inject-failure forge-baseline/cpuq_alias8/codegen`, assert exit 1, then verify
+that receipt with `--require-control`. Download the complete input directory
+in the existing Windows reference job and run:
+
+```powershell
+python -B docs/research/guest-instruction-qualification/pilot.py independent `
+  --mode windows-reference --input-directory cpu3c-inputs `
+  --expected-revision $env:GITHUB_SHA --output cpu3c-windows
+```
+
+The Windows step must be eligible based on successful **preparation**, even
+when target execution failed. Existing reference requirements and the overall
+regression gate remain mandatory. CPU.3b.1's live hosted successful acceptance
+is not inherited from its merge; its disposition remains in the main
+qualification implementation report.
+
+## Local validation and remaining evidence
+
+At implementation time, the local Linux host provided Python, GNU `g++`, `as`,
+`objcopy` and `nm`. It did not provide the pinned LLVM toolchain, Forge's Darwin
+native binary or a Windows environment. No native Darwin or Windows result is
+claimed from this host.
+
+- `python3 -B docs/research/guest-instruction-qualification/test_independent_reference.py`:
+  **50 passed**. These are explicitly test-only synthetic provenance and
+  orchestrator controls, not additional successful instruction observations.
+- `python3 -B docs/research/guest-instruction-qualification/test_validate_evidence.py`:
+  **27 passed**, including unchanged original receipts, producer replay,
+  selected cohort and failed historical captures.
+- Python compilation and `git diff --check`: passed for this implementation.
+
+The controls exercise input-source/context mutation, imports/relocations/TLS,
+forwarded exports, wrong extents/entry/permissions, different sibling objects,
+changed generated source and artifacts, per-variant failure independence,
+missing configurations/references, fabricated failures, wrong failing-stage
+commands, mislabeled injection, incorrect raw failure streams, source-scope
+removal, changed native architecture, and contradictory emulator profiles.
+
+The retained hosted run 410 uses producer merge
+`739317360b467ab867bfc66e6315d80637b33b00`. Both Darwin captures pass full
+input/payload/source and actual-outcome validation as **incomplete** evidence:
+the tested Dev product is unavailable after a required BUILD timeout, all 14
+native case/configuration rows remain `not-run`, and all 464 Unicorn
+observations completed. The separately completed Windows receipt passes
+`--require-complete` with 464 observations. It is usable independently of the
+failed native producer.
+
+The requested control's code-generation injection was not reached.
+`--require-control` therefore rejects it, and the required original injected
+target-stage-failure experiment remains pending. Neither receipt contains a
+native command or target artifact. The existing qualification evaluator exits
+2 for ordinary plus Windows and control plus Windows, with no validation
+failures and explicit incomplete accounting. At the captured source, ordinary
+reference observations pass while both native configurations remain missing;
+the control retains successful reference execution without adding positive
+qualification. The seven historical selected forms remain partial.
+
+Prepared inputs, both target receipts, the Windows receipt, reset timings and
+the original hosted qualification reports are retained byte-for-byte in the
+`cpu3c-run410-*` archives and readable records under the existing evidence
+directory. The [implementation report](cpu3c-implementation.md) lists original
+artifact IDs, digests, measured costs and all hosted outcomes. Fresh evaluation
+against subsequently changed sources requires reassessment; the retained
+run's source validity is not rewritten to imply a current-source pass.
+
+## Ownership and limits
+
+The capture driver owns subprocesses and generated files. The original native
+pair harness and short-lived Windows worker own native execution. Each
+Unicorn VM owns one input's architectural state and mappings and is discarded
+at the end of that invocation. The observation boundary and scalar ABI are
+unchanged. There is no new runtime owner, guest context, production observer,
+resumption API or instruction semantics.
+
+Preparation reads local immutable snapshots and validates bounded PE spans
+before slicing. It never executes invalid provenance or substitutes an
+unrelated image. Native assembly/control tests are not sanitizer evidence;
+native Dev/Sanitize validation remains the responsibility of the existing
+hosted producers.

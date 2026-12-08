@@ -599,15 +599,27 @@ def main():
     parser.add_argument("--target", default="HEAD", help="source applicability revision for full evidence validation")
     parser.add_argument("--structural-only", action="store_true",
                         help="validate associations without claiming that historical evidence was validated")
+    parser.add_argument("--independent-inputs", type=Path,
+                        help="prepared pilot inputs for fresh CPU.3c captures; historical receipts are not imported")
+    parser.add_argument("--independent-receipt", type=Path, action="append", default=[],
+                        help="actual independent capture; repeat for distinct target/reference producers")
     parser.add_argument("--require-qualified", action="append", default=[], metavar="FORM_ID",
                         help="fail unless this explicitly named support expansion has qualified current evidence")
     args = parser.parse_args()
     try:
-        from qualification_evidence import CONFIGURATIONS, load_cases, load_catalog
-        cases, metadata = load_catalog() if args.structural_only else load_cases(args.target)
+        from qualification_evidence import CONFIGURATIONS, load_cases, load_catalog, load_independent_cases
+        require(not args.independent_receipt or args.independent_inputs,
+                "independent receipts require validated input provenance")
+        require(not (args.structural_only and args.independent_inputs),
+                "independent execution evidence is incompatible with structural-only mode")
+        if args.independent_inputs:
+            cases, metadata = load_independent_cases(args.independent_inputs, args.independent_receipt, args.target)
+        else:
+            cases, metadata = load_catalog() if args.structural_only else load_cases(args.target)
         previous = previous_baseline(args.base_ref) if args.base_ref else None
         report = evaluate(read_json(args.associations), cases, CONFIGURATIONS, read_json(args.baseline), previous)
-        report.update(mode="structural-only" if args.structural_only else "historical-and-current", evidence=metadata)
+        mode = "independent-pilot" if args.independent_inputs else "structural-only" if args.structural_only else "historical-and-current"
+        report.update(mode=mode, evidence=metadata)
         result = 0 if require_qualified(report, args.require_qualified) else 1
         if not args.structural_only and metadata.get("incomplete"):
             result = 2
