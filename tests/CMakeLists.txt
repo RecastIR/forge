@@ -411,6 +411,14 @@ add_test(NAME windows_provider_pair_reference COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_provider_pair.py")
 add_test(NAME windows_fatal_reference COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_amsg_exit.py")
+# Real child processes; the deadline cases take about two seconds each.
+add_test(NAME windows_reference_lifecycle COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_lifecycle.py")
+set_tests_properties(windows_reference_lifecycle PROPERTIES TIMEOUT 120)
+add_test(NAME windows_reference_reliability COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_reliability.py")
+add_test(NAME windows_reference_symbolize COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_symbolize.py")
 add_test(NAME windows_differential_runner COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_differential.py")
 add_test(NAME differential_coverage COMMAND "${Python3_EXECUTABLE}" -B
@@ -431,6 +439,9 @@ add_test(NAME research_evidence COMMAND "${Python3_EXECUTABLE}" -B
 # when the checkout holds the recorded provider-pair revisions, and are skipped otherwise.
 add_test(NAME provider_pair_evidence COMMAND "${Python3_EXECUTABLE}" -B
   "${PROJECT_SOURCE_DIR}/docs/research/multi-image-reference-qualification/test_validate_evidence.py")
+# CI.4 incident, scan and reproduction counts are recomputed from the retained files.
+add_test(NAME reference_reliability_evidence COMMAND "${Python3_EXECUTABLE}" -B
+  "${PROJECT_SOURCE_DIR}/docs/research/reference-process-reliability/test_validate_evidence.py")
 foreach(tool llvm-mc lld-link llvm-dlltool clang)
   forge_llvm_tool("${tool}")
 endforeach()
@@ -485,6 +496,9 @@ if(FORGE_CONAN_PRESET STREQUAL "dev")
   set_tests_properties(fixtures PROPERTIES COST 8 PROCESSORS "${nested_build_slots}")
   set_tests_properties(build_config PROPERTIES COST 350)
 endif()
+add_test(NAME reference_process_exit COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_reference_entry.py" "${fixtures}")
+set_tests_properties(reference_process_exit PROPERTIES FIXTURES_REQUIRED pe_images TIMEOUT 60)
 set(provider_pair_test "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_provider_pair.py")
 if(fixture_oracle)
   add_test(NAME provider_pair_shape COMMAND "${Python3_EXECUTABLE}" -B "${provider_pair_test}" shape

@@ -244,6 +244,7 @@ class CaptureFailureDiagnostics(unittest.TestCase):
             destination = root / "evidence"
             marker = b"private CRT diagnostic"
             operational = b"AllocConsole: Windows error 5\r\n"
+            lifecycle_record = b"child_wait=258 error=0 elapsed_ms=12000\nterminate=1 error=0 confirmed_wait=0\n"
             status = b"exit=255\r\n"
             failure = subprocess.CalledProcessError(1, ["observer", "--sweep"])
             workspaces = []
@@ -253,6 +254,7 @@ class CaptureFailureDiagnostics(unittest.TestCase):
                 raw = cwd / "raw"
                 (raw / "unused-console-pipe").mkdir(parents=True)
                 (raw / "unused-console-pipe/launcher-stderr.bin").write_bytes(operational)
+                (raw / "unused-console-pipe/lifecycle.txt").write_bytes(lifecycle_record)
                 (raw / "31-pipe").mkdir()
                 (raw / "31-pipe/observation.txt").write_bytes(status)
                 (raw / "31-pipe/stderr.bin").write_bytes(marker)
@@ -278,7 +280,8 @@ class CaptureFailureDiagnostics(unittest.TestCase):
             self.assertEqual({path.relative_to(destination).as_posix() for path in destination.rglob("*")
                               if path.is_file()},
                              {"failure.json", "raw/unused-console-pipe/launcher-stderr.bin",
-                              "raw/31-pipe/observation.txt"})
+                              "raw/unused-console-pipe/lifecycle.txt", "raw/31-pipe/observation.txt"})
+            self.assertEqual((destination / "raw/unused-console-pipe/lifecycle.txt").read_bytes(), lifecycle_record)
             report = json.loads((destination / "failure.json").read_bytes())
             self.assertEqual(report["environment"], historical["environment"])
             self.assertEqual(report["pe_sha256"]["capture.exe"], observer_sha256)

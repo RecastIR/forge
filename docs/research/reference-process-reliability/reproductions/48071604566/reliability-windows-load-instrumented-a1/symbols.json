@@ -1,0 +1,338 @@
+{
+ "schema": "forge.reference-symbols.v1",
+ "source_sha256": "9ac994a11835285a4906c4e5b3e665f259d7ff7ddd228c5d5a2fe83279fe39d5",
+ "note": "Reduced from the workflow artifact's symbols.json: debugger banners removed.",
+ "modules": {
+  "ntdll.dll": {
+   "status": 0,
+   "resolutions": [
+    "(00000001`8000b4a0)   ntdll!TppWorkerThread+0x2df   |  (00000001`8000c0c0)   ntdll!TppCallbackEpilog",
+    "(00000001`8007eda0)   ntdll!RtlUserThreadStart   |  (00000001`8007ee10)   ntdll!RtlAddAccessAllowedAceEx",
+    "(00000001`8007eda0)   ntdll!RtlUserThreadStart+0x2b   |  (00000001`8007ee10)   ntdll!RtlAddAccessAllowedAceEx",
+    "(00000001`800a3eb0)   ntdll!NtWaitForWorkViaWorkerFactory+0x14   |  (00000001`800a3ed0)   ntdll!NtWaitHighEventPair"
+   ]
+  }
+ },
+ "dumps": {
+  "dumps\\guest-1064.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-1216.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-1256.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-1504.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-1608.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-1648.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-1860.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-2156.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-2336.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-2492.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-2500.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-2516.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-2676.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-3052.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-3376.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-3796.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-4828.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-4852.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-5496.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-5696.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-5808.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-6800.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-6984.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-7252.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-7340.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-7392.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-7568.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-7680.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-7888.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-848.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-888.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-96.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  }
+ }
+}

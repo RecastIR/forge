@@ -1,19 +1,32 @@
 // Reference observer for bounded, repository-owned console probes on Windows and Wine.
+//
+// Exit status: the observed status is in observation.txt, never in this process's
+// own status. 0 = observed; 2 = observer operation failed; 3 = the child did not
+// terminate within CHILD_DEADLINE_MS; 64 = invalid arguments. lifecycle.txt records
+// the wait, termination and stream-drain results of every run.
 #define WIN32_LEAN_AND_MEAN
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
 
+enum {
+    OBSERVER_FAILURE = 2,
+    CHILD_NOT_TERMINATED = 3,
+    USAGE = 64,
+    CHILD_DEADLINE_MS = 12000,
+    CLEANUP_DEADLINE_MS = 5000,
+};
+
 static void fail(const char *operation) {
     DWORD error = GetLastError();
     fprintf(stderr, "%s failed %lu\n", operation, error);
-    exit(2);
+    exit(OBSERVER_FAILURE);
 }
 
 static void path(char *destination, const char *directory, const char *name) {
     if (snprintf(destination, MAX_PATH, "%s\\%s", directory, name) >= MAX_PATH) {
-        exit(2);
+        exit(USAGE);
     }
 }
 
@@ -53,28 +66,40 @@ static void snapshot(const char *directory, const char *name, FILE *meta) {
     CloseHandle(console);
 }
 
-static void capture_pipe(HANDLE input, const char *directory, const char *name) {
-    FILE *file = output(directory, name);
+// Each pipe is drained while the child runs, so a child that writes more than
+// the pipe buffer is never blocked by its observer.
+struct drain {
+    HANDLE input;
+    FILE *file;
+    const char *operation;
+    DWORD error;
+};
+
+static DWORD WINAPI capture_pipe(void *argument) {
+    struct drain *drain = argument;
     char data[512];
     DWORD n;
     for (;;) {
-        if (!ReadFile(input, data, sizeof(data), &n, NULL)) {
+        if (!ReadFile(drain->input, data, sizeof(data), &n, NULL)) {
             if (GetLastError() != ERROR_BROKEN_PIPE) {
-                fail("ReadFile(pipe)");
+                drain->operation = "ReadFile(pipe)";
+                drain->error = GetLastError();
             }
             break;
         }
         if (n == 0) {
             break;
         }
-        if (fwrite(data, 1, n, file) != n) {
-            fail("fwrite(pipe)");
+        if (fwrite(data, 1, n, drain->file) != n) {
+            drain->operation = "fwrite(pipe)";
+            break;
         }
     }
-    if (fclose(file) != 0) {
-        fail("fclose(pipe)");
+    if (fclose(drain->file) != 0 && !drain->operation) {
+        drain->operation = "fclose(pipe)";
     }
-    CloseHandle(input);
+    CloseHandle(drain->input);
+    return 0;
 }
 
 static int marker(void) {
@@ -102,7 +127,7 @@ int main(int argc, char **argv) {
         return 42;
     }
     if (argc < 4 || argc > 6) {
-        return 2;
+        return USAGE;
     }
     const char *program = argv[1], *mode = argv[2], *directory = argv[3];
     // Wine's Unix terminal presents a stream, whereas AllocConsole on Windows exposes cells.
@@ -117,7 +142,7 @@ int main(int argc, char **argv) {
     int merged = !strcmp(mode, "merged");
     int files = !strcmp(mode, "file") || absent_error || broken_error || merged;
     if (!attached && !pipes && !broken && !files && strcmp(mode, "invalid")) {
-        return 2;
+        return USAGE;
     }
     if (!CreateDirectoryA(directory, NULL) && GetLastError() != ERROR_ALREADY_EXISTS) {
         fail("CreateDirectory");
@@ -185,7 +210,7 @@ int main(int argc, char **argv) {
     char command[2 * MAX_PATH];
     if (snprintf(command, sizeof(command), "\"%s\" %s %s", program, argc > 4 ? argv[4] : "",
                  argc > 5 ? argv[5] : "") >= (int)sizeof(command)) {
-        return 2;
+        return USAGE;
     }
     if (!CreateProcessA(program, command, NULL, NULL, TRUE, attached ? 0 : DETACHED_PROCESS, NULL,
                         NULL, &startup, &process)) {
@@ -198,20 +223,62 @@ int main(int argc, char **argv) {
     }
     CloseHandle(startup.hStdInput);
     CloseHandle(process.hThread);
-    DWORD status;
-    if (WaitForSingleObject(process.hProcess, 12000) != WAIT_OBJECT_0) {
-        TerminateProcess(process.hProcess, 0xf0);
-        fail("child did not terminate");
+    struct drain drains[2] = {{0}};
+    HANDLE drainers[2];
+    if (pipes) {
+        for (int i = 0; i < 2; ++i) {
+            drains[i].input = readers[i];
+            drains[i].file = output(directory, streams[i]);
+            drainers[i] = CreateThread(NULL, 0, capture_pipe, &drains[i], 0, NULL);
+            if (!drainers[i]) {
+                fail("CreateThread(pipe)");
+            }
+        }
     }
+    FILE *lifecycle = output(directory, "lifecycle.txt");
+    ULONGLONG started = GetTickCount64();
+    DWORD waited = WaitForSingleObject(process.hProcess, CHILD_DEADLINE_MS);
+    DWORD wait_error = waited == WAIT_FAILED ? GetLastError() : 0;
+    // The wait is bounded by CHILD_DEADLINE_MS, so the elapsed time fits in a DWORD.
+    fprintf(lifecycle, "child_wait=%lu error=%lu elapsed_ms=%lu\n", waited, wait_error,
+            (DWORD)(GetTickCount64() - started));
+    if (waited != WAIT_OBJECT_0) {
+        // Record the termination itself: its result and whether it took effect.
+        BOOL terminated = TerminateProcess(process.hProcess, 0xf0);
+        DWORD terminate_error = terminated ? 0 : GetLastError();
+        DWORD confirmed = WaitForSingleObject(process.hProcess, CLEANUP_DEADLINE_MS);
+        fprintf(lifecycle, "terminate=%d error=%lu confirmed_wait=%lu\n", terminated,
+                terminate_error, confirmed);
+        fclose(lifecycle);
+        fprintf(stderr, "child did not terminate within %d ms (wait result %lu, error %lu)\n",
+                CHILD_DEADLINE_MS, waited, wait_error);
+        exit(CHILD_NOT_TERMINATED);
+    }
+    DWORD status;
     if (!GetExitCodeProcess(process.hProcess, &status)) {
         fail("GetExitCodeProcess");
     }
     CloseHandle(process.hProcess);
     fprintf(meta, "exit=%lu\n", status);
     if (pipes) {
-        for (int i = 0; i < 2; ++i) {
-            capture_pipe(readers[i], directory, streams[i]);
+        DWORD drained = WaitForMultipleObjects(2, drainers, TRUE, CLEANUP_DEADLINE_MS);
+        fprintf(lifecycle, "stream_wait=%lu\n", drained);
+        if (drained != WAIT_OBJECT_0) {
+            fclose(lifecycle);
+            fprintf(stderr, "streams did not reach EOF within %d ms after exit\n",
+                    CLEANUP_DEADLINE_MS);
+            exit(OBSERVER_FAILURE);
         }
+        for (int i = 0; i < 2; ++i) {
+            CloseHandle(drainers[i]);
+            if (drains[i].operation) {
+                SetLastError(drains[i].error);
+                fail(drains[i].operation);
+            }
+        }
+    }
+    if (fclose(lifecycle) != 0) {
+        fail("fclose(lifecycle)");
     }
     if (attached && !terminal) {
         snapshot(directory, "after.utf16le", meta);

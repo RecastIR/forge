@@ -1,0 +1,5284 @@
+{
+  "schema": "forge.amsg-exit-failure.v1",
+  "failure": {
+    "type": "CalledProcessError",
+    "returncode": 1,
+    "command": [
+      "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+      "-B",
+      "D:\\a\\forge\\forge\\tests\\differential\\reference\\amsg-exit\\observe.py",
+      "--sweep"
+    ]
+  },
+  "records": [
+    {
+      "path": "raw/-1-broken-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/-1-console/after.utf16le",
+      "size": 2880,
+      "sha256": "2954644e68cdfa814e56cd85afad5673b24a72e90fb1271b554721a178f443be",
+      "retained": false
+    },
+    {
+      "path": "raw/-1-console/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/-1-console/observation.txt",
+      "size": 89,
+      "sha256": "6dc414b866b6400c75f80ff95844c8b3070ad7c6dbed36a6041154b4aab16367",
+      "retained": true
+    },
+    {
+      "path": "raw/-1-console-pipe/after.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/-1-console-pipe/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/-1-console-pipe/observation.txt",
+      "size": 88,
+      "sha256": "93ccdb63b1533b373b5162ccf49da2ead30f453716aab0c85e05e0be01b115f4",
+      "retained": true
+    },
+    {
+      "path": "raw/-1-console-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/-1-console-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/-1-file/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/-1-file/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/-1-file/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/-1-invalid/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/-1-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/-1-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/-1-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/-2147483648-broken-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/-2147483648-console/after.utf16le",
+      "size": 2880,
+      "sha256": "2954644e68cdfa814e56cd85afad5673b24a72e90fb1271b554721a178f443be",
+      "retained": false
+    },
+    {
+      "path": "raw/-2147483648-console/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/-2147483648-console/observation.txt",
+      "size": 89,
+      "sha256": "6dc414b866b6400c75f80ff95844c8b3070ad7c6dbed36a6041154b4aab16367",
+      "retained": true
+    },
+    {
+      "path": "raw/-2147483648-console-pipe/after.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/-2147483648-console-pipe/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/-2147483648-console-pipe/observation.txt",
+      "size": 88,
+      "sha256": "93ccdb63b1533b373b5162ccf49da2ead30f453716aab0c85e05e0be01b115f4",
+      "retained": true
+    },
+    {
+      "path": "raw/-2147483648-console-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/-2147483648-console-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/-2147483648-file/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/-2147483648-file/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/-2147483648-file/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/-2147483648-invalid/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/-2147483648-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/-2147483648-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/-2147483648-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/31-broken-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/31-console/after.utf16le",
+      "size": 2880,
+      "sha256": "097f87ee57a79cd1619681407be5f018c05e2db823a8406e6eb71f27df0df4c5",
+      "retained": false
+    },
+    {
+      "path": "raw/31-console/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/31-console/observation.txt",
+      "size": 88,
+      "sha256": "39433882cfe2f3cc5b4fdf39024d3787570ee49a74a670a5ff9b1efdf1c7ed1e",
+      "retained": true
+    },
+    {
+      "path": "raw/31-console-pipe/after.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/31-console-pipe/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/31-console-pipe/observation.txt",
+      "size": 88,
+      "sha256": "93ccdb63b1533b373b5162ccf49da2ead30f453716aab0c85e05e0be01b115f4",
+      "retained": true
+    },
+    {
+      "path": "raw/31-console-pipe/stderr.bin",
+      "size": 114,
+      "sha256": "65fe988a17de15cb6522b25f978796778efe350cf5defd3be957cb7467677ee5",
+      "retained": false
+    },
+    {
+      "path": "raw/31-console-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/31-file/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/31-file/stderr.bin",
+      "size": 114,
+      "sha256": "65fe988a17de15cb6522b25f978796778efe350cf5defd3be957cb7467677ee5",
+      "retained": false
+    },
+    {
+      "path": "raw/31-file/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/31-invalid/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/31-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/31-pipe/stderr.bin",
+      "size": 114,
+      "sha256": "65fe988a17de15cb6522b25f978796778efe350cf5defd3be957cb7467677ee5",
+      "retained": false
+    },
+    {
+      "path": "raw/31-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/8-broken-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/8-console/after.utf16le",
+      "size": 2880,
+      "sha256": "75917d5d084ed37e298d9b6e53f958f46d25bfab0fb91681ed8829213dc3079e",
+      "retained": false
+    },
+    {
+      "path": "raw/8-console/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/8-console/observation.txt",
+      "size": 88,
+      "sha256": "d71341f2c2f183b4467404df243ce5036effff7a60c1cf97341fe0197b6765cc",
+      "retained": true
+    },
+    {
+      "path": "raw/8-console-pipe/after.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/8-console-pipe/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/8-console-pipe/observation.txt",
+      "size": 88,
+      "sha256": "93ccdb63b1533b373b5162ccf49da2ead30f453716aab0c85e05e0be01b115f4",
+      "retained": true
+    },
+    {
+      "path": "raw/8-console-pipe/stderr.bin",
+      "size": 57,
+      "sha256": "af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7",
+      "retained": false
+    },
+    {
+      "path": "raw/8-console-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/8-file/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/8-file/stderr.bin",
+      "size": 57,
+      "sha256": "af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7",
+      "retained": false
+    },
+    {
+      "path": "raw/8-file/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/8-invalid/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/8-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/8-pipe/stderr.bin",
+      "size": 57,
+      "sha256": "af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7",
+      "retained": false
+    },
+    {
+      "path": "raw/8-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/control-console/after.utf16le",
+      "size": 2880,
+      "sha256": "1af13b4fa4fa9622a4b16621d2d71a253e86ec167f7a130254962dd51b387383",
+      "retained": false
+    },
+    {
+      "path": "raw/control-console/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/control-console/observation.txt",
+      "size": 88,
+      "sha256": "b5a195680cf126db9cfa3109231493876e36df53e46e4c0099b94b6992f8d7db",
+      "retained": true
+    },
+    {
+      "path": "raw/control-console-pipe/after.utf16le",
+      "size": 2880,
+      "sha256": "1af13b4fa4fa9622a4b16621d2d71a253e86ec167f7a130254962dd51b387383",
+      "retained": false
+    },
+    {
+      "path": "raw/control-console-pipe/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/control-console-pipe/observation.txt",
+      "size": 88,
+      "sha256": "b5a195680cf126db9cfa3109231493876e36df53e46e4c0099b94b6992f8d7db",
+      "retained": true
+    },
+    {
+      "path": "raw/control-console-pipe/stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/control-console-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/control-pipe/observation.txt",
+      "size": 8,
+      "sha256": "9af989f6cd46e6487f2be58d2b94b06cbfde5e956a0cbb7e582b4f8851f680fd",
+      "retained": true
+    },
+    {
+      "path": "raw/control-pipe/stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/control-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/marker-control-pipe/launcher-stderr.bin",
+      "size": 34,
+      "sha256": "74fd69a5c1b078d46bd688c9494bd193dbe6d2a8ce2ecdb943387faf04795b07",
+      "retained": true
+    },
+    {
+      "path": "raw/marker-control-pipe/observation.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": true
+    },
+    {
+      "path": "raw/marker-fatal-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/marker-fatal-pipe/stderr.bin",
+      "size": 114,
+      "sha256": "65fe988a17de15cb6522b25f978796778efe350cf5defd3be957cb7467677ee5",
+      "retained": false
+    },
+    {
+      "path": "raw/marker-fatal-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/results.json",
+      "size": 49102,
+      "sha256": "bc1129615a76c78f2398bea7c028b2e968dd08f81b5a34450989fcdd8a8365e4",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-0-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-0-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-0-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-1-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-1-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-1-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-10-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-10-pipe/stderr.bin",
+      "size": 165,
+      "sha256": "7996c56d3c6850ecae3ba1d087855fbc9c80ca849934e4af8fb62f7643b62003",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-10-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-100-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-100-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-100-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-101-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-101-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-101-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-102-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-102-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-102-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-103-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-103-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-103-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-104-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-104-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-104-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-105-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-105-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-105-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-106-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-106-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-106-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-107-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-107-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-107-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-108-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-108-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-108-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-109-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-109-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-109-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-11-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-11-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-11-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-110-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-110-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-110-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-111-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-111-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-111-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-112-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-112-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-112-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-113-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-113-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-113-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-114-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-114-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-114-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-115-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-115-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-115-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-116-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-116-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-116-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-117-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-117-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-117-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-118-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-118-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-118-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-119-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-119-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-119-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-12-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-12-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-12-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-120-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-120-pipe/stderr.bin",
+      "size": 30,
+      "sha256": "20fde311ccadb43b7518183f365935c263e8657ad6b4d90bdb15fbbf0ac2d962",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-120-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-121-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-121-pipe/stderr.bin",
+      "size": 28,
+      "sha256": "234835640c62f566d163b6be42edce360ae09a055b63fe1c35bdc7565977bfaa",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-121-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-122-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-122-pipe/stderr.bin",
+      "size": 29,
+      "sha256": "140dcbb63f90e93230206e1d13158f9c6e10e893abac7474ff101b06e9d115d2",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-122-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-123-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-123-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-123-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-124-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-124-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-124-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-125-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-125-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-125-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-126-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-126-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-126-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-127-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-127-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-127-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-128-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-128-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-128-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-129-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-129-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-129-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-13-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-13-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-13-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-130-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-130-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-130-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-131-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-131-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-131-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-132-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-132-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-132-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-133-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-133-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-133-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-134-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-134-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-134-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-135-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-135-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-135-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-136-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-136-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-136-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-137-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-137-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-137-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-138-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-138-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-138-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-139-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-139-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-139-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-14-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-14-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-14-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-140-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-140-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-140-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-141-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-141-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-141-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-142-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-142-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-142-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-143-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-143-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-143-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-144-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-144-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-144-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-145-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-145-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-145-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-146-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-146-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-146-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-147-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-147-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-147-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-148-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-148-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-148-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-149-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-149-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-149-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-15-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-15-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-15-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-150-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-150-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-150-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-151-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-151-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-151-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-152-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-152-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-152-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-153-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-153-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-153-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-154-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-154-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-154-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-155-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-155-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-155-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-156-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-156-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-156-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-157-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-157-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-157-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-158-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-158-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-158-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-159-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-159-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-159-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-16-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-16-pipe/stderr.bin",
+      "size": 59,
+      "sha256": "ba05bf188e939085d91dc32b006379ecc2d5cb210002f3becd46c0da7fd6928c",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-16-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-160-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-160-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-160-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-161-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-161-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-161-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-162-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-162-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-162-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-163-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-163-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-163-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-164-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-164-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-164-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-165-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-165-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-165-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-166-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-166-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-166-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-167-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-167-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-167-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-168-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-168-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-168-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-169-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-169-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-169-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-17-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-17-pipe/stderr.bin",
+      "size": 60,
+      "sha256": "877044461614b187beba7222f5a1154714af7f18eef5aeab683e9de856782996",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-17-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-170-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-170-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-170-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-171-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-171-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-171-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-172-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-172-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-172-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-173-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-173-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-173-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-174-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-174-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-174-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-175-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-175-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-175-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-176-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-176-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-176-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-177-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-177-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-177-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-178-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-178-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-178-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-179-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-179-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-179-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-18-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-18-pipe/stderr.bin",
+      "size": 48,
+      "sha256": "980f6fedff450feb75b98e3b787fd9f3ae3311050bb3447609881268cb609157",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-18-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-180-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-180-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-180-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-181-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-181-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-181-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-182-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-182-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-182-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-183-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-183-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-183-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-184-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-184-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-184-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-185-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-185-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-185-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-186-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-186-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-186-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-187-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-187-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-187-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-188-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-188-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-188-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-189-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-189-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-189-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-19-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-19-pipe/stderr.bin",
+      "size": 56,
+      "sha256": "088246bf43ac44d4557d47d2801710619f76f5fa7db66f9d1679dbf7f3c014cb",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-19-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-190-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-190-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-190-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-191-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-191-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-191-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-192-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-192-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-192-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-193-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-193-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-193-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-194-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-194-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-194-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-195-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-195-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-195-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-196-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-196-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-196-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-197-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-197-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-197-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-198-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-198-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-198-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-199-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-199-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-199-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-2-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-2-pipe/stderr.bin",
+      "size": 60,
+      "sha256": "e9fd0ee937eab5cffd922d9927fbdccb4340e0b30e49f08c8fd57a209f1324ac",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-2-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-20-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-20-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-20-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-200-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-200-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-200-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-201-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-201-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-201-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-202-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-202-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-202-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-203-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-203-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-203-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-204-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-204-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-204-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-205-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-205-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-205-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-206-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-206-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-206-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-207-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-207-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-207-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-208-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-208-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-208-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-209-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-209-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-209-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-21-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-21-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-21-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-210-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-210-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-210-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-211-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-211-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-211-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-212-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-212-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-212-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-213-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-213-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-213-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-214-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-214-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-214-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-2147483647-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-2147483647-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-2147483647-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-215-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-215-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-215-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-216-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-216-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-216-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-217-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-217-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-217-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-218-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-218-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-218-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-219-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-219-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-219-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-22-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-22-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-22-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-220-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-220-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-220-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-221-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-221-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-221-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-222-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-222-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-222-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-223-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-223-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-223-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-224-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-224-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-224-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-225-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-225-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-225-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-226-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-226-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-226-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-227-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-227-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-227-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-228-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-228-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-228-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-229-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-229-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-229-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-23-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-23-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-23-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-230-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-230-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-230-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-231-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-231-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-231-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-232-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-232-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-232-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-233-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-233-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-233-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-234-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-234-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-234-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-235-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-235-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-235-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-236-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-236-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-236-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-237-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-237-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-237-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-238-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-238-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-238-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-239-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-239-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-239-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-24-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-24-pipe/stderr.bin",
+      "size": 68,
+      "sha256": "5820fa231b3dfe5118b343050565fcac8ac59f3e0e9268ec45f41ab211e2bb76",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-24-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-240-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-240-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-240-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-241-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-241-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-241-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-242-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-242-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-242-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-243-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-243-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-243-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-244-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-244-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-244-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-245-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-245-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-245-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-246-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-246-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-246-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-247-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-247-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-247-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-248-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-248-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-248-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-249-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-249-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-249-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-25-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-25-pipe/stderr.bin",
+      "size": 53,
+      "sha256": "c094a4565d3ec700b1260f582c6cd83c3c423442fec318a0276708b3fd910872",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-25-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-250-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-250-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-250-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-251-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-251-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-251-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-252-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-252-pipe/stderr.bin",
+      "size": 18,
+      "sha256": "c7de2c2cd7d0637aa0f1612158f9b33389fc256a4e90f0e98cd92d74b67d32e2",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-252-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-253-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-253-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-253-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-254-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-254-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-254-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-255-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-255-pipe/stderr.bin",
+      "size": 30,
+      "sha256": "78abf033f3a8299e5a531a758e6e8ab23fbb1a6ff84cc0ae988e55cd7e40ff95",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-255-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-256-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-256-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-256-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-26-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-26-pipe/stderr.bin",
+      "size": 68,
+      "sha256": "e08b962dc3dcb3284533edd677aee8e81c4bc738b875ea27af75567f7ffe7c8e",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-26-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-27-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-27-pipe/stderr.bin",
+      "size": 68,
+      "sha256": "66c489dc2d7b421b11cc1d20af2c85189c0ae063205b5c686a22207751011af6",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-27-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-28-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-28-pipe/stderr.bin",
+      "size": 52,
+      "sha256": "c6e57faf44c24fefca01b8dc21f8f9354b8861b5caa7695a3142046ceddcaa02",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-28-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-29-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-29-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-29-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-3-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-3-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-3-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-30-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-30-pipe/stderr.bin",
+      "size": 46,
+      "sha256": "51451e6fb3ac47496a284a080b2207cfed90958a52672feb1e63ac96ea729bc9",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-30-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-31-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-31-pipe/stderr.bin",
+      "size": 114,
+      "sha256": "65fe988a17de15cb6522b25f978796778efe350cf5defd3be957cb7467677ee5",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-31-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-32-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-32-pipe/stderr.bin",
+      "size": 66,
+      "sha256": "78766f2156a16bb5ad8f53a86a470225e4a2edff7c6596e30bceedd126a3cacf",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-32-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-32767-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-32767-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-32767-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-33-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-33-pipe/stderr.bin",
+      "size": 262,
+      "sha256": "420f8d96643c6e976859b7d1c77980fc63dd266b90a0c0312e002ba9431cace3",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-33-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-34-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-34-pipe/stderr.bin",
+      "size": 170,
+      "sha256": "141ba8ae0098251e18164f24d43c34fe7b3567f918e7f085e258f3974f613662",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-34-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-35-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-35-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-35-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-36-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-36-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-36-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-37-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-37-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-37-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-38-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-38-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-38-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-39-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-39-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-39-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-4-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-4-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-4-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-40-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-40-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-40-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-41-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-41-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-41-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-42-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-42-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-42-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-43-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-43-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-43-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-44-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-44-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-44-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-45-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-45-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-45-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-46-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-46-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-46-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-47-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-47-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-47-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-48-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-48-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-48-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-49-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-49-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-49-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-5-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-5-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-5-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-50-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-50-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-50-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-51-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-51-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-51-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-52-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-52-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-52-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-53-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-53-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-53-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-54-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-54-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-54-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-55-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-55-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-55-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-56-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-56-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-56-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-57-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-57-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-57-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-58-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-58-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-58-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-59-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-59-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-59-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-6-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-6-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-6-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-60-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-60-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-60-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-61-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-61-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-61-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-62-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-62-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-62-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-63-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-63-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-63-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-64-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-64-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-64-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-65-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-65-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-65-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-66-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-66-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-66-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-67-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-67-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-67-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-68-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-68-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-68-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-69-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-69-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-69-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-7-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-7-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-7-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-70-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-70-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-70-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-71-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-71-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-71-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-72-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-72-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-72-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-73-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-73-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-73-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-74-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-74-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-74-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-75-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-75-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-75-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-76-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-76-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-76-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-77-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-77-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-77-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-78-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-78-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-78-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-79-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-79-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-79-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-8-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-8-pipe/stderr.bin",
+      "size": 57,
+      "sha256": "af269ed6aa682300ca71673f6107bd52042a52831cbfad2a5bbc6ae67c7573a7",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-8-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-80-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-80-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-80-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-81-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-81-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-81-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-82-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-82-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-82-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-83-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-83-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-83-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-84-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-84-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-84-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-85-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-85-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-85-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-86-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-86-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-86-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-87-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-87-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-87-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-88-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-88-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-88-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-89-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-89-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-89-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-9-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-9-pipe/stderr.bin",
+      "size": 59,
+      "sha256": "e264220ae87c772aeff2a7b718fb5bc24add6882498671d793126b98f0995d57",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-9-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-90-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-90-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-90-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-91-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-91-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-91-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-92-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-92-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-92-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-93-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-93-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-93-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-94-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-94-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-94-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-95-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-95-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-95-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-96-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-96-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-96-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-97-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-97-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-97-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-98-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-98-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-98-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-99-pipe/observation.txt",
+      "size": 9,
+      "sha256": "d1359b81febd409ff15e7c052f9b39635db6de1e5fd5b3aa2cfa6891a1cd47b5",
+      "retained": true
+    },
+    {
+      "path": "raw/sweep-99-pipe/stderr.bin",
+      "size": 16,
+      "sha256": "7a5ccd60760d2b4177760c9f54fcfbb6f189abb60839ccb576ca33ce96c7d55f",
+      "retained": false
+    },
+    {
+      "path": "raw/sweep-99-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/unused-broken-pipe/observation.txt",
+      "size": 8,
+      "sha256": "2376b4e40d1616275940e55f60d00d880564194674ac925b7c3adcd833e4cc42",
+      "retained": true
+    },
+    {
+      "path": "raw/unused-console/after.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/unused-console/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/unused-console/observation.txt",
+      "size": 87,
+      "sha256": "c99cf9186559abfe8c42fd32b83a554718784eea12667e0e2b4180ed4a987226",
+      "retained": true
+    },
+    {
+      "path": "raw/unused-console-pipe/after.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/unused-console-pipe/before.utf16le",
+      "size": 2880,
+      "sha256": "20c2046e47c3d37a676036df2595801e686d14b539e282ee112936b4666cab27",
+      "retained": false
+    },
+    {
+      "path": "raw/unused-console-pipe/observation.txt",
+      "size": 87,
+      "sha256": "c99cf9186559abfe8c42fd32b83a554718784eea12667e0e2b4180ed4a987226",
+      "retained": true
+    },
+    {
+      "path": "raw/unused-console-pipe/stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/unused-console-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/unused-file/observation.txt",
+      "size": 8,
+      "sha256": "2376b4e40d1616275940e55f60d00d880564194674ac925b7c3adcd833e4cc42",
+      "retained": true
+    },
+    {
+      "path": "raw/unused-file/stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/unused-file/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/unused-invalid/observation.txt",
+      "size": 8,
+      "sha256": "2376b4e40d1616275940e55f60d00d880564194674ac925b7c3adcd833e4cc42",
+      "retained": true
+    },
+    {
+      "path": "raw/unused-pipe/observation.txt",
+      "size": 8,
+      "sha256": "2376b4e40d1616275940e55f60d00d880564194674ac925b7c3adcd833e4cc42",
+      "retained": true
+    },
+    {
+      "path": "raw/unused-pipe/stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    },
+    {
+      "path": "raw/unused-pipe/stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained": false
+    }
+  ],
+  "observer_sha256": "53544bdc26e591bd98edbdf8df7ee151488fe678a284acbf55bf6aff61c5d473",
+  "producer_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+  "raw_aggregate": "metadata-retained; observation bytes omitted",
+  "retention": "Only observation.txt and launcher-stderr.bin are copied. Original stream, screen and aggregate bytes are represented by lengths/digests; diagnostic prose and executable products are omitted.",
+  "environment": {
+    "actions_attempt": "1",
+    "actions_run": "47980369285",
+    "architecture": "AMD64",
+    "dll": "C:\\Windows\\System32\\msvcrt.dll",
+    "dll_sha256": "dde047f12a6b954773284e058631d9939ed1ef1d0f853d4343c320774129ab6e",
+    "host": "Windows-2022Server-10.0.20348-SP0",
+    "image": "win22",
+    "image_version": "20261129.381.1",
+    "user_ui_language": 1033
+  },
+  "pe_sha256": {
+    "capture.exe": "53544bdc26e591bd98edbdf8df7ee151488fe678a284acbf55bf6aff61c5d473",
+    "crt-amsg-exit--1.exe": "9310a1f0b0aa8abec073bb4c1cd9655d42f4b8d596a00941212ef33b9dc902bd",
+    "crt-amsg-exit--2147483648.exe": "716a0cdeb80b2d6f5caac35b7ebcbe901338ee11d411f8a25cbeefa9dca80628",
+    "crt-amsg-exit-31.exe": "5e947d75ae8b57391409dd74f50917d1ed1768b7629e767f51828812be5914ab",
+    "crt-amsg-exit-8.exe": "426029371f0d5f583e2a61a78335bf14accc378878f1cdba90ca27231a2a1ace",
+    "crt-amsg-exit-unused.exe": "8568ac5d0d2a90b857041c67b3d1919a3c25c441ed26ef8feddcc52517832614",
+    "crt-amsg-marker-control.exe": "0cc16931e6c813d5ffc45a32650f7e9185d4a63807b870b8f0c21c1f9d7c766f",
+    "crt-amsg-marker-fatal.exe": "de43ee66c31adf91dfd654aa559cfde2c30011b3118749d0165f6a1aabb2dcfe"
+  }
+}

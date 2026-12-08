@@ -242,7 +242,7 @@ class CaptureParentProtocol(unittest.TestCase):
     def test_launch_keeps_its_established_failure_and_success_contract(self):
         """Every other reference suite catches launch()'s RuntimeError by type and message."""
         def capture_parent(ready, returncode, status=None):
-            def run(arguments, cwd, timeout, **streams):
+            def run(arguments, timeout, cwd, **streams):
                 if ready:
                     (Path(cwd) / "ready").write_bytes(b"")
                 if status is not None:
@@ -251,7 +251,7 @@ class CaptureParentProtocol(unittest.TestCase):
             return run
 
         pe = Path("/input/provider-app.exe")
-        with mock.patch.object(crt_streams.subprocess, "run", capture_parent(False, 1)):
+        with mock.patch.object(crt_streams.lifecycle, "run", capture_parent(False, 1)):
             with self.assertRaises(RuntimeError) as raised:
                 crt_streams.launch(pe, [], "wine", capture_output=True)
         failure = raised.exception
@@ -260,11 +260,11 @@ class CaptureParentProtocol(unittest.TestCase):
                                        f"exit 1, stderr {detail!r}")
         self.assertEqual((failure.returncode, failure.ready, failure.stdout), (1, False, b"out"))
         self.assertTrue(failure.stderr.endswith(MISSING_DEPENDENCY) and len(failure.stderr) > 512)
-        with mock.patch.object(crt_streams.subprocess, "run", capture_parent(True, 1)):
+        with mock.patch.object(crt_streams.lifecycle, "run", capture_parent(True, 1)):
             with self.assertRaises(crt_streams.CaptureParentFailure) as raised:
                 crt_streams.launch(pe, [], "wine", capture_output=True)
         self.assertTrue(raised.exception.ready)
-        with mock.patch.object(crt_streams.subprocess, "run", capture_parent(True, 0, 0x80000100)):
+        with mock.patch.object(crt_streams.lifecycle, "run", capture_parent(True, 0, 0x80000100)):
             child = crt_streams.launch(pe, [], "wine", capture_output=True)
         self.assertEqual((child.returncode, child.stdout), (0x80000100, b"out"))
 

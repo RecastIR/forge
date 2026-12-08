@@ -1,0 +1,102 @@
+{
+ "schema": "forge.reference-symbols.v1",
+ "source_sha256": "200b8b2614948c25e896bd9a80b140ac06706f59fca12939b8a3980c7cc413ac",
+ "note": "Reduced from the workflow artifact's symbols.json: debugger banners removed.",
+ "modules": {
+  "ntdll.dll": {
+   "status": 0,
+   "resolutions": [
+    "(00000001`8000b4a0)   ntdll!TppWorkerThread+0x2df   |  (00000001`8000c0c0)   ntdll!TppCallbackEpilog",
+    "(00000001`8007eda0)   ntdll!RtlUserThreadStart   |  (00000001`8007ee10)   ntdll!RtlAddAccessAllowedAceEx",
+    "(00000001`8007eda0)   ntdll!RtlUserThreadStart+0x2b   |  (00000001`8007ee10)   ntdll!RtlAddAccessAllowedAceEx",
+    "(00000001`800a3eb0)   ntdll!NtWaitForWorkViaWorkerFactory+0x14   |  (00000001`800a3ed0)   ntdll!NtWaitHighEventPair"
+   ]
+  }
+ },
+ "dumps": {
+  "dumps\\guest-1640.dmp": {
+   "status": 3489661214,
+   "threads": 0,
+   "frames": [],
+   "error": "Could not open dump file [evidence\\dumps\\guest-1640.dmp], NTSTATUS 0xC000011E"
+  },
+  "dumps\\guest-1900.dmp": {
+   "status": 3489661214,
+   "threads": 0,
+   "frames": [],
+   "error": "Could not open dump file [evidence\\dumps\\guest-1900.dmp], NTSTATUS 0xC000011E"
+  },
+  "dumps\\guest-1936.dmp": {
+   "status": 3489661214,
+   "threads": 0,
+   "frames": [],
+   "error": "Could not open dump file [evidence\\dumps\\guest-1936.dmp], NTSTATUS 0xC000011E"
+  },
+  "dumps\\guest-3092.dmp": {
+   "status": 3489661214,
+   "threads": 0,
+   "frames": [],
+   "error": "Could not open dump file [evidence\\dumps\\guest-3092.dmp], NTSTATUS 0xC000011E"
+  },
+  "dumps\\guest-4744.dmp": {
+   "status": 3489661214,
+   "threads": 0,
+   "frames": [],
+   "error": "Could not open dump file [evidence\\dumps\\guest-4744.dmp], NTSTATUS 0xC000011E"
+  },
+  "dumps\\guest-5668.dmp": {
+   "status": 3489661214,
+   "threads": 0,
+   "frames": [],
+   "error": "Could not open dump file [evidence\\dumps\\guest-5668.dmp], NTSTATUS 0xC000011E"
+  },
+  "dumps\\guest-5864.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-5924.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  },
+  "dumps\\guest-6516.dmp": {
+   "status": 3489661214,
+   "threads": 0,
+   "frames": [],
+   "error": "Could not open dump file [evidence\\dumps\\guest-6516.dmp], NTSTATUS 0xC000011E"
+  },
+  "dumps\\guest-6716.dmp": {
+   "status": 3489661214,
+   "threads": 0,
+   "frames": [],
+   "error": "Could not open dump file [evidence\\dumps\\guest-6716.dmp], NTSTATUS 0xC000011E"
+  },
+  "dumps\\guest-7244.dmp": {
+   "status": 3489661214,
+   "threads": 0,
+   "frames": [],
+   "error": "Could not open dump file [evidence\\dumps\\guest-7244.dmp], NTSTATUS 0xC000011E"
+  },
+  "dumps\\guest-7684.dmp": {
+   "status": 0,
+   "threads": 1,
+   "frames": [
+    "ntdll!NtWaitForWorkViaWorkerFactory+0x14",
+    "ntdll!TppWorkerThread+0x2df",
+    "kernel32!BaseThreadInitThunk+0x10",
+    "ntdll!RtlUserThreadStart+0x2b"
+   ]
+  }
+ }
+}

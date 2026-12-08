@@ -1,0 +1,44 @@
+﻿2026-12-08T12:27:29.2289339Z Current runner version: '2.338.2'
+2026-12-08T12:27:29.2323106Z ##[group]Runner Image Provisioner
+2026-12-08T12:27:29.2324244Z Hosted Compute Agent
+2026-12-08T12:27:29.2325106Z Version: 20261111.635
+2026-12-08T12:27:29.2326030Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T12:27:29.2327137Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T12:27:29.2328310Z Worker ID: {6ea091a7-7cd6-4844-9f20-c88cb2f75079}
+2026-12-08T12:27:29.2329468Z Region: eastus
+2026-12-08T12:27:29.2330329Z Cloud: Azure
+2026-12-08T12:27:29.2331194Z ##[endgroup]
+2026-12-08T12:27:29.2333246Z ##[group]Operating System
+2026-12-08T12:27:29.2334360Z Microsoft Windows Server 2022
+2026-12-08T12:27:29.2335313Z 10.0.20348
+2026-12-08T12:27:29.2336121Z Datacenter
+2026-12-08T12:27:29.2336907Z ##[endgroup]
+2026-12-08T12:27:29.2337701Z ##[group]Runner Image
+2026-12-08T12:27:29.2338608Z Image: windows-2022
+2026-12-08T12:27:29.2339441Z Version: 20261129.381.1
+2026-12-08T12:27:29.2342774Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T12:27:29.2345527Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T12:27:29.2347212Z ##[endgroup]
+[forge-excerpt: 206 lines omitted]
+2026-12-08T12:27:43.3510104Z [36;1m  directory=evidence/suite-$repetition[0m
+2026-12-08T12:27:43.3510564Z [36;1m  mkdir -p "$directory"[0m
+2026-12-08T12:27:43.3510930Z [36;1m  started=$(date +%s)[0m
+2026-12-08T12:27:43.3511655Z [36;1m  if FORGE_LIFECYCLE_EVIDENCE="$PWD/$directory/lifecycle" GITHUB_OUTPUT="$directory/stages.txt" \[0m
+2026-12-08T12:27:43.3512946Z [36;1m      ./tools/verify-windows-references.sh executables build/fixtures/windows-x64 amsg-observer/capture.exe "$directory" \[0m
+2026-12-08T12:27:43.3514344Z [36;1m      > "$directory/log.txt" 2>&1; then outcome=success; else outcome=failure; failures=$((failures + 1)); fi[0m
+2026-12-08T12:27:43.3515623Z [36;1m  echo "repetition=$repetition outcome=$outcome seconds=$(( $(date +%s) - started ))" | tee -a evidence/suite.txt[0m
+2026-12-08T12:27:43.3516484Z [36;1mdone[0m
+2026-12-08T12:27:43.3516779Z [36;1mtest "$failures" = 0[0m
+2026-12-08T12:27:43.3538952Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+[forge-excerpt: 2 lines omitted]
+2026-12-08T12:27:43.3540562Z   ISOLATED_SECONDS: 600
+2026-12-08T12:27:43.3540936Z   FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: 30
+2026-12-08T12:27:43.3541360Z ##[endgroup]
+2026-12-08T12:28:00.7539414Z repetition=1 outcome=success seconds=17
+2026-12-08T12:28:11.0883329Z repetition=2 outcome=success seconds=11
+2026-12-08T12:28:58.5466510Z repetition=3 outcome=failure seconds=47
+2026-12-08T12:28:58.5674304Z ##[error]Process completed with exit code 1.
+2026-12-08T12:28:58.5830154Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T12:28:58.5830503Z with:
+2026-12-08T12:28:58.5830714Z   name: reliability-windows-suite-3-a1
+[forge-excerpt: 53 lines omitted]

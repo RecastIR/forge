@@ -39,6 +39,7 @@ jobs:
     runs-on: windows-2022
     outputs:
       sha256: ${{ steps.identity.outputs.sha256 }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
       stages: >-
         {"oracle": "${{ steps.capture.outcome }}"}
     steps:
@@ -79,17 +80,19 @@ jobs:
       - id: capture
         env:
           DYNAMIC_TLS_SHA256: ${{ steps.identity.outputs.sha256 }}
+          FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/dynamic-tls/lifecycle
         run: python -B tests/differential/reference/dynamic_tls.py dynamic-tls/oracle.exe dynamic-tls/windows
       - uses: actions/upload-artifact@v4
+        id: upload
         if: always()
         with:
-          name: dynamic-tls-windows
+          name: dynamic-tls-windows-a${{ github.run_attempt }}
           path: dynamic-tls
           if-no-files-found: error
 
   dynamic-tls-wine:
     needs: dynamic-tls-windows
-    if: ${{ !cancelled() && needs.dynamic-tls-windows.outputs.sha256 != '' }}
+    if: ${{ !cancelled() && needs.dynamic-tls-windows.outputs.sha256 != '' && needs.dynamic-tls-windows.outputs.artifact_id != '' }}
     runs-on: ubuntu-24.04
     outputs:
       stages: >-
@@ -98,7 +101,8 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
         with:
-          name: dynamic-tls-windows
+          artifact-ids: ${{ needs.dynamic-tls-windows.outputs.artifact_id }}
+          merge-multiple: true
           path: dynamic-tls
       - run: make provision-fixtures
       - id: capture
@@ -111,14 +115,14 @@ jobs:
           log="$RUNNER_TEMP/dynamic-tls-wine/capture.log"
           printf 'PE SHA-256 %s\nWine image %s\n' "$DYNAMIC_TLS_SHA256" "$image" > "$log"
           docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
-            --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e DYNAMIC_TLS_SHA256 \
+            --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e DYNAMIC_TLS_SHA256 -e FORGE_LIFECYCLE_EVIDENCE=/out/lifecycle \
             -e FORGE_REFERENCE_IMAGE="$image" -v "$PWD/dynamic-tls:/input:ro" \
             -v "$PWD/tests/differential/reference:/suite:ro" -v "$RUNNER_TEMP/dynamic-tls-wine:/out" \
             --entrypoint /bin/sh "$image" -ec '/usr/lib/wine/wineserver64 -p; "$FORGE_WINE" cmd /c ver >/dev/null; python3 -B /suite/dynamic_tls.py /input/oracle.exe /out' 2>&1 | tee -a "$log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dynamic-tls-wine
+          name: dynamic-tls-wine-a${{ github.run_attempt }}
           path: ${{ runner.temp }}/dynamic-tls-wine
           if-no-files-found: error
 
@@ -126,6 +130,7 @@ jobs:
     runs-on: windows-2022
     outputs:
       sha256: ${{ steps.identity.outputs.sha256 }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
       stages: >-
         {"oracle": "${{ steps.capture.outcome }}"}
     steps:
@@ -144,17 +149,19 @@ jobs:
       - id: capture
         env:
           CRITICAL_SECTION_SHA256: ${{ steps.identity.outputs.sha256 }}
+          FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/critical-section/lifecycle
         run: python -B tests/differential/reference/critical_section.py critical-section/oracle.exe critical-section/windows
       - uses: actions/upload-artifact@v4
+        id: upload
         if: always()
         with:
-          name: critical-section-windows
+          name: critical-section-windows-a${{ github.run_attempt }}
           path: critical-section
           if-no-files-found: error
 
   critical-section-wine:
     needs: critical-section-windows
-    if: ${{ !cancelled() && needs.critical-section-windows.outputs.sha256 != '' }}
+    if: ${{ !cancelled() && needs.critical-section-windows.outputs.sha256 != '' && needs.critical-section-windows.outputs.artifact_id != '' }}
     runs-on: ubuntu-24.04
     outputs:
       stages: >-
@@ -163,7 +170,8 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
         with:
-          name: critical-section-windows
+          artifact-ids: ${{ needs.critical-section-windows.outputs.artifact_id }}
+          merge-multiple: true
           path: critical-section
       - run: make provision-fixtures
       - id: capture
@@ -173,14 +181,14 @@ jobs:
           image=$(python3 -B tests/differential/fixture_images.py --id reference)
           install -d -m 1777 "$RUNNER_TEMP/critical-section-wine"
           docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
-            --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e CRITICAL_SECTION_SHA256 \
+            --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e CRITICAL_SECTION_SHA256 -e FORGE_LIFECYCLE_EVIDENCE=/out/lifecycle \
             -e FORGE_REFERENCE_IMAGE="$image" -v "$PWD/critical-section:/input:ro" \
             -v "$PWD/tests/differential/reference:/suite:ro" -v "$RUNNER_TEMP/critical-section-wine:/out" \
             --entrypoint /bin/sh "$image" -ec '/usr/lib/wine/wineserver64 -p; "$FORGE_WINE" cmd /c ver >/dev/null; python3 -B /suite/critical_section.py /input/oracle.exe /out'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: critical-section-wine
+          name: critical-section-wine-a${{ github.run_attempt }}
           path: ${{ runner.temp }}/critical-section-wine
           if-no-files-found: error
 
@@ -188,6 +196,7 @@ jobs:
     runs-on: windows-2022
     outputs:
       probe_sha256: ${{ steps.identity.outputs.sha256 }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
       stages: >-
         {"oracle": "${{ steps.observe.outcome }}"}
     steps:
@@ -207,11 +216,13 @@ jobs:
         id: observe
         env:
           MATHERR_PE_SHA256: ${{ steps.identity.outputs.sha256 }}
+          FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/matherr/lifecycle
         run: python -B tests/differential/reference/matherr.py matherr/oracle.exe matherr/windows
       - uses: actions/upload-artifact@v4
+        id: upload
         if: always()
         with:
-          name: matherr-reference
+          name: matherr-reference-a${{ github.run_attempt }}
           path: matherr
           if-no-files-found: error
 
@@ -663,6 +674,7 @@ jobs:
           test "$(uname -m)" = x86_64
           python3 -B tests/differential/test_manifests.py
           python3 -B tests/differential/reference/test_runner.py
+          python3 -B tests/differential/reference/test_lifecycle.py
           python3 -B tests/differential/test_differential.py
           python3 -B tests/differential/test_coverage.py
       - name: Prepare the pinned MinGW and Wine images
@@ -703,7 +715,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: windows-diagnostics
+          name: windows-diagnostics-a${{ github.run_attempt }}
           path: |
             build/fixtures/windows-x64
             build/differential/reference/windows-x64
@@ -737,45 +749,16 @@ jobs:
         id: evidence
         shell: bash
         run: mkdir windows-crt-evidence
+      - name: Verify the lifecycle observer with real Windows processes
+        run: python -B tests/differential/reference/test_lifecycle.py
       - name: Observe integer, CRT, page protection and startup behavior on Windows x64
         id: verify
         shell: bash
-        run: |
-          python -B tests/integration/test_executable.py windows-cmp16mi executables
-          echo "cmp16mi=success" >> "$GITHUB_OUTPUT"
-          python -B tests/integration/test_executable.py windows-prefixed-nop executables
-          echo "prefixed_nop=success" >> "$GITHUB_OUTPUT"
-          python -B tests/integration/test_executable.py windows-app-type executables
-          echo "app_type=success" >> "$GITHUB_OUTPUT"
-          python -B tests/differential/reference/amsg_exit.py verify-windows executables amsg-observer/capture.exe "$AMSG_OBSERVER_SHA256" windows-crt-evidence/amsg-windows-observations.json
-          echo "amsg_exit=success" >> "$GITHUB_OUTPUT"
-          python -B tests/integration/test_executable.py windows-bounded-call executables
-          echo "bounded_call=success" >> "$GITHUB_OUTPUT"
-          python -B tests/integration/test_executable.py windows-guest-buffers executables
-          echo "guest_buffers=success" >> "$GITHUB_OUTPUT"
-          python -B tests/integration/test_executable.py windows-tail-jump executables
-          echo "tail_jump=success" >> "$GITHUB_OUTPUT"
-          python -B tests/integration/test_executable.py windows-critical-section executables
-          echo "critical_section=success" >> "$GITHUB_OUTPUT"
-          python -B tests/integration/test_executable.py windows-dynamic-tls executables
-          echo "dynamic_tls=success" >> "$GITHUB_OUTPUT"
-          python -B tests/integration/test_executable.py windows-matherr executables
-          echo "math_registration=success" >> "$GITHUB_OUTPUT"
-          # A writable parent stdin must never receive a guest fwrite.
-          python -B tests/differential/reference/crt_streams.py executables windows-crt-evidence/stream-observations 0<> stream-probe-stdin
-          test ! -s stream-probe-stdin
-          echo "crt_streams=success" >> "$GITHUB_OUTPUT"
-          python -B tests/differential/reference/crt_vfprintf.py executables windows-crt-evidence/stream-observations
-          echo "crt_vfprintf=success" >> "$GITHUB_OUTPUT"
-          python -B tests/differential/reference/virtual_protect.py executables
-          echo "virtual_protect=success" >> "$GITHUB_OUTPUT"
-          python -B tests/integration/test_executable.py windows-startup build/fixtures/windows-x64
-          echo "startup=success" >> "$GITHUB_OUTPUT"
-          python -B tests/differential/reference/provider_pair.py executables windows-crt-evidence/provider-pair
-          echo "provider_pair=success" >> "$GITHUB_OUTPUT"
+        run: ./tools/verify-windows-references.sh executables build/fixtures/windows-x64 amsg-observer/capture.exe windows-crt-evidence
         env:
           PE_MANIFEST_SHA256: ${{ needs.macos-dev.outputs.executable_inputs_sha256 }}
           AMSG_OBSERVER_SHA256: ${{ needs.windows-fixtures.outputs.amsg_observer_sha256 }}
+          FORGE_LIFECYCLE_EVIDENCE: ${{ github.workspace }}/windows-crt-evidence/lifecycle
 
       - uses: actions/upload-artifact@v4
         if: always() && steps.evidence.outcome == 'success'
@@ -822,7 +805,8 @@ jobs:
       - uses: actions/download-artifact@v4
         if: ${{ !cancelled() && needs.matherr-windows.result == 'success' }}
         with:
-          name: matherr-reference
+          artifact-ids: ${{ needs.matherr-windows.outputs.artifact_id }}
+          merge-multiple: true
           path: matherr
       - name: Replay the Windows math oracle on pinned Wine
         id: matherr
@@ -834,6 +818,7 @@ jobs:
           install -d -m 1777 "$RUNNER_TEMP/matherr-wine"
           docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
             --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e MATHERR_PE_SHA256 \
+            -e FORGE_LIFECYCLE_EVIDENCE=/observations/lifecycle \
             -e FORGE_REFERENCE_IMAGE="$image" -e GITHUB_RUN_ID -e GITHUB_SHA \
             -v "$PWD/matherr:/input:ro" -v "$PWD/tests/differential/reference:/suite:ro" \
             -v "$RUNNER_TEMP/matherr-wine:/observations" --entrypoint /bin/sh "$image" -ec '
@@ -843,7 +828,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: matherr-wine
+          name: matherr-wine-a${{ github.run_attempt }}
           path: ${{ runner.temp }}/matherr-wine
           if-no-files-found: warn
       - name: Capture standalone PE behavior on Linux amd64
@@ -863,6 +848,7 @@ jobs:
             docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \
               --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e PE_MANIFEST_SHA256 \
               -e FORGE_REFERENCE_IMAGE="$image" -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_SHA \
+              -e FORGE_LIFECYCLE_EVIDENCE=/observations/lifecycle \
               -v "$PWD/build/dev/fixtures/Debug:/input:ro" -v "$PWD/tests/differential/reference:/suite:ro" \
               -v "$RUNNER_TEMP/stream-observations:/observations" \
               --entrypoint /bin/sh "$image" -ec '
@@ -879,8 +865,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wine-crt-stream-observations
+          name: wine-crt-stream-observations-a${{ github.run_attempt }}
           path: |
+            ${{ runner.temp }}/stream-observations/lifecycle
             ${{ runner.temp }}/stream-observations/puts-*
             ${{ runner.temp }}/stream-observations/vfprintf-*
             ${{ runner.temp }}/stream-observations/abort-observations

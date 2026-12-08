@@ -9,11 +9,11 @@
     "version": "7.0.20348.5756 (WinBuild.160101.0800)"
   },
   "inputs": {
-    "crt-abort-direct.exe": "6720ba3c1853da2d3bf2a0f30a4d6e4c066fc1545f2f8bd2385f2c226506381b",
-    "crt-abort-buffered.exe": "ea914abd25e163bf970ab3f5f8f175091e822ab7192dab2152812c7853de90cf",
-    "crt-abort-control.exe": "07016eb7f8264ed642eaa59adcef325818150554c50bdd53a7662f49af108a3c",
-    "crt-abort-initializer.exe": "9a2632ed4a1fbf8c65d7212b8d8106756dd6d411595a9253c3efb5fa90caa73b",
-    "crt-abort-cleanup.exe": "b375e7e8580f92d4ef7a9614579132c4aba79ba8a4a9dbab35e1c5f6358d56e2"
+    "crt-abort-direct.exe": "cfb28e8f0e477449316fdd54ff2c363ade4c07f953094e0ee5595a22ab548f0e",
+    "crt-abort-buffered.exe": "873b711653de113532fa183d855fa7d1ffae87c58cc285387cd48ffd3b5302f8",
+    "crt-abort-control.exe": "5ba26bc5ab3bb9d31e3599db30052a93d7e9dd88ad25999fe2e35363b4c669e8",
+    "crt-abort-initializer.exe": "1902f47c048312ac37d7c84edbdf4c879bdddcce0ea5e54b5cb207137c85ffd8",
+    "crt-abort-cleanup.exe": "06f5533cf1c54448fa6d2c9784beb4e45001eaee54da4bb23b594cbff9a557fe"
   },
   "cases": {
     "direct-pipe": {

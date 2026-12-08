@@ -1,0 +1,126 @@
+{
+  "arm": "wine-isolated",
+  "container_failures": [
+    "28"
+  ],
+  "failures": 1,
+  "host": {
+    "image": "20261129.29.1",
+    "machine": "x86_64",
+    "release": "7.0.0-1020-azure",
+    "system": "Linux",
+    "version": "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026"
+  },
+  "labels": {
+    "stream-04-file": {
+      "distinct_observations": 1,
+      "launches": 318,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 318
+      },
+      "seconds": {
+        "max": 0.117996,
+        "median": 0.06539049999999999,
+        "p99": 0.116256
+      }
+    },
+    "stream-04-pipe": {
+      "distinct_observations": 1,
+      "launches": 318,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 318
+      },
+      "seconds": {
+        "max": 0.08277,
+        "median": 0.0608325,
+        "p99": 0.078131
+      }
+    },
+    "stream-19-file": {
+      "distinct_observations": 1,
+      "launches": 318,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 317,
+        "error": 1
+      },
+      "seconds": {
+        "max": 0.117149,
+        "median": 0.06547549999999999,
+        "p99": 0.116691
+      }
+    },
+    "stream-19-pipe": {
+      "distinct_observations": 1,
+      "launches": 318,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 318
+      },
+      "seconds": {
+        "max": 0.080827,
+        "median": 0.061565499999999995,
+        "p99": 0.075491
+      }
+    },
+    "stream-24-file": {
+      "distinct_observations": 318,
+      "launches": 318,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 318
+      },
+      "seconds": {
+        "max": 0.46612,
+        "median": 0.3661855,
+        "p99": 0.417236
+      }
+    },
+    "stream-24-pipe": {
+      "distinct_observations": 318,
+      "launches": 318,
+      "near_misses": {
+        "1.0": 1,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 318
+      },
+      "seconds": {
+        "max": 1.502165,
+        "median": 0.3650045,
+        "p99": 0.391423
+      }
+    }
+  },
+  "launches": 1908,
+  "rounds": 318,
+  "run": {
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48059787128",
+    "GITHUB_SHA": "eb987a5bb2475f5a8f10d3bd3553374485c31310"
+  },
+  "schema": "forge.reference-reliability-run.v1",
+  "unstable_labels": [
+    "stream-24-file",
+    "stream-24-pipe"
+  ],
+  "variant": "baseline-fresh"
+}

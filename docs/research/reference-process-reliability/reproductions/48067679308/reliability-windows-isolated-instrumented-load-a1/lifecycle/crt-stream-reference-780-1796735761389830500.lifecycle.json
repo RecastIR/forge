@@ -1,0 +1,223 @@
+{
+  "cleanup": {
+    "error": null,
+    "method": "TerminateJobObject",
+    "surviving": []
+  },
+  "command": [
+    "D:\\a\\forge\\forge\\executables\\crt-stream-reference.exe",
+    "47"
+  ],
+  "errors": [],
+  "guest_status": null,
+  "last_observation": "terminated",
+  "late_snapshot": {
+    "exit_code": "still-active",
+    "host_cpu": {
+      "busiest": [
+        {
+          "cpu_ms": 1187.5,
+          "image": "python.exe",
+          "pid": 7564
+        },
+        {
+          "cpu_ms": 1187.5,
+          "image": "python.exe",
+          "pid": 4584
+        },
+        {
+          "cpu_ms": 1187.5,
+          "image": "python.exe",
+          "pid": 4084
+        },
+        {
+          "cpu_ms": 1171.9,
+          "image": "python.exe",
+          "pid": 5848
+        },
+        {
+          "cpu_ms": 15.6,
+          "image": "python.exe",
+          "pid": 780
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "winlogon.exe",
+          "pid": 6756
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "wininit.exe",
+          "pid": 756
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmms.exe",
+          "pid": 1788
+        }
+      ],
+      "interval_seconds": 1.0
+    },
+    "job_processes": [
+      6412
+    ],
+    "processes": {
+      "6412": {
+        "cpu_100ns": 0,
+        "exit_code": "still-active",
+        "image": "crt-stream-reference.exe",
+        "minidump": {
+          "path": "guest-6412.dmp",
+          "size": 6041
+        },
+        "modules": [
+          "crt-stream-reference.exe",
+          "ntdll.dll",
+          "KERNEL32.DLL",
+          "KERNELBASE.dll",
+          "msvcrt.dll"
+        ],
+        "threads": [
+          {
+            "cpu_100ns": 0,
+            "return_candidates": [
+              "ntdll.dll+0xb77f",
+              "KERNEL32.DLL+0x14f80",
+              "ntdll.dll+0x7edcb"
+            ],
+            "rip": "ntdll.dll+0xa3ec4",
+            "start": "ntdll.dll+0x7eda0",
+            "state": "waiting",
+            "tid": 4520,
+            "wait_reason": "WrQueue"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    {
+      "event": "created",
+      "seconds": 0.0
+    },
+    {
+      "event": "running",
+      "seconds": 0.0
+    },
+    {
+      "event": "deadline",
+      "phase": "awaiting-exit",
+      "seconds": 20.015
+    },
+    {
+      "event": "snapshot",
+      "seconds": 21.172
+    },
+    {
+      "event": "diagnostic-window-expired",
+      "seconds": 51.265,
+      "seconds_waited": 30.0
+    },
+    {
+      "event": "terminated",
+      "seconds": 52.5
+    }
+  ],
+  "open_streams": [],
+  "phase": "awaiting-exit",
+  "pid": 6412,
+  "platform": "win32",
+  "private": false,
+  "process_terminated": true,
+  "redirection": {
+    "stderr": "handle",
+    "stdout": "handle"
+  },
+  "schema": "forge.reference-lifecycle.v1",
+  "snapshot": {
+    "exit_code": "still-active",
+    "host_cpu": {
+      "busiest": [
+        {
+          "cpu_ms": 1156.2,
+          "image": "python.exe",
+          "pid": 5848
+        },
+        {
+          "cpu_ms": 1156.2,
+          "image": "python.exe",
+          "pid": 4584
+        },
+        {
+          "cpu_ms": 1156.2,
+          "image": "python.exe",
+          "pid": 4084
+        },
+        {
+          "cpu_ms": 1140.6,
+          "image": "python.exe",
+          "pid": 7564
+        },
+        {
+          "cpu_ms": 15.6,
+          "image": "python.exe",
+          "pid": 780
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "winlogon.exe",
+          "pid": 6756
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "wininit.exe",
+          "pid": 756
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmms.exe",
+          "pid": 1788
+        }
+      ],
+      "interval_seconds": 1.0
+    },
+    "job_processes": [
+      6412
+    ],
+    "processes": {
+      "6412": {
+        "cpu_100ns": 0,
+        "exit_code": "still-active",
+        "image": "crt-stream-reference.exe",
+        "minidump": {
+          "path": "guest-6412.dmp",
+          "size": 6041
+        },
+        "modules": [
+          "crt-stream-reference.exe",
+          "ntdll.dll",
+          "KERNEL32.DLL",
+          "KERNELBASE.dll",
+          "msvcrt.dll"
+        ],
+        "threads": [
+          {
+            "cpu_100ns": 0,
+            "return_candidates": [
+              "ntdll.dll+0xb77f",
+              "KERNEL32.DLL+0x14f80",
+              "ntdll.dll+0x7edcb"
+            ],
+            "rip": "ntdll.dll+0xa3ec4",
+            "start": "ntdll.dll+0x7eda0",
+            "state": "waiting",
+            "tid": 4520,
+            "wait_reason": "WrQueue"
+          }
+        ]
+      }
+    }
+  },
+  "streams": {},
+  "timeout_seconds": 20
+}

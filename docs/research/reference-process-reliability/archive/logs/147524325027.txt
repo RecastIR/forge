@@ -1,0 +1,65 @@
+﻿2026-12-08T14:18:06.1280502Z Current runner version: '2.338.2'
+2026-12-08T14:18:06.1305567Z ##[group]Runner Image Provisioner
+2026-12-08T14:18:06.1306236Z Hosted Compute Agent
+2026-12-08T14:18:06.1306711Z Version: 20261111.635
+2026-12-08T14:18:06.1307161Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T14:18:06.1307682Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T14:18:06.1308510Z Worker ID: {ac3c58a2-7c6d-4e17-bf76-46211cdb7312}
+2026-12-08T14:18:06.1309535Z Region: westus3
+2026-12-08T14:18:06.1309999Z Cloud: Azure
+2026-12-08T14:18:06.1310390Z ##[endgroup]
+2026-12-08T14:18:06.1311311Z ##[group]Operating System
+2026-12-08T14:18:06.1311759Z Microsoft Windows Server 2022
+2026-12-08T14:18:06.1312203Z 10.0.20348
+2026-12-08T14:18:06.1312599Z Datacenter
+2026-12-08T14:18:06.1312967Z ##[endgroup]
+2026-12-08T14:18:06.1313355Z ##[group]Runner Image
+2026-12-08T14:18:06.1313773Z Image: windows-2022
+2026-12-08T14:18:06.1314173Z Version: 20261129.381.1
+2026-12-08T14:18:06.1315275Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-08T14:18:06.1316465Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-08T14:18:06.1317161Z ##[endgroup]
+[forge-excerpt: 327 lines omitted]
+2026-12-08T14:18:45.7089879Z   BASELINE_REVISION: 4726d08f9c27431ac1067423f9a8346ac30bc6c6
+2026-12-08T14:18:45.7090130Z   ISOLATED_SECONDS: 600
+2026-12-08T14:18:45.7090305Z   PUSH_ARMS: windows-load
+2026-12-08T14:18:45.7090577Z   FORGE_LIFECYCLE_EVIDENCE: D:\a\forge\forge/evidence/lifecycle
+2026-12-08T14:18:45.7090875Z   FORGE_LIFECYCLE_DUMPS: D:\a\forge\forge/evidence/dumps
+2026-12-08T14:18:45.7091123Z   FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: 0
+2026-12-08T14:18:45.7091317Z ##[endgroup]
+2026-12-08T14:19:09.5776725Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.094}
+2026-12-08T14:19:30.0112126Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.14}
+2026-12-08T14:19:51.5057957Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.047}
+2026-12-08T14:20:12.0876511Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.125}
+2026-12-08T14:20:33.2570668Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.156}
+2026-12-08T14:20:53.8244731Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.079}
+2026-12-08T14:21:14.8129876Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.109}
+2026-12-08T14:21:35.2733156Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.109}
+2026-12-08T14:21:56.3698680Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.141}
+2026-12-08T14:22:16.7423053Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.141}
+2026-12-08T14:22:38.0503344Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.078}
+2026-12-08T14:22:58.4304869Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.141}
+2026-12-08T14:23:19.6227644Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.11}
+2026-12-08T14:23:39.8712763Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.031}
+2026-12-08T14:24:01.5452728Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.25}
+2026-12-08T14:24:22.0556843Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.125}
+2026-12-08T14:24:42.9679578Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.063}
+2026-12-08T14:25:03.5736470Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.25}
+2026-12-08T14:25:25.0993349Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.125}
+2026-12-08T14:25:45.6724019Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.172}
+2026-12-08T14:26:07.0731409Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.156}
+2026-12-08T14:26:27.4508132Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.078}
+2026-12-08T14:26:48.4348110Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.172}
+2026-12-08T14:27:08.9639345Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.125}
+2026-12-08T14:27:29.9286724Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.047}
+2026-12-08T14:27:50.3423892Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.125}
+2026-12-08T14:28:11.4226715Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.079}
+2026-12-08T14:28:31.7297518Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.031}
+2026-12-08T14:28:53.0241076Z {"label": "probe-msvcrt-return", "outcome": "timeout", "phase": null, "seconds": 20.157}
+2026-12-08T14:29:13.4403972Z {"label": "amsg-unused", "outcome": "timeout", "phase": null, "seconds": 20.125}
+2026-12-08T14:29:13.5454016Z {"arm": "windows-load", "variant": "baseline-load", "launches": 90, "failures": 30, "unstable_labels": []}
+2026-12-08T14:29:13.5697296Z ##[error]Process completed with exit code 1.
+2026-12-08T14:29:13.5838851Z ##[group]Run $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+2026-12-08T14:29:13.5839476Z [36;1m$cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'[0m
+2026-12-08T14:29:13.5839973Z [36;1mif (-not (Test-Path $cdb)) { Write-Output 'cdb is not installed; locations stay unresolved'; exit 0 }[0m
+[forge-excerpt: 86 lines omitted]

@@ -494,8 +494,16 @@ class ObservationContractTests(unittest.TestCase):
     def changed(self, report):
         return {item["identity"] for row in report["observation_contracts"] for item in row["changed_identities"]}
 
-    def replace_contract(self, index=0):
-        old = self.document["observation_contracts"][index]
+    def active_index(self, case="differential/arithmetic/flag_add"):
+        """Position of the case's active contract; retained earlier versions precede their successors."""
+        active = {row["observation_contract"] for form in self.document["forms"] for row in form["associations"]
+                  if "observation_contract" in row}
+        (index,) = [index for index, row in enumerate(self.document["observation_contracts"])
+                    if row["case"] == case and row["id"] in active]
+        return index
+
+    def replace_contract(self):
+        old = self.document["observation_contracts"][self.active_index()]
         new = copy.deepcopy(old)
         new["id"] = old["id"] + ".reviewed-replacement"
         self.refresh(new)
@@ -609,7 +617,7 @@ class ObservationContractTests(unittest.TestCase):
             self.assertTrue(required <= record["sources"].keys())
 
     def test_associated_configuration_needs_a_reviewed_case_definition_identity(self):
-        self.document["observation_contracts"][0]["definition"]["configurations"].pop("release")
+        self.document["observation_contracts"][self.active_index()]["definition"]["configurations"].pop("release")
         with self.assertRaisesRegex(ValueError, "does not bind all associated build configurations"):
             self.evaluate(baseline(self.document))
 
@@ -637,11 +645,12 @@ class ObservationContractTests(unittest.TestCase):
 
     def test_reviewed_replacement_accepts_fresh_execution_and_retains_old_contract(self):
         self.mutate(self.ASSEMBLY, ".macro snapshot", "# Reviewed helper refactor\n.macro snapshot")
-        original = copy.deepcopy(self.document["observation_contracts"][0])
+        index = self.active_index()
+        original = copy.deepcopy(self.document["observation_contracts"][index])
         changed = self.replace_contract()
         report = self.evaluate(changed, self.reviewed)
         self.assertEqual(self.form(report)["status"], "qualified")
-        self.assertEqual(self.document["observation_contracts"][0], original)
+        self.assertEqual(self.document["observation_contracts"][index], original)
         self.assertIn(changed["observation_changes"][0], report["contract_changes_requiring_review"])
         self.assertEqual(self.form(report, self.SHIFT)["status"], "stale")
 
@@ -655,8 +664,9 @@ class ObservationContractTests(unittest.TestCase):
                 self.evaluate(bad, self.reviewed)
 
     def test_replacement_does_not_allow_deleting_previous_contract(self):
+        index = self.active_index()
         changed = self.replace_contract()
-        self.document["observation_contracts"].pop(0)
+        self.document["observation_contracts"].pop(index)
         changed["observation_contracts"] = q.observation_projection(self.document)
         with self.assertRaisesRegex(ValueError, "previous reviewed observation contract must be retained unchanged"):
             self.evaluate(changed, self.reviewed)

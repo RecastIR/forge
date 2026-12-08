@@ -1,0 +1,7 @@
+{
+ "schema": "forge.reference-symbols.v1",
+ "source_sha256": "05644fb672bcd45119c07fdab2b5fa972172d33af7af25329ede4ac12aa77841",
+ "note": "Reduced from the workflow artifact's symbols.json: debugger banners removed.",
+ "modules": {},
+ "dumps": {}
+}

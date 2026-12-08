@@ -1,0 +1,101 @@
+﻿2026-12-04T23:38:35.8009323Z Current runner version: '2.338.2'
+2026-12-04T23:38:35.8032487Z ##[group]Runner Image Provisioner
+2026-12-04T23:38:35.8033273Z Hosted Compute Agent
+2026-12-04T23:38:35.8033819Z Version: 20261111.635
+2026-12-04T23:38:35.8034418Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T23:38:35.8035118Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T23:38:35.8035769Z Worker ID: {1fcd94a8-223f-4e9c-bcd5-cac172d3e725}
+2026-12-04T23:38:35.8036392Z Region: eastus2
+2026-12-04T23:38:35.8036900Z Cloud: Azure
+2026-12-04T23:38:35.8037489Z ##[endgroup]
+2026-12-04T23:38:35.8038612Z ##[group]Operating System
+2026-12-04T23:38:35.8039112Z Ubuntu
+2026-12-04T23:38:35.8039825Z 24.04.5
+2026-12-04T23:38:35.8040352Z LTS
+2026-12-04T23:38:35.8040819Z ##[endgroup]
+2026-12-04T23:38:35.8041353Z ##[group]Runner Image
+2026-12-04T23:38:35.8041852Z Image: ubuntu-24.04
+2026-12-04T23:38:35.8042402Z Version: 20261129.29.1
+2026-12-04T23:38:35.8043489Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T23:38:35.8044802Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T23:38:35.8045574Z ##[endgroup]
+[forge-excerpt: 1009 lines omitted]
+2026-12-04T23:39:09.1091343Z #7 10.25 Processing triggers for libc-bin (2.36-9+deb12u9) ...
+2026-12-04T23:39:12.8971623Z #7 DONE 14.2s
+2026-12-04T23:39:13.0152599Z 
+2026-12-04T23:39:13.0153964Z #8 [wine-runtime 2/2] RUN timeout 120 /usr/lib/wine/wine64 wineboot --init && timeout 120 /usr/lib/wine/wineserver64 -w     && mkdir -p "/home/runner/prefix/drive_c/work"
+2026-12-04T23:39:13.0159062Z #8 0.117 wine: created the configuration directory '/home/runner/prefix'
+2026-12-04T23:39:15.2408839Z #8 2.343 wine: failed to open L"C:\\windows\\syswow64\\rundll32.exe": c0000135
+2026-12-04T23:39:15.3435330Z #8 2.446 wine: configuration in L"/home/runner/prefix" has been updated.
+[forge-excerpt: 194 lines omitted]
+2026-12-04T23:39:28.4732653Z [36;1mstatus=0[0m
+2026-12-04T23:39:28.4732901Z [36;1m./tools/test-forge.sh --executable-reference || status=1[0m
+2026-12-04T23:39:28.4733241Z [36;1mfor suite in crt_abort crt_streams crt_vfprintf; do[0m
+2026-12-04T23:39:28.4733512Z [36;1m  outcome=success[0m
+2026-12-04T23:39:28.4733867Z [36;1m  docker run --init --rm --pull never --platform linux/amd64 --network none --cap-drop ALL \[0m
+2026-12-04T23:39:28.4734453Z [36;1m    --security-opt no-new-privileges -e FORGE_WINE=/usr/lib/wine/wine64 -e PE_MANIFEST_SHA256 \[0m
+2026-12-04T23:39:28.4734884Z [36;1m    -e FORGE_REFERENCE_IMAGE="$image" -e GITHUB_RUN_ID \[0m
+[forge-excerpt: 2 lines omitted]
+2026-12-04T23:39:28.4736044Z [36;1m    --entrypoint /bin/sh "$image" -ec '[0m
+2026-12-04T23:39:28.4736309Z [36;1m      /usr/lib/wine/wineserver64 -p[0m
+2026-12-04T23:39:28.4736568Z [36;1m      "$FORGE_WINE" cmd /c ver >/dev/null[0m
+2026-12-04T23:39:28.4736922Z [36;1m      python3 -B "/suite/$1.py" /input /observations' sh "$suite" || outcome=failure[0m
+2026-12-04T23:39:28.4737273Z [36;1m  echo "$suite=$outcome" >> "$GITHUB_OUTPUT"[0m
+2026-12-04T23:39:28.4737564Z [36;1m  if test "$outcome" = failure; then status=1; fi[0m
+2026-12-04T23:39:28.4737816Z [36;1mdone[0m
+[forge-excerpt: 76 lines omitted]
+2026-12-04T23:41:37.4699825Z pipe-21 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0), (0, 37, 6, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 
+2026-12-04T23:41:37.5175728Z pipe-22 0x2a [(0, 9, 6, 0, 0, 0, 0, 34, 1, 0, 0, 0), (0, 9, 6, 0, 0, 0, 0, 34, 1, 0, 0, 0)] 
+2026-12-04T23:41:37.5643295Z pipe-23 0x2a [(0, 9, 6, 0, 0, 0, 0, 34, 2, 0, 0, 0), (0, 9, 6, 0, 0, 0, 0, 34, 2, 0, 0, 0)] 
+2026-12-04T23:41:38.9142202Z pipe-24 0xc0000005 [] wine page fault
+2026-12-04T23:41:40.2707711Z pipe-25 0xc0000005 [] wine page fault
+2026-12-04T23:41:41.6257662Z pipe-26 0xc0000005 [] wine page fault
+2026-12-04T23:41:42.9771294Z pipe-27 0xc0000005 [] wine page fault
+2026-12-04T23:41:44.2781473Z pipe-28 0xc0000005 [] wine page fault
+2026-12-04T23:41:45.5751867Z pipe-29 0xc0000005 [] wine page fault
+2026-12-04T23:41:45.6240362Z pipe-30 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 2341000d0a0d0d0a5a
+2026-12-04T23:41:45.6761580Z pipe-31 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 2341000d0a0d0d0a5a
+2026-12-04T23:41:45.7245161Z pipe-32 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 2341000d0a0d0d0a5a
+[forge-excerpt: 2 lines omitted]
+2026-12-04T23:41:45.8701713Z pipe-35 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 2341000d0a0d0d0a5a
+2026-12-04T23:41:45.9181515Z pipe-36 0xff [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 2341000d0a0d0d0a5a
+2026-12-04T23:41:45.9658076Z pipe-37 0xff [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 2341000d0a0d0d0a5a
+2026-12-04T23:41:47.2646583Z pipe-38 0xc0000005 [] wine page fault
+2026-12-04T23:41:48.5595071Z pipe-39 0xc0000005 [] wine page fault
+2026-12-04T23:41:49.9128109Z pipe-40 0xc0000005 [] wine page fault
+2026-12-04T23:41:51.2676864Z pipe-41 0xc0000005 [] wine page fault
+2026-12-04T23:41:52.5649493Z pipe-42 0xc0000005 [] wine page fault
+2026-12-04T23:41:53.8656696Z pipe-43 0xc0000005 [] wine page fault
+2026-12-04T23:41:53.9136869Z pipe-44 0x2a [(0, 9, 5, 0, 0, 0, 0, 33, 0, 0, 0, 0), (0, 9, 5, 0, 0, 0, 0, 33, 0, 0, 0, 0)] 237c
+2026-12-04T23:41:53.9601501Z pipe-45 0x2a [(0, 9, 5, 0, 0, 0, 0, 33, 0, 0, 0, 0), (0, 9, 5, 0, 0, 0, 0, 33, 0, 0, 0, 0)] 237c
+2026-12-04T23:41:55.3107278Z pipe-46 0xc0000005 [] wine page fault
+2026-12-04T23:41:56.6640170Z pipe-47 0xc0000005 [] wine page fault
+2026-12-04T23:41:56.7286314Z file-00 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0), (0, 37, 91, 1, 1, 6, 4090, 10, 1, 0, 4096, 0)] 237c41000d0a0d0d0a5a
+2026-12-04T23:41:56.7932244Z file-01 0x2a [(3, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0), (0, 37, 91, 1, 1, 6, 4090, 10, 2, 0, 4096, 0)] 237c41000d0a0d0d0a5a
+2026-12-04T23:41:56.8578364Z file-02 0x2a [(0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 237c
+[forge-excerpt: 13 lines omitted]
+2026-12-04T23:41:57.7630132Z file-16 0x2a [(4096, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 1, 0, 0, 0)] 8196 bytes sha256=d7324cd1c2ba7b4ea23d9a2f475a31937836a5435bccea5c7e159e2b06a26396
+2026-12-04T23:41:57.8275373Z file-17 0x2a [(4096, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0), (0, 37, 91, 0, 0, 0, 0, 2, 2, 0, 0, 0)] 8196 bytes sha256=d7324cd1c2ba7b4ea23d9a2f475a31937836a5435bccea5c7e159e2b06a26396
+2026-12-04T23:41:57.8922066Z file-18 0x2a [(0, 9, 91, 1, 1, 0, 0, 41, 0, 0, 4096, 0), (0, 9, 91, 1, 1, 0, 0, 41, 0, 0, 4096, 0)] 237c
+2026-12-04T23:41:57.9244613Z Traceback (most recent call last):
+2026-12-04T23:41:57.9245126Z   File "/suite/crt_streams.py", line 270, in <module>
+2026-12-04T23:41:57.9247891Z     observe(Path(sys.argv[1]), Path(sys.argv[2]), os.environ.get("FORGE_WINE"))
+2026-12-04T23:41:57.9248419Z   File "/suite/crt_streams.py", line 159, in observe
+[forge-excerpt: 3 lines omitted]
+2026-12-04T23:41:57.9249892Z     run = launch(pe, args, wine, stdout=output, stderr=errors)
+2026-12-04T23:41:57.9250188Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-04T23:41:57.9250537Z   File "/suite/crt_streams.py", line 59, in launch
+2026-12-04T23:41:57.9250926Z     raise RuntimeError(f"Wine capture parent failed before reporting {pe.name} {args}: "
+2026-12-04T23:41:57.9251460Z RuntimeError: Wine capture parent failed before reporting crt-stream-reference.exe ['19']: exit 1, stderr b''
+2026-12-04T23:41:58.5793842Z vfprintf empty-pipe {'pe': '6fa0123042a8f44e12518ba9aa8920ee8ea2cfd694bd94177308e3801932110a', 'status': 42, 'stdout': '', 'stderr': '00000000250000005b000000020000000000000000000000'}
+2026-12-04T23:41:58.6440299Z vfprintf empty-file {'pe': '6fa0123042a8f44e12518ba9aa8920ee8ea2cfd694bd94177308e3801932110a', 'status': 42, 'stdout': '', 'stderr': '00000000250000005b000000020000000000000000000000'}
+2026-12-04T23:41:58.6936548Z vfprintf mixed-pipe {'pe': 'f640d04318bc57e41a248d45dcae0ef0b4670eb2046459ee05963ad52decc4a9', 'status': 42, 'stdout': '82 bytes sha256=e37b6845d5e49f1fe6d3907e99e6038a237ce5ddb5b564e6f6b28e3d79d86f44', 'stderr': '4c000000250000005b0000000a0000004d000000b30f0000737464657272'}
+[forge-excerpt: 40 lines omitted]
+2026-12-04T23:42:01.0928838Z vfprintf literal_text-file {'pe': '3feb836b290cecb9b440120caff37e147a890cb257d89424d7f91445b15d805d', 'status': 10, 'stdout': '706c61696e2074657874', 'stderr': ''}
+2026-12-04T23:42:01.1417135Z vfprintf eilseq-pipe {'pe': '28a0984b1c1ca44192694103687864bfe9ab93ea177b07ad512c582751ac6a26', 'status': 42, 'stdout': '8193 bytes sha256=e55cfd4a97a9778b29a7ef2a84858d5129f2b741fa925925e08920a62a817e3d', 'stderr': '021000002a0000005b0000000a00000002000000fe0f0000'}
+2026-12-04T23:42:01.2063193Z vfprintf eilseq-file {'pe': '28a0984b1c1ca44192694103687864bfe9ab93ea177b07ad512c582751ac6a26', 'status': 42, 'stdout': '8193 bytes sha256=e55cfd4a97a9778b29a7ef2a84858d5129f2b741fa925925e08920a62a817e3d', 'stderr': '021000002a0000005b0000000a00000002000000fe0f0000'}
+2026-12-04T23:42:01.3222435Z ##[error]Process completed with exit code 1.
+2026-12-04T23:42:01.3302468Z ##[group]Run actions/upload-artifact@v4
+2026-12-04T23:42:01.3302718Z with:
+2026-12-04T23:42:01.3302911Z   name: wine-crt-stream-observations
+[forge-excerpt: 64 lines omitted]
