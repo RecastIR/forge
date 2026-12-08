@@ -125,38 +125,90 @@ def check_windows_reference(observed, expected):
         raise ValueError("Windows _amsg_exit sweep differs from reference")
 
 
-def verify_windows(inputs, observer, observer_sha256):
+def retain_windows_failure(work, destination, error, inputs, observer_sha256):
+    """Keep operational diagnostics and identities, never captured CRT prose."""
+    destination.mkdir(parents=True, exist_ok=False)
+    failure = {"type": type(error).__name__}
+    for field in ("returncode", "timeout"):
+        if hasattr(error, field):
+            failure[field] = getattr(error, field)
+    if hasattr(error, "cmd"):
+        command = error.cmd
+        failure["command"] = ([str(arg) for arg in command]
+                              if isinstance(command, (list, tuple)) else str(command))
+    report = {"schema": "forge.amsg-exit-failure.v1", "failure": failure, "records": [],
+              "observer_sha256": observer_sha256,
+              "producer_manifest_sha256": byte_identity((inputs / "SHA256SUMS").read_bytes())["sha256"],
+              "raw_aggregate": "not-retained-or-incomplete",
+              "retention": "Only observation.txt and launcher-stderr.bin are copied. Original stream, screen and "
+                           "aggregate bytes are represented by lengths/digests; diagnostic prose and executable "
+                           "products are omitted."}
+    raw = work / "raw"
+    for path in sorted(raw.rglob("*")):
+        if not path.is_file() or path.is_symlink() or path.suffix.lower() == ".exe":
+            continue
+        relative = path.relative_to(work)
+        copied = path.name in {"observation.txt", "launcher-stderr.bin"}
+        report["records"].append({"path": relative.as_posix(), **byte_identity(path.read_bytes()),
+                                  "retained": copied})
+        if copied:
+            output = destination / relative
+            output.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, output)
+    aggregate = raw / "results.json"
+    if aggregate.is_file():
+        try:
+            recorded = json.loads(aggregate.read_bytes())
+        except (ValueError, UnicodeError):
+            report["raw_aggregate"] = "invalid-json"
+        else:
+            if isinstance(recorded, dict):
+                report["raw_aggregate"] = "metadata-retained; observation bytes omitted"
+                report["environment"] = recorded.get("environment")
+                report["pe_sha256"] = recorded.get("pe_sha256")
+    (destination / "failure.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
+def verify_windows(inputs, observer, observer_sha256, failure_directory=None):
     historical = windows_evidence()
     declared = producer_inputs(inputs)
     validate_file(observer, observer_sha256)
     with tempfile.TemporaryDirectory(prefix="forge-amsg-") as scratch:
         work = Path(scratch)
-        shutil.copyfile(observer, work / "capture.exe")
-        for name, checksum in historical["pe_sha256"].items():
-            if name == "capture.exe":
-                # Shared observer source gained abort modes after the historical capture.
-                continue
-            if declared.get(name) != checksum:
-                raise ValueError(f"{name}: historical PE differs from the native producer manifest")
-            validate_file(inputs / name, checksum)
-            shutil.copyfile(inputs / name, work / name)
-        subprocess.run([sys.executable, "-B", str(OBSERVER), "--sweep"], cwd=work, check=True, timeout=360)
-        raw = json.loads((work / "raw/results.json").read_bytes())
-        if raw["pe_sha256"] != {**historical["pe_sha256"], "capture.exe": observer_sha256}:
-            raise ValueError("Windows _amsg_exit inputs differ from the verified PE set")
-        for field in ("dll_sha256", "architecture", "user_ui_language"):
-            if raw["environment"].get(field) != historical["environment"][field]:
-                raise ValueError(f"Windows _amsg_exit reference identity changed for {field}")
-        observed = windows_observations(raw)
-        check_windows_reference(observed, historical["observations"])
-        check_forge_sweep(observed)
-        return {
-            "environment": raw["environment"],
-            "pe_sha256": raw["pe_sha256"],
-            "producer_manifest_sha256": byte_identity((inputs / "SHA256SUMS").read_bytes())["sha256"],
-            "observer_source_sha256": byte_identity(OBSERVER.with_name("capture.c").read_bytes())["sha256"],
-            "observations": observed,
-        }
+        try:
+            shutil.copyfile(observer, work / "capture.exe")
+            for name, checksum in historical["pe_sha256"].items():
+                if name == "capture.exe":
+                    # Shared observer source gained abort modes after the historical capture.
+                    continue
+                if declared.get(name) != checksum:
+                    raise ValueError(f"{name}: historical PE differs from the native producer manifest")
+                validate_file(inputs / name, checksum)
+                shutil.copyfile(inputs / name, work / name)
+            subprocess.run([sys.executable, "-B", str(OBSERVER), "--sweep"], cwd=work, check=True, timeout=360)
+            raw = json.loads((work / "raw/results.json").read_bytes())
+            if raw["pe_sha256"] != {**historical["pe_sha256"], "capture.exe": observer_sha256}:
+                raise ValueError("Windows _amsg_exit inputs differ from the verified PE set")
+            for field in ("dll_sha256", "architecture", "user_ui_language"):
+                if raw["environment"].get(field) != historical["environment"][field]:
+                    raise ValueError(f"Windows _amsg_exit reference identity changed for {field}")
+            observed = windows_observations(raw)
+            check_windows_reference(observed, historical["observations"])
+            check_forge_sweep(observed)
+            return {
+                "environment": raw["environment"],
+                "pe_sha256": raw["pe_sha256"],
+                "producer_manifest_sha256": byte_identity((inputs / "SHA256SUMS").read_bytes())["sha256"],
+                "observer_source_sha256": byte_identity(OBSERVER.with_name("capture.c").read_bytes())["sha256"],
+                "observations": observed,
+            }
+        except Exception as error:
+            if failure_directory is not None:
+                try:
+                    retain_windows_failure(work, failure_directory, error, inputs, observer_sha256)
+                except (OSError, ValueError, TypeError) as retention_error:
+                    print(f"Could not retain Windows fatal-probe failure evidence: {retention_error}", file=sys.stderr)
+            raise
 
 
 def validate_file(path, checksum):
@@ -210,7 +262,8 @@ def main():
     if options.mode == "historical-summary":
         print(json.dumps(historical_summary(options.archive), indent=2))
     else:
-        evidence = verify_windows(options.inputs, options.observer, options.observer_sha256)
+        evidence = verify_windows(options.inputs, options.observer, options.observer_sha256,
+                                  options.summary.parent / (options.summary.stem + "-failure"))
         options.summary.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
         print("Windows _amsg_exit: verified original executable cases and full error-ID sweep")
 

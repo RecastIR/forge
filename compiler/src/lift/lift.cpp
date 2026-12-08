@@ -1,6 +1,7 @@
 #include "lift/lift.h"
 
 #include "analysis/analysis.h"
+#include "compilation_profile.h"
 #include "lift/executable.h"
 #include "lift/execution_context.h"
 #include "lift/group_analysis.h"
@@ -1235,7 +1236,8 @@ namespace forge {
     namespace {
         std::unique_ptr<llvm::Module> generateGroupIR(const x86::RecoveredFunctionGroup &group,
                                                       uint64_t guestBase, LiftRequest request,
-                                                      llvm::LLVMContext &context) {
+                                                      llvm::LLVMContext &context,
+                                                      CompilationProfile *profile) {
             auto stage = FailureCode::LiftingInternal;
 
             try {
@@ -1283,9 +1285,19 @@ namespace forge {
                                           FailureCode::UnsupportedControlFlow);
                 }
 
+                CompilationPhase analysisPhase(profile, CompilationStage::GroupAnalysis);
                 const auto prepared = x86::analyzeGroup(group, guestBase, request.mode,
                                                         request.checkedMemory, request.output);
+                analysisPhase.finish();
+                CompilationPhase emissionPhase(profile, CompilationStage::IRConstruction);
                 auto module = emitGroup(group, prepared, request, context);
+                emissionPhase.finish();
+
+                if (profile) {
+                    profile->recordIR(*module);
+                }
+
+                CompilationPhase verificationPhase(profile, CompilationStage::IRVerification);
                 stage = FailureCode::VerificationInternal;
                 verifyLiftedIR(*module, group.image().module().path, group.root());
                 return module;
@@ -1301,13 +1313,17 @@ namespace forge {
     } // namespace
 
     std::unique_ptr<llvm::Module> generateIR(const AnalyzedImage &analysis, LiftRequest request,
-                                             llvm::LLVMContext &context) {
-        return generateIR(analysis, request, context, win64::services);
+                                             llvm::LLVMContext &context,
+                                             CompilationProfile *profile) {
+        return generateIR(analysis, request, context, win64::services, profile);
     }
 
     std::unique_ptr<llvm::Module> generateIR(const AnalyzedImage &analysis, LiftRequest request,
                                              llvm::LLVMContext &context,
-                                             std::span<const win64::ServiceBinding> services) {
+                                             std::span<const win64::ServiceBinding> services,
+                                             CompilationProfile *profile) {
+        CompilationPhase recoveryPhase(profile, CompilationStage::Recovery);
+
         if (request.mode == EntryMode::PeEntry) {
             throw InspectionError("PE entry compilation requires generateExecutableIR",
                                   FailureCode::ExecutableStartup);
@@ -1319,13 +1335,21 @@ namespace forge {
                                   ? x86::RecoveryMode::FunctionLift
                                   : x86::RecoveryMode::CompleteGroup;
         const x86::RecoveredFunctionGroup group(entry, services, nullptr, recovery);
-        return generateGroupIR(group, guestBase, request, context);
+        recoveryPhase.finish();
+
+        if (profile) {
+            profile->recordRecovery(group);
+        }
+
+        return generateGroupIR(group, guestBase, request, context, profile);
     }
 
     std::unique_ptr<llvm::Module> generateExecutableIR(const AnalyzedImage &analysis,
                                                        std::optional<uint64_t> guestLoadBase,
                                                        llvm::LLVMContext &context,
-                                                       ExecutableReadiness &readiness) {
+                                                       ExecutableReadiness &readiness,
+                                                       CompilationProfile *profile) {
+        CompilationPhase recoveryPhase(profile, CompilationStage::Recovery);
         const auto rva = analysis.module().entryPoint;
         readiness = {};
         readiness.architecture = analysis.module().architecture();
@@ -1355,12 +1379,18 @@ namespace forge {
                     x86::recordExecutableRecovery(readiness, partial, &error);
                 },
                 x86::RecoveryMode::PeEntry);
+            recoveryPhase.finish();
+
+            if (profile) {
+                profile->recordRecovery(group);
+            }
+
             x86::recordExecutableRecovery(readiness, group);
             x86::validateExecutableStartup(entry, group, guestBase, readiness);
             return generateGroupIR(
                 group, guestBase,
                 {rva, EntryMode::PeEntry, guestLoadBase, true, true, LiftOutput::ProcessArtifact},
-                context);
+                context, profile);
         } catch (InspectionError &failure) {
             failure.context.input = analysis.module().path;
             failure.context.entryRva = rva;

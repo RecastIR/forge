@@ -1,0 +1,587 @@
+{
+  "schema": "forge.compilation-execution-ledger.v1",
+  "audited_baseline": "2f27727a35f56a1d9977e38c3af7a4a58bffe594",
+  "attempts": [
+    {
+      "source_revision": "b7a56289590dfd1ad5bd3aaff081aaabc115f1eb",
+      "run_id": 47942335523,
+      "run_attempt": 1,
+      "job_id": 147058805135,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47942335523",
+      "workflow": ".github/workflows/compilation-scalability-native.yml",
+      "outcome": "setup-failure-before-measurements",
+      "build": "passed",
+      "focused_ctest": "4/4 passed",
+      "benchmark_cells": 0,
+      "calibration": "not-run-no-inputs; workflow step's no-op exit was successful",
+      "cause": "Workflow supplied runtime/ archive paths, but configure_forge_output places archives at the build root. inventory() failed before manifest/results creation.",
+      "correction_revision": "2eeb9ebf71a980068490abc70602b061ef30b84e",
+      "artifact": {
+        "id": 16115800729,
+        "name": "compilation-scalability-native-b7a56289590dfd1ad5bd3aaff081aaabc115f1eb-a1",
+        "size_bytes": 54336,
+        "api_digest": "sha256:f727d0e726b163d6adb1db361aaee98c563b18462bad1501d5014e51ea869bee",
+        "downloaded_sha256": "f727d0e726b163d6adb1db361aaee98c563b18462bad1501d5014e51ea869bee",
+        "expires_at": "2027-01-06T23:18:25Z"
+      },
+      "log_excerpt": [
+        "2026-12-07T23:18:08.9239040Z 1/4 Test  #8: compilation_scalability_harness ...   Passed    1.38 sec",
+        "2026-12-07T23:18:09.0327920Z 2/4 Test  #9: compilation_scalability_summary ...   Passed    0.11 sec",
+        "2026-12-07T23:18:18.5996870Z 3/4 Test #23: fixtures ..........................   Passed    9.57 sec",
+        "2026-12-07T23:18:18.6723380Z 4/4 Test #28: lift_command ......................   Passed    0.07 sec",
+        "2026-12-07T23:18:18.6735720Z 100% tests passed out of 4",
+        "2026-12-07T23:18:18.6736120Z Total Test time (real) =  11.14 sec",
+        "2026-12-07T23:18:24.9684710Z FileNotFoundError: [Errno 2] No such file or directory: '/Users/runner/work/forge/forge/build/release/runtime/libforge_startup.a'",
+        "2026-12-07T23:18:24.9804720Z ##[error]Process completed with exit code 1.",
+        "2026-12-07T23:18:25.3785580Z FileNotFoundError: [Errno 2] No such file or directory: '/Users/runner/work/forge/forge/build/tmp/compilation-scalability-native/manifest.json'",
+        "2026-12-07T23:18:25.3790680Z ##[error]Process completed with exit code 1."
+      ],
+      "interpretation": "Retained setup/test evidence only; establishes no compilation workload measurement."
+    },
+    {
+      "source_revision": "2eeb9ebf71a980068490abc70602b061ef30b84e",
+      "run_id": 47943319433,
+      "run_attempt": 1,
+      "job_id": 147062200663,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47943319433",
+      "workflow": ".github/workflows/compilation-scalability-native.yml",
+      "started_at": "2026-12-07T23:20:05Z",
+      "completed_at": "2026-12-07T23:42:35Z",
+      "outcome": "completed-native-experiment-with-explicit-cell-outcomes",
+      "build": "passed",
+      "focused_ctest": "4/4 passed",
+      "focused_ctest_names": [
+        "fixtures",
+        "lift_command",
+        "compilation_scalability_harness",
+        "compilation_scalability_summary"
+      ],
+      "benchmark_cells": 188,
+      "benchmark_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "successful_native_cells": 158,
+      "matrix_wall_seconds": 913.020269292,
+      "native_environment": true,
+      "calibration": "24/24 native compilations passed; generated products not executed",
+      "artifact": {
+        "id": 16115883851,
+        "name": "compilation-scalability-native-2eeb9ebf71a980068490abc70602b061ef30b84e-a1",
+        "size_bytes": 25164036,
+        "api_digest": "sha256:965b965932e50302284e186ddc8e1a84eace85a0e52da68c07fde0567b668f76",
+        "downloaded_sha256": "965b965932e50302284e186ddc8e1a84eace85a0e52da68c07fde0567b668f76",
+        "expires_at": "2027-01-06T23:42:09Z"
+      },
+      "retained_archive": {
+        "path": "docs/research/compilation-scalability/native-2eeb9eb-evidence.zip",
+        "size_bytes": 2012624,
+        "sha256": "4039ef4b01a4668e69ed7cd419e07113f436bb1c57a7b05e1b48ebfb4752eb0c",
+        "original_files_retained": 770,
+        "capture_metadata_added": true,
+        "original_files_omitted": 154
+      },
+      "interpretation": "Native hosted Darwin ARM64 baseline. Cell completion is not a claim of complete-application compatibility, physical consumer hardware qualification or million-instruction success."
+    },
+    {
+      "source_revision": "177c453b4dca0a7f27564e66b593a573ac11a276",
+      "run_id": 47952198496,
+      "run_attempt": 1,
+      "job_id": 147092886241,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47952198496",
+      "workflow": ".github/workflows/compilation-scalability-native.yml",
+      "started_at": "2026-12-08T00:16:17Z",
+      "completed_at": "2026-12-08T00:43:29Z",
+      "outcome": "completed-native-experiment-with-summary-validation-failure",
+      "build": "passed",
+      "live_observer_tests": "3/3 passed",
+      "focused_ctest": "4/4 passed",
+      "calibration": "24/24 native compilations passed",
+      "benchmark_cells": 188,
+      "reported_status_counts": {
+        "passed": 162,
+        "timeout": 16,
+        "unsupported": 10
+      },
+      "reported_successful_native_cells": 162,
+      "matrix_wall_seconds": 799.652919042,
+      "summary_validation_errors": [
+        {
+          "error": "resource sampling: [Errno 3] No such process",
+          "run": "recursive-100000-O2-r1"
+        }
+      ],
+      "used_for_resource_models": false,
+      "artifact": {
+        "id": 16121871218,
+        "name": "compilation-scalability-native-177c453b4dca0a7f27564e66b593a573ac11a276-a1",
+        "size_bytes": 25412632,
+        "api_digest": "sha256:d725408ac49f9aff0a84ec701c133dd6d89b1f1085ae2f27cae694938cdf4888",
+        "downloaded_sha256": "d725408ac49f9aff0a84ec701c133dd6d89b1f1085ae2f27cae694938cdf4888",
+        "expires_at": "2027-01-07T00:43:19Z"
+      },
+      "retained_archive": {
+        "path": "docs/research/compilation-scalability/native-177c453-validation-failure.zip",
+        "size_bytes": 2260063,
+        "sha256": "cca012efa1ee4cbce5c3594a5da1857936c34276a8b2014a53631804d04eb8c9",
+        "original_files_retained": 770,
+        "capture_metadata_added": true,
+        "original_files_omitted": 154
+      },
+      "interpretation": "Original measurements and error retained. A non-atomic final cleanup scan raced with process-group disappearance after a timeout. Compilation/calibration completed, but the capture failed the independent summary gate and supplies no validated aggregate model."
+    },
+    {
+      "source_revision": "673631e7b10f39d49969e6c7e7625307581adc48",
+      "run_id": 47958170019,
+      "run_attempt": 1,
+      "job_id": 147113355227,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47958170019",
+      "workflow": ".github/workflows/compilation-scalability-native.yml",
+      "started_at": "2026-12-08T00:55:56Z",
+      "completed_at": "2026-12-08T01:13:12Z",
+      "outcome": "completed-native-experiment-with-summary-validation-failure",
+      "build": "passed",
+      "live_observer_tests": "3/3 passed",
+      "focused_ctest": "4/4 passed",
+      "calibration": "24/24 native compilations passed",
+      "benchmark_cells": 188,
+      "reported_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "reported_successful_native_cells": 158,
+      "matrix_wall_seconds": 874.2292914589999,
+      "summary_validation_errors": [
+        {
+          "error": "resource sampling: [Errno 1] Operation not permitted",
+          "run": "recursive-100000-O2-r1"
+        }
+      ],
+      "used_for_resource_models": false,
+      "artifact": {
+        "id": 16124045478,
+        "name": "compilation-scalability-native-673631e7b10f39d49969e6c7e7625307581adc48-a1",
+        "size_bytes": 25139259,
+        "api_digest": "sha256:416cf9f30a80137aee876918f691fc6ad1fbd09ea83a586aa88dd55d5b93f7bf",
+        "downloaded_sha256": "416cf9f30a80137aee876918f691fc6ad1fbd09ea83a586aa88dd55d5b93f7bf",
+        "expires_at": "2027-01-07T01:13:00Z"
+      },
+      "retained_archive": {
+        "path": "docs/research/compilation-scalability/native-673631e-validation-failure.zip",
+        "size_bytes": 2039846,
+        "sha256": "95be54631502318add145989266f9cea708c5c66ad6da4c5a28abfb3e61b0ae1",
+        "original_files_retained": 770,
+        "capture_metadata_added": true,
+        "original_files_omitted": 154
+      },
+      "original_artifact_files_independently_verified": 923,
+      "offline_verification": "expected failure; original EPERM validation error preserved",
+      "interpretation": "The timeout root exited with signal 9; final two RSS samples were zero, but these do not prove completion of child teardown. The receipt reports EPERM without a failing call-site or cleanup-row trace. A post-signal teardown race is plausible, not demonstrated. The independent summary correctly rejects the error, and the entire capture remains excluded from validated aggregate models."
+    },
+    {
+      "source_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+      "run_id": 47963698834,
+      "run_attempt": 1,
+      "job_id": 147132300170,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47963698834",
+      "workflow": ".github/workflows/compilation-scalability-native.yml",
+      "started_at": "2026-12-08T01:34:32Z",
+      "completed_at": "2026-12-08T02:03:50Z",
+      "outcome": "completed-native-observer-qualification",
+      "build": "passed (retained workflow/job API outcome)",
+      "live_observer_tests": "required workflow step passed; per-test counts are not reconstructed from job API",
+      "calibration": "24/24 independently validated from raw CLI/process/profile/cleanup records and applicable workflow inventory; no guest executable run",
+      "benchmark_cells": 188,
+      "reported_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "reported_successful_native_cells": 158,
+      "matrix_wall_seconds": 888.8966407910001,
+      "native_environment": true,
+      "used_for_resource_models": false,
+      "artifact": {
+        "id": 16126253465,
+        "name": "compilation-scalability-native-a36f45fc547cafec611944129648a08d11ed9e95-a1",
+        "size_bytes": 25378016,
+        "api_digest": "sha256:c433b1e4e0b2630233daef832c92bce0c71451c3bb23bab2f4780136f0c9396d",
+        "downloaded_sha256": "c433b1e4e0b2630233daef832c92bce0c71451c3bb23bab2f4780136f0c9396d",
+        "expires_at": "2027-01-07T02:03:30Z"
+      },
+      "retained_archive": {
+        "path": "docs/research/compilation-scalability/native-a36f45f-observer-qualification.zip",
+        "size_bytes": 2040256,
+        "sha256": "7e0bdce7f847d1726c271fc779b7a65379d301b7a0f38dedad57791fd6193e89",
+        "original_files_retained": 770,
+        "capture_metadata_added": true,
+        "additional_provenance_files": 3,
+        "original_files_omitted": 154
+      },
+      "original_artifact_files_independently_verified": 923,
+      "producer_sha256": {
+        "calibrate.py": "ce458b99b1efbbc979a7643b447af932f141319fb4df760565b59aac3639fb09",
+        "components.py": "1563844125a4ebb4b284def0f45c9ad2a0477195dc693002be37ea1c065dedba",
+        "measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+        "run.py": "b85d86bd6219f60a6074e04602ad9a0d480fc76339ef7077b6bbe45dd4c57122",
+        "summarize.py": "2028ccd0b7ede789a98aaaa995aee30a297aa1f5316866350db9565ccd67b958",
+        "test_harness.py": "1c32ca05123669fecbac7b32d659ae005478999174fd9129b8bc159f5bcbd128",
+        "test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
+        "test_summary.py": "12965ae1f727b87e1eaceceb5cd9fa256fce551e3dc4b6be539d03572b997b53",
+        "verify.py": "c30f961b3cf2131f922d83686fc0061ba6193ca375ad73d40678724aeb3de313",
+        "workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+      },
+      "original_producer_summary_validation": {
+        "passed": true,
+        "errors": []
+      },
+      "observer_qualification": {
+        "cell": "recursive-100000-O2-r1",
+        "accepted_timeout_signaling": true,
+        "process_exit": -9,
+        "nonterminal_state_sequence": [
+          "?<E",
+          "?<E",
+          "?<E"
+        ],
+        "nonterminal_rss_bytes": [
+          0,
+          0,
+          0
+        ],
+        "final_members": [],
+        "cleanup_scan_count": 4,
+        "cleanup_wall_seconds": 0.7643653330000006,
+        "outer_cleanup_wall_seconds": 0.7644516249999924,
+        "interpretation": "The literal ?<E state persisted at zero RSS for three scans, then the fourth observed the group absent. Accepted signaling and state-based drain are distinct observations. No-resend behavior follows the pinned observer control flow; no independent signal syscall trace was captured. Cleanup scans remain outside compilation resource measurements. This does not establish the cause of the earlier EPERM."
+      },
+      "validation": {
+        "status": "passed",
+        "measurement_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+        "validation_revision": "e31e531a02f95bf0058f349bfa93e3e9c313e933",
+        "verification": "docs/research/compilation-scalability/native-a36f45f-build-0a-verification.json",
+        "verification_sha256": "9ff8724a11ee6d5d2bfa6f42e3fcfbe54a35a8ff15dbe55c709416f0f98c64c7",
+        "retained_files_verified": 773,
+        "committed_python_producers_verified": 10,
+        "compiler_cli_source_contracts_verified": 10,
+        "workflow_contract_verified": true,
+        "cells_accounted": 188,
+        "calibrations_validated": 24,
+        "observer_qualification": "passed; original four-scan delayed teardown independently reconstructed",
+        "interpretation": "Evidence validation only; preserve canonical performance baseline and both historical observer failures."
+      },
+      "interpretation": "Native observer qualification is separate from the canonical 2eeb9eb performance baseline. Preserve all original measurements; do not replace, combine or average baseline and qualification results. Retained API snapshots are internally checkable but not offline-authenticated; original ZIP and omitted binaries are not retained."
+    }
+  ],
+  "postprocessing": {
+    "summary_model_revision": "a54c379b061c7661e793ead8a428cab9b3a7c3b6",
+    "source_applicability_target": "a54c379b061c7661e793ead8a428cab9b3a7c3b6",
+    "commands": [
+      "python3 -B tests/benchmarks/compilation/summarize.py --experiment CAPTURE_DIRECTORY --output SUMMARY_OUTSIDE_CAPTURE",
+      "python3 -B tests/benchmarks/compilation/verify.py --directory CAPTURE_DIRECTORY --history . --target a54c379b061c7661e793ead8a428cab9b3a7c3b6 --output VERIFICATION_OUTSIDE_CAPTURE"
+    ],
+    "producer_sha256": {
+      "tests/benchmarks/compilation/summarize.py": "2028ccd0b7ede789a98aaaa995aee30a297aa1f5316866350db9565ccd67b958",
+      "tests/benchmarks/compilation/verify.py": "c30f961b3cf2131f922d83686fc0061ba6193ca375ad73d40678724aeb3de313",
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9"
+    },
+    "outputs": {
+      "docs/research/compilation-scalability/native-2eeb9eb-summary.json": {
+        "sha256": "bde55e3bf6a818bac2e6260595cba3fb9ddeb72d3b94b873a0ccace8a9d1163a",
+        "size_bytes": 2831592
+      },
+      "docs/research/compilation-scalability/native-2eeb9eb-verification.json": {
+        "sha256": "2f9583e7a41530cf399a9ee120107aa94971657f10c7c3d93b02400f35c2fc61",
+        "size_bytes": 18427
+      }
+    },
+    "summary_validation": "passed; 84 groups; zero validation errors",
+    "capture_verification": "passed; 770 retained records; 8 committed producer identities",
+    "source_applicability": "unchanged for the listed production/build/measurement-producer scope at the exact target",
+    "calibration_product_audit_before_binary_omission": [
+      {
+        "input_target": 1000,
+        "products_verified": 12,
+        "file_format": "Mach-O 64-bit ARM64 MH_EXECUTE",
+        "all_product_bytes_identical": true,
+        "size_bytes": 193256,
+        "sha256": "a923a8aed787da7baef392ff5253b17d7682600cc7b4d2da1b7b255796777219",
+        "executed": false,
+        "products_retained_in_text_archive": false
+      },
+      {
+        "input_target": 10000,
+        "products_verified": 12,
+        "file_format": "Mach-O 64-bit ARM64 MH_EXECUTE",
+        "all_product_bytes_identical": true,
+        "size_bytes": 226328,
+        "sha256": "ddf7b5726c9bec3664014e664df00cd35cdbe3e432225fceb08049213f3df915",
+        "executed": false,
+        "products_retained_in_text_archive": false
+      }
+    ],
+    "limitations": "Offline verification does not authenticate remote API metadata or verify unretained binary bytes. The independently performed original archive and calibration-product audits are recorded separately here. No translated guest program was executed.",
+    "original_artifact_files_independently_verified": 923
+  },
+  "main_advance": {
+    "observed_revision": "ba7b67f806896349065ead040185287b59294144",
+    "changes_since_audited_baseline": "CPU.0 documentation, MEM.2a.3 runtime sparse page state and associated build/test ownership, then CPU.3a and FS.1 documentation/research evidence",
+    "compiler_sources_and_public_runtime_abi_headers": "unchanged",
+    "interpretation": "Captured source, measurements and runtime archives remain pinned. MEM.2a.3 can change final artifacts/link resource costs; later CPU.3a/FS.1 evidence does not requalify compilation. Integration CI and later research executions do not transfer historical benchmark equivalence.",
+    "runtime_change_revision": "b2a44e51a89b0093dcbe1584e7ca401eb0993846",
+    "latest_delta": "b2a44e5 to ba7b67f changes 109 paths, all under docs/. No compiler, runtime, public ABI, AGENTS, build, benchmark, workflow or dependency change in this delta.",
+    "integration": "Merge latest main into the research branch. Resolve the sole docs/README.md content conflict by preserving both BUILD.0 and FS.1 entries; retain auto-merged CMake and ownership additions."
+  },
+  "ci_tracking": {
+    "pull_request": "https://github.com/RecastIR/forge/pull/63",
+    "checks": "https://github.com/RecastIR/forge/pull/63/checks",
+    "interpretation": "Final integration, sanitizer and quality checks are bound to published revisions by GitHub Actions. Native capture/focused checks above apply only to the stated measurement revision."
+  },
+  "local_checks": {
+    "host": "Linux x86_64; postprocessing/harness checks only, no native compilation claim",
+    "format": {
+      "command": "python3 -B cmake/style.py format-check PATH_TO_LLVM_23_1_5_CLANG_FORMAT",
+      "outcome": "passed; whole-tree formatter, exact provisioned 23.1.5 binary"
+    },
+    "diff_check": {
+      "command": "git diff origin/main --check",
+      "outcome": "passed for the BUILD.0 PR delta; incoming main research captures retain their original whitespace/CRLF and hashes"
+    },
+    "fresh_archive_extraction": "verification passed; recalculated summary byte-identical to retained corrected summary",
+    "scope": "These checks cover the producers with the digests recorded above and the final report candidate; hosted PR CI owns native integration, static analysis and sanitizers.",
+    "harness_tests": {
+      "command": "python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'",
+      "outcome": "54 passed: 51 hermetic, 3 live observer tests"
+    }
+  },
+  "integration_findings": [
+    {
+      "source_revision": "a54c379b061c7661e793ead8a428cab9b3a7c3b6",
+      "run_id": 47946330246,
+      "job_id": 147074884644,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47946330246/job/147074884644",
+      "native_ctest_result": "51/52 passed; compilation_scalability_harness failed its three live process-observer cases",
+      "observation": "The existing native-test action invokes CTest under its network-denying Seatbelt profile. Each /bin/ps launch there failed with PermissionError: [Errno 1] Operation not permitted. The original unsandboxed research capture's live tests passed.",
+      "correction": "Separate the three live observer tests from hermetic tests and require them as an outer observer step in native CI and research checks, matching tools/qualify-native-ctest.py. Preserve all assertions and the unchanged network-denying compiler/CTest invocation. Add portable Darwin parsing and PermissionError-propagation tests.",
+      "interpretation": "Test environment integration defect; no successful performance receipt was fabricated and no benchmark measurement or production compiler behavior is changed. The precise underlying macOS privilege mechanism is not asserted.",
+      "correction_file_sha256": {
+        "tests/benchmarks/compilation/test_harness.py": "d58f73eb5185acc88d59c66d79fcafffc71552b21d6189b5a56e9444992800f0",
+        "tests/benchmarks/compilation/test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
+        ".github/actions/native-test/action.yml": "8c64ec877eabb2133973b8035f3bfc54f79ae5cc2af8f1f2bee58c03f581f7a9",
+        ".github/workflows/compilation-scalability-native.yml": "07f9f266aa4f1be880b40844b0f50aefa50a3b5bee3becd70c7295b96da31d50"
+      },
+      "correction_revision": "177c453b4dca0a7f27564e66b593a573ac11a276"
+    },
+    {
+      "source_revision": "177c453b4dca0a7f27564e66b593a573ac11a276",
+      "run_id": 47952198496,
+      "job_id": 147092886241,
+      "run_cell": "recursive-100000-O2-r1",
+      "observation": "The timed-out compiler exited -9. The final cleanup process-group scan raced with group disappearance, and killpg ESRCH became a sampling error. The independent summary correctly rejected that record.",
+      "correction": "Catch ProcessLookupError only at the final cleanup killpg call. A successful signal to an unexpected surviving child, other signaling errors and process-table observation errors remain measurement failures. The archived receipt is not rewritten.",
+      "regression_tests": [
+        "timeout scan-to-signal group-disappearance race",
+        "genuine surviving child after normal root exit",
+        "EPERM and EIO signaling errors",
+        "ESRCH from observation rather than signaling"
+      ],
+      "correction_file_sha256": {
+        "tests/benchmarks/compilation/measure.py": "3f5a229b7d0a1edc461b38a7a9bd5edf448d0ac48c7da7c3f483ef07f3851696",
+        "tests/benchmarks/compilation/test_harness.py": "36ce766250ce0be06653a67c49c76741ec1a1bd6d5cdc2e2cecb3c57cd328066"
+      },
+      "correction_revision": "673631e7b10f39d49969e6c7e7625307581adc48"
+    },
+    {
+      "source_revision": "673631e7b10f39d49969e6c7e7625307581adc48",
+      "tested_merge_revision": "1c305dbead2e02f61a6a689af0e67090edb9ebf3",
+      "run_id": 47958181291,
+      "run_attempt": 1,
+      "job_id": 147115237157,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47958181291/job/147115237157",
+      "native_ctest_result": "51/52 passed; build_config failed the closed-stdin runtime-only executable control",
+      "other_same_attempt_checks": "macos-sanitize passed 52/52 CTests; macos-presets passed",
+      "observation": "test_runtime_only_without_compiler_packages passed its standalone CTest invocation, then runtime_contract failed when invoked with stdin closed. The shared diagnostic reads Guest thread access or destruction violated its lifetime contract; it does not isolate which sleep/thread/destruction subcheck failed.",
+      "source_comparison": "No runtime, runtime_contract, test_build, runtime CMake or native-test action changes from the passing 177c453 BUILD head to 673631e. PR merge includes main b2a44e51a89b0093dcbe1584e7ca401eb0993846; MEM changes do not alter the inspected thread/sleep implementation.",
+      "interpretation": "Scheduling sensitivity is plausible because the existing control includes real timers and a five-second child deadline, but is not established by this generic diagnostic. No runtime semantics, timeout or test assertion is changed in BUILD.0. A targeted same-SHA job rerun was requested for diagnosis; retain this failed attempt.",
+      "retry": {
+        "run_attempt": 2,
+        "job_id": 147125372438,
+        "url": "https://github.com/RecastIR/forge/actions/runs/47958181291/job/147125372438",
+        "conclusion": "success",
+        "tested_merge_revision": "1c305dbead2e02f61a6a689af0e67090edb9ebf3",
+        "native_ctest": "52/52 passed; 293.46 seconds",
+        "build_config": "passed; 167.91 seconds",
+        "runtime_contract": "passed; 1.42 seconds",
+        "release_differential": "64 passed / 64 executed; 16 reference-only; 2 blocked",
+        "negative_differential": "26 tests passed; 169.493 seconds",
+        "decoded_job_log_sha256": "f857caf90c6373c17c87e87c304c13e0d424305c966c19671de9a88ed62c89ba",
+        "interpretation": "Original failure did not recur in the single same-SHA retry. Its underlying cause remains undiagnosed. No runtime or assertion change, additional retry or cancellation."
+      }
+    },
+    {
+      "source_revision": "673631e7b10f39d49969e6c7e7625307581adc48",
+      "run_id": 47958170019,
+      "job_id": 147113355227,
+      "run_cell": "recursive-100000-O2-r1",
+      "observation": "The timeout receipt reports EPERM without a failing call-site trace. Two final samples have zero RSS and root wait4 reports signal 9; neither proves all descendants finished teardown. Pinned public XNU/Libc source identifies a plausible race but is not the hosted kernel/libc identity.",
+      "correction": "Track successful group signaling separately from confirmed teardown. After an accepted stop signal, perform bounded state-based drain scans without a redundant signal. Record actual cleanup states, timestamps, status and errors separately from compilation metrics. Preserve genuine signal/observation errors, normal-root surviving-child failures and deadline failure in the existing sampling_errors validation channel. Never infer exit from zero RSS or suppress EPERM.",
+      "deadline_scope": "Two seconds checked between scans; the existing Darwin ps call has its own five-second timeout. A deadline may leave teardown unconfirmed and invalidates the capture.",
+      "regression_tests": [
+        "accepted timeout kill drains U to absent, Z or X with exactly one signal",
+        "memory-budget kill uses the same drain protocol",
+        "zero-RSS nonterminal group reaches the cleanup deadline",
+        "initial timeout ESRCH does not record a successful kill",
+        "normal-root scan-to-signal ESRCH remains narrowly handled",
+        "normal-root live orphan, EPERM and EIO remain failures",
+        "observation ESRCH and EPERM remain failures",
+        "cleanup rows do not inflate compilation samples, process peaks/CPU, wall time or sampler cost"
+      ],
+      "local_validation": "54/54 full Python tests passed, including 3 live Linux observer tests; independent review and 20 focused tests passed; whole-tree LLVM23.1.5 formatting and diff check passed",
+      "native_validation": "Required for the published correction; authoritative outcome is bound to the exact head by the native research workflow and PR checks.",
+      "correction_file_sha256": {
+        "tests/benchmarks/compilation/measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+        "tests/benchmarks/compilation/test_harness.py": "1c32ca05123669fecbac7b32d659ae005478999174fd9129b8bc159f5bcbd128"
+      }
+    }
+  ],
+  "build_0a_validation": {
+    "validation_revision": "e31e531a02f95bf0058f349bfa93e3e9c313e933",
+    "reviewed_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+    "producer_sha256": {
+      "tests/benchmarks/compilation/contracts.py": "a4e11811d518ba646401bb03fa8f6b79767b8960f781b00c9f4f421e52462e27",
+      "tests/benchmarks/compilation/inventory.py": "0efafdab52b3675f220fdd610df7a322d0b289960d4f0aa0d32f1f0ce68aa583",
+      "tests/benchmarks/compilation/validate_observations.py": "8be70a2e7b284720fe2598e5a1cdfdc18adc3effbf2c1af3560735b5a8b20997",
+      "tests/benchmarks/compilation/validate_calibration.py": "d2d50cf7066f3daf72dd33923b75ff0d7a2d6ef6980f9baa305851ead8914cc7",
+      "tests/benchmarks/compilation/summarize.py": "4a98663386af699018bbbfdd51a74e27b16f1f4f4533e69470e75368d0aba709",
+      "tests/benchmarks/compilation/verify.py": "33934748cdadad79d8d17e6599e8b441843abff16ea3d438fdbde9fb1282a50b",
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9"
+    },
+    "outputs": {
+      "docs/research/compilation-scalability/native-2eeb9eb-verification.json": {
+        "sha256": "9df8111165a9fdb0eaa9ab3de50db497c798948a3762c1133ca6e3276429caf1",
+        "size_bytes": 33606
+      },
+      "docs/research/compilation-scalability/native-2eeb9eb-summary.json": {
+        "sha256": "08ca25b2a809ed2627a108bfcefe4050ff7d361e5b83223e56c50c7a9ea0b444",
+        "size_bytes": 2843737
+      },
+      "docs/research/compilation-scalability/native-177c453-build-0a-verification.json": {
+        "sha256": "30c1f055e6f928ccab7127d7f59392f93112b959fc018e2e2ffa710ff0a64fb7",
+        "size_bytes": 33926
+      },
+      "docs/research/compilation-scalability/native-673631e-build-0a-verification.json": {
+        "sha256": "4abf50109a2b05021cd5d9eb758a326b065aeaf6a8eb8e090e085381dce5c911",
+        "size_bytes": 33771
+      },
+      "docs/research/compilation-scalability/native-a36f45f-build-0a-verification.json": {
+        "sha256": "9ff8724a11ee6d5d2bfa6f42e3fcfbe54a35a8ff15dbe55c709416f0f98c64c7",
+        "size_bytes": 33541
+      },
+      "docs/research/compilation-scalability/build-0a-validation.json": {
+        "sha256": "44886812f03a9bcc101c583674bdddfd5ccf8f624d6ecbea9d1af5cac160dc81",
+        "size_bytes": 9668
+      }
+    },
+    "historical_results": [
+      {
+        "measurement_revision": "2eeb9ebf71a980068490abc70602b061ef30b84e",
+        "status": "passed",
+        "matrix_complete": true,
+        "calibration_successes": 24,
+        "verification": "native-2eeb9eb-verification.json"
+      },
+      {
+        "measurement_revision": "177c453b4dca0a7f27564e66b593a573ac11a276",
+        "status": "failed",
+        "matrix_complete": true,
+        "calibration_successes": 24,
+        "verification": "native-177c453-build-0a-verification.json"
+      },
+      {
+        "measurement_revision": "673631e7b10f39d49969e6c7e7625307581adc48",
+        "status": "failed",
+        "matrix_complete": true,
+        "calibration_successes": 24,
+        "verification": "native-673631e-build-0a-verification.json"
+      },
+      {
+        "measurement_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+        "status": "passed",
+        "matrix_complete": true,
+        "calibration_successes": 24,
+        "verification": "native-a36f45f-build-0a-verification.json"
+      }
+    ],
+    "canonical_numeric_results": "unchanged; all groups, metrics, status counts and resource scenarios compare equal",
+    "prior_postprocessing": "The original a54c379 summary/verification identities above remain historical records; those file versions are retained in Git. The current files are regenerated by BUILD.0a and identified here. Original archives were not modified.",
+    "commands": [
+      "python3 -B -m unittest discover -s tests/benchmarks/compilation -p test_*.py",
+      "python3 -B tests/benchmarks/compilation/test_historical_evidence.py",
+      "python3 -B tests/benchmarks/compilation/verify.py --directory FRESH_CAPTURE --history . --target e31e531a02f95bf0058f349bfa93e3e9c313e933 --output VERIFICATION_OUTSIDE_CAPTURE",
+      "python3 -B tests/benchmarks/compilation/summarize.py --experiment FRESH_CAPTURE --output SUMMARY_OUTSIDE_CAPTURE"
+    ]
+  },
+  "build_0a_ci_follow_up": {
+    "initial_ci_revision": "2c204728a61429692bf734215840b3a24723da15",
+    "workflow_run": 47975676438,
+    "attempts": [
+      {
+        "attempt": 1,
+        "status": "failed",
+        "failure": "Windows CRT observer launcher failure; dependent regression gate failed"
+      },
+      {
+        "attempt": 2,
+        "status": "failed",
+        "failure": "Windows CRT stream case 47 timeout; dependent regression gate failed"
+      }
+    ],
+    "retained_evidence": {
+      "docs/research/compilation-scalability/build-0a-ci-history.json": {
+        "sha256": "f3f6812671bccda9a8081447c357d5d9f008eb291cec560d4a79b1caa0a0c43b",
+        "size_bytes": 12475
+      },
+      "docs/research/compilation-scalability/build-0a-ci-attempt-2-evidence.zip": {
+        "sha256": "f0fd2d927a6d87c0ce744af6419425a8b495f5ab024e5913410944f5723ed792",
+        "size_bytes": 36130
+      },
+      "docs/research/compilation-scalability/build-0a-ci-failures.json": {
+        "sha256": "88b8dda2cfae7aeb4b78de121b4ef0097d6f77665061be42ab45a43db90711cf",
+        "size_bytes": 49383
+      }
+    },
+    "diagnostic_follow_up": {
+      "conditions": "No fixture, compiler/runtime, expected reference result or timeout limit changes. Exceptions remain failures; private diagnostic bytes remain omitted.",
+      "local_validation": [
+        {
+          "command": "python3 -B tests/differential/reference/test_amsg_exit.py",
+          "result": "passed",
+          "tests": 15
+        },
+        {
+          "command": "python3 -B tests/differential/reference/test_runner.py",
+          "result": "passed",
+          "tests": 17
+        },
+        {
+          "command": "python3 -B tests/differential/test_coverage.py CoverageTests.test_required_jobs_fail_closed",
+          "result": "passed",
+          "tests": 1
+        },
+        {
+          "command": "Python 3.9 grammar parse of changed reference modules; git diff --check",
+          "result": "passed"
+        }
+      ],
+      "producer_sha256": {
+        ".github/workflows/ci.yml": "a019e3745ed12a00b1dd90ef783cf6d5de196f06bebfe612da1a40698cb02a1d",
+        "tests/differential/reference/amsg_exit.py": "6061fa40ef13f03093759e918a360780c85fb5a51ce48ca7ca81e83385369011",
+        "tests/differential/reference/crt_streams.py": "0daaeb2377251f1ee3b5fa3d899c6c0b025e75e39a5471a0f4efe8c9344748b0",
+        "tests/differential/reference/test_amsg_exit.py": "f338f76bd33562cd439e6ba8fb2be3d8cd897ce6fd8bbe32653db4563d45284f"
+      }
+    },
+    "interpretation": "Both CI failures remain unresolved historical observations. Diagnostic retention and attempt-specific artifact names preserve future failure evidence without changing probe conditions. Final hosted validation is recorded on the published PR head. The four compilation captures and canonical performance findings remain unchanged."
+  }
+}

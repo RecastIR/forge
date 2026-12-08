@@ -369,6 +369,12 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   add_executable(lift_command unit/lift_command.cpp
     ../cli/src/commands/lift_execution.cpp ../cli/src/analysis_input.cpp ../cli/src/diagnostic.cpp)
   target_include_directories(lift_command PRIVATE ../cli/src)
+  # BUILD.0 research driver; only explicitly requested experiments build it.
+  add_executable(compilation_scalability_driver EXCLUDE_FROM_ALL
+    benchmarks/compilation/driver.cpp ../cli/src/analysis_input.cpp)
+  target_include_directories(compilation_scalability_driver PRIVATE ../cli/src)
+  target_link_libraries(compilation_scalability_driver PRIVATE forge_core)
+  configure_forge_cxx(compilation_scalability_driver)
   set_target_properties(integer_semantics lift_contract PROPERTIES LINK_LIBRARIES_STRATEGY REORDER_FREELY)
   target_link_libraries(integer_semantics PRIVATE LLVMAnalysis)
   foreach(target integer_semantics asm_info_lifetime input_lifetime executable_contract recovery_contract lift_contract lift_command)
@@ -388,6 +394,11 @@ if(NOT BUILD_TESTING)
 endif()
 
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+add_test(NAME compilation_scalability_harness COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_harness.py")
+add_test(NAME compilation_scalability_summary COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_summary.py")
+set_tests_properties(compilation_scalability_harness compilation_scalability_summary PROPERTIES TIMEOUT 30)
 add_test(NAME windows_fixture_manifests COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/manifests.py")
 add_test(NAME windows_fixture_manifest_validation COMMAND "${Python3_EXECUTABLE}" -B
