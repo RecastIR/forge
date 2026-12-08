@@ -47,6 +47,7 @@ jobs:
           cmake --build build/release --target compilation_scalability_driver lift_command forge --parallel 3
       - name: Verify profile contracts and harness accounting
         run: |
+          python -B tests/benchmarks/compilation/test_observer.py
           ctest --test-dir build/release --output-on-failure -R '^(fixtures|lift_command|compilation_scalability_harness|compilation_scalability_summary)$'
       - name: Provision the pinned upstream scalar source
         uses: actions/checkout@v6

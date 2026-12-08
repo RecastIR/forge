@@ -148,10 +148,6 @@
   },
   "local_checks": {
     "host": "Linux x86_64; postprocessing/harness checks only, no native compilation claim",
-    "hermetic_tests": {
-      "command": "python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'",
-      "outcome": "44 passed"
-    },
     "format": {
       "command": "python3 -B cmake/style.py format-check PATH_TO_LLVM_23_1_5_CLANG_FORMAT",
       "outcome": "passed; whole-tree formatter, exact provisioned 23.1.5 binary"
@@ -161,6 +157,28 @@
       "outcome": "passed"
     },
     "fresh_archive_extraction": "verification passed; recalculated summary byte-identical to retained corrected summary",
-    "scope": "These checks cover the producers with the digests recorded above and the final report candidate; hosted PR CI owns native integration, static analysis and sanitizers."
-  }
+    "scope": "These checks cover the producers with the digests recorded above and the final report candidate; hosted PR CI owns native integration, static analysis and sanitizers.",
+    "harness_tests": {
+      "command": "python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'",
+      "outcome": "46 passed: 43 hermetic, 3 live observer tests"
+    }
+  },
+  "integration_findings": [
+    {
+      "source_revision": "a54c379b061c7661e793ead8a428cab9b3a7c3b6",
+      "run_id": 47946330246,
+      "job_id": 147074884644,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47946330246/job/147074884644",
+      "native_ctest_result": "51/52 passed; compilation_scalability_harness failed its three live process-observer cases",
+      "observation": "The existing native-test action invokes CTest under its network-denying Seatbelt profile. Each /bin/ps launch there failed with PermissionError: [Errno 1] Operation not permitted. The original unsandboxed research capture's live tests passed.",
+      "correction": "Separate the three live observer tests from hermetic tests and require them as an outer observer step in native CI and research checks, matching tools/qualify-native-ctest.py. Preserve all assertions and the unchanged network-denying compiler/CTest invocation. Add portable Darwin parsing and PermissionError-propagation tests.",
+      "interpretation": "Test environment integration defect; no successful performance receipt was fabricated and no benchmark measurement or production compiler behavior is changed. The precise underlying macOS privilege mechanism is not asserted.",
+      "correction_file_sha256": {
+        "tests/benchmarks/compilation/test_harness.py": "d58f73eb5185acc88d59c66d79fcafffc71552b21d6189b5a56e9444992800f0",
+        "tests/benchmarks/compilation/test_observer.py": "8c08d2ef30a79d5917333301543467378a7aec43edad57da559d5707b4d88a9c",
+        ".github/actions/native-test/action.yml": "8c64ec877eabb2133973b8035f3bfc54f79ae5cc2af8f1f2bee58c03f581f7a9",
+        ".github/workflows/compilation-scalability-native.yml": "07f9f266aa4f1be880b40844b0f50aefa50a3b5bee3becd70c7295b96da31d50"
+      }
+    }
+  ]
 }

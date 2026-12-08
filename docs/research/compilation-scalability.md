@@ -195,8 +195,12 @@ is isolated to this research branch or explicit manual dispatch. It uses one
 qualified native runner with a 45-minute job limit, a 20-minute cutoff for
 starting new experiment work, 30-second cell limit and 4 GiB sampled compiler-RSS
 budget. In-flight generation/compilation can finish after the work-start cutoff.
-Ordinary PR validation runs only hermetic accounting/generator tests and the focused
-profile contract test; it never runs the scale matrix.
+Ordinary PR validation runs lightweight accounting/generator, live observer and
+profile-contract tests; it never runs the scale matrix. Live process-observer
+checks run outside the existing network-denying compiler/CTest sandbox, matching
+the repository's native CTest observer arrangement. The guarded compiler/test
+invocation is unchanged. An inability to observe processes fails the live check
+instead of being treated as a successful measurement.
 
 ## Retained native evidence and environment
 
@@ -622,12 +626,17 @@ prevent a stronger feasibility conclusion.
 
 Native capture build and the four focused CTest groups (`fixtures`,
 `lift_command`, harness, summary) passed. Local postprocessing validation passed
-44 hermetic tests plus exact LLVM 23.1.5 formatting. The retained archive checks
+46 harness/verification tests (43 hermetic and three live observer tests) plus
+exact LLVM 23.1.5 formatting. The retained archive checks
 passed, all 158 successful recovery counts match their declared expectations,
 and the 24 calibration output hashes and Mach-O headers were independently
 checked. Native macOS static analysis passed; its earlier preset run exposed a
 missing `--profile` entry in the CLI help expectation, now corrected without
-changing compiler behavior. The execution ledger records the precise native
+changing compiler behavior. Ordinary native CI also exposed that its inherited
+Seatbelt sandbox denies `/bin/ps` execution. The three live observer tests now
+run as a required outer step while hermetic tests remain inside the unchanged
+offline boundary; assertions were preserved and permission-denial propagation
+gained a portable test. The execution ledger records the precise native
 capture and postprocessing checks. The [PR checks](https://github.com/RecastIR/forge/pull/63/checks)
 bind integration, sanitizer and quality results to each published revision;
 an old successful test is not substituted for a later implementation check.
@@ -645,7 +654,7 @@ The CLI total phase ends after compilation-owned objects unwind.
 The tests cover profiled/unprofiled IR equality, actual counts, successful and
 failed phase completion, diagnostics/output preservation and input/output alias
 rejection. Observer subprocesses have isolated process groups; timeout cleanup,
-including live external children, is exercised by hermetic tests. Source review
+including live external children, is exercised by live observer tests. Source review
 traced snapshot/COFF, CFG/source-byte, analysis/call-site and module/context
 relationships without changing their production ownership. This is not a
 claim of allocator-level attribution or new semantic qualification.

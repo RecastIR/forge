@@ -29,6 +29,16 @@ matrix runs in ordinary PR validation.
 python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'
 ```
 
+`test_harness.py` and `test_summary.py` run in ordinary CTest without live
+process-table access. They include deterministic Darwin `ps` parsing and denied
+observation checks. `test_observer.py` retains the live process-group accounting
+and timeout-cleanup checks; run it on Linux or Darwin with process observation
+available. Native CI requires this standalone observer check before the existing
+network-sandboxed compiler/test command, and the research workflow requires it
+explicitly. This follows the existing native CTest qualification observer's
+placement. A denied observation fails the live check; it is not skipped or
+replaced by empty measurements. The compiler/test sandbox policy is unchanged.
+
 The C++ `lift_command` contract test checks opt-in profiling, unchanged emitted
 IR, measured counts and preservation of existing diagnostics/output on failure.
 The research driver is `EXCLUDE_FROM_ALL` and built only by explicit request.

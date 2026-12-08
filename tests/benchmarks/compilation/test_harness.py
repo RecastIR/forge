@@ -1,11 +1,10 @@
 """Hermetic research harness tests; no large workloads or native builds."""
 import json
-import os
 from pathlib import Path
 import struct
-import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import calibrate
 import measure
@@ -69,46 +68,36 @@ class WorkloadTests(unittest.TestCase):
                 workloads.pe_inventory(path)
 
 
-@unittest.skipUnless(os.name == "posix", "sampler requires POSIX process groups")
 class MeasureTests(unittest.TestCase):
     def test_cpu_time_formats(self):
         self.assertEqual(measure.cpu_seconds("00:01.25"), 1.25)
         self.assertEqual(measure.cpu_seconds("02:03:04"), 7384)
         self.assertEqual(measure.cpu_seconds("1-00:00:01"), 86401)
 
-    def test_process_tree_and_nonzero_exit(self):
-        code = ("import subprocess,sys,time; "
-                "child=subprocess.Popen([sys.executable,'-c','import time; a=bytearray(24000000); time.sleep(.25)']); "
-                "a=bytearray(12000000); time.sleep(.2); child.wait(); sys.exit(7)")
-        with tempfile.TemporaryDirectory() as temporary:
-            receipt = measure.measure([sys.executable, "-c", code], Path(temporary) / "run", interval=.01)
-        self.assertEqual(receipt["returncode"], 7)
-        self.assertIsNone(receipt["stop_reason"])
-        self.assertFalse(receipt["sampling_errors"])
-        self.assertGreaterEqual(len(receipt["processes"]), 2)
-        self.assertEqual(receipt["sampled_process_group_peak_rss_bytes"],
-                         max(row["rss_bytes"] for row in receipt["samples"]))
-        self.assertGreater(max(row["processes"] for row in receipt["samples"]), 1)
+    def test_darwin_process_rows_convert_units_and_preserve_commands(self):
+        output = (" 42 1 42 128 00:01.25 S /usr/bin/python\n"
+                  " 43 42 42 256 1-00:00:01 R /tmp/path with spaces/program\n")
+        with mock.patch.object(measure.platform, "system", return_value="Darwin"), \
+                mock.patch.object(measure.subprocess, "run") as process:
+            process.return_value.stdout = output
+            rows = measure.process_rows()
+        self.assertEqual(rows, [
+            {"pid": 42, "ppid": 1, "pgid": 42, "rss_bytes": 131072, "cpu_seconds": 1.25,
+             "state": "S", "command": "/usr/bin/python", "identity": "42"},
+            {"pid": 43, "ppid": 42, "pgid": 42, "rss_bytes": 262144, "cpu_seconds": 86401,
+             "state": "R", "command": "/tmp/path with spaces/program", "identity": "43"},
+        ])
+        process.assert_called_once_with(
+            ["/bin/ps", "-axo", "pid=,ppid=,pgid=,rss=,time=,stat=,comm="],
+            capture_output=True, text=True, check=True, timeout=5)
 
-    def test_timeout_is_classified_and_group_reaped(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            receipt = measure.measure([sys.executable, "-c", "import time; time.sleep(10)"],
-                                      Path(temporary) / "run", timeout=.05, interval=.01)
-        self.assertEqual(receipt["stop_reason"], "timeout")
-        self.assertLess(receipt["returncode"], 0)
-        self.assertFalse(receipt["sampling_errors"])
-        self.assertFalse([row for row in measure.process_rows() if row["pgid"] == receipt["pid"]])
-
-    def test_timeout_kills_external_children(self):
-        code = ("import subprocess,sys,time; "
-                "subprocess.Popen([sys.executable,'-c','import time; time.sleep(10)']); time.sleep(10)")
-        with tempfile.TemporaryDirectory() as temporary:
-            receipt = measure.measure([sys.executable, "-c", code], Path(temporary) / "run",
-                                      timeout=.1, interval=.01)
-        self.assertEqual(receipt["stop_reason"], "timeout")
-        self.assertFalse(receipt["sampling_errors"])
-        self.assertFalse([row for row in measure.process_rows() if row["pgid"] == receipt["pid"]
-                          and not row["state"].startswith(("Z", "X"))])
+    def test_darwin_observation_denial_is_not_an_empty_process_table(self):
+        denied = PermissionError(1, "Operation not permitted", "/bin/ps")
+        with mock.patch.object(measure.platform, "system", return_value="Darwin"), \
+                mock.patch.object(measure.subprocess, "run", side_effect=denied):
+            with self.assertRaises(PermissionError) as raised:
+                measure.process_rows()
+        self.assertIs(raised.exception, denied)
 
 
 class QualificationTests(unittest.TestCase):
