@@ -18,6 +18,7 @@ from pe_layout import Layout
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential/reference"))
 from amsg_exit import byte_identity, forge_stderr, windows_evidence
+import lifecycle
 
 MODE, fixture_dir, *tools = sys.argv[1:]
 NATIVE_SUITES = {"native": ("Native", "Console"), "native_executable": ("Native",), "native_console": ("Console",)}
@@ -2237,12 +2238,21 @@ class Reference(Workspace):
                          (42, b"", b""))
 
 
+def observe_windows(argv, timeout):
+    """Run one Windows reference PE; a missed deadline keeps its lifecycle record."""
+    try:
+        return lifecycle.run(argv, timeout, capture_output=True)
+    except (lifecycle.LifecycleTimeout, lifecycle.ObserverFailure) as error:
+        lifecycle.retain(error.lifecycle, Path(argv[0]).stem)
+        raise
+
+
 class WindowsComparison(unittest.TestCase):
     def test_cmp16mi(self):
         pe = image("cmp16mi").resolve()
         digest = hashlib.sha256(pe.read_bytes()).hexdigest()
         self.assertEqual(digest, "19b6cdda1cf0f07807fdec86cb31247511628b7913406331de987291de553829")
-        result = subprocess.run([pe], capture_output=True, timeout=10)
+        result = observe_windows([pe], 10)
         print(f"{platform.platform()} {digest} exit={result.returncode} "
               f"stdout={result.stdout.hex()} stderr={result.stderr.hex()}", flush=True)
         self.assertEqual((result.returncode, result.stdout, result.stderr), CMP16MI)
@@ -2255,7 +2265,7 @@ class WindowsExecutable(unittest.TestCase):
         self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), os.environ["PE_MANIFEST_SHA256"])
         digest = hashlib.sha256(pe.read_bytes()).hexdigest()
         self.assertIn(f"{digest}  {pe.name}", manifest.read_text().splitlines())
-        result = subprocess.run([pe, *args], capture_output=True, timeout=10)
+        result = observe_windows([pe, *args], 10)
         print(f"{pe.name} sha256={digest} args={args!r} exit={result.returncode} stdout={result.stdout.hex()} stderr={result.stderr.hex()}")
         self.assertEqual((result.returncode, result.stdout, result.stderr), expected)
 
@@ -2335,7 +2345,7 @@ class WindowsStartup(unittest.TestCase):
                     pe = (directory / case["binary"]).resolve()
                     digest = hashlib.sha256(pe.read_bytes()).hexdigest()
                     self.assertIn(f"{digest}  {pe.name}", checksums)
-                    result = subprocess.run([pe, *case["args"]], capture_output=True, timeout=10)
+                    result = observe_windows([pe, *case["args"]], 10)
                     print(f"{config}/{case['id']} sha256={digest} exit={result.returncode} "
                           f"stdout={result.stdout.hex()} stderr={result.stderr.hex()}", flush=True)
                     self.assertEqual(Observation(result.returncode, result.stdout, result.stderr),
@@ -2366,7 +2376,7 @@ class WindowsAppType(unittest.TestCase):
                 digest = hashlib.sha256(pe.read_bytes()).hexdigest()
                 self.assertEqual(digest, hashes[pe.name])
                 # GUI children exercise returning setters and fatal IDs that skip the dialog.
-                result = subprocess.run([pe], capture_output=True, timeout=8)
+                result = observe_windows([pe], 8)
                 out, err = byte_identity(result.stdout), byte_identity(result.stderr)
                 print(f"{name} {digest} exit={result.returncode} stdout={out} stderr={err}", flush=True)
                 self.assertEqual((result.returncode, out, err), (expected[0], byte_identity(expected[1]), expected[2]))

@@ -411,6 +411,10 @@ add_test(NAME windows_provider_pair_reference COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_provider_pair.py")
 add_test(NAME windows_fatal_reference COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_amsg_exit.py")
+# Real child processes; the deadline cases take about two seconds each.
+add_test(NAME windows_reference_lifecycle COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/reference/test_lifecycle.py")
+set_tests_properties(windows_reference_lifecycle PROPERTIES TIMEOUT 120)
 add_test(NAME windows_differential_runner COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_differential.py")
 add_test(NAME differential_coverage COMMAND "${Python3_EXECUTABLE}" -B

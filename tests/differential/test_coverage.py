@@ -255,6 +255,24 @@ class CoverageTests(ArtifactSetup):
                 needs["macos-presets"]["outputs"] = outputs
                 self.assertEqual(self.hosted(needs)["gate"], "failed")
 
+    def test_reference_stage_failures_fail_even_when_the_job_reports_success(self):
+        # A timed-out or unattributed reference capture fails its stage; retained
+        # lifecycle evidence never turns that stage, or the gate, into success.
+        valid = self.needs()
+        reference_jobs = [job for job in coverage.JOB_STAGES if "windows" in job or "wine" in job]
+        self.assertGreaterEqual(len(reference_jobs), 8)
+        for job in reference_jobs:
+            for stage in coverage.JOB_STAGES[job]:
+                for outcome in ("failure", "cancelled", "skipped"):
+                    with self.subTest(job=job, stage=stage, outcome=outcome):
+                        needs = copy.deepcopy(valid)
+                        stages = json.loads(needs[job]["outputs"]["stages"])
+                        stages[stage] = outcome
+                        needs[job]["outputs"]["stages"] = json.dumps(stages)
+                        report = self.hosted(needs)
+                        self.assertEqual(report["gate"], "failed")
+                        self.assertIn(f"{job}: {stage}={outcome}", report["errors"])
+
     def test_quality_uses_analysis_producer_image(self):
         self.host["image_version"] = "20261130.0538.1"
         self.write_producer("presets")
