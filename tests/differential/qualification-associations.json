@@ -1,0 +1,1386 @@
+{
+  "schema_version": 2,
+  "implementation_baseline": "ba7b67f806896349065ead040185287b59294144",
+  "provenance": {
+    "research": "docs/research/guest-instruction-qualification.md (CPU.3a/CPU.3a.1, PR #65); original producer and historical evidence are retained unchanged.",
+    "support_inventory": "docs/research/guest-instruction-qualification/support-inventory.json; all 49 bounded source-audit categories retain their historical unknown qualification status and unknown remainder."
+  },
+  "observation_contracts": [
+    {
+      "id": "ordinary.arithmetic.flag_add.v1",
+      "case": "differential/arithmetic/flag_add",
+      "sources": {
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/dependencies.cmake": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "tests/CMakeLists.txt": "9d78d8bca0728f1492a6fa6a9109deba4cdca7e1ee046003ed7ef4905eac53bc",
+        "tests/differential/build.py": "747a01d51ff3cf1fb2f69b20aa91b5e77f6e8e7f7faf196beb32a8da8c3f3dbb",
+        "tests/differential/caller_tables.py": "9419e4083742011284bbbdfb19806790d13f2a024bf1c3b40dce3383690371cc",
+        "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+        "tests/differential/coverage_report.py": "9fee4a0ef2f89aba60b6b9a97917a72532994369be1439a899ff7eebf86d0e86",
+        "tests/differential/differential.py": "4ee8466fb48ccaf4beefcb1df94179b69513eda1286548aff3837be6a74dd0e3",
+        "tests/differential/evidence.py": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+        "tests/differential/fixture_images.py": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638",
+        "tests/differential/fixtures/CMakeLists.txt": "56f8295c2d9bd6e09221ce49433813ba069689f7954a197cee114251b068d172",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b",
+        "tests/differential/fixtures/arithmetic/integer_cases.S": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566",
+        "tests/differential/fixtures/arithmetic/integer_driver.c": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/streams.h": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69",
+        "tests/differential/lift_diagnostics.py": "ac4090d4716b13d89559a7897f3b9252144a044611ed41721f38f46a9fbca28d",
+        "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+        "tests/differential/native.py": "f60f6214257c4c66bebc4ef0fe26d5c436c99749c1f04a4db204265a00a032c9",
+        "tests/differential/reference/artifacts.py": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608",
+        "tests/differential/reference/capture.c": "1d4b626d6e5be0e720abd03d78ab354dd53a6ec659a9110e92df5a93e4d159cd",
+        "tests/differential/reference/docker_wine.py": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73",
+        "tests/differential/reference/guest.py": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e",
+        "tests/differential/reference/protocol.py": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d",
+        "tests/differential/reference/run.py": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543",
+        "tests/differential/toolchain/Dockerfile": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f",
+        "tests/differential/toolchain/windows-x64.cmake": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462",
+        "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b",
+        "tests/support/decimal_pairs.cpp": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
+      },
+      "manifest": {
+        "path": "tests/differential/manifests/arithmetic_flag_add.json",
+        "sha256": "7ef6eca491028c9183a4c6f3b239cbdf9b361da36388e1a91d68300e00cea749"
+      },
+      "definition": {
+        "path": "tests/differential/cases.json",
+        "configurations": {
+          "debug": "62bbff717c37d9da98789a70c407356490556170db86611f885468b2c679b5d2",
+          "release": "62bbff717c37d9da98789a70c407356490556170db86611f885468b2c679b5d2"
+        }
+      },
+      "inputs_sha256": "6896c3a39e65aa33346a1f3befbb277dd107c0ee1feff8e9ad4183d4a9a2eb51",
+      "observations": [
+        "add-flags-six"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "scope": "Six ADD CL,DL arithmetic flags (CF/PF/AF/ZF/SF/OF) projected by SETO and LAHF into the scalar return, including the projection fixed bits. The ADD destination byte is not returned.",
+      "limitations": [
+        "No ADD destination-byte observation.",
+        "No full architectural-state preservation or additional register/encoding coverage.",
+        "Projection and input helpers are dependencies, not separately qualified instruction forms."
+      ],
+      "source_scope": "Whole shared assembly (including leaf/finish/snapshot macros), Windows driver and transitive local input/stream helpers, native decimal-pair harness, fixture/native build rules, case readers and selected-entry helpers, native observer, exact comparison/reference validation, and the existing reference runner/image capture scope (host controller, guest wrapper, Windows capture executable, Dockerfile and COPY inputs). Full files conservatively invalidate dependent cases; manifests and definition entries are selected by stable case ID. No dependency inference."
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v1",
+      "case": "differential/arithmetic/shift_dword",
+      "sources": {
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/dependencies.cmake": "1b4a9c0237f06bebb0ec02764216ec8cbf2a79061ef744f48198ccf52ef7e55e",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "tests/CMakeLists.txt": "9d78d8bca0728f1492a6fa6a9109deba4cdca7e1ee046003ed7ef4905eac53bc",
+        "tests/differential/build.py": "747a01d51ff3cf1fb2f69b20aa91b5e77f6e8e7f7faf196beb32a8da8c3f3dbb",
+        "tests/differential/caller_tables.py": "9419e4083742011284bbbdfb19806790d13f2a024bf1c3b40dce3383690371cc",
+        "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+        "tests/differential/coverage_report.py": "9fee4a0ef2f89aba60b6b9a97917a72532994369be1439a899ff7eebf86d0e86",
+        "tests/differential/differential.py": "4ee8466fb48ccaf4beefcb1df94179b69513eda1286548aff3837be6a74dd0e3",
+        "tests/differential/evidence.py": "91a4d1c64861f40496d795972165b6c2f10682bf0d664a571563e503a1863a8c",
+        "tests/differential/fixture_images.py": "1945899f5315200e608901e7c16e36ae9fda1e0c2c9ff80e8ad80145f463b638",
+        "tests/differential/fixtures/CMakeLists.txt": "56f8295c2d9bd6e09221ce49433813ba069689f7954a197cee114251b068d172",
+        "tests/differential/fixtures/arithmetic/decimal_pairs.h": "a7e8dab5118f53a151a448657dd1c444a05adb8530b02e99251a38494a0a032b",
+        "tests/differential/fixtures/arithmetic/integer_cases.S": "6db6182dff145e022c2aac6114f488b896270bb810bbcd291facb90413157566",
+        "tests/differential/fixtures/arithmetic/integer_driver.c": "b611eec69c9b8030493ef5dbe72a1c893bc0154ca3b0838d0c962f50ba0c8f4f",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/differential/fixtures/streams.h": "33057754c1b2c4937c6018ddcc38a99eed8a6b6f01357c8a91ef9a76dfcc0d69",
+        "tests/differential/lift_diagnostics.py": "ac4090d4716b13d89559a7897f3b9252144a044611ed41721f38f46a9fbca28d",
+        "tests/differential/manifests.py": "96d2709613a10bdaa66cca3295d2b0ed9c713ed048b6ef00b359b09771ac321a",
+        "tests/differential/native.py": "f60f6214257c4c66bebc4ef0fe26d5c436c99749c1f04a4db204265a00a032c9",
+        "tests/differential/reference/artifacts.py": "dd646ca83db89418e9dde0df8f039d576a0e62a1ed873195d31b955045cc2608",
+        "tests/differential/reference/capture.c": "1d4b626d6e5be0e720abd03d78ab354dd53a6ec659a9110e92df5a93e4d159cd",
+        "tests/differential/reference/docker_wine.py": "6d221a772145aad5771acc970c3075d2055bab3d72a354126c0d9842433b0a73",
+        "tests/differential/reference/guest.py": "5a3cb69514a3b9458dbb97cc239cb97c02f892692a28e3a72662f519d2be860e",
+        "tests/differential/reference/protocol.py": "41d44b4c802df4e5719369e7c4a51a3af7316497214edc013da38e3baed8b01d",
+        "tests/differential/reference/run.py": "1ae1abfba161e55a5573dea5400b8967ff4921aafd39d0774ca0b21df6eca543",
+        "tests/differential/toolchain/Dockerfile": "86441d52239ae1172ad8906052e27fdd6bbb8bf1f7e6ed19ff9d295b1d29fc2f",
+        "tests/differential/toolchain/windows-x64.cmake": "8754105c06c8988ad1daab457991b2871fe78a4b8a1a5bfead3373c56c4b6462",
+        "tests/integration/pe_layout.py": "b8d764f38f1f8f8a80ddfd915b857769d88fb403ffbfcf7b7e1e0640a456409b",
+        "tests/support/decimal_pairs.cpp": "ee80c589472a8d6d368ea18e8af9b6a6137901392426ad6a7e7d6719ce219410"
+      },
+      "manifest": {
+        "path": "tests/differential/manifests/arithmetic_shift_dword.json",
+        "sha256": "182e7883bd96404e583f27e075c2bb0237ecc8971f8b98a59304f159bb84b4f8"
+      },
+      "definition": {
+        "path": "tests/differential/cases.json",
+        "configurations": {
+          "debug": "f6a65e7e49cb52d65083cc53313d91dbda4e399a60dad66498ba88fa4f391fa7",
+          "release": "f6a65e7e49cb52d65083cc53313d91dbda4e399a60dad66498ba88fa4f391fa7"
+        }
+      },
+      "inputs_sha256": "d5fda3b223b10fb836083b78e2c40d4745f2efa97dffe198fa0d03dbe8b3b436",
+      "observations": [
+        "shr-result32",
+        "shr-flags-four"
+      ],
+      "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+      "scope": "SHR EDX,CL dword result and projected CF/PF/ZF/SF in return bits 32/40/48/56. Masked-zero counts preserve the flags initialized by CMP RCX,RDX in this ordinary fixture.",
+      "limitations": [
+        "No AF/OF observation, including count-one OF.",
+        "No full architectural-state preservation or additional register/encoding coverage.",
+        "Projection and input helpers are dependencies, not separately qualified instruction forms."
+      ],
+      "source_scope": "Whole shared assembly (including leaf/finish/snapshot macros), Windows driver and transitive local input/stream helpers, native decimal-pair harness, fixture/native build rules, case readers and selected-entry helpers, native observer, exact comparison/reference validation, and the existing reference runner/image capture scope (host controller, guest wrapper, Windows capture executable, Dockerfile and COPY inputs). Full files conservatively invalidate dependent cases; manifests and definition entries are selected by stable case ID. No dependency inference."
+    }
+  ],
+  "forms": [
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "label": "ADD r8, r8 \u2014 low-byte register class",
+      "kind": "instruction",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "long mode / Windows x64 guest",
+        "operation": "ADD",
+        "operand_form": "register-register, low-byte destination and source",
+        "width": 8,
+        "encoding": "Valid low-byte register-pair encoding without REX; retained sample ADD CL,DL.",
+        "addressing": "register-only",
+        "features": [
+          "Existing integer guest profile.",
+          "The ADD observation helper requires effective LAHF_SAHF_64 execution. CPU.3a did not capture advertised CPUID feature availability."
+        ],
+        "context": "Existing i64(i64,i64) Windows x64 function entry, selected leaf export in an admitted EXE; native macOS ARM64 target.",
+        "preconditions": [
+          "RCX and RDX initialized by the existing pair harness.",
+          "Valid protected return and guest stack supplied by the entry contract."
+        ],
+        "restrictions": [
+          "Production selectors, prefix checks, defined-bit and origin proofs, CFG and return checks remain authoritative.",
+          "Only the declared form and observation scope is associated; executing setup or projection helpers does not certify those helpers.",
+          "Retained pilot vectors are boundary samples, not exhaustive input or register-assignment coverage."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "CPU.3a selected EXE probe completed actual analysis, lift and execution at producer 9e6d5b325b09b059ccfb9f59c25bf6e1d9699107. This establishes that bounded probe admission; production source restrictions and current applicability are checked separately."
+      },
+      "obligations": [
+        {
+          "id": "add8.result",
+          "description": "Low destination byte equals the architectural ADD result.",
+          "observation": "add-result8",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "add8.arithmetic-flags",
+          "description": "All six defined arithmetic flags CF/PF/AF/ZF/SF/OF match after ADD.",
+          "observation": "add-flags-six",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "add8.parent-preservation",
+          "description": "Bits 8..63 of the destination parent register remain unchanged.",
+          "observation": "add-parent-preservation",
+          "classification": "unresolved",
+          "justification": "The retained projection reads CL and flags, not the complete post-ADD RCX.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "add8.other-registers",
+          "description": "Non-destination registers retain their required architectural state at the ADD boundary.",
+          "observation": "add-other-register-preservation",
+          "classification": "unresolved",
+          "justification": "Projection helpers subsequently modify scratch registers; no complete pre/post instruction register snapshot exists.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "add8.preserved-state",
+          "description": "Architectural state not written by ADD, including unaffected flags, is preserved.",
+          "observation": "add-preserved-state",
+          "classification": "unresolved",
+          "justification": "The projection observes only the six arithmetic flags and destination byte; other state is not observed.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "add8.encoding-classes",
+          "description": "Evidence or a reviewed equivalence argument covers other assignments in the declared low-byte register class.",
+          "observation": "add-encoding-equivalence",
+          "classification": "unresolved",
+          "justification": "Both associated cases execute CL,DL. They do not establish all low-byte register assignments or REX/high-byte encoding classes.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "add8.memory-effects",
+          "description": "Data-memory effects of the ADD instruction.",
+          "observation": "add-data-memory-effects",
+          "classification": "non-applicable",
+          "justification": "The declared ADD form has register operands only and makes no data-memory access; harness/setup memory is outside this instruction effect.",
+          "required_configurations": []
+        },
+        {
+          "id": "add8.faults",
+          "description": "Instruction fault and partial-commit behavior outside successful admitted execution.",
+          "observation": "add-fault-partial-commit",
+          "classification": "deferred",
+          "justification": "The retained valid-input probe observes successful execution only. Fault-state qualification remains a CPU.3e consumer and is not inferred from scalar equality.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        }
+      ],
+      "associations": [
+        {
+          "case": "cpu3a/cpuq_add8",
+          "obligations": [
+            "add8.result",
+            "add8.arithmetic-flags"
+          ],
+          "configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64",
+            "native-linux-x64"
+          ],
+          "comparison_policy": "exact-u64-and-complete-stream; no result masks",
+          "scope": "Exact original return projection: result byte plus six arithmetic flags and LAHF fixed bits, for the original CPU.3a inputs.",
+          "limitations": [
+            "Inputs, expected values, producer identities and receipts remain owned by the historical case and capture ledger.",
+            "No complete RCX or non-destination-register preservation observation.",
+            "No additional encoding class is certified."
+          ],
+          "required": true
+        },
+        {
+          "case": "differential/arithmetic/flag_add",
+          "obligations": [
+            "add8.arithmetic-flags"
+          ],
+          "configurations": [
+            "differential-debug-baseline",
+            "differential-debug-o2",
+            "differential-debug-wine",
+            "differential-release-baseline",
+            "differential-release-o2",
+            "differential-release-wine"
+          ],
+          "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+          "scope": "Existing flag_add leaf projects six ADD CL,DL arithmetic flags; the case-owned manifest supplies its separate inputs and exact streams.",
+          "limitations": [
+            "The destination result is not returned.",
+            "Ordinary fixture evidence is optional for this pilot requirement; its separate required configurations are accounted for in the ordinary observation claim.",
+            "No retained ordinary result is inferred from an enabled case definition."
+          ],
+          "required": false,
+          "observation_contract": "ordinary.arithmetic.flag_add.v1"
+        }
+      ]
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "label": "MOV AH, DL \u2014 containing RAX",
+      "kind": "instruction",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "long mode / Windows x64 guest",
+        "operation": "MOV",
+        "operand_form": "register-register AH <- DL",
+        "width": 8,
+        "encoding": "AH encoding without REX; original MOV AH,DL.",
+        "addressing": "register-only",
+        "features": [
+          "Existing integer guest profile; no new feature advertisement is established."
+        ],
+        "context": "Existing i64(i64,i64) Windows x64 function entry, selected leaf export in an admitted EXE; native macOS ARM64 target.",
+        "preconditions": [
+          "RCX and RDX initialized by the existing pair harness.",
+          "Valid protected return and guest stack supplied by the entry contract."
+        ],
+        "restrictions": [
+          "Production selectors, prefix checks, defined-bit and origin proofs, CFG and return checks remain authoritative.",
+          "Only the declared form and observation scope is associated; executing setup or projection helpers does not certify those helpers.",
+          "Retained pilot vectors are boundary samples, not exhaustive input or register-assignment coverage.",
+          "The AH, AX and EAX claims remain separate; no evidence sharing across their different preservation and zero-extension behavior.",
+          "Other register aliases and assignments are outside this bounded identity."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "CPU.3a selected EXE probe completed actual analysis, lift and execution at producer 9e6d5b325b09b059ccfb9f59c25bf6e1d9699107. This establishes that bounded probe admission; production source restrictions and current applicability are checked separately."
+      },
+      "obligations": [
+        {
+          "id": "alias8.written-value",
+          "description": "AH contains the selected 8-bit source value after MOV.",
+          "observation": "alias8-written-byte",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias8.parent-register",
+          "description": "Every other bit of the containing RAX is preserved by the AH write.",
+          "observation": "alias8-parent-preservation",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias8.other-registers",
+          "description": "Non-destination registers are preserved at the MOV boundary.",
+          "observation": "alias8-other-register-preservation",
+          "classification": "unresolved",
+          "justification": "The probe returns entire RAX only; other register values are not observed.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias8.preserved-flags",
+          "description": "MOV preserves the architectural flags.",
+          "observation": "alias8-preserved-flags",
+          "classification": "unresolved",
+          "justification": "The alias probe does not initialize and project a before/after flag comparison.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias8.memory-effects",
+          "description": "Data-memory effects of the MOV instruction.",
+          "observation": "alias8-data-memory-effects",
+          "classification": "non-applicable",
+          "justification": "The selected MOV writes a register from a register and does not access data memory.",
+          "required_configurations": []
+        },
+        {
+          "id": "alias8.faults",
+          "description": "Fault-state preservation beyond the admitted valid-input register write.",
+          "observation": "alias8-fault-preservation",
+          "classification": "deferred",
+          "justification": "No fault or partial-commit boundary is observed; success of the leaf does not establish exception behavior.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        }
+      ],
+      "associations": [
+        {
+          "case": "cpu3a/cpuq_alias8",
+          "obligations": [
+            "alias8.written-value",
+            "alias8.parent-register"
+          ],
+          "configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64",
+            "native-linux-x64"
+          ],
+          "comparison_policy": "exact-u64-and-complete-stream; no result masks",
+          "scope": "Exact entire RAX after initialization from RCX and the original AH write from DL.",
+          "limitations": [
+            "Only the case-owned boundary inputs and selected encoding are observed.",
+            "No other register or flag preservation is established."
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "label": "MOV AX, DX \u2014 containing RAX",
+      "kind": "instruction",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "long mode / Windows x64 guest",
+        "operation": "MOV",
+        "operand_form": "register-register AX <- DX",
+        "width": 16,
+        "encoding": "Original valid MOV AX,DX encoding.",
+        "addressing": "register-only",
+        "features": [
+          "Existing integer guest profile; no new feature advertisement is established."
+        ],
+        "context": "Existing i64(i64,i64) Windows x64 function entry, selected leaf export in an admitted EXE; native macOS ARM64 target.",
+        "preconditions": [
+          "RCX and RDX initialized by the existing pair harness.",
+          "Valid protected return and guest stack supplied by the entry contract."
+        ],
+        "restrictions": [
+          "Production selectors, prefix checks, defined-bit and origin proofs, CFG and return checks remain authoritative.",
+          "Only the declared form and observation scope is associated; executing setup or projection helpers does not certify those helpers.",
+          "Retained pilot vectors are boundary samples, not exhaustive input or register-assignment coverage.",
+          "The AH, AX and EAX claims remain separate; no evidence sharing across their different preservation and zero-extension behavior.",
+          "Other register aliases and assignments are outside this bounded identity."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "CPU.3a selected EXE probe completed actual analysis, lift and execution at producer 9e6d5b325b09b059ccfb9f59c25bf6e1d9699107. This establishes that bounded probe admission; production source restrictions and current applicability are checked separately."
+      },
+      "obligations": [
+        {
+          "id": "alias16.written-value",
+          "description": "AX contains the selected 16-bit source value after MOV.",
+          "observation": "alias16-written-word",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias16.parent-register",
+          "description": "Bits 16..63 of the containing RAX are preserved by the AX write.",
+          "observation": "alias16-parent-preservation",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias16.other-registers",
+          "description": "Non-destination registers are preserved at the MOV boundary.",
+          "observation": "alias16-other-register-preservation",
+          "classification": "unresolved",
+          "justification": "The probe returns entire RAX only; other register values are not observed.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias16.preserved-flags",
+          "description": "MOV preserves the architectural flags.",
+          "observation": "alias16-preserved-flags",
+          "classification": "unresolved",
+          "justification": "The alias probe does not initialize and project a before/after flag comparison.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias16.memory-effects",
+          "description": "Data-memory effects of the MOV instruction.",
+          "observation": "alias16-data-memory-effects",
+          "classification": "non-applicable",
+          "justification": "The selected MOV writes a register from a register and does not access data memory.",
+          "required_configurations": []
+        },
+        {
+          "id": "alias16.faults",
+          "description": "Fault-state preservation beyond the admitted valid-input register write.",
+          "observation": "alias16-fault-preservation",
+          "classification": "deferred",
+          "justification": "No fault or partial-commit boundary is observed; success of the leaf does not establish exception behavior.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        }
+      ],
+      "associations": [
+        {
+          "case": "cpu3a/cpuq_alias16",
+          "obligations": [
+            "alias16.written-value",
+            "alias16.parent-register"
+          ],
+          "configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64",
+            "native-linux-x64"
+          ],
+          "comparison_policy": "exact-u64-and-complete-stream; no result masks",
+          "scope": "Exact entire RAX after initialization from RCX and the original AX write from DX.",
+          "limitations": [
+            "Only the case-owned boundary inputs and selected encoding are observed.",
+            "No other register or flag preservation is established."
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "label": "MOV EAX, EDX \u2014 containing RAX",
+      "kind": "instruction",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "long mode / Windows x64 guest",
+        "operation": "MOV",
+        "operand_form": "register-register EAX <- EDX",
+        "width": 32,
+        "encoding": "Original valid MOV EAX,EDX encoding.",
+        "addressing": "register-only",
+        "features": [
+          "Existing integer guest profile; no new feature advertisement is established."
+        ],
+        "context": "Existing i64(i64,i64) Windows x64 function entry, selected leaf export in an admitted EXE; native macOS ARM64 target.",
+        "preconditions": [
+          "RCX and RDX initialized by the existing pair harness.",
+          "Valid protected return and guest stack supplied by the entry contract."
+        ],
+        "restrictions": [
+          "Production selectors, prefix checks, defined-bit and origin proofs, CFG and return checks remain authoritative.",
+          "Only the declared form and observation scope is associated; executing setup or projection helpers does not certify those helpers.",
+          "Retained pilot vectors are boundary samples, not exhaustive input or register-assignment coverage.",
+          "The AH, AX and EAX claims remain separate; no evidence sharing across their different preservation and zero-extension behavior.",
+          "Other register aliases and assignments are outside this bounded identity."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "CPU.3a selected EXE probe completed actual analysis, lift and execution at producer 9e6d5b325b09b059ccfb9f59c25bf6e1d9699107. This establishes that bounded probe admission; production source restrictions and current applicability are checked separately."
+      },
+      "obligations": [
+        {
+          "id": "alias32.written-value",
+          "description": "EAX contains the selected 32-bit source value after MOV.",
+          "observation": "alias32-result",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias32.parent-register",
+          "description": "Bits 32..63 of RAX are zero after the EAX write.",
+          "observation": "alias32-zero-extension",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias32.other-registers",
+          "description": "Non-destination registers are preserved at the MOV boundary.",
+          "observation": "alias32-other-register-preservation",
+          "classification": "unresolved",
+          "justification": "The probe returns entire RAX only; other register values are not observed.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias32.preserved-flags",
+          "description": "MOV preserves the architectural flags.",
+          "observation": "alias32-preserved-flags",
+          "classification": "unresolved",
+          "justification": "The alias probe does not initialize and project a before/after flag comparison.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "alias32.memory-effects",
+          "description": "Data-memory effects of the MOV instruction.",
+          "observation": "alias32-data-memory-effects",
+          "classification": "non-applicable",
+          "justification": "The selected MOV writes a register from a register and does not access data memory.",
+          "required_configurations": []
+        },
+        {
+          "id": "alias32.faults",
+          "description": "Fault-state preservation beyond the admitted valid-input register write.",
+          "observation": "alias32-fault-preservation",
+          "classification": "deferred",
+          "justification": "No fault or partial-commit boundary is observed; success of the leaf does not establish exception behavior.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        }
+      ],
+      "associations": [
+        {
+          "case": "cpu3a/cpuq_alias32",
+          "obligations": [
+            "alias32.written-value",
+            "alias32.parent-register"
+          ],
+          "configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64",
+            "native-linux-x64"
+          ],
+          "comparison_policy": "exact-u64-and-complete-stream; no result masks",
+          "scope": "Exact entire RAX after initialization from RCX and the original EAX write from EDX.",
+          "limitations": [
+            "Only the case-owned boundary inputs and selected encoding are observed.",
+            "No other register or flag preservation is established."
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "label": "SHR r32, CL \u2014 masked count and projected flags",
+      "kind": "instruction",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "long mode / Windows x64 guest",
+        "operation": "SHR",
+        "operand_form": "dword register destination, CL count",
+        "width": 32,
+        "encoding": "Valid register-by-CL encoding; original pilot EAX,CL and ordinary fixture EDX,CL.",
+        "addressing": "register-only",
+        "features": [
+          "Existing integer guest profile; no new feature advertisement is established."
+        ],
+        "context": "Existing i64(i64,i64) Windows x64 function entry, selected leaf export in an admitted EXE; native macOS ARM64 target.",
+        "preconditions": [
+          "Initialized dword destination and CL count.",
+          "Defined incoming CF/PF/ZF/SF for the possible masked-zero path.",
+          "Existing leaf entry and return proofs hold."
+        ],
+        "restrictions": [
+          "Production selectors, prefix checks, defined-bit and origin proofs, CFG and return checks remain authoritative.",
+          "Only the declared form and observation scope is associated; executing setup or projection helpers does not certify those helpers.",
+          "Retained pilot vectors are boundary samples, not exhaustive input or register-assignment coverage.",
+          "AF/OF are not available to consumers after a variable-count shift in the current proof model; that restriction does not erase their architectural obligations on defined inputs.",
+          "The original raw counts, count masking and no-mask comparison remain unchanged."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "CPU.3a selected EXE probe completed actual analysis, lift and execution at producer 9e6d5b325b09b059ccfb9f59c25bf6e1d9699107. This establishes that bounded probe admission; production source restrictions and current applicability are checked separately."
+      },
+      "obligations": [
+        {
+          "id": "shr32.result",
+          "description": "The dword destination equals logical right shift by CL masked to five bits.",
+          "observation": "shr-result32",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "shr32.four-flags",
+          "description": "CF/PF/ZF/SF are defined and observed for nonzero effective counts, or preserved for effective count zero.",
+          "observation": "shr-flags-four",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "shr32.af",
+          "description": "AF is preserved when the effective count is zero.",
+          "observation": "shr-af-preservation",
+          "classification": "unresolved",
+          "justification": "AF is undefined for nonzero counts but architecturally preserved at zero. Neither selected SHR projection observes AF, including defined inputs.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "shr32.of",
+          "description": "OF is preserved at effective count zero and has the architectural SHR value at effective count one.",
+          "observation": "shr-of-defined-or-preserved",
+          "classification": "unresolved",
+          "justification": "OF is undefined for effective counts greater than one; the defined zero/one obligations remain unobserved. The current variable-count proof also prevents subsequent AF/OF consumption.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "shr32.parent-register",
+          "description": "A dword destination write has its applicable parent-register semantics.",
+          "observation": "shr-parent-register",
+          "classification": "unresolved",
+          "justification": "The scalar observation packs flag projections into the upper return bits. It is not a separate complete parent-register snapshot.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "shr32.other-registers",
+          "description": "Non-destination registers and other unaffected architectural state are preserved.",
+          "observation": "shr-other-state-preservation",
+          "classification": "unresolved",
+          "justification": "Only the projected result and four flags are observed; setup/projection writes are not instruction-boundary state snapshots.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "shr32.encoding-classes",
+          "description": "Evidence or a reviewed equivalence argument covers the declared register and count class.",
+          "observation": "shr-encoding-equivalence",
+          "classification": "unresolved",
+          "justification": "Pilot uses EAX,CL and the ordinary case EDX,CL; neither case by itself establishes every assignment or input combination.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "shr32.memory-effects",
+          "description": "Data-memory effects of SHR.",
+          "observation": "shr-data-memory-effects",
+          "classification": "non-applicable",
+          "justification": "The declared form has a register destination and CL count; memory-destination shift forms are outside it.",
+          "required_configurations": []
+        },
+        {
+          "id": "shr32.faults",
+          "description": "Fault-state preservation beyond the admitted successful register shift.",
+          "observation": "shr-fault-preservation",
+          "classification": "deferred",
+          "justification": "No fault, partial commitment or retry observation is retained.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        }
+      ],
+      "associations": [
+        {
+          "case": "cpu3a/cpuq_shift32",
+          "obligations": [
+            "shr32.result",
+            "shr32.four-flags"
+          ],
+          "configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64",
+            "native-linux-x64"
+          ],
+          "comparison_policy": "exact-u64-and-complete-stream; no result masks",
+          "scope": "Original SHR EAX,CL after CMP RDX,RDX, returning result32 with CF/PF/ZF/SF at the original projected bit positions.",
+          "limitations": [
+            "AF/OF are deliberately not observed even on inputs where architecturally defined.",
+            "No separate complete parent-register or other-register snapshot.",
+            "The original 80 vectors and comparison policy remain owned by the pilot."
+          ],
+          "required": true
+        },
+        {
+          "case": "differential/arithmetic/shift_dword",
+          "obligations": [
+            "shr32.result",
+            "shr32.four-flags"
+          ],
+          "configurations": [
+            "differential-debug-baseline",
+            "differential-debug-o2",
+            "differential-debug-wine",
+            "differential-release-baseline",
+            "differential-release-o2",
+            "differential-release-wine"
+          ],
+          "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+          "scope": "Existing SHR EDX,CL fixture with CMP RDX,RCX supplying incoming flags, including masked-zero cases with different incoming flag values.",
+          "limitations": [
+            "Uses its own manifest-owned inputs and exact stream expectations.",
+            "AF/OF and complete state remain outside its observation.",
+            "Ordinary configurations are optional corroboration here and required by the separate ordinary observation claim."
+          ],
+          "required": false,
+          "observation_contract": "ordinary.arithmetic.shift_dword.v1"
+        }
+      ]
+    },
+    {
+      "id": "x86-64.sequence.cmp-mov-lea-jb.leaf",
+      "label": "CMP \u2192 MOV \u2192 LEA \u2192 JB \u2014 carry-dependent selected result",
+      "kind": "sequence",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "long mode / Windows x64 guest",
+        "operation": "CMP; MOV; LEA; JB; MOV",
+        "operand_form": "original RCX/RDX inputs, R8/RAX temporaries and relative conditional branch",
+        "width": 64,
+        "encoding": "Exact original cpuq_sequence instruction sequence; branch remains within the recovered function.",
+        "addressing": "LEA register-base plus constant address calculation; no data-memory access",
+        "features": [
+          "Existing integer guest profile; no new feature advertisement is established."
+        ],
+        "context": "Existing i64(i64,i64) Windows x64 function entry, selected leaf export in an admitted EXE; native macOS ARM64 target.",
+        "preconditions": [
+          "RCX and RDX initialized by the existing pair harness.",
+          "Valid protected return and guest stack supplied by the entry contract."
+        ],
+        "restrictions": [
+          "Production selectors, prefix checks, defined-bit and origin proofs, CFG and return checks remain authoritative.",
+          "Only the declared form and observation scope is associated; executing setup or projection helpers does not certify those helpers.",
+          "Retained pilot vectors are boundary samples, not exhaustive input or register-assignment coverage.",
+          "This is a sequence claim. The participating CMP, MOV, LEA and JB forms are not independently certified."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "CPU.3a selected EXE probe completed actual analysis, lift and execution at producer 9e6d5b325b09b059ccfb9f59c25bf6e1d9699107. This establishes that bounded probe admission; production source restrictions and current applicability are checked separately."
+      },
+      "obligations": [
+        {
+          "id": "sequence.carry-result",
+          "description": "CMP carry survives intervening MOV/LEA and JB selects the required returned value.",
+          "observation": "cmp-carry-branch-result",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "sequence.intermediate-state",
+          "description": "Required architectural state is preserved across the sequence apart from its declared effects.",
+          "observation": "sequence-state-preservation",
+          "classification": "unresolved",
+          "justification": "Only the selected RAX result and resulting carry-dependent branch behavior are observed; intermediate or non-result registers are not captured.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "sequence.other-flags",
+          "description": "Other defined or preserved flag effects are observed where the sequence requires them.",
+          "observation": "sequence-other-flags",
+          "classification": "deferred",
+          "justification": "The pilot deliberately projects only the carry-dependent result; other conditions and flags need additional cases before broader sequence qualification.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "sequence.helper-certification",
+          "description": "Independent complete semantic qualification of every participating helper instruction.",
+          "observation": "sequence-helper-certification",
+          "classification": "non-applicable",
+          "justification": "Independent instruction certification is a different claim and cannot be inferred from this bounded sequence result.",
+          "required_configurations": []
+        },
+        {
+          "id": "sequence.memory-effects",
+          "description": "Data-memory effects of the body instructions.",
+          "observation": "sequence-data-memory-effects",
+          "classification": "non-applicable",
+          "justification": "CMP, MOV and LEA operate on registers here and the branch stays within the function; LEA does not dereference its calculated address.",
+          "required_configurations": []
+        },
+        {
+          "id": "sequence.faults",
+          "description": "Fault and partial-commit behavior of the sequence.",
+          "observation": "sequence-fault-partial-commit",
+          "classification": "deferred",
+          "justification": "The retained successful leaf runs contain no fault-state or retry observation.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        }
+      ],
+      "associations": [
+        {
+          "case": "cpu3a/cpuq_sequence",
+          "obligations": [
+            "sequence.carry-result"
+          ],
+          "configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64",
+            "native-linux-x64"
+          ],
+          "comparison_policy": "exact-u64-and-complete-stream; no result masks",
+          "scope": "Original unsigned CMP carry preserved through MOV and LEA to JB, observed through the selected exact 64-bit result.",
+          "limitations": [
+            "No independent certificate for any participating helper.",
+            "No general control-flow, alternate condition-code or fault-state claim."
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "x86-64.observation.stack-overlap-readback.leaf",
+      "label": "Stack slot \u2014 eight-byte readback after overlapping word write",
+      "kind": "observation",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "long mode / Windows x64 guest",
+        "operation": "MOV store64; MOV store16; MOV load64",
+        "operand_form": "RSP-relative initialized local slot, overlapping word write, readback through RAX",
+        "width": [
+          16,
+          64
+        ],
+        "encoding": "Original MOV64 at RSP+8, MOV16 at RSP+10, MOV64 read at RSP+8, with the original stack adjustment and restoration.",
+        "addressing": "bounded local guest-stack slot; eight-byte initialization and read, two-byte overlap at offset two",
+        "features": [
+          "Existing integer guest profile; no new feature advertisement is established."
+        ],
+        "context": "Existing i64(i64,i64) Windows x64 function entry, selected leaf export in an admitted EXE; native macOS ARM64 target.",
+        "preconditions": [
+          "Original 24-byte local stack allocation, mapped and permitted under the existing entry contract.",
+          "RCX/RDX initialized; slot initialized before read.",
+          "Slot avoids protected return storage and RSP is restored before RET."
+        ],
+        "restrictions": [
+          "Production selectors, prefix checks, defined-bit and origin proofs, CFG and return checks remain authoritative.",
+          "Only the declared form and observation scope is associated; executing setup or projection helpers does not certify those helpers.",
+          "Retained pilot vectors are boundary samples, not exhaustive input or register-assignment coverage.",
+          "Readback equivalence does not establish that native stores occurred after optimization.",
+          "No new memory-ordering or exception-delivery policy is introduced."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "CPU.3a selected EXE probe completed actual analysis, lift and execution at producer 9e6d5b325b09b059ccfb9f59c25bf6e1d9699107. This establishes that bounded probe admission; production source restrictions and current applicability are checked separately."
+      },
+      "obligations": [
+        {
+          "id": "memory.readback",
+          "description": "All eight returned slot bytes reflect the initialized value and the two-byte overlapping write.",
+          "observation": "stack-slot-readback",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "memory.native-stores",
+          "description": "Native stores actually occur at the intended observable execution boundary.",
+          "observation": "stack-native-store-occurrence",
+          "classification": "deferred",
+          "justification": "The original observation is scalar readback; LLVM may fold or remove physical stack stores without changing that projection.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "memory.write-set",
+          "description": "The complete guest write extent and unaffected memory bytes are preserved.",
+          "observation": "stack-complete-write-set",
+          "classification": "unresolved",
+          "justification": "No untouched-region or complete memory snapshot is retained.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "memory.other-state",
+          "description": "Non-result registers and other architectural state have the required preservation behavior.",
+          "observation": "stack-other-state-preservation",
+          "classification": "unresolved",
+          "justification": "Scalar RAX readback and sequence completion are not a complete state snapshot.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "memory.faults",
+          "description": "Fault preservation and partial commitment at memory access boundaries.",
+          "observation": "stack-fault-partial-commit",
+          "classification": "deferred",
+          "justification": "Successful local-slot readback provides no fault, retry or partial-commit observation; these remain coordinated CPU.3e/MEM consumers.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        },
+        {
+          "id": "memory.ordering",
+          "description": "Inter-thread or device memory ordering.",
+          "observation": "stack-concurrent-ordering",
+          "classification": "non-applicable",
+          "justification": "This bounded observation uses one private local slot on the admitted guest thread and has no concurrent or device participant.",
+          "required_configurations": []
+        }
+      ],
+      "associations": [
+        {
+          "case": "cpu3a/cpuq_memory",
+          "obligations": [
+            "memory.readback"
+          ],
+          "configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64",
+            "native-linux-x64"
+          ],
+          "comparison_policy": "exact-u64-and-complete-stream; no result masks",
+          "scope": "Original local slot initialized by a quadword write, overwritten at bytes two and three, then returned as one exact eight-byte value.",
+          "limitations": [
+            "No native store-occurrence, write-set, untouched-region, fault-preservation or partial-commit certificate.",
+            "The scalar result does not independently qualify setup, stack adjustment or restoration instructions."
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "label": "Ordinary flag_add \u2014 six ADD flags",
+      "kind": "observation",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "long mode / Windows x64 guest",
+        "operation": "ADD",
+        "operand_form": "CL,DL with the existing flag snapshot helpers",
+        "width": 8,
+        "encoding": "Existing enabled differential fixture and manifest; no case inputs or expected values duplicated.",
+        "addressing": "register-only",
+        "features": [
+          "Existing integer guest profile; no new feature advertisement is established."
+        ],
+        "context": "Existing enabled ordinary i64(i64,i64) function fixture under Windows x64 calling conventions; native macOS ARM64 target and separate Wine reference.",
+        "preconditions": [
+          "RCX and RDX initialized by the existing pair harness.",
+          "Valid protected return and guest stack supplied by the entry contract."
+        ],
+        "restrictions": [
+          "Production selectors, prefix checks, defined-bit and origin proofs, CFG and return checks remain authoritative.",
+          "Only the declared form and observation scope is associated; executing setup or projection helpers does not certify those helpers.",
+          "Debug and Release each require separate baseline/O2 target outcomes and a Wine reference outcome.",
+          "Case definition, enablement and expected streams are not evidence that execution occurred.",
+          "Reference independence is the ordinary pinned Wine executable/reference path; literal expected values alone do not establish independent native instruction execution."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "Enabled production case arithmetic/flag_add in tests/differential/cases.json; source selectors and the existing entry/proof restrictions apply. Enablement is an admission expectation, not a fresh execution or qualification result."
+      },
+      "obligations": [
+        {
+          "id": "ordinary-flag-add.flags",
+          "description": "The existing fixture return stream encodes all six ADD arithmetic flags.",
+          "observation": "add-flags-six",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "differential-debug-baseline",
+            "differential-debug-o2",
+            "differential-debug-wine",
+            "differential-release-baseline",
+            "differential-release-o2",
+            "differential-release-wine"
+          ]
+        },
+        {
+          "id": "ordinary-flag-add.full-form",
+          "description": "Independent full architectural-state qualification of the enclosing instruction form.",
+          "observation": "ordinary-flag-add-full-form",
+          "classification": "non-applicable",
+          "justification": "This identity is only the named ordinary fixture observation. Its enclosing ADD/SHR form has separate unresolved obligations above.",
+          "required_configurations": []
+        }
+      ],
+      "associations": [
+        {
+          "case": "differential/arithmetic/flag_add",
+          "obligations": [
+            "ordinary-flag-add.flags"
+          ],
+          "configurations": [
+            "differential-debug-baseline",
+            "differential-debug-o2",
+            "differential-debug-wine",
+            "differential-release-baseline",
+            "differential-release-o2",
+            "differential-release-wine"
+          ],
+          "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+          "scope": "Exactly the observation exported by the existing ordinary case; case definitions, input streams and expected streams remain in their existing owners.",
+          "limitations": [
+            "No archived ordinary result is adopted by this initial association.",
+            "Until the required ordinary receipts are obtained and validated, all required configuration outcomes remain incomplete.",
+            "Passing these bounded observations would not discharge the separate full-form preservation gaps."
+          ],
+          "required": true,
+          "observation_contract": "ordinary.arithmetic.flag_add.v1"
+        }
+      ]
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "label": "Ordinary shift_dword \u2014 SHR result and four flags",
+      "kind": "observation",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "long mode / Windows x64 guest",
+        "operation": "SHR",
+        "operand_form": "EDX,CL after CMP RDX,RCX",
+        "width": 32,
+        "encoding": "Existing enabled differential fixture and manifest; no case inputs or expected values duplicated.",
+        "addressing": "register-only",
+        "features": [
+          "Existing integer guest profile; no new feature advertisement is established."
+        ],
+        "context": "Existing enabled ordinary i64(i64,i64) function fixture under Windows x64 calling conventions; native macOS ARM64 target and separate Wine reference.",
+        "preconditions": [
+          "RCX and RDX initialized by the existing pair harness.",
+          "Valid protected return and guest stack supplied by the entry contract."
+        ],
+        "restrictions": [
+          "Production selectors, prefix checks, defined-bit and origin proofs, CFG and return checks remain authoritative.",
+          "Only the declared form and observation scope is associated; executing setup or projection helpers does not certify those helpers.",
+          "Debug and Release each require separate baseline/O2 target outcomes and a Wine reference outcome.",
+          "Case definition, enablement and expected streams are not evidence that execution occurred.",
+          "Reference independence is the ordinary pinned Wine executable/reference path; literal expected values alone do not establish independent native instruction execution."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "Enabled production case arithmetic/shift_dword in tests/differential/cases.json; source selectors and the existing entry/proof restrictions apply. Enablement is an admission expectation, not a fresh execution or qualification result."
+      },
+      "obligations": [
+        {
+          "id": "ordinary-shift-dword.result",
+          "description": "The existing fixture returns the SHR dword result.",
+          "observation": "shr-result32",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "differential-debug-baseline",
+            "differential-debug-o2",
+            "differential-debug-wine",
+            "differential-release-baseline",
+            "differential-release-o2",
+            "differential-release-wine"
+          ]
+        },
+        {
+          "id": "ordinary-shift-dword.flags",
+          "description": "The existing fixture projects CF/PF/ZF/SF, including incoming flags for masked-zero counts.",
+          "observation": "shr-flags-four",
+          "classification": "required",
+          "justification": "Required architectural effect of the declared form, limited to the associated case inputs and observation boundary.",
+          "required_configurations": [
+            "differential-debug-baseline",
+            "differential-debug-o2",
+            "differential-debug-wine",
+            "differential-release-baseline",
+            "differential-release-o2",
+            "differential-release-wine"
+          ]
+        },
+        {
+          "id": "ordinary-shift-dword.full-form",
+          "description": "Independent full architectural-state qualification of the enclosing instruction form.",
+          "observation": "ordinary-shift-dword-full-form",
+          "classification": "non-applicable",
+          "justification": "This identity is only the named ordinary fixture observation. Its enclosing ADD/SHR form has separate unresolved obligations above.",
+          "required_configurations": []
+        }
+      ],
+      "associations": [
+        {
+          "case": "differential/arithmetic/shift_dword",
+          "obligations": [
+            "ordinary-shift-dword.result",
+            "ordinary-shift-dword.flags"
+          ],
+          "configurations": [
+            "differential-debug-baseline",
+            "differential-debug-o2",
+            "differential-debug-wine",
+            "differential-release-baseline",
+            "differential-release-o2",
+            "differential-release-wine"
+          ],
+          "comparison_policy": "exact-exit-stdout-stderr; no normalization",
+          "scope": "Exactly the observation exported by the existing ordinary case; case definitions, input streams and expected streams remain in their existing owners.",
+          "limitations": [
+            "No archived ordinary result is adopted by this initial association.",
+            "Until the required ordinary receipts are obtained and validated, all required configuration outcomes remain incomplete.",
+            "Passing these bounded observations would not discharge the separate full-form preservation gaps."
+          ],
+          "required": true,
+          "observation_contract": "ordinary.arithmetic.shift_dword.v1"
+        }
+      ]
+    },
+    {
+      "id": "x86-64.shr.m32-cl.unsupported",
+      "label": "SHR m32, CL \u2014 unsupported neighboring memory form",
+      "kind": "instruction",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "long mode / Windows x64 guest",
+        "operation": "SHR",
+        "operand_form": "dword memory destination, CL count",
+        "width": 32,
+        "encoding": "Memory-destination by-CL encoding, neighboring the admitted register form.",
+        "addressing": "memory destination, outside the current register-only shift selector",
+        "features": [
+          "Existing integer guest profile; no new feature advertisement is established."
+        ],
+        "context": "Neighboring architectural form considered for the existing function entry contract; deliberately rejected by the production selector, with no execution case associated.",
+        "preconditions": [
+          "A valid architectural encoding would still require the applicable address and memory proofs."
+        ],
+        "restrictions": [
+          "Production selectors, prefix checks, defined-bit and origin proofs, CFG and return checks remain authoritative.",
+          "Only the declared form and observation scope is associated; executing setup or projection helpers does not certify those helpers.",
+          "No production support is added; this row records an explicit admission boundary."
+        ]
+      },
+      "admission": {
+        "status": "unsupported",
+        "basis": "compiler/src/lift/integer.cpp::integerInstruction accepts shift suffixes r1, ri and rCL and rejects other shift forms. arithmeticMemoryForm has no SHR handling. This is source-level rejection evidence, not a new native admission experiment."
+      },
+      "obligations": [
+        {
+          "id": "shr-memory.semantics",
+          "description": "Result, flags, byte extent, preservation and fault obligations for a future memory shift claim.",
+          "observation": "shr-memory-semantics",
+          "classification": "unresolved",
+          "justification": "Production integerInstruction accepts only r1, ri and rCL shift forms; memory shift semantics and evidence are not established.",
+          "required_configurations": [
+            "forge-baseline",
+            "forge-o2",
+            "unicorn",
+            "native-windows-x64"
+          ]
+        }
+      ],
+      "associations": []
+    }
+  ]
+}

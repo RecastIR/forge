@@ -1,2 +1,3 @@
 /tests/differential/coverage-baseline.json @ziflex
+/tests/differential/qualification-baseline.json @ziflex
 /.github/CODEOWNERS @ziflex

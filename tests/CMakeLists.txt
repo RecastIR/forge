@@ -415,6 +415,14 @@ add_test(NAME windows_differential_runner COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_differential.py")
 add_test(NAME differential_coverage COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_coverage.py")
+# Structural qualification checks are hermetic: no native guest execution or
+# historical Git objects are needed. Full retained-evidence inspection is opt-in.
+add_test(NAME instruction_qualification COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/qualification.py" --structural-only)
+add_test(NAME instruction_qualification_validation COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_qualification.py")
+add_test(NAME instruction_qualification_evidence COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/differential/test_qualification_evidence.py")
 # Historical evidence binding uses throwaway Git repositories. Retained-evidence mutations
 # also run when the checkout holds the recorded RTP.2a revisions, and are skipped otherwise.
 add_test(NAME research_evidence COMMAND "${Python3_EXECUTABLE}" -B
