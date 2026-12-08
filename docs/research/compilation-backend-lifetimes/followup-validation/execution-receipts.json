@@ -1,0 +1,409 @@
+{
+  "canonical_numeric_comparison": {
+    "groups": {
+      "current_canonical_json_sha256": "22c44f525fb35caa8c1f1649aeebe99862033fa3998c3fa5e85d4122ffdfaea2",
+      "identical": true,
+      "original_canonical_json_sha256": "22c44f525fb35caa8c1f1649aeebe99862033fa3998c3fa5e85d4122ffdfaea2"
+    },
+    "large_application_scenarios": {
+      "current_canonical_json_sha256": "6713f6f912ccf3f58f09112777f35bd6a9554682876b4c4680364833e8164c75",
+      "identical": true,
+      "original_canonical_json_sha256": "6713f6f912ccf3f58f09112777f35bd6a9554682876b4c4680364833e8164c75"
+    },
+    "status_counts": {
+      "current_canonical_json_sha256": "73cf1ee62ab3cc927759cbcafe26a52980f29a76291ee57d2e613747dea26649",
+      "identical": true,
+      "original_canonical_json_sha256": "73cf1ee62ab3cc927759cbcafe26a52980f29a76291ee57d2e613747dea26649"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/benchmarks/compilation/test_historical_evidence.py"
+      ],
+      "expected_returncode": 0,
+      "returncode": 0,
+      "started_utc": "2026-12-08T19:23:49.124096+00:00",
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 5.194s\n\nOK\n",
+      "stdout": "",
+      "wall_seconds": 5.311037586998282
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/benchmarks/compilation/verify.py",
+        "--directory",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/build-1a-1-retained/build-0-2eeb9eb",
+        "--history",
+        ".",
+        "--output",
+        "/workspace/scratch/d0f276373f4b/forge/docs/research/compilation-backend-lifetimes/followup-validation/build-0-2eeb9eb-verification.json"
+      ],
+      "expected_returncode": 0,
+      "output": {
+        "bytes": 36023,
+        "path": "docs/research/compilation-backend-lifetimes/followup-validation/build-0-2eeb9eb-verification.json",
+        "sha256": "791a3c02455ed99485229cd73807cd8212d37a85ea12973826a07f4aab2cc313"
+      },
+      "returncode": 0,
+      "started_utc": "2026-12-08T19:23:54.435734+00:00",
+      "stderr": "",
+      "stdout": "",
+      "wall_seconds": 1.1018744890025118
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/benchmarks/compilation/verify.py",
+        "--directory",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/build-1a-1-retained/build-0-177c453",
+        "--history",
+        ".",
+        "--output",
+        "/workspace/scratch/d0f276373f4b/forge/docs/research/compilation-backend-lifetimes/followup-validation/build-0-177c453-verification.json"
+      ],
+      "expected_returncode": 1,
+      "output": {
+        "bytes": 36443,
+        "path": "docs/research/compilation-backend-lifetimes/followup-validation/build-0-177c453-verification.json",
+        "sha256": "34632114888a348b7ec6f1bc43c1cfa385509fb5070b972b151de202f4f8a4da"
+      },
+      "returncode": 1,
+      "started_utc": "2026-12-08T19:23:55.538652+00:00",
+      "stderr": "",
+      "stdout": "",
+      "wall_seconds": 1.3403656839982432
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/benchmarks/compilation/verify.py",
+        "--directory",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/build-1a-1-retained/build-0-673631e",
+        "--history",
+        ".",
+        "--output",
+        "/workspace/scratch/d0f276373f4b/forge/docs/research/compilation-backend-lifetimes/followup-validation/build-0-673631e-verification.json"
+      ],
+      "expected_returncode": 1,
+      "output": {
+        "bytes": 36288,
+        "path": "docs/research/compilation-backend-lifetimes/followup-validation/build-0-673631e-verification.json",
+        "sha256": "8ed77a7af0a7abc674cf18b2fd8ed92d5b314b29ca13ed919bdd9ed9bc16f237"
+      },
+      "returncode": 1,
+      "started_utc": "2026-12-08T19:23:56.880107+00:00",
+      "stderr": "",
+      "stdout": "",
+      "wall_seconds": 0.971176478000416
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tests/benchmarks/compilation/verify.py",
+        "--directory",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/build-1a-1-retained/build-0-a36f45f",
+        "--history",
+        ".",
+        "--output",
+        "/workspace/scratch/d0f276373f4b/forge/docs/research/compilation-backend-lifetimes/followup-validation/build-0-a36f45f-verification.json"
+      ],
+      "expected_returncode": 0,
+      "output": {
+        "bytes": 36884,
+        "path": "docs/research/compilation-backend-lifetimes/followup-validation/build-0-a36f45f-verification.json",
+        "sha256": "fe8f420beb2debb9ecad87de319c856af23af09a429be8dc889222c91e6f9efe"
+      },
+      "returncode": 0,
+      "started_utc": "2026-12-08T19:23:57.852523+00:00",
+      "stderr": "",
+      "stdout": "",
+      "wall_seconds": 1.0253857280004013
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "docs/research/compilation-backend-lifetimes/replay.py",
+        "--capture",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/build-1a-1-retained/linux-object-22702b8",
+        "--history",
+        ".",
+        "--output",
+        "/workspace/scratch/d0f276373f4b/forge/docs/research/compilation-backend-lifetimes/followup-validation/object-verification.json"
+      ],
+      "expected_returncode": 0,
+      "output": {
+        "bytes": 56630,
+        "path": "docs/research/compilation-backend-lifetimes/followup-validation/object-verification.json",
+        "sha256": "41da45919e41475e117827c7fc123fed35aa618a0db2c1906c66277e105abd73"
+      },
+      "returncode": 0,
+      "started_utc": "2026-12-08T19:23:58.879086+00:00",
+      "stderr": "",
+      "stdout": "",
+      "wall_seconds": 1.4311223689983308
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "docs/research/compilation-backend-lifetimes/followup-validation/verify_ir.py",
+        "--capture",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/build-1a-1-retained/linux-object-22702b8",
+        "--ir",
+        "/workspace/scratch/d0f276373f4b/forge/build/tmp/build-1a-1-retained/ir-equivalence-22702b8",
+        "--history",
+        ".",
+        "--output",
+        "/workspace/scratch/d0f276373f4b/forge/docs/research/compilation-backend-lifetimes/followup-validation/ir-verification.json"
+      ],
+      "expected_returncode": 0,
+      "output": {
+        "bytes": 21612,
+        "path": "docs/research/compilation-backend-lifetimes/followup-validation/ir-verification.json",
+        "sha256": "e5b5b8f00cbf04bf38cabb5b0e2936a0216b4f135eca34c2e3988d358c038dd2"
+      },
+      "returncode": 0,
+      "started_utc": "2026-12-08T19:24:00.312982+00:00",
+      "stderr": "",
+      "stdout": "",
+      "wall_seconds": 1.561292369999137
+    }
+  ],
+  "completed_utc": "2026-12-08T19:24:02.567178+00:00",
+  "cwd": "/workspace/scratch/d0f276373f4b/forge",
+  "historical_outcomes": [
+    {
+      "calibration_cells": 24,
+      "compilation_cells": 188,
+      "expected_failure": null,
+      "revision": "2eeb9eb",
+      "status": "passed",
+      "workloads": 42
+    },
+    {
+      "calibration_cells": 24,
+      "compilation_cells": 188,
+      "expected_failure": "[Errno 3] No such process",
+      "revision": "177c453",
+      "status": "failed",
+      "workloads": 42
+    },
+    {
+      "calibration_cells": 24,
+      "compilation_cells": 188,
+      "expected_failure": "[Errno 1] Operation not permitted",
+      "revision": "673631e",
+      "status": "failed",
+      "workloads": 42
+    },
+    {
+      "calibration_cells": 24,
+      "compilation_cells": 188,
+      "expected_failure": null,
+      "revision": "a36f45f",
+      "status": "passed",
+      "workloads": 42
+    }
+  ],
+  "original_files": {
+    "docs/research/compilation-backend-lifetimes/capture.py": {
+      "bytes": 13436,
+      "sha256": "85fe8d6dfbdb40935c2e192dd62982177ec5edd5bbcf87c46f5b6cfed806b073"
+    },
+    "docs/research/compilation-backend-lifetimes/ir-equivalence-22702b8.tar.xz": {
+      "bytes": 608424,
+      "sha256": "e8a65625060846c68187dfa50653ce0423b7292500b518c7cb392cc6ba1356dc"
+    },
+    "docs/research/compilation-backend-lifetimes/ir-equivalence-files.json": {
+      "bytes": 352,
+      "sha256": "7c8695485bab3d3e4d41442f4cbbced2591ed4162f0da51a895684364f164ceb"
+    },
+    "docs/research/compilation-backend-lifetimes/ir-equivalence.json": {
+      "bytes": 71910,
+      "sha256": "a0333fe2c9713d47b3ea792c5c3f6e721147ebbe68a2eea17603269a5d3c0f11"
+    },
+    "docs/research/compilation-backend-lifetimes/linux-object-22702b8-comparison.json": {
+      "bytes": 51629,
+      "sha256": "f1f0cdcc2efa052aa6f21d5e1a2caa7b0010f0658c22ab4d8fb31013973827d8"
+    },
+    "docs/research/compilation-backend-lifetimes/linux-object-22702b8-files.json": {
+      "bytes": 35680,
+      "sha256": "ac26028742e8d2eeb0715a04d49bdb276d1b03cdfcb5974dce78d6140c623ceb"
+    },
+    "docs/research/compilation-backend-lifetimes/linux-object-22702b8.tar.xz": {
+      "bytes": 400448,
+      "sha256": "ffba3050167ce44dcd515f30ceae25438c6d98796cec9dec9fcd9d249b3d5c6c"
+    },
+    "docs/research/compilation-backend-lifetimes/measured-source-22702b8.bundle": {
+      "bytes": 55353,
+      "sha256": "82ee34e660128fe899cd8f3ab3a66e4985df63ab7273b8ab810abe46dd12ea61"
+    },
+    "docs/research/compilation-scalability/native-177c453-validation-failure.zip": {
+      "bytes": 2260063,
+      "sha256": "cca012efa1ee4cbce5c3594a5da1857936c34276a8b2014a53631804d04eb8c9"
+    },
+    "docs/research/compilation-scalability/native-2eeb9eb-evidence.zip": {
+      "bytes": 2012624,
+      "sha256": "4039ef4b01a4668e69ed7cd419e07113f436bb1c57a7b05e1b48ebfb4752eb0c"
+    },
+    "docs/research/compilation-scalability/native-2eeb9eb-summary.json": {
+      "bytes": 2843737,
+      "sha256": "08ca25b2a809ed2627a108bfcefe4050ff7d361e5b83223e56c50c7a9ea0b444"
+    },
+    "docs/research/compilation-scalability/native-673631e-validation-failure.zip": {
+      "bytes": 2039846,
+      "sha256": "95be54631502318add145989266f9cea708c5c66ad6da4c5a28abfb3e61b0ae1"
+    },
+    "docs/research/compilation-scalability/native-a36f45f-observer-qualification.zip": {
+      "bytes": 2040256,
+      "sha256": "7e0bdce7f847d1726c271fc779b7a65379d301b7a0f38dedad57791fd6193e89"
+    }
+  },
+  "original_files_after_validation": {
+    "docs/research/compilation-backend-lifetimes/capture.py": {
+      "bytes": 13436,
+      "sha256": "85fe8d6dfbdb40935c2e192dd62982177ec5edd5bbcf87c46f5b6cfed806b073"
+    },
+    "docs/research/compilation-backend-lifetimes/ir-equivalence-22702b8.tar.xz": {
+      "bytes": 608424,
+      "sha256": "e8a65625060846c68187dfa50653ce0423b7292500b518c7cb392cc6ba1356dc"
+    },
+    "docs/research/compilation-backend-lifetimes/ir-equivalence-files.json": {
+      "bytes": 352,
+      "sha256": "7c8695485bab3d3e4d41442f4cbbced2591ed4162f0da51a895684364f164ceb"
+    },
+    "docs/research/compilation-backend-lifetimes/ir-equivalence.json": {
+      "bytes": 71910,
+      "sha256": "a0333fe2c9713d47b3ea792c5c3f6e721147ebbe68a2eea17603269a5d3c0f11"
+    },
+    "docs/research/compilation-backend-lifetimes/linux-object-22702b8-comparison.json": {
+      "bytes": 51629,
+      "sha256": "f1f0cdcc2efa052aa6f21d5e1a2caa7b0010f0658c22ab4d8fb31013973827d8"
+    },
+    "docs/research/compilation-backend-lifetimes/linux-object-22702b8-files.json": {
+      "bytes": 35680,
+      "sha256": "ac26028742e8d2eeb0715a04d49bdb276d1b03cdfcb5974dce78d6140c623ceb"
+    },
+    "docs/research/compilation-backend-lifetimes/linux-object-22702b8.tar.xz": {
+      "bytes": 400448,
+      "sha256": "ffba3050167ce44dcd515f30ceae25438c6d98796cec9dec9fcd9d249b3d5c6c"
+    },
+    "docs/research/compilation-backend-lifetimes/measured-source-22702b8.bundle": {
+      "bytes": 55353,
+      "sha256": "82ee34e660128fe899cd8f3ab3a66e4985df63ab7273b8ab810abe46dd12ea61"
+    },
+    "docs/research/compilation-scalability/native-177c453-validation-failure.zip": {
+      "bytes": 2260063,
+      "sha256": "cca012efa1ee4cbce5c3594a5da1857936c34276a8b2014a53631804d04eb8c9"
+    },
+    "docs/research/compilation-scalability/native-2eeb9eb-evidence.zip": {
+      "bytes": 2012624,
+      "sha256": "4039ef4b01a4668e69ed7cd419e07113f436bb1c57a7b05e1b48ebfb4752eb0c"
+    },
+    "docs/research/compilation-scalability/native-2eeb9eb-summary.json": {
+      "bytes": 2843737,
+      "sha256": "08ca25b2a809ed2627a108bfcefe4050ff7d361e5b83223e56c50c7a9ea0b444"
+    },
+    "docs/research/compilation-scalability/native-673631e-validation-failure.zip": {
+      "bytes": 2039846,
+      "sha256": "95be54631502318add145989266f9cea708c5c66ad6da4c5a28abfb3e61b0ae1"
+    },
+    "docs/research/compilation-scalability/native-a36f45f-observer-qualification.zip": {
+      "bytes": 2040256,
+      "sha256": "7e0bdce7f847d1726c271fc779b7a65379d301b7a0f38dedad57791fd6193e89"
+    }
+  },
+  "original_files_match_starting_head": true,
+  "original_files_unchanged": true,
+  "original_object_numeric_comparisons_unchanged": true,
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "schema": "forge.build-1a1-retained-validation.v1",
+  "started_utc": "2026-12-08T19:23:49.123752+00:00",
+  "status": "passed",
+  "validation": {
+    "committed_dependency_sha256": {
+      "docs/research/compilation-backend-lifetimes/capture_contract.py": "9620b9cf6df48fb20ac60751ec9e2341160a46ea5c4844ff54f2f11b385e9c8d",
+      "docs/research/compilation-backend-lifetimes/followup-validation/verify_ir.py": "7414aa61d03de12bd2ebed5d4c1e31f6f46be734f0fae489735c9499f6aebd39",
+      "docs/research/compilation-backend-lifetimes/replay.py": "ee2597c8849a59e63d3e6629aab5d33390e89294004bd58c843488d2e893cc67",
+      "docs/research/compilation-scalability/execution-ledger.json": "9b0ca154c62bf61ad9dd5386ff377a382546e673d7952bc66e363429eaf4558b",
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+      "tests/benchmarks/compilation/contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+      "tests/benchmarks/compilation/evidence_fixtures.py": "0eefd7800e4ba00718e2e3bd65d91f79dd520f2115b67d526f830fe4254e1ce8",
+      "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+      "tests/benchmarks/compilation/summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+      "tests/benchmarks/compilation/test_historical_evidence.py": "a1f056d94c9602848ce54b982293f08cf174613fe51763be5e4507aabed26b87",
+      "tests/benchmarks/compilation/validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+      "tests/benchmarks/compilation/validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+      "tests/benchmarks/compilation/validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+      "tests/benchmarks/compilation/verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9",
+      "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+    },
+    "dependencies_match_revision": true,
+    "dependency_sha256": {
+      "docs/research/compilation-backend-lifetimes/capture_contract.py": "9620b9cf6df48fb20ac60751ec9e2341160a46ea5c4844ff54f2f11b385e9c8d",
+      "docs/research/compilation-backend-lifetimes/followup-validation/verify_ir.py": "7414aa61d03de12bd2ebed5d4c1e31f6f46be734f0fae489735c9499f6aebd39",
+      "docs/research/compilation-backend-lifetimes/replay.py": "ee2597c8849a59e63d3e6629aab5d33390e89294004bd58c843488d2e893cc67",
+      "docs/research/compilation-scalability/execution-ledger.json": "9b0ca154c62bf61ad9dd5386ff377a382546e673d7952bc66e363429eaf4558b",
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+      "tests/benchmarks/compilation/contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+      "tests/benchmarks/compilation/evidence_fixtures.py": "0eefd7800e4ba00718e2e3bd65d91f79dd520f2115b67d526f830fe4254e1ce8",
+      "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+      "tests/benchmarks/compilation/summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+      "tests/benchmarks/compilation/test_historical_evidence.py": "a1f056d94c9602848ce54b982293f08cf174613fe51763be5e4507aabed26b87",
+      "tests/benchmarks/compilation/validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+      "tests/benchmarks/compilation/validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+      "tests/benchmarks/compilation/validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+      "tests/benchmarks/compilation/verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9",
+      "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+    },
+    "revision": "ff12dd362735be6103924b4bde3432d5317d94a3",
+    "uncommitted_dependencies": []
+  },
+  "validation_after": {
+    "committed_dependency_sha256": {
+      "docs/research/compilation-backend-lifetimes/capture_contract.py": "9620b9cf6df48fb20ac60751ec9e2341160a46ea5c4844ff54f2f11b385e9c8d",
+      "docs/research/compilation-backend-lifetimes/followup-validation/verify_ir.py": "7414aa61d03de12bd2ebed5d4c1e31f6f46be734f0fae489735c9499f6aebd39",
+      "docs/research/compilation-backend-lifetimes/replay.py": "ee2597c8849a59e63d3e6629aab5d33390e89294004bd58c843488d2e893cc67",
+      "docs/research/compilation-scalability/execution-ledger.json": "9b0ca154c62bf61ad9dd5386ff377a382546e673d7952bc66e363429eaf4558b",
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+      "tests/benchmarks/compilation/contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+      "tests/benchmarks/compilation/evidence_fixtures.py": "0eefd7800e4ba00718e2e3bd65d91f79dd520f2115b67d526f830fe4254e1ce8",
+      "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+      "tests/benchmarks/compilation/summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+      "tests/benchmarks/compilation/test_historical_evidence.py": "a1f056d94c9602848ce54b982293f08cf174613fe51763be5e4507aabed26b87",
+      "tests/benchmarks/compilation/validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+      "tests/benchmarks/compilation/validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+      "tests/benchmarks/compilation/validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+      "tests/benchmarks/compilation/verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9",
+      "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+    },
+    "dependencies_match_revision": true,
+    "dependency_sha256": {
+      "docs/research/compilation-backend-lifetimes/capture_contract.py": "9620b9cf6df48fb20ac60751ec9e2341160a46ea5c4844ff54f2f11b385e9c8d",
+      "docs/research/compilation-backend-lifetimes/followup-validation/verify_ir.py": "7414aa61d03de12bd2ebed5d4c1e31f6f46be734f0fae489735c9499f6aebd39",
+      "docs/research/compilation-backend-lifetimes/replay.py": "ee2597c8849a59e63d3e6629aab5d33390e89294004bd58c843488d2e893cc67",
+      "docs/research/compilation-scalability/execution-ledger.json": "9b0ca154c62bf61ad9dd5386ff377a382546e673d7952bc66e363429eaf4558b",
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+      "tests/benchmarks/compilation/contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+      "tests/benchmarks/compilation/evidence_fixtures.py": "0eefd7800e4ba00718e2e3bd65d91f79dd520f2115b67d526f830fe4254e1ce8",
+      "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+      "tests/benchmarks/compilation/summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+      "tests/benchmarks/compilation/test_historical_evidence.py": "a1f056d94c9602848ce54b982293f08cf174613fe51763be5e4507aabed26b87",
+      "tests/benchmarks/compilation/validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+      "tests/benchmarks/compilation/validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+      "tests/benchmarks/compilation/validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+      "tests/benchmarks/compilation/verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9",
+      "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+    },
+    "revision": "ff12dd362735be6103924b4bde3432d5317d94a3",
+    "uncommitted_dependencies": []
+  }
+}

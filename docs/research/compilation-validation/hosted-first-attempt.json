@@ -1,0 +1,685 @@
+{
+  "schema": "forge.build0c.hosted-corrected.v1",
+  "status": "failed",
+  "run_id": 48127198432,
+  "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786",
+  "run_attempt": 1,
+  "event": "pull_request",
+  "run_url": "https://github.com/RecastIR/forge/actions/runs/48127198432",
+  "observed_at": "2026-12-08 18:44:04 UTC",
+  "run_status": "queued",
+  "run_conclusion": null,
+  "observations": [
+    {
+      "job_id": 147693309298,
+      "job": "quality-linux",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147693309298",
+      "runner_name": "GitHub Actions 1000005069",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "started_at": "2026-12-08T18:11:28Z",
+      "completed_at": "2026-12-08T18:12:38Z",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-08T18:11:29Z",
+          "completed_at": "2026-12-08T18:11:30Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-08T18:11:30Z",
+          "completed_at": "2026-12-08T18:11:33Z"
+        },
+        {
+          "name": "Validate instruction qualification associations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-08T18:11:33Z",
+          "completed_at": "2026-12-08T18:11:41Z"
+        },
+        {
+          "name": "Verify retained BUILD compilation evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-08T18:11:41Z",
+          "completed_at": "2026-12-08T18:11:46Z"
+        },
+        {
+          "name": "Run ./.github/actions/llvm",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-08T18:11:46Z",
+          "completed_at": "2026-12-08T18:12:27Z"
+        },
+        {
+          "name": "Check whole-tree formatting",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-08T18:12:27Z",
+          "completed_at": "2026-12-08T18:12:32Z"
+        },
+        {
+          "name": "Determine whether Linux owns static analysis",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-08T18:12:32Z",
+          "completed_at": "2026-12-08T18:12:32Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-08T18:12:32Z",
+          "completed_at": "2026-12-08T18:12:32Z"
+        },
+        {
+          "name": "Provision Linux lint dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-08T18:12:32Z",
+          "completed_at": "2026-12-08T18:12:32Z"
+        },
+        {
+          "name": "Analyze Linux-owned sources",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-08T18:12:32Z",
+          "completed_at": "2026-12-08T18:12:32Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11,
+          "started_at": "2026-12-08T18:12:32Z",
+          "completed_at": "2026-12-08T18:12:32Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-08T18:12:32Z",
+          "completed_at": "2026-12-08T18:12:33Z"
+        },
+        {
+          "name": "Post Run ./.github/actions/llvm",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-08T18:12:33Z",
+          "completed_at": "2026-12-08T18:12:33Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-08T18:12:33Z",
+          "completed_at": "2026-12-08T18:12:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-08T18:12:34Z",
+          "completed_at": "2026-12-08T18:12:34Z"
+        }
+      ],
+      "measurements": {
+        "historical_evidence_unittest": {
+          "tests": 2,
+          "wall_seconds": 4.839,
+          "status": "passed"
+        },
+        "format_check": {
+          "wall_seconds": 3.82,
+          "status": "passed"
+        },
+        "linux_lint": {
+          "status": "skipped",
+          "reason": "Ownership selection did not select Linux analysis; macOS presets analysis is still outstanding."
+        }
+      },
+      "excerpt": [
+        "2026-12-08T18:11:29.6145116Z Image: ubuntu-24.04-arm",
+        "2026-12-08T18:11:29.6145770Z Version: 20261129.199.1",
+        "2026-12-08T18:11:41.5274981Z \u001b[36;1mpython3 -B tests/benchmarks/compilation/test_historical_evidence.py\u001b[0m",
+        "2026-12-08T18:11:46.4550334Z Ran 2 tests in 4.839s",
+        "2026-12-08T18:11:46.4550673Z OK",
+        "2026-12-08T18:12:27.9727553Z \u001b[36;1m/usr/bin/time -p make format-check 2>&1 | tee \"$RUNNER_TEMP/quality/linux-format.log\"\u001b[0m",
+        "2026-12-08T18:12:32.0266380Z real 3.82",
+        "2026-12-08T18:12:32.0267256Z user 1.67",
+        "2026-12-08T18:12:32.0267451Z sys 0.17"
+      ]
+    },
+    {
+      "job_id": 147695329478,
+      "job": "macos-sanitize",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147695329478",
+      "runner_name": "GitHub Actions 1000005100",
+      "labels": [
+        "macos-26"
+      ],
+      "started_at": "2026-12-08T18:20:09Z",
+      "completed_at": "2026-12-08T18:40:51Z",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-08T18:20:10Z",
+          "completed_at": "2026-12-08T18:20:12Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-08T18:20:12Z",
+          "completed_at": "2026-12-08T18:20:17Z"
+        },
+        {
+          "name": "Run ./.github/actions/native-test",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 3,
+          "started_at": "2026-12-08T18:20:17Z",
+          "completed_at": "2026-12-08T18:40:43Z"
+        },
+        {
+          "name": "Download validated Windows fixture inputs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-08T18:40:43Z",
+          "completed_at": "2026-12-08T18:40:43Z"
+        },
+        {
+          "name": "Compare Debug fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-08T18:40:43Z",
+          "completed_at": "2026-12-08T18:40:43Z"
+        },
+        {
+          "name": "Post Run ./.github/actions/native-test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-08T18:40:43Z",
+          "completed_at": "2026-12-08T18:40:43Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-08T18:40:43Z",
+          "completed_at": "2026-12-08T18:40:43Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-08T18:40:43Z",
+          "completed_at": "2026-12-08T18:40:47Z"
+        }
+      ],
+      "measurements": {
+        "compilation_scalability_summary": {
+          "status": "failed",
+          "ctest_wall_seconds": 24.357,
+          "ctest_display_wall_seconds": 24.36,
+          "unittest_count": 184,
+          "unittest_wall_seconds": 24.095,
+          "unittest_errors": 1,
+          "timed_out": false
+        },
+        "native_ctest": {
+          "tests": 61,
+          "failures": 1,
+          "skipped": 0,
+          "wall_seconds": 987.4,
+          "status": "failed"
+        },
+        "native_configure": {
+          "wall_seconds": 8.4,
+          "exit_code": 0
+        },
+        "native_build": {
+          "wall_seconds": 140.3,
+          "exit_code": 0
+        }
+      },
+      "error": {
+        "test": "test_inventory_includes_ledger_workflow_and_declared_fixture_sources",
+        "type": "ValueError",
+        "message": "SOURCE_CONTRACT path escapes the repository: compiler/probe.cpp",
+        "diagnosis_status": "inferred from code",
+        "diagnosis": "inventory() resolves child paths but compared them to an unresolved temporary repository root; a macOS temporary-directory symlink alias can therefore look like a path escape."
+      },
+      "excerpt": [
+        "2026-12-08T18:20:10.9996110Z ##[group]Operating System",
+        "2026-12-08T18:20:10.9996660Z macOS",
+        "2026-12-08T18:20:10.9997180Z 26.7.2",
+        "2026-12-08T18:20:10.9997720Z 25G332",
+        "2026-12-08T18:20:10.9998320Z ##[endgroup]",
+        "2026-12-08T18:20:10.9998880Z ##[group]Runner Image",
+        "2026-12-08T18:20:11.0001120Z Image: macos-26-arm64",
+        "2026-12-08T18:20:11.0002690Z Version: 20261130.0538.1",
+        "2026-12-08T18:20:11.0004820Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261130.0538/images/macos/macos-26-arm64-Readme.md",
+        "2026-12-08T18:20:11.0006300Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261130.0538",
+        "2026-12-08T18:20:11.0007530Z ##[endgroup]",
+        "2026-12-08T18:20:11.0008690Z ##[group]GITHUB_TOKEN Permissions",
+        "2026-12-08T18:20:27.7386290Z   \"cpu\": 3,",
+        "2026-12-08T18:20:27.7386590Z   \"memory\": 7516192768,",
+        "2026-12-08T18:21:42.4510610Z   CTEST_PARALLEL_LEVEL: 2",
+        "2026-12-08T18:21:50.8461930Z -- Found Python3: /Users/runner/work/_temp/forge-python/bin/python (found suitable version \"3.12.10\", minimum required is \"3.9\") found components: Interpreter",
+        "2026-12-08T18:24:21.5264640Z       Start 10: compilation_scalability_summary",
+        "2026-12-08T18:24:45.8906080Z 10/61 Test #10: compilation_scalability_summary ........***Failed   24.36 sec",
+        "2026-12-08T18:24:45.8993630Z ..................................................................................................................................................................................E.....",
+        "2026-12-08T18:24:45.9069440Z ======================================================================",
+        "2026-12-08T18:24:45.9070960Z ERROR: test_inventory_includes_ledger_workflow_and_declared_fixture_sources (test_profile_validation.ProfileValidationTests.test_inventory_includes_ledger_workflow_and_declared_fixture_sources)",
+        "2026-12-08T18:24:45.9072050Z ----------------------------------------------------------------------",
+        "2026-12-08T18:24:45.9072610Z Traceback (most recent call last):",
+        "2026-12-08T18:24:45.9163730Z   File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/test_profile_validation.py\", line 35, in test_inventory_includes_ledger_workflow_and_declared_fixture_sources",
+        "2026-12-08T18:24:45.9190660Z     before = profile.inventory(root)",
+        "2026-12-08T18:24:45.9191830Z              ^^^^^^^^^^^^^^^^^^^^^^^",
+        "2026-12-08T18:24:45.9193570Z   File \"/Users/runner/work/forge/forge/tests/benchmarks/compilation/profile_validation.py\", line 89, in inventory",
+        "2026-12-08T18:24:45.9194740Z     raise ValueError(\"SOURCE_CONTRACT path escapes the repository: \" + name)",
+        "2026-12-08T18:24:45.9195270Z ValueError: SOURCE_CONTRACT path escapes the repository: compiler/probe.cpp",
+        "2026-12-08T18:24:45.9195590Z ",
+        "2026-12-08T18:24:45.9195810Z ----------------------------------------------------------------------",
+        "2026-12-08T18:24:45.9196390Z Ran 184 tests in 24.095s",
+        "2026-12-08T18:24:45.9197710Z ",
+        "2026-12-08T18:24:45.9199080Z FAILED (errors=1)",
+        "2026-12-08T18:24:45.9199880Z ",
+        "2026-12-08T18:24:45.9200370Z       Start 11: windows_fixture_manifests",
+        "2026-12-08T18:24:46.0356250Z 11/61 Test #11: windows_fixture_manifests ..............   Passed    0.15 sec",
+        "2026-12-08T18:24:46.0359930Z       Start 12: windows_fixture_manifest_validation",
+        "2026-12-08T18:40:38.7485610Z 98% tests passed, 1 tests failed out of 61",
+        "2026-12-08T18:40:38.7498340Z \t 10 - compilation_scalability_summary (Failed)"
+      ],
+      "artifacts": [
+        {
+          "id": 16201320546,
+          "name": "native-timings-sanitize-a1",
+          "size_in_bytes": 16616,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16201320546",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16201320546/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:40:41Z",
+          "expires_at": "2026-12-15T18:40:39Z",
+          "updated_at": "2026-12-08T18:40:41Z",
+          "digest": "sha256:3ea5b69439327f25cea9de5e16d52841ce3cd1bfc35ae8c99f8c3b7376ddbe39",
+          "workflow_run": {
+            "id": 48127198432,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "fix/build-0c-validation-budgets",
+            "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+          }
+        },
+        {
+          "id": 16200124327,
+          "name": "native-diagnostics-sanitize-a1",
+          "size_in_bytes": 53625,
+          "url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16200124327",
+          "archive_download_url": "https://api.github.com/repos/RecastIR/forge/actions/artifacts/16200124327/zip",
+          "expired": false,
+          "created_at": "2026-12-08T18:40:42Z",
+          "expires_at": "2026-12-15T18:40:41Z",
+          "updated_at": "2026-12-08T18:40:42Z",
+          "digest": "sha256:d353e814e01f14bff541ce6dd4e888f8c970a78ba78d45718383223420dd5623",
+          "workflow_run": {
+            "id": 48127198432,
+            "repository_id": 1454654117,
+            "head_repository_id": 1454654117,
+            "head_branch": "fix/build-0c-validation-budgets",
+            "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+          }
+        }
+      ],
+      "downloaded_timing_artifact": {
+        "id": 16201320546,
+        "local_path": "/workspace/scratch/e2c35d460145/build0c-native-timings-sanitize-a1.zip",
+        "sha256": "3ea5b69439327f25cea9de5e16d52841ce3cd1bfc35ae8c99f8c3b7376ddbe39",
+        "api_digest_matches": true,
+        "contents": [
+          "required-tests.xml",
+          "stages.tsv"
+        ],
+        "producer_metadata": "No producer.json or inventory.json: recording stage follows native success and was skipped on this failed attempt."
+      }
+    }
+  ],
+  "pending": [
+    {
+      "job_id": 147694192551,
+      "job": "macos-presets",
+      "status": "queued",
+      "conclusion": null,
+      "runner_name": "",
+      "started_at": "2026-12-08T18:12:38Z",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147694192551"
+    },
+    {
+      "job_id": 147695329797,
+      "job": "macos-dev",
+      "status": "queued",
+      "conclusion": null,
+      "runner_name": "",
+      "started_at": "2026-12-08T18:14:15Z",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48127198432/job/147695329797"
+    },
+    {
+      "job": "regression-gate",
+      "status": "not yet listed by jobs API"
+    }
+  ],
+  "limitations": [
+    "The Linux historical-evidence command is distinct from compilation_scalability_summary.",
+    "A passing Linux job does not establish native or sanitizer qualification.",
+    "No dedicated workflows or retries were launched.",
+    "This first corrected head is failed, not hosted-qualified. Completing below the CTest deadline does not override the new profiler test error.",
+    "The native CTest artifact cannot establish successful producer/gate reconciliation when producer metadata was not emitted."
+  ],
+  "job_snapshots": [
+    {
+      "job_id": 147693309298,
+      "job": "quality-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:28Z",
+      "completed_at": "2026-12-08T18:12:38Z",
+      "runner_name": "GitHub Actions 1000005069",
+      "runner_labels": [
+        "ubuntu-24.04-arm"
+      ]
+    },
+    {
+      "job_id": 147693309689,
+      "job": "dynamic-tls-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:26Z",
+      "completed_at": "2026-12-08T18:11:50Z",
+      "runner_name": "GitHub Actions 1000005071",
+      "runner_labels": [
+        "windows-2022"
+      ]
+    },
+    {
+      "job_id": 147693309736,
+      "job": "runners",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:28Z",
+      "completed_at": "2026-12-08T18:11:33Z",
+      "runner_name": "GitHub Actions 1000005072",
+      "runner_labels": [
+        "ubuntu-24.04-arm"
+      ]
+    },
+    {
+      "job_id": 147693309811,
+      "job": "matherr-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:26Z",
+      "completed_at": "2026-12-08T18:11:55Z",
+      "runner_name": "GitHub Actions 1000005073",
+      "runner_labels": [
+        "windows-2022"
+      ]
+    },
+    {
+      "job_id": 147693309900,
+      "job": "windows-fixtures",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:25Z",
+      "completed_at": "2026-12-08T18:14:15Z",
+      "runner_name": "GitHub Actions 1000005070",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "job_id": 147693309964,
+      "job": "critical-section-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:25Z",
+      "completed_at": "2026-12-08T18:11:52Z",
+      "runner_name": "GitHub Actions 1000005074",
+      "runner_labels": [
+        "windows-2022"
+      ]
+    },
+    {
+      "job_id": 147693626210,
+      "job": "dynamic-tls-wine",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:52Z",
+      "completed_at": "2026-12-08T18:12:43Z",
+      "runner_name": "GitHub Actions 1000005075",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "job_id": 147693646260,
+      "job": "critical-section-wine",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T18:11:55Z",
+      "completed_at": "2026-12-08T18:12:52Z",
+      "runner_name": "GitHub Actions 1000005077",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ]
+    },
+    {
+      "job_id": 147694192551,
+      "job": "macos-presets",
+      "status": "queued",
+      "conclusion": null,
+      "started_at": "2026-12-08T18:12:38Z",
+      "completed_at": null,
+      "runner_name": "",
+      "runner_labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "job_id": 147695329478,
+      "job": "macos-sanitize",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-08T18:20:09Z",
+      "completed_at": "2026-12-08T18:40:51Z",
+      "runner_name": "GitHub Actions 1000005100",
+      "runner_labels": [
+        "macos-26"
+      ]
+    },
+    {
+      "job_id": 147695329797,
+      "job": "macos-dev",
+      "status": "queued",
+      "conclusion": null,
+      "started_at": "2026-12-08T18:14:15Z",
+      "completed_at": null,
+      "runner_name": "",
+      "runner_labels": [
+        "macos-26"
+      ]
+    }
+  ],
+  "artifact_snapshot": [
+    {
+      "id": 16201320546,
+      "name": "native-timings-sanitize-a1",
+      "created_at": "2026-12-08T18:40:41Z",
+      "digest": "sha256:3ea5b69439327f25cea9de5e16d52841ce3cd1bfc35ae8c99f8c3b7376ddbe39",
+      "size_in_bytes": 16616,
+      "workflow_run": {
+        "id": 48127198432,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "fix/build-0c-validation-budgets",
+        "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+      }
+    },
+    {
+      "id": 16200124327,
+      "name": "native-diagnostics-sanitize-a1",
+      "created_at": "2026-12-08T18:40:42Z",
+      "digest": "sha256:d353e814e01f14bff541ce6dd4e888f8c970a78ba78d45718383223420dd5623",
+      "size_in_bytes": 53625,
+      "workflow_run": {
+        "id": 48127198432,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "fix/build-0c-validation-budgets",
+        "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+      }
+    },
+    {
+      "id": 16198850832,
+      "name": "quality-diagnostics-linux",
+      "created_at": "2026-12-08T18:12:33Z",
+      "digest": "sha256:a74d8fb9a1d895ba39e4a243c7dbd37d1367badd6a35955a9ebb8488bc46a4a1",
+      "size_in_bytes": 302,
+      "workflow_run": {
+        "id": 48127198432,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "fix/build-0c-validation-budgets",
+        "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+      }
+    },
+    {
+      "id": 16198605635,
+      "name": "dynamic-tls-wine-a1",
+      "created_at": "2026-12-08T18:12:41Z",
+      "digest": "sha256:434a3fa0891bd35f2072d34f511a9f8fb130d510236a8d81c580bd38f0d72ed0",
+      "size_in_bytes": 12051,
+      "workflow_run": {
+        "id": 48127198432,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "fix/build-0c-validation-budgets",
+        "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+      }
+    },
+    {
+      "id": 16198301733,
+      "name": "windows-x64-inputs",
+      "created_at": "2026-12-08T18:14:13Z",
+      "digest": "sha256:85d4cd813df7a7ab590b46e09bb6903b5bf0c833094cfbe4384bae3be1356fa3",
+      "size_in_bytes": 16116733,
+      "workflow_run": {
+        "id": 48127198432,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "fix/build-0c-validation-budgets",
+        "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+      }
+    },
+    {
+      "id": 16198106876,
+      "name": "amsg-observer",
+      "created_at": "2026-12-08T18:14:09Z",
+      "digest": "sha256:974921a04b1f448124017509018b7914c72aaa5c55b134add9a2e415693fa601",
+      "size_in_bytes": 106954,
+      "workflow_run": {
+        "id": 48127198432,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "fix/build-0c-validation-budgets",
+        "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+      }
+    },
+    {
+      "id": 16197509352,
+      "name": "critical-section-wine-a1",
+      "created_at": "2026-12-08T18:12:49Z",
+      "digest": "sha256:3db34785238b468577a1f4772ac8b3536ea45d3074eba3db7dc908d47e1260d0",
+      "size_in_bytes": 941,
+      "workflow_run": {
+        "id": 48127198432,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "fix/build-0c-validation-budgets",
+        "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+      }
+    },
+    {
+      "id": 16197063522,
+      "name": "dynamic-tls-windows-a1",
+      "created_at": "2026-12-08T18:11:47Z",
+      "digest": "sha256:724fd2e9c490d395a84e35ce0823db3bdc2416603f43750f4bd528913414ada2",
+      "size_in_bytes": 19711,
+      "workflow_run": {
+        "id": 48127198432,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "fix/build-0c-validation-budgets",
+        "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+      }
+    },
+    {
+      "id": 16196254664,
+      "name": "critical-section-windows-a1",
+      "created_at": "2026-12-08T18:11:48Z",
+      "digest": "sha256:1431ce0d5fd9bc291e737f17e102eb4398c701c326af1cc0e37322acb2c04468",
+      "size_in_bytes": 7021,
+      "workflow_run": {
+        "id": 48127198432,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "fix/build-0c-validation-budgets",
+        "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+      }
+    },
+    {
+      "id": 16196084119,
+      "name": "matherr-reference-a1",
+      "created_at": "2026-12-08T18:11:51Z",
+      "digest": "sha256:879870557d3ba217b22ce3cab7a2692130497ede53537d385b95205ae14f5a9b",
+      "size_in_bytes": 7855,
+      "workflow_run": {
+        "id": 48127198432,
+        "repository_id": 1454654117,
+        "head_repository_id": 1454654117,
+        "head_branch": "fix/build-0c-validation-budgets",
+        "head_sha": "44fef3185161e31289a745cabb04d2c2e4352786"
+      }
+    }
+  ]
+}

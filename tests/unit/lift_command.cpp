@@ -2,10 +2,12 @@
 
 #include "llvm/ADT/ScopeExit.h"
 #include "llvm/ADT/SmallString.h"
+#include "llvm/ADT/SmallVector.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"
 
+#include <array>
 #include <string_view>
 
 namespace {
@@ -19,10 +21,98 @@ namespace {
         return (*buffer)->getBuffer().str();
     }
 
+    void checkReleaseObservations(const llvm::json::Array &releases,
+                                  const llvm::json::Object &profile) {
+        const char *owners[]{"analyzed_image", "llvm_module", "llvm_context"};
+        std::array<int64_t, 3> times{};
+
+        for (size_t index = 0; index < times.size(); ++index) {
+            const auto *release = releases[index].getAsObject();
+
+            if (!release || release->getString("owner") != owners[index]) {
+                throw std::runtime_error("missing or reordered owner release");
+            }
+
+            times[index] = release->getInteger("released_unix_ns").value_or(0);
+
+            if (times[index] <= 0) {
+                throw std::runtime_error("owner release has no timestamp");
+            }
+        }
+
+        const auto *stages = profile.getArray("stages");
+
+        if (!stages) {
+            throw std::runtime_error("owner observations have no stage timeline");
+        }
+
+        bool serialized = false;
+
+        for (const auto &stage : *stages) {
+            const auto *row = stage.getAsObject();
+
+            if (!row || row->getString("stage") != "ir_serialization") {
+                continue;
+            }
+
+            const auto start = row->getInteger("start_unix_ns").value_or(0);
+            const auto end = row->getInteger("end_unix_ns").value_or(0);
+
+            if (serialized || start <= 0 || end < start || times[0] > start || times[1] < end ||
+                times[2] < times[1]) {
+                throw std::runtime_error("owner releases crossed the serialization boundary");
+            }
+
+            serialized = true;
+        }
+
+        if (!serialized) {
+            throw std::runtime_error("owner releases lack a serialization boundary");
+        }
+    }
+
+    void checkReleaseProfile(llvm::StringRef diagnostic, const llvm::json::Object &profile,
+                             bool success) {
+        llvm::SmallVector<llvm::StringRef> lines;
+        diagnostic.trim().split(lines, '\n');
+        bool found = false;
+
+        for (const auto line : lines) {
+            auto parsed = llvm::json::parse(line);
+
+            if (!parsed) {
+                throw std::runtime_error(llvm::toString(parsed.takeError()));
+            }
+
+            const auto *object = parsed->getAsObject();
+
+            if (!object || object->getString("schema") != "forge.compilation-lifetimes.v1") {
+                continue;
+            }
+
+            const auto *releases = object->getArray("releases");
+            const auto pid = object->getInteger("pid").value_or(0);
+
+            if (found || !success || !releases || releases->size() != 3 || pid <= 0 ||
+                pid != profile.getInteger("pid").value_or(0) ||
+                object->getBoolean("success") != true) {
+                throw std::runtime_error("incorrect completed owner-release observations");
+            }
+
+            found = true;
+            checkReleaseObservations(*releases, profile);
+        }
+
+        if (found != success) {
+            throw std::runtime_error("owner release evidence does not match completed emission");
+        }
+    }
+
     void checkProfile(llvm::StringRef diagnostic, bool success, size_t irBytes,
                       bool recoveryStarted = true) {
         // The executor emits the profile after handled diagnostics. Its outer CLI caller
         // may subsequently append usage text when the executor rethrows an exception.
+        const auto allDiagnostics = diagnostic;
         diagnostic = diagnostic.trim();
         const auto newline = diagnostic.rfind('\n');
 
@@ -88,6 +178,8 @@ namespace {
         if (sawRecovery != recoveryStarted || sawSerialization != success) {
             throw std::runtime_error("profile contains incorrect stage boundaries");
         }
+
+        checkReleaseProfile(allDiagnostics, *object, success);
     }
 } // namespace
 

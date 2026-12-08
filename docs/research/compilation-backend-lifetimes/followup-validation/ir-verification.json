@@ -1,0 +1,506 @@
+{
+  "ir_comparison_sha256": "a0333fe2c9713d47b3ea792c5c3f6e721147ebbe68a2eea17603269a5d3c0f11",
+  "limitations": [
+    "The original IR producer retained no independent observer PID, process interval, wait4 or CPU receipt. Profile/lifetime PID and internal stage ordering are checked without inventing those fields.",
+    "Driver/tool executables were not retained; source/build/tool declarations inherit the validated object capture's scope. No unretained executable was rehashed by this offline replay.",
+    "The retained IR capture script is bound by its reviewed bytes; it was not part of the measured compiler Git tree.",
+    "Exact textual IR/count equality does not execute or independently establish guest semantics."
+  ],
+  "native_guest_qualification": false,
+  "object_capture_validated_cells": 60,
+  "pairs": [
+    {
+      "identical_counts": true,
+      "identical_ir": true,
+      "input_sha256": "e1291ecf6137098a7b1e7999a81720cf6ff3493e86b4589533284a1c4de97616",
+      "runs": [
+        {
+          "counts": {
+            "call_graph_edges": 0,
+            "callback_target_edges": 0,
+            "catalogue_functions": 1,
+            "executable_section_bytes": 2504,
+            "final_executable_bytes": null,
+            "final_executable_text_bytes": null,
+            "llvm_instructions": 19154,
+            "native_object_bytes": null,
+            "native_object_text_bytes": null,
+            "optimized_bitcode_bytes": null,
+            "recovered_basic_blocks": 1,
+            "recovered_code_bytes": 2504,
+            "recovered_functions": 1,
+            "recovered_instructions": 1000,
+            "serialized_ir_bytes": 727586
+          },
+          "ir_bytes": 727586,
+          "ir_sha256": "892c07a4a4c9c02a44c605c425441b8a133bfe7348c657b61b514573dca1a6d4",
+          "lifetimes": {
+            "complete": false,
+            "limitations": [],
+            "owners_complete": false,
+            "record": null
+          },
+          "role": "baseline"
+        },
+        {
+          "counts": {
+            "call_graph_edges": 0,
+            "callback_target_edges": 0,
+            "catalogue_functions": 1,
+            "executable_section_bytes": 2504,
+            "final_executable_bytes": null,
+            "final_executable_text_bytes": null,
+            "llvm_instructions": 19154,
+            "native_object_bytes": null,
+            "native_object_text_bytes": null,
+            "optimized_bitcode_bytes": null,
+            "recovered_basic_blocks": 1,
+            "recovered_code_bytes": 2504,
+            "recovered_functions": 1,
+            "recovered_instructions": 1000,
+            "serialized_ir_bytes": 727586
+          },
+          "ir_bytes": 727586,
+          "ir_sha256": "892c07a4a4c9c02a44c605c425441b8a133bfe7348c657b61b514573dca1a6d4",
+          "lifetimes": {
+            "complete": true,
+            "limitations": [
+              "The retained subprocess comparison has no independent observer PID; lifetime PID is bound only to the accompanying compiler profile.",
+              "The retained subprocess comparison has no independent process interval; release times are checked against compiler intervals only.",
+              "Release events report completed owner destruction, not allocator page return. Parent lifetime peak RSS is cumulative and must not be read as a stage-local peak."
+            ],
+            "owners_complete": true,
+            "record": {
+              "pid": 6,
+              "releases": [
+                {
+                  "owner": "analyzed_image",
+                  "parent_lifetime_peak_rss_bytes": 14024704,
+                  "parent_rss_bytes": 11231232,
+                  "released_unix_ns": 1796753538721670151
+                },
+                {
+                  "owner": "llvm_module",
+                  "parent_lifetime_peak_rss_bytes": 14024704,
+                  "parent_rss_bytes": 11976704,
+                  "released_unix_ns": 1796753538727078331
+                },
+                {
+                  "owner": "llvm_context",
+                  "parent_lifetime_peak_rss_bytes": 14024704,
+                  "parent_rss_bytes": 12042240,
+                  "released_unix_ns": 1796753538727104991
+                }
+              ],
+              "schema": "forge.compilation-lifetimes.v1",
+              "success": true
+            }
+          },
+          "role": "candidate"
+        }
+      ],
+      "workload": "large-body-1000"
+    },
+    {
+      "identical_counts": true,
+      "identical_ir": true,
+      "input_sha256": "05d892f6c6d075c897de448bd1ae022066bb5d84c4dd828e251ffc78f3f192c5",
+      "runs": [
+        {
+          "counts": {
+            "call_graph_edges": 175,
+            "callback_target_edges": 0,
+            "catalogue_functions": 176,
+            "executable_section_bytes": 8627,
+            "final_executable_bytes": null,
+            "final_executable_text_bytes": null,
+            "llvm_instructions": 77322,
+            "native_object_bytes": null,
+            "native_object_text_bytes": null,
+            "optimized_bitcode_bytes": null,
+            "recovered_basic_blocks": 176,
+            "recovered_code_bytes": 8627,
+            "recovered_functions": 176,
+            "recovered_instructions": 2993,
+            "serialized_ir_bytes": 3585703
+          },
+          "ir_bytes": 3585703,
+          "ir_sha256": "8f7553b43cc12cdb1a8ad09e37b1e30c319838565026411f01da77ca1bc8dce8",
+          "lifetimes": {
+            "complete": false,
+            "limitations": [],
+            "owners_complete": false,
+            "record": null
+          },
+          "role": "baseline"
+        },
+        {
+          "counts": {
+            "call_graph_edges": 175,
+            "callback_target_edges": 0,
+            "catalogue_functions": 176,
+            "executable_section_bytes": 8627,
+            "final_executable_bytes": null,
+            "final_executable_text_bytes": null,
+            "llvm_instructions": 77322,
+            "native_object_bytes": null,
+            "native_object_text_bytes": null,
+            "optimized_bitcode_bytes": null,
+            "recovered_basic_blocks": 176,
+            "recovered_code_bytes": 8627,
+            "recovered_functions": 176,
+            "recovered_instructions": 2993,
+            "serialized_ir_bytes": 3585703
+          },
+          "ir_bytes": 3585703,
+          "ir_sha256": "8f7553b43cc12cdb1a8ad09e37b1e30c319838565026411f01da77ca1bc8dce8",
+          "lifetimes": {
+            "complete": true,
+            "limitations": [
+              "The retained subprocess comparison has no independent observer PID; lifetime PID is bound only to the accompanying compiler profile.",
+              "The retained subprocess comparison has no independent process interval; release times are checked against compiler intervals only.",
+              "Release events report completed owner destruction, not allocator page return. Parent lifetime peak RSS is cumulative and must not be read as a stage-local peak."
+            ],
+            "owners_complete": true,
+            "record": {
+              "pid": 8,
+              "releases": [
+                {
+                  "owner": "analyzed_image",
+                  "parent_lifetime_peak_rss_bytes": 22499328,
+                  "parent_rss_bytes": 22622208,
+                  "released_unix_ns": 1796753538844328926
+                },
+                {
+                  "owner": "llvm_module",
+                  "parent_lifetime_peak_rss_bytes": 23048192,
+                  "parent_rss_bytes": 23023616,
+                  "released_unix_ns": 1796753538873533294
+                },
+                {
+                  "owner": "llvm_context",
+                  "parent_lifetime_peak_rss_bytes": 23048192,
+                  "parent_rss_bytes": 22822912,
+                  "released_unix_ns": 1796753538873669605
+                }
+              ],
+              "schema": "forge.compilation-lifetimes.v1",
+              "success": true
+            }
+          },
+          "role": "candidate"
+        }
+      ],
+      "workload": "wide-3000"
+    },
+    {
+      "identical_counts": true,
+      "identical_ir": true,
+      "input_sha256": "2b2c19716890752b8116d518fb06748e3c566047dbc1156f5827a3e17bccba17",
+      "runs": [
+        {
+          "counts": {
+            "call_graph_edges": 946,
+            "callback_target_edges": 0,
+            "catalogue_functions": 44,
+            "executable_section_bytes": 5822,
+            "final_executable_bytes": null,
+            "final_executable_text_bytes": null,
+            "llvm_instructions": 92734,
+            "native_object_bytes": null,
+            "native_object_text_bytes": null,
+            "optimized_bitcode_bytes": null,
+            "recovered_basic_blocks": 44,
+            "recovered_code_bytes": 5822,
+            "recovered_functions": 44,
+            "recovered_instructions": 1252,
+            "serialized_ir_bytes": 5200363
+          },
+          "ir_bytes": 5200363,
+          "ir_sha256": "f2276a738088e242c44180d1671273e5a838a06e82f992380dbf0a4336f39d5e",
+          "lifetimes": {
+            "complete": false,
+            "limitations": [],
+            "owners_complete": false,
+            "record": null
+          },
+          "role": "baseline"
+        },
+        {
+          "counts": {
+            "call_graph_edges": 946,
+            "callback_target_edges": 0,
+            "catalogue_functions": 44,
+            "executable_section_bytes": 5822,
+            "final_executable_bytes": null,
+            "final_executable_text_bytes": null,
+            "llvm_instructions": 92734,
+            "native_object_bytes": null,
+            "native_object_text_bytes": null,
+            "optimized_bitcode_bytes": null,
+            "recovered_basic_blocks": 44,
+            "recovered_code_bytes": 5822,
+            "recovered_functions": 44,
+            "recovered_instructions": 1252,
+            "serialized_ir_bytes": 5200363
+          },
+          "ir_bytes": 5200363,
+          "ir_sha256": "f2276a738088e242c44180d1671273e5a838a06e82f992380dbf0a4336f39d5e",
+          "lifetimes": {
+            "complete": true,
+            "limitations": [
+              "The retained subprocess comparison has no independent observer PID; lifetime PID is bound only to the accompanying compiler profile.",
+              "The retained subprocess comparison has no independent process interval; release times are checked against compiler intervals only.",
+              "Release events report completed owner destruction, not allocator page return. Parent lifetime peak RSS is cumulative and must not be read as a stage-local peak."
+            ],
+            "owners_complete": true,
+            "record": {
+              "pid": 10,
+              "releases": [
+                {
+                  "owner": "analyzed_image",
+                  "parent_lifetime_peak_rss_bytes": 26214400,
+                  "parent_rss_bytes": 26312704,
+                  "released_unix_ns": 1796753539037765892
+                },
+                {
+                  "owner": "llvm_module",
+                  "parent_lifetime_peak_rss_bytes": 26636288,
+                  "parent_rss_bytes": 26746880,
+                  "released_unix_ns": 1796753539075257945
+                },
+                {
+                  "owner": "llvm_context",
+                  "parent_lifetime_peak_rss_bytes": 26636288,
+                  "parent_rss_bytes": 26480640,
+                  "released_unix_ns": 1796753539075411813
+                }
+              ],
+              "schema": "forge.compilation-lifetimes.v1",
+              "success": true
+            }
+          },
+          "role": "candidate"
+        }
+      ],
+      "workload": "dense-1000"
+    },
+    {
+      "identical_counts": true,
+      "identical_ir": true,
+      "input_sha256": "7d16990de9eed3bf49e9ca3d82284a5704d18b59c18894924cd15c8f8d874340",
+      "runs": [
+        {
+          "counts": {
+            "call_graph_edges": 149,
+            "callback_target_edges": 0,
+            "catalogue_functions": 150,
+            "executable_section_bytes": 8537,
+            "final_executable_bytes": null,
+            "final_executable_text_bytes": null,
+            "llvm_instructions": 71680,
+            "native_object_bytes": null,
+            "native_object_text_bytes": null,
+            "optimized_bitcode_bytes": null,
+            "recovered_basic_blocks": 150,
+            "recovered_code_bytes": 8537,
+            "recovered_functions": 150,
+            "recovered_instructions": 2847,
+            "serialized_ir_bytes": 3220490
+          },
+          "ir_bytes": 3220490,
+          "ir_sha256": "b95b2742c2531634600f1938ead6d6bc7caa3a89c030df401bf3674bc6632e4b",
+          "lifetimes": {
+            "complete": false,
+            "limitations": [],
+            "owners_complete": false,
+            "record": null
+          },
+          "role": "baseline"
+        },
+        {
+          "counts": {
+            "call_graph_edges": 149,
+            "callback_target_edges": 0,
+            "catalogue_functions": 150,
+            "executable_section_bytes": 8537,
+            "final_executable_bytes": null,
+            "final_executable_text_bytes": null,
+            "llvm_instructions": 71680,
+            "native_object_bytes": null,
+            "native_object_text_bytes": null,
+            "optimized_bitcode_bytes": null,
+            "recovered_basic_blocks": 150,
+            "recovered_code_bytes": 8537,
+            "recovered_functions": 150,
+            "recovered_instructions": 2847,
+            "serialized_ir_bytes": 3220490
+          },
+          "ir_bytes": 3220490,
+          "ir_sha256": "b95b2742c2531634600f1938ead6d6bc7caa3a89c030df401bf3674bc6632e4b",
+          "lifetimes": {
+            "complete": true,
+            "limitations": [
+              "The retained subprocess comparison has no independent observer PID; lifetime PID is bound only to the accompanying compiler profile.",
+              "The retained subprocess comparison has no independent process interval; release times are checked against compiler intervals only.",
+              "Release events report completed owner destruction, not allocator page return. Parent lifetime peak RSS is cumulative and must not be read as a stage-local peak."
+            ],
+            "owners_complete": true,
+            "record": {
+              "pid": 12,
+              "releases": [
+                {
+                  "owner": "analyzed_image",
+                  "parent_lifetime_peak_rss_bytes": 21757952,
+                  "parent_rss_bytes": 21798912,
+                  "released_unix_ns": 1796753539177791224
+                },
+                {
+                  "owner": "llvm_module",
+                  "parent_lifetime_peak_rss_bytes": 22179840,
+                  "parent_rss_bytes": 22228992,
+                  "released_unix_ns": 1796753539205497187
+                },
+                {
+                  "owner": "llvm_context",
+                  "parent_lifetime_peak_rss_bytes": 22179840,
+                  "parent_rss_bytes": 22159360,
+                  "released_unix_ns": 1796753539205607080
+                }
+              ],
+              "schema": "forge.compilation-lifetimes.v1",
+              "success": true
+            }
+          },
+          "role": "candidate"
+        }
+      ],
+      "workload": "deep-3000"
+    },
+    {
+      "identical_counts": true,
+      "identical_ir": true,
+      "input_sha256": "b1cbcc629098bee9317118e2d865a71bd841834ca997db07c87b037130947a2a",
+      "runs": [
+        {
+          "counts": {
+            "call_graph_edges": 0,
+            "callback_target_edges": 0,
+            "catalogue_functions": 1,
+            "executable_section_bytes": 25004,
+            "final_executable_bytes": null,
+            "final_executable_text_bytes": null,
+            "llvm_instructions": 190154,
+            "native_object_bytes": null,
+            "native_object_text_bytes": null,
+            "optimized_bitcode_bytes": null,
+            "recovered_basic_blocks": 1,
+            "recovered_code_bytes": 25004,
+            "recovered_functions": 1,
+            "recovered_instructions": 10000,
+            "serialized_ir_bytes": 7500166
+          },
+          "ir_bytes": 7500166,
+          "ir_sha256": "2f89d5ed8180275c3dca005164ef194915dae32a01d7004524721b02fa8f7a04",
+          "lifetimes": {
+            "complete": false,
+            "limitations": [],
+            "owners_complete": false,
+            "record": null
+          },
+          "role": "baseline"
+        },
+        {
+          "counts": {
+            "call_graph_edges": 0,
+            "callback_target_edges": 0,
+            "catalogue_functions": 1,
+            "executable_section_bytes": 25004,
+            "final_executable_bytes": null,
+            "final_executable_text_bytes": null,
+            "llvm_instructions": 190154,
+            "native_object_bytes": null,
+            "native_object_text_bytes": null,
+            "optimized_bitcode_bytes": null,
+            "recovered_basic_blocks": 1,
+            "recovered_code_bytes": 25004,
+            "recovered_functions": 1,
+            "recovered_instructions": 10000,
+            "serialized_ir_bytes": 7500166
+          },
+          "ir_bytes": 7500166,
+          "ir_sha256": "2f89d5ed8180275c3dca005164ef194915dae32a01d7004524721b02fa8f7a04",
+          "lifetimes": {
+            "complete": true,
+            "limitations": [
+              "The retained subprocess comparison has no independent observer PID; lifetime PID is bound only to the accompanying compiler profile.",
+              "The retained subprocess comparison has no independent process interval; release times are checked against compiler intervals only.",
+              "Release events report completed owner destruction, not allocator page return. Parent lifetime peak RSS is cumulative and must not be read as a stage-local peak."
+            ],
+            "owners_complete": true,
+            "record": {
+              "pid": 14,
+              "releases": [
+                {
+                  "owner": "analyzed_image",
+                  "parent_lifetime_peak_rss_bytes": 46440448,
+                  "parent_rss_bytes": 39239680,
+                  "released_unix_ns": 1796753539461421698
+                },
+                {
+                  "owner": "llvm_module",
+                  "parent_lifetime_peak_rss_bytes": 46440448,
+                  "parent_rss_bytes": 43847680,
+                  "released_unix_ns": 1796753539535717494
+                },
+                {
+                  "owner": "llvm_context",
+                  "parent_lifetime_peak_rss_bytes": 46440448,
+                  "parent_rss_bytes": 43847680,
+                  "released_unix_ns": 1796753539535789691
+                }
+              ],
+              "schema": "forge.compilation-lifetimes.v1",
+              "success": true
+            }
+          },
+          "role": "candidate"
+        }
+      ],
+      "workload": "large-body-10000"
+    }
+  ],
+  "resource_measurement": false,
+  "schema": "forge.backend-lifetimes-ir-verification.v1",
+  "source_revisions": {
+    "baseline": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+    "candidate": "22702b812bb3fee7601e657c45c53b39d4786cc5"
+  },
+  "status": "passed",
+  "validated_invocations": 10,
+  "validation": {
+    "committed_dependency_sha256": {
+      "docs/research/compilation-backend-lifetimes/capture_contract.py": "9620b9cf6df48fb20ac60751ec9e2341160a46ea5c4844ff54f2f11b385e9c8d",
+      "docs/research/compilation-backend-lifetimes/followup-validation/verify_ir.py": "7414aa61d03de12bd2ebed5d4c1e31f6f46be734f0fae489735c9499f6aebd39",
+      "docs/research/compilation-backend-lifetimes/replay.py": "ee2597c8849a59e63d3e6629aab5d33390e89294004bd58c843488d2e893cc67",
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+      "tests/benchmarks/compilation/contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+      "tests/benchmarks/compilation/validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+      "tests/benchmarks/compilation/validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+      "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+    },
+    "dependencies_match_revision": true,
+    "dependency_sha256": {
+      "docs/research/compilation-backend-lifetimes/capture_contract.py": "9620b9cf6df48fb20ac60751ec9e2341160a46ea5c4844ff54f2f11b385e9c8d",
+      "docs/research/compilation-backend-lifetimes/followup-validation/verify_ir.py": "7414aa61d03de12bd2ebed5d4c1e31f6f46be734f0fae489735c9499f6aebd39",
+      "docs/research/compilation-backend-lifetimes/replay.py": "ee2597c8849a59e63d3e6629aab5d33390e89294004bd58c843488d2e893cc67",
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+      "tests/benchmarks/compilation/contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+      "tests/benchmarks/compilation/validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+      "tests/benchmarks/compilation/validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+      "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+    },
+    "revision": "ff12dd362735be6103924b4bde3432d5317d94a3",
+    "uncommitted_dependencies": []
+  }
+}

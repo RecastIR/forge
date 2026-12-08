@@ -1,0 +1,1832 @@
+{
+  "comparisons": [
+    {
+      "identical_objects_and_counts": true,
+      "optimization": "O0",
+      "paired_candidate_minus_baseline": {
+        "object_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "parent_backend_start_rss_bytes": {
+          "available": 3,
+          "max": 286720,
+          "median": -12288,
+          "min": -163840,
+          "requested": 3
+        },
+        "parent_lifetime_high_water_rss_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "sampled_group_peak_rss_bytes": {
+          "available": 3,
+          "max": 1273856,
+          "median": 253952,
+          "min": -557056,
+          "requested": 3
+        },
+        "sampler_wall_seconds": {
+          "available": 3,
+          "max": 0.0014344930004881462,
+          "median": 2.2064999939175323e-05,
+          "min": -0.0002510719987185439,
+          "requested": 3
+        },
+        "temporary_allocated_peak_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "temporary_logical_peak_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "wall_seconds": {
+          "available": 3,
+          "max": 0.02037997799925506,
+          "median": 0.020179691000521416,
+          "min": 0.019856392000292544,
+          "requested": 3
+        }
+      },
+      "roles": {
+        "baseline": {
+          "object_bytes": {
+            "available": 3,
+            "max": 22944,
+            "median": 22944,
+            "min": 22944,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 12148736,
+            "median": 12075008,
+            "min": 11927552,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 16994304,
+            "median": 16994304,
+            "min": 16994304,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 58580992,
+            "median": 57708544,
+            "min": 57671680,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.004654767999454634,
+            "median": 0.0033427720027248142,
+            "min": 0.0032327610006177565,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 729088,
+            "median": 729088,
+            "min": 729088,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 727586,
+            "median": 727586,
+            "min": 727586,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 0.10200838800119527,
+            "median": 0.0817376979994151,
+            "min": 0.08159283799977857,
+            "requested": 3
+          }
+        },
+        "candidate": {
+          "object_bytes": {
+            "available": 3,
+            "max": 22944,
+            "median": 22944,
+            "min": 22944,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 12214272,
+            "median": 12062720,
+            "min": 11984896,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 16994304,
+            "median": 16994304,
+            "min": 16994304,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 58982400,
+            "median": 58834944,
+            "min": 57114624,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.004667254001105903,
+            "median": 0.00440369600073609,
+            "min": 0.0033648370026639896,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 729088,
+            "median": 729088,
+            "min": 729088,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 727586,
+            "median": 727586,
+            "min": 727586,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 0.12218807900171669,
+            "median": 0.10197281599903363,
+            "min": 0.10159408999970765,
+            "requested": 3
+          }
+        }
+      },
+      "workload": "large-body-1000"
+    },
+    {
+      "identical_objects_and_counts": true,
+      "optimization": "O2",
+      "paired_candidate_minus_baseline": {
+        "object_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "parent_backend_start_rss_bytes": {
+          "available": 3,
+          "max": 335872,
+          "median": 270336,
+          "min": -81920,
+          "requested": 3
+        },
+        "parent_lifetime_high_water_rss_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "sampled_group_peak_rss_bytes": {
+          "available": 3,
+          "max": 1064960,
+          "median": 249856,
+          "min": -73728,
+          "requested": 3
+        },
+        "sampler_wall_seconds": {
+          "available": 3,
+          "max": 0.0001329669976257719,
+          "median": -0.00034657400283322204,
+          "min": -0.006796278998081107,
+          "requested": 3
+        },
+        "temporary_allocated_peak_bytes": {
+          "available": 3,
+          "max": 8192,
+          "median": 8192,
+          "min": 0,
+          "requested": 3
+        },
+        "temporary_logical_peak_bytes": {
+          "available": 3,
+          "max": 7160,
+          "median": 7160,
+          "min": 0,
+          "requested": 3
+        },
+        "wall_seconds": {
+          "available": 3,
+          "max": 7.809000089764595e-05,
+          "median": -0.0003068750011152588,
+          "min": -0.040441172999635455,
+          "requested": 3
+        }
+      },
+      "roles": {
+        "baseline": {
+          "object_bytes": {
+            "available": 3,
+            "max": 7160,
+            "median": 7160,
+            "min": 7160,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 12079104,
+            "median": 11882496,
+            "min": 11706368,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 16994304,
+            "median": 16994304,
+            "min": 16994304,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 58466304,
+            "median": 55758848,
+            "min": 54931456,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.012653228000999661,
+            "median": 0.006307816001935862,
+            "min": 0.005792193003799184,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 741376,
+            "median": 741376,
+            "min": 741376,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 736386,
+            "median": 736386,
+            "min": 736386,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 0.18290938199970697,
+            "median": 0.14219689300080063,
+            "min": 0.14204281399906904,
+            "requested": 3
+          }
+        },
+        "candidate": {
+          "object_bytes": {
+            "available": 3,
+            "max": 7160,
+            "median": 7160,
+            "min": 7160,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 12218368,
+            "median": 11997184,
+            "min": 11976704,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 16994304,
+            "median": 16994304,
+            "min": 16994304,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 58716160,
+            "median": 55996416,
+            "min": 55685120,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.00596124199910264,
+            "median": 0.005925160001424956,
+            "min": 0.0058569490029185545,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 749568,
+            "median": 749568,
+            "min": 741376,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 743546,
+            "median": 743546,
+            "min": 736386,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 0.1424682090000715,
+            "median": 0.14212090399996669,
+            "min": 0.14189001799968537,
+            "requested": 3
+          }
+        }
+      },
+      "workload": "large-body-1000"
+    },
+    {
+      "identical_objects_and_counts": true,
+      "optimization": "O0",
+      "paired_candidate_minus_baseline": {
+        "object_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "parent_backend_start_rss_bytes": {
+          "available": 3,
+          "max": 143360,
+          "median": 143360,
+          "min": 45056,
+          "requested": 3
+        },
+        "parent_lifetime_high_water_rss_bytes": {
+          "available": 3,
+          "max": 360448,
+          "median": 352256,
+          "min": 114688,
+          "requested": 3
+        },
+        "sampled_group_peak_rss_bytes": {
+          "available": 3,
+          "max": 851968,
+          "median": -458752,
+          "min": -1884160,
+          "requested": 3
+        },
+        "sampler_wall_seconds": {
+          "available": 3,
+          "max": 0.04870617099550145,
+          "median": 0.03342094499566883,
+          "min": 0.0018962380017910618,
+          "requested": 3
+        },
+        "temporary_allocated_peak_bytes": {
+          "available": 3,
+          "max": 393216,
+          "median": 4096,
+          "min": 0,
+          "requested": 3
+        },
+        "temporary_logical_peak_bytes": {
+          "available": 3,
+          "max": 391416,
+          "median": 2296,
+          "min": 0,
+          "requested": 3
+        },
+        "wall_seconds": {
+          "available": 3,
+          "max": 0.2243015040003229,
+          "median": 0.16866154299896152,
+          "min": -0.020019699002659763,
+          "requested": 3
+        }
+      },
+      "roles": {
+        "baseline": {
+          "object_bytes": {
+            "available": 3,
+            "max": 391416,
+            "median": 391416,
+            "min": 391416,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 22978560,
+            "median": 22777856,
+            "min": 22773760,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 23146496,
+            "median": 22982656,
+            "min": 22978560,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 92143616,
+            "median": 91123712,
+            "min": 90824704,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.020184685999993235,
+            "median": 0.01822387200445519,
+            "min": 0.01717474999895785,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 3981312,
+            "median": 3977216,
+            "min": 3588096,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 3977119,
+            "median": 3974823,
+            "min": 3585703,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 0.48497091500030365,
+            "median": 0.46429770400027337,
+            "min": 0.46377996600131155,
+            "requested": 3
+          }
+        },
+        "candidate": {
+          "object_bytes": {
+            "available": 3,
+            "max": 391416,
+            "median": 391416,
+            "min": 391416,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 23023616,
+            "median": 22921216,
+            "min": 22917120,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 23339008,
+            "median": 23334912,
+            "min": 23261184,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 91975680,
+            "median": 90365952,
+            "min": 90259456,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.06693004299995664,
+            "median": 0.05360563099566207,
+            "min": 0.019070988000748912,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 3981312,
+            "median": 3981312,
+            "min": 3981312,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 3977119,
+            "median": 3977119,
+            "min": 3977119,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 0.7092724190006265,
+            "median": 0.6329592469992349,
+            "min": 0.4437602669986518,
+            "requested": 3
+          }
+        }
+      },
+      "workload": "wide-3000"
+    },
+    {
+      "identical_objects_and_counts": true,
+      "optimization": "O2",
+      "paired_candidate_minus_baseline": {
+        "object_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "parent_backend_start_rss_bytes": {
+          "available": 3,
+          "max": 532480,
+          "median": 192512,
+          "min": -315392,
+          "requested": 3
+        },
+        "parent_lifetime_high_water_rss_bytes": {
+          "available": 3,
+          "max": 393216,
+          "median": 204800,
+          "min": -237568,
+          "requested": 3
+        },
+        "sampled_group_peak_rss_bytes": {
+          "available": 3,
+          "max": 1396736,
+          "median": -212992,
+          "min": -401408,
+          "requested": 3
+        },
+        "sampler_wall_seconds": {
+          "available": 3,
+          "max": 0.18211899399648246,
+          "median": -0.11143489600181056,
+          "min": -0.25265310798386054,
+          "requested": 3
+        },
+        "temporary_allocated_peak_bytes": {
+          "available": 3,
+          "max": 94208,
+          "median": -94208,
+          "min": -94208,
+          "requested": 3
+        },
+        "temporary_logical_peak_bytes": {
+          "available": 3,
+          "max": 91512,
+          "median": -91512,
+          "min": -91512,
+          "requested": 3
+        },
+        "wall_seconds": {
+          "available": 3,
+          "max": 0.5605568820010376,
+          "median": 0.17793489599898749,
+          "min": -0.34329785400041146,
+          "requested": 3
+        }
+      },
+      "roles": {
+        "baseline": {
+          "object_bytes": {
+            "available": 3,
+            "max": 91512,
+            "median": 91512,
+            "min": 91512,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 23310336,
+            "median": 22777856,
+            "min": 22773760,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 23453696,
+            "median": 23048192,
+            "min": 22982656,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 87142400,
+            "median": 86810624,
+            "min": 86749184,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.5134968609909265,
+            "median": 0.40727063099438965,
+            "min": 0.21374101899345987,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 3829760,
+            "median": 3829760,
+            "min": 3735552,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 3822415,
+            "median": 3822415,
+            "min": 3730903,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 4.545540852999693,
+            "median": 4.0943103800000245,
+            "min": 3.5064690269991843,
+            "requested": 3
+          }
+        },
+        "candidate": {
+          "object_bytes": {
+            "available": 3,
+            "max": 91512,
+            "median": 91512,
+            "min": 91512,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 23306240,
+            "median": 22994944,
+            "min": 22970368,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 23441408,
+            "median": 23216128,
+            "min": 23187456,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 88145920,
+            "median": 86929408,
+            "min": 86409216,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.39586001298994233,
+            "median": 0.2958357349925791,
+            "min": 0.26084375300706597,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 3829760,
+            "median": 3735552,
+            "min": 3735552,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 3822415,
+            "median": 3730903,
+            "min": 3730903,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 4.272245275999012,
+            "median": 4.2022429989992816,
+            "min": 4.067025909000222,
+            "requested": 3
+          }
+        }
+      },
+      "workload": "wide-3000"
+    },
+    {
+      "identical_objects_and_counts": true,
+      "optimization": "O0",
+      "paired_candidate_minus_baseline": {
+        "object_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "parent_backend_start_rss_bytes": {
+          "available": 3,
+          "max": 512000,
+          "median": -57344,
+          "min": -204800,
+          "requested": 3
+        },
+        "parent_lifetime_high_water_rss_bytes": {
+          "available": 3,
+          "max": 446464,
+          "median": 126976,
+          "min": -135168,
+          "requested": 3
+        },
+        "sampled_group_peak_rss_bytes": {
+          "available": 3,
+          "max": 651264,
+          "median": 520192,
+          "min": 81920,
+          "requested": 3
+        },
+        "sampler_wall_seconds": {
+          "available": 3,
+          "max": 0.0029485870018106652,
+          "median": -0.06958284200482012,
+          "min": -0.11773301499306399,
+          "requested": 3
+        },
+        "temporary_allocated_peak_bytes": {
+          "available": 3,
+          "max": 753664,
+          "median": 0,
+          "min": -692224,
+          "requested": 3
+        },
+        "temporary_logical_peak_bytes": {
+          "available": 3,
+          "max": 749840,
+          "median": 0,
+          "min": -688400,
+          "requested": 3
+        },
+        "wall_seconds": {
+          "available": 3,
+          "max": 0.040225921002274845,
+          "median": -0.10127460600051563,
+          "min": -0.1832813500004704,
+          "requested": 3
+        }
+      },
+      "roles": {
+        "baseline": {
+          "object_bytes": {
+            "available": 3,
+            "max": 749840,
+            "median": 749840,
+            "min": 749840,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 26677248,
+            "median": 26546176,
+            "min": 26341376,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 26632192,
+            "median": 26566656,
+            "min": 26427392,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 87826432,
+            "median": 87154688,
+            "min": 87040000,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.1415230469992821,
+            "median": 0.10997833900546539,
+            "min": 0.021299599999110796,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 5955584,
+            "median": 5201920,
+            "min": 5201920,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 5950203,
+            "median": 5200363,
+            "min": 5200363,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 0.8776364389996161,
+            "median": 0.808105998999963,
+            "min": 0.5443185819985956,
+            "requested": 3
+          }
+        },
+        "candidate": {
+          "object_bytes": {
+            "available": 3,
+            "max": 749840,
+            "median": 749840,
+            "min": 749840,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 26853376,
+            "median": 26619904,
+            "min": 26341376,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 26873856,
+            "median": 26759168,
+            "min": 26431488,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 87908352,
+            "median": 87691264,
+            "min": 87674880,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.040395497000645264,
+            "median": 0.02424818700092146,
+            "min": 0.023790032006218098,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 5955584,
+            "median": 5263360,
+            "min": 5201920,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 5950203,
+            "median": 5261803,
+            "min": 5200363,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 0.7763618329991004,
+            "median": 0.6248246489994926,
+            "min": 0.5845445030008705,
+            "requested": 3
+          }
+        }
+      },
+      "workload": "dense-1000"
+    },
+    {
+      "identical_objects_and_counts": true,
+      "optimization": "O2",
+      "paired_candidate_minus_baseline": {
+        "object_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "parent_backend_start_rss_bytes": {
+          "available": 3,
+          "max": 294912,
+          "median": 32768,
+          "min": -286720,
+          "requested": 3
+        },
+        "parent_lifetime_high_water_rss_bytes": {
+          "available": 3,
+          "max": 155648,
+          "median": 151552,
+          "min": -151552,
+          "requested": 3
+        },
+        "sampled_group_peak_rss_bytes": {
+          "available": 3,
+          "max": 802816,
+          "median": 356352,
+          "min": -450560,
+          "requested": 3
+        },
+        "sampler_wall_seconds": {
+          "available": 3,
+          "max": 0.13255247800043435,
+          "median": -0.01494983199518174,
+          "min": -0.03653685000972473,
+          "requested": 3
+        },
+        "temporary_allocated_peak_bytes": {
+          "available": 3,
+          "max": 163840,
+          "median": 0,
+          "min": -8192,
+          "requested": 3
+        },
+        "temporary_logical_peak_bytes": {
+          "available": 3,
+          "max": 160800,
+          "median": 0,
+          "min": -8192,
+          "requested": 3
+        },
+        "wall_seconds": {
+          "available": 3,
+          "max": 0.2771829040011653,
+          "median": -0.11433870400105661,
+          "min": -0.9180788159992517,
+          "requested": 3
+        }
+      },
+      "roles": {
+        "baseline": {
+          "object_bytes": {
+            "available": 3,
+            "max": 160800,
+            "median": 160800,
+            "min": 160800,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 26742784,
+            "median": 26591232,
+            "min": 26546176,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 26763264,
+            "median": 26611712,
+            "min": 26566656,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 111325184,
+            "median": 110690304,
+            "min": 109871104,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.40570524400936847,
+            "median": 0.40331299801619025,
+            "min": 0.27933237000979716,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 5632000,
+            "median": 5627904,
+            "min": 5468160,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 5626331,
+            "median": 5625275,
+            "min": 5465531,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 6.10182623899891,
+            "median": 5.036036550998688,
+            "min": 4.624571094000203,
+            "requested": 3
+          }
+        },
+        "candidate": {
+          "object_bytes": {
+            "available": 3,
+            "max": 160800,
+            "median": 160800,
+            "min": 160800,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 26841088,
+            "median": 26624000,
+            "min": 26456064,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 26763264,
+            "median": 26722304,
+            "min": 26611712,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 111681536,
+            "median": 110673920,
+            "min": 110239744,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.5358654760166246,
+            "median": 0.39075541201418673,
+            "min": 0.24279552000007243,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 5632000,
+            "median": 5632000,
+            "min": 5619712,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 5626331,
+            "median": 5626331,
+            "min": 5617083,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 5.313219454999853,
+            "median": 5.183747422999659,
+            "min": 4.510232389999146,
+            "requested": 3
+          }
+        }
+      },
+      "workload": "dense-1000"
+    },
+    {
+      "identical_objects_and_counts": true,
+      "optimization": "O0",
+      "paired_candidate_minus_baseline": {
+        "object_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "parent_backend_start_rss_bytes": {
+          "available": 3,
+          "max": 684032,
+          "median": 294912,
+          "min": -282624,
+          "requested": 3
+        },
+        "parent_lifetime_high_water_rss_bytes": {
+          "available": 3,
+          "max": 393216,
+          "median": 204800,
+          "min": -77824,
+          "requested": 3
+        },
+        "sampled_group_peak_rss_bytes": {
+          "available": 3,
+          "max": 1208320,
+          "median": 442368,
+          "min": -753664,
+          "requested": 3
+        },
+        "sampler_wall_seconds": {
+          "available": 3,
+          "max": 0.028128172994911438,
+          "median": 0.0017136879941972438,
+          "min": -0.0005236060005699983,
+          "requested": 3
+        },
+        "temporary_allocated_peak_bytes": {
+          "available": 3,
+          "max": 339968,
+          "median": 0,
+          "min": -339968,
+          "requested": 3
+        },
+        "temporary_logical_peak_bytes": {
+          "available": 3,
+          "max": 338696,
+          "median": 0,
+          "min": -338696,
+          "requested": 3
+        },
+        "wall_seconds": {
+          "available": 3,
+          "max": 0.1255935649987805,
+          "median": 0.07859619299961196,
+          "min": 0.03981580199979362,
+          "requested": 3
+        }
+      },
+      "roles": {
+        "baseline": {
+          "object_bytes": {
+            "available": 3,
+            "max": 338696,
+            "median": 338696,
+            "min": 338696,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 22474752,
+            "median": 22073344,
+            "min": 21925888,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 27500544,
+            "median": 27394048,
+            "min": 24244224,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 75415552,
+            "median": 74240000,
+            "min": 74088448,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.014522303999910946,
+            "median": 0.013570631999755278,
+            "min": 0.013255868001579074,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 3563520,
+            "median": 3563520,
+            "min": 3223552,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 3559186,
+            "median": 3559186,
+            "min": 3220490,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 0.38404187800006184,
+            "median": 0.34437045699996816,
+            "min": 0.34359903800032043,
+            "requested": 3
+          }
+        },
+        "candidate": {
+          "object_bytes": {
+            "available": 3,
+            "max": 338696,
+            "median": 338696,
+            "min": 338696,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 22609920,
+            "median": 22368256,
+            "min": 22192128,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 27705344,
+            "median": 27316224,
+            "min": 24637440,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 75296768,
+            "median": 74682368,
+            "min": 74661888,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.041698804994666716,
+            "median": 0.014969555995776318,
+            "min": 0.013998697999340948,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 3563520,
+            "median": 3563520,
+            "min": 3223552,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 3559186,
+            "median": 3559186,
+            "min": 3220490,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 0.5096354429988423,
+            "median": 0.4229666499995801,
+            "min": 0.38341484000011405,
+            "requested": 3
+          }
+        }
+      },
+      "workload": "deep-3000"
+    },
+    {
+      "identical_objects_and_counts": true,
+      "optimization": "O2",
+      "paired_candidate_minus_baseline": {
+        "object_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "parent_backend_start_rss_bytes": {
+          "available": 3,
+          "max": -32768,
+          "median": -208896,
+          "min": -307200,
+          "requested": 3
+        },
+        "parent_lifetime_high_water_rss_bytes": {
+          "available": 3,
+          "max": 667648,
+          "median": 520192,
+          "min": -700416,
+          "requested": 3
+        },
+        "sampled_group_peak_rss_bytes": {
+          "available": 3,
+          "max": 1036288,
+          "median": 557056,
+          "min": -1290240,
+          "requested": 3
+        },
+        "sampler_wall_seconds": {
+          "available": 3,
+          "max": 0.16058944201540726,
+          "median": 0.011086568007158348,
+          "min": -0.18659539600412245,
+          "requested": 3
+        },
+        "temporary_allocated_peak_bytes": {
+          "available": 3,
+          "max": 86016,
+          "median": 0,
+          "min": -86016,
+          "requested": 3
+        },
+        "temporary_logical_peak_bytes": {
+          "available": 3,
+          "max": 82720,
+          "median": 0,
+          "min": -82720,
+          "requested": 3
+        },
+        "wall_seconds": {
+          "available": 3,
+          "max": 0.49748438699862163,
+          "median": 0.08130406700001913,
+          "min": -0.42921767400002864,
+          "requested": 3
+        }
+      },
+      "roles": {
+        "baseline": {
+          "object_bytes": {
+            "available": 3,
+            "max": 82720,
+            "median": 82720,
+            "min": 82720,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 22482944,
+            "median": 22351872,
+            "min": 22278144,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 27766784,
+            "median": 26648576,
+            "min": 24637440,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 87228416,
+            "median": 86106112,
+            "min": 86032384,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.4301108620056766,
+            "median": 0.32309686099506507,
+            "min": 0.28346817399869906,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 3461120,
+            "median": 3375104,
+            "min": 3375104,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 3453530,
+            "median": 3370810,
+            "min": 3370810,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 6.099124506001317,
+            "median": 5.9877642360006575,
+            "min": 5.946735184001227,
+            "requested": 3
+          }
+        },
+        "candidate": {
+          "object_bytes": {
+            "available": 3,
+            "max": 82720,
+            "median": 82720,
+            "min": 82720,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 22245376,
+            "median": 22175744,
+            "min": 22142976,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 28434432,
+            "median": 25948160,
+            "min": 25157632,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 87068672,
+            "median": 86663168,
+            "min": 85938176,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.4440576160141063,
+            "median": 0.3341834290022234,
+            "min": 0.24351546600155416,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 3461120,
+            "median": 3375104,
+            "min": 3375104,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 3453530,
+            "median": 3370810,
+            "min": 3370810,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 6.596608892999939,
+            "median": 6.069068303000677,
+            "min": 5.517517510001198,
+            "requested": 3
+          }
+        }
+      },
+      "workload": "deep-3000"
+    },
+    {
+      "identical_objects_and_counts": true,
+      "optimization": "O0",
+      "paired_candidate_minus_baseline": {
+        "object_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "parent_backend_start_rss_bytes": {
+          "available": 3,
+          "max": 61440,
+          "median": -45056,
+          "min": -122880,
+          "requested": 3
+        },
+        "parent_lifetime_high_water_rss_bytes": {
+          "available": 3,
+          "max": 49152,
+          "median": -57344,
+          "min": -110592,
+          "requested": 3
+        },
+        "sampled_group_peak_rss_bytes": {
+          "available": 3,
+          "max": 225280,
+          "median": -876544,
+          "min": -1839104,
+          "requested": 3
+        },
+        "sampler_wall_seconds": {
+          "available": 3,
+          "max": -0.04695763403105957,
+          "median": -0.05325071799052239,
+          "min": -0.2549212859939871,
+          "requested": 3
+        },
+        "temporary_allocated_peak_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "temporary_logical_peak_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "wall_seconds": {
+          "available": 3,
+          "max": 0.4878314599991427,
+          "median": -0.7093137430019851,
+          "min": -0.9024855549996573,
+          "requested": 3
+        }
+      },
+      "roles": {
+        "baseline": {
+          "object_bytes": {
+            "available": 3,
+            "max": 184944,
+            "median": 184944,
+            "min": 184944,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 43991040,
+            "median": 43966464,
+            "min": 43913216,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 46419968,
+            "median": 46395392,
+            "min": 46260224,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 161587200,
+            "median": 160407552,
+            "min": 159625216,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.6001697270185105,
+            "median": 0.3714210379985161,
+            "min": 0.3025878920161631,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 7692288,
+            "median": 7692288,
+            "min": 7692288,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 7685110,
+            "median": 7685110,
+            "min": 7685110,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 6.512313825000092,
+            "median": 6.253424484000789,
+            "min": 5.505804856000395,
+            "requested": 3
+          }
+        },
+        "candidate": {
+          "object_bytes": {
+            "available": 3,
+            "max": 184944,
+            "median": 184944,
+            "min": 184944,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 44027904,
+            "median": 43868160,
+            "min": 43868160,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 46338048,
+            "median": 46309376,
+            "min": 46309376,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 159850496,
+            "median": 159748096,
+            "min": 159531008,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.34524844102452334,
+            "median": 0.3181703200079937,
+            "min": 0.2556302579851035,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 7692288,
+            "median": 7692288,
+            "min": 7692288,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 7685110,
+            "median": 7685110,
+            "min": 7685110,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 5.993636315999538,
+            "median": 5.609828270000435,
+            "min": 5.5441107409988035,
+            "requested": 3
+          }
+        }
+      },
+      "workload": "large-body-10000"
+    },
+    {
+      "identical_objects_and_counts": true,
+      "optimization": "O2",
+      "paired_candidate_minus_baseline": {
+        "object_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "parent_backend_start_rss_bytes": {
+          "available": 3,
+          "max": 188416,
+          "median": 163840,
+          "min": -102400,
+          "requested": 3
+        },
+        "parent_lifetime_high_water_rss_bytes": {
+          "available": 3,
+          "max": 126976,
+          "median": -53248,
+          "min": -131072,
+          "requested": 3
+        },
+        "sampled_group_peak_rss_bytes": {
+          "available": 3,
+          "max": -282624,
+          "median": -315392,
+          "min": -647168,
+          "requested": 3
+        },
+        "sampler_wall_seconds": {
+          "available": 3,
+          "max": 0.006056030004401691,
+          "median": -0.01854928400098288,
+          "min": -0.024418501983745955,
+          "requested": 3
+        },
+        "temporary_allocated_peak_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "temporary_logical_peak_bytes": {
+          "available": 3,
+          "max": 0,
+          "median": 0,
+          "min": 0,
+          "requested": 3
+        },
+        "wall_seconds": {
+          "available": 3,
+          "max": 0.18908322799870803,
+          "median": 0.14149793399883492,
+          "min": -0.2985419730011927,
+          "requested": 3
+        }
+      },
+      "roles": {
+        "baseline": {
+          "object_bytes": {
+            "available": 3,
+            "max": 43336,
+            "median": 43336,
+            "min": 43336,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 43970560,
+            "median": 43646976,
+            "min": 43646976,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 46231552,
+            "median": 46206976,
+            "min": 46063616,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 129617920,
+            "median": 129314816,
+            "min": 129015808,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.14940324000235705,
+            "median": 0.10602514100537519,
+            "min": 0.09678162499403697,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 7598080,
+            "median": 7598080,
+            "min": 7553024,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 7589726,
+            "median": 7589726,
+            "min": 7546390,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 2.0682405850002397,
+            "median": 1.9329556730008335,
+            "min": 1.5726990950006439,
+            "requested": 3
+          }
+        },
+        "candidate": {
+          "object_bytes": {
+            "available": 3,
+            "max": 43336,
+            "median": 43336,
+            "min": 43336,
+            "requested": 3
+          },
+          "parent_backend_start_rss_bytes": {
+            "available": 3,
+            "max": 43868160,
+            "median": 43835392,
+            "min": 43810816,
+            "requested": 3
+          },
+          "parent_lifetime_high_water_rss_bytes": {
+            "available": 3,
+            "max": 46190592,
+            "median": 46153728,
+            "min": 46100480,
+            "requested": 3
+          },
+          "sampled_group_peak_rss_bytes": {
+            "available": 3,
+            "max": 129335296,
+            "median": 128999424,
+            "min": 128368640,
+            "requested": 3
+          },
+          "sampler_wall_seconds": {
+            "available": 3,
+            "max": 0.15545927000675874,
+            "median": 0.08747585700439231,
+            "min": 0.07236312301029102,
+            "requested": 3
+          },
+          "temporary_allocated_peak_bytes": {
+            "available": 3,
+            "max": 7598080,
+            "median": 7598080,
+            "min": 7553024,
+            "requested": 3
+          },
+          "temporary_logical_peak_bytes": {
+            "available": 3,
+            "max": 7589726,
+            "median": 7589726,
+            "min": 7546390,
+            "requested": 3
+          },
+          "wall_seconds": {
+            "available": 3,
+            "max": 2.2573238129989477,
+            "median": 1.7141970289994788,
+            "min": 1.6344136999996408,
+            "requested": 3
+          }
+        }
+      },
+      "workload": "large-body-10000"
+    }
+  ],
+  "limitations": [
+    "Compiler counters, steady-clock durations and parent resource readings remain direct producer observations; retained evidence cannot independently count unretained IR/artifact bytes or reconstruct steady-clock boundaries.",
+    "Process scans retain per-scan sums and per-process maxima, not every process row in every scan; the sums cannot be independently rebuilt from maxima. Non-atomic scans can miss short-lived processes and count shared pages repeatedly. Root wait4 CPU is not complete process-tree CPU.",
+    "Linux x86_64 compiler processes generated ARM64 Mach-O objects; no translated guest was executed.",
+    "Release events report completed destructors; they are not allocator-reclamation or unique-residency measurements.",
+    "Per-role compiler binaries and host tool binaries are hashed but are not retained in this capture.",
+    "3 repeated pairs do not establish a precise small timing effect. No profile-off overhead estimate is subtracted."
+  ],
+  "native_guest_qualification": false,
+  "observation_validator_sha256": "8be70a2e7b284720fe2598e5a1cdfdc18adc3effbf2c1af3560735b5a8b20997",
+  "replay_sha256": "c527deff443953eeedeb97b6c209eda829fa35904dd85fd923de56a182628ca6",
+  "schema": "forge.backend-lifetimes-comparison.v1",
+  "source_revisions": {
+    "baseline": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+    "candidate": "22702b812bb3fee7601e657c45c53b39d4786cc5"
+  },
+  "status": "passed",
+  "validated_cells": 60
+}

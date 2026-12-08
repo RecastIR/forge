@@ -1,0 +1,22 @@
+{
+  "active_contracts": [
+    "ordinary.arithmetic.flag_add.v4",
+    "ordinary.arithmetic.shift_dword.v4"
+  ],
+  "changed_identities": [
+    {
+      "observed_sha256": "57a8d7f004e57360e3c8695281715229b365dc1c4609a852dd1e22213fff56a4",
+      "path": "tests/CMakeLists.txt",
+      "reviewed_sha256": "8736b5106992acfd7775979125f63578f8f23edeaf136ffe323b881f7c679fff"
+    }
+  ],
+  "ci_run_id": 48131596715,
+  "classification": "Technical metadata/contract failures; not native runner cancellation or an instruction semantic mismatch.",
+  "correction": "Retain original contracts and introduce reviewed successors with exact old/new identities and a documented reason. Do not weaken or remove the observation scope, expectations or regression gates.",
+  "fixtures_job_id": 147709212568,
+  "observed_revision": "1274cd8a4322d7414f7799fd6c533cfb5f4f716f",
+  "quality_job_id": 147709212947,
+  "schema": "forge.backend-lifetimes-qualification-stale-inspection.v1",
+  "scope": "Only tests/CMakeLists.txt differed in the active ordinary observation identities. The change registers backend_lifetime, LLVM-compatible RTTI, core target configuration/exclusion, fixture binding and timeout. No ordinary fixture/observer or expectation changed.",
+  "separate_quality_failure": "cmake/analysis-owners.json lacked tests/unit/backend_lifetime.cpp ownership."
+}

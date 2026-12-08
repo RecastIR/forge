@@ -296,6 +296,20 @@ class Portable(Workspace):
 
 
 class Object(Workspace):
+    def test_detached_object_matches_borrowed(self):
+        # Compare actual backend outputs for identical input bytes and configurations.
+        # The detached driver destroys analysis, Module and LLVMContext before tools run.
+        for name in ("return", "call", "data", "tail-jump"):
+            for optimization in ("--unoptimized", "--optimize"):
+                with self.subTest(name=name, optimization=optimization):
+                    borrowed = self.dir / "borrowed.o"
+                    detached = self.dir / "detached.o"
+                    run(CONTRACT, optimization, image(name), "--object", borrowed,
+                        OPT, LLC, check=True)
+                    run(CONTRACT, "--detached", optimization, image(name), "--object",
+                        detached, OPT, LLC, check=True)
+                    self.assertEqual(detached.read_bytes(), borrowed.read_bytes())
+
     def test_arm64_object(self):
         for name in (*NAMES, "headers"):
             with self.subTest(name=name):
@@ -308,15 +322,71 @@ class Object(Workspace):
 
     def test_object_failure_preserves_destination(self):
         self.output.write_bytes(b"previous object")
-        for opt, llc, name in ((self.dir / "absent", LLC, "NATIVE_TOOL_UNAVAILABLE"),
-                               ("/usr/bin/false", LLC, "NATIVE_OPTIMIZATION_FAILED"),
-                               (OPT, "/usr/bin/false", "NATIVE_CODEGEN_FAILED")):
-            with self.subTest(opt=opt, llc=llc):
-                result = run(CONTRACT, image("return"), "--object", self.output, opt, llc)
-                self.assertEqual(result.returncode, 1)
-                self.assertIn(name, result.stderr)
-                self.assertEqual(self.output.read_bytes(), b"previous object")
-                self.assertEqual(list(self.dir.iterdir()), [self.output])
+        for ownership in ((), ("--detached",)):
+            for opt, llc, name in ((self.dir / "absent", LLC, "NATIVE_TOOL_UNAVAILABLE"),
+                                   ("/usr/bin/false", LLC, "NATIVE_OPTIMIZATION_FAILED"),
+                                   (OPT, "/usr/bin/false", "NATIVE_CODEGEN_FAILED")):
+                with self.subTest(ownership=ownership, opt=opt, llc=llc):
+                    result = run(CONTRACT, *ownership, image("return"), "--object",
+                                 self.output, opt, llc)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn(name, result.stderr)
+                    self.assertEqual(self.output.read_bytes(), b"previous object")
+                    self.assertEqual(list(self.dir.iterdir()), [self.output])
+
+    def test_detached_final_source_protection(self):
+        source = self.dir / "source.exe"
+        source.write_bytes(image("return").read_bytes())
+        original = source.read_bytes()
+        retired = self.dir / "retired.exe"
+        wrapper = self.dir / "replace-after-codegen"
+        wrapper.write_text(
+            f"#!{sys.executable}\n"
+            "import os, pathlib, subprocess, sys\n"
+            f"result = subprocess.run([{LLC!r}, *sys.argv[1:]])\n"
+            "if result.returncode: sys.exit(result.returncode)\n"
+            f"source = pathlib.Path({str(source)!r})\n"
+            f"retired = pathlib.Path({str(retired)!r})\n"
+            f"output = pathlib.Path({str(self.output)!r})\n"
+            "source.rename(retired)\n"
+            "source.write_bytes(b'replacement source')\n"
+            "output.unlink()\n"
+            "os.link(retired, output)\n")
+        wrapper.chmod(0o700)
+        self.output.write_bytes(b"previous object")
+        result = run(CONTRACT, "--detached", "--unoptimized", source, "--object",
+                     self.output, OPT, wrapper)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("OUTPUT_ALIAS", result.stderr)
+        self.assertEqual(self.output.read_bytes(), original)
+        self.assertEqual(retired.read_bytes(), original)
+        self.assertEqual(source.read_bytes(), b"replacement source")
+        self.assertFalse(any(p.name.startswith((".forge-link-", "forge-link-"))
+                             for p in self.dir.iterdir()))
+
+    def test_detached_interrupted_backend(self):
+        wrapper = self.dir / "terminated-codegen"
+        wrapper.write_text(f"#!{sys.executable}\nimport os, signal\n"
+                           "os.kill(os.getpid(), signal.SIGTERM)\n")
+        wrapper.chmod(0o700)
+        self.output.write_bytes(b"previous object")
+        result = run(CONTRACT, "--detached", "--unoptimized", image("return"),
+                     "--object", self.output, OPT, wrapper)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("NATIVE_CODEGEN_FAILED", result.stderr)
+        self.assertEqual(self.output.read_bytes(), b"previous object")
+        self.assertEqual(set(self.dir.iterdir()), {wrapper, self.output})
+
+    def test_detached_replacement_failure(self):
+        self.output.mkdir()
+        previous = self.output / "previous"
+        previous.write_bytes(b"retained directory")
+        result = run(CONTRACT, "--detached", image("return"), "--object",
+                     self.output, OPT, LLC)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("OUTPUT_REPLACE", result.stderr)
+        self.assertEqual(previous.read_bytes(), b"retained directory")
+        self.assertEqual(list(self.dir.iterdir()), [self.output])
 
 
 class StartupAdmission(Workspace):
@@ -3902,6 +3972,69 @@ class Console(Workspace):
 
 
 class Native(Workspace):
+    def test_cli_releases_owners_before_backend(self):
+        result = run(FORGE, "lift", image("call"), "--executable", "--profile",
+                     "--output", self.output, "--diagnostics-format", "json")
+        self.assertEqual((result.returncode, result.stdout), (0, ""), result.stderr)
+        records = [json.loads(line) for line in result.stderr.splitlines()]
+        profiles = [row for row in records if row.get("schema") == "forge.compilation-profile.v1"]
+        lifetimes = [row for row in records if row.get("schema") == "forge.compilation-lifetimes.v1"]
+        self.assertEqual((len(profiles), len(lifetimes)), (1, 1))
+        profile, lifetime = profiles[0], lifetimes[0]
+        self.assertTrue(profile["success"] and lifetime["success"])
+        self.assertEqual(profile["pid"], lifetime["pid"])
+        releases = lifetime["releases"]
+        self.assertEqual([row["owner"] for row in releases],
+                         ["analyzed_image", "llvm_module", "llvm_context"])
+        released = [row["released_unix_ns"] for row in releases]
+        phases = {row["stage"]: row for row in profile["stages"]}
+        self.assertLessEqual(released[0], phases["ir_serialization"]["start_unix_ns"])
+        self.assertLessEqual(phases["ir_serialization"]["end_unix_ns"], released[1])
+        self.assertLessEqual(released[1], released[2])
+        for stage in ("optimization", "code_generation", "native_linking", "native_publication"):
+            self.assertLessEqual(released[2], phases[stage]["start_unix_ns"])
+        native = self.program()
+        self.assertEqual((native.returncode, native.stdout, native.stderr), (42, b"", b""))
+
+    def test_detached_execution_equivalence(self):
+        cases = ((image("call"), (42, b"", b"")),
+                 (image("fault"), (125, b"", b"forge: guest memory fault address=0x1 access=1 reason=2\n")),
+                 (FIXTURES / "crt-initterm.exe", (42, b"", b"")))
+        for pe, expected in cases:
+            for optimization in ("--unoptimized", "--optimize"):
+                observations = []
+                for ownership in ((), ("--detached",)):
+                    with self.subTest(image=pe.name, optimization=optimization,
+                                      ownership=ownership):
+                        run(CONTRACT, *ownership, optimization, pe, self.output,
+                            OPT, LLC, "/usr/bin/xcrun", *LINK, check=True)
+                        result = self.program()
+                        observed = result.returncode, result.stdout, result.stderr
+                        self.assertEqual(observed, expected)
+                        observations.append(observed)
+                self.assertEqual(observations[0], observations[1])
+
+    def test_detached_native_backend_failures(self):
+        invalid = self.dir / "invalid-linker"
+        invalid.write_text(f"#!{sys.executable}\nimport pathlib, sys\n"
+                           "path = pathlib.Path(sys.argv[sys.argv.index('-o') + 1])\n"
+                           "path.write_bytes(b'not a native executable')\n"
+                           "path.chmod(0o700)\n")
+        invalid.chmod(0o700)
+        self.output.write_bytes(b"previous output")
+        for optimization, opt, llc, linker, code in (
+                ("--optimize", "/usr/bin/false", LLC, "/usr/bin/xcrun", "NATIVE_OPTIMIZATION_FAILED"),
+                ("--unoptimized", OPT, "/usr/bin/false", "/usr/bin/xcrun", "NATIVE_CODEGEN_FAILED"),
+                ("--unoptimized", OPT, LLC, "/usr/bin/false", "NATIVE_LINK_FAILED"),
+                ("--unoptimized", OPT, LLC, invalid, "NATIVE_LINK_FAILED")):
+            with self.subTest(optimization=optimization, code=code, linker=linker):
+                result = run(CONTRACT, "--detached", optimization, image("return"),
+                             self.output, opt, llc, linker, *LINK)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(code, result.stderr)
+                self.assertEqual(self.output.read_bytes(), b"previous output")
+                self.assertEqual(set(self.dir.iterdir()), {invalid, self.output})
+
     def test_prefixed_nop(self):
         pe = image("prefixed-nop")
         data = pe.read_bytes()

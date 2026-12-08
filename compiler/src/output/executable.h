@@ -1,5 +1,8 @@
 #pragma once
 
+#include "output/publication.h"
+
+#include <cstdint>
 #include <filesystem>
 #include <string>
 #include <vector>
@@ -18,6 +21,32 @@ namespace forge {
         std::vector<std::string> linkFlags;
     };
 
+    enum class NativeOutput : uint8_t { Object, Executable };
+
+    // Owns private serialized IR and publication inputs, never compiler or LLVM borrows.
+    // Construction verifies and serializes synchronously without launching tools. The caller
+    // may then destroy its analysis, module and context before publish starts the backend.
+    class NativeCompilation {
+      public:
+        NativeCompilation(const llvm::Module &module, PublicationIdentity input,
+                          std::filesystem::path output, ExecutableToolchain tools, bool optimize,
+                          NativeOutput product, CompilationProfile *profile = nullptr);
+        ~NativeCompilation();
+        NativeCompilation(const NativeCompilation &) = delete;
+        NativeCompilation &operator=(const NativeCompilation &) = delete;
+
+        // A single attempt, including failure. Destruction removes unpublished staging.
+        void publish(CompilationProfile *profile = nullptr);
+
+      private:
+        PublicationIdentity input;
+        std::filesystem::path output, destination, directory;
+        ExecutableToolchain tools;
+        bool optimize, attempted = false;
+        NativeOutput product;
+    };
+
+    // These APIs borrow their module/image without destroying or invalidating either.
     // Emit the thin ARM64 Mach-O object without requiring a macOS host or linker.
     void publishNativeObject(const llvm::Module &module, const ParsedImage &input,
                              const std::filesystem::path &output, const ExecutableToolchain &tools,

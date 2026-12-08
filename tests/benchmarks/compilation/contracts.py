@@ -7,9 +7,15 @@ ledger. A later capture cannot opt into legacy omissions by copying an old hash.
 
 import hashlib
 from pathlib import Path
+import re
+
+from validate_lifetimes import BUILD0, BUILD1A
 
 
 ROOT = Path(__file__).resolve().parents[3]
+# A watchdog for local source-object operations, not a compilation performance
+# requirement. Each BUILD validation invocation owns a fresh History reader.
+GIT_TIMEOUT_SECONDS = 5
 PRODUCER_DIRECTORY = "tests/benchmarks/compilation"
 PRODUCERS = {
     "run.py": "b85d86bd6219f60a6074e04602ad9a0d480fc76339ef7077b6bbe45dd4c57122",
@@ -57,8 +63,80 @@ SOURCE_CONTRACT = {
     "cli/src/commands/lift.cpp": "db951216bced4affb689644ec6ceec2bb1833bb685a8f6fe694135e6c1adf5e5",
 }
 
+# BUILD.0's retained hashes above remain immutable. The paired experiment used
+# a later baseline with the same observation semantics and an already separated
+# CLI executor. These additional sources bind that baseline's ownership path.
+PAIRED_BASELINE = "7cfd438fa77baa7feff14261b03a206b8738ffe5"
+BASELINE_SOURCE_CONTRACT = {
+    **SOURCE_CONTRACT,
+    "compiler/src/output/executable.h": "bac16aeba97eb08996a2abc588a09f1c0a51af130247b2ec1b1c258b0eef2f7c",
+    "compiler/src/output/publication.h": "3ef8e7fa9d29723dd480582fbd33a42751d3c22904a145ecae3d7802f35eebd5",
+    "cli/src/analysis_input.h": "74ebeeceb02d602b9ff0ccae3c79392675ad48bc31c28dfc77d6b2fbccf8b3ae",
+    "cli/src/commands/lift_execution.cpp": "6aad3360c0c1e86107965d2ba67466c1d4aa1efa81f336fe92a3cd456991222d",
+}
+BUILD1A_SOURCE_CONTRACT = {
+    **BASELINE_SOURCE_CONTRACT,
+    "tests/benchmarks/compilation/driver.cpp": "71f8485309b6d60cbdddf9a6dff71389be8c0903ed3aa90a19b96e6797c26ffe",
+    "compiler/src/compilation_profile.cpp": "cfcff8c8dc762c3a03068fbcedebb52b3cc8a8e9473283426a1e5e243fcfffb9",
+    "compiler/src/compilation_profile.h": "80b0bfc8645bd6e811e5398a7ce424b4bf7b4545cb717028b6d53ccf39959592",
+    "compiler/src/output/executable.cpp": "514c0afef29a29a72b22f23cf292c17c01e62e20eed713fedf9f6392104c020d",
+    "compiler/src/output/executable.h": "ea6db0b48a1560cf45824fba16fcafc2244f1cf5f6418748bf8ea183e78cc864",
+    "compiler/src/output/publication.cpp": "42c113814070db7c9a80a920aaa810b262ca63a267cbf7b9bd03a7489c7e714c",
+    "compiler/src/output/publication.h": "44e8b6cf3efaeef7a7589c0a3f10114245eb92fe4a54d79565eb0111c1e8176b",
+    "cli/src/commands/lift_execution.cpp": "9aa9a2b529fca0bf9f91bcade7559bd635760d88e621a78f03c61afc3e9c9a43",
+}
+# Reviewed helper bytes, independently of the compiler contract.
+# A source-preserving documentation/validation revision can reuse BUILD.1a;
+# arbitrary future compiler or measurement helper changes cannot opt into it.
+BUILD1A_PRODUCERS = {
+    **PRODUCERS,
+    "run.py": "b2e46674e95185c636ffc9d2e383649df79474f9c0e820fff52c1ff7ece2d6f4",
+    "calibrate.py": "f43696ac533064f158ebd47e0cf7758f357bd1cc0bed4b6bb831a4d2acdf877f",
+    "validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+    "validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+}
 
-def hosted_matrix_contract(workflow_hash, committed):
+
+def _observation_sources(revision):
+    if not isinstance(revision, str) or re.fullmatch(r"[0-9a-f]{40}", revision) is None:
+        raise ValueError("compiler observation contract requires an exact committed revision")
+    if revision in HISTORICAL_WORKFLOWS:
+        return SOURCE_CONTRACT, BUILD0
+    if revision == PAIRED_BASELINE:
+        return BASELINE_SOURCE_CONTRACT, BUILD0
+    return BUILD1A_SOURCE_CONTRACT, BUILD1A
+
+
+def resolve_observation_contract(revision, history=None, source_sha256=None, *, committed_sources=None):
+    """Select compiler semantics from reviewed, optionally committed sources.
+
+    A verified complete inventory may be supplied by the paired capture replay;
+    this narrow contract requires its relevant subset, not a competing inventory.
+    BUILD.0 remains restricted to its recorded revisions. BUILD.1a is reusable
+    only while all reviewed compiler/CLI/driver source identities still match.
+    The ordinary resolver supplies its invocation-owned committed snapshot so
+    compiler and helper validation share one bounded source read.
+    """
+    expected, selected = _observation_sources(revision)
+    if source_sha256 is not None:
+        if not isinstance(source_sha256, dict):
+            raise ValueError("compiler source_sha256 must be an identity mapping")
+        for path, digest in expected.items():
+            if source_sha256.get(path) != digest:
+                raise ValueError("unqualified compiler observation contract: " + path)
+    elif history is None and selected == BUILD1A:
+        raise ValueError("unqualified compiler observation contract: current source identities are required")
+    if history is not None:
+        if committed_sources is None:
+            committed_sources = history.read_many(revision, expected)
+        for path, digest in expected.items():
+            if hashlib.sha256(committed_sources[path]).hexdigest() != digest:
+                raise ValueError("unqualified compiler observation contract: " + path)
+    return {"profile_contract": selected, "source_sha256": dict(expected),
+            "committed_source_contract_verified": history is not None}
+
+
+def hosted_matrix_contract(workflow_hash, committed, producers=PRODUCERS):
     """Reviewed semantics of the two pinned workflows and their exact producers.
 
     These are historical facts, not imports from today's producer CLI. The
@@ -83,7 +161,7 @@ def hosted_matrix_contract(workflow_hash, committed):
             "mode": "native", "interval": 0.02, "functions": 0, "body": 0,
             "fanout": 0, "data_bytes": 0,
         },
-        "producer_sha256": {name: PRODUCERS[name] for name in ("run.py", "workloads.py", "components.py")},
+        "producer_sha256": {name: producers[name] for name in ("run.py", "workloads.py", "components.py")},
         "optimization_configurations": ["O0", "O2"],
         "optimization_order": "O0,O2 on odd repetitions; O2,O0 on even repetitions",
         "external_source_revision": "0784374d561435f7c787a555aeab8ede699ed298",
@@ -106,12 +184,30 @@ matrix; producer/source identity alone does not select hosted configuration.
     producers = manifest.get("producer_sha256", {})
     if not isinstance(producers, dict):
         raise ValueError("producer_sha256 must be an identity mapping")
-    for name, expected in PRODUCERS.items():
-        if producers.get(name) != expected:
-            raise ValueError("unqualified compilation producer contract: " + name)
     observer = LEGACY_OBSERVERS.get(revision, CURRENT_OBSERVER)
     if producers.get("measure.py") != observer:
         raise ValueError("observer producer contract is not applicable to measurement revision")
+    historical = revision in HISTORICAL_WORKFLOWS or revision == PAIRED_BASELINE
+    expected_producers = PRODUCERS if historical else BUILD1A_PRODUCERS
+    expected_sources, _ = _observation_sources(revision)
+    sources = None
+    if history is not None:
+        for name in producers:
+            if not isinstance(name, str) or Path(name).name != name or not name.endswith(".py"):
+                raise ValueError("producer differs from its committed capture source: " + str(name))
+        # One read-only snapshot, owned by this call, binds all declared
+        # producers and the selected compiler/workflow sources to one commit.
+        # No bytes or successful validation are retained for the next capture.
+        sources = history.read_many(revision, [*(f"{PRODUCER_DIRECTORY}/{name}" for name in producers),
+                                               *expected_sources, CALIBRATION_WORKFLOW])
+        for name, expected in producers.items():
+            if hashlib.sha256(sources[f"{PRODUCER_DIRECTORY}/{name}"]).hexdigest() != expected:
+                raise ValueError("producer differs from its committed capture source: " + str(name))
+    for name, expected in expected_producers.items():
+        if producers.get(name) != expected:
+            raise ValueError("unqualified compilation producer contract: " + name)
+    observations = resolve_observation_contract(revision, history, manifest.get("source_sha256"),
+                                                committed_sources=sources)
     legacy = revision in LEGACY_OBSERVERS
     limitations = []
     if legacy:
@@ -122,21 +218,14 @@ matrix; producer/source identity alone does not select hosted configuration.
                            "bind declarations to their committed measurement revision.")
         diagnostic_source = (ROOT / "compiler/src/diagnostics.def").read_bytes()
     else:
-        for name, expected in producers.items():
-            if (not isinstance(name, str) or Path(name).name != name or not name.endswith(".py")
-                    or hashlib.sha256(history.read(revision, f"{PRODUCER_DIRECTORY}/{name}")).hexdigest() != expected):
-                raise ValueError("producer differs from its committed capture source: " + str(name))
-        for name, expected in SOURCE_CONTRACT.items():
-            if hashlib.sha256(history.read(revision, name)).hexdigest() != expected:
-                raise ValueError("unqualified compiler observation contract: " + name)
-        diagnostic_source = history.read(revision, "compiler/src/diagnostics.def")
-    if hashlib.sha256(diagnostic_source).hexdigest() != SOURCE_CONTRACT["compiler/src/diagnostics.def"]:
+        diagnostic_source = sources["compiler/src/diagnostics.def"]
+    if hashlib.sha256(diagnostic_source).hexdigest() != observations["source_sha256"]["compiler/src/diagnostics.def"]:
         raise ValueError("pinned diagnostic vocabulary unavailable; supply historical source verification")
     workflow_hash = HISTORICAL_WORKFLOWS.get(revision)
     if hosted_workflow is not None and hosted_workflow != CALIBRATION_WORKFLOW:
         raise ValueError("unqualified native compilation workflow contract: " + str(hosted_workflow))
     if history is not None:
-        committed_hash = hashlib.sha256(history.read(revision, CALIBRATION_WORKFLOW)).hexdigest()
+        committed_hash = hashlib.sha256(sources[CALIBRATION_WORKFLOW]).hexdigest()
         if workflow_hash is not None and committed_hash != workflow_hash:
             raise ValueError("historical workflow differs from its exact recorded contract")
         workflow_hash = committed_hash
@@ -144,11 +233,15 @@ matrix; producer/source identity alone does not select hosted configuration.
             raise ValueError("unqualified native calibration workflow contract")
     hosted_matrix = None
     if hosted_workflow is not None:
-        hosted_matrix = hosted_matrix_contract(workflow_hash, history is not None)
+        hosted_matrix = hosted_matrix_contract(workflow_hash, history is not None, expected_producers)
     calibration = None
-    if workflow_hash is not None:
+    native_calibration = (historical or manifest.get("configuration", {}).get("mode") == "native"
+                          and manifest.get("native_darwin_arm64") is True)
+    if workflow_hash is not None and native_calibration:
         # Both reviewed workflows explicitly request three repetitions at these
         # targets. Their pinned calibrate.py supplies timeout=60 and interval=.02.
+        # Current portable object/IR experiments do not inherit a native-only
+        # calibration obligation merely by generating a large-body input.
         calibration = {"targets": [1000, 10000], "repetitions": 3, "timeout_seconds": 60,
                        "sample_interval_seconds": 0.02, "workflow": CALIBRATION_WORKFLOW,
                        "workflow_sha256": workflow_hash, "committed_workflow_verified": history is not None}
@@ -163,7 +256,6 @@ matrix; producer/source identity alone does not select hosted configuration.
         "external_inputs_record": "components/inputs.json",
         "external_inputs_configuration_suffix": "build/tmp/compilation-scalability-components/inputs.json",
         "diagnostics": parse_diagnostic_contract(diagnostic_source.decode()),
-        "source_sha256": dict(SOURCE_CONTRACT),
-        "committed_source_contract_verified": history is not None,
+        **observations,
         "limitations": limitations,
     }
