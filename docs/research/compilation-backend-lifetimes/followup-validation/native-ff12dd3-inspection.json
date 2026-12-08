@@ -1,0 +1,587 @@
+{
+  "artifact": {
+    "bytes": 2736804,
+    "id": 16209799965,
+    "sha256": "f7a2b8923e5c7bd7f99b336bf87c8f6c2954912aededdf0ca1c0bb80424f4287"
+  },
+  "checks": [
+    {
+      "check": "complete workflow file inventory",
+      "files": 393,
+      "passed": true
+    },
+    {
+      "check": "complete paired file inventory",
+      "files": 308,
+      "passed": true
+    },
+    {
+      "check": "baseline complete source scope",
+      "files": 181,
+      "passed": true,
+      "revision": "7cfd438fa77baa7feff14261b03a206b8738ffe5"
+    },
+    {
+      "check": "baseline committed source bytes",
+      "differences": [],
+      "passed": true
+    },
+    {
+      "check": "baseline clean build observed",
+      "passed": true
+    },
+    {
+      "check": "baseline before/after source and build identity",
+      "passed": true
+    },
+    {
+      "check": "baseline before/after products",
+      "passed": true
+    },
+    {
+      "check": "candidate complete source scope",
+      "files": 184,
+      "passed": true,
+      "revision": "ff12dd362735be6103924b4bde3432d5317d94a3"
+    },
+    {
+      "check": "candidate committed source bytes",
+      "differences": [],
+      "passed": true
+    },
+    {
+      "check": "candidate clean build observed",
+      "passed": true
+    },
+    {
+      "check": "candidate before/after source and build identity",
+      "passed": true
+    },
+    {
+      "check": "candidate before/after products",
+      "passed": true
+    },
+    {
+      "check": "committed native producer dependencies",
+      "files": 9,
+      "passed": true
+    },
+    {
+      "check": "exact planned order and denominator",
+      "passed": true
+    },
+    {
+      "cells": 40,
+      "check": "all retained executable bytes",
+      "passed": true
+    },
+    {
+      "cells": 40,
+      "check": "all input bytes",
+      "passed": true
+    },
+    {
+      "check": "all candidate owner sequences complete",
+      "passed": true,
+      "sequences": 20
+    },
+    {
+      "check": "all full count vectors identical",
+      "pairs": 20,
+      "passed": true
+    },
+    {
+      "check": "all paired native bytes identical",
+      "pairs": 20,
+      "passed": true
+    },
+    {
+      "cells": [
+        {
+          "cell": "repeat-01_profile-off_sampling-off",
+          "lifetime_records": 0,
+          "profile_records": 0
+        },
+        {
+          "cell": "repeat-01_profile-off_sampling-on",
+          "lifetime_records": 0,
+          "profile_records": 0
+        },
+        {
+          "cell": "repeat-01_profile-on_sampling-off",
+          "lifetime_records": 1,
+          "profile_records": 1
+        },
+        {
+          "cell": "repeat-01_profile-on_sampling-on",
+          "lifetime_records": 1,
+          "profile_records": 1
+        },
+        {
+          "cell": "repeat-02_profile-off_sampling-off",
+          "lifetime_records": 0,
+          "profile_records": 0
+        },
+        {
+          "cell": "repeat-02_profile-off_sampling-on",
+          "lifetime_records": 0,
+          "profile_records": 0
+        },
+        {
+          "cell": "repeat-02_profile-on_sampling-off",
+          "lifetime_records": 1,
+          "profile_records": 1
+        },
+        {
+          "cell": "repeat-02_profile-on_sampling-on",
+          "lifetime_records": 1,
+          "profile_records": 1
+        },
+        {
+          "cell": "repeat-03_profile-off_sampling-off",
+          "lifetime_records": 0,
+          "profile_records": 0
+        },
+        {
+          "cell": "repeat-03_profile-off_sampling-on",
+          "lifetime_records": 0,
+          "profile_records": 0
+        },
+        {
+          "cell": "repeat-03_profile-on_sampling-off",
+          "lifetime_records": 1,
+          "profile_records": 1
+        },
+        {
+          "cell": "repeat-03_profile-on_sampling-on",
+          "lifetime_records": 1,
+          "profile_records": 1
+        }
+      ],
+      "check": "CLI profiling on/off raw record inventory",
+      "disabled_cells_without_lifetime_records": 6,
+      "passed": true,
+      "profiled_lifetime_sequences": 6
+    }
+  ],
+  "completed_utc": "2026-12-08T20:59:43.302370+00:00",
+  "completion": {
+    "native_guest_qualification": false,
+    "observed_cells": 40,
+    "planned_cells": 40,
+    "post_capture_identity_checks_completed": true,
+    "status": "failed",
+    "successful_compilations": 40,
+    "successful_finite_executions": 24,
+    "successful_pairs": 16
+  },
+  "deep_stack_analysis": {
+    "bytes_per_nested_call": 48,
+    "conclusion": "The existing bounded guest stack cannot execute the requested 150-frame chain to its scalar result. Retain eight failures; do not count these as successful finite guest executions.",
+    "declared_frames": 150,
+    "entry_rsp": 1879052248,
+    "first_out_of_bounds_call": 85,
+    "first_out_of_bounds_return_address": "0x6fffffe8",
+    "guest_stack_base": 1879048192,
+    "guest_stack_bytes": 4096,
+    "source_files": [
+      "runtime/include/forge/process.h",
+      "tests/benchmarks/compilation/workloads.py",
+      "compiler/src/lift/memory.cpp",
+      "runtime/src/core/guest_memory.cpp",
+      "runtime/src/startup.cpp"
+    ]
+  },
+  "dependencies_stable_during_inspection": true,
+  "failed_executions": [
+    {
+      "actual_exit_status": 125,
+      "expected_exit_status": 208,
+      "id": "baseline-deep-3000-O0-r1",
+      "stderr": "forge: guest memory fault address=0x6fffffe8 access=2 reason=4\n",
+      "stdout": "",
+      "validation_errors": [
+        "finite synthetic execution differs from expected observations"
+      ]
+    },
+    {
+      "actual_exit_status": 125,
+      "expected_exit_status": 208,
+      "id": "candidate-deep-3000-O0-r1",
+      "stderr": "forge: guest memory fault address=0x6fffffe8 access=2 reason=4\n",
+      "stdout": "",
+      "validation_errors": [
+        "finite synthetic execution differs from expected observations"
+      ]
+    },
+    {
+      "actual_exit_status": 125,
+      "expected_exit_status": 208,
+      "id": "baseline-deep-3000-O2-r1",
+      "stderr": "forge: guest memory fault address=0x6fffffe8 access=2 reason=4\n",
+      "stdout": "",
+      "validation_errors": [
+        "finite synthetic execution differs from expected observations"
+      ]
+    },
+    {
+      "actual_exit_status": 125,
+      "expected_exit_status": 208,
+      "id": "candidate-deep-3000-O2-r1",
+      "stderr": "forge: guest memory fault address=0x6fffffe8 access=2 reason=4\n",
+      "stdout": "",
+      "validation_errors": [
+        "finite synthetic execution differs from expected observations"
+      ]
+    },
+    {
+      "actual_exit_status": 125,
+      "expected_exit_status": 208,
+      "id": "candidate-deep-3000-O2-r2",
+      "stderr": "forge: guest memory fault address=0x6fffffe8 access=2 reason=4\n",
+      "stdout": "",
+      "validation_errors": [
+        "finite synthetic execution differs from expected observations"
+      ]
+    },
+    {
+      "actual_exit_status": 125,
+      "expected_exit_status": 208,
+      "id": "baseline-deep-3000-O2-r2",
+      "stderr": "forge: guest memory fault address=0x6fffffe8 access=2 reason=4\n",
+      "stdout": "",
+      "validation_errors": [
+        "finite synthetic execution differs from expected observations"
+      ]
+    },
+    {
+      "actual_exit_status": 125,
+      "expected_exit_status": 208,
+      "id": "candidate-deep-3000-O0-r2",
+      "stderr": "forge: guest memory fault address=0x6fffffe8 access=2 reason=4\n",
+      "stdout": "",
+      "validation_errors": [
+        "finite synthetic execution differs from expected observations"
+      ]
+    },
+    {
+      "actual_exit_status": 125,
+      "expected_exit_status": 208,
+      "id": "baseline-deep-3000-O0-r2",
+      "stderr": "forge: guest memory fault address=0x6fffffe8 access=2 reason=4\n",
+      "stdout": "",
+      "validation_errors": [
+        "finite synthetic execution differs from expected observations"
+      ]
+    }
+  ],
+  "git_status_before": "?? docs/research/compilation-backend-lifetimes/followup-validation/ci-0d6f44f-diagnostics.tar.xz\n?? docs/research/compilation-backend-lifetimes/followup-validation/ci-0d6f44f-results.json\n?? docs/research/compilation-backend-lifetimes/followup-validation/ci-repair-2c26ea8-checks.json\n?? docs/research/compilation-backend-lifetimes/followup-validation/ci-repair-2c26ea8-checks.tar.xz\n?? docs/research/compilation-backend-lifetimes/followup-validation/native-ff12dd3-attempt1.zip\n?? docs/research/compilation-backend-lifetimes/followup-validation/native-ff12dd3-inspection.json\n?? docs/research/compilation-backend-lifetimes/followup-validation/native-ordinary-replay-2c26ea8.json\n?? docs/research/compilation-backend-lifetimes/followup-validation/native-ordinary-replay-2c26ea8.tar.xz\n",
+  "immutable_capture_unchanged": true,
+  "inspection_script_sha256": "ecf8f1a24598bdc10d53ed0cebdc3c653c50b0dbea4010059a01583f7ea328d2",
+  "kind": "postcapture inspection; original aggregate failure preserved",
+  "limitations": [
+    "This inspection checks retained integrity and recorded relationships; it has not rerun native binaries on this Linux host.",
+    "Compiler/tool binaries are not in the artifact; declared binary identities cannot be independently rehashed.",
+    "The ordinary raw capture has a separate dedicated replay; ordinary summary fields in this inspection remain clearly identified as retained producer output.",
+    "Two alternating repetitions and non-atomic samples do not establish general improvement or allocator page-return guarantees.",
+    "All failed executions and the original failed aggregate remain unchanged.",
+    "The scalar stack derivation is a source analysis, not an independent Windows execution oracle."
+  ],
+  "ordinary_retained_summary": {
+    "calibration": {
+      "cells": 12,
+      "errors": [],
+      "limitations": [
+        "Accepted group signaling and no-resend behavior are bound to the pinned observer contract and its accepted-signal flag; no independent syscall event log was retained.",
+        "Calibration input/compiler/product hashes identify producer observations. Omitted binary bytes cannot be rehashed or checked as native executables by this offline verifier, and no translated executable is run.",
+        "Calibration ratios are descriptive observed median ratios; observer/polling overhead, scheduler noise, cache warming and small sample size remain. No overhead is subtracted from performance measurements.",
+        "Release events report completed owner destruction, not allocator page return. Parent lifetime peak RSS is cumulative and must not be read as a stage-local peak.",
+        "Unsampled cells retain RUSAGE_CHILDREN CPU deltas and cleanup error observations, but no process-group RSS scans, parent wait4 maximum or cleanup state/signal trace. None are inferred from profiled/sampled cells."
+      ],
+      "passed": true,
+      "successful_cells": 12
+    },
+    "lifetime_sequences": 2,
+    "qualification": {
+      "calibration_integrity": "passed",
+      "compilation_successes": 2,
+      "interpretation": "A complete matrix may contain admission failures and resource stops. Source provenance requires historical verification; native environment observations do not establish successful guest execution or application-scale performance.",
+      "inventory_complete": true,
+      "matrix_complete": true,
+      "measurement_integrity": "passed",
+      "native_environment": "recorded_native_darwin_arm64",
+      "performance_model_applicability": "partial_scenario_components_only_not_feasibility_or_memory_bounds"
+    },
+    "status_counts": {
+      "passed": 2
+    },
+    "validation": {
+      "artifact_checks": [
+        {
+          "actual_sha256": "e1291ecf6137098a7b1e7999a81720cf6ff3493e86b4589533284a1c4de97616",
+          "expected_sha256": "e1291ecf6137098a7b1e7999a81720cf6ff3493e86b4589533284a1c4de97616",
+          "path": "inputs/large-body-1000/input.exe",
+          "status": "verified"
+        },
+        {
+          "actual_sha256": "b08b0129170c9e5375d9aa84ab4c6cea186de1c75751e906416afda199e07091",
+          "expected_sha256": "b08b0129170c9e5375d9aa84ab4c6cea186de1c75751e906416afda199e07091",
+          "path": "inputs/large-body-1000/input.s",
+          "status": "verified"
+        },
+        {
+          "expected_sha256": "43eae79ee9a3a7e4ea677975d42aa5370f4d9ea816ddcfab0e1df10f5c9760ec",
+          "path": "runs/large-body-1000-O0-r1/work/program",
+          "status": "not-retained"
+        },
+        {
+          "expected_sha256": "cde44c98a6c91ff78d8642a48470bc7c7874c66c218e73fc34ed239dc4919476",
+          "path": "runs/large-body-1000-O2-r1/work/program",
+          "status": "not-retained"
+        }
+      ],
+      "errors": [],
+      "limitations": [
+        "Accepted group signaling and no-resend behavior are bound to the pinned observer contract and its accepted-signal flag; no independent syscall event log was retained.",
+        "Calibration input/compiler/product hashes identify producer observations. Omitted binary bytes cannot be rehashed or checked as native executables by this offline verifier, and no translated executable is run.",
+        "Calibration ratios are descriptive observed median ratios; observer/polling overhead, scheduler noise, cache warming and small sample size remain. No overhead is subtracted from performance measurements.",
+        "Compiler counters, steady-clock durations and parent resource readings remain direct producer observations; retained evidence cannot independently count unretained IR/artifact bytes or reconstruct steady-clock boundaries.",
+        "Process scans retain per-scan sums and per-process maxima, not every process row in every scan; the sums cannot be independently rebuilt from maxima. Non-atomic scans can miss short-lived processes and count shared pages repeatedly. Root wait4 CPU is not complete process-tree CPU.",
+        "Release events report completed owner destruction, not allocator page return. Parent lifetime peak RSS is cumulative and must not be read as a stage-local peak.",
+        "Unsampled cells retain RUSAGE_CHILDREN CPU deltas and cleanup error observations, but no process-group RSS scans, parent wait4 maximum or cleanup state/signal trace. None are inferred from profiled/sampled cells."
+      ],
+      "missing_artifacts_are_errors": false,
+      "missing_artifacts_limitation": "Hashes without retained files identify products; they do not independently verify their bytes here.",
+      "passed": true,
+      "producer_contract": "forge.compilation-observer.drain-v1"
+    }
+  },
+  "raw_compilation_deltas": [
+    {
+      "compilation_pairs": 2,
+      "median_candidate_minus_baseline": {
+        "backend_interval_multiple_process_peak_rss_bytes": 204800.0,
+        "native_linking_stage_wall_seconds": 0.015753041500000002,
+        "parent_backend_start_rss_bytes": 163840.0,
+        "parent_lifetime_high_water_rss_bytes": 73728.0,
+        "temporary_allocated_peak_bytes": -268288.0,
+        "temporary_logical_peak_bytes": -267508.0,
+        "wall_seconds": 0.11521387499999491
+      },
+      "optimization": "O0",
+      "successful_pairs": 0,
+      "workload": "deep-3000"
+    },
+    {
+      "compilation_pairs": 2,
+      "median_candidate_minus_baseline": {
+        "backend_interval_multiple_process_peak_rss_bytes": -65536.0,
+        "native_linking_stage_wall_seconds": 0.0587382075,
+        "parent_backend_start_rss_bytes": 139264.0,
+        "parent_lifetime_high_water_rss_bytes": 49152.0,
+        "temporary_allocated_peak_bytes": 0.0,
+        "temporary_logical_peak_bytes": 0.0,
+        "wall_seconds": 0.8594781035000096
+      },
+      "optimization": "O2",
+      "successful_pairs": 0,
+      "workload": "deep-3000"
+    },
+    {
+      "compilation_pairs": 2,
+      "median_candidate_minus_baseline": {
+        "backend_interval_multiple_process_peak_rss_bytes": 483328.0,
+        "native_linking_stage_wall_seconds": 0.0032989795000000002,
+        "parent_backend_start_rss_bytes": -49152.0,
+        "parent_lifetime_high_water_rss_bytes": -122880.0,
+        "temporary_allocated_peak_bytes": 0.0,
+        "temporary_logical_peak_bytes": 0.0,
+        "wall_seconds": 0.06430729200005203
+      },
+      "optimization": "O0",
+      "successful_pairs": 2,
+      "workload": "dense-1000"
+    },
+    {
+      "compilation_pairs": 2,
+      "median_candidate_minus_baseline": {
+        "backend_interval_multiple_process_peak_rss_bytes": 360448.0,
+        "native_linking_stage_wall_seconds": -0.014484999999999998,
+        "parent_backend_start_rss_bytes": 32768.0,
+        "parent_lifetime_high_water_rss_bytes": -32768.0,
+        "temporary_allocated_peak_bytes": -184320.0,
+        "temporary_logical_peak_bytes": -182988.0,
+        "wall_seconds": 0.33921397899996464
+      },
+      "optimization": "O2",
+      "successful_pairs": 2,
+      "workload": "dense-1000"
+    },
+    {
+      "compilation_pairs": 2,
+      "median_candidate_minus_baseline": {
+        "backend_interval_multiple_process_peak_rss_bytes": -3858432.0,
+        "native_linking_stage_wall_seconds": 0.013065124999999997,
+        "parent_backend_start_rss_bytes": 40960.0,
+        "parent_lifetime_high_water_rss_bytes": -57344.0,
+        "temporary_allocated_peak_bytes": 0.0,
+        "temporary_logical_peak_bytes": 0.0,
+        "wall_seconds": -0.010547603499986735
+      },
+      "optimization": "O0",
+      "successful_pairs": 2,
+      "workload": "large-body-1000"
+    },
+    {
+      "compilation_pairs": 2,
+      "median_candidate_minus_baseline": {
+        "backend_interval_multiple_process_peak_rss_bytes": -1499136.0,
+        "native_linking_stage_wall_seconds": -0.0029138119999999983,
+        "parent_backend_start_rss_bytes": 49152.0,
+        "parent_lifetime_high_water_rss_bytes": -49152.0,
+        "temporary_allocated_peak_bytes": 0.0,
+        "temporary_logical_peak_bytes": 0.0,
+        "wall_seconds": -0.02682502100000761
+      },
+      "optimization": "O2",
+      "successful_pairs": 2,
+      "workload": "large-body-1000"
+    },
+    {
+      "compilation_pairs": 2,
+      "median_candidate_minus_baseline": {
+        "backend_interval_multiple_process_peak_rss_bytes": -10788864.0,
+        "native_linking_stage_wall_seconds": -0.0466348335,
+        "parent_backend_start_rss_bytes": -10870784.0,
+        "parent_lifetime_high_water_rss_bytes": -155648.0,
+        "temporary_allocated_peak_bytes": 0.0,
+        "temporary_logical_peak_bytes": 0.0,
+        "wall_seconds": -2.369010542500007
+      },
+      "optimization": "O0",
+      "successful_pairs": 2,
+      "workload": "large-body-10000"
+    },
+    {
+      "compilation_pairs": 2,
+      "median_candidate_minus_baseline": {
+        "backend_interval_multiple_process_peak_rss_bytes": -10887168.0,
+        "native_linking_stage_wall_seconds": -0.033363228499999995,
+        "parent_backend_start_rss_bytes": -10936320.0,
+        "parent_lifetime_high_water_rss_bytes": -204800.0,
+        "temporary_allocated_peak_bytes": 0.0,
+        "temporary_logical_peak_bytes": 0.0,
+        "wall_seconds": -0.2211278964999508
+      },
+      "optimization": "O2",
+      "successful_pairs": 2,
+      "workload": "large-body-10000"
+    },
+    {
+      "compilation_pairs": 2,
+      "median_candidate_minus_baseline": {
+        "backend_interval_multiple_process_peak_rss_bytes": -98304.0,
+        "native_linking_stage_wall_seconds": -0.011679084000000003,
+        "parent_backend_start_rss_bytes": 49152.0,
+        "parent_lifetime_high_water_rss_bytes": -49152.0,
+        "temporary_allocated_peak_bytes": 0.0,
+        "temporary_logical_peak_bytes": 0.0,
+        "wall_seconds": -0.06277575000001434
+      },
+      "optimization": "O0",
+      "successful_pairs": 2,
+      "workload": "wide-3000"
+    },
+    {
+      "compilation_pairs": 2,
+      "median_candidate_minus_baseline": {
+        "backend_interval_multiple_process_peak_rss_bytes": -98304.0,
+        "native_linking_stage_wall_seconds": -0.0138525205,
+        "parent_backend_start_rss_bytes": 131072.0,
+        "parent_lifetime_high_water_rss_bytes": 65536.0,
+        "temporary_allocated_peak_bytes": -145408.0,
+        "temporary_logical_peak_bytes": -144100.0,
+        "wall_seconds": 0.02066760399998202
+      },
+      "optimization": "O2",
+      "successful_pairs": 2,
+      "workload": "wide-3000"
+    }
+  ],
+  "schema": "forge.backend-lifetimes-native-offline-inspection.v1",
+  "started_utc": "2026-12-08T20:59:42.227642+00:00",
+  "validation_after": {
+    "committed_dependency_sha256": {
+      "docs/research/compilation-backend-lifetimes/capture_contract.py": "9620b9cf6df48fb20ac60751ec9e2341160a46ea5c4844ff54f2f11b385e9c8d",
+      "docs/research/compilation-backend-lifetimes/replay.py": "ee2597c8849a59e63d3e6629aab5d33390e89294004bd58c843488d2e893cc67",
+      "docs/research/evidence_revisions.py": "bb355716c27e55f1cc6359b18a6ed5aeaa216b35bb75b668f3b1199524108baf",
+      "tests/benchmarks/compilation/calibrate.py": "f43696ac533064f158ebd47e0cf7758f357bd1cc0bed4b6bb831a4d2acdf877f",
+      "tests/benchmarks/compilation/contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+      "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+      "tests/benchmarks/compilation/measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+      "tests/benchmarks/compilation/run.py": "b2e46674e95185c636ffc9d2e383649df79474f9c0e820fff52c1ff7ece2d6f4",
+      "tests/benchmarks/compilation/summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+      "tests/benchmarks/compilation/validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+      "tests/benchmarks/compilation/validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+      "tests/benchmarks/compilation/validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+      "tests/benchmarks/compilation/verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9",
+      "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+    },
+    "dependencies_match_revision": true,
+    "dependency_sha256": {
+      "docs/research/compilation-backend-lifetimes/capture_contract.py": "9620b9cf6df48fb20ac60751ec9e2341160a46ea5c4844ff54f2f11b385e9c8d",
+      "docs/research/compilation-backend-lifetimes/replay.py": "ee2597c8849a59e63d3e6629aab5d33390e89294004bd58c843488d2e893cc67",
+      "docs/research/evidence_revisions.py": "bb355716c27e55f1cc6359b18a6ed5aeaa216b35bb75b668f3b1199524108baf",
+      "tests/benchmarks/compilation/calibrate.py": "f43696ac533064f158ebd47e0cf7758f357bd1cc0bed4b6bb831a4d2acdf877f",
+      "tests/benchmarks/compilation/contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+      "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+      "tests/benchmarks/compilation/measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+      "tests/benchmarks/compilation/run.py": "b2e46674e95185c636ffc9d2e383649df79474f9c0e820fff52c1ff7ece2d6f4",
+      "tests/benchmarks/compilation/summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+      "tests/benchmarks/compilation/validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+      "tests/benchmarks/compilation/validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+      "tests/benchmarks/compilation/validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+      "tests/benchmarks/compilation/verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9",
+      "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+    },
+    "revision": "2c26ea82eb2929c60eefbdb147f193541098ab9c",
+    "uncommitted_dependencies": []
+  },
+  "validation_before": {
+    "committed_dependency_sha256": {
+      "docs/research/compilation-backend-lifetimes/capture_contract.py": "9620b9cf6df48fb20ac60751ec9e2341160a46ea5c4844ff54f2f11b385e9c8d",
+      "docs/research/compilation-backend-lifetimes/replay.py": "ee2597c8849a59e63d3e6629aab5d33390e89294004bd58c843488d2e893cc67",
+      "docs/research/evidence_revisions.py": "bb355716c27e55f1cc6359b18a6ed5aeaa216b35bb75b668f3b1199524108baf",
+      "tests/benchmarks/compilation/calibrate.py": "f43696ac533064f158ebd47e0cf7758f357bd1cc0bed4b6bb831a4d2acdf877f",
+      "tests/benchmarks/compilation/contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+      "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+      "tests/benchmarks/compilation/measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+      "tests/benchmarks/compilation/run.py": "b2e46674e95185c636ffc9d2e383649df79474f9c0e820fff52c1ff7ece2d6f4",
+      "tests/benchmarks/compilation/summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+      "tests/benchmarks/compilation/validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+      "tests/benchmarks/compilation/validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+      "tests/benchmarks/compilation/validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+      "tests/benchmarks/compilation/verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9",
+      "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+    },
+    "dependencies_match_revision": true,
+    "dependency_sha256": {
+      "docs/research/compilation-backend-lifetimes/capture_contract.py": "9620b9cf6df48fb20ac60751ec9e2341160a46ea5c4844ff54f2f11b385e9c8d",
+      "docs/research/compilation-backend-lifetimes/replay.py": "ee2597c8849a59e63d3e6629aab5d33390e89294004bd58c843488d2e893cc67",
+      "docs/research/evidence_revisions.py": "bb355716c27e55f1cc6359b18a6ed5aeaa216b35bb75b668f3b1199524108baf",
+      "tests/benchmarks/compilation/calibrate.py": "f43696ac533064f158ebd47e0cf7758f357bd1cc0bed4b6bb831a4d2acdf877f",
+      "tests/benchmarks/compilation/contracts.py": "399f26bcf2d634904424bb94a3616c22f6de9c1b0f77f2e44c1004bc1b6bcf95",
+      "tests/benchmarks/compilation/inventory.py": "a95175190b4af36b6b5d84ea7f853b6036ee906083c86abf201cd03983113e28",
+      "tests/benchmarks/compilation/measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+      "tests/benchmarks/compilation/run.py": "b2e46674e95185c636ffc9d2e383649df79474f9c0e820fff52c1ff7ece2d6f4",
+      "tests/benchmarks/compilation/summarize.py": "311e0725695f2c5858cc3bbccda9d025de042a5ca88a073755574f796b4bbd3b",
+      "tests/benchmarks/compilation/validate_calibration.py": "40a8c46b5f2806f0302d06ebe74699979943216cbf104c3ca09e31df485644bb",
+      "tests/benchmarks/compilation/validate_lifetimes.py": "d2630466dda1481c576376a0524576bf65f6a70ebbc94fc85a4fdafed1379716",
+      "tests/benchmarks/compilation/validate_observations.py": "e20bb886d70ff6ab76cbfcc4ef17809ba98fecb7fb26a19ef3cd096f37c6f6a1",
+      "tests/benchmarks/compilation/verify.py": "1e96c73ce671fa3ee72d83df27a3b1d2249c2c272f604d9ed980d90618c764e9",
+      "tests/benchmarks/compilation/workloads.py": "07aceb591562206615127484d330c5676174e645a5c473c68f0e0258759601c1"
+    },
+    "revision": "2c26ea82eb2929c60eefbdb147f193541098ab9c",
+    "uncommitted_dependencies": []
+  }
+}

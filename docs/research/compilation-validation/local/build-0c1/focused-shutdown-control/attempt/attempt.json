@@ -1,0 +1,89 @@
+{
+  "cleanup": {
+    "delegated": false,
+    "direct_reaped": true,
+    "errors": [],
+    "group": 6,
+    "group_empty": true,
+    "operations": [
+      {
+        "error": null,
+        "operation": "SIGKILL process group"
+      },
+      {
+        "error": null,
+        "operation": "SIGKILL direct worker"
+      }
+    ],
+    "owner_id": "899904b49b0846b4b77de2a3a46c8112",
+    "scope": "process-group",
+    "seconds": 0.00018747800277196802,
+    "status": "confirmed",
+    "worker_pid": 6
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/profile_validation.py",
+    "--worker-script",
+    "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_profile_validation.py",
+    "--output",
+    "/workspace/scratch/e2c35d460145/build0c-shutdown-focused-0zt417j9/attempt/metrics.json"
+  ],
+  "execution": {
+    "returncode": 0,
+    "status": "completed"
+  },
+  "logs_sha256": {
+    "stderr.txt": "1b0e1e5c416224aa7aa099fa3753fe50d4455167b7ffbf5a963b0b244c40bf36",
+    "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "measurement": {
+    "children_resources": {
+      "peak_rss_bytes": 24068096,
+      "system_seconds": 0.322087,
+      "user_seconds": 1.5743070000000001
+    },
+    "cleanup": {
+      "errors": [],
+      "group": 6,
+      "owner_id": "899904b49b0846b4b77de2a3a46c8112",
+      "reaped": 22,
+      "scope": "direct_children",
+      "seconds": 0.0002304010013176594,
+      "status": "confirmed",
+      "tracked": 22
+    },
+    "cprofile": false,
+    "exit_code": 0,
+    "instrumentation_setup_seconds": 0.027346255999873392,
+    "operations": {},
+    "resource_scope": "CPU deltas cover the instrumented suite; self RSS is the whole child-process high-water, children RSS is the platform RUSAGE_CHILDREN maximum. Neither is a simultaneous process-tree peak and they must not be added.",
+    "schema": "forge.validation-attempt.v2",
+    "script": "/workspace/scratch/e2c35d460145/forge/tests/benchmarks/compilation/test_profile_validation.py",
+    "self_resources": {
+      "peak_rss_bytes": 24068096,
+      "system_seconds": 0.025877,
+      "user_seconds": 0.125606
+    },
+    "status": "passed",
+    "subprocesses": {
+      "subprocess_launch_attempts": 22
+    },
+    "suite_wall_seconds": 2.128437290000875,
+    "tests": {
+      "errors": 0,
+      "failures": 0,
+      "loaded": 34,
+      "run": 34,
+      "skipped": 0,
+      "unexpected_successes": 0
+    }
+  },
+  "measurement_status": "passed",
+  "process_wall_seconds": 2.2573683480004547,
+  "returncode": 0,
+  "started_unix_ns": 1796764824723839296,
+  "status": "passed",
+  "watchdog_seconds": 10
+}

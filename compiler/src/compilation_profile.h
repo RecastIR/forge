@@ -36,6 +36,8 @@ namespace forge {
 
     enum class CompilationArtifact { SerializedIR, OptimizedBitcode, NativeObject, Executable };
 
+    enum class CompilationOwner : uint8_t { AnalyzedImage, LLVMModule, LLVMContext };
+
     // Measurements belong to one invocation. They retain numbers, never source/IR borrows.
     // RSS and CPU describe this process only; high-water RSS is cumulative, not stage-local.
     class CompilationProfile {
@@ -45,6 +47,9 @@ namespace forge {
         void recordIR(const llvm::Module &module);
         void recordArtifact(CompilationArtifact artifact, const std::filesystem::path &path,
                             std::optional<uint64_t> textBytes = std::nullopt);
+        // Call only after destruction. These observations are emitted in a separate record so
+        // the historical compilation-profile.v1 stage and replay contract remains unchanged.
+        void recordRelease(CompilationOwner owner);
         void print(llvm::raw_ostream &out, bool success) const;
 
       private:
@@ -63,11 +68,18 @@ namespace forge {
             bool complete = false, failed = false;
         };
 
+        struct Release {
+            CompilationOwner owner;
+            Boundary after;
+        };
+
         static Boundary sample() noexcept;
+        void printReleases(llvm::raw_ostream &out, bool success) const;
         size_t begin(CompilationStage stage);
         void end(size_t index, bool failed) noexcept;
 
         std::vector<Measurement> stages;
+        std::vector<Release> releases;
         std::optional<uint64_t> catalogueFunctions, executableSectionBytes;
         std::optional<uint64_t> recoveredFunctions, recoveredInstructions, recoveredBlocks,
             recoveredCodeBytes, callGraphEdges, callbackTargetEdges, llvmInstructions;

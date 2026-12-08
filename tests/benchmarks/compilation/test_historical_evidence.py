@@ -25,7 +25,7 @@ FINAL = "native-a36f45f-observer-qualification.zip"
 class RetainedHistoricalEvidenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        history = verify.History(verify.ROOT)
+        history = verify.History(verify.ROOT, timeout=contracts.GIT_TIMEOUT_SECONDS)
         if history.shallow:
             raise AssertionError("Historical BUILD evidence requires full local Git history; "
                                  "use actions/checkout with fetch-depth: 0 or supply a complete checkout.")
@@ -111,7 +111,8 @@ class RetainedHistoricalEvidenceTests(unittest.TestCase):
                 for path in root.rglob("*") if path.is_file() and path != root / "capture.json"}
             write_json(root / "capture.json", capture)
 
-            contract = contracts.resolve_contract(manifest, verify.History(verify.ROOT),
+            contract = contracts.resolve_contract(manifest, verify.History(
+                                                  verify.ROOT, timeout=contracts.GIT_TIMEOUT_SECONDS),
                                                   hosted_workflow=capture["run"]["workflow"])
             hosted = summarize.summarize(root, contract=contract)
             self.assertFalse(hosted["validation"]["passed"])

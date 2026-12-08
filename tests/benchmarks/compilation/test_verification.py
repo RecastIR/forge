@@ -10,12 +10,23 @@ from unittest import mock
 from zipfile import ZipFile
 
 import contracts
-from evidence_fixtures import synthetic_history_sources
+from evidence_fixtures import synthetic_build1a_history_sources, synthetic_history_sources
 import verify
 
 
 ARCHIVES = verify.ROOT / "docs/research/compilation-scalability"
 FINAL = ARCHIVES / "native-a36f45f-observer-qualification.zip"
+
+
+def reviewed_source_fixture(template):
+    manifest = copy.deepcopy(template)
+    manifest["measurement_revision"] = "f" * 40
+    names = set(manifest["producer_sha256"]) | set(contracts.BUILD1A_PRODUCERS)
+    sources = synthetic_build1a_history_sources(names)
+    manifest["producer_sha256"] = {
+        name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest() for name in names}
+    manifest["source_sha256"] = dict(contracts.BUILD1A_SOURCE_CONTRACT)
+    return manifest, sources
 
 
 class HistoricalContractTests(unittest.TestCase):
@@ -75,44 +86,43 @@ class HistoricalContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unqualified native compilation workflow"):
             contracts.resolve_contract(self.manifest, hosted_workflow=".github/workflows/unreviewed.yml")
 
-    def test_unknown_historical_revision_requires_a_committed_workflow_contract(self):
+    def test_unknown_revision_cannot_reuse_historical_helpers(self):
         manifest = copy.deepcopy(self.manifest)
         manifest["measurement_revision"] = "f" * 40
-        with self.assertRaisesRegex(ValueError, "unqualified native compilation workflow"):
+        with self.assertRaisesRegex(ValueError, "unqualified compilation producer"):
             contracts.resolve_contract(manifest, hosted_workflow=contracts.CALIBRATION_WORKFLOW)
 
     def test_unknown_workflow_bytes_cannot_reuse_the_historical_contract(self):
         for historical in (True, False):
             with self.subTest(historical=historical):
-                manifest = copy.deepcopy(self.manifest)
-                if not historical:
-                    manifest["measurement_revision"] = "f" * 40
-                sources = synthetic_history_sources(manifest["producer_sha256"])
-                manifest["producer_sha256"] = {
-                    name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
-                    for name in manifest["producer_sha256"]}
+                if historical:
+                    manifest = copy.deepcopy(self.manifest)
+                    sources = synthetic_history_sources(manifest["producer_sha256"])
+                    manifest["producer_sha256"] = {
+                        name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
+                        for name in manifest["producer_sha256"]}
+                else:
+                    manifest, sources = reviewed_source_fixture(self.manifest)
                 sources[contracts.CALIBRATION_WORKFLOW] += b"# Unknown workflow configuration\n"
-                history = mock.Mock(spec=["read"])
-                history.read.side_effect = lambda revision, path: sources[path]
+                history = mock.Mock(spec=["read_many"])
+                history.read_many.side_effect = lambda revision, paths: {path: sources[path] for path in paths}
                 expected = "historical workflow differs" if historical else "unqualified native calibration workflow"
+                # Both paths use their actual pinned source/helper identities.
+                # The workflow mutation must fail after source binding succeeds.
                 with self.assertRaisesRegex(ValueError, expected):
                     contracts.resolve_contract(manifest, history, hosted_workflow=contracts.CALIBRATION_WORKFLOW)
 
     def test_committed_compiler_profile_contract_is_checked(self):
-        manifest = copy.deepcopy(self.manifest)
-        sources = synthetic_history_sources(manifest["producer_sha256"])
-        manifest["producer_sha256"] = {
-            name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
-            for name in manifest["producer_sha256"]}
+        manifest, sources = reviewed_source_fixture(self.manifest)
 
-        def read(revision, path):
+        def read_many(revision, paths):
             self.assertEqual(revision, manifest["measurement_revision"])
-            return sources[path]
+            return {path: sources[path] for path in paths}
 
         # Exercise the contract boundary through an explicit in-memory history
         # reader. Historical object availability belongs to the separate suite.
-        history = mock.Mock(spec=["read"])
-        history.read.side_effect = read
+        history = mock.Mock(spec=["read_many"])
+        history.read_many.side_effect = read_many
         self.assertTrue(contracts.resolve_contract(manifest, history)["committed_source_contract_verified"])
         sources["compiler/src/compilation_profile.cpp"] = b"changed profile semantics"
         with self.assertRaisesRegex(ValueError, "unqualified compiler observation contract"):

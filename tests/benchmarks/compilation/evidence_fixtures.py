@@ -21,8 +21,16 @@ def synthetic_history_sources(producer_names):
     measured producer contract. Synthetic captures record their own hashes;
     actual historical capture verification still reads their original Git bytes.
     """
+    return _synthetic_history_sources(producer_names, contracts.read_source_fixture())
+
+
+def synthetic_build1a_history_sources(producer_names):
+    """Use exact reviewed BUILD.1a bytes, with declared live test auxiliaries."""
+    return _synthetic_history_sources(producer_names, contracts.read_build1a_source_fixture())
+
+
+def _synthetic_history_sources(producer_names, sources):
     auxiliary = {"summarize.py", "test_harness.py", "test_observer.py", "test_summary.py", "verify.py"}
-    sources = contracts.read_source_fixture()
     for name in producer_names:
         path = f"{contracts.PRODUCER_DIRECTORY}/{name}"
         if path not in sources:

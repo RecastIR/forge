@@ -7,6 +7,14 @@ instruction, native host or Windows execution. The adopted
 [CPU qualification contract](../instruction-qualification.md) remains the
 authority for claims, associations, required configurations and evidence.
 
+The current integration includes main
+`9922c203d352dc5d20288d81103f142a4a7515ce`. It preserves implemented BUILD.0c
+validation/profiler ownership and BUILD.1a's detached publication identity and
+backend handoff. [ARCH.3 records explicit acceptance of ARCH.1/ARCH.2](../guest-architecture.md#status-and-scope);
+ARCH3-D01–D12 recommendations remain pending and ARCH.4 is unimplemented.
+Those architectural and ownership changes do not supply a missing R/W/D result,
+semantic snapshot, partitioned compilation product or persistent cache.
+
 ## Subject, paths and denominator
 
 For one materialized guest input, all paths use the **same exact PE bytes**:
@@ -75,12 +83,19 @@ The earlier integration `b6218836aeb758f8895ed64107f7d45cdf055a9e` consumes
 accepted CPU.3c/IO.2a main `9860bc2bac5a7536ffa863abd8b00b4685ccf24b` and uses
 seven distinct `.host1a.v1` observation successors while preserving all 20
 accepted-main objects. Producer
-`7f8f64760930321b36f72615842b8c3540fe9121` retains those contracts. Current
-source includes CPU.3d/ARCH.2 main
-`49405676941d95289b7e6fd7d3993eed2519ae0f` and selects 13 successors: seven
-`.host1a.v2` contracts for the earlier ordinary cases and six `.host1a.v1`
-contracts for the new sequence cases. All accepted-main objects and the prior
-HOST successors remain unchanged. The
+`7f8f64760930321b36f72615842b8c3540fe9121` retains those contracts. The later
+CPU.3d/ARCH.2 integration with main
+`49405676941d95289b7e6fd7d3993eed2519ae0f`, retained by tested producer
+`10c88dee41499c2d2c1e4e602467dffeb2c60e1b` and published head
+`1cd4591a2768bffa6a5cf49da21f9ca604c7f1c4`, retains 53 objects and selects
+seven `.host1a.v2` ordinary and six `.host1a.v1` sequence successors.
+
+Current source integrates main `9922c203d352dc5d20288d81103f142a4a7515ce`.
+The 53 HOST-parent and 46 main-parent objects share 33 identical records;
+all 66 distinct historical objects remain unchanged. Thirteen new successors
+bring the registry to 79 objects: seven `.host1a.v3` ordinary contracts and six
+`.host1a.v2` sequence contracts. Exact previous/replacement transitions compare
+against both parents. The
 [shared registry provenance](../../tests/differential/qualification-associations.json)
 and [review transitions](../../tests/differential/qualification-baseline.json)
 record the exact sources and identities. Historical HOST and CPU contracts with
@@ -207,9 +222,16 @@ code-generation settings.
 
 HOST.1 changes no accepted-main expected output, form, admission or projection.
 Current [observation identity transitions](../host-architecture.md#existing-evidence-contracts)
-bind the four changed HOST build/diagnostic source paths through the current
-ordinary `.host1a.v2` and sequence `.host1a.v1` successors. Historical HOST and
-CPU records remain bound to their own producers; no earlier result fills a new
+bind the current ordinary `.host1a.v3` and sequence `.host1a.v2` successors.
+Relative to prior HOST head `1cd4591`, only the existing
+`tests/CMakeLists.txt` source hash changes; relative to main `9922c20`, the
+retained HOST differences additionally affect `CMakeLists.txt`,
+`tests/differential/differential.py` and `tests/differential/lift_diagnostics.py`.
+Both parents' 21 form semantics remain unchanged, with 18 projected form digests
+updated only through active successor selection. Backend ownership changes are
+outside that existing ordinary observer file scope and retain their separate
+producer/native qualification requirements. Historical HOST, CPU and BUILD
+records stay bound to their actual producers; no earlier result fills a new
 execution requirement.
 Fresh current execution remains required, and a review transition cannot make
 an unexecuted target pass.
@@ -225,6 +247,7 @@ an unexecuted target pass.
 | Tool discovery | Required selected-package Clang, `opt` or archive tools are absent while unrelated tools exist on `PATH`; selection still fails at that consumer's boundary. Contradictory explicit selection and a real failed target-C observation remain separate negative controls. Runtime-only and reduced core configurations must not acquire unused dependencies. |
 | Native artifacts | Supply wrong-machine/format runtime or startup, incompatible metadata/layout, invalid object/link output or an input/output/archive alias. Missing, unexpected, duplicate, stale, packed or mixed-configuration implementation members fail even with a correct archive-level record. Derive the expected inventory from BUILD, independently of the selected archive. |
 | Archive publication rollback | Reach archive rejection after private startup/runtime snapshots are created, separately for each selected archive. Retain the classified archive error and exact existing destination bytes; remove staging resources. Direct calls to the archive inspector do not replace this native publication control. |
+| Backend ownership handoff | Publish after the owning frontend image/module/context have been destroyed; keep caller-owned inputs valid for borrowing APIs. Preserve copied target/role/tool settings, optimized ABI admission, delayed alias checks and single-attempt staging cleanup. Reuse BUILD.1a's lifetime tests and HOST's native publication controls. |
 | Independent execution | Deliberately fail W translation and later D translation in separate controls. R still builds/runs and the other target retains its actual stages/outcome. |
 | Observation sensitivity | Inject a wrong defined return/memory/state effect and a forbidden continuation; the relevant comparator detects the mismatch. Mutations are diagnostic derivatives with their own identities, not replacements for the original corpus. |
 | Completeness/provenance | Remove, duplicate or substitute a required arm/configuration/guest PE, use a stale observer or different runtime identity, and forge a later-stage success after a failed prerequisite; existing evidence validation refuses qualification. |
@@ -243,6 +266,16 @@ The target-specific product validation extends through an explicitly versioned
 producer contract. Existing historical Mach-O receipts retain their original
 validator and cannot be retagged as Windows evidence. A cryptographic digest
 binds bytes; it does not attest correct native execution or a complete observer.
+
+BUILD.0c's bounded historical-source validation and profiler cleanup remain
+owned by the existing measurement infrastructure. The measurement test suite
+uses
+the [pinned BUILD.0 and BUILD.1a source fixtures](../../tests/benchmarks/compilation/fixtures/README.md),
+including 22 BUILD.1a files from accepted main `9922c20`. Synthetic source-binding
+and lifetime results do not qualify the merged HOST compiler as an older
+measurement producer. Actual retained captures still validate against their
+own committed sources and execution records; their identities and acceptance
+requirements are unchanged.
 
 ### HOST.2a prerequisites and acceptance
 
@@ -274,6 +307,12 @@ compatible tool/runtime identities with the following prerequisites intact:
 - Preserve private snapshot consumption, alias checks, old-output retention and
   rollback at the actual executable-publication boundary. Native startup and
   full guest-completion observation must execute on Windows before admission.
+- Preserve the owned `NativeCompilation` handoff and detached
+  `PublicationIdentity`: copy target, required artifact role and tool settings,
+  retain no frontend/LLVM borrows, and release the owning CLI's image/module/
+  context before external backend tools. Borrowing publication APIs must leave
+  caller-owned objects valid. Optimized ABI checks and snapshot-bound archive
+  admission remain required after that lifetime boundary.
 
 The producer is still trusted to report its supported build honestly. This
 handoff requires observed structure and composition plus native qualification;

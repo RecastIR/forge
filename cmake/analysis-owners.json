@@ -304,6 +304,7 @@
   "tests/support/allocation_injection.cpp": {
     "classification": "platform-sensitive",
     "variants": {
+      "backend_lifetime": [],
       "runtime_host_output": [],
       "runtime_memory_qualification": [],
       "runtime_process_admission": []
@@ -334,6 +335,7 @@
     ],
     "sha256": "1a682d9c768a50a6e5697ea031c1aba1ea9962c60816cad7c22a97ba3cb9f358"
   },
+  "tests/unit/backend_lifetime.cpp": "platform-sensitive",
   "tests/unit/executable.cpp": "unqualified",
   "tests/unit/input.cpp": "platform-sensitive",
   "tests/unit/integer.cpp": "platform-sensitive",

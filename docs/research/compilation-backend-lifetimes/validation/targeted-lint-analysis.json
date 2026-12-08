@@ -1,0 +1,99 @@
+{
+  "platform": "Linux",
+  "scope": "full",
+  "base": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+  "workers": 2,
+  "complete": true,
+  "revision": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+  "run_id": "",
+  "commands": {
+    "cli/src/commands/lift_execution.cpp": 1,
+    "compiler/src/compilation_profile.cpp": 1,
+    "compiler/src/output/executable.cpp": 1,
+    "compiler/src/output/publication.cpp": 1,
+    "tests/benchmarks/compilation/driver.cpp": 1,
+    "tests/unit/backend_lifetime.cpp": 1,
+    "tests/unit/executable.cpp": 1,
+    "tests/unit/input.cpp": 1,
+    "tests/unit/lift_command.cpp": 1
+  },
+  "variants": {},
+  "phases": {
+    "whole": {
+      "cli/src/commands/lift_execution.cpp": {
+        "exit": 0,
+        "seconds": 3.878
+      },
+      "compiler/src/compilation_profile.cpp": {
+        "exit": 0,
+        "seconds": 11.19
+      },
+      "compiler/src/output/executable.cpp": {
+        "exit": 0,
+        "seconds": 7.365
+      },
+      "compiler/src/output/publication.cpp": {
+        "exit": 0,
+        "seconds": 4.948
+      },
+      "tests/benchmarks/compilation/driver.cpp": {
+        "exit": 0,
+        "seconds": 9.52
+      },
+      "tests/unit/backend_lifetime.cpp": {
+        "exit": 0,
+        "seconds": 5.355
+      },
+      "tests/unit/executable.cpp": {
+        "exit": 0,
+        "seconds": 7.552
+      },
+      "tests/unit/input.cpp": {
+        "exit": 0,
+        "seconds": 4.18
+      },
+      "tests/unit/lift_command.cpp": {
+        "exit": 0,
+        "seconds": 7.724
+      }
+    },
+    "changed": {
+      "cli/src/commands/lift_execution.cpp": {
+        "exit": 0,
+        "seconds": 2.696
+      },
+      "compiler/src/compilation_profile.cpp": {
+        "exit": 0,
+        "seconds": 3.183
+      },
+      "compiler/src/output/executable.cpp": {
+        "exit": 0,
+        "seconds": 2.337
+      },
+      "compiler/src/output/publication.cpp": {
+        "exit": 0,
+        "seconds": 2.534
+      },
+      "tests/benchmarks/compilation/driver.cpp": {
+        "exit": 0,
+        "seconds": 3.8
+      },
+      "tests/unit/backend_lifetime.cpp": {
+        "exit": 0,
+        "seconds": 3.494
+      },
+      "tests/unit/executable.cpp": {
+        "exit": 0,
+        "seconds": 2.86
+      },
+      "tests/unit/input.cpp": {
+        "exit": 0,
+        "seconds": 3.403
+      },
+      "tests/unit/lift_command.cpp": {
+        "exit": 0,
+        "seconds": 2.408
+      }
+    }
+  }
+}

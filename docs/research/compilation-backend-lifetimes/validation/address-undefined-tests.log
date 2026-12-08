@@ -1,0 +1,17 @@
+Test project /workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize
+    Start 32: input_lifetime
+1/6 Test #32: input_lifetime ...................   Passed    0.03 sec
+    Start 34: lift_contract
+2/6 Test #34: lift_contract ....................   Passed    0.16 sec
+    Start 35: lift_command
+3/6 Test #35: lift_command .....................   Passed    0.13 sec
+    Start 36: backend_lifetime
+4/6 Test #36: backend_lifetime .................   Passed    0.27 sec
+    Start 37: executable_contract
+5/6 Test #37: executable_contract ..............   Passed    0.96 sec
+    Start 38: executable_object
+6/6 Test #38: executable_object ................   Passed    1.97 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =   3.53 sec

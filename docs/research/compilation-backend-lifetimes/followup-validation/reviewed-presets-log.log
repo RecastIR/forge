@@ -1,0 +1,1290 @@
+﻿2026-12-08T18:32:15.2613290Z Current runner version: '2.338.2'
+2026-12-08T18:32:15.2660390Z ##[group]Runner Image Provisioner
+2026-12-08T18:32:15.2662150Z Hosted Compute Agent
+2026-12-08T18:32:15.2662790Z Version: 20261111.635
+2026-12-08T18:32:15.2664710Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T18:32:15.2665260Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T18:32:15.2665720Z Worker ID: {6d50b240-eaee-4ba5-9943-dc64ea8dff33}
+2026-12-08T18:32:15.2666530Z Region: westus
+2026-12-08T18:32:15.2667020Z Cloud: MacCloud
+2026-12-08T18:32:15.2667470Z ##[endgroup]
+2026-12-08T18:32:15.2668530Z ##[group]Operating System
+2026-12-08T18:32:15.2669030Z macOS
+2026-12-08T18:32:15.2670140Z 26.7.2
+2026-12-08T18:32:15.2670690Z 25G332
+2026-12-08T18:32:15.2671400Z ##[endgroup]
+2026-12-08T18:32:15.2672260Z ##[group]Runner Image
+2026-12-08T18:32:15.2673510Z Image: macos-26-arm64
+2026-12-08T18:32:15.2675190Z Version: 20261130.0538.1
+2026-12-08T18:32:15.2676210Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261130.0538/images/macos/macos-26-arm64-Readme.md
+2026-12-08T18:32:15.2677810Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261130.0538
+2026-12-08T18:32:15.2678550Z ##[endgroup]
+2026-12-08T18:32:15.2679410Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T18:32:15.2680860Z Contents: read
+2026-12-08T18:32:15.2683270Z Metadata: read
+2026-12-08T18:32:15.2683670Z ##[endgroup]
+2026-12-08T18:32:15.2685540Z Secret source: Actions
+2026-12-08T18:32:15.2686580Z Cache mode: write
+2026-12-08T18:32:15.2690170Z Prepare workflow directory
+2026-12-08T18:32:15.3083080Z Prepare all required actions
+2026-12-08T18:32:15.3138270Z Getting action download info
+2026-12-08T18:32:15.7019750Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-08T18:32:16.0068610Z Complete job name: macos-presets
+2026-12-08T18:32:16.0664300Z ##[group]Run actions/checkout@v6
+2026-12-08T18:32:16.0664980Z with:
+2026-12-08T18:32:16.0665310Z   fetch-depth: 0
+2026-12-08T18:32:16.0665740Z   repository: RecastIR/forge
+2026-12-08T18:32:16.0668540Z   token: ***
+2026-12-08T18:32:16.0668850Z   ssh-strict: true
+2026-12-08T18:32:16.0669170Z   ssh-user: git
+2026-12-08T18:32:16.0669560Z   persist-credentials: true
+2026-12-08T18:32:16.0670000Z   clean: true
+2026-12-08T18:32:16.0670400Z   sparse-checkout-cone-mode: true
+2026-12-08T18:32:16.0670820Z   fetch-tags: false
+2026-12-08T18:32:16.0671230Z   show-progress: true
+2026-12-08T18:32:16.0671560Z   lfs: false
+2026-12-08T18:32:16.0671940Z   submodules: false
+2026-12-08T18:32:16.0672310Z   set-safe-directory: true
+2026-12-08T18:32:16.0672690Z   allow-unsafe-pr-checkout: false
+2026-12-08T18:32:16.0673250Z env:
+2026-12-08T18:32:16.0673590Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:32:16.0673970Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:32:16.0674490Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:32:16.0675010Z   FORGE_LINT_JOBS: 
+2026-12-08T18:32:16.0675350Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:32:16.0675750Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:32:16.0676120Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:32:16.0676550Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:32:16.0677020Z ##[endgroup]
+2026-12-08T18:32:16.5068780Z Syncing repository: RecastIR/forge
+2026-12-08T18:32:16.5070660Z ##[group]Getting Git version info
+2026-12-08T18:32:16.5071200Z Working directory is '/Users/runner/work/forge/forge'
+2026-12-08T18:32:16.5071950Z [command]/opt/homebrew/bin/git version
+2026-12-08T18:32:16.5349250Z git version 2.56.1
+2026-12-08T18:32:16.5363770Z ##[endgroup]
+2026-12-08T18:32:16.5370610Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/452d050e-7ed5-4488-bfba-497cf1ab9775/.gitconfig'
+2026-12-08T18:32:16.5378280Z Temporarily overriding HOME='/Users/runner/work/_temp/452d050e-7ed5-4488-bfba-497cf1ab9775' before making global git config changes
+2026-12-08T18:32:16.5379310Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T18:32:16.5382590Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/forge/forge
+2026-12-08T18:32:16.5491430Z Deleting the contents of '/Users/runner/work/forge/forge'
+2026-12-08T18:32:16.5494200Z ##[group]Determining repository object format
+2026-12-08T18:32:16.5495340Z ##[endgroup]
+2026-12-08T18:32:16.5495900Z ##[group]Initializing the repository
+2026-12-08T18:32:16.5498780Z [command]/opt/homebrew/bin/git init /Users/runner/work/forge/forge
+2026-12-08T18:32:16.5734360Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T18:32:16.5735460Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T18:32:16.5736250Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T18:32:16.5736830Z hint: call:
+2026-12-08T18:32:16.5737210Z hint:
+2026-12-08T18:32:16.5737940Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T18:32:16.5738500Z hint:
+2026-12-08T18:32:16.5738970Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T18:32:16.5739750Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T18:32:16.5740310Z hint:
+2026-12-08T18:32:16.5740640Z hint: 	git branch -m <name>
+2026-12-08T18:32:16.5741000Z hint:
+2026-12-08T18:32:16.5741480Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T18:32:16.5742180Z Initialized empty Git repository in /Users/runner/work/forge/forge/.git/
+2026-12-08T18:32:16.5743500Z [command]/opt/homebrew/bin/git remote add origin https://github.com/RecastIR/forge
+2026-12-08T18:32:16.5814520Z ##[endgroup]
+2026-12-08T18:32:16.5815280Z ##[group]Disabling automatic garbage collection
+2026-12-08T18:32:16.5820850Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-08T18:32:16.5890470Z ##[endgroup]
+2026-12-08T18:32:16.5891210Z ##[group]Setting up auth
+2026-12-08T18:32:16.5891630Z Removing SSH command configuration
+2026-12-08T18:32:16.5895220Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T18:32:16.5959070Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T18:32:16.6951410Z Removing HTTP extra header
+2026-12-08T18:32:16.6957040Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T18:32:16.7034400Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T18:32:16.7848190Z Removing includeIf entries pointing to credentials config files
+2026-12-08T18:32:16.7852320Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T18:32:16.7918150Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T18:32:16.8699540Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T18:32:16.8777570Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/forge/forge/.git.path /Users/runner/work/_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:32:16.8841440Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/forge/forge/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:32:16.8909610Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:32:16.8974960Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:32:16.9037110Z ##[endgroup]
+2026-12-08T18:32:16.9037750Z ##[group]Fetching the repository
+2026-12-08T18:32:16.9042580Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +e37e3554589b1d62ccab8c85d864f0598b279a57:refs/remotes/pull/80/merge
+2026-12-08T18:32:20.2021000Z From https://github.com/RecastIR/forge
+2026-12-08T18:32:20.2025540Z  * [new branch]      build/publication-backend-lifetimes      -> origin/build/publication-backend-lifetimes
+2026-12-08T18:32:20.2028620Z  * [new branch]      ci/native-ctest-qualification            -> origin/ci/native-ctest-qualification
+2026-12-08T18:32:20.2031100Z  * [new branch]      claude/admiring-shannon-nlusip           -> origin/claude/admiring-shannon-nlusip
+2026-12-08T18:32:20.2033970Z  * [new branch]      claude/mem2a2-backing-validation-z01c9i  -> origin/claude/mem2a2-backing-validation-z01c9i
+2026-12-08T18:32:20.2037650Z  * [new branch]      claude/reference-observer-correctness-eukhup -> origin/claude/reference-observer-correctness-eukhup
+2026-12-08T18:32:20.2042620Z  * [new branch]      codex/cpu3c-reference-observations       -> origin/codex/cpu3c-reference-observations
+2026-12-08T18:32:20.2044510Z  * [new branch]      evidence/build0-producers-989b635        -> origin/evidence/build0-producers-989b635
+2026-12-08T18:32:20.2046180Z  * [new branch]      evidence/fs1a-producers-71fa3ac          -> origin/evidence/fs1a-producers-71fa3ac
+2026-12-08T18:32:20.2047760Z  * [new branch]      evidence/io1b-producers-4b34481          -> origin/evidence/io1b-producers-4b34481
+2026-12-08T18:32:20.2050100Z  * [new branch]      evidence/net1-initial-event-80e5945      -> origin/evidence/net1-initial-event-80e5945
+2026-12-08T18:32:20.2051670Z  * [new branch]      evidence/net1-qualified-publication      -> origin/evidence/net1-qualified-publication
+2026-12-08T18:32:20.2053780Z  * [new branch]      evidence/net1-second-event-5ad2a75       -> origin/evidence/net1-second-event-5ad2a75
+2026-12-08T18:32:20.2055240Z  * [new branch]      evidence/net1-third-event-e647be1        -> origin/evidence/net1-third-event-e647be1
+2026-12-08T18:32:20.2056680Z  * [new branch]      evidence/net1a-model-producer            -> origin/evidence/net1a-model-producer
+2026-12-08T18:32:20.2058070Z  * [new branch]      evidence/net1a-qualified-model           -> origin/evidence/net1a-qualified-model
+2026-12-08T18:32:20.2059840Z  * [new branch]      fix/build-0c-validation-budgets          -> origin/fix/build-0c-validation-budgets
+2026-12-08T18:32:20.2061310Z  * [new branch]      host/host1-platform-contracts            -> origin/host/host1-platform-contracts
+2026-12-08T18:32:20.2062360Z  * [new branch]      main                                     -> origin/main
+2026-12-08T18:32:20.2063500Z  * [new branch]      perf/native-build-ci3d-qualification     -> origin/perf/native-build-ci3d-qualification
+2026-12-08T18:32:20.2064870Z  * [new branch]      research/ci-4-reference-process-reliability -> origin/research/ci-4-reference-process-reliability
+2026-12-08T18:32:20.2066240Z  * [new branch]      research/ci-4c-entry-lifecycle           -> origin/research/ci-4c-entry-lifecycle
+2026-12-08T18:32:20.2067410Z  * [new branch]      research/net-1-networking                -> origin/research/net-1-networking
+2026-12-08T18:32:20.2068510Z  * [new ref]         e37e3554589b1d62ccab8c85d864f0598b279a57 -> pull/80/merge
+2026-12-08T18:32:20.2071140Z ##[endgroup]
+2026-12-08T18:32:20.2072100Z ##[group]Determining the checkout info
+2026-12-08T18:32:20.2092240Z ##[endgroup]
+2026-12-08T18:32:20.2096580Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-08T18:32:20.2184540Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T18:32:20.2276650Z ##[group]Checking out the ref
+2026-12-08T18:32:20.2279510Z [command]/opt/homebrew/bin/git checkout --progress --force refs/remotes/pull/80/merge
+2026-12-08T18:32:20.6502270Z HEAD is now at e37e355 Merge 8efa3307867146addccae84a14b8872cbf441609 into 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:32:20.6526180Z ##[endgroup]
+2026-12-08T18:32:20.6636320Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-08T18:32:20.6726090Z e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:32:20.7083490Z Prepare all required actions
+2026-12-08T18:32:20.7084260Z Getting action download info
+2026-12-08T18:32:20.8706240Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T18:32:21.0463280Z ##[group]Run ./.github/actions/presets-quality
+2026-12-08T18:32:21.0463710Z with:
+2026-12-08T18:32:21.0464010Z   compiler-cache: true
+2026-12-08T18:32:21.0464320Z env:
+2026-12-08T18:32:21.0464620Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:32:21.0464990Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:32:21.0465490Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:32:21.0465950Z   FORGE_LINT_JOBS: 
+2026-12-08T18:32:21.0466290Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:32:21.0466600Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:32:21.0466910Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:32:21.0467250Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:32:21.0467750Z ##[endgroup]
+2026-12-08T18:32:21.0533240Z ##[start-action display=Run ./.github/actions/native-setup;id=verify.setup]
+2026-12-08T18:32:21.0715020Z Prepare all required actions
+2026-12-08T18:32:21.0715880Z Getting action download info
+2026-12-08T18:32:21.2197070Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-08T18:32:21.3223360Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-08T18:32:21.5536510Z ##[group]Run ./.github/actions/native-setup
+2026-12-08T18:32:21.5536920Z with:
+2026-12-08T18:32:21.5537110Z   presets: release xcode lint
+2026-12-08T18:32:21.5537320Z   compiler-cache: optional
+2026-12-08T18:32:21.5537500Z env:
+2026-12-08T18:32:21.5537680Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:32:21.5537870Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:32:21.5538160Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:32:21.5538520Z   FORGE_LINT_JOBS: 
+2026-12-08T18:32:21.5538690Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:32:21.5538890Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:32:21.5539060Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:32:21.5539290Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:32:21.5539540Z ##[endgroup]
+2026-12-08T18:32:21.5551160Z ##[start-action display=Validate the selected macOS toolchain;id=verify.setup.__run]
+2026-12-08T18:32:21.5827420Z ##[group]Run python3 -B cmake/ci_host.py record
+2026-12-08T18:32:21.5827830Z [36;1mpython3 -B cmake/ci_host.py record[0m
+2026-12-08T18:32:21.5939880Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T18:32:21.5940610Z env:
+2026-12-08T18:32:21.5941020Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:32:21.5941540Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:32:21.5942250Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:32:21.5943020Z   FORGE_LINT_JOBS: 
+2026-12-08T18:32:21.5943480Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:32:21.5944020Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:32:21.5944520Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:32:21.5945140Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:32:21.5945800Z ##[endgroup]
+2026-12-08T18:32:26.2024600Z {
+2026-12-08T18:32:26.2025250Z   "label": "macos-26",
+2026-12-08T18:32:26.2025750Z   "toolchain": "baseline",
+2026-12-08T18:32:26.2026090Z   "system": "Darwin",
+2026-12-08T18:32:26.2026430Z   "architecture": "arm64",
+2026-12-08T18:32:26.2026740Z   "os": "26.7.2",
+2026-12-08T18:32:26.2031830Z   "os_build": "25G332",
+2026-12-08T18:32:26.2032150Z   "cpu": 3,
+2026-12-08T18:32:26.2032430Z   "memory": 7516192768,
+2026-12-08T18:32:26.2032670Z   "image": "macos26",
+2026-12-08T18:32:26.2033010Z   "image_version": "20261130.0538.1",
+2026-12-08T18:32:26.2033350Z   "xcode": "Xcode 26.6\nBuild version 17F113",
+2026-12-08T18:32:26.2033610Z   "sdk": "26.5",
+2026-12-08T18:32:26.2033840Z   "sdk_build": "25F70",
+2026-12-08T18:32:26.2035680Z   "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+2026-12-08T18:32:26.2038010Z   "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}",
+2026-12-08T18:32:26.2039900Z   "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+2026-12-08T18:32:26.2040540Z   "profile": "macos-arm64-appleclang",
+2026-12-08T18:32:26.2040840Z   "deployment_target": "generator-default",
+2026-12-08T18:32:26.2041310Z   "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76"
+2026-12-08T18:32:26.2041700Z }
+2026-12-08T18:32:26.2128690Z ##[end-action id=verify.setup.__run;outcome=success;conclusion=success;duration_ms=4657]
+2026-12-08T18:32:26.2133620Z ##[start-action display=Run ./.github/actions/llvm;id=verify.setup.__self]
+2026-12-08T18:32:26.2193250Z Prepare all required actions
+2026-12-08T18:32:26.2193870Z Getting action download info
+2026-12-08T18:32:26.3681520Z ##[group]Run ./.github/actions/llvm
+2026-12-08T18:32:26.3681740Z env:
+2026-12-08T18:32:26.3681920Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:32:26.3682150Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:32:26.3683200Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:32:26.3684010Z   FORGE_LINT_JOBS: 
+2026-12-08T18:32:26.3684410Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:32:26.3684670Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:32:26.3684880Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:32:26.3685130Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:32:26.3685530Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:32:26.3685870Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:32:26.3686140Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:32:26.3686310Z ##[endgroup]
+2026-12-08T18:32:26.3691980Z ##[start-action display=Run case "$(uname -sm)" in;id=verify.setup.__self.release]
+2026-12-08T18:32:26.3718070Z ##[group]Run case "$(uname -sm)" in
+2026-12-08T18:32:26.3718400Z [36;1mcase "$(uname -sm)" in[0m
+2026-12-08T18:32:26.3718610Z [36;1m  'Darwin arm64')[0m
+2026-12-08T18:32:26.3718990Z [36;1m    echo 'archive=LLVM-23.1.5-macOS-ARM64.tar.zst' >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:32:26.3719710Z [36;1m    python3 -B -c 'from cmake.ci_host import LLVM_ARCHIVE_SHA256; print("sha256=" + LLVM_ARCHIVE_SHA256)' >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:32:26.3720280Z [36;1m    ;;[0m
+2026-12-08T18:32:26.3720490Z [36;1m  'Linux aarch64')[0m
+2026-12-08T18:32:26.3720830Z [36;1m    echo 'archive=LLVM-23.1.5-Linux-ARM64.tar.zst' >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:32:26.3721530Z [36;1m    echo 'sha256=830ceb70edf63849ce66e97bf85310a3bf2bdd04c860a9f2fa4ef1560e290cef' >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:32:26.3722030Z [36;1m    ;;[0m
+2026-12-08T18:32:26.3722310Z [36;1m  *) echo "Unsupported LLVM host: $(uname -sm)" >&2; exit 1 ;;[0m
+2026-12-08T18:32:26.3722980Z [36;1mesac[0m
+2026-12-08T18:32:26.3758230Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T18:32:26.3758590Z env:
+2026-12-08T18:32:26.3758760Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:32:26.3758950Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:32:26.3759230Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:32:26.3759580Z   FORGE_LINT_JOBS: 
+2026-12-08T18:32:26.3760040Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:32:26.3760250Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:32:26.3760500Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:32:26.3760730Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:32:26.3761050Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:32:26.3761340Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:32:26.3761550Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:32:26.3761750Z ##[endgroup]
+2026-12-08T18:32:26.4869680Z ##[end-action id=verify.setup.__self.release;outcome=success;conclusion=success;duration_ms=117]
+2026-12-08T18:32:26.4874380Z ##[start-action display=Run actions/cache@v4;id=verify.setup.__self.__actions_cache]
+2026-12-08T18:32:26.5158630Z ##[group]Run actions/cache@v4
+2026-12-08T18:32:26.5158880Z with:
+2026-12-08T18:32:26.5159120Z   path: /Users/runner/work/_temp/forge-llvm-archive
+2026-12-08T18:32:26.5160180Z   key: forge-archive-v2-LLVM-23.1.5-macOS-ARM64.tar.zst-503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:32:26.5160740Z   enableCrossOsArchive: false
+2026-12-08T18:32:26.5161000Z   fail-on-cache-miss: false
+2026-12-08T18:32:26.5161190Z   lookup-only: false
+2026-12-08T18:32:26.5161390Z   save-always: false
+2026-12-08T18:32:26.5161590Z env:
+2026-12-08T18:32:26.5161770Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:32:26.5161980Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:32:26.5162840Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:32:26.5164050Z   FORGE_LINT_JOBS: 
+2026-12-08T18:32:26.5164370Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:32:26.5164630Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:32:26.5164870Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:32:26.5165190Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:32:26.5166190Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:32:26.5166520Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:32:26.5166840Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:32:26.5167050Z ##[endgroup]
+2026-12-08T18:32:26.6925640Z (node:1269) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T18:32:26.6926440Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T18:32:27.0246640Z Cache hit for: forge-archive-v2-LLVM-23.1.5-macOS-ARM64.tar.zst-503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:32:27.0329130Z (node:1269) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T18:32:28.3343950Z Received 0 of 870269222 (0.0%), 0.0 MBs/sec
+2026-12-08T18:32:29.3361710Z Received 75497472 of 870269222 (8.7%), 36.0 MBs/sec
+2026-12-08T18:32:30.3385100Z Received 130023424 of 870269222 (14.9%), 41.3 MBs/sec
+2026-12-08T18:32:31.3387320Z Received 134217728 of 870269222 (15.4%), 32.0 MBs/sec
+2026-12-08T18:32:32.3405410Z Received 213909504 of 870269222 (24.6%), 40.7 MBs/sec
+2026-12-08T18:32:33.3414960Z Received 268435456 of 870269222 (30.8%), 42.6 MBs/sec
+2026-12-08T18:32:34.3417490Z Received 343932928 of 870269222 (39.5%), 46.8 MBs/sec
+2026-12-08T18:32:35.3436230Z Received 402653184 of 870269222 (46.3%), 47.9 MBs/sec
+2026-12-08T18:32:36.3571190Z Received 469762048 of 870269222 (54.0%), 49.7 MBs/sec
+2026-12-08T18:32:37.3803500Z Received 536870912 of 870269222 (61.7%), 51.0 MBs/sec
+2026-12-08T18:32:38.3823340Z Received 595591168 of 870269222 (68.4%), 51.4 MBs/sec
+2026-12-08T18:32:39.3827650Z Received 666894336 of 870269222 (76.6%), 52.8 MBs/sec
+2026-12-08T18:32:40.3825890Z Received 696254464 of 870269222 (80.0%), 50.9 MBs/sec
+2026-12-08T18:32:41.3844900Z Received 775946240 of 870269222 (89.2%), 52.7 MBs/sec
+2026-12-08T18:32:42.3842930Z Received 805306368 of 870269222 (92.5%), 51.0 MBs/sec
+2026-12-08T18:32:43.1647730Z Received 870269222 of 870269222 (100.0%), 52.4 MBs/sec
+2026-12-08T18:32:43.1965740Z Cache Size: ~830 MB (870269222 B)
+2026-12-08T18:32:43.1967400Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/3d3359cc-5054-4d8f-a2f8-8bd4482f1c9e/cache.tzst -P -C /Users/runner/work/forge/forge --delay-directory-restore --use-compress-program unzstd
+2026-12-08T18:32:45.4578360Z Cache restored successfully
+2026-12-08T18:32:45.5646270Z Cache restored from key: forge-archive-v2-LLVM-23.1.5-macOS-ARM64.tar.zst-503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:32:45.5957940Z ##[end-action id=verify.setup.__self.__actions_cache;outcome=success;conclusion=success;duration_ms=19107]
+2026-12-08T18:32:45.5990610Z ##[start-action display=Run set -euo pipefail;id=verify.setup.__self.__run]
+2026-12-08T18:32:45.6083610Z ##[group]Run set -euo pipefail
+2026-12-08T18:32:45.6084090Z [36;1mset -euo pipefail[0m
+2026-12-08T18:32:45.6084420Z [36;1mstart=$SECONDS[0m
+2026-12-08T18:32:45.6084850Z [36;1mmkdir -p "$RUNNER_TEMP/forge-llvm-archive"[0m
+2026-12-08T18:32:45.6085420Z [36;1mcd "$RUNNER_TEMP/forge-llvm-archive"[0m
+2026-12-08T18:32:45.6085800Z [36;1mif [[ ! -f "$ARCHIVE" ]]; then[0m
+2026-12-08T18:32:45.6086220Z [36;1m  curl --fail --location --retry 3 --output "$ARCHIVE" \[0m
+2026-12-08T18:32:45.6087430Z [36;1m    "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/$ARCHIVE"[0m
+2026-12-08T18:32:45.6088220Z [36;1mfi[0m
+2026-12-08T18:32:45.6088770Z [36;1mecho "$SHA256  $ARCHIVE" | shasum -a 256 -c -[0m
+2026-12-08T18:32:45.6089170Z [36;1mmkdir -p "$RUNNER_TEMP/forge-llvm"[0m
+2026-12-08T18:32:45.6089740Z [36;1mtar_args=(-xf - --strip-components=1 -C "$RUNNER_TEMP/forge-llvm")[0m
+2026-12-08T18:32:45.6090520Z [36;1mtools=(clang clang++ clang-format clang-tidy)[0m
+2026-12-08T18:32:45.6091320Z [36;1mif [[ $(uname -s) == Darwin ]]; then[0m
+2026-12-08T18:32:45.6091820Z [36;1m  tools+=(opt llc llvm-mc lld-link llvm-readobj)[0m
+2026-12-08T18:32:45.6092250Z [36;1m  test -x /usr/bin/xcrun[0m
+2026-12-08T18:32:45.6092530Z [36;1melse[0m
+2026-12-08T18:32:45.6092910Z [36;1m  # Leave space on hosted runners. The LLVM CMake exports reference[0m
+2026-12-08T18:32:45.6093660Z [36;1m  # other LLVM executables, so retain all LLVM tools and libraries.[0m
+2026-12-08T18:32:45.6094360Z [36;1m  tar_args+=(--exclude='*/bin/flang*' --exclude='*/bin/mlir*' --exclude='*/bin/lldb*' --exclude='*/bin/bbc')[0m
+2026-12-08T18:32:45.6094900Z [36;1mfi[0m
+2026-12-08T18:32:45.6095290Z [36;1mzstd --long=30 -dc "$ARCHIVE" | tar "${tar_args[@]}"[0m
+2026-12-08T18:32:45.6095800Z [36;1mconfig="$RUNNER_TEMP/forge-llvm/bin/llvm-config"[0m
+2026-12-08T18:32:45.6096250Z [36;1mtest "$("$config" --version)" = '23.1.5'[0m
+2026-12-08T18:32:45.6096620Z [36;1mbin="$("$config" --bindir)"[0m
+2026-12-08T18:32:45.6097060Z [36;1mfor tool in "${tools[@]}"; do[0m
+2026-12-08T18:32:45.6097420Z [36;1m  version="$("$bin/$tool" --version)"[0m
+2026-12-08T18:32:45.6097840Z [36;1m  grep -Eq '(^|[^0-9.])23\.1\.5([^0-9.]|$)' <<< "$version"[0m
+2026-12-08T18:32:45.6098240Z [36;1mdone[0m
+2026-12-08T18:32:45.6100370Z [36;1mif [[ $(uname -s) == Darwin ]]; then test -x "$bin/llvm-dlltool"; fi[0m
+2026-12-08T18:32:45.6100980Z [36;1mecho "FORGE_LLVM_SHA256=$SHA256" >> "$GITHUB_ENV"[0m
+2026-12-08T18:32:45.6101710Z [36;1mecho "LLVM_CONFIG=$config" >> "$GITHUB_ENV"[0m
+2026-12-08T18:32:45.6102150Z [36;1mecho "LLVM_DIR=$("$config" --cmakedir)" >> "$GITHUB_ENV"[0m
+2026-12-08T18:32:45.6102880Z [36;1mecho "- Verify and provision $ARCHIVE took $((SECONDS - start))s" >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-08T18:32:45.6223510Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T18:32:45.6224000Z env:
+2026-12-08T18:32:45.6224320Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:32:45.6225080Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:32:45.6225810Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:32:45.6226270Z   FORGE_LINT_JOBS: 
+2026-12-08T18:32:45.6226610Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:32:45.6236710Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:32:45.6238780Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:32:45.6239580Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:32:45.6241090Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:32:45.6242470Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:32:45.6243390Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:32:45.6244040Z   ARCHIVE: LLVM-23.1.5-macOS-ARM64.tar.zst
+2026-12-08T18:32:45.6245160Z   SHA256: 503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:32:45.6246380Z ##[endgroup]
+2026-12-08T18:32:49.3237970Z LLVM-23.1.5-macOS-ARM64.tar.zst: OK
+2026-12-08T18:33:05.3116730Z ##[end-action id=verify.setup.__self.__run;outcome=success;conclusion=success;duration_ms=19712]
+2026-12-08T18:33:05.3133680Z ##[end-action id=verify.setup.__self;outcome=success;conclusion=success;duration_ms=39099]
+2026-12-08T18:33:05.3140460Z ##[start-action display=Run actions/setup-python@v5;id=verify.setup.__actions_setup-python]
+2026-12-08T18:33:05.3263970Z ##[group]Run actions/setup-python@v5
+2026-12-08T18:33:05.3264260Z with:
+2026-12-08T18:33:05.3264550Z   python-version: 3.12
+2026-12-08T18:33:05.3264820Z   cache: pip
+2026-12-08T18:33:05.3265060Z   cache-dependency-path: requirements-build.txt
+2026-12-08T18:33:05.3265400Z   check-latest: false
+2026-12-08T18:33:05.3267470Z   token: ***
+2026-12-08T18:33:05.3267680Z   update-environment: true
+2026-12-08T18:33:05.3268010Z   allow-prereleases: false
+2026-12-08T18:33:05.3268310Z   freethreaded: false
+2026-12-08T18:33:05.3268730Z env:
+2026-12-08T18:33:05.3268990Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:33:05.3269250Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:33:05.3269630Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:33:05.3270010Z   FORGE_LINT_JOBS: 
+2026-12-08T18:33:05.3270210Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:33:05.3270530Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:33:05.3270840Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:33:05.3271130Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:33:05.3271590Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:33:05.3271930Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:33:05.3272270Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:33:05.3272700Z   FORGE_LLVM_SHA256: 503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:33:05.3273140Z   LLVM_CONFIG: /Users/runner/work/_temp/forge-llvm/bin/llvm-config
+2026-12-08T18:33:05.3273590Z   LLVM_DIR: /Users/runner/work/_temp/forge-llvm/lib/cmake/llvm
+2026-12-08T18:33:05.3273950Z ##[endgroup]
+2026-12-08T18:33:05.4997090Z ##[group]Installed versions
+2026-12-08T18:33:05.5118540Z (node:1513) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T18:33:05.5119360Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T18:33:05.5119820Z Successfully set up CPython (3.12.10)
+2026-12-08T18:33:05.5120420Z ##[endgroup]
+2026-12-08T18:33:05.5222240Z [command]/Users/runner/hostedtoolcache/Python/3.12.10/arm64/bin/pip cache dir
+2026-12-08T18:33:06.0412100Z /Users/runner/Library/Caches/pip
+2026-12-08T18:33:06.3505540Z (node:1513) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T18:33:06.3516030Z Cache hit for: setup-python-macOS-arm64-python-3.12.10-pip-03d263f66297e55e6c058b84f3502957fca39d80daccc6a76f9ee583e09c3063
+2026-12-08T18:33:07.6291910Z Received 0 of 16435470 (0.0%), 0.0 MBs/sec
+2026-12-08T18:33:08.0019800Z Received 16435470 of 16435470 (100.0%), 11.4 MBs/sec
+2026-12-08T18:33:08.0025850Z Cache Size: ~16 MB (16435470 B)
+2026-12-08T18:33:08.0073860Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/8c4df348-6f0e-4777-8dbf-d91bfb65aede/cache.tzst -P -C /Users/runner/work/forge/forge --delay-directory-restore --use-compress-program unzstd
+2026-12-08T18:33:08.0779820Z Cache restored successfully
+2026-12-08T18:33:08.0787050Z Cache restored from key: setup-python-macOS-arm64-python-3.12.10-pip-03d263f66297e55e6c058b84f3502957fca39d80daccc6a76f9ee583e09c3063
+2026-12-08T18:33:08.0843510Z ##[end-action id=verify.setup.__actions_setup-python;outcome=success;conclusion=success;duration_ms=2770]
+2026-12-08T18:33:08.0846520Z ##[start-action display=Install the pinned build tools and function oracle;id=verify.setup.__run_2]
+2026-12-08T18:33:08.0883300Z ##[group]Run venv="$RUNNER_TEMP/forge-python"
+2026-12-08T18:33:08.0883590Z [36;1mvenv="$RUNNER_TEMP/forge-python"[0m
+2026-12-08T18:33:08.0883820Z [36;1mpython -m venv "$venv"[0m
+2026-12-08T18:33:08.0884170Z [36;1m"$venv/bin/python" -m pip install --only-binary=unicorn -r requirements-build.txt[0m
+2026-12-08T18:33:08.0884540Z [36;1mecho "$venv/bin" >> "$GITHUB_PATH"[0m
+2026-12-08T18:33:08.0884910Z [36;1mecho "CMAKE_ARGS=-DPython3_EXECUTABLE=$venv/bin/python" >> "$GITHUB_ENV"[0m
+2026-12-08T18:33:08.0885330Z [36;1mecho "CONAN_HOME=$RUNNER_TEMP/forge-conan" >> "$GITHUB_ENV"[0m
+2026-12-08T18:33:08.0926620Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T18:33:08.0926880Z env:
+2026-12-08T18:33:08.0927050Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:33:08.0927260Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:33:08.0927560Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:33:08.0927850Z   FORGE_LINT_JOBS: 
+2026-12-08T18:33:08.0928040Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:33:08.0928260Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:33:08.0928450Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:33:08.0928700Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:33:08.0929100Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:33:08.0929420Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:33:08.0929690Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:33:08.0930020Z   FORGE_LLVM_SHA256: 503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:33:08.0930460Z   LLVM_CONFIG: /Users/runner/work/_temp/forge-llvm/bin/llvm-config
+2026-12-08T18:33:08.0930820Z   LLVM_DIR: /Users/runner/work/_temp/forge-llvm/lib/cmake/llvm
+2026-12-08T18:33:08.0931190Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:08.0931640Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-08T18:33:08.0932070Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:08.0932440Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:08.0932810Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:08.0933110Z ##[endgroup]
+2026-12-08T18:33:10.7045640Z Collecting conan==2.34.0 (from -r requirements-build.txt (line 1))
+2026-12-08T18:33:10.7059340Z   Using cached conan-2.34.0-py3-none-any.whl.metadata (9.0 kB)
+2026-12-08T18:33:10.7250710Z Collecting unicorn==2.1.4 (from -r requirements-build.txt (line 2))
+2026-12-08T18:33:10.7265850Z   Using cached unicorn-2.1.4-cp37-abi3-macosx_11_0_arm64.whl.metadata (4.2 kB)
+2026-12-08T18:33:10.7460280Z Collecting requests<3.0.0,>=2.25 (from conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:10.7474980Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-08T18:33:10.7661810Z Collecting urllib3<3.0,>=1.26.6 (from conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:10.7678340Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-08T18:33:10.7836980Z Collecting colorama<0.5.0,>=0.4.3 (from conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:10.7856050Z   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+2026-12-08T18:33:10.8572470Z Collecting PyYAML<7.0,>=6.0 (from conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:10.8892110Z   Downloading pyyaml-6.0.4-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.3 kB)
+2026-12-08T18:33:10.9034770Z Collecting patch-ng<1.20,>=1.18.0 (from conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:10.9047210Z   Using cached patch_ng-1.19.1-py3-none-any.whl.metadata (3.2 kB)
+2026-12-08T18:33:10.9246000Z Collecting fasteners>=0.15 (from conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:10.9259120Z   Using cached fasteners-0.20-py3-none-any.whl.metadata (4.8 kB)
+2026-12-08T18:33:10.9363250Z Collecting Jinja2<4.0.0,>=3.0 (from conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:10.9375960Z   Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-08T18:33:10.9460170Z Collecting truststore<1.0,>=0.8 (from conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:10.9472990Z   Using cached truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+2026-12-08T18:33:10.9835320Z Collecting MarkupSafe>=2.0 (from Jinja2<4.0.0,>=3.0->conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:10.9856060Z   Using cached markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.7 kB)
+2026-12-08T18:33:11.0854480Z Collecting charset_normalizer<4,>=2 (from requests<3.0.0,>=2.25->conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:11.0892920Z   Downloading charset_normalizer-3.5.3-cp312-cp312-macosx_10_13_universal2.whl.metadata (43 kB)
+2026-12-08T18:33:11.1087570Z Collecting idna<4,>=2.5 (from requests<3.0.0,>=2.25->conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:11.1125640Z   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-08T18:33:11.1367400Z Collecting certifi>=2023.5.7 (from requests<3.0.0,>=2.25->conan==2.34.0->-r requirements-build.txt (line 1))
+2026-12-08T18:33:11.1387330Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-08T18:33:11.1453460Z Using cached conan-2.34.0-py3-none-any.whl (750 kB)
+2026-12-08T18:33:11.1472510Z Using cached unicorn-2.1.4-cp37-abi3-macosx_11_0_arm64.whl (12.1 MB)
+2026-12-08T18:33:11.1631450Z Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2026-12-08T18:33:11.1649110Z Using cached fasteners-0.20-py3-none-any.whl (18 kB)
+2026-12-08T18:33:11.1661030Z Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-08T18:33:11.1673880Z Using cached patch_ng-1.19.1-py3-none-any.whl (17 kB)
+2026-12-08T18:33:11.1712330Z Downloading pyyaml-6.0.4-cp312-cp312-macosx_11_0_arm64.whl (179 kB)
+2026-12-08T18:33:11.1778280Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-08T18:33:11.1792380Z Using cached truststore-0.10.5-py3-none-any.whl (19 kB)
+2026-12-08T18:33:11.1805240Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-08T18:33:11.1822130Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-08T18:33:11.1871100Z Downloading charset_normalizer-3.5.3-cp312-cp312-macosx_10_13_universal2.whl (388 kB)
+2026-12-08T18:33:11.1953460Z Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-08T18:33:11.1996750Z Using cached markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl (12 kB)
+2026-12-08T18:33:11.2326140Z Installing collected packages: urllib3, unicorn, truststore, PyYAML, patch-ng, MarkupSafe, idna, fasteners, colorama, charset_normalizer, certifi, requests, Jinja2, conan
+2026-12-08T18:33:12.1378290Z Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 PyYAML-6.0.4 certifi-2026.11.20 charset_normalizer-3.5.3 colorama-0.4.6 conan-2.34.0 fasteners-0.20 idna-3.21 patch-ng-1.19.1 requests-2.34.2 truststore-0.10.5 unicorn-2.1.4 urllib3-2.8.0
+2026-12-08T18:33:12.1908080Z 
+2026-12-08T18:33:12.1910250Z [notice] A new release of pip is available: 25.0.1 -> 26.3
+2026-12-08T18:33:12.1910790Z [notice] To update, run: python -m pip install --upgrade pip
+2026-12-08T18:33:12.2630190Z ##[end-action id=verify.setup.__run_2;outcome=success;conclusion=success;duration_ms=4178]
+2026-12-08T18:33:12.2635950Z ##[start-action display=Install Ninja for native test builds;id=verify.setup.__run_3]
+2026-12-08T18:33:12.2651180Z ##[end-action id=verify.setup.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:12.2654440Z ##[start-action display=Identify the native toolchain;id=verify.setup.toolchain]
+2026-12-08T18:33:12.2683090Z ##[group]Run {
+2026-12-08T18:33:12.2683320Z [36;1m{[0m
+2026-12-08T18:33:12.2683520Z [36;1m  cat "$RUNNER_TEMP/forge-host.json"[0m
+2026-12-08T18:33:12.2683780Z [36;1m  echo "$FORGE_LLVM_SHA256"[0m
+2026-12-08T18:33:12.2684050Z [36;1m  python --version[0m
+2026-12-08T18:33:12.2684280Z [36;1m  uname -sm[0m
+2026-12-08T18:33:12.2684480Z [36;1m  sw_vers -buildVersion[0m
+2026-12-08T18:33:12.2684770Z [36;1m  xcodebuild -version[0m
+2026-12-08T18:33:12.2685080Z [36;1m  xcrun --sdk macosx --show-sdk-build-version[0m
+2026-12-08T18:33:12.2685990Z [36;1m  xcrun clang++ --version[0m
+2026-12-08T18:33:12.2686940Z [36;1m  xcrun ld -version_details[0m
+2026-12-08T18:33:12.2688220Z [36;1m  "$LLVM_CONFIG" --version[0m
+2026-12-08T18:33:12.2689090Z [36;1m  cmake --version[0m
+2026-12-08T18:33:12.2689670Z [36;1m  conan --version[0m
+2026-12-08T18:33:12.2690350Z [36;1m} | tee "$RUNNER_TEMP/forge-toolchain.txt"[0m
+2026-12-08T18:33:12.2691560Z [36;1mecho "id=$(shasum -a 256 "$RUNNER_TEMP/forge-toolchain.txt" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:33:12.2692870Z [36;1mecho "restore_started=$(date +%s)" >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:33:12.2822090Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T18:33:12.2823350Z env:
+2026-12-08T18:33:12.2824860Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:33:12.2826240Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:33:12.2860120Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:33:12.2860640Z   FORGE_LINT_JOBS: 
+2026-12-08T18:33:12.2861320Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:33:12.2861650Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:33:12.2862230Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:33:12.2862770Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:33:12.2863290Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:33:12.2863750Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:33:12.2864190Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:33:12.2864790Z   FORGE_LLVM_SHA256: 503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:33:12.2865620Z   LLVM_CONFIG: /Users/runner/work/_temp/forge-llvm/bin/llvm-config
+2026-12-08T18:33:12.2866170Z   LLVM_DIR: /Users/runner/work/_temp/forge-llvm/lib/cmake/llvm
+2026-12-08T18:33:12.2866800Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:12.2867610Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-08T18:33:12.2868220Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:12.2868850Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:12.2869370Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:12.2870030Z   CMAKE_ARGS: -DPython3_EXECUTABLE=/Users/runner/work/_temp/forge-python/bin/python
+2026-12-08T18:33:12.2870570Z   CONAN_HOME: /Users/runner/work/_temp/forge-conan
+2026-12-08T18:33:12.2870960Z ##[endgroup]
+2026-12-08T18:33:12.3621760Z {"architecture": "arm64", "cmake": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).", "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin", "cpu": 3, "deployment_target": "generator-default", "image": "macos26", "image_version": "20261130.0538.1", "label": "macos-26", "linker": "{\n\t\"version\": \"1267\",\n\t\"architectures\": [\n\t\t\"armv6\",\n\t\t\"armv7\",\n\t\t\"armv7s\",\n\t\t\"arm64\",\n\t\t\"arm64e\",\n\t\t\"arm64_32\",\n\t\t\"i386\",\n\t\t\"x86_64\",\n\t\t\"x86_64h\",\n\t\t\"armv6m\",\n\t\t\"armv7k\",\n\t\t\"armv7m\",\n\t\t\"armv7em\",\n\t\t\"armv8m.main\",\n\t\t\"armv8.1m.main\"\n\t],\n\t\"lto\": {\n\t\t\"runtime_api_version\": 30,\n\t\t\"static_api_version\": 30,\n\t\t\"version_string\": \"LLVM version 21.0.0\"\n\t},\n\t\"tapi\": {\n\t\t\"version\": \"21.0.0\",\n\t\t\"version_string\": \"Apple TAPI version 21.0.0 (tapi-2100.0.2.6)\"\n\t}\n}", "memory": 7516192768, "os": "26.7.2", "os_build": "25G332", "profile": "macos-arm64-appleclang", "profile_sha256": "4bb7b81b8e622b16bdf6af8ff1ffba435447586a212464ff6502bc3c300efc76", "sdk": "26.5", "sdk_build": "25F70", "system": "Darwin", "toolchain": "baseline", "xcode": "Xcode 26.6\nBuild version 17F113"}503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:33:12.3749940Z Python 3.12.10
+2026-12-08T18:33:12.3794780Z Darwin arm64
+2026-12-08T18:33:12.3976120Z 25G332
+2026-12-08T18:33:12.6533600Z Xcode 26.6
+2026-12-08T18:33:12.6542370Z Build version 17F113
+2026-12-08T18:33:12.6672620Z 25F70
+2026-12-08T18:33:12.7146400Z Apple clang version 21.0.0 (clang-2100.1.1.101)
+2026-12-08T18:33:12.7147170Z Target: arm64-apple-darwin25.6.0
+2026-12-08T18:33:12.7148590Z Thread model: posix
+2026-12-08T18:33:12.7149370Z InstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+2026-12-08T18:33:12.7487970Z {
+2026-12-08T18:33:12.7488410Z 	"version": "1267",
+2026-12-08T18:33:12.7488770Z 	"architectures": [
+2026-12-08T18:33:12.7489060Z 		"armv6",
+2026-12-08T18:33:12.7489360Z 		"armv7",
+2026-12-08T18:33:12.7489660Z 		"armv7s",
+2026-12-08T18:33:12.7489930Z 		"arm64",
+2026-12-08T18:33:12.7490210Z 		"arm64e",
+2026-12-08T18:33:12.7490480Z 		"arm64_32",
+2026-12-08T18:33:12.7490730Z 		"i386",
+2026-12-08T18:33:12.7490920Z 		"x86_64",
+2026-12-08T18:33:12.7491160Z 		"x86_64h",
+2026-12-08T18:33:12.7491350Z 		"armv6m",
+2026-12-08T18:33:12.7491500Z 		"armv7k",
+2026-12-08T18:33:12.7491680Z 		"armv7m",
+2026-12-08T18:33:12.7491940Z 		"armv7em",
+2026-12-08T18:33:12.7492240Z 		"armv8m.main",
+2026-12-08T18:33:12.7492530Z 		"armv8.1m.main"
+2026-12-08T18:33:12.7492870Z 	],
+2026-12-08T18:33:12.7493200Z 	"lto": {
+2026-12-08T18:33:12.7493440Z 		"runtime_api_version": 30,
+2026-12-08T18:33:12.7493730Z 		"static_api_version": 30,
+2026-12-08T18:33:12.7494020Z 		"version_string": "LLVM version 21.0.0"
+2026-12-08T18:33:12.7494310Z 	},
+2026-12-08T18:33:12.7494500Z 	"tapi": {
+2026-12-08T18:33:12.7494700Z 		"version": "21.0.0",
+2026-12-08T18:33:12.7495070Z 		"version_string": "Apple TAPI version 21.0.0 (tapi-2100.0.2.6)"
+2026-12-08T18:33:12.7495420Z 	}
+2026-12-08T18:33:12.7495620Z }
+2026-12-08T18:33:12.7543860Z 23.1.5
+2026-12-08T18:33:12.8001710Z cmake version 4.5.1
+2026-12-08T18:33:12.8001900Z 
+2026-12-08T18:33:12.8002150Z CMake suite maintained and supported by Kitware (kitware.com/cmake).
+2026-12-08T18:33:13.0137840Z Conan version 2.34.0
+2026-12-08T18:33:13.1102300Z ##[end-action id=verify.setup.toolchain;outcome=success;conclusion=success;duration_ms=844]
+2026-12-08T18:33:13.1104580Z ##[start-action display=Restore locked Conan packages;id=verify.setup.packages]
+2026-12-08T18:33:13.2150410Z ##[group]Run actions/cache/restore@v4
+2026-12-08T18:33:13.2150760Z with:
+2026-12-08T18:33:13.2151000Z   path: /Users/runner/work/_temp/forge-packages.tgz
+2026-12-08T18:33:13.2151830Z   key: forge-conan-v3-release xcode lint-ARM64-a354598908ad2d7e837ebbf8f2b17a37ad4f5e28f8ba12d87ad56c25271cfc49-8e359480c90aa0732a626385dc9033e908074db7cd93c0e385b32f1aaf21d8d9
+2026-12-08T18:33:13.2152570Z   enableCrossOsArchive: false
+2026-12-08T18:33:13.2152820Z   fail-on-cache-miss: false
+2026-12-08T18:33:13.2153110Z   lookup-only: false
+2026-12-08T18:33:13.2153770Z env:
+2026-12-08T18:33:13.2153970Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:33:13.2154310Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:33:13.2154690Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:33:13.2155110Z   FORGE_LINT_JOBS: 
+2026-12-08T18:33:13.2155330Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:33:13.2155680Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:33:13.2156010Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:33:13.2156580Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:33:13.2157030Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:33:13.2157450Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:33:13.2157750Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:33:13.2158170Z   FORGE_LLVM_SHA256: 503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:33:13.2158680Z   LLVM_CONFIG: /Users/runner/work/_temp/forge-llvm/bin/llvm-config
+2026-12-08T18:33:13.2159140Z   LLVM_DIR: /Users/runner/work/_temp/forge-llvm/lib/cmake/llvm
+2026-12-08T18:33:13.2159640Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:13.2160100Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-08T18:33:13.2160580Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:13.2160950Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:13.2161350Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:13.2161760Z   CMAKE_ARGS: -DPython3_EXECUTABLE=/Users/runner/work/_temp/forge-python/bin/python
+2026-12-08T18:33:13.2162120Z   CONAN_HOME: /Users/runner/work/_temp/forge-conan
+2026-12-08T18:33:13.2162370Z ##[endgroup]
+2026-12-08T18:33:13.3294090Z (node:1566) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T18:33:13.3294770Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T18:33:13.5945250Z Cache hit for: forge-conan-v3-release xcode lint-ARM64-a354598908ad2d7e837ebbf8f2b17a37ad4f5e28f8ba12d87ad56c25271cfc49-8e359480c90aa0732a626385dc9033e908074db7cd93c0e385b32f1aaf21d8d9
+2026-12-08T18:33:13.6002700Z (node:1566) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T18:33:14.1163630Z Received 109155 of 109155 (100.0%), 0.5 MBs/sec
+2026-12-08T18:33:14.1165390Z Cache Size: ~0 MB (109155 B)
+2026-12-08T18:33:14.1196000Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/4e7ac53f-7a2e-4dc4-bcdc-2b14cec76f4e/cache.tzst -P -C /Users/runner/work/forge/forge --delay-directory-restore --use-compress-program unzstd
+2026-12-08T18:33:14.1301980Z Cache restored successfully
+2026-12-08T18:33:14.1406530Z Cache restored from key: forge-conan-v3-release xcode lint-ARM64-a354598908ad2d7e837ebbf8f2b17a37ad4f5e28f8ba12d87ad56c25271cfc49-8e359480c90aa0732a626385dc9033e908074db7cd93c0e385b32f1aaf21d8d9
+2026-12-08T18:33:14.1434920Z ##[end-action id=verify.setup.packages;outcome=success;conclusion=success;duration_ms=1032]
+2026-12-08T18:33:14.1437790Z ##[start-action display=Unpack the locked Conan packages;id=verify.setup.__run_4]
+2026-12-08T18:33:14.1463810Z ##[group]Run conan cache restore "$RUNNER_TEMP/forge-packages.tgz"
+2026-12-08T18:33:14.1464350Z [36;1mconan cache restore "$RUNNER_TEMP/forge-packages.tgz"[0m
+2026-12-08T18:33:14.1511020Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T18:33:14.1511300Z env:
+2026-12-08T18:33:14.1511500Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:33:14.1511780Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:33:14.1512130Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:33:14.1512440Z   FORGE_LINT_JOBS: 
+2026-12-08T18:33:14.1512620Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:33:14.1513150Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:33:14.1513480Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:33:14.1513840Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:33:14.1514250Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:33:14.1514630Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:33:14.1514910Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:33:14.1515810Z   FORGE_LLVM_SHA256: 503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:33:14.1516290Z   LLVM_CONFIG: /Users/runner/work/_temp/forge-llvm/bin/llvm-config
+2026-12-08T18:33:14.1516650Z   LLVM_DIR: /Users/runner/work/_temp/forge-llvm/lib/cmake/llvm
+2026-12-08T18:33:14.1517020Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:14.1517470Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-08T18:33:14.1517910Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:14.1518310Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:14.1518690Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:14.1519120Z   CMAKE_ARGS: -DPython3_EXECUTABLE=/Users/runner/work/_temp/forge-python/bin/python
+2026-12-08T18:33:14.1519520Z   CONAN_HOME: /Users/runner/work/_temp/forge-conan
+2026-12-08T18:33:14.1519770Z ##[endgroup]
+2026-12-08T18:33:14.4611770Z Restore: cli11/2.7.2 in cli1146f47c873f2f4
+2026-12-08T18:33:14.4621730Z Restore: cli11/2.7.2:da39a3ee5e6b4b0d3255bfef95601890afd80709 in cli11b4b4bfe193f8e/p
+2026-12-08T18:33:14.4622780Z Restore: cli11/2.7.2:da39a3ee5e6b4b0d3255bfef95601890afd80709 metadata in cli11b4b4bfe193f8e/d/metadata
+2026-12-08T18:33:14.4623390Z Local Cache
+2026-12-08T18:33:14.4623610Z   cli11
+2026-12-08T18:33:14.4623860Z     cli11/2.7.2
+2026-12-08T18:33:14.4624090Z       revisions
+2026-12-08T18:33:14.4624380Z         704b6fc8383dbb05a6cf698c01ed74a2 (2026-12-08 18:33:14 UTC)
+2026-12-08T18:33:14.4624780Z           packages
+2026-12-08T18:33:14.4625010Z             da39a3ee5e6b4b0d3255bfef95601890afd80709
+2026-12-08T18:33:14.4625360Z               revisions
+2026-12-08T18:33:14.4625680Z                 b6070eea7f3db4fe8434faee40ff3f11 (2026-12-08 18:33:14 UTC)
+2026-12-08T18:33:14.4626050Z                   package_folder: cli11b4b4bfe193f8e/p
+2026-12-08T18:33:14.4626390Z                   metadata_folder: cli11b4b4bfe193f8e/d/metadata
+2026-12-08T18:33:14.4626700Z               info
+2026-12-08T18:33:14.4626920Z           recipe_folder: cli1146f47c873f2f4
+2026-12-08T18:33:14.4853840Z ##[end-action id=verify.setup.__run_4;outcome=success;conclusion=success;duration_ms=341]
+2026-12-08T18:33:14.4857970Z ##[start-action display=Generate the locked preset integrations;id=verify.setup.provision]
+2026-12-08T18:33:14.4883930Z ##[group]Run start=$(date +%s)
+2026-12-08T18:33:14.4884320Z [36;1mstart=$(date +%s)[0m
+2026-12-08T18:33:14.4884910Z [36;1mecho "- Conan restore (cache hit: ${CACHE_HIT:-false}) took $((start - RESTORE_STARTED))s" >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-08T18:33:14.4885430Z [36;1mcache_only=1[0m
+2026-12-08T18:33:14.4885750Z [36;1mif [[ "$CACHE_HIT" != true ]]; then[0m
+2026-12-08T18:33:14.4886210Z [36;1m  # The locked CLI11 header-only package has one binary ID across all[0m
+2026-12-08T18:33:14.4886770Z [36;1m  # presets. Nested offline tests generate and check their own integration.[0m
+2026-12-08T18:33:14.4887230Z [36;1m  cache_only=0[0m
+2026-12-08T18:33:14.4887470Z [36;1mfi[0m
+2026-12-08T18:33:14.4887740Z [36;1mcomplete=true[0m
+2026-12-08T18:33:14.4888050Z [36;1mfor preset in $PRESETS; do[0m
+2026-12-08T18:33:14.4888490Z [36;1m  if make provision PRESET="$preset" CACHE_ONLY="$cache_only"; then[0m
+2026-12-08T18:33:14.4888910Z [36;1m    echo "$preset=success" >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:33:14.4889340Z [36;1m  elif [[ "$PRESETS" == 'release xcode lint' ]]; then[0m
+2026-12-08T18:33:14.4889790Z [36;1m    echo "::error::Conan provisioning failed for $preset"[0m
+2026-12-08T18:33:14.4890590Z [36;1m    echo "$preset=failure" >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:33:14.4890880Z [36;1m    complete=false[0m
+2026-12-08T18:33:14.4891180Z [36;1m  else[0m
+2026-12-08T18:33:14.4891470Z [36;1m    exit 1[0m
+2026-12-08T18:33:14.4891770Z [36;1m  fi[0m
+2026-12-08T18:33:14.4891980Z [36;1mdone[0m
+2026-12-08T18:33:14.4892300Z [36;1mecho "complete=$complete" >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:33:14.4892830Z [36;1mend=$(date +%s)[0m
+2026-12-08T18:33:14.4893230Z [36;1mecho "- Conan provision ($PRESETS) took $((end - start))s" >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-08T18:33:14.4893650Z [36;1mecho "save_started=$end" >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:33:14.4928770Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T18:33:14.4929100Z env:
+2026-12-08T18:33:14.4929290Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:33:14.4929510Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:33:14.4929840Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:33:14.4930230Z   FORGE_LINT_JOBS: 
+2026-12-08T18:33:14.4941730Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:33:14.4942010Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:33:14.4942200Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:33:14.4942530Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:33:14.4942950Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:33:14.4943280Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:33:14.4943530Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:33:14.4943870Z   FORGE_LLVM_SHA256: 503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:33:14.4944310Z   LLVM_CONFIG: /Users/runner/work/_temp/forge-llvm/bin/llvm-config
+2026-12-08T18:33:14.4944680Z   LLVM_DIR: /Users/runner/work/_temp/forge-llvm/lib/cmake/llvm
+2026-12-08T18:33:14.4945030Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:14.4945460Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-08T18:33:14.4945950Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:14.4946460Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:14.4946970Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:14.4947470Z   CMAKE_ARGS: -DPython3_EXECUTABLE=/Users/runner/work/_temp/forge-python/bin/python
+2026-12-08T18:33:14.4947950Z   CONAN_HOME: /Users/runner/work/_temp/forge-conan
+2026-12-08T18:33:14.4948210Z   CACHE_HIT: true
+2026-12-08T18:33:14.4948390Z   PRESETS: release xcode lint
+2026-12-08T18:33:14.4948820Z   RESTORE_STARTED: 1796754793
+2026-12-08T18:33:14.4949100Z ##[endgroup]
+2026-12-08T18:33:16.0839900Z Using lockfile: '/Users/runner/work/forge/forge/conan.lock'
+2026-12-08T18:33:16.1117370Z 
+2026-12-08T18:33:16.1118110Z ======== Input profiles ========
+2026-12-08T18:33:16.1119010Z Profile host:
+2026-12-08T18:33:16.1119820Z [settings]
+2026-12-08T18:33:16.1120430Z arch=armv8
+2026-12-08T18:33:16.1120920Z build_type=Release
+2026-12-08T18:33:16.1121620Z compiler=apple-clang
+2026-12-08T18:33:16.1122290Z compiler.cppstd=20
+2026-12-08T18:33:16.1122830Z compiler.libcxx=libc++
+2026-12-08T18:33:16.1123410Z compiler.version=21
+2026-12-08T18:33:16.1123920Z os=Macos
+2026-12-08T18:33:16.1124390Z [options]
+2026-12-08T18:33:16.1124830Z &:with_cli=True
+2026-12-08T18:33:16.1125330Z [conf]
+2026-12-08T18:33:16.1126040Z tools.cmake.cmaketoolchain:generator=Unix Makefiles
+2026-12-08T18:33:16.1126860Z user.forge:preset=release
+2026-12-08T18:33:16.1127780Z user.forge:profile_id=a100748f2e8613aad0b2567f672979a911670a010625f5be2c384dff0ca67266
+2026-12-08T18:33:16.1128770Z 
+2026-12-08T18:33:16.1129030Z Profile build:
+2026-12-08T18:33:16.1129540Z [settings]
+2026-12-08T18:33:16.1130000Z arch=armv8
+2026-12-08T18:33:16.1130450Z build_type=Release
+2026-12-08T18:33:16.1131610Z compiler=apple-clang
+2026-12-08T18:33:16.1131890Z compiler.cppstd=20
+2026-12-08T18:33:16.1132180Z compiler.libcxx=libc++
+2026-12-08T18:33:16.1132810Z compiler.version=21
+2026-12-08T18:33:16.1133030Z os=Macos
+2026-12-08T18:33:16.1133130Z 
+2026-12-08T18:33:16.1289060Z 
+2026-12-08T18:33:16.1290980Z ======== Computing dependency graph ========
+2026-12-08T18:33:16.1353520Z cli11/2.7.2: WARN: cli11/2.7.2: package_type 'header-library' is defined, but 'shared' and/or 'header_only' options are present. The package_type will have precedence over the options regardless of their value.
+2026-12-08T18:33:16.1452750Z Graph root
+2026-12-08T18:33:16.1499430Z     conanfile.py: /Users/runner/work/forge/forge/conanfile.py
+2026-12-08T18:33:16.1502550Z Requirements
+2026-12-08T18:33:16.1503690Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2 - Cache
+2026-12-08T18:33:16.1504530Z 
+2026-12-08T18:33:16.1504990Z ======== Computing necessary packages ========
+2026-12-08T18:33:16.1506890Z Requirements
+2026-12-08T18:33:16.1508500Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2:da39a3ee5e6b4b0d3255bfef95601890afd80709#b6070eea7f3db4fe8434faee40ff3f11 - Cache
+2026-12-08T18:33:16.1510250Z 
+2026-12-08T18:33:16.1510800Z ======== Installing packages ========
+2026-12-08T18:33:16.1511950Z cli11/2.7.2: Already installed! (1 of 1)
+2026-12-08T18:33:16.1512720Z 
+2026-12-08T18:33:16.1513330Z ======== Finalizing install (deploy, generators) ========
+2026-12-08T18:33:16.1514590Z >>> Generate step for conanfile.py
+2026-12-08T18:33:16.1515860Z Generators folder: /Users/runner/work/forge/forge/build/release/conan
+2026-12-08T18:33:16.1517990Z Calling generate() method in recipe
+2026-12-08T18:33:16.2412900Z CMakeDeps necessary find_package() and targets for your CMakeLists.txt
+2026-12-08T18:33:16.2414350Z     find_package(CLI11)
+2026-12-08T18:33:16.2415620Z     target_link_libraries(... CLI11::CLI11)
+2026-12-08T18:33:16.3292410Z CMakeToolchain generated: conan_toolchain.cmake
+2026-12-08T18:33:16.3298910Z CMakeToolchain: Preset 'conan-release' added to CMakePresets.json.
+2026-12-08T18:33:16.3299480Z     (cmake>=3.23) cmake --preset conan-release
+2026-12-08T18:33:16.3301490Z     (cmake<3.23) cmake <path> -G "Unix Makefiles"
+2026-12-08T18:33:16.3302180Z                  -DCMAKE_TOOLCHAIN_FILE=<output_folder>/conan/conan_toolchain.cmake 
+2026-12-08T18:33:16.3302940Z                  -DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_BUILD_TYPE=Release
+2026-12-08T18:33:16.3303590Z CMakeToolchain generated: /Users/runner/work/forge/forge/build/release/conan/CMakePresets.json
+2026-12-08T18:33:16.3338670Z Generating aggregated env files
+2026-12-08T18:33:17.1159020Z Generated aggregated env files: ['conanbuild.sh', 'conanbuild.ps1', 'conanrun.sh', 'conanrun.ps1']
+2026-12-08T18:33:17.1159550Z Install finished successfully
+2026-12-08T18:33:17.1159840Z Using lockfile: '/Users/runner/work/forge/forge/conan.lock'
+2026-12-08T18:33:17.1357920Z 
+2026-12-08T18:33:17.1358300Z ======== Input profiles ========
+2026-12-08T18:33:17.1358670Z Profile host:
+2026-12-08T18:33:17.1358950Z [settings]
+2026-12-08T18:33:17.1359180Z arch=armv8
+2026-12-08T18:33:17.1371670Z build_type=Debug
+2026-12-08T18:33:17.1372170Z compiler=apple-clang
+2026-12-08T18:33:17.1372600Z compiler.cppstd=20
+2026-12-08T18:33:17.1372950Z compiler.libcxx=libc++
+2026-12-08T18:33:17.1373280Z compiler.version=21
+2026-12-08T18:33:17.1373550Z os=Macos
+2026-12-08T18:33:17.1373810Z [options]
+2026-12-08T18:33:17.1374010Z &:with_cli=True
+2026-12-08T18:33:17.1374220Z [conf]
+2026-12-08T18:33:17.1374470Z tools.cmake.cmaketoolchain:generator=Xcode
+2026-12-08T18:33:17.1374770Z user.forge:preset=xcode
+2026-12-08T18:33:17.1375210Z user.forge:profile_id=a1f1fb17c9288a8370c341eb93e2d536ed4065cc0ed151938a3c2f659b18d867
+2026-12-08T18:33:17.1375740Z 
+2026-12-08T18:33:17.1375960Z Profile build:
+2026-12-08T18:33:17.1376200Z [settings]
+2026-12-08T18:33:17.1376410Z arch=armv8
+2026-12-08T18:33:17.1376690Z build_type=Release
+2026-12-08T18:33:17.1376930Z compiler=apple-clang
+2026-12-08T18:33:17.1377340Z compiler.cppstd=20
+2026-12-08T18:33:17.1377840Z compiler.libcxx=libc++
+2026-12-08T18:33:17.1378160Z compiler.version=21
+2026-12-08T18:33:17.1378440Z os=Macos
+2026-12-08T18:33:17.1379130Z 
+2026-12-08T18:33:17.1379290Z 
+2026-12-08T18:33:17.1379470Z ======== Computing dependency graph ========
+2026-12-08T18:33:17.1389340Z cli11/2.7.2: WARN: cli11/2.7.2: package_type 'header-library' is defined, but 'shared' and/or 'header_only' options are present. The package_type will have precedence over the options regardless of their value.
+2026-12-08T18:33:17.1390170Z Graph root
+2026-12-08T18:33:17.1391190Z     conanfile.py: /Users/runner/work/forge/forge/conanfile.py
+2026-12-08T18:33:17.1391610Z Requirements
+2026-12-08T18:33:17.1391890Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2 - Cache
+2026-12-08T18:33:17.1392150Z 
+2026-12-08T18:33:17.1392310Z ======== Computing necessary packages ========
+2026-12-08T18:33:17.1407120Z Requirements
+2026-12-08T18:33:17.1467060Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2:da39a3ee5e6b4b0d3255bfef95601890afd80709#b6070eea7f3db4fe8434faee40ff3f11 - Cache
+2026-12-08T18:33:17.1475360Z 
+2026-12-08T18:33:17.1476290Z ======== Installing packages ========
+2026-12-08T18:33:17.1476680Z cli11/2.7.2: Already installed! (1 of 1)
+2026-12-08T18:33:17.1476940Z 
+2026-12-08T18:33:17.1477150Z ======== Finalizing install (deploy, generators) ========
+2026-12-08T18:33:17.1477610Z >>> Generate step for conanfile.py
+2026-12-08T18:33:17.1478030Z Generators folder: /Users/runner/work/forge/forge/build/xcode/conan
+2026-12-08T18:33:17.1479130Z Calling generate() method in recipe
+2026-12-08T18:33:17.1751070Z CMakeDeps necessary find_package() and targets for your CMakeLists.txt
+2026-12-08T18:33:17.1751500Z     find_package(CLI11)
+2026-12-08T18:33:17.1751860Z     target_link_libraries(... CLI11::CLI11)
+2026-12-08T18:33:17.1930520Z CMakeToolchain generated: conan_toolchain.cmake
+2026-12-08T18:33:17.1931600Z CMakeToolchain: Preset 'conan-default' added to CMakePresets.json.
+2026-12-08T18:33:17.1932030Z     (cmake>=3.23) cmake --preset conan-default
+2026-12-08T18:33:17.1932480Z     (cmake<3.23) cmake <path> -G Xcode
+2026-12-08T18:33:17.1932830Z                  -DCMAKE_TOOLCHAIN_FILE=<output_folder>/conan/conan_toolchain.cmake 
+2026-12-08T18:33:17.1934440Z                  -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
+2026-12-08T18:33:17.1934930Z CMakeToolchain generated: /Users/runner/work/forge/forge/build/xcode/conan/CMakePresets.json
+2026-12-08T18:33:17.1952110Z Generating aggregated env files
+2026-12-08T18:33:17.1952520Z Generated aggregated env files: ['conanbuild.sh', 'conanbuild.ps1', 'conanrun.sh', 'conanrun.ps1']
+2026-12-08T18:33:17.1952950Z Install finished successfully
+2026-12-08T18:33:17.3895530Z Using lockfile: '/Users/runner/work/forge/forge/conan.lock'
+2026-12-08T18:33:17.4132130Z 
+2026-12-08T18:33:17.4132630Z ======== Input profiles ========
+2026-12-08T18:33:17.4133070Z Profile host:
+2026-12-08T18:33:17.4133560Z [settings]
+2026-12-08T18:33:17.4133830Z arch=armv8
+2026-12-08T18:33:17.4134090Z build_type=Release
+2026-12-08T18:33:17.4134360Z compiler=apple-clang
+2026-12-08T18:33:17.4135170Z compiler.cppstd=20
+2026-12-08T18:33:17.4135390Z compiler.libcxx=libc++
+2026-12-08T18:33:17.4135650Z compiler.version=21
+2026-12-08T18:33:17.4135830Z os=Macos
+2026-12-08T18:33:17.4135990Z [options]
+2026-12-08T18:33:17.4136150Z &:with_cli=True
+2026-12-08T18:33:17.4136420Z [conf]
+2026-12-08T18:33:17.4136640Z tools.cmake.cmaketoolchain:generator=Xcode
+2026-12-08T18:33:17.4136900Z user.forge:preset=xcode
+2026-12-08T18:33:17.4137250Z user.forge:profile_id=a1f1fb17c9288a8370c341eb93e2d536ed4065cc0ed151938a3c2f659b18d867
+2026-12-08T18:33:17.4137560Z 
+2026-12-08T18:33:17.4137640Z Profile build:
+2026-12-08T18:33:17.4137830Z [settings]
+2026-12-08T18:33:17.4138010Z arch=armv8
+2026-12-08T18:33:17.4138190Z build_type=Release
+2026-12-08T18:33:17.4138510Z compiler=apple-clang
+2026-12-08T18:33:17.4138710Z compiler.cppstd=20
+2026-12-08T18:33:17.4138960Z compiler.libcxx=libc++
+2026-12-08T18:33:17.4139160Z compiler.version=21
+2026-12-08T18:33:17.4139500Z os=Macos
+2026-12-08T18:33:17.4139600Z 
+2026-12-08T18:33:17.4144230Z 
+2026-12-08T18:33:17.4144570Z ======== Computing dependency graph ========
+2026-12-08T18:33:17.4168090Z cli11/2.7.2: WARN: cli11/2.7.2: package_type 'header-library' is defined, but 'shared' and/or 'header_only' options are present. The package_type will have precedence over the options regardless of their value.
+2026-12-08T18:33:17.4168960Z Graph root
+2026-12-08T18:33:17.4169350Z     conanfile.py: /Users/runner/work/forge/forge/conanfile.py
+2026-12-08T18:33:17.4169640Z Requirements
+2026-12-08T18:33:17.4170240Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2 - Cache
+2026-12-08T18:33:17.4170520Z 
+2026-12-08T18:33:17.4170720Z ======== Computing necessary packages ========
+2026-12-08T18:33:17.4187210Z Requirements
+2026-12-08T18:33:17.4187850Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2:da39a3ee5e6b4b0d3255bfef95601890afd80709#b6070eea7f3db4fe8434faee40ff3f11 - Cache
+2026-12-08T18:33:17.4188490Z 
+2026-12-08T18:33:17.4188580Z ======== Installing packages ========
+2026-12-08T18:33:17.4188870Z cli11/2.7.2: Already installed! (1 of 1)
+2026-12-08T18:33:17.4189050Z 
+2026-12-08T18:33:17.4189320Z ======== Finalizing install (deploy, generators) ========
+2026-12-08T18:33:17.4189660Z >>> Generate step for conanfile.py
+2026-12-08T18:33:17.4190130Z Generators folder: /Users/runner/work/forge/forge/build/xcode/conan
+2026-12-08T18:33:17.4190490Z Calling generate() method in recipe
+2026-12-08T18:33:17.4555120Z CMakeDeps necessary find_package() and targets for your CMakeLists.txt
+2026-12-08T18:33:17.4568730Z     find_package(CLI11)
+2026-12-08T18:33:17.4569220Z     target_link_libraries(... CLI11::CLI11)
+2026-12-08T18:33:17.4769140Z CMakeToolchain generated: conan_toolchain.cmake
+2026-12-08T18:33:17.4772010Z CMakeToolchain: Preset 'conan-default' added to CMakePresets.json.
+2026-12-08T18:33:17.4772630Z     (cmake>=3.23) cmake --preset conan-default
+2026-12-08T18:33:17.4773060Z     (cmake<3.23) cmake <path> -G Xcode
+2026-12-08T18:33:17.4773580Z                  -DCMAKE_TOOLCHAIN_FILE=<output_folder>/conan/conan_toolchain.cmake 
+2026-12-08T18:33:17.4774360Z                  -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
+2026-12-08T18:33:17.4775080Z CMakeToolchain generated: /Users/runner/work/forge/forge/build/xcode/conan/CMakePresets.json
+2026-12-08T18:33:17.4791790Z Generating aggregated env files
+2026-12-08T18:33:17.4792450Z Generated aggregated env files: ['conanbuild.sh', 'conanbuild.ps1', 'conanrun.sh', 'conanrun.ps1']
+2026-12-08T18:33:17.4793170Z Install finished successfully
+2026-12-08T18:33:17.7038970Z Using lockfile: '/Users/runner/work/forge/forge/conan.lock'
+2026-12-08T18:33:17.7332310Z 
+2026-12-08T18:33:17.7332810Z ======== Input profiles ========
+2026-12-08T18:33:17.7333170Z Profile host:
+2026-12-08T18:33:17.7349270Z [settings]
+2026-12-08T18:33:17.7349730Z arch=armv8
+2026-12-08T18:33:17.7350090Z build_type=RelWithDebInfo
+2026-12-08T18:33:17.7350430Z compiler=apple-clang
+2026-12-08T18:33:17.7350750Z compiler.cppstd=20
+2026-12-08T18:33:17.7351010Z compiler.libcxx=libc++
+2026-12-08T18:33:17.7351340Z compiler.version=21
+2026-12-08T18:33:17.7351650Z os=Macos
+2026-12-08T18:33:17.7351910Z [options]
+2026-12-08T18:33:17.7352110Z &:with_cli=True
+2026-12-08T18:33:17.7352550Z [conf]
+2026-12-08T18:33:17.7352870Z tools.cmake.cmaketoolchain:generator=Xcode
+2026-12-08T18:33:17.7353320Z user.forge:preset=xcode
+2026-12-08T18:33:17.7353710Z user.forge:profile_id=a1f1fb17c9288a8370c341eb93e2d536ed4065cc0ed151938a3c2f659b18d867
+2026-12-08T18:33:17.7354100Z 
+2026-12-08T18:33:17.7354220Z Profile build:
+2026-12-08T18:33:17.7354480Z [settings]
+2026-12-08T18:33:17.7354770Z arch=armv8
+2026-12-08T18:33:17.7355030Z build_type=Release
+2026-12-08T18:33:17.7355260Z compiler=apple-clang
+2026-12-08T18:33:17.7355560Z compiler.cppstd=20
+2026-12-08T18:33:17.7355840Z compiler.libcxx=libc++
+2026-12-08T18:33:17.7356160Z compiler.version=21
+2026-12-08T18:33:17.7356380Z os=Macos
+2026-12-08T18:33:17.7356520Z 
+2026-12-08T18:33:17.7356540Z 
+2026-12-08T18:33:17.7356690Z ======== Computing dependency graph ========
+2026-12-08T18:33:17.7367580Z cli11/2.7.2: WARN: cli11/2.7.2: package_type 'header-library' is defined, but 'shared' and/or 'header_only' options are present. The package_type will have precedence over the options regardless of their value.
+2026-12-08T18:33:17.7368970Z Graph root
+2026-12-08T18:33:17.7369260Z     conanfile.py: /Users/runner/work/forge/forge/conanfile.py
+2026-12-08T18:33:17.7369550Z Requirements
+2026-12-08T18:33:17.7369760Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2 - Cache
+2026-12-08T18:33:17.7369970Z 
+2026-12-08T18:33:17.7370060Z ======== Computing necessary packages ========
+2026-12-08T18:33:17.7384740Z Requirements
+2026-12-08T18:33:17.7385260Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2:da39a3ee5e6b4b0d3255bfef95601890afd80709#b6070eea7f3db4fe8434faee40ff3f11 - Cache
+2026-12-08T18:33:17.7385720Z 
+2026-12-08T18:33:17.7385960Z ======== Installing packages ========
+2026-12-08T18:33:17.7386320Z cli11/2.7.2: Already installed! (1 of 1)
+2026-12-08T18:33:17.7386590Z 
+2026-12-08T18:33:17.7386810Z ======== Finalizing install (deploy, generators) ========
+2026-12-08T18:33:17.7387080Z >>> Generate step for conanfile.py
+2026-12-08T18:33:17.7387420Z Generators folder: /Users/runner/work/forge/forge/build/xcode/conan
+2026-12-08T18:33:17.7387760Z Calling generate() method in recipe
+2026-12-08T18:33:17.7725270Z CMakeDeps necessary find_package() and targets for your CMakeLists.txt
+2026-12-08T18:33:17.7733260Z     find_package(CLI11)
+2026-12-08T18:33:17.7733910Z     target_link_libraries(... CLI11::CLI11)
+2026-12-08T18:33:17.7908820Z CMakeToolchain generated: conan_toolchain.cmake
+2026-12-08T18:33:17.7912050Z CMakeToolchain: Preset 'conan-default' added to CMakePresets.json.
+2026-12-08T18:33:17.7912530Z     (cmake>=3.23) cmake --preset conan-default
+2026-12-08T18:33:17.7912900Z     (cmake<3.23) cmake <path> -G Xcode
+2026-12-08T18:33:17.7913340Z                  -DCMAKE_TOOLCHAIN_FILE=<output_folder>/conan/conan_toolchain.cmake 
+2026-12-08T18:33:17.7913870Z                  -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
+2026-12-08T18:33:17.7914810Z CMakeToolchain generated: /Users/runner/work/forge/forge/build/xcode/conan/CMakePresets.json
+2026-12-08T18:33:17.7934960Z Generating aggregated env files
+2026-12-08T18:33:17.7935620Z Generated aggregated env files: ['conanbuild.sh', 'conanbuild.ps1', 'conanrun.sh', 'conanrun.ps1']
+2026-12-08T18:33:17.7936100Z Install finished successfully
+2026-12-08T18:33:17.9716090Z Using lockfile: '/Users/runner/work/forge/forge/conan.lock'
+2026-12-08T18:33:17.9925160Z 
+2026-12-08T18:33:17.9925590Z ======== Input profiles ========
+2026-12-08T18:33:17.9925960Z Profile host:
+2026-12-08T18:33:17.9926200Z [settings]
+2026-12-08T18:33:17.9926420Z arch=armv8
+2026-12-08T18:33:17.9926650Z build_type=MinSizeRel
+2026-12-08T18:33:17.9926930Z compiler=apple-clang
+2026-12-08T18:33:17.9927180Z compiler.cppstd=20
+2026-12-08T18:33:17.9927500Z compiler.libcxx=libc++
+2026-12-08T18:33:17.9927770Z compiler.version=21
+2026-12-08T18:33:17.9928010Z os=Macos
+2026-12-08T18:33:17.9928190Z [options]
+2026-12-08T18:33:17.9928400Z &:with_cli=True
+2026-12-08T18:33:17.9928630Z [conf]
+2026-12-08T18:33:17.9928910Z tools.cmake.cmaketoolchain:generator=Xcode
+2026-12-08T18:33:17.9929200Z user.forge:preset=xcode
+2026-12-08T18:33:17.9929610Z user.forge:profile_id=a1f1fb17c9288a8370c341eb93e2d536ed4065cc0ed151938a3c2f659b18d867
+2026-12-08T18:33:17.9929950Z 
+2026-12-08T18:33:17.9930060Z Profile build:
+2026-12-08T18:33:17.9930220Z [settings]
+2026-12-08T18:33:17.9930350Z arch=armv8
+2026-12-08T18:33:17.9930560Z build_type=Release
+2026-12-08T18:33:17.9930800Z compiler=apple-clang
+2026-12-08T18:33:17.9931050Z compiler.cppstd=20
+2026-12-08T18:33:17.9931300Z compiler.libcxx=libc++
+2026-12-08T18:33:17.9931520Z compiler.version=21
+2026-12-08T18:33:17.9931760Z os=Macos
+2026-12-08T18:33:17.9931880Z 
+2026-12-08T18:33:17.9936170Z 
+2026-12-08T18:33:17.9936420Z ======== Computing dependency graph ========
+2026-12-08T18:33:17.9954060Z cli11/2.7.2: WARN: cli11/2.7.2: package_type 'header-library' is defined, but 'shared' and/or 'header_only' options are present. The package_type will have precedence over the options regardless of their value.
+2026-12-08T18:33:17.9955020Z Graph root
+2026-12-08T18:33:17.9955870Z     conanfile.py: /Users/runner/work/forge/forge/conanfile.py
+2026-12-08T18:33:17.9956330Z Requirements
+2026-12-08T18:33:17.9956700Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2 - Cache
+2026-12-08T18:33:17.9956970Z 
+2026-12-08T18:33:17.9957110Z ======== Computing necessary packages ========
+2026-12-08T18:33:17.9971400Z Requirements
+2026-12-08T18:33:17.9972410Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2:da39a3ee5e6b4b0d3255bfef95601890afd80709#b6070eea7f3db4fe8434faee40ff3f11 - Cache
+2026-12-08T18:33:17.9972840Z 
+2026-12-08T18:33:17.9972920Z ======== Installing packages ========
+2026-12-08T18:33:17.9973230Z cli11/2.7.2: Already installed! (1 of 1)
+2026-12-08T18:33:17.9973610Z 
+2026-12-08T18:33:17.9973800Z ======== Finalizing install (deploy, generators) ========
+2026-12-08T18:33:17.9974210Z >>> Generate step for conanfile.py
+2026-12-08T18:33:17.9974580Z Generators folder: /Users/runner/work/forge/forge/build/xcode/conan
+2026-12-08T18:33:17.9974940Z Calling generate() method in recipe
+2026-12-08T18:33:18.0297200Z CMakeDeps necessary find_package() and targets for your CMakeLists.txt
+2026-12-08T18:33:18.0297630Z     find_package(CLI11)
+2026-12-08T18:33:18.0297950Z     target_link_libraries(... CLI11::CLI11)
+2026-12-08T18:33:18.0484290Z CMakeToolchain generated: conan_toolchain.cmake
+2026-12-08T18:33:18.0487330Z CMakeToolchain: Preset 'conan-default' added to CMakePresets.json.
+2026-12-08T18:33:18.0487840Z     (cmake>=3.23) cmake --preset conan-default
+2026-12-08T18:33:18.0488180Z     (cmake<3.23) cmake <path> -G Xcode
+2026-12-08T18:33:18.0488580Z                  -DCMAKE_TOOLCHAIN_FILE=<output_folder>/conan/conan_toolchain.cmake 
+2026-12-08T18:33:18.0489040Z                  -DCMAKE_POLICY_DEFAULT_CMP0091=NEW
+2026-12-08T18:33:18.0489640Z CMakeToolchain generated: /Users/runner/work/forge/forge/build/xcode/conan/CMakePresets.json
+2026-12-08T18:33:18.0506040Z Generating aggregated env files
+2026-12-08T18:33:18.0506630Z Generated aggregated env files: ['conanbuild.sh', 'conanbuild.ps1', 'conanrun.sh', 'conanrun.ps1']
+2026-12-08T18:33:18.0507120Z Install finished successfully
+2026-12-08T18:33:18.7341160Z Using lockfile: '/Users/runner/work/forge/forge/conan.lock'
+2026-12-08T18:33:18.7560350Z 
+2026-12-08T18:33:18.7587440Z ======== Input profiles ========
+2026-12-08T18:33:18.7588000Z Profile host:
+2026-12-08T18:33:18.7588430Z [settings]
+2026-12-08T18:33:18.7588810Z arch=armv8
+2026-12-08T18:33:18.7589440Z build_type=Debug
+2026-12-08T18:33:18.7589820Z compiler=clang
+2026-12-08T18:33:18.7590330Z compiler.cppstd=20
+2026-12-08T18:33:18.7590690Z compiler.libcxx=libc++
+2026-12-08T18:33:18.7591030Z compiler.version=23
+2026-12-08T18:33:18.7591240Z os=Macos
+2026-12-08T18:33:18.7591460Z [options]
+2026-12-08T18:33:18.7591670Z &:with_cli=True
+2026-12-08T18:33:18.7591940Z [conf]
+2026-12-08T18:33:18.7592550Z tools.build:compiler_executables={'c': '/Users/runner/work/_temp/forge-llvm/bin/clang', 'cpp': '/Users/runner/work/_temp/forge-llvm/bin/clang++'}
+2026-12-08T18:33:18.7593170Z tools.cmake.cmaketoolchain:generator=Unix Makefiles
+2026-12-08T18:33:18.7593490Z user.forge:preset=lint
+2026-12-08T18:33:18.7593850Z user.forge:profile_id=0df9d24332609d07dd1e25be9961d4645b0a7b4e3d9919a5527f56f3a191449d
+2026-12-08T18:33:18.7594190Z 
+2026-12-08T18:33:18.7594260Z Profile build:
+2026-12-08T18:33:18.7594470Z [settings]
+2026-12-08T18:33:18.7594600Z arch=armv8
+2026-12-08T18:33:18.7594740Z build_type=Release
+2026-12-08T18:33:18.7594900Z compiler=apple-clang
+2026-12-08T18:33:18.7595170Z compiler.cppstd=20
+2026-12-08T18:33:18.7595440Z compiler.libcxx=libc++
+2026-12-08T18:33:18.7595690Z compiler.version=21
+2026-12-08T18:33:18.7595950Z os=Macos
+2026-12-08T18:33:18.7596050Z 
+2026-12-08T18:33:18.7596060Z 
+2026-12-08T18:33:18.7596160Z ======== Computing dependency graph ========
+2026-12-08T18:33:18.7596880Z cli11/2.7.2: WARN: cli11/2.7.2: package_type 'header-library' is defined, but 'shared' and/or 'header_only' options are present. The package_type will have precedence over the options regardless of their value.
+2026-12-08T18:33:18.7698900Z Graph root
+2026-12-08T18:33:18.7780990Z     conanfile.py: /Users/runner/work/forge/forge/conanfile.py
+2026-12-08T18:33:18.7781580Z Requirements
+2026-12-08T18:33:18.7782400Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2 - Cache
+2026-12-08T18:33:18.7782710Z 
+2026-12-08T18:33:18.7782880Z ======== Computing necessary packages ========
+2026-12-08T18:33:18.7783210Z Requirements
+2026-12-08T18:33:18.7784370Z     cli11/2.7.2#704b6fc8383dbb05a6cf698c01ed74a2:da39a3ee5e6b4b0d3255bfef95601890afd80709#b6070eea7f3db4fe8434faee40ff3f11 - Cache
+2026-12-08T18:33:18.7784910Z 
+2026-12-08T18:33:18.7785060Z ======== Installing packages ========
+2026-12-08T18:33:18.7785410Z cli11/2.7.2: Already installed! (1 of 1)
+2026-12-08T18:33:18.7785640Z 
+2026-12-08T18:33:18.7785840Z ======== Finalizing install (deploy, generators) ========
+2026-12-08T18:33:18.7787300Z >>> Generate step for conanfile.py
+2026-12-08T18:33:18.7787680Z Generators folder: /Users/runner/work/forge/forge/build/lint/conan
+2026-12-08T18:33:18.7788070Z Calling generate() method in recipe
+2026-12-08T18:33:18.8027340Z CMakeDeps necessary find_package() and targets for your CMakeLists.txt
+2026-12-08T18:33:18.8027790Z     find_package(CLI11)
+2026-12-08T18:33:18.8028120Z     target_link_libraries(... CLI11::CLI11)
+2026-12-08T18:33:18.8542230Z CMakeToolchain generated: conan_toolchain.cmake
+2026-12-08T18:33:18.8544530Z CMakeToolchain: Preset 'conan-debug' added to CMakePresets.json.
+2026-12-08T18:33:18.8544970Z     (cmake>=3.23) cmake --preset conan-debug
+2026-12-08T18:33:18.8545300Z     (cmake<3.23) cmake <path> -G "Unix Makefiles"
+2026-12-08T18:33:18.8545710Z                  -DCMAKE_TOOLCHAIN_FILE=<output_folder>/conan/conan_toolchain.cmake 
+2026-12-08T18:33:18.8546520Z                  -DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_BUILD_TYPE=Debug
+2026-12-08T18:33:18.8605940Z CMakeToolchain generated: /Users/runner/work/forge/forge/build/lint/conan/CMakePresets.json
+2026-12-08T18:33:18.8862610Z Generating aggregated env files
+2026-12-08T18:33:18.8863530Z Generated aggregated env files: ['conanbuild.sh', 'conanbuild.ps1', 'conanrun.sh', 'conanrun.ps1']
+2026-12-08T18:33:18.8865040Z Install finished successfully
+2026-12-08T18:33:18.9201540Z ##[end-action id=verify.setup.provision;outcome=success;conclusion=success;duration_ms=4434]
+2026-12-08T18:33:18.9205030Z ##[start-action display=Archive the locked Conan packages;id=verify.setup.__run_5]
+2026-12-08T18:33:18.9214100Z ##[end-action id=verify.setup.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:18.9216410Z ##[start-action display=Save the locked Conan archive;id=verify.setup.__actions_cache]
+2026-12-08T18:33:18.9228800Z ##[end-action id=verify.setup.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:18.9231240Z ##[start-action display=Enable the runner-local ThinLTO object cache;id=verify.setup.__run_6]
+2026-12-08T18:33:18.9249800Z ##[group]Run if [[ "$CACHE_HIT" == true ]]; then
+2026-12-08T18:33:18.9250100Z [36;1mif [[ "$CACHE_HIT" == true ]]; then[0m
+2026-12-08T18:33:18.9250480Z [36;1m  echo "- Conan save skipped on exact cache hit" >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-08T18:33:18.9250790Z [36;1melse[0m
+2026-12-08T18:33:18.9251110Z [36;1m  echo "- Conan archive and save took $(( $(date +%s) - SAVE_STARTED ))s" >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-08T18:33:18.9251470Z [36;1mfi[0m
+2026-12-08T18:33:18.9251640Z [36;1mmkdir -p "$RUNNER_TEMP/forge-lto"[0m
+2026-12-08T18:33:18.9251990Z [36;1mecho "LDFLAGS=-Wl,-cache_path_lto,$RUNNER_TEMP/forge-lto" >> "$GITHUB_ENV"[0m
+2026-12-08T18:33:18.9288300Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T18:33:18.9288550Z env:
+2026-12-08T18:33:18.9288700Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:33:18.9288900Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:33:18.9289190Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:33:18.9289670Z   FORGE_LINT_JOBS: 
+2026-12-08T18:33:18.9289880Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:33:18.9290090Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:33:18.9290440Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:33:18.9290680Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:33:18.9291020Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:33:18.9291330Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:33:18.9291560Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:33:18.9292000Z   FORGE_LLVM_SHA256: 503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:33:18.9292430Z   LLVM_CONFIG: /Users/runner/work/_temp/forge-llvm/bin/llvm-config
+2026-12-08T18:33:18.9292770Z   LLVM_DIR: /Users/runner/work/_temp/forge-llvm/lib/cmake/llvm
+2026-12-08T18:33:18.9293120Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:18.9293540Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-08T18:33:18.9293960Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:18.9294330Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:18.9294690Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:18.9295100Z   CMAKE_ARGS: -DPython3_EXECUTABLE=/Users/runner/work/_temp/forge-python/bin/python
+2026-12-08T18:33:18.9295470Z   CONAN_HOME: /Users/runner/work/_temp/forge-conan
+2026-12-08T18:33:18.9295700Z   CACHE_HIT: true
+2026-12-08T18:33:18.9295850Z   SAVE_STARTED: 1796754798
+2026-12-08T18:33:18.9296040Z ##[endgroup]
+2026-12-08T18:33:18.9655630Z ##[end-action id=verify.setup.__run_6;outcome=success;conclusion=success;duration_ms=42]
+2026-12-08T18:33:18.9658540Z ##[start-action display=Install pinned ccache;id=verify.setup.ccache]
+2026-12-08T18:33:18.9677330Z ##[group]Run cd "$RUNNER_TEMP"
+2026-12-08T18:33:18.9677590Z [36;1mcd "$RUNNER_TEMP"[0m
+2026-12-08T18:33:18.9677830Z [36;1marchive=ccache-4.14.2-darwin.tar.gz[0m
+2026-12-08T18:33:18.9678140Z [36;1mcurl --fail --location --retry 3 -o "$archive" \[0m
+2026-12-08T18:33:18.9678590Z [36;1m  "https://github.com/ccache/ccache/releases/download/v4.14.2/$archive"[0m
+2026-12-08T18:33:18.9679150Z [36;1mecho "cf240009630b605b775c7c5c7b7105a3b196c79f31af322c1557969aa28003fc  $archive" | shasum -a 256 -c -[0m
+2026-12-08T18:33:18.9679620Z [36;1mtar xzf "$archive" ccache-4.14.2-darwin/ccache[0m
+2026-12-08T18:33:18.9679950Z [36;1mtool="$RUNNER_TEMP/ccache-4.14.2-darwin/ccache"[0m
+2026-12-08T18:33:18.9680220Z [36;1m"$tool" --version[0m
+2026-12-08T18:33:18.9680530Z [36;1mecho "$RUNNER_TEMP/ccache-4.14.2-darwin" >> "$GITHUB_PATH"[0m
+2026-12-08T18:33:18.9680840Z [36;1mif [[ "$CACHE_MODE" == true ]]; then[0m
+2026-12-08T18:33:18.9681230Z [36;1m  echo "CMAKE_ARGS=$CMAKE_ARGS -DCMAKE_CXX_COMPILER_LAUNCHER=$tool" >> "$GITHUB_ENV"[0m
+2026-12-08T18:33:18.9681590Z [36;1mfi[0m
+2026-12-08T18:33:18.9681850Z [36;1mecho "CCACHE_DIR=$RUNNER_TEMP/forge-ccache" >> "$GITHUB_ENV"[0m
+2026-12-08T18:33:18.9682190Z [36;1mecho 'CCACHE_MAXSIZE=256M' >> "$GITHUB_ENV"[0m
+2026-12-08T18:33:18.9682510Z [36;1mecho 'CCACHE_COMPILERCHECK=content' >> "$GITHUB_ENV"[0m
+2026-12-08T18:33:18.9682840Z [36;1mecho "path=$tool" >> "$GITHUB_OUTPUT"[0m
+2026-12-08T18:33:18.9713220Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T18:33:18.9713500Z env:
+2026-12-08T18:33:18.9713670Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:33:18.9713900Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:33:18.9714210Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:33:18.9714540Z   FORGE_LINT_JOBS: 
+2026-12-08T18:33:18.9714730Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:33:18.9714960Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:33:18.9715160Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:33:18.9715450Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:33:18.9715820Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:33:18.9716150Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:33:18.9716390Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:33:18.9716830Z   FORGE_LLVM_SHA256: 503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:33:18.9717280Z   LLVM_CONFIG: /Users/runner/work/_temp/forge-llvm/bin/llvm-config
+2026-12-08T18:33:18.9717650Z   LLVM_DIR: /Users/runner/work/_temp/forge-llvm/lib/cmake/llvm
+2026-12-08T18:33:18.9718030Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:18.9718560Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-08T18:33:18.9719010Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:18.9719400Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:18.9719810Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:18.9720240Z   CMAKE_ARGS: -DPython3_EXECUTABLE=/Users/runner/work/_temp/forge-python/bin/python
+2026-12-08T18:33:18.9720630Z   CONAN_HOME: /Users/runner/work/_temp/forge-conan
+2026-12-08T18:33:18.9720980Z   LDFLAGS: -Wl,-cache_path_lto,/Users/runner/work/_temp/forge-lto
+2026-12-08T18:33:18.9721280Z   CACHE_MODE: optional
+2026-12-08T18:33:18.9721460Z ##[endgroup]
+2026-12-08T18:33:19.0129090Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-08T18:33:19.0129750Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-08T18:33:19.0130040Z 
+2026-12-08T18:33:19.2002140Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-08T18:33:19.2002730Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-08T18:33:19.2466250Z 
+2026-12-08T18:33:19.2466870Z 100 2166k  100 2166k    0     0  9271k      0 --:--:-- --:--:-- --:--:-- 9271k
+2026-12-08T18:33:19.2749110Z ccache-4.14.2-darwin.tar.gz: OK
+2026-12-08T18:33:19.3008730Z ccache version 4.14.2
+2026-12-08T18:33:19.3009380Z Features: crsh-storage file-storage http-storage redis+unix-storage redis-storage remote-storage
+2026-12-08T18:33:19.3009850Z 
+2026-12-08T18:33:19.3009990Z Copyright (C) 2002-2007 Andrew Tridgell
+2026-12-08T18:33:19.3010780Z Copyright (C) 2009-2026 Joel Rosdahl and other contributors
+2026-12-08T18:33:19.3011070Z 
+2026-12-08T18:33:19.3011330Z See <https://ccache.dev/credits.html> for a complete list of contributors.
+2026-12-08T18:33:19.3011650Z 
+2026-12-08T18:33:19.3011950Z This program is free software; you can redistribute it and/or modify it under
+2026-12-08T18:33:19.3012510Z the terms of the GNU General Public License as published by the Free Software
+2026-12-08T18:33:19.3013010Z Foundation; either version 3 of the License, or (at your option) any later
+2026-12-08T18:33:19.3013370Z version.
+2026-12-08T18:33:19.3029470Z ##[end-action id=verify.setup.ccache;outcome=success;conclusion=success;duration_ms=337]
+2026-12-08T18:33:19.3031640Z ##[start-action display=Restore compiled objects;id=verify.setup.objects]
+2026-12-08T18:33:19.9778220Z ##[group]Run actions/cache@v4
+2026-12-08T18:33:19.9778470Z with:
+2026-12-08T18:33:19.9778750Z   path: /Users/runner/work/_temp/forge-ccache
+2026-12-08T18:33:19.9780030Z   key: forge-ccache-v2-release xcode lint-a354598908ad2d7e837ebbf8f2b17a37ad4f5e28f8ba12d87ad56c25271cfc49-9f40f8a87eecb3498831a54f3ecf23939e50ea93bc624352beff98a93c79efda-b798d85a7e5312e560e1b560052b95dabe83c0e02b83da7e5be40b10eb0000f4-5c9a4de0540c02c19349c22b52d726f28ef5902088d6e0518e3dfd0c453a8526
+2026-12-08T18:33:19.9781790Z   restore-keys: forge-ccache-v2-release xcode lint-a354598908ad2d7e837ebbf8f2b17a37ad4f5e28f8ba12d87ad56c25271cfc49-9f40f8a87eecb3498831a54f3ecf23939e50ea93bc624352beff98a93c79efda-
+
+2026-12-08T18:33:19.9782480Z   enableCrossOsArchive: false
+2026-12-08T18:33:19.9782690Z   fail-on-cache-miss: false
+2026-12-08T18:33:19.9782900Z   lookup-only: false
+2026-12-08T18:33:19.9783080Z   save-always: false
+2026-12-08T18:33:19.9783260Z env:
+2026-12-08T18:33:19.9783420Z   CMAKE_BUILD_PARALLEL_LEVEL: 3
+2026-12-08T18:33:19.9783640Z   FORGE_CTEST_PARALLEL_LEVEL: 
+2026-12-08T18:33:19.9783940Z   FORGE_TEST_RUN_ID: 48129857961-1-e37e3554589b1d62ccab8c85d864f0598b279a57
+2026-12-08T18:33:19.9784570Z   FORGE_LINT_JOBS: 
+2026-12-08T18:33:19.9784750Z   FORGE_LINUX_IMAGE: 20261129.199.1
+2026-12-08T18:33:19.9784980Z   FORGE_MACOS_LABEL: macos-26
+2026-12-08T18:33:19.9785190Z   FORGE_MACOS_ROLE: presets
+2026-12-08T18:33:19.9785460Z   FORGE_STYLE_BASE: 7cfd438fa77baa7feff14261b03a206b8738ffe5
+2026-12-08T18:33:19.9786080Z   DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+2026-12-08T18:33:19.9786440Z   FORGE_APPLE_PROFILE: macos-arm64-appleclang
+2026-12-08T18:33:19.9786690Z   FORGE_FULL_MACOS_LINT: 0
+2026-12-08T18:33:19.9787030Z   FORGE_LLVM_SHA256: 503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b
+2026-12-08T18:33:19.9787480Z   LLVM_CONFIG: /Users/runner/work/_temp/forge-llvm/bin/llvm-config
+2026-12-08T18:33:19.9787840Z   LLVM_DIR: /Users/runner/work/_temp/forge-llvm/lib/cmake/llvm
+2026-12-08T18:33:19.9788220Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:19.9788660Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-08T18:33:19.9789100Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:19.9789490Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:19.9789880Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-08T18:33:19.9790410Z   CMAKE_ARGS: -DPython3_EXECUTABLE=/Users/runner/work/_temp/forge-python/bin/python
+2026-12-08T18:33:19.9790810Z   CONAN_HOME: /Users/runner/work/_temp/forge-conan
+2026-12-08T18:33:19.9791150Z   LDFLAGS: -Wl,-cache_path_lto,/Users/runner/work/_temp/forge-lto
+2026-12-08T18:33:19.9791480Z   CCACHE_DIR: /Users/runner/work/_temp/forge-ccache
+2026-12-08T18:33:19.9791740Z   CCACHE_MAXSIZE: 256M
+2026-12-08T18:33:19.9791940Z   CCACHE_COMPILERCHECK: content
+2026-12-08T18:33:19.9792150Z ##[endgroup]
+2026-12-08T18:33:20.0839330Z (node:1625) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T18:33:20.0847120Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T18:33:20.3398170Z Cache hit for restore-key: forge-ccache-v2-release xcode lint-a354598908ad2d7e837ebbf8f2b17a37ad4f5e28f8ba12d87ad56c25271cfc49-9f40f8a87eecb3498831a54f3ecf23939e50ea93bc624352beff98a93c79efda-7116689be42e04bfb6b4fb88ca930425a33e15800a7bc6df4dd66baefb5a79a6-5c9a4de0540c02c19349c22b52d726f28ef5902088d6e0518e3dfd0c453a8526
+2026-12-08T18:33:20.3455040Z (node:1625) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T18:33:20.6176130Z ##[error]The operation was canceled.
+2026-12-08T18:33:20.6179840Z ##[end-action id=verify.setup.objects;outcome=cancelled;conclusion=cancelled;duration_ms=1314]
+2026-12-08T18:33:20.6183350Z ##[start-action display=Reset counters for this build;id=verify.setup.cache_ready]
+2026-12-08T18:33:20.6185590Z ##[end-action id=verify.setup.cache_ready;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:20.6203420Z ##[end-action id=verify.setup;outcome=cancelled;conclusion=cancelled;duration_ms=59566]
+2026-12-08T18:33:20.6205950Z ##[start-action display=Verify Release and Xcode presets offline;id=verify.verify]
+2026-12-08T18:33:20.6210330Z ##[end-action id=verify.verify;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:20.6211980Z ##[start-action display=Summarize preset compiler cache;id=verify.__run]
+2026-12-08T18:33:20.6214290Z ##[end-action id=verify.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:20.6216120Z ##[start-action display=Analyze macOS sources offline;id=verify.lint]
+2026-12-08T18:33:20.6218550Z ##[end-action id=verify.lint;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:20.6225870Z ##[start-action display=Record independent outcomes;id=verify.__run_2]
+2026-12-08T18:33:20.6228010Z ##[end-action id=verify.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:20.6229420Z ##[start-action display=Run actions/upload-artifact@v4;id=verify.evidence]
+2026-12-08T18:33:20.6231340Z ##[end-action id=verify.evidence;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:20.6232730Z ##[start-action display=Run actions/upload-artifact@v4;id=verify.__actions_upload-artifact]
+2026-12-08T18:33:20.6235170Z ##[end-action id=verify.__actions_upload-artifact;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:20.6359130Z Post job cleanup.
+2026-12-08T18:33:20.6362930Z ##[start-action display=Run actions/cache@v4;id=__bc9caffa-36f1-4cbe-a140-370f6721ffa3.__actions_cache]
+2026-12-08T18:33:20.6364630Z ##[end-action id=__bc9caffa-36f1-4cbe-a140-370f6721ffa3.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:20.6366090Z ##[start-action display=Restore compiled objects;id=__bc9caffa-36f1-4cbe-a140-370f6721ffa3.objects]
+2026-12-08T18:33:20.6367730Z ##[end-action id=__bc9caffa-36f1-4cbe-a140-370f6721ffa3.objects;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:20.6369290Z ##[start-action display=Run actions/setup-python@v5;id=__bc9caffa-36f1-4cbe-a140-370f6721ffa3.__actions_setup-python]
+2026-12-08T18:33:20.6370750Z ##[end-action id=__bc9caffa-36f1-4cbe-a140-370f6721ffa3.__actions_setup-python;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T18:33:20.6433900Z Post job cleanup.
+2026-12-08T18:33:20.7307900Z [command]/opt/homebrew/bin/git version
+2026-12-08T18:33:20.7506370Z git version 2.56.1
+2026-12-08T18:33:20.7527320Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/1c5b20a5-f3bb-4ff5-b1dd-26d71dad7fa8/.gitconfig'
+2026-12-08T18:33:20.7534380Z Temporarily overriding HOME='/Users/runner/work/_temp/1c5b20a5-f3bb-4ff5-b1dd-26d71dad7fa8' before making global git config changes
+2026-12-08T18:33:20.7535150Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T18:33:20.7538890Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/forge/forge
+2026-12-08T18:33:20.7647070Z Removing SSH command configuration
+2026-12-08T18:33:20.7652420Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T18:33:20.7716750Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T18:33:20.8765970Z Removing HTTP extra header
+2026-12-08T18:33:20.8766480Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T18:33:20.8829130Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T18:33:20.9526010Z Removing includeIf entries pointing to credentials config files
+2026-12-08T18:33:20.9530620Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T18:33:20.9581020Z includeif.gitdir:/Users/runner/work/forge/forge/.git.path
+2026-12-08T18:33:20.9581570Z includeif.gitdir:/Users/runner/work/forge/forge/.git/worktrees/*.path
+2026-12-08T18:33:20.9582000Z includeif.gitdir:/github/workspace/.git.path
+2026-12-08T18:33:20.9582400Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-08T18:33:20.9587040Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/forge/forge/.git.path
+2026-12-08T18:33:20.9634830Z /Users/runner/work/_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:33:20.9641060Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/forge/forge/.git.path /Users/runner/work/_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:33:20.9695990Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/forge/forge/.git/worktrees/*.path
+2026-12-08T18:33:20.9747060Z /Users/runner/work/_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:33:20.9753540Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/forge/forge/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:33:20.9811410Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-08T18:33:20.9859950Z /github/runner_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:33:20.9865320Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:33:20.9930200Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-08T18:33:20.9979300Z /github/runner_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:33:20.9984580Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config
+2026-12-08T18:33:21.0040390Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T18:33:21.0917650Z Removing credentials config '/Users/runner/work/_temp/git-credentials-35a68b01-a8bb-4bb3-9376-a9037fbd7d68.config'
+2026-12-08T18:33:21.1005870Z Evaluate and set job outputs
+2026-12-08T18:33:21.1010500Z Set output 'stages'
+2026-12-08T18:33:21.1011780Z Set output 'lint_outcome'
+2026-12-08T18:33:21.1012220Z Set output 'evidence_run_id'
+2026-12-08T18:33:21.1012800Z Cleaning up orphan processes
+2026-12-08T18:33:21.2816550Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

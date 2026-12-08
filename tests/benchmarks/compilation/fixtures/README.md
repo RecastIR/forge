@@ -37,3 +37,27 @@ timestamp `1980-01-01 00:00:00`, Unix creator metadata and file mode `0100644`.
 `read_source_fixture()` checks both the archive digest and the complete member
 inventory and digests. The separate full-history suite checks the real retained
 captures; these test snapshots do not replace that gate.
+
+## Frozen BUILD.1a observation sources
+
+`build1a-observation-v1.zip` applies the same fixture boundary to the accepted
+BUILD.1a compiler and lifetime observer. Its 22 members were read from accepted
+main revision `9922c203d352dc5d20288d81103f142a4a7515ce` and checked against the
+unchanged `BUILD1A_SOURCE_CONTRACT`, `BUILD1A_PRODUCERS`, current observer identity
+and the same reviewed calibration workflow. The archive is 73,943 bytes and its
+SHA-256 is `4c78ce0d8eb823031ed359d71de85edc9d7de36c71e3b367dbbffa74b6d6be4d`.
+It uses the deterministic ZIP settings described above.
+
+This fixture is necessary when merging HOST.1a with BUILD.1a: the production
+compiler's native target and ABI changes no longer have BUILD.1a's exact source
+identities. Hermetic source-binding and lifetime tests therefore use the
+reviewed BUILD.1a snapshot rather than the changing working tree. Synthetic
+captures continue to declare their auxiliary script hashes and add explicitly
+synthetic lifetime records. Their records do not certify native execution or
+authorize HOST.1a as a BUILD.1a measurement producer.
+
+`read_build1a_source_fixture()` checks the archive hash, complete member
+inventory and every recorded source hash. Missing or altered fixture bytes
+fail explicitly. The original BUILD.0 fixture, source contracts and capture
+evidence remain unchanged, and actual historical verification continues to
+read each capture's own committed sources.
