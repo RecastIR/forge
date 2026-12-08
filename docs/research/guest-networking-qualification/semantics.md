@@ -259,7 +259,8 @@ interpretation of this tuple is **still pending at observation**, not connection
 success, terminal refusal or proof of eventual timeout. The bounded wait limits
 the experiment; it is not a requirement for native refusal timing.
 
-Darwin asynchronous-refusal observation remains a separate qualification gate.
+A bounded Darwin asynchronous-refusal case is now qualified in the registered
+release and ASan/UBSan profiles described in §12.
 Do not close a reserved endpoint and race an unrelated actor to its now-free
 port. The schema-2 NET-H02b specimen keeps an established accepted connection
 and its peer alive while removing only its listener, verifies an ordinary
@@ -440,6 +441,10 @@ and explicitly enabled TCP_NODELAY respectively. Its recorded semantic failure
 must remain intact; source explanation is not a retrospective whole-profile
 pass. The inspected XNU release is not asserted to be the exact hosted kernel
 build. [First Darwin receipt][first-darwin-receipt]
+The later qualified [Darwin release][darwin-release-qualified-receipt] and
+[ASan/UBSan][darwin-asan-qualified-receipt] receipts independently record raw 4
+for accepted and explicitly enabled TCP_NODELAY. These later successes do not
+alter the earlier receipt's failed status.
 
 Windows address reuse can allow a later socket to bind an already used address;
 delivery can become indeterminate. Exclusive use interacts with wildcard versus
@@ -677,8 +682,8 @@ The registered receipt
 of eleven rows on Windows x64. Its host identity is Windows NT 10.0.20348.0;
 the recorded compiler is MSVC 19.44.35230 and instrumentation is none.
 These are native reference observations for the bounded specimen, not
-production Forge tests, a general Windows provider guarantee or a claim about
-pending Darwin captures. Exact commands, SDK/environment, raw bytes and
+production Forge tests, a general Windows provider guarantee or evidence for
+another native profile. Exact commands, SDK/environment, raw bytes and
 normalized observations remain in the [receipt][windows-qualified-receipt]
 and registered qualification records.
 
@@ -700,8 +705,43 @@ The [Darwin semantic failure][first-darwin-receipt] likewise retains its recorde
 stage and raw observations. Neither historical receipt is replaced by this
 Windows success.
 
+## 12. Retained Darwin reference findings
+
+Both registered profiles from producer
+`4c8fdb42c71f4bb07a7f857620c34bd5ce498108` pass the eleven-row schema-2
+Darwin ARM64 inventory. Both record Darwin 25.6.0, macOS 26.7.2 build 25G332,
+Apple clang 21.0.0 and SDK 26.5. They retain separate builds, executions and
+receipt identities; one profile does not stand in for the other.
+
+| Profile | Registered capture | Build and instrumentation |
+| --- | --- | --- |
+| Darwin release | [darwin-release-4c8fdb42c71f-run48100355342-attempt1][darwin-release-qualified-receipt] | `-O2`; no sanitizer instrumentation |
+| Darwin ASan/UBSan | [darwin-asan-4c8fdb42c71f-run48100355342-attempt1][darwin-asan-qualified-receipt] | `-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer` |
+
+Exact commands, environment and raw/normalized observations remain in the
+respective receipts. The following bounded findings occur in both captures.
+
+| Scenario | Qualified release and instrumented observations | Applicability limit |
+| --- | --- | --- |
+| NET-H01/07 accepted state and options | Accepted descriptor is nonblocking; inherited and explicitly enabled TCP_NODELAY are raw integer 4. Default TCP_NODELAY is zero. | Confirms the selected native Boolean/mode representation; no universal integer-Boolean encoding or full accepted-option matrix follows. |
+| NET-H02 pending connection | Held bound nonlistener produces EINPROGRESS (36), no selected readiness after the bounded observation, SO_ERROR zero and getpeername/ENOTCONN (57). | The result remains pending at observation; neither success nor terminal refusal is inferred from zero error or the watchdog interval. |
+| NET-H02b refused connection | Established endpoint remains held after listener close; competing bind reports EADDRINUSE (48). Fresh connect reports EINPROGRESS, write-only readiness and SO_ERROR/ECONNREFUSED (61); getpeername returns EINVAL (22). The original control connection still transfers its byte. | Both captures observe 22. The predicate's source-supported deferred-cleanup alternative 57 remains unobserved in H02b; refusal still requires its independent ownership, readiness and error evidence. |
+| NET-H04 UDP | Empty datagram receives zero. Eight bytes into a three-byte destination return 3 without error and preserve `ABC`; the remainder is discarded and the next two-byte message remains intact. Sender ports and returned address lengths 16 are recorded. | Contrasts with the selected Windows WSAEMSGSIZE result. Returned address family/address bytes and a production recvmsg/MSG_TRUNC adaptation are not qualified by this recvfrom specimen. ICMP/asynchronous-error behavior remains gated. |
+| NET-H08 backpressure | A 65,536-byte request reports 4,096 bytes of progress; the next send reports would-block (35). The peer receives the 4,096 committed bytes with matching payload. | Establishes actual short progress in these captures, not a fixed buffer size, required segmentation, throughput or timing claim. No interrupted blocking-send or pending-write cancellation contract follows. |
+
+The complete passed inventories also include the ABI, stream/EOF, readiness
+invalidation, shutdown/descriptor-retention and descriptor-reuse rows retained
+in their receipts. Release is uninstrumented. The sanitizer profile instruments
+the standalone native translation unit and executed paths only; it does not
+qualify leaks, races, production Forge, system libraries, the kernel or
+unexecuted branches. All earlier Darwin semantic failures retain their original
+producers, raw observations and failed outcomes. Neither later successful
+profile replaces or relabels them.
+
 [first-windows-receipt]: evidence/windows-f4cfc24-failed/receipt.json
 [windows-qualified-receipt]: evidence/windows-1bb869a/receipt.json
+[darwin-asan-qualified-receipt]: evidence/darwin-asan-4c8fdb4/receipt.json
+[darwin-release-qualified-receipt]: evidence/darwin-release-4c8fdb4/receipt.json
 [first-darwin-receipt]: evidence/darwin-release-f4cfc24-failed/receipt.json
 [second-darwin-receipt]: evidence/darwin-release-1bb869a-failed/receipt.json
 [U04]: https://github.com/wine-mirror/wine/blob/b073859675060c9211fcbccfd90e4e87520dc2c2/dlls/ws2_32/tests/sock.c

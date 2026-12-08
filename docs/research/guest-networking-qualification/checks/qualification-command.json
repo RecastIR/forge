@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "verifier_revision": "43ede05cee009af0154f53ebd807b3791ee86d54",
+  "source_sha256": {
+    "docs/research/guest-networking-qualification/tool/go.mod": "d71f1e9541d69cfb20be37a5a5292959b91c0c52e2c4b4bb55ed168864098ecc",
+    "docs/research/guest-networking-qualification/tool/model.go": "4ca63225b0d271ec720a9570d133cbb2a500b20b4aab47520da0f88f026cec3c",
+    "docs/research/guest-networking-qualification/tool/native_semantics.go": "098489e23f38467fd8510d855119025cb3ce04b3999c0ef004a64b41ee441f6c",
+    "docs/research/guest-networking-qualification/tool/qualify.go": "d11ce329dee0009d0cb00b2a65ab1be29daffc11e217444ab374031dd9562170",
+    "docs/research/guest-networking-qualification/tool/qualify_test.go": "fb69446591566d55112c132ddecbfbadae737e261cdfe2d031ef97fec7bd40c2"
+  },
+  "input_sha256": {
+    "captures.json": "cd6de4831039fa9a4ef9601ed1d90509a83a4e8ff0023265c12ac13feefc680a",
+    "contracts.json": "e7f86068c85d6f2dc44fe5f9123a39ede97dd110f332713bbf50e01ab2288c64",
+    "hosted-provenance.json": "57c9d9226cde3b84cba7336265ad444601d51a8afa41c5ce32a5322bc08cc2cd"
+  },
+  "command": [
+    "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+    "-C",
+    "docs/research/guest-networking-qualification/tool",
+    "run",
+    ".",
+    "validate",
+    "--ledger",
+    "../captures.json",
+    "--self-check",
+    "--require-native"
+  ],
+  "cwd": "/workspace/scratch/9fbb274d3252/forge",
+  "started_utc": "2026-12-08T16:50:10.540719+00:00",
+  "ended_utc": "2026-12-08T16:50:17.633215+00:00",
+  "exit": 0,
+  "stdout": {
+    "path": "checks/qualification-final.json",
+    "sha256": "4de9fa75ac50fe196da10ae9f1fdc9ef5504e33b4bcb03060d51e20e9d7ec52b"
+  },
+  "stderr": {
+    "path": "checks/qualification-final.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  }
+}

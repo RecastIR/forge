@@ -311,6 +311,61 @@ The recorded identities already satisfy their native profile's bounds. This
 validator-only check changes neither the native producer nor retained receipt
 bytes and does not require native recapture.
 
+### Qualified Darwin release and ASan/UBSan schema-2 observations
+
+The third producer's [release receipt](evidence/darwin-release-4c8fdb4/receipt.json)
+and [sanitizer receipt](evidence/darwin-asan-4c8fdb4/receipt.json) each record
+successful qualification of all eleven schema-2 rows at producer
+`4c8fdb42c71f4bb07a7f857620c34bd5ce498108`. In both captures, build and execution
+returned zero, neither timed out, and both stderr streams were empty.
+
+| Profile | Exact capture identity | Job / artifact | Registered receipt SHA-256 |
+| --- | --- | --- | --- |
+| Darwin release | `darwin-release-4c8fdb42c71f-run48100355342-attempt1` | `147599706632` / `16189637355` | `eb831a289d688ae1a04797d6420d639a1c7a8256f6a3e854a8bc051710a1d338` |
+| Darwin ASan/UBSan | `darwin-asan-4c8fdb42c71f-run48100355342-attempt1` | `147599706644` / `16189211837` | `cbe030efbb6d0c7c962c4809ad90880f78532ab06aeb72d4fa4a432f43c7d457` |
+
+The [hosted provenance](hosted-provenance.json) binds each capture to its
+separate job and artifact in run `48100355342`, attempt 1. Each original ZIP
+receipt member is byte-identical to its retained receipt. The capture and
+upload steps succeeded while the surrounding CI jobs were still running.
+Their success does not assert that ordinary Forge CTest or the final
+regression gate passed.
+
+Both hosts reported macOS 26.7.2, build 25G332, on ARM64, with Xcode 26.6 build
+17F113, Apple clang 21.0.0 and macOS SDK 26.5 build 25F70. Both builds use the
+explicit SDK path. Release uses `-O2` without sanitizer instrumentation. The
+sanitizer build uses `-O1 -g -fsanitize=address,undefined`,
+`-fno-sanitize-recover=all` and `-fno-omit-frame-pointer`; its execution uses
+`ASAN_OPTIONS=detect_leaks=0:halt_on_error=1` and
+`UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`. This qualifies the selected
+standalone instrumented specimen and executed paths; leak detection is
+disabled, and kernel, system-library, race and production Forge correctness
+remain outside the instrumentation contract.
+
+Both captures recorded the following results. Their UDP sender ports differed
+while each source-port relationship remained valid; equality between runs is
+not a qualification requirement.
+
+| Case | Retained native result | Architectural implication and limit |
+| --- | --- | --- |
+| ABI and H01 accepted state | Native descriptors were four bytes, pointers eight, and `sockaddr_in.sin_family` was at offset one. Accepted local/peer ports matched the retained listener/client relationships. Accepted TCP_NODELAY was raw four and the accepted descriptor was nonblocking. | Guest Windows layouts and native Darwin layouts require conversion. The selected accepted-state inheritance is observed; guest ABI marshalling and notification inheritance are untested. |
+| H03a stream progress and EOF | Send returned five; receives returned `[2,3]` with `abcde`. Zero-length send returned zero. Write shutdown succeeded and the next positive-length receive returned zero; zero-length receive at that EOF also returned zero. | Preserve reported stream progress and directional EOF. This does not settle zero-length receive behavior in other states or the wire effects of final close. |
+| H02 success and pending attempt | Successful connection began with `-1/EINPROGRESS (36)`, then write-only readiness, SO_ERROR zero and the expected peer. The retained bound nonlistener also began with EINPROGRESS, but its bounded select returned zero with empty sets; SO_ERROR remained zero and getpeername returned `-1/ENOTCONN (57)`. | An initial pending result and SO_ERROR zero do not establish successful connection. The nonlistener attempt remained pending at this observation; no later timeout or refusal was observed. |
+| H02b controlled refusal | After listener closure, the established anchor retained its local port and a competing bind failed with EADDRINUSE (48). A fresh connection began with EINPROGRESS, then write-only readiness and SO_ERROR `ECONNREFUSED (61)`. getpeername returned `-1/EINVAL (22)`; the original control connection still transferred `A`. | Writability also accompanies connection failure. Retained-port, error and control-transfer observations jointly establish the refusal while the anchor connection survives. Only peer error 22 was observed here; the admitted 57 alternative remains source-backed phase variability, not a second native observation. |
+| H03 readiness invalidation | Read readiness preceded receipt of `R`. The next nonblocking receive returned `-1/EWOULDBLOCK (35)` with its destination unchanged; zero-time select returned zero. | Readiness is an observation that intervening consumption can invalidate. This sequential schedule does not qualify concurrent synchronization. |
+| H04 datagrams | The zero-length datagram returned zero with the expected sender port and source length 16. The eight-byte datagram received into three bytes returned three with prefix `ABC` and the sender port; its remainder was absent. The following `PQ` could be peeked and then consumed intact. | Darwin's truncation return differs from Winsock's WSAEMSGSIZE result while both cases consume the datagram. Zero-length messages remain distinct from stream EOF. Connected UDP and UDP shutdown remain gated. |
+| H05 and H06 retention and reuse | Closing the original descriptor left its duplicate able to send `D`; write shutdown produced peer EOF while reverse `B` transfer still worked. In the reuse case an unconnected replacement occupied the original descriptor number, while the retained duplicate still sent `I` to the original peer. | Descriptor-number reuse, retained connection identity and transport half-close are distinct. These observations do not authorize late lookup, imported-socket sharing or a universal close policy. |
+| H07 options and binds | Enabling TCP_NODELAY read back raw four. Both ordinary conflicting bind and the tested double SO_REUSEADDR bind returned EADDRINUSE (48); stream/UDP protocol mismatch returned 41. The receive-timeout payload read back zero seconds and 200,000 microseconds; linger was disabled. | Native Boolean representation, bind policy and option payloads need operation-specific adaptation. The timeout probe observes configuration, not expiration; disabled linger does not qualify enabled linger units or close behavior. |
+| H08 short progress and backpressure | A 65,536-byte request returned 4,096; the next send returned `-1/35`. The peer received exactly 4,096 matching bytes. Buffer queries reported send 4,096 and receive 265,408. | A positive short send commits that amount of progress despite a larger request; the later would-block result must not erase or replay it. Buffer settings do not provide a universal transfer bound or throughput measurement. |
+
+The native source remains SHA-256
+`83b2a9878a9bdb046f3c204c28872545dae00887db22b43be8d353459dd5b986`, identical to
+the second producer's specimen. Both new successful captures use the corrected
+characterization predicates without rewriting the earlier failed Darwin receipts.
+They establish the selected `darwin-release` and `darwin-asan` native profiles.
+The final exact-head ordinary CI and hosted regression gate remain independent
+obligations; neither capture substitutes for those repository checks.
+
 ## Controls and scope limits
 
 Native controls cover live-identity aliasing, reused-descriptor reassociation,
