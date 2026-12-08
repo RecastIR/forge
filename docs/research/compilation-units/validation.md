@@ -1,6 +1,44 @@
-# BUILD.1 validation and limitations
+# BUILD.1-V validation and limitations
 
-## Reviewed change
+## Current qualification work
+
+BUILD.1-V starts from PR #73 at
+`2791dca3e26dfd0ce2f388c19606e3861de67122`. It corrects the research runner,
+complete lifecycle inventory, actual Mach-O tail inspection, artifact handoffs,
+producer provenance and independent replay. The original Python and Go preflight
+directories are preserved byte-for-byte. No production compilation, guest
+admission, semantic ABI or required production CI gate changes.
+
+The exact Go1.27.4 Linux AMD64 archive was obtained from the official Go release
+service and matched its published SHA-256:
+`7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840`.
+The corrected package compiles and its focused tests and vet pass under that
+exact toolchain. This clears the local pinned-toolchain prerequisite; historical
+blocked attempts keep their original meaning.
+
+The narrowly selected native qualification workflow provisions the repository's
+LLVM23.1.5 and macOS ARM64 environment. Native O0/O2 results, producing revision,
+run/job/artifact IDs and replay outcomes will be retained here after execution.
+Until that evidence exists, BUILD1-NATIVE-1–7 and BUILD.1-V remain unqualified.
+
+### Memory and Resource Safety
+
+The runner owns fresh output directories and immutable input snapshots, writes
+raw streams directly to files, bounds child processes and conservatively rejects
+incomplete group cleanup. Artifacts are compared at production and consumption,
+including selected tools, linker operands and the executed image. The offline
+parser bounds Mach-O offsets/symbol/relocation references and rejects unsupported
+or contradictory forms. Tests cover tampering, malformed input and process
+failures; synthetic files establish parser behavior only. No production memory
+lifetime or guest access guarantee changes, and no sanitizer result is claimed.
+
+## Original BUILD.1 validation record
+
+The following record describes the original reviewed attempt. Its then-current
+toolchain and native limitations are historical, not results of BUILD.1-V.
+
+
+## Historical BUILD.1 reviewed change
 
 The source audit starts from main
 20b0d8d984ec8a35e253c034d59194d252bf93bb, including merged BUILD.0/0a

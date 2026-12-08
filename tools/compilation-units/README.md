@@ -1,43 +1,42 @@
-# Compilation-unit mechanism probe (BUILD.1)
+# Compilation-unit mechanism probe (BUILD.1-V)
 
-This isolated research driver verifies and compiles three original LLVM modules,
-links ordinary ARM64 Mach-O objects, checks execution at O0 and O2, and retains
-missing-unit, duplicate-support and incompatible-`musttail` negative observations.
-It does not invoke Forge, execute guest code or qualify guest semantics.
+This isolated Go research driver verifies and compiles three original LLVM
+modules as separate ARM64 Mach-O objects, binds actual object and executable
+inspection to the link/execution inputs, and independently accounts for O0/O2
+positive and negative experiments. It neither invokes Forge nor qualifies guest
+semantics.
 
-The [experiment contract](../../docs/research/compilation-units/README.md) owns the
-inputs, expected results, evidence interpretation and unrun obligations.
+The [experiment contract](../../docs/research/compilation-units/README.md)
+owns the immutable fixtures, expected observations, source-bound build and
+reproduction commands. [Validation](../../docs/research/compilation-units/validation.md)
+records actual outcomes separately from prepared mechanisms.
 
-```sh
-go -C tools/compilation-units run . -root ../.. \
-  -llvm-bin "$($LLVM_CONFIG --bindir)" -sdk macosx \
-  -out build/tmp/compilation-units-native
-```
+The exact module pin is **go1.27.4**. Required native tools are LLVM **23.1.5**
+`opt`, `llc`, `llvm-objdump`, and the selected Apple compiler/linker/SDK on macOS
+ARM64. Dependencies are standard-library-only, using the existing shared
+`internal/research` file hashing. No default build or required CI gate is changed.
 
-The output directory must be new. `-out` is relative to `-root`; `-llvm-bin` names
-the selected LLVM 23.1.5 binaries. The native path requires macOS ARM64. The
-source is restricted to Darwin and Linux, with a planned Linux path for blocked
-preconditions; neither build nor execution has been qualified under the pinned
-toolchain. Other hosts are outside this probe's scope. Each invocation is designed
-to snapshot its input bytes before
-passing them to LLVM, retains raw command observations, and exits 2 for a blocked
-environment. An incomplete, blocked or failed receipt is never native success.
+| Mode | Contract |
+| --- | --- |
+| `-prepare-build DIR` | Requires a clean producing commit and fresh output directory; snapshots inputs before building, embeds source/revision identity and retains build evidence. DIR is relative to `-root` unless absolute. |
+| Native capture | Requires `-build-manifest PATH`, `-llvm-bin DIR` and new `-out DIR`; verifies the executing producer and every artifact handoff. Manifest is resolved from the current working directory; `-out` is relative to `-root`. |
+| `-verify DIR` | Offline replay against trusted producer source selected by `-root`; does not run LLVM or a native image. Capture DIR is relative to the current working directory. |
 
-Per accepted [D-P4/Q9](../../docs/guest-memory-architecture.md#tooling), this uses
-the existing module's pinned **go1.27.4**, only the standard library, and no
-default build or CI integration. `internal/research.FileSHA256` supplies the
-shared file-identity operation. The existing JSON-lines benchmark runner is not
-used because LLVM/linker commands require separate raw streams, explicit
-expected rejections and timeout/process-group cleanup. No existing Python
-infrastructure is rewritten.
+Run focused controls using:
 
 ```sh
-go -C tools/compilation-units test .
-go -C tools/compilation-units vet .
+GOTOOLCHAIN=local go -C tools/compilation-units test .
+GOTOOLCHAIN=local go -C tools/compilation-units vet .
 ```
 
-These controls exercise real child processes and false-pass rejection. They do
-not manufacture LLVM/macOS success. If the pinned Go toolchain is unavailable,
-record that prerequisite failure; do not lower the module version or call tests
-passed. The BUILD.1 environment and native limitations are retained in the
-[experiment report](../../docs/research/compilation-units/README.md).
+Linux qualifies portable runner/control behavior and explicit unsupported-host
+classification. Only native macOS ARM64 execution can qualify the mechanism
+obligations. Exit 0 from offline replay requires the full native inventory;
+valid unqualified evidence exits 2, while contradictions/errors exit 1.
+
+Receipt schema `forge-build1-native-mechanism-v3` predeclares every experiment
+and preserves failure/interrupt states, raw command streams, process cleanup,
+source and tool identities, exact input/output hashes, inspection records and
+both configuration outcomes. Historical v1/v2 attempts are retained unchanged
+and can never become native success. No downloaded tool or older-toolchain
+substitute is hidden inside this runner.

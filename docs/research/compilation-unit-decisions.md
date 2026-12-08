@@ -1,5 +1,9 @@
 # BUILD.1 decision and invariant ledger
 
+BUILD.1-V strengthens native evidence collection and replay without changing these
+proposed decisions. [Native qualification status](compilation-units/README.md#explicit-qualification-obligations)
+remains distinct from adopted architecture and downstream Forge integration.
+
 ## Authority and evidence
 
 This ledger belongs to the [compilation-unit investigation](compilation-unit-architecture.md).

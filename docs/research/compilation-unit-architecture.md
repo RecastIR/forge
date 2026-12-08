@@ -35,6 +35,12 @@ they must pass one-unit regression checks and may supply focused experiments,
 but partitioning does not silently migrate their storage to managed processes.
 [Execution modes](../guest-memory-architecture.md#execution-modes-in-scope)
 
+The [BUILD.1-V mechanism qualification](compilation-units/README.md) now owns
+the complete native experiment inventory, actual-object tail evidence,
+source-bound producer build and independent retained-evidence replay. These
+corrections preserve the proposed architecture. Native qualification remains
+separate from production integration and guest semantic qualification.
+
 ### Document ownership
 
 | Document | Owns |

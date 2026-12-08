@@ -1,13 +1,11 @@
 # BUILD.1: LLVM mechanism feasibility and retained obligations
 
-**Status: research fixtures prepared; canonical Go driver and native experiments
-are not run.** The retained [Go toolchain preflight](evidence/go-preflight-reviewed/receipt.json)
-records that the available Go 1.26.5 cannot satisfy the existing module's Go 1.27
-requirement or pinned go1.27.4 toolchain. Test, vet and run invocations stop before
-building the driver; none is a passing check. The host is also Linux x86-64 without
-the selected LLVM tools or Apple's native toolchain. O0 and O2 remain explicitly
-`not_run`. Environment discovery does not establish LLVM verification, ARM64
-object generation, linking or native execution.
+**Status: BUILD.1-V corrects the runner and evidence contract; native qualification
+is pending the explicitly selected macOS ARM64 workflow.** The pinned Go
+1.27.4 toolchain has now been provisioned on Linux and the corrected package has
+compiled and passed focused tests and vet. Native O0/O2 mechanisms are still
+unqualified until a complete retained capture passes independent replay. The
+original blocked Python and Go preflights remain unchanged historical attempts.
 
 This appendix supports the [compilation-unit architecture](../compilation-unit-architecture.md)
 and [cross-unit contracts](../compilation-unit-contracts.md). It supplies a small,
@@ -102,77 +100,97 @@ compare their incoming context pointer with the support-owned external symbol.
 
 ### Execution and retention
 
-On **native macOS ARM64**, use the LLVM 23.1.5 toolchain selected by the
-[repository build instructions](../../building.md) and the existing
-[`tools/go.mod`](../../../tools/go.mod) pin, **go1.27.4**. Per accepted
-[D-P4/Q9](../../guest-memory-architecture.md#tooling), new orchestration lives in
-[`tools/compilation-units`](../../../tools/compilation-units/README.md), uses the
-standard library and shared `internal/research` file-identity helper, and stays
-outside default builds and CI. Use a fresh output path:
+Use **go1.27.4** and **LLVM 23.1.5** on **native macOS ARM64**. The runner uses
+only the existing Go module and standard library, with shared file hashing from
+`internal/research`. It is outside default builds and required production gates.
+The narrowly selected
+[qualification workflow](../../../.github/workflows/compilation-units-native.yml)
+uses the existing native LLVM and host provisioning conventions, a 20-minute
+job limit, separate test/vet/build/native/replay stages and attempt-specific
+artifacts. It does not run the BUILD.0 scalability matrix.
+
+Start from a clean committed producer checkout. Build into a fresh directory:
 
 ```sh
-go -C tools/compilation-units run . -root ../.. \
-  -llvm-bin "$($LLVM_CONFIG --bindir)" \
-  -sdk macosx \
-  -out build/tmp/compilation-units-native
-```
-
-The driver performs only the following small, serial experiment at **each**
-optimization level:
-
-1. Verify each module independently. At O2, run the current
-   `opt -passes=default<O2> -verify-each` pipeline for each module; at O0 retain
-   the original verified IR.
-2. Generate three ARM64 Mach-O objects with `llc -O0` or `llc -O2`, preserving
-   the current PIC setting. Generate body assembly and inspect both tail
-   branches. There is no bitcode merging or LTO.
-3. Link all objects through `xcrun clang++`, validate the executable's ARM64
-   Mach-O header and execute it. Each command has a 20-second cutoff, which is
-   an experimental guard, not a performance threshold.
-4. Omit `unit-b.o` and require an unresolved-symbol diagnostic naming
-   `build1_direct_b`. Link a copied second support object and require a
-   duplicate-symbol diagnostic naming `build1_image_cell`.
-
-The verifier then processes the incompatible `musttail` module and must report
-the mismatched parameter contract. An arbitrary nonzero exit or a crash does
-not count as the intended rejection. The matching diagnostic check is confined
-to this pinned research toolchain; it is not a production diagnostic parser.
-
-Each attempt owns a new output directory and copies its input bytes into that
-directory before LLVM reads them. The driver records exact argv,
-working directory, raw stdout/stderr, return status, source hashes, tool binary
-hashes and versions, target configuration, Xcode/SDK identities, assembly,
-objects and executable hashes. It retains intermediate and failed outputs.
-The report is updated between commands, so interruption leaves an incomplete
-receipt. Never reinterpret a partial directory or `incomplete`, `blocked` or
-`failed` receipt as success. Tool downloads are outside this driver.
-
-Once the pinned Go driver can run, absent native preconditions produce a blocked
-receipt and exit 2. In this environment the canonical invocation cannot reach
-that branch: the Go module's minimum version check rejects the available 1.26.5
-toolchain first. The exact attempted `test`, `vet` and `run` argv, selected
-`GOTOOLCHAIN=local`, source/tool hashes, exit 1 and raw module-version diagnostics
-are retained in the [reviewed Go preflight](evidence/go-preflight-reviewed/receipt.json). No
-toolchain download, module pin change or older-toolchain test substitution was
-made. Go 1.26.5's `gofmt` was used only to format and parse the Go source; it does
-not establish compilation or passing tests under go1.27.4.
-
-The prepared offline controls use the same pinned module:
-
-```sh
+export GOTOOLCHAIN=local
+export GOPROXY=off
+export GOSUMDB=off
 go -C tools/compilation-units test .
 go -C tools/compilation-units vet .
+go -C tools/compilation-units run . -root ../.. \
+  -prepare-build build/tmp/compilation-units-producer
+build/tmp/compilation-units-producer/runner -root "$PWD" \
+  -build-manifest "$PWD/build/tmp/compilation-units-producer/build.json" \
+  -llvm-bin "$($LLVM_CONFIG --bindir)" -sdk macosx \
+  -out build/tmp/compilation-units-native
+build/tmp/compilation-units-producer/runner -root "$PWD" \
+  -verify build/tmp/compilation-units-native
 ```
 
-They are **not run** under the required toolchain. They check exact retained
-output and reject false passes caused by unrelated
-errors, success accompanied by an expected error string, or a signal accompanied
-by that string, and verify that missing LLVM tools cannot become negative-test
-success. One additional descendant control keeps inherited output pipes open
-after a matching nonzero root exit; the driver must retain it as failed
-infrastructure. They do not mock a successful LLVM/macOS run. No workflow,
-ordinary CI allocation, reference-capture check or production compiler path is
-changed by this preparation.
+`-prepare-build` snapshots all runner/dependency/test source, the module file and
+reviewed LLVM fixtures **before** compilation. It compiles from those copies,
+embeds their aggregate digest and producing revision/tree, and retains build
+argv, process outcome, raw streams and executable identity. Execution requires
+the same embedded identity and executable bytes. Copying new source after an
+old build cannot authorize it. The trusted checkout used for replay must contain
+the recorded producer commit and matching producer source; hashes inside an
+untrusted capture are not a source of authority.
+
+The complete experiment inventory exists before any tool-dependent execution:
+`preconditions`, O0/O2 `positive`, `missing-unit`, `duplicate-support`, and the
+configuration-independent `incompatible-musttail`. Each row is `not_run`,
+`blocked`, `running`, `passed`, `failed` or `interrupted`. Both configurations
+remain present after fail-fast exits. A pending O2 row cannot be qualified by an
+O0 pass. An interrupted command keeps its partial raw files and unfinished
+receipt; it cannot become a complete result.
+
+For each optimization level, the runner:
+
+1. Verifies the three LLVM modules independently. At O2 it preserves the
+   separate `opt -passes=default<O2> -verify-each` bitcode outputs.
+2. Generates three independent PIC ARM64 Mach-O objects. It inspects the actual
+   `unit-a.o` and `unit-b.o` with pinned `llvm-objdump`, and independently decodes
+   their symbol tables, function extents, instruction words and external
+   `ARM64_RELOC_BRANCH26` records. A `B` inside the intended tail function must
+   refer to the other unit's undefined tail symbol; `BL`, a branch in another
+   function, or a missing/contradictory relocation is rejected. Separate textual
+   assembly is no longer the authoritative observation.
+3. Links the exact inspected objects using the resolved native compiler driver
+   with an explicit selected linker and SDK. The actual `clang -v` invocation
+   must establish linker path, object inventory, output, architecture, SDK and
+   deployment target. Tool identities are rechecked around use. The final
+   executable's resolved tail branches are inspected before executing its exact
+   retained bytes. Each native command has a 20-second bound.
+4. Requires exit 0 and empty stdout/stderr for the unchanged bitset observer,
+   establishing all five expected values above. Only then does it omit unit B
+   for the required-symbol rejection and add identical copied support bytes for
+   the duplicate-symbol rejection.
+
+The incompatible-signature input must produce the expected verifier rejection
+following successful positive inputs. A launch error, crash, timeout, leftover
+process group, incomplete cleanup, unrelated diagnostic or successful exit
+cannot count as an intended negative result.
+
+Every stage binds exact input/output path, length and SHA-256. Optimized bitcode,
+objects, inspection inputs, linker operands and executed image identities form
+one checked chain. Atomic receipt updates and immediate file-backed stdout and
+stderr retain incomplete execution without relying on in-memory buffers.
+
+The offline verifier reconstructs experiment completion, raw outcomes, required
+commands, source/tool versions, byte identities, object and linked-image
+observations, actual link selection and positive/negative results. It does not
+trust a producer's final `passed` field. Exit **0** means native qualification;
+exit **2** means a valid but unqualified capture; exit **1** means invalid
+evidence or a verifier error. Historical blocked captures remain unqualified.
+Synthetic parser/receipt controls test false-pass rejection; they do not create
+native qualification evidence.
+
+### BUILD.1-V validation
+
+Current execution status and exact retained attempts are recorded in
+[validation.md](validation.md). BUILD1-NATIVE-1 through BUILD1-NATIVE-7 must all
+be independently qualified before BUILD.1-V is complete. The two integration
+obligations remain downstream even when the native mechanisms pass.
 
 ### Historical preflight preserved
 
@@ -197,25 +215,18 @@ execution.
 
 ### Capture limitations retained for native qualification
 
-The driver requires a normal `exec.ExitError` for an expected nonzero command
-result. It also probes the process group after root completion. Any remaining
-group, including terminal members not yet drained, or an uninspectable group is
-an infrastructure failure regardless of the diagnostic. A bounded stop request
-and its result are retained; sending that signal does not establish completed
-drainage. This deliberately conservative check does not implement a process
-census, identify descendants that leave their process group, provide descendant
-resource accounting or qualify successful cleanup. Native capture must retain
-any toolchain behavior that violates the same-group assumption as an unresolved
-infrastructure limitation.
+The process-group observer conservatively fails on a remaining or uninspectable
+group. Sending a stop signal is not proof of completed drainage. It does not
+provide a process census, detect descendants that deliberately leave their
+group, or measure descendant resources. No broader cleanup assurance is claimed.
 
-Tool identities are observations from `xcrun --find clang++` and `--find ld`.
-The link command subsequently resolves through `xcrun`, matching the current
-production profile. The prepared driver does not yet bind the selected linker
-to an actual verbose link invocation or detect a tool/SDK selection changing
-between discovery and linking. A future native capture must retain and review
-that actual selection before treating these discovery identities as proof of
-the executed compiler/linker binaries. The local blocked preflight makes no
-claim that either executable ran.
+The source-bound build, immutable fixture contract and actual link invocation
+close the prior source-copy and `xcrun --find` limitations. Offline replay checks
+internal consistency against a trusted producer checkout and the actual retained
+object/executable bytes. It does not cryptographically attest execution or
+protect against a compromised capture host replacing all observations. Hosted
+run/job/artifact identities must be retained alongside any accepted capture.
+There is no guest semantic or production ABI claim.
 
 ## Explicit qualification obligations
 

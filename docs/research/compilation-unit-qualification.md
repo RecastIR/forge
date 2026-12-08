@@ -1,5 +1,9 @@
 # BUILD.2 qualification plan
 
+The native mechanism precursor is qualified separately by [BUILD.1-V](compilation-units/README.md).
+Its complete O0/O2 inventory, producer/artifact binding and independent replay do not
+qualify any translated-execution or guest-state row in this document.
+
 ## Scope and claim discipline
 
 This is the **proposed acceptance plan** for serial partitioned AOT following
