@@ -1,6 +1,7 @@
 """Compile lifted PE bytes with LLVM. Exercise a native C call on Apple Silicon."""
 import itertools
 import json
+import faulthandler
 from pathlib import Path
 import platform
 import operator
@@ -10,6 +11,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 from pe_layout import Layout
 from unicorn_reference import original_results
@@ -25,6 +27,17 @@ def run(*args, **kwargs):
 def check(condition, message):
     if not condition:
         raise AssertionError(message)
+
+
+def record_reference_batch(path, name, rva, inputs, status, elapsed_seconds=None):
+    # Keep nondeterministic timings out of the CTest behavioral output, which
+    # the native concurrency qualification compares byte-for-byte. The existing
+    # failed-native artifact already retains Testing/Temporary/*.log.
+    row = {"case": name, "rva": hex(rva), "inputs": inputs, "status": status}
+    if elapsed_seconds is not None:
+        row["elapsed_seconds"] = elapsed_seconds
+    with path.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(row, sort_keys=True) + "\n")
 
 
 def check_ir(path, rva, wrapper):
@@ -146,6 +159,9 @@ def check_harness_input(exe, directory):
 
 
 def main():
+    # A timed-out process must leave its last entered case visible in CTest's
+    # retained log instead of losing buffered progress when CTest terminates it.
+    sys.stdout.reconfigure(line_buffering=True)
     if MODE != "codegen" and (platform.system(), platform.machine()) != ("Darwin", "arm64"):
         print("Native execution requires an Apple Silicon host.")
         return 77
@@ -156,6 +172,9 @@ def main():
             print("Optional Unicorn x86 oracle unavailable.")
             return 77
         print("Unicorn", unicorn.__version__)
+        reference_timings = Path(FIXTURES).resolve().parents[1] / "Testing/Temporary/reference-batches.log"
+        reference_timings.parent.mkdir(parents=True, exist_ok=True)
+        reference_timings.write_text("", encoding="utf-8")
     edges = [0, 1, 2, 0x7fffffff, 0x80000000, 0xffffffff, 1 << 32,
              (1 << 63)-2, (1 << 63)-1, 1 << 63, MASK-1, MASK]
     vectors = list(itertools.product(edges, repeat=2))
@@ -168,7 +187,16 @@ def main():
         for name, image, rva, reference in cases(work):
             expected = [reference(a, b) & MASK for a, b in vectors]
             if MODE == "differential":
-                expected = original_results(image, rva, vectors)
+                print(name, hex(rva), "unicorn", len(vectors), "starting; fresh engine per input")
+                record_reference_batch(reference_timings, name, rva, len(vectors), "starting")
+                begin = time.monotonic()
+                status = "failed"
+                try:
+                    expected = original_results(image, rva, vectors)
+                    status = "completed"
+                finally:
+                    record_reference_batch(reference_timings, name, rva, len(vectors), status,
+                                           time.monotonic() - begin)
                 print(name, hex(rva), "unicorn", len(expected), "completed; fresh engine per input")
             cmd = [FORGE, "lift", image, "--rva", hex(rva), "--output", ir]
             if MODE == "codegen":
@@ -206,7 +234,15 @@ def main():
 
 if __name__ == "__main__":
     try:
+        if MODE == "differential":
+            # Dump the stalled Python/native-call boundary before CTest's
+            # 180-second deadline. This watchdog only writes a traceback; it
+            # does not interrupt the emulator or alter its execution limits.
+            faulthandler.dump_traceback_later(150)
         sys.exit(main())
     except subprocess.CalledProcessError as error:
         print(error.stderr, file=sys.stderr)
         raise
+    finally:
+        if MODE == "differential":
+            faulthandler.cancel_dump_traceback_later()

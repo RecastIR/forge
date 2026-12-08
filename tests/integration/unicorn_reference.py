@@ -93,7 +93,6 @@ def execute(code, a, b, *, incoming_flags=2, instruction_limit=100):
     vm.mem_map(STACK, PAGE, uc.UC_PROT_READ | uc.UC_PROT_WRITE)
     vm.mem_write(STACK, bytes(PAGE))
     vm.mem_write(INITIAL_RSP, struct.pack("<Q", STOP))
-    vm.mem_map(STOP, PAGE, uc.UC_PROT_READ | uc.UC_PROT_EXEC)
     for name in GPRS:
         vm.reg_write(getattr(x86, "UC_X86_REG_" + name), INITIAL_GPR)
     vm.reg_write(x86.UC_X86_REG_RCX, a)
@@ -102,32 +101,24 @@ def execute(code, a, b, *, incoming_flags=2, instruction_limit=100):
     vm.reg_write(x86.UC_X86_REG_RIP, code.entry)
     vm.reg_write(x86.UC_X86_REG_EFLAGS, incoming_flags)
 
-    # A wrong address within the completion page must not be mistaken for a
-    # normal return or allowed to execute its zero fill. The ordinary sentinel
-    # is emu_start's stop address and is never executed by this hook.
-    wrong_completion = []
-
-    def stop_at_completion(engine, address, _size, _data):
-        wrong_completion.append(address)
-        engine.emu_stop()
-
-    hook = vm.hook_add(uc.UC_HOOK_CODE, stop_at_completion, begin=STOP, end=STOP + PAGE - 1)
+    # The reserved completion page stays unmapped. Unicorn checks the exact
+    # stop address before fetching it; any other arrival in this page faults.
+    # No Python callback is needed, so engine lifetime does not depend on
+    # collecting the pinned binding's ctypes callback reference cycle.
     failure = None
     try:
         vm.emu_start(code.entry, STOP, timeout=1000000, count=instruction_limit)
     except uc.UcError as error:
         failure = error
-    finally:
-        vm.hook_del(hook)
 
     rip = vm.reg_read(x86.UC_X86_REG_RIP)
     rsp = vm.reg_read(x86.UC_X86_REG_RSP)
+    if STOP < rip < STOP + PAGE:
+        raise ReferenceFailure("completion-failure", "incorrect completion address", rip, rsp)
     if failure is not None:
         raise ReferenceFailure("execution-failure", str(failure), rip, rsp)
     if vm.query(uc.UC_QUERY_TIMEOUT):
         raise ReferenceFailure("timeout", "one-second execution deadline exceeded", rip, rsp)
-    if wrong_completion:
-        raise ReferenceFailure("completion-failure", "incorrect completion address", rip, rsp)
     if rip != STOP:
         raise ReferenceFailure("instruction-budget-exhausted", f"limit {instruction_limit}", rip, rsp)
     if rsp != INITIAL_RSP + 8:

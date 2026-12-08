@@ -210,6 +210,57 @@ Windows/Wine, native sanitizer, or hosted-acceptance result. Those outcomes belo
 to the existing producers and are reported separately by the CPU.3c implementation
 report. No production instruction defect was established by this local slice.
 
+### Hosted Wine reference capture
+
+[Forge CI run 48086312518](https://github.com/RecastIR/forge/actions/runs/48086312518)
+captured the actual pinned fixtures at merge source
+`d348c54c19a6338cb6e644e839487b1f881af1dd`, for PR head
+`5069371c41488aeb38ea6f8e844b14395219b6e0`.
+The downloaded [Windows input artifact 16179956567](https://github.com/RecastIR/forge/actions/runs/48086312518/artifacts/16179956567)
+has ZIP SHA256
+`6d9cab3df5514d699286c61ca7df7718955f257a3069b69b149ff5aa790496c3`.
+
+All ten new reference receipts (five cases in Debug and Release) record success,
+exit code zero, empty stderr and the exact expected stdout: **168 scalar
+observations per configuration, 336 total**. Inspection verified each executable
+against both its receipt and `SHA256SUMS`, manifest identities, stream hashes and
+sizes, and the two reproducible-build receipts' checksums bindings.
+
+| Case suffix | Exact core bytes | Function extent | Observations per configuration |
+| --- | --- | ---: | ---: |
+| `observe_add_byte` | `00 d1` | 563 bytes | 32 |
+| `observe_mov_ah` | `88 d4` | 560 bytes | 32 |
+| `observe_mov_ax` | `66 89 d0` | 561 bytes | 32 |
+| `observe_mov_eax` | `89 d0` | 560 bytes | 32 |
+| `observe_shr_dword` | `d3 e8` | 695 bytes | 40 |
+
+Every complete function body within its actual PE `.pdata` extent matches the
+retained supplemental native Linux body byte for byte in both configurations.
+No DIR64 relocation falls inside those bodies. The retained supplemental producer
+is `a50fdd0cd27a535d0ed8086f389e288dcdb3dda8`; its observation assembly SHA256 is
+`bbe04817a5dd5b9841670edfddd297d9430ac9a9fc7e869a626606d446708bbc`.
+The separately identified executable containers and their drivers remain bound
+by the ordinary producer receipts.
+
+The observed reference is `wine-8.0 (Debian 8.0~repack-4)`, running in
+`linux/amd64` on an `x86_64` Docker host. Build receipts identify toolchain image
+`sha256:049bef20a2fff7fec5ebe48112c21aa1eaa17177dd2db5196ec47364dc82ec09`;
+the [pinned toolchain definition](../../tests/differential/toolchain/Dockerfile)
+specifies GCC/MinGW `12.2.0-14+25.2` and binutils `2.40-2+10.4`.
+Reference receipts identify image
+`sha256:dfed54aac688c0b51b510a4f95d18d93ae16505163a0db24c96fbe294e495532`
+and runner
+`1+sha256.ec1b13151bc9ed6c2f58f6c45e4594accdde32b498b5a2fdc221c6867ab6545c`,
+which matches the reviewed capture sources.
+
+The artifact contains `fixtures/windows-x64/{debug,release}/build.json`,
+`SHA256SUMS` and the five executables, with individual receipts and streams under
+`differential/reference/windows-x64/wine/{debug,release}/arithmetic/observe_*`.
+No defect was found in this inspection. At this reference-review boundary,
+macOS baseline/O2 comparisons remain separate and pending; these ten receipts
+establish reference outcomes only, not successful target qualification or the
+combined hosted acceptance gate.
+
 ## Memory and resource safety
 
 Production owners and the register-state ABI are unchanged. The observation

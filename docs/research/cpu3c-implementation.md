@@ -8,7 +8,8 @@ Windows x64 to macOS ARM64 remains the sole target. All changes are test,
 qualification, evidence and documentation changes; production admission,
 instruction semantics and guest-state ownership are unchanged.
 
-**Hosted acceptance is pending.** PR #68's merge does not discharge its
+**Hosted acceptance is not met: the first run failed; follow-up validation is
+pending.** PR #68's merge does not discharge its
 outstanding successful hosted named-claim acceptance. The two original names
 remain mandatory, with five new bounded observation names added. A failed
 Windows reference producer or any missing required configuration still fails
@@ -34,9 +35,10 @@ address; no emulator, hook, translation cache or completion status survives the
 invocation. The reference enforces the exact return address, final RSP,
 instruction budget and elapsed-time limit.
 
-Fifteen original real-Unicorn controls qualify repetition, reversed/permuted
+Fifteen original real-Unicorn isolation controls qualify repetition, reversed/permuted
 order, register/flag/DF/stack isolation, earlier unsuccessful invocations,
-wrong completion, wrong stack position and budget exhaustion. The original
+wrong completion, wrong stack position and budget exhaustion. A sixteenth
+control verifies immediate engine release with cyclic GC disabled. The original
 four-register reset retains deliberately modified state in the controls. This
 is a test-infrastructure finding, not a claim that an existing admitted case
 was already miscompiled.
@@ -154,11 +156,11 @@ passing Windows reference.
 
 | Check | Local outcome |
 | --- | --- |
-| Real Unicorn 2.1.4 reset/isolation controls | 15 passed |
+| Real Unicorn 2.1.4 reset/isolation and lifetime controls | 16 passed |
 | Native x64 original architectural projections | 168 observations, all exact |
 | Actual assembled observer mutation controls | Seven detected, each affecting only its intended projection |
 | Independent arithmetic/manifest/comparator controls | Five tests, including 13 specific scalar mutations |
-| Independent provenance/orchestration/execution controls | 39 passed |
+| Independent provenance/orchestration/execution controls | 49 passed |
 | Qualification/contract and baseline-transition controls | 74 passed |
 | Evidence adapter and independent failure-accounting controls | 52 passed |
 | Coverage and named hosted-acceptance controls | 47 passed |
@@ -193,11 +195,118 @@ Any hosted semantic mismatch must remain a failed case and receive a separate
 implementation correction record; it must not be repaired or removed silently
 in this infrastructure change.
 
+### First hosted attempt: preserve the failures and independent reference
+
+[Run 405, attempt 1](https://github.com/RecastIR/forge/actions/runs/48086312518)
+tested PR head `5069371c41488aeb38ea6f8e844b14395219b6e0` at the actual merge
+checkout `d348c54c19a6338cb6e644e839487b1f881af1dd`. Linux quality and all
+174 Wine reference cases passed. The five new fixtures account for ten
+Debug/Release reference receipts and 336 exact scalar observations; their
+complete PE bodies and identities are reviewed in the observation report.
+
+The [Dev job](https://github.com/RecastIR/forge/actions/runs/48086312518/job/147550495773)
+passed 57 of 59 CTests. `compilation_scalability_summary` timed out at
+30.0181 seconds and the strengthened `differential` timed out at 180.485
+seconds. Both timed-out processes had buffered, empty diagnostic output; neither
+reported a semantic mismatch. The separate `native` baseline/O2 test passed in
+12.5445 seconds. Reset, architectural-observer and independent-reference CTests
+passed in 0.272707, 0.112383 and 1.67568 seconds respectively. These successes
+do not discharge either timeout. The unchanged BUILD summary test uses a
+temporary synthetic Git repository, so a cold fetch of main's historical objects
+does not explain its empty first-test output.
+
+Because the native suite failed, its required tested-product `producer.json`
+was not issued. Independent preparation nevertheless completed in 4.237614
+seconds and published validated inputs. Both ordinary and control target
+captures retained 464 completed Unicorn observations, zero native commands and
+14 native case/configuration outcomes marked `not-run`. Their whole-receipt
+validation rejected the missing target-tool setup. Those original diagnostics
+are preserved unchanged; no native target execution or successful injected
+code-generation control is inferred from them. In particular, the requested
+failure injection was **not reached**.
+
+The separate
+[Windows reference job](https://github.com/RecastIR/forge/actions/runs/48086312518/job/147561684377)
+completed all seven cases and **464 observations** in 3.687 seconds despite
+the failed Dev job. Its receipt passed the existing full input/context,
+committed-source, command, observation and artifact validators. Windows Server
+2022 x64 and Python 3.12.10 are recorded in that receipt. This establishes
+reference execution independent of a failed native producer; it is not the
+required deliberate target-stage-failure experiment or passing qualification.
+
+The Dev environment recorded macOS 26.7.2 on ARM64, Xcode 26.6, Apple Clang
+21.0.0, SDK 26.5, LLVM 23.1.5 and Python 3.12.10. The fresh reset helper measured
+0.053643 seconds per 96-input batch on that host. That measurement, together
+with the successful ordinary native test, does not justify treating a
+180-second differential timeout as expected overhead.
+
+The [Sanitize job](https://github.com/RecastIR/forge/actions/runs/48086312518/job/147550495835)
+also passed 57 of 59 CTests: `differential` repeated the 180.02-second timeout,
+and the unchanged `runtime_contract` returned failure with its guest-thread
+lifetime-contract diagnostic. No AddressSanitizer report or individual failed
+predicate was emitted. The BUILD summary test passed in this producer. The
+runtime failure is an unresolved existing runtime-test result, not an
+established instruction defect or a reason to alter production semantics here.
+The preset job was cancelled while queued and supplied no analysis result.
+
+The regression gate correctly failed. All seven required named observations
+remain failed/incomplete because native ordinary-suite evidence is missing,
+despite validated Wine references. The independent reports rejected the original
+unstructured target-setup receipts. CPU.3b.1's two named obligations remain
+outstanding. The Windows job's successful independent capture did not execute
+its unrelated existing reference probes, whose prerequisite tested Dev product
+was unavailable; their missing evidence is preserved by the gate.
+
+All six original downloaded ZIP digests were verified before extraction and
+retention under `guest-instruction-qualification/evidence/`. Readable JSON copies
+preserve the exact archive-member bytes, including the Windows receipt's CRLF.
+The original CPU.3a ledger and receipts remain unchanged.
+
+| Artifact | ID | ZIP bytes | SHA-256 |
+| --- | ---: | ---: | --- |
+| `cpu3c-reference-inputs-a1` | 16181511728 | 12,608 | `aaaad767c4de21ef5b982bb70ec0960259a1ab7f1526b1c769766c0dabf938b3` |
+| `cpu3c-target-outcomes-a1` | 16181581645 | 8,754 | `bd0b5a2126e041b461a62c43364ea8327f755b367222a7bdc288bcb7c56494a0` |
+| `cpu3c-windows-reference-a1` | 16180878988 | 3,515 | `ca336a789810122049adba69d845e77d834ecdf7ff194e22b5dea504363eea45` |
+| `native-diagnostics-dev-a1` | 16179638992 | 56,592 | `23ac2ab15bfe45daedd2eeedbc0d79249e3c59bc13cf831646af1e8cf664fe3f` |
+| `native-diagnostics-sanitize-a1` | 16182109395 | 57,524 | `d24a0a3134dbbef63b73f4115031fa9528de6889334f393702cf7549d9e0d990` |
+| `regression-coverage` | 16182808088 | 137,790 | `b71386c9cac6666350604b2a2c846484e58fb6b35b4729e65722041035e885af` |
+
+The retained filenames use the prefix `cpu3c-run405-`; the Windows readable
+receipt is `windows-cpu3c-run405-a1.json`. The ordinary and unreached-control
+receipt hashes are respectively
+`4be7d65b6ad103a1e30eab09a478a21a87151b0ec2bf68ef822114c1ff03c5b9`
+and `a151a94b9b43d2048639e26ff7629b0b8313e8dbc7888b394bc550768e427fe8`.
+The completed Windows receipt hash is
+`cf7266511b1d2de5371e5ce11716c4693491641b99e1d48e59d1f851d26f3ac9`.
+The producer checkout remains distinct from any follow-up implementation.
+
+The follow-up records a missing tested producer as an explicit unavailable setup
+dependency, with no native commands or observations. Ten added controls require
+that distinction and reject invented native results, artifacts, producer identity
+or an unexecuted injection. The ordinary differential driver now flushes each
+reference-batch start, retains separate batch timing rows in existing diagnostic
+artifacts, and emits a diagnostic traceback at 150 seconds if stalled. It keeps
+the 180-second CTest limit, all 9,520 inputs, fresh instances and both native IR
+comparisons. Timings stay outside deterministic behavioral output. No BUILD
+test or production instruction behavior was changed to address the first run.
+
+Inspection of the pinned Unicorn Python binding then established a concrete
+resource-lifetime issue in the new completion hook: ctypes callback cycles
+retained retired engines after `hook_del` until cyclic garbage collection. The
+follow-up reserves an unmapped completion page and validates RIP/RSP without
+registering a callback. All 16 real controls pass; an eight-call weakref control
+with cyclic GC disabled establishes immediate engine release. A separate local
+9,520-input campaign completed correctly in 6.327 seconds with zero retained
+engines. This fixes the demonstrated retention, while its causal relationship
+to the hosted timeout remains unproven until the next run. The initial committed
+measurement receipt is retained unchanged and labelled with its original hook
+implementation; fresh hosted measurements will describe the updated helper.
+
 ## Measured costs and limits
 
 | Operation | Observed local cost |
 | --- | ---: |
-| Selected fresh ordinary reference, 96-input batch, median of three | 0.102166 s |
+| Initial fresh helper with completion hook, 96-input batch, median of three | 0.102166 s |
 | Independent fresh reset baseline, same 96 inputs | 0.081972 s |
 | Context plus stack reset, same bounded control | 0.018466 s |
 | Explicit GPR/flags/stack reset, same bounded control | 0.022699 s |
@@ -234,9 +343,10 @@ reproduction are documented in the [independence report](cpu3c-reference-indepen
 
 ## Memory and resource safety
 
-Each reference call owns its emulator and mappings. The completion hook is
-removed in `finally`; returned observations are copied immutable values with no
-borrow into a retired engine. Every batch gets fresh output directories, and
+Each reference call owns its emulator and mappings. The reserved completion
+page remains unmapped; exact stop-address and final-stack checks need no Python
+callback. Returned observations are copied immutable values with no borrow into
+a retired engine, and the lifetime control verifies release without cyclic GC. Every batch gets fresh output directories, and
 subprocess captures have bounded deadlines. The input validator bounds PE
 metadata and function extents before reading source bytes. Existing native
 harnesses own guest invocation state; scalar projections borrow no production

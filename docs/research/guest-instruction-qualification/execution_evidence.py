@@ -363,6 +363,75 @@ def validate_execution(receipt, assembly_source=None):
             "backends": backends, "limitations": limits}
 
 
+def _independent_unicorn(receipt):
+    """Validate the reference's own profile without requiring a target producer."""
+    from applicability import UNICORN_CORE_VERSION, UNICORN_MODEL_POLICY, UNICORN_VERSION
+    reference = receipt.get("reference_identity", {})
+    require(reference.get("backend") == "unicorn-and-independent-formulas", "independent Unicorn backend differs")
+    rows = receipt["runs"]["unicorn"]
+    if all(row["status"] == "unavailable" for row in rows.values()):
+        require(reference.get("version") is None and "unicorn_core_version" not in reference and
+                "unicorn_cpu_model_policy" not in reference, "unavailable independent Unicorn has contradictory profile")
+    else:
+        require(reference.get("version") == UNICORN_VERSION, "applicability: Unicorn version requires 2.1.4")
+        core = reference.get("unicorn_core_version")
+        require(isinstance(core, list) and all(type(value) is int for value in core) and
+                core == UNICORN_CORE_VERSION and reference.get("unicorn_cpu_model_policy") == UNICORN_MODEL_POLICY,
+                "applicability: Unicorn core/model policy differs")
+    for row in rows.values():
+        if row["status"] == "completed":
+            require(row.get("instruction_limit") == 100 and
+                    row.get("boundary_checks") == "RIP=sentinel, RSP=initial+8 on every input",
+                    "independent Unicorn execution contract differs")
+        else:
+            require(row["status"] == "unavailable" or row.get("stage") == "reference", "independent Unicorn failure boundary differs")
+
+
+def _independent_target_setup(receipt):
+    setup = receipt.get("target_setup")
+    require(isinstance(setup, dict) and setup.get("stage") == "tested-native-producer" and
+            setup.get("expected_revision") == receipt["source_revision"] and setup.get("expected_role") == "dev",
+            "independent target setup identity differs")
+    require(isinstance(setup.get("forge_path"), str) and isinstance(setup.get("producer_path"), str),
+            "independent target setup paths missing")
+    forge, producer = PurePosixPath(setup["forge_path"]), PurePosixPath(setup["producer_path"])
+    require(forge.is_absolute() and ".." not in forge.parts and producer == forge.parent / "producer.json",
+            "independent target setup producer path differs")
+    return setup
+
+
+def _independent_unavailable_target(receipt):
+    """An absent tested producer permits no target commands or target observations."""
+    setup = _independent_target_setup(receipt)
+    require(set(setup) == {"status", "stage", "forge_path", "producer_path", "expected_revision", "expected_role", "operation", "error"} and
+            setup.get("status") == "unavailable" and setup.get("operation") == "read_bytes",
+            "independent unavailable target setup contract differs")
+    error = setup.get("error")
+    require(isinstance(error, dict) and set(error) == {"type", "errno", "filename", "message"} and
+            error.get("type") == "FileNotFoundError" and type(error.get("errno")) is int and error["errno"] == 2 and
+            error.get("filename") == setup["producer_path"] and isinstance(error.get("message"), str) and error["message"] and
+            receipt.get("failure") == error["message"], "independent unavailable producer lacks its actual read error")
+    require(receipt.get("commands") == [], "unavailable tested producer cannot have native command attempts")
+    require(receipt.get("artifact_sha256") == {} and receipt.get("artifact_bytes_before_receipt") == 0,
+            "unavailable tested producer cannot have native artifacts")
+    require(not any(key in receipt for key in ("forge_path", "forge_sha256", "forge_producer", "forge_producer_sha256", "tool_sha256", "configuration")),
+            "unavailable tested producer has contradictory target identity")
+    for backend in ("forge-baseline", "forge-o2"):
+        for row in receipt["runs"][backend].values():
+            require(set(row) == {"status", "stage", "reason", "case_sha256"} and
+                    row.get("status") == "not-run" and row.get("stage") == "target-setup" and
+                    row.get("reason") == "Required tested native Dev producer is unavailable; no native stage was attempted.",
+                    "unavailable tested producer cannot have native execution observations")
+    injection = receipt.get("testing_control")
+    permitted = {"lift/" + name for name in FUNCTIONS}
+    permitted.update(backend + "/" + name + "/" + stage for backend, stages in
+                     (("forge-baseline", ("verify", "codegen", "link")), ("forge-o2", ("optimize", "codegen", "link")))
+                     for name in FUNCTIONS for stage in stages)
+    require(injection is None or injection in permitted, "unrecognized independent failure control request")
+    # A requested injection is not an applied injection. --require-control still
+    # rejects all of these captures because its selected target never ran.
+
+
 def validate_independent_execution(receipt, provenance):
     """CPU.3c's v2 branch: check successful and failed attempts against their stages.
 
@@ -389,8 +458,18 @@ def validate_independent_execution(receipt, provenance):
     if mode == "darwin":
         require(receipt.get("host", {}).get("system") == "Darwin" and receipt["host"].get("machine") == "arm64",
                 "independent target host differs")
+        _independent_unicorn(receipt)
+        require("target_setup" not in receipt or isinstance(receipt["target_setup"], dict), "invalid independent target setup record")
+        if receipt.get("target_setup", {}).get("status") == "unavailable":
+            _independent_unavailable_target(receipt)
+            return
         llvm, forge = path_type(receipt.get("llvm_bin", "")), path_type(receipt.get("forge_path", ""))
         require(llvm.is_absolute() and forge.is_absolute(), "independent target tool paths missing")
+        if "target_setup" in receipt:
+            setup = _independent_target_setup(receipt)
+            require(set(setup) == {"status", "stage", "forge_path", "producer_path", "expected_revision", "expected_role"} and
+                    setup.get("status") == "completed" and setup["forge_path"] == str(forge),
+                    "independent native commands require completed target setup")
         producer = receipt.get("forge_producer", {})
         require(producer.get("revision") == receipt["source_revision"] and producer.get("role") == "dev" and
                 producer.get("llvm_version") == "23.1.5" and
@@ -534,10 +613,3 @@ def validate_independent_execution(receipt, provenance):
         if all(row["status"] == "unavailable" for row in receipt["runs"]["unicorn"].values()):
             profile["runs"] = {**receipt["runs"], "unicorn": {"status": "unavailable", "reason": "optional Unicorn package unavailable"}}
         validate_darwin(profile)
-        for name, row in receipt["runs"]["unicorn"].items():
-            if row["status"] == "completed":
-                require(receipt.get("reference_identity", {}).get("version") == "2.1.4" and
-                        row.get("instruction_limit") == 100 and row.get("boundary_checks") == "RIP=sentinel, RSP=initial+8 on every input",
-                        "independent Unicorn execution contract differs")
-            else:
-                require(row.get("status") == "unavailable" or row.get("stage") == "reference", "independent Unicorn failure boundary differs")

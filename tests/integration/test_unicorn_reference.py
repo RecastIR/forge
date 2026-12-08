@@ -3,6 +3,7 @@
 import argparse
 from dataclasses import asdict
 from datetime import datetime, timezone
+import gc
 import hashlib
 import json
 from pathlib import Path
@@ -14,6 +15,8 @@ import subprocess
 import sys
 import time
 import unittest
+from unittest.mock import patch
+import weakref
 
 from unicorn_reference import (ARITHMETIC_FLAGS, GPRS, INITIAL_GPR, INITIAL_RSP, PAGE, STACK,
                                STOP, ReferenceCode, ReferenceFailure, execute)
@@ -75,6 +78,31 @@ def direct_run(vm, code, a, b):
 class ResetControls(unittest.TestCase):
     def test_pinned_reference(self):
         self.assertEqual(uc.__version__, "2.1.4")
+
+    def test_completed_engines_release_without_cyclic_collection(self):
+        # A removed ctypes hook can retain its engine until cyclic collection.
+        # The selected helper needs no hooks and must release each engine when
+        # its copied observation is returned, even with cyclic GC disabled.
+        engines = []
+        create = uc.Uc
+
+        def track_engine(*args, **kwargs):
+            engine = create(*args, **kwargs)
+            engines.append(weakref.ref(engine))
+            return engine
+
+        collection_enabled = gc.isenabled()
+        gc.disable()
+        try:
+            with patch.object(uc, "Uc", new=track_engine):
+                for value in range(8):
+                    self.assertEqual(execute(specimen("48 89 c8 c3"), value, 0).result, value)
+                    self.assertIsNone(engines[-1]())
+            self.assertEqual(len(engines), 8)
+            self.assertTrue(all(reference() is None for reference in engines))
+        finally:
+            if collection_enabled:
+                gc.enable()
 
     def test_all_general_registers_initialized(self):
         # MOV RAX, source; RET. Source RCX/RDX are the two declared inputs.
@@ -197,6 +225,7 @@ class ResetControls(unittest.TestCase):
             with self.assertRaises(ValueError):
                 execute(code, a, b)
         for invalid in (ReferenceCode(STACK, b"\xc3", 1, STACK),
+                        ReferenceCode(STOP, b"\xc3", 1, STOP),
                         ReferenceCode(0x100001, b"\xc3", 1, 0x100001),
                         ReferenceCode(0x100000, b"", 0, 0x100000)):
             with self.assertRaises(ValueError):

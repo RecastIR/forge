@@ -89,6 +89,28 @@ silently reclassified as a semantic mismatch or discarded. The aggregate is
 failed whenever a selected required configuration does not complete. A passing
 reference cannot make that aggregate pass.
 
+A missing tested native Dev producer is an unavailable **setup dependency**.
+The capture records `target_setup` with the exact requested Forge/producer path,
+revision, role and actual `FileNotFoundError` from reading `producer.json`.
+Both native configurations remain `not-run`; no native command, result,
+artifact or validated producer identity may accompany this state. Unicorn is
+validated using its own input and pinned reference profile. Every attempted
+native stage still requires the full tested Dev producer, toolchain and native
+host contract. A requested failure injection which never reached its stage
+cannot satisfy `--require-control`.
+
+The first hosted attempt at merge revision
+`d348c54c19a6338cb6e644e839487b1f881af1dd` exposed this distinction: the Dev
+producer receipt was absent, all native pilot stages remained unattempted, and
+the ordinary/control captures retained 464 completed Unicorn observations each.
+The independent Windows capture completed and its original receipt passes
+owner validation. The original Darwin receipts predate the structured setup
+record and retain their original validator rejection (`independent target tool
+paths missing`). They are preserved unchanged as failed diagnostic captures;
+they do not establish the intended injected code-generation control. The new
+setup record is emitted only by fresh captures, never reconstructed into those
+historical receipt bytes.
+
 ## Execution and source validation
 
 The new branch in the existing `execution_evidence.py` checks the prerequisite
@@ -185,7 +207,7 @@ native binary or a Windows environment. No native Darwin or Windows result is
 claimed from this host.
 
 - `python3 -B docs/research/guest-instruction-qualification/test_independent_reference.py`:
-  **39 passed**. These are explicitly test-only synthetic provenance and
+  **49 passed**. These are explicitly test-only synthetic provenance and
   orchestrator controls, not additional successful instruction observations.
 - `python3 -B docs/research/guest-instruction-qualification/test_validate_evidence.py`:
   **27 passed**, including unchanged original receipts, producer replay,

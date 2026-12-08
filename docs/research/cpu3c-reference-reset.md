@@ -37,7 +37,7 @@ historical research pilot.
 | Direction flag | Can retain a previous invocation's value | Explicitly clear at ordinary entry; independently varied and observed by reset controls |
 | Code memory | Containing section mapped with Unicorn's default permissions; written once | Same containing-section bytes and preferred image address, fresh RX mapping per input |
 | Modified memory | Stack/local contents survive between vectors | Each input owns its memory; no modified bytes carry into another input |
-| Hooks | None | One temporary completion-page hook rejects arrival at the wrong sentinel-page address; removed on normal and exceptional exit; no hook executes within the function's code |
+| Hooks | None | None; the reserved completion page is unmapped. Unicorn stops at the exact sentinel before fetching it; another arrival in the page faults and is classified as a completion failure |
 | Limits | 100 instructions; final RIP/RSP checked | Same 100-instruction ordinary budget plus a one-second Unicorn deadline; budget, timeout, emulator error and wrong return boundary are failures |
 | Internal engine state | Engine and translation cache reused | Fresh engine owns context, translated blocks and completion state for one input |
 
@@ -79,7 +79,7 @@ identity.
 ## Original controls and actual results
 
 [`test_unicorn_reference.py`](../../tests/integration/test_unicorn_reference.py)
-contains 15 tests using original instruction bytes. All 15 passed in **0.197 s**
+contains 16 tests using original instruction bytes. All 16 passed in **0.067 s**
 on Linux x86_64 with Python 3.12.16 and the repository-pinned Unicorn 2.1.4
 package/core `(2, 1, 33621247)`. The CPU model remains Unicorn 2.1.4's x86-64
 default, without an override.
@@ -92,6 +92,11 @@ instruction; rejection of a return to `sentinel+1`, an extra stack-pop return,
 an infinite loop and an attempted code write. The order controls compare the
 selected helper against a separately constructed fresh-engine baseline, while
 focused cases also assert independently derived exact values.
+
+The lifetime control disables cyclic garbage collection and checks eight
+successive successful executions using weak references. Every emulator is
+released before its copied observation reaches the caller. This specifically
+guards against retaining the engine through a Python callback cycle.
 
 Negative reset controls apply the historical four-register reset to original
 state-dependent snippets, keeping bytes and input values fixed. The comparator
@@ -157,12 +162,18 @@ fixed copied record. Medians of components need not sum to the median total.
 | Explicit GPR, flags and stack reset | 0.000626 | 0.003692 | 0.012486 | 0.001345 | 0.022699 | 0 |
 
 Creating 96 empty engines took a median **0.000503 s**, excluding mapping,
-initialization and destruction. The actual selected helper, including input
-validation, temporary completion hook, observation copies and comparison,
+initialization and destruction. The then-current selected helper, including input
+validation, its temporary completion hook, observation copies and comparison,
 took **0.102166 s** per 96-input batch. Its final exact comparison took
 **0.000044 s**. The retained JSON occupies **9,347 bytes**. These costs include
 the one-second execution-deadline mechanism and the unchanged 100-instruction
 budget; they do not imply a throughput estimate for the ISA or larger programs.
+
+The subsequent hook removal described below was measured locally with the same
+96-input procedure: the helper median was **0.082101 s**. A separate 9,520-input
+ADD repetition with cyclic collection disabled completed in **6.327 s** and
+retained zero engines. These are diagnostic local measurements, not a replacement
+for the retained published-producer record or evidence of a hosted timeout fix.
 
 No target translation, baseline/O2 compilation or native execution cost was
 measured in this local reset experiment. Those stages require the native
@@ -171,12 +182,29 @@ producer and must remain separately identified in the overall CPU.3c report.
 ## Ownership and review
 
 Each invocation owns its Unicorn engine and mappings. The binding's engine
-finalizer releases the native handle; the helper always removes its temporary
-hook before reporting success or raising an execution/completion failure.
+finalizer releases the native handle. The helper registers no callbacks.
 Returned observations contain only integers and copied bytes, so no caller
 borrows emulator storage. A failed invocation cannot change a later invocation's
 state. These are Python/reference ownership checks, not native sanitizer
 evidence.
+
+During investigation of the hosted Dev and Sanitize `differential` timeouts,
+inspection of pinned Unicorn 2.1.4 and a bounded local experiment established
+that a deleted ctypes hook can keep its emulator alive until cyclic garbage
+collection. Eight successful executions of the initial helper retained eight
+engines with cyclic collection disabled; an explicit collection released them.
+This was deferred resource destruction, not cross-input architectural reuse.
+
+The completion hook was replaced with an unmapped reserved sentinel page.
+An exact `RET` to `STOP` still terminates before instruction fetch; a return to
+`STOP+1` faults and retains the completion-failure outcome. The exact final stack
+position and instruction/time budgets remain enforced. All original controls
+still pass, and the new lifetime control proves immediate destruction after
+successful calls under the selected CPython binding. No private close API or
+forced garbage collection is used. The deferred callback lifetime is a concrete
+finding; it has not been established as the cause of the hosted timeouts. The
+next hosted run retains batch progress and a bounded diagnostic traceback to
+distinguish that remaining question.
 
 Local validation additionally checked Python 3.9 syntax for the changed Python
 files and `git diff --check`. Production C++, runtime state and native resource

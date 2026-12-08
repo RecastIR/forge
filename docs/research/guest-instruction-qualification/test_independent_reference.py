@@ -205,7 +205,7 @@ class FailureIndependence(unittest.TestCase):
         self.producer = producer
         (self.directory / "producer.json").write_text(json.dumps(producer, indent=2) + "\n")
 
-    def capture(self, injection=None, extra_failure=None):
+    def capture(self, injection=None, extra_failure=None, missing_producer=False):
         receipt = {"schema": "forge.cpu3a-pilot.v2", "mode": "darwin", "status": "failed", "commands": [],
                    "source_revision": "1" * 40, "source_files": self.provenance["source_files"],
                    "producer_sha256": self.provenance["producer_sha256"],
@@ -227,6 +227,10 @@ class FailureIndependence(unittest.TestCase):
                     "instruction_limit": 100, "boundary_checks": "RIP=sentinel, RSP=initial+8 on every input"}
         args = SimpleNamespace(forge=self.forge, llvm_bin=self.llvm, expected_revision="1" * 40,
                                output=self.output, input_directory=self.inputs, inject_failure=injection)
+        if missing_producer:
+            # Exercise an actual filesystem read failure, not a forged reason
+            # string or a mocked native-command error.
+            (self.directory / "producer.json").unlink()
 
         def command(argv, **kwargs):
             label = receipt["commands"][-1]["label"]
@@ -242,18 +246,90 @@ class FailureIndependence(unittest.TestCase):
 
         with patch.object(pilot.platform, "system", return_value="Darwin"), patch.object(pilot.platform, "machine", return_value="arm64"), patch.object(pilot.subprocess, "run", side_effect=command):
             pilot.independent_targets(receipt, args, self.provenance)
-        receipt["artifact_sha256"] = {"harness.o": "1" * 64}
-        for name in pilot.FUNCTIONS:
-            receipt["artifact_sha256"][name + ".ll"] = "2" * 64
-            for backend in ("forge-baseline", "forge-o2"):
-                for filename in (name + "." + backend + ".ll", name + backend + ".o", name + backend):
-                    receipt["artifact_sha256"][filename] = "3" * 64
+        receipt["artifact_sha256"] = {}
+        receipt["artifact_bytes_before_receipt"] = 0
+        if not missing_producer:
+            receipt["artifact_sha256"]["harness.o"] = "1" * 64
+            for name in pilot.FUNCTIONS:
+                receipt["artifact_sha256"][name + ".ll"] = "2" * 64
+                for backend in ("forge-baseline", "forge-o2"):
+                    for filename in (name + "." + backend + ".ll", name + backend + ".o", name + backend):
+                        receipt["artifact_sha256"][filename] = "3" * 64
         receipt["status"] = "completed" if all(row["status"] == "completed" for rows in receipt["runs"].values() for row in rows.values()) else "failed"
         pilot.validate_independent_receipt(receipt, self.provenance)
         return receipt
 
     def test_actual_successful_stage_inventory(self):
         pilot.validate_independent_receipt(self.capture(), self.provenance, require_complete=True)
+
+    def test_missing_tested_producer_preserves_reference_without_native_attempt(self):
+        receipt = self.capture(missing_producer=True)
+        self.assertFalse(pilot.validate_independent_receipt(receipt, self.provenance))
+        self.assertEqual(receipt["target_setup"]["status"], "unavailable")
+        self.assertEqual(receipt["target_setup"]["error"]["errno"], 2)
+        self.assertEqual(receipt["commands"], [])
+        self.assertTrue(all(row["status"] == "completed" for row in receipt["runs"]["unicorn"].values()))
+        self.assertTrue(all(row["status"] == "not-run" for backend in ("forge-baseline", "forge-o2")
+                            for row in receipt["runs"][backend].values()))
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            pilot.validate_independent_receipt(receipt, self.provenance, require_complete=True)
+
+    def test_missing_tested_producer_cannot_satisfy_requested_injection(self):
+        receipt = self.capture("forge-baseline/cpuq_alias8/codegen", missing_producer=True)
+        self.assertFalse(pilot.validate_independent_receipt(receipt, self.provenance))
+        with self.assertRaisesRegex(ValueError, "control lacks|control missed"):
+            pilot.validate_independence_control(receipt)
+
+    def test_unavailable_producer_rejects_native_command_attempt(self):
+        receipt = self.capture(missing_producer=True)
+        receipt["commands"].append({"label": "forge-baseline/cpuq_alias8/execute"})
+        with self.assertRaisesRegex(ValueError, "native command attempts"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_unavailable_producer_rejects_native_artifacts(self):
+        receipt = self.capture(missing_producer=True)
+        receipt["artifact_sha256"] = {"cpuq_alias8forge-baseline.o": "1" * 64}
+        receipt["artifact_bytes_before_receipt"] = 100
+        with self.assertRaisesRegex(ValueError, "native artifacts"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_unavailable_producer_rejects_fabricated_native_completion(self):
+        receipt = self.capture(missing_producer=True)
+        receipt["runs"]["forge-baseline"]["cpuq_alias8"] = copy.deepcopy(receipt["runs"]["unicorn"]["cpuq_alias8"])
+        with self.assertRaisesRegex(ValueError, "actual execution|native execution observations"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_unavailable_producer_still_binds_requested_path(self):
+        receipt = self.capture(missing_producer=True)
+        setup = receipt["target_setup"]
+        setup["producer_path"] = str(self.directory / "other-producer.json")
+        setup["error"]["filename"] = setup["producer_path"]
+        with self.assertRaisesRegex(ValueError, "producer path differs"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_unavailable_producer_requires_structured_read_error(self):
+        receipt = self.capture(missing_producer=True)
+        receipt["target_setup"]["error"]["errno"] = 13
+        with self.assertRaisesRegex(ValueError, "actual read error"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_unavailable_producer_cannot_include_validated_target_identity(self):
+        receipt = self.capture(missing_producer=True)
+        receipt["forge_producer"] = copy.deepcopy(self.producer)
+        with self.assertRaisesRegex(ValueError, "contradictory target identity"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_unavailable_producer_does_not_waive_reference_profile(self):
+        receipt = self.capture(missing_producer=True)
+        receipt["reference_identity"]["unicorn_core_version"] = [2, 1, 0]
+        with self.assertRaisesRegex(ValueError, "core/model"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
+
+    def test_legacy_unstructured_setup_failure_is_not_reinterpreted(self):
+        receipt = self.capture(missing_producer=True)
+        del receipt["target_setup"]
+        with self.assertRaisesRegex(ValueError, "target tool paths missing"):
+            pilot.validate_independent_receipt(receipt, self.provenance)
 
     def test_target_failure_retains_reference_and_independent_o2(self):
         receipt = self.capture("forge-baseline/cpuq_alias8/codegen")

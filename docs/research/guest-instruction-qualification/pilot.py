@@ -740,12 +740,30 @@ def independent_targets(receipt, args, provenance):
     require(args.forge and args.llvm_bin, "independent target requires --forge and --llvm-bin")
     output, llvm = args.output.resolve(), args.llvm_bin.resolve()
     producer_path = args.forge.resolve().parent / "producer.json"
-    producer = json.loads(producer_path.read_text(), object_pairs_hook=unique_keys)
+    setup = {"status": "pending", "stage": "tested-native-producer", "forge_path": str(args.forge.resolve()),
+             "producer_path": str(producer_path), "expected_revision": args.expected_revision, "expected_role": "dev"}
+    receipt["target_setup"] = setup
+    try:
+        producer_bytes = producer_path.read_bytes()
+    except FileNotFoundError as error:
+        # The independent references already have validated inputs. Absence of
+        # the tested Dev producer prohibits every native attempt, not the
+        # retention/validation of those separate reference observations.
+        setup.update(status="unavailable", operation="read_bytes", error={"type": type(error).__name__,
+                     "errno": error.errno, "filename": error.filename, "message": str(error)})
+        receipt["failure"] = str(error)
+        for backend in ("forge-baseline", "forge-o2"):
+            for row in receipt["runs"][backend].values():
+                row.update(status="not-run", stage="target-setup",
+                           reason="Required tested native Dev producer is unavailable; no native stage was attempted.")
+        return
+    producer = json.loads(producer_bytes, object_pairs_hook=unique_keys)
     require(producer.get("revision") == args.expected_revision and producer.get("role") == "dev" and
             producer.get("llvm_version") == "23.1.5" and producer.get("products", {}).get("forge", {}).get("sha256") == sha256(args.forge.read_bytes()),
             "independent target differs from tested native Dev producer")
     receipt["forge_producer"] = producer
-    receipt["forge_producer_sha256"] = sha256(producer_path.read_bytes())
+    receipt["forge_producer_sha256"] = sha256(producer_bytes)
+    setup["status"] = "completed"
     receipt["forge_sha256"] = sha256(args.forge.read_bytes())
     receipt["forge_path"] = str(args.forge.resolve())
     receipt["tool_sha256"] = {name: sha256((llvm / name).read_bytes()) for name in ("opt", "llc")}
@@ -960,6 +978,8 @@ def independent_capture(args):
     except (ValueError, OSError, subprocess.SubprocessError, MissingEvidence) as error:
         receipt["failure"] = str(error)
         receipt["status"] = "failed"
+        if receipt.get("target_setup", {}).get("status") == "pending":
+            receipt["target_setup"].update(status="failed", failure=str(error))
     finally:
         receipt["elapsed_seconds"] = time.monotonic() - started
         receipt["artifact_sha256"] = {path.name: sha256(path.read_bytes()) for path in output.iterdir() if path.is_file()}
