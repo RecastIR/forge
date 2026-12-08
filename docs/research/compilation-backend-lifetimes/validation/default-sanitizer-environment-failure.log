@@ -1,0 +1,512 @@
+Test project /workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize
+    Start 29: fixtures
+1/7 Test #29: fixtures .........................   Passed    6.42 sec
+    Start 32: input_lifetime
+2/7 Test #32: input_lifetime ...................***Failed    0.04 sec
+==675==LeakSanitizer has encountered a fatal error.
+==675==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==675==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+==675==HINT: LeakSanitizer requires ptrace_scope to be disabled (e.g. echo 0 > /proc/sys/kernel/yama/ptrace_scope)
+
+    Start 34: lift_contract
+3/7 Test #34: lift_contract ....................***Failed    0.14 sec
+==678==LeakSanitizer has encountered a fatal error.
+==678==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==678==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+==678==HINT: LeakSanitizer requires ptrace_scope to be disabled (e.g. echo 0 > /proc/sys/kernel/yama/ptrace_scope)
+
+    Start 35: lift_command
+4/7 Test #35: lift_command .....................***Failed    0.03 sec
+==681==LeakSanitizer has encountered a fatal error.
+==681==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==681==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+==681==HINT: LeakSanitizer requires ptrace_scope to be disabled (e.g. echo 0 > /proc/sys/kernel/yama/ptrace_scope)
+
+    Start 36: backend_lifetime
+5/7 Test #36: backend_lifetime .................***Failed    0.18 sec
+==684==LeakSanitizer has encountered a fatal error.
+==684==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==684==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+==684==HINT: LeakSanitizer requires ptrace_scope to be disabled (e.g. echo 0 > /proc/sys/kernel/yama/ptrace_scope)
+
+    Start 37: executable_contract
+6/7 Test #37: executable_contract ..............***Failed    1.68 sec
+test_artifact_ir (__main__.Portable.test_artifact_ir) ... 
+  test_artifact_ir (__main__.Portable.test_artifact_ir) (name='return') ... ERROR
+  test_artifact_ir (__main__.Portable.test_artifact_ir) (name='call') ... ERROR
+  test_artifact_ir (__main__.Portable.test_artifact_ir) (name='data') ... ERROR
+  test_artifact_ir (__main__.Portable.test_artifact_ir) (name='fault') ... ERROR
+  test_artifact_ir (__main__.Portable.test_artifact_ir) (name='last-error') ... ERROR
+  test_artifact_ir (__main__.Portable.test_artifact_ir) (name='headers') ... ERROR
+test_crt_abort_calls (__main__.Portable.test_crt_abort_calls) ... 
+  test_crt_abort_calls (__main__.Portable.test_crt_abort_calls) (variant='direct') ... ERROR
+  test_crt_abort_calls (__main__.Portable.test_crt_abort_calls) (variant='buffered') ... ERROR
+  test_crt_abort_calls (__main__.Portable.test_crt_abort_calls) (variant='control') ... ERROR
+  test_crt_abort_calls (__main__.Portable.test_crt_abort_calls) (variant='initializer') ... ERROR
+  test_crt_abort_calls (__main__.Portable.test_crt_abort_calls) (variant='cleanup') ... ERROR
+test_crt_fatal_call_lowering (__main__.Portable.test_crt_fatal_call_lowering) ... 
+  test_crt_fatal_call_lowering (__main__.Portable.test_crt_fatal_call_lowering) (variant='fatal') ... ERROR
+  test_crt_fatal_call_lowering (__main__.Portable.test_crt_fatal_call_lowering) (variant='control') ... ERROR
+test_cursor_extent_controls (__main__.Portable.test_cursor_extent_controls) ... ERROR
+test_empty_initializer_refptrs_can_name_image_end (__main__.Portable.test_empty_initializer_refptrs_can_name_image_end) ... ERROR
+test_fixture_sections (__main__.Portable.test_fixture_sections) ... ok
+test_conflicting_or_malformed_headers (__main__.StartupAdmission.test_conflicting_or_malformed_headers) ... ok
+test_fixed_header_access (__main__.StartupAdmission.test_fixed_header_access) ... ok
+test_header_counts_toward_image_budget (__main__.StartupAdmission.test_header_counts_toward_image_budget) ... ok
+test_initializer_endpoint_at_rebased_address_limit (__main__.StartupAdmission.test_initializer_endpoint_at_rebased_address_limit) ... ok
+test_loader_requirements (__main__.StartupAdmission.test_loader_requirements) ... ok
+test_raw_data_with_zero_virtual_size (__main__.StartupAdmission.test_raw_data_with_zero_virtual_size) ... ok
+test_resource_directory (__main__.StartupAdmission.test_resource_directory) ... ERROR
+test_section_order_and_gap (__main__.StartupAdmission.test_section_order_and_gap) ... ok
+test_zero_selected_base (__main__.StartupAdmission.test_zero_selected_base) ... ok
+
+======================================================================
+ERROR: test_artifact_ir (__main__.Portable.test_artifact_ir) (name='return')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 276, in test_artifact_ir
+    compiled = run(CONTRACT, pe, check=True).stdout
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-return.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_artifact_ir (__main__.Portable.test_artifact_ir) (name='call')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 276, in test_artifact_ir
+    compiled = run(CONTRACT, pe, check=True).stdout
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-call.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_artifact_ir (__main__.Portable.test_artifact_ir) (name='data')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 276, in test_artifact_ir
+    compiled = run(CONTRACT, pe, check=True).stdout
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-data.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_artifact_ir (__main__.Portable.test_artifact_ir) (name='fault')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 276, in test_artifact_ir
+    compiled = run(CONTRACT, pe, check=True).stdout
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-fault.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_artifact_ir (__main__.Portable.test_artifact_ir) (name='last-error')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 276, in test_artifact_ir
+    compiled = run(CONTRACT, pe, check=True).stdout
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-last-error.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_artifact_ir (__main__.Portable.test_artifact_ir) (name='headers')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 276, in test_artifact_ir
+    compiled = run(CONTRACT, pe, check=True).stdout
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-headers.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_crt_abort_calls (__main__.Portable.test_crt_abort_calls) (variant='direct')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 267, in test_crt_abort_calls
+    ir = run(CONTRACT, pe, check=True).stdout
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/crt-abort-direct.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_crt_abort_calls (__main__.Portable.test_crt_abort_calls) (variant='buffered')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 267, in test_crt_abort_calls
+    ir = run(CONTRACT, pe, check=True).stdout
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/crt-abort-buffered.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_crt_abort_calls (__main__.Portable.test_crt_abort_calls) (variant='control')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 267, in test_crt_abort_calls
+    ir = run(CONTRACT, pe, check=True).stdout
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/crt-abort-control.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_crt_abort_calls (__main__.Portable.test_crt_abort_calls) (variant='initializer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 267, in test_crt_abort_calls
+    ir = run(CONTRACT, pe, check=True).stdout
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/crt-abort-initializer.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_crt_abort_calls (__main__.Portable.test_crt_abort_calls) (variant='cleanup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 267, in test_crt_abort_calls
+    ir = run(CONTRACT, pe, check=True).stdout
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/crt-abort-cleanup.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_crt_fatal_call_lowering (__main__.Portable.test_crt_fatal_call_lowering) (variant='fatal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 255, in test_crt_fatal_call_lowering
+    ir = run(CONTRACT, FIXTURES / f"crt-amsg-marker-{variant}.exe", check=True).stdout
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/crt-amsg-marker-fatal.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_crt_fatal_call_lowering (__main__.Portable.test_crt_fatal_call_lowering) (variant='control')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 255, in test_crt_fatal_call_lowering
+    ir = run(CONTRACT, FIXTURES / f"crt-amsg-marker-{variant}.exe", check=True).stdout
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/crt-amsg-marker-control.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_cursor_extent_controls (__main__.Portable.test_cursor_extent_controls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 233, in test_cursor_extent_controls
+    run(CONTRACT, FIXTURES / "cursor-budget.exe", check=True)
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/cursor-budget.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_empty_initializer_refptrs_can_name_image_end (__main__.Portable.test_empty_initializer_refptrs_can_name_image_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 249, in test_empty_initializer_refptrs_can_name_image_end
+    self.assertIn("call i32 @forge_rt_msvcrt_initterm", run(CONTRACT, source, check=True).stdout)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/tmp/tmpcbwjghjj/empty-at-end.exe'))' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_resource_directory (__main__.StartupAdmission.test_resource_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 482, in test_resource_directory
+    run(CONTRACT, source, check=True)
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/tmp/tmp31ajbg3p/ordinary-resource.exe'))' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.380s
+
+FAILED (errors=16)
+
+    Start 38: executable_object
+7/7 Test #38: executable_object ................***Failed    1.54 sec
+test_arm64_object (__main__.Object.test_arm64_object) ... 
+  test_arm64_object (__main__.Object.test_arm64_object) (name='return') ... ERROR
+  test_arm64_object (__main__.Object.test_arm64_object) (name='call') ... ERROR
+  test_arm64_object (__main__.Object.test_arm64_object) (name='data') ... ERROR
+  test_arm64_object (__main__.Object.test_arm64_object) (name='fault') ... ERROR
+  test_arm64_object (__main__.Object.test_arm64_object) (name='last-error') ... ERROR
+  test_arm64_object (__main__.Object.test_arm64_object) (name='headers') ... ERROR
+test_detached_final_source_protection (__main__.Object.test_detached_final_source_protection) ... ok
+test_detached_interrupted_backend (__main__.Object.test_detached_interrupted_backend) ... ok
+test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) ... 
+  test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='return', optimization='--unoptimized') ... ERROR
+  test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='return', optimization='--optimize') ... ERROR
+  test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='call', optimization='--unoptimized') ... ERROR
+  test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='call', optimization='--optimize') ... ERROR
+  test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='data', optimization='--unoptimized') ... ERROR
+  test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='data', optimization='--optimize') ... ERROR
+  test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='tail-jump', optimization='--unoptimized') ... ERROR
+  test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='tail-jump', optimization='--optimize') ... ERROR
+test_detached_replacement_failure (__main__.Object.test_detached_replacement_failure) ... ok
+test_object_failure_preserves_destination (__main__.Object.test_object_failure_preserves_destination) ... ok
+
+======================================================================
+ERROR: test_arm64_object (__main__.Object.test_arm64_object) (name='return')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 316, in test_arm64_object
+    run(CONTRACT, pe, "--object", obj, OPT, LLC, check=True)
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-return.exe'), '--object', PosixPath('/tmp/tmp7gbeyoj8/artifact.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_arm64_object (__main__.Object.test_arm64_object) (name='call')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 316, in test_arm64_object
+    run(CONTRACT, pe, "--object", obj, OPT, LLC, check=True)
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-call.exe'), '--object', PosixPath('/tmp/tmp7gbeyoj8/artifact.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_arm64_object (__main__.Object.test_arm64_object) (name='data')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 316, in test_arm64_object
+    run(CONTRACT, pe, "--object", obj, OPT, LLC, check=True)
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-data.exe'), '--object', PosixPath('/tmp/tmp7gbeyoj8/artifact.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_arm64_object (__main__.Object.test_arm64_object) (name='fault')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 316, in test_arm64_object
+    run(CONTRACT, pe, "--object", obj, OPT, LLC, check=True)
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-fault.exe'), '--object', PosixPath('/tmp/tmp7gbeyoj8/artifact.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_arm64_object (__main__.Object.test_arm64_object) (name='last-error')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 316, in test_arm64_object
+    run(CONTRACT, pe, "--object", obj, OPT, LLC, check=True)
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-last-error.exe'), '--object', PosixPath('/tmp/tmp7gbeyoj8/artifact.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_arm64_object (__main__.Object.test_arm64_object) (name='headers')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 316, in test_arm64_object
+    run(CONTRACT, pe, "--object", obj, OPT, LLC, check=True)
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-headers.exe'), '--object', PosixPath('/tmp/tmp7gbeyoj8/artifact.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='return', optimization='--unoptimized')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 305, in test_detached_object_matches_borrowed
+    run(CONTRACT, optimization, image(name), "--object", borrowed,
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', '--unoptimized', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-return.exe'), '--object', PosixPath('/tmp/tmp36jmop6i/borrowed.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='return', optimization='--optimize')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 305, in test_detached_object_matches_borrowed
+    run(CONTRACT, optimization, image(name), "--object", borrowed,
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', '--optimize', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-return.exe'), '--object', PosixPath('/tmp/tmp36jmop6i/borrowed.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='call', optimization='--unoptimized')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 305, in test_detached_object_matches_borrowed
+    run(CONTRACT, optimization, image(name), "--object", borrowed,
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', '--unoptimized', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-call.exe'), '--object', PosixPath('/tmp/tmp36jmop6i/borrowed.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='call', optimization='--optimize')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 305, in test_detached_object_matches_borrowed
+    run(CONTRACT, optimization, image(name), "--object", borrowed,
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', '--optimize', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-call.exe'), '--object', PosixPath('/tmp/tmp36jmop6i/borrowed.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='data', optimization='--unoptimized')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 305, in test_detached_object_matches_borrowed
+    run(CONTRACT, optimization, image(name), "--object", borrowed,
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', '--unoptimized', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-data.exe'), '--object', PosixPath('/tmp/tmp36jmop6i/borrowed.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='data', optimization='--optimize')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 305, in test_detached_object_matches_borrowed
+    run(CONTRACT, optimization, image(name), "--object", borrowed,
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', '--optimize', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-data.exe'), '--object', PosixPath('/tmp/tmp36jmop6i/borrowed.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='tail-jump', optimization='--unoptimized')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 305, in test_detached_object_matches_borrowed
+    run(CONTRACT, optimization, image(name), "--object", borrowed,
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', '--unoptimized', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-tail-jump.exe'), '--object', PosixPath('/tmp/tmp36jmop6i/borrowed.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_detached_object_matches_borrowed (__main__.Object.test_detached_object_matches_borrowed) (name='tail-jump', optimization='--optimize')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 305, in test_detached_object_matches_borrowed
+    run(CONTRACT, optimization, image(name), "--object", borrowed,
+  File "/workspace/scratch/d0f276373f4b/forge/tests/integration/test_executable.py", line 59, in run
+    return subprocess.run(args, capture_output=True, text=True, timeout=30, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/tests/executable_contract', '--optimize', PosixPath('/workspace/scratch/d0f276373f4b/forge/build/tmp/lifetimes-sanitize/fixtures/Debug/executable-tail-jump.exe'), '--object', PosixPath('/tmp/tmp36jmop6i/borrowed.o'), '/workspace/scratch/bd13824c319e/llvm23/bin/opt', '/workspace/scratch/bd13824c319e/llvm23/bin/llc')' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.367s
+
+FAILED (errors=14)
+
+
+14% tests passed, 6 tests failed out of 7
+
+Total Test time (real) =  10.04 sec
+
+The following tests FAILED:
+	 32 - input_lifetime (Failed)
+	 34 - lift_contract (Failed)
+	 35 - lift_command (Failed)
+	 36 - backend_lifetime (Failed)
+	 37 - executable_contract (Failed)
+	 38 - executable_object (Failed)
+Errors while running CTest

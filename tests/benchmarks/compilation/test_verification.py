@@ -17,6 +17,20 @@ ARCHIVES = verify.ROOT / "docs/research/compilation-scalability"
 FINAL = ARCHIVES / "native-a36f45f-observer-qualification.zip"
 
 
+def current_source_fixture(template):
+    manifest = copy.deepcopy(template)
+    manifest["measurement_revision"] = "f" * 40
+    names = set(manifest["producer_sha256"]) | set(contracts.BUILD1A_PRODUCERS)
+    paths = {f"{contracts.PRODUCER_DIRECTORY}/{name}" for name in names}
+    paths.update(contracts.BUILD1A_SOURCE_CONTRACT)
+    paths.add(contracts.CALIBRATION_WORKFLOW)
+    sources = {path: (verify.ROOT / path).read_bytes() for path in paths}
+    manifest["producer_sha256"] = {
+        name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest() for name in names}
+    manifest["source_sha256"] = dict(contracts.BUILD1A_SOURCE_CONTRACT)
+    return manifest, sources
+
+
 class HistoricalContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -56,41 +70,33 @@ class HistoricalContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unqualified native compilation workflow"):
             contracts.resolve_contract(self.manifest, hosted_workflow=".github/workflows/unreviewed.yml")
 
-    def test_unknown_historical_revision_requires_a_committed_workflow_contract(self):
+    def test_unknown_revision_cannot_reuse_historical_helpers(self):
         manifest = copy.deepcopy(self.manifest)
         manifest["measurement_revision"] = "f" * 40
-        with self.assertRaisesRegex(ValueError, "unqualified native compilation workflow"):
+        with self.assertRaisesRegex(ValueError, "unqualified compilation producer"):
             contracts.resolve_contract(manifest, hosted_workflow=contracts.CALIBRATION_WORKFLOW)
 
     def test_unknown_workflow_bytes_cannot_reuse_the_historical_contract(self):
         for historical in (True, False):
             with self.subTest(historical=historical):
-                manifest = copy.deepcopy(self.manifest)
-                if not historical:
-                    manifest["measurement_revision"] = "f" * 40
-                paths = {f"{contracts.PRODUCER_DIRECTORY}/{name}" for name in manifest["producer_sha256"]}
-                paths.update(contracts.SOURCE_CONTRACT)
-                paths.add(contracts.CALIBRATION_WORKFLOW)
-                sources = {path: (verify.ROOT / path).read_bytes() for path in paths}
-                manifest["producer_sha256"] = {
-                    name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
-                    for name in manifest["producer_sha256"]}
+                manifest, sources = current_source_fixture(self.manifest)
+                if historical:
+                    manifest["measurement_revision"] = self.manifest["measurement_revision"]
                 sources[contracts.CALIBRATION_WORKFLOW] += b"# Unknown workflow configuration\n"
                 history = mock.Mock(spec=["read_many"])
                 history.read_many.side_effect = lambda revision, paths: {path: sources[path] for path in paths}
                 expected = "historical workflow differs" if historical else "unqualified native calibration workflow"
-                with self.assertRaisesRegex(ValueError, expected):
+                # This in-memory workflow test declares its own source/helper
+                # contract, rather than pretending today's bytes have historical
+                # hashes. Exact historical identities are exercised separately
+                # by test_historical_evidence against the committed Git objects.
+                with mock.patch.object(contracts, "PRODUCERS", manifest["producer_sha256"]), \
+                        mock.patch.object(contracts, "SOURCE_CONTRACT", manifest["source_sha256"]), \
+                        self.assertRaisesRegex(ValueError, expected):
                     contracts.resolve_contract(manifest, history, hosted_workflow=contracts.CALIBRATION_WORKFLOW)
 
     def test_committed_compiler_profile_contract_is_checked(self):
-        manifest = copy.deepcopy(self.manifest)
-        paths = {f"{contracts.PRODUCER_DIRECTORY}/{name}" for name in manifest["producer_sha256"]}
-        paths.update(contracts.SOURCE_CONTRACT)
-        paths.add(contracts.CALIBRATION_WORKFLOW)
-        sources = {path: (verify.ROOT / path).read_bytes() for path in paths}
-        manifest["producer_sha256"] = {
-            name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
-            for name in manifest["producer_sha256"]}
+        manifest, sources = current_source_fixture(self.manifest)
 
         def read_many(revision, paths):
             self.assertEqual(revision, manifest["measurement_revision"])

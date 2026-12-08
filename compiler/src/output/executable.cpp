@@ -6,8 +6,10 @@
 #include "pe/image.h"
 
 #include "llvm/ADT/ScopeExit.h"
+#include "llvm/IR/Verifier.h"
 #include "llvm/Object/MachO.h"
 #include "llvm/Support/Program.h"
+#include "llvm/Support/raw_ostream.h"
 
 #include <array>
 #include <cerrno>
@@ -17,12 +19,13 @@
 #include <optional>
 #include <tuple>
 #include <unistd.h>
+#include <utility>
 
 namespace forge {
+    namespace fs = std::filesystem;
+
     namespace {
         using namespace llvm;
-
-        enum class NativeProduct : uint8_t { Object, Executable };
 
 #if defined(__APPLE__) && defined(__aarch64__)
         constexpr bool nativeHost = true;
@@ -80,9 +83,9 @@ namespace forge {
             }
         }
 
-        std::optional<uint64_t> verifyMachO(const fs::path &path, NativeProduct product,
+        std::optional<uint64_t> verifyMachO(const fs::path &path, NativeOutput product,
                                             bool measureText) {
-            const bool executable = product == NativeProduct::Executable;
+            const bool executable = product == NativeOutput::Executable;
             const auto code = executable ? FailureCode::NativeLink : FailureCode::NativeCodegen;
             auto binary = object::createBinary(path.native());
 
@@ -140,14 +143,11 @@ namespace forge {
             return textBytes;
         }
 
-        fs::path emitObject(const llvm::Module &module, const ParsedImage &input,
-                            const fs::path &directory, const ExecutableToolchain &tools,
+        fs::path emitObject(const fs::path &directory, const ExecutableToolchain &tools,
                             bool optimize, CompilationProfile *profile) {
             auto source = directory / "guest.ll";
             const auto object = directory / "guest.o";
             const auto log = directory / "tool.stderr";
-            publishIR(module, input, source, profile);
-
             if (optimize) {
                 CompilationPhase phase(profile, CompilationStage::Optimization);
                 const auto bitcode = directory / "guest.bc";
@@ -165,7 +165,7 @@ namespace forge {
                     {optimize ? "-O2" : "-O0", "-filetype=obj", "-relocation-model=pic", source,
                      "-o", object},
                     log, FailureCode::NativeCodegen, "ARM64 object generation");
-            const auto textBytes = verifyMachO(object, NativeProduct::Object, profile != nullptr);
+            const auto textBytes = verifyMachO(object, NativeOutput::Object, profile != nullptr);
 
             if (profile) {
                 profile->recordArtifact(CompilationArtifact::NativeObject, object, textBytes);
@@ -186,7 +186,7 @@ namespace forge {
             runTool(tools.xcrun, link, directory / "tool.stderr", FailureCode::NativeLink,
                     "macOS link using SDK " + tools.sdk);
             const auto textBytes =
-                verifyMachO(executable, NativeProduct::Executable, profile != nullptr);
+                verifyMachO(executable, NativeOutput::Executable, profile != nullptr);
 
             if (profile) {
                 profile->recordArtifact(CompilationArtifact::Executable, executable, textBytes);
@@ -195,20 +195,47 @@ namespace forge {
             return executable;
         }
 
-        void publish(const llvm::Module &module, const ParsedImage &input, const fs::path &output,
-                     const ExecutableToolchain &tools, bool optimize, NativeProduct product,
-                     CompilationProfile *profile) try {
-            const auto destination = checkedOutputDestination(input, output);
+        void captureToolPaths(ExecutableToolchain &tools) {
+            for (auto *path :
+                 {&tools.opt, &tools.llc, &tools.xcrun, &tools.startup, &tools.runtime}) {
+                if (!path->empty()) {
+                    *path = fs::absolute(*path);
+                }
+            }
+        }
 
-            if (product == NativeProduct::Executable) {
+        void verifyBackendIR(const llvm::Module &module) {
+            std::string message;
+            llvm::raw_string_ostream reason(message);
+
+            // Public callers can supply their own module. A completed handoff must never
+            // certify malformed IR merely because serialization wrote all of its bytes.
+            if (llvm::verifyModule(module, &reason)) {
+                throw InspectionError("LLVM verifier: " + message, FailureCode::VerificationFailed);
+            }
+        }
+    } // namespace
+
+    NativeCompilation::NativeCompilation(const llvm::Module &module, PublicationIdentity input,
+                                         fs::path output, ExecutableToolchain tools, bool optimize,
+                                         NativeOutput product, CompilationProfile *profile)
+        : input(std::move(input)), output(std::move(output)), tools(std::move(tools)),
+          optimize(optimize), product(product) {
+        try {
+            destination = checkedOutputDestination(this->input, this->output);
+
+            if (product == NativeOutput::Executable) {
                 if (!nativeHost) {
                     throw InspectionError("native executable linking requires macOS ARM64",
                                           FailureCode::NativeHost);
                 }
 
-                checkArchive(tools.startup, destination, "Forge startup");
-                checkArchive(tools.runtime, destination, "Forge runtime");
+                checkArchive(this->tools.startup, destination, "Forge startup");
+                checkArchive(this->tools.runtime, destination, "Forge runtime");
             }
+
+            captureToolPaths(this->tools);
+            verifyBackendIR(module);
 
             // Private staging on the destination filesystem lets the linker sign the executable
             // in place. The destination becomes visible only after verification.
@@ -223,44 +250,91 @@ namespace forge {
                                       FailureCode::OutputCreate);
             }
 
-            scope_exit cleanup([&] {
+            llvm::scope_exit cleanup([&] {
                 // Keep the original tool or publication error on rollback.
-                std::ignore = sys::fs::remove_directories(pattern);
+                std::ignore = llvm::sys::fs::remove_directories(pattern);
             });
-            const fs::path directory(pattern);
-            auto native = emitObject(module, input, directory, tools, optimize, profile);
-
-            if (product == NativeProduct::Executable) {
-                native = linkExecutable(native, tools, profile);
-            }
-
-            CompilationPhase publication(profile, CompilationStage::NativePublication);
-
-            if (auto error = sys::fs::rename(
-                    native.native(), checkedOutputDestination(input, destination).native())) {
-                throw InspectionError(error.message(), FailureCode::OutputReplace);
-            }
+            directory = pattern;
+            publishIR(module, this->input, directory / "guest.ll", profile);
+            cleanup.release();
         } catch (InspectionError &failure) {
-            failure.context.input = input.module().path;
-            failure.context.output = output;
+            failure.context.input = this->input.originalPath();
+            failure.context.output = this->output;
             throw;
         } catch (const std::exception &error) {
             InspectionError failure(error.what(), FailureCode::PublicationInternal);
-            failure.context.input = input.module().path;
-            failure.context.output = output;
+            failure.context.input = this->input.originalPath();
+            failure.context.output = this->output;
             throw failure;
         }
-    } // namespace
+    }
+
+    NativeCompilation::~NativeCompilation() {
+        std::ignore = llvm::sys::fs::remove_directories(directory.native());
+    }
+
+    void NativeCompilation::publish(CompilationProfile *profile) try {
+        if (attempted) {
+            throw InspectionError("native compilation publication was already attempted",
+                                  FailureCode::PublicationInternal);
+        }
+
+        attempted = true;
+        (void)checkedOutputDestination(input, destination);
+        auto native = emitObject(directory, tools, optimize, profile);
+
+        if (product == NativeOutput::Executable) {
+            native = linkExecutable(native, tools, profile);
+        }
+
+        CompilationPhase publication(profile, CompilationStage::NativePublication);
+
+        if (auto error = llvm::sys::fs::rename(
+                native.native(), checkedOutputDestination(input, destination).native())) {
+            throw InspectionError(error.message(), FailureCode::OutputReplace);
+        }
+    } catch (InspectionError &failure) {
+        failure.context.input = input.originalPath();
+        failure.context.output = output;
+        throw;
+    } catch (const std::exception &error) {
+        InspectionError failure(error.what(), FailureCode::PublicationInternal);
+        failure.context.input = input.originalPath();
+        failure.context.output = output;
+        throw failure;
+    }
 
     void publishNativeObject(const llvm::Module &module, const ParsedImage &input,
                              const fs::path &output, const ExecutableToolchain &tools,
-                             bool optimize, CompilationProfile *profile) {
-        publish(module, input, output, tools, optimize, NativeProduct::Object, profile);
+                             bool optimize, CompilationProfile *profile) try {
+        NativeCompilation compilation(module, PublicationIdentity(input), output, tools, optimize,
+                                      NativeOutput::Object, profile);
+        compilation.publish(profile);
+    } catch (InspectionError &failure) {
+        failure.context.input = input.module().path;
+        failure.context.output = output;
+        throw;
+    } catch (const std::exception &error) {
+        InspectionError failure(error.what(), FailureCode::PublicationInternal);
+        failure.context.input = input.module().path;
+        failure.context.output = output;
+        throw failure;
     }
 
     void publishExecutable(const llvm::Module &module, const ParsedImage &input,
                            const fs::path &output, const ExecutableToolchain &tools, bool optimize,
-                           CompilationProfile *profile) {
-        publish(module, input, output, tools, optimize, NativeProduct::Executable, profile);
+                           CompilationProfile *profile) try {
+        NativeCompilation compilation(module, PublicationIdentity(input), output, tools, optimize,
+                                      NativeOutput::Executable, profile);
+        compilation.publish(profile);
+    } catch (InspectionError &failure) {
+        failure.context.input = input.module().path;
+        failure.context.output = output;
+        throw;
+    } catch (const std::exception &error) {
+        InspectionError failure(error.what(), FailureCode::PublicationInternal);
+        failure.context.input = input.module().path;
+        failure.context.output = output;
+        throw failure;
     }
 } // namespace forge

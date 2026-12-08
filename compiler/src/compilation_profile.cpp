@@ -50,6 +50,19 @@ namespace forge {
             llvm_unreachable("unknown compilation stage");
         }
 
+        const char *ownerName(CompilationOwner owner) {
+            switch (owner) {
+            case CompilationOwner::AnalyzedImage:
+                return "analyzed_image";
+            case CompilationOwner::LLVMModule:
+                return "llvm_module";
+            case CompilationOwner::LLVMContext:
+                return "llvm_context";
+            }
+
+            llvm_unreachable("unknown compilation owner");
+        }
+
         std::optional<uint64_t> currentRss() noexcept {
 #if defined(__APPLE__)
             mach_task_basic_info_data_t info{};
@@ -198,7 +211,35 @@ namespace forge {
         }
     }
 
+    void CompilationProfile::recordRelease(CompilationOwner owner) {
+        releases.push_back({owner, sample()});
+    }
+
+    void CompilationProfile::printReleases(llvm::raw_ostream &out, bool success) const {
+        if (releases.empty()) {
+            return;
+        }
+
+        llvm::json::Array observations;
+
+        for (const auto &release : releases) {
+            observations.push_back(llvm::json::Object{
+                {"owner", ownerName(release.owner)},
+                {"released_unix_ns", release.after.unixNs},
+                {"parent_rss_bytes", number(release.after.rssBytes)},
+                {"parent_lifetime_peak_rss_bytes", number(release.after.processPeakRssBytes)}});
+        }
+
+        out << llvm::json::Value(llvm::json::Object{{"schema", "forge.compilation-lifetimes.v1"},
+                                                    {"pid", static_cast<int64_t>(getpid())},
+                                                    {"success", success},
+                                                    {"releases", std::move(observations)}})
+            << '\n';
+    }
+
     void CompilationProfile::print(llvm::raw_ostream &out, bool success) const {
+        // Preserve the existing convention that the ordinary profile is the final JSON row.
+        printReleases(out, success);
         llvm::json::Array rows;
 
         for (const auto &measurement : stages) {

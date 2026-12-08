@@ -115,14 +115,17 @@ namespace forge {
         }
     } // namespace
 
-    fs::path checkedOutputDestination(const ParsedImage &input, const fs::path &output) {
+    PublicationIdentity::PublicationIdentity(const ParsedImage &input)
+        : identity(input.id()), sourcePath(input.module().path), openedPath(input.absolutePath()) {}
+
+    fs::path checkedOutputDestination(const PublicationIdentity &input, const fs::path &output) {
         llvm::sys::fs::UniqueID destination;
         std::error_code error;
         const auto path = fs::absolute(output, error);
 
         if (error) {
             InspectionError failure(error.message(), FailureCode::OutputCreate);
-            failure.context.input = input.module().path;
+            failure.context.input = input.originalPath();
             failure.context.output = output;
             throw failure;
         }
@@ -135,7 +138,7 @@ namespace forge {
             sameDirectoryEntry(input.absolutePath(), path)) {
             InspectionError failure("--output must differ from the input image",
                                     FailureCode::OutputAlias);
-            failure.context.input = input.module().path;
+            failure.context.input = input.originalPath();
             failure.context.output = output;
             throw failure;
         }
@@ -143,8 +146,12 @@ namespace forge {
         return path;
     }
 
-    void publishIR(const llvm::Module &module, const ParsedImage &input, const fs::path &output,
-                   CompilationProfile *profile) {
+    fs::path checkedOutputDestination(const ParsedImage &input, const fs::path &output) {
+        return checkedOutputDestination(PublicationIdentity(input), output);
+    }
+
+    void publishIR(const llvm::Module &module, const PublicationIdentity &input,
+                   const fs::path &output, CompilationProfile *profile) {
         CompilationPhase phase(profile, CompilationStage::IRSerialization);
         try {
             writeAndReplace(module, checkedOutputDestination(input, output));
@@ -153,8 +160,22 @@ namespace forge {
                 profile->recordArtifact(CompilationArtifact::SerializedIR, output);
             }
         } catch (InspectionError &failure) {
-            failure.context.input = input.module().path;
+            failure.context.input = input.originalPath();
             failure.context.output = output;
+            throw;
+        } catch (const std::exception &error) {
+            InspectionError failure(error.what(), FailureCode::PublicationInternal);
+            failure.context.input = input.originalPath();
+            failure.context.output = output;
+            throw failure;
+        }
+    }
+
+    void publishIR(const llvm::Module &module, const ParsedImage &input, const fs::path &output,
+                   CompilationProfile *profile) {
+        try {
+            publishIR(module, PublicationIdentity(input), output, profile);
+        } catch (const InspectionError &) {
             throw;
         } catch (const std::exception &error) {
             InspectionError failure(error.what(), FailureCode::PublicationInternal);

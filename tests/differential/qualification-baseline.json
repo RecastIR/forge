@@ -3,47 +3,47 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4"
+      "contract_sha256": "037b3b727e0731b00cddb6b015c4335bffa06d897ad197584efb01d92f9f256c"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be"
+      "contract_sha256": "6c624bdaf89bd41bff5dc1b694cbc24dd2ad6439848f9bf34669339e995218eb"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a"
+      "contract_sha256": "4d463338422f768895299ec6ad042989990a24c4cab02c4b650c69876bd4fbc3"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3"
+      "contract_sha256": "3ff20e2213da26c00a4ac74adda06de0c3ac14150de0a829f84514393265eb38"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80"
+      "contract_sha256": "f7053ea39cc140fc723e8fecd6addcb05ab59efa91a7bb724131e3f5b998e64b"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf"
+      "contract_sha256": "89c0ad0746eddb994c0c35fbf329de48ab1c990ab0594df0493dc215e7b5c8fe"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05"
+      "contract_sha256": "05223ea1d2f86fabaedc3575aa8f42c7633103c3f36c2bb462e984e387d8b81a"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979"
+      "contract_sha256": "cf6bb16a348a9b3b25519d1f8292a0b7d4583db47319217ea2c510d11ac98753"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2"
+      "contract_sha256": "e32ab58770cd0fd1d7236d0ff05f97c7d4a97c29ad05c276d565d5c0a14f7fb9"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169"
+      "contract_sha256": "13ad0dc98fac9a78af911c879929e8bb8d8b62ed046333d1666595f64b847c7a"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b"
+      "contract_sha256": "636713da741ef13e2a0de9a75de57bcec8311d95ef6b91e0fcb6321477f45340"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -55,27 +55,27 @@
     },
     {
       "id": "x86-64.sequence.differential-sequence-alias",
-      "contract_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590"
+      "contract_sha256": "acb523d6e6042d1d1ed063fff4ef43689d81ecac1e1c3efeccdfa5e0813b7d83"
     },
     {
       "id": "x86-64.sequence.differential-sequence-carry-borrow",
-      "contract_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060"
+      "contract_sha256": "0fe101af72fc4397e512a6a31e68578b8ed7d30f789d17e70b9bd76464bc7917"
     },
     {
       "id": "x86-64.sequence.differential-sequence-flag-preserve",
-      "contract_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f"
+      "contract_sha256": "1de2fff21d2a5a3e77896d4abea5fced313ba5c4a3c6bf7541d0cd5f58e66a49"
     },
     {
       "id": "x86-64.sequence.differential-sequence-join",
-      "contract_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c"
+      "contract_sha256": "37496084696b29840c545982b7ed827bfe0509bd966d990b91f08cc44eceeab7"
     },
     {
       "id": "x86-64.sequence.differential-sequence-shift",
-      "contract_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703"
+      "contract_sha256": "e14c2136b9ff58d9cf2ecb58ed1f4374aaeb2ed9ebefbd47816fd092835bc6eb"
     },
     {
       "id": "x86-64.sequence.differential-sequence-stack",
-      "contract_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5"
+      "contract_sha256": "ad82db8bd04ccd123deed5730e1f14af42fe22bd014155d0f72d8f989fbcc38f"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -83,7 +83,7 @@
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6"
+      "contract_sha256": "c1cec2174ca9c5f2388de28df794ffcfda6875a8d090db9baac8ea930c3e1a7d"
     }
   ],
   "changes": [
@@ -554,6 +554,114 @@
       "from_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
       "to_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
       "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4",
+      "to_sha256": "037b3b727e0731b00cddb6b015c4335bffa06d897ad197584efb01d92f9f256c",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be",
+      "to_sha256": "6c624bdaf89bd41bff5dc1b694cbc24dd2ad6439848f9bf34669339e995218eb",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a",
+      "to_sha256": "4d463338422f768895299ec6ad042989990a24c4cab02c4b650c69876bd4fbc3",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3",
+      "to_sha256": "3ff20e2213da26c00a4ac74adda06de0c3ac14150de0a829f84514393265eb38",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80",
+      "to_sha256": "f7053ea39cc140fc723e8fecd6addcb05ab59efa91a7bb724131e3f5b998e64b",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf",
+      "to_sha256": "89c0ad0746eddb994c0c35fbf329de48ab1c990ab0594df0493dc215e7b5c8fe",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05",
+      "to_sha256": "05223ea1d2f86fabaedc3575aa8f42c7633103c3f36c2bb462e984e387d8b81a",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979",
+      "to_sha256": "cf6bb16a348a9b3b25519d1f8292a0b7d4583db47319217ea2c510d11ac98753",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2",
+      "to_sha256": "e32ab58770cd0fd1d7236d0ff05f97c7d4a97c29ad05c276d565d5c0a14f7fb9",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169",
+      "to_sha256": "13ad0dc98fac9a78af911c879929e8bb8d8b62ed046333d1666595f64b847c7a",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b",
+      "to_sha256": "636713da741ef13e2a0de9a75de57bcec8311d95ef6b91e0fcb6321477f45340",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590",
+      "to_sha256": "acb523d6e6042d1d1ed063fff4ef43689d81ecac1e1c3efeccdfa5e0813b7d83",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060",
+      "to_sha256": "0fe101af72fc4397e512a6a31e68578b8ed7d30f789d17e70b9bd76464bc7917",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f",
+      "to_sha256": "1de2fff21d2a5a3e77896d4abea5fced313ba5c4a3c6bf7541d0cd5f58e66a49",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c",
+      "to_sha256": "37496084696b29840c545982b7ed827bfe0509bd966d990b91f08cc44eceeab7",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703",
+      "to_sha256": "e14c2136b9ff58d9cf2ecb58ed1f4374aaeb2ed9ebefbd47816fd092835bc6eb",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5",
+      "to_sha256": "ad82db8bd04ccd123deed5730e1f14af42fe22bd014155d0f72d8f989fbcc38f",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
+      "to_sha256": "c1cec2174ca9c5f2388de28df794ffcfda6875a8d090db9baac8ea930c3e1a7d",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     }
   ],
   "observation_contracts": [
@@ -591,6 +699,12 @@
       "id": "ordinary.arithmetic.flag_add.v6",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v7",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "68b3a1523455c27d2791d42d8ad37ecec13b692e9e71e7c5b234a1986dc043dc",
       "active": true
     },
     {
@@ -609,6 +723,12 @@
       "id": "ordinary.arithmetic.observe_add_byte.v3",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v4",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "3fa23f6302afe6d40bbc6fdc4b8f1b1df8c5786562acfe0d157a96cb2d4fa3b9",
       "active": true
     },
     {
@@ -627,6 +747,12 @@
       "id": "ordinary.arithmetic.observe_mov_ah.v3",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v4",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "844cdb6984f8c6cc092db86c3d794d129856dbc9eb0aa6a45444bb7c3a0f0e14",
       "active": true
     },
     {
@@ -645,6 +771,12 @@
       "id": "ordinary.arithmetic.observe_mov_ax.v3",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v4",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "2fc419828c228b1fd4d1a376fa43a2765c7a7e2b08e53bf0ff787523d7dc6e66",
       "active": true
     },
     {
@@ -663,6 +795,12 @@
       "id": "ordinary.arithmetic.observe_mov_eax.v3",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v4",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "5788b0beae928f4d8ac9a33025c12433952a85720e988603f34ed20c05b2baee",
       "active": true
     },
     {
@@ -681,42 +819,84 @@
       "id": "ordinary.arithmetic.observe_shr_dword.v3",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v4",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "33e7455f95ce1ad1ff8abe2c447c22e020fefa33cf1582d0cc162da50e51bd65",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_alias.v1",
       "case": "differential/arithmetic/sequence_alias",
       "contract_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.v2",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "5b9b4dac427670eff7b69f3e0c17a090d7ce7d749ad38d85e8d662758cee9707",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_carry_borrow.v1",
       "case": "differential/arithmetic/sequence_carry_borrow",
       "contract_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.v2",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "8604d4355618ddbb8ea842462565abbf6d2f6261f8e8c4cc2b2b9e0d99a1e20f",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_flag_preserve.v1",
       "case": "differential/arithmetic/sequence_flag_preserve",
       "contract_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.v2",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "7a1a1af966f65da675341d7315520e25891998a8915eae749639608e842fc655",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_join.v1",
       "case": "differential/arithmetic/sequence_join",
       "contract_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.v2",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "25cd121bd7b1ba9e59e27613d71f9b230a550c1ae1b3108819b5a0ca208bd251",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_shift.v1",
       "case": "differential/arithmetic/sequence_shift",
       "contract_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.v2",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "407b0c3441a8c72ee17ed339301662ac9d7188a923100534fabe2b282c9fd6fd",
       "active": true
     },
     {
       "id": "ordinary.arithmetic.sequence_stack.v1",
       "case": "differential/arithmetic/sequence_stack",
       "contract_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.v2",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "6bcedad2a8f5ffae2cb6c5b2fb8faf428d330bd5142617b21e36a2a6178c6b9f",
       "active": true
     },
     {
@@ -753,6 +933,12 @@
       "id": "ordinary.arithmetic.shift_dword.v6",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v7",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "5f328c8977c2885f09efbddc7ccd2dec405a019bc3ca49afa6cc2c950c69df9a",
       "active": true
     }
   ],
@@ -1092,6 +1278,166 @@
       "to_id": "ordinary.arithmetic.sequence_stack.v1",
       "to_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
       "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v6",
+      "from_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "to_id": "ordinary.arithmetic.flag_add.v7",
+      "to_sha256": "68b3a1523455c27d2791d42d8ad37ecec13b692e9e71e7c5b234a1986dc043dc",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v3",
+      "from_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "to_id": "ordinary.arithmetic.observe_add_byte.v4",
+      "to_sha256": "3fa23f6302afe6d40bbc6fdc4b8f1b1df8c5786562acfe0d157a96cb2d4fa3b9",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "from_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v4",
+      "to_sha256": "844cdb6984f8c6cc092db86c3d794d129856dbc9eb0aa6a45444bb7c3a0f0e14",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "from_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v4",
+      "to_sha256": "2fc419828c228b1fd4d1a376fa43a2765c7a7e2b08e53bf0ff787523d7dc6e66",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "from_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v4",
+      "to_sha256": "5788b0beae928f4d8ac9a33025c12433952a85720e988603f34ed20c05b2baee",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "from_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v4",
+      "to_sha256": "33e7455f95ce1ad1ff8abe2c447c22e020fefa33cf1582d0cc162da50e51bd65",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v6",
+      "from_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "to_id": "ordinary.arithmetic.shift_dword.v7",
+      "to_sha256": "5f328c8977c2885f09efbddc7ccd2dec405a019bc3ca49afa6cc2c950c69df9a",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": "ordinary.arithmetic.sequence_alias.v1",
+      "from_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "to_id": "ordinary.arithmetic.sequence_alias.v2",
+      "to_sha256": "5b9b4dac427670eff7b69f3e0c17a090d7ce7d749ad38d85e8d662758cee9707",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "from_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.v2",
+      "to_sha256": "8604d4355618ddbb8ea842462565abbf6d2f6261f8e8c4cc2b2b9e0d99a1e20f",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "from_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.v2",
+      "to_sha256": "7a1a1af966f65da675341d7315520e25891998a8915eae749639608e842fc655",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": "ordinary.arithmetic.sequence_shift.v1",
+      "from_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "to_id": "ordinary.arithmetic.sequence_shift.v2",
+      "to_sha256": "407b0c3441a8c72ee17ed339301662ac9d7188a923100534fabe2b282c9fd6fd",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": "ordinary.arithmetic.sequence_join.v1",
+      "from_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "to_id": "ordinary.arithmetic.sequence_join.v2",
+      "to_sha256": "25cd121bd7b1ba9e59e27613d71f9b230a550c1ae1b3108819b5a0ca208bd251",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": "ordinary.arithmetic.sequence_stack.v1",
+      "from_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "to_id": "ordinary.arithmetic.sequence_stack.v2",
+      "to_sha256": "6bcedad2a8f5ffae2cb6c5b2fb8faf428d330bd5142617b21e36a2a6178c6b9f",
+      "reason": "BUILD.1a integration with CPU.3d and BUILD.0c proposes reassessment of the conservative tests/CMakeLists.txt source scope: preserve main's complete sequence and scalar fixtures, observer implementation, configurations, references, comparison policies and semantic obligations while retaining the backend lifetime and evidence test registrations. Only the combined test-build source hash and explicit successor ID differ from the main-line contract. Prior contracts remain immutable historical records. Fresh ordinary evidence and maintainer review remain required; matching current hashes do not establish review or native instruction qualification. The seven different branch-scoped v6/v3 records are retained with their exact e663028 revision and hashes in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v6",
+      "from_sha256": "d351f4fe7b5c4f2bd36464733c0d31f851078a5b4b3f4a94c48caf645d9ab467",
+      "to_id": "ordinary.arithmetic.flag_add.v7",
+      "to_sha256": "68b3a1523455c27d2791d42d8ad37ecec13b692e9e71e7c5b234a1986dc043dc",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v3",
+      "from_sha256": "c9f7de23df313125a4f15fc6cc639123a876b4f4a4ca68a099975cd87c93130c",
+      "to_id": "ordinary.arithmetic.observe_add_byte.v4",
+      "to_sha256": "3fa23f6302afe6d40bbc6fdc4b8f1b1df8c5786562acfe0d157a96cb2d4fa3b9",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "from_sha256": "6a580bc16fc42c353b6df53d1aa3eff4bfa3fc5e575fc142fdf8d69fa54e05dc",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v4",
+      "to_sha256": "844cdb6984f8c6cc092db86c3d794d129856dbc9eb0aa6a45444bb7c3a0f0e14",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "from_sha256": "f13846fe3187ac43a88babae1362db465ea0730d48163636693f17c263d14286",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v4",
+      "to_sha256": "2fc419828c228b1fd4d1a376fa43a2765c7a7e2b08e53bf0ff787523d7dc6e66",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "from_sha256": "f5bfcb8e7ef0a4000bf50b952ae0555f60f9ed8042ca6282728877482a97e7ed",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v4",
+      "to_sha256": "5788b0beae928f4d8ac9a33025c12433952a85720e988603f34ed20c05b2baee",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "from_sha256": "9c762ebc61a507835df07f749005cb0fb68292d18b13dd001fcc53aff1247e0b",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v4",
+      "to_sha256": "33e7455f95ce1ad1ff8abe2c447c22e020fefa33cf1582d0cc162da50e51bd65",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v6",
+      "from_sha256": "f26173a4954e12a134c4c34fa58c2d8bdacbd25a49b400baeb2a37d466613eb8",
+      "to_id": "ordinary.arithmetic.shift_dword.v7",
+      "to_sha256": "5f328c8977c2885f09efbddc7ccd2dec405a019bc3ca49afa6cc2c950c69df9a",
+      "reason": "BUILD.1a branch-to-integration reassessment adopts both parents' source changes, including the independently accepted CPU.3d sequence/build additions, while retaining BUILD.1a owner/evidence registrations. This transition starts from the exact archived e663028 branch contract, not main's different same-named v6/v3 record. The separate main-line transition isolates the combined tests/CMakeLists.txt hash and successor ID. All main semantic obligations, observations, configuration/reference requirements and comparison policies remain unchanged. Fresh ordinary evidence and maintainer review are required. The original branch contract and transition are retained without relabeling in docs/research/compilation-backend-lifetimes/followup-validation/pre-integration-observation-contracts-e663028.json."
     }
   ]
 }

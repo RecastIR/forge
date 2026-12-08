@@ -70,6 +70,7 @@ provide the trace from source recommendations to the proposed composition.
 - [Compilation scalability and resource consumption (BUILD.0)](research/compilation-scalability.md)
 - [Compilation validation reliability and execution budgets (BUILD.0c)](research/compilation-validation-reliability.md)
 - [Compilation-unit architecture and cross-unit contracts (BUILD.1)](research/compilation-unit-architecture.md)
+- [Publication identity and compiler backend lifetimes (BUILD.1a)](research/compilation-backend-lifetimes.md)
 - [Guest filesystem identity, namespace, sharing and synchronous files (FS.1)](research/guest-filesystem-architecture.md)
 - [Guest networking, Winsock socket semantics and native execution (NET.1)](research/guest-networking-architecture.md), with [NET.1a qualification corrections](research/guest-networking-qualification/net1a-review.md)
 - [Managed fault and effect boundary qualification](research/managed-fault-effect-qualification.md)

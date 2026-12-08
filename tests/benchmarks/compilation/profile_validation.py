@@ -75,17 +75,30 @@ def inventory(repository):
                     ".github/workflows/compilation-scalability-native.yml",
                     "docs/research/compilation-scalability/execution-ledger.json"))
     tree = ast.parse((repository / DIRECTORY / "contracts.py").read_text())
-    declarations = [node.value for node in tree.body if isinstance(node, ast.Assign)
-                    and any(isinstance(target, ast.Name) and target.id == "SOURCE_CONTRACT" for target in node.targets)]
-    if len(declarations) != 1:
+    declarations = [(target.id, node.value) for node in tree.body if isinstance(node, ast.Assign)
+                    for target in node.targets if isinstance(target, ast.Name)
+                    and (target.id == "SOURCE_CONTRACT" or target.id.endswith("_SOURCE_CONTRACT"))]
+    if sum(name == "SOURCE_CONTRACT" for name, _ in declarations) != 1:
         raise ValueError("expected exactly one SOURCE_CONTRACT declaration for the input inventory")
-    source_contract = ast.literal_eval(declarations[0])
-    if not isinstance(source_contract, dict) or not all(isinstance(name, str) for name in source_contract):
-        raise ValueError("SOURCE_CONTRACT must map repository paths to source identities")
+    source_contracts = {}
+    for name, declaration in declarations:
+        if name in source_contracts or not isinstance(declaration, ast.Dict):
+            raise ValueError("source contracts must be unique dictionary declarations")
+        source_contract = {}
+        for key, value in zip(declaration.keys, declaration.values):
+            if key is None:
+                if not isinstance(value, ast.Name) or value.id not in source_contracts:
+                    raise ValueError("source contracts must unpack preceding source contract declarations")
+                source_contract.update(source_contracts[value.id])
+            else:
+                source_contract[ast.literal_eval(key)] = ast.literal_eval(value)
+        if not all(isinstance(path, str) for path in source_contract):
+            raise ValueError("SOURCE_CONTRACT must map repository paths to source identities")
+        source_contracts[name] = source_contract
     # Synthetic source-binding fixtures copy these current files into temporary
-    # histories. Inventory the selected revision's declaration without importing
-    # its code or maintaining a second list of contract paths here.
-    for name in source_contract:
+    # histories. Inventory every declared version, including inherited baseline
+    # and BUILD.1a paths, without importing code or duplicating the path list.
+    for name in set().union(*source_contracts.values()):
         path = repository / name
         if Path(name).is_absolute() or ".." in Path(name).parts or not path.resolve().is_relative_to(repository):
             raise ValueError("SOURCE_CONTRACT path escapes the repository: " + name)

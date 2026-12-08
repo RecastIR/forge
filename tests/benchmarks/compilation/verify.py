@@ -549,7 +549,7 @@ def historical(directory, history):
             "run": run, "artifact": artifact, "retained_files_verified": len(retained),
             "committed_producers_verified": len(producers),
             "producer_contract": {key: contract[key] for key in
-                                  ("contract_id", "cleanup_required", "committed_source_contract_verified", "source_sha256",
+                                  ("contract_id", "profile_contract", "cleanup_required", "committed_source_contract_verified", "source_sha256",
                                    "hosted_matrix", "calibration")},
             "limitations": summary["validation"]["limitations"], "execution_ledger": ledger, "api_provenance": provenance,
             "products_not_retained": missing_products,
@@ -568,7 +568,7 @@ def verify_capture(directory, history_repository=ROOT, target=None):
               "validation_producer_sha256": {
                   name: summarize.digest(Path(__file__).with_name(name)) for name in
                   ("verify.py", "contracts.py", "inventory.py", "validate_observations.py",
-                   "validate_calibration.py", "summarize.py")},
+                   "validate_lifetimes.py", "validate_calibration.py", "summarize.py")},
               "history_verifier_sha256": summarize.digest(ROOT / "docs/research/evidence_revisions.py")}
     try:
         history = History(history_repository, timeout=contracts.GIT_TIMEOUT_SECONDS)

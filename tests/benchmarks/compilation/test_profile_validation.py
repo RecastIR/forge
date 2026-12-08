@@ -125,6 +125,38 @@ class ProfileValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "escapes the repository"):
                 profile.inventory(root)
 
+    def test_inventory_includes_inherited_source_contracts(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            files = self.write_inventory_repository(root)
+            contracts = root / "tests/benchmarks/compilation/contracts.py"
+            contracts.write_text(contracts.read_text() +
+                "BASELINE_SOURCE_CONTRACT = {**SOURCE_CONTRACT, 'cli/input.h': 'baseline'}\n"
+                "BUILD1A_SOURCE_CONTRACT = {**BASELINE_SOURCE_CONTRACT, 'compiler/current.cpp': 'current'}\n")
+            for name in ("cli/input.h", "compiler/current.cpp"):
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_text("// fixture\n")
+            before = profile.inventory(root)
+            self.assertEqual(set(before["sources_sha256"]), set(files) | {"cli/input.h", "compiler/current.cpp"})
+            for name in ("cli/input.h", "compiler/current.cpp"):
+                (root / name).write_text("// changed\n")
+                self.assertNotEqual(profile.inventory(root)["sources_sha256"][name], before["sources_sha256"][name])
+
+    def test_inventory_rejects_unresolved_or_escaping_derived_contracts(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.write_inventory_repository(root)
+            contracts = root / "tests/benchmarks/compilation/contracts.py"
+            baseline = contracts.read_text()
+            for declaration, error in (
+                    ("{**UNDECLARED_SOURCE_CONTRACT}", "preceding source contract"),
+                    ("{**dict(SOURCE_CONTRACT)}", "preceding source contract"),
+                    ("{**SOURCE_CONTRACT, '../outside.cpp': 'recorded'}", "escapes the repository")):
+                with self.subTest(declaration=declaration):
+                    contracts.write_text(baseline + "BUILD1A_SOURCE_CONTRACT = " + declaration + "\n")
+                    with self.assertRaisesRegex(ValueError, error):
+                        profile.inventory(root)
+
     def test_inventory_accepts_repository_alias_but_rejects_external_source_link(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)

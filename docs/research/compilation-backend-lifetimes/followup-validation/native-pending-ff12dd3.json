@@ -1,0 +1,66 @@
+{
+  "schema": "forge.backend-lifetimes-native-pending.v1",
+  "observed_utc": "2026-12-08 19:42:18 UTC",
+  "observed_local": "2026-12-08 14:42:18 America/New_York (EST)",
+  "source_revision": "ff12dd362735be6103924b4bde3432d5317d94a3",
+  "source_tree": "7fa73b883900a9e661f43d025d91a2ef4a00ca85",
+  "baseline_revision": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+  "branch": "research/build-1a1-native-qualification",
+  "workflow_path": ".github/workflows/compilation-lifetimes-native.yml",
+  "workflow_id": 445982212,
+  "run_id": 48141205585,
+  "job_id": 147743028911,
+  "url": "https://github.com/RecastIR/forge/actions/runs/48141205585",
+  "trigger": "push",
+  "requested_scope": {
+    "paired_native_compilations": 40,
+    "ordinary_native_driver_compilations": 2,
+    "ordinary_cli_calibration_cells": 12
+  },
+  "observed_status": "queued",
+  "complete": false,
+  "native_resource_comparison_available": false,
+  "current_native_cli_calibration_available": false,
+  "full_native_qualification_complete": false,
+  "known_queue_cause": null,
+  "interpretation": [
+    "One research-branch push requested this bounded native run. No manual rerun or additional research allocation was requested.",
+    "Both the run and job are queued at this observation. No steps or downloadable artifact have been reported.",
+    "Queued state is neither a technical compilation/test failure nor a completed qualification. The API response does not establish an account, billing, or runner restriction.",
+    "No native resource effect, current native CLI/profile-on/off result, or calibration result is inferred.",
+    "The run remains on its research branch and may advance after this recorded observation. This snapshot is not a claim about its future state.",
+    "Earlier native partial CI outcomes retain their original tested merge and source identity; they do not substitute for this pending current experiment."
+  ],
+  "api": {
+    "runs": {
+      "workflow_runs": [
+        {
+          "id": 48141205585,
+          "name": "Bounded native compilation lifetime qualification",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 1,
+          "jobs_url": "https://api.github.com/repos/RecastIR/forge/actions/runs/48141205585/jobs",
+          "logs_url": "https://api.github.com/repos/RecastIR/forge/actions/runs/48141205585/logs",
+          "workflow_id": 445982212
+        }
+      ]
+    },
+    "jobs": {
+      "jobs": [
+        {
+          "id": 147743028911,
+          "name": "qualify",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 48141205585,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    "artifacts": {
+      "artifacts": []
+    }
+  }
+}

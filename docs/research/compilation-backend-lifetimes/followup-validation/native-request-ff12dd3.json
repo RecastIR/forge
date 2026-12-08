@@ -1,0 +1,38 @@
+{
+  "schema": "forge.backend-lifetimes-native-request.v1",
+  "source_revision": "ff12dd362735be6103924b4bde3432d5317d94a3",
+  "source_tree": "7fa73b883900a9e661f43d025d91a2ef4a00ca85",
+  "baseline_revision": "7cfd438fa77baa7feff14261b03a206b8738ffe5",
+  "branch": "research/build-1a1-native-qualification",
+  "workflow_path": ".github/workflows/compilation-lifetimes-native.yml",
+  "trigger": "push",
+  "observation_utc": "2026-12-08T19:24:17.715Z",
+  "runs": {
+    "workflow_runs": [
+      {
+        "id": 48141205585,
+        "name": "Bounded native compilation lifetime qualification",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 1,
+        "jobs_url": "https://api.github.com/repos/RecastIR/forge/actions/runs/48141205585/jobs",
+        "logs_url": "https://api.github.com/repos/RecastIR/forge/actions/runs/48141205585/logs",
+        "workflow_id": 445982212
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 147743028911,
+        "name": "qualify",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 48141205585,
+        "logs_url": null,
+        "steps": null
+      }
+    ]
+  },
+  "scope": "One bounded native research allocation, outside ordinary PR CI. Queued state is not qualification; final observed results belong to this exact source checkpoint."
+}
