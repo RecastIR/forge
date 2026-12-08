@@ -1,0 +1,282 @@
+{
+  "groups": [
+    {
+      "group": "baseline",
+      "maximum_validator_rss_bytes": 105205760,
+      "median_suite_seconds": 7.494451882001158,
+      "median_system_cpu_seconds_self_and_waited_children": 1.2614290000000001,
+      "median_user_cpu_seconds_self_and_waited_children": 6.255222,
+      "observed_git_launches_per_attempt": 1263,
+      "observed_subprocess_launches_per_attempt": 1263,
+      "operations_first_attempt": {
+        "contracts.resolve_contract": 96,
+        "inventory.inspect_inventory": 104,
+        "summarize.digest": 4043,
+        "summarize.summarize": 23,
+        "summarize.validate_row": 807,
+        "validate_calibration.validate_calibrations": 49,
+        "validate_observations.validate_run": 830,
+        "verify.historical": 19,
+        "verify.reconcile_ledger": 45,
+        "verify.verify_capture": 19
+      },
+      "repetitions": 3,
+      "report": "baseline/report.json",
+      "status": "passed",
+      "suite_seconds": [
+        6.980338482000661,
+        7.494451882001158,
+        7.824276966999605
+      ],
+      "tests_per_attempt": 157
+    },
+    {
+      "group": "corrected-original",
+      "maximum_validator_rss_bytes": 106291200,
+      "median_suite_seconds": 6.008455552999294,
+      "median_system_cpu_seconds_self_and_waited_children": 0.9231309999999999,
+      "median_user_cpu_seconds_self_and_waited_children": 5.137576,
+      "observed_git_launches_per_attempt": 500,
+      "observed_subprocess_launches_per_attempt": 500,
+      "operations_first_attempt": {
+        "contracts.resolve_contract": 97,
+        "inventory.inspect_inventory": 104,
+        "summarize.digest": 4043,
+        "summarize.summarize": 23,
+        "summarize.validate_row": 807,
+        "validate_calibration.validate_calibrations": 49,
+        "validate_observations.validate_run": 830,
+        "verify.historical": 19,
+        "verify.reconcile_ledger": 45,
+        "verify.verify_capture": 19
+      },
+      "repetitions": 3,
+      "report": "corrected-original/report.json",
+      "status": "passed",
+      "suite_seconds": [
+        6.260913355999946,
+        5.705866394999248,
+        6.008455552999294
+      ],
+      "tests_per_attempt": 157
+    },
+    {
+      "group": "corrected-full",
+      "maximum_validator_rss_bytes": 106143744,
+      "median_suite_seconds": 9.898117769000237,
+      "median_system_cpu_seconds_self_and_waited_children": 1.524074,
+      "median_user_cpu_seconds_self_and_waited_children": 7.4377320000000005,
+      "observed_git_launches_per_attempt": 690,
+      "observed_subprocess_launches_per_attempt": 697,
+      "operations_first_attempt": {
+        "contracts.resolve_contract": 101,
+        "inventory.inspect_inventory": 108,
+        "summarize.digest": 4229,
+        "summarize.summarize": 27,
+        "summarize.validate_row": 815,
+        "validate_calibration.validate_calibrations": 53,
+        "validate_observations.validate_run": 838,
+        "verify.historical": 25,
+        "verify.reconcile_ledger": 49,
+        "verify.verify_capture": 26
+      },
+      "repetitions": 3,
+      "report": "corrected-full/report.json",
+      "status": "passed",
+      "suite_seconds": [
+        10.379630624000129,
+        8.453682047000257,
+        9.898117769000237
+      ],
+      "tests_per_attempt": 184
+    },
+    {
+      "group": "baseline-historical",
+      "maximum_validator_rss_bytes": 87363584,
+      "median_suite_seconds": 7.042862443999184,
+      "median_system_cpu_seconds_self_and_waited_children": 1.117499,
+      "median_user_cpu_seconds_self_and_waited_children": 5.905339000000001,
+      "observed_git_launches_per_attempt": 381,
+      "observed_subprocess_launches_per_attempt": 381,
+      "operations_first_attempt": {
+        "contracts.resolve_contract": 7,
+        "inventory.inspect_inventory": 7,
+        "summarize.digest": 10725,
+        "summarize.summarize": 7,
+        "summarize.validate_row": 1250,
+        "validate_calibration.validate_calibrations": 7,
+        "validate_observations.validate_run": 1250,
+        "verify.historical": 5,
+        "verify.reconcile_ledger": 5,
+        "verify.verify_capture": 5
+      },
+      "repetitions": 3,
+      "report": "baseline-historical/report.json",
+      "status": "passed",
+      "suite_seconds": [
+        6.434552021000854,
+        7.042862443999184,
+        7.229168338999443
+      ],
+      "tests_per_attempt": 2
+    },
+    {
+      "group": "corrected-historical",
+      "maximum_validator_rss_bytes": 87207936,
+      "median_suite_seconds": 6.105830145999789,
+      "median_system_cpu_seconds_self_and_waited_children": 0.808036,
+      "median_user_cpu_seconds_self_and_waited_children": 5.118231000000001,
+      "observed_git_launches_per_attempt": 39,
+      "observed_subprocess_launches_per_attempt": 39,
+      "operations_first_attempt": {
+        "contracts.resolve_contract": 7,
+        "inventory.inspect_inventory": 7,
+        "summarize.digest": 10725,
+        "summarize.summarize": 7,
+        "summarize.validate_row": 1250,
+        "validate_calibration.validate_calibrations": 7,
+        "validate_observations.validate_run": 1250,
+        "verify.historical": 5,
+        "verify.reconcile_ledger": 5,
+        "verify.verify_capture": 5
+      },
+      "repetitions": 3,
+      "report": "corrected-historical/report.json",
+      "status": "passed",
+      "suite_seconds": [
+        6.105830145999789,
+        6.265751756998725,
+        5.920229966999614
+      ],
+      "tests_per_attempt": 2
+    },
+    {
+      "group": "baseline-contention",
+      "maximum_validator_rss_bytes": 106434560,
+      "median_suite_seconds": 16.07383633599966,
+      "median_system_cpu_seconds_self_and_waited_children": 1.143737,
+      "median_user_cpu_seconds_self_and_waited_children": 6.592021,
+      "observed_git_launches_per_attempt": 1263,
+      "observed_subprocess_launches_per_attempt": 1263,
+      "operations_first_attempt": {
+        "contracts.resolve_contract": 96,
+        "inventory.inspect_inventory": 104,
+        "summarize.digest": 4043,
+        "summarize.summarize": 23,
+        "summarize.validate_row": 807,
+        "validate_calibration.validate_calibrations": 49,
+        "validate_observations.validate_run": 830,
+        "verify.historical": 19,
+        "verify.reconcile_ledger": 45,
+        "verify.verify_capture": 19
+      },
+      "repetitions": 3,
+      "report": "baseline-contention/report.json",
+      "status": "passed",
+      "suite_seconds": [
+        16.07383633599966,
+        16.630636473000777,
+        15.74378783999964
+      ],
+      "tests_per_attempt": 157
+    },
+    {
+      "group": "corrected-contention",
+      "maximum_validator_rss_bytes": 106369024,
+      "median_suite_seconds": 15.782648464999511,
+      "median_system_cpu_seconds_self_and_waited_children": 1.134033,
+      "median_user_cpu_seconds_self_and_waited_children": 6.2469339999999995,
+      "observed_git_launches_per_attempt": 690,
+      "observed_subprocess_launches_per_attempt": 697,
+      "operations_first_attempt": {
+        "contracts.resolve_contract": 101,
+        "inventory.inspect_inventory": 108,
+        "summarize.digest": 4229,
+        "summarize.summarize": 27,
+        "summarize.validate_row": 815,
+        "validate_calibration.validate_calibrations": 53,
+        "validate_observations.validate_run": 838,
+        "verify.historical": 25,
+        "verify.reconcile_ledger": 49,
+        "verify.verify_capture": 26
+      },
+      "repetitions": 3,
+      "report": "corrected-contention/report.json",
+      "status": "passed",
+      "suite_seconds": [
+        15.782648464999511,
+        16.273535824000646,
+        15.636584322999624
+      ],
+      "tests_per_attempt": 184
+    },
+    {
+      "group": "corrected-alias-full",
+      "maximum_validator_rss_bytes": 106225664,
+      "median_suite_seconds": 7.2633380589995795,
+      "median_system_cpu_seconds_self_and_waited_children": 1.360555,
+      "median_user_cpu_seconds_self_and_waited_children": 5.287903,
+      "observed_git_launches_per_attempt": 690,
+      "observed_subprocess_launches_per_attempt": 697,
+      "operations_first_attempt": {
+        "contracts.resolve_contract": 101,
+        "inventory.inspect_inventory": 108,
+        "summarize.digest": 4229,
+        "summarize.summarize": 27,
+        "summarize.validate_row": 815,
+        "validate_calibration.validate_calibrations": 53,
+        "validate_observations.validate_run": 838,
+        "verify.historical": 25,
+        "verify.reconcile_ledger": 49,
+        "verify.verify_capture": 26
+      },
+      "profiler_sha256": "0df48d7198be12de0b69373e37a40f3b6067f54337cba04c01fbb31966e14d90",
+      "repetitions": 3,
+      "report": "corrected-alias-full/report.json",
+      "revision": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "scope": "After macOS repository-alias correction; distinct later observations, not a controlled speedup comparison with earlier 184-test measurements.",
+      "status": "passed",
+      "suite_seconds": [
+        7.2633380589995795,
+        7.25338951699996,
+        7.266620166999928
+      ],
+      "tests_per_attempt": 185
+    },
+    {
+      "group": "corrected-alias-contention",
+      "maximum_validator_rss_bytes": 106274816,
+      "median_suite_seconds": 14.58891276400027,
+      "median_system_cpu_seconds_self_and_waited_children": 1.212133,
+      "median_user_cpu_seconds_self_and_waited_children": 5.722892,
+      "observed_git_launches_per_attempt": 690,
+      "observed_subprocess_launches_per_attempt": 697,
+      "operations_first_attempt": {
+        "contracts.resolve_contract": 101,
+        "inventory.inspect_inventory": 108,
+        "summarize.digest": 4229,
+        "summarize.summarize": 27,
+        "summarize.validate_row": 815,
+        "validate_calibration.validate_calibrations": 53,
+        "validate_observations.validate_run": 838,
+        "verify.historical": 25,
+        "verify.reconcile_ledger": 49,
+        "verify.verify_capture": 26
+      },
+      "profiler_sha256": "0df48d7198be12de0b69373e37a40f3b6067f54337cba04c01fbb31966e14d90",
+      "repetitions": 3,
+      "report": "corrected-alias-contention/report.json",
+      "revision": "98458fa2c43e904f24eff8f9e3b9e553714c6fe0",
+      "scope": "After macOS repository-alias correction; distinct later observations, not a controlled speedup comparison with earlier 184-test measurements.",
+      "status": "passed",
+      "suite_seconds": [
+        14.340571894999812,
+        14.58891276400027,
+        14.65614002700022
+      ],
+      "tests_per_attempt": 185
+    }
+  ],
+  "schema": "forge.build0c.local-comparison.v1",
+  "scope": "Instrumented Linux x86_64 Python validation only; input and process scopes are recorded in each original report. CPU sums cover self and waited children, RSS is not additive. Initial suite adds 27 required controls; alias correction adds one more for 185 total. Original 157-test comparison isolates implementation work reduction with one frozen profiler. Later alias groups use their separately identified corrected profiler."
+}

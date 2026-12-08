@@ -1,38 +1,51 @@
-# Guest machine, platform and ABI composition (ARCH.2)
+# Guest machine, platform and ABI composition (ARCH.2 / ARCH.3)
 
 ## Status and scope
 
-**Proposed architecture, awaiting explicit architectural acceptance.** This package
-was investigated against `main` at
+**ARCH.1 D-A1–D-A8 and ARCH.2 ARCH2-D01–ARCH2-D18 are accepted architectural
+directions.** Acceptance is recorded from the maintainer's December 8, 2026
+ARCH.3 assignment, section 3, which explicitly directs recording these decisions;
+it is not inferred from a merge or a generated GitHub review. Their original
+scope, conditions, limitations and deferred requirements remain in force.
+The new **ARCH3-D01–ARCH3-D12 recommendations remain pending architectural
+acceptance**. ARCH.3 changes documentation only; production integration is ARCH.4.
+[Acceptance record and decisions](research/guest-composition-decisions.md#architectural-acceptance-record)
+
+ARCH.2 was investigated against `main` at
 [`9860bc2bac5a7536ffa863abd8b00b4685ccf24b`](https://github.com/RecastIR/forge/commit/9860bc2bac5a7536ffa863abd8b00b4685ccf24b),
-December 8, 2026. It changes documentation only. Windows x64 → macOS ARM64 remains
+December 8, 2026. ARCH.3 investigates
+[`49405676941d95289b7e6fd7d3993eed2519ae0f`](https://github.com/RecastIR/forge/commit/49405676941d95289b7e6fd7d3993eed2519ae0f),
+including the merged ARCH.2 package and CPU.3d. Windows x64 → macOS ARM64 remains
 the sole implementation target, with the existing bounded instruction, entry,
 service and lifecycle support. A composition label is not a claim of complete
 Windows, x64, or application compatibility.
 
-This document owns the **recommended relationship between architectural
-identities and their existing component owners**. It does not replace the
+This document owns the **accepted relationships between architectural identities
+and their component owners**, plus the explicitly proposed ARCH.3 integration and
+ARCH.4 specification. It does not replace the
 [memory contract](guest-memory-architecture.md),
 [execution and native runtime ABI](runtime-architecture.md),
 [provider composition contract](runtime-provider-architecture.md),
 [instruction qualification contract](instruction-qualification.md), or
 [compiler pipeline](program-architecture.md). The decision identifiers below
-are **ARCH2-D01–ARCH2-D18**, all proposed in the
+are **ARCH2-D01–ARCH2-D18** and **ARCH3-D01–ARCH3-D12**, with separate dispositions in the
 [decision ledger](research/guest-composition-decisions.md).
 
 Package:
 
 - [Inventory, revision/status ledger and repository evidence](research/guest-composition-inventory.md).
 - [Six architectural composition walkthroughs](research/guest-composition-scenarios.md).
+- [Current integration walkthroughs and rejection matrix](research/guest-composition-current-walkthroughs.md).
 - [Cross-track integration, conflicts and implementation handoffs](research/guest-composition-integration.md).
 - [Decisions, alternatives, dependencies and unresolved questions](research/guest-composition-decisions.md).
 
 The inventory distinguishes implemented behavior, explicitly accepted contracts,
 merged research recommendations, unmerged work, observed limitations and new
-ARCH.2 recommendations. In particular, merging ARCH.1 did not implicitly adopt
-its D-A decisions; merging IO.2a did not remove its explicit acceptance gate.
-HOST.1 #81, BUILD.1a #80 and MEM.2b.1 #82 were open at the investigated baseline.
-Their existence is not evidence that their changes are implemented on this main.
+ARCH.3 recommendations. ARCH.1/ARCH.2 acceptance comes from the explicit task
+instruction above. IO.2a, RTP's proposed decisions, BUILD research and pending
+HOST/EXEC/CONC/PATCH/REC work retain their separate statuses. The
+[ARCH.3 inventory](research/guest-composition-inventory.md) records exact pending
+heads and inspected scope; their existence is not implementation on this main.
 
 ## Executive recommendation
 
@@ -42,12 +55,17 @@ formats and guest feature policy. Keep the resolved native execution target
 separate. Validate their combination with the actual input, selected providers,
 execution-entry contract and compiler/runtime capabilities before publication.
 
-Use the existing proposed RTP **ResolvedCompilationPlan** as the single
-compilation selection result. The guest execution profile is a member or semantic
+In the eventual RTP composition, use its proposed **ResolvedCompilationPlan** as
+the single compilation selection result. The guest execution profile is a member or semantic
 projection of that plan, not another independently mutable plan. Reuse RTP's
 **PlatformProfile** for Windows semantics. HOST owns native target resolution;
 BUILD owns compilation-product identity and reuse. ARCH supplies the semantic
-requirements those owners must reconcile.
+requirements those owners must reconcile. This conceptual relationship does not
+require the plan to exist before a current compiler consumer can own the selected
+guest facts. ARCH.3 recommends **Alternative D**: integrate the guest
+representation already proposed by HOST.1 with compiler admission and recovery,
+after that seam is accepted and available. Do not introduce a sibling ARCH
+profile. [First production representation and ARCH.4](#9-first-production-representation-and-arch4)
 
 Preserve explicit architecture specializations in the frontend and call adapters.
 The common memory core receives enforcement data; it does not learn x86 opcodes,
@@ -173,10 +191,19 @@ hardcoded. The merged [HOST.0 target model](research/host-portability/target-con
 and the inspected [pending HOST.1 specification](https://github.com/RecastIR/forge/blob/8a13178853461d0887545ce5f9f8ee7a12ec4118/docs/host-architecture.md)
 are integration inputs, with their original status preserved. [ARCH2-D07]
 
-Where pending HOST.1 names `GuestInterpretation`, reconcile it as a narrow view
-of the same selected guest facts. Do not retain an independent guest selector
-alongside the proposed profile. Its pending type name is not adopted by this
-package.
+ARCH.3 resolves HOST.1's proposed **GuestInterpretation** as the narrow current
+guest-selection representation. The compiler's **guest admission operation**
+validates it against the observed image; HOST owns only native selection and
+compatibility. A requested/default tuple is not an admitted value. The native-only
+resolver must expose no image-admitted guest selection. A compiler-owned,
+immutable validated view of the same tuple reaches recovery without owning or
+borrowing a native TargetMachine. The broader GuestExecutionProfile stays
+conceptual; the eventual RTP plan can own/project this same selection.
+
+This is a proposed integration of the inspected HOST.1 seam, not an assertion
+that it exists on main. Its acceptance/merge gate and fallback are specified in
+[ARCH.4](#9-first-production-representation-and-arch4). The following diagram
+describes the **eventual RTP composition**, not prerequisites for ARCH.4.
 
 ```mermaid
 flowchart TD
@@ -198,52 +225,98 @@ qualification ledgers or a selectable platform-profile key.
 
 ### Authority and derived representations
 
-| Representation | Authority | Derived consumers and validity |
-| --- | --- | --- |
-| Observed image facts | Captured input and executable parser | Analysis/recovery may borrow the snapshot. Selections and inferences are separate facts; they do not rewrite the observations. |
-| Machine/ABI/platform definitions | Existing ISA frontend, ABI catalogue/layout definitions and platform compatibility owner | Profile selection references their semantic contracts. A repeated width constant is a projection that must be derived or validated, not another policy. |
-| Selected guest composition | Guest semantic member of the proposed RTP resolved compilation plan | Frontend, ABI adaptation, platform loading and compatibility validation consume immutable views. `CompilationProfile` in current code is telemetry and must not be repurposed. |
-| Selected host execution target | HOST resolution | LLVM module layout, native code generation, linking and runtime native contract derive from the same result. Build-host properties do not fill unknown target properties. |
-| Provider targets and state-domain assignment | RTP plan | Lowering and artifact construction consume the resolved bindings. The runtime realizes them without selecting again. |
-| Memory enforcement data | MEM's existing accepted policy boundary | Process composition supplies checked geometry/limits when a consumer exists; core enforces them mechanically. No architecture-profile lookup inside memory. |
-| Artifact execution description | Existing versioned descriptor contract, extended only by its owning task | Runtime validates the supported schema and explicit required contracts before publishing an occurrence. Legacy versions retain their current x64 meaning. |
-| Live process/thread state | Existing core, platform and provider owners | Mapping state, register values, TLS values, last error and resource state remain mutable under their owning contracts. They are not mutable profile configuration. |
+The following ARCH.3 model distinguishes eleven categories. “Persist” describes
+an existing or owner-triggered requirement, not a new artifact schema. The
+[source/consumer inventory](research/guest-composition-inventory.md) pins the
+implementations and pending contracts behind each row.
 
-A derived view must be owned/copied or borrowed only while its immutable owner is
-alive. No module retains pointers into a destroyed plan, parsed image or LLVM
-context. A detached product needs the exact interpretation inputs it actually
-uses, and BUILD governs their ownership. [ARCH2-D08, D13;
-RTP plan](runtime-provider-architecture.md#resolved-compilation-plan)
+| Category | Owner, origin and selection | Validation | Immutability, lifetime and persistence | Consumers |
+| --- | --- | --- | --- | --- |
+| Observed executable facts | InputFile/ParsedImage own captured bytes; ImageParser derives COFF machine, PE variant and metadata from that snapshot. | Parser checks structure/ranges and current supported format. An override never rewrites an observation. | Snapshot immutable until its last borrower retires. Original bytes and owner evidence are retained where their existing contract requires; no ARCH manifest. | Analysis, recovery, loading, publication source protection. |
+| Explicit requests | Caller/CLI owns LiftRequest and, if HOST.1 lands, TargetRequest; defaults have explicit current-target provenance. Entry contract and guest base are independent choices. | Owning compiler boundary validates supported combinations and consistency with observations. Requests are constraints, not evidence. | Caller may edit before selection; selected values must be detached from later request mutation. No new CLI field or persisted request is required. | Guest/native admission and compilation orchestration. |
+| Inferred guest requirements | Recovery, ABI/catalogue and future RTP discovery derive calls, effects, state and provider requirements from source evidence. | Requirement owner validates origin, completeness and compatibility; absence of evidence is not a default signature or supported feature. | Provisional until required closure/convergence; dependencies are invalidated when their inputs change. Existing readiness/evidence records retain provenance. | Binding, proofs, qualification applicability, code generation and future BUILD summaries. |
+| Machine and execution mode | Compiler guest admission selects the one bounded pair using observed AMD64 PE32+ facts and current implementation constraints. CPU defines its meaning. | Reject contradictory machine/mode before decoding; per-instruction operand/address forms remain CPU-owned. | Fixed per interpretation attempt. Recovery owns/copies its narrow validated view; no runtime profile field in ARCH.4. | Decoder, recovered group, shared operand model, proof transfer and lowering. |
+| Platform and ABI requirements | Windows compatibility and win64 catalogue/layout contracts define the current supported environment; future RTP PlatformProfile owns platform semantics. PE metadata alone does not prove every ABI. | Guest admission checks the family; each typed service/callback edge checks its precise convention, layout, signature and effects. | Current specialization remains fixed. Future selected variants are immutable plan inputs; serialization only with an actual owning artifact consumer. | Loader, stack/call adapters, provider compatibility, guest-visible structures and IO contracts. |
+| Guest feature policy | CPU owns instruction restrictions, architectural effects and qualification; platform owns constraints on OS-enabled state. Current bounded policy is implicit in admitted implementations. | Decoder recognition and native feature availability do not authorize instructions or guest advertisement. CPU-D9 and applicable evidence remain separate. | Fixed for an attempt; no new feature enum, CPUID policy or serialized feature catalogue. Owner evidence retains actual form/configuration applicability. | Instruction admission, future exposure, proofs, CPU qualification. |
+| Resolved provider requirements | Current import binding uses the existing supplied service catalogue; future RTP owns closure, selection provenance, occurrences and state-domain assignment. | Each binding must meet guest ABI, platform, memory and execution obligations; unknown or incompatible dependencies reject. | Catalogue borrows retain their existing lifetime. Future resolved bindings freeze before dependent emission; runtime instantiates without selecting again. | Lowering, artifact requirements and runtime composition. |
+| Resolved native execution target | HOST owns native ISA/ABI/layout, CPU/features, object/link format and deployment/runtime compatibility. BuildEnvironment observes build facilities separately. | One native resolver checks supported target and actual facilities before the first native-sensitive consumer; deployment-only requirements are checked before entry. | Immutable native result; main is still specialized, HOST.1 is pending. HOST/BUILD own any native identity and serialization. | Native IR layout, ABI validation, backend, linking and startup. |
+| Compilation configuration | Compiler orchestration combines snapshot, selected guest/base/entry, stable analysis/bindings, native result and compile options; future BUILD owns unit/product identity. | Freeze after required closure with actual instruction-admission configuration and evidence-relevant inputs fixed. Existing qualification owners assess applicability; the compiler gains no research-ledger query. BUILD validates assembly/reuse compatibility. | Immutable for emitted products. BUILD owns canonical identity, dependency/invalidation records and any serialization. CompilationProfile remains telemetry. | IR generation, native backend, publication and future reuse. |
+| Artifact execution requirements | Compiler/artifact owner encodes the existing versioned descriptor and runtime contract; requirements derive from the above configuration. | Current runtime checks supported version, nonnull entry, tables/extents and mappings before occurrence publication. Entry/table provenance from the same translation remains a trusted caller invariant, not something these checks prove. Future native/capability requirements need their owning validation contract. | Current descriptor versions retain implicit x64 meaning. MEM/RTP/HOST/BUILD add fields only with their versioned consumer; ARCH.4 adds none. | Managed registration, startup and execution admission. |
+| Live process/execution state | Core, EXEC, platform and provider owners create process/thread/invocation/occurrence identities, stacks, mappings and mutable resource state. | Their live admission, ownership and retirement checks remain authoritative on each operation. | Mutable under owning rules; configuration compatibility is not a live capability. Live IDs/native pointers never enter compilation cache identity. | Guest execution, memory operations, services, cancellation/completion and teardown. |
+
+**No duplicate selectors.** HOST's guest request, the validated compiler value,
+recovery's decoder settings and the eventual RTP projection refer to one semantic
+selection. A request-to-validated-state transition is legitimate; independently
+editable selected tuples are not. The shared service catalogue remains the sole
+native signature authority. BUILD's interpretation identity is broader than the
+narrow guest tuple because it also binds content, parser/loader assumptions and
+semantic dependencies. PublicationIdentity in pending BUILD.1a protects physical
+input identity; it is not another semantic identity.
+
+Machine-specific register masks, operand widths, ABI offsets and return geometry
+remain implementation constants. Current GuestMemory stack aliases derive the
+FORGE_RT contract. Core placement limits, Win32 API limits and non-wrapping
+descriptor extent validity answer different questions; merging them would change
+admission. A native target's data layout cannot supply guest pointer widths.
+
+Views may borrow only within an immutable owner's lifetime. A recovery group
+continues to borrow its source image and catalogue while owning decoder/CFG
+storage. A produced LLVM module remains independent of those owners. Pending
+BUILD.1a's detached backend must receive only owned serialized IR/configuration,
+without preserving a source-image, group, native-target or LLVMContext borrow.
+[ARCH3-D01–D03, D06–D09](research/guest-composition-decisions.md#arch3-decision-map)
 
 ### What freezes, and when
 
-- **Request construction:** paths, user selections, entry contract and build-target
-  request may change. Observations stay separately identified and input snapshots
-  are immutable after capture.
-- **Resolution:** loader/ABI/provider/host constraints may discover additional
-  requirements. Resolve to one finite, deterministic admitted composition before
-  emission. A conflicting or ambiguous dependency produces a diagnostic, not a
-  silently altered earlier selection.
-- **Compilation freeze:** machine/mode, semantic platform profile, ABI variants,
-  feature policy, entry contract, image occurrence bases, resolved provider
-  choices and host target are fixed before affected proofs or IR are emitted.
-  If a discovered requirement changes an interpretation input, discard dependent
-  results and resolve a new plan; do not patch the old plan in place.
-- **Process registration freeze:** runtime instantiates the artifact's resolved
-  execution parameters and separately supplied allowed process inputs. It can
-  choose values explicitly left dynamic by an accepted contract, such as future
-  stack placement, but must validate them against the compiled requirements.
-  Publication freezes the process's semantic configuration for that occurrence.
-- **Execution:** thread/register/flag values, permitted TLS contents, mappings,
-  heap contents, resource state and error cells can change. A future per-thread
-  floating-point control value is machine state; its permitted capability set is
-  profile policy. A call-site convention may differ within the admitted ABI set.
-  Switching the process ISA/mode, ABI data model, platform semantics or advertised
-  feature contract is a new configuration, not an in-place thread operation.
+There are **two compiler freeze points**. Interpretation must be settled before
+decoding under it. The complete compilation configuration can settle later,
+after recovery and provider analysis discover the required dependencies.
+Neither requires a new pipeline framework.
 
-Different entry contracts may have different owners and lifetimes. Existing
-function-level modes keep their documented limitations; this process-freeze model
-does not extend managed guarantees to them. [MEM execution modes](guest-memory-architecture.md#execution-modes-in-scope)
+| Phase | Required predecessor and authoritative action | Product and allowed later work |
+| --- | --- | --- |
+| F0 — capture and observe | Open one input, preserve immutable snapshot/physical identity, parse under existing strict AMD64/PE32+ admission. Separate requests from observed facts. | Source observations. Current range/unwind analysis already uses that fixed parser contract; ARCH.4 does not generalize parsing. |
+| F1 — freeze guest interpretation | Compiler guest admission validates the requested/default bounded tuple against that same image before constructing the decoder. Validate platform/ABI-family compatibility; keep EntryMode/LiftOutput independent. | Immutable validated selection, with no native-only or default-request path masquerading as admission. All subsequently affected guest analysis uses it. |
+| F2 — discover and converge | Recover source under F1. Discover imports, callbacks, callee roots, effects and memory/execution requirements. Validate each required ABI edge; apply current recovery/proof convergence. | Provisional graphs/proofs and requirements with dependencies. Compatible discoveries may extend/recompute analysis; they cannot mutate F1. |
+| F3 — resolve remaining requirements | Current catalogue resolution, or future RTP closure, resolves all requirements needed by the selected output. HOST resolves one native result before native-layout-sensitive work. | Validated bindings, native configuration and execution requirements. HOST.1 currently resolves before recovery; preserving that earlier order is valid. No requirement is presumed closed merely because parsing finished. |
+| F4 — freeze compilation configuration | Required closure/convergence and the actual instruction-admission configuration are known; entry, guest base/planned placement, bindings, semantic options, native target and backend configuration agree. Freeze the inputs relevant to existing evidence assessment. | Immutable inputs for IR/artifacts. CPU-D9 and qualification applicability remain with existing development/qualification owners. No new per-input compiler ledger query or profile-wide qualification gate is introduced. |
+| F5 — emit, assemble and publish | Generate and verify IR only from the frozen inputs. BUILD/HOST validate native and product compatibility; publication retains existing input/destination protection and atomic replacement. | Complete output or classified failure preserving previous destination; no publication of a provisional configuration. |
+| F6 — register | Runtime validates the artifact's supported encoded requirements and separately permitted process inputs, then stages mappings/resources before publishing the occurrence. Current entry/table pairing still relies on trusted same-translation provenance; future native-capability checks belong to their versioned owner. | Frozen semantic requirements for that occurrence plus live owners. Future runtime-chosen stack placement must satisfy MEM's compiled requirements. |
+| F7 — admit and retire execution | EXEC/MEM/platform validate current invocation, memory, callbacks, terminal propagation and cleanup. | Live state may change under its owners; no provider reselection, profile mutation, implicit resumption or concurrency permission. |
+
+Native resolution and requirements discovery have a **dependency order**, not a
+mandatory new total ordering. Host-independent recovery may run before final
+native selection; native layout-sensitive analysis may not. At the inspected
+HOST.1 seam, native resolution already happens before recovery, and ARCH.4
+preserves that order for compilation. Guest-only admission/recovery remains usable
+without allocating a native target machine.
+
+A discovered dependency can either be compatible with frozen interpretation,
+contradict it, or remain unresolved. Compatible requirements join a finite worklist;
+affected proofs/bindings are recomputed until the owner establishes closure.
+Contradiction or unresolved required compatibility rejects. There is no automatic
+“try another ISA/ABI until the input works” loop. An explicit new interpretation
+starts a new attempt from immutable observations, discarding the products below.
+The current fixed target needs no new resolver iteration infrastructure.
+
+| Changed input or newly discovered contradiction | Products discarded/recomputed before further use | What may survive |
+| --- | --- | --- |
+| Machine/mode, data model, guest ABI or guest semantic/feature contract | Dependent decoding, CFGs, register/operand interpretations, call/address/flag proofs, summaries, bindings, qualification applicability, IR and native products. Interpretation-sensitive parse/analysis also restarts if its contract changes. | Original immutable bytes, physical input identity and observations proved independent of the changed interpretation. |
+| New roots/callers/provider edge under unchanged F1 | Affected graph membership and transitive call/effect/address/flag proofs, service/resource requirements, summaries and qualification applicability; regenerate dependent IR. | Independent observed/decode facts only where the current owner establishes applicability; ARCH.4 introduces no reuse mechanism. |
+| Guest base, planned image topology or loader/binding assumption | Address/relocation/binding and transitive semantic proofs, emitted IR/artifacts and BUILD identities that depend on them. | Snapshot; guest-machine facts whose independence is established. Live occurrence IDs never substitute for planned placement. |
+| Native target/layout/features/runtime or optimization contract | HOST resolution and every affected native-layout-sensitive proof, ABI type, IR, object, link product and applicable execution evidence. Retagging populated IR is invalid. | Only separately established host-independent source/recovery products; current IR is target-sensitive. |
+| Transformed bytes or PATCH interpretation | Ordinary parsing/admission and conservative full downstream regeneration for the initial PATCH profile; original and modified evidence remain distinct. | Immutable original source and transformation provenance; no automatic transfer of original qualification. |
+| Runtime-supplied values permitted by the artifact | Runtime validates them against frozen requirements and stages or rolls back its own live state. | Compiled artifacts remain usable only within their stated requirements; a runtime failure cannot retroactively authorize compilation. |
+
+The invalidation rules preserve CPU's actual evidence associations and owner
+configuration contracts. Reassessment of affected qualification claims belongs
+to the existing development and evidence workflows; it is not a new compiler
+pass or a requirement that every existing instruction debt be closed before
+ordinary compilation. These rules introduce no ARCH digest, cache key or
+artifact protocol. Existing function entries retain their own storage and
+lifetime rules; F6 is not imposed on an un-managed function just because its
+machine interpretation matches a managed executable.
+[ARCH3-D04–D05](research/guest-composition-decisions.md#arch3-decision-map)
 
 ## 3. Component ownership matrix
 
@@ -498,23 +571,178 @@ D-P1–D-P7, runtime ownership or CPU-D9. Existing limitations and pending owner
 contracts are recorded as expansion gates. Ordinary work within the current
 configuration continues under its own accepted contracts.
 
-## 9. Staged implementation and ARCH.3
+## 9. First production representation and ARCH.4
 
-| Stage | Concrete scope and owner | Acceptance gate |
-| --- | --- | --- |
-| ARCH.2 acceptance | Review ARCH2-D01–D18, especially the RTP plan relationship, per-boundary ABI and HOST/BUILD authority | Explicit architectural acceptance; publication alone changes no accepted contract. |
-| **ARCH.3: current-profile composition and admission** | Reconcile final merged HOST contracts; identify the smallest immutable current guest-description value needed by compiler admission and its HOST request. Preserve current entry modes and catalogue. Centralize only duplicated interpretation facts with real consumers. | Current Windows x64 behavior/diagnostics preserved; conflicting machine/mode/ABI/format/host requests rejected before output mutation; no public registry, second profile, artifact change or provider-interface redesign without a separate consumer. |
-| Owner integration as consumers arrive | MEM.3 consumes stack geometry under D-P1/D-P3; RTP's first concrete composition consumes interpretation requirements; BUILD incorporates authoritative semantic/native identity | Each task retains its existing gates and versioned-interface ownership. ARCH.3 is not a prerequisite for unrelated MEM/CPU progress. |
-| Second guest admission research | Select a precise Windows x86 mode/platform/ABI envelope; qualify decoding, address edge behavior, calling/TLS/unwind/data layouts and provider adapters; design explicit artifact identity | All required component implementations, CPU-D9 evidence and versioned registration rejection controls before support is advertised. |
-| Host expansion | Follow HOST's accepted sequencing and qualify native ABI/layout/startup/resource contracts for that target | Existing guest semantics preserved with native reference evidence. The Linux scenarios do not change HOST priority. |
-| Later broader composition | Additional platform/format, per-thread mode transitions or dynamic provider choices only with dedicated requirements | New research and explicit admission/ownership contracts; no obligation created by this package. |
+### Alternatives and recommendation
 
-ARCH.3 should be a narrow implementation task once its relevant owner decisions are
-accepted. Its first useful result is one traceable current composition consumed by
-existing admission/target selection and diagnostics. It should not introduce every
-conceptual row above as an object, nor move runtime policy into a generic manager.
-If HOST.1 remains unsettled, ARCH.3 can first prepare the exact guest-to-HOST
-reconciliation; it must not ship a competing target resolver.
+ARCH.3 recommends **D — integration through HOST.1's existing candidate
+configuration representation**, with a compiler-owned guest-only admission
+boundary. The first value is a validated, immutable view of its current
+GuestInterpretation tuple. It is not the complete conceptual GuestExecutionProfile.
+This choice requires acceptance and availability of that specific HOST seam;
+pending code is not treated as production on main.
+
+| Alternative | Current consumers and correctness | Authority, lifetime and dependency direction | Cost, extensibility, testing and impact | Disposition |
+| --- | --- | --- | --- | --- |
+| A — keep compiled-in specialization; improve validation/provenance only | Current main already admits one AMD64 PE32+ configuration. Valid for current scope, but leaves HOST's selected guest value disconnected from recovery if HOST.1 lands. | No new owner/lifetime; existing components retain their constants. | Lowest immediate cost; existing tests apply. It cannot demonstrate one passed selection across the new HOST/recovery seam. | Safe fallback while the seam is unsettled; not the preferred integration after it exists. |
+| B — independent minimal immutable ARCH descriptor | Could serve admission/recovery, but duplicates the already-proposed HOST tuple unless that owner deliberately replaces its representation. | Requires reconciling two similar types or a new owner; otherwise source of truth and lifetime diverge. | Small in isolation, unnecessary migration/parallel-work cost now. Future extensibility does not justify a sibling selector. | Reject as a separate implementation. A bounded validated state of the existing tuple is part of D, not a second descriptor. |
+| C — complete guest execution profile | No current consumer needs all platform/provider/feature/state dimensions as a production object. | Would require unfinished RTP/platform/feature and artifact contracts, with premature lifetime/serialization policy. | Largest integration and test surface; blocks unrelated tracks without solving more of the current decoder handoff. | Defer until named consumers require each field. |
+| D — integrate existing configuration owner | HOST.1 already validates a guest request before compilation. Recovery is the missing current consumer; native-only resolution exposes a provenance ambiguity. | Compiler guest admission owns the selected value. HOST retains one native resolver. Immutable owned/copyable guest state can outlive the native result without depending on its TargetMachine. | Small current-target change; targeted negative/lifetime/entry tests. Future RTP may own/project the same value; future CPU/ABI extensions remain explicit. | **Recommended**, subject to the dependency gate below. |
+
+The exact production problem is **configuration provenance across an existing
+boundary**, not a demonstrated current-main miscompilation. Both current decoder
+and pending HOST admission choose x64 today. Independent selection becomes an
+integration liability as explicit constraints acquire consumers.
+[Inspected producer and decoder](research/guest-composition-inventory.md)
+· [ARCH3-D01–D03](research/guest-composition-decisions.md#arch3-decision-map)
+
+### ARCH.4 objective and prerequisite
+
+**ARCH.4 — Bind current guest admission to recovery.** On an accepted integrated
+HOST baseline, make every compiler recovery path consume the same image-validated,
+immutable guest interpretation, while preserving current supported/rejected
+behavior, output and runtime contracts.
+
+Before implementation:
+
+1. Accept ARCH3-D01–D12, or explicitly approve the applicable narrower decision
+   scope. No new decision in this report is silently adopted by writing it.
+2. Require the final HOST.1 guest request/admission and native resolver seam to be
+   accepted and merged, and re-inspect its actual revision. Rebase the handoff on
+   its final API; do not copy pending HOST files into an ARCH branch.
+3. Reconcile any concurrent BUILD.1a lifetime changes at their final accepted
+   revision. This is an integration constraint if they land, not a requirement to
+   implement BUILD's proposed units or wait for every BUILD research task.
+
+**If HOST.1 is not settled, defer ARCH.4's production changes and retain A.** A
+smaller independent production change is not justified by this evidence: the
+only missing concrete handoff is precisely the pending seam. This deferral does
+not block MEM, CPU, EXEC or other current-target work. It does not require the
+whole HOST roadmap, complete RTP plan, MEM.3, IO.2b, CONC or REC implementation.
+
+### Selected representation and ownership
+
+Use one **factory-restricted admitted value/view of GuestInterpretation**,
+constructed only by the compiler's guest-only validation operation from a
+ParsedImage and the existing guest request. It owns the small selected tuple,
+has no public default construction as “admitted”, and exposes no mutable selected
+fields. The request remains a request. The implementation may choose the C++
+type name, but must preserve this request/validated-state distinction and one
+semantic tuple definition.
+
+The composed guest-plus-native resolution path obtains this admitted value.
+The native-only result has **no admitted guest value**; represent that absence
+explicitly rather than returning a default tuple as though it were validated.
+Calling native resolution, observing a build host or possessing a default
+GuestInterpretation must not authorize recovery. The guest-only validation
+operation must not instantiate or retain a native TargetMachine.
+
+Bind the selected value to the same parsed image/validated entry used for
+recovery. If a public/compiler API can accept a value validated against another
+input, it must validate compatibility at that boundary or make that misuse
+unrepresentable. No new content hash is needed: existing image/entry ownership
+and observed facts establish the current relation.
+
+RecoveredFunctionGroup owns a copy of the small immutable selection, or a
+borrow whose owner is demonstrably longer-lived than the group. Prefer a value
+copy so the decoder is independent of a temporary target result. Decoder
+construction derives its **unchanged** x86_64-pc-windows-msvc, generic and empty
+feature settings from the single bounded selection. The x86 frontend owns this
+mapping; native CPU/features are never an input. A bounded match/rejection is
+sufficient; do not add a registry or general backend interface.
+
+Recovery, proof transfer and lowering continue to share the recovered group,
+decoded Step/InstructionOperands and existing x86 semantics. Do not add separately
+editable machine/mode/feature arguments to every analysis pass. Preserve the
+group's image/catalogue borrows. Destroy CFG steps and call indices before the
+decoder's MC objects that they borrow; keep image/catalogue storage alive through
+group use. Generated modules and any detached native backend cannot retain those
+borrows.
+
+The selected tuple's current addressBits means the admitted default architectural
+addressing contract. It is not pointer width for every field, canonical-address
+validity, a MEM envelope, native pointer width or an instruction address-size
+override. Keep those distinctions in owner code; do not use it as a global mask.
+The COFF machine tag remains a format observation for the current PE-only seam,
+not a universal ISA enumeration promised for future formats.
+
+### Initial consumers and file boundaries
+
+| Component / expected files after HOST.1 lands | Required change and invariant |
+| --- | --- |
+| compiler/src/target/configuration.h and .cpp | Reuse the existing request. Expose guest-only validation and factory-restricted admitted state; represent its absence on native-only resolution. Preserve the sole native resolver and HOST diagnostics/layout contract. Keep helpers in this component; a small header extraction is justified only by an actual include/dependency need. |
+| compiler/src/lift/recovery.h and .cpp | Connect ValidatedEntry/group construction to the admitted selection and derive decoder settings there. Every constructor/convenience path either receives the validated value or calls the same guest admission operation. No silent default bypass. Source-only recovery must remain usable without native resolution. |
+| compiler/src/lift/lift.cpp; lift.h only if a documented internal interface requires it | Both generateIR overloads and generateExecutableIR use the shared admission result before recovery. Preserve runtime/checkedMemory/output checks, readiness/error context and entry semantics. No new user-facing options. |
+| Existing group/operand/proof/lowering owners | Consume group interpretation by construction; no new selector or register/semantic refactor. Existing forms, modular arithmetic, flags, memory effects and call contracts are unchanged. |
+| tests/unit/target.cpp in HOST.1; existing recovery/lift and integration suites | Add the focused provenance, contradictory-request, lifetime and entry-mode checks below. Update owning component docs in the same implementation PR. |
+| Publication / detached backend if BUILD.1a lands | Preserve existing owned handoff and input/destination protections. Copy only any guest facts a real backend consumer needs; do not add persistence simply to keep the descriptor alive. |
+| Runtime, service catalogue, artifact schema, MEM core | No changes for ARCH.4. Preserve existing registration versions, native C ABI and both runtime archives. |
+
+Final filenames must be checked against the accepted HOST/BUILD revisions.
+These boundaries are an implementation specification, not permission to import
+a pending owner patch or to restructure its whole component.
+
+### Validation and preserved behavior
+
+Reject inconsistent observed machine/PE variant or unsupported requested
+machine/mode/platform/data-model/ABI/admission at the earliest existing owning
+boundary, before recovery or IR consumes the selection. Preserve the parser's
+current malformed/unsupported distinctions and existing diagnostic precedence.
+After HOST.1 lands, reuse its guest-configuration failure categories and owned
+context; add no public diagnostic code merely for an internal descriptor.
+
+Do not change allowed EntryMode/LiftOutput combinations. RegisterState remains
+signatureless; WindowsX64I64Pair retains its typed function contract; checked
+function entry retains its own optional registration; PeEntry still uses
+generateExecutableIR and managed startup validation. A current x64 tuple does
+not imply process services, checked memory, full machine state, PE lifecycle
+completion, resumption or concurrency.
+
+Preserve legacy artifact versions and their current x64 interpretation, all
+registration rollback, runtime failure and terminal-result behavior. In
+particular, pending CI.4c's PE-entry return-width/lifecycle proposals are separate
+owner work; ARCH.4 must not narrow all RETURNED values or change host exit policy.
+
+No instruction form, ABI adapter, provider, guest feature or native target is
+added. If implementation accidentally requires a semantic change, stop and split
+it into its owner task with CPU-D9 and relevant qualification. Current G9/G10,
+IO binding A/B, retained completion and CONC admission gates remain open where
+their owners say so.
+
+### Required tests and native qualification
+
+These tests verify externally relevant invariants, not merely that a field was
+copied. Reuse existing suites/fixtures and avoid a second differential framework.
+
+| Evidence | Required observation |
+| --- | --- |
+| Guest admission unit/contract tests | Default and explicit current tuple agree. Contradictory machine, mode, ABI/data-model, platform and supported-format facts reject with current classifications/context. Raw/default requests and native-only resolution cannot produce admitted recovery input. |
+| Recovery-only integration | Existing direct recovery constructor and ValidatedEntry route use the same admission path without allocating a native target. Representative decoded instructions, CFGs/call edges and negative fixtures retain their behavior. |
+| Selection lifetime | Mutating or destroying a caller's request/native result after selection does not alter recovery. Image/catalogue/MC borrows keep existing valid lifetimes; returned IR survives source/group destruction under existing module/LLVMContext rules. |
+| Entry preservation | Exercise RegisterState, typed integer-pair, checked function, process artifact and PE-entry paths, including their existing unsupported combinations and readiness failures. Managed service restrictions do not leak into legacy modes. |
+| Native independence | Native-only resolution supplies no guest admission; native configuration cannot alter the guest decoder or feature admission. The current supported native tuple and existing unsupported target cases suffice; do not implement another host to test this. |
+| Service and publication integration | Existing service ABI fixtures retain argument/result widths and checked-memory effects. Rejected interpretation preserves input, prior destination and temporary-file cleanup. BUILD.1a lifetime tests remain applicable if landed. |
+| Semantic preservation | Existing representative differential cases compare ordinary and optimized output with their independent reference, including register/flags, calls/stack and managed terminal behavior. No new form claim or changed observation contract is inferred from descriptor plumbing. |
+| Native and quality gates | Run repository format-check, lint and focused tests; then required macOS ARM64 Debug/Release differential/integration and relevant sanitizer lanes at the actual implementation head. Any skipped/pending reference or native lane remains explicitly unqualified. |
+
+ARCH.3 only inspects test sources and architectural paths; it does not claim these
+ARCH.4 tests have run. ARCH.4 changes a production decoder-construction path even
+if settings are unchanged, so portable type/link checks alone cannot establish
+native preservation. Use the existing runner allocation and qualification policy;
+no dedicated new platform matrix or CI schedule is part of this task.
+
+### Completion and non-goals
+
+Complete ARCH.4 in a dedicated reviewable PR with exact baseline/dependency
+revisions, changed consumer paths, negative/preservation results and retained
+native qualification. Leave merge to the requested review process.
+
+Do not implement x86/PE32, another OS/host, mixed modes, feature advertisement,
+universal state, complete RTP/provider selection, runtime profile lookup, memory
+policy migration, artifact/schema/C ABI changes, independent ARCH identity/cache
+protocol, general patching/recombination, or unrelated constant cleanup.
+[Implementation dependency matrix](research/guest-composition-integration.md)
+· [ARCH3-D12](research/guest-composition-decisions.md#arch3-d12--scope-arch4-and-its-acceptance-gate)
 
 ## 10. Open questions and required evidence
 
@@ -525,7 +753,7 @@ reconciliation; it must not ship a competing target resolver.
 | TLS, exceptions and system-call entry | Separate metadata parsing, platform lifecycle/delivery, machine access/entry effects and unwind ABI qualification. | Relevant feature only; current rejections remain. |
 | Guest CPU feature advertisement | CPU-defined virtual feature policy and dependencies on OS-enabled state, query instructions/services, admitted instruction forms and runtime state transitions; no host passthrough. | Before any feature-advertisement promise. |
 | Semantic compatibility version granularity | BUILD/RTP/CPU/HOST choose the smallest concrete contract/version fields and canonical comparison needed by the first reusable product or second profile; preserve current descriptors. | Cross-configuration reuse/admission, not this design PR. |
-| Pending HOST.1 and BUILD.1a contracts | Rebase interpretation of owner contracts on their eventual accepted revisions; verify exact projection and lifetime handoff rather than copying pending types. | ARCH.3 integration touching those boundaries. |
+| Pending HOST.1 and BUILD.1a contracts | ARCH.3 specifies the guest-only validated handoff and detached lifetime constraints. Re-inspect their eventual accepted revisions before code, without copying pending types. | ARCH.4 requires the HOST guest seam; BUILD lifetime changes constrain integration if landed. |
 | Retained service memory and concurrency | Apply MEM/EXEC/CONC qualification and IO's A/B memory-authority gates to each blocking, retained or concurrent service profile. | Capability expansion; profile naming supplies no lifetime guarantee. |
 | Additional platform/format | A real input and separate loader/ABI/service investigation. Linux/ELF separation here supplies no implementation specification. | Future dedicated track. |
 
@@ -534,7 +762,7 @@ owners and blocking status are recorded in the integration and decision ledgers.
 
 ## 11. Validation and memory/resource safety
 
-This package is validated by source inspection, explicit ownership/rejection
+ARCH.2 and ARCH.3 use source inspection, explicit ownership/rejection
 walkthroughs, documentation-link and decision-coverage checks, and independent
 review. The inventory records the pinned inputs. Validation of links or decision
 coverage is not experimental confirmation of a new architecture or target.
@@ -548,7 +776,7 @@ configuration views may not outlive their owners, and static compatibility may
 not substitute for live memory authority. No new native allocation, borrow,
 callback, cleanup path or sanitizer workload was introduced.
 
-### Checks performed for this package
+### Historical ARCH.2 validation
 
 | Check | Result and boundary |
 | --- | --- |
@@ -565,3 +793,11 @@ callback, cleanup path or sanitizer workload was introduced.
 The counts above describe the reviewed documentation, not a production capability
 matrix. Hosted CI results, if available, belong to the exact published PR head;
 this package does not reuse another branch's success as evidence.
+
+### ARCH.3 validation record
+
+ARCH.3's exact current checks and limitations are recorded in the
+[reconciliation decision ledger](research/guest-composition-decisions.md#arch3-validation-and-limitations).
+The preceding ARCH.2 counts and environment outcomes remain historical and are
+not relabelled as new checks. This task changes only architecture documentation
+and does not execute or qualify a new configuration.

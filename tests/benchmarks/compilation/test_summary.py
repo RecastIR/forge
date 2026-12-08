@@ -461,7 +461,8 @@ class CaptureVerifierTests(unittest.TestCase):
                        "GIT_AUTHOR_NAME": "Forge", "GIT_AUTHOR_EMAIL": "forge@example.invalid",
                        "GIT_COMMITTER_NAME": "Forge", "GIT_COMMITTER_EMAIL": "forge@example.invalid"}
         return subprocess.run(["git", "-C", str(self.repository), *args], env=environment,
-                              capture_output=True, check=True, text=True).stdout.strip()
+                              capture_output=True, check=True, text=True,
+                              timeout=contracts.GIT_TIMEOUT_SECONDS).stdout.strip()
 
     def commit(self, files, message):
         for name, text in files.items():
@@ -494,13 +495,15 @@ class CaptureVerifierTests(unittest.TestCase):
         self.assertTrue(result["measurement_outcomes"]["native_environment"])
 
     def test_new_capture_summary_binds_its_workflow_from_history(self):
-        with mock.patch.object(summarize, "History", return_value=verify.History(self.repository)):
+        with mock.patch.object(summarize, "History", return_value=verify.History(
+                self.repository, timeout=contracts.GIT_TIMEOUT_SECONDS)):
             result = summarize.summarize(self.directory)
         self.assertTrue(result["validation"]["passed"], result["validation"]["errors"])
         changed = self.commit({self.workflow: "name: unqualified calibration configuration\n"}, "unknown workflow")
         self.manifest["measurement_revision"] = changed
         write_json(self.directory / "manifest.json", self.manifest)
-        with mock.patch.object(summarize, "History", return_value=verify.History(self.repository)):
+        with mock.patch.object(summarize, "History", return_value=verify.History(
+                self.repository, timeout=contracts.GIT_TIMEOUT_SECONDS)):
             result = summarize.summarize(self.directory)
         self.assertFalse(result["validation"]["passed"])
         self.assertTrue(any("workflow contract" in item["error"] for item in result["validation"]["errors"]))
@@ -642,6 +645,7 @@ if __name__ == "__main__":
     try:
         unittest.main(module=None, argv=[sys.argv[0], "test_summary", "test_inventory", "test_observations",
                                          "test_verification", "test_ledger_evidence", "test_calibration_evidence",
+                                         "test_validation_budget", "test_profile_validation",
                                          *sys.argv[1:]])
     finally:
         faulthandler.cancel_dump_traceback_later()

@@ -76,8 +76,8 @@ class HistoricalContractTests(unittest.TestCase):
                     name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
                     for name in manifest["producer_sha256"]}
                 sources[contracts.CALIBRATION_WORKFLOW] += b"# Unknown workflow configuration\n"
-                history = mock.Mock(spec=["read"])
-                history.read.side_effect = lambda revision, path: sources[path]
+                history = mock.Mock(spec=["read_many"])
+                history.read_many.side_effect = lambda revision, paths: {path: sources[path] for path in paths}
                 expected = "historical workflow differs" if historical else "unqualified native calibration workflow"
                 with self.assertRaisesRegex(ValueError, expected):
                     contracts.resolve_contract(manifest, history, hosted_workflow=contracts.CALIBRATION_WORKFLOW)
@@ -92,14 +92,14 @@ class HistoricalContractTests(unittest.TestCase):
             name: hashlib.sha256(sources[f"{contracts.PRODUCER_DIRECTORY}/{name}"]).hexdigest()
             for name in manifest["producer_sha256"]}
 
-        def read(revision, path):
+        def read_many(revision, paths):
             self.assertEqual(revision, manifest["measurement_revision"])
-            return sources[path]
+            return {path: sources[path] for path in paths}
 
         # Exercise the contract boundary through an explicit in-memory history
         # reader. Historical object availability belongs to the separate suite.
-        history = mock.Mock(spec=["read"])
-        history.read.side_effect = read
+        history = mock.Mock(spec=["read_many"])
+        history.read_many.side_effect = read_many
         self.assertTrue(contracts.resolve_contract(manifest, history)["committed_source_contract_verified"])
         sources["compiler/src/compilation_profile.cpp"] = b"changed profile semantics"
         with self.assertRaisesRegex(ValueError, "unqualified compiler observation contract"):
