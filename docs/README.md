@@ -18,6 +18,7 @@ for Apple Silicon.
 - [Program architecture](program-architecture.md) describes pipeline stages, recovery, guest memory, and compiler interfaces.
 - [Instruction qualification](instruction-qualification.md) defines bounded instruction forms, semantic obligations, evidence-derived status and the CPU-D9 gate for new or expanded support.
 - [Runtime architecture](runtime-architecture.md) describes guest process ownership, the native C ABI, and compatibility services.
+- [Guest I/O architecture](guest-io-architecture.md) is the canonical IO.2a recommendation for resource identity, acquisition, synchronous operations, files, sockets and terminal cleanup, pending maintainer acceptance. Its [reconciliation records](research/guest-io-reconciliation/baseline-and-validation.md) preserve source identities and historical qualification; [readiness and handoffs](research/guest-io-reconciliation/readiness-and-handoffs.md) identify implementation gates without adding production support.
 - [Guest virtual memory architecture](guest-memory-architecture.md) specifies the guest address space, memory access strategies, compiler/runtime memory contracts and managed stacks. It holds the reconciled decision ledger and the staged MEM.2a implementation plan.
 - [Runtime provider architecture](runtime-provider-architecture.md) specifies how independently sourced runtime implementations compose with a translated application: identities, selection and binding contracts, state ownership, lifecycle and the first multi-image implementation boundary. It is a specification and enables no new execution.
 - [Runtime build and embedding](../runtime/README.md) shows how to build and link the runtime independently.
@@ -31,6 +32,15 @@ for Apple Silicon.
 
 These reports describe the revisions, fixtures, and environments studied. See
 the user guides above for current support.
+
+The IO.1a, IO.1b, FS.1 and NET.1 reports below remain historical investigations
+at their audited revisions. Their proposals and open gates are reconciled by
+the [canonical proposed I/O contract](guest-io-architecture.md); their native
+observations and bounded models do not establish implemented file or socket
+support. The [resource/operation dispositions](research/guest-io-reconciliation/resource-operation-dispositions.md),
+[filesystem/network dispositions](research/guest-io-reconciliation/filesystem-network-dispositions.md)
+and [consumer walkthroughs](research/guest-io-reconciliation/consumer-walkthroughs.md)
+provide the trace from source recommendations to the proposed composition.
 
 - [Binary lifting evaluation](binary-lifting-evaluation.md)
 - [Conventional MinGW startup and reference results](../tests/differential/fixtures/startup/README.md)
