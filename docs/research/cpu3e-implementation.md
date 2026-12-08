@@ -9,6 +9,13 @@ the merge of CPU.3d PR #86. The [readiness matrix](cpu3e-memory-fault-readiness.
 records the exact Git blob versions of the consumed CPU, MEM, EXEC and CONC
 contracts, their implementation states, and the unavailable observations.
 
+The frozen implementation used by the final capture is
+[`b43a7c661fe509e428a76e63d3a5f15f6c14b603`](https://github.com/RecastIR/forge/commit/b43a7c661fe509e428a76e63d3a5f15f6c14b603),
+source tree `e8a1286b5b925ad3a4c71c70ac8852a08975afd4`. The GitHub interface
+published the identical tested local tree after the local Git client lacked push
+credentials. The final experiment ran after fetching that published commit;
+later evidence/documentation commits do not modify its measured source inputs.
+
 Windows x64 to native macOS ARM64 remains the sole implementation target. This
 change adds no instruction admission, memory-access implementation, runtime
 state owner, public architectural-state API, retry, restart, or resumption. The
@@ -166,7 +173,7 @@ discarded merely because the scalar return is unchanged.
 
 | Finding | Evidence and disposition | Owner |
 | --- | --- | --- |
-| Supplemental baseline zero-count REP disagreement | Four original observations fail with ABI guard 3; O2 and all partial-fault inputs match. The issue also occurs without private observation. Original fixtures, inputs, IR, outputs, objects and disassembly remain in `initial-divergence.zip`; the final capture repeats the specimens. | CPU / LLVM investigation for the supplemental x86 path. No executed macOS production defect is established. |
+| Supplemental baseline zero-count REP disagreement | Four original observations fail with ABI guard 3; O2 and all partial-fault inputs match. The issue also occurs without private observation. `initial-divergence.zip` retains the first two public zero-count failures and their IR/objects/disassembly. The complete four-observation result, including both private-observer groups, is retained in the final `report.json` and `evidence-linux.zip`. | CPU / LLVM investigation for the supplemental x86 path. No executed macOS production defect is established. |
 | First established difference | Original baseline IR uses a frozen opaque incoming RDI. Supplemental x86 code stores it from RAX, then compares restored RDI with RAX after RAX becomes the process-result pointer. The corresponding Darwin object compares the loaded value with itself. Fixed `freeze i64 0` diagnostic copies match both variants and directions. | Preserve the original failure; a production-target conclusion requires native Darwin execution and its own first-divergence evidence. |
 | Positive crossing scalar loads unavailable | Current fully accessible crossing returns `UNSUPPORTED`; no fragment-gathering implementation or reconstructed value is claimed. | MEM.2b prerequisite. |
 | Guard growth/retry unavailable | No growth mechanism or qualified pending-event continuation is present. PUSH/LEAVE/REP phase and exactly-once obligations are retained. | MEM.3 with CPU.2 and EXEC prerequisites. |
@@ -220,21 +227,128 @@ supplemental executables and diagnostic/mutation controls. Producer archives and
 large inspection tools are identified by hash and build/link provenance rather
 than duplicated.
 
-The original initial divergence archive is retained unchanged. Final experiment
-measurements and validation outcomes are recorded alongside this report after
-freezing the implementation source. Measurements distinguish fixture generation,
-reference execution, translation, verification/O2, canonical code generation,
-supplemental compilation/linking, execution/observation, comparison and evidence
-validation. Fault observation runs synchronously inside the measured process
-execution; it is not assigned an invented isolated timing.
+The [final report](cpu3e-memory-events/report.json) and
+[complete archive](cpu3e-memory-events/evidence-linux.zip.xz) retain all fourteen
+groups. The process exits 1 because four original baseline observations fail;
+the report remains `failed` and `qualification_evidence: false`. Capture
+completeness is independent of semantic agreement. All 238 recorded subprocesses
+exited zero; the four failures are exact observation mismatches, with zero
+harness errors or skips. All 266 recorded source identities match the published
+source commit, and both before/after snapshots agree.
+
+| Family | Baseline matches | O2 matches |
+| --- | ---: | ---: |
+| Scalar faults | 7/7 | 7/7 |
+| Exact width | 8/8 | 8/8 |
+| Prior store | 10/10 | 10/10 |
+| REP progress | 4/8 | 8/8 |
+| Crossing rejection | 5/5 | 5/5 |
+| **Total** | **34/38** | **38/38** |
+
+The initial divergence archive remains byte-for-byte unchanged. The final ZIP
+contains 1,071 entries totaling 78,255,220 uncompressed bytes, including its
+375,829-byte report. All 1,070 declared payload members match their size and
+SHA256 identities and the ZIP CRC check passes. The compressed archive occupies
+17,790,167 bytes; the original divergence archive occupies 1,308,909 bytes.
+For publication, the original ZIP is enclosed in an XZ stream of 6,676,604 bytes.
+Decoding that stream reproduces the original ZIP byte for byte, including its
+SHA256 `f9489061430b08be5d9637345bc36c5324805adde63a49dfa3105dc021965797`.
+The additional lossless packaging took 5.678 seconds, separately from the
+experiment timing. The original capture and its member identities are unchanged.
+Keeping the complete fixture generation and per-owner executable copies makes
+storage substantially larger than the selected IR itself. No deduplication cache
+or broader campaign machinery is added.
+
+### Measured incremental cost
+
+These are single local Linux x64 observations on a shared host. The final
+experiment used LLVM/LLD 23.1.5 and Unicorn 2.1.4. The unchanged production core
+and runtime were freshly built with the existing standalone CMake configuration
+before the experiment; that separate build succeeded but was not assigned a new
+timing measurement. Native macOS or sanitizer throughput is not measured here.
+
+| CPU.3e phase | Seconds | Work measured |
+| --- | ---: | --- |
+| Existing inspection/lift tool linking | 10.018 | 4.577 inspection probe; 5.441 existing `lift_contract` |
+| Existing process/ABI harness compilation | 1.004 | Unchanged native test sources |
+| Fixture preparation | 3.855 | Existing full fixture generator, rather than a new minimal fixture pipeline |
+| Independent reference execution | 0.113 | Seventeen original cases plus five executed mutations |
+| Independent reference total | 0.159 | Includes PE/export inspection, formulas, identities and validation |
+| Target translation | 0.110 | Fourteen original managed modules |
+| Baseline verification / O2 | 0.265 / 0.782 | Independently recorded owner stages |
+| Unobserved O2 audit copies | 0.471 | Separate comparison of modules without the observer |
+| Canonical Darwin code generation / header inspection | 1.126 / 0.142 | Twenty-eight ARM64 objects; no execution |
+| Supplemental Linux code generation / linking | 0.699 / 4.387 | Twenty-eight separately linked variants |
+| Original execution and fault observation | 0.136 | Seventy-six ordered samples across both variants |
+| Control verification/O2 / code generation/linking / execution | 0.082 / 0.756 / 0.017 | Semantic and diagnostic copies remain separate |
+| Owner capture duration | 11.589 | Independent reference, original owner processing and synchronous receipt retention |
+| Measured experiment duration | 30.503 | Preparation, execution, controls and source-stability gathering |
+| Retained-archive extraction / raw owner validation | 0.523 / 0.236 | Fresh extraction and existing adapter replay |
+| Pure reference replay / selected exact comparisons | 0.0025 / <0.001 | No Unicorn import or new execution during replay |
+| Structural accounting / supplemental CLI projection | 0.424 / 0.818 | Existing evaluator; full reports retained |
+
+The owner duration is nested in the experiment duration; the table is not an
+additive partition. The experiment timer is sampled before final payload hashing,
+JSON serialization and ZIP compression. Fault observation runs synchronously
+inside measured process execution and has no invented isolated timing. The
+[evidence-validation record](cpu3e-memory-events/evidence-validation.json)
+retains the exact replay/CLI commands and timings.
 
 CPU.3d's retained bounded sequence workload took 4.866 seconds, excluding its
-26.631-second fresh producer build. CPU.3e additionally prepares and links the
-existing managed harness, executes twenty-eight process variants and keeps
-both target and supplemental objects. The two complete wall times are different
-workloads, not a compiler performance ratio. Exact stage-level comparison and
-retained storage sizes belong to the final machine measurements; no speculative
-cache or campaign framework is introduced.
+26.631-second fresh producer build. Its fixture preparation, translation,
+verification/O2, ARM64 generation and supplemental execution took 0.019, 0.043,
+0.169, 0.197 and 0.027 seconds respectively. CPU.3e prepares the full existing
+fixture set, links managed tools/harnesses and executes twenty-eight process
+variants. These different workloads do not establish a compiler performance
+ratio. Reference execution is small compared with tool/executable linking and
+retention. Structural output grows from CPU.3d's 2,004,568 bytes to 2,236,451 bytes;
+larger repeated-accounting and retention costs remain CPU.3f concerns.
+
+## Validation and remaining requirements
+
+The [local validation record](cpu3e-memory-events/local-validation.json) retains
+exact arguments, streams, exit codes, measured durations and source identities.
+The following Python checks passed with **374 tests and zero skips** in the final
+recorded run. The reference-replay input was extracted unchanged from the final
+owner receipt.
+
+| Command | Actual result |
+| --- | --- |
+| `python3 -B tests/differential/test_qualification.py` | 76 passed |
+| `python3 -B tests/differential/test_qualification_evidence.py` | 65 passed |
+| `python3 -B tests/differential/test_memory_qualification.py` | 47 passed |
+| `python3 -B tests/integration/test_memory_events.py` | 14 passed |
+| `python3 -B tests/integration/test_memory_event_reference.py --capture build/tmp/cpu3e-final-reference.json` | 25 passed with Unicorn 2.1.4 |
+| `python3 -B tests/differential/test_architectural_observations.py` | 5 passed |
+| `python3 -B tests/differential/test_sequence_observations.py` | 9 passed |
+| `python3 -B -m unittest discover -s docs/research/cpu3d-sequences -p test_inspect_ir.py` | 9 passed |
+| `python3 -B docs/research/guest-instruction-qualification/test_independent_reference.py` | 124 passed |
+| `make format-check` and pinned `clang-format --dry-run --Werror` on the research probe | Passed |
+| Python 3.9 grammar check of all twelve changed/new Python files; `git diff --check` | Passed |
+| Existing standalone CMake configure/build of `forge_core` and `forge_runtime` | Passed; compiler/runtime source unchanged; actual cache, commands and logs retained in the archive |
+| Supplemental final owner capture | Exit 1; four original baseline REP mismatches, no harness errors/skips; all observations retained |
+| Raw owner validation after extracting the final ZIP | Passed as an evidence validation; retains failed REP baseline and passing O2 rather than declaring semantic success |
+| Structural validator against the PR baseline | Exit 0; 25 unqualified claims and one unknown claim; no target execution inferred |
+| Supplemental receipt plus all five `--require-qualified` selections | Exit 2 as required: all native cells remain missing and all five claims remain unqualified |
+| Hosted mode with absent Dev/Sanitize receipts | Exit 2 as required; both missing native producers remain explicit |
+| `make lint` | Exit 2 before lint execution: `build/lint` is not provisioned |
+| `make test CONFIG=Debug` | Exit 2 before CTest execution: `build/dev` is not provisioned |
+| `make sanitize` | Exit 2 before instrumented execution: `build/sanitize` is not provisioned |
+
+The required native presets cannot be claimed from this Linux x64 standalone
+build. No sanitizer-instrumented native component was executed in the local
+experiment. Dev/Sanitize native receipts, existing ordinary Debug/Release and
+Wine observations, fresh v3 CPU.3c native evidence and combined hosted acceptance
+remain required. The three complete local CLI reports are retained in
+[`qualification-local.zip`](cpu3e-memory-events/qualification-local.zip), including
+the two intentionally unsuccessful named-acceptance reports.
+
+Preservation checks compare against the exact PR baseline: all 21 prior forms,
+33 prior observation contracts, 78 form transitions and 42 observation
+transitions remain unchanged; all thirteen old named selections retain their
+order. Protected production, fixture/harness, CTest, CPU.3a/CPU.3c evidence and
+CPU.3d evidence paths have no changes. The additional inventory is explicit
+qualification work, not retrospective promotion of historical evidence.
 
 ## Memory and resource safety
 

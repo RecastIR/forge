@@ -6,6 +6,13 @@ expectations, independent reference and retained observation format. This caller
 adds supplemental Linux execution and preserves the canonical Darwin artifacts.
 It does not define another qualification inventory or native evidence owner.
 
+The final capture is bound to published source
+`b43a7c661fe509e428a76e63d3a5f15f6c14b603`. Its [report](report.json) and
+[archive](evidence-linux.zip.xz) retain 34/38 baseline matches and 38/38 O2 matches;
+the four original supplemental discrepancies keep the report failed. See the
+[implementation report](../cpu3e-implementation.md) for the family results,
+measurements, validation commands and outstanding native requirements.
+
 ## Reproduction
 
 Use the repository's pinned LLVM 23.1.5 and an existing fresh Debug core/runtime
@@ -42,6 +49,41 @@ The command deliberately exits unsuccessfully if an unmodified target case
 disagrees, while still retaining the report and all completed observations.
 Successful diagnostic or mutation controls do not convert such a case into a
 passing target observation.
+
+### Replay the retained capture
+
+The published XZ stream is a lossless wrapper around the original ZIP. Decode
+it, then extract into a fresh directory so the receipt's artifact paths remain
+relative to their original owner. Replay uses the existing qualification command
+and does not execute a retained native binary:
+
+```sh
+python3 - <<'PY'
+import hashlib
+import lzma
+from pathlib import Path
+
+raw = lzma.decompress(Path('docs/research/cpu3e-memory-events/evidence-linux.zip.xz').read_bytes())
+assert hashlib.sha256(raw).hexdigest() == 'f9489061430b08be5d9637345bc36c5324805adde63a49dfa3105dc021965797'
+output = Path('build/tmp/cpu3e-evidence.zip')
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_bytes(raw)
+PY
+python3 -m zipfile -e build/tmp/cpu3e-evidence.zip build/tmp/cpu3e-replay
+python3 -B tests/differential/qualification.py --format json \
+  --base-ref 49405676941d95289b7e6fd7d3993eed2519ae0f \
+  --memory-event-receipt build/tmp/cpu3e-replay/managed-observations.json \
+  --require-qualified x86-64.observation.managed-rep-progress \
+  > build/tmp/cpu3e-replay-qualification.json
+```
+
+The qualification command returns 2: supplemental evidence cannot satisfy the
+required native cells. Its retained capture metadata still reports the actual
+baseline mismatch and O2 match. The independent reference's pure replay does not
+require Unicorn; new reference execution requires the pinned package. Full local
+structural, supplemental and absent-hosted reports are in
+[`qualification-local.zip`](qualification-local.zip), with their exact commands
+and validation costs in [`evidence-validation.json`](evidence-validation.json).
 
 ## Data flow and ownership
 
