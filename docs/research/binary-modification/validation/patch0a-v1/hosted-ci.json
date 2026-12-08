@@ -1,0 +1,115 @@
+{
+  "observed_utc": "2026-12-08 18:21:41 UTC",
+  "scope": "Source checkpoint CI snapshot; no overall pass claimed.",
+  "runs": [
+    {
+      "id": 48128034022,
+      "name": "Forge CI",
+      "number": 428,
+      "head_sha": "3da3d8e5e1ed0fa22f9fb6995a2915391f274047",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022",
+      "updated_at": "2026-12-08T18:16:32Z"
+    },
+    {
+      "id": 48124670402,
+      "name": "Forge CI",
+      "number": 426,
+      "head_sha": "f93b0170eb2680544b63d49869ef92091a4a55ef",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48124670402",
+      "updated_at": "2026-12-08T18:15:56Z"
+    },
+    {
+      "id": 48122379789,
+      "name": "Forge CI",
+      "number": 423,
+      "head_sha": "b95fd0b1277b5ac79233b6fa5bedec29e55f7d84",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48122379789",
+      "updated_at": "2026-12-08T17:59:04Z"
+    }
+  ],
+  "source_checkpoint_jobs": [
+    {
+      "name": "runners",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022/job/147696535118",
+      "steps": []
+    },
+    {
+      "name": "windows-fixtures",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022/job/147696535221",
+      "steps": []
+    },
+    {
+      "name": "quality-linux",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022/job/147696535315",
+      "steps": []
+    },
+    {
+      "name": "critical-section-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022/job/147696535432",
+      "steps": []
+    },
+    {
+      "name": "dynamic-tls-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022/job/147696535455",
+      "steps": []
+    },
+    {
+      "name": "matherr-windows",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022/job/147696535570",
+      "steps": []
+    },
+    {
+      "name": "dynamic-tls-wine",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022/job/147696910218",
+      "steps": []
+    },
+    {
+      "name": "critical-section-wine",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022/job/147696931650",
+      "steps": []
+    },
+    {
+      "name": "macos-presets",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022/job/147697395805",
+      "steps": []
+    },
+    {
+      "name": "macos-sanitize",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022/job/147698770887",
+      "steps": []
+    },
+    {
+      "name": "macos-dev",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/RecastIR/forge/actions/runs/48128034022/job/147698771067",
+      "steps": []
+    }
+  ]
+}

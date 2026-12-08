@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RESEARCH = ROOT / "docs/research/guest-instruction-qualification"
 sys.path.insert(0, str(RESEARCH))
 import pilot
+from applicability import validate_independent_contract
 from evidence_revisions import History, MissingEvidence, Observation, compare, sha256
 
 
@@ -76,6 +77,25 @@ PILOT_LIMITATIONS = {
 ORDINARY_OBSERVATIONS = {
     "arithmetic/flag_add": ("add-flags-six",),
     "arithmetic/shift_dword": ("shr-result32", "shr-flags-four"),
+    "arithmetic/observe_add_byte": ("add-result8", "add-flags-six", "add-parent-preservation",
+                                    "add-source-preservation", "add-r8-preservation"),
+    "arithmetic/observe_mov_ah": ("alias8-written-byte", "alias8-parent-preservation",
+                                 "alias8-source-preservation", "alias8-r8-preservation", "alias8-preserved-arithmetic-flags"),
+    "arithmetic/observe_mov_ax": ("alias16-written-word", "alias16-parent-preservation",
+                                 "alias16-source-preservation", "alias16-r8-preservation", "alias16-preserved-arithmetic-flags"),
+    "arithmetic/observe_mov_eax": ("alias32-result", "alias32-zero-extension",
+                                  "alias32-source-preservation", "alias32-r8-preservation", "alias32-preserved-arithmetic-flags"),
+    "arithmetic/observe_shr_dword": ("shr-result32", "shr-flags-four", "shr-parent-register",
+                                    "shr-count-preservation", "shr-r8-preservation"),
+}
+ORDINARY_LIMITATIONS = {
+    "arithmetic/flag_add": "The ADD destination byte is not returned.",
+    "arithmetic/shift_dword": "AF/OF are not observed; zero-count flags use the ordinary fixture's CMP inputs.",
+    "arithmetic/observe_add_byte": "Only CL <- CL+DL, its complete RCX parent, RDX source, initialized R8 and six arithmetic flags are projected.",
+    "arithmetic/observe_mov_ah": "Only AH <- DL, complete RAX, RDX source, initialized R8 and six incoming arithmetic flags are projected.",
+    "arithmetic/observe_mov_ax": "Only AX <- DX, complete RAX, RDX source, initialized R8 and six incoming arithmetic flags are projected.",
+    "arithmetic/observe_mov_eax": "Only EAX <- EDX, complete RAX, RDX source, initialized R8 and six incoming arithmetic flags are projected.",
+    "arithmetic/observe_shr_dword": "Only SHR EAX,CL, complete RAX, RCX count source, initialized R8 and CF/PF/ZF/SF are projected; AF/OF remain unobserved.",
 }
 ORDINARY_POLICY = "exact-exit-stdout-stderr; no normalization"
 PILOT_POLICY = "exact-u64-and-complete-stream; no result masks"
@@ -281,8 +301,7 @@ def ordinary_cases():
                     "source_applicability": {"status": "unknown"},
                     "reason": "No retained ordinary execution artifacts are supplied to this bounded association adapter.",
                 }
-        specific_limit = ("AF/OF are not observed; zero-count flags use the ordinary fixture's CMP inputs."
-                          if name == "arithmetic/shift_dword" else "The ADD destination byte is not returned.")
+        specific_limit = ORDINARY_LIMITATIONS.get(name, "Only the case owner's explicitly declared projections apply.")
         result[f"differential/{name}"] = {
             "observations": list(observations),
             "comparison_policy": ORDINARY_POLICY,
@@ -338,6 +357,95 @@ def load_cases(target="HEAD"):
         metadata["target_revision"] = History(ROOT).commit(target)
     except MissingEvidence as error:
         metadata.update(incomplete=True, target_revision=None, target_error=str(error))
+    return cases, metadata
+
+
+def load_independent_cases(input_directory, receipt_paths, target="HEAD", required_contract=None):
+    """Use fresh pilot captures through their owner, without importing history.
+
+    The cpu3a/ identifiers name the unchanged seven case definitions. Independent
+    executions have new source/producer/receipt identities; the historical
+    ledger and receipts are neither read nor replaced by this path. A deliberate
+    failure control retains every execution outcome but supplies no positive
+    instruction evidence from its instrumented target capture.
+    """
+    cases, metadata = load_catalog()
+    input_directory = Path(input_directory)
+    input_raw = (input_directory / "input.json").read_bytes()
+    provenance = json.loads(input_raw, object_pairs_hook=unique_keys)
+    pilot.validate_input_provenance(provenance, input_directory)
+    contract = validate_independent_contract(provenance, required=required_contract)
+    pilot.require(receipt_paths, "independent qualification needs at least one actual capture")
+    metadata.update(mode="independent-pilot", target=target, target_revision=History(ROOT).commit(target),
+                    pilot={"status": "not-imported", "reason": "Original historical receipts remain unchanged."},
+                    independent_inputs_sha256=sha256(input_raw), independent_captures=[],
+                    independent_contract=contract, required_independent_contract=required_contract)
+    for name, case in cases.items():
+        if not name.startswith("cpu3a/"):
+            continue
+        for outcome in case["configurations"].values():
+            outcome["reason"] = "No independent capture was supplied for this configuration; historical evidence is not substituted."
+            outcome["provenance"] = {}
+    seen = set()
+    required = {"forge-baseline", "forge-o2", "unicorn", "native-windows-x64"}
+    complete = True
+    for path in receipt_paths:
+        raw = Path(path).read_bytes()
+        receipt = json.loads(raw, object_pairs_hook=unique_keys)
+        owner_complete = pilot.validate_independent_receipt(receipt, provenance, artifact_directory=Path(path).parent)
+        pilot.require(receipt["input_sha256"] == sha256(input_raw), "independent input changed after validation")
+        backends = set(receipt["runs"])
+        pilot.require(not seen & backends, "independent captures duplicate an execution configuration")
+        seen.update(backends)
+        applicability = source_applicability(receipt, target, History(ROOT))
+        control = receipt.get("testing_control")
+        if backends & required:
+            complete = complete and owner_complete and not control and applicability["status"] == "unchanged"
+        else:
+            # Linux is supplementary. Its absence, unavailability or stale
+            # success cannot make the four-configuration cohort incomplete;
+            # an actual unsuccessful observation still remains a blocker.
+            complete = complete and not any(
+                run["status"] in ("failed", "semantic-mismatch", "timeout")
+                for rows in receipt["runs"].values() for run in rows.values())
+        metadata["independent_captures"].append({
+            "receipt": str(path), "receipt_sha256": sha256(raw), "mode": receipt["mode"],
+            "receipt_schema": receipt["schema"],
+            "producer_contract": contract,
+            "status": receipt["status"], "testing_control": control,
+            "source_revision": receipt["source_revision"], "producer_sha256": receipt["producer_sha256"],
+            "source_applicability": applicability, "target_setup": receipt.get("target_setup"),
+        })
+        for configuration, runs in receipt["runs"].items():
+            for name, run in runs.items():
+                status = {"completed": "passed", "failed": "failed", "semantic-mismatch": "failed",
+                          "timeout": "failed", "unavailable": "unavailable", "not-run": "missing"}[run["status"]]
+                execution_status = status
+                reason = run.get("failure") or run.get("reason") or "Independent owner validated exact observations and execution."
+                if status == "passed" and control:
+                    status = "missing"
+                    reason = "Completed execution belongs to a deliberate failure control; it is retained but is not positive qualification evidence."
+                historical = status
+                if status == "passed" and applicability["status"] != "unchanged":
+                    status = "stale" if applicability["status"] == "changed" else "unavailable"
+                    reason = "Independent execution is retained, but current source applicability requires reassessment."
+                cases[f"cpu3a/{name}"]["configurations"][configuration] = {
+                    "role": CONFIGURATIONS[configuration]["role"], "status": status,
+                    "historical_status": historical, "execution_status": execution_status,
+                    "source_applicability": applicability, "reason": reason,
+                    "provenance": {
+                        "receipt": str(path), "receipt_sha256": sha256(raw),
+                        "source_revision": receipt["source_revision"], "producer_sha256": receipt["producer_sha256"],
+                        "input_sha256": receipt["input_sha256"], "case_sha256": run["case_sha256"],
+                        "execution_outcome": run, "testing_control": control,
+                        "validation_policy": f"{receipt['schema']} owner validation",
+                        "producer_contract": contract,
+                        **({"target_setup": receipt["target_setup"]}
+                           if configuration in ("forge-baseline", "forge-o2") and "target_setup" in receipt else {}),
+                    },
+                }
+    metadata["missing_independent_configurations"] = sorted(required - seen)
+    metadata["incomplete"] = not complete or bool(required - seen)
     return cases, metadata
 
 

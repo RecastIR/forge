@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "verifier_revision": "43ede05cee009af0154f53ebd807b3791ee86d54",
+  "platform": "linux/amd64",
+  "go_version": "go1.26.5",
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+        "-C",
+        "docs/research/guest-networking-qualification/tool",
+        "test",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "chunk_id": "3dd54a",
+      "wall_time_seconds": 0.754770479,
+      "exit_code": 0,
+      "original_token_count": 527,
+      "output": "=== RUN   TestModelCausalControls\n--- PASS: TestModelCausalControls (0.37s)\n=== RUN   TestMissingTypedFieldCannotBecomeFalse\n--- PASS: TestMissingTypedFieldCannotBecomeFalse (0.02s)\n=== RUN   TestCrossPlatformCommandPaths\n--- PASS: TestCrossPlatformCommandPaths (0.00s)\n=== RUN   TestNonNativeCannotSatisfyHostProfile\n--- PASS: TestNonNativeCannotSatisfyHostProfile (0.00s)\n=== RUN   TestDarwinHistoricalTupleRejectsContradiction\n--- PASS: TestDarwinHistoricalTupleRejectsContradiction (0.00s)\n=== RUN   TestSanitizerExecutionEnvironmentIsExplicit\n--- PASS: TestSanitizerExecutionEnvironmentIsExplicit (0.00s)\n=== RUN   TestHostedProfileAndEventBinding\n--- PASS: TestHostedProfileAndEventBinding (0.05s)\n=== RUN   TestWindowsBooleanOptionReturnedWidth\n=== RUN   TestWindowsBooleanOptionReturnedWidth/one-byte-ignores-unreturned-storage\n=== RUN   TestWindowsBooleanOptionReturnedWidth/four-byte-decodes-whole-value\n=== RUN   TestWindowsBooleanOptionReturnedWidth/unadmitted-two-byte-width\n=== RUN   TestWindowsBooleanOptionReturnedWidth/one-byte-raw-decoded-disagreement\n=== RUN   TestWindowsBooleanOptionReturnedWidth/four-byte-high-bits-matter\n--- PASS: TestWindowsBooleanOptionReturnedWidth (0.00s)\n    --- PASS: TestWindowsBooleanOptionReturnedWidth/one-byte-ignores-unreturned-storage (0.00s)\n    --- PASS: TestWindowsBooleanOptionReturnedWidth/four-byte-decodes-whole-value (0.00s)\n    --- PASS: TestWindowsBooleanOptionReturnedWidth/unadmitted-two-byte-width (0.00s)\n    --- PASS: TestWindowsBooleanOptionReturnedWidth/one-byte-raw-decoded-disagreement (0.00s)\n    --- PASS: TestWindowsBooleanOptionReturnedWidth/four-byte-high-bits-matter (0.00s)\n=== RUN   TestIndependentProviderProvenance\n--- PASS: TestIndependentProviderProvenance (0.00s)\n=== RUN   TestNativeProducerSchemaContract\n--- PASS: TestNativeProducerSchemaContract (0.01s)\n=== RUN   TestHistoricalDarwinSemanticFailure\n--- PASS: TestHistoricalDarwinSemanticFailure (0.01s)\n=== RUN   TestSecondHistoricalDarwinSemanticFailure\n--- PASS: TestSecondHistoricalDarwinSemanticFailure (0.01s)\nPASS\nok  \trecastir.local/net1qualification\t0.485s\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/64187f086668/review-tools/go/bin/go",
+        "-C",
+        "docs/research/guest-networking-qualification/tool",
+        "vet",
+        "./..."
+      ],
+      "chunk_id": "e62bef",
+      "wall_time_seconds": 0.11587261,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ]
+}

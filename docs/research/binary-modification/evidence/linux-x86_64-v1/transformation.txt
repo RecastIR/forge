@@ -1,0 +1,1 @@
+PATCH.0 synthetic constant replacement; image SHA-256=126be043ed2e5ebd937f79550656c394fa7808879b48c34f775ef9bd493aceba; file offset=513; expected=28; replacement=2a
