@@ -16,9 +16,13 @@ game asset or upstream implementation is included.
 [Linux x86_64 capture](evidence/linux-x86_64-v1/receipt.json), produced from
 `b6b73f563a9b8921a256526b09217b259a3f64ba`, completed all eight declared tool
 commands with exit status 0 and empty stderr. Independent replay reconstructed
-the bounded observations from the retained files. The subsequent
+the bounded observations from the retained files. The original subsequent
 `go test -count=1 -v .` run passed **7 top-level tests and 11 retained-evidence
 mutation subtests**, with no skipped tests; `go vet .` completed with exit 0.
+Those original checks did not independently bind the native specimen, completely
+validate configuration/inventory, or separate historical integrity from current
+source equality. PATCH.0a corrects those limits without changing the capture.
+See the separate [strengthened validation record](../binary-modification-replay-validation.md).
 These are research validations; the five explicitly unavailable integration and
 reference lanes were not executed or promoted to supported results.
 
@@ -91,88 +95,181 @@ requires the complete original six-byte function. Its write ranges do not
 overlap, yet the later target predicate is false. This demonstrates a necessary
 composition check, not a complete semantic conflict detector.
 
-## Producer and evidence binding
+## Historical producer and replay authority
 
-[contract.json](contract.json) is the reviewed experiment inventory and the
-small independent oracle configuration. The runner rejects source files that
-are not identical to their recorded committed producer. It snapshots the seven
-declared producer inputs before execution, records command arguments, tool
-identities, stdout/stderr and exit statuses, and retains every generated PE plus
-the actually executed original C executable. A new run requires a new output
-directory; historical captures are never overwritten.
+The current replay contract is **`PATCH.0a/historical-v1`** in
+[historical_verification.go](historical_verification.go). It independently selects:
 
-The [verifier](verify.go) reads actual retained bytes, independently recomputes
-the original/derived difference, parses the PE, inspects the external objdump
-observations, checks exact raw native fields, and replays the model traces. It
-does not rely on process exit zero or an asserted `passed` summary. The complete
-artifact, command, experiment-case and unavailable-lane inventories are checked
-against the trusted producer contract. A changed digest inside an untrusted
-receipt cannot authorize a changed producer: the archived source must also
-match its recorded Git objects and the trusted replay checkout.
+| Role | Exact revision |
+| --- | --- |
+| Research baseline | `800a1d745473c676c4ab978b728bf84ac67e60b2` |
+| Original producer | `b6b73f563a9b8921a256526b09217b259a3f64ba` |
+| Reviewed capture | `b95fd0b1277b5ac79233b6fa5bedec29e55f7d84` |
 
-This follows the repository's [historical evidence rules](../evidence-revisions.md):
-the baseline and producer are distinct, evidence is scoped, and blocked lanes
-remain blocked. Source identity does not establish publisher trust, semantic
-correctness of every implementation, a hermetic compiler environment or
-cross-host reproducibility. Only Go 1.27.4, GCC 14.2.0 and GNU binutils 2.44 on
-Linux x86_64 are covered by the current runner contract. Historical replay needs
-the recorded producer commit available locally. The [producer Git bundle](producer.bundle)
-retains its exact objects because API publication does not preserve locally
-authored commit IDs. Import that history as shown below rather than substituting
-new source. A current-source change requires a separate capture and reviewed
-contract, not rewriting this capture's identities.
+The receipt cannot select another producer, including a descendant with identical
+source files. The original `contract.json` and all seven archived producer inputs
+are checked against objects at the selected producer. The capture receipt and
+native executable are independently read from the selected reviewed revision.
+The receipt's original raw identity and every artifact identity remain required;
+reformatting or rehashing the receipt does not authorize another capture.
 
-The bundle contains `b6b73f563a9b8921a256526b09217b259a3f64ba` at
-`refs/research/patch0-producer`, with baseline
-`800a1d745473c676c4ab978b728bf84ac67e60b2` as its prerequisite. Its SHA-256 is
-`80c551a0a1d3341b810f98cdf3ead56ca1fc9f5aea76e65ed0acde4475829f39`.
+[historical_history.py](historical_history.py) uses the shared
+[`evidence_revisions.History`](../evidence_revisions.py) and `compare` mechanisms.
+It distinguishes missing commit/tree/blob objects from contradictions in available
+objects, verifies baseline ancestry, disables lazy fetching and Git replacement
+objects, and never substitutes working-tree files for missing historical source.
+The reviewed capture has its own Git ancestry; the original producer is also
+retained through its unchanged bundle. Both authorities must be available.
 
-## Reproduce
+The [frozen v1 fixture](historical_v1_fixture.go) and
+[v1 models](historical_v1_models.go) preserve the selected producer's bounded
+E1–E6 semantics. The [observation checks](verify.go) retain exact PE differences,
+target requests and outcomes, native state/memory assertions, coherence decisions,
+and transactional composition/invalidation traces. They do not call mutable
+current producer model helpers. The original observation schema is unchanged.
+This is a stronger current validator with versioned historical semantics, not an
+invocation of the vulnerable original verifier.
 
-From this directory, import the retained producer history before tests or replay.
-If the baseline is absent in a shallow checkout, first fetch that exact commit
-from `origin`; do not replace it with current `main`.
+Historical integrity and current applicability are separate results. A committed
+comparison target is selected with `-applicability` and assessed through the
+shared history policy. A second, explicitly labeled working-tree comparison covers
+the seven original producer inputs. Either comparison can report `unchanged`,
+`changed` or `unknown`; it never invalidates otherwise consistent historical
+observations. These comparisons establish source identity only, not current
+execution qualification or semantic equivalence. The current verifier's own
+source digests and revision are recorded separately in subsequent validation.
+
+## Native artifact and configuration binding
+
+The retained native specimen is independently pinned to Git blob
+`f34f628637be8d7ba754588b1d5b8c5884e1316e`, size **16,128 bytes**, SHA-256
+`ab66e96ded1992d46392958cfaaf172b3132f7c4fc28a9d813a1060bcfe6c7e1`.
+[The bounded inspector](native_artifact.go) checks ELF64, little endian,
+`EM_X86_64`, `ET_DYN`, current ELF versions, header bounds, all 14 program headers,
+loadable file/memory extents and permissions, interpreter, and executable `.text`
+entry mapping before the final fixed digest check. Entry `0x10c0` maps uniquely
+to file offset `0x10c0` in the RX load segment. The four load segments are:
+
+| File offset | Virtual address | File bytes | Memory bytes | Permissions |
+| --- | --- | --- | --- | --- |
+| `0` | `0` | `0x628` | `0x628` | R |
+| `0x1000` | `0x1000` | `0x2a9` | `0x2a9` | RX |
+| `0x2000` | `0x2000` | `0x2c4` | `0x2c4` | R |
+| `0x2dd0` | `0x3dd0` | `0x248` | `0x250` | RW |
+
+The historical C source, GCC identity and flags, build input/output arguments,
+retained native bytes, execution command and exact raw observations form one
+checked recorded chain. A substituted executable cannot become authoritative by
+changing both mutable receipt identities. Historical identity, ELF inspection,
+recorded relationships and the independent changed-behavior oracle are distinct
+checks. They establish neither reproducible native compilation, C/machine-code
+equivalence nor cryptographic execution attestation. Modeled RBX, flags and RSP
+remain C fields; no physical-register or Forge ABI qualification is claimed.
+
+[Configuration validation](historical_configuration.go) checks canonical SHA-256
+hexadecimal digests and positive tool sizes; GCC version/build identity equality;
+objdump version/original/derived identity equality; Go executable selection;
+and the historical native execution identity. The exact applicable observations
+are Linux x86_64, Go 1.27.4, GCC 14.2.0 and GNU binutils 2.44. A version mentioned
+only on an unrelated line cannot satisfy the profile. Copyright/license text is
+informational for version interpretation but remains covered by historical raw
+artifact identity. The capture action, source, output directory and Go selection
+must agree with all recorded commands. Old absolute paths are compared as data;
+they do not need to exist during replay. Tool executable hashes do not cover
+compiler subprocesses, libraries or the operating system.
+
+The actual directory is enumerated independently against the historical contract:
+**33 regular files** comprise the receipt, seven archived producer inputs, nine
+artifacts and sixteen stdout/stderr records. Only the declared parent directories
+are permitted. Missing records are incomplete; extras, nonregular files, unsafe
+paths, duplicate JSON keys and symlink substitutions are invalid. Empty recorded
+stdout/stderr files are valid zero-length artifacts; executable identities must
+have positive size. This validates a static retained directory, not concurrent
+hostile filesystem publication.
+
+All eight commands must have completed with exit zero and their retained clean
+stderr. Timeouts, failed launches, failed exits, interrupted retention and omitted
+observations cannot support success. Semantic checks remain necessary after a
+successful process exit. The five `unavailable-not-executed` lanes require their
+exact original reasons and the six recorded absent prerequisites. Forge tools
+were unavailable, the Windows reference environment was unavailable, and the
+Linux x86_64 capture could not execute macOS ARM64 output. These records are not
+an intentionally excluded supported profile, an attempted failed execution, or
+a successful integration run. A new attempt needs its own profile and evidence.
+
+## Reproduce the retained historical replay
+
+Replay requires a suitable local Go toolchain, Git and Python 3 with its standard
+library. The strengthened record was produced with Go 1.27.4. It needs neither
+historical GCC/objdump installations nor the historical native environment and
+never executes the retained executable. No download or fetch occurs in validation.
+
+From this directory in a complete checkout of this PR, import the original
+producer history. The reviewed capture and baseline must already be present.
+If they are unavailable in a shallow checkout, obtain those exact objects before
+starting offline replay; missing history returns **incomplete**.
 
 ```sh
 git bundle verify producer.bundle
 git fetch "$PWD/producer.bundle" refs/research/patch0-producer:refs/research/patch0-producer
 ```
 
-Use the actual Go toolchain executable (the capture host's `/usr/bin/go` is an
-unrelated program). No dependency download is needed:
+The unchanged bundle's SHA-256 is
+`80c551a0a1d3341b810f98cdf3ead56ca1fc9f5aea76e65ed0acde4475829f39`.
+It retains producer `b6b73f563a9b8921a256526b09217b259a3f64ba` at
+`refs/research/patch0-producer`, with baseline `800a1d745473c676c4ab978b728bf84ac67e60b2`
+as prerequisite. It does not contain the later reviewed capture revision.
 
 ```sh
-export GO111MODULE=off
-export GOTOOLCHAIN=local
-export GOPROXY=off
-export GOSUMDB=off
-PATCH0_GO=/absolute/path/to/go1.27.4/bin/go
+export GO111MODULE=off GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off
+export GIT_NO_LAZY_FETCH=1 GIT_NO_REPLACE_OBJECTS=1
+PATCH0_GO=/absolute/path/to/go/bin/go
 
-"$PATCH0_GO" test -v .
+"$PATCH0_GO" test -count=1 -v .
 "$PATCH0_GO" vet .
-"$PATCH0_GO" run . capture -out evidence/new-attempt -go "$PATCH0_GO"
-"$PATCH0_GO" run . verify -out evidence/new-attempt
+"$PATCH0_GO" build -o /tmp/patch0-replay .
+/tmp/patch0-replay verify -source "$PWD" -out evidence/linux-x86_64-v1 \
+  -history "$(git rev-parse --show-toplevel)" -applicability HEAD \
+  -report /tmp/patch0a-new-validation.json
 ```
 
-Capture requires all producer files committed at HEAD. A failed or interrupted
-capture retains its partial receipt and outputs; it must not be reported as a
-verified experiment. `verify` never executes a retained native binary or
-downloads tools. It reads data and the named Git objects. The native C subprocess
-is executed only by the explicit `capture` action.
+Use a fresh report filename outside the historical capture; an existing record
+is not overwritten. The built verifier exits **0 valid**, **1 invalid**, or
+**2 incomplete**, with a diagnostic naming the contradictory or unavailable
+subject. `go run . verify ...` is also convenient for a successful replay, but Go's
+launcher itself does not preserve the child's numeric failure exit status.
 
-To replay the retained capture and run mutation controls:
+To use an independent, fresh local Git history store, copy published history from
+the checkout and import the same original producer bundle. These are local Git
+transfers; verification itself performs no fetch:
 
 ```sh
-"$PATCH0_GO" run . verify -out evidence/linux-x86_64-v1
-"$PATCH0_GO" test -v .
+PATCH0_CHECKOUT=$(git rev-parse --show-toplevel)
+PATCH0_HISTORY=/absolute/path/to/new/patch0-history.git
+git init --bare "$PATCH0_HISTORY"
+git -C "$PATCH0_HISTORY" fetch --no-tags "$PATCH0_CHECKOUT" HEAD:refs/heads/current-review
+git -C "$PATCH0_HISTORY" fetch "$PWD/producer.bundle" \
+  refs/research/patch0-producer:refs/research/patch0-producer
+git -C "$PATCH0_HISTORY" symbolic-ref HEAD refs/heads/current-review
+/tmp/patch0-replay verify -source "$PWD" -out /absolute/path/to/relocated-capture \
+  -history "$PATCH0_HISTORY" -applicability HEAD
 ```
 
-The final test exercises missing artifacts/commands/blocked lanes, a changed
-producer, unrelated build operands, empty arguments, and contradictions whose
-artifact hashes have been recomputed. It also tests exact observer sensitivity
-to modeled register, flags, stack, memory-guard and identity regressions. Before
-the first capture exists, that retained-evidence test reports a visible skip;
-the completed investigation reruns it against retained evidence.
+Copy the unchanged capture to the selected relocated directory before the last
+command. A relocated verifier source directory must also include
+`historical_history.py` and the adjacent shared `../evidence_revisions.py`.
+The original capture command remains archived at its exact producer revision;
+the current entry point is replay only and rejects `capture` before any execution.
+A new execution would require a separately reviewed producer/replay profile.
+
+The regression suite retains all seven original tests and eleven original
+retained-evidence mutation subtests. Added controls cover ELF structure and
+coordinated substitution, cross-command/configuration contradictions, complete
+file inventory, blocked-lane promotion, missing Git objects, identical-source
+alternate producers, archive substitutions, separate applicability, and complete
+source/evidence/history relocation. A recompiled verifier with current producer
+helpers replaced by panics still validates v1 evidence using its frozen semantics.
+No test recaptures the experiment or executes a retained artifact.
 
 ## Qualification handoff
 

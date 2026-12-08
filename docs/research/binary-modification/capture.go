@@ -327,32 +327,47 @@ func capture(source, output, goTool string) error {
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: go run . capture|verify -out DIRECTORY [-source DIRECTORY] [-go PATH]")
+		fmt.Fprintln(os.Stderr, "usage: go run . verify -out DIRECTORY [-source DIRECTORY] [-history REPOSITORY] [-applicability REVISION] [-report FILE]")
 		os.Exit(2)
 	}
 	flags := flag.NewFlagSet(os.Args[1], flag.ExitOnError)
-	source := flags.String("source", ".", "trusted research source directory")
-	out := flags.String("out", "", "fresh capture directory or retained capture")
+	source := flags.String("source", ".", "current verifier source directory; never a historical authority")
+	out := flags.String("out", "", "retained historical capture directory")
 	goTool := flags.String("go", "go", "Go executable for version provenance")
+	history := flags.String("history", "", "local Git history repository (default: source repository)")
+	applicability := flags.String("applicability", "HEAD", "revision for separate source applicability comparison")
+	report := flags.String("report", "", "write a separate subsequent offline validation JSON record")
 	_ = flags.Parse(os.Args[2:])
 	if *out == "" {
 		fmt.Fprintln(os.Stderr, "-out is required")
 		os.Exit(2)
 	}
 	var err error
+	var validation *HistoricalValidation
 	switch os.Args[1] {
 	case "capture":
-		err = capture(*source, *out, *goTool)
+		// The selected v1 contract describes an immutable historical execution.
+		// Its original capture implementation remains available at the producer
+		// revision; the strengthened replay must not fabricate a replacement.
+		_ = goTool
+		err = fmt.Errorf("historical-v1 is replay only; a new capture requires a separately reviewed producer and replay profile")
 	case "verify":
-		err = verify(*source, *out)
+		validation, err = verifyHistorical(HistoricalOptions{Source: *source, Output: *out, History: *history, ApplicabilityRevision: *applicability})
+		if err == nil && *report != "" {
+			err = writeHistoricalValidation(*report, *out, validation)
+		}
 	default:
 		err = fmt.Errorf("unknown command %q", os.Args[1])
 	}
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "PATCH.0 evidence rejected:", err)
-		os.Exit(1)
+		classification := "invalid"
+		if isIncomplete(err) {
+			classification = "incomplete"
+		}
+		fmt.Fprintf(os.Stderr, "PATCH.0a historical evidence %s: %v\n", classification, err)
+		os.Exit(evidenceExitCode(err))
 	}
-	fmt.Println("PATCH.0 research evidence verified: E1–E6 bounded observations; all five unavailable integration/reference lanes remain unavailable.")
+	fmt.Printf("PATCH.0a historical evidence valid (%s); revision applicability=%s; working-tree applicability=%s; all five integration/reference lanes remain unavailable.\n", validation.Version, validation.Applicability.Status, validation.WorkingTreeApplicability.Status)
 }
 
 func sortedKeys[V any](values map[string]V) []string {
