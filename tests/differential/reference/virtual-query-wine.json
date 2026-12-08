@@ -10,16 +10,16 @@
       "ntdll.dll": "442753c30d9b3189b60331e1fa1d055f83f98656b7cea6b701857188d356f3af"
     }
   },
-  "manifest": "a091c6643139d839b7bbc2ea58dda719d4c1a527f18ca5916edcd4d2f2c757a8",
+  "manifest": "7449682bfc10d4e5070355f45bff04c3d70e228defdf3fd7e59c2c8961fb7de4",
   "inputs": {
-    "executable-virtual-query-address.exe": "36d3a6f1461388131579414a991e5ce7b99a624b318ad75c1a50d70bf34b30be",
-    "executable-virtual-query-gap.exe": "8d39edb5a98a69854b68412702a506519070f0d256c1ee57970843ad0078bae2",
-    "executable-virtual-query-headers.exe": "253ed2f5ac7485432765dbe2824b3c96d7598936a972f1dc38ab99bc960018da",
-    "executable-virtual-query-short.exe": "cc70b41bb7034cc8899e9ef1471fba0557fc338d9050dc9ce83a6ff7ab80098b",
-    "executable-virtual-query-sparse.exe": "4461d596233c2f5d98651d56c24e21813d06c84ba3cac642f7c56f5d68938884",
-    "executable-virtual-query-transitions.exe": "c9f3242296b57a1be839f880915419059b4ee5cba8c7a2820e5357e2b6819791",
-    "executable-virtual-query.exe": "2aa48f80e1b98b9691cfb39db36383778dc62b6674188d8932661a0aa1621377",
-    "virtual-query-reference.exe": "e77e21bf20083904a4005876d42afd215339adbb9cbc743b0378e44df587ac02"
+    "executable-virtual-query-address.exe": "7ddcf64bf9ad8d5d2fbe01248386f01dc4a056683fa4b213602a80f0dc605c49",
+    "executable-virtual-query-gap.exe": "c485120cf90e12ae6344cad6121df394056fcd573b1cdd4ad91f840bd43d0080",
+    "executable-virtual-query-headers.exe": "6547e214a90adc6cac2c3ad92ae47b8cabcd9ac786a8baa23daccfc57ddd4da2",
+    "executable-virtual-query-short.exe": "0168315fa425b54282c1396c5095e06df09d66ea242fc4af7bdd053c33b01367",
+    "executable-virtual-query-sparse.exe": "e1445d7537eee7868fa69f0a2f0eb01adfdf933277f666e19cf3b747cedcfc8c",
+    "executable-virtual-query-transitions.exe": "2a416ffda6d20ef39ea42ff1ce37d8b6d7aaebc719d0ca88c6643381b85d83ef",
+    "executable-virtual-query.exe": "c3f1d8cd60553943ad84e01047ff2b99e73655f6349dce244fd9bc8fa2ce2556",
+    "virtual-query-reference.exe": "93fd5f27ab463d09358f4b61013acaada41e6af21e2a4d9180c81ab4c7f71b72"
   },
   "cases": {
     "executable-virtual-query-address.exe": {
