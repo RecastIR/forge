@@ -355,7 +355,7 @@ The gate independently verifies the combined preset outcomes, macOS analysis inv
 
 GitHub can reuse successful jobs from earlier attempts of the same run and revision. A gate-only rerun reopens those artifacts, and a Sanitize rerun pairs fresh Debug evidence with reused Release and negative evidence. Expired evidence fails the gate and requires rerunning its producer. If fixture production fails, native verification still runs. A Release failure still allows the negative suite and reference consumers with the required inputs to run. Dev's reference consumers can start when the entire Dev job finishes.
 
-The gate publishes a job summary and `build/differential/coverage/coverage.json`. Each row identifies its configuration, target, scope, reference and case report. Stage artifacts are named `macos-arm64-differential-<stage>-a<attempt>` and retained for seven days. Extract Debug and Release into `build/differential/windows-x64/<config>/` and negative evidence into `build/differential/negative-tests/`. The native harness in the downloaded diagnostics can be made executable with `chmod +x`. Failed Windows captures are available in `windows-diagnostics`.
+The gate publishes a job summary and `build/differential/coverage/coverage.json`. Each row identifies its configuration, target, scope, reference and case report. Stage artifacts are named `macos-arm64-differential-<stage>-a<attempt>` and retained for seven days. Extract Debug and Release into `build/differential/windows-x64/<config>/` and negative evidence into `build/differential/negative-tests/`. The native harness in the downloaded diagnostics can be made executable with `chmod +x`. Failed Windows captures are available in `windows-diagnostics-a<attempt>`.
 
 The same hosted gate enforces the explicitly selected qualification claims in
 its `coverage_report.py` invocation using repeatable `--require-qualified FORM_ID`
@@ -385,6 +385,33 @@ transition even after fresh execution matches updated expectations.
 | `blocked` | A validated fixture has a predeclared capability limitation for this configuration. The row records the reason. |
 
 For a new enabled case, add its function contract to `cases.json` and add a matching `id`, `config`, `target` obligation to `coverage-baseline.json` for each supported configuration. Cases default to Debug and Release. Use the optional nonempty `configs` list for a narrower contract. A known blocker may be declared as a fixture ID with `blocked_reason` and optional `configs`. A fixture can have an enabled entry for Debug and a blocked entry for Release when their configurations are disjoint. CI never converts an enabled failure into a blocker. An intentional coverage reduction requires matching definition and baseline edits plus an explanation in the PR, preferably with a replacement test or tracking issue. The baseline is maintained by hand.
+
+### Reference-process failures and lifecycle evidence
+
+Windows reference executables run under the [lifecycle observer](reference/lifecycle.py), not `subprocess.run`. The CRT stream, `printf`, math-error, dynamic-TLS, critical-section and provider-pair harnesses reach it through `crt_streams.launch`; the `Windows*` executable classes reach it directly. The guest starts suspended inside a Job object with `KILL_ON_JOB_CLOSE`, so its descendants are owned and cannot hold an inherited pipe after cleanup. Guest exit and end-of-file on each stream are recorded separately. A missed deadline raises `TimeoutExpired` with a phase:
+
+| Phase | Meaning |
+| --- | --- |
+| `awaiting-exit` | Every captured stream reached end-of-file, but the guest had not terminated. |
+| `awaiting-exit-and-eof` | Neither the guest nor at least one stream completed. |
+| `awaiting-eof-after-exit` | The guest terminated, but another handle holder kept a stream open. |
+
+Before cleanup, the observer records the exit state, every job process, each thread's state, wait reason and module-relative RIP, and the busiest host processes. Records hold stream sizes and SHA-256 digests, never bytes. Minidumps are written only when `FORGE_LIFECYCLE_DUMPS` names a directory, and never for private cases 36 and 37. `FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS` keeps watching after the deadline to measure how long a stall lasts. It is unset in CI, and a late exit is still a failure. Cleanup terminates the job and bounds the drain that follows.
+
+Each failure writes a `forge.reference-lifecycle.v1` record to `FORGE_LIFECYCLE_EVIDENCE` and prints a one-line summary. CI retains these records in each job's attempt-specific artifact. Windows observations use `windows-crt-stream-observations-a<attempt>` (`lifecycle/`), and the Wine stages use `wine-crt-stream-observations-a<attempt>` and `matherr-wine-a<attempt>`. The SDK oracle jobs use `matherr-reference-a<attempt>`, `dynamic-tls-*-a<attempt>` and `critical-section-*-a<attempt>`, and consumers download them by artifact ID.
+
+The Wine capture parent writes a `failure` record (`category=<loader|operation|capture|usage> code=0x… detail=…`) into its working directory before any nonzero exit:
+
+| Status | Category | Meaning |
+| --- | --- | --- |
+| 1 | `loader` | The established loader report on stderr, which `provider_pair.py` interprets. `detail` separates `create-process` from `exit-before-loader-breakpoint`. |
+| 2 | `operation` | A Win32 operation of the capture parent failed. |
+| 3 | `capture` | A capture file could not be read or written. |
+| 64 | `usage` | Invalid arguments. |
+
+`crt_streams.launch` retains a `forge.wine-capture-failure.v1` record. It holds the parent's status, the readiness and exit records, the parent's `failure` record and the stream digests. A nonzero status without a `failure` record came from below the capture parent, in Wine. The fatal CRT observer (`amsg-exit/capture.c`) drains its child's pipes while it waits. It records the wait, termination and stream-drain results in `lifecycle.txt`, which failure retention keeps. It exits 2 for an observer failure, 3 for a child that did not terminate and 64 for invalid arguments.
+
+None of this retries, extends a deadline or relaxes a comparison. The [reproduction workflow](../../.github/workflows/reference-reliability.yml) repeats the launches on hosted runners for research only. [CI.4 investigation](../../docs/research/reference-process-reliability.md)
 
 ### CI timing and worker selection
 

@@ -1,0 +1,234 @@
+{
+  "cleanup": {
+    "error": null,
+    "method": "TerminateJobObject",
+    "surviving": []
+  },
+  "command": [
+    "D:\\a\\forge\\forge\\executables\\crt-vfprintf-errno_slot.exe"
+  ],
+  "errors": [],
+  "guest_status": null,
+  "last_observation": "eof-after-cleanup",
+  "late_snapshot": {
+    "exit_code": "still-active",
+    "host_cpu": {
+      "busiest": [
+        {
+          "cpu_ms": 2000.0,
+          "image": "idle",
+          "pid": 0
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "winlogon.exe",
+          "pid": 4464
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "wininit.exe",
+          "pid": 648
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmms.exe",
+          "pid": 1612
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmcompute.exe",
+          "pid": 4260
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 4488
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 4364
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 748
+        }
+      ],
+      "interval_seconds": 1.0
+    },
+    "job_processes": [
+      3776
+    ],
+    "processes": {
+      "3776": {
+        "cpu_100ns": 0,
+        "exit_code": "still-active",
+        "image": "crt-vfprintf-errno_slot.exe",
+        "modules": [
+          "crt-vfprintf-errno_slot.exe",
+          "ntdll.dll",
+          "KERNEL32.DLL",
+          "KERNELBASE.dll",
+          "apphelp.dll",
+          "msvcrt.dll"
+        ],
+        "threads": [
+          {
+            "cpu_100ns": 0,
+            "return_candidates": [],
+            "rip": "ntdll.dll+0xa3ec4",
+            "start": "ntdll.dll+0x7eda0",
+            "state": "waiting",
+            "tid": 5712,
+            "wait_reason": "WrQueue"
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    {
+      "event": "created",
+      "seconds": 0.0
+    },
+    {
+      "event": "running",
+      "seconds": 0.016
+    },
+    {
+      "event": "deadline",
+      "phase": "awaiting-exit-and-eof",
+      "seconds": 20.0
+    },
+    {
+      "event": "snapshot",
+      "seconds": 21.016
+    },
+    {
+      "event": "diagnostic-window-expired",
+      "seconds": 51.016,
+      "seconds_waited": 30.0
+    },
+    {
+      "event": "terminated",
+      "seconds": 52.016
+    },
+    {
+      "event": "eof-after-cleanup",
+      "seconds": 52.016,
+      "stream": "stdout"
+    },
+    {
+      "event": "eof-after-cleanup",
+      "seconds": 52.016,
+      "stream": "stderr"
+    }
+  ],
+  "open_streams": [
+    "stdout",
+    "stderr"
+  ],
+  "phase": "awaiting-exit-and-eof",
+  "pid": 3776,
+  "platform": "win32",
+  "private": false,
+  "process_terminated": true,
+  "redirection": {
+    "stderr": "pipe",
+    "stdout": "pipe"
+  },
+  "schema": "forge.reference-lifecycle.v1",
+  "snapshot": {
+    "exit_code": "still-active",
+    "host_cpu": {
+      "busiest": [
+        {
+          "cpu_ms": 2015.6,
+          "image": "idle",
+          "pid": 0
+        },
+        {
+          "cpu_ms": 15.6,
+          "image": "explorer.exe",
+          "pid": 5648
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "winlogon.exe",
+          "pid": 4464
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "wininit.exe",
+          "pid": 648
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmms.exe",
+          "pid": 1612
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "vmcompute.exe",
+          "pid": 4260
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 4488
+        },
+        {
+          "cpu_ms": 0.0,
+          "image": "taskhostw.exe",
+          "pid": 4364
+        }
+      ],
+      "interval_seconds": 1.0
+    },
+    "job_processes": [
+      3776
+    ],
+    "processes": {
+      "3776": {
+        "cpu_100ns": 0,
+        "exit_code": "still-active",
+        "image": "crt-vfprintf-errno_slot.exe",
+        "modules": [
+          "crt-vfprintf-errno_slot.exe",
+          "ntdll.dll",
+          "KERNEL32.DLL",
+          "KERNELBASE.dll",
+          "apphelp.dll",
+          "msvcrt.dll"
+        ],
+        "threads": [
+          {
+            "cpu_100ns": 0,
+            "return_candidates": [],
+            "rip": "ntdll.dll+0xa3ec4",
+            "start": "ntdll.dll+0x7eda0",
+            "state": "waiting",
+            "tid": 5712,
+            "wait_reason": "WrQueue"
+          }
+        ]
+      }
+    }
+  },
+  "streams": {
+    "stderr": {
+      "eof_seconds": 52.01599999999996,
+      "error": null,
+      "sha256": "197ec832eb6321043187ba4b29e8445e0c87f380a31fc22a70e8540635f8b4fd",
+      "size": 24
+    },
+    "stdout": {
+      "eof_seconds": 52.01599999999996,
+      "error": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "timeout_seconds": 20
+}

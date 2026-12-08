@@ -437,6 +437,9 @@ add_test(NAME research_evidence COMMAND "${Python3_EXECUTABLE}" -B
 # when the checkout holds the recorded provider-pair revisions, and are skipped otherwise.
 add_test(NAME provider_pair_evidence COMMAND "${Python3_EXECUTABLE}" -B
   "${PROJECT_SOURCE_DIR}/docs/research/multi-image-reference-qualification/test_validate_evidence.py")
+# CI.4 incident, scan and reproduction counts are recomputed from the retained files.
+add_test(NAME reference_reliability_evidence COMMAND "${Python3_EXECUTABLE}" -B
+  "${PROJECT_SOURCE_DIR}/docs/research/reference-process-reliability/test_validate_evidence.py")
 foreach(tool llvm-mc lld-link llvm-dlltool clang)
   forge_llvm_tool("${tool}")
 endforeach()

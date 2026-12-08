@@ -1,0 +1,300 @@
+{
+  "schema": "forge.ci-job-scan.v1",
+  "scope": "Every attempt of the Windows reference jobs (windows-integer-reference, matherr-windows, dynamic-tls-windows, critical-section-windows) in RecastIR/forge CI runs created 2026-11-15 to 2026-12-08T11:34Z whose runner image was recorded. A stall job failed with a TimeoutExpired or an amsg 'launcher exit 2' signature.",
+  "window": {
+    "first_created": "2026-11-15T00:11:50Z",
+    "last_created": "2026-12-08T11:34:06Z"
+  },
+  "jobs": 925,
+  "stall_jobs": 24,
+  "by_runner_image": {
+    "20261116.370.1": {
+      "jobs": 27,
+      "stall_jobs": 0
+    },
+    "20261123.376.1": {
+      "jobs": 128,
+      "stall_jobs": 1
+    },
+    "20261129.381.1": {
+      "jobs": 770,
+      "stall_jobs": 23
+    }
+  },
+  "by_day": {
+    "2026-11-25": {
+      "jobs": 7,
+      "stall_jobs": 0
+    },
+    "2026-11-26": {
+      "jobs": 14,
+      "stall_jobs": 0
+    },
+    "2026-11-27": {
+      "jobs": 18,
+      "stall_jobs": 0
+    },
+    "2026-11-28": {
+      "jobs": 11,
+      "stall_jobs": 1
+    },
+    "2026-11-29": {
+      "jobs": 3,
+      "stall_jobs": 0
+    },
+    "2026-11-30": {
+      "jobs": 13,
+      "stall_jobs": 0
+    },
+    "2026-12-01": {
+      "jobs": 42,
+      "stall_jobs": 0
+    },
+    "2026-12-02": {
+      "jobs": 60,
+      "stall_jobs": 1
+    },
+    "2026-12-03": {
+      "jobs": 72,
+      "stall_jobs": 0
+    },
+    "2026-12-04": {
+      "jobs": 101,
+      "stall_jobs": 3
+    },
+    "2026-12-05": {
+      "jobs": 76,
+      "stall_jobs": 2
+    },
+    "2026-12-06": {
+      "jobs": 138,
+      "stall_jobs": 2
+    },
+    "2026-12-07": {
+      "jobs": 224,
+      "stall_jobs": 1
+    },
+    "2026-12-08": {
+      "jobs": 146,
+      "stall_jobs": 14
+    }
+  },
+  "stalls": [
+    {
+      "run_id": 46090662250,
+      "attempt": 1,
+      "job_id": 140814863171,
+      "job": "windows-integer-reference",
+      "created": "2026-11-28T00:57:50Z",
+      "runner_image": "20261123.376.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-reference.exe'), '20']' timed out after 20 seconds"
+    },
+    {
+      "run_id": 46957214224,
+      "attempt": 1,
+      "job_id": 143748969842,
+      "job": "windows-integer-reference",
+      "created": "2026-12-02T19:53:58Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-reference.exe'), '19']' timed out after 20 seconds"
+    },
+    {
+      "run_id": 47242464093,
+      "attempt": 1,
+      "job_id": 144750406383,
+      "job": "windows-integer-reference",
+      "created": "2026-12-04T01:19:28Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-puts-heap.exe')]' timed out after 20 seconds"
+    },
+    {
+      "run_id": 47419413847,
+      "attempt": 1,
+      "job_id": 145358071518,
+      "job": "windows-integer-reference",
+      "created": "2026-12-04T20:31:17Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-reference.exe'), '40']' timed out after 20.0 seconds"
+    },
+    {
+      "run_id": 47430473961,
+      "attempt": 1,
+      "job_id": 145392109794,
+      "job": "windows-integer-reference",
+      "created": "2026-12-04T21:37:48Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-reference.exe'), '45']' timed out after 20.0 seconds"
+    },
+    {
+      "run_id": 47558009851,
+      "attempt": 1,
+      "job_id": 145797263747,
+      "job": "windows-integer-reference",
+      "created": "2026-12-05T19:10:16Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-vfprintf-zero_pad.exe')]' timed out after 20.0 seconds"
+    },
+    {
+      "run_id": 47574750405,
+      "attempt": 1,
+      "job_id": 145849281382,
+      "job": "windows-integer-reference",
+      "created": "2026-12-05T22:04:16Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-matherr-direct.exe')]' timed out after 10 seconds"
+    },
+    {
+      "run_id": 47600736964,
+      "attempt": 1,
+      "job_id": 145932172635,
+      "job": "windows-integer-reference",
+      "created": "2026-12-06T02:56:35Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-block.exe'), '16']' timed out after 20.0 seconds"
+    },
+    {
+      "run_id": 47717750542,
+      "attempt": 1,
+      "job_id": 146302511060,
+      "job": "windows-integer-reference",
+      "created": "2026-12-06T23:41:53Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-block.exe'), '16']' timed out after 20.0 seconds"
+    },
+    {
+      "run_id": 47931847651,
+      "attempt": 1,
+      "job_id": 147032271664,
+      "job": "windows-integer-reference",
+      "created": "2026-12-07T22:14:17Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-reference.exe'), '47']' timed out after 20.0 seconds"
+    },
+    {
+      "run_id": 47963032129,
+      "attempt": 1,
+      "job_id": 147140933785,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T01:29:53Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-reference.exe'), '47']' timed out after 20 seconds"
+    },
+    {
+      "run_id": 47975676438,
+      "attempt": 1,
+      "job_id": 147178373026,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T03:02:53Z",
+      "runner_image": "20261129.381.1",
+      "signature": "raw\\unused-console-pipe: launcher exit 2"
+    },
+    {
+      "run_id": 47975676438,
+      "attempt": 2,
+      "job_id": 147180417658,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T03:02:53Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-reference.exe'), '47']' timed out after 20 seconds"
+    },
+    {
+      "run_id": 47980369285,
+      "attempt": 1,
+      "job_id": 147187936811,
+      "job": "matherr-windows",
+      "created": "2026-12-08T03:38:16Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/matherr/oracle.exe')]' timed out after 20 seconds"
+    },
+    {
+      "run_id": 47980369285,
+      "attempt": 1,
+      "job_id": 147192505782,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T03:38:16Z",
+      "runner_image": "20261129.381.1",
+      "signature": "raw\\marker-control-pipe: launcher exit 2"
+    },
+    {
+      "run_id": 47980369285,
+      "attempt": 2,
+      "job_id": 147194437328,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T03:38:16Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-reference.exe'), '11']' timed out after 20.0 seconds"
+    },
+    {
+      "run_id": 47995804738,
+      "attempt": 1,
+      "job_id": 147244583478,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T05:38:10Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-reference.exe'), '47']' timed out after 20.0 seconds"
+    },
+    {
+      "run_id": 47999156113,
+      "attempt": 1,
+      "job_id": 147255222729,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T06:04:03Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/executable-forward-args.exe')]' timed out after 10 seconds"
+    },
+    {
+      "run_id": 47999156113,
+      "attempt": 2,
+      "job_id": 147258011631,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T06:04:03Z",
+      "runner_image": "20261129.381.1",
+      "signature": "raw\\unused-console: launcher exit 2"
+    },
+    {
+      "run_id": 47999156113,
+      "attempt": 3,
+      "job_id": 147258843264,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T06:04:03Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-vfprintf-field_body.exe')]' timed out after 20 seconds"
+    },
+    {
+      "run_id": 47999156113,
+      "attempt": 4,
+      "job_id": 147416186277,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T06:04:03Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-puts-direct.exe')]' timed out after 20.0 seconds"
+    },
+    {
+      "run_id": 48049064852,
+      "attempt": 1,
+      "job_id": 147424939603,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T11:22:08Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/executable-dynamic-tls.exe')]' timed out after 10 seconds"
+    },
+    {
+      "run_id": 48050032027,
+      "attempt": 1,
+      "job_id": 147430155857,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T11:28:06Z",
+      "runner_image": "20261129.381.1",
+      "signature": "raw\\marker-control-pipe: launcher exit 2"
+    },
+    {
+      "run_id": 48051011826,
+      "attempt": 1,
+      "job_id": 147434608541,
+      "job": "windows-integer-reference",
+      "created": "2026-12-08T11:34:06Z",
+      "runner_image": "20261129.381.1",
+      "signature": "TimeoutExpired: Command '[WindowsPath('D:/a/forge/forge/executables/crt-stream-reference.exe'), '03']' timed out after 20 seconds"
+    }
+  ]
+}

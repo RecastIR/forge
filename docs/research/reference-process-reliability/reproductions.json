@@ -1,0 +1,196 @@
+{
+  "schema": "forge.reference-process-reproductions.v1",
+  "budget_runner_minutes": 300,
+  "budget_note": "Hosted Windows and Ubuntu runner-minutes agreed for CI.4 qualification; no macOS allocation. Measured from each job's start and completion times.",
+  "runs": [
+    {
+      "run_id": 48059787128,
+      "attempt": 1,
+      "head_sha": "eb987a5bb2475f5a8f10d3bd3553374485c31310",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48059787128",
+      "created": "2026-12-08T12:27:16Z",
+      "jobs": [
+        {
+          "job_id": 147454581026,
+          "name": "source",
+          "arm": "source",
+          "conclusion": "success",
+          "minutes": 0.12,
+          "outcome": "selection"
+        },
+        {
+          "job_id": 147454674163,
+          "name": "windows-isolated (baseline, 1, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.4,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674487,
+          "name": "windows-isolated (baseline, 2, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.35,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674210,
+          "name": "windows-isolated (baseline, 3, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.37,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674261,
+          "name": "windows-isolated (instrumented, 1, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.42,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674148,
+          "name": "windows-isolated (instrumented, 2, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.42,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674088,
+          "name": "windows-isolated (instrumented, 3, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.42,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454674076,
+          "name": "windows-isolated (instrumented, load, 4)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 0.4,
+          "outcome": "setup-fault",
+          "fault": "Input verification compared the CRLF Windows checkout of executable-inputs.txt with LF names; no launch ran. Corrected in 5e0ffb9."
+        },
+        {
+          "job_id": 147454673704,
+          "name": "windows-suite (1)",
+          "arm": "windows-suite",
+          "conclusion": "failure",
+          "minutes": 1.55,
+          "outcome": "measured",
+          "artifact_id": 16165939440,
+          "evidence": "reproductions/48059787128/reliability-windows-suite-1-a1",
+          "repetitions": 3,
+          "failed_repetitions": 1
+        },
+        {
+          "job_id": 147454673724,
+          "name": "windows-suite (2)",
+          "arm": "windows-suite",
+          "conclusion": "failure",
+          "minutes": 2.6,
+          "outcome": "measured",
+          "artifact_id": 16167666440,
+          "evidence": "reproductions/48059787128/reliability-windows-suite-2-a1",
+          "repetitions": 3,
+          "failed_repetitions": 2
+        },
+        {
+          "job_id": 147454673691,
+          "name": "windows-suite (3)",
+          "arm": "windows-suite",
+          "conclusion": "failure",
+          "minutes": 1.58,
+          "outcome": "measured",
+          "artifact_id": 16166986960,
+          "evidence": "reproductions/48059787128/reliability-windows-suite-3-a1",
+          "repetitions": 3,
+          "failed_repetitions": 1
+        },
+        {
+          "job_id": 147454673697,
+          "name": "wine-isolated (baseline, fresh)",
+          "arm": "wine-isolated",
+          "conclusion": "failure",
+          "minutes": 11.15,
+          "outcome": "measured",
+          "artifact_id": 16168196171,
+          "evidence": "reproductions/48059787128/reliability-wine-isolated-baseline-fresh-a1",
+          "launches": 1908,
+          "failures": 1
+        },
+        {
+          "job_id": 147454673713,
+          "name": "wine-isolated (baseline, reused)",
+          "arm": "wine-isolated",
+          "conclusion": "failure",
+          "minutes": 11.05,
+          "outcome": "measured",
+          "artifact_id": 16168033536,
+          "evidence": "reproductions/48059787128/reliability-wine-isolated-baseline-reused-a1",
+          "launches": 6900,
+          "failures": 0
+        },
+        {
+          "job_id": 147454673812,
+          "name": "wine-isolated (instrumented, fresh)",
+          "arm": "wine-isolated",
+          "conclusion": "failure",
+          "minutes": 11.32,
+          "outcome": "measured",
+          "artifact_id": 16167926858,
+          "evidence": "reproductions/48059787128/reliability-wine-isolated-instrumented-fresh-a1",
+          "launches": 2310,
+          "failures": 0
+        },
+        {
+          "job_id": 147454673742,
+          "name": "wine-isolated (instrumented, reused)",
+          "arm": "wine-isolated",
+          "conclusion": "failure",
+          "minutes": 11.07,
+          "outcome": "measured",
+          "artifact_id": 16166443974,
+          "evidence": "reproductions/48059787128/reliability-wine-isolated-instrumented-reused-a1",
+          "launches": 3216,
+          "failures": 0
+        }
+      ],
+      "source_run": 48057348286,
+      "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+      "runner_minutes": 53.22
+    },
+    {
+      "run_id": 48060607487,
+      "attempt": 1,
+      "head_sha": "e1f69faa5efcc0ac570c4a48132fecd4ef16dd84",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48060607487",
+      "created": "2026-12-08T12:32:00Z",
+      "jobs": [
+        {
+          "job_id": 147461407250,
+          "name": "source",
+          "arm": "source",
+          "conclusion": "failure",
+          "minutes": 0.03,
+          "outcome": "not-started",
+          "fault": "GitHub did not start the job: recent account payments failed or the spending limit must be increased."
+        }
+      ],
+      "source_run": null,
+      "executable_manifest_sha256": null,
+      "runner_minutes": 0.03
+    }
+  ],
+  "runner_minutes": 53.25
+}
