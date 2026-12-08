@@ -388,6 +388,19 @@ commit `6de38146213b2d91a89236c2bf488d6367707ef6`, tree
 The workflow head and actual checkout are retained separately. This supplements
 the older record without changing its reported result or identity.
 
+The [pre-publication checkpoint](compilation-validation/hosted-build-0c1-pre-publication.json)
+records that this run had completed with failure by 2026-12-08 21:02:06 UTC.
+Sanitizer job `147722698920` was cancelled at 20:44:01 UTC, also without
+allocation. Regression gate `147799399343` failed at 20:44:16 UTC on absent
+native and analysis evidence. Its [original coverage artifact](compilation-validation/hosted-build-0c1-prior-gate-a1.zip)
+is retained, with SHA256
+`0b05faf783e52a9f858170fa3d29904ba34a5f4aaf4ba5fd4df00d4e2c68f5b6`.
+Debug and Release each contain zero executions and 82 missing-evidence error
+rows; these are not observed native test failures. Both required qualification
+claims remain unavailable. The gate's actual checkout is the same `6de38146`
+merge as the Linux job. No native execution remained to wait for before
+publishing the ownership correction.
+
 ## BUILD.0c.1: profiler ownership correction
 
 ### Finding and actual process hierarchy
@@ -434,7 +447,9 @@ another session. Worker-side guards reject new-session and explicit group
 changes, `preexec_fn`, shell launches, descriptor inheritance that would copy
 the lifecycle writer, and unsupported direct Python process-creation or
 detachment APIs. Explicit child environments retain the owner identity.
-The guard and audit instrumentation live only in the disposable worker.
+The guards and audit instrumentation live only in the disposable worker and
+remain installed through operating-system exit, including Python shutdown
+callbacks. Once retirement begins, later process creation is rejected.
 
 Each immediate worker tracks its supported `Popen` children and retires and
 reaps outstanding handles before it returns, under a shared cleanup deadline.
@@ -519,7 +534,7 @@ qualify it under v2.
 | Parent `execution` | Completion, timeout, worker exit failure, launch failure or observer exception, with the actual return code when available |
 | Worker `cleanup` | Retirement of tracked direct child handles; this scope alone does not prove group absence |
 | Parent `cleanup` | Confirmed, failed or unconfirmed retirement, with owner/scope information and operation errors |
-| Parent `status` | Final attempt outcome; `passed` additionally requires complete passing metrics, successful execution, both applicable cleanup checks and unchanged input identities |
+| Parent `status` | Attempt outcome; `passed` requires complete passing metrics, successful execution and both applicable cleanup checks. Planned report attempts additionally require unchanged input identities. |
 | `metrics_error` | Missing, partial or invalid metrics, kept separately from execution and cleanup |
 
 A nested observer cannot establish that the shared group is empty while its
@@ -541,9 +556,9 @@ contracts are unchanged.
 
 ### Regression coverage and evidence consolidation
 
-The profiler module now contains 33 required controls, retaining the original
-13 controls' coverage and adding 20 ownership and schema controls. The complete
-summary entry contains 205 tests; no CTest registration or historical
+The profiler module now contains 34 required controls, retaining the original
+13 controls' coverage and adding 21 ownership and schema controls. The complete
+summary entry contains 206 tests; no CTest registration or historical
 validation test was removed. FIFO readiness handshakes precede the deliberately
 short test deadlines. FIFO EOF establishes retirement of the blocked fixture;
 test cleanup releases and reaps its captured handles on failure as well.
@@ -569,6 +584,89 @@ duplicate archive or bundle is added. Baseline, matched corrected, 184-test,
 records remain distinct. The final PR incorporates the checkpoint in its
 ancestry and contents, so required evidence does not depend on that temporary
 branch or an expiring Actions artifact.
+
+### Final source and repeated measurements
+
+The ownership implementation is retained at
+`501d5a2c2afadaebdf7d07462b89d8aa1bf36b30`, tree
+`a910cff636be4fd5d3aec97b2c6c923eeed14bb0`. Its three complete measurements
+precede the main-branch reconciliation and remain separately identified.
+Current main had advanced to `9860bc2bac5a7536ffa863abd8b00b4685ccf24b`,
+creating a real conflict in the summary entry point. Reconciled source
+`cbfaa72cd428bd5645e0c64881d89667f1241a38`, tree
+`8cd0a0ff437137f4f2ae20dce88eafc43ca4f262`, merges that main revision and
+retains its 25-second traceback diagnostic and `finally` cancellation together
+with both required BUILD test modules. The diagnostic does not interrupt
+execution. The PR does not change main's CMake or CI definitions; the summary
+watchdog remains 30 seconds. The incoming CMake/workflow hashes are recorded
+as new input identities, not attributed to the ownership correction.
+
+Final source `49a46b2a25497f4a40cf44a4d8ae370282726186`, tree
+`b71aedea6becd966163c0e73b3f3bbae0d7cd8de`, additionally retains guards through
+Python shutdown. Final lifetime review found that restoring those guards
+before `atexit` could allow a detached late launch. The retained
+[shutdown negative control](compilation-validation/local/build-0c1/shutdown-negative-control/result.json)
+fails against the earlier owner with `blocked = false`; its harmless leaf
+child was explicitly reaped. The new control passes with the guards retained
+through OS exit. The earlier measurements remain observations of their exact
+source revisions and are not relabeled as final-implementation qualification.
+
+The [BUILD.0c.1 comparison ledger](compilation-validation/local/build-0c1/comparison.json)
+links every new report, attempt and raw log, including development-only
+observations that lack endpoint source binding. The final profiler SHA256 is
+`08abe035ea09a03e1e5cafdbeb7af736df0edb5a76b1e90fa4b434a14cec247f`;
+the reports also inventory the owner module, tests, source contracts, CMake,
+workflow and evidence. All nine planned full-summary attempts completed with
+zero failures, errors or skips; no attempt was retried or discarded.
+
+| Observation | Prior alias correction | Before main merge | After main merge | Final measured source |
+| --- | ---: | ---: | ---: | ---: |
+| Source | `98458fa2` | `501d5a2c` | `cbfaa72c` | `49a46b2a` |
+| Required tests per repetition | 185 | 205 | 205 | 206 |
+| Suite wall seconds | 7.263 / 7.253 / 7.267 | 8.525 / 7.709 / 9.250 | 8.339 / 7.654 / 8.194 | 8.475 / 8.164 / 8.059 |
+| Median suite wall seconds | 7.263 | 8.525 | 8.194 | 8.164 |
+| Whole-process seconds, including cleanup | See retained v1 report | 8.741 / 7.856 / 9.380 | 8.485 / 7.783 / 8.315 | 8.609 / 8.325 / 8.215 |
+| Observed Git / total direct launches | 690 / 697 | 690 / 712 | 690 / 712 | 690 / 713 |
+| Root cleanup | Not recorded under v2 rules | Confirmed in all three | Confirmed in all three | Confirmed in all three |
+| Worker direct children | No v2 receipt | 712 tracked / reaped, each | 712 tracked / reaped, each | 713 tracked / reaped, each |
+| Maximum validator-process RSS, MiB | 101.30 | 105.83 | 105.99 | 106.42 |
+
+The 21 additional required profiler controls account for the 16 additional
+direct launches. The focused profiler module has 22 direct launches, compared
+with six in the earlier module. Git launches and the complete selected
+semantic-operation count mapping are unchanged from the retained 185-test
+suite. This is evidence that the validator workload reduction is preserved;
+it is not an isolated timing estimate for the owner or a claim of equivalent
+runtime across different test inventories and observation windows. The shared
+Linux host's caches and background load were uncontrolled. The retained earlier
+contention observations remain v1 observations of their own source revisions;
+they are not relabeled as cleanup-qualified observations of this correction.
+
+The final [full-history replay](compilation-validation/local/build-0c1/historical-final/report.json)
+ran both test methods in 4.862 seconds, with 39 Git/direct launches, all tracked
+children reaped and root cleanup confirmed. It preserves both passed captures
+and both historical failed outcomes. The
+[corrected nested-timeout control](compilation-validation/local/build-0c1-negative-control/corrected-control-final.json)
+records an active nested worker in the same owner/group, retains the expected
+outer timeout, observes retirement EOF, and confirms direct reaping, root-group
+absence and fixture cleanup. The diagnostic control passes; its embedded timed
+attempt remains a timeout, not a successful performance measurement. The
+[control reproduction instructions](compilation-validation/local/build-0c1-negative-control/corrected-control.md)
+keep the earlier source-bound controls separate.
+
+Final local verification includes 34 focused profiler controls, the ordinary
+206-test summary in 7.977 seconds, the three final source-bound summary repetitions and the
+full-history replay. `git diff --check origin/main HEAD` passes. Local
+`make format-check` is blocked by missing CMake, and `make lint` by the
+unprovisioned lint environment; neither is reported as passed. Ordinary PR
+quality checks remain required. Native Debug, sanitizer, presets/quality,
+native timing margins and successful regression-gate reconciliation are not
+established by these local observations. The final
+[PR qualification checkpoint](https://github.com/RecastIR/forge/pull/78)
+records the exact ordinary-CI head, jobs and accessible outcomes without
+launching a dedicated experiment or retry. Implementation completion and
+native qualification remain separate decisions; leave the PR unmerged until
+the required native evidence is complete.
 
 ## Future BUILD experiments
 
