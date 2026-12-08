@@ -116,6 +116,16 @@ def generate(output, mc, link, dlltool, clang, readobj):
                      "executable-tib", "executable-guarded-call", "executable-prefixed-nop",
                      "recursive-continuation"):
             image(f"{name}.exe", (sources / f"{name}.s").read_text())
+        image("executable-execution-retirement.exe",
+              (sources / "executable-execution-retirement.s").read_text(),
+              [("KERNEL32.dll", name) for name in ("SetLastError", "lstrlenA", "ExitProcess")]
+              + [("msvcrt.dll", "_initterm")],
+              exports=["direct", "before_call", "direct_b", "scalar_c", "indirect", "indirect_b",
+                       "runtime", "runtime_b", "runtime_c", "runtime_then_fault",
+                       "runtime_then_fault_b", "runtime_then_fault_c", "callback", "callback_b",
+                       "later_initializer", "repeat", "repeat_b", "repeat_c", "repeat_down",
+                       "repeat_down_b", "repeat_down_c", "exit_root", "exit_b", "exit_c",
+                       "effects", "payload"])
         protect_def = work / "memory.def"
         protect_def.write_text("LIBRARY KERNEL32.dll\nEXPORTS\nVirtualProtect\nVirtualAlloc\nVirtualFree\nVirtualQuery\nGetSystemInfo\n")
         run(dlltool, "-m", "i386:x86-64", "-d", protect_def, "-l", "memory.lib")

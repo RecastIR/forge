@@ -5,6 +5,7 @@
 #include <forge/process.h>
 
 #include <algorithm>
+#include <array>
 #include <cinttypes>
 #include <cstdio>
 #include <cstdlib>
@@ -68,6 +69,31 @@ namespace {
     // The native qword that the current case addresses, recorded at entry. The occurrence
     // owns it until close.
     const uint8_t *atomicTarget = nullptr;
+
+    // EXEC.2b observes the production entry and its existing return edges. These
+    // records carry no execution authority and never perform production cleanup.
+    struct ObservedFrame {
+        uint64_t id = 0;
+        uint64_t body = 0;
+    };
+
+    struct RetirementObservation {
+        forge_rt_pe_artifact artifact{};
+        void (*entry)(forge_rt_execution *) = nullptr;
+        uint64_t effectsAddress = 0;
+        const uint8_t *effects = nullptr;
+        forge_rt_invocation_token invocation = 0;
+        size_t execution = 0;
+        size_t entered = 0;
+        size_t returned = 0;
+        size_t depth = 0;
+        size_t maximumDepth = 0;
+        std::array<ObservedFrame, 32> frames{};
+        bool boundaryReturned = false;
+    };
+
+    bool observeRetirement = false;
+    RetirementObservation retirement;
 
     void require(bool passed, const char *operation) {
         if (!passed) {
@@ -217,6 +243,111 @@ namespace {
         return value;
     }
 
+    void printResultFields(const forge_rt_process_result &result) {
+        std::printf("[%u,%u,%" PRIu64 ",%u,%" PRIu64 ",%u,%u]", result.kind, result.status,
+                    result.value, result.fault, result.memory.address, result.memory.access,
+                    result.memory.reason);
+    }
+
+    void printEvent(const char *event) {
+        std::printf("{\"event\":\"%s\",\"execution\":%zu,\"invocation\":%" PRIu64, event,
+                    retirement.execution, retirement.invocation);
+    }
+
+    // The copied descriptor changes only entry. Its forwarding wrapper calls the
+    // original production entry once, without editing the unobserved generated IR.
+    void observeEntry(forge_rt_execution *view) {
+        require(observedView == nullptr && retirement.depth == 0, "fresh execution observer");
+        observedView = view;
+        retirement.effects = nullptr;
+        retirement.entered = retirement.returned = retirement.maximumDepth = 0;
+        retirement.boundaryReturned = false;
+        ++retirement.execution;
+
+        {
+            const std::lock_guard lock(view->instance->mutex);
+            const auto thread = view->instance->threads.find(view->thread);
+            require(thread != view->instance->threads.end(), "admitted primary thread");
+            retirement.invocation = thread->second.invocation;
+            require(retirement.invocation != 0 &&
+                        retirement.invocation == forge::runtime::executingInvocation,
+                    "admitted execution identity");
+        }
+
+        const auto &artifact = retirement.artifact.functions.crt.named.artifact;
+        constexpr uint64_t effectsSize = 8 * sizeof(uint64_t);
+
+        for (const auto &row :
+             std::span(view->regions, static_cast<size_t>(artifact.regionCount))) {
+            if (retirement.effectsAddress >= row.start && row.size >= effectsSize &&
+                retirement.effectsAddress - row.start <= row.size - effectsSize) {
+                retirement.effects = static_cast<const uint8_t *>(row.bytes) +
+                                     (retirement.effectsAddress - row.start);
+                break;
+            }
+        }
+
+        require(retirement.effects != nullptr, "retained sentinel backing");
+
+        for (size_t slot = 0; slot < 8; ++slot) {
+            require(loadQword(retirement.effects + slot * sizeof(uint64_t)) == 0,
+                    "independent execution starts with fresh effects");
+        }
+
+        printEvent("admitted");
+        std::puts("}");
+        retirement.entry(view);
+        require(retirement.depth == 0 && retirement.entered == retirement.returned,
+                "all observed native activations returned");
+        retirement.boundaryReturned = true;
+        printEvent("boundary");
+        std::printf(",\"result\":");
+        printResultFields(view->result);
+        std::puts("}");
+    }
+
+    void printRetirement(const forge_rt_process_result &result) {
+        require(observedView && retirement.effects && retirement.boundaryReturned,
+                "production entry returned to its native caller");
+        const auto &view = *observedView;
+        const std::lock_guard lock(view.instance->mutex);
+        const auto thread = view.instance->threads.find(view.thread);
+        require(thread != view.instance->threads.end(), "retained primary thread");
+        const auto stacks = std::ranges::count_if(
+            view.instance->addressSpace.allocations(),
+            [](const auto &allocation) { return allocation.stackOwner != nullptr; });
+        require(thread->second.invocation == 0 && forge::runtime::executingInvocation == 0 &&
+                    forge::runtime::callbackInvocation == 0 && stacks == 0,
+                "execution authority retired before public return");
+
+        printEvent("retired");
+        std::printf(",\"active\":%" PRIu64 ",\"routing\":%" PRIu64 ",\"callback\":%" PRIu64
+                    ",\"stacks\":%td,\"entered\":%zu,\"returned\":%zu"
+                    ",\"depth\":%zu,\"last_error\":%u,\"effects\":[",
+                    thread->second.invocation, forge::runtime::executingInvocation,
+                    forge::runtime::callbackInvocation, stacks, retirement.entered,
+                    retirement.returned, retirement.maximumDepth, thread->second.lastError);
+
+        for (size_t slot = 0; slot < 8; ++slot) {
+            std::printf("%s%" PRIu64, slot ? "," : "",
+                        loadQword(retirement.effects + slot * sizeof(uint64_t)));
+        }
+
+        std::printf("],\"stack\":[");
+
+        for (size_t slot = 0; slot < stackWindowSlots; ++slot) {
+            const auto offset = stackWindow + slot * sizeof(uint64_t);
+            std::printf("%s[%" PRIu64 ",%" PRIu64 "]", slot ? "," : "",
+                        loadQword(view.stackBytes + offset), loadQword(view.stackMarks + offset));
+        }
+
+        std::printf(
+            "],\"progress\":[%" PRIu64 ",%" PRIu64 ",%u],\"result\":", view.registers[rcxSlot],
+            view.registers[rdiSlot], static_cast<unsigned>(view.directionFlag));
+        printResultFields(result);
+        std::puts("}");
+    }
+
     // Record the native qword behind the case's guest address before any guest instruction.
     // Its phase is observed from the materialized template, not assumed from an allocator.
     void printAtomicTarget(const forge_rt_execution &view) {
@@ -250,6 +381,15 @@ namespace {
     const forge_rt_artifact *selectArtifact(AtomicArtifact &atomic) {
         const auto *linked = forge_lifted_artifact();
         require(linked && linked == forge_lifted_artifact(), "stable artifact");
+
+        if (observeRetirement) {
+            require(linked->version == FORGE_RT_PE_ARTIFACT_VERSION, "observed artifact version");
+            retirement.artifact = *reinterpret_cast<const forge_rt_pe_artifact *>(linked);
+            retirement.entry = linked->entry;
+            auto &artifact = retirement.artifact.functions.crt.named.artifact;
+            artifact.entry = observeEntry;
+            return &artifact;
+        }
 
         if (!observeAtomic) {
             return linked;
@@ -317,6 +457,40 @@ extern "C" void probe_process_view(forge_rt_execution *view) {
     }
 }
 
+// These hooks are inserted after selecting baseline/O2, at existing native
+// function entry and return edges. A return event is completed by the following
+// caller event or the forwarding wrapper regaining control; no hook unwinds.
+// NOLINTNEXTLINE(readability-identifier-naming)
+extern "C" void probe_native_enter(forge_rt_execution *view, uint64_t body) {
+    require(observeRetirement && observedView == view &&
+                retirement.invocation == forge::runtime::executingInvocation,
+            "native entry belongs to active execution");
+    require(retirement.depth < retirement.frames.size(), "bounded observation depth");
+    const auto parent = retirement.depth ? retirement.frames[retirement.depth - 1].id : 0;
+    const auto id = ++retirement.entered;
+    retirement.frames[retirement.depth++] = {id, body};
+    retirement.maximumDepth = std::max(retirement.maximumDepth, retirement.depth);
+    printEvent("enter");
+    std::printf(",\"activation\":%zu,\"parent\":%" PRIu64 ",\"body\":%" PRIu64 "}\n", id, parent,
+                body);
+}
+
+// NOLINTNEXTLINE(readability-identifier-naming)
+extern "C" void probe_native_return(forge_rt_execution *view, uint64_t body, uint32_t normal) {
+    require(observeRetirement && observedView == view && retirement.depth != 0,
+            "native return belongs to active execution");
+    const auto frame = retirement.frames[retirement.depth - 1];
+    require(frame.body == body && retirement.invocation == forge::runtime::executingInvocation,
+            "native returns follow admission ownership");
+    --retirement.depth;
+    ++retirement.returned;
+    printEvent("return");
+    std::printf(",\"activation\":%" PRIu64 ",\"body\":%" PRIu64 ",\"normal\":%u,\"result\":",
+                frame.id, body, normal);
+    printResultFields(view->result);
+    std::puts("}");
+}
+
 // NOLINTNEXTLINE(readability-identifier-naming)
 extern "C" void probe_scalar_boundary(forge_rt_execution *view, uint64_t address, uint32_t size,
                                       uint32_t access, uint32_t stack) {
@@ -348,6 +522,17 @@ int main(int argc, char **argv) {
     observeProgress = std::string_view(argv[1]) == "observe-repeat";
     observeMemory = observeProgress || std::string_view(argv[1]) == "observe-store";
     observeAtomic = std::string_view(argv[1]) == "atomic-backing";
+    auto mode = std::string_view(argv[1]);
+    observeRetirement = mode.starts_with("retirement:");
+
+    if (observeRetirement) {
+        int64_t address = 0;
+        require(parse_operand(argv[1] + std::string_view("retirement:").size(), &address) &&
+                    address > 0,
+                "sentinel address");
+        retirement.effectsAddress = static_cast<uint64_t>(address);
+    }
+
     AtomicArtifact atomic;
     const auto *artifact = selectArtifact(atomic);
     std::printf("entry %" PRIu64 " %" PRIu64 " %" PRIu64 "\n", artifact->base, artifact->entryRva,
@@ -397,6 +582,10 @@ int main(int argc, char **argv) {
             printRetired(result);
         }
 
+        if (observeRetirement) {
+            printRetirement(result);
+        }
+
         printAtomicOutcome();
         report(result);
 
@@ -409,6 +598,7 @@ int main(int argc, char **argv) {
         }
 
         observedView = nullptr;
+        retirement.effects = nullptr;
         require(forge_rt_process_close(processes[i].get()) == FORGE_RT_OK, "close");
         processes[i].reset();
 

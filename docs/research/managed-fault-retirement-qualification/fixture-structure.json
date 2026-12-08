@@ -1,0 +1,319 @@
+{
+  "exports": {
+    "before_call": "0x1039",
+    "callback": "0x1267",
+    "callback_b": "0x129E",
+    "direct": "0x1002",
+    "direct_b": "0x1073",
+    "effects": "0x3000",
+    "exit_b": "0x1472",
+    "exit_c": "0x149B",
+    "exit_root": "0x143B",
+    "indirect": "0x10CA",
+    "indirect_b": "0x1105",
+    "later_initializer": "0x12D6",
+    "payload": "0x3050",
+    "repeat": "0x12EF",
+    "repeat_b": "0x1326",
+    "repeat_c": "0x134F",
+    "repeat_down": "0x1394",
+    "repeat_down_b": "0x13CB",
+    "repeat_down_c": "0x13F4",
+    "runtime": "0x1132",
+    "runtime_b": "0x1169",
+    "runtime_c": "0x1192",
+    "runtime_then_fault": "0x11CE",
+    "runtime_then_fault_b": "0x1205",
+    "runtime_then_fault_c": "0x122E",
+    "scalar_c": "0x109C"
+  },
+  "results": [
+    {
+      "name": "direct",
+      "rva": "0x1002",
+      "lift_exit": 0,
+      "error": "",
+      "opt_exit": 0,
+      "opt_error": "",
+      "baseline_bodies": [
+        "forge_guest_1002",
+        "forge_guest_1073",
+        "forge_guest_109c",
+        "forge_process_entry"
+      ],
+      "optimized_bodies": [
+        "forge_process_entry"
+      ],
+      "arm64_objects": [
+        {
+          "variant": ".ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "c7e2dcc5d63b4c76d800f6afab7da76028bd5bd74083a08bbe1456ef17253f70"
+        },
+        {
+          "variant": ".o2.ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "b604d75dd6f9099d4f84b286085cf888ced6285c62a912d23bcd1d45c0a9533e"
+        }
+      ]
+    },
+    {
+      "name": "before_call",
+      "rva": "0x1039",
+      "lift_exit": 0,
+      "error": "",
+      "opt_exit": 0,
+      "opt_error": "",
+      "baseline_bodies": [
+        "forge_guest_1039",
+        "forge_guest_1073",
+        "forge_guest_109c",
+        "forge_process_entry"
+      ],
+      "optimized_bodies": [
+        "forge_process_entry"
+      ],
+      "arm64_objects": [
+        {
+          "variant": ".ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "a7d5bf515758224221f47cd0548e65cf33c1fc1e7d625099cca9840a6795b471"
+        },
+        {
+          "variant": ".o2.ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "a65f4cc9c126e98dfc573fef4715a8f979bcdb7675e24fb369ccaf9fef3f3234"
+        }
+      ]
+    },
+    {
+      "name": "indirect",
+      "rva": "0x10CA",
+      "lift_exit": 0,
+      "error": "",
+      "opt_exit": 0,
+      "opt_error": "",
+      "baseline_bodies": [
+        "forge_guest_109c",
+        "forge_guest_10ca",
+        "forge_guest_1105",
+        "forge_process_entry"
+      ],
+      "optimized_bodies": [
+        "forge_process_entry"
+      ],
+      "arm64_objects": [
+        {
+          "variant": ".ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "b9f83c97193d2e7562b6c51fc6c90d1d1ca1cb122d34c4d772b5eba50a6a782c"
+        },
+        {
+          "variant": ".o2.ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "c6b9cfd89d1754066a5b46363b78056ed3bfe756fe6ff3214124c54fb5ca7495"
+        }
+      ]
+    },
+    {
+      "name": "runtime",
+      "rva": "0x1132",
+      "lift_exit": 0,
+      "error": "",
+      "opt_exit": 0,
+      "opt_error": "",
+      "baseline_bodies": [
+        "forge_guest_1132",
+        "forge_guest_1169",
+        "forge_guest_1192",
+        "forge_process_entry"
+      ],
+      "optimized_bodies": [
+        "forge_process_entry"
+      ],
+      "arm64_objects": [
+        {
+          "variant": ".ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "6c50fb3b2fa9ea9e43d2c322cfcdf325b013dd76799e15663c74088021df840d"
+        },
+        {
+          "variant": ".o2.ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "f7569cfb3d330234c8565a7081dc7a5cb93bacd330d0ed589199304a9de3886a"
+        }
+      ]
+    },
+    {
+      "name": "runtime_then_fault",
+      "rva": "0x11CE",
+      "lift_exit": 0,
+      "error": "",
+      "opt_exit": 0,
+      "opt_error": "",
+      "baseline_bodies": [
+        "forge_guest_11ce",
+        "forge_guest_1205",
+        "forge_guest_122e",
+        "forge_process_entry"
+      ],
+      "optimized_bodies": [
+        "forge_process_entry"
+      ],
+      "arm64_objects": [
+        {
+          "variant": ".ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "4beb89deb38181c010c192006d974c1ab406907cd830032f05a2602099542ff8"
+        },
+        {
+          "variant": ".o2.ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "935337156911b3bc307524d525a9ccd01a3fe15a5bc03725e9054299f1b3906f"
+        }
+      ]
+    },
+    {
+      "name": "callback",
+      "rva": "0x1267",
+      "lift_exit": 0,
+      "error": "",
+      "opt_exit": 0,
+      "opt_error": "",
+      "baseline_bodies": [
+        "forge_guest_109c",
+        "forge_guest_1267",
+        "forge_guest_129e",
+        "forge_guest_12d6",
+        "forge_process_entry",
+        "forge_guest_109c_initializer",
+        "forge_guest_12d6_initializer",
+        "forge_initterm_12bb"
+      ],
+      "optimized_bodies": [
+        "forge_process_entry",
+        "forge_initterm_12bb"
+      ],
+      "arm64_objects": [
+        {
+          "variant": ".ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "1d6c69fe85498728eeaa85a27d7dacfef6e773a182d23d948714cbf88c0ee22d"
+        },
+        {
+          "variant": ".o2.ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "83b31ae54ba93a8bdb7214f5c6ce49bffeb10802dbf2ad70c7917ba11e25afcb"
+        }
+      ]
+    },
+    {
+      "name": "repeat",
+      "rva": "0x12EF",
+      "lift_exit": 0,
+      "error": "",
+      "opt_exit": 0,
+      "opt_error": "",
+      "baseline_bodies": [
+        "forge_guest_12ef",
+        "forge_guest_1326",
+        "forge_guest_134f",
+        "forge_process_entry"
+      ],
+      "optimized_bodies": [
+        "forge_guest_1326",
+        "forge_process_entry"
+      ],
+      "arm64_objects": [
+        {
+          "variant": ".ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "32c24520397df78bdc99b2e649ac81f2c0fb9f1e012d6c16a8324aee8bac72ca"
+        },
+        {
+          "variant": ".o2.ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "ac42fcaf4569fa1e49965f33bd3cb01e15f214cbe5dd2f13f255c40e02c53950"
+        }
+      ]
+    },
+    {
+      "name": "repeat_down",
+      "rva": "0x1394",
+      "lift_exit": 0,
+      "error": "",
+      "opt_exit": 0,
+      "opt_error": "",
+      "baseline_bodies": [
+        "forge_guest_1394",
+        "forge_guest_13cb",
+        "forge_guest_13f4",
+        "forge_process_entry"
+      ],
+      "optimized_bodies": [
+        "forge_guest_13cb",
+        "forge_process_entry"
+      ],
+      "arm64_objects": [
+        {
+          "variant": ".ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "c8eb78cf144115412a9fdc9aa357243ffbc52f2ec49766efd40b21456fdb6be3"
+        },
+        {
+          "variant": ".o2.ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "bcd4f5b2f6e08a1571260a4729be6365715131be0c4114617ad9b940998e33d9"
+        }
+      ]
+    },
+    {
+      "name": "exit_root",
+      "rva": "0x143B",
+      "lift_exit": 0,
+      "error": "",
+      "opt_exit": 0,
+      "opt_error": "",
+      "baseline_bodies": [
+        "forge_guest_143b",
+        "forge_guest_1472",
+        "forge_guest_149b",
+        "forge_process_entry"
+      ],
+      "optimized_bodies": [
+        "forge_process_entry"
+      ],
+      "arm64_objects": [
+        {
+          "variant": ".ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "75c5f46ffde8c7c8f401c4516de2205eadb197328e8bf6a1a048fe12b43610d1"
+        },
+        {
+          "variant": ".o2.ll",
+          "exit": 0,
+          "diagnostic": "",
+          "ir_sha256": "567f4795e9d8f8718ea7443c4d3588198bb8cd39b7913320d8ab4491f124de86"
+        }
+      ]
+    }
+  ],
+  "fixture_sha256": "b902210cf011cb7813af0213a7a1413013eef7fcd04de79559b3bf24a98f3b2f"
+}

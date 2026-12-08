@@ -52,7 +52,7 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   configure_forge_cxx(runtime_contract)
 
   # Keep the replacement allocation functions local to the executables that link them.
-  add_executable(runtime_process_admission unit/runtime_process_admission.cpp
+  add_executable(runtime_process_admission unit/runtime_process_admission.cpp unit/runtime_retirement.cpp
     support/allocation_injection.cpp)
   target_link_libraries(runtime_process_admission PRIVATE forge_runtime)
   configure_forge_cxx(runtime_process_admission)
@@ -394,6 +394,9 @@ if(NOT BUILD_TESTING)
 endif()
 
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+add_test(NAME execution_observation COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_execution_observation.py")
+set_tests_properties(execution_observation PROPERTIES TIMEOUT 30)
 add_test(NAME compilation_scalability_harness COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_harness.py")
 add_test(NAME compilation_scalability_summary COMMAND "${Python3_EXECUTABLE}" -B

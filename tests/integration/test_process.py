@@ -1,5 +1,7 @@
 """Run the single compiled process artifact against fresh, simultaneously registered instances."""
 from pathlib import Path
+import hashlib
+import json
 import platform
 import struct
 import subprocess
@@ -8,6 +10,7 @@ import tempfile
 import unittest
 
 from native_inputs import FixtureMetadata, verified_variants
+from execution_observation import native_returns, validate_trace
 
 from pe_layout import Layout
 
@@ -63,6 +66,130 @@ def retired(window):
 
 
 class ProcessExecution(unittest.TestCase):
+    def test_native_fault_retirement(self):
+        pe = Path(FIXTURES) / "executable-execution-retirement.exe"
+        pe_bytes, module = METADATA.read(pe)
+        base = int(module["image_base_va"], 16)
+        exports = {n: int(e["rva"], 16) for e in module["exports"] for n in e["names"]}
+        payload, effects = (base + exports[name] for name in ("payload", "effects"))
+        success = [1, 0, 42, 0, 0, 0, 0]
+        committed, completed = [0xa1, 0xb1, 0xc1, 0, 0, 0, 0, 0], [0xa1, 0xb1, 0xc1, 0xa2, 0xb2, 0xc2, 0, 0]
+
+        def fault(address=1, access=READ, reason=UNMAPPED):
+            return [EXECUTION_FAULT, GUEST_FAULT, 0, MEMORY_FAULT, address, access, reason]
+
+        def case(address, result, sentinels, *, count=0, last_error=0, window=None, pending=None):
+            return dict(address=address, count=count, result=result, effects=sentinels,
+                        last_error=last_error, window=window, pending=pending)
+
+        for root in ("direct", "before_call", "indirect", "runtime", "runtime_then_fault",
+                     "callback", "repeat", "repeat_down", "exit_root"):
+            with self.subTest(root=root):
+                last_error = 81 if root.startswith("runtime") else 0
+                fault_effects = [0xa1, 0, 0, 0, 0, 0, 0, 0] if root == "before_call" else committed
+                normal_effects = completed[:]
+                if root == "callback":
+                    normal_effects[6] = 0xd1
+                good = case(payload, success, normal_effects, last_error=last_error)
+                bad = case(1, fault(), fault_effects, last_error=last_error)
+                # Independent, pre-registered occurrences include consecutive faults and
+                # alternating success/failure. No attempt resumes a terminal occurrence.
+                cases = [bad, good, bad, bad, good]
+                if root in ("direct", "indirect"):
+                    cases += [case(ENTRY_RSP, fault(ENTRY_RSP, READ, STACK), committed),
+                              case(ENTRY_RSP + 24, fault(ENTRY_RSP + 24, READ, STACK), committed), good]
+                if root in ("repeat", "repeat_down"):
+                    down = root == "repeat_down"
+                    pending = [1 if down else 2, ENTRY_RSP, int(down)]
+                    window = [list(FRESH if down else (PATTERN, CONCRETE)), list(RETURN_SLOT),
+                              list((PATTERN, CONCRETE) if down else FRESH),
+                              list((PATTERN, CONCRETE) if down else FRESH)]
+                    bad = case(ENTRY_RSP + 16 if down else ENTRY_RSP - 8,
+                               fault(ENTRY_RSP, WRITE, STACK), committed, count=3,
+                               window=window, pending=pending)
+                    # The zero-count control must not dereference its unmapped address.
+                    good = case(1, success, completed)
+                    cases = [bad, good, bad, bad, good]
+                elif root == "exit_root":
+                    cases = [case(0, [5, 0, 57, 0, 0, 0, 0], committed)] * 3
+                self.exercise_retirement(pe, pe_bytes, module, exports[root], effects, cases, root)
+
+    def exercise_retirement(self, pe, pe_bytes, module, rva, effects, cases, root):
+        base = int(module["image_base_va"], 16)
+        expected_imports = {
+            "runtime": [("kernel32.dll", "SetLastError"), ("kernel32.dll", "lstrlenA")],
+            "runtime_then_fault": [("kernel32.dll", "SetLastError")],
+            "callback": [("msvcrt.dll", "_initterm")],
+            "exit_root": [("kernel32.dll", "ExitProcess")],
+        }.get(root, [])
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "retirement.ll"
+            source.write_text(run(LIFT, "--emit-process", pe, hex(rva), hex(base)))
+            self.assertNotIn("llvm.trap", source.read_text())
+            for variant in verified_variants(OPT, source):
+                observed, bodies = native_returns(variant.read_text())
+                traced_source = variant.with_suffix(".trace.ll")
+                traced_source.write_text(observed)
+                run(OPT, "-passes=verify", "-disable-output", traced_source)
+                snapshots = []
+                for traced, native_source in ((False, variant), (True, traced_source)):
+                    with self.subTest(root=root, variant=variant.name, traced=traced):
+                        obj, exe = native_source.with_suffix(".o"), native_source.with_suffix(".exe")
+                        run(LLC, "-filetype=obj", native_source, "-o", obj)
+                        run(*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe)
+                        args = [str(value) for case in cases for value in (case["address"], case["count"])]
+                        lines = run(exe, f"retirement:{effects}", *args).splitlines()
+                        self.assertEqual(lines[0], f"entry {base} {rva} {int(module['entry_point_rva'], 16)}")
+                        imports = [tuple(line.split()[1:]) for line in lines[1:] if line.startswith("import ")]
+                        self.assertCountEqual([(dll.lower(), name) for dll, name in imports], expected_imports)
+                        events = [json.loads(line) for line in lines if line.startswith("{")]
+                        other = [line for line in lines[1:] if not line.startswith(("{", "import "))]
+                        expected_lines = ["return 42" if case["result"][0] == 1 else
+                                          "exit 57" if case["result"][0] == 5 else
+                                          memory(*case["result"][4:]) for case in cases]
+                        self.assertEqual(other, expected_lines)
+                        self.assertEqual(sorted({event["execution"] for event in events}),
+                                         list(range(1, len(cases) + 1)))
+                        self.assertEqual([event["execution"] for event in events],
+                                         sorted(event["execution"] for event in events),
+                                         "a later execution began before its predecessor retired")
+                        final = []
+                        tokens = set()
+                        for execution, case in enumerate(cases, 1):
+                            current = [event for event in events if event["execution"] == execution]
+                            actual = validate_trace(current, bodies, case["result"], traced=traced)
+                            self.assertNotIn(actual["invocation"], tokens)
+                            tokens.add(actual["invocation"])
+                            self.assertEqual(actual["effects"], case["effects"])
+                            self.assertEqual(actual["last_error"], case["last_error"])
+                            if case["window"] is not None:
+                                self.assertEqual(actual["stack"], case["window"])
+                                self.assertEqual(actual["progress"], case["pending"])
+                            if traced and variant == source:
+                                # Before-call failure admits only the root guest body;
+                                # every other baseline path reaches all three bodies.
+                                before = root == "before_call" and case["result"][0] == 2
+                                if before:
+                                    self.assertEqual(actual["depth"], 2)
+                                    entered = [bodies[event["body"]] for event in current
+                                               if event["event"] == "enter"]
+                                    self.assertEqual(entered, ["forge_process_entry", f"forge_guest_{rva:x}"])
+                                else:
+                                    self.assertGreaterEqual(actual["depth"], 4)
+                            final.append({key: actual[key] for key in
+                                          ("result", "effects", "last_error", "stack", "active",
+                                           "routing", "callback", "stacks")})
+                        # CTest retains this diagnostic with actual trace/effect data;
+                        # it is not a second qualification runner or expected receipt.
+                        print("EXEC_RETIREMENT " + json.dumps({
+                            "root": root, "variant": variant.name, "traced": traced,
+                            "pe_sha256": hashlib.sha256(pe_bytes).hexdigest(),
+                            "ir_sha256": hashlib.sha256(native_source.read_bytes()).hexdigest(),
+                            "bodies": bodies, "events": events}, sort_keys=True))
+                        snapshots.append(final)
+                self.assertEqual(snapshots[0], snapshots[1],
+                                 "observer changed committed effects or terminal outcome")
+
     def exercise(self, image, entry, cases, *, base=None, imports=(), probe=False, fail_get=False,
                  observe=None, probe_app_type=False, section_mode=None, expected_stderr=None,
                  atomic_backing=False):

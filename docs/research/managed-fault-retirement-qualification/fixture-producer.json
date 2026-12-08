@@ -1,0 +1,17 @@
+{
+  "baseline": "d506ded76d20c8575bbf78373a9eb147659e0770",
+  "mechanism": "Linux LLVM 23.1.5 production process lift, verified IR and ARM64 Mach-O objects; no native execution claim",
+  "source_sha256": {
+    "tests/fixtures/generate.py": "a09af0f8f5e76de4cf2231bfa8f3ffeca73def9c59b2b2dd8ce0f9dc09084c23",
+    "tests/fixtures/executable-execution-retirement.s": "727370af461c855e9afbc9f445d15cf67eb893b64ff4d4de0bccf99ece4d4303",
+    "tests/support/abi_services.h": "4631111278334562b39d74711ae8aaeca947a9df1b066a8663f20259f2a1629c"
+  },
+  "lift_contract_sha256": "848dbb2b3686d0c635c343a768fbd97fcfab700143be98c11a98c3a1e6730b35",
+  "commands": [
+    "python3 -B tests/fixtures/generate.py build/tmp/execution-fixtures --mc /workspace/scratch/bd13824c319e/llvm23/bin/llvm-mc --link /workspace/scratch/bd13824c319e/llvm23/bin/lld-link --dlltool /workspace/scratch/bd13824c319e/llvm23/bin/llvm-dlltool --clang /workspace/scratch/bd13824c319e/llvm23/bin/clang --readobj /workspace/scratch/bd13824c319e/llvm23/bin/llvm-readobj",
+    "build/tmp/core-debug/tests/lift_contract --emit-process build/tmp/execution-fixtures/executable-execution-retirement.exe <export RVA> 0x140000000",
+    "opt -S '-passes=verify,default<O2>,verify' <root>.ll -o <root>.o2.ll",
+    "llc -filetype=obj <variant>.ll -o <variant>.o"
+  ],
+  "command_note": "Root and export placeholders denote the nine exact mappings retained in fixture-structure.json. Tools resolve to the recorded LLVM 23.1.5 directory."
+}

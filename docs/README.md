@@ -70,6 +70,7 @@ provide the trace from source recommendations to the proposed composition.
 - [Guest filesystem identity, namespace, sharing and synchronous files (FS.1)](research/guest-filesystem-architecture.md)
 - [Guest networking, Winsock socket semantics and native execution (NET.1)](research/guest-networking-architecture.md), with [NET.1a qualification corrections](research/guest-networking-qualification/net1a-review.md)
 - [Managed fault and effect boundary qualification](research/managed-fault-effect-qualification.md)
+- [Managed terminal fault propagation and retirement (EXEC.2b)](research/managed-fault-retirement-qualification.md)
 - [Semantic correctness and regression coverage audit](research/semantic-coverage-audit.md)
 - [Multibyte NOP admission audit](research/multibyte-nop-admission.md)
 - [Guest virtual memory investigation](research/guest-memory-investigation.md)
