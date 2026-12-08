@@ -1,10 +1,10 @@
-"""Validate the bounded CPU.3a capture ledger without downloading artifacts.
+"""Validate retained CPU.3a evidence under its original and supplemental policies.
 
-This reader uses the checked-out pilot.py's v1 catalog and comparison policy.
-After that script changes, use its recorded producer version to interpret old
-receipts. Historical identity, present source applicability and qualification
-are separate; failed captures never qualify their partially recorded runs.
-Workflow IDs/archive digests are metadata checks, not remote attestations.
+The original v1 producer and its comparison dependencies are read from recorded
+Git objects, then executed separately from the v2 execution/applicability
+checks. Neither the receipts nor their historical negative_controls are changed.
+This validates recorded relationships, not cryptographic execution attestation
+or current instruction certification. No native probe or download is performed.
 """
 
 import argparse
@@ -13,15 +13,111 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 from pilot import (BASELINE, FUNCTIONS, HERE, PRODUCERS, ROOT, SOURCE_SCOPE, canonical,
-                   negative_controls, require, validate_receipt)
+                   require, validate_receipt)
+from applicability import validate_applicability
+from execution_evidence import validate_execution
 from evidence_revisions import History, MissingEvidence, require_commit, sha256
 from manifests import unique_keys
+from supplemental_controls import run_controls, summarize_controls
 
 BACKENDS = {"linux-reference": ("native-linux-x64",),
             "windows-reference": ("native-windows-x64",),
             "darwin": ("forge-baseline", "forge-o2", "unicorn")}
+VALIDATION_POLICY = "forge.cpu3a-validation.v2"
+VALIDATOR_FILES = (
+    "docs/research/guest-instruction-qualification/validate_evidence.py",
+    "docs/research/guest-instruction-qualification/applicability.py",
+    "docs/research/guest-instruction-qualification/execution_evidence.py",
+    "docs/research/guest-instruction-qualification/supplemental_controls.py",
+    *PRODUCERS,
+)
+
+
+def validate_completed_receipt(receipt, check_sources=True):
+    """Apply the frozen pilot profile without altering its v1 comparison policy.
+
+    check_sources=False is only for hermetic structure tests and mutations.
+    The ledger always checks recorded source history and the original producer.
+    """
+    require(receipt.get("schema") == "forge.cpu3a-pilot.v1", "wrong research receipt schema")
+    require(receipt.get("status") == "completed", "capture did not complete")
+    applicability = validate_applicability(receipt)
+    validate_receipt(receipt, check_sources=check_sources)
+    completed_pe_binding(receipt)
+    assembly = None
+    if receipt["mode"] == "darwin":
+        path = "docs/research/guest-instruction-qualification/pilot.s"
+        if check_sources:
+            assembly = History(ROOT).read(receipt["source_revision"], path)
+        else:
+            # Hermetic mutations may use this unchanged local fixture only
+            # when its digest matches the original receipt (checked below).
+            if not (ROOT / path).is_file():
+                raise MissingEvidence(f"missing original pilot assembly fixture: {path}")
+            assembly = (ROOT / path).read_bytes()
+    execution = validate_execution(receipt, assembly_source=assembly)
+    return {"policy": VALIDATION_POLICY, "applicability": applicability,
+            "execution_evidence": execution}
+
+
+def validate_historical_contract(receipt, history=None):
+    """Replay original validation using only the recorded producer dependencies.
+
+    Parent-side Git/digest checks establish source provenance. The isolated
+    child runs comparison and controls with check_sources=False because its
+    temporary source snapshot is intentionally not a new repository. It imports
+    the original helpers, not whatever modules this validator already loaded.
+    """
+    history = history if history is not None else History(ROOT)
+    revision = history.commit(require_commit(receipt["source_revision"], "capture producer"))
+    require(set(receipt.get("source_files", {})) == set(PRODUCERS),
+            "incomplete historical producer dependencies")
+    require(receipt.get("producer_sha256") == sha256(canonical(receipt["source_files"])),
+            "historical producer inventory digest mismatch")
+    with tempfile.TemporaryDirectory(prefix="forge-cpu3a-history-") as temporary:
+        root = Path(temporary)
+        for path, digest in receipt["source_files"].items():
+            if history.object_id(revision, path) is None:
+                raise MissingEvidence(f"missing historical dependency: {revision}:{path}")
+            raw = history.read(revision, path)
+            require(sha256(raw) == digest, f"historical producer dependency mismatch: {path}")
+            destination = root / path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(raw)
+        program = """
+import json
+import sys
+sys.path.insert(0, sys.argv[1])
+import pilot
+receipt = json.load(sys.stdin, object_pairs_hook=pilot.unique_keys)
+pilot.validate_receipt(receipt, check_sources=False)
+controls = pilot.negative_controls(receipt)
+pilot.require(receipt.get('negative_controls') == controls,
+              'historical negative-control record mismatch')
+print(json.dumps({'status': 'validated', 'control_executions': len(controls),
+                  'rejected_mutations': sum(row['status'] == 'rejected' for row in controls)}))
+"""
+        try:
+            result = subprocess.run(
+                [sys.executable, "-I", "-B", "-c", program,
+                 str(root / "docs/research/guest-instruction-qualification")],
+                input=json.dumps(receipt), capture_output=True, text=True,
+                cwd=root, timeout=45, check=False)
+        except subprocess.TimeoutExpired as error:
+            raise MissingEvidence("historical producer validation did not complete within 45 seconds") from error
+        if result.returncode != 0:
+            detail = result.stderr.strip()
+            if "ModuleNotFoundError" in detail or "ImportError" in detail:
+                raise MissingEvidence(f"historical producer dependency unavailable: {detail}")
+            raise ValueError(f"historical producer contract rejected evidence: {detail}")
+        report = json.loads(result.stdout, object_pairs_hook=unique_keys)
+    require(report.get("status") == "validated" and report.get("control_executions") == 10 and
+            report.get("rejected_mutations") == 10, "incomplete historical control validation")
+    return {"policy": "forge.cpu3a-pilot.v1", "source_revision": revision,
+            "producer_sha256": receipt["producer_sha256"], **report}
 
 
 def failed_binding(receipt, history):
@@ -121,6 +217,7 @@ def validate(ledger_path):
     require(ledger.get("audited_baseline") == BASELINE, "wrong ledger baseline")
     require(isinstance(ledger.get("captures"), list) and ledger["captures"], "empty capture ledger")
     history, captures, reports, paths = History(ROOT), {}, [], set()
+    supplemental_controls = []
     digests = set()
     head = history.commit("HEAD")
     dirty = subprocess.check_output(["git", "diff", "--name-only", "HEAD", "--", *SOURCE_SCOPE],
@@ -148,13 +245,18 @@ def validate(ledger_path):
                 "unsupported capture mode or outcome")
         revision = require_commit(entry["source_revision"], name)
         if entry["status"] == "completed":
-            validate_receipt(receipt)
-            completed_pe_binding(receipt)
-            controls = negative_controls(receipt)
-            require(len(controls) == 10 and receipt.get("negative_controls") == controls and
-                    all(row["status"] == "rejected" for row in controls), "negative-control record mismatch")
+            original_validation = validate_historical_contract(receipt, history)
+            strengthened = validate_completed_receipt(receipt)
+            controls = run_controls(receipt, validator=lambda value: validate_completed_receipt(
+                value, check_sources=False))
+            require(all(row["status"] in ("rejected", "unavailable", "non-applicable")
+                        for row in controls), "supplemental control accepted or rejected for an unintended reason")
+            supplemental_controls.extend({"capture_id": name, **row} for row in controls)
         else:
             failed_binding(receipt, history)
+            original_validation = {"policy": "forge.cpu3a-pilot.v1", "status": "failed-capture-retained",
+                                   "control_executions": 0, "rejected_mutations": 0}
+            strengthened = {"policy": VALIDATION_POLICY, "status": "not-applicable-failed-capture"}
         if "workflow" in entry:
             workflow = entry["workflow"]
             require(all(type(workflow[key]) is int and workflow[key] > 0
@@ -163,10 +265,15 @@ def validate(ledger_path):
             require_commit(workflow["pr_head_sha"], "workflow PR head")
             require(workflow["merge_sha"] == revision and
                     history.is_ancestor(workflow["pr_head_sha"], revision), "workflow producer mismatch")
+            if receipt["mode"] == "darwin" and receipt["status"] == "completed":
+                expected_run = f"{workflow['run_id']}-{workflow['attempt']}-{revision}"
+                require(receipt["forge_producer"].get("run_id") == expected_run,
+                        "Forge Dev producer differs from the recorded workflow run and attempt")
         changed = [path for path, identity in receipt["production_source_objects"].items()
                    if history.object_id(head, path) != identity]
         report = {"id": name, "mode": entry["mode"], "source_revision": revision,
                   "status": entry["status"], "backends": backend_summary(receipt),
+                  "historical_validation": original_validation, "supplemental_validation": strengthened,
                   "current_production_sources": {"revision": head, "status": "changed" if changed or dirty else "unchanged",
                                                  "changed_objects": changed, "working_changes": dirty}}
         if entry["status"] == "failed":
@@ -222,9 +329,25 @@ def validate(ledger_path):
     selection = {"captures": selected, "source_revision": cohort[0]["source_revision"],
                  "backends": selected_backends,
                  "scalar_observations": sum(row["observations"] for row in selected_backends.values())}
-    return {"captures": reports, "windows_bindings": bindings, "linux_byte_comparisons": linux_bytes,
+    selected_controls = [row for row in supplemental_controls if row["capture_id"] in selected]
+    validator_sources = {path: sha256((ROOT / path).read_bytes()) for path in VALIDATOR_FILES}
+    committed = all(history.object_id(head, path) is not None and
+                    sha256(history.read(head, path)) == digest for path, digest in validator_sources.items())
+    return {"schema": VALIDATION_POLICY,
+            "validator": {"source_revision": head, "committed_sources": committed,
+                          "source_files": validator_sources},
+            "ledger_sha256": sha256(ledger_path.read_bytes()),
+            "historical_receipts": [{"id": entry["id"], "sha256": entry["sha256"],
+                                     "source_revision": entry["source_revision"]}
+                                    for entry in ledger["captures"]],
+            "captures": reports, "windows_bindings": bindings, "linux_byte_comparisons": linux_bytes,
             "selected_comparison": selection,
-            "scope": "Receipt integrity and declared observations only; source equality is not semantic requalification."}
+            "supplemental_negative_controls": {"all_completed_captures": summarize_controls(supplemental_controls),
+                                               "selected_comparison": summarize_controls(selected_controls),
+                                               "records": supplemental_controls,
+                                               "new_instruction_observations": 0},
+            "scope": "Original producer comparison, retained execution consistency and pilot applicability; "
+                     "no native re-execution, cryptographic attestation or current semantic requalification."}
 
 
 def main():

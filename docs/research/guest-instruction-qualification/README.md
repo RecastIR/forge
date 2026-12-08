@@ -236,7 +236,11 @@ executed the same 464 input vectors and matched every declared scalar result:
 
 This is **2,320 scalar observations across five configurations**, derived from
 464 vectors, not 2,320 distinct architectural cases. All ten control types were
-rejected independently in each of the three selected capture receipts. The
+rejected in each of the three selected capture receipts. The original v1
+backend-specific controls used only the first available backend in each capture;
+they did not independently corrupt Forge O2 and Unicorn. The separate
+[CPU.3a.1 validation](#cpu3a1-supplemental-validation) closes that validation gap
+without changing the recorded control results. The
 earlier Linux success is retained as historical evidence and is not counted
 again; both failed hosted attempts contribute zero observations.
 
@@ -270,6 +274,130 @@ the ordinary Sanitize result does not claim separate sanitizer instrumentation
 of the research probe. Temporary capture steps are removed from the final
 workflow; the inactive [step recipe](hosted-capture-steps.yml) preserves replay
 instructions without changing the established gate.
+
+## CPU.3a.1 supplemental validation
+
+The [v2 reader](validate_evidence.py) strengthens evidence validation without
+repeating the experiment. The six original receipts, capture ledger, original
+producer script and assembly, catalog/expected results, source inventory and
+support inventory remain byte-for-byte unchanged. The two initial hosted
+failures remain failures with zero semantic observations. The selected cohort
+still contains seven functions, five semantic categories, 464 vectors, five
+execution configurations and **2,320 scalar observations with zero mismatches**.
+All 49 whole-category qualification statuses remain unknown.
+
+The versioned [supplemental validation report](supplemental-validation-v2.json)
+records its own validator revision and source digests, the unchanged ledger and
+receipt digests, historical verification, execution/applicability checks and
+new control results. It never replaces a receipt's `negative_controls` field.
+The report separates these responsibilities:
+
+| Responsibility | What is checked |
+| --- | --- |
+| Integrity | Receipt, catalog, source, reference and producer identity records agree with their recorded digests |
+| Historical provenance | Recorded Git objects supply the actual producer and comparison dependencies; Dev producer revision/run/attempt agree with the capture ledger |
+| Applicability | The original pilot's mandatory reference, native platform, toolchain, container and optimization requirements hold independently of self-reported identity digests |
+| Semantic qualification | The original case/definedness policy checks every required scalar observation; execution evidence must also be complete and consistent |
+| Current qualification | Current production-source identity is reported separately; historical success or unchanged source identities do not claim new instruction certification |
+
+### Execution and artifact binding
+
+The [execution validator](execution_evidence.py) connects each native probe to
+exactly one successful command, its exact input stream, matching exit/stdout/
+stderr, completion timing, generated artifact identities and successful
+preceding stages. Missing, duplicate, failed, incomplete, out-of-order or
+contradictory records are rejected even if a semantic observation looks correct.
+PE inspection/analysis output must identify the same input containers, export
+RVAs and function extents used by lifting. Generated COFF assembly is checked
+against the actual producer's assembly source and original prefix. Linux symbol extents, retained
+instruction bodies, text identity and per-probe bridge identities must agree.
+
+Forge baseline IR, O2 IR, their native objects and executables, and their
+respective executions remain distinct configuration identities. The recorded
+`verify,default<O2>,verify` stage must consume baseline IR and produce the O2
+input used by code generation. Substituting baseline execution for O2 is
+rejected. Equal baseline/O2 content hashes are legitimate when the separate
+paths, stages and configuration provenance remain consistent.
+
+Windows workers retain their native DLL-loading contract. Their input streams,
+probe arguments and outputs are checked, and the ledger binds the loaded image
+identity to the exact completed Darwin receipt and its sibling DLL build.
+There is no invented Windows compilation stage. Unicorn retains its in-process
+contract: exact case identity, 100-instruction limit, per-input return/stack
+completion declaration and complete observation counts. It has no invented
+subprocess or native build record. An unavailable Unicorn reference is reported
+as unavailable and cannot enter the five-configuration selected cohort.
+
+### Reference and toolchain applicability
+
+The [applicability validator](applicability.py) freezes this pilot's required
+LLVM 23.1.5 release/archive, Unicorn 2.1.4 package/core/default-model policy,
+actual Dev producer/source revision, Darwin ARM64 target, Windows x64 reference
+and supplementary Linux x64 reference. It checks repeated identity/version
+records, native compiler target, deployment compatibility and the EXE/DLL
+profile. Recomputing an identity digest cannot make an incompatible profile
+applicable. Linux's supplementary GNU toolchain has no invented LLVM obligation.
+
+OS build, processor model, microcode and other descriptive metadata are not
+required to equal one historical machine's values. Repeated descriptions within
+one receipt must agree; required architecture/version/configuration constraints
+remain mandatory. These requirements describe the recorded pilot, not whatever
+toolchain a future checkout selects.
+
+### Historical contracts and control accounting
+
+The reader stages source bytes from each completed receipt's actual producer
+revision and runs its original validator and ten controls in a separate Python
+process with those original dependencies. Source integrity is checked before
+that process runs. Today's helper modules and comparison policy are not
+substituted into historical validation. Missing revisions, dependencies or an
+unavailable historical validation process are incomplete evidence, never a
+successful check. This is validation of retained data; no native instruction
+probe is re-executed.
+
+The [supplemental controls](supplemental_controls.py) independently corrupt every
+available backend's arithmetic, defined flags, register preservation, memory
+readback, probe presence, completion and case association. Native controls also
+remove/duplicate/fail commands, alter actual inputs, contradict outputs, remove
+artifacts/build stages and substitute baseline/O2 execution. Unicorn controls
+remove or invalidate completion evidence and its instruction limit. Applicability
+controls deliberately recompute digests after incompatible version/platform/
+backend/model substitutions. Each mutation must fail for its intended invariant;
+an unrelated earlier rejection is reported separately and fails validation.
+
+| Supplemental accounting | Selected three captures | All four completed captures |
+| --- | ---: | ---: |
+| Unique control types | 34 | 34 |
+| Backend-specific control executions | 87 | 106 |
+| Capture-level control executions | 20 | 25 |
+| Mutations rejected for the intended reason | 107 | 131 |
+| Unexpectedly accepted mutations / unexpected rejection reasons | 0 / 0 | 0 / 0 |
+| Unavailable controls | 0 | 0 |
+| Non-applicable controls | 3 | 3 |
+| New instruction-semantic observations | 0 | 0 |
+
+The three non-applicable controls concern a locally generated executable and
+local build stages on Windows; Windows loads the separately bound Darwin DLL.
+Its missing DLL identity is tested separately. The earlier Linux capture adds
+24 supplemental executions outside the selected cohort, without adding its
+464 historical observations to that cohort. Original v1 results remain ten
+recorded controls per completed receipt, 30 for the selected captures and 40
+across all completed captures; the two failures ran none.
+
+### Retained evidence limitations
+
+Generated binary payloads are identified but not permanently versioned. The v2
+reader checks their recorded identities and stage relationships, not an
+independent rehash of unavailable payloads or execution attestation. The original
+`verify-and-O2` record reports successful checked-subprocess completion under a
+30-second deadline but contains no optimizer stdout/stderr. Unicorn's completion
+assertion covers every input, but individual RIP/RSP readings are not retained.
+Those limits are explicit in the supplemental report; no missing fact is filled
+in by a successful scalar result.
+
+CPU.3c still owns independent reference execution after a failed target stage.
+This correction does not change that orchestration, observation projections,
+instruction admission, production semantics or CI regression requirements.
 
 ## Reproduction
 
@@ -348,7 +476,8 @@ python3 -B docs/research/guest-instruction-qualification/validate_sources.py
 ```
 
 The evidence reader checks exact receipt bytes and source identities, reruns the
-ten controls for each completed capture, keeps every backend outcome separate,
+ten historical controls using their original producers and separately executes
+the supplemental controls, keeps every backend outcome separate,
 validates the selected three-capture cohort and derives its observation total,
 and cross-binds Windows to the exact Darwin receipt, sibling DLL and identical
 Forge input bodies. It also reports
@@ -367,8 +496,8 @@ toolchain, feature profile or observation claim.
 
 ## Failure detection, evidence and costs
 
-Each completed capture is validated before publication, then ten independent
-mutations must fail: arithmetic result, defined flag, untouched parent register
+Each original completed capture was validated before publication, then ten
+mutations had to fail: arithmetic result, defined flag, untouched parent register
 bits, memory readback, declared flag mask, a missing probe, a skipped probe,
 stale case digest, stale reference identity and stale producer identity. The
 control named `incorrect-definedness-mask` changes the declaration and is
@@ -378,7 +507,9 @@ so this comparator has no facility to mask a mismatching defined result bit.
 These controls validate the bounded projection mechanism. A future full-state
 comparator that applies definedness masks still needs an actual mask-application
 negative control; this experiment supplies no result for that unimplemented
-mechanism.
+mechanism. Their original backend-specific controls selected the first available
+backend; the supplemental v2 controls independently exercise all five selected
+configurations and enforce the execution/artifact relationships above.
 
 The receipt retains input vectors, expected and actual exact streams, original
 body bytes, source commit and file digests, compiler/runtime/cmake/tests/CLI/build
@@ -464,6 +595,38 @@ substitute for that gate.
 | Local `make format-check` | Unavailable: `cmake` is not installed in this Linux workspace |
 | Local `make lint` | Unavailable: the lint preset and required LLVM toolchain are not provisioned |
 | `git diff --check` | Passed; a deliberate ordinary trailing-space mutation in a Windows receipt was still rejected with its CRLF-aware data attributes |
+
+### CPU.3a.1 verification
+
+The correction adds [27 focused validator tests](test_validate_evidence.py),
+with hermetic retained-structure/mutation checks and a separately identified
+history-dependent group. All 27 passed with the recorded history available;
+the history group explicitly reports a skip when it cannot run, while the
+validator itself reports incomplete evidence and exits unsuccessfully. The
+original evidence revision tests also passed all 21 cases without skips.
+Manifest, coverage and differential-infrastructure tests retained their original
+results: 6, 38 and 50 passed, respectively, with one additional differential
+case skipped because the local filesystem is case-sensitive.
+
+```sh
+python3 -B docs/research/guest-instruction-qualification/test_validate_evidence.py
+python3 -B docs/research/guest-instruction-qualification/validate_evidence.py
+python3 -B docs/research/test_evidence_revisions.py
+python3 -B docs/research/guest-instruction-qualification/inventory.py
+python3 -B docs/research/guest-instruction-qualification/validate_sources.py
+git diff --check
+```
+
+`validate_evidence.py` prints a fresh versioned report without changing the
+receipts or the retained supplemental report. Its validator revision/source
+digests identify the code actually checked; an uncommitted validator tree is
+explicitly labelled. The retained supplemental report was generated after the
+validator implementation was committed, and then committed separately with its
+unchanged inputs. Local `make format-check` remains unavailable because CMake
+is absent; `make lint` remains unavailable because its preset/toolchain is not
+provisioned. Hosted quality, native and regression checks are recorded on the
+final PR head, separately from both original native experiments and supplemental
+offline validation. No CI regression requirement was changed.
 
 The full-history evidence tests additionally need their historical research
 objects, which need not be reachable from a squash-merged main checkout:

@@ -505,7 +505,15 @@ binds the actual tools, hosts, EXE/DLL byte relation and raw receipts.
 | Native Windows x64 | 464 | Passed |
 | Supplementary native Linux x64 | 464 | Passed |
 
-Each selected capture rejected all ten comparator/provenance control types.
+Each selected capture rejected all ten original comparator/provenance control
+types. Those v1 backend controls targeted each capture's first available backend;
+they did not independently exercise baseline, O2 and Unicorn. CPU.3a.1's separate
+[supplemental validation](guest-instruction-qualification/README.md#cpu3a1-supplemental-validation)
+now binds applicable execution stages, artifact identities, inputs and observations,
+checks reference/toolchain applicability independently of identity digests, and
+exercises every selected backend. Its new control executions are validation
+results, not additional instruction observations. All six original receipts and
+their producer identities, catalogs, outcomes and control fields remain unchanged.
 The earlier Linux capture is retained separately; initial failed hosted attempts
 contribute zero observations. The corrected hosted run also passed its ordinary
 regression gate. These results qualify only the named projections, exact bytes,
@@ -634,7 +642,7 @@ reusing orchestration does not remove those semantic costs or prove zero overhea
 | **CPU-QD5 — Instruction/sequence** | Keep direct arithmetic/flag tests and short dependency/transition sequences; neither alone is sufficient | Existing arithmetic, branch, spill, call and EXEC fixtures. Expand sequences only for a concrete new obligation or reproduced defect |
 | **CPU-QD6 — Generation** | Begin with original boundary cases plus small seeded valid-input sets. Defer a general fuzzer/generator | Existing native vectors and bounded pilot. Reconsider when accepted-form modeling and failure volume justify automation |
 | **CPU-QD7 — LLVM** | Qualify guest rules, IR validity and native preservation separately; retain baseline/O2 evidence and exact codegen flags | LLVM audit, native drivers and EXEC instrumentation. Requalify on toolchain/pass/attribute/helper-effect changes |
-| **CPU-QD8 — Evidence/reproduction** | Extend existing stage receipts and history/applicability helpers with narrowly required observation facts; retain failures before reduction | Existing manifests lack raw architectural fields; pilot records this concrete limit. New shared serialization requires a demonstrated incompatible consumer |
+| **CPU-QD8 — Evidence/reproduction** | Extend existing stage receipts and history/applicability helpers with narrowly required observation facts; require internal consistency between each applicable execution stage, artifact/configuration identity, actual input and semantic observation; retain failures and original producer/comparison contracts before reduction | CPU.3a.1 validates distinct native and in-process reference contracts, independently checks applicability and records supplemental controls without rewriting receipts. Missing or contradictory execution evidence cannot be compensated by a successful scalar result. Existing manifests lack raw architectural fields; new shared serialization requires a demonstrated incompatible consumer |
 | **CPU-QD9 — CI tiers** | Preserve `differential`, existing producers and `regression-gate`; add bounded mandatory cases and opt-in larger campaigns based on measurements | Coverage matrix, pilot costs and three-allocation runner policy. Reconsider only with measured scheduling/storage pressure |
 | **CPU-QD10 — Multi-ISA ownership** | Share scheduling/provenance/replay, specialize generation/state/definedness/reference/ABI/host execution. Use ordinary functions first | CPU.0 boundaries; no second-ISA execution evidence or measured specialization cost. Revisit with an actual consumer |
 | **CPU-QD11 — Semantic representation** | Retain typed x86 descriptions, integer helpers and direct LLVM lowering. Add targeted consistency checks before considering a new IR | Source audit finds multiple legitimate semantic views and drift risk, not proof a universal representation is required. Revisit after a defect shows repeated irreducible disagreement |
@@ -661,7 +669,14 @@ not quietly change semantics to make its pilot pass.
 
 Research validation checks source identities at their recorded revisions,
 inventory accounting, case/comparison contracts, retained receipts and negative
-controls. The [pilot record](guest-instruction-qualification/README.md) records
+controls. CPU.3a.1 separates integrity, historical provenance, pilot applicability,
+semantic comparison and current qualification. The historical producer and its
+comparison dependencies are loaded from recorded Git objects; missing history
+or dependencies are incomplete evidence. A versioned supplemental report records
+the stronger execution/artifact and applicability checks without overwriting any
+historical receipt or negative-control result. New automated tests validate
+retained structures without requiring native macOS or Windows execution.
+The [pilot record](guest-instruction-qualification/README.md) records
 exact commands and actual outcomes; the PR records hosted checks at their exact
 head. `git diff --check` is required. Local formatter/lint attempts and missing
 toolchains are recorded explicitly rather than labelled successful.
@@ -671,6 +686,12 @@ flags, generalized fault state, instruction retry, concurrency, FP/SIMD, another
 ISA or compilation scalability. It establishes a bounded inventory, observed
 pilot, reliable comparison controls and an actionable incremental qualification
 path. No production compiler/runtime/ABI or admitted instruction is changed.
+The stronger reader cannot independently rehash unavailable generated binaries;
+the historical optimizer record contains no stdout/stderr, and Unicorn retains
+its per-input completion assertion without individual RIP/RSP readings. These
+limits remain explicit. CPU.3c continues to own independent reference execution
+after target failure; none of the twelve proposed decisions or CPU.3b–CPU.3f
+follow-ups is promoted to accepted or implemented by this correction.
 
 ### Memory and Resource Safety
 

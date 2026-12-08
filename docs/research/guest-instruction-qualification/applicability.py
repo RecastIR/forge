@@ -1,0 +1,175 @@
+"""Applicability of the retained CPU.3a pilot, independent of identity digests.
+
+This is a frozen research profile, not the current project's toolchain policy.
+Source integrity and historical producer validation belong to the caller;
+execution-stage and artifact relationships belong to execution_evidence.py.
+"""
+
+from pathlib import PurePosixPath
+import re
+
+from pilot import require
+
+
+# The audited baseline's cmake/ci_host.py pins this LLVM release/archive. Keeping
+# the historical requirement here prevents today's CI policy or a rehashed
+# receipt from silently changing the profile being validated.
+LLVM_VERSION = "23.1.5"
+LLVM_ARCHIVE_SHA256 = "503de30ef90311e0b143623801b19af2250adac6d69faed65ad0051170202e3b"
+UNICORN_VERSION = "2.1.4"
+UNICORN_CORE_VERSION = [2, 1, 33621247]
+UNICORN_MODEL_POLICY = "Unicorn 2.1.4 x86-64 default; no explicit CPU model override"
+LLVM_TOOLS = {"llvm-mc", "lld-link", "opt", "llc"}
+PLATFORMS = {
+    "darwin": ("Darwin", {"arm64"}, "unicorn-and-independent-formulas"),
+    "windows-reference": ("Windows", {"amd64", "x86_64"}, "native-windows-x64"),
+    "linux-reference": ("Linux", {"x86_64"}, "native-linux-x64"),
+}
+
+
+def command_identity(receipt, label):
+    """Read a successful identity query without treating its output as policy."""
+    commands = receipt.get("commands")
+    require(isinstance(commands, list) and all(isinstance(row, dict) for row in commands),
+            "applicability: missing command identity records")
+    matches = [row for row in commands if row.get("label") == label]
+    require(len(matches) == 1, f"applicability: expected one {label} identity command")
+    row = matches[0]
+    require(type(row.get("exit_code")) is int and row["exit_code"] == 0 and
+            row.get("status", "completed") == "completed" and row.get("stdin") is None and
+            isinstance(row.get("stdout"), str) and row["stdout"] and row.get("stderr") == "",
+            f"applicability: unsuccessful {label} identity command")
+    require(isinstance(row.get("argv"), list) and
+            all(isinstance(value, str) and value for value in row["argv"]),
+            f"applicability: invalid {label} identity command")
+    return row
+
+
+def validate_platform(receipt):
+    mode = receipt.get("mode")
+    require(isinstance(mode, str) and mode in PLATFORMS, "applicability: unsupported pilot mode")
+    system, machines, backend = PLATFORMS[mode]
+    host, reference = receipt.get("host"), receipt.get("reference_identity")
+    require(isinstance(host, dict) and isinstance(reference, dict),
+            "applicability: missing host or reference identity")
+    require(reference.get("backend") == backend, "applicability: reference backend differs")
+    reference_host = reference.get("host")
+    require(isinstance(reference_host, dict), "applicability: missing reference host identity")
+    for recorded in (host, reference_host):
+        require(recorded.get("system") == system and
+                isinstance(recorded.get("machine"), str) and
+                recorded["machine"].lower() in machines,
+                "applicability: native platform differs")
+    # Repetition within one receipt must agree. Values are never compared across
+    # captures or pinned to an OS build, CPU model, or microcode revision.
+    require(reference_host == host, "applicability: reference and capture host identities differ")
+
+
+def validate_darwin(receipt):
+    reference = receipt["reference_identity"]
+    producer = receipt.get("forge_producer")
+    require(isinstance(producer, dict), "applicability: missing Forge Dev producer")
+    llvm_command = command_identity(receipt, "llvm-version")
+    reported_versions = [reference.get("llvm"), llvm_command["stdout"]]
+    require(producer.get("llvm_version") == LLVM_VERSION and
+            all(isinstance(value, str) and
+                re.findall(r"^\s*LLVM version (\S+)\s*$", value, re.MULTILINE) == [LLVM_VERSION]
+                for value in reported_versions),
+            "applicability: LLVM version requires 23.1.5")
+    require(reference["llvm"] == llvm_command["stdout"],
+            "applicability: LLVM identity differs from its recorded version command")
+    llvm_argv = llvm_command["argv"]
+    require(len(llvm_argv) == 2 and PurePosixPath(llvm_argv[0]).name == "llvm-mc" and
+            llvm_argv[1] == "--version", "applicability: LLVM identity command differs")
+    require(producer.get("llvm") == LLVM_ARCHIVE_SHA256,
+            "applicability: LLVM archive differs from the retained 23.1.5 profile")
+    tools = receipt.get("tool_sha256")
+    require(isinstance(tools, dict) and set(tools) == LLVM_TOOLS and
+            all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value)
+                for value in tools.values()), "applicability: incomplete LLVM tool identities")
+
+    revision = receipt.get("source_revision")
+    require(isinstance(revision, str) and re.fullmatch(r"[0-9a-f]{40}", revision) and
+            producer.get("revision") == revision and producer.get("role") == "dev",
+            "applicability: Forge Dev producer revision or role differs")
+    require(isinstance(producer.get("run_id"), str) and
+            re.fullmatch(r"[1-9][0-9]*-[1-9][0-9]*-" + re.escape(revision), producer["run_id"]),
+            "applicability: Forge Dev producer run identity differs")
+    host, products = producer.get("host"), producer.get("products")
+    require(isinstance(host, dict) and isinstance(products, dict) and
+            isinstance(products.get("forge"), dict), "applicability: missing Forge native product identity")
+    product = products["forge"]
+    require(host.get("system") == "Darwin" and host.get("architecture") == "arm64" and
+            product.get("arch") == "arm64", "applicability: native platform differs")
+    require(isinstance(receipt.get("forge_sha256"), str) and
+            re.fullmatch(r"[0-9a-f]{64}", receipt["forge_sha256"]) and
+            product.get("sha256") == receipt["forge_sha256"],
+            "applicability: Forge native product identity differs")
+    versions = [host.get("os"), host.get("sdk"), product.get("minos"), product.get("sdk")]
+    require(all(isinstance(value, str) and re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", value)
+                for value in versions), "applicability: incomplete native deployment identity")
+    os_version, _, minimum, _ = [tuple(map(int, value.split("."))) for value in versions]
+    require(minimum + (0,) * (3 - len(minimum)) <= os_version + (0,) * (3 - len(os_version)) and
+            product["sdk"] == host["sdk"], "applicability: incompatible native deployment identity")
+    compiler = command_identity(receipt, "host-cxx-version")
+    sdk = command_identity(receipt, "host-sdk-version")
+    require(compiler["argv"] == ["xcrun", "clang++", "--version"] and
+            compiler["stdout"].strip() == host.get("compiler") and
+            re.search(r"^Target: arm64-apple-darwin[^\s]*$", compiler["stdout"], re.MULTILINE),
+            "applicability: native compiler target or identity differs")
+    require(sdk["argv"] == ["xcrun", "--sdk", "macosx", "--show-sdk-version"] and
+            sdk["stdout"].strip() == host["sdk"], "applicability: native SDK identity differs")
+
+    runs = receipt.get("runs")
+    require(isinstance(runs, dict), "applicability: invalid execution configuration inventory")
+    rows = runs.get("unicorn", {})
+    require(isinstance(rows, dict), "applicability: invalid Unicorn execution identity")
+    if rows.get("status") == "unavailable":
+        require(set(rows) == {"status", "reason"} and isinstance(rows.get("reason"), str) and rows["reason"],
+                "applicability: unavailable Unicorn evidence lacks a reason")
+        require(reference.get("version") is None and
+                "unicorn_core_version" not in reference and "unicorn_cpu_model_policy" not in reference,
+                "applicability: unavailable Unicorn has contradictory execution identity")
+        return ["unicorn"]
+
+    require(reference.get("version") == UNICORN_VERSION,
+            "applicability: Unicorn version requires 2.1.4")
+    core = reference.get("unicorn_core_version")
+    require(isinstance(core, list) and all(type(value) is int for value in core) and
+            core == UNICORN_CORE_VERSION and reference.get("unicorn_cpu_model_policy") == UNICORN_MODEL_POLICY,
+            "applicability: Unicorn core/model policy differs")
+    build_tools = producer.get("build_tools")
+    require(isinstance(build_tools, dict) and build_tools.get("unicorn") == UNICORN_VERSION,
+            "applicability: Unicorn producer package identity differs")
+    return []
+
+
+def validate_applicability(receipt):
+    """Check only the compatibility obligations of this original bounded pilot.
+
+    Unavailable Unicorn remains readable and explicitly unqualified; the cohort
+    selector must reject it. No identity hash can waive a requirement here.
+    """
+    validate_platform(receipt)
+    mode, reference = receipt["mode"], receipt["reference_identity"]
+    unavailable = []
+    if mode == "darwin":
+        unavailable = validate_darwin(receipt)
+    elif mode == "windows-reference":
+        version, host = reference.get("version"), receipt["host"]
+        require(isinstance(version, list) and len(version) == 4 and
+                all(isinstance(value, str) for value in version) and
+                version[:2] == [host.get("release"), host.get("version")],
+                "applicability: Windows version identity differs")
+    else:
+        compiler = command_identity(receipt, "reference-compiler")
+        require(compiler["argv"] == ["g++", "--version"] and
+                reference.get("version") == compiler["stdout"],
+                "applicability: Linux compiler identity differs")
+
+    if mode != "linux-reference":
+        require(receipt.get("container_profile") == "exe-forge-dll-reference",
+                "applicability: required EXE/DLL reference profile differs")
+    return {"profile": "cpu3a-retained-pilot.v1",
+            "status": "unavailable-reference" if unavailable else "applicable",
+            "unavailable_backends": unavailable}
