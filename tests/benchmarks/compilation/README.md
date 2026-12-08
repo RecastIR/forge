@@ -39,6 +39,15 @@ explicitly. This follows the existing native CTest qualification observer's
 placement. A denied observation fails the live check; it is not skipped or
 replaced by empty measurements. The compiler/test sandbox policy is unchanged.
 
+An accepted timeout or memory-budget group kill is followed by a bounded drain
+check: the root can be reaped while children are still exiting. Cleanup scans
+and their duration are recorded separately from compilation RSS/CPU samples.
+Only observing no nonterminal group members confirms completion. A two-second
+deadline is checked between scans (Darwin `ps` has its own five-second timeout);
+failure to drain, denied observation and real signal errors fail validation.
+Unexpected live children after an ordinary root exit remain errors. Zero RSS
+and a permission error are never substituted for observed disappearance.
+
 The C++ `lift_command` contract test checks opt-in profiling, unchanged emitted
 IR, measured counts and preservation of existing diagnostics/output on failure.
 The research driver is `EXCLUDE_FROM_ALL` and built only by explicit request.

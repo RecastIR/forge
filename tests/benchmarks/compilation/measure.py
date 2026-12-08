@@ -67,6 +67,59 @@ def disk_bytes(directory):
     return {"logical_bytes": logical, "allocated_bytes": allocated}
 
 
+def cleanup_group(pgid, group_kill_sent):
+    """Confirm teardown after an accepted kill, or reject an ordinary live orphan.
+
+    The two-second drain deadline is checked between scans; a Darwin ps scan
+    retains its separate five-second timeout. Cleanup is outside compilation
+    observations and must not extend their RSS/CPU samples or process maxima.
+    """
+    started = time.monotonic()
+    deadline = started + 2.0
+    result = {"group_kill_sent": group_kill_sent,
+              "drain_timeout_seconds": 2.0 if group_kill_sent else None,
+              "status": None, "observations": [], "errors": []}
+    while True:
+        if group_kill_sent and result["observations"] and time.monotonic() >= deadline:
+            result["status"] = "drain-deadline"
+            result["errors"].append("signaled process group did not drain within cleanup deadline")
+            break
+        observation = {"scan_start_unix_ns": time.time_ns()}
+        try:
+            members = [row for row in process_rows() if row["pgid"] == pgid]
+        except (OSError, subprocess.SubprocessError, ValueError) as error:
+            observation.update(scan_end_unix_ns=time.time_ns(), error=str(error))
+            result["observations"].append(observation)
+            result["status"] = "observation-error"
+            result["errors"].append(str(error))
+            break
+        observation.update(scan_end_unix_ns=time.time_ns(), members=members)
+        result["observations"].append(observation)
+        remaining = [row for row in members if not row["state"].startswith(("Z", "X"))]
+        if not remaining:
+            result["status"] = "no-nonterminal-members"
+            break
+        if group_kill_sent:
+            # Root reaping and zero RSS do not establish descendant teardown.
+            # A second signal can race with a group containing only exiting tasks.
+            time.sleep(min(0.02, max(0, deadline - time.monotonic())))
+            continue
+        try:
+            os.killpg(pgid, signal.SIGKILL)
+        except ProcessLookupError:
+            # The last member can exit after the non-atomic process scan.
+            result["status"] = "gone-before-cleanup-signal"
+        except OSError as error:
+            result["status"] = "signal-error"
+            result["errors"].append(str(error))
+        else:
+            result["status"] = "live-descendants"
+            result["errors"].append("descendants survived the compiler root")
+        break
+    result["wall_seconds"] = time.monotonic() - started
+    return result
+
+
 def measure(argv, directory, *, timeout=60, interval=0.02, memory_limit=None, env=None):
     if not math.isfinite(interval) or interval <= 0 or not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("sampling interval and timeout must be finite and positive")
@@ -82,6 +135,7 @@ def measure(argv, directory, *, timeout=60, interval=0.02, memory_limit=None, en
     samples, processes, errors = [], {}, []
     peak = peak_disk = peak_allocated = 0
     stop_reason = None
+    group_kill_sent = False
     started_epoch = time.time_ns()
     started = time.monotonic()
     sample_cost = 0.0
@@ -132,6 +186,8 @@ def measure(argv, directory, *, timeout=60, interval=0.02, memory_limit=None, en
                         os.killpg(process.pid, signal.SIGKILL)
                     except ProcessLookupError:
                         pass
+                    else:
+                        group_kill_sent = True
                 time.sleep(max(0, interval - (time.monotonic() - tick)))
         finally:
             if process.returncode is None:
@@ -139,23 +195,14 @@ def measure(argv, directory, *, timeout=60, interval=0.02, memory_limit=None, en
                     os.killpg(process.pid, signal.SIGKILL)
                 except ProcessLookupError:
                     pass
+                else:
+                    group_kill_sent = True
                 _, status, usage = os.wait4(process.pid, 0)
                 process.returncode = os.waitstatus_to_exitcode(status)
-            # Ordinary compiler tools wait for their descendants. A stray child
-            # in this isolated group is a failure and is always cleaned up.
-            try:
-                remaining = [row for row in process_rows() if row["pgid"] == process.pid
-                             and not row["state"].startswith(("Z", "X"))]
-                if remaining:
-                    try:
-                        os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        # The last member can exit after the non-atomic process scan.
-                        pass
-                    else:
-                        errors.append("descendants survived the compiler root")
-            except (OSError, subprocess.SubprocessError, ValueError) as error:
-                errors.append(str(error))
+            cleanup = cleanup_group(process.pid, group_kill_sent)
+            # Preserve the existing validation channel as well as structured
+            # cleanup evidence, including when the compilation already timed out.
+            errors.extend(cleanup["errors"])
     elapsed = completed - started
     cleanup_seconds = time.monotonic() - completed
     final_disk = disk_bytes(work)
@@ -163,6 +210,7 @@ def measure(argv, directory, *, timeout=60, interval=0.02, memory_limit=None, en
         "argv": [str(arg) for arg in argv], "pid": process.pid,
         "started_unix_ns": started_epoch, "wall_seconds": elapsed,
         "completion_detected_unix_ns": completed_epoch, "cleanup_wall_seconds": cleanup_seconds,
+        "cleanup": cleanup,
         "returncode": process.returncode, "stop_reason": stop_reason,
         "sample_interval_seconds": interval, "samples": samples,
         "sampler_wall_seconds": sample_cost, "sampling_errors": errors,

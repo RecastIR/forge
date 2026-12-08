@@ -10,13 +10,21 @@ All external findings here are **source or documentation observations**. No Thin
 
 ### Darwin resource accounting
 
-The inspected Apple source is **XNU `xnu-12377.1.9`**, commit `f6217f891ac0bb64f3d375211650a4c1ff8ca1ea`. This public implementation explains the accounting model; it does not identify the hosted runner's exact kernel or replace native measurement qualification. The source inventory pins all three relevant files.
+The inspected Apple source is **XNU `xnu-12377.1.9`**, commit `f6217f891ac0bb64f3d375211650a4c1ff8ca1ea`. This public implementation explains the accounting model; it does not identify the hosted runner's exact kernel or replace native measurement qualification. The source inventory pins the three accounting files.
 
 `getrusage(RUSAGE_SELF)` reads the process's own record. Forge's stage CPU and lifetime RSS counters therefore describe the parent; they exclude external LLVM and linker processes. On normal exit, XNU combines the process record with accumulated child usage. `wait4` returns that saved record, while reaping propagates it into the parent's `RUSAGE_CHILDREN` record. CPU time can consequently include waited descendants across the reaping chain. This is not an unconditional descendant census: `P_NOCLDWAIT`, orphaned or unwaited descendants, and abnormal termination require separate treatment. [Usage selection and aggregation][XNU-RESOURCE] · [Exit, wait and reaping][XNU-EXIT]
 
 The aggregation function `ruadd` **adds user/system CPU time but takes the maximum of `ru_maxrss`**. A completed compiler's `wait4` memory value is therefore a maximum of the contributing lifetime process peaks, not simultaneous process-tree RSS. `calcru` copies Mach's `resident_size_max` directly into `ru_maxrss`; the Mach interface explicitly defines that field in **bytes**. Keep parent lifetime peaks, this reaped-process maximum and externally sampled process-group RSS as distinct measurements. Neither adding independent process peaks nor treating a non-atomic RSS scan as an exact simultaneous peak is justified by these interfaces. [Aggregation and RSS assignment][XNU-RESOURCE] · [Mach byte units][XNU-TASK-INFO]
 
 The [native capture](compilation-scalability.md#achieved-memory-sampling-and-cpu-scope) supplies a concrete limitation: one `xcrun` initialization showed 0.98 seconds of descendant `xcodebuild` CPU while root `wait4` reported only 0.149428 seconds. The recorded root usage therefore must not be presented as complete process-tree CPU. The exact helper/reaping cause was not established.
+
+### Darwin timeout teardown
+
+The same pinned XNU revision admits a specific group-signaling race. `killpg1` returns `ESRCH` if the group lookup fails, but excludes `SZOMB` members before counting signalable targets. If the group exists and no targets are counted, the POSIX path returns `EPERM`. `pgrp_iterate` first snapshots filtered process IDs, then looks them up after releasing the group lock; disappeared processes and changed group membership are skipped. An existing group can therefore yield no counted targets during teardown. This is a **plausible source-level mechanism**, not a demonstrated diagnosis of the hosted failure. Permission and MAC policy checks can also deny a signal. [Signal filtering and result, lines 1642–1718][XNU-SIGNAL] · [Iteration, lines 4266–4324][XNU-PROCESS]
+
+Apple's public `killpg` wrapper at Libc commit `71bbe350ab79eef58113991d817ccc6165061a64` selects the POSIX flag under `__DARWIN_UNIX03` and forwards it with the negative group ID to `__kill`. Neither that libc revision/symbol variant nor the exact XNU revision was identified on the hosted runner. [Wrapper, lines 40–60][LIBC-KILLPG]
+
+The retained `673631e` failure recorded two final group scans with zero RSS, then root reaping; its resource-observer diagnostics also retain `EPERM`. Its process-inventory state fields describe first observations, and it did not retain final cleanup rows or the failing call site. These data cannot prove that all descendants had exited or that the error was harmless. The corrective observer policy is to drain fresh process-state observations for a bounded interval after an accepted stop signal and root reaping, avoiding redundant group signals. Completion requires absent or terminal members; permission errors, observation failures and persistent live descendants remain failures. Cleanup observations and elapsed time stay separate from compilation resource measurements. See the [main report](compilation-scalability.md) for the preserved failed capture and observer qualification.
 
 ## Reuse assessment
 
@@ -121,3 +129,6 @@ BUILD.1 should settle semantic summaries and ABI identities now. BUILD.2 can fir
 [XNU-EXIT]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_exit.c
 [XNU-RESOURCE]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_resource.c
 [XNU-TASK-INFO]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/mach/task_info.h
+[XNU-SIGNAL]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_sig.c
+[XNU-PROCESS]: https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_proc.c
+[LIBC-KILLPG]: https://github.com/apple-oss-distributions/Libc/blob/71bbe350ab79eef58113991d817ccc6165061a64/compat-43/FreeBSD/killpg.c

@@ -4,7 +4,7 @@
   "task": "BUILD.0",
   "research_date": "2026-12-07",
   "research_timezone": "America/New_York",
-  "scope": "LLVM, external compilation architecture and Darwin resource-accounting sources. Source identities do not certify translation, native execution or performance. Current online documentation is explicitly unpinned; pinned source is authoritative for LLVM 23.1.5-specific claims. No upstream implementation is adopted into production Forge. Separately licensed musl probe source is retained only as research evidence. Pinned public XNU source explains accounting semantics but does not identify or experimentally qualify the hosted kernel.",
+  "scope": "LLVM, external compilation architecture, Darwin resource-accounting and process-group teardown sources. Source identities do not certify translation, native execution or performance. Current online documentation is explicitly unpinned; pinned source is authoritative for LLVM 23.1.5-specific claims. No upstream implementation is adopted into production Forge. Separately licensed musl probe source is retained only as research evidence. Pinned public XNU and Libc sources explain possible accounting and signaling behavior but do not identify or experimentally qualify the hosted kernel or diagnose a particular failed signal call.",
   "host": {
     "os": "Linux-6.18.64-x86_64-with-glibc2.41",
     "machine": "x86_64",
@@ -348,7 +348,7 @@
       "repository": "apple-oss-distributions/xnu",
       "revision": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
       "release": "xnu-12377.1.9",
-      "scope": "Darwin resource-accounting implementation at this public source revision; hosted kernel identity and observed measurements remain separate evidence.",
+      "scope": "Darwin resource-accounting and process-group signaling implementation at this public source revision; hosted kernel identity, call-site diagnosis and observed measurements remain separate evidence.",
       "files": [
         {
           "id": "XNU-EXIT",
@@ -392,6 +392,57 @@
           "bytes": 27248,
           "lines": 666,
           "evidence": "pinned public XNU source inspection; not executed and not proof of the hosted runner kernel revision"
+        },
+        {
+          "id": "XNU-SIGNAL",
+          "path": "bsd/kern/kern_sig.c",
+          "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_sig.c",
+          "inspected": [
+            "killpg1 group lookup and ESRCH",
+            "SZOMB filtering before killpg1_callback",
+            "POSIX EPERM when an existing group yields no counted targets",
+            "cansignal permission and MAC checks remain distinct failure causes"
+          ],
+          "sha256": "343742eb42c5b584c529d348f9772ce03ffedd3be9d986badd60692459b6acdf",
+          "git_blob": "93d9d7c614763d99b3b55e26af6db2030e4c79fc",
+          "bytes": 94169,
+          "lines": 3636,
+          "evidence": "pinned public XNU source inspection; plausible teardown mechanism, not a reproduced hosted failure, exact hosted kernel identity or proof that EPERM is harmless"
+        },
+        {
+          "id": "XNU-PROCESS",
+          "path": "bsd/kern/kern_proc.c",
+          "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_proc.c",
+          "inspected": [
+            "pgrp_iterate snapshots filtered process IDs under the group lock",
+            "lookup after unlock skips disappeared processes or changed group membership"
+          ],
+          "sha256": "34f745a213769ffa47b4edace6e3e158f654075def1b0fe50edf97f9bf53589d",
+          "git_blob": "a08362b2e777ee607e226d869131efd5e164e526",
+          "bytes": 152022,
+          "lines": 6753,
+          "evidence": "pinned public XNU source inspection; demonstrates a source-level group-iteration race window, not the specific hosted failure or exact hosted kernel identity"
+        }
+      ]
+    },
+    {
+      "repository": "apple-oss-distributions/Libc",
+      "revision": "71bbe350ab79eef58113991d817ccc6165061a64",
+      "scope": "Public killpg wrapper and its __DARWIN_UNIX03 conditional; the hosted libc revision and symbol variant were not identified.",
+      "files": [
+        {
+          "id": "LIBC-KILLPG",
+          "path": "compat-43/FreeBSD/killpg.c",
+          "url": "https://github.com/apple-oss-distributions/Libc/blob/71bbe350ab79eef58113991d817ccc6165061a64/compat-43/FreeBSD/killpg.c",
+          "inspected": [
+            "__DARWIN_UNIX03 selects _POSIXKILL=1",
+            "killpg forwards negative process-group ID and POSIX flag to __kill"
+          ],
+          "sha256": "5b8776c2cc06c13505787a0da6e94ed243a8905597323ee285f277c842f5eb0f",
+          "git_blob": "d66425bf57d508e92033e1031e52d261b604c1d7",
+          "bytes": 2298,
+          "lines": 61,
+          "evidence": "pinned public Libc source inspection; not executed and not proof of the hosted libc revision or selected symbol variant"
         }
       ]
     }

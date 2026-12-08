@@ -130,6 +130,55 @@
         "original_files_omitted": 154
       },
       "interpretation": "Original measurements and error retained. A non-atomic final cleanup scan raced with process-group disappearance after a timeout. Compilation/calibration completed, but the capture failed the independent summary gate and supplies no validated aggregate model."
+    },
+    {
+      "source_revision": "673631e7b10f39d49969e6c7e7625307581adc48",
+      "run_id": 47958170019,
+      "run_attempt": 1,
+      "job_id": 147113355227,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47958170019",
+      "workflow": ".github/workflows/compilation-scalability-native.yml",
+      "started_at": "2026-12-08T00:55:56Z",
+      "completed_at": "2026-12-08T01:13:12Z",
+      "outcome": "completed-native-experiment-with-summary-validation-failure",
+      "build": "passed",
+      "live_observer_tests": "3/3 passed",
+      "focused_ctest": "4/4 passed",
+      "calibration": "24/24 native compilations passed",
+      "benchmark_cells": 188,
+      "reported_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "reported_successful_native_cells": 158,
+      "matrix_wall_seconds": 874.2292914589999,
+      "summary_validation_errors": [
+        {
+          "error": "resource sampling: [Errno 1] Operation not permitted",
+          "run": "recursive-100000-O2-r1"
+        }
+      ],
+      "used_for_resource_models": false,
+      "artifact": {
+        "id": 16124045478,
+        "name": "compilation-scalability-native-673631e7b10f39d49969e6c7e7625307581adc48-a1",
+        "size_bytes": 25139259,
+        "api_digest": "sha256:416cf9f30a80137aee876918f691fc6ad1fbd09ea83a586aa88dd55d5b93f7bf",
+        "downloaded_sha256": "416cf9f30a80137aee876918f691fc6ad1fbd09ea83a586aa88dd55d5b93f7bf",
+        "expires_at": "2027-01-07T01:13:00Z"
+      },
+      "retained_archive": {
+        "path": "docs/research/compilation-scalability/native-673631e-validation-failure.zip",
+        "size_bytes": 2039846,
+        "sha256": "95be54631502318add145989266f9cea708c5c66ad6da4c5a28abfb3e61b0ae1",
+        "original_files_retained": 770,
+        "capture_metadata_added": true,
+        "original_files_omitted": 154
+      },
+      "original_artifact_files_independently_verified": 923,
+      "offline_verification": "expected failure; original EPERM validation error preserved",
+      "interpretation": "The timeout root exited with signal 9; final two RSS samples were zero, but these do not prove completion of child teardown. The receipt reports EPERM without a failing call-site or cleanup-row trace. A post-signal teardown race is plausible, not demonstrated. The independent summary correctly rejects the error, and the entire capture remains excluded from validated aggregate models."
     }
   ],
   "postprocessing": {
@@ -207,7 +256,7 @@
     "scope": "These checks cover the producers with the digests recorded above and the final report candidate; hosted PR CI owns native integration, static analysis and sanitizers.",
     "harness_tests": {
       "command": "python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'",
-      "outcome": "50 passed: 47 hermetic, 3 live observer tests"
+      "outcome": "54 passed: 51 hermetic, 3 live observer tests"
     }
   },
   "integration_findings": [
@@ -244,6 +293,45 @@
       "correction_file_sha256": {
         "tests/benchmarks/compilation/measure.py": "3f5a229b7d0a1edc461b38a7a9bd5edf448d0ac48c7da7c3f483ef07f3851696",
         "tests/benchmarks/compilation/test_harness.py": "36ce766250ce0be06653a67c49c76741ec1a1bd6d5cdc2e2cecb3c57cd328066"
+      },
+      "correction_revision": "673631e7b10f39d49969e6c7e7625307581adc48"
+    },
+    {
+      "source_revision": "673631e7b10f39d49969e6c7e7625307581adc48",
+      "tested_merge_revision": "1c305dbead2e02f61a6a689af0e67090edb9ebf3",
+      "run_id": 47958181291,
+      "run_attempt": 1,
+      "job_id": 147115237157,
+      "url": "https://github.com/RecastIR/forge/actions/runs/47958181291/job/147115237157",
+      "native_ctest_result": "51/52 passed; build_config failed the closed-stdin runtime-only executable control",
+      "other_same_attempt_checks": "macos-sanitize passed 52/52 CTests; macos-presets passed",
+      "observation": "test_runtime_only_without_compiler_packages passed its standalone CTest invocation, then runtime_contract failed when invoked with stdin closed. The shared diagnostic reads Guest thread access or destruction violated its lifetime contract; it does not isolate which sleep/thread/destruction subcheck failed.",
+      "source_comparison": "No runtime, runtime_contract, test_build, runtime CMake or native-test action changes from the passing 177c453 BUILD head to 673631e. PR merge includes main b2a44e51a89b0093dcbe1584e7ca401eb0993846; MEM changes do not alter the inspected thread/sleep implementation.",
+      "interpretation": "Scheduling sensitivity is plausible because the existing control includes real timers and a five-second child deadline, but is not established by this generic diagnostic. No runtime semantics, timeout or test assertion is changed in BUILD.0. A targeted same-SHA job rerun was requested for diagnosis; retain this failed attempt."
+    },
+    {
+      "source_revision": "673631e7b10f39d49969e6c7e7625307581adc48",
+      "run_id": 47958170019,
+      "job_id": 147113355227,
+      "run_cell": "recursive-100000-O2-r1",
+      "observation": "The timeout receipt reports EPERM without a failing call-site trace. Two final samples have zero RSS and root wait4 reports signal 9; neither proves all descendants finished teardown. Pinned public XNU/Libc source identifies a plausible race but is not the hosted kernel/libc identity.",
+      "correction": "Track successful group signaling separately from confirmed teardown. After an accepted stop signal, perform bounded state-based drain scans without a redundant signal. Record actual cleanup states, timestamps, status and errors separately from compilation metrics. Preserve genuine signal/observation errors, normal-root surviving-child failures and deadline failure in the existing sampling_errors validation channel. Never infer exit from zero RSS or suppress EPERM.",
+      "deadline_scope": "Two seconds checked between scans; the existing Darwin ps call has its own five-second timeout. A deadline may leave teardown unconfirmed and invalidates the capture.",
+      "regression_tests": [
+        "accepted timeout kill drains U to absent, Z or X with exactly one signal",
+        "memory-budget kill uses the same drain protocol",
+        "zero-RSS nonterminal group reaches the cleanup deadline",
+        "initial timeout ESRCH does not record a successful kill",
+        "normal-root scan-to-signal ESRCH remains narrowly handled",
+        "normal-root live orphan, EPERM and EIO remain failures",
+        "observation ESRCH and EPERM remain failures",
+        "cleanup rows do not inflate compilation samples, process peaks/CPU, wall time or sampler cost"
+      ],
+      "local_validation": "54/54 full Python tests passed, including 3 live Linux observer tests; independent review and 20 focused tests passed; whole-tree LLVM23.1.5 formatting and diff check passed",
+      "native_validation": "Required for the published correction; authoritative outcome is bound to the exact head by the native research workflow and PR checks.",
+      "correction_file_sha256": {
+        "tests/benchmarks/compilation/measure.py": "3a43ecea983afa5da9741a8ac269e56a9407bd0a492f20537051582cafc61a6c",
+        "tests/benchmarks/compilation/test_harness.py": "1c32ca05123669fecbac7b32d659ae005478999174fd9129b8bc159f5bcbd128"
       }
     }
   ]

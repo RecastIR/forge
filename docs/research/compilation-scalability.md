@@ -122,7 +122,11 @@ it does not add those observations. `wait4` CPU and raw high-water fields are
 retained with platform labels and are not interpreted as a simultaneous memory
 sum. The external observer's own memory is excluded from the compiler group.
 Its scan wall cost is recorded; post-exit cleanup cost is separate. Root exit
-detection has sampling/polling latency.
+detection has sampling/polling latency. A successful timeout or memory-budget
+group kill can precede completion of child teardown. The observer confirms that
+no live group members remain within a bounded cleanup period; these cleanup
+observations do not enter compilation RSS samples or process peaks. Failure to
+drain, denied observation and real signal errors still reject the receipt.
 
 Temporary disk measurement scans the dedicated publication directory, excluding
 observer logs and workload generation. It reports logical and allocated bytes
@@ -218,6 +222,7 @@ O0 and 73 successful O2 compilations, with no sampled-memory-budget stop.
 | [Historical/source verification](compilation-scalability/native-2eeb9eb-verification.json) | Passed integrity; eight committed producer identities; measured production/build source scope unchanged at the recorded postprocessing revision. |
 | [Execution ledger](compilation-scalability/execution-ledger.json) | Exact runs/revisions, archive-path setup failure, observer test integration and cleanup-race findings. |
 | [Repeat with failed validation](compilation-scalability/native-177c453-validation-failure.zip) | A later native repeat, retained unchanged after its independent summary gate rejected one timeout cleanup observation. Excluded from aggregate resource models. |
+| [Second repeat with failed validation](compilation-scalability/native-673631e-validation-failure.zip) | Original records from the follow-up timeout-cleanup failure, including the permission error. Excluded from aggregate resource models. |
 
 The original hosted ZIP is 25,164,036 bytes, SHA-256
 `965b965932e50302284e186ddc8e1a84eace85a0e52da68c07fde0567b668f76`.
@@ -628,7 +633,7 @@ prevent a stronger feasibility conclusion.
 
 Native capture build and the four focused CTest groups (`fixtures`,
 `lift_command`, harness, summary) passed. Local postprocessing validation passed
-50 harness/verification tests (47 hermetic and three live observer tests) plus
+54 harness/verification tests (51 hermetic and three live observer tests) plus
 exact LLVM 23.1.5 formatting. The retained archive checks
 passed, all 158 successful recovery counts match their declared expectations,
 and the 24 calibration output hashes and Mach-O headers were independently
@@ -654,11 +659,31 @@ reported `ESRCH`. The exception was incorrectly retained as an observation
 failure. All original records and that validation error remain in the linked
 archive; this repeat is excluded from aggregate models.
 
-The correction handles only group disappearance at the final cleanup signal.
-An observed surviving child after normal root exit, permission or I/O failures,
-and process-table observation errors still fail validation. Four hermetic
-regressions distinguish those paths and ensure cleanup does not fabricate RSS
-samples or process observations. Production compiler code is unchanged.
+The first correction handled only group disappearance at the final cleanup
+signal. A [second native repeat at `673631e`](https://github.com/RecastIR/forge/actions/runs/47958170019)
+completed 188 cells (158 reported successes, 20 timeouts, 10 admission failures)
+and both calibrations in a matrix wall time of 874.2 seconds. The same timeout
+cell reported `EPERM` in its resource-observation error list. The root had exited
+with signal 9;
+the final two group RSS samples were zero, but zero RSS does not establish that
+every child had finished exiting. The original permission error is preserved,
+and this whole capture also remains excluded from aggregate models.
+The [pinned Darwin source review](compilation-scalability-llvm.md#darwin-timeout-teardown)
+identifies a plausible teardown race; it does not establish the exact failing
+call site or kernel/libc behavior on the hosted runner.
+
+This prompted review of post-signal cleanup. The final protocol distinguishes a
+successfully requested group kill from confirmed completion of child teardown. After an accepted timeout or
+memory-budget signal it polls for a group with no nonterminal members, with a
+two-second deadline checked between process-table scans. Darwin's individual
+`ps` call retains its five-second timeout, so this is not a strict two-second
+wall bound. The observer does not send a redundant signal merely because root
+reaping finishes first. It records cleanup separately and requires observed
+completion; it does not infer completion from zero RSS or suppress `EPERM`.
+An unexpected child after normal root exit, failure to drain, permission or I/O
+failures, and process-table observation errors still fail validation. Hermetic
+regressions distinguish these paths and ensure cleanup does not fabricate RSS
+samples or process peaks. Production compiler code is unchanged.
 
 This repeat also exposes sensitivity near the wall limit: one wide 10k O2
 trial reported successful completion in 29.756 s, and all three deep 10k O2

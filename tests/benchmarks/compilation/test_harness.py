@@ -100,39 +100,96 @@ class MeasureTests(unittest.TestCase):
                 measure.process_rows()
         self.assertIs(raised.exception, denied)
 
-    def cleanup_receipt(self, *, timed_out=True, signal_error=None, observation_error=None):
+    def cleanup_receipt(self, *, timed_out=True, signal_error=None, observation_error=None,
+                        initial_signal_error=None, terminal_state=None, memory_limit=None):
         parent = {"pid": 42, "ppid": 1, "pgid": 42, "rss_bytes": 4096, "cpu_seconds": .1,
                   "state": "R", "command": "compiler", "identity": "42"}
-        child = {**parent, "pid": 43, "ppid": 42, "identity": "43", "rss_bytes": 8192}
+        child = {**parent, "pid": 43, "ppid": 42, "identity": "43", "rss_bytes": 8192,
+                 "state": "U", "cpu_seconds": 20}
         process = mock.Mock(pid=42, returncode=None)
         usage = mock.Mock(ru_utime=.25, ru_stime=.05, ru_maxrss=4096)
-        scans = [[parent], [{**parent, "rss_bytes": 0}]] if timed_out else [[parent]]
-        waits = [(0, 0, None), (42, 9, usage)] if timed_out else [(42, 0, usage)]
-        signals = ([None] if timed_out else []) + [signal_error]
+        scans = [[parent], [{**parent, "rss_bytes": 0}], [{**parent, "rss_bytes": 0}]] if timed_out else [[parent]]
+        waits = [(0, 0, None), (0, 0, None), (42, 9, usage)] if timed_out else [(42, 0, usage)]
+        terminal = [{**child, "state": terminal_state}] if terminal_state else []
+        observations = iter([*scans, observation_error or [child], terminal])
+        signals = ([initial_signal_error] if timed_out else []) + [signal_error]
+        clock = [0.0]
+
+        def observe():
+            clock[0] += .1
+            result = next(observations)
+            if isinstance(result, Exception):
+                raise result
+            return result
+
+        def sleep(seconds):
+            clock[0] += seconds
+
         with tempfile.TemporaryDirectory() as temporary, \
                 mock.patch.object(measure.subprocess, "Popen", return_value=process), \
-                mock.patch.object(measure, "process_rows", side_effect=[*scans, observation_error or [child]]), \
+                mock.patch.object(measure, "process_rows", side_effect=observe), \
                 mock.patch.object(measure.os, "wait4", side_effect=waits), \
                 mock.patch.object(measure.os, "killpg", side_effect=signals) as kill, \
-                mock.patch.object(measure.time, "monotonic", side_effect=range(100)), \
-                mock.patch.object(measure.time, "sleep"):
-            receipt = measure.measure(["compiler"], Path(temporary) / "run", timeout=1)
+                mock.patch.object(measure.time, "monotonic", side_effect=lambda: clock[0]), \
+                mock.patch.object(measure.time, "time_ns", side_effect=lambda: int(clock[0] * 10**9)), \
+                mock.patch.object(measure.time, "sleep", side_effect=sleep):
+            receipt = measure.measure(["compiler"], Path(temporary) / "run",
+                                      timeout=10 if memory_limit else .05, memory_limit=memory_limit)
         # Cleanup observations are not compiler samples or evidence of a larger peak.
         self.assertEqual([sample["rss_bytes"] for sample in receipt["samples"]],
-                         [4096, 0] if timed_out else [4096])
+                         [4096, 0, 0] if timed_out else [4096])
         self.assertEqual(receipt["sampled_process_group_peak_rss_bytes"], 4096)
         self.assertEqual([row["pid"] for row in receipt["processes"]], [42])
+        self.assertEqual(receipt["processes"][0]["cpu_seconds"], .1)
+        self.assertEqual(receipt["wait4"]["user_seconds"], .25)
+        self.assertEqual(receipt["wait4"]["system_seconds"], .05)
+        self.assertAlmostEqual(receipt["wall_seconds"], .3 if timed_out else .1)
+        self.assertAlmostEqual(receipt["sampler_wall_seconds"], .3 if timed_out else .1)
         self.assertEqual(receipt["returncode"], -9 if timed_out else 0)
-        self.assertEqual(receipt["stop_reason"], "timeout" if timed_out else None)
+        stop_reason = ("sampled-memory-budget" if memory_limit else "timeout") if timed_out else None
+        self.assertEqual(receipt["stop_reason"], stop_reason)
         return receipt, kill
 
-    def test_cleanup_group_exit_between_scan_and_signal(self):
-        receipt, kill = self.cleanup_receipt(signal_error=ProcessLookupError(errno.ESRCH, "No such process"))
+    def test_signaled_group_drains_without_redundant_signal(self):
+        for terminal_state in (None, "Z", "X"):
+            with self.subTest(terminal_state=terminal_state):
+                receipt, kill = self.cleanup_receipt(terminal_state=terminal_state)
+                self.assertFalse(receipt["sampling_errors"])
+                cleanup = receipt["cleanup"]
+                self.assertTrue(cleanup["group_kill_sent"])
+                self.assertEqual(cleanup["status"], "no-nonterminal-members")
+                self.assertEqual(len(cleanup["observations"]), 2)
+                self.assertEqual(cleanup["observations"][0]["members"][0]["state"], "U")
+                expected_states = [terminal_state] if terminal_state else []
+                self.assertEqual([row["state"] for row in cleanup["observations"][1]["members"]], expected_states)
+                self.assertAlmostEqual(cleanup["wall_seconds"], .22)
+                self.assertAlmostEqual(receipt["cleanup_wall_seconds"], .22)
+                kill.assert_called_once_with(42, measure.signal.SIGKILL)
+
+    def test_memory_guard_uses_the_same_accepted_signal_drain(self):
+        receipt, kill = self.cleanup_receipt(memory_limit=1024)
+        self.assertTrue(receipt["cleanup"]["group_kill_sent"])
         self.assertFalse(receipt["sampling_errors"])
+        kill.assert_called_once_with(42, measure.signal.SIGKILL)
+
+    def test_normal_cleanup_group_exit_between_scan_and_signal(self):
+        receipt, kill = self.cleanup_receipt(
+            timed_out=False, signal_error=ProcessLookupError(errno.ESRCH, "No such process"))
+        self.assertFalse(receipt["sampling_errors"])
+        self.assertFalse(receipt["cleanup"]["group_kill_sent"])
+        self.assertEqual(receipt["cleanup"]["status"], "gone-before-cleanup-signal")
+        kill.assert_called_once_with(42, measure.signal.SIGKILL)
+
+    def test_initial_timeout_signal_esrch_does_not_claim_an_accepted_kill(self):
+        receipt, kill = self.cleanup_receipt(
+            initial_signal_error=ProcessLookupError(errno.ESRCH, "No such process"))
+        self.assertFalse(receipt["cleanup"]["group_kill_sent"])
+        self.assertEqual(receipt["sampling_errors"], ["descendants survived the compiler root"])
         self.assertEqual(kill.call_args_list, [mock.call(42, measure.signal.SIGKILL)] * 2)
 
     def test_live_child_after_normal_root_exit_remains_an_error(self):
         receipt, kill = self.cleanup_receipt(timed_out=False)
+        self.assertEqual(receipt["cleanup"]["status"], "live-descendants")
         self.assertEqual(receipt["sampling_errors"], ["descendants survived the compiler root"])
         kill.assert_called_once_with(42, measure.signal.SIGKILL)
 
@@ -140,14 +197,40 @@ class MeasureTests(unittest.TestCase):
         for error in (PermissionError(errno.EPERM, "Operation not permitted"),
                       OSError(errno.EIO, "Input/output error")):
             with self.subTest(error=error):
-                receipt, _ = self.cleanup_receipt(signal_error=error)
+                receipt, kill = self.cleanup_receipt(timed_out=False, signal_error=error)
+                self.assertEqual(receipt["cleanup"]["status"], "signal-error")
                 self.assertEqual(receipt["sampling_errors"], [str(error)])
+                kill.assert_called_once_with(42, measure.signal.SIGKILL)
 
     def test_cleanup_observation_error_is_not_group_disappearance(self):
-        error = ProcessLookupError(errno.ESRCH, "process-table observation failed")
-        receipt, kill = self.cleanup_receipt(observation_error=error)
-        self.assertEqual(receipt["sampling_errors"], [str(error)])
-        kill.assert_called_once_with(42, measure.signal.SIGKILL)
+        for error in (ProcessLookupError(errno.ESRCH, "process-table observation failed"),
+                      PermissionError(errno.EPERM, "process-table observation denied")):
+            with self.subTest(error=error):
+                receipt, kill = self.cleanup_receipt(observation_error=error)
+                self.assertEqual(receipt["sampling_errors"], [str(error)])
+                self.assertEqual(receipt["cleanup"]["status"], "observation-error")
+                self.assertEqual(receipt["cleanup"]["observations"][0]["error"], str(error))
+                kill.assert_called_once_with(42, measure.signal.SIGKILL)
+
+    def test_zero_rss_nonterminal_member_exhausts_drain_deadline(self):
+        member = {"pid": 43, "ppid": 1, "pgid": 42, "rss_bytes": 0, "cpu_seconds": .1,
+                  "state": "U", "command": "child", "identity": "43"}
+        clock = [0.0]
+
+        def sleep(seconds):
+            clock[0] += seconds
+
+        with mock.patch.object(measure, "process_rows", return_value=[member]), \
+                mock.patch.object(measure.os, "killpg") as kill, \
+                mock.patch.object(measure.time, "monotonic", side_effect=lambda: clock[0]), \
+                mock.patch.object(measure.time, "sleep", side_effect=sleep):
+            cleanup = measure.cleanup_group(42, True)
+        self.assertEqual(cleanup["status"], "drain-deadline")
+        self.assertEqual(cleanup["errors"], ["signaled process group did not drain within cleanup deadline"])
+        self.assertGreater(len(cleanup["observations"]), 1)
+        self.assertTrue(all(row["members"][0]["state"] == "U" for row in cleanup["observations"]))
+        self.assertEqual(cleanup["wall_seconds"], 2.0)
+        kill.assert_not_called()
 
 
 class QualificationTests(unittest.TestCase):
