@@ -106,6 +106,9 @@ def check_job(directory, run, job):
             f"{label}: launch counts differ from summary.json")
     outcomes = sum(sum(row["outcomes"].values()) for row in summary["labels"].values())
     require(outcomes == summary["launches"], f"{label}: summary outcomes do not add up")
+    # Only a failed launch retains a lifecycle record, and the baseline launcher retains none.
+    records = sorted(folder.rglob("*.lifecycle.json"))
+    require(len(records) <= summary["failures"], f"{label}: more lifecycle records than failed launches")
 
 
 def check_reproductions(directory, document):

@@ -160,8 +160,8 @@ jobs:
           retention-days: 30
 
   windows-load:
-    # Both launchers under the same synthetic load, with probes that need neither the
-    # fixtures nor (probe-nocrt) a C runtime. No diagnostic window: more launches per job.
+    # Both launchers under the same synthetic load, running probes that differ only in
+    # how the entry point ends. No diagnostic window: more launches per job.
     if: contains(format(' {0} ', needs.source.outputs.arms), ' windows-load ')
     needs: source
     runs-on: windows-2022
@@ -192,17 +192,23 @@ jobs:
           list=tests/differential/reference/executable-inputs.txt
           (cd executables && find . -mindepth 1 -maxdepth 1 ! -name SHA256SUMS -printf '%f\n' | LC_ALL=C sort | diff -u --strip-trailing-cr "../$list" - && sha256sum --strict --check --quiet SHA256SUMS)
           probes=tests/differential/reference/load-probes
-          gcc -std=c11 -O2 -Wall -Wextra -Werror -o executables/probe-crt.exe "$probes/probe-crt.c"
-          gcc -std=c11 -O2 -Wall -Wextra -Werror -nostdlib -e probe_start -o executables/probe-nocrt.exe \
-            "$probes/probe-nocrt.c" -lkernel32
+          build() { gcc -std=c11 -O2 -Wall -Wextra -Werror "$@"; }
+          dlltool -d "$probes/msvcrt.def" -l "$RUNNER_TEMP/libmsvcrt-probe.a"
+          build -o executables/probe-crt.exe "$probes/probe-crt.c"
+          for variant in "" -return; do
+            define=; [ -n "$variant" ] && define=-DPROBE_RETURN
+            build $define -nostdlib -e probe_start -o "executables/probe-nocrt$variant.exe" "$probes/probe-nocrt.c" -lkernel32
+            build $define -nostdlib -e probe_start -o "executables/probe-msvcrt$variant.exe" "$probes/probe-msvcrt.c" \
+              "$RUNNER_TEMP/libmsvcrt-probe.a" -lkernel32
+          done
           {
             echo "executables_sha256=$(sha256sum executables/SHA256SUMS | cut -d' ' -f1)"
             echo "source_run=${{ needs.source.outputs.run_id }}"
             echo "compiler=$(gcc --version | head -n 1)"
             echo "compiler_target=$(gcc -dumpmachine)"
-            (cd executables && sha256sum probe-crt.exe probe-nocrt.exe) | sed 's/^/probe /'
-            echo "probe_imports_crt=$(objdump -p executables/probe-crt.exe | grep 'DLL Name' | tr -d '\t' | tr '\n' ' ')"
-            echo "probe_imports_nocrt=$(objdump -p executables/probe-nocrt.exe | grep 'DLL Name' | tr -d '\t' | tr '\n' ' ')"
+            for probe in executables/probe-*.exe; do
+              echo "probe $(sha256sum "$probe" | cut -d' ' -f1) $(basename "$probe") imports: $(objdump -p "$probe" | grep 'DLL Name' | tr -d '\t' | tr '\n' ' ')"
+            done
           } > evidence/inputs.txt
           cat evidence/inputs.txt
       - name: Record Windows host state

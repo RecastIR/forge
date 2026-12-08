@@ -51,11 +51,13 @@ class Driver(unittest.TestCase):
         self.assertEqual(summary["labels"]["stream-11-file"]["statuses"], {"0x0000002a": 2})
         self.assertNotEqual(json.loads(launches[0])["streams"], json.loads(launches[1])["streams"])
 
-    def test_load_arm_leads_with_probes_and_keeps_every_isolated_label(self):
-        # The probes run first so that a job whose launches all stall still measures them.
+    def test_load_arm_pairs_each_returning_probe_with_an_exiting_one(self):
         labels = [entry[0] for entry in reliability.ARMS["windows-load"]]
-        self.assertEqual(labels[:2], ["probe-nocrt", "probe-crt"])
-        self.assertEqual(labels[2:], [entry[0] for entry in reliability.ARMS["windows-isolated"]])
+        for probe in ("probe-nocrt", "probe-msvcrt"):
+            self.assertIn(probe, labels)
+            self.assertIn(probe + "-return", labels)
+        # A fixture that stalls under load keeps the condition itself observable.
+        self.assertIn("amsg-unused", labels)
 
     def test_summary_flags_unstable_statuses_but_not_varying_streams(self):
         records = [{"label": "a", "outcome": "completed", "status": 42, "streams": name, "seconds": 0.1}
