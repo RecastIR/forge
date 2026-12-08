@@ -2,6 +2,7 @@
 #include "../../runtime/src/core/instance.h"
 #include "../../runtime/src/core/page_protection.h"
 #include "../support/address_space_test_access.h"
+#include "../support/allocation_injection.h"
 #include <forge/msvcrt_process.h>
 #include <forge/process.h>
 #include <forge/service_signature.h>
@@ -13,7 +14,6 @@
 #include <cstdlib>
 #include <cstring>
 #include <map>
-#include <new>
 #include <unistd.h>
 #include <utility>
 #include <vector>
@@ -1517,36 +1517,29 @@ namespace {
         REQUIRE(space.deniedAccess(targetPage, FORGE_RT_WRITE) == target);
         returnToHost(execution);
     }
+
+    // The shared replacement allocation functions consult this before every allocation.
+    bool admissionRejects(std::size_t) {
+        const bool published = publishedCount && *publishedCount == 1;
+        const bool grown = grownHeap && grownHeap->size() != heapBlockCount;
+        bool counted = false;
+
+        if (failingAllocation != 0) {
+            --failingAllocation;
+            counted = failingAllocation == 0;
+        }
+
+        if (countAllocations) {
+            ++countedAllocations;
+        }
+
+        return rejectAllocations || published || grown || counted;
+    }
 } // namespace
 
-void *operator new(std::size_t size) {
-    const bool published = publishedCount && *publishedCount == 1;
-    const bool grown = grownHeap && grownHeap->size() != heapBlockCount;
-    bool counted = false;
-
-    if (failingAllocation != 0) {
-        --failingAllocation;
-        counted = failingAllocation == 0;
-    }
-
-    if (countAllocations) {
-        ++countedAllocations;
-    }
-
-    if (!rejectAllocations && !published && !grown && !counted) {
-        if (void *bytes = std::malloc(size ? size : 1)) {
-            return bytes;
-        }
-    }
-
-    throw std::bad_alloc();
-}
-
-void operator delete(void *bytes) noexcept { std::free(bytes); }
-
-void operator delete(void *bytes, std::size_t) noexcept { std::free(bytes); }
-
 int main() {
+    forge::test::setRejectionHook(admissionRejects);
+
     checkStreamAllocation();
     checkAdmission(false);
     checkAdmission(true);

@@ -271,6 +271,7 @@
   "tests/integration/runtime_ir_driver.c": "platform-sensitive",
   "tests/integration/runtime_smoke.c": "platform-sensitive",
   "tests/support/abi_services.cpp": "Darwin-specific",
+  "tests/support/allocation_injection.cpp": "platform-sensitive",
   "tests/support/checked_memory.cpp": "Darwin-specific",
   "tests/support/decimal_pairs.cpp": {
     "classification": "platform-sensitive",

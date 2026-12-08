@@ -51,8 +51,9 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   target_include_directories(runtime_contract PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
   configure_forge_cxx(runtime_contract)
 
-  # Keep the replacement allocation functions local to the managed admission test.
-  add_executable(runtime_process_admission unit/runtime_process_admission.cpp)
+  # Keep the replacement allocation functions local to the executables that link them.
+  add_executable(runtime_process_admission unit/runtime_process_admission.cpp
+    support/allocation_injection.cpp)
   target_link_libraries(runtime_process_admission PRIVATE forge_runtime)
   configure_forge_cxx(runtime_process_admission)
 
