@@ -1,6 +1,9 @@
 # BUILD.1a implementation validation
 
 The production baseline is `7cfd438fa77baa7feff14261b03a206b8738ffe5`.
+The tested candidate source checkpoint is
+`22702b812bb3fee7601e657c45c53b39d4786cc5`; later evidence/report additions do not
+change that measured implementation or harness.
 The final source changes were checked on Linux x86_64 with LLVM/Clang/clang-tidy/
 clang-format **23.1.5** and CMake **4.5.1**, using the supported standalone
 `FORGE_BUILD_CLI=OFF` configuration. That build includes the actual CLI lift
@@ -20,6 +23,8 @@ or run a translated macOS ARM64 executable.
 | Configured targeted clang-tidy | **Passed, exit 0, nine translation units** | [Analysis report](validation/targeted-lint-analysis.json) and [diagnostics](validation/targeted-lint.log); uses the repository checks and pinned LLVM operand overlay |
 | Python test syntax and `git diff --check` | **Passed** | New/changed Python parsed successfully; no diff whitespace errors |
 | Resource evidence negative controls | **Passed, 12/12** | [Unit log](validation/replay-controls.log): release timing, explicit schemas, trial/command attribution and stale build/source rejection |
+| Paired Linux object resource capture and independent replay | **Passed, 60/60 invocations** | [Comparison](linux-object-22702b8-comparison.json): 30/30 exact object/count pairs and all candidate release sequences validated; no material residency improvement demonstrated |
+| Supplemental textual IR equivalence | **Passed, 10/10 invocations, 5/5 exact byte/count pairs** | [IR evidence](ir-equivalence.md): same immutable inputs and measured binaries; no byte normalization |
 | Native macOS ARM64 executable and differential suites | **Not run** | No macOS ARM64 execution environment here; tests remain registered in the existing native suites |
 | Native macOS resource comparison | **Not run** | The separate bounded Linux object experiment cannot establish native executable/runtime qualification |
 
