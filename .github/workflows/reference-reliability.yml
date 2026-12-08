@@ -20,6 +20,10 @@ on:
         description: CI run whose producer artifacts are measured; empty selects the newest with unexpired inputs
         required: false
         default: ''
+      arms:
+        description: Space-separated arms to run
+        required: false
+        default: windows-isolated windows-suite wine-isolated
 
 permissions:
   contents: read
@@ -34,6 +38,10 @@ env:
   # The launch code before CI.4 (main at the BUILD.0 merge).
   BASELINE_REVISION: 4726d08f9c27431ac1067423f9a8346ac30bc6c6
   ISOLATED_SECONDS: '600'
+  # Arms a push runs. Each run's arms and runner-minutes are recorded in
+  # docs/research/reference-process-reliability/reproductions.json, so a
+  # rerun can be limited to the arms it needs without exceeding the budget.
+  PUSH_ARMS: windows-isolated
 
 jobs:
   source:
@@ -41,12 +49,14 @@ jobs:
     timeout-minutes: 5
     outputs:
       run_id: ${{ steps.select.outputs.run_id }}
+      arms: ${{ steps.select.outputs.arms }}
     steps:
       - name: Select a CI run with unexpired producer artifacts
         id: select
         env:
           GH_TOKEN: ${{ github.token }}
           REQUESTED: ${{ inputs.source_run }}
+          ARMS: ${{ inputs.arms || env.PUSH_ARMS }}
         run: |
           available() {
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/artifacts?per_page=100" \
@@ -67,9 +77,12 @@ jobs:
             test -n "$run"
           fi
           echo "run_id=$run" >> "$GITHUB_OUTPUT"
+          echo "arms=$ARMS" >> "$GITHUB_OUTPUT"
+          echo "arms: $ARMS"
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '{id, run_attempt, head_sha, head_branch, event, created_at}'
 
   windows-isolated:
+    if: contains(format(' {0} ', needs.source.outputs.arms), ' windows-isolated ')
     needs: source
     runs-on: windows-2022
     timeout-minutes: 20
@@ -139,6 +152,7 @@ jobs:
   windows-suite:
     # The baseline suite rate is the historical CI record; this arm measures the instrumented suite.
     needs: source
+    if: contains(format(' {0} ', needs.source.outputs.arms), ' windows-suite ')
     runs-on: windows-2022
     timeout-minutes: 25
     strategy:
@@ -202,6 +216,7 @@ jobs:
           retention-days: 30
 
   wine-isolated:
+    if: contains(format(' {0} ', needs.source.outputs.arms), ' wine-isolated ')
     needs: source
     runs-on: ubuntu-24.04
     timeout-minutes: 20
