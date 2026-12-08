@@ -225,7 +225,7 @@ O0 and 73 successful O2 compilations, with no sampled-memory-budget stop.
 | --- | --- |
 | [Native text evidence archive](compilation-scalability/native-2eeb9eb-evidence.zip) | 770 byte-preserved records plus capture metadata: original results/receipts, profiles, scans, logs, input manifests, component source/license closure, calibration, build configuration and original captured summary. |
 | [Recomputed summary and scenarios](compilation-scalability/native-2eeb9eb-summary.json) | Current summary validation, all 84 workload/configuration groups, descriptive distributions, stage metrics and qualified resource scenarios. |
-| [Historical/source verification](compilation-scalability/native-2eeb9eb-verification.json) | Passed integrity; eight committed producer identities; measured production/build source scope unchanged at the recorded postprocessing revision. |
+| [Historical/source verification](compilation-scalability/native-2eeb9eb-verification.json) | Passed historical integrity with committed producer and compiler/CLI contracts. Source changes since measurement are reported separately; the historical performance results do not qualify the current linked runtime. |
 | [Execution ledger](compilation-scalability/execution-ledger.json) | Exact runs/revisions, archive-path setup failure, observer test integration and cleanup-race findings. |
 | [Repeat with failed validation](compilation-scalability/native-177c453-validation-failure.zip) | A later native repeat, retained unchanged after its independent summary gate rejected one timeout cleanup observation. Excluded from aggregate resource models. |
 | [Second repeat with failed validation](compilation-scalability/native-673631e-validation-failure.zip) | Original records from the follow-up timeout-cleanup failure, including the permission error. Excluded from aggregate resource models. |
@@ -639,8 +639,8 @@ prevent a stronger feasibility conclusion.
 
 ## Verification, safety review and remaining obligations
 
-Native capture build and the four focused CTest groups (`fixtures`,
-`lift_command`, harness, summary) passed. Local postprocessing validation passed
+The original native capture build and the four focused CTest groups (`fixtures`,
+`lift_command`, harness, summary) passed. Original local postprocessing validation passed
 54 harness/verification tests (51 hermetic and three live observer tests) plus
 exact LLVM 23.1.5 formatting. The retained archive checks
 passed, all 158 successful recovery counts match their declared expectations,
@@ -655,6 +655,17 @@ gained a portable test. The execution ledger records the precise native
 capture and postprocessing checks. The [PR checks](https://github.com/RecastIR/forge/pull/63/checks)
 bind integration, sanitizer and quality results to each published revision;
 an old successful test is not substituted for a later implementation check.
+
+BUILD.0a adds independent raw-observation, experiment-inventory, unsuccessful
+outcome, calibration and historical-contract checks. Its **146** local tests
+passed, including three live observer tests and a four-capture replay. The
+[validation results](compilation-scalability/build-0a-validation.json) bind those
+results and regenerated reports to the validator revision. Both failed repeats
+remain failures, the final observer capture is independently qualified, and all
+canonical numeric groups and resource scenarios remain unchanged. Local LLVM
+formatting and static analysis were unavailable in the BUILD.0a execution
+environment; the existing required hosted quality gates validate the published
+revision.
 
 ### Repeat validation failure and timeout variability
 

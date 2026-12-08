@@ -192,7 +192,7 @@
       "outcome": "completed-native-observer-qualification",
       "build": "passed (retained workflow/job API outcome)",
       "live_observer_tests": "required workflow step passed; per-test counts are not reconstructed from job API",
-      "calibration": "24 native compilation receipts retained; no translated guest program executed",
+      "calibration": "24/24 independently validated from raw CLI/process/profile/cleanup records and applicable workflow inventory; no guest executable run",
       "benchmark_cells": 188,
       "reported_status_counts": {
         "passed": 158,
@@ -258,10 +258,19 @@
         "interpretation": "The literal ?<E state persisted at zero RSS for three scans, then the fourth observed the group absent. Accepted signaling and state-based drain are distinct observations. No-resend behavior follows the pinned observer control flow; no independent signal syscall trace was captured. Cleanup scans remain outside compilation resource measurements. This does not establish the cause of the earlier EPERM."
       },
       "validation": {
-        "status": "pending-BUILD.0a-independent-verification",
+        "status": "passed",
         "measurement_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
-        "validation_revision": null,
-        "interpretation": "Finalize after the strengthened validator is committed; this placeholder is not a passing claim."
+        "validation_revision": "e31e531a02f95bf0058f349bfa93e3e9c313e933",
+        "verification": "docs/research/compilation-scalability/native-a36f45f-build-0a-verification.json",
+        "verification_sha256": "9ff8724a11ee6d5d2bfa6f42e3fcfbe54a35a8ff15dbe55c709416f0f98c64c7",
+        "retained_files_verified": 773,
+        "committed_python_producers_verified": 10,
+        "compiler_cli_source_contracts_verified": 10,
+        "workflow_contract_verified": true,
+        "cells_accounted": 188,
+        "calibrations_validated": 24,
+        "observer_qualification": "passed; original four-scan delayed teardown independently reconstructed",
+        "interpretation": "Evidence validation only; preserve canonical performance baseline and both historical observer failures."
       },
       "interpretation": "Native observer qualification is separate from the canonical 2eeb9eb performance baseline. Preserve all original measurements; do not replace, combine or average baseline and qualification results. Retained API snapshots are internally checkable but not offline-authenticated; original ZIP and omitted binaries are not retained."
     }
@@ -436,5 +445,82 @@
         "tests/benchmarks/compilation/test_harness.py": "1c32ca05123669fecbac7b32d659ae005478999174fd9129b8bc159f5bcbd128"
       }
     }
-  ]
+  ],
+  "build_0a_validation": {
+    "validation_revision": "e31e531a02f95bf0058f349bfa93e3e9c313e933",
+    "reviewed_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+    "producer_sha256": {
+      "tests/benchmarks/compilation/contracts.py": "a4e11811d518ba646401bb03fa8f6b79767b8960f781b00c9f4f421e52462e27",
+      "tests/benchmarks/compilation/inventory.py": "0efafdab52b3675f220fdd610df7a322d0b289960d4f0aa0d32f1f0ce68aa583",
+      "tests/benchmarks/compilation/validate_observations.py": "8be70a2e7b284720fe2598e5a1cdfdc18adc3effbf2c1af3560735b5a8b20997",
+      "tests/benchmarks/compilation/validate_calibration.py": "d2d50cf7066f3daf72dd33923b75ff0d7a2d6ef6980f9baa305851ead8914cc7",
+      "tests/benchmarks/compilation/summarize.py": "4a98663386af699018bbbfdd51a74e27b16f1f4f4533e69470e75368d0aba709",
+      "tests/benchmarks/compilation/verify.py": "33934748cdadad79d8d17e6599e8b441843abff16ea3d438fdbde9fb1282a50b",
+      "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9"
+    },
+    "outputs": {
+      "docs/research/compilation-scalability/native-2eeb9eb-verification.json": {
+        "sha256": "9df8111165a9fdb0eaa9ab3de50db497c798948a3762c1133ca6e3276429caf1",
+        "size_bytes": 33606
+      },
+      "docs/research/compilation-scalability/native-2eeb9eb-summary.json": {
+        "sha256": "08ca25b2a809ed2627a108bfcefe4050ff7d361e5b83223e56c50c7a9ea0b444",
+        "size_bytes": 2843737
+      },
+      "docs/research/compilation-scalability/native-177c453-build-0a-verification.json": {
+        "sha256": "30c1f055e6f928ccab7127d7f59392f93112b959fc018e2e2ffa710ff0a64fb7",
+        "size_bytes": 33926
+      },
+      "docs/research/compilation-scalability/native-673631e-build-0a-verification.json": {
+        "sha256": "4abf50109a2b05021cd5d9eb758a326b065aeaf6a8eb8e090e085381dce5c911",
+        "size_bytes": 33771
+      },
+      "docs/research/compilation-scalability/native-a36f45f-build-0a-verification.json": {
+        "sha256": "9ff8724a11ee6d5d2bfa6f42e3fcfbe54a35a8ff15dbe55c709416f0f98c64c7",
+        "size_bytes": 33541
+      },
+      "docs/research/compilation-scalability/build-0a-validation.json": {
+        "sha256": "44886812f03a9bcc101c583674bdddfd5ccf8f624d6ecbea9d1af5cac160dc81",
+        "size_bytes": 9668
+      }
+    },
+    "historical_results": [
+      {
+        "measurement_revision": "2eeb9ebf71a980068490abc70602b061ef30b84e",
+        "status": "passed",
+        "matrix_complete": true,
+        "calibration_successes": 24,
+        "verification": "native-2eeb9eb-verification.json"
+      },
+      {
+        "measurement_revision": "177c453b4dca0a7f27564e66b593a573ac11a276",
+        "status": "failed",
+        "matrix_complete": true,
+        "calibration_successes": 24,
+        "verification": "native-177c453-build-0a-verification.json"
+      },
+      {
+        "measurement_revision": "673631e7b10f39d49969e6c7e7625307581adc48",
+        "status": "failed",
+        "matrix_complete": true,
+        "calibration_successes": 24,
+        "verification": "native-673631e-build-0a-verification.json"
+      },
+      {
+        "measurement_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+        "status": "passed",
+        "matrix_complete": true,
+        "calibration_successes": 24,
+        "verification": "native-a36f45f-build-0a-verification.json"
+      }
+    ],
+    "canonical_numeric_results": "unchanged; all groups, metrics, status counts and resource scenarios compare equal",
+    "prior_postprocessing": "The original a54c379 summary/verification identities above remain historical records; those file versions are retained in Git. The current files are regenerated by BUILD.0a and identified here. Original archives were not modified.",
+    "commands": [
+      "python3 -B -m unittest discover -s tests/benchmarks/compilation -p test_*.py",
+      "python3 -B tests/benchmarks/compilation/test_historical_evidence.py",
+      "python3 -B tests/benchmarks/compilation/verify.py --directory FRESH_CAPTURE --history . --target e31e531a02f95bf0058f349bfa93e3e9c313e933 --output VERIFICATION_OUTSIDE_CAPTURE",
+      "python3 -B tests/benchmarks/compilation/summarize.py --experiment FRESH_CAPTURE --output SUMMARY_OUTSIDE_CAPTURE"
+    ]
+  }
 }

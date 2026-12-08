@@ -7,6 +7,232 @@
     "variability": "Median, range and unscaled MAD; repeated trials characterize this experiment only. No confidence intervals or asymptotic claims."
   },
   "audited_baseline": "2f27727a35f56a1d9977e38c3af7a4a58bffe594",
+  "calibration": {
+    "calibrations": [
+      {
+        "calibration": "calibration-1000",
+        "cells": 12,
+        "status": "passed",
+        "successful_cells": 12,
+        "summary": {
+          "configurations": {
+            "profile-off_sampling-off": {
+              "compiler_cpu_seconds": {
+                "max": 0.8796539999999999,
+                "median": 0.22793699999999983,
+                "min": 0.21408199999999944
+              },
+              "complete": true,
+              "passed": 3,
+              "recorded": 3,
+              "requested": 3,
+              "wall_seconds": {
+                "max": 1.6670197089999874,
+                "median": 0.30744604100004835,
+                "min": 0.27058229199997186
+              }
+            },
+            "profile-off_sampling-on": {
+              "compiler_cpu_seconds": {
+                "max": 0.28177699999999994,
+                "median": 0.262465,
+                "min": 0.25895599999999996
+              },
+              "complete": true,
+              "passed": 3,
+              "recorded": 3,
+              "requested": 3,
+              "wall_seconds": {
+                "max": 0.3220163749999756,
+                "median": 0.2738520840000547,
+                "min": 0.26142333300003884
+              }
+            },
+            "profile-on_sampling-off": {
+              "compiler_cpu_seconds": {
+                "max": 0.30645300000000003,
+                "median": 0.25656200000000007,
+                "min": 0.24097999999999997
+              },
+              "complete": true,
+              "passed": 3,
+              "recorded": 3,
+              "requested": 3,
+              "wall_seconds": {
+                "max": 0.3487013339999976,
+                "median": 0.2537773340000058,
+                "min": 0.228252583000085
+              }
+            },
+            "profile-on_sampling-on": {
+              "compiler_cpu_seconds": {
+                "max": 0.309902,
+                "median": 0.307998,
+                "min": 0.274759
+              },
+              "complete": true,
+              "passed": 3,
+              "recorded": 3,
+              "requested": 3,
+              "wall_seconds": {
+                "max": 0.33828683399997317,
+                "median": 0.325317541000004,
+                "min": 0.25672579100000803
+              }
+            }
+          },
+          "ratios": {
+            "combined_effect": {
+              "compiler_cpu_seconds_median_ratio": 1.351241790494743,
+              "denominator": "profile-off_sampling-off",
+              "numerator": "profile-on_sampling-on",
+              "wall_seconds_median_ratio": 1.058128899438171
+            },
+            "profile_effect_with_sampling": {
+              "compiler_cpu_seconds_median_ratio": 1.173482178576191,
+              "denominator": "profile-off_sampling-on",
+              "numerator": "profile-on_sampling-on",
+              "wall_seconds_median_ratio": 1.1879315879149528
+            },
+            "profile_effect_without_sampling": {
+              "compiler_cpu_seconds_median_ratio": 1.1255829461649502,
+              "denominator": "profile-off_sampling-off",
+              "numerator": "profile-on_sampling-off",
+              "wall_seconds_median_ratio": 0.8254369878191598
+            },
+            "sampling_effect_with_profile": {
+              "compiler_cpu_seconds_median_ratio": 1.2004817548974513,
+              "denominator": "profile-on_sampling-off",
+              "numerator": "profile-on_sampling-on",
+              "wall_seconds_median_ratio": 1.281901483762914
+            },
+            "sampling_effect_without_profile": {
+              "compiler_cpu_seconds_median_ratio": 1.1514804529321707,
+              "denominator": "profile-off_sampling-off",
+              "numerator": "profile-off_sampling-on",
+              "wall_seconds_median_ratio": 0.8907321854244062
+            }
+          }
+        }
+      },
+      {
+        "calibration": "calibration-10000",
+        "cells": 12,
+        "status": "passed",
+        "successful_cells": 12,
+        "summary": {
+          "configurations": {
+            "profile-off_sampling-off": {
+              "compiler_cpu_seconds": {
+                "max": 1.698587,
+                "median": 1.4650920000000003,
+                "min": 1.351795000000001
+              },
+              "complete": true,
+              "passed": 3,
+              "recorded": 3,
+              "requested": 3,
+              "wall_seconds": {
+                "max": 1.848215707999998,
+                "median": 1.50210012499997,
+                "min": 1.3838419580001755
+              }
+            },
+            "profile-off_sampling-on": {
+              "compiler_cpu_seconds": {
+                "max": 2.125315,
+                "median": 2.063613,
+                "min": 2.013163
+              },
+              "complete": true,
+              "passed": 3,
+              "recorded": 3,
+              "requested": 3,
+              "wall_seconds": {
+                "max": 2.2412862910000513,
+                "median": 2.1915582080000604,
+                "min": 2.010361582999849
+              }
+            },
+            "profile-on_sampling-off": {
+              "compiler_cpu_seconds": {
+                "max": 1.457608,
+                "median": 1.3047509999999996,
+                "min": 1.2916050000000006
+              },
+              "complete": true,
+              "passed": 3,
+              "recorded": 3,
+              "requested": 3,
+              "wall_seconds": {
+                "max": 1.4892614579998735,
+                "median": 1.4221597499999916,
+                "min": 1.3730429170000207
+              }
+            },
+            "profile-on_sampling-on": {
+              "compiler_cpu_seconds": {
+                "max": 2.276395,
+                "median": 1.8883159999999999,
+                "min": 1.8235890000000001
+              },
+              "complete": true,
+              "passed": 3,
+              "recorded": 3,
+              "requested": 3,
+              "wall_seconds": {
+                "max": 2.538506666000103,
+                "median": 1.8865315830000782,
+                "min": 1.8459977079999135
+              }
+            }
+          },
+          "ratios": {
+            "combined_effect": {
+              "compiler_cpu_seconds_median_ratio": 1.2888719616242525,
+              "denominator": "profile-off_sampling-off",
+              "numerator": "profile-on_sampling-on",
+              "wall_seconds_median_ratio": 1.255929316296486
+            },
+            "profile_effect_with_sampling": {
+              "compiler_cpu_seconds_median_ratio": 0.9150533554498832,
+              "denominator": "profile-off_sampling-on",
+              "numerator": "profile-on_sampling-on",
+              "wall_seconds_median_ratio": 0.8608174659078123
+            },
+            "profile_effect_without_sampling": {
+              "compiler_cpu_seconds_median_ratio": 0.8905590911697008,
+              "denominator": "profile-off_sampling-off",
+              "numerator": "profile-on_sampling-off",
+              "wall_seconds_median_ratio": 0.946780927802679
+            },
+            "sampling_effect_with_profile": {
+              "compiler_cpu_seconds_median_ratio": 1.447261584777479,
+              "denominator": "profile-on_sampling-off",
+              "numerator": "profile-on_sampling-on",
+              "wall_seconds_median_ratio": 1.326525787978523
+            },
+            "sampling_effect_without_profile": {
+              "compiler_cpu_seconds_median_ratio": 1.4085211031116134,
+              "denominator": "profile-off_sampling-off",
+              "numerator": "profile-off_sampling-on",
+              "wall_seconds_median_ratio": 1.4589960892254799
+            }
+          }
+        }
+      }
+    ],
+    "cells": 24,
+    "errors": [],
+    "limitations": [
+      "Calibration input/compiler/product hashes identify producer observations. Omitted binary bytes cannot be rehashed or checked as native executables by this offline verifier, and no translated executable is run.",
+      "Calibration ratios are descriptive observed median ratios; observer/polling overhead, scheduler noise, cache warming and small sample size remain. No overhead is subtracted from performance measurements.",
+      "Historical observer did not retain cleanup state scans or accepted-signal flags; absence of sampling errors is not an independently reconstructed teardown trace.",
+      "Unsampled cells retain RUSAGE_CHILDREN CPU deltas and cleanup error observations, but no process-group RSS scans, parent wait4 maximum or cleanup state/signal trace. None are inferred from profiled/sampled cells."
+    ],
+    "passed": true,
+    "successful_cells": 24
+  },
   "experiment_completion": {
     "cells": 188,
     "completed_utc": "2026-12-07T23:41:37.419333+00:00",
@@ -24,7 +250,27 @@
     "successful_native_cells": 158,
     "wall_seconds": 913.020269292
   },
-  "experiment_completion_note": "Completion receipt retained; see validation for count agreement. Individual cases may remain unsupported, timed out or unattempted.",
+  "experiment_completion_note": "Every configured cell has an accounted final outcome; compilation attempts and successes are separate results.",
+  "experiment_inventory": {
+    "accounted_cells": 188,
+    "attempted_cells": 188,
+    "compilation_success": false,
+    "errors": [],
+    "expected_cells": 188,
+    "expected_workloads": 42,
+    "inventory_complete": true,
+    "limitations": [],
+    "matrix_complete": true,
+    "missing_cells": [],
+    "outcome_counts": {
+      "admission_failure": 10,
+      "successful_compilation": 158,
+      "timeout": 20
+    },
+    "schema": "forge.compilation-inventory.v1",
+    "unattempted_cells": [],
+    "workload_outcomes": []
+  },
   "groups": [
     {
       "attempted_runs": 3,
@@ -87957,6 +88203,16 @@
   "measurement_revision": "2eeb9ebf71a980068490abc70602b061ef30b84e",
   "native_darwin_arm64": true,
   "not_run": [],
+  "qualification": {
+    "calibration_integrity": "passed",
+    "compilation_successes": 158,
+    "interpretation": "A complete matrix may contain admission failures and resource stops. Source provenance requires historical verification; native environment observations do not establish successful guest execution or application-scale performance.",
+    "inventory_complete": true,
+    "matrix_complete": true,
+    "measurement_integrity": "passed",
+    "native_environment": "recorded_native_darwin_arm64",
+    "performance_model_applicability": "partial_scenario_components_only_not_feasibility_or_memory_bounds"
+  },
   "requested_matrix": {
     "families": "independent,wide,deep,dense,large-body,branches,data,recursive",
     "mode": "native",
@@ -87977,7 +88233,7 @@
     "timeout": 20,
     "unsupported": 10
   },
-  "summarizer_sha256": "2028ccd0b7ede789a98aaaa995aee30a297aa1f5316866350db9565ccd67b958",
+  "summarizer_sha256": "4a98663386af699018bbbfdd51a74e27b16f1f4f4533e69470e75368d0aba709",
   "validation": {
     "artifact_checks": [
       {
@@ -94156,8 +94412,26 @@
       }
     ],
     "errors": [],
+    "limitations": [
+      "Calibration input/compiler/product hashes identify producer observations. Omitted binary bytes cannot be rehashed or checked as native executables by this offline verifier, and no translated executable is run.",
+      "Calibration ratios are descriptive observed median ratios; observer/polling overhead, scheduler noise, cache warming and small sample size remain. No overhead is subtracted from performance measurements.",
+      "Compiler counters, steady-clock durations and parent resource readings remain direct producer observations; retained evidence cannot independently count unretained IR/artifact bytes or reconstruct steady-clock boundaries.",
+      "Historical observer did not retain cleanup state scans or accepted-signal flags; absence of sampling errors is not an independently reconstructed teardown trace.",
+      "Process scans retain per-scan sums and per-process maxima, not every process row in every scan; the sums cannot be independently rebuilt from maxima. Non-atomic scans can miss short-lived processes and count shared pages repeatedly. Root wait4 CPU is not complete process-tree CPU.",
+      "Producer behavior is selected by recorded digests; run verify.py with Git history to bind declarations to their committed measurement revision.",
+      "This exact historical producer retained no cleanup state scans or signal-acceptance record; cleanup success and the cause of observer errors cannot be reconstructed beyond its receipt.",
+      "Unsampled cells retain RUSAGE_CHILDREN CPU deltas and cleanup error observations, but no process-group RSS scans, parent wait4 maximum or cleanup state/signal trace. None are inferred from profiled/sampled cells."
+    ],
     "missing_artifacts_are_errors": false,
     "missing_artifacts_limitation": "Hashes without retained files identify products; they do not independently verify their bytes here.",
-    "passed": true
+    "passed": true,
+    "producer_contract": "forge.compilation-observer.legacy"
+  },
+  "validation_producer_sha256": {
+    "contracts.py": "a4e11811d518ba646401bb03fa8f6b79767b8960f781b00c9f4f421e52462e27",
+    "inventory.py": "0efafdab52b3675f220fdd610df7a322d0b289960d4f0aa0d32f1f0ce68aa583",
+    "summarize.py": "4a98663386af699018bbbfdd51a74e27b16f1f4f4533e69470e75368d0aba709",
+    "validate_calibration.py": "d2d50cf7066f3daf72dd33923b75ff0d7a2d6ef6980f9baa305851ead8914cc7",
+    "validate_observations.py": "8be70a2e7b284720fe2598e5a1cdfdc18adc3effbf2c1af3560735b5a8b20997"
   }
 }

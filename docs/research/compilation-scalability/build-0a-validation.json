@@ -1,0 +1,224 @@
+{
+  "canonical_numeric_comparison": {
+    "equal_sections": {
+      "groups": true,
+      "large_application_scenarios": true,
+      "status_counts": true
+    },
+    "interpretation": "All canonical workload/configuration metrics, status counts and resource scenarios are unchanged. New fields expose validation and qualification; failed/final repeats are not combined with canonical performance measurements.",
+    "numeric_corrections": [],
+    "original_summary_model_revision": "a54c379b061c7661e793ead8a428cab9b3a7c3b6",
+    "reference_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+    "reference_summary_sha256": "bde55e3bf6a818bac2e6260595cba3fb9ddeb72d3b94b873a0ccace8a9d1163a"
+  },
+  "captures": [
+    {
+      "accounted_cells": 188,
+      "archive": "native-2eeb9eb-evidence.zip",
+      "archive_sha256": "4039ef4b01a4668e69ed7cd419e07113f436bb1c57a7b05e1b48ebfb4752eb0c",
+      "attempted_cells": 188,
+      "calibration_cells": 24,
+      "calibration_successes": 24,
+      "category": "canonical",
+      "expected_cells": 188,
+      "expected_integrity": "passed",
+      "expected_interpretation_preserved": true,
+      "groups": 84,
+      "matrix_complete": true,
+      "measurement_revision": "2eeb9ebf71a980068490abc70602b061ef30b84e",
+      "observed_integrity": "passed",
+      "observer_qualification": null,
+      "reported_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "source_applicability": "changed",
+      "used_for_canonical_resource_models": true,
+      "valid_compilation_measurements": 158,
+      "validation_errors": [],
+      "verification": "native-2eeb9eb-verification.json"
+    },
+    {
+      "accounted_cells": 188,
+      "archive": "native-177c453-validation-failure.zip",
+      "archive_sha256": "cca012efa1ee4cbce5c3594a5da1857936c34276a8b2014a53631804d04eb8c9",
+      "attempted_cells": 188,
+      "calibration_cells": 24,
+      "calibration_successes": 24,
+      "category": "first_failed_repeat",
+      "expected_cells": 188,
+      "expected_integrity": "failed",
+      "expected_interpretation_preserved": true,
+      "groups": 84,
+      "matrix_complete": true,
+      "measurement_revision": "177c453b4dca0a7f27564e66b593a573ac11a276",
+      "observed_integrity": "failed",
+      "observer_qualification": null,
+      "reported_status_counts": {
+        "passed": 162,
+        "timeout": 16,
+        "unsupported": 10
+      },
+      "source_applicability": "changed",
+      "used_for_canonical_resource_models": false,
+      "valid_compilation_measurements": 162,
+      "validation_errors": [
+        {
+          "error": "resource sampling: [Errno 3] No such process",
+          "run": "recursive-100000-O2-r1"
+        }
+      ],
+      "verification": "native-177c453-build-0a-verification.json"
+    },
+    {
+      "accounted_cells": 188,
+      "archive": "native-673631e-validation-failure.zip",
+      "archive_sha256": "95be54631502318add145989266f9cea708c5c66ad6da4c5a28abfb3e61b0ae1",
+      "attempted_cells": 188,
+      "calibration_cells": 24,
+      "calibration_successes": 24,
+      "category": "second_failed_repeat",
+      "expected_cells": 188,
+      "expected_integrity": "failed",
+      "expected_interpretation_preserved": true,
+      "groups": 84,
+      "matrix_complete": true,
+      "measurement_revision": "673631e7b10f39d49969e6c7e7625307581adc48",
+      "observed_integrity": "failed",
+      "observer_qualification": null,
+      "reported_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "source_applicability": "changed",
+      "used_for_canonical_resource_models": false,
+      "valid_compilation_measurements": 158,
+      "validation_errors": [
+        {
+          "error": "resource sampling: [Errno 1] Operation not permitted",
+          "run": "recursive-100000-O2-r1"
+        }
+      ],
+      "verification": "native-673631e-build-0a-verification.json"
+    },
+    {
+      "accounted_cells": 188,
+      "archive": "native-a36f45f-observer-qualification.zip",
+      "archive_sha256": "7e0bdce7f847d1726c271fc779b7a65379d301b7a0f38dedad57791fd6193e89",
+      "attempted_cells": 188,
+      "calibration_cells": 24,
+      "calibration_successes": 24,
+      "category": "final_observer_qualification",
+      "expected_cells": 188,
+      "expected_integrity": "passed",
+      "expected_interpretation_preserved": true,
+      "groups": 84,
+      "matrix_complete": true,
+      "measurement_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+      "observed_integrity": "passed",
+      "observer_qualification": {
+        "cell": "recursive-100000-O2-r1",
+        "cleanup_scans": 4,
+        "cleanup_wall_seconds": 0.7643653330000006,
+        "final_members": [],
+        "group_kill_sent": true,
+        "nonterminal_rss_bytes": [
+          0,
+          0,
+          0
+        ],
+        "nonterminal_states": [
+          "?<E",
+          "?<E",
+          "?<E"
+        ],
+        "scope": "Raw state scans establish observed drain completion after accepted timeout signaling. Zero RSS was not treated as termination. No-resend behavior is established by the pinned producer control flow, not a separately retained syscall trace. This does not diagnose the earlier EPERM.",
+        "status": "qualified",
+        "timeout_cells": 20
+      },
+      "reported_status_counts": {
+        "passed": 158,
+        "timeout": 20,
+        "unsupported": 10
+      },
+      "source_applicability": "unchanged",
+      "used_for_canonical_resource_models": false,
+      "valid_compilation_measurements": 158,
+      "validation_errors": [],
+      "verification": "native-a36f45f-build-0a-verification.json"
+    }
+  ],
+  "hosted_validation": {
+    "checks": "https://github.com/RecastIR/forge/pull/63/checks",
+    "pull_request": "https://github.com/RecastIR/forge/pull/63",
+    "scope": "Authoritative hosted results are attached to the published PR revision. No native scalability repeat was required because no compiler/measurement producer behavior changed."
+  },
+  "limitations": [
+    "Original raw observation archives are unchanged; omitted binaries cannot be independently rehashed offline.",
+    "Raw counters and resource readings remain producer observations subject to retained-record coherence and source-contract checks.",
+    "The two older observer failures remain failures; their causes are not retrospectively repaired.",
+    "Final accepted-signal/no-resend behavior is bound to pinned source plus accepted-signal flag, not an independent syscall event trace."
+  ],
+  "local_validation": {
+    "diff_check": {
+      "command": "git diff --cached --check",
+      "result": "passed"
+    },
+    "format_check": {
+      "command": "make format-check",
+      "reason": "cmake is absent in this execution environment; required LLVM formatting remains in the hosted quality gate",
+      "result": "unavailable locally"
+    },
+    "host": "Linux x86_64; offline verification and observer regressions only",
+    "python_syntax": "all compilation benchmark Python modules parsed successfully",
+    "static_analysis": {
+      "command": "make lint",
+      "reason": "lint preset dependencies are not provisioned; required hosted static-analysis gates remain unchanged",
+      "result": "unavailable locally"
+    },
+    "tests": {
+      "command": "python3 -B -m unittest discover -s tests/benchmarks/compilation -p 'test_*.py'",
+      "live_process_observer_tests": 3,
+      "result": "passed",
+      "tests": 146
+    }
+  },
+  "measurement_revisions_preserved": true,
+  "outputs": {
+    "docs/research/compilation-scalability/native-177c453-build-0a-verification.json": {
+      "sha256": "30c1f055e6f928ccab7127d7f59392f93112b959fc018e2e2ffa710ff0a64fb7",
+      "size_bytes": 33926
+    },
+    "docs/research/compilation-scalability/native-2eeb9eb-summary.json": {
+      "sha256": "08ca25b2a809ed2627a108bfcefe4050ff7d361e5b83223e56c50c7a9ea0b444",
+      "size_bytes": 2843737
+    },
+    "docs/research/compilation-scalability/native-2eeb9eb-verification.json": {
+      "sha256": "9df8111165a9fdb0eaa9ab3de50db497c798948a3762c1133ca6e3276429caf1",
+      "size_bytes": 33606
+    },
+    "docs/research/compilation-scalability/native-673631e-build-0a-verification.json": {
+      "sha256": "4abf50109a2b05021cd5d9eb758a326b065aeaf6a8eb8e090e085381dce5c911",
+      "size_bytes": 33771
+    },
+    "docs/research/compilation-scalability/native-a36f45f-build-0a-verification.json": {
+      "sha256": "9ff8724a11ee6d5d2bfa6f42e3fcfbe54a35a8ff15dbe55c709416f0f98c64c7",
+      "size_bytes": 33541
+    }
+  },
+  "reviewed_revision": "a36f45fc547cafec611944129648a08d11ed9e95",
+  "schema": "forge.compilation-evidence-validation.v1",
+  "task": "BUILD.0a",
+  "validation_producer_sha256": {
+    "docs/research/evidence_revisions.py": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9",
+    "tests/benchmarks/compilation/contracts.py": "a4e11811d518ba646401bb03fa8f6b79767b8960f781b00c9f4f421e52462e27",
+    "tests/benchmarks/compilation/inventory.py": "0efafdab52b3675f220fdd610df7a322d0b289960d4f0aa0d32f1f0ce68aa583",
+    "tests/benchmarks/compilation/summarize.py": "4a98663386af699018bbbfdd51a74e27b16f1f4f4533e69470e75368d0aba709",
+    "tests/benchmarks/compilation/validate_calibration.py": "d2d50cf7066f3daf72dd33923b75ff0d7a2d6ef6980f9baa305851ead8914cc7",
+    "tests/benchmarks/compilation/validate_observations.py": "8be70a2e7b284720fe2598e5a1cdfdc18adc3effbf2c1af3560735b5a8b20997",
+    "tests/benchmarks/compilation/verify.py": "33934748cdadad79d8d17e6599e8b441843abff16ea3d438fdbde9fb1282a50b"
+  },
+  "validation_revision": "e31e531a02f95bf0058f349bfa93e3e9c313e933"
+}
