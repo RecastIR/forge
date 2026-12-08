@@ -76,7 +76,7 @@ Statements that overreached are corrected in place below. Each correction quotes
 - **Class:** only another executable with the same exit pattern was repeated (I5's MSVC oracle was not).
 - **Root cause:** confirmed for all six Windows incidents ([Findings](#findings)) and unresolved for I4. Job IDs are in [incidents.json](reference-process-reliability/incidents.json).
 
-**Correction to the earlier I3 description.** The BUILD.0 retention notes and the CI.4 plan called the case-11 output complete. It is not: the detach-time tail is missing. The confirmed stalled state places the stall before process termination: the entry point had returned after `_cexit()`, and a loader worker kept the process alive, so process exit and msvcrt's detach flush never started (C10).
+**Correction to the earlier I3 description.** The BUILD.0 retention notes and the CI.4 plan called the case-11 output complete. It is not: the detach-time tail is missing. I3's own record holds no thread state. It shares the confirmed cause's exit pattern, and under that cause the stall lies before process termination: the entry point returned after `_cexit()` and a loader worker kept the process alive, so process exit and msvcrt's detach flush never started (C10).
 
 **Correction to the I4 inference.** `CaptureParentFailure` quotes the stderr the launcher captured. In file mode that is always empty, because the stream goes to the file. I4's CI failure was the pipe run (traceback line 155, `capture_output=True`), so its empty stderr is genuine. The reproduced event was a file run, so its stderr is unknown. The reproduction driver now keeps the redirected stderr tail of a failed launch.
 
@@ -248,6 +248,7 @@ CI.4a hardens the observer and the evidence. It makes no Windows stall mitigatio
 - The 14,333 completed Wine launches of run 48059787128 all had their pinned status (C7). Every fresh-container status is explained by its round's records.
 - Each retained v1 stall record shows the guest alive at its deadline and through the 30 s window, after which the observer terminated it (C2, C12). This matches the confirmed cause: process exit never started ([Findings](#findings)).
 - The reproduction's source run also failed the amsg observer with `child did not terminate` (C9).
+- Every one of the 680,821 completed Windows launches in runs 48067679308, 48071604566 and 48079750023 had its pinned status. Every label with a complete pinned observation matched it by stream digest, and each crt-stream label kept one stream digest. The stall never produced a wrong observation, only a missing one (C15). This also confirms the load probes' expectations for the four probes that completed.
 
 **Supported hypotheses** (consistent with the evidence, not established):
 - The idle-host stalls have the same cause as the stalls under load. This attribution rests on their identical signature and the shared exit pattern ([Limits](#limits)).
@@ -256,19 +257,21 @@ CI.4a hardens the observer and the evidence. It makes no Windows stall mitigatio
 - Why an idle loader worker does not retire for at least 50 s, and whether a stalled guest would ever end (C14).
 - The day-to-day rate variation.
 - I4's origin (C13).
-- The load probes' expected output. [`load-probes/expectations.json`](../../tests/differential/reference/load-probes/expectations.json) is derived from source. The archived `windows-load` launch records agree with it where they record a completion, but no native qualification has been made.
+- The expected output of `probe-msvcrt-return.exe`. [`load-probes/expectations.json`](../../tests/differential/reference/load-probes/expectations.json) derives it from source; the probe never completed under load, so it has not been observed.
 
 ### Evidence preservation
 
-[`build_archive.py`](reference-process-reliability/build_archive.py) preserved the text evidence of every artifact and cited job of the 15 runs before they expire. The seven-day producer artifacts expire on 2026-12-14/15 and the reproduction artifacts on 2027-01-07. The fetch time and the selection rules are recorded in [artifacts.json](reference-process-reliability/artifacts.json) (`forge.reference-process-artifact-inventory.v1`). It covers 382 artifacts, each identified by its API digest:
-- 25 preserved;
+[`build_archive.py`](reference-process-reliability/build_archive.py) preserved the text evidence of every artifact and cited job of the 20 runs before they expire. The seven-day producer artifacts expire on 2026-12-14/15 and the reproduction artifacts on 2027-01-07. The fetch time and the selection rules are recorded in [artifacts.json](reference-process-reliability/artifacts.json) (`forge.reference-process-artifact-inventory.v1`). It covers 396 artifacts, each identified by its API digest:
+- 39 preserved;
 - 155 excluded (no failure-relevant text member);
 - 202 metadata-only (build, quality, coverage or timing products).
 
-It also covers 36 job logs: 35 excerpts with the full log's SHA-256 and size, and one log that never existed because its job never started.
+It also covers 53 job logs: 52 excerpts with the full log's SHA-256 and size, and one log that never existed because its job never started.
 
-[archive/](reference-process-reliability/archive/), about 4 MB of text, holds:
+[archive/](reference-process-reliability/archive/), about 4.6 MB of text, holds:
 - the Wine launch records, with fresh-container rounds consolidated verbatim;
+- the Windows isolated and load launch records, reduced: every launch that did not complete is kept verbatim, and completions are counted by label, status and stream digest, with the source file's SHA-256 (the idle-host files are about 22 MB each);
+- the remaining Windows lifecycle records of those runs;
 - the amsg failure records and launcher stderr;
 - I3's timeout record;
 - the failed suite repetitions' logs;
@@ -277,14 +280,14 @@ It also covers 36 job logs: 35 excerpts with the full log's SHA-256 and size, an
 
 Files already under `reproductions/` are referenced, not copied. Executables, DLLs, minidumps, raw stream bytes and private-case material are never copied. Each artifact counts its excluded members by class.
 
-[corrections.json](reference-process-reliability/corrections.json) (`forge.reference-process-corrections.v1`) records each corrected statement with its exact original, the correction and its evidence. `validate_evidence.py` checks:
+[corrections.json](reference-process-reliability/corrections.json) (`forge.reference-process-corrections.v1`) records each corrected statement with its exact original, the revision that stated it, the correction and its evidence. C1, C10 and C11 are contradicted by the confirmed cause: process exit never started, so the stall is not inside process termination. Six statements of the reviewed head were already removed by the root-cause revision; their records name it in `removed_in`. `validate_evidence.py` checks:
 - that the historical ledgers still hold each original and this document does not;
 - that the archive manifest and inventory digests match;
 - that every cited run and job is inventoried;
 - that a `below-capture-parent` attribution cites positive evidence;
 - the v1 and v2 lifecycle and summary readers.
 
-It also recounts C7 from the archived records.
+It also recounts C7 and C15 from the archived records.
 
 ## Memory and Resource Safety
 

@@ -190,6 +190,27 @@ class Evidence(unittest.TestCase):
             derivation["expected_status"]["24"] = 42
         self.rejects("corrections.json", wrong_status, "is not the pinned one")
 
+    def test_reduced_launch_records_are_recounted(self):
+        def inflate(document):
+            next(row for row in document["corrections"] if row["id"] == "C15")["derivation"]["not_completed"] -= 1
+        self.rejects("corrections.json", inflate, "recomputed 680821 completed and 169 other")
+        self.setUp()
+
+        def wrong_status(document):
+            derivation = next(row for row in document["corrections"] if row["id"] == "C15")["derivation"]
+            derivation["expected_status"]["dynamic-tls"] = 3
+        self.rejects("corrections.json", wrong_status, "dynamic-tls status 0x2a is not the pinned one")
+
+    def test_correction_must_name_a_recorded_revision(self):
+        def unrecorded(document):
+            document["corrections"][0]["revision"] = "0" * 40
+        self.rejects("corrections.json", unrecorded, "C1: revision is not a recorded revision")
+        self.setUp()
+
+        def removal(document):
+            document["corrections"][1]["removed_in"] = "main"
+        self.rejects("corrections.json", removal, "C2: removed_in is not a recorded revision")
+
     def test_below_capture_parent_needs_positive_evidence(self):
         def attribute(ledger):
             ledger["incidents"][3]["attribution"] = "below-capture-parent"

@@ -10,12 +10,13 @@ DOWNLOADS holds what was fetched through the GitHub REST API before expiry:
   zips/<id>.zip  each selected artifact, already checked against its API digest
   jobs.tsv       cited jobs: run, attempt, job, purpose, name
   logs/<job>.log each job's full log; logs/<job>.err the fetch's stderr
-  fetched_at     UTC time of the fetch
+  fetched_at     UTC time by which every download had completed
 
 It writes archive/ and artifacts.json (forge.reference-process-artifact-inventory.v1)
 beside this file. Only failure-relevant text members are copied (RULES); every other
 member is counted by class, with the artifact's API digest as its identity. Fresh-
-container rounds are consolidated verbatim into one rounds.json per artifact. Files
+container rounds are consolidated verbatim into one rounds.json per artifact; Windows
+isolated and load launch records are reduced (reduce_launches) with their source digest. Files
 already retained under reproductions/ are referenced, never copied twice. Re-running
 on the same downloads reproduces the same bytes. Archives are read in place; nothing
 from them is extracted to a path they name.
@@ -32,6 +33,9 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 SCHEMA = "forge.reference-process-artifact-inventory.v1"
 # (artifact-name pattern, member pattern) pairs whose members are preserved verbatim.
+# Windows isolated and load arms: up to 22 MB of launch records each. Every launch that did not
+# complete is kept verbatim; completions are counted by label, status and stream digest.
+WINDOWS_LAUNCHES = r"reliability-windows-(isolated|load)-[a-z0-9-]+-a\d+"
 RULES = [
     (r"executable-reference-inputs", r"SHA256SUMS"),
     (r"windows-crt-stream-observations(-a\d+)?", r"amsg-windows-observations-failure/failure\.json"),
@@ -39,6 +43,7 @@ RULES = [
     (r"windows-crt-stream-observations(-a\d+)?", r"stream-observations/[^/]+\.timeout\.json"),
     (r"reliability-windows-suite-\d+-a\d+", r"(inputs|suite)\.txt|suite-\d+/stages\.txt|suite-\d+/lifecycle/[^/]+\.json"),
     (r"reliability-wine-isolated-[a-z]+-[a-z]+-a\d+", r"host\.txt|isolated/(launches\.jsonl|summary\.json)"),
+    (WINDOWS_LAUNCHES, r"host\.json|inputs\.txt|symbols\.json|isolated/summary\.json|lifecycle/[^/]+\.lifecycle\.json"),
 ]
 FAILED_SUITE_LOG = re.compile(r"suite-(\d+)/log\.txt")
 ROUND_MEMBER = re.compile(r"rounds/(\d+)/(launches\.jsonl|container-status|container\.log|summary\.json)")
@@ -103,6 +108,29 @@ def excerpt(data):
     return ("\n".join(output) + "\n").encode("utf-8")
 
 
+def reduce_launches(data, label):
+    completed, other = collections.Counter(), []
+    lines = text(data, label).decode("utf-8").splitlines()
+    for number, line in enumerate(lines, 1):
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"{label}:{number}: unreadable launch record") from error
+        if record.get("outcome") == "completed":
+            completed[(record["label"], record["status"], record["streams"])] += 1
+        else:
+            other.append({"line": number, "record": record})
+    reduced = {"schema": "forge.reference-process-launch-reduction.v1",
+               "note": "Launches that did not complete are kept verbatim with their line number. Completed "
+                       "launches are counted by label, status and stream digest; their durations are omitted.",
+               "source": {"path": "isolated/launches.jsonl", "size": len(data), "sha256": digest(data),
+                          "lines": len(lines)},
+               "completed": [{"label": key[0], "status": key[1], "streams": key[2], "launches": count}
+                             for key, count in sorted(completed.items())],
+               "not_completed": other}
+    return (json.dumps(reduced, indent=1, sort_keys=True) + "\n").encode("utf-8")
+
+
 class Archive:
     def __init__(self, directory):
         self.directory = directory
@@ -147,6 +175,12 @@ def preserve(archive, run, artifact, name, zipped):
             if round_member and name.startswith("reliability-wine-isolated-"):
                 number, kind = round_member.groups()
                 rounds[int(number)][kind] = data
+                continue
+            if path == "isolated/launches.jsonl" and re.fullmatch(WINDOWS_LAUNCHES, name):
+                data = reduce_launches(data, label)
+                location = archive.put(f"{run}/{artifact}/isolated/launches.reduced.json", data)
+                preserved.append({"path": "isolated/launches.jsonl", "size": len(data), "sha256": digest(data),
+                                  "location": location, "reduced": True})
                 continue
             suite_log = FAILED_SUITE_LOG.fullmatch(path)
             selected = any(re.fullmatch(artifacts, name) and re.fullmatch(members, path) for artifacts, members in RULES)

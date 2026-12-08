@@ -1,6 +1,6 @@
 {
  "schema": "forge.reference-process-artifact-inventory.v1",
- "fetched_at": "2026-12-08T14:39:12Z",
+ "fetched_at": "2026-12-08T15:19:56Z",
  "selection": {
   "rules": [
    {
@@ -28,6 +28,10 @@
     "members": "host\\.txt|isolated/(launches\\.jsonl|summary\\.json)"
    },
    {
+    "artifact": "reliability-windows-(isolated|load)-[a-z0-9-]+-a\\d+",
+    "members": "host\\.json|inputs\\.txt|symbols\\.json|isolated/summary\\.json|lifecycle/[^/]+\\.lifecycle\\.json"
+   },
+   {
     "artifact": "reliability-windows-suite-*",
     "members": "suite-N/log.txt of failed repetitions"
    },
@@ -44,7 +48,7 @@
   },
   "never": "executables, DLLs, minidumps, raw stream or record bytes, private-case material"
  },
- "archive_manifest_sha256": "67256c1a681e249ca5f6f4166a4bb7a079cca535ab2c7887e0db10e0b3d7515b",
+ "archive_manifest_sha256": "f4eec0c905fbb3a4a4b6c1959e6c4d0de1f600e489b06843b94cbdc9a555a46d",
  "runs": [
   {
    "run_id": 47396039419,
@@ -6715,19 +6719,19 @@
        "path": "inputs.txt",
        "size": 193,
        "sha256": "32c818fb710b7e76d64f017b30ac117d433c9039282fde0667fd5165ea9ad910",
-       "location": "reproductions/48059787128/reliability-windows-suite-3-a1/inputs.txt"
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/inputs.txt"
       },
       {
        "path": "suite-1/stages.txt",
        "size": 307,
        "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
-       "location": "reproductions/48059787128/reliability-windows-suite-3-a1/suite-2/stages.txt"
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
       },
       {
        "path": "suite-2/stages.txt",
        "size": 307,
        "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
-       "location": "reproductions/48059787128/reliability-windows-suite-3-a1/suite-2/stages.txt"
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
       },
       {
        "path": "suite-3/lifecycle/critical-section-7408-1796732935099380600.lifecycle.json",
@@ -6822,19 +6826,19 @@
        "path": "inputs.txt",
        "size": 193,
        "sha256": "32c818fb710b7e76d64f017b30ac117d433c9039282fde0667fd5165ea9ad910",
-       "location": "reproductions/48059787128/reliability-windows-suite-3-a1/inputs.txt"
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/inputs.txt"
       },
       {
        "path": "suite-1/stages.txt",
        "size": 307,
        "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
-       "location": "reproductions/48059787128/reliability-windows-suite-3-a1/suite-2/stages.txt"
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
       },
       {
        "path": "suite-2/stages.txt",
        "size": 307,
        "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
-       "location": "reproductions/48059787128/reliability-windows-suite-3-a1/suite-2/stages.txt"
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
       },
       {
        "path": "suite-3/lifecycle/executable-bounded-cleanup-4608-1796732938479007600.lifecycle.json",
@@ -6898,7 +6902,7 @@
        "path": "inputs.txt",
        "size": 193,
        "sha256": "32c818fb710b7e76d64f017b30ac117d433c9039282fde0667fd5165ea9ad910",
-       "location": "reproductions/48059787128/reliability-windows-suite-3-a1/inputs.txt"
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/inputs.txt"
       },
       {
        "path": "suite-1/lifecycle/crt-vfprintf-errno_slot-4012-1796732932034170500.lifecycle.json",
@@ -6940,7 +6944,7 @@
        "path": "suite-3/stages.txt",
        "size": 307,
        "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
-       "location": "reproductions/48059787128/reliability-windows-suite-3-a1/suite-2/stages.txt"
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
       },
       {
        "path": "suite.txt",
@@ -7236,6 +7240,1468 @@
      "purpose": "reproduction",
      "status": "unavailable",
      "reason": "log fetch failed: gh: HTTP 404"
+    }
+   ]
+  },
+  {
+   "run_id": 48063178086,
+   "purposes": [
+    "reproduction source"
+   ],
+   "artifacts": [],
+   "jobs": []
+  },
+  {
+   "run_id": 48067679308,
+   "purposes": [
+    "reproduction"
+   ],
+   "artifacts": [
+    {
+     "id": 16169434650,
+     "name": "reliability-windows-suite-1-a1",
+     "size": 373614,
+     "api_digest": "sha256:6eadcfbb289ed8a02546dfe8ab67268c1129240a64b59119295ce0f164cb4cd4",
+     "created_at": "2026-12-08T13:13:51Z",
+     "expires_at": "2027-01-07T13:13:49Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "inputs.txt",
+       "size": 193,
+       "sha256": "32c818fb710b7e76d64f017b30ac117d433c9039282fde0667fd5165ea9ad910",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/inputs.txt"
+      },
+      {
+       "path": "suite-1/stages.txt",
+       "size": 307,
+       "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
+      },
+      {
+       "path": "suite-2/stages.txt",
+       "size": 307,
+       "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
+      },
+      {
+       "path": "suite-3/stages.txt",
+       "size": 307,
+       "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
+      },
+      {
+       "path": "suite.txt",
+       "size": 118,
+       "sha256": "9ea6c806e7516d9c54716d83fa9058c782dce626ef11f3e3234ae5e85b3cb35b",
+       "location": "reproductions/48067679308/reliability-windows-suite-1-a1/suite.txt"
+      }
+     ],
+     "excluded": {
+      "json": {
+       "members": 16,
+       "bytes": 515758
+      },
+      "records": {
+       "members": 33,
+       "bytes": 10944
+      },
+      "stderr": {
+       "members": 633,
+       "bytes": 192870
+      },
+      "stdout": {
+       "members": 633,
+       "bytes": 559017
+      },
+      "txt": {
+       "members": 3,
+       "bytes": 309282
+      }
+     },
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    },
+    {
+     "id": 16170332582,
+     "name": "reliability-windows-suite-2-a1",
+     "size": 373943,
+     "api_digest": "sha256:56ced889923c1173268b07129475226d50c8bf88501bace6eef1f6294494adcc",
+     "created_at": "2026-12-08T13:13:49Z",
+     "expires_at": "2027-01-07T13:13:47Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "inputs.txt",
+       "size": 193,
+       "sha256": "32c818fb710b7e76d64f017b30ac117d433c9039282fde0667fd5165ea9ad910",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/inputs.txt"
+      },
+      {
+       "path": "suite-1/stages.txt",
+       "size": 307,
+       "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
+      },
+      {
+       "path": "suite-2/stages.txt",
+       "size": 307,
+       "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
+      },
+      {
+       "path": "suite-3/stages.txt",
+       "size": 307,
+       "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
+      },
+      {
+       "path": "suite.txt",
+       "size": 118,
+       "sha256": "e90e4293a701867e313d1288c7499562f0bd791f669dc5b246bc065e67b08b55",
+       "location": "reproductions/48067679308/reliability-windows-suite-2-a1/suite.txt"
+      }
+     ],
+     "excluded": {
+      "json": {
+       "members": 16,
+       "bytes": 515758
+      },
+      "records": {
+       "members": 33,
+       "bytes": 10944
+      },
+      "stderr": {
+       "members": 633,
+       "bytes": 192870
+      },
+      "stdout": {
+       "members": 633,
+       "bytes": 559017
+      },
+      "txt": {
+       "members": 3,
+       "bytes": 309282
+      }
+     },
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    },
+    {
+     "id": 16170509531,
+     "name": "reliability-windows-suite-3-a1",
+     "size": 373669,
+     "api_digest": "sha256:22bf6f86b1ffd150f3a0ac8a5e43bba58f710b210d41bea86e56ef63752a3f85",
+     "created_at": "2026-12-08T13:13:45Z",
+     "expires_at": "2027-01-07T13:13:44Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "inputs.txt",
+       "size": 193,
+       "sha256": "32c818fb710b7e76d64f017b30ac117d433c9039282fde0667fd5165ea9ad910",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/inputs.txt"
+      },
+      {
+       "path": "suite-1/stages.txt",
+       "size": 307,
+       "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
+      },
+      {
+       "path": "suite-2/stages.txt",
+       "size": 307,
+       "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
+      },
+      {
+       "path": "suite-3/stages.txt",
+       "size": 307,
+       "sha256": "50772f8f2c1a930d7a2e67fb9f723877cbd27f5ffc47f98e5adbf1777ce81a5b",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite-3/stages.txt"
+      },
+      {
+       "path": "suite.txt",
+       "size": 119,
+       "sha256": "f481c0df8043a0d96f0ce174d449adc61416c8fdc1683549ae5eda8c9e23374b",
+       "location": "reproductions/48067679308/reliability-windows-suite-3-a1/suite.txt"
+      }
+     ],
+     "excluded": {
+      "json": {
+       "members": 16,
+       "bytes": 515758
+      },
+      "records": {
+       "members": 33,
+       "bytes": 10944
+      },
+      "stderr": {
+       "members": 633,
+       "bytes": 192870
+      },
+      "stdout": {
+       "members": 633,
+       "bytes": 559017
+      },
+      "txt": {
+       "members": 3,
+       "bytes": 309282
+      }
+     },
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    },
+    {
+     "id": 16171109652,
+     "name": "reliability-windows-isolated-baseline-2-a1",
+     "size": 146961,
+     "api_digest": "sha256:a9e053120dad7639c3fcaa0dc54b2066298fabf193e146282fcd1f90cfa718d9",
+     "created_at": "2026-12-08T13:23:23Z",
+     "expires_at": "2027-01-07T13:23:22Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "host.json",
+       "size": 373,
+       "sha256": "19a35419ce2d60e7a5d24c4bd21e32896fb8c2b8272934f2e5a7a1bebb84dea1",
+       "location": "reproductions/48067679308/reliability-windows-isolated-baseline-2-a1/host.json"
+      },
+      {
+       "path": "inputs.txt",
+       "size": 107,
+       "sha256": "ea095bd8562fc2b3061fecbd7a3ae4fe2fd4671ac5849378cae2321faabab2f6",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/inputs.txt"
+      },
+      {
+       "path": "isolated/launches.jsonl",
+       "size": 2745,
+       "sha256": "eb142de5921e871e1d2a792d3e57b31eb25147e6fac9c0497a6385975d4827fe",
+       "location": "archive/48067679308/16171109652/isolated/launches.reduced.json",
+       "reduced": true
+      },
+      {
+       "path": "isolated/summary.json",
+       "size": 3754,
+       "sha256": "216694171e005d6675e7c6e08315f37e695e75099aaa898cd61f2612e1f6e853",
+       "location": "reproductions/48067679308/reliability-windows-isolated-baseline-2-a1/isolated/summary.json"
+      },
+      {
+       "path": "symbols.json",
+       "size": 82,
+       "sha256": "05644fb672bcd45119c07fdab2b5fa972172d33af7af25329ede4ac12aa77841",
+       "location": "archive/48067679308/16171109652/symbols.json"
+      }
+     ],
+     "excluded": {},
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    },
+    {
+     "id": 16171179363,
+     "name": "reliability-windows-isolated-baseline-3-a1",
+     "size": 151914,
+     "api_digest": "sha256:2592dc33cfd4c21a02b9a573ca9c432b01c5a0642f05cd8636c9cf75f7a74e42",
+     "created_at": "2026-12-08T13:23:22Z",
+     "expires_at": "2027-01-07T13:23:21Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "host.json",
+       "size": 373,
+       "sha256": "afb1f795d2caddf0abd99ef09ae95d69e831abf76fee22b04b42df1e6ac4287f",
+       "location": "reproductions/48067679308/reliability-windows-isolated-baseline-3-a1/host.json"
+      },
+      {
+       "path": "inputs.txt",
+       "size": 107,
+       "sha256": "ea095bd8562fc2b3061fecbd7a3ae4fe2fd4671ac5849378cae2321faabab2f6",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/inputs.txt"
+      },
+      {
+       "path": "isolated/launches.jsonl",
+       "size": 2738,
+       "sha256": "66031f1352fb8eb343d771112df804822376bb1728b99f8041340ddb9221b195",
+       "location": "archive/48067679308/16171179363/isolated/launches.reduced.json",
+       "reduced": true
+      },
+      {
+       "path": "isolated/summary.json",
+       "size": 3728,
+       "sha256": "34bcdb8ab36bf6ad719bca6f44e6381d03d38a3c0bd0afde8547799b7db2c89f",
+       "location": "reproductions/48067679308/reliability-windows-isolated-baseline-3-a1/isolated/summary.json"
+      },
+      {
+       "path": "symbols.json",
+       "size": 82,
+       "sha256": "05644fb672bcd45119c07fdab2b5fa972172d33af7af25329ede4ac12aa77841",
+       "location": "archive/48067679308/16171179363/symbols.json"
+      }
+     ],
+     "excluded": {},
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    },
+    {
+     "id": 16171194227,
+     "name": "reliability-windows-isolated-baseline-1-a1",
+     "size": 179552,
+     "api_digest": "sha256:5161033d48342505e667457bea30c8288e12fb980011158eeabc2d761114dd90",
+     "created_at": "2026-12-08T13:23:24Z",
+     "expires_at": "2027-01-07T13:23:23Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "host.json",
+       "size": 373,
+       "sha256": "fd88498f3ea494b13259f4d9177107c2c0df090ad06bb4139fd5ced86a3a11b1",
+       "location": "reproductions/48067679308/reliability-windows-isolated-baseline-1-a1/host.json"
+      },
+      {
+       "path": "inputs.txt",
+       "size": 107,
+       "sha256": "ea095bd8562fc2b3061fecbd7a3ae4fe2fd4671ac5849378cae2321faabab2f6",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/inputs.txt"
+      },
+      {
+       "path": "isolated/launches.jsonl",
+       "size": 2166,
+       "sha256": "b275029abf9a380410a421f4833b63f92df2786b2305b0c10f659df9c9e14ddf",
+       "location": "archive/48067679308/16171194227/isolated/launches.reduced.json",
+       "reduced": true
+      },
+      {
+       "path": "isolated/summary.json",
+       "size": 3728,
+       "sha256": "451f49139bf9a3c5b84592397f30dabed7d99b30d9e377c680f7b40ae1025816",
+       "location": "reproductions/48067679308/reliability-windows-isolated-baseline-1-a1/isolated/summary.json"
+      },
+      {
+       "path": "symbols.json",
+       "size": 82,
+       "sha256": "05644fb672bcd45119c07fdab2b5fa972172d33af7af25329ede4ac12aa77841",
+       "location": "archive/48067679308/16171194227/symbols.json"
+      }
+     ],
+     "excluded": {},
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    },
+    {
+     "id": 16171377309,
+     "name": "reliability-windows-isolated-instrumented-2-a1",
+     "size": 147774,
+     "api_digest": "sha256:ebb1a351570c2b00bbca8519dabc3641ac22f53aa957ade64e74a450de5a19c6",
+     "created_at": "2026-12-08T13:23:57Z",
+     "expires_at": "2027-01-07T13:23:57Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "host.json",
+       "size": 368,
+       "sha256": "cc150a7fd464a1586d932919551aad64fd638a9af37fd955476b3f19a4bd3652",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/host.json"
+      },
+      {
+       "path": "inputs.txt",
+       "size": 107,
+       "sha256": "ea095bd8562fc2b3061fecbd7a3ae4fe2fd4671ac5849378cae2321faabab2f6",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/inputs.txt"
+      },
+      {
+       "path": "isolated/launches.jsonl",
+       "size": 2542,
+       "sha256": "140a8e6f805b5be00016f6b092070419a934e454c92f40b6298bb8b87a1f34ed",
+       "location": "archive/48067679308/16171377309/isolated/launches.reduced.json",
+       "reduced": true
+      },
+      {
+       "path": "isolated/summary.json",
+       "size": 3747,
+       "sha256": "f8e4106184eb04bb6a613c896e4a03689f563fc8f10e78bacf2ad43a15e0ebf7",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/isolated/summary.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-6496-1796736231237160900.lifecycle.json",
+       "size": 5565,
+       "sha256": "515e099c8ab88ac8c3e0b1293346be5c38a17ad8c3be38bafd5b78e13606c4e4",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/lifecycle/crt-amsg-exit-unused-6496-1796736231237160900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-marker-control-6496-1796736141204626800.lifecycle.json",
+       "size": 5572,
+       "sha256": "dc7d3d2f71220de8a35d04dce592d81c06c1565992cc2f3050b07c14cd463476",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/lifecycle/crt-amsg-marker-control-6496-1796736141204626800.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-matherr-direct-6496-1796736000745297200.lifecycle.json",
+       "size": 5540,
+       "sha256": "4de4201cc119266cbd161065815df628a6f2ab53170fbef0b02adb6db9bb76b0",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/lifecycle/crt-matherr-direct-6496-1796736000745297200.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/executable-dynamic-tls-6496-1796735761085598400.lifecycle.json",
+       "size": 5562,
+       "sha256": "565a06b4e9d2196b2293b56689511b8a0ac2b1726f985534752b87bafa522756",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/lifecycle/executable-dynamic-tls-6496-1796735761085598400.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/executable-dynamic-tls-6496-1796735874500777100.lifecycle.json",
+       "size": 5562,
+       "sha256": "2a8747705b9090221c36cc368d817d05f16e4f9ac73bfbe63798a2a94e951fcb",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1/lifecycle/executable-dynamic-tls-6496-1796735874500777100.lifecycle.json"
+      },
+      {
+       "path": "symbols.json",
+       "size": 34852,
+       "sha256": "e47028af8827a414fc21d64f6d335b0bec68bad7369b690eff02c1e29ab7b59d",
+       "location": "archive/48067679308/16171377309/symbols.json"
+      }
+     ],
+     "excluded": {
+      "dmp": {
+       "members": 9,
+       "bytes": 95346
+      }
+     },
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    },
+    {
+     "id": 16171567764,
+     "name": "reliability-windows-isolated-instrumented-3-a1",
+     "size": 157254,
+     "api_digest": "sha256:a6618216b0278019fec121dd97985c9fb4983b38cbbda08f623b0effcd953328",
+     "created_at": "2026-12-08T13:24:18Z",
+     "expires_at": "2027-01-07T13:24:17Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "host.json",
+       "size": 373,
+       "sha256": "d440b72f50832fb549fa43e507265f4ca1f7e382896229d7c2193d01193ec140",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/host.json"
+      },
+      {
+       "path": "inputs.txt",
+       "size": 107,
+       "sha256": "ea095bd8562fc2b3061fecbd7a3ae4fe2fd4671ac5849378cae2321faabab2f6",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/inputs.txt"
+      },
+      {
+       "path": "isolated/launches.jsonl",
+       "size": 2706,
+       "sha256": "61b47820177452cdf172bb5ac490d72733cc0e27f238e593ae7803e928176f2a",
+       "location": "archive/48067679308/16171567764/isolated/launches.reduced.json",
+       "reduced": true
+      },
+      {
+       "path": "isolated/summary.json",
+       "size": 3771,
+       "sha256": "39588c57b5e990a5792e334721ff9be812450cef1029e548be5acc5a824c4ed2",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/isolated/summary.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-1032-1796735946999694700.lifecycle.json",
+       "size": 5563,
+       "sha256": "3349ce695df0db2e90466f2892e0fd9bb500610521d81f59ac4c877010ea33ae",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/lifecycle/crt-amsg-exit-unused-1032-1796735946999694700.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-1032-1796736250335974100.lifecycle.json",
+       "size": 5557,
+       "sha256": "00de3b0a148545d8616dd952b1d51516096f67d0793465a4dc9556ed45f9619f",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/lifecycle/crt-amsg-exit-unused-1032-1796736250335974100.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-marker-control-1032-1796735885793404700.lifecycle.json",
+       "size": 5328,
+       "sha256": "b8beff8f28c1abbe00f1abb6334a725bf5779ad7443cbc5d3eee4d2c41e1e7b2",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/lifecycle/crt-amsg-marker-control-1032-1796735885793404700.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-1032-1796735750580274100.lifecycle.json",
+       "size": 5557,
+       "sha256": "c7b3c428fa078d5c6c1bc8f866ce8828b0aabc66e964df21a2a1842c41ae4e39",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/lifecycle/crt-stream-reference-1032-1796735750580274100.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-1032-1796735825779089200.lifecycle.json",
+       "size": 5562,
+       "sha256": "3bfa5b1e83e1f28fe7a3d70e81a7ddff0ce183213cec15671cb6c9915a870972",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/lifecycle/crt-stream-reference-1032-1796735825779089200.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/executable-dynamic-tls-1032-1796735695730165400.lifecycle.json",
+       "size": 5569,
+       "sha256": "1e172a5828833319f6682e9e56ee017ac3d05fba1f638ec6d66bb75f47d56617",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1/lifecycle/executable-dynamic-tls-1032-1796735695730165400.lifecycle.json"
+      },
+      {
+       "path": "symbols.json",
+       "size": 36215,
+       "sha256": "b7a631d4f43ae291bf4a98d6116bf758cee2de6b4f231b81ff042be1be1cb2e8",
+       "location": "archive/48067679308/16171567764/symbols.json"
+      }
+     ],
+     "excluded": {
+      "dmp": {
+       "members": 8,
+       "bytes": 64826
+      }
+     },
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    },
+    {
+     "id": 16171873456,
+     "name": "reliability-windows-isolated-instrumented-load-a1",
+     "size": 52723,
+     "api_digest": "sha256:2b9c8421f6d7333eda3521a0e57eff495668b0adecebadff44d47d700efefabd",
+     "created_at": "2026-12-08T13:27:37Z",
+     "expires_at": "2027-01-07T13:27:36Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "host.json",
+       "size": 373,
+       "sha256": "bc49bc69000e6b4e36babe66f65c65fc7f00b4217cb43f24952c0db155f6bab9",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/host.json"
+      },
+      {
+       "path": "inputs.txt",
+       "size": 107,
+       "sha256": "ea095bd8562fc2b3061fecbd7a3ae4fe2fd4671ac5849378cae2321faabab2f6",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/inputs.txt"
+      },
+      {
+       "path": "isolated/launches.jsonl",
+       "size": 2976,
+       "sha256": "6ec3c1aeccef32be0e64396ce2fd1e2efd7be0d86aa94964d305c6a571a40e5f",
+       "location": "archive/48067679308/16171873456/isolated/launches.reduced.json",
+       "reduced": true
+      },
+      {
+       "path": "isolated/summary.json",
+       "size": 3358,
+       "sha256": "925c0b071b33eab7fc2ed6040553d33074d6609dca1fec1ba16171b07c20a21e",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/isolated/summary.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-780-1796735971533410800.lifecycle.json",
+       "size": 5621,
+       "sha256": "3ad906f0bde0f5bc8f7a762260a81c4208a5dd79c28c25f9e7eadd1747e1124c",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-amsg-exit-unused-780-1796735971533410800.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-780-1796736397135274600.lifecycle.json",
+       "size": 5583,
+       "sha256": "5b11b09ab082a2d5d8ba65025748cea970b29d306c14beba79c24241480fd9a9",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-amsg-exit-unused-780-1796736397135274600.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-marker-control-780-1796736023951388600.lifecycle.json",
+       "size": 5614,
+       "sha256": "4e9fabceb9d73fcc07525c992a13829a5939b8388cc655bcd34c9910c1259290",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-amsg-marker-control-780-1796736023951388600.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-marker-control-780-1796736449544719300.lifecycle.json",
+       "size": 5581,
+       "sha256": "0a2556444e60ca141291e5954b874433d8051a5e11edbe3051e5af685c0f971e",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-amsg-marker-control-780-1796736449544719300.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-matherr-direct-780-1796735866198904500.lifecycle.json",
+       "size": 5613,
+       "sha256": "dae977dcd31c2c9b7f26fb491fcf7d3b5f5ee97f891ae2f5c3f5490c6fc8a76d",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-matherr-direct-780-1796735866198904500.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-matherr-direct-780-1796736291720872000.lifecycle.json",
+       "size": 5561,
+       "sha256": "8a329e0c3b57ef35cd1043429516e92963d8c6466637bf1a760ed84098f344e3",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-matherr-direct-780-1796736291720872000.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-780-1796735656323690600.lifecycle.json",
+       "size": 4992,
+       "sha256": "d3f189a97e6b4fcc61272c9888c2763a8af82f3f2bb9dc5e120985dbf34ba04c",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-stream-reference-780-1796735656323690600.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-780-1796735708886911600.lifecycle.json",
+       "size": 5580,
+       "sha256": "025c70c25d10aaaad00849b391b190ea02a221633855b0e0593e57176e92c1ef",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-stream-reference-780-1796735708886911600.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-780-1796735761389830500.lifecycle.json",
+       "size": 4929,
+       "sha256": "be26ce558bd7ead539f89de1a6b732865d09f62b148d5dee41a5c5a1f8cc22b2",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-stream-reference-780-1796735761389830500.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-780-1796735813720660700.lifecycle.json",
+       "size": 5582,
+       "sha256": "ed49509789c477a5fc457558cc3b3ee4859f84b41812a167a4d5fc1f7cfdd081",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-stream-reference-780-1796735813720660700.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-780-1796736081032920400.lifecycle.json",
+       "size": 4947,
+       "sha256": "8d59dad6f6ff1594fbc7da71f18236ed61eae2026021aa68c410d407a7fe13ba",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-stream-reference-780-1796736081032920400.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-780-1796736133789880600.lifecycle.json",
+       "size": 5581,
+       "sha256": "bca1c851f43ed951973dc70685d36d50b3cb76e2b80f724c0ea44aef05a575fc",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-stream-reference-780-1796736133789880600.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-780-1796736186304009300.lifecycle.json",
+       "size": 4934,
+       "sha256": "e8c0f7bb80dcae5677e8b589bdffe2b8327b05b44e20781daf60535b22406181",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-stream-reference-780-1796736186304009300.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-780-1796736239152762100.lifecycle.json",
+       "size": 5577,
+       "sha256": "bb6bbd6b0607d5adb167b07c700a706e4468e4c0ea0dea8ea81dd95e333f4167",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/crt-stream-reference-780-1796736239152762100.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/executable-dynamic-tls-780-1796735918872479200.lifecycle.json",
+       "size": 5622,
+       "sha256": "09c795dfe545f9e6fa6dec195a0b9ea890dcc0e10b22de9d06d6a796e248f1de",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/executable-dynamic-tls-780-1796735918872479200.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/executable-dynamic-tls-780-1796736344473062200.lifecycle.json",
+       "size": 5571,
+       "sha256": "12e003dec959f767e9b6c72a595dd976d84f646be6e8f02c6f41394d0a16360b",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/lifecycle/executable-dynamic-tls-780-1796736344473062200.lifecycle.json"
+      },
+      {
+       "path": "symbols.json",
+       "size": 69335,
+       "sha256": "d595b814280328a137431a981a977afad4babc995d4e4300145b3bc48dc46df1",
+       "location": "archive/48067679308/16171873456/symbols.json"
+      }
+     ],
+     "excluded": {
+      "dmp": {
+       "members": 16,
+       "bytes": 110672
+      }
+     },
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    },
+    {
+     "id": 16172420924,
+     "name": "reliability-windows-isolated-instrumented-1-a1",
+     "size": 202471,
+     "api_digest": "sha256:213e8999ca87150d1b7b051e5090b3845d81a7091b13922b2f1b24532ba6286a",
+     "created_at": "2026-12-08T13:23:24Z",
+     "expires_at": "2027-01-07T13:23:23Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "host.json",
+       "size": 368,
+       "sha256": "29a58f7e9314884c37d55ffa7610a54d054cdbd22ac8b8b7fcdcb386102c107c",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/host.json"
+      },
+      {
+       "path": "inputs.txt",
+       "size": 107,
+       "sha256": "ea095bd8562fc2b3061fecbd7a3ae4fe2fd4671ac5849378cae2321faabab2f6",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1/inputs.txt"
+      },
+      {
+       "path": "isolated/launches.jsonl",
+       "size": 2219,
+       "sha256": "2a84e8db6712d276262ad6692b0c6553788fb5fcc2b93d880d99e59e62871dae",
+       "location": "archive/48067679308/16172420924/isolated/launches.reduced.json",
+       "reduced": true
+      },
+      {
+       "path": "isolated/summary.json",
+       "size": 3700,
+       "sha256": "827e911502c33a1194e7ade0551dfa0c365aade149d5721a2c5d6d9e3813721a",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/isolated/summary.json"
+      },
+      {
+       "path": "lifecycle/crt-matherr-direct-6360-1796735738370116300.lifecycle.json",
+       "size": 5554,
+       "sha256": "cb16db00eb927731bcc4ecbdb369c77f0fa64d7d51a7ecb8fd0565db98bde7d9",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/lifecycle/crt-matherr-direct-6360-1796735738370116300.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-matherr-direct-6360-1796736070411193400.lifecycle.json",
+       "size": 5549,
+       "sha256": "015e9ffe6aeab6992cb14737a2959189dd00e3b7287567649c3ea286891940a1",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/lifecycle/crt-matherr-direct-6360-1796736070411193400.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-6360-1796735873616332500.lifecycle.json",
+       "size": 5568,
+       "sha256": "fe5e5920cd288472740f6f047a5d18421254f695b5b6d5117b281843a9afee13",
+       "location": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/lifecycle/crt-stream-reference-6360-1796735873616332500.lifecycle.json"
+      },
+      {
+       "path": "symbols.json",
+       "size": 33752,
+       "sha256": "200b8b2614948c25e896bd9a80b140ac06706f59fca12939b8a3980c7cc413ac",
+       "location": "archive/48067679308/16172420924/symbols.json"
+      }
+     ],
+     "excluded": {
+      "dmp": {
+       "members": 12,
+       "bytes": 30784
+      }
+     },
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    }
+   ],
+   "jobs": [
+    {
+     "job_id": 147481901386,
+     "attempt": 1,
+     "name": "source",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 4635,
+     "sha256": "fc628c1559f34b27010bda81843dd55dc5c6a0a2c13efb12f47960971ab7660c",
+     "excerpt": "archive/logs/147481901386.txt"
+    },
+    {
+     "job_id": 147481975363,
+     "attempt": 1,
+     "name": "windows-suite (1)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 30741,
+     "sha256": "80e5e2571ddd138673e0bf0de9ef431986fc9bac2f1f661b259a0309f87dd950",
+     "excerpt": "archive/logs/147481975363.txt"
+    },
+    {
+     "job_id": 147481975423,
+     "attempt": 1,
+     "name": "windows-suite (3)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 30735,
+     "sha256": "40f20b3d97525b7a3ba37fdb0bc898f7ed98c2c35e7d382c83a0c58df31ff65c",
+     "excerpt": "archive/logs/147481975423.txt"
+    },
+    {
+     "job_id": 147481975474,
+     "attempt": 1,
+     "name": "windows-isolated (instrumented, 2, 0)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 44275,
+     "sha256": "1e41ba2a9c80ab3430a31fa568b657034e7a1d77f7039058682b5fb158a71e94",
+     "excerpt": "archive/logs/147481975474.txt"
+    },
+    {
+     "job_id": 147481975477,
+     "attempt": 1,
+     "name": "windows-isolated (instrumented, 3, 0)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 44200,
+     "sha256": "1be5dc2f09ffb6e29f4003095c646a64551e18535e877b97f66630a17ba9bb49",
+     "excerpt": "archive/logs/147481975477.txt"
+    },
+    {
+     "job_id": 147481975480,
+     "attempt": 1,
+     "name": "windows-isolated (baseline, 3, 0)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 42686,
+     "sha256": "f63028eee0245519f89bae8ca0c67378b57f35b272ebce700297ddd654c0c0ed",
+     "excerpt": "archive/logs/147481975480.txt"
+    },
+    {
+     "job_id": 147481975501,
+     "attempt": 1,
+     "name": "windows-isolated (instrumented, load, 4)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 46899,
+     "sha256": "cc5dc313b44366336c41aed2e44c059b5d8032a6c96a52128b0854a08ab09d95",
+     "excerpt": "archive/logs/147481975501.txt"
+    },
+    {
+     "job_id": 147481975503,
+     "attempt": 1,
+     "name": "windows-isolated (instrumented, 1, 0)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 44601,
+     "sha256": "e90a8fbbcb22049bedf691197458163c2e8f409e211282d33bd98d9c4a826329",
+     "excerpt": "archive/logs/147481975503.txt"
+    },
+    {
+     "job_id": 147481975670,
+     "attempt": 1,
+     "name": "windows-suite (2)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 30735,
+     "sha256": "ac8115bee7a6ab0011d253da4f34ebf01ba98e56ea2eba7ac1186014e647f792",
+     "excerpt": "archive/logs/147481975670.txt"
+    },
+    {
+     "job_id": 147481975708,
+     "attempt": 1,
+     "name": "windows-isolated (baseline, 1, 0)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 42236,
+     "sha256": "e4ad64461ab68b8bd76169c5b959edf17db9b99d087ef54acf66722d637ff2ef",
+     "excerpt": "archive/logs/147481975708.txt"
+    },
+    {
+     "job_id": 147481975988,
+     "attempt": 1,
+     "name": "windows-isolated (baseline, 2, 0)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 42698,
+     "sha256": "399773c3e9ce19106a2679b1f0094de9a400d006b8b717e92614ada84765ac0b",
+     "excerpt": "archive/logs/147481975988.txt"
+    }
+   ]
+  },
+  {
+   "run_id": 48071604566,
+   "purposes": [
+    "reproduction"
+   ],
+   "artifacts": [
+    {
+     "id": 16173316684,
+     "name": "reliability-windows-load-instrumented-a1",
+     "size": 102911,
+     "api_digest": "sha256:ea29f2af93696a57637e2b6ef6a1513d68cdef280dce358e7b6628d861bc150e",
+     "created_at": "2026-12-08T13:46:38Z",
+     "expires_at": "2027-01-07T13:46:37Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "host.json",
+       "size": 373,
+       "sha256": "65187060bb0ba2d8dca9a77c4126c9df82c52b593c433ae0af73f630d79d0758",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/host.json"
+      },
+      {
+       "path": "inputs.txt",
+       "size": 825,
+       "sha256": "01a1172b350d4d011c1380c4d1fbe461c2d71618882743841255b360f7d494a0",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/inputs.txt"
+      },
+      {
+       "path": "isolated/launches.jsonl",
+       "size": 5825,
+       "sha256": "c8f32ec456b9ea4a33fad174795a38f31aef4e8c3afb72c9cff3ef684a089463",
+       "location": "archive/48071604566/16173316684/isolated/launches.reduced.json",
+       "reduced": true
+      },
+      {
+       "path": "isolated/summary.json",
+       "size": 4050,
+       "sha256": "00d4250881abd6a09d3a0eeee4c1b9566a5897b6dba428eac1d34efb58558cc8",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/isolated/summary.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-3160-1796737051513652200.lifecycle.json",
+       "size": 3566,
+       "sha256": "356c7d5ccfb9fdef0d92dbc94f7bd5fc7644db4f37eeff2985eb4941dacaf978",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-3160-1796737051513652200.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-3160-1796737223751919400.lifecycle.json",
+       "size": 3533,
+       "sha256": "72b9f4f3c4ed43d7823dcce647c06374545d7223adcaa24ccbb70ecbda8119be",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-3160-1796737223751919400.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-3160-1796737395157848400.lifecycle.json",
+       "size": 3529,
+       "sha256": "eda90cdd0cefac625ac7c568f6b62d841b2470720bb86ee4ea77436640dc328a",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-3160-1796737395157848400.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-3160-1796737566918883400.lifecycle.json",
+       "size": 3531,
+       "sha256": "e7aab2a18730fc0a35223f1fe0c3748533be9e57822fc3c932b0fe3407cb18cb",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-3160-1796737566918883400.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-marker-control-3160-1796737072734880900.lifecycle.json",
+       "size": 3566,
+       "sha256": "5f8f26f462757095f8e4b28b6548bd814c368cf21f7671ff7944b987197c55d7",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-marker-control-3160-1796737072734880900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-marker-control-3160-1796737245188823600.lifecycle.json",
+       "size": 3542,
+       "sha256": "339e744a940cf1c2cf2992a7f1d653186c6b2b7e29c06652b8f8f44b73a36472",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-marker-control-3160-1796737245188823600.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-marker-control-3160-1796737416488407100.lifecycle.json",
+       "size": 3544,
+       "sha256": "fbcc71a5e09d5fce7be4bbff9029a6d93cdf5201f1be27889408771e84a4f3c6",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-marker-control-3160-1796737416488407100.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-marker-control-3160-1796737588228287100.lifecycle.json",
+       "size": 3544,
+       "sha256": "9798808c86c5ac1c47af4273d05c8814cf0aef6e990ac34df1281eeb2ccbb616",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-marker-control-3160-1796737588228287100.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-matherr-direct-3160-1796737008961514300.lifecycle.json",
+       "size": 3553,
+       "sha256": "a790fb958c02bc36a904f922996210f240b640a05028ec299b984607fa4dd1d3",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-matherr-direct-3160-1796737008961514300.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-matherr-direct-3160-1796737180756041800.lifecycle.json",
+       "size": 3503,
+       "sha256": "66af82058271b36c95a3d8e3e0300b9e4abc4286345646867b73e467fe8f0330",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-matherr-direct-3160-1796737180756041800.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-matherr-direct-3160-1796737352446357100.lifecycle.json",
+       "size": 3528,
+       "sha256": "c15f80a917fbfa082f955dcc485d9f47bce191481754df73573e346fcc5db6a6",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-matherr-direct-3160-1796737352446357100.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-matherr-direct-3160-1796737524312088100.lifecycle.json",
+       "size": 3528,
+       "sha256": "182ff3f1440f1ad947573d363ff5aa5d73cc9b74821f7889c23cb536168c480f",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-matherr-direct-3160-1796737524312088100.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796736923613315000.lifecycle.json",
+       "size": 2937,
+       "sha256": "895ec8b024415a8eb1bc965462fe6530b97440df7c4c631c3f84ea386c2efaa0",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796736923613315000.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796736945029765500.lifecycle.json",
+       "size": 3548,
+       "sha256": "3e2ec3df30ea8fa9c097259e3bfbf9b2158b8ac95c43ff6c20bd841f9709d037",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796736945029765500.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796736966287780400.lifecycle.json",
+       "size": 2900,
+       "sha256": "84a44c24f2e495a6c4580df1de357eed26f51a47598a9e03ae9ed1cff714b627",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796736966287780400.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796736987543817200.lifecycle.json",
+       "size": 3522,
+       "sha256": "c52d7b6cdba747d42450584f2bad9eed4f4dd84c7590890dd85ccbe02ca937f9",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796736987543817200.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737095753211100.lifecycle.json",
+       "size": 2892,
+       "sha256": "9c782cfc0c68fea0a473f056abddec2ea6a6e1b0fd7fc52426688d1f62a992d6",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737095753211100.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737116997425200.lifecycle.json",
+       "size": 3572,
+       "sha256": "58d3cd0dc75ccc4188568a1661308d1ebf3d827a9b94bdb9b4ad2ab11deacccc",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737116997425200.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737138240658800.lifecycle.json",
+       "size": 2900,
+       "sha256": "172aced6f128baa0beb553e94303b1ea5901bdf724d2ec2cc2502ec24fe8a24c",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737138240658800.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737159479952500.lifecycle.json",
+       "size": 3547,
+       "sha256": "5dadaa12ed1bf41cb7dc4add00197693028607e4b23172bb9dcd4968c907ecdc",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737159479952500.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737267111101000.lifecycle.json",
+       "size": 2901,
+       "sha256": "27f2f7d081c8491e5b3569ee11d9b4ad44e1eb999dd1726ef07f78074669c000",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737267111101000.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737288752822900.lifecycle.json",
+       "size": 3523,
+       "sha256": "e80f45b8ff848678eaa2502982754f0b864f4b9323d5c2d6d285645dba314107",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737288752822900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737309939767600.lifecycle.json",
+       "size": 2901,
+       "sha256": "06753a89c8d4f8aeabf31b830cd48b7b77ddc0d2e82d3c98903e86953546004c",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737309939767600.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737331241326200.lifecycle.json",
+       "size": 3522,
+       "sha256": "8d8bedb004cc6c8cf26fe954b7d5c017faefde046b386b4823e2d14c87f80823",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737331241326200.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737438709761100.lifecycle.json",
+       "size": 2901,
+       "sha256": "c08f52314e07b1d339cb994e20d7f4c898e31dff7be2e7fdb83877ef29d93cf0",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737438709761100.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737460030184000.lifecycle.json",
+       "size": 3548,
+       "sha256": "0a2a44c8dc10810df5d92c6cadc7082e3fa7ea5d65806ac3a999cddbadd63ee2",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737460030184000.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737481337679400.lifecycle.json",
+       "size": 2901,
+       "sha256": "8827e408314d3cd36e089c194aa77df1a2746fd34f10d2baffde61c837295cb8",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737481337679400.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-stream-reference-3160-1796737502732490700.lifecycle.json",
+       "size": 3548,
+       "sha256": "a344d6e7ef3d68d95d2185bf7d433246a4010e7831f0e479e4a456c21745268c",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/crt-stream-reference-3160-1796737502732490700.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/executable-dynamic-tls-3160-1796737030291006700.lifecycle.json",
+       "size": 3566,
+       "sha256": "cb612c9aeb2a11478f882157ad74b718c2d9d9629d8b9365adf31d428f873b00",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/executable-dynamic-tls-3160-1796737030291006700.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/executable-dynamic-tls-3160-1796737202137096900.lifecycle.json",
+       "size": 3541,
+       "sha256": "04e90ff8a103c837011c8ad0471598018093cfc5c9bff0c3ecfd03d4d1a2ed7a",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/executable-dynamic-tls-3160-1796737202137096900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/executable-dynamic-tls-3160-1796737373878959700.lifecycle.json",
+       "size": 3541,
+       "sha256": "507c29c40d69f1bb5a16cf516613d1088a6f27f95bf64f352c73f4d817d5a2c9",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/executable-dynamic-tls-3160-1796737373878959700.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/executable-dynamic-tls-3160-1796737545588297000.lifecycle.json",
+       "size": 3515,
+       "sha256": "b9ac92388073c3dde551abbf01703d30eaa92ca687e50322375f4bf35ef150f8",
+       "location": "reproductions/48071604566/reliability-windows-load-instrumented-a1/lifecycle/executable-dynamic-tls-3160-1796737545588297000.lifecycle.json"
+      },
+      {
+       "path": "symbols.json",
+       "size": 153278,
+       "sha256": "9ac994a11835285a4906c4e5b3e665f259d7ff7ddd228c5d5a2fe83279fe39d5",
+       "location": "archive/48071604566/16173316684/symbols.json"
+      }
+     ],
+     "excluded": {
+      "dmp": {
+       "members": 32,
+       "bytes": 347004
+      }
+     },
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    },
+    {
+     "id": 16173571117,
+     "name": "reliability-windows-load-baseline-a1",
+     "size": 2481,
+     "api_digest": "sha256:6ac20b72db84fdfaf60379097d1a98831ae797644ff709abcc5e9da5cf07c8d6",
+     "created_at": "2026-12-08T13:45:54Z",
+     "expires_at": "2027-01-07T13:45:53Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "host.json",
+       "size": 372,
+       "sha256": "dc6edb93dce04ee3c46dbd7cb277caa0c2af70713903d71dc51068486a40ef36",
+       "location": "reproductions/48071604566/reliability-windows-load-baseline-a1/host.json"
+      },
+      {
+       "path": "inputs.txt",
+       "size": 825,
+       "sha256": "f075965e0fe77b4331d63a4bce4ce73bb434e4acb91f4ca1d24f39078cc412b3",
+       "location": "reproductions/48071604566/reliability-windows-load-baseline-a1/inputs.txt"
+      },
+      {
+       "path": "isolated/launches.jsonl",
+       "size": 5281,
+       "sha256": "321472bec83f5288b209f967941d0891c6d46a611ccc7683248a3dac40d31bc3",
+       "location": "archive/48071604566/16173571117/isolated/launches.reduced.json",
+       "reduced": true
+      },
+      {
+       "path": "isolated/summary.json",
+       "size": 4068,
+       "sha256": "7ef3f62855a92a900eb279558b37a220a26ccf99e450f7faafbd94c0d5b662ec",
+       "location": "reproductions/48071604566/reliability-windows-load-baseline-a1/isolated/summary.json"
+      },
+      {
+       "path": "symbols.json",
+       "size": 82,
+       "sha256": "05644fb672bcd45119c07fdab2b5fa972172d33af7af25329ede4ac12aa77841",
+       "location": "archive/48071604566/16173571117/symbols.json"
+      }
+     ],
+     "excluded": {},
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    }
+   ],
+   "jobs": [
+    {
+     "job_id": 147495603059,
+     "attempt": 1,
+     "name": "source",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 4631,
+     "sha256": "b490bfc3b88e1034b77d681264f218afcac1dd72143ecf1256b614ca3b1f77b6",
+     "excerpt": "archive/logs/147495603059.txt"
+    },
+    {
+     "job_id": 147495704291,
+     "attempt": 1,
+     "name": "windows-load (baseline)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 47705,
+     "sha256": "c15184bb76818d3d43db0d2327fe52fa18aade19fc2c50442dbe2ad1bab5f7c4",
+     "excerpt": "archive/logs/147495704291.txt"
+    },
+    {
+     "job_id": 147495704422,
+     "attempt": 1,
+     "name": "windows-load (instrumented)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 54215,
+     "sha256": "9ae1c700486fa2c4271641e31d8d496e20d24b55fee1184e76b3c9462ddd054a",
+     "excerpt": "archive/logs/147495704422.txt"
+    }
+   ]
+  },
+  {
+   "run_id": 48071616233,
+   "purposes": [
+    "reproduction source"
+   ],
+   "artifacts": [],
+   "jobs": []
+  },
+  {
+   "run_id": 48079750023,
+   "purposes": [
+    "reproduction"
+   ],
+   "artifacts": [
+    {
+     "id": 16175404194,
+     "name": "reliability-windows-load-baseline-a1",
+     "size": 2662,
+     "api_digest": "sha256:411039b4ebc4413edfa507e3f8a0ba5a17f4f75a4a2b31a82464880cb061f2a8",
+     "created_at": "2026-12-08T14:29:15Z",
+     "expires_at": "2027-01-07T14:29:14Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "host.json",
+       "size": 373,
+       "sha256": "c20fd3dc73e31d4c9e4d5a3e2d39e51398738210a09702e8cf05e6bab584f5a9",
+       "location": "reproductions/48079750023/reliability-windows-load-baseline-a1/host.json"
+      },
+      {
+       "path": "inputs.txt",
+       "size": 1175,
+       "sha256": "73f8defaeb024fbb0a3c60fa1401375464de5a95c691c55cd8032188c96b8c61",
+       "location": "reproductions/48079750023/reliability-windows-load-baseline-a1/inputs.txt"
+      },
+      {
+       "path": "isolated/launches.jsonl",
+       "size": 5351,
+       "sha256": "f53c71be52a4829949e00055f55f31fb6239336b1150a6dd0c1996c3e34b99fb",
+       "location": "archive/48079750023/16175404194/isolated/launches.reduced.json",
+       "reduced": true
+      },
+      {
+       "path": "isolated/summary.json",
+       "size": 2777,
+       "sha256": "5e2024af2e5e4e602420c58e39e826a6323065e3728b9e4b9a441e5db3119ab5",
+       "location": "reproductions/48079750023/reliability-windows-load-baseline-a1/isolated/summary.json"
+      },
+      {
+       "path": "symbols.json",
+       "size": 82,
+       "sha256": "05644fb672bcd45119c07fdab2b5fa972172d33af7af25329ede4ac12aa77841",
+       "location": "archive/48079750023/16175404194/symbols.json"
+      }
+     ],
+     "excluded": {},
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    },
+    {
+     "id": 16177353498,
+     "name": "reliability-windows-load-instrumented-a1",
+     "size": 90876,
+     "api_digest": "sha256:ee52690e23ca96855c885a52df21e59891bc634d16b2ac97c9935f05357e37d9",
+     "created_at": "2026-12-08T14:29:25Z",
+     "expires_at": "2027-01-07T14:29:23Z",
+     "status": "preserved",
+     "preserved": [
+      {
+       "path": "host.json",
+       "size": 373,
+       "sha256": "81cafea792901d29fced58528c0cb6fe6ac104e34a23b35968012b536599eea0",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/host.json"
+      },
+      {
+       "path": "inputs.txt",
+       "size": 1175,
+       "sha256": "ec23744e4d2f477ad2a4887d86d170a0817c30579ed4523096f0e481ee43f0c2",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/inputs.txt"
+      },
+      {
+       "path": "isolated/launches.jsonl",
+       "size": 5597,
+       "sha256": "b78e96e92229c90b823d1249cc511a027c9a4c841dd9cbad82351b4a1cc0451e",
+       "location": "archive/48079750023/16177353498/isolated/launches.reduced.json",
+       "reduced": true
+      },
+      {
+       "path": "isolated/summary.json",
+       "size": 2795,
+       "sha256": "5abf8d137fdb5d27ffc85871268cfa8edab6220887560b2989606db166a2a469",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/isolated/summary.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796739571617997300.lifecycle.json",
+       "size": 3561,
+       "sha256": "5ebe602179f1ed5545b5b656ee362bd7ad6314f492ea605b4211b29579c8106e",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796739571617997300.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796739615808779800.lifecycle.json",
+       "size": 3522,
+       "sha256": "11a6106a325dfaa765d2fc0cd9af8798ed2c6e77b8e9fcf603d1342cab5ede8c",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796739615808779800.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796739659870228300.lifecycle.json",
+       "size": 3534,
+       "sha256": "d3e307caf4cc22c1a33174c3d8c1089bba93613996e0b1625058c7938153e740",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796739659870228300.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796739704441558700.lifecycle.json",
+       "size": 3533,
+       "sha256": "d3969f3e6f1461eb21417ce9c4d806a8d550aa9d011498aaa7eab480f19128f8",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796739704441558700.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796739748275077500.lifecycle.json",
+       "size": 3509,
+       "sha256": "f1d5625d4e36ac01eec4579f0e4066ef1c660f6c38f8762e0d46c4c38349a816",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796739748275077500.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796739792031367900.lifecycle.json",
+       "size": 3535,
+       "sha256": "7947b0afe1300b3b5da72b02f8b388167b3f2377d7482a2caa775c50e2952967",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796739792031367900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796739836644188900.lifecycle.json",
+       "size": 3511,
+       "sha256": "d7d31bb01ee153633ad488934d7ba83e00b1570b370be816636d0862021d181f",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796739836644188900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796739881106171500.lifecycle.json",
+       "size": 3535,
+       "sha256": "7f173004cc72301f5c2796da4a3a2bb5cbf5eb4e55f87a6e7f013be8a1ff872f",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796739881106171500.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796739926366548900.lifecycle.json",
+       "size": 3535,
+       "sha256": "0bc166d37ab8e7bea1234e72a9b30ac2e4522c59910043273f4e5ad5a05548e1",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796739926366548900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796739970400718300.lifecycle.json",
+       "size": 3532,
+       "sha256": "0d29dfeafb199947d618787b715d28f9b67f19a20c45a999230b9e65bcdcddca",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796739970400718300.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796740015763030200.lifecycle.json",
+       "size": 3535,
+       "sha256": "eaa3002fe8a89aa5f656bf536e0c842ddab14856a602ba814360944286ebdbe5",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796740015763030200.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796740059790153900.lifecycle.json",
+       "size": 3533,
+       "sha256": "93a6abee0f86757c5bbfff37deb729e2d001668b407c1ad5abe54e5f8366aa17",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796740059790153900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796740104664184900.lifecycle.json",
+       "size": 3535,
+       "sha256": "2ba452312f3f2d06af8370f109ae0a8c2773d22f262c213a3bf23844c22f21fd",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796740104664184900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/crt-amsg-exit-unused-8064-1796740148679061500.lifecycle.json",
+       "size": 3533,
+       "sha256": "2172b93486f06e536458a1570e409a756e2eeb7c6adf9a0a750a5ed917ce41e4",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/crt-amsg-exit-unused-8064-1796740148679061500.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796739549856436800.lifecycle.json",
+       "size": 3558,
+       "sha256": "9a22ba347b117267ac39a1db10f5fa5aa363db7b87daabbeabe5d34866cbe66f",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796739549856436800.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796739594170686900.lifecycle.json",
+       "size": 3532,
+       "sha256": "8fae651e36aec13312b03b8a19e38aba493965747c3ef4eb4c0003ebc758a3a0",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796739594170686900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796739638049254000.lifecycle.json",
+       "size": 3408,
+       "sha256": "035ff4d374e98da4da801e0bbadc482a0739c0e09b0ad6dbaf6f2264b346a084",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796739638049254000.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796739682979262400.lifecycle.json",
+       "size": 3526,
+       "sha256": "84d1011bc14b09f668311c3b98032a2886b8097eeab26797abe1f54ad4abd9b3",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796739682979262400.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796739726607037100.lifecycle.json",
+       "size": 3532,
+       "sha256": "6e205e31ee85b81fc1c874e4958ff935e2e26872ff3c638a4c7d372f22d7712f",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796739726607037100.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796739770490824500.lifecycle.json",
+       "size": 3530,
+       "sha256": "21f20e21f8e8390fbff3ffc95b87a4a3e48ccf9cd17e7d85f3f975b7eaf2236b",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796739770490824500.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796739814778306500.lifecycle.json",
+       "size": 3506,
+       "sha256": "bec70467fd111e712e076f673e46a052796e8fb976c9c7bf2d6da45ec5947d62",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796739814778306500.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796739859295936400.lifecycle.json",
+       "size": 3525,
+       "sha256": "6f649faedb4996190f70972560ba1bb71e13ae0b473bd8c979dc92b0c7cfd45a",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796739859295936400.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796739904577325600.lifecycle.json",
+       "size": 3531,
+       "sha256": "a4a5d5c498b9f50eab5273fc9452bbb7deb3a671888a52e5ce3cbe480eaf5282",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796739904577325600.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796739948708210700.lifecycle.json",
+       "size": 3532,
+       "sha256": "cb6bd386d5a25fa1cfcbcfa58ca1079541ef916324618eff0694584c46346696",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796739948708210700.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796739993868827300.lifecycle.json",
+       "size": 3530,
+       "sha256": "ddc04ffb6b2cdc1def538ea94531981bbe328716f21d18944275bfc2aaaef981",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796739993868827300.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796740037850565900.lifecycle.json",
+       "size": 3526,
+       "sha256": "db2623d4fb8624496706a5c331120f07c8ca774c5de9ce6e0fceba40f9fd333c",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796740037850565900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796740082729330900.lifecycle.json",
+       "size": 3532,
+       "sha256": "3aa897f4a77a50f024171ae40ccdee728fff0512216cf6894bad06e8a6e8cafc",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796740082729330900.lifecycle.json"
+      },
+      {
+       "path": "lifecycle/probe-msvcrt-return-8064-1796740127076041100.lifecycle.json",
+       "size": 3528,
+       "sha256": "aaa7ef2b739eb662ccf26e028467e44e3e17df86fd735b91c8146b9a9ccd8028",
+       "location": "reproductions/48079750023/reliability-windows-load-instrumented-a1/lifecycle/probe-msvcrt-return-8064-1796740127076041100.lifecycle.json"
+      },
+      {
+       "path": "symbols.json",
+       "size": 134774,
+       "sha256": "bf8b1b99298de4bd768ee751497a53ce6b76af493ada898a183ae5654cca6ce0",
+       "location": "archive/48079750023/16177353498/symbols.json"
+      }
+     ],
+     "excluded": {
+      "dmp": {
+       "members": 28,
+       "bytes": 299180
+      }
+     },
+     "reason": "failure-relevant text preserved; executables, stream bytes and passing observations are identified by the artifact digest only"
+    }
+   ],
+   "jobs": [
+    {
+     "job_id": 147524251229,
+     "attempt": 1,
+     "name": "source",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 4631,
+     "sha256": "709cb37aba61ae2c8748e3629285abac529dd6bc8c4c38e1a88084d6452420b8",
+     "excerpt": "archive/logs/147524251229.txt"
+    },
+    {
+     "job_id": 147524325027,
+     "attempt": 1,
+     "name": "windows-load (baseline)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 48344,
+     "sha256": "9afb136b3bdfb703cc342dd1a9863ff98028592e10139c348a66387be454c117",
+     "excerpt": "archive/logs/147524325027.txt"
+    },
+    {
+     "job_id": 147524325404,
+     "attempt": 1,
+     "name": "windows-load (instrumented)",
+     "purpose": "reproduction",
+     "status": "excerpt",
+     "size": 54168,
+     "sha256": "91a8702114604f7b551788aa31065d5c3204edccbfdedd0c40b61f29e9fe8051",
+     "excerpt": "archive/logs/147524325404.txt"
     }
    ]
   }

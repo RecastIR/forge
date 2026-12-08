@@ -1,0 +1,22 @@
+﻿2026-12-08T14:17:59.0158220Z Current runner version: '2.338.2'
+2026-12-08T14:17:59.0182379Z ##[group]Runner Image Provisioner
+2026-12-08T14:17:59.0183104Z Hosted Compute Agent
+2026-12-08T14:17:59.0183609Z Version: 20261111.635
+2026-12-08T14:17:59.0184284Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T14:17:59.0184937Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T14:17:59.0185670Z Worker ID: {f79fd111-d68a-4706-8a85-fed16af1dc22}
+2026-12-08T14:17:59.0186302Z Region: eastus2
+2026-12-08T14:17:59.0186770Z Cloud: Azure
+2026-12-08T14:17:59.0187524Z ##[endgroup]
+2026-12-08T14:17:59.0188884Z ##[group]Operating System
+2026-12-08T14:17:59.0189589Z Ubuntu
+2026-12-08T14:17:59.0190051Z 24.04.5
+2026-12-08T14:17:59.0190938Z LTS
+2026-12-08T14:17:59.0191423Z ##[endgroup]
+2026-12-08T14:17:59.0191904Z ##[group]Runner Image
+2026-12-08T14:17:59.0192566Z Image: ubuntu-24.04
+2026-12-08T14:17:59.0193070Z Version: 20261129.29.1
+2026-12-08T14:17:59.0194276Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-08T14:17:59.0195724Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-08T14:17:59.0196635Z ##[endgroup]
+[forge-excerpt: 48 lines omitted]

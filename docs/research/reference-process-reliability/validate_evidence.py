@@ -35,7 +35,8 @@ REPRODUCTION = {"pending", "reproduced", "class-reproduced", "not-reproduced"}
 ROOT_CAUSE = {"confirmed", "unresolved"}
 SUITE_LINE = re.compile(r"repetition=(\d+) outcome=(success|failure) seconds=(\d+)")
 ARTIFACT_STATUS = {"preserved", "metadata-only", "excluded", "unavailable"}
-CORRECTION_KINDS = {"overstated", "unsupported-inference", "verified-later", "superseded", "additional-observation"}
+CORRECTION_KINDS = {"overstated", "unsupported-inference", "contradicted", "verified-later", "superseded",
+                    "additional-observation"}
 ATTRIBUTIONS = {"capture-parent", "below-capture-parent", "unresolved"}
 LIFECYCLE_FIELDS = {
     "forge.reference-lifecycle.v1": {"phase", "observations", "cleanup", "process_terminated", "timeout_seconds"},
@@ -252,8 +253,18 @@ def pointer(document, path):
 def recompute(directory, derivation):
     """Recount completed launches and their statuses from archived launch records."""
     completed = other = 0
+    # C7 keys statuses by crt-stream case; a whole-label derivation keys them by label.
+    keyed = (lambda label: label) if derivation.get("key") == "label" else (lambda label: label.split("-")[1])
     for relative in derivation["records"]:
         path = contained(directory, relative, "derivation")
+        if path.name == "launches.reduced.json":
+            reduced = json.loads(path.read_text(encoding="utf-8"))
+            for row in reduced["completed"]:
+                require(row["status"] == derivation["expected_status"][keyed(row["label"])],
+                        f"derivation: {row['label']} status {row['status']:#x} is not the pinned one")
+                completed += row["launches"]
+            other += len(reduced["not_completed"])
+            continue
         if path.name == "rounds.json":
             lines = [line for row in json.loads(path.read_text(encoding="utf-8"))["rounds"]
                      for line in row.get("launches.jsonl", "").splitlines()]
@@ -263,8 +274,7 @@ def recompute(directory, derivation):
             if record.get("outcome", record.get("classification")) not in ("completed", "expected-completion"):
                 other += 1
                 continue
-            case = record["label"].split("-")[1]
-            require(record["status"] == derivation["expected_status"][case],
+            require(record["status"] == derivation["expected_status"][keyed(record["label"])],
                     f"derivation: {record['label']} status {record['status']:#x} is not the pinned one")
             completed += 1
     require((completed, other) == (derivation["completed"], derivation["not_completed"]),
@@ -280,6 +290,9 @@ def check_corrections(directory, corrections, repository):
         seen.add(name)
         require(row["kind"] in CORRECTION_KINDS, f"{name}: invalid kind")
         require(row["correction"] and row["evidence"], f"{name}: needs a correction and evidence")
+        for field in ("revision", "removed_in"):
+            require(field == "removed_in" and field not in row or row.get(field) in corrections["revisions"],
+                    f"{name}: {field} is not a recorded revision")
         target = row["target"]
         if "pointer" in target:
             value = pointer(json.loads(contained(directory, target["path"], name).read_text(encoding="utf-8")),
@@ -300,6 +313,7 @@ def check_corrections(directory, corrections, repository):
                 require((directory / evidence).exists(), f"{name}: {evidence} is missing")
         if row["kind"] == "verified-later":
             require(row.get("derivation"), f"{name}: a later verification needs its derivation")
+        if row.get("derivation"):
             recompute(directory, row["derivation"])
 
 

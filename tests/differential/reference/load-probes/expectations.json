@@ -1,6 +1,6 @@
 {
   "schema": "forge.reference-load-probe-expectations.v1",
-  "status": "Derived from the probe sources; not yet observed on native Windows. A mismatch is reported as an unexpected completion with the observed bytes, never accepted.",
+  "status": "Derived from the probe sources. A mismatch is reported as an unexpected completion with the observed bytes, never accepted. Where a probe completed on hosted Windows, `observed` cites the archived launch records whose status and stream digest match the entry; an entry without `observed` has not been seen to complete.",
   "probes": {
     "probe-nocrt.exe": {
       "source": "probe-nocrt.c",
@@ -8,7 +8,11 @@
       "stdout_hex": "",
       "stderr_hex": "",
       "identity": "built-in-job",
-      "derivation": "ExitProcess(42) from the entry point; no output."
+      "derivation": "ExitProcess(42) from the entry point; no output.",
+      "observed": [
+        "docs/research/reference-process-reliability/archive/48071604566",
+        "docs/research/reference-process-reliability/archive/48079750023"
+      ]
     },
     "probe-nocrt-return.exe": {
       "source": "probe-nocrt.c",
@@ -16,7 +20,10 @@
       "stdout_hex": "",
       "stderr_hex": "",
       "identity": "built-in-job",
-      "derivation": "Built with PROBE_RETURN: the entry point returns 42; no DLL to load and no output."
+      "derivation": "Built with PROBE_RETURN: the entry point returns 42; no DLL to load and no output.",
+      "observed": [
+        "docs/research/reference-process-reliability/archive/48079750023"
+      ]
     },
     "probe-msvcrt.exe": {
       "source": "probe-msvcrt.c",
@@ -24,7 +31,10 @@
       "stdout_hex": "70726f62650d0a",
       "stderr_hex": "",
       "identity": "built-in-job",
-      "derivation": "puts(\"probe\") on msvcrt's text-mode stdout writes probe followed by CR LF, flushed when msvcrt detaches at process exit; ExitProcess(42) from the entry point."
+      "derivation": "puts(\"probe\") on msvcrt's text-mode stdout writes probe followed by CR LF, flushed when msvcrt detaches at process exit; ExitProcess(42) from the entry point.",
+      "observed": [
+        "docs/research/reference-process-reliability/archive/48079750023"
+      ]
     },
     "probe-msvcrt-return.exe": {
       "source": "probe-msvcrt.c",
@@ -40,7 +50,11 @@
       "stdout_hex": "70726f62650d0a",
       "stderr_hex": "",
       "identity": "built-in-job",
-      "derivation": "puts(\"probe\") on a text-mode msvcrt stdout writes probe followed by CR LF; main returns 42."
+      "derivation": "puts(\"probe\") on a text-mode msvcrt stdout writes probe followed by CR LF; main returns 42.",
+      "observed": [
+        "docs/research/reference-process-reliability/archive/48071604566",
+        "docs/research/reference-process-reliability/archive/48079750023"
+      ]
     }
   }
 }

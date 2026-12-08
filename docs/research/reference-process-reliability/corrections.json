@@ -1,20 +1,27 @@
 {
  "schema": "forge.reference-process-corrections.v1",
- "corrected_revision": "6d2b4c88fd4857080256217d7574211b0eae44f3",
- "policy": "Historical ledgers (incidents.json, reproductions.json, ci-scan.json, reproductions/) stay byte-unchanged; each correction quotes the original exactly. The narrative in the research document is corrected in place and links here.",
+ "revisions": {
+  "6d2b4c88fd4857080256217d7574211b0eae44f3": "PR head reviewed by CI.4a",
+  "9c3e0405f914d4cb5da0ab6d715e7a5cf8f17256": "Upstream revision that recorded the confirmed Windows root cause, merged into CI.4a"
+ },
+ "policy": "Historical ledgers (incidents.json, reproductions.json, ci-scan.json, reproductions/) stay byte-unchanged after CI.4a; each correction quotes the original exactly. `revision` names the revision whose text held the original. Where that revision's own successor already removed the statement, `removed_in` names it. The narrative in the research document is corrected in place and links here.",
  "corrections": [
   {
    "id": "C1",
-   "kind": "overstated",
+   "kind": "contradicted",
    "target": {
     "path": "incidents.json",
     "pointer": "/incidents/2/correction"
    },
    "original": "which places the stall inside process termination before msvcrt's detach flush",
-   "correction": "The missing detach-time tail is consistent with a stall during process termination, before msvcrt's detach flush. It does not locate the stall: the guest may also have stopped before reaching its exit path, and the record holds no thread state for this occurrence.",
+   "correction": "The missing detach-time tail does not place the stall inside process termination. The confirmed cause (root_cause_evidence in this ledger, recorded at 9c3e040) is that process exit never started: the entry point returned, which exits only the main thread, and an idle loader worker kept the process alive, so msvcrt's DLL_PROCESS_DETACH flush never ran. I3's own record holds no thread state; it is attributed to this cause by its exit pattern and its missing tail.",
    "evidence": [
-    "archive/47980369285/16133421122/stream-observations/file-11.timeout.json"
-   ]
+    "archive/47980369285/16133421122/stream-observations/file-11.timeout.json",
+    "incidents.json",
+    "reproductions/48079750023/reliability-windows-load-instrumented-a1/isolated/summary.json",
+    "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+   ],
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3"
   },
   {
    "id": "C2",
@@ -30,7 +37,9 @@
     "reproductions/48059787128/reliability-windows-suite-2-a1/suite-1/lifecycle/crt-vfprintf-errno_slot-4012-1796732932034170500.lifecycle.json",
     "reproductions/48059787128/reliability-windows-suite-2-a1/suite-2/lifecycle/crt-vfprintf-boundary-1044-1796732990624118100.lifecycle.json",
     "reproductions/48059787128/reliability-windows-suite-3-a1/suite-3/lifecycle/executable-bounded-cleanup-4608-1796732938479007600.lifecycle.json"
-   ]
+   ],
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3",
+   "removed_in": "9c3e0405f914d4cb5da0ab6d715e7a5cf8f17256"
   },
   {
    "id": "C3",
@@ -40,10 +49,15 @@
     "section": "Findings"
    },
    "original": "The Windows incidents share one failure class: a guest that never completes termination.",
-   "correction": "The Windows incidents share one failure class: a guest that did not terminate within its deadline. In the reproduction it also persisted through the 30 s diagnostic window. The WrQueue wait and the ntdll.dll+0xa3ec4 offset are observations of that state, not a cause.",
+   "correction": "The Windows incidents share one failure class: a guest that did not terminate within its deadline. The confirmed cause is that process exit never began, not that termination failed to complete. The WrQueue wait and the ntdll.dll+0xa3ec4 offset are observations of that state; symbolized, they are the idle loader worker (ntdll!NtWaitForWorkViaWorkerFactory in ntdll!TppWorkerThread).",
    "evidence": [
-    "reproductions/48059787128"
-   ]
+    "reproductions/48059787128",
+    "incidents.json",
+    "reproductions/48079750023/reliability-windows-load-instrumented-a1/isolated/summary.json",
+    "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+   ],
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3",
+   "removed_in": "9c3e0405f914d4cb5da0ab6d715e7a5cf8f17256"
   },
   {
    "id": "C4",
@@ -57,7 +71,8 @@
    "evidence": [
     "repository:tests/differential/reference/crt_streams.py",
     "repository:tests/differential/reference/capture.c"
-   ]
+   ],
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3"
   },
   {
    "id": "C5",
@@ -70,7 +85,9 @@
    "correction": "A valid record, or the parent's stderr report that publication failed, means the parent reported. Status 1 with neither is unresolved.",
    "evidence": [
     "repository:tests/differential/reference/crt_streams.py"
-   ]
+   ],
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3",
+   "removed_in": "9c3e0405f914d4cb5da0ab6d715e7a5cf8f17256"
   },
   {
    "id": "C6",
@@ -83,7 +100,9 @@
    "correction": "A recurrence with a valid record or a reported publication failure is attributed to the parent. Without one it stays unresolved; Wine is named only on independent positive evidence.",
    "evidence": [
     "repository:tests/differential/reference/crt_streams.py"
-   ]
+   ],
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3",
+   "removed_in": "9c3e0405f914d4cb5da0ab6d715e7a5cf8f17256"
   },
   {
    "id": "C7",
@@ -114,7 +133,8 @@
     },
     "completed": 14333,
     "not_completed": 1
-   }
+   },
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3"
   },
   {
    "id": "C8",
@@ -127,7 +147,8 @@
    "correction": "The driver now judges every launch against the observation the repository pins for it, including streams through each owner's own comparison (forge.reference-reliability-run.v2), and fails closed when an expectation is missing.",
    "evidence": [
     "repository:tests/differential/reference/reliability_expectations.py"
-   ]
+   ],
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3"
   },
   {
    "id": "C9",
@@ -142,33 +163,43 @@
     "archive/48057348286/16167815461/amsg-windows-observations-failure/raw/unused-console/launcher-stderr.bin",
     "archive/48057348286/16167815461/amsg-windows-observations-failure/failure.json",
     "archive/logs/147454209255.txt"
-   ]
+   ],
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3"
   },
   {
    "id": "C10",
-   "kind": "overstated",
+   "kind": "contradicted",
    "target": {
     "path": "../reference-process-reliability.md",
     "section": "Incidents"
    },
    "original": "That places the stall inside process termination, after `_cexit()` and the final snapshot, and before msvcrt's detach flush.",
-   "correction": "The missing tail is consistent with a stall during process termination, after `_cexit()` and the final snapshot and before msvcrt's detach flush. It does not locate the stall.",
+   "correction": "The missing tail is explained by the confirmed cause: after `_cexit()` the entry point returned, only the main thread exited, and process exit, with msvcrt's detach flush, never started. The stall is not inside process termination. I3's own record holds no thread state; it is attributed to this cause by its exit pattern and its missing tail.",
    "evidence": [
-    "archive/47980369285/16133421122/stream-observations/file-11.timeout.json"
-   ]
+    "archive/47980369285/16133421122/stream-observations/file-11.timeout.json",
+    "incidents.json",
+    "reproductions/48079750023/reliability-windows-load-instrumented-a1/isolated/summary.json",
+    "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+   ],
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3"
   },
   {
    "id": "C11",
-   "kind": "overstated",
+   "kind": "contradicted",
    "target": {
     "path": "../reference-process-reliability.md",
     "section": "Findings"
    },
    "original": "I3's missing detach flush places this inside process exit.",
-   "correction": "I3's missing detach flush is consistent with a stall during process exit; it does not establish where the guest stopped.",
+   "correction": "I3's missing detach flush shows that process exit never ran; the confirmed cause places the guest after its main thread returned and before process exit began.",
    "evidence": [
-    "archive/47980369285/16133421122/stream-observations/file-11.timeout.json"
-   ]
+    "archive/47980369285/16133421122/stream-observations/file-11.timeout.json",
+    "incidents.json",
+    "reproductions/48079750023/reliability-windows-load-instrumented-a1/isolated/summary.json",
+    "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+   ],
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3",
+   "removed_in": "9c3e0405f914d4cb5da0ab6d715e7a5cf8f17256"
   },
   {
    "id": "C12",
@@ -184,7 +215,88 @@
     "reproductions/48059787128/reliability-windows-suite-2-a1/suite-1/lifecycle/crt-vfprintf-errno_slot-4012-1796732932034170500.lifecycle.json",
     "reproductions/48059787128/reliability-windows-suite-2-a1/suite-2/lifecycle/crt-vfprintf-boundary-1044-1796732990624118100.lifecycle.json",
     "reproductions/48059787128/reliability-windows-suite-3-a1/suite-3/lifecycle/executable-bounded-cleanup-4608-1796732938479007600.lifecycle.json"
+   ],
+   "revision": "6d2b4c88fd4857080256217d7574211b0eae44f3",
+   "removed_in": "9c3e0405f914d4cb5da0ab6d715e7a5cf8f17256"
+  },
+  {
+   "id": "C13",
+   "kind": "unsupported-inference",
+   "revision": "9c3e0405f914d4cb5da0ab6d715e7a5cf8f17256",
+   "target": {
+    "path": "../reference-process-reliability.md",
+    "section": "Status and scope"
+   },
+   "original": "so a recurrence will show whether the failure came from the parent or from Wine below it",
+   "correction": "A recurrence with a valid record, or with the parent's stderr report that publication failed, is attributed to the parent. Without either it stays unresolved: a missing record is not evidence of a failure in Wine. Wine is named only on independent positive evidence.",
+   "evidence": [
+    "repository:tests/differential/reference/crt_streams.py",
+    "repository:tests/differential/reference/capture.c"
    ]
+  },
+  {
+   "id": "C14",
+   "kind": "overstated",
+   "revision": "9c3e0405f914d4cb5da0ab6d715e7a5cf8f17256",
+   "target": {
+    "path": "../reference-process-reliability.md",
+    "section": "Findings"
+   },
+   "original": "the stalls are indefinite",
+   "correction": "No measured stall ended within its diagnostic window, which reached at least 50 s after the entry point returned; the observer then terminated each guest. That still justifies no timeout change, but whether a stall ever ends is not established.",
+   "evidence": [
+    "incidents.json",
+    "reproductions/48059787128/reliability-windows-suite-1-a1/suite-3/lifecycle/critical-section-7408-1796732935099380600.lifecycle.json"
+   ]
+  },
+  {
+   "id": "C15",
+   "kind": "additional-observation",
+   "revision": "9c3e0405f914d4cb5da0ab6d715e7a5cf8f17256",
+   "target": {
+    "path": "reproductions.json",
+    "pointer": "/runs"
+   },
+   "original": null,
+   "correction": "The archived Windows launch records of runs 48067679308, 48071604566 and 48079750023 were checked against the observations the repository pins. All 680,821 completed launches had the pinned status. Every label with a complete pinned observation (both amsg labels, matherr-direct, dynamic-tls and the four load probes that completed) matched it by stream digest. Each crt-stream label kept a single stream digest. The 169 other launches were all timeouts. The stall therefore never produced a wrong observation, only a missing one.",
+   "evidence": [
+    "archive/48067679308",
+    "archive/48071604566",
+    "archive/48079750023",
+    "repository:tests/differential/reference/load-probes/expectations.json"
+   ],
+   "derivation": {
+    "key": "label",
+    "records": [
+     "archive/48067679308/16171109652/isolated/launches.reduced.json",
+     "archive/48067679308/16171179363/isolated/launches.reduced.json",
+     "archive/48067679308/16171194227/isolated/launches.reduced.json",
+     "archive/48067679308/16171377309/isolated/launches.reduced.json",
+     "archive/48067679308/16171567764/isolated/launches.reduced.json",
+     "archive/48067679308/16171873456/isolated/launches.reduced.json",
+     "archive/48067679308/16172420924/isolated/launches.reduced.json",
+     "archive/48071604566/16173316684/isolated/launches.reduced.json",
+     "archive/48071604566/16173571117/isolated/launches.reduced.json",
+     "archive/48079750023/16175404194/isolated/launches.reduced.json",
+     "archive/48079750023/16177353498/isolated/launches.reduced.json"
+    ],
+    "expected_status": {
+     "amsg-marker-control": 42,
+     "amsg-unused": 42,
+     "dynamic-tls": 42,
+     "matherr-direct": 42,
+     "probe-crt": 42,
+     "probe-msvcrt": 42,
+     "probe-nocrt": 42,
+     "probe-nocrt-return": 42,
+     "stream-11-file": 42,
+     "stream-11-pipe": 42,
+     "stream-47-file": 42,
+     "stream-47-pipe": 42
+    },
+    "completed": 680821,
+    "not_completed": 169
+   }
   }
  ]
 }
