@@ -58,5 +58,7 @@ runs:
       with:
         name: ${{ env.FORGE_ARTIFACT_PREFIX }}shared-scalar-a${{ github.run_attempt }}
         path: ${{ runner.temp }}/shared-scalar
+        # The source closure includes sources/.github/actions/llvm/action.yml.
+        include-hidden-files: true
         if-no-files-found: error
         retention-days: 14
