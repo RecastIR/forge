@@ -234,6 +234,7 @@ def complete(owner, process, record, readers, observe, argv, private, exited_sec
     else:
         # The guest's own observation is complete; its descendants are not part of it,
         # but they must not outlive it.
+        record["membership_at_completion"] = membership.summary()
         if membership.pids:
             record["descendants_at_completion"] = sorted(membership.pids)
             record["snapshot"] = diagnose(record, "snapshot", owner.snapshot, process, private)
@@ -420,10 +421,35 @@ class GroupOwner:
     def adopt(self, process):
         self.group = process.pid
 
+    def occupied(self):
+        """Ask the kernel whether any process in the group remains: True, False or an error.
+
+        Signal 0 performs only the existence and permission checks; ESRCH means the group is empty.
+        """
+        try:
+            os.killpg(self.group, 0)
+        except ProcessLookupError:
+            return False
+        except OSError as error:
+            return f"killpg(0): {type(error).__name__}: {error}"
+        return True
+
     def membership(self):
-        """List the live members of the group; a zombie has terminated and is excluded."""
+        """List the live members of the group; a zombie has terminated and is excluded.
+
+        The kernel confirms an empty group. ps only lists an occupied one, so a host that denies
+        ps (hosted macOS runners report `/bin/ps: Operation not permitted`) can still confirm
+        cleanup, while an occupied group it cannot list stays incomplete.
+        """
         if self.group is None:
             return Membership((), False, "no process group was established")
+
+        occupied = self.occupied()
+        if occupied is False:
+            return Membership((), True)
+        if occupied is not True:
+            return Membership((), False, occupied)
+
         try:
             listed = subprocess.run(["ps", "-A", "-o", "pid=,pgid=,stat="], capture_output=True, text=True,
                                     timeout=5)

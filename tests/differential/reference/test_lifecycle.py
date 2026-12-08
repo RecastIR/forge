@@ -88,10 +88,18 @@ class Completion(unittest.TestCase):
         result = lifecycle.run(child(SPAWN_GRANDCHILD) + ["devnull", "exit"], 20, capture_output=True)
         grandchild = int(result.stderr)
         self.assertEqual(result.returncode, 0)
-        self.assertIn(grandchild, result.lifecycle["descendants_at_completion"])
+        self.assertTrue(result.lifecycle["cleanup"]["required"])
         self.assertEqual(result.lifecycle["cleanup"]["surviving"], [])
         self.assertEqual(result.lifecycle["cleanup"]["status"], "confirmed")
         self.assertFalse(alive(grandchild))
+        # Listing which descendants remained needs a process listing; a host that denies one
+        # (hosted macOS denies ps) must say so instead of reporting an empty list.
+        listing = result.lifecycle["membership_at_completion"]
+        if listing["complete"]:
+            self.assertIn(grandchild, result.lifecycle["descendants_at_completion"])
+        else:
+            self.assertNotIn("descendants_at_completion", result.lifecycle)
+            self.assertIsNotNone(listing["error"])
 
 
 class Deadlines(unittest.TestCase):
@@ -502,9 +510,11 @@ class CleanupPostconditions(unittest.TestCase):
         owner = lifecycle.GroupOwner()
         owner.group = 1
         failures = [subprocess.CompletedProcess(["ps"], 1, "", "ps: unavailable"), OSError("no ps"),
+                    PermissionError(1, "Operation not permitted"),
                     subprocess.CompletedProcess(["ps"], 0, "garbage\n", "")]
         for failure in failures:
-            with self.subTest(failure=failure), mock.patch.object(lifecycle.subprocess, "run", side_effect=[failure]):
+            with (self.subTest(failure=failure), mock.patch.object(lifecycle.GroupOwner, "occupied", return_value=True),
+                  mock.patch.object(lifecycle.subprocess, "run", side_effect=[failure])):
                 membership = owner.membership()
                 self.assertFalse(membership.complete)
                 self.assertFalse(membership.confirmed_empty)
@@ -513,8 +523,50 @@ class CleanupPostconditions(unittest.TestCase):
         owner = lifecycle.GroupOwner()
         owner.group = 77
         listing = subprocess.CompletedProcess(["ps"], 0, "  77    77 Z\n  78    77 S\n  79    80 S\n", "")
-        with mock.patch.object(lifecycle.subprocess, "run", return_value=listing):
+        with (mock.patch.object(lifecycle.GroupOwner, "occupied", return_value=True),
+              mock.patch.object(lifecycle.subprocess, "run", return_value=listing)):
             self.assertEqual(owner.membership(), lifecycle.Membership((78,), True))
+
+    def test_kernel_confirms_an_empty_group_without_a_process_listing(self):
+        owner = lifecycle.GroupOwner()
+        owner.group = 77
+        with (mock.patch.object(lifecycle.GroupOwner, "occupied", return_value=False),
+              mock.patch.object(lifecycle.subprocess, "run", side_effect=AssertionError("ps must not run"))):
+            self.assertTrue(owner.membership().confirmed_empty)
+
+    def test_failed_kernel_probe_is_an_incomplete_membership(self):
+        owner = lifecycle.GroupOwner()
+        owner.group = 77
+        with (mock.patch.object(lifecycle.GroupOwner, "occupied", return_value="killpg(0): PermissionError: denied"),
+              mock.patch.object(lifecycle.subprocess, "run", side_effect=AssertionError("ps must not run"))):
+            membership = owner.membership()
+        self.assertEqual(membership, lifecycle.Membership((), False, "killpg(0): PermissionError: denied"))
+
+    def test_kernel_probe_reports_a_real_group(self):
+        guest = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], start_new_session=True)
+        owner = lifecycle.GroupOwner()
+        owner.group = guest.pid
+        try:
+            self.assertIs(owner.occupied(), True)
+        finally:
+            guest.kill()
+            guest.wait()
+        self.assertIs(owner.occupied(), False)
+
+    def test_denied_process_listing_still_completes_and_cleans_up(self):
+        # Hosted macOS runners deny ps. Completion must still be confirmed by the kernel, and a
+        # surviving descendant must still be terminated with confirmed cleanup.
+        denied = PermissionError(1, "Operation not permitted")
+        with mock.patch.object(lifecycle.subprocess, "run", side_effect=denied):
+            result = lifecycle.run(child("import sys; sys.stdout.write('ok'); sys.exit(3)"), 20, capture_output=True)
+            self.assertEqual((result.returncode, result.stdout), (3, b"ok"))
+            self.assertEqual(result.lifecycle["cleanup"]["status"], "not-required")
+
+            result = lifecycle.run(child(SPAWN_GRANDCHILD) + ["devnull", "exit"], 20, capture_output=True)
+        grandchild = int(result.stderr)
+        self.assertEqual(result.lifecycle["membership_at_completion"]["complete"], False)
+        self.assertEqual(result.lifecycle["cleanup"]["status"], "confirmed")
+        self.assertFalse(alive(grandchild))
 
     def test_retention_failure_does_not_raise(self):
         with tempfile.NamedTemporaryFile() as blocker, mock.patch("sys.stderr") as stderr:
