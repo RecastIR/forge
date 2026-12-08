@@ -351,7 +351,7 @@ transition and keeps all controls required.
 [Run 48134620428, attempt 1](https://github.com/RecastIR/forge/actions/runs/48134620428)
 tests implementation `98458fa2c43e904f24eff8f9e3b9e553714c6fe0`, including the
 alias correction and all 185 required summary tests. This is a source correction
-following a retained failure; no workflow is manually retried.
+following a retained failure. This investigation did not request a manual rerun.
 
 The [allocation checkpoint](compilation-validation/hosted-alias-allocation-checkpoint.json)
 retains timestamped incomplete observations. Linux quality job `147719828357`
@@ -389,7 +389,7 @@ The workflow head and actual checkout are retained separately. This supplements
 the older record without changing its reported result or identity.
 
 The [pre-publication checkpoint](compilation-validation/hosted-build-0c1-pre-publication.json)
-records that this run had completed with failure by 2026-12-08 21:02:06 UTC.
+records that attempt 1 had completed with failure by 2026-12-08 21:02:06 UTC.
 Sanitizer job `147722698920` was cancelled at 20:44:01 UTC, also without
 allocation. Regression gate `147799399343` failed at 20:44:16 UTC on absent
 native and analysis evidence. Its [original coverage artifact](compilation-validation/hosted-build-0c1-prior-gate-a1.zip)
@@ -398,8 +398,28 @@ is retained, with SHA256
 Debug and Release each contain zero executions and 82 missing-evidence error
 rows; these are not observed native test failures. Both required qualification
 claims remain unavailable. The gate's actual checkout is the same `6de38146`
-merge as the Linux job. No native execution remained to wait for before
-publishing the ownership correction.
+merge as the Linux job. At that read, no native execution remained to wait for
+before publishing the ownership correction.
+
+The [later attempt-2 checkpoint](compilation-validation/hosted-build-0c1-prior-attempt2.json)
+records an externally started rerun of the same old `98458fa2` source. The run
+metadata identifies `ziflex` as the triggering account and 21:24:40 UTC as the
+attempt start. This investigation did not initiate that rerun. At the bounded
+read on 2026-12-08 at 21:34:35 UTC, Debug job `147826920898`, sanitizer job
+`147826921147` and presets job `147826921153` were queued, with no assigned
+runners or executed steps. No new native artifact or attempt-2 regression-gate
+result was available.
+
+Linux job `147827024673` is listed as successful under attempt 2, but its
+execution timestamps and complete returned log still identify the original
+18:48–18:49 UTC attempt-1 execution at merge `6de38146`. The log is byte-for-byte
+identical to the already retained Linux log. Its 4.821-second historical replay
+and 3.07-second format check are carried outcomes, not new repetitions. All nine
+listed artifacts also retain their attempt-1 identities and creation times.
+The new record preserves the raw run and attempt-specific job metadata and
+references the complete existing log without duplicating it. Neither these
+carried outcomes nor queued old-source jobs qualify final implementation
+`49a46b2a25497f4a40cf44a4d8ae370282726186`.
 
 ## BUILD.0c.1: profiler ownership correction
 
