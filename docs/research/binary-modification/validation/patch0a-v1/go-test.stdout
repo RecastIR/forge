@@ -1,0 +1,290 @@
+=== RUN   TestSyntheticPEAndMalformedStructure
+--- PASS: TestSyntheticPEAndMalformedStructure (0.00s)
+=== RUN   TestTargetIdentityBoundariesAndCardinality
+--- PASS: TestTargetIdentityBoundariesAndCardinality (0.00s)
+=== RUN   TestTransactionalCompositionPreservesOriginalOnLateFailure
+--- PASS: TestTransactionalCompositionPreservesOriginalOnLateFailure (0.00s)
+=== RUN   TestStaleCodeObservationAndNoDispatchAfterInvalidation
+--- PASS: TestStaleCodeObservationAndNoDispatchAfterInvalidation (0.00s)
+=== RUN   TestStaticTransformationRejectsBeforePublishing
+--- PASS: TestStaticTransformationRejectsBeforePublishing (0.00s)
+=== RUN   TestChangedBehaviorObserverRejectsPreservedPropertyRegressions
+--- PASS: TestChangedBehaviorObserverRejectsPreservedPropertyRegressions (0.00s)
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions/missing-artifact
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions/empty-arguments
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions/unrelated-build-input
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions/omitted-blocked-lane
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions/promoted-blocked-lane
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions/rehashed-incomplete-target-inventory
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions/rehashed-malformed-wrong-version
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions/rehashed-producer
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions/missing-command
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions/rehashed-return-only-observer
+=== RUN   TestRetainedEvidenceRejectsMissingAndRehashedContradictions/rehashed-contradictory-transformation
+--- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions (2.98s)
+    --- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions/missing-artifact (0.22s)
+    --- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions/empty-arguments (0.24s)
+    --- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions/unrelated-build-input (0.23s)
+    --- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions/omitted-blocked-lane (0.23s)
+    --- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions/promoted-blocked-lane (0.23s)
+    --- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions/rehashed-incomplete-target-inventory (0.24s)
+    --- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions/rehashed-malformed-wrong-version (0.23s)
+    --- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions/rehashed-producer (0.38s)
+    --- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions/missing-command (0.23s)
+    --- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions/rehashed-return-only-observer (0.25s)
+    --- PASS: TestRetainedEvidenceRejectsMissingAndRehashedContradictions/rehashed-contradictory-transformation (0.29s)
+=== RUN   TestHistoricalReplaySeparatesCurrentSourceRepresentations
+=== RUN   TestHistoricalReplaySeparatesCurrentSourceRepresentations/symlink
+=== RUN   TestHistoricalReplaySeparatesCurrentSourceRepresentations/directory
+=== RUN   TestHistoricalReplaySeparatesCurrentSourceRepresentations/missing-regular-blob
+--- PASS: TestHistoricalReplaySeparatesCurrentSourceRepresentations (1.35s)
+    --- PASS: TestHistoricalReplaySeparatesCurrentSourceRepresentations/symlink (0.26s)
+    --- PASS: TestHistoricalReplaySeparatesCurrentSourceRepresentations/directory (0.25s)
+    --- PASS: TestHistoricalReplaySeparatesCurrentSourceRepresentations/missing-regular-blob (0.22s)
+=== RUN   TestHistoricalReplaySeparatesWorkingTreeSourceSymlink
+--- PASS: TestHistoricalReplaySeparatesWorkingTreeSourceSymlink (0.22s)
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/fabricated-extra-command
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/unrelated-platform-substring
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/unrelated-objdump-version-substring
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-go-command-path
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/success-with-failure-stderr
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-blocked-reason
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/promoted-unavailable-lane
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/duplicate-unavailable-lane
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/different-gcc-build
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/different-objdump-inspection
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/nonhex-tool-digest
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-action
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-go-selection
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-blocked-classification
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/coordinated-gcc-substitution
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/noncanonical-tool-digest
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/empty-tool-size
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/contradictory-uname
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-output
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/timeout-with-zero-exit
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/positional-invocation-tail
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/coordinated-objdump-substitution
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-native-build-input
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/contradictory-inspection-input
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/launch-failure
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/unrelated-gcc-version-substring
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-source
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/empty-command-arguments
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/success-with-nonzero-exit
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/duplicated-prerequisite-key
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/contradictory-host
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/unrelated-go-version-substring
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/failed-command
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/contradictory-prerequisite
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/different-go-provenance
+=== RUN   TestHistoricalConfigurationBindsReviewedToolsAndObservations/duplicate-invocation-option
+--- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations (0.05s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/fabricated-extra-command (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/unrelated-platform-substring (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/unrelated-objdump-version-substring (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-go-command-path (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/success-with-failure-stderr (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-blocked-reason (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/promoted-unavailable-lane (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/duplicate-unavailable-lane (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/different-gcc-build (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/different-objdump-inspection (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/nonhex-tool-digest (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-action (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-go-selection (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-blocked-classification (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/coordinated-gcc-substitution (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/noncanonical-tool-digest (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/empty-tool-size (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/contradictory-uname (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-output (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/timeout-with-zero-exit (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/positional-invocation-tail (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/coordinated-objdump-substitution (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-native-build-input (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/contradictory-inspection-input (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/launch-failure (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/unrelated-gcc-version-substring (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/incorrect-source (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/empty-command-arguments (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/success-with-nonzero-exit (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/duplicated-prerequisite-key (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/contradictory-host (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/unrelated-go-version-substring (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/failed-command (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/contradictory-prerequisite (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/different-go-provenance (0.00s)
+    --- PASS: TestHistoricalConfigurationBindsReviewedToolsAndObservations/duplicate-invocation-option (0.00s)
+=== RUN   TestHistoricalConfigurationMissingObservationIsIncomplete
+--- PASS: TestHistoricalConfigurationMissingObservationIsIncomplete (0.05s)
+=== RUN   TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers
+=== RUN   TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/directory-in-place-of-file
+=== RUN   TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/symlink-artifact
+=== RUN   TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/symlink-producer-parent
+=== RUN   TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/unexpected-artifact
+=== RUN   TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/unexpected-producer-source
+=== RUN   TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/unexpected-empty-directory
+--- PASS: TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/directory-in-place-of-file (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/symlink-artifact (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/symlink-producer-parent (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/unexpected-artifact (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/unexpected-producer-source (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsSubstitutionAndUndeclaredMembers/unexpected-empty-directory (0.00s)
+=== RUN   TestHistoricalInventoryMissingFileIsIncomplete
+--- PASS: TestHistoricalInventoryMissingFileIsIncomplete (0.00s)
+=== RUN   TestHistoricalInventoryRejectsRootAndAncestorSymlinks
+--- PASS: TestHistoricalInventoryRejectsRootAndAncestorSymlinks (0.00s)
+=== RUN   TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths
+=== RUN   TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/../escape
+=== RUN   TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths//absolute
+=== RUN   TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/nested/../../escape
+=== RUN   TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/nested\escape
+=== RUN   TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/C:/escape
+=== RUN   TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/./original.exe
+=== RUN   TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/receipt.json
+=== RUN   TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/producer/capture.go
+--- PASS: TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/../escape (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths//absolute (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/nested/../../escape (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/nested\escape (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/C:/escape (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/./original.exe (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/receipt.json (0.00s)
+    --- PASS: TestHistoricalInventoryRejectsUnsafeOrAmbiguousExpectedPaths/producer/capture.go (0.00s)
+=== RUN   TestHistoricalReportRejectsCaptureAndSymlinkDestinations
+=== RUN   TestHistoricalReportRejectsCaptureAndSymlinkDestinations/parent-symlink-to-capture
+=== RUN   TestHistoricalReportRejectsCaptureAndSymlinkDestinations/ancestor-symlink-with-new-directory
+=== RUN   TestHistoricalReportRejectsCaptureAndSymlinkDestinations/inside-capture
+=== RUN   TestHistoricalReportRejectsCaptureAndSymlinkDestinations/report-symlink-to-receipt
+=== RUN   TestHistoricalReportRejectsCaptureAndSymlinkDestinations/report-symlink-to-new-file
+--- PASS: TestHistoricalReportRejectsCaptureAndSymlinkDestinations (0.02s)
+    --- PASS: TestHistoricalReportRejectsCaptureAndSymlinkDestinations/parent-symlink-to-capture (0.00s)
+    --- PASS: TestHistoricalReportRejectsCaptureAndSymlinkDestinations/ancestor-symlink-with-new-directory (0.00s)
+    --- PASS: TestHistoricalReportRejectsCaptureAndSymlinkDestinations/inside-capture (0.00s)
+    --- PASS: TestHistoricalReportRejectsCaptureAndSymlinkDestinations/report-symlink-to-receipt (0.00s)
+    --- PASS: TestHistoricalReportRejectsCaptureAndSymlinkDestinations/report-symlink-to-new-file (0.00s)
+=== RUN   TestHistoricalReportCreatesSeparateRecordWithoutOverwrite
+--- PASS: TestHistoricalReportCreatesSeparateRecordWithoutOverwrite (0.00s)
+=== RUN   TestHistoricalReplayRejectsDifferentProducerWithIdenticalSources
+=== RUN   TestHistoricalReplayRejectsDifferentProducerWithIdenticalSources/b95fd0b1
+=== RUN   TestHistoricalReplayRejectsDifferentProducerWithIdenticalSources/8092acd0
+--- PASS: TestHistoricalReplayRejectsDifferentProducerWithIdenticalSources (1.00s)
+    --- PASS: TestHistoricalReplayRejectsDifferentProducerWithIdenticalSources/b95fd0b1 (0.24s)
+    --- PASS: TestHistoricalReplayRejectsDifferentProducerWithIdenticalSources/8092acd0 (0.21s)
+=== RUN   TestHistoricalReplayDistinguishesUnavailableObjects
+=== RUN   TestHistoricalReplayDistinguishesUnavailableObjects/available-bounded-history
+=== RUN   TestHistoricalReplayDistinguishesUnavailableObjects/baseline-commit
+=== RUN   TestHistoricalReplayDistinguishesUnavailableObjects/producer-commit
+=== RUN   TestHistoricalReplayDistinguishesUnavailableObjects/capture-commit
+=== RUN   TestHistoricalReplayDistinguishesUnavailableObjects/producer-tree
+=== RUN   TestHistoricalReplayDistinguishesUnavailableObjects/producer-blob
+=== RUN   TestHistoricalReplayDistinguishesUnavailableObjects/capture-blob
+--- PASS: TestHistoricalReplayDistinguishesUnavailableObjects (5.46s)
+    --- PASS: TestHistoricalReplayDistinguishesUnavailableObjects/available-bounded-history (0.89s)
+    --- PASS: TestHistoricalReplayDistinguishesUnavailableObjects/baseline-commit (0.72s)
+    --- PASS: TestHistoricalReplayDistinguishesUnavailableObjects/producer-commit (0.65s)
+    --- PASS: TestHistoricalReplayDistinguishesUnavailableObjects/capture-commit (0.89s)
+    --- PASS: TestHistoricalReplayDistinguishesUnavailableObjects/producer-tree (0.70s)
+    --- PASS: TestHistoricalReplayDistinguishesUnavailableObjects/producer-blob (0.70s)
+    --- PASS: TestHistoricalReplayDistinguishesUnavailableObjects/capture-blob (0.92s)
+=== RUN   TestHistoricalReplayRejectsSourceContradictions
+=== RUN   TestHistoricalReplayRejectsSourceContradictions/contradicted-recorded-source
+=== RUN   TestHistoricalReplayRejectsSourceContradictions/substituted-archive-with-recomputed-digest
+--- PASS: TestHistoricalReplayRejectsSourceContradictions (0.44s)
+    --- PASS: TestHistoricalReplayRejectsSourceContradictions/contradicted-recorded-source (0.23s)
+    --- PASS: TestHistoricalReplayRejectsSourceContradictions/substituted-archive-with-recomputed-digest (0.21s)
+=== RUN   TestHistoricalReplayKeepsApplicabilitySeparate
+--- PASS: TestHistoricalReplayKeepsApplicabilitySeparate (1.51s)
+=== RUN   TestHistoricalReplaySurvivesRelocationAndCompiledProducerChanges
+=== RUN   TestHistoricalReplaySurvivesRelocationAndCompiledProducerChanges/built-cli-invalid
+=== RUN   TestHistoricalReplaySurvivesRelocationAndCompiledProducerChanges/built-cli-incomplete
+--- PASS: TestHistoricalReplaySurvivesRelocationAndCompiledProducerChanges (2.06s)
+    --- PASS: TestHistoricalReplaySurvivesRelocationAndCompiledProducerChanges/built-cli-invalid (0.30s)
+    --- PASS: TestHistoricalReplaySurvivesRelocationAndCompiledProducerChanges/built-cli-incomplete (0.06s)
+=== RUN   TestHistoricalReplayDoesNotModifyRetainedEvidence
+--- PASS: TestHistoricalReplayDoesNotModifyRetainedEvidence (0.22s)
+=== RUN   TestHistoricalNativeSpecimenInspection
+--- PASS: TestHistoricalNativeSpecimenInspection (0.00s)
+=== RUN   TestNativeArtifactSubstitutionRequiresIndependentIdentity
+=== RUN   TestNativeArtifactSubstitutionRequiresIndependentIdentity/arbitrary-non-executable
+=== RUN   TestNativeArtifactSubstitutionRequiresIndependentIdentity/unrelated-valid-ELF
+=== RUN   TestNativeArtifactSubstitutionRequiresIndependentIdentity/different-code-identical-structure
+=== RUN   TestNativeArtifactSubstitutionRequiresIndependentIdentity/appended-data-size-and-digest
+--- PASS: TestNativeArtifactSubstitutionRequiresIndependentIdentity (0.00s)
+    --- PASS: TestNativeArtifactSubstitutionRequiresIndependentIdentity/arbitrary-non-executable (0.00s)
+    --- PASS: TestNativeArtifactSubstitutionRequiresIndependentIdentity/unrelated-valid-ELF (0.00s)
+    --- PASS: TestNativeArtifactSubstitutionRequiresIndependentIdentity/different-code-identical-structure (0.00s)
+    --- PASS: TestNativeArtifactSubstitutionRequiresIndependentIdentity/appended-data-size-and-digest (0.00s)
+=== RUN   TestNativeEvidenceRejectsCoordinatedArtifactAndExecutionSubstitution
+=== RUN   TestNativeEvidenceRejectsCoordinatedArtifactAndExecutionSubstitution/arbitrary-non-executable
+=== RUN   TestNativeEvidenceRejectsCoordinatedArtifactAndExecutionSubstitution/unrelated-valid-ELF
+=== RUN   TestNativeEvidenceRejectsCoordinatedArtifactAndExecutionSubstitution/different-code-identical-structure
+--- PASS: TestNativeEvidenceRejectsCoordinatedArtifactAndExecutionSubstitution (0.97s)
+    --- PASS: TestNativeEvidenceRejectsCoordinatedArtifactAndExecutionSubstitution/arbitrary-non-executable (0.23s)
+    --- PASS: TestNativeEvidenceRejectsCoordinatedArtifactAndExecutionSubstitution/unrelated-valid-ELF (0.23s)
+    --- PASS: TestNativeEvidenceRejectsCoordinatedArtifactAndExecutionSubstitution/different-code-identical-structure (0.27s)
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-magic
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-class
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-endianness
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-ident-version
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-header-version
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-machine
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/relocatable-object
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/missing-program-headers
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/program-header-file-overflow
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/section-header-file-overflow
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/truncated-header-table
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/section-file-overflow
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/load-file-overflow
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/load-memory-smaller-than-file
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/load-address-overflow
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/misaligned-load
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/overlapping-load-storage
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/missing-executable-permission
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/writable-executable-segment
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/executable-stack
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/entry-in-data
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/entry-at-zero
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/entry-outside-file-backed-text
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/entry-overflow-address
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/text-section-without-execution
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/changed-interpreter
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/different-mapped-entry
+=== RUN   TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/different-header-inventory
+--- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-magic (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-class (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-endianness (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-ident-version (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-header-version (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/wrong-machine (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/relocatable-object (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/missing-program-headers (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/program-header-file-overflow (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/section-header-file-overflow (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/truncated-header-table (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/section-file-overflow (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/load-file-overflow (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/load-memory-smaller-than-file (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/load-address-overflow (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/misaligned-load (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/overlapping-load-storage (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/missing-executable-permission (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/writable-executable-segment (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/executable-stack (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/entry-in-data (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/entry-at-zero (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/entry-outside-file-backed-text (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/entry-overflow-address (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/text-section-without-execution (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/changed-interpreter (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/different-mapped-entry (0.00s)
+    --- PASS: TestNativeStructureRejectsMalformedHeadersSegmentsAndEntry/different-header-inventory (0.00s)
+PASS
+ok  	_/workspace/scratch/2a961974d331/forge/docs/research/binary-modification	16.338s
