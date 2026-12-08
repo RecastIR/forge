@@ -494,6 +494,9 @@ if(FORGE_CONAN_PRESET STREQUAL "dev")
   set_tests_properties(fixtures PROPERTIES COST 8 PROCESSORS "${nested_build_slots}")
   set_tests_properties(build_config PROPERTIES COST 350)
 endif()
+add_test(NAME reference_process_exit COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_reference_entry.py" "${fixtures}")
+set_tests_properties(reference_process_exit PROPERTIES FIXTURES_REQUIRED pe_images TIMEOUT 60)
 set(provider_pair_test "${CMAKE_CURRENT_SOURCE_DIR}/integration/test_provider_pair.py")
 if(fixture_oracle)
   add_test(NAME provider_pair_shape COMMAND "${Python3_EXECUTABLE}" -B "${provider_pair_test}" shape
