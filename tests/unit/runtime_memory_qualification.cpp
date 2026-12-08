@@ -617,14 +617,19 @@ namespace {
             return;
         }
 
+        // Ordinal 0 established the reference before any later ordinal runs.
+        REQUIRE(active.referenceBefore && active.referenceAfter);
+        const auto &referenceBefore = *active.referenceBefore;
+        const auto &referenceAfter = *active.referenceAfter;
+
         const bool reached = active.ordinal <= active.points;
         REQUIRE(attempt.consumed == reached);
-        requireState("before the call", *active.referenceBefore, normalized(before));
+        requireState("before the call", referenceBefore, normalized(before));
 
         if (!reached) {
             REQUIRE(attempt.observed == active.reference);
             requireSuccess(service.succeeded(before, after, attempt.observed, execution));
-            requireState("after the unreached ordinal", *active.referenceAfter, normalized(after));
+            requireState("after the unreached ordinal", referenceAfter, normalized(after));
             returnToHost(execution);
             return;
         }
@@ -648,7 +653,7 @@ namespace {
         armSentinels(execution);
         requireState("before the retry", before, observe());
         REQUIRE(service.call(execution) == active.reference);
-        requireState("after the retry", *active.referenceAfter, normalized(observe()));
+        requireState("after the retry", referenceAfter, normalized(observe()));
         returnToHost(execution);
     }
 
@@ -816,8 +821,10 @@ namespace {
         expected.heapBlocks.push_back({block, size});
         std::ranges::sort(expected.heapBlocks);
 
-        const auto initenv = execution->instance->windows->crt->dataAddress(FORGE_RT_CRT_INITENV);
-        const auto environment = get(before, initenv, 8);
+        // The fixture imports __getmainargs, so registration bound the CRT parameters.
+        const auto &crt = execution->instance->windows->crt;
+        REQUIRE(crt.has_value());
+        const auto environment = get(before, crt->dataAddress(FORGE_RT_CRT_INITENV), 8);
 
         if (text(before, get(before, environment, 8), 1) != fixtureVariable ||
             get(before, environment + 8, 8) != 0) {

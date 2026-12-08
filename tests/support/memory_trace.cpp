@@ -567,7 +567,7 @@ namespace forge::test {
     }
 
     std::string describeOutcome(const TraceOutcome &outcome) {
-        const auto text = formatOutcome(outcome);
+        auto text = formatOutcome(outcome);
 
         if (outcome.kind != TraceOutcome::Kind::Fault) {
             return text;
