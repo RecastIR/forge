@@ -1,0 +1,2582 @@
+{
+  "schema": "forge.cpu3d-sequence-controls.v1",
+  "status": "passed",
+  "commands": [
+    {
+      "label": "g++-version",
+      "argv": [
+        "g++",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0012038829991070088
+    },
+    {
+      "label": "as-version",
+      "argv": [
+        "as",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "GNU assembler (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-linux-gnu'.\n",
+      "stderr": "",
+      "elapsed_seconds": 0.001334545999270631
+    },
+    {
+      "label": "nm-version",
+      "argv": [
+        "nm",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "GNU nm (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0013942349978606217
+    },
+    {
+      "label": "objcopy-version",
+      "argv": [
+        "objcopy",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "GNU objcopy (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0012049850010953378
+    },
+    {
+      "label": "objdump-version",
+      "argv": [
+        "objdump",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "GNU objdump (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0018878759983635973
+    },
+    {
+      "label": "compile-existing-harness",
+      "argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-c",
+        "/workspace/scratch/3ac7a7c284cc/forge/tests/support/native_harness.cpp",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.3157631499998388
+    },
+    {
+      "label": "assemble-original",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/workspace/scratch/3ac7a7c284cc/forge/tests/differential/fixtures/arithmetic/sequence_observations.S",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequences.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.004440418000740465
+    },
+    {
+      "label": "link/sequence_alias",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequences.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_alias.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_alias"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04808007199972053
+    },
+    {
+      "label": "sections/sequence_alias",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_alias"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_alias:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         0000101d  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d0  00000000000020d0  000020d0  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002384633000474423
+    },
+    {
+      "label": "symbols/sequence_alias",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_alias"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d0 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20b9 \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 24d\nsequence_join T 1bfe 24d\nsequence_shift T 193f 2bf\nsequence_stack T 1e4b 26a\nsequence_stack_reload T 20b5 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.00214025999957812
+    },
+    {
+      "label": "text/sequence_alias",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_alias",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_alias.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0013852819974999875
+    },
+    {
+      "label": "execute/sequence_alias",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_alias"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455660000\n88776655443322ff\n443322ff\n5700\nffeeddccbbaa0110\n123456789abcd01\n89abcd01\n1200\n13579bdf24688000\nfedcba987654327f\n7654327f\n9601\n89abcdef01230101\n76543210fedcba01\nfedcba01\n200\n123456789ab8081\nfedcba9876543280\n76543280\n8600\nf0e1d2c3b4a50182\nf1e2d3c4b5a6901\n4b5a6901\n600\n800000000000ffff\n7fffffffffffffff\nffffffff\n8600\n7fffffffffffaa56\n80000000000000aa\naa\n8600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0017876630008686334
+    },
+    {
+      "label": "link/sequence_carry_borrow",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequences.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_carry_borrow.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_carry_borrow"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.06529025700001512
+    },
+    {
+      "label": "sections/sequence_carry_borrow",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_carry_borrow"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_carry_borrow:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         0000101d  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d0  00000000000020d0  000020d0  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0024735539991525
+    },
+    {
+      "label": "symbols/sequence_carry_borrow",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_carry_borrow"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d0 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20b9 \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 24d\nsequence_join T 1bfe 24d\nsequence_shift T 193f 2bf\nsequence_stack T 1e4b 26a\nsequence_stack_reload T 20b5 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002611779000289971
+    },
+    {
+      "label": "text/sequence_carry_borrow",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_carry_borrow",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_carry_borrow.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0021886469985474832
+    },
+    {
+      "label": "execute/sequence_carry_borrow",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_carry_borrow"
+      ],
+      "exit_code": 0,
+      "stdout": "0\n999999999999999a\nfffffffffffffffe\n88aaccef11335577\n1\n9999999999999999\nffffffffffffffff\n88aaccef11335576\n8000000000000000\n7fffffffffffffff\n7ffffffffffffffe\n7fffffffffffffff\n8000000000000001\n8000000000000001\n7fffffffffffffff\n7fffffffffffffff\nfffffffffffffffe\n0\n0\nffffffffffffffff\n0\n0\n0\n0\nffffffffffffffff\n1111111111111100\n2468acf13579bdf\n159e26ad37c048bf\n7fffffffffffffff\n0\n8000000000000001\n0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.00223040399941965
+    },
+    {
+      "label": "link/sequence_flag_preserve",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequences.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_flag_preserve.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_flag_preserve"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05355616400265717
+    },
+    {
+      "label": "sections/sequence_flag_preserve",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_flag_preserve"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_flag_preserve:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         0000101d  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d0  00000000000020d0  000020d0  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003275883002061164
+    },
+    {
+      "label": "symbols/sequence_flag_preserve",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_flag_preserve"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d0 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20b9 \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 24d\nsequence_join T 1bfe 24d\nsequence_shift T 193f 2bf\nsequence_stack T 1e4b 26a\nsequence_stack_reload T 20b5 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0019042909989366308
+    },
+    {
+      "label": "text/sequence_flag_preserve",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_flag_preserve",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_flag_preserve.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0020325709992903285
+    },
+    {
+      "label": "execute/sequence_flag_preserve",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_flag_preserve"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455667701\n88776655443322ff\n88776655443322ff\nfedcba9876543210\nffeeddccbbaa9900\n123456789abcd01\nffeeddccbbaa9917\n1020304050607080\n13579bdf2468ac01\nfedcba987654327f\nfedcba987654327f\nfedcba9876543210\n89abcdef01234500\n76543210fedcba01\n89abcdef01234508\n1020304050607080\n123456789abcd01\nfedcba9876543280\nfedcba9876543280\nfedcba9876543210\nf0e1d2c3b4a59600\nf1e2d3c4b5a6901\nf0e1d2c3b4a59689\n1020304050607080\n8000000000000000\n7fffffffffffffff\n8000000000000106\n1020304050607080\n7fffffffffffff01\n80000000000000aa\n80000000000000aa\nfedcba9876543210\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0018462599982740358
+    },
+    {
+      "label": "link/sequence_shift",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequences.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_shift.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_shift"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0675986419992114
+    },
+    {
+      "label": "sections/sequence_shift",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_shift"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_shift:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         0000101d  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d0  00000000000020d0  000020d0  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0035132339980918914
+    },
+    {
+      "label": "symbols/sequence_shift",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_shift"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d0 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20b9 \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 24d\nsequence_join T 1bfe 24d\nsequence_shift T 193f 2bf\nsequence_stack T 1e4b 26a\nsequence_stack_reload T 20b5 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0021964040024613496
+    },
+    {
+      "label": "text/sequence_shift",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_shift",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_shift.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0019910089977202006
+    },
+    {
+      "label": "execute/sequence_shift",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_shift"
+      ],
+      "exit_code": 0,
+      "stdout": "80000001\nc001d00d5a5a5a5a\n80000001\n10100\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000001\n0\n40000000\n40000000\n40000001\n101\n1\n1\n1\n0\n3fffffff\n3fffffff\n40000000\n101\n1\n1\n1\n0\n1999a222\n1999a222\n1999a222\n100\n0\n1122334455667788\n1\n10101\n",
+      "stderr": "",
+      "elapsed_seconds": 0.001821237998228753
+    },
+    {
+      "label": "link/sequence_join",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequences.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_join.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_join"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05083669099985855
+    },
+    {
+      "label": "sections/sequence_join",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_join"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_join:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         0000101d  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d0  00000000000020d0  000020d0  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002437871000438463
+    },
+    {
+      "label": "symbols/sequence_join",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_join"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d0 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20b9 \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 24d\nsequence_join T 1bfe 24d\nsequence_shift T 193f 2bf\nsequence_stack T 1e4b 26a\nsequence_stack_reload T 20b5 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0019139850010105874
+    },
+    {
+      "label": "text/sequence_join",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_join",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_join.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0015483940005651675
+    },
+    {
+      "label": "execute/sequence_join",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_join"
+      ],
+      "exit_code": 0,
+      "stdout": "112233445566ffff\n1122334455670000\n88776655443322ff\n1600\n123456789abcd01\n123456789abcd01\n123456789abcd01\n200\n13579bdf24687fff\n13579bdf24688000\nfedcba987654327f\n1600\n76543210fedcba01\n76543210fedcba01\n76543210fedcba01\n200\n123456789ab8080\n123456789ab8081\nfedcba9876543280\n600\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\n200\n7fffffffffffffff\n7fffffffffffffff\n7fffffffffffffff\n600\n7fffffffffffaa55\n7fffffffffffaa56\n80000000000000aa\n600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0019044660002691671
+    },
+    {
+      "label": "link/sequence_stack",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequences.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_stack.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_stack"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.047668063001765404
+    },
+    {
+      "label": "sections/sequence_stack",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_stack"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_stack:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         0000101d  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d0  00000000000020d0  000020d0  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0022971020007389598
+    },
+    {
+      "label": "symbols/sequence_stack",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_stack"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d0 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20b9 \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 24d\nsequence_join T 1bfe 24d\nsequence_shift T 193f 2bf\nsequence_stack T 1e4b 26a\nsequence_stack_reload T 20b5 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0022268889988481533
+    },
+    {
+      "label": "text/sequence_stack",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_stack",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_stack.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0015484739997191355
+    },
+    {
+      "label": "execute/sequence_stack",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/sequence_stack"
+      ],
+      "exit_code": 0,
+      "stdout": "5a22334422ff77ff\n88776655443322ff\n5a22334422ff7800\n1600\n5aeeddcccd01990f\n123456789abcd01\n5aeeddcccd01990f\n600\n5a579bdf327facff\nfedcba987654327f\n5a579bdf327fad00\n1600\n5aabcdefba014500\n76543210fedcba01\n5aabcdefba014500\n600\n5a2345673280cd80\nfedcba9876543280\n5a2345673280cd81\n600\n5ae1d2c369019681\nf1e2d3c4b5a6901\n5ae1d2c369019681\n600\n5a000000ffff00fe\n7fffffffffffffff\n5a000000ffff00fe\n200\n5affffff00aaff55\n80000000000000aa\n5affffff00aaff56\n600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0023519139976997394
+    },
+    {
+      "label": "assemble/preserved-parent-bit",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/preserved-parent-bit.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/preserved-parent-bit.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.003056948997254949
+    },
+    {
+      "label": "link/preserved-parent-bit",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/preserved-parent-bit.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/preserved-parent-bit.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/preserved-parent-bit"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.04729815999962739
+    },
+    {
+      "label": "sections/preserved-parent-bit",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/preserved-parent-bit"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/preserved-parent-bit:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         00001027  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d8  00000000000020d8  000020d8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0023672669994994067
+    },
+    {
+      "label": "symbols/preserved-parent-bit",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/preserved-parent-bit"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d8 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20c3 \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 246\nsequence_carry_borrow T 151f 1dd\nsequence_flag_preserve T 16fc 24d\nsequence_join T 1c08 24d\nsequence_shift T 1949 2bf\nsequence_stack T 1e55 26a\nsequence_stack_reload T 20bf 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0020497759978752583
+    },
+    {
+      "label": "text/preserved-parent-bit",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/preserved-parent-bit",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/preserved-parent-bit.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0013314019997778814
+    },
+    {
+      "label": "execute/preserved-parent-bit",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/preserved-parent-bit"
+      ],
+      "exit_code": 0,
+      "stdout": "1122324455660000\n88776655443322ff\n443322ff\n5700\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0016618120025668759
+    },
+    {
+      "label": "assemble/stale-full-register-consumer",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/stale-full-register-consumer.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/stale-full-register-consumer.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.002970000001369044
+    },
+    {
+      "label": "link/stale-full-register-consumer",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/stale-full-register-consumer.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/stale-full-register-consumer.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/stale-full-register-consumer"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.046539290000509936
+    },
+    {
+      "label": "sections/stale-full-register-consumer",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/stale-full-register-consumer"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/stale-full-register-consumer:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         00001024  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d4  00000000000020d4  000020d4  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003114367998932721
+    },
+    {
+      "label": "symbols/stale-full-register-consumer",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/stale-full-register-consumer"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d4 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20c0 \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 243\nsequence_carry_borrow T 151c 1dd\nsequence_flag_preserve T 16f9 24d\nsequence_join T 1c05 24d\nsequence_shift T 1946 2bf\nsequence_stack T 1e52 26a\nsequence_stack_reload T 20bc 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0018231510002806317
+    },
+    {
+      "label": "text/stale-full-register-consumer",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/stale-full-register-consumer",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/stale-full-register-consumer.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0016368950018659234
+    },
+    {
+      "label": "execute/stale-full-register-consumer",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/stale-full-register-consumer"
+      ],
+      "exit_code": 0,
+      "stdout": "11223344556677ff\n88776655443322ff\n443322ff\n5700\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002405112998530967
+    },
+    {
+      "label": "assemble/lost-carry",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-carry.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-carry.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.003005122001923155
+    },
+    {
+      "label": "link/lost-carry",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-carry.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-carry.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-carry"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.08805203500014613
+    },
+    {
+      "label": "sections/lost-carry",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-carry"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-carry:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         0000101d  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d0  00000000000020d0  000020d0  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.006910387000971241
+    },
+    {
+      "label": "symbols/lost-carry",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-carry"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d0 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20b9 \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 24d\nsequence_join T 1bfe 24d\nsequence_shift T 193f 2bf\nsequence_stack T 1e4b 26a\nsequence_stack_reload T 20b5 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0033447650021116715
+    },
+    {
+      "label": "text/lost-carry",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-carry",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-carry.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.002017679002165096
+    },
+    {
+      "label": "execute/lost-carry",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-carry"
+      ],
+      "exit_code": 0,
+      "stdout": "0\n9999999999999999\nfffffffffffffffe\n88aaccef11335577\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002212668001448037
+    },
+    {
+      "label": "assemble/lost-borrow",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-borrow.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-borrow.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.004460478001419688
+    },
+    {
+      "label": "link/lost-borrow",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-borrow.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-borrow.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-borrow"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.11876023299919325
+    },
+    {
+      "label": "sections/lost-borrow",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-borrow"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-borrow:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         0000101d  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d0  00000000000020d0  000020d0  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0038390869995055255
+    },
+    {
+      "label": "symbols/lost-borrow",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-borrow"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d0 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20b9 \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 24d\nsequence_join T 1bfe 24d\nsequence_shift T 193f 2bf\nsequence_stack T 1e4b 26a\nsequence_stack_reload T 20b5 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002828659999067895
+    },
+    {
+      "label": "text/lost-borrow",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-borrow",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-borrow.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.002039381000940921
+    },
+    {
+      "label": "execute/lost-borrow",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/lost-borrow"
+      ],
+      "exit_code": 0,
+      "stdout": "1\n9999999999999999\nffffffffffffffff\n88aaccef11335577\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0019213060004403815
+    },
+    {
+      "label": "assemble/intervening-flag-clobber",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/intervening-flag-clobber.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/intervening-flag-clobber.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0035436599973763805
+    },
+    {
+      "label": "link/intervening-flag-clobber",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/intervening-flag-clobber.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/intervening-flag-clobber.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/intervening-flag-clobber"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.05900454000220634
+    },
+    {
+      "label": "sections/intervening-flag-clobber",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/intervening-flag-clobber"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/intervening-flag-clobber:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         00001020  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d0  00000000000020d0  000020d0  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0024850610025168862
+    },
+    {
+      "label": "symbols/intervening-flag-clobber",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/intervening-flag-clobber"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d0 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20bc \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 250\nsequence_join T 1c01 24d\nsequence_shift T 1942 2bf\nsequence_stack T 1e4e 26a\nsequence_stack_reload T 20b8 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002581695000117179
+    },
+    {
+      "label": "text/intervening-flag-clobber",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/intervening-flag-clobber",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/intervening-flag-clobber.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0015196410022326745
+    },
+    {
+      "label": "execute/intervening-flag-clobber",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/intervening-flag-clobber"
+      ],
+      "exit_code": 0,
+      "stdout": "1122334455667700\n88776655443322ff\n1122334455667807\n1020304050607080\n",
+      "stderr": "",
+      "elapsed_seconds": 0.001808114000596106
+    },
+    {
+      "label": "assemble/masked-zero-carry-replaced",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/masked-zero-carry-replaced.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/masked-zero-carry-replaced.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0028371179978421424
+    },
+    {
+      "label": "link/masked-zero-carry-replaced",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/masked-zero-carry-replaced.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/masked-zero-carry-replaced.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/masked-zero-carry-replaced"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.057158936997439014
+    },
+    {
+      "label": "sections/masked-zero-carry-replaced",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/masked-zero-carry-replaced"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/masked-zero-carry-replaced:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         0000101e  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d0  00000000000020d0  000020d0  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002680450001207646
+    },
+    {
+      "label": "symbols/masked-zero-carry-replaced",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/masked-zero-carry-replaced"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d0 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20ba \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 24d\nsequence_join T 1bff 24d\nsequence_shift T 193f 2c0\nsequence_stack T 1e4c 26a\nsequence_stack_reload T 20b6 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.001970008001080714
+    },
+    {
+      "label": "text/masked-zero-carry-replaced",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/masked-zero-carry-replaced",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/masked-zero-carry-replaced.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0018290699990757275
+    },
+    {
+      "label": "execute/masked-zero-carry-replaced",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/masked-zero-carry-replaced"
+      ],
+      "exit_code": 0,
+      "stdout": "80000001\n80000001\n80000001\n1000100\n",
+      "stderr": "",
+      "elapsed_seconds": 0.001902138003060827
+    },
+    {
+      "label": "assemble/wrong-join-predecessor",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/wrong-join-predecessor.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/wrong-join-predecessor.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.004004021000582725
+    },
+    {
+      "label": "link/wrong-join-predecessor",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/wrong-join-predecessor.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/wrong-join-predecessor.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/wrong-join-predecessor"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.061951941999723203
+    },
+    {
+      "label": "sections/wrong-join-predecessor",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/wrong-join-predecessor"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/wrong-join-predecessor:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         0000101e  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d0  00000000000020d0  000020d0  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0028518350009107962
+    },
+    {
+      "label": "symbols/wrong-join-predecessor",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/wrong-join-predecessor"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d0 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20ba \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 24d\nsequence_join T 1bfe 24e\nsequence_shift T 193f 2bf\nsequence_stack T 1e4c 26a\nsequence_stack_reload T 20b6 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0026294050003343727
+    },
+    {
+      "label": "text/wrong-join-predecessor",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/wrong-join-predecessor",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/wrong-join-predecessor.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.001656854001339525
+    },
+    {
+      "label": "execute/wrong-join-predecessor",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/wrong-join-predecessor"
+      ],
+      "exit_code": 0,
+      "stdout": "88776655443322ff\n8877665544332300\n88776655443322ff\n9600\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002215501997852698
+    },
+    {
+      "label": "assemble/corrupted-stack-byte",
+      "argv": [
+        "as",
+        "--64",
+        "--defsym",
+        "COFF=0",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/corrupted-stack-byte.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/corrupted-stack-byte.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0028876980031782296
+    },
+    {
+      "label": "link/corrupted-stack-byte",
+      "argv": [
+        "g++",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/harness.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/corrupted-stack-byte.o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/corrupted-stack-byte.s",
+        "-o",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/corrupted-stack-byte"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.06358630300019286
+    },
+    {
+      "label": "sections/corrupted-stack-byte",
+      "argv": [
+        "objdump",
+        "-h",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/corrupted-stack-byte"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/tmp/forge-cpu-sequence-controls-ucuut5bt/corrupted-stack-byte:     file format elf64-x86-64\n\nSections:\nIdx Name          Size      VMA               LMA               File off  Algn\n  0 .note.gnu.property 00000020  0000000000000350  0000000000000350  00000350  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  1 .note.gnu.build-id 00000024  0000000000000370  0000000000000370  00000370  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  2 .interp       0000001c  0000000000000394  0000000000000394  00000394  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  3 .gnu.hash     00000034  00000000000003b0  00000000000003b0  000003b0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  4 .dynsym       00000198  00000000000003e8  00000000000003e8  000003e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  5 .dynstr       000001d3  0000000000000580  0000000000000580  00000580  2**0\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  6 .gnu.version  00000022  0000000000000754  0000000000000754  00000754  2**1\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  7 .gnu.version_r 00000070  0000000000000778  0000000000000778  00000778  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  8 .rela.dyn     00000108  00000000000007e8  00000000000007e8  000007e8  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n  9 .rela.plt     000000a8  00000000000008f0  00000000000008f0  000008f0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 10 .init         00000017  0000000000001000  0000000000001000  00001000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 11 .plt          00000080  0000000000001020  0000000000001020  00001020  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 12 .plt.got      00000008  00000000000010a0  00000000000010a0  000010a0  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 13 .text         00001022  00000000000010b0  00000000000010b0  000010b0  2**4\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 14 .fini         00000009  00000000000020d4  00000000000020d4  000020d4  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, CODE\n 15 .rodata       00000004  0000000000003000  0000000000003000  00003000  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 16 .eh_frame_hdr 0000002c  0000000000003004  0000000000003004  00003004  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 17 .eh_frame     000000b8  0000000000003030  0000000000003030  00003030  2**3\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 18 .note.ABI-tag 00000020  00000000000030e8  00000000000030e8  000030e8  2**2\n                  CONTENTS, ALLOC, LOAD, READONLY, DATA\n 19 .init_array   00000008  0000000000004dc0  0000000000004dc0  00003dc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 20 .fini_array   00000008  0000000000004dc8  0000000000004dc8  00003dc8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 21 .dynamic      000001f0  0000000000004dd0  0000000000004dd0  00003dd0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 22 .got          00000028  0000000000004fc0  0000000000004fc0  00003fc0  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 23 .got.plt      00000050  0000000000004fe8  0000000000004fe8  00003fe8  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 24 .data         00000010  0000000000005038  0000000000005038  00004038  2**3\n                  CONTENTS, ALLOC, LOAD, DATA\n 25 .bss          00000280  0000000000005080  0000000000005080  00004048  2**6\n                  ALLOC\n 26 .comment      0000001f  0000000000000000  0000000000000000  00004048  2**0\n                  CONTENTS, READONLY\n",
+      "stderr": "",
+      "elapsed_seconds": 0.004036198999529006
+    },
+    {
+      "label": "symbols/corrupted-stack-byte",
+      "argv": [
+        "nm",
+        "--format=posix",
+        "--print-size",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/corrupted-stack-byte"
+      ],
+      "exit_code": 0,
+      "stdout": "COFF a 0 \n_DYNAMIC d 4dd0 \n_GLOBAL_OFFSET_TABLE_ d 4fe8 \n_IO_stdin_used R 3000 4\n_ITM_deregisterTMCloneTable w         \n_ITM_registerTMCloneTable w         \n_ZNSi10_M_extractImEERSiRT_@GLIBCXX_3.4.9 U         \n_ZNSo3putEc@GLIBCXX_3.4 U         \n_ZNSo5flushEv@GLIBCXX_3.4 U         \n_ZNSo9_M_insertImEERSoT_@GLIBCXX_3.4.9 U         \n_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@GLIBCXX_3.4.9 U         \n_ZSt21ios_base_library_initv@GLIBCXX_3.4.32 U         \n_ZSt2wsIcSt11char_traitsIcEERSt13basic_istreamIT_T0_ES6_@GLIBCXX_3.4 U         \n_ZSt3cin@GLIBCXX_3.4 B 51e0 118\n_ZSt4cout@GLIBCXX_3.4 B 50c0 110\n__FRAME_END__ r 30e4 \n__GNU_EH_FRAME_HDR r 3004 \n__TMC_END__ D 5048 \n__abi_tag r 30e8 20\n__bss_start B 5080 \n__cxa_finalize@GLIBC_2.2.5 w         \n__data_start D 5038 \n__do_global_dtors_aux t 1290 \n__do_global_dtors_aux_fini_array_entry d 4dc8 \n__dso_handle D 5040 \n__frame_dummy_init_array_entry d 4dc0 \n__gmon_start__ w         \n__libc_start_main@GLIBC_2.34 U         \n_edata D 5048 \n_end B 5300 \n_fini T 20d4 \n_init T 1000 \n_start T 11f0 22\ncompleted.0 b 52f8 1\ndata_start W 5038 \nderegister_tm_clones t 1220 \nferror@GLIBC_2.2.5 U         \nforge_lifted T 20be \nframe_dummy t 12d0 \nmain T 10b0 13c\nregister_tm_clones t 1250 \nsequence_alias T 12d9 23c\nsequence_carry_borrow T 1515 1dd\nsequence_flag_preserve T 16f2 24d\nsequence_join T 1bfe 24d\nsequence_shift T 193f 2bf\nsequence_stack T 1e4b 26f\nsequence_stack_reload T 20ba 4\nstdin@GLIBC_2.2.5 B 5080 8\n",
+      "stderr": "",
+      "elapsed_seconds": 0.002580322001449531
+    },
+    {
+      "label": "text/corrupted-stack-byte",
+      "argv": [
+        "objcopy",
+        "--only-section=.text",
+        "-O",
+        "binary",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/corrupted-stack-byte",
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/corrupted-stack-byte.text"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.0016699890002200846
+    },
+    {
+      "label": "execute/corrupted-stack-byte",
+      "argv": [
+        "/tmp/forge-cpu-sequence-controls-ucuut5bt/corrupted-stack-byte"
+      ],
+      "exit_code": 0,
+      "stdout": "5a22334422ff7700\n88776655443322ff\n5a22334422ff7701\n200\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0021541200003412087
+    }
+  ],
+  "original_observations": [
+    {
+      "name": "sequence_alias",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+      "stdout": "1122334455660000\n88776655443322ff\n443322ff\n5700\nffeeddccbbaa0110\n123456789abcd01\n89abcd01\n1200\n13579bdf24688000\nfedcba987654327f\n7654327f\n9601\n89abcdef01230101\n76543210fedcba01\nfedcba01\n200\n123456789ab8081\nfedcba9876543280\n76543280\n8600\nf0e1d2c3b4a50182\nf1e2d3c4b5a6901\n4b5a6901\n600\n800000000000ffff\n7fffffffffffffff\nffffffff\n8600\n7fffffffffffaa56\n80000000000000aa\naa\n8600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_alias": {
+          "hex": "4989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8ff7766554433221148baff2233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b8ffac6824df9b571348ba7f32547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b800452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d188d46683c0014989c04d89c189d04989c00f90c09f0fb7c04989c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889d0eb034c89c0c3",
+          "sha256": "cbf594991e22dd00212342dc73a6ae41ddfcd78d430f6146fcfb96c5a1e99c80"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 1.794700074242428e-05,
+      "comparison_errors": [],
+      "comparison_seconds": 9.112499901675619e-05,
+      "status": "passed"
+    },
+    {
+      "name": "sequence_carry_borrow",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+      "stdout": "0\n999999999999999a\nfffffffffffffffe\n88aaccef11335577\n1\n9999999999999999\nffffffffffffffff\n88aaccef11335576\n8000000000000000\n7fffffffffffffff\n7ffffffffffffffe\n7fffffffffffffff\n8000000000000001\n8000000000000001\n7fffffffffffffff\n7fffffffffffffff\nfffffffffffffffe\n0\n0\nffffffffffffffff\n0\n0\n0\n0\nffffffffffffffff\n1111111111111100\n2468acf13579bdf\n159e26ad37c048bf\n7fffffffffffffff\n0\n8000000000000001\n0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_carry_borrow": {
+          "hex": "4989d348c7c2000000004883f90074694883f9010f848c0000004883f9020f84af0000004883f9030f84d20000004883f9040f84f20000004883f9050f84120100004883f9060f843201000048b8000000000000008048b9ffffffffffffffff48ba000000000000008049b8ffffffffffffff7fe92d01000048b8ffffffffffffffff48b9010000000000000048ba887766554433221149b81122334455667788e90001000048b8000000000000000048b9010000000000000048ba887766554433221149b81122334455667788e9d300000048b8ffffffffffffff7f48b9010000000000000048baffffffffffffff7f49b80000000000000000e9a600000048b8000000000000008048b9010000000000000048ba000000000000008049b80100000000000000eb7c48b8ffffffffffffffff48b9ffffffffffffffff48baffffffffffffffff49b80000000000000000eb5248b8000000000000000048b9000000000000000048ba000000000000000049b80000000000000000eb2848b8efcdab896745230148b91032547698badcfe48bae0ac6824df9b571349b82064a8ec3175b9fd4989c14989d24801c84c11c24929c94d19c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4889c0eb084889d0eb034c89c8c3",
+          "sha256": "da7bd064ccbba57a81072694b2ae4254e2afd2d809f1fefba48864ec417446f4"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 1.702499866951257e-05,
+      "comparison_errors": [],
+      "comparison_seconds": 4.806099968845956e-05,
+      "status": "passed"
+    },
+    {
+      "name": "sequence_flag_preserve",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+      "stdout": "1122334455667701\n88776655443322ff\n88776655443322ff\nfedcba9876543210\nffeeddccbbaa9900\n123456789abcd01\nffeeddccbbaa9917\n1020304050607080\n13579bdf2468ac01\nfedcba987654327f\nfedcba987654327f\nfedcba9876543210\n89abcdef01234500\n76543210fedcba01\n89abcdef01234508\n1020304050607080\n123456789abcd01\nfedcba9876543280\nfedcba9876543280\nfedcba9876543210\nf0e1d2c3b4a59600\nf1e2d3c4b5a6901\nf0e1d2c3b4a59689\n1020304050607080\n8000000000000000\n7fffffffffffffff\n8000000000000106\n1020304050607080\n7fffffffffffff01\n80000000000000aa\n80000000000000aa\nfedcba9876543210\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_flag_preserve": {
+          "hex": "4989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8ff7766554433221148baff2233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b8ffac6824df9b571348ba7f32547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b800452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d14889c14839d14889c84c8d40084c0f42c20f92c0720c49b98070605040302010eb0a49b91032547698badcfe4983fb0074114983fb0174104983fb02740f4c89c8eb0d4889c0eb084889d0eb034c89c0c3",
+          "sha256": "b9aaf3298925c8aefe135ebea3cb9560521b633ac59556097ae61a16a5af0fdd"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 1.340000017080456e-05,
+      "comparison_errors": [],
+      "comparison_seconds": 4.990399975213222e-05,
+      "status": "passed"
+    },
+    {
+      "name": "sequence_shift",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n8 0\n8 1\n8 2\n8 3\n9 0\n9 1\n9 2\n9 3\n",
+      "stdout": "80000001\nc001d00d5a5a5a5a\n80000001\n10100\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000002\n1000101\n80000001\n80000001\n80000001\n0\n40000000\n40000000\n40000001\n101\n1\n1\n1\n0\n3fffffff\n3fffffff\n40000000\n101\n1\n1\n1\n0\n1999a222\n1999a222\n1999a222\n100\n0\n1122334455667788\n1\n10101\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_shift": {
+          "hex": "4989d348c7c2000000004883f9000f84840000004883f9010f84ae0000004883f9020f84d80000004883f9030f84020100004883f9040f842c0100004883f9050f84560100004883f9060f84800100004883f9070f84a70100004883f9080f84ce01000048b8010000400000ffff48c7c13f00000049b8887766554433221149b9ffffffffffffffff49ba0000000000000000e9c901000048b8010000804433221148c7c10000000049b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e99501000048b8010000804433221148c7c12000000049b8efcdab896745230149b9000000000000000049ba0100000000000000e96101000048b8010000804433221148c7c14000000049b81032547698badcfe49b9ffffffffffffff7f49baffffffffffffffffe92d01000048b8010000804433221148c7c16000000049b8aa55aa55aa55aa5549b9010000000000000049ba0000000000000000e9f900000048b80100008098badcfe48c7c10100000049b855aa55aa55aa55aa49b9000000000000008049ba0100000000000000e9c500000048b8020000007856341248c7c10100000049b8010000000000008049b9100000000000000049ba0100000000000000e99100000048b8ffffffff5a5a5a5a48c7c10200000049b8feffffffffffff7f49b9800000000000000049ba0000000000000000eb6048b8010000800dd001c048c7c11f00000049b8ffeeddccbbaa998849b9000000000000000049ba0000000000000000eb2f48b8444433332222111148c7c12100000049b8080706050403020149b9000000000000000049ba01000000000000004d39d1d3e84989c1490f44c0410f92c20f9ac50f94c20f98c6450fb6d20fb6cd0fb7d249c7c0000000004d11c8c1e108c1e2104109ca4109d24983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889c0eb034c89c0c3",
+          "sha256": "9bb487dfdba76991609d557930dd24722a3e142d09864e261bf696bedd5c53d5"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 1.5331999748013914e-05,
+      "comparison_errors": [],
+      "comparison_seconds": 0.00011587100016186014,
+      "status": "passed"
+    },
+    {
+      "name": "sequence_join",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+      "stdout": "112233445566ffff\n1122334455670000\n88776655443322ff\n1600\n123456789abcd01\n123456789abcd01\n123456789abcd01\n200\n13579bdf24687fff\n13579bdf24688000\nfedcba987654327f\n1600\n76543210fedcba01\n76543210fedcba01\n76543210fedcba01\n200\n123456789ab8080\n123456789ab8081\nfedcba9876543280\n600\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\nf1e2d3c4b5a6901\n200\n7fffffffffffffff\n7fffffffffffffff\n7fffffffffffffff\n600\n7fffffffffffaa55\n7fffffffffffaa56\n80000000000000aa\n600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_join": {
+          "hex": "4989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8ff7766554433221148baff2233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b8ffac6824df9b571348ba7f32547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b800452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d14889c14839d172084889d04839c0eb0288d44989c149c7c0000000004911c04c89c10f90c09f0fb7c04989c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889c8eb034889d0c3",
+          "sha256": "534ad3becbf1dbc94ca5acae8f1bddea1c13b09e2da5f8b8ecdc080d00e76ee2"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 1.4160999853629619e-05,
+      "comparison_errors": [],
+      "comparison_seconds": 0.00012969199815415777,
+      "status": "passed"
+    },
+    {
+      "name": "sequence_stack",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n1 0\n1 1\n1 2\n1 3\n2 0\n2 1\n2 2\n2 3\n3 0\n3 1\n3 2\n3 3\n4 0\n4 1\n4 2\n4 3\n5 0\n5 1\n5 2\n5 3\n6 0\n6 1\n6 2\n6 3\n7 0\n7 1\n7 2\n7 3\n",
+      "stdout": "5a22334422ff77ff\n88776655443322ff\n5a22334422ff7800\n1600\n5aeeddcccd01990f\n123456789abcd01\n5aeeddcccd01990f\n600\n5a579bdf327facff\nfedcba987654327f\n5a579bdf327fad00\n1600\n5aabcdefba014500\n76543210fedcba01\n5aabcdefba014500\n600\n5a2345673280cd80\nfedcba9876543280\n5a2345673280cd81\n600\n5ae1d2c369019681\nf1e2d3c4b5a6901\n5ae1d2c369019681\n600\n5a000000ffff00fe\n7fffffffffffffff\n5a000000ffff00fe\n200\n5affffff00aaff55\n80000000000000aa\n5affffff00aaff56\n600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_stack": {
+          "hex": "4883ec384989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8ff7766554433221148baff2233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b8ffac6824df9b571348ba7f32547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b800452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d148894424284889542430668954242ac644242f5a4839d0488b4c2428e8490000004989c1488b54243049c7c0000000004d11c84c89c10f90c09f0fb7c04989c2488d6424384983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889d0eb034889c8c3",
+          "sha256": "b6fb143aa39627729d7fca4cc526f64ccf414bd770f9e05a7ed7ff11c3e35976"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 1.9969000277342275e-05,
+      "comparison_errors": [],
+      "comparison_seconds": 0.0001284300014958717,
+      "status": "passed"
+    }
+  ],
+  "mutation_controls": [
+    {
+      "name": "preserved-parent-bit",
+      "specimen": "sequence_alias",
+      "vector": 0,
+      "before": "    movq %r8, %r9\n",
+      "after": "    movq %r8, %r9\n    movabsq $0x1122324455660000, %r9\n",
+      "expected_mutant": [
+        1234604516924850176,
+        9833440827789222655,
+        1144201983,
+        22272
+      ],
+      "classification": "deliberate-test-control",
+      "source_sha256": "fc3c92eccac0c2f2ccf5137ff0f2c4402d9e9c1cd76dbaf1ccac98ec7a429c51",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "1122324455660000\n88776655443322ff\n443322ff\n5700\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_alias": {
+          "hex": "4989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8ff7766554433221148baff2233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b8ffac6824df9b571348ba7f32547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b800452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d188d46683c0014989c04d89c149b9000066554432221189d04989c00f90c09f0fb7c04989c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889d0eb034c89c0c3",
+          "sha256": "0a6e7a444bfaf73f3037d4d8a9cfcf48ea9092f9f9aec4e0efdb3195925ad676"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 5.678997695213184e-06,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 5,
+          "expected_size": 48,
+          "actual_size": 48,
+          "expected": "b'1122334455660000\\n88776655'",
+          "actual": "b'1122324455660000\\n88776655'"
+        }
+      ],
+      "comparison_seconds": 5.899800089537166e-05,
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "stale-full-register-consumer",
+      "specimen": "sequence_alias",
+      "vector": 0,
+      "before": "    addw $1, %ax\n    movq %rax, %r8\n",
+      "after": "    addw $1, %ax\n    movabsq $0x11223344556677ff, %r8\n",
+      "expected_mutant": [
+        1234605616436508671,
+        9833440827789222655,
+        1144201983,
+        22272
+      ],
+      "classification": "deliberate-test-control",
+      "source_sha256": "96be31df393953b3994ddce3456aeac1474389c31ac1721b1dbd4083611f36c2",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "11223344556677ff\n88776655443322ff\n443322ff\n5700\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_alias": {
+          "hex": "4989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8ff7766554433221148baff2233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b8ffac6824df9b571348ba7f32547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b800452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d188d46683c00149b8ff776655443322114d89c189d04989c00f90c09f0fb7c04989c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889d0eb034c89c0c3",
+          "sha256": "6422d4d4c97a6223244fca597375fa45d4c4e22b82cf5e15e053dd94db7598f4"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 7.260998245328665e-06,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 12,
+          "expected_size": 48,
+          "actual_size": 48,
+          "expected": "b'1122334455660000\\n88776655443322f'",
+          "actual": "b'11223344556677ff\\n88776655443322f'"
+        }
+      ],
+      "comparison_seconds": 7.68429999880027e-05,
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "lost-carry",
+      "specimen": "sequence_carry_borrow",
+      "vector": 0,
+      "before": "    adcq %r8, %rdx\n",
+      "after": "    addq %r8, %rdx\n",
+      "expected_mutant": [
+        0,
+        11068046444225730969,
+        18446744073709551614,
+        9847908862356837751
+      ],
+      "classification": "deliberate-test-control",
+      "source_sha256": "9a7f93180727f7dc25e9642ce1417f114244194a4c2405a86d43d58320b6a6ed",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "0\n9999999999999999\nfffffffffffffffe\n88aaccef11335577\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_carry_borrow": {
+          "hex": "4989d348c7c2000000004883f90074694883f9010f848c0000004883f9020f84af0000004883f9030f84d20000004883f9040f84f20000004883f9050f84120100004883f9060f843201000048b8000000000000008048b9ffffffffffffffff48ba000000000000008049b8ffffffffffffff7fe92d01000048b8ffffffffffffffff48b9010000000000000048ba887766554433221149b81122334455667788e90001000048b8000000000000000048b9010000000000000048ba887766554433221149b81122334455667788e9d300000048b8ffffffffffffff7f48b9010000000000000048baffffffffffffff7f49b80000000000000000e9a600000048b8000000000000008048b9010000000000000048ba000000000000008049b80100000000000000eb7c48b8ffffffffffffffff48b9ffffffffffffffff48baffffffffffffffff49b80000000000000000eb5248b8000000000000000048b9000000000000000048ba000000000000000049b80000000000000000eb2848b8efcdab896745230148b91032547698badcfe48bae0ac6824df9b571349b82064a8ec3175b9fd4989c14989d24801c84c01c24929c94d19c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4889c0eb084889d0eb034c89c8c3",
+          "sha256": "1b6311658139823b10d0e18c2d9c297c99c9bf76307d20c1b582e1bc5f94267e"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 7.767499846522696e-05,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 17,
+          "expected_size": 53,
+          "actual_size": 53,
+          "expected": "b'999999999999a\\nfffffffffffffffe\\n8'",
+          "actual": "b'9999999999999\\nfffffffffffffffe\\n8'"
+        }
+      ],
+      "comparison_seconds": 0.0004308179995859973,
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "lost-borrow",
+      "specimen": "sequence_carry_borrow",
+      "vector": 1,
+      "before": "    sbbq %r8, %r10\n",
+      "after": "    subq %r8, %r10\n",
+      "expected_mutant": [
+        1,
+        11068046444225730969,
+        18446744073709551615,
+        9847908862356837751
+      ],
+      "classification": "deliberate-test-control",
+      "source_sha256": "d44424ee3c5ea45f13da7689d23214ae80415b83e623b05bf40084cdc536373d",
+      "inputs": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "stdin": "1 0\n1 1\n1 2\n1 3\n",
+      "stdout": "1\n9999999999999999\nffffffffffffffff\n88aaccef11335577\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_carry_borrow": {
+          "hex": "4989d348c7c2000000004883f90074694883f9010f848c0000004883f9020f84af0000004883f9030f84d20000004883f9040f84f20000004883f9050f84120100004883f9060f843201000048b8000000000000008048b9ffffffffffffffff48ba000000000000008049b8ffffffffffffff7fe92d01000048b8ffffffffffffffff48b9010000000000000048ba887766554433221149b81122334455667788e90001000048b8000000000000000048b9010000000000000048ba887766554433221149b81122334455667788e9d300000048b8ffffffffffffff7f48b9010000000000000048baffffffffffffff7f49b80000000000000000e9a600000048b8000000000000008048b9010000000000000048ba000000000000008049b80100000000000000eb7c48b8ffffffffffffffff48b9ffffffffffffffff48baffffffffffffffff49b80000000000000000eb5248b8000000000000000048b9000000000000000048ba000000000000000049b80000000000000000eb2848b8efcdab896745230148b91032547698badcfe48bae0ac6824df9b571349b82064a8ec3175b9fd4989c14989d24801c84c11c24929c94d29c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4889c0eb084889d0eb034c89c8c3",
+          "sha256": "9bb5023da447f96bc0f7539fdf26de9af6610c34982ae0b417c26750da7947aa"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 5.918998795095831e-06,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 51,
+          "expected_size": 53,
+          "actual_size": 53,
+          "expected": "b'accef11335576\\n'",
+          "actual": "b'accef11335577\\n'"
+        }
+      ],
+      "comparison_seconds": 4.245300078764558e-05,
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "intervening-flag-clobber",
+      "specimen": "sequence_flag_preserve",
+      "vector": 0,
+      "before": "    leaq 8(%rax), %r8\n",
+      "after": "    leaq 8(%rax), %r8\n    cmpq %rcx, %rcx\n",
+      "expected_mutant": [
+        1234605616436508416,
+        9833440827789222655,
+        1234605616436508679,
+        1161981756646125696
+      ],
+      "classification": "deliberate-test-control",
+      "source_sha256": "2f29b88d920c37e78923a74689780bc44d6ce01ac9c21ef427fc6a466a295e5c",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "1122334455667700\n88776655443322ff\n1122334455667807\n1020304050607080\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_flag_preserve": {
+          "hex": "4989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8ff7766554433221148baff2233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b8ffac6824df9b571348ba7f32547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b800452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d14889c14839d14889c84c8d40084839c94c0f42c20f92c0720c49b98070605040302010eb0a49b91032547698badcfe4983fb0074114983fb0174104983fb02740f4c89c8eb0d4889c0eb084889d0eb034c89c0c3",
+          "sha256": "1cacb9d52ad3b5968e622782c1be3d1c5a74aa16af1fb40ad9e799781567f2c0"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 6.399000994861126e-06,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 15,
+          "expected_size": 68,
+          "actual_size": 68,
+          "expected": "b'2334455667701\\n88776655443322ff\\n8'",
+          "actual": "b'2334455667700\\n88776655443322ff\\n1'"
+        }
+      ],
+      "comparison_seconds": 4.960400110576302e-05,
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "masked-zero-carry-replaced",
+      "specimen": "sequence_shift",
+      "vector": 1,
+      "before": "    shrl %cl, %eax\n",
+      "after": "    shrl %cl, %eax\n    clc\n",
+      "expected_mutant": [
+        2147483649,
+        2147483649,
+        2147483649,
+        16777472
+      ],
+      "classification": "deliberate-test-control",
+      "source_sha256": "599a275b96cbf5c788baf475fc1570b0c60bfdc3aa2f927881610b3c3e9c6c3a",
+      "inputs": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "stdin": "1 0\n1 1\n1 2\n1 3\n",
+      "stdout": "80000001\n80000001\n80000001\n1000100\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_shift": {
+          "hex": "4989d348c7c2000000004883f9000f84840000004883f9010f84ae0000004883f9020f84d80000004883f9030f84020100004883f9040f842c0100004883f9050f84560100004883f9060f84800100004883f9070f84a70100004883f9080f84ce01000048b8010000400000ffff48c7c13f00000049b8887766554433221149b9ffffffffffffffff49ba0000000000000000e9c901000048b8010000804433221148c7c10000000049b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e99501000048b8010000804433221148c7c12000000049b8efcdab896745230149b9000000000000000049ba0100000000000000e96101000048b8010000804433221148c7c14000000049b81032547698badcfe49b9ffffffffffffff7f49baffffffffffffffffe92d01000048b8010000804433221148c7c16000000049b8aa55aa55aa55aa5549b9010000000000000049ba0000000000000000e9f900000048b80100008098badcfe48c7c10100000049b855aa55aa55aa55aa49b9000000000000008049ba0100000000000000e9c500000048b8020000007856341248c7c10100000049b8010000000000008049b9100000000000000049ba0100000000000000e99100000048b8ffffffff5a5a5a5a48c7c10200000049b8feffffffffffff7f49b9800000000000000049ba0000000000000000eb6048b8010000800dd001c048c7c11f00000049b8ffeeddccbbaa998849b9000000000000000049ba0000000000000000eb2f48b8444433332222111148c7c12100000049b8080706050403020149b9000000000000000049ba01000000000000004d39d1d3e8f84989c1490f44c0410f92c20f9ac50f94c20f98c6450fb6d20fb6cd0fb7d249c7c0000000004d11c8c1e108c1e2104109ca4109d24983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889c0eb034c89c0c3",
+          "sha256": "9b43b15e37fadd58de412da198582b8cf4b9c801fabc6fe4ab5801b293cf60ee"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 6.169000698719174e-06,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 25,
+          "expected_size": 35,
+          "actual_size": 35,
+          "expected": "b'0001\\n80000002\\n1000101\\n'",
+          "actual": "b'0001\\n80000001\\n1000100\\n'"
+        }
+      ],
+      "comparison_seconds": 6.556700100190938e-05,
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "wrong-join-predecessor",
+      "specimen": "sequence_join",
+      "vector": 0,
+      "before": "1:\n    movb %dl, %ah\n2:\n",
+      "after": "1:\n    movq %rdx, %rax\n2:\n",
+      "expected_mutant": [
+        9833440827789222655,
+        9833440827789222656,
+        9833440827789222655,
+        38400
+      ],
+      "classification": "deliberate-test-control",
+      "source_sha256": "c92c7fd5d67b319f2dd04b25e5e2ecba6bbe212aa0907098a70937fa442d5bf2",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "88776655443322ff\n8877665544332300\n88776655443322ff\n9600\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_join": {
+          "hex": "4989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8ff7766554433221148baff2233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b8ffac6824df9b571348ba7f32547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b800452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d14889c14839d172084889d04839c0eb034889d04989c149c7c0000000004911c04c89c10f90c09f0fb7c04989c24983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889c8eb034889d0c3",
+          "sha256": "18a951885e6c2bce616b82a3111a928484e8fa5a1b3e4256f74aa73d6e8b10fa"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 5.688998498953879e-06,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 0,
+          "expected_size": 56,
+          "actual_size": 56,
+          "expected": "b'112233445566ffff\\n112'",
+          "actual": "b'88776655443322ff\\n887'"
+        }
+      ],
+      "comparison_seconds": 6.125100117060356e-05,
+      "status": "detected-semantic-mismatch"
+    },
+    {
+      "name": "corrupted-stack-byte",
+      "specimen": "sequence_stack",
+      "vector": 0,
+      "before": "    movb $0x5a, 47(%rsp)\n",
+      "after": "    movb $0x5a, 47(%rsp)\n    movb $0, 40(%rsp)\n",
+      "expected_mutant": [
+        6494809980359636736,
+        9833440827789222655,
+        6494809980359636737,
+        512
+      ],
+      "classification": "deliberate-test-control",
+      "source_sha256": "1408c647d7f53c6ece95ce0702c878738d599bf3c09d99bcb02e452ce8bbbec8",
+      "inputs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "stdin": "0 0\n0 1\n0 2\n0 3\n",
+      "stdout": "5a22334422ff7700\n88776655443322ff\n5a22334422ff7701\n200\n",
+      "stderr": "",
+      "exit_code": 0,
+      "encoded_functions": {
+        "sequence_stack": {
+          "hex": "4883ec384989d348c7c2000000004883f90074734883f9010f84a00000004883f9020f84cd0000004883f9030f84fa0000004883f9040f84270100004883f9050f84510100004883f9060f847b01000048b855ffffffffffff7f48baaa0000000000008049b8ffeeddccbbaa998849b9ffffffffffffffff49ba0000000000000000e97601000048b8ff7766554433221148baff2233445566778849b85a5a5a5a0dd001c049b9000000000000000049ba0000000000000000e93f01000048b80f99aabbccddeeff48ba01cdab896745230149b8efcdab896745230149b9000000000000000049ba0100000000000000e90801000048b8ffac6824df9b571348ba7f32547698badcfe49b81032547698badcfe49b9010000000000000049ba0000000000000000e9d100000048b800452301efcdab8948ba01badcfe1032547649b8aa55aa55aa55aa5549b9000000000000008049ba0100000000000000e99a00000048b880cdab896745230148ba8032547698badcfe49b855aa55aa55aa55aa49b9ffffffffffffff7f49baffffffffffffffffeb6648b88196a5b4c3d2e1f048ba01695a4b3c2d1e0f49b8010000000000008049b9100000000000000049ba0100000000000000eb3248b8fe0000000000008048baffffffffffffff7f49b8feffffffffffff7f49b9800000000000000049ba00000000000000004d39d148894424284889542430668954242ac644242f5ac6442428004839d0488b4c2428e8490000004989c1488b54243049c7c0000000004d11c84c89c10f90c09f0fb7c04989c2488d6424384983fb0074114983fb0174104983fb02740f4c89d0eb0d4c89c8eb084889d0eb034889c8c3",
+          "sha256": "6efd2d2e72e7e2ba0200beacaad641dc99117fe81c211b8df55fc7b96318bd54"
+        },
+        "sequence_stack_reload": {
+          "hex": "4889c8c3",
+          "sha256": "f57d482d96c4e2d65ef0a644bb1bd1270a4026cc754c1d491a90a358f9a47d07"
+        }
+      },
+      "input_generation_seconds": 5.638001312036067e-06,
+      "comparison_errors": [
+        {
+          "field": "stdout",
+          "offset": 14,
+          "expected_size": 56,
+          "actual_size": 55,
+          "expected": "b'22334422ff77ff\\n88776655443322ff\\n'",
+          "actual": "b'22334422ff7700\\n88776655443322ff\\n'"
+        }
+      ],
+      "comparison_seconds": 8.974299998953938e-05,
+      "status": "detected-semantic-mismatch"
+    }
+  ],
+  "source_revision": "bd57698d0634b262f9fa3701ce8b83fed11ce99c",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.64"
+  },
+  "scope": "supplemental native Linux x64; no Forge/macOS/Windows qualification inferred",
+  "source_sha256": {
+    "tests/differential/fixtures/arithmetic/sequence_observations.S": "242da564dcd0ec385a0a63f5ce0d82e50d6dcb6615f979198c3999fc20f120ad",
+    "tests/support/native_harness.cpp": "32ac376d26d6dbae28d7dbf7a2009cb69f0d93f2ebf223fe07308a4a297057e1",
+    "tests/differential/test_sequence_observations.py": "26b416cd1d2bee825da107c9312794a3e56111b4eb2e65a90ebf0ee5230c9836",
+    "tests/differential/comparison.py": "e41c75a2e87f0fca2e9974fc6f13ae96d70f46cce1cd6713035ab753e298aaff",
+    "tests/differential/manifests/arithmetic_sequence_alias.json": "9991ed20bbebce6a35f6f496dca8104e942d0474fca08856f43a4edf379c0134",
+    "tests/differential/manifests/arithmetic_sequence_carry_borrow.json": "0a461b462e8d5c3088fe8735de77c9e937888056231b8199e6e312b901a56a74",
+    "tests/differential/manifests/arithmetic_sequence_flag_preserve.json": "d8333bde8b3421476c7d5a1a7297502660353e296806610a99c418040ae69f5c",
+    "tests/differential/manifests/arithmetic_sequence_shift.json": "db6e0f981fd54445e473ff1952ae193d9cca4e8aa291d20fe86ab5f11ade47c3",
+    "tests/differential/manifests/arithmetic_sequence_join.json": "91e7342340a6ac6699f8a9c0b1b5a52babe449b92ad770600f0908db6e3d94fb",
+    "tests/differential/manifests/arithmetic_sequence_stack.json": "4dd447d990ffb7e5f9e0e5d8fc9a588ff6ea2698a038684664050f2e66ddb1a6"
+  },
+  "committed_sources": true,
+  "toolchain": {
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "as": "GNU assembler (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-linux-gnu'.\n",
+    "nm": "GNU nm (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n",
+    "objcopy": "GNU objcopy (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n",
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n"
+  },
+  "temporary_artifact_bytes": 400622,
+  "elapsed_seconds": 1.3960516820006887
+}
