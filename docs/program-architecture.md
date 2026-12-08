@@ -257,6 +257,15 @@ The existing verifier belongs immediately after emission. Canonicalization and c
 
 For a **compatibility transformation**, record its input identity, assumptions, promised observables and comparison oracle. Preserve the same defined results, memory effects and traps within the declared scope. For **modernization**, specify the intended difference, permitted inputs and affected observations before applying the change. Compare unaffected behavior to the old reference and the changed behavior to an independently specified expectation. A verifier failure, unmet assumption, missing observation or unexplained change disqualifies the candidate. Keep the canonical input and the failed stage's evidence. ML-guided pass selection belongs at this same decision point. LLM-assisted analysis can suggest a target or repair for review, with its evidence recorded as an inference until validated.
 
+The [PATCH.1 binary transformation contract](binary-transformation.md) applies
+this rule to a bounded precompilation guest-byte stage: immutable original,
+exact stage applicability, privately prepared derived bytes, fresh ordinary
+parse/recovery/admission, retained provenance and separate modified qualification.
+Existing parsed or recovered objects are never mutated behind their borrowed
+storage. Production buffer admission, original-source publication protection and
+qualified MEM sealed-code enforcement remain PATCH.2 gates; no production patch
+interface or runtime code mutation is enabled by the research model.
+
 For provenance, the durable anchor is the input image, function RVA, instruction range and, for a transfer, the recovered edge and its kind. Group analysis reports its input path and requested entry even when invoked independently of emission. An instruction failure can also identify the actual nested function, block, instruction bytes, file offset and attempted target. Add LLVM annotations only where a consumer can use them. A guard may be synthetic, an inlined operation may have several origins, and a deleted instruction may have no output location. The evidence accompanying an optimized artifact should identify its canonical input and the transformation that produced it, even when a precise instruction mapping is unavailable. [Diagnostic schema](diagnostics.md#function-lift-diagnostics) · [Callee and target regressions](../tests/integration/test_functions.py)
 
 ## Guest invocation and memory
