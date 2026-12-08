@@ -21,6 +21,9 @@ runs:
       with:
         presets: ${{ inputs.preset }}
         compiler-cache: 'true'
+    - name: Verify the compilation resource observer
+      shell: bash
+      run: python -B tests/benchmarks/compilation/test_observer.py
     - name: Build and verify the native preset offline
       id: verify
       env:

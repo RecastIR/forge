@@ -1,0 +1,20 @@
+forge-memory-trace 1
+name identity-exhaustion
+# Allocation and backing identities are never reused. Publication that needs an identity
+# beyond the last one is refused before anything is claimed, and release returns none.
+image 6 0x3000
+section 0x1000 0x2000 rw
+template 0x2000 writable
+row 0x1000 0x2000 0 0 rw
+identities 1
+malloc a 16 -> ok
+malloc b 16 -> exhausted
+free a -> ok
+malloc c 16 -> exhausted
+identities 3
+backing-identities 0
+malloc d 16 -> exhausted
+backing-identities 1
+malloc e 16 -> ok
+malloc f 16 -> exhausted
+write e 01 -> ok

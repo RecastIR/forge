@@ -23,7 +23,7 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   add_executable(runtime_contract unit/runtime.cpp unit/runtime_memory.cpp unit/runtime_process.cpp
     unit/runtime_console_process.cpp unit/runtime_write.cpp unit/runtime_startup_info.cpp unit/runtime_page_protection.cpp unit/runtime_memory_query.cpp
     unit/runtime_math_error.cpp unit/runtime_critical_section.cpp unit/runtime_dynamic_tls.cpp
-    unit/runtime_address_space.cpp unit/runtime_page_state.cpp
+    unit/runtime_address_space.cpp unit/runtime_commitment.cpp unit/runtime_page_state.cpp
     $<TARGET_OBJECTS:runtime_transfer_probe> $<TARGET_OBJECTS:runtime_query_probe>)
   target_link_libraries(runtime_contract PRIVATE forge_runtime Threads::Threads)
   # The runtime-only tests also consume the Forge expectations, without a Python or JSON library dependency.
@@ -51,10 +51,17 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   target_include_directories(runtime_contract PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
   configure_forge_cxx(runtime_contract)
 
-  # Keep the replacement allocation functions local to the managed admission test.
-  add_executable(runtime_process_admission unit/runtime_process_admission.cpp)
+  # Keep the replacement allocation functions local to the executables that link them.
+  add_executable(runtime_process_admission unit/runtime_process_admission.cpp
+    support/allocation_injection.cpp)
   target_link_libraries(runtime_process_admission PRIVATE forge_runtime)
   configure_forge_cxx(runtime_process_admission)
+
+  add_executable(runtime_memory_qualification unit/runtime_memory_qualification.cpp
+    unit/runtime_memory_replay.cpp unit/runtime_memory_traces.cpp unit/runtime_service_state.cpp
+    support/allocation_injection.cpp support/memory_model.cpp support/memory_trace.cpp)
+  target_link_libraries(runtime_memory_qualification PRIVATE forge_runtime)
+  configure_forge_cxx(runtime_memory_qualification)
 
   set(wait_source ../runtime/src/platform/darwin/wait.cpp)
   add_executable(runtime_sleep_adapter unit/runtime_sleep_adapter.cpp ${wait_source})
@@ -127,12 +134,16 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   if(BUILD_TESTING)
     add_test(NAME runtime_contract COMMAND runtime_contract)
     add_test(NAME runtime_process_admission COMMAND runtime_process_admission)
+    add_test(NAME runtime_memory_qualification COMMAND runtime_memory_qualification
+      "${CMAKE_CURRENT_SOURCE_DIR}/unit/memory_traces")
     add_test(NAME runtime_sleep_adapter COMMAND runtime_sleep_adapter)
     set_tests_properties(runtime_contract runtime_process_admission runtime_sleep_adapter PROPERTIES TIMEOUT 60)
+    # Measured at 7 s in Debug and 28 s with ASan and UBSan on an Apple M2 Max host.
+    set_tests_properties(runtime_memory_qualification PROPERTIES TIMEOUT 120)
     add_test(NAME runtime_c_smoke COMMAND runtime_c_smoke)
   else()
-    set_target_properties(runtime_contract runtime_process_admission runtime_sleep_adapter runtime_c_smoke
-      PROPERTIES EXCLUDE_FROM_ALL ON)
+    set_target_properties(runtime_contract runtime_process_admission runtime_memory_qualification
+      runtime_sleep_adapter runtime_c_smoke PROPERTIES EXCLUDE_FROM_ALL ON)
   endif()
 
   # Core-only and standalone runtime builds can use a reduced LLVM tool package.
@@ -358,6 +369,12 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   add_executable(lift_command unit/lift_command.cpp
     ../cli/src/commands/lift_execution.cpp ../cli/src/analysis_input.cpp ../cli/src/diagnostic.cpp)
   target_include_directories(lift_command PRIVATE ../cli/src)
+  # BUILD.0 research driver; only explicitly requested experiments build it.
+  add_executable(compilation_scalability_driver EXCLUDE_FROM_ALL
+    benchmarks/compilation/driver.cpp ../cli/src/analysis_input.cpp)
+  target_include_directories(compilation_scalability_driver PRIVATE ../cli/src)
+  target_link_libraries(compilation_scalability_driver PRIVATE forge_core)
+  configure_forge_cxx(compilation_scalability_driver)
   set_target_properties(integer_semantics lift_contract PROPERTIES LINK_LIBRARIES_STRATEGY REORDER_FREELY)
   target_link_libraries(integer_semantics PRIVATE LLVMAnalysis)
   foreach(target integer_semantics asm_info_lifetime input_lifetime executable_contract recovery_contract lift_contract lift_command)
@@ -377,6 +394,11 @@ if(NOT BUILD_TESTING)
 endif()
 
 find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+add_test(NAME compilation_scalability_harness COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_harness.py")
+add_test(NAME compilation_scalability_summary COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/compilation/test_summary.py")
+set_tests_properties(compilation_scalability_harness compilation_scalability_summary PROPERTIES TIMEOUT 30)
 add_test(NAME windows_fixture_manifests COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_SOURCE_DIR}/differential/manifests.py")
 add_test(NAME windows_fixture_manifest_validation COMMAND "${Python3_EXECUTABLE}" -B

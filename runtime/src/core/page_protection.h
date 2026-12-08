@@ -52,24 +52,56 @@ namespace forge::runtime {
         PageAccess previous = PageAccess::ReadOnly;
     };
 
+    // The realization that an admitted write or probe will stage, read before it is staged.
+    // Every byte of the write, or every probe point of the probe, passed admission under the
+    // mapping lock that the caller still holds, so the address space is unchanged since. The
+    // same replay of that admitted traversal stages it and answers these readers, which
+    // allocate nothing. A result that would discard the realization is therefore decided
+    // before staging can exhaust resources.
+    struct PendingRealization {
+        enum class Mode : uint8_t {
+            Write, // Every byte realizes what its view places on its page.
+            Probe, // The first byte and each later page start, as probeGuestWritePages admits.
+        };
+
+        PageInterval bytes;
+        Mode mode = Mode::Write;
+
+        // The first byte of this backing range that the realization covers, if any.
+        std::optional<uint64_t> firstRealized(const AddressSpace &space, BackingId id,
+                                              PageInterval range) const noexcept;
+        // The first omitted page in this range of the allocation that it covers, if any.
+        std::optional<uint64_t> firstOmitted(const AddressSpace &space, AllocationId id,
+                                             PageInterval pages) const noexcept;
+        // The last byte of any range of this backing that it covers and that overlaps range.
+        std::optional<uint64_t> realizedReach(const AddressSpace &space, BackingId id,
+                                              PageInterval range) const noexcept;
+        // The last VA of any omitted range of the allocation that it covers and that overlaps
+        // pages.
+        std::optional<uint64_t> omittedReach(const AddressSpace &space, AllocationId id,
+                                             PageInterval pages) const noexcept;
+        // Stage the realization, which allocates. Already published ranges are not staged.
+        void stage(const AddressSpace &space, StagedRealization &staged) const;
+    };
+
     // Whether this page of a managed image is private: a writable view places realized backing
     // bytes on it, or it is a realized omitted page. Realization is logical state, not a claim
     // that its contents differ from the image. Read-only and execute-only views never make a
-    // page private. Staged realization counts as published.
+    // page private. Pending realization counts as published.
     bool isPrivatePage(const AddressSpace &space, const Allocation &image, uint64_t page,
-                       const StagedRealization *staged) noexcept;
+                       const PendingRealization *pending) noexcept;
 
     // The caller holds the mapping lock through validation, output transfer and assignment. The
-    // staged output realization counts as already published for the previous protection.
+    // output's pending realization counts as already published for the previous protection.
     ProtectionResult queryProtection(const AddressSpace &space, uint64_t address,
-                                     PageInterval pages, const StagedRealization &output,
+                                     PageInterval pages, const PendingRealization *output,
                                      ProtectionUpdate &update);
     // A rejected DWORD may name valid Windows storage omitted or sealed by the image plan.
     bool unavailableProtectionOutput(const AddressSpace &space, uint64_t address);
 
-    // A staged probe counts as already published.
+    // A pending probe counts as already published.
     std::optional<ImageRegion> queryImageRegion(const AddressSpace &space, uint64_t address,
-                                                const StagedRealization *probe = nullptr);
+                                                const PendingRealization *probe = nullptr);
 
     // The image that queryImageRegion would describe at this address, if any. It depends only
     // on published allocations, so no realization, staged or published, changes it.
@@ -77,11 +109,11 @@ namespace forge::runtime {
 
     bool unavailableQueryOutput(const AddressSpace &space, const Thread &active, uint64_t address);
 
-    // A page-start probe beyond the result bytes may realize an omitted writable
-    // image page. The returned end is bounded by source state and the next published row.
-    // Without a stage it only measures that extent.
+    // A page-start probe beyond the result bytes may realize an omitted writable image page.
+    // This admits the probe point and returns the end of the stretch that it decides, bounded
+    // by source state and the next published row. Its realization is pending until staged.
     std::optional<uint64_t> probeOmittedImagePages(const AddressSpace &space, uint64_t address,
-                                                   uint64_t last, StagedRealization *probe);
+                                                   uint64_t last);
 
     struct GuestWrite {
         uint64_t address;
@@ -90,14 +122,13 @@ namespace forge::runtime {
         StagedRealization realization{};
     };
 
-    // Probe the first byte and each subsequent page start. Coalesce admissible
-    // runs using existing mapping and access extents. Return only staged effects,
-    // including the successful prefix on a later inaccessible page. Without a stage the same
-    // traversal only classifies the probe and allocates nothing. Staging allocates. With an
-    // unchanged address space a staging pass reaches the same outcome as a validation pass.
+    // Probe the first byte and each subsequent page start. Coalesce admissible runs using
+    // existing mapping and access extents. This only classifies the probe and allocates nothing.
+    // Its realization is pending: the whole range on success, or the prefix before the faulting
+    // probe point, which is always the reported fault address.
     forge_rt_status probeGuestWritePages(const forge_rt_instance &instance, const Thread &active,
                                          const GuestWrite &result, uint64_t length,
-                                         StagedRealization *probe, forge_rt_memory_fault &fault);
+                                         forge_rt_memory_fault &fault);
 
     // Validate the entire span under the caller's mapping lock without borrowing its bytes.
     // Validation allocates nothing.

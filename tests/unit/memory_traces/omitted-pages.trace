@@ -1,0 +1,18 @@
+forge-memory-trace 1
+name omitted-pages
+# A VirtualQuery output probe realizes each probed page start. Pages without a row beyond the
+# 48 result bytes are realized as omitted pages of their allocation; the result bytes must be
+# lent. A probe into a page Windows would describe as writable, but Forge cannot back, is
+# unsupported rather than a fault.
+image 6 0x8000
+section 0x1000 0x6000 rw
+section 0x7000 0x1000 r
+template 0x2000 writable fill 0x01
+row 0x1000 0x1000 0 0 rw
+row 0x3000 0x800 0 0x1000 rw
+row 0x7000 0x100 0 0x1800 r
+query image+0x1000 image+0x1fd0 0x2031 -> described
+query image+0x1000 image+0x3780 0x2000 -> described
+query image+0x6000 image+0x2000 48 -> unsupported
+query image+0x1000 image+0x1fd0 0x6031 -> failed 998
+query image+0x7000 image+0x1000 0x1000 -> described

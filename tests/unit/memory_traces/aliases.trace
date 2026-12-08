@@ -1,0 +1,27 @@
+forge-memory-trace 1
+name aliases
+# Several backings in one allocation, and rows that alias backing bytes partially and at a
+# different page offset. A write through one view is read through every alias, and
+# realization is recorded per backing, not per view.
+image 6 0x7000
+section 0x1000 0x5000 rw
+section 0x6000 0x1000 r
+template 0x2000 writable fill 0x10
+template 0x1800 writable fill 0x30
+template 0x800 immutable fill 0x20
+row 0x1000 0x1000 0 0 rw
+row 0x2100 0x400 0 0x10 rw
+row 0x2800 0x800 1 0x1000 rw
+row 0x3000 0x1800 1 0 rw
+row 0x4800 0x800 0 0x1800 r
+row 0x6000 0x800 2 0 r
+write image+0x1010 aabbccdd -> ok
+read image+0x2100 4 -> ok
+write image+0x2102 ee -> ok
+read image+0x1010 4 -> ok
+write image+0x2ffe 0102030405 -> ok
+read image+0x4000 4 -> ok
+write image+0x4800 00 -> fault image+0x4800 permission
+read image+0x6000 0x800 -> ok
+resolve image+0x2104 4 w -> pointer
+resolve image+0x24fe 4 w -> fault image+0x2500 unmapped

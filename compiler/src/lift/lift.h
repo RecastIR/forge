@@ -18,6 +18,7 @@ namespace llvm {
 
 namespace forge {
     class AnalyzedImage;
+    class CompilationProfile;
 
     namespace win64 {
         struct ServiceBinding;
@@ -120,17 +121,20 @@ namespace forge {
     std::unique_ptr<llvm::Module> generateExecutableIR(const AnalyzedImage &analysis,
                                                        std::optional<uint64_t> guestLoadBase,
                                                        llvm::LLVMContext &context,
-                                                       ExecutableReadiness &readiness);
+                                                       ExecutableReadiness &readiness,
+                                                       CompilationProfile *profile = nullptr);
 
     // The module is independent of the image after generation. The caller's context
     // must outlive the module and all of its IR.
     std::unique_ptr<llvm::Module> generateIR(const AnalyzedImage &analysis, LiftRequest request,
-                                             llvm::LLVMContext &context);
+                                             llvm::LLVMContext &context,
+                                             CompilationProfile *profile = nullptr);
 
     // Explicit catalogue for native hosts supplying their own statically linked adapters.
     std::unique_ptr<llvm::Module> generateIR(const AnalyzedImage &analysis, LiftRequest request,
                                              llvm::LLVMContext &context,
-                                             std::span<const win64::ServiceBinding> services);
+                                             std::span<const win64::ServiceBinding> services,
+                                             CompilationProfile *profile = nullptr);
 
     void verifyLiftedIR(const llvm::Module &module, const std::filesystem::path &input,
                         uint32_t entryRva);

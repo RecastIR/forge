@@ -1,0 +1,525 @@
+{
+  "kind": "source-inspection-inventory",
+  "schema_version": 1,
+  "task": "BUILD.0",
+  "research_date": "2026-12-07",
+  "research_timezone": "America/New_York",
+  "scope": "LLVM, external compilation architecture, Darwin resource-accounting and process-group teardown sources. Source identities do not certify translation, native execution or performance. Current online documentation is explicitly unpinned; pinned source is authoritative for LLVM 23.1.5-specific claims. No upstream implementation is adopted into production Forge. Separately licensed musl probe source is retained only as research evidence. Pinned public XNU and Libc sources explain possible accounting and signaling behavior but do not identify or experimentally qualify the hosted kernel or diagnose a particular failed signal call.",
+  "host": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.12.16"
+  },
+  "llvm_tag": {
+    "name": "llvmorg-23.1.5",
+    "tag_object": "604d7ddfacefc074968a9ba0d88c667ab31b42bd",
+    "commit": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+    "resolution_url": "https://api.github.com/repos/llvm/llvm-project/git/tags/604d7ddfacefc074968a9ba0d88c667ab31b42bd"
+  },
+  "projects": [
+    {
+      "repository": "RecastIR/forge",
+      "revision": "2f27727a35f56a1d9977e38c3af7a4a58bffe594",
+      "files": [
+        {
+          "id": "F-INSTRUCTIONS",
+          "path": "AGENTS.md",
+          "git_blob": "101092e5e0a5652b2d60de05c7b9e588ce4f1408",
+          "sha256": "7f3d900ac32b7808b6a73ab591181f53d4923da70ad024386057da703a1862e5",
+          "bytes": 18055,
+          "lines": 149,
+          "url": "https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/AGENTS.md",
+          "evidence": "baseline source inspection; no execution claim"
+        },
+        {
+          "id": "F-DESIGN",
+          "path": "docs/design-guide.md",
+          "git_blob": "7dd1bcb8e529f5f729a0ec3d481ef29d7d7fb7dd",
+          "sha256": "05dbfb3cfe91819195db666405a4a461b0cbc14af7ad82c3746fa63425aff347",
+          "bytes": 22895,
+          "lines": 141,
+          "url": "https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/docs/design-guide.md",
+          "evidence": "baseline source inspection; no execution claim"
+        },
+        {
+          "id": "F-PROGRAM",
+          "path": "docs/program-architecture.md",
+          "git_blob": "9548d8ebd457336da23f6c53eadd313a13682a38",
+          "sha256": "7ac5e29bae1e554b37a596b7a52d6167668f2cb63818d94e6f87495d2834d9d6",
+          "bytes": 90885,
+          "lines": 582,
+          "url": "https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/docs/program-architecture.md",
+          "evidence": "baseline source inspection; no execution claim"
+        },
+        {
+          "id": "F-BUILD",
+          "path": "docs/building.md",
+          "git_blob": "574c6a3ef6ab7d48da86be2e80e2a2e7d125f062",
+          "sha256": "e38f68f77c393d8134dab86ceacdcec9dc6de673f0c0292e67645baaf1222ebc",
+          "bytes": 11652,
+          "lines": 200,
+          "url": "https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/docs/building.md",
+          "evidence": "baseline source inspection; no execution claim"
+        },
+        {
+          "id": "F-CONAN",
+          "path": "conanfile.py",
+          "git_blob": "9239be409699ce939ab2d0a26ae5733ff7271f1e",
+          "sha256": "b35548f206fb1eea4dd69a9415d8eb8cf2d755ea60d48bf5be15b8a981ff4a96",
+          "bytes": 2895,
+          "lines": 51,
+          "url": "https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/conanfile.py",
+          "evidence": "baseline source inspection; no execution claim"
+        },
+        {
+          "id": "F-LLVM",
+          "path": "cmake/llvm.cmake",
+          "git_blob": "8d7c8b21097d98f3b1aa53f5297b5b59d53f4214",
+          "sha256": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+          "bytes": 6067,
+          "lines": 136,
+          "url": "https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/cmake/llvm.cmake",
+          "evidence": "baseline source inspection; no execution claim"
+        },
+        {
+          "id": "F-CI-PIN",
+          "path": "cmake/ci_host.py",
+          "git_blob": "5b8b661054f00c39e9844bea093bbfb9fe3f3662",
+          "sha256": "786cba12a204fb290c3784d8b661179dc0dcba9949f6aeac84bfd0a5743658ce",
+          "bytes": 5675,
+          "lines": 119,
+          "url": "https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/cmake/ci_host.py",
+          "evidence": "baseline source inspection; no execution claim"
+        },
+        {
+          "id": "F-LIFT",
+          "path": "compiler/src/lift/lift.cpp",
+          "git_blob": "4b82fa7807fba28d8836cf6970e04013763083c9",
+          "sha256": "1e6c32db2991f2e73dcb570787b6aa8dff64f636fa60f1937b068e280e54959c",
+          "bytes": 64832,
+          "lines": 1371,
+          "url": "https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/compiler/src/lift/lift.cpp",
+          "evidence": "baseline source inspection; no execution claim"
+        },
+        {
+          "id": "F-OUTPUT",
+          "path": "compiler/src/output/executable.cpp",
+          "git_blob": "418071717b8ff60d01d652723fd7f14239491813",
+          "sha256": "65cf057a4126c1b18cc93d2bb3cf9791f491bbe1083baf0071680b2cd835b52f",
+          "bytes": 9945,
+          "lines": 219,
+          "url": "https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/compiler/src/output/executable.cpp",
+          "evidence": "baseline source inspection; no execution claim"
+        },
+        {
+          "id": "F-PUBLICATION",
+          "path": "compiler/src/output/publication.cpp",
+          "git_blob": "5ce93c12fc7ccb4fd6ee31e175e76d3ad619a559",
+          "sha256": "3fbaa3db2a440fef515ee58e6c1614b7f6e01b5963c6ebf98408d086eda8432f",
+          "bytes": 6046,
+          "lines": 158,
+          "url": "https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/compiler/src/output/publication.cpp",
+          "evidence": "baseline source inspection; no execution claim"
+        },
+        {
+          "id": "F-COMP",
+          "path": "docs/research/daisy-comparative-investigation.md",
+          "git_blob": "27c89cbcd4f9bf4c6582d7b3d84bbdba16112d0c",
+          "sha256": "f29a04ccb6f97ae00c2e01f9a158790d2a410a9ab970f6d9a39a6a1f5c35e159",
+          "bytes": 126164,
+          "lines": 1554,
+          "url": "https://github.com/RecastIR/forge/blob/2f27727a35f56a1d9977e38c3af7a4a58bffe594/docs/research/daisy-comparative-investigation.md",
+          "evidence": "baseline source inspection; no execution claim"
+        }
+      ]
+    },
+    {
+      "repository": "llvm/llvm-project",
+      "revision": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+      "files": [
+        {
+          "id": "LLVM-CONTEXT",
+          "path": "llvm/include/llvm/IR/LLVMContext.h",
+          "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/llvm/include/llvm/IR/LLVMContext.h",
+          "inspected": [
+            "LLVMContext ownership and thread isolation"
+          ],
+          "sha256": "ddb6f98994062895e114863b2b653313e4933adef2c3d0f098f5bb36cb7ffe0a",
+          "git_blob": "ced9b9227538e4399f1af286553cc6835d996f6d",
+          "bytes": 16792,
+          "lines": 386,
+          "evidence": "pinned upstream source inspection; not executed"
+        },
+        {
+          "id": "LLVM-BITCODE",
+          "path": "llvm/include/llvm/Bitcode/BitcodeReader.h",
+          "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/llvm/include/llvm/Bitcode/BitcodeReader.h",
+          "inspected": [
+            "getLazyBitcodeModule",
+            "getOwningLazyBitcodeModule"
+          ],
+          "sha256": "c23b4806ac872ac212601d62df0346dfc37a612ed3abcb1d06887047f16741bd",
+          "git_blob": "df30463f556197af0e517abb7ec3eab403c132d8",
+          "bytes": 13977,
+          "lines": 342,
+          "evidence": "pinned upstream source inspection; not executed"
+        },
+        {
+          "id": "LLVM-SUMMARY",
+          "path": "llvm/include/llvm/Analysis/ModuleSummaryAnalysis.h",
+          "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/llvm/include/llvm/Analysis/ModuleSummaryAnalysis.h",
+          "inspected": [
+            "buildModuleSummaryIndex",
+            "ModuleSummaryIndexAnalysis"
+          ],
+          "sha256": "193d4a4ad805a2d8320e70d72cbdb522b4b3e2c1dae213d9ae620ec98e820fa0",
+          "git_blob": "c0d198d16bba5fedf1f94ec9d3b8c45a417e63d3",
+          "bytes": 4833,
+          "lines": 138,
+          "evidence": "pinned upstream source inspection; not executed"
+        },
+        {
+          "id": "LLVM-THIN",
+          "path": "clang/docs/ThinLTO.md",
+          "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/clang/docs/ThinLTO.md",
+          "inspected": [
+            "Introduction",
+            "Controlling Backend Parallelism",
+            "Incremental",
+            "Cache Pruning"
+          ],
+          "sha256": "649f3b450865ffeb9876273afe48e7afeaacfe7be2939730ef75f9fa90c4d43d",
+          "git_blob": "104492377ffea6d7fe0bb6491ab6d2e956e43bee",
+          "bytes": 10939,
+          "lines": 280,
+          "evidence": "pinned upstream source inspection; not executed"
+        },
+        {
+          "id": "LLVM-LTO",
+          "path": "llvm/lib/LTO/LTO.cpp",
+          "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/llvm/lib/LTO/LTO.cpp",
+          "inspected": [
+            "computeLTOCacheKey",
+            "LTO::ThinLTOState",
+            "ThinBackend"
+          ],
+          "sha256": "736ca45cdf7207894201bca604479189e2cf6a8bcc8177b395bb790f495008a8",
+          "git_blob": "c8c5b0880819ad7185bf37768c5a54a73632e6e5",
+          "bytes": 100569,
+          "lines": 2401,
+          "evidence": "pinned upstream source inspection; not executed"
+        },
+        {
+          "id": "LLVM-MACHO",
+          "path": "lld/MachO/LTO.cpp",
+          "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/lld/MachO/LTO.cpp",
+          "inspected": [
+            "BitcodeCompiler",
+            "createInProcessThinBackend",
+            "createWriteIndexesThinBackend",
+            "localCache",
+            "pruneCache"
+          ],
+          "sha256": "399475313d49ea90a6d0ff423864360a863556cb879f9a7c07d649277a6b6734",
+          "git_blob": "701d81cd5d027597bc4c46b72deb182b1a43b6be",
+          "bytes": 11766,
+          "lines": 324,
+          "evidence": "pinned upstream source inspection; not executed"
+        },
+        {
+          "id": "LLVM-MACHO-OPTIONS",
+          "path": "lld/MachO/Options.td",
+          "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/lld/MachO/Options.td",
+          "inspected": [
+            "thinlto_jobs_eq",
+            "thinlto_cache_policy_eq",
+            "cache_path_lto"
+          ],
+          "sha256": "320bc326be253150c49877b389e368b6d467ca2eb8a1575e632ed95b79a0ad17",
+          "git_blob": "b7686d66a258e266cdf1990002a01db24821b1a1",
+          "bytes": 69400,
+          "lines": 1517,
+          "evidence": "pinned upstream source inspection; not executed"
+        },
+        {
+          "id": "LLVM-CACHE",
+          "path": "llvm/lib/Support/Caching.cpp",
+          "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/llvm/lib/Support/Caching.cpp",
+          "inspected": [
+            "localCache",
+            "CacheStream::commit",
+            "CacheStream::abort"
+          ],
+          "sha256": "a50e3ae73987eb2fade0eeca6ea48a611b9facee09a13ba1920ace9914288099",
+          "git_blob": "17d7edb4147a38c8b1ac77924216fcb2f7ec0b13",
+          "bytes": 8103,
+          "lines": 182,
+          "evidence": "pinned upstream source inspection; not executed"
+        },
+        {
+          "id": "LLVM-SCHEDULE",
+          "path": "llvm/cmake/modules/HandleLLVMOptions.cmake",
+          "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/llvm/cmake/modules/HandleLLVMOptions.cmake",
+          "inspected": [
+            "LLVM_RAM_PER_COMPILE_JOB",
+            "LLVM_RAM_PER_LINK_JOB",
+            "LLVM_PARALLEL_LINK_JOBS",
+            "JOB_POOLS"
+          ],
+          "sha256": "f5f7da5697bafb363e31d6a410be3a83c7fb07dc59947b73c089d6ebbf8602c3",
+          "git_blob": "deca0485295446561bdd001ba3a2d8e749391a95",
+          "bytes": 73554,
+          "lines": 1616,
+          "evidence": "pinned upstream source inspection; not executed"
+        },
+        {
+          "id": "LLVM-DISTRIBUTE",
+          "path": "lld/docs/DTLTO.rst",
+          "url": "https://github.com/llvm/llvm-project/blob/392dfff97d29b59d77e5cac6d4b6ef2585fe7117/lld/docs/DTLTO.rst",
+          "inspected": [
+            "ELF LLD",
+            "COFF LLD"
+          ],
+          "sha256": "6588b8cda580a0a24a8d7cc177059f252a08732fa13906a172b4f14921c81415",
+          "git_blob": "bec24e6fab2c67bb556a3eabeb5687d73b5c095a",
+          "bytes": 3345,
+          "lines": 83,
+          "evidence": "pinned upstream source inspection; not executed"
+        }
+      ]
+    },
+    {
+      "repository": "nullmoth/daisy",
+      "revision": "886245e9339aed815387677f688b4e1a5dc1ec1a",
+      "files": [
+        {
+          "id": "DAISY-32",
+          "path": "tools/build.py",
+          "url": "https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/tools/build.py",
+          "inspected": [
+            "one_a64",
+            "memory-aware rewrite concurrency",
+            "mtime reuse"
+          ],
+          "sha256": "38ec7c449816851f43482f79e3223838920eb66b81d4526ddbcaaa53438ceae2",
+          "git_blob": "cb8881fd20ee5b8f341396df201af3d911c7d64f",
+          "bytes": 24422,
+          "lines": 372,
+          "evidence": "pinned upstream source inspection; not executed"
+        },
+        {
+          "id": "DAISY-64",
+          "path": "tools/daisy64.py",
+          "url": "https://github.com/nullmoth/daisy/blob/886245e9339aed815387677f688b4e1a5dc1ec1a/tools/daisy64.py",
+          "inspected": [
+            "JOBS",
+            "a64_module",
+            "ThreadPoolExecutor"
+          ],
+          "sha256": "85327efe956cab50e26f9e88c8407ec4a2df2d56ad84c5ab3a6eb2ec495294b8",
+          "git_blob": "fa7408ed1048c5a8e146da78d68038c618d347b3",
+          "bytes": 21997,
+          "lines": 233,
+          "evidence": "pinned upstream source inspection; not executed"
+        }
+      ]
+    },
+    {
+      "repository": "lifting-bits/mcsema",
+      "revision": "26368053f761be05dab708bc28fb97090c64b2be",
+      "files": [
+        {
+          "id": "MCSEMA",
+          "path": "docs/LifeOfAnInstruction.md",
+          "url": "https://github.com/lifting-bits/mcsema/blob/26368053f761be05dab708bc28fb97090c64b2be/docs/LifeOfAnInstruction.md",
+          "inspected": [
+            "Step 1: CFG protocol buffer representation",
+            "Step 2: Lifting to bitcode"
+          ],
+          "sha256": "4329922f03f0f43d368f8624f769664cc173f0175e689ba300acf82047501c8a",
+          "git_blob": "b1bb125d5cf330e6fd5f91552084e9335cf8c77e",
+          "bytes": 5253,
+          "lines": 100,
+          "evidence": "pinned upstream source inspection; not executed"
+        }
+      ]
+    },
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "revision": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "release": "xnu-12377.1.9",
+      "scope": "Darwin resource-accounting and process-group signaling implementation at this public source revision; hosted kernel identity, call-site diagnosis and observed measurements remain separate evidence.",
+      "files": [
+        {
+          "id": "XNU-EXIT",
+          "path": "bsd/kern/kern_exit.c",
+          "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_exit.c",
+          "inspected": [
+            "exit saved rusage and waited-child rollup",
+            "wait4 rusage copyout",
+            "reap_child_locked P_NOCLDWAIT exception"
+          ],
+          "sha256": "fc38910a931d53441b4863c4fa2a463e680c5424b60d80ea79b0930d3d0fa747",
+          "git_blob": "1e79b94b13d36e6a6c21b4c2ba52fb74d89e5b67",
+          "bytes": 117454,
+          "lines": 3654,
+          "evidence": "pinned public XNU source inspection; not executed and not proof of the hosted runner kernel revision"
+        },
+        {
+          "id": "XNU-RESOURCE",
+          "path": "bsd/kern/kern_resource.c",
+          "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_resource.c",
+          "inspected": [
+            "calcru MACH_TASK_BASIC_INFO resident_size_max assignment",
+            "RUSAGE_SELF and RUSAGE_CHILDREN selection",
+            "ruadd CPU sum and ru_maxrss maximum"
+          ],
+          "sha256": "ffd547faab964b7860476a3b1e1c82525389666450b08eda19f9f5229eddd054",
+          "git_blob": "5190630bfe4d4b592bf4e9dfd9c60b88bb34591f",
+          "bytes": 89401,
+          "lines": 3608,
+          "evidence": "pinned public XNU source inspection; not executed and not proof of the hosted runner kernel revision"
+        },
+        {
+          "id": "XNU-TASK-INFO",
+          "path": "osfmk/mach/task_info.h",
+          "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/mach/task_info.h",
+          "inspected": [
+            "MACH_TASK_BASIC_INFO resident_size_max byte units"
+          ],
+          "sha256": "1c09d3ff0bb37b4c17da286f011c8ceb61962f610bd1304688bec4b90c556b81",
+          "git_blob": "995d6c5adc3fe5128962255273a010a97f4ce46e",
+          "bytes": 27248,
+          "lines": 666,
+          "evidence": "pinned public XNU source inspection; not executed and not proof of the hosted runner kernel revision"
+        },
+        {
+          "id": "XNU-SIGNAL",
+          "path": "bsd/kern/kern_sig.c",
+          "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_sig.c",
+          "inspected": [
+            "killpg1 group lookup and ESRCH",
+            "SZOMB filtering before killpg1_callback",
+            "POSIX EPERM when an existing group yields no counted targets",
+            "cansignal permission and MAC checks remain distinct failure causes"
+          ],
+          "sha256": "343742eb42c5b584c529d348f9772ce03ffedd3be9d986badd60692459b6acdf",
+          "git_blob": "93d9d7c614763d99b3b55e26af6db2030e4c79fc",
+          "bytes": 94169,
+          "lines": 3636,
+          "evidence": "pinned public XNU source inspection; plausible teardown mechanism, not a reproduced hosted failure, exact hosted kernel identity or proof that EPERM is harmless"
+        },
+        {
+          "id": "XNU-PROCESS",
+          "path": "bsd/kern/kern_proc.c",
+          "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_proc.c",
+          "inspected": [
+            "pgrp_iterate snapshots filtered process IDs under the group lock",
+            "lookup after unlock skips disappeared processes or changed group membership"
+          ],
+          "sha256": "34f745a213769ffa47b4edace6e3e158f654075def1b0fe50edf97f9bf53589d",
+          "git_blob": "a08362b2e777ee607e226d869131efd5e164e526",
+          "bytes": 152022,
+          "lines": 6753,
+          "evidence": "pinned public XNU source inspection; demonstrates a source-level group-iteration race window, not the specific hosted failure or exact hosted kernel identity"
+        }
+      ]
+    },
+    {
+      "repository": "apple-oss-distributions/Libc",
+      "revision": "71bbe350ab79eef58113991d817ccc6165061a64",
+      "scope": "Public killpg wrapper and its __DARWIN_UNIX03 conditional; the hosted libc revision and symbol variant were not identified.",
+      "files": [
+        {
+          "id": "LIBC-KILLPG",
+          "path": "compat-43/FreeBSD/killpg.c",
+          "url": "https://github.com/apple-oss-distributions/Libc/blob/71bbe350ab79eef58113991d817ccc6165061a64/compat-43/FreeBSD/killpg.c",
+          "inspected": [
+            "__DARWIN_UNIX03 selects _POSIXKILL=1",
+            "killpg forwards negative process-group ID and POSIX flag to __kill"
+          ],
+          "sha256": "5b8776c2cc06c13505787a0da6e94ed243a8905597323ee285f277c842f5eb0f",
+          "git_blob": "d66425bf57d508e92033e1031e52d261b604c1d7",
+          "bytes": 2298,
+          "lines": 61,
+          "evidence": "pinned public Libc source inspection; not executed and not proof of the hosted libc revision or selected symbol variant"
+        }
+      ]
+    }
+  ],
+  "documentation": [
+    {
+      "id": "LLVM-CONTEXT-DOC",
+      "url": "https://llvm.org/docs/ProgrammersManual.html#achieving-isolation-with-llvmcontext",
+      "scope": "Context isolation; different contexts cannot share IR entities.",
+      "retrieved_on": "2026-12-07",
+      "evidence": "mutable upstream documentation; not an executed experiment",
+      "revision": null
+    },
+    {
+      "id": "LLVM-POLICY",
+      "url": "https://llvm.org/docs/DeveloperPolicy.html#ir-backwards-compatibility",
+      "scope": "Textual IR compatibility limits and bitcode upgrade policy.",
+      "retrieved_on": "2026-12-07",
+      "evidence": "mutable upstream documentation; not an executed experiment",
+      "revision": null
+    },
+    {
+      "id": "LLVM-LINK",
+      "url": "https://llvm.org/docs/CommandGuide/llvm-link.html",
+      "scope": "Bitcode linking merges IR; it is distinct from native object linking.",
+      "retrieved_on": "2026-12-07",
+      "evidence": "mutable upstream documentation; not an executed experiment",
+      "revision": null
+    },
+    {
+      "id": "LLVM-LLC",
+      "url": "https://llvm.org/docs/CommandGuide/llc.html",
+      "scope": "Static compiler object generation and target-specific options.",
+      "retrieved_on": "2026-12-07",
+      "evidence": "mutable upstream documentation; not an executed experiment",
+      "revision": null
+    },
+    {
+      "id": "LLVM-MACHO-DOC",
+      "url": "https://lld.llvm.org/MachO/index.html",
+      "scope": "Mach-O linker implementation; no performance claims imported.",
+      "retrieved_on": "2026-12-07",
+      "evidence": "mutable upstream documentation; not an executed experiment",
+      "revision": null
+    },
+    {
+      "id": "REVNG-MODEL",
+      "url": "https://docs.rev.ng/what-is-revng/",
+      "scope": "Documented model changes invalidate selected artifacts.",
+      "retrieved_on": "2026-12-07",
+      "evidence": "mutable upstream documentation; not an executed experiment",
+      "revision": null
+    },
+    {
+      "id": "REVNG-PIPELINE",
+      "url": "https://docs.rev.ng/references/pipeline/",
+      "scope": "Pipes and savepoints; recompile-isolated eventually compiles root with functions.",
+      "retrieved_on": "2026-12-07",
+      "evidence": "mutable upstream documentation; not an executed experiment",
+      "revision": null
+    },
+    {
+      "id": "REVNG-ARTIFACTS",
+      "url": "https://docs.rev.ng/references/artifacts/",
+      "scope": "cleanup-ir per-function modules, recompile artifacts target Linux x86-64.",
+      "retrieved_on": "2026-12-07",
+      "evidence": "mutable upstream documentation; not an executed experiment",
+      "revision": null
+    },
+    {
+      "id": "REVNG-HELPERS",
+      "url": "https://docs.rev.ng/developer-manual/qemu-helpers/",
+      "scope": "Declaration-only, selected-inline and full helper modules at different stages.",
+      "retrieved_on": "2026-12-07",
+      "evidence": "mutable upstream documentation; not an executed experiment",
+      "revision": null
+    }
+  ],
+  "hash_basis": "SHA-256 and Git blob identities describe exact retrieved UTF-8 bytes. Pinned upstream blob IDs were resolved through the GitHub Git blob API and matched to the inspected bytes; Forge identities come from git show/rev-parse at the stated baseline."
+}

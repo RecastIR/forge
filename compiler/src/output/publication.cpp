@@ -1,5 +1,7 @@
 #include "output/publication.h"
 
+#include "compilation_profile.h"
+
 #include "diagnostic.h"
 #include "pe/image.h"
 
@@ -141,9 +143,15 @@ namespace forge {
         return path;
     }
 
-    void publishIR(const llvm::Module &module, const ParsedImage &input, const fs::path &output) {
+    void publishIR(const llvm::Module &module, const ParsedImage &input, const fs::path &output,
+                   CompilationProfile *profile) {
+        CompilationPhase phase(profile, CompilationStage::IRSerialization);
         try {
             writeAndReplace(module, checkedOutputDestination(input, output));
+
+            if (profile) {
+                profile->recordArtifact(CompilationArtifact::SerializedIR, output);
+            }
         } catch (InspectionError &failure) {
             failure.context.input = input.module().path;
             failure.context.output = output;

@@ -1,5 +1,5 @@
 add_library(forge_core STATIC
-  src/diagnostic.cpp
+  src/diagnostic.cpp src/compilation_profile.cpp
   src/pe/input.cpp src/pe/pe.cpp src/pe/dependencies.cpp
   src/analysis/analysis.cpp src/analysis/exception_scope.cpp
   src/lift/branch_proof.cpp src/lift/call_inputs.cpp src/lift/address_fact.cpp src/lift/cfg.cpp src/lift/jump_table.cpp src/lift/guarded_call.cpp src/lift/initializer_table.cpp src/lift/bounded_table.cpp src/lift/recovery.cpp src/lift/leaf_recovery.cpp src/lift/call_flow.cpp

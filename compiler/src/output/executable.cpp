@@ -1,5 +1,6 @@
 #include "output/executable.h"
 
+#include "compilation_profile.h"
 #include "diagnostic.h"
 #include "output/publication.h"
 #include "pe/image.h"
@@ -13,6 +14,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <fstream>
+#include <optional>
 #include <tuple>
 #include <unistd.h>
 
@@ -78,7 +80,8 @@ namespace forge {
             }
         }
 
-        void verifyMachO(const fs::path &path, NativeProduct product) {
+        std::optional<uint64_t> verifyMachO(const fs::path &path, NativeProduct product,
+                                            bool measureText) {
             const bool executable = product == NativeProduct::Executable;
             const auto code = executable ? FailureCode::NativeLink : FailureCode::NativeCodegen;
             auto binary = object::createBinary(path.native());
@@ -113,32 +116,67 @@ namespace forge {
             if (executable && !sys::fs::can_execute(path.native())) {
                 throw InspectionError("linked Mach-O lacks execute permission", code);
             }
+
+            if (!measureText) {
+                return std::nullopt;
+            }
+
+            // Count instruction-bearing sections in the already opened object. This includes
+            // section padding/stubs, and the linked executable also includes runtime code.
+            uint64_t textBytes = 0;
+
+            for (const auto &section : mach->sections()) {
+                if (section.isText()) {
+                    const auto bytes = section.getSize();
+
+                    if (bytes > UINT64_MAX - textBytes) {
+                        return std::nullopt;
+                    }
+
+                    textBytes += bytes;
+                }
+            }
+
+            return textBytes;
         }
 
         fs::path emitObject(const llvm::Module &module, const ParsedImage &input,
                             const fs::path &directory, const ExecutableToolchain &tools,
-                            bool optimize) {
+                            bool optimize, CompilationProfile *profile) {
             auto source = directory / "guest.ll";
             const auto object = directory / "guest.o";
             const auto log = directory / "tool.stderr";
-            publishIR(module, input, source);
+            publishIR(module, input, source, profile);
 
             if (optimize) {
+                CompilationPhase phase(profile, CompilationStage::Optimization);
                 const auto bitcode = directory / "guest.bc";
                 runTool(tools.opt, {"-passes=default<O2>", "-verify-each", source, "-o", bitcode},
                         log, FailureCode::NativeOptimization, "LLVM optimization");
                 source = bitcode;
+
+                if (profile) {
+                    profile->recordArtifact(CompilationArtifact::OptimizedBitcode, bitcode);
+                }
             }
 
+            CompilationPhase codegen(profile, CompilationStage::CodeGeneration);
             runTool(tools.llc,
                     {optimize ? "-O2" : "-O0", "-filetype=obj", "-relocation-model=pic", source,
                      "-o", object},
                     log, FailureCode::NativeCodegen, "ARM64 object generation");
-            verifyMachO(object, NativeProduct::Object);
+            const auto textBytes = verifyMachO(object, NativeProduct::Object, profile != nullptr);
+
+            if (profile) {
+                profile->recordArtifact(CompilationArtifact::NativeObject, object, textBytes);
+            }
+
             return object;
         }
 
-        fs::path linkExecutable(const fs::path &object, const ExecutableToolchain &tools) {
+        fs::path linkExecutable(const fs::path &object, const ExecutableToolchain &tools,
+                                CompilationProfile *profile) {
+            CompilationPhase phase(profile, CompilationStage::NativeLinking);
             const auto directory = object.parent_path();
             const auto executable = directory / "program";
             std::vector<std::string> link{"--sdk", tools.sdk, "clang++", "-arch", "arm64"};
@@ -147,12 +185,19 @@ namespace forge {
                                      fs::absolute(tools.runtime), "-o", executable});
             runTool(tools.xcrun, link, directory / "tool.stderr", FailureCode::NativeLink,
                     "macOS link using SDK " + tools.sdk);
-            verifyMachO(executable, NativeProduct::Executable);
+            const auto textBytes =
+                verifyMachO(executable, NativeProduct::Executable, profile != nullptr);
+
+            if (profile) {
+                profile->recordArtifact(CompilationArtifact::Executable, executable, textBytes);
+            }
+
             return executable;
         }
 
         void publish(const llvm::Module &module, const ParsedImage &input, const fs::path &output,
-                     const ExecutableToolchain &tools, bool optimize, NativeProduct product) try {
+                     const ExecutableToolchain &tools, bool optimize, NativeProduct product,
+                     CompilationProfile *profile) try {
             const auto destination = checkedOutputDestination(input, output);
 
             if (product == NativeProduct::Executable) {
@@ -183,11 +228,13 @@ namespace forge {
                 std::ignore = sys::fs::remove_directories(pattern);
             });
             const fs::path directory(pattern);
-            auto native = emitObject(module, input, directory, tools, optimize);
+            auto native = emitObject(module, input, directory, tools, optimize, profile);
 
             if (product == NativeProduct::Executable) {
-                native = linkExecutable(native, tools);
+                native = linkExecutable(native, tools, profile);
             }
+
+            CompilationPhase publication(profile, CompilationStage::NativePublication);
 
             if (auto error = sys::fs::rename(
                     native.native(), checkedOutputDestination(input, destination).native())) {
@@ -207,13 +254,13 @@ namespace forge {
 
     void publishNativeObject(const llvm::Module &module, const ParsedImage &input,
                              const fs::path &output, const ExecutableToolchain &tools,
-                             bool optimize) {
-        publish(module, input, output, tools, optimize, NativeProduct::Object);
+                             bool optimize, CompilationProfile *profile) {
+        publish(module, input, output, tools, optimize, NativeProduct::Object, profile);
     }
 
     void publishExecutable(const llvm::Module &module, const ParsedImage &input,
-                           const fs::path &output, const ExecutableToolchain &tools,
-                           bool optimize) {
-        publish(module, input, output, tools, optimize, NativeProduct::Executable);
+                           const fs::path &output, const ExecutableToolchain &tools, bool optimize,
+                           CompilationProfile *profile) {
+        publish(module, input, output, tools, optimize, NativeProduct::Executable, profile);
     }
 } // namespace forge

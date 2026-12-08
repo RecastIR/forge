@@ -17,6 +17,7 @@ namespace forge::cli {
         LiftRequest request{0, EntryMode::RegisterState};
         bool jsonDiagnostics = false;
         bool executable = false;
+        bool profile = false;
         ExecutableToolchain toolchain;
     };
 

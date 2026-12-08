@@ -260,6 +260,117 @@ ctest --preset dev -R '^differential$' --output-on-failure
 See [historical verification](research/early-lifting-verification.md) for the
 recorded comparison counts, mutation check, and fastgron probe.
 
+## Guest memory qualification
+
+`runtime_memory_qualification` checks the guest address space against an
+independent reference model and counted allocation failures. It runs in the
+Dev, Sanitize and runtime-only builds and needs no Python. The
+[architecture document](guest-memory-architecture.md#implemented-transactional-boundary)
+records what each part establishes.
+
+```sh
+ctest --preset dev -R '^runtime_memory_qualification$' --output-on-failure
+build/dev/tests/runtime_memory_qualification tests/unit/memory_traces
+build/dev/tests/runtime_memory_qualification --trace tests/unit/memory_traces/protection.trace
+```
+
+A run sweeps every allocation ordinal of each transaction, fails standard-handle
+capture at each of its three positions, replays every trace in
+[`tests/unit/memory_traces`](../tests/unit/memory_traces/) and its
+`regressions` directory at four guest bases, and replays the recorded property
+seeds. Registration and service sweeps compare the complete observable state of
+the occurrence, as the
+[architecture document](guest-memory-architecture.md#service-observation)
+describes. A run prints the ordinals and native acquisitions of each sweep, the
+descriptor positions, the trace and sequence counts, and how often each
+operation reached each outcome with the fault's access. MEM.2a.4 measured about
+7 seconds in Debug and 28 seconds with sanitizers on an Apple M2 Max. At
+MEM.2a.4a a runtime-only Debug build took about 11 seconds on a Linux x86-64
+container. The CTest timeout is 120 seconds.
+
+The descriptor sweep lowers the `RLIMIT_NOFILE` soft limit while it registers
+and restores it before it checks anything. It opens `/dev/null` for any closed
+standard handle and keeps it open for the rest of the run.
+
+### Trace format
+
+A trace is line-oriented text, and `#` starts a comment that runs to the end
+of its line. The first line is `forge-memory-trace 1`, and a reader rejects any
+other version. A change to the meaning of an existing line needs a new version.
+Declarations precede operations.
+
+| Line | Meaning |
+| --- | --- |
+| `name <text>` | The trace name, used in failure messages |
+| `alignment <bytes>` | Optional, before `image`. The section alignment of a v7 image, a power of two from 4 KiB to 64 KiB. It places the image at each base and lets the header padding be reserved. |
+| `image <version> <size> [headers <bytes>]` | The occurrence's image: descriptor version 6 or 7, its size and, for v7, `SizeOfHeaders` |
+| `section <rva> <size> <r\|rw>` | One section and its attributes |
+| `template <size> <writable\|immutable> [fill <byte>]` | One backing template and its initial byte |
+| `row <rva> <size> <template> <offset> <r\|rw>` | One row lending template bytes at an RVA, with its permission ceiling |
+| `write <address> <hex bytes>` | A checked write |
+| `read <address> <size>` | A checked read |
+| `resolve <address> <size> <r\|w>` | Scalar resolution, for a read or a write |
+| `protect <address> <size> <protection> <output>` | `VirtualProtect` |
+| `query <address> <output> <length>` | `VirtualQuery` |
+| `malloc <name> <size>` | A CRT heap block, which later addresses can name |
+| `free <address>` | `free` |
+| `limit [+]<bytes>` | Sets the commit ceiling, or the current account plus the bytes with `+` |
+| `identities <count>`, `backing-identities <count>` | Leaves only this many allocation or backing identities |
+| `inject <ordinal>` | Fails that allocation ordinal of the next operation |
+
+An address is a number, `image+<offset>`, `image-<offset>` or a heap block's
+name with an optional offset, so a trace means the same at every base. An
+operation may end with `-> <outcome>`: `ok`, `fault <address>
+<unmapped|permission>`, `exhausted`, `enomem`, `invalid`, `pointer`, `null`,
+`changed <old protection>`, `lost`, `unsupported`, `described` or
+`failed <Windows error>`. The replay checks it in addition to the model's
+prediction. After every operation the replay compares the outcome and every
+address-space record with the model.
+
+### Outcome rules
+
+The replay reads each result in full. Before every operation, outside the
+counted window, it sets the last error, CRT `errno`, the fault record, every
+host output and the read buffer to sentinels, and leaves the execution result
+pending. A fault's access is implied by its operation, so traces keep version 1:
+read for `read`, write for `write` and for the result bytes of `query`, and the
+declared access for `resolve`.
+
+| Outcome | Requires |
+| --- | --- |
+| `pointer` | A `resolve` pointer equal to the canonical byte its view places, with the execution result still pending |
+| `fault` | `FORGE_RT_GUEST_FAULT` with the address, implied access and reason. For `resolve`, a null pointer and an execution fault with `FORGE_RT_GUEST_FAULT` and that memory fault. |
+| `unsupported` | For `resolve`, a null pointer and an unsupported result with `FORGE_RT_OK`. For `protect` and `query`, their unsupported status. |
+| `exhausted` | `FORGE_RT_RESOURCE_EXHAUSTED`. For `resolve`, a null pointer and a runtime failure with that status. |
+| `null` | A null `resolve` with any of the three diagnostics above, its version 1 meaning |
+| `described` | A `VirtualQuery` result of exactly 48 and the 48 result bytes the model predicts |
+| `changed` and `failed` | A `VirtualProtect` result of 1 with the stored old protection, or of 0 with the last error the call set. `failed` is also a `VirtualQuery` result of 0 with its last error. |
+
+Any other result, such as a `VirtualQuery` length other than 0 or 48, is a
+contract violation reported with the trace and operation. So is a host output
+changed under a status other than `FORGE_RT_OK`, a fault record changed under
+a status other than `FORGE_RT_GUEST_FAULT`, a last error changed by an outcome
+other than `failed`, or an `errno` changed by an outcome other than `enomem`.
+
+### Reproducing a property failure
+
+A failing property sequence is shrunk, then printed with its seed as a
+version 1 trace. The run then aborts.
+
+```sh
+FORGE_MEMORY_PROPERTY_SEED=0x4d454d32a4000003 build/dev/tests/runtime_memory_qualification tests/unit/memory_traces
+FORGE_MEMORY_TRACE_OUTPUT=build/tmp/failure.trace build/dev/tests/runtime_memory_qualification tests/unit/memory_traces
+FORGE_MEMORY_TRACE_VERBOSE=1 build/dev/tests/runtime_memory_qualification --trace build/tmp/failure.trace
+```
+
+`FORGE_MEMORY_PROPERTY_SEED` replays one seed and prints its generated trace.
+`FORGE_MEMORY_TRACE_OUTPUT` also writes the minimized trace to a file.
+`FORGE_MEMORY_TRACE_VERBOSE` prints the records after registration and each
+operation's outcome, allocation count and injected failure. Establish whether
+the runtime or the model is wrong before changing either. Keep the minimized
+trace under `tests/unit/memory_traces/regressions/` with the fix, so every run
+replays it. Never edit an expectation only to make a trace pass.
+
 ## Wine and Windows reference workflows
 
 The [differential fixture guide](../tests/differential/README.md) covers
