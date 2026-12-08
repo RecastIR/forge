@@ -27,6 +27,8 @@ HOST.1a changes. The original [local HOST.1 report](host1-validation.md), its
 | CPU.3c/IO.2a integration commit | `b6218836aeb758f8895ed64107f7d45cdf055a9e` |
 | First corrected-source capture, before the later main integration | `7f8f64760930321b36f72615842b8c3540fe9121` |
 | Accepted main integrated before final local qualification | `49405676941d95289b7e6fd7d3993eed2519ae0f` |
+| Actual final local producer | `10c88dee41499c2d2c1e4e602467dffeb2c60e1b` |
+| Actual final local producer tree | `c9a50e9939af7e9692fd0e53f5d0611c8c570d85` |
 
 The run metadata identifies the PR head; the raw checkout logs independently
 identify the Actions merge checkout. The retained Git commit response confirms
@@ -227,10 +229,172 @@ claim that the corrected compiler satisfies an older measured producer scope.
 
 ## Corrected implementation qualification
 
-HOST.1a implementation and qualification are in progress. New captures must
-identify the actual corrected source, commands, tools and configuration. The
-historical run above cannot fill any corrected-source requirement. Required
-native macOS Debug/Release, native integration, differential execution, full
-applicable sanitizer, lint and regression gates remain outstanding until their
-own records establish completion. PR #81 remains a draft until its production
-qualification requirements are satisfied.
+The corrected implementation is complete and locally checked at the exact
+producer above. **Production merge readiness remains open.** The
+[machine-readable summary](host1a/validation.json),
+[raw local capture](host1a/linux-10c88de-local.zip),
+[retained-file inventory](host1a/retained-files.json) and
+[producer bundle](host1a/producer.bundle) preserve the actual results. These
+artifacts use the existing HOST local-retention conventions; instruction and
+execution qualification remain owned by the existing shared infrastructure.
+
+The final capture ran on Linux x86_64 with selected LLVM/Clang 23.1.5, CMake
+4.5.1 and Python 3.12.16. The standalone Release runtime used GCC 14.2.0.
+Compiler configurations used `FORGE_BUILD_CLI=OFF` and `-fno-rtti` to match the
+selected LLVM package's disabled RTTI. The independent observer still compiled
+for the canonical `arm64-apple-macosx11.0.0` profile with generic CPU. Neither
+Linux execution nor cross-generated Mach-O objects establish Darwin execution
+or a macOS deployment qualification.
+
+### Final local results
+
+| Executed check | Actual result and scope |
+| --- | --- |
+| Debug compiler/runtime configure and build; complete configured CTest inventory | **46 passed, 1 skipped, 0 failed**, out of 47 configured CTests. `unicorn_reference_reset` skipped because pinned Unicorn is unavailable. This is the configured Linux/core inventory, not the native CLI/integration inventory. |
+| `build_config` within Debug | **20 passed, 5 skipped**, out of 25 unittest cases. The independent Clang controls execute; the corrected missing-`opt` test remains macOS-only and is not claimed as freshly executed here. Other environment-specific skips remain visible in the raw test log. |
+| Native target/ABI/archive/executable-contract/object checks in Release | **6/6 CTests passed**, including fixture generation. The compiler core and both runtime archives built in Release; this is the selected contract subset, not the full Release test inventory. |
+| GCC standalone Release runtime build and CTests | **7/7 passed**. Runtime-only configuration remains independent of the compiler LLVM package. |
+| Native archive admission | **27/27 unittest cases passed** in Debug and Release. Most inventory members are explicitly SDK-free mechanism fixtures; the shared startup and contract translation units also use production source. The packed-startup case keeps the compatible archive-level observation and rejects the actual incompatible implementation compilation. |
+| `make format-check` | **Passed**, exit 0. |
+| Required `make lint LINT_DATABASE=.../core/compile_commands.json` | **Blocked**, exit 2. The complete-inventory guard identifies seven missing CLI and five missing native integration harness commands. The guard was not changed or bypassed. |
+| Supplemental full-file clang-tidy on 25 changed compiled translation units | **Passed**, exit 0, after the narrowly scoped LLVM annotation correction below. Whole-file safety/maintainability and changed-line phases both run. This does not replace the missing full native inventory. Advisory maintainability diagnostics remain in the raw output. |
+| Default ASan/UBSan selection | **3 instrumented tests failed at LeakSanitizer shutdown; fixture generation passed**, CTest exit 8. `native_abi_contract`, `runtime_host_output` and `runtime_startup_contract` each report the environment's ptrace restriction. This is not a successful default sanitizer gate. |
+| Explicit `ASAN_OPTIONS=detect_leaks=0` supplement | **13/13 CTests passed**: fixture generation, five compiler/target/ABI/archive/object contracts and all seven runtime tests. Forge compiler core, runtime and selected tests were instrumented and exercised; the external LLVM package was not instrumented. Leak freedom and complete native sanitizer qualification remain unestablished. |
+| Shared qualification structural comparison | **Passed against both** accepted main `4940567` and earlier HOST producer `7f8f647`. All 13 current contracts retain their actual owner identities. This is structural/current-applicability evidence, not fresh CPU execution qualification. |
+
+The final Debug capture also executes the accepted CPU.3d sequence test suite
+and all 76 qualification-model cases successfully. Python suites can contain
+their own environment skips even when their enclosing CTest passes; their
+complete output is retained. The separately recorded development checks include
+64 passing evidence-model cases and one pinned-Unicorn skip, without assigning
+those earlier commands to the final producer.
+
+Exact command arrays, working directories, explicit environment overrides,
+exit codes, durations and log hashes are retained in `final/receipt.json` in the
+raw ZIP. It records every configure/build/CTest/quality command, tool versions,
+the selected LLVM operand-header identities and archive-product hashes.
+`final/snapshot.json` binds the copied CMake caches, compile databases, generated
+ABI IR/headers, member inventories/configuration, generated fixture bytes and
+test-executable identities. All **1,866 tracked source files** had identical
+before/after hashes, independently checked against the producer commit. Large
+tools and host test executables are identified by SHA-256 and byte length rather
+than duplicated as binaries. Transient negative-test objects follow normal
+test cleanup; their post-cleanup bytes are not claimed as retained.
+
+### Intermediate capture and lint correction
+
+The earlier complete capture at `7f8f647` and tree
+`15ec0c5be6c2b5043b1f126dbd7085d994a0338f` remains under
+`intermediate-7f8f647/` in the raw archive. It passed 45 Debug CTests with one
+skip, six selected Release CTests, seven GCC runtime CTests and the thirteen
+leak-disabled sanitizer checks. Its required lint was blocked and its
+supplemental analysis **failed**, exit 1. Those results retain their original
+source and commands; they are not rewritten as the final run.
+
+The failed analysis reached three additional LLVM 23 co-allocated operand
+expressions: the unary-instruction and GEP accessor macros, and
+`User::setOperand`. The retained traces all access operand zero through LLVM's
+valid allocation prefix after the applicable index assertions. The bounds
+checker models that prefix separately from the C++ object. The final source
+extends the existing exact-expression overlay to those three upstream lines;
+it neither changes LLVM code nor disables the checker globally. The selected
+header spellings must match, and the exception remains specific to those
+expressions and that checker. This is not proof of every possible operand
+caller or future macro implementation. See the
+[canonical lint explanation](../../cpp-style.md#running-the-checks).
+
+Private enum tags and constants also adopt the repository's naming style. Their
+explicit archive assembly symbol strings, enumerator values, local linkage,
+retention attributes and record representation remain unchanged. BUILD header
+identities change because the source bytes changed. The final archive and ABI
+tests exercise that resulting producer, and supplemental analysis exits zero.
+The bounded traversal's nesting and same-typed actual/reference parameters were
+reviewed with their callers; no global maintainability suppression was added.
+
+### Retained-source integrity
+
+The final local ZIP contains **2,134 members**, is **6,301,679 bytes**, and has
+SHA-256
+`bae2f8eb92bc5e4d68d18b0c31b4c496a78845dc1610d3c444c2ba8d9f9b74a6`.
+Every member name, byte length, SHA-256 and ZIP CRC was verified. The producer
+bundle is **2,615,868 bytes**, SHA-256
+`ecfbf22442d54de3c8b6cdc9d4ab1afce6caf53fff7f486e83466a6da0c47338`.
+Both exact producer trees were reconstructed in a fresh repository seeded only
+with accepted main `4940567`, without object alternates. All 1,866 final and
+1,841 intermediate source paths and hashes matched, and Git integrity checks
+passed. The summary records the bundle's five actual prerequisite revisions;
+each is supplied by accepted main.
+
+All 32 preexisting historical evidence files remained byte-identical. Their
+original ZIP inventories, nested CI artifacts and original producer bundle were
+verified separately from current applicability. The final narrative and these
+retention files are subsequent documentation additions; they are not included
+in the earlier executed source tree or assigned its execution identity. Frozen
+external capture-driver bytes are retained, but those drivers were not
+separately hashed before invocation; the record does not claim that additional
+execution-attestation guarantee.
+
+### Source publication
+
+GitHub source publication
+`8c1a3b1ba97b8c39a9abd928c8450321f1575fd2` has the exact tested tree
+`c9a50e9939af7e9692fd0e53f5d0611c8c570d85`. A Git fetch of that published
+commit independently confirmed the tree and its parents: reviewed PR head
+`8a13178` and accepted main `4940567`. Command-line Git HTTPS credentials were
+unavailable, so the connected GitHub publication created independent commit
+metadata. Local test receipts remain attributed to the actual `10c88de`
+producer, preserved in the source bundle. The source-publication mapping in
+the summary records this distinction explicitly. Subsequent publication of the
+report and retention artifacts changes documentation only and claims no new
+execution.
+
+### F1–F3 resolution and remaining limits
+
+| Finding | Corrected behavior and authoritative owner | Regression and qualification boundary |
+| --- | --- | --- |
+| F1 — wrong prerequisite masks missing `opt` | BUILD/toolchain discovery supplies selected-package Clang to the controlled differential fixture while retaining the missing-`opt` assertion. Independent real configuration controls distinguish missing Clang, explicit contradiction and failed ABI observation; optional consumers remain independent. | Local Clang controls and complete configured build suite pass. The original macOS failure is retained above. A fresh corrected macOS missing-`opt` execution remains required. |
+| F2 — actual runtime-facing bindings incomplete | Compiler emission/validation follows C-derived process and checked-image accessors, their actual immutable descriptors, process-entry fields and initializer/termination call arguments. Required signatures, ABI attributes, versioned structure relationships and artifact roles survive optimization admission. | Debug/Release and focused instrumented checks pass. Checked-image positives use real `add.exe` and `image-ranges-8.exe` before/after O2. Dedicated checked-accessor controls cover missing definition, public-name change and internal linkage; they do not independently exercise every new image-row or call-operand rejection rule. Static comparison does not establish executing native ABI correctness. |
+| F3 — detached observation does not bind implementations | BUILD derives the expected source/member inventory independently of the selected archive. Every actual implementation TU emits its source/header/recipe identity and observed native properties. Darwin admission checks the complete snapshot, role, inventory, coherent producer, ABI, platform and deployment requirements. | Cross-target admission cases reject the mixed same-target packed production startup member with a correct companion observation. The new native publication regression checks both archive roles, prior destination bytes/permissions, unchanged originals and complete staging cleanup, but is **unexecuted on Linux**. Real production runtime/startup archive admission remains part of native qualification. |
+
+The [architecture](../../host-architecture.md#target-sensitive-llvm-and-native-abi) and
+[archive compatibility contract](../../host-architecture.md#runtime-and-startup-archive-compatibility)
+remain the canonical mechanism and trust descriptions. Supported producer
+identity, inspected composition and structural compatibility do not authenticate
+an arbitrary third-party implementation or prove its semantics.
+
+### Memory and Resource Safety
+
+The ABI validator owns its parsed C observation module within a longer-lived
+LLVM context. Callback signatures and symbol views borrow that observation;
+worklists and descriptor references borrow the caller-owned generated module.
+Both modules remain live and unchanged during traversal, no borrow escapes,
+visited sets bound cycles, and structure/constant/index checks precede dependent
+dereferences. Positive generated forms, supported optimization and rejection
+controls execute under the focused compiler ASan/UBSan supplement. That
+supplement does not verify arbitrary initialization-body semantics or leaks.
+
+Archive inspection owns its buffers and member objects. Results copy inventory
+indices and producer values rather than retaining member-storage views. Existing
+snapshot RAII owns the selected input bytes, and the linker receives those same
+private paths. Existing closed-standard-descriptor, snapshot, destination and
+object-publication checks remain successful. The newly added archive-rejection
+transaction test requires native macOS execution before its destination and
+cleanup claims are qualified.
+
+Runtime output owners retain their move/release, duplicated-descriptor,
+allocation-failure rollback and partial-output settlement tests. Shared startup
+retains one cleanup attempt after successful creation and preserves the primary
+tagged guest outcome. All seven runtime tests pass in Release and the explicit
+instrumented supplement. A cleanup attempt is not proof of successful
+reclamation, and default leak checking remains open.
+
+### Required native qualification
+
+Fresh macOS ARM64 primary Debug/Release, native executable and console
+integration, independent ABI observation, actual runtime/startup archive
+compatibility, differential execution, full required lint, full applicable
+ASan/UBSan and existing regression acceptance remain required. The historical
+run and Linux captures cannot fill those requirements. The existing workflow
+and ordinary native allocations are retained; HOST.1a adds no workflow, retry
+budget, timeout change or new guest/host admission. PR #81 remains a draft and
+must remain unmerged until its production qualification requirements are met.
