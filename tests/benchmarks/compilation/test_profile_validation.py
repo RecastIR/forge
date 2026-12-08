@@ -16,22 +16,26 @@ class ProfileValidationTests(unittest.TestCase):
                          "cat-file")
         self.assertIsNone(profile.git_operation([sys.executable, "-c", "pass"]))
 
+    def write_inventory_repository(self, root):
+        files = {
+            "tests/benchmarks/compilation/contracts.py": "SOURCE_CONTRACT = {'compiler/probe.cpp': 'recorded'}\n",
+            "docs/research/evidence_revisions.py": "# history\n",
+            "tests/CMakeLists.txt": "# tests\n",
+            ".github/workflows/ci.yml": "name: CI\n",
+            ".github/workflows/compilation-scalability-native.yml": "name: BUILD\n",
+            "docs/research/compilation-scalability/execution-ledger.json": "{}\n",
+            "compiler/probe.cpp": "// fixture\n",
+        }
+        for name, content in files.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+        return files
+
     def test_inventory_includes_ledger_workflow_and_declared_fixture_sources(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            files = {
-                "tests/benchmarks/compilation/contracts.py": "SOURCE_CONTRACT = {'compiler/probe.cpp': 'recorded'}\n",
-                "docs/research/evidence_revisions.py": "# history\n",
-                "tests/CMakeLists.txt": "# tests\n",
-                ".github/workflows/ci.yml": "name: CI\n",
-                ".github/workflows/compilation-scalability-native.yml": "name: BUILD\n",
-                "docs/research/compilation-scalability/execution-ledger.json": "{}\n",
-                "compiler/probe.cpp": "// fixture\n",
-            }
-            for name, content in files.items():
-                path = root / name
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(content)
+            files = self.write_inventory_repository(root)
             before = profile.inventory(root)
             self.assertEqual(set(before["sources_sha256"]), set(files))
             for name in ("compiler/probe.cpp", "docs/research/compilation-scalability/execution-ledger.json",
@@ -42,6 +46,23 @@ class ProfileValidationTests(unittest.TestCase):
                 "SOURCE_CONTRACT = {'../outside.cpp': 'recorded'}\n")
             with self.assertRaisesRegex(ValueError, "escapes the repository"):
                 profile.inventory(root)
+
+    def test_inventory_accepts_repository_alias_but_rejects_external_source_link(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            root = directory / "repository"
+            self.write_inventory_repository(root)
+            alias = directory / "repository-alias"
+            alias.symlink_to(root, target_is_directory=True)
+            self.assertEqual(profile.inventory(alias), profile.inventory(root.resolve()))
+
+            outside = directory / "outside.cpp"
+            outside.write_text("// outside the repository\n")
+            source = root / "compiler/probe.cpp"
+            source.unlink()
+            source.symlink_to(outside)
+            with self.assertRaisesRegex(ValueError, "escapes the repository"):
+                profile.inventory(alias)
 
     def test_failed_atomic_publication_preserves_previous_report(self):
         with tempfile.TemporaryDirectory() as temporary:

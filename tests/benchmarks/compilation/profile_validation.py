@@ -67,6 +67,7 @@ def digest(path):
 
 def inventory(repository):
     """Inventory immutable archive inputs and validator sources outside timing."""
+    repository = Path(repository).resolve()
     sources = sorted((repository / DIRECTORY).glob("*.py"))
     sources.extend(repository / name for name in
                    ("docs/research/evidence_revisions.py", "tests/CMakeLists.txt", ".github/workflows/ci.yml",

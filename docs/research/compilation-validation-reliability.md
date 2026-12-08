@@ -124,9 +124,11 @@ git worktree add --detach build/tmp/build-0c-measured f05ce2b
 ```
 
 Use the profiler from the current checkout with `--repository` pointing at
-that worktree. The current implementation source files match the recorded
-corrected source hashes; subsequent report-only publication changes are not
-new compiler or validator measurements.
+that worktree. The initial published implementation matched the recorded corrected source
+hashes. The later macOS repository-alias correction is documented below; it
+changes the profiler and adds one regression test. The original measurements
+retain their original source identities and are not relabeled as measurements
+of that correction.
 
 | Measurement | Original 157 cases | Corrected, same 157 cases | Corrected, all 184 cases |
 | --- | ---: | ---: | ---: |
@@ -152,9 +154,11 @@ The exact retained archive inventory is unchanged: four ZIPs, **8,352,789
 compressed bytes**, **3,087 retained members**, and **81,338,106 uncompressed
 bytes**. These are input inventory sizes, not filesystem read-volume counters.
 For the original 157 cases, both implementations perform 23 summaries, 807
-row validations, 830 raw-run validations, 49 calibration validations, 96
-contract resolutions and 45 ledger reconciliations. None of those semantic
-operations is omitted to obtain the process-count reduction.
+row validations, 830 raw-run validations, 49 calibration validations and 45
+ledger reconciliations. Contract resolutions increase from 96 to 97 because
+one producer-identity rejection now occurs inside contract resolution rather
+than in a duplicate earlier read. None of those semantic checks is omitted
+to obtain the process-count reduction.
 
 The separate full-history suite has two test methods, each with multiple
 capture/mutation observations. Three baseline runs took 6.435 / 7.043 / 7.229
@@ -198,13 +202,17 @@ The 15 source/deadline controls cover constant-query growth, immutable bytes,
 moved refs, other repositories/revisions, missing objects after success,
 wrong object types, incomplete/malformed batch responses, path injection,
 real subprocess expiry, changed evidence after source loading, stale success
-reports and partial publication. Twelve profiler controls cover incomplete,
-failed, skipped, timed-out and changed-input measurements. All 27 run through
-the existing required summary entry; the original 157 controls remain.
+reports and partial publication. The initial twelve profiler controls cover incomplete, failed, skipped,
+timed-out and changed-input measurements. A thirteenth now covers repository
+path aliases and escaping source symlinks, after the first hosted attempt
+exposed the macOS alias failure below. All 28 new controls run through the
+existing required summary entry, now 185 tests; the original 157 tests remain.
 
 Validation completed locally:
 
-- Required summary entry: 184 tests, three ordinary and three contended runs.
+- Initial corrected summary entry: 184 tests, three ordinary and three
+  contended runs. After the hosted alias correction, all 185 tests also passed
+  locally, including all thirteen focused profiler controls.
 - Compilation harness: 20 tests passed.
 - Live observer: three tests passed on Linux.
 - Historical BUILD replay: two test methods passed in each of three runs,
@@ -258,10 +266,53 @@ a deadline failure. Keep each attempt and its exact head, runner, result and
 limitations. Ordinary native timing artifacts already retain
 `required-tests.xml`, `stages.tsv`, `inventory.json` and `producer.json`.
 
-Corrected hosted Debug, sanitizer, Linux-quality and regression-gate outcomes
-are pending the PR run at publication. Local observations above do not stand
-in for those outcomes, and no native sanitizer execution is claimed in this
-Linux workspace. The PR report records the run/head and each observed result.
+### First ordinary hosted attempt: retained failure
+
+[Run 48127198432, attempt 1](https://github.com/RecastIR/forge/actions/runs/48127198432)
+tested implementation head `44fef3185161e31289a745cabb04d2c2e4352786`.
+The [attempt ledger](compilation-validation/hosted-first-attempt.json) retains
+job identities, runner details, exact log excerpts and incomplete observations.
+The [original sanitizer timing artifact](compilation-validation/hosted-first-sanitize-timings.zip)
+retains `required-tests.xml` and `stages.tsv` with its recorded artifact digest.
+
+| Required observation | Observed outcome |
+| --- | --- |
+| Linux quality, job `147693309298` | Passed; historical BUILD replay: 2 methods in 4.839 s; whole-tree formatting: 3.82 s |
+| macOS sanitizer, job `147695329478` | Failed; summary completed in 24.357 s, with 184 tests in 24.095 s and one profiler-inventory error |
+| macOS Debug and presets/quality | Still queued in the retained observation; no validator timing obtained |
+| Required regression gate | No completed reconciliation in this observation |
+
+The sanitizer runner used `macos-26-arm64`, image `20261130.0538.1`, macOS
+26.7.2 and Python 3.12.10. Its other 60 CTest entries passed; none were skipped.
+The native stages recorded 8.4 s configuration, 140.3 s build and 987.4 s CTest
+execution. These whole-stage times are distinct from the summary duration.
+The failed native stage prevented the subsequent producer/inventory recording
+step, so this attempt does not claim those missing records or passing native
+qualification. Linux static analysis was not selected by the existing ownership
+rules; applicable macOS quality validation was still outstanding.
+
+The error was caused by comparing a resolved source path with an unresolved
+repository root: macOS temporary directories can use the `/var` alias of
+`/private/var`. The profiler now canonicalizes its repository root before
+checking containment. A regression test reproduces an aliased root on Linux
+and macOS, verifies equal inventories, and still rejects a source symlink
+escaping the canonical repository. The failed 24.357-second observation is
+retained as a failure, not converted into a pass or replaced by a retry.
+
+The existing watchdog and required CTest registration remain unchanged. In the
+retained corrected local profile, profiler self-tests contributed about 1.35 s;
+splitting them would make only a modest difference and could add concurrent
+work under CTest. Any registration or timeout change also requires the existing
+ordinary observation-contract transition because those contracts bind the
+complete CMake test file. The narrow path correction does not need that
+transition and keeps all controls required.
+
+A new ordinary PR run will qualify the corrected 185-test implementation.
+This is a source correction following a retained failure; no workflow is
+manually retried. Corrected hosted Debug, sanitizer, macOS quality and the
+required regression gate remain pending until that run supplies valid outcomes.
+The PR report records each run/head/result; the local results do not substitute
+for hosted qualification.
 
 ## Future BUILD experiments
 
