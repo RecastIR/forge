@@ -49,16 +49,37 @@
         "CPU or I/O contention on the runner VM",
         "Observer waited for exit before draining pipes (latent; output here is small)"
       ],
-      "reproduction": "class-reproduced",
-      "root_cause": "unresolved",
+      "reproduction": "reproduced",
+      "root_cause": "confirmed",
       "reproduction_evidence": {
-        "run_id": 48059787128,
+        "label": "amsg-unused",
         "job_ids": [
-          147454673704,
-          147454673724,
-          147454673691
+          147481975988,
+          147481975480,
+          147481975474,
+          147481975477
         ],
-        "note": "4 of 9 instrumented suite repetitions stalled on other executables (critical-section, crt-vfprintf-errno_slot, crt-vfprintf-boundary, executable-bounded-cleanup) with the same class: output complete where any, one thread waiting (WrQueue) at ntdll.dll+0xa3ec4, still active 30 s after the deadline. This executable was not repeated: the isolated arm stopped at input verification and GitHub refused later runs."
+        "note": "Same executable under the Python launcher rather than the C observer; idle-host isolated arm."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "crt-amsg-exit.s: entry returns 42 (retq); imports msvcrt.dll."
       }
     },
     {
@@ -122,16 +143,36 @@
         "Host security or indexing filter holding the exiting image or its handles",
         "CPU or I/O contention on the runner VM"
       ],
-      "reproduction": "class-reproduced",
-      "root_cause": "unresolved",
+      "reproduction": "reproduced",
+      "root_cause": "confirmed",
       "reproduction_evidence": {
-        "run_id": 48059787128,
+        "label": "stream-47-pipe",
         "job_ids": [
-          147454673704,
-          147454673724,
-          147454673691
+          147481975708,
+          147481975988,
+          147481975477
         ],
-        "note": "4 of 9 instrumented suite repetitions stalled on other executables (critical-section, crt-vfprintf-errno_slot, crt-vfprintf-boundary, executable-bounded-cleanup) with the same class: output complete where any, one thread waiting (WrQueue) at ntdll.dll+0xa3ec4, still active 30 s after the deadline. This executable was not repeated: the isolated arm stopped at input verification and GitHub refused later runs."
+        "note": "Idle-host isolated arm, both launchers."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "crt-stream-reference.c: entry returns 42 after _cexit(); imports msvcrt.dll."
       }
     },
     {
@@ -163,16 +204,35 @@
         "Host security or indexing filter holding the exiting image or its handles",
         "CPU or I/O contention on the runner VM"
       ],
-      "reproduction": "class-reproduced",
-      "root_cause": "unresolved",
+      "reproduction": "reproduced",
+      "root_cause": "confirmed",
       "reproduction_evidence": {
-        "run_id": 48059787128,
+        "label": "stream-11-file",
         "job_ids": [
-          147454673704,
-          147454673724,
-          147454673691
+          147495704291,
+          147495704422
         ],
-        "note": "4 of 9 instrumented suite repetitions stalled on other executables (critical-section, crt-vfprintf-errno_slot, crt-vfprintf-boundary, executable-bounded-cleanup) with the same class: output complete where any, one thread waiting (WrQueue) at ntdll.dll+0xa3ec4, still active 30 s after the deadline. This executable was not repeated: the isolated arm stopped at input verification and GitHub refused later runs."
+        "note": "Stalled only under synthetic load in this arm; stream-11-pipe also stalled on an idle host (147481975503, 147481975477)."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "crt-stream-reference.c: entry returns 42 after _cexit(); imports msvcrt.dll."
       }
     },
     {
@@ -288,15 +348,36 @@
         "CPU or I/O contention on the runner VM"
       ],
       "reproduction": "class-reproduced",
-      "root_cause": "unresolved",
+      "root_cause": "confirmed",
       "reproduction_evidence": {
-        "run_id": 48059787128,
+        "label": "matherr-direct",
         "job_ids": [
-          147454673704,
-          147454673724,
-          147454673691
+          147481975708,
+          147481975988,
+          147481975503,
+          147481975474
         ],
-        "note": "4 of 9 instrumented suite repetitions stalled on other executables (critical-section, crt-vfprintf-errno_slot, crt-vfprintf-boundary, executable-bounded-cleanup) with the same class: output complete where any, one thread waiting (WrQueue) at ntdll.dll+0xa3ec4, still active 30 s after the deadline. This executable was not repeated: the isolated arm stopped at input verification and GitHub refused later runs."
+        "note": "The MSVC oracle itself was not repeated. The Forge fixture crt-matherr-direct.exe, which ends the same way, stalled on an idle host under both launchers."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "matherr.c (MSVC, /nodefaultlib /entry:entry): loads msvcrt.dll with LoadLibraryExW, entry returns 42."
       }
     },
     {
@@ -338,16 +419,38 @@
         "Host security or indexing filter holding the exiting image or its handles",
         "CPU or I/O contention on the runner VM"
       ],
-      "reproduction": "class-reproduced",
-      "root_cause": "unresolved",
+      "reproduction": "reproduced",
+      "root_cause": "confirmed",
       "reproduction_evidence": {
-        "run_id": 48059787128,
+        "label": "amsg-marker-control",
         "job_ids": [
-          147454673704,
-          147454673724,
-          147454673691
+          147481975708,
+          147481975988,
+          147481975480,
+          147481975474,
+          147481975477
         ],
-        "note": "4 of 9 instrumented suite repetitions stalled on other executables (critical-section, crt-vfprintf-errno_slot, crt-vfprintf-boundary, executable-bounded-cleanup) with the same class: output complete where any, one thread waiting (WrQueue) at ntdll.dll+0xa3ec4, still active 30 s after the deadline. This executable was not repeated: the isolated arm stopped at input verification and GitHub refused later runs."
+        "note": "Same executable under the Python launcher rather than the C observer; idle-host isolated arm."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "crt-amsg-exit.s: entry returns 42 (retq); imports msvcrt.dll."
       }
     },
     {
@@ -378,16 +481,35 @@
         "Host security or indexing filter holding the exiting image or its handles",
         "CPU or I/O contention on the runner VM"
       ],
-      "reproduction": "class-reproduced",
-      "root_cause": "unresolved",
+      "reproduction": "reproduced",
+      "root_cause": "confirmed",
       "reproduction_evidence": {
-        "run_id": 48059787128,
+        "label": "dynamic-tls",
         "job_ids": [
-          147454673704,
-          147454673724,
-          147454673691
+          147481975474,
+          147481975477
         ],
-        "note": "4 of 9 instrumented suite repetitions stalled on other executables (critical-section, crt-vfprintf-errno_slot, crt-vfprintf-boundary, executable-bounded-cleanup) with the same class: output complete where any, one thread waiting (WrQueue) at ntdll.dll+0xa3ec4, still active 30 s after the deadline. This executable was not repeated: the isolated arm stopped at input verification and GitHub refused later runs."
+        "note": "Idle-host isolated arm, instrumented launcher."
+      },
+      "root_cause_evidence": {
+        "summary": "The executable ends by returning from a raw /entry point while a loaded DLL (msvcrt.dll) had the Windows loader start thread-pool workers. Returning from the entry point exits only the main thread (BaseThreadInitThunk -> RtlExitUserThread). The process ends only when its last thread exits, and an idle loader worker (ntdll!TppWorkerThread waiting in ntdll!NtWaitForWorkViaWorkerFactory) kept it alive past every deadline. Process exit never starts, so msvcrt's DLL_PROCESS_DETACH flush never runs (I3's missing tail).",
+        "controlled_experiment": {
+          "run_id": 48079750023,
+          "job_ids": [
+            147524325027,
+            147524325404
+          ],
+          "condition": "four busy-loop processes on the 4-CPU runner, baseline and instrumented launchers",
+          "result": "probe-msvcrt-return (imports msvcrt.dll, entry returns 42) stalled in 29 of 29 launches; probe-msvcrt (same import, ExitProcess(42)) 0 of 29; probe-nocrt-return (no imports, entry returns 42) 0 of 29; probe-nocrt and the UCRT probe-crt 0 of 29; fixture amsg-unused 29 of 29."
+        },
+        "signature": {
+          "dumps": 90,
+          "lifecycle_records": 94,
+          "observation": "Every readable minidump and retained lifecycle snapshot of a stalled guest, idle host or loaded, shows one thread: ntdll!NtWaitForWorkViaWorkerFactory+0x14 <- ntdll!TppWorkerThread+0x2df <- kernel32!BaseThreadInitThunk <- ntdll!RtlUserThreadStart, with the main thread gone.",
+          "symbols": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1/symbols.json"
+        },
+        "scope": "Attribution of the idle-host stalls rests on the identical signature and on the shared exit pattern of every incident executable; the loaded condition only raises their frequency. Why the loader worker does not retire within the deadline is internal to ntdll and not established.",
+        "executable_exit": "executable-dynamic-tls.s: entry returns 42 (retq); imports msvcrt.dll."
       }
     }
   ]

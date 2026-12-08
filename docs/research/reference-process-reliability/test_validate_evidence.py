@@ -58,9 +58,31 @@ class Evidence(unittest.TestCase):
         self.rejects("incidents.json", unscanned, "is not a scanned stall")
 
     def test_confirmed_root_cause_needs_evidence(self):
-        def confirm(ledger):
-            ledger["incidents"][0]["root_cause"] = "confirmed"
-        self.rejects("incidents.json", confirm, "needs its evidence")
+        def strip(ledger):
+            confirmed = next(incident for incident in ledger["incidents"] if incident["root_cause"] == "confirmed")
+            del confirmed["root_cause_evidence"]
+        self.rejects("incidents.json", strip, "needs its evidence")
+
+    def test_confirmed_root_cause_must_cite_a_measured_experiment(self):
+        def unmeasured(ledger):
+            confirmed = next(incident for incident in ledger["incidents"] if incident["root_cause"] == "confirmed")
+            confirmed["root_cause_evidence"]["controlled_experiment"]["job_ids"] = [1]
+        self.rejects("incidents.json", unmeasured, "must cite a measured controlled experiment")
+
+    def test_isolated_lifecycle_records_are_bounded_by_failures(self):
+        def lifecycle_free(document):
+            for run in document["runs"]:
+                for job in run["jobs"]:
+                    if job["outcome"] == "measured" and job.get("failures"):
+                        folder = self.directory / job["evidence"]
+                        if any(folder.rglob("*.lifecycle.json")):
+                            job["failures"] = 0
+                            summary = folder / "isolated" / "summary.json"
+                            data = json.loads(summary.read_text())
+                            data["failures"] = 0
+                            summary.write_text(json.dumps(data))
+                            return
+        self.rejects("reproductions.json", lifecycle_free, "more lifecycle records than failed launches")
 
     def test_reproduction_must_cite_measured_jobs(self):
         def uncited(ledger):

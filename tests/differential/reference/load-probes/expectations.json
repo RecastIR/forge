@@ -10,6 +10,30 @@
       "identity": "built-in-job",
       "derivation": "ExitProcess(42) from the entry point; no output."
     },
+    "probe-nocrt-return.exe": {
+      "source": "probe-nocrt.c",
+      "status": 42,
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "identity": "built-in-job",
+      "derivation": "Built with PROBE_RETURN: the entry point returns 42; no DLL to load and no output."
+    },
+    "probe-msvcrt.exe": {
+      "source": "probe-msvcrt.c",
+      "status": 42,
+      "stdout_hex": "70726f62650d0a",
+      "stderr_hex": "",
+      "identity": "built-in-job",
+      "derivation": "puts(\"probe\") on msvcrt's text-mode stdout writes probe followed by CR LF, flushed when msvcrt detaches at process exit; ExitProcess(42) from the entry point."
+    },
+    "probe-msvcrt-return.exe": {
+      "source": "probe-msvcrt.c",
+      "status": 42,
+      "stdout_hex": "70726f62650d0a",
+      "stderr_hex": "",
+      "identity": "built-in-job",
+      "derivation": "Built with PROBE_RETURN: puts(\"probe\") as for probe-msvcrt.exe, then the entry point returns 42. The process ends, and msvcrt flushes, only when its last thread exits."
+    },
     "probe-crt.exe": {
       "source": "probe-crt.c",
       "status": 42,

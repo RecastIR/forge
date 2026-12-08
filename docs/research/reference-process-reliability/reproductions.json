@@ -190,7 +190,235 @@
       "source_run": null,
       "executable_manifest_sha256": null,
       "runner_minutes": 0.03
+    },
+    {
+      "run_id": 48067679308,
+      "attempt": 1,
+      "head_sha": "6084b6abca9b067b024405a563e47ac68de07255",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48067679308",
+      "created": "2026-12-08T13:12:44Z",
+      "jobs": [
+        {
+          "job_id": 147481901386,
+          "name": "source",
+          "arm": "source",
+          "conclusion": "success",
+          "minutes": 0.08,
+          "outcome": "selection"
+        },
+        {
+          "job_id": 147481975708,
+          "name": "windows-isolated (baseline, 1, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 10.6,
+          "outcome": "measured",
+          "artifact_id": 16171194227,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-baseline-1-a1",
+          "launches": 137112,
+          "failures": 3
+        },
+        {
+          "job_id": 147481975988,
+          "name": "windows-isolated (baseline, 2, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 10.58,
+          "outcome": "measured",
+          "artifact_id": 16171109652,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-baseline-2-a1",
+          "launches": 112040,
+          "failures": 7
+        },
+        {
+          "job_id": 147481975480,
+          "name": "windows-isolated (baseline, 3, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 10.55,
+          "outcome": "measured",
+          "artifact_id": 16171179363,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-baseline-3-a1",
+          "launches": 116136,
+          "failures": 7
+        },
+        {
+          "job_id": 147481975503,
+          "name": "windows-isolated (instrumented, 1, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 10.58,
+          "outcome": "measured",
+          "artifact_id": 16172420924,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-instrumented-1-a1",
+          "launches": 131376,
+          "failures": 3
+        },
+        {
+          "job_id": 147481975474,
+          "name": "windows-isolated (instrumented, 2, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 11.13,
+          "outcome": "measured",
+          "artifact_id": 16171377309,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-instrumented-2-a1",
+          "launches": 94816,
+          "failures": 5
+        },
+        {
+          "job_id": 147481975477,
+          "name": "windows-isolated (instrumented, 3, 0)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 11.48,
+          "outcome": "measured",
+          "artifact_id": 16171567764,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-instrumented-3-a1",
+          "launches": 89240,
+          "failures": 6
+        },
+        {
+          "job_id": 147481975501,
+          "name": "windows-isolated (instrumented, load, 4)",
+          "arm": "windows-isolated",
+          "conclusion": "failure",
+          "minutes": 14.82,
+          "outcome": "measured",
+          "artifact_id": 16171873456,
+          "evidence": "reproductions/48067679308/reliability-windows-isolated-instrumented-load-a1",
+          "launches": 16,
+          "failures": 16
+        },
+        {
+          "job_id": 147481975363,
+          "name": "windows-suite (1)",
+          "arm": "windows-suite",
+          "conclusion": "success",
+          "minutes": 0.98,
+          "outcome": "measured",
+          "artifact_id": 16169434650,
+          "evidence": "reproductions/48067679308/reliability-windows-suite-1-a1",
+          "repetitions": 3,
+          "failed_repetitions": 0
+        },
+        {
+          "job_id": 147481975670,
+          "name": "windows-suite (2)",
+          "arm": "windows-suite",
+          "conclusion": "success",
+          "minutes": 0.97,
+          "outcome": "measured",
+          "artifact_id": 16170332582,
+          "evidence": "reproductions/48067679308/reliability-windows-suite-2-a1",
+          "repetitions": 3,
+          "failed_repetitions": 0
+        },
+        {
+          "job_id": 147481975423,
+          "name": "windows-suite (3)",
+          "arm": "windows-suite",
+          "conclusion": "success",
+          "minutes": 0.92,
+          "outcome": "measured",
+          "artifact_id": 16170509531,
+          "evidence": "reproductions/48067679308/reliability-windows-suite-3-a1",
+          "repetitions": 3,
+          "failed_repetitions": 0
+        }
+      ],
+      "source_run": 48057348286,
+      "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+      "runner_minutes": 82.69
+    },
+    {
+      "run_id": 48071604566,
+      "attempt": 1,
+      "head_sha": "6d2b4c88fd4857080256217d7574211b0eae44f3",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48071604566",
+      "created": "2026-12-08T13:34:21Z",
+      "jobs": [
+        {
+          "job_id": 147495603059,
+          "name": "source",
+          "arm": "source",
+          "conclusion": "success",
+          "minutes": 0.12,
+          "outcome": "selection"
+        },
+        {
+          "job_id": 147495704291,
+          "name": "windows-load (baseline)",
+          "arm": "windows-load",
+          "conclusion": "failure",
+          "minutes": 11.43,
+          "outcome": "measured",
+          "artifact_id": 16173571117,
+          "evidence": "reproductions/48071604566/reliability-windows-load-baseline-a1",
+          "launches": 40,
+          "failures": 32
+        },
+        {
+          "job_id": 147495704422,
+          "name": "windows-load (instrumented)",
+          "arm": "windows-load",
+          "conclusion": "failure",
+          "minutes": 12.15,
+          "outcome": "measured",
+          "artifact_id": 16173316684,
+          "evidence": "reproductions/48071604566/reliability-windows-load-instrumented-a1",
+          "launches": 40,
+          "failures": 32
+        }
+      ],
+      "source_run": 48063178086,
+      "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+      "runner_minutes": 23.7
+    },
+    {
+      "run_id": 48079750023,
+      "attempt": 1,
+      "head_sha": "b7747cdc156e0d504d206999366599995d41aa6a",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48079750023",
+      "created": "2026-12-08T14:17:56Z",
+      "jobs": [
+        {
+          "job_id": 147524251229,
+          "name": "source",
+          "arm": "source",
+          "conclusion": "success",
+          "minutes": 0.07,
+          "outcome": "selection"
+        },
+        {
+          "job_id": 147524325027,
+          "name": "windows-load (baseline)",
+          "arm": "windows-load",
+          "conclusion": "failure",
+          "minutes": 11.25,
+          "outcome": "measured",
+          "artifact_id": 16175404194,
+          "evidence": "reproductions/48079750023/reliability-windows-load-baseline-a1",
+          "launches": 90,
+          "failures": 30
+        },
+        {
+          "job_id": 147524325404,
+          "name": "windows-load (instrumented)",
+          "arm": "windows-load",
+          "conclusion": "failure",
+          "minutes": 11.4,
+          "outcome": "measured",
+          "artifact_id": 16177353498,
+          "evidence": "reproductions/48079750023/reliability-windows-load-instrumented-a1",
+          "launches": 84,
+          "failures": 28
+        }
+      ],
+      "source_run": 48071616233,
+      "executable_manifest_sha256": "6930c930a88150b6cf2fb1b435ee57b1bdb8655f7803a65f7732822f07a0f5ed",
+      "runner_minutes": 22.72
     }
   ],
-  "runner_minutes": 53.25
+  "runner_minutes": 182.36
 }

@@ -1,0 +1,200 @@
+{
+  "arm": "windows-load",
+  "budget_seconds": 600.0,
+  "failures": 32,
+  "harness": "baseline\\tests\\differential\\reference",
+  "host": {
+    "image": "20261129.381.1",
+    "machine": "AMD64",
+    "release": "2022Server",
+    "system": "Windows",
+    "version": "10.0.20348"
+  },
+  "labels": {
+    "amsg-marker-control": {
+      "distinct_streams": 0,
+      "launches": 4,
+      "near_misses": {
+        "1.0": 4,
+        "5.0": 4
+      },
+      "outcomes": {
+        "timeout": 4
+      },
+      "seconds": {
+        "max": 20.141,
+        "median": 20.094,
+        "p99": 20.141
+      },
+      "statuses": {}
+    },
+    "amsg-unused": {
+      "distinct_streams": 0,
+      "launches": 4,
+      "near_misses": {
+        "1.0": 4,
+        "5.0": 4
+      },
+      "outcomes": {
+        "timeout": 4
+      },
+      "seconds": {
+        "max": 20.125,
+        "median": 20.078,
+        "p99": 20.125
+      },
+      "statuses": {}
+    },
+    "dynamic-tls": {
+      "distinct_streams": 0,
+      "launches": 4,
+      "near_misses": {
+        "1.0": 4,
+        "5.0": 4
+      },
+      "outcomes": {
+        "timeout": 4
+      },
+      "seconds": {
+        "max": 20.172,
+        "median": 20.124499999999998,
+        "p99": 20.172
+      },
+      "statuses": {}
+    },
+    "matherr-direct": {
+      "distinct_streams": 0,
+      "launches": 4,
+      "near_misses": {
+        "1.0": 4,
+        "5.0": 4
+      },
+      "outcomes": {
+        "timeout": 4
+      },
+      "seconds": {
+        "max": 20.157,
+        "median": 20.148,
+        "p99": 20.157
+      },
+      "statuses": {}
+    },
+    "probe-crt": {
+      "distinct_streams": 1,
+      "launches": 4,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 4
+      },
+      "seconds": {
+        "max": 0.609,
+        "median": 0.33599999999999997,
+        "p99": 0.609
+      },
+      "statuses": {
+        "0x0000002a": 4
+      }
+    },
+    "probe-nocrt": {
+      "distinct_streams": 1,
+      "launches": 4,
+      "near_misses": {
+        "1.0": 0,
+        "5.0": 0
+      },
+      "outcomes": {
+        "completed": 4
+      },
+      "seconds": {
+        "max": 0.406,
+        "median": 0.3435,
+        "p99": 0.406
+      },
+      "statuses": {
+        "0x0000002a": 4
+      }
+    },
+    "stream-11-file": {
+      "distinct_streams": 0,
+      "launches": 4,
+      "near_misses": {
+        "1.0": 4,
+        "5.0": 4
+      },
+      "outcomes": {
+        "timeout": 4
+      },
+      "seconds": {
+        "max": 20.188,
+        "median": 20.1095,
+        "p99": 20.188
+      },
+      "statuses": {}
+    },
+    "stream-11-pipe": {
+      "distinct_streams": 0,
+      "launches": 4,
+      "near_misses": {
+        "1.0": 4,
+        "5.0": 4
+      },
+      "outcomes": {
+        "timeout": 4
+      },
+      "seconds": {
+        "max": 20.203,
+        "median": 20.1715,
+        "p99": 20.203
+      },
+      "statuses": {}
+    },
+    "stream-47-file": {
+      "distinct_streams": 0,
+      "launches": 4,
+      "near_misses": {
+        "1.0": 4,
+        "5.0": 4
+      },
+      "outcomes": {
+        "timeout": 4
+      },
+      "seconds": {
+        "max": 20.297,
+        "median": 20.117,
+        "p99": 20.297
+      },
+      "statuses": {}
+    },
+    "stream-47-pipe": {
+      "distinct_streams": 0,
+      "launches": 4,
+      "near_misses": {
+        "1.0": 4,
+        "5.0": 4
+      },
+      "outcomes": {
+        "timeout": 4
+      },
+      "seconds": {
+        "max": 20.157,
+        "median": 20.1015,
+        "p99": 20.157
+      },
+      "statuses": {}
+    }
+  },
+  "launches": 40,
+  "load_processes": 4,
+  "rounds": 4,
+  "run": {
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48071604566",
+    "GITHUB_SHA": "6d2b4c88fd4857080256217d7574211b0eae44f3"
+  },
+  "schema": "forge.reference-reliability-run.v1",
+  "unstable_labels": [],
+  "variant": "baseline-load"
+}

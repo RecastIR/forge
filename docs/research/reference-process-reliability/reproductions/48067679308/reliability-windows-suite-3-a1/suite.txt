@@ -1,0 +1,3 @@
+repetition=1 outcome=success seconds=15
+repetition=2 outcome=success seconds=9
+repetition=3 outcome=success seconds=10

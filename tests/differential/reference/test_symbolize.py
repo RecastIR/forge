@@ -269,9 +269,10 @@ class Symbolization(unittest.TestCase):
         self.assertEqual(len(cdb.calls), 1, "one debugger run per build")
 
     def test_historical_records_report_missing_identity(self):
-        for record in sorted(HISTORICAL.rglob("*.lifecycle.json")):
-            shutil.copy(record, self.evidence / record.name)
-        self.assertEqual(len(list(self.evidence.iterdir())), 4)
+        records = sorted(HISTORICAL.rglob("*.lifecycle.json"))
+        self.assertGreaterEqual(len(records), 4)
+        for number, record in enumerate(records):
+            shutil.copy(record, self.evidence / f"{number:03}-{record.name}")
         cdb = ScriptedCdb("must not be called")
         self.build("a", image())
         report = self.run_symbolizer(cdb)
@@ -280,8 +281,12 @@ class Symbolization(unittest.TestCase):
                 if location["field"] == "rip" and location["location"] == "ntdll.dll+0xa3ec4"]
         self.assertEqual(statuses, {"missing-identity", "unsupported-capture"})
         self.assertEqual({location["status"] for location in rips}, {"missing-identity"})
-        # Each record holds the deadline snapshot and the snapshot after the diagnostic window.
-        self.assertEqual(sorted((location["snapshot"]) for location in rips), ["late_snapshot"] * 4 + ["snapshot"] * 4)
+        # Every retained record holds the stalled worker's RIP in its deadline snapshot, and again in
+        # the snapshot after the diagnostic window where the record has one.
+        late = sum(1 for record in records if json.loads(record.read_text()).get("late_snapshot"))
+        self.assertEqual(len(report["records"]), len(records))
+        self.assertEqual(sorted(location["snapshot"] for location in rips),
+                         ["late_snapshot"] * late + ["snapshot"] * len(records))
         self.assertEqual(cdb.calls, [])
 
     def test_dump_is_checked_against_recorded_identities(self):

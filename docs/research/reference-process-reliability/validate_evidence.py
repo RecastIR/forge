@@ -85,7 +85,11 @@ def check_incidents(ledger, stalls, measured):
             cited = incident.get("reproduction_evidence", {}).get("job_ids", [])
             require(cited and set(cited) <= measured, f"{name}: reproduction must cite measured reproduction jobs")
         if incident["root_cause"] == "confirmed":
-            require(incident.get("root_cause_evidence"), f"{name}: a confirmed root cause needs its evidence")
+            evidence = incident.get("root_cause_evidence") or {}
+            require(evidence, f"{name}: a confirmed root cause needs its evidence")
+            experiment = evidence.get("controlled_experiment", {}).get("job_ids", [])
+            require(experiment and set(experiment) <= measured,
+                    f"{name}: a confirmed root cause must cite a measured controlled experiment")
         require(incident["occurrences"], f"{name}: no occurrence")
         for occurrence in incident["occurrences"] + incident.get("related", []):
             require(REVISION.fullmatch(occurrence["head_sha"]), f"{name}: head_sha must be a full revision")
@@ -128,6 +132,9 @@ def check_job(directory, run, job):
             f"{label}: launch counts differ from summary.json")
     counts = summary_counts(summary, label)
     require(counts == summary["launches"], f"{label}: summary outcomes do not add up")
+    # Only a failed launch retains a lifecycle record, and the baseline launcher retains none.
+    records = sorted(folder.rglob("*.lifecycle.json"))
+    require(len(records) <= summary["failures"], f"{label}: more lifecycle records than failed launches")
 
 
 def summary_counts(summary, label):

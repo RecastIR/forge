@@ -236,18 +236,22 @@ class Resolution(Fixture):
             expectations.resolve([("x", "crt-matherr-direct.exe", [], "pipe")], "wine", self.executables)
 
     def test_every_arm_resolves_from_existing_owners(self):
-        for name in ("probe-crt.exe", "probe-nocrt.exe"):
+        for name in ("probe-crt.exe", "probe-nocrt.exe", "probe-nocrt-return.exe", "probe-msvcrt.exe",
+                     "probe-msvcrt-return.exe"):
             (self.executables / name).write_bytes(b"MZ")
         for arm, entries in reliability.ARMS.items():
             with self.subTest(arm=arm):
                 resolved = expectations.resolve(entries, reliability.BACKENDS[arm], self.executables)
                 self.assertEqual(list(resolved), [entry[0] for entry in entries])
-        windows = expectations.resolve(reliability.ARMS["windows-load"], "windows", self.executables)
+        windows = expectations.resolve(reliability.ARMS["windows-isolated"], "windows", self.executables)
         self.assertEqual(windows["dynamic-tls"].source["key"],
                          "WindowsDynamicTLS -> WindowsExecutable.check_image default")
         self.assertEqual((windows["dynamic-tls"].status, windows["amsg-marker-control"].status), (42, 42))
         self.assertEqual(windows["stream-47-pipe"].source["path"], "tests/differential/reference/crt-stream-windows.json")
-        self.assertEqual(windows["probe-crt"].identity["bound_to"], "built in this job from load-probes/")
+        load = expectations.resolve(reliability.ARMS["windows-load"], "windows", self.executables)
+        self.assertEqual(load["probe-crt"].identity["bound_to"], "built in this job from load-probes/")
+        # A returning probe is held to the same completion as its exiting pair: a stall stays a failure.
+        self.assertEqual(load["probe-msvcrt-return"].describe()["status"], load["probe-msvcrt"].describe()["status"])
         wine = expectations.resolve(reliability.ARMS["wine-isolated"], "wine", self.executables)
         self.assertEqual(wine["stream-24-file"].status, 0xc0000005)
 
@@ -403,10 +407,13 @@ class Combine(unittest.TestCase):
 
 
 class Driver(Fixture):
-    def test_load_arm_leads_with_probes_and_keeps_every_isolated_label(self):
+    def test_load_arm_pairs_each_returning_probe_with_an_exiting_one(self):
         labels = [entry[0] for entry in reliability.ARMS["windows-load"]]
-        self.assertEqual(labels[:2], ["probe-nocrt", "probe-crt"])
-        self.assertEqual(labels[2:], [entry[0] for entry in reliability.ARMS["windows-isolated"]])
+        for probe in ("probe-nocrt", "probe-msvcrt"):
+            self.assertIn(probe, labels)
+            self.assertIn(probe + "-return", labels)
+        # A fixture that stalls under load keeps the condition itself observable.
+        self.assertIn("amsg-unused", labels)
 
     def test_near_misses_count_slow_launches(self):
         records = [{"label": "a", "classification": "expected-completion", "status": 0, "streams": "x",
