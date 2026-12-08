@@ -26,6 +26,7 @@ import time
 
 SCHEMA = "forge.reference-reliability-run.v1"
 NEAR_MISS_SECONDS = (1.0, 5.0)
+STDERR_TAIL = 2048
 
 # (label, executable, arguments, redirection). Case numbers are crt-stream-reference
 # cases; the Windows set covers the executables of incidents I1-I3, I5-I7 and the
@@ -57,7 +58,13 @@ def launch_once(launch, pe, args, redirection, wine):
         run = launch(pe, args, wine, capture_output=True)
         return run.returncode, run.stdout, run.stderr
     with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
-        run = launch(pe, args, wine, stdout=output, stderr=errors)
+        try:
+            run = launch(pe, args, wine, stdout=output, stderr=errors)
+        except Exception as error:
+            # A redirected stream is invisible to the launcher; keep its tail for attribution.
+            errors.seek(0)
+            error.redirected_stderr = errors.read()
+            raise
         output.seek(0)
         errors.seek(0)
         return run.returncode, output.read(), errors.read()
@@ -69,12 +76,17 @@ def measure(launch, executables, entry, wine):
     record = {"label": label}
     try:
         status, stdout, stderr = launch_once(launch, (executables / name).resolve(), args, redirection, wine)
+        # Stream bytes are recorded but not compared: some cases legitimately vary,
+        # for example Wine's page-fault report for case 24. The status must not.
         record.update(outcome="completed", status=status & 0xffffffff,
-                      observation=digest(json.dumps([status & 0xffffffff, digest(stdout), digest(stderr)]).encode()))
+                      streams=digest(json.dumps([digest(stdout), digest(stderr)]).encode()))
     except subprocess.TimeoutExpired as error:
         record.update(outcome="timeout", phase=getattr(error, "lifecycle", {}).get("phase"))
     except Exception as error:  # Recorded by type; the run still fails.
         record.update(outcome="error", error=f"{type(error).__name__}: {error}"[:2000])
+        stderr = getattr(error, "redirected_stderr", None) or getattr(error, "stderr", None)
+        if stderr:
+            record["stderr_tail"] = stderr[-STDERR_TAIL:].decode("utf-8", "backslashreplace")
     record["seconds"] = round(time.monotonic() - started, 6)
     return record
 
@@ -91,16 +103,17 @@ def summarize(records):
     labels = {}
     for label, rows in sorted(by_label.items()):
         seconds = [row["seconds"] for row in rows]
-        observations = collections.Counter(row.get("observation") for row in rows if row["outcome"] == "completed")
+        completed = [row for row in rows if row["outcome"] == "completed"]
         labels[label] = {
             "launches": len(rows),
             "outcomes": dict(collections.Counter(row["outcome"] for row in rows)),
-            "distinct_observations": len(observations),
+            "statuses": dict(collections.Counter(f"0x{row['status']:08x}" for row in completed)),
+            "distinct_streams": len({row["streams"] for row in completed}),
             "seconds": {"median": statistics.median(seconds), "p99": quantile(seconds, 0.99), "max": max(seconds)},
             "near_misses": {str(limit): sum(value > limit for value in seconds) for limit in NEAR_MISS_SECONDS},
         }
     failures = sum(row["outcome"] != "completed" for row in records)
-    unstable = [label for label, summary in labels.items() if summary["distinct_observations"] > 1]
+    unstable = [label for label, summary in labels.items() if len(summary["statuses"]) > 1]
     return {"launches": len(records), "failures": failures, "unstable_labels": unstable, "labels": labels}
 
 
@@ -147,12 +160,17 @@ def combine(options):
     rounds = sorted(path for path in options.rounds_root.iterdir() if path.is_dir())
     records, container_failures = [], []
     for directory in rounds:
-        status = directory / "container-status"
-        if not status.is_file() or status.read_text().strip() != "0":
-            container_failures.append(directory.name)
         log = directory / "launches.jsonl"
+        round_records = []
         if log.is_file():
-            records.extend(json.loads(line) for line in log.read_text(encoding="utf-8").splitlines())
+            round_records = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+        records.extend(round_records)
+        # A round's own launch failure also fails its container; only an unexplained
+        # nonzero container status (or a missing one) is a separate container failure.
+        status = directory / "container-status"
+        explained = any(row["outcome"] != "completed" for row in round_records)
+        if not status.is_file() or (status.read_text().strip() != "0" and not explained):
+            container_failures.append(directory.name)
     return publish(options, records, {"rounds": len(rounds), "container_failures": container_failures})
 
 
