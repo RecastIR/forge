@@ -353,6 +353,31 @@ The O2 variant is LLVM IR optimization; `llc` has its own code-generation level.
 Native Debug/Release/sanitizer results remain distinct. C++ runtime/harness
 instrumentation does not automatically instrument `llc`-generated guest objects.
 
+### Hosted execution selection
+
+The existing Dev and Sanitize allocations run the complete Debug CTest suites.
+The combined presets allocation now also selects Release `guest_process`,
+`runtime_process_admission`, `runtime_contract` and `execution_observation`,
+alongside `cli` and fixture setup. Previously its Release selection only ran
+`cli`, so a green workflow alone could not establish Release retirement coverage.
+The shared oracle list drives both selection and fresh JUnit validation, which
+rejects missing, duplicate, skipped, failed and errored required results. This
+uses the existing `release` stage receipt and adds no runner allocation.
+JUnit and CTest diagnostics are retained. Wiring these checks does not turn a
+queued or unexecuted native row into a pass.
+[Stage orchestration](../../tools/test-forge.sh)
+· [Required oracles](../../tools/native_oracles.py)
+· [Preset diagnostics](../../.github/actions/presets-quality/action.yml)
+
+Portable verification passed 6/6 orchestration tests, 50/50 coverage tests and
+4/4 native-qualification control tests. Real local CTest probes accepted all six
+passing required rows and rejected both skip-77 and omitted-`guest_process`
+reports even when CTest itself returned zero. A deliberately failing unselected
+test remained excluded; a real Make export probe preserved the exact regex and
+a JUnit path containing spaces. These probes use trivial local bodies and do
+not execute generated Darwin guests.
+[Commands, output and source identities](managed-fault-retirement-qualification/ci-wiring-validation.log)
+
 ### Integration checkpoint and initial broader failures
 
 The complete configured Linux core/runtime/test build passed at the integration
@@ -401,6 +426,17 @@ The [validation record](managed-fault-retirement-qualification/final-validation.
 binds the implementation checkpoint, subsequent qualification-manifest hashes,
 exact recorded commands, results and retained log digests. Native generated-path
 rows remain blocked until actual results exist.
+
+The first dedicated [PR CI run](https://github.com/RecastIR/forge/actions/runs/48160986772)
+passed the structural qualification and formatting steps, then correctly failed
+analysis ownership because the new runtime test source was absent from
+`cmake/analysis-owners.json`. The source is now assigned to native analysis as
+`platform-sensitive`, consistent with its neighboring runtime tests. Local
+inventory validation finds [all 139 first-party units declared](managed-fault-retirement-qualification/analysis-ownership-recheck.log).
+The failure is
+retained as an explicitly bounded [log excerpt](managed-fault-retirement-qualification/ci-initial-analysis-ownership.log);
+this correction still requires CI confirmation. The native jobs had not run at
+that observation point.
 
 ## Cross-track reconciliation
 

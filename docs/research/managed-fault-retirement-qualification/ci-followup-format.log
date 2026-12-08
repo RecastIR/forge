@@ -1,0 +1,6 @@
+PATH prefixes: /workspace/scratch/bd13824c319e/llvm23/bin:/workspace/scratch/9fbb274d3252/net1-tools/cmake/data/bin
+LLVM_CONFIG=/workspace/scratch/bd13824c319e/llvm23/bin/llvm-config
+$ make format-check
+-- Using LLVM 23.1.5 at /workspace/scratch/bd13824c319e/llvm23/lib/cmake/llvm (tools: /workspace/scratch/bd13824c319e/llvm23/bin)
+--   clang-format: /workspace/scratch/bd13824c319e/llvm23/bin/clang-format
+Exit status: 0

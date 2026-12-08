@@ -131,7 +131,11 @@
     "runtime-sanitize-asan-ubsan.log": "8fb9e5b3d949452e6f7b4c6a3d788ca211718b094220fec188b251d0b66bfd46",
     "make-lint.log": "284fdc5f3e4a7576a1dc78eaf55437dcdfdf8ccc7ac31c10dbe75afdbde2dbd9",
     "reassessment-qualification-evidence.log": "efadc61f2bc270d0294c704a5463992e74dc8316dcecbc7368ba7cf5307adb0e",
-    "reassessment-qualification-structural.log.gz": "2118a638234ba35a794d4efb3160ebf53a260be5695d74ca15947d817e60ea8a"
+    "reassessment-qualification-structural.log.gz": "2118a638234ba35a794d4efb3160ebf53a260be5695d74ca15947d817e60ea8a",
+    "ci-initial-analysis-ownership.log": "1ceaa9a1d2c6839fe6a89eadfe45ecdbc40f0e9fc89a7415cd66109eec9e077f",
+    "analysis-ownership-recheck.log": "c01f80f661225bce288b413f06d78b7ab0d079c7cf4fbe447ea48d67caad4395",
+    "ci-wiring-validation.log": "06e90e9f2f81e19fe4f33ad2b440f428079cf36c8d0b9087df58323d4b11f811",
+    "ci-followup-format.log": "ba82b01c3561be2e870ba90e14eb5a8e3aaa9be27cd76698b438b43f7319da6b"
   },
   "commands_note": "Commands supplied by the executing root agent; initial runtime and fixture commands remain in their historical producer manifests. Exact later results and any additional commands must be recorded separately.",
   "commands": {
@@ -187,5 +191,85 @@
     }
   },
   "local_implementation_revision": "6930b18c15c07d2bfaa583abd4e0535cd311e7c8",
-  "publication_note": "The GitHub publication preserves implementation tree 099ee9340d4d098607137c7d17b775b54ca6fc34 exactly; only commit metadata differs from the local checkpoint. Historical source/binary hashes are unchanged."
+  "publication_note": "The GitHub publication preserves implementation tree 099ee9340d4d098607137c7d17b775b54ca6fc34 exactly; only commit metadata differs from the local checkpoint. Historical source/binary hashes are unchanged.",
+  "ci_followup": {
+    "source_base": "ab6c4044417ba17ab522553cbf5c40d0058f9213",
+    "source_applicability": "Base plus the exact changed source hashes below; local wiring probes are not native generated execution.",
+    "sources_sha256": {
+      ".github/actions/presets-quality/action.yml": "86f54efaa641d534fd14091c8260c5eec8919f1ac0eec07d752e742826aced25",
+      "cmake/analysis-owners.json": "cdf94da8a23823bceaeec316654f44e9c32965df204e99c263c3c19183f19cfc",
+      "tools/test-forge.sh": "b5fcd3e94d7b670242e203a328fa8c8018bc05cdf2555cc1a1fe5fc6cabb1ba0",
+      "tools/native_oracles.py": "86b34e8e7f212a4bee2019e8ba4d4b7204919c3d4658b590e7353db0f03b6517",
+      "tests/differential/test_coverage.py": "3840038988e491ee78e0f38291e0f0ca3a2c47e6e247bbed7c768957d370b531"
+    },
+    "initial_ci": {
+      "run_id": 48160986772,
+      "quality_job_id": 147813112337,
+      "head_revision": "ab6c4044417ba17ab522553cbf5c40d0058f9213",
+      "tested_merge_revision": "c73a86102ce5660d20b6d8bc2b43f7cf04f7ab7e",
+      "url": "https://github.com/RecastIR/forge/actions/runs/48160986772",
+      "quality_status": "failed",
+      "reason": "New runtime_retirement.cpp was missing from required static-analysis ownership manifest.",
+      "evidence": "ci-initial-analysis-ownership.log",
+      "evidence_scope": "Explicit excerpt of the observed failure; not the complete job log.",
+      "native_status": "blocked; macos-dev, macos-sanitize and macos-presets queued at observation",
+      "other_completed_jobs": "runners, windows-fixtures, dynamic-tls-windows, dynamic-tls-wine, critical-section-windows, critical-section-wine and matherr-windows passed; these are not new EXEC.2b reference observations"
+    },
+    "correction": {
+      "analysis_ownership": "runtime_retirement.cpp assigned platform-sensitive, requiring native analysis; all 139 units declared",
+      "release_execution": "Existing release stage selects cli, execution_observation, fixtures, guest_process, runtime_contract and runtime_process_admission; exact-once fresh JUnit validation rejects missing, duplicate, skipped, failed and error rows.",
+      "allocation_budget": "Existing three macOS jobs retained; no extra allocation",
+      "source_contracts": "No additional CMake or recorded ordinary-observation source changes; existing seven explicit successors remain applicable."
+    },
+    "checks": [
+      {
+        "id": "analysis-ownership-recheck",
+        "status": "passed",
+        "units": 139,
+        "evidence": "analysis-ownership-recheck.log"
+      },
+      {
+        "id": "stage-orchestration",
+        "status": "passed",
+        "passed": 6,
+        "total": 6,
+        "evidence": "ci-wiring-validation.log"
+      },
+      {
+        "id": "coverage-with-release-controls",
+        "status": "passed",
+        "passed": 50,
+        "total": 50,
+        "evidence": "ci-wiring-validation.log"
+      },
+      {
+        "id": "native-ctest-qualification-controls",
+        "status": "passed",
+        "passed": 4,
+        "total": 4,
+        "evidence": "ci-wiring-validation.log"
+      },
+      {
+        "id": "actual-make-ctest-wiring-controls",
+        "status": "passed",
+        "scope": "Portable trivial test bodies; valid six-test report accepted, skip77 and omitted guest_process rejected despite CTest0, unselected failing test excluded, Make dollar/path quoting preserved.",
+        "evidence": "ci-wiring-validation.log"
+      },
+      {
+        "id": "shell-syntax-and-diff-whitespace",
+        "status": "passed",
+        "evidence": "ci-wiring-validation.log"
+      },
+      {
+        "id": "followup-format-check",
+        "status": "passed",
+        "evidence": "ci-followup-format.log"
+      },
+      {
+        "id": "native-macos-execution",
+        "status": "blocked",
+        "reason": "The wiring and portable probes do not establish a native guest retirement result."
+      }
+    ]
+  }
 }

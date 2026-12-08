@@ -1,5 +1,7 @@
 """Verify the mandatory native oracles in a CTest JUnit report."""
 
+import argparse
+import re
 import sys
 from xml.etree import ElementTree
 
@@ -7,13 +9,17 @@ from xml.etree import ElementTree
 REQUIRED = (
     "architectural_observations", "asm_info_lifetime", "build_config", "build_provisioning", "cli", "codegen", "cpp_style", "dependencies",
     "differential", "differential_coverage", "discovery", "executable_contract", "executable_object",
-    "executable_readiness", "fixtures", "guest_checked_memory", "guest_image", "guest_imports",
+    "executable_readiness", "execution_observation", "fixtures", "guest_checked_memory", "guest_image", "guest_imports",
     "guest_indirect", "guest_jump", "guest_lstrlen", "guest_process", "guest_service_abi", "guest_stack",
     "independent_cpu_reference", "input_lifetime", "integer_semantics", "lift", "lift_command", "lift_contract", "malformed", "metadata",
     "native", "native_console", "native_executable", "recovery_contract", "runtime_c_smoke", "runtime_contract",
     "runtime_ir_smoke", "runtime_memory_qualification", "runtime_process_admission", "runtime_sleep_adapter",
     "unicorn_reference_reset", "windows_differential_runner", "windows_fatal_reference", "windows_fixture_manifest_validation",
     "windows_fixture_manifests", "windows_fixture_shape", "windows_reference_runner",
+)
+
+RELEASE_REQUIRED = (
+    "cli", "execution_observation", "fixtures", "guest_process", "runtime_contract", "runtime_process_admission",
 )
 
 
@@ -42,20 +48,34 @@ def junit_evidence(path):
     }
 
 
-def missing_oracles(cases):
+def missing_oracles(cases, required=REQUIRED):
     missing = []
-    for name in REQUIRED:
+    for name in required:
         found = [case for case in cases if case.get("name") == name]
-        if len(found) != 1 or found[0].get("status") != "run" or found[0].find("skipped") is not None:
+        if (len(found) != 1 or found[0].get("status") != "run"
+                or any(found[0].find(kind) is not None for kind in ("skipped", "failure", "error"))):
             missing.append(name)
     return missing
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("report", nargs="?", help="CTest JUnit report to validate")
+    parser.add_argument("--suite", choices=("native", "release"), default="native")
+    parser.add_argument("--ctest-regex", action="store_true", help="print the selected suite's exact CTest filter")
+    args = parser.parse_args()
+    required = RELEASE_REQUIRED if args.suite == "release" else REQUIRED
+    if args.ctest_regex:
+        if args.report:
+            parser.error("--ctest-regex does not accept a report")
+        print("^(" + "|".join(re.escape(name) for name in required) + ")$")
+        sys.exit(0)
+    if not args.report:
+        parser.error("a CTest JUnit report is required")
     try:
-        missing = missing_oracles(ElementTree.parse(sys.argv[1]).findall(".//testcase"))
+        missing = missing_oracles(ElementTree.parse(args.report).findall(".//testcase"), required)
     except (OSError, ElementTree.ParseError) as error:
         sys.exit(f"Could not read mandatory CTest results: {error}")
     if missing:
-        sys.exit(f"Required CTest oracles did not execute: {', '.join(missing)}. "
+        sys.exit(f"Required CTest oracles did not pass exactly once: {', '.join(missing)}. "
                  "Activate the documented build-tools environment before running the native gate.")

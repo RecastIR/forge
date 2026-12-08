@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import struct
 import subprocess
@@ -17,6 +18,7 @@ from xml.etree import ElementTree
 import compare_hosts
 import coverage_report as coverage
 import differential as diff
+import native_oracles
 from evidence import native_tools
 from test_differential import ArtifactSetup
 from test_native_differential import mandatory_tests, run_mandatory
@@ -776,37 +778,118 @@ class CoverageTests(ArtifactSetup):
 
 
 class StageOrchestrationTests(unittest.TestCase):
+    def preset_environment(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        repo = Path(tmp.name)
+        tools = repo / "tools"
+        tools.mkdir()
+        for name in ("test-forge.sh", "native_oracles.py"):
+            shutil.copy2(diff.SUITE.parents[1] / "tools" / name, tools / name)
+        for name, command in (
+                ("uname", "echo 'Darwin arm64'"), ("git", ":"), ("cmake", ":"), ("ctest", ":"),
+                ("make", '''printf "%s|%s\\n" "$2" "$CMAKE_ARGS"
+if test "$2" = PRESET=release; then
+    printf '%s\\n' "$@" > "$PRESET_CALL"
+    test ! -e "$BUILD_ROOT/release/required-tests.xml" || exit 43
+    test "$FAIL_RELEASE" != yes || exit 42
+    if test "$OMIT_RELEASE_REPORT" != yes; then
+        cp "$JUNIT_FIXTURE" "$BUILD_ROOT/release/required-tests.xml"
+    fi
+fi''')):
+            path = tools / name
+            path.write_text(f"#!/bin/sh\n{command}\n")
+            path.chmod(0o755)
+        for configuration in ("Debug", "Release"):
+            binary = repo / "build" / "xcode" / configuration / "forge"
+            binary.parent.mkdir(parents=True)
+            binary.touch(mode=0o755)
+        suite = ElementTree.Element("testsuite")
+        for name in native_oracles.RELEASE_REQUIRED:
+            ElementTree.SubElement(suite, "testcase", name=name, status="run")
+        fixture = repo / "junit.xml"
+        ElementTree.ElementTree(suite).write(fixture)
+        env = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}", BUILD_ROOT="build",
+                   FORGE_TEST_RUN_ID="preset-launcher", CMAKE_ARGS="-DPython3_EXECUTABLE=/bin/python3",
+                   FORGE_CI_TIMING_FILE="", GITHUB_OUTPUT=str(repo / "outcomes"), GITHUB_STEP_SUMMARY="",
+                   FORGE_RELEASE_PROVISION="success", FORGE_XCODE_PROVISION="success", FORGE_PRESET_CCACHE="",
+                   CTEST_PARALLEL_LEVEL="1", PRESET_CALL=str(repo / "make-call"), JUNIT_FIXTURE=str(fixture),
+                   FAIL_RELEASE="no", OMIT_RELEASE_REPORT="no")
+        return repo, tools / "test-forge.sh", env
+
     def test_preset_launcher_scope(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            repo = Path(tmp)
-            tools = repo / "tools"
-            tools.mkdir()
-            script = tools / "test-forge.sh"
-            shutil.copy2(diff.SUITE.parents[1] / "tools/test-forge.sh", script)
-            for name, command in (
-                    ("uname", "echo 'Darwin arm64'"), ("git", ":"), ("cmake", ":"), ("ctest", ":"),
-                    ("make", 'printf "%s|%s\\n" "$2" "$CMAKE_ARGS"')):
-                path = tools / name
-                path.write_text(f"#!/bin/sh\n{command}\n")
-                path.chmod(0o755)
-            for configuration in ("Debug", "Release"):
-                binary = repo / "build" / "xcode" / configuration / "forge"
-                binary.parent.mkdir(parents=True)
-                binary.touch(mode=0o755)
-            base = "-DPython3_EXECUTABLE=/bin/python3"
-            launcher = str(tools / "pinned cache")
-            env = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}", BUILD_ROOT="build",
-                       FORGE_TEST_RUN_ID="preset-launcher", CMAKE_ARGS=base, FORGE_CI_TIMING_FILE="",
-                       GITHUB_OUTPUT="", GITHUB_STEP_SUMMARY="", FORGE_RELEASE_PROVISION="success",
-                       FORGE_XCODE_PROVISION="success")
-            for path in ("", launcher):
-                with self.subTest(path=path):
-                    result = subprocess.run([script, "--native-presets"], check=True, text=True,
-                                            capture_output=True, env=dict(env, FORGE_PRESET_CCACHE=path))
-                    release = f' -DCMAKE_CXX_COMPILER_LAUNCHER="{path}"' if path else ""
-                    xcode = f' -DCMAKE_XCODE_ATTRIBUTE_C_COMPILER_LAUNCHER="{path}"' if path else ""
-                    self.assertEqual(result.stdout.splitlines(), [f"PRESET=release|{base}{release}",
-                                                                  f"PRESET=xcode|{base}{xcode}"])
+        repo, script, env = self.preset_environment()
+        base = env["CMAKE_ARGS"]
+        for path in ("", str(repo / "tools/pinned cache")):
+            with self.subTest(path=path):
+                result = subprocess.run([script, "--native-presets"], check=True, text=True,
+                                        capture_output=True, env=dict(env, FORGE_PRESET_CCACHE=path))
+                release = f' -DCMAKE_CXX_COMPILER_LAUNCHER="{path}"' if path else ""
+                xcode = f' -DCMAKE_XCODE_ATTRIBUTE_C_COMPILER_LAUNCHER="{path}"' if path else ""
+                self.assertEqual(result.stdout.splitlines(), [f"PRESET=release|{base}{release}",
+                                                              f"PRESET=xcode|{base}{xcode}"])
+                call = (repo / "make-call").read_text().splitlines()
+                self.assertEqual(call[:3], ["test", "PRESET=release", "BUILD_TESTING=ON"])
+                self.assertEqual(shlex.split(call[3].removeprefix("CTEST_ARGS=")), [
+                    "--test-output-size-passed", "1048576", "--output-junit",
+                    str(repo / "build/release/required-tests.xml"), "-R",
+                    "^(cli|execution_observation|fixtures|guest_process|runtime_contract|runtime_process_admission)$$",
+                ])
+
+    def test_release_stage_requires_fresh_passing_oracles(self):
+        repo, script, env = self.preset_environment()
+        fixture = Path(env["JUNIT_FIXTURE"])
+        valid = fixture.read_bytes()
+        report = repo / "build/release/required-tests.xml"
+        report.parent.mkdir(parents=True)
+        for failure in ("missing", "duplicate", "skipped", "failure", "error", "notrun", "invalid", "no_report", "make"):
+            with self.subTest(failure=failure):
+                suite = ElementTree.fromstring(valid)
+                case = next(case for case in suite if case.get("name") == "guest_process")
+                if failure == "missing":
+                    suite.remove(case)
+                elif failure == "duplicate":
+                    suite.append(copy.deepcopy(case))
+                elif failure in ("skipped", "failure", "error"):
+                    ElementTree.SubElement(case, failure)
+                elif failure == "notrun":
+                    case.set("status", "notrun")
+                fixture.write_bytes(b"invalid XML" if failure == "invalid" else ElementTree.tostring(suite))
+                report.write_bytes(valid)
+                Path(env["GITHUB_OUTPUT"]).write_text("")
+                result = subprocess.run([script, "--native-presets"], check=False, text=True, capture_output=True,
+                                        env=dict(env, FAIL_RELEASE="yes" if failure == "make" else "no",
+                                                 OMIT_RELEASE_REPORT="yes" if failure == "no_report" else "no"))
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertEqual(Path(env["GITHUB_OUTPUT"]).read_text().splitlines(), [
+                    "release=failure", "xcode_debug=success", "xcode_release_build=success",
+                    "xcode_release_ctest=success", "layout=success",
+                ])
+                if failure != "make":
+                    self.assertIn("CTest", result.stderr)
+                if failure in ("make", "no_report"):
+                    self.assertFalse(report.exists())
+
+    def test_mandatory_oracle_sets_reject_missing_or_unsuccessful_results(self):
+        self.assertIn("execution_observation", native_oracles.REQUIRED)
+        self.assertTrue(set(native_oracles.RELEASE_REQUIRED).issubset(native_oracles.REQUIRED))
+        for required in (native_oracles.REQUIRED, native_oracles.RELEASE_REQUIRED):
+            cases = [ElementTree.Element("testcase", name=name, status="run") for name in required]
+            self.assertEqual(native_oracles.missing_oracles(cases, required), [])
+            for name in required:
+                for failure in ("missing", "duplicate", "skipped", "failure", "error", "notrun"):
+                    with self.subTest(suite=required, name=name, failure=failure):
+                        changed = copy.deepcopy(cases)
+                        case = next(case for case in changed if case.get("name") == name)
+                        if failure == "missing":
+                            changed.remove(case)
+                        elif failure == "duplicate":
+                            changed.append(copy.deepcopy(case))
+                        elif failure == "notrun":
+                            case.set("status", "notrun")
+                        else:
+                            ElementTree.SubElement(case, failure)
+                        self.assertEqual(native_oracles.missing_oracles(changed, required), [name])
 
     def test_full_and_individual_stage_commands(self):
         with tempfile.TemporaryDirectory() as tmp:
