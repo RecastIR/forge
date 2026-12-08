@@ -1,0 +1,20 @@
+forge-memory-trace 1
+name realization
+# Writes realize the touched pages of every view they cross; reads realize nothing.
+image 7 0x6000 headers 0x400
+section 0x1000 0x3000 rw
+section 0x4000 0x1800 r
+template 0x3000 writable fill 0x11
+template 0x1000 immutable fill 0x22
+row 0x1000 0x1000 0 0 rw
+row 0x2800 0x1000 0 0x1000 rw
+row 0x4000 0x800 1 0 r
+read image+0x1ffe 4 -> fault image+0x2000 unmapped
+read image+0x1000 8 -> ok
+write image+0x1ffe 0102 -> ok
+write image+0x2ffe 01020304 -> ok
+read image+0x2ffe 4 -> ok
+write image+0x4000 01 -> fault image+0x4000 permission
+read image+0x4000 0x800 -> ok
+read image+0x47ff 2 -> fault image+0x4800 unmapped
+write image+0x3800 aabb -> fault image+0x3800 unmapped

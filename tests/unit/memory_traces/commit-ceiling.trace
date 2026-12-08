@@ -1,0 +1,26 @@
+forge-memory-trace 1
+name commit-ceiling
+# Committed bytes are charged at publication against the ceiling and returned on release.
+# Realization and protection changes charge nothing. A heap block the ceiling cannot admit is
+# NULL with ENOMEM, like an exhausted CRT heap.
+image 6 0x4000
+section 0x1000 0x3000 rw
+template 0x3000 writable fill 0x09
+row 0x1000 0x3000 0 0 rw
+limit +0
+malloc a 1 -> enomem
+write image+0x1000 0102 -> ok
+protect image+0x2000 0x1000 2 image+0x1008 -> changed 8
+limit +64
+malloc b 64 -> ok
+malloc c 1 -> enomem
+free b -> ok
+malloc d 33 -> ok
+malloc e 31 -> ok
+malloc f 1 -> enomem
+free d -> ok
+free e -> ok
+limit 0
+malloc g 1 -> enomem
+limit 0xffffffffffffffff
+malloc h 0x1000 -> ok

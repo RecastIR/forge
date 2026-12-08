@@ -271,7 +271,13 @@
   "tests/integration/runtime_ir_driver.c": "platform-sensitive",
   "tests/integration/runtime_smoke.c": "platform-sensitive",
   "tests/support/abi_services.cpp": "Darwin-specific",
-  "tests/support/allocation_injection.cpp": "platform-sensitive",
+  "tests/support/allocation_injection.cpp": {
+    "classification": "platform-sensitive",
+    "variants": {
+      "runtime_memory_qualification": [],
+      "runtime_process_admission": []
+    }
+  },
   "tests/support/checked_memory.cpp": "Darwin-specific",
   "tests/support/decimal_pairs.cpp": {
     "classification": "platform-sensitive",
@@ -283,6 +289,8 @@
     }
   },
   "tests/support/invalid_artifact.c": "Darwin-specific",
+  "tests/support/memory_model.cpp": "platform-sensitive",
+  "tests/support/memory_trace.cpp": "platform-sensitive",
   "tests/support/native_harness.cpp": "platform-sensitive",
   "tests/support/process.cpp": "Darwin-specific",
   "tests/support/register_state.cpp": "platform-sensitive",
@@ -309,7 +317,10 @@
   "tests/unit/runtime_dynamic_tls.cpp": "platform-sensitive",
   "tests/unit/runtime_math_error.cpp": "platform-sensitive",
   "tests/unit/runtime_memory.cpp": "platform-sensitive",
+  "tests/unit/runtime_memory_qualification.cpp": "platform-sensitive",
   "tests/unit/runtime_memory_query.cpp": "platform-sensitive",
+  "tests/unit/runtime_memory_replay.cpp": "platform-sensitive",
+  "tests/unit/runtime_memory_traces.cpp": "platform-sensitive",
   "tests/unit/runtime_page_protection.cpp": "platform-sensitive",
   "tests/unit/runtime_page_state.cpp": "platform-sensitive",
   "tests/unit/runtime_process.cpp": "platform-sensitive",
