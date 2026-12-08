@@ -1,6 +1,9 @@
 """Run the single compiled process artifact against fresh, simultaneously registered instances."""
 from pathlib import Path
+import json
+import os
 import platform
+import shutil
 import struct
 import subprocess
 import sys
@@ -10,6 +13,7 @@ import unittest
 from native_inputs import FixtureMetadata, verified_variants
 
 from pe_layout import Layout
+import memory_events
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "differential/reference"))
 from amsg_exit import expected_fatal_message
@@ -27,7 +31,7 @@ CONCRETE = 0xffffffffffffffff
 RETURN_SLOT = (0x4652474552455401, 0xfefefefefefefefe)
 PATTERN = 0x123456789abcdef0
 # Fault/effect observation: one call before generated initialization records the entry view.
-ENTRY = "define internal void @forge_process_entry(ptr %0) {\nentry:\n"
+ENTRY = memory_events.ENTRY
 OBSERVED_CALLS = ("call void @probe_scalar_boundary(", "call ptr @probe_resolve_scalar(",
                   "call void @probe_process_view(")
 
@@ -65,7 +69,7 @@ def retired(window):
 class ProcessExecution(unittest.TestCase):
     def exercise(self, image, entry, cases, *, base=None, imports=(), probe=False, fail_get=False,
                  observe=None, probe_app_type=False, section_mode=None, expected_stderr=None,
-                 atomic_backing=False):
+                 atomic_backing=False, recorder=None, record=None):
         pe = (Path(FIXTURES) / image).with_suffix(".exe")
         _, module = METADATA.read(pe)
         pe_entry = int(module["entry_point_rva"], 16)
@@ -78,7 +82,16 @@ class ProcessExecution(unittest.TestCase):
         base = int(module["image_base_va"], 16) if base is None else base
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "process.ll"
-            ir = run(LIFT, "--emit-process", pe, hex(rva), hex(base))
+            if recorder:
+                record.update(metadata=module, entry_rva=rva, image_base=base, pe_entry_rva=pe_entry)
+                record["artifacts"]["fixture"] = recorder.artifact(pe, record["artifact_prefix"] + "/input.exe")
+                ir = recorder.run(record["setup_commands"], "translation",
+                                  [LIFT, "--emit-process", pe, hex(rva), hex(base)])
+                original = Path(tmp) / "unobserved.ll"
+                original.write_text(ir)
+                record["artifacts"]["unobserved_ir"] = recorder.artifact(original, record["artifact_prefix"] + "/unobserved.ll")
+            else:
+                ir = run(LIFT, "--emit-process", pe, hex(rva), hex(base))
             self.assertNotIn("llvm.trap", ir)
             if probe:
                 self.assertIn("call i32 @forge_rt_get_last_error(", ir)
@@ -94,10 +107,7 @@ class ProcessExecution(unittest.TestCase):
                 self.assertIn("call void @forge_rt_report_scalar_boundary(", ir)
                 self.assertIn("call ptr @forge_rt_resolve_process_scalar(", ir)
                 self.assertEqual(ir.count(ENTRY), 1)
-                ir = ir.replace("@forge_rt_report_scalar_boundary(", "@probe_scalar_boundary(")
-                ir = ir.replace("@forge_rt_resolve_process_scalar(", "@probe_resolve_scalar(")
-                ir = ir.replace(ENTRY, ENTRY + "  call void @probe_process_view(ptr %0)\n")
-                ir += "\ndeclare void @probe_process_view(ptr)\n"
+                ir = memory_events.observe_ir(ir)
             if atomic_backing:
                 # The entry capture records each case's native target before any guest instruction.
                 # Every resolution of the target, and any failure edge, is printed in order.
@@ -110,7 +120,19 @@ class ProcessExecution(unittest.TestCase):
             source.write_text(ir)
             mode = section_mode or ("fail-get" if fail_get else f"observe-{observe}" if observe
                                     else "atomic-backing" if atomic_backing else "run")
-            for variant in verified_variants(OPT, source):
+            if recorder:
+                record["mode"] = mode
+                record["artifacts"]["baseline_ir"] = recorder.artifact(source, record["artifact_prefix"] + "/baseline.ll")
+                recorder.run(record["setup_commands"], "baseline-verification",
+                             [OPT, "-passes=verify", "-disable-output", source])
+                optimized = source.with_suffix(".o2.ll")
+                recorder.run(record["setup_commands"], "optimization", [OPT, *memory_events.OPTIMIZER, source, "-o", optimized])
+                variants = (source, optimized)
+                record["artifacts"]["o2_ir"] = recorder.artifact(optimized, record["artifact_prefix"] + "/o2.ll")
+                record["optimizer"] = memory_events.OPTIMIZER
+            else:
+                variants = verified_variants(OPT, source)
+            for variant_index, variant in enumerate(variants):
                 with self.subTest(image=image, entry=entry, mode=variant.name):
                     if observe:
                         # Each variant must keep the observed failure edges and the entry capture.
@@ -118,12 +140,33 @@ class ProcessExecution(unittest.TestCase):
                         for call in OBSERVED_CALLS:
                             self.assertIn(call, optimized)
                     obj, exe = variant.with_suffix(".o"), variant.with_suffix(".exe")
-                    run(LLC, "-filetype=obj", variant, "-o", obj)
-                    run(*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe)
+                    variant_name = "baseline" if variant_index == 0 else "o2"
+                    if recorder:
+                        current = {"commands": [], "artifacts": {}, "expected_lines": [answer for _, _, answer in cases]}
+                        record["variants"][variant_name] = current
+                        recorder.run(current["commands"], "native-object", [LLC, "-filetype=obj", variant, "-o", obj])
+                        current["artifacts"]["object"] = recorder.artifact(obj, record["artifact_prefix"] + "/" + variant_name + ".o")
+                        recorder.run(current["commands"], "native-link", [*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe])
+                        current["artifacts"]["executable"] = recorder.artifact(exe, record["artifact_prefix"] + "/" + variant_name + ".exe")
+                    else:
+                        run(LLC, "-filetype=obj", variant, "-o", obj)
+                        run(*LINKER, DRIVER, ADAPTERS, obj, RUNTIME, "-o", exe)
                     args = [str(v) for a, b, _ in cases for v in (a, b)]
                     command = [exe, mode, *args]
                     if expected_stderr is None:
-                        lines = run(*command).splitlines()
+                        if recorder:
+                            output = recorder.run(current["commands"], "execution", command)
+                            lines = output.splitlines()
+                            current["actual_stdout"] = output
+                            current["expected_stdout"] = (f"entry {base} {rva} {pe_entry}\n"
+                                                          + "".join(f"import {dll} {name}\n" for dll, name in imports)
+                                                          + "".join(answer + "\n" for _, _, answer in cases))
+                            current["matches_expected"] = output == current["expected_stdout"]
+                            recorder.save()
+                            self.assertEqual(output, current["expected_stdout"])
+                            self.assertEqual(current["commands"][-1]["stderr"], "")
+                        else:
+                            lines = run(*command).splitlines()
                     else:
                         # A regular file exercises embedded CRT output under the host's signal policy.
                         with tempfile.TemporaryFile() as stderr:
@@ -139,6 +182,59 @@ class ProcessExecution(unittest.TestCase):
                         actual_imports.append((dll.lower(), symbol))
                     self.assertCountEqual(actual_imports, imports)
                     self.assertEqual(lines[1 + len(imports):], [answer for _, _, answer in cases])
+
+    @unittest.skipUnless(os.environ.get("FORGE_MEMORY_EVENT_EVIDENCE"), "CPU.3e retained capture not requested")
+    def test_memory_event_qualification(self):
+        """Retain the bounded matrix through the existing native process owner."""
+        recorder = memory_events.Recorder(
+            os.environ["FORGE_MEMORY_EVENT_EVIDENCE"],
+            {"forge": FORGE, "lift_contract": LIFT, "opt": OPT, "llc": LLC,
+             "process_harness": DRIVER, "abi_harness": ADAPTERS, "runtime": RUNTIME},
+            os.environ.get("FORGE_MEMORY_EVENT_CONFIGURATION", ""))
+        try:
+            # The reference producer reads the linked fixtures itself and executes before
+            # any target inspect/translation. Failure cannot be filled from Forge output.
+            try:
+                from memory_event_reference import capture
+                recorder.data["reference"] = capture(Path(FIXTURES), Path(OPT).resolve().with_name("llvm-readobj"))
+            except Exception as error:
+                # A missing reference remains a missing reference. Target outcomes are
+                # still useful retained evidence, and never fill this failed boundary.
+                recorder.data["reference"] = {"status": "unavailable", "error": type(error).__name__, "reason": str(error)}
+            recorder.save()
+            recorder.data["linker_argv"] = list(LINKER)
+            recorder.data["tools"]["linker"] = {"path": shutil.which(LINKER[0]),
+                                                **memory_events.file_identity(shutil.which(LINKER[0]))}
+            for name in ("opt", "llc"):
+                recorder.data["tools"][name]["version"] = recorder.run(
+                    recorder.data["setup_commands"], name + "-version", [recorder.data["tools"][name]["path"], "--version"])
+            recorder.data["tools"]["linker"]["version"] = recorder.run(
+                recorder.data["setup_commands"], "linker-version", [*LINKER, "--version"])
+            metadata = recorder.data["metadata"]
+            for name in ("image", "stack"):
+                path = Path(FIXTURES) / (name + ".exe")
+                output = recorder.run(recorder.data["setup_commands"], "fixture-inspection", [FORGE, "inspect", path, "--format", "json"])
+                metadata[name] = json.loads(output)["modules"][0]
+                recorder.data["inputs"][name] = recorder.artifact(path, "inputs/" + name + ".exe")
+            recorder.save()
+            with tempfile.TemporaryDirectory() as directory:
+                for family in memory_events.FAMILIES:
+                    for selected in memory_events.case_groups(family, metadata):
+                        with self.subTest(memory_family=family, memory_group=selected["id"]):
+                            record = recorder.begin(family, selected)
+                            image = selected["image"]
+                            if selected["transform"]:
+                                self.assertEqual(selected["transform"], "abut_writable_literal_to_mutable")
+                                data = bytearray((Path(FIXTURES) / "image.exe").read_bytes())
+                                sections = {row["name"]: row for row in metadata["image"]["sections"]}
+                                Layout(data).abut_writable_sections(int(sections[".literal"]["rva"], 16),
+                                                                   int(sections[".mutable"]["rva"], 16))
+                                image = Path(directory) / "adjacent.exe"
+                                image.write_bytes(data)
+                            cases = [(item["inputs"][0], item["inputs"][1], item["expected"]) for item in selected["cases"]]
+                            self.exercise(image, selected["entry"], cases, observe=selected["observe"], recorder=recorder, record=record)
+        finally:
+            recorder.finish()
 
     def test_critical_section_checkpoints(self):
         trace = "901:0 902:1 903:2 904:1 905:0 906:absent 907:0 908:1 909:0 910:absent return 42"

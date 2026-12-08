@@ -59,6 +59,7 @@ provide the trace from source recommendations to the proposed composition.
 - [Guest instruction semantics, coverage and qualification (CPU.3a)](research/guest-instruction-qualification.md)
 - [Reference isolation, independent execution and architectural observations (CPU.3c)](research/cpu3c-implementation.md)
 - [Instruction-sequence semantics and LLVM optimization qualification (CPU.3d)](research/cpu3d-implementation.md)
+- [Architectural faults, memory events and partial effects (CPU.3e)](research/cpu3e-implementation.md), with the [capability readiness matrix](research/cpu3e-memory-fault-readiness.md) and [LLVM memory audit](research/cpu3e-llvm-memory-semantics.md)
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)
 - [Guest execution state and control transitions](research/guest-execution-state-research.md)
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)

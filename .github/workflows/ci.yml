@@ -650,6 +650,10 @@ jobs:
         run: |
           python3 -B tests/differential/test_qualification.py
           python3 -B tests/differential/test_qualification_evidence.py
+          python3 -B tests/differential/test_memory_qualification.py
+          python3 -B tests/integration/test_memory_events.py
+          # Pure checks run without Unicorn; optional executions report explicit skips.
+          python3 -B tests/integration/test_memory_event_reference.py
           python3 -B tests/differential/test_architectural_observations.py
           python3 -B tests/differential/test_sequence_observations.py
           python3 -B -m unittest discover -s docs/research/cpu3d-sequences -p test_inspect_ir.py
@@ -1124,6 +1128,22 @@ jobs:
           --require-qualified x86-64.sequence.differential-sequence-shift
           --require-qualified x86-64.sequence.differential-sequence-join
           --require-qualified x86-64.sequence.differential-sequence-stack
+      - name: Qualify managed memory events from existing native producers
+        if: ${{ always() }}
+        env:
+          FORGE_STYLE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          mkdir -p build/differential/coverage
+          python3 -B tests/differential/qualification.py --format json \
+            --memory-event-receipt build/quality/dev/memory-events.json \
+            --memory-event-receipt build/quality/sanitize/memory-events.json \
+            --require-memory-event-hosted \
+            --require-qualified x86-64.observation.managed-scalar-faults \
+            --require-qualified x86-64.observation.managed-exact-width \
+            --require-qualified x86-64.sequence.managed-prior-store \
+            --require-qualified x86-64.observation.managed-rep-progress \
+            --require-qualified x86-64.observation.managed-crossing-rejection \
+            > build/differential/coverage/cpu3e-memory-events.json
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:

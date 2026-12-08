@@ -2093,6 +2093,311 @@
         "Complete architectural state, fault/partial-commit/retry behavior and concurrent memory effects are outside this bounded claim. Existing broader instruction and pilot obligations remain unchanged."
       ],
       "source_scope": "Whole sequence_observations.S including deterministic initialization, shared capture, projection dispatch and the internal helper; independent finite-vector formula/mutation review; Windows driver and transitive local input/stream helpers; native decimal-pair harness; fixture/native build and linked shape rules; case readers, native observer, exact comparator and existing reference capture/image scope. Full selected files conservatively invalidate dependent cases; manifests and definition entries are selected by stable case ID. No dependency inference or new reference runner."
+    },
+    {
+      "id": "managed.scalar-faults.v1",
+      "case": "managed/scalar-faults",
+      "sources": {
+        "tests/integration/memory_events.py": "82ce4ea7cd84bf600473db63d83d51910e3d5c36eeede45a79c6e9caea282f70",
+        "tests/integration/test_process.py": "3d5cf4d2d485cdf3e60ed76af63d1f2e6f41754e9a376199cc3246e934ad10b1",
+        "tests/integration/memory_event_reference.py": "9672b4927f1e0a2d664e339f3e9a9150ba87b48559fc39b778da21f9d33aba78",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/support/process.cpp": "f88c91c2c6ef97b1e934c7d7fb37dcf05f40db88c41ca3f3babddccb8b6a25fa",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "d4bb986205a4c4bdc3d45b10a45af33ea8c72d42c2fb3b49f764e9d45c79fcc2",
+        "tests/fixtures/image.s": "d206f3ac4e26ea24322e846786578bcc6ea4b605cadf3ebf98d83e9ff96a40a8",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/fixtures/generate.py": "9ab4a5161975d4a34c9ccc66c5a2678a04af801fd8cbda58da9962a95f8389c6",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tests/CMakeLists.txt": "d94609bb1e3eac6d5fe06e542e7d852caff271f504a62d09a0797c13b3c2939b",
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "compiler/CMakeLists.txt": "70f309554953f3b882b5f6b8c496762a36ba846fa873811e56122b58456523b1",
+        "runtime/CMakeLists.txt": "6147668c3ff9a99974a15cb2e10b562ef498c79f0b54bf088fa7811a390614de",
+        ".github/actions/native-test/action.yml": "52d568d2ac89463a4595e6d42342fd5367065fc1b2de27df4b32347334e76e16",
+        "tests/integration/test_memory_events.py": "0ba1a4ca05a19b0715acf9a2ce4be96e165c87ea5dee7382789dca0a361926ef",
+        "tests/integration/test_memory_event_reference.py": "252491c498ba78e61f67c3d40844cef80417b5cd64935081e44fb28d164b38bf",
+        "tests/differential/qualification.py": "95669de81b53aa38b91eccc0ecede0197d380310cdd75307cf5ddc339f1b9c79",
+        "tests/differential/qualification_evidence.py": "c2df7ee3a8d830bee0ad3e9d5410cf4ff3eae246c54833086f96fd84f3733eff",
+        "tests/differential/qualification_observations.py": "aa8e9ad14071d336456edb7b44d5c962ee4a4b73ddd2d9ac1a3bf64c0d28ae0a",
+        "tests/differential/test_memory_qualification.py": "2f1c53e67de7fcebe69288cb89f5870cfffebf0be417313f6099c6a6c951a6fd"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "82ce4ea7cd84bf600473db63d83d51910e3d5c36eeede45a79c6e9caea282f70"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "09812d704892d3f7e6bda4119a86f92417159f78537e8e9e848829fd0ca7312a",
+          "sanitize": "38af5887e38cb5eb17090063f631bec1f658f550c620ed30ac0b164ae7b2b536",
+          "reference": "e1accb3a097a8228ce9ad776a6f821604ddb011153634a42b2637fa9e5fbc181"
+        }
+      },
+      "inputs_sha256": "c66fbb6317bb0c3dfacc6bda0e02cefc8bce72f22261609016b6724d6ed24022",
+      "observations": [
+        "managed-scalar-result",
+        "managed-scalar-fault-category"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "Selected MOV32 load results and managed overflow, unmapped and write-permission outcomes.",
+      "limitations": [
+        "P0 exposes address/access/reason, not instruction PC, width or fault-time registers/flags.",
+        "Guest instruction attribution is the retained fixture and selected export only.",
+        "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+        "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+        "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+        "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+        "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+      ],
+      "source_scope": "Exact integration case generator, original fixture sources, existing process observer and native build/command owners; independent reference and comparison/evidence implementation. Production compiler/runtime applicability is separately bound by the owner receipt. Linked PE metadata resolves symbolic addresses and must match retained original input bytes."
+    },
+    {
+      "id": "managed.exact-width.v1",
+      "case": "managed/exact-width",
+      "sources": {
+        "tests/integration/memory_events.py": "82ce4ea7cd84bf600473db63d83d51910e3d5c36eeede45a79c6e9caea282f70",
+        "tests/integration/test_process.py": "3d5cf4d2d485cdf3e60ed76af63d1f2e6f41754e9a376199cc3246e934ad10b1",
+        "tests/integration/memory_event_reference.py": "9672b4927f1e0a2d664e339f3e9a9150ba87b48559fc39b778da21f9d33aba78",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/support/process.cpp": "f88c91c2c6ef97b1e934c7d7fb37dcf05f40db88c41ca3f3babddccb8b6a25fa",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "d4bb986205a4c4bdc3d45b10a45af33ea8c72d42c2fb3b49f764e9d45c79fcc2",
+        "tests/fixtures/image.s": "d206f3ac4e26ea24322e846786578bcc6ea4b605cadf3ebf98d83e9ff96a40a8",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/fixtures/generate.py": "9ab4a5161975d4a34c9ccc66c5a2678a04af801fd8cbda58da9962a95f8389c6",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tests/CMakeLists.txt": "d94609bb1e3eac6d5fe06e542e7d852caff271f504a62d09a0797c13b3c2939b",
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "compiler/CMakeLists.txt": "70f309554953f3b882b5f6b8c496762a36ba846fa873811e56122b58456523b1",
+        "runtime/CMakeLists.txt": "6147668c3ff9a99974a15cb2e10b562ef498c79f0b54bf088fa7811a390614de",
+        ".github/actions/native-test/action.yml": "52d568d2ac89463a4595e6d42342fd5367065fc1b2de27df4b32347334e76e16",
+        "tests/integration/test_memory_events.py": "0ba1a4ca05a19b0715acf9a2ce4be96e165c87ea5dee7382789dca0a361926ef",
+        "tests/integration/test_memory_event_reference.py": "252491c498ba78e61f67c3d40844cef80417b5cd64935081e44fb28d164b38bf",
+        "tests/differential/qualification.py": "95669de81b53aa38b91eccc0ecede0197d380310cdd75307cf5ddc339f1b9c79",
+        "tests/differential/qualification_evidence.py": "c2df7ee3a8d830bee0ad3e9d5410cf4ff3eae246c54833086f96fd84f3733eff",
+        "tests/differential/qualification_observations.py": "aa8e9ad14071d336456edb7b44d5c962ee4a4b73ddd2d9ac1a3bf64c0d28ae0a",
+        "tests/differential/test_memory_qualification.py": "2f1c53e67de7fcebe69288cb89f5870cfffebf0be417313f6099c6a6c951a6fd"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "82ce4ea7cd84bf600473db63d83d51910e3d5c36eeede45a79c6e9caea282f70"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "98a7fb893603514327d9ad17fa21b9f517e5821c866d42e7ac1b098755621676",
+          "sanitize": "e4370074942e70d0437ec3eb68d373f42472a6082dfd3051a094259a6fb49dba",
+          "reference": "a17d417e516db5447b2097dcb056a246a5dfd7f5a64036969aedb6150853382b"
+        }
+      },
+      "inputs_sha256": "071e2d74c34a84b04dfc382bb61211ba439ac445ca8c9b3ae45079404522d48a",
+      "observations": [
+        "managed-store-byte-extent",
+        "managed-adjacent-byte-preservation"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "MOV byte/word/dword/qword stores and readback inside the retained four-qword stack window.",
+      "limitations": [
+        "P2 observes retained bytes and initialization marks, not physical native access composition.",
+        "No overread claim outside the declared semantic observation window.",
+        "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+        "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+        "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+        "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+        "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+      ],
+      "source_scope": "Exact integration case generator, original fixture sources, existing process observer and native build/command owners; independent reference and comparison/evidence implementation. Production compiler/runtime applicability is separately bound by the owner receipt. Linked PE metadata resolves symbolic addresses and must match retained original input bytes."
+    },
+    {
+      "id": "managed.prior-store.v1",
+      "case": "managed/prior-store",
+      "sources": {
+        "tests/integration/memory_events.py": "82ce4ea7cd84bf600473db63d83d51910e3d5c36eeede45a79c6e9caea282f70",
+        "tests/integration/test_process.py": "3d5cf4d2d485cdf3e60ed76af63d1f2e6f41754e9a376199cc3246e934ad10b1",
+        "tests/integration/memory_event_reference.py": "9672b4927f1e0a2d664e339f3e9a9150ba87b48559fc39b778da21f9d33aba78",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/support/process.cpp": "f88c91c2c6ef97b1e934c7d7fb37dcf05f40db88c41ca3f3babddccb8b6a25fa",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "d4bb986205a4c4bdc3d45b10a45af33ea8c72d42c2fb3b49f764e9d45c79fcc2",
+        "tests/fixtures/image.s": "d206f3ac4e26ea24322e846786578bcc6ea4b605cadf3ebf98d83e9ff96a40a8",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/fixtures/generate.py": "9ab4a5161975d4a34c9ccc66c5a2678a04af801fd8cbda58da9962a95f8389c6",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tests/CMakeLists.txt": "d94609bb1e3eac6d5fe06e542e7d852caff271f504a62d09a0797c13b3c2939b",
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "compiler/CMakeLists.txt": "70f309554953f3b882b5f6b8c496762a36ba846fa873811e56122b58456523b1",
+        "runtime/CMakeLists.txt": "6147668c3ff9a99974a15cb2e10b562ef498c79f0b54bf088fa7811a390614de",
+        ".github/actions/native-test/action.yml": "52d568d2ac89463a4595e6d42342fd5367065fc1b2de27df4b32347334e76e16",
+        "tests/integration/test_memory_events.py": "0ba1a4ca05a19b0715acf9a2ce4be96e165c87ea5dee7382789dca0a361926ef",
+        "tests/integration/test_memory_event_reference.py": "252491c498ba78e61f67c3d40844cef80417b5cd64935081e44fb28d164b38bf",
+        "tests/differential/qualification.py": "95669de81b53aa38b91eccc0ecede0197d380310cdd75307cf5ddc339f1b9c79",
+        "tests/differential/qualification_evidence.py": "c2df7ee3a8d830bee0ad3e9d5410cf4ff3eae246c54833086f96fd84f3733eff",
+        "tests/differential/qualification_observations.py": "aa8e9ad14071d336456edb7b44d5c962ee4a4b73ddd2d9ac1a3bf64c0d28ae0a",
+        "tests/differential/test_memory_qualification.py": "2f1c53e67de7fcebe69288cb89f5870cfffebf0be417313f6099c6a6c951a6fd"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "82ce4ea7cd84bf600473db63d83d51910e3d5c36eeede45a79c6e9caea282f70"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "aabcb9c0bf107a3377d7990094093d23906fb74bd76acc9e062703ea2dd60d89",
+          "sanitize": "db2acf8e1f30cb1d4d98d3d8d521d6fce0e1b02cfb606af5af9815c52f0184f6",
+          "reference": "194e261d47e7dc77ba817ea94b40489f4a08d7194ca4c538b49fb5fb04d4fe61"
+        }
+      },
+      "inputs_sha256": "208199f32736dfb4454caf28a0dc796246288bfd8960e13f97a0be1232f80a1a",
+      "observations": [
+        "managed-prior-store",
+        "managed-following-store-suppression",
+        "managed-terminal-settlement"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "A committed home-slot store followed by successful or faulting MOV64 and its dependent sentinel store.",
+      "limitations": [
+        "P1 observes selected bytes at an available failure edge; P2 observes retained bytes after retirement.",
+        "Destination registers and arithmetic flags at fault are unavailable.",
+        "Representative P0 runs check terminal parity without the observation calls.",
+        "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+        "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+        "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+        "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+        "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+      ],
+      "source_scope": "Exact integration case generator, original fixture sources, existing process observer and native build/command owners; independent reference and comparison/evidence implementation. Production compiler/runtime applicability is separately bound by the owner receipt. Linked PE metadata resolves symbolic addresses and must match retained original input bytes."
+    },
+    {
+      "id": "managed.rep-progress.v1",
+      "case": "managed/rep-progress",
+      "sources": {
+        "tests/integration/memory_events.py": "82ce4ea7cd84bf600473db63d83d51910e3d5c36eeede45a79c6e9caea282f70",
+        "tests/integration/test_process.py": "3d5cf4d2d485cdf3e60ed76af63d1f2e6f41754e9a376199cc3246e934ad10b1",
+        "tests/integration/memory_event_reference.py": "9672b4927f1e0a2d664e339f3e9a9150ba87b48559fc39b778da21f9d33aba78",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/support/process.cpp": "f88c91c2c6ef97b1e934c7d7fb37dcf05f40db88c41ca3f3babddccb8b6a25fa",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "d4bb986205a4c4bdc3d45b10a45af33ea8c72d42c2fb3b49f764e9d45c79fcc2",
+        "tests/fixtures/image.s": "d206f3ac4e26ea24322e846786578bcc6ea4b605cadf3ebf98d83e9ff96a40a8",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/fixtures/generate.py": "9ab4a5161975d4a34c9ccc66c5a2678a04af801fd8cbda58da9962a95f8389c6",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tests/CMakeLists.txt": "d94609bb1e3eac6d5fe06e542e7d852caff271f504a62d09a0797c13b3c2939b",
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "compiler/CMakeLists.txt": "70f309554953f3b882b5f6b8c496762a36ba846fa873811e56122b58456523b1",
+        "runtime/CMakeLists.txt": "6147668c3ff9a99974a15cb2e10b562ef498c79f0b54bf088fa7811a390614de",
+        ".github/actions/native-test/action.yml": "52d568d2ac89463a4595e6d42342fd5367065fc1b2de27df4b32347334e76e16",
+        "tests/integration/test_memory_events.py": "0ba1a4ca05a19b0715acf9a2ce4be96e165c87ea5dee7382789dca0a361926ef",
+        "tests/integration/test_memory_event_reference.py": "252491c498ba78e61f67c3d40844cef80417b5cd64935081e44fb28d164b38bf",
+        "tests/differential/qualification.py": "95669de81b53aa38b91eccc0ecede0197d380310cdd75307cf5ddc339f1b9c79",
+        "tests/differential/qualification_evidence.py": "c2df7ee3a8d830bee0ad3e9d5410cf4ff3eae246c54833086f96fd84f3733eff",
+        "tests/differential/qualification_observations.py": "aa8e9ad14071d336456edb7b44d5c962ee4a4b73ddd2d9ac1a3bf64c0d28ae0a",
+        "tests/differential/test_memory_qualification.py": "2f1c53e67de7fcebe69288cb89f5870cfffebf0be417313f6099c6a6c951a6fd"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "82ce4ea7cd84bf600473db63d83d51910e3d5c36eeede45a79c6e9caea282f70"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "b70c558e2a018d6530cb7dcf728dc0376e595f1eefc7b0649ac0fd97c8f52b32",
+          "sanitize": "1678973c869cda90bc195742ec22401cff1a72ebeefb8eb66031aa132d5af454",
+          "reference": "6e33bf385bf8c29ef9a21d851c75204c65dc6c7d5084f30eb36e0cccce81c7e7"
+        }
+      },
+      "inputs_sha256": "e97518d0519787b05edb4a85759764c2b0f5ef3328cb60db7cd289242d9a88fa",
+      "observations": [
+        "managed-rep-committed-prefix",
+        "managed-rep-pending-progress",
+        "managed-zero-count-no-access"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "Forward/backward REP STOSQ stopped by the protected outer return slot, and zero-count suppression.",
+      "limitations": [
+        "P1/P2 privately observe RCX/RDI/DF at the failure edge and before close; this is not a public continuation API.",
+        "Protected synthetic return bytes are Forge safety policy, not a Windows page-fault model.",
+        "No retry, restart or execution resumption is implemented or qualified.",
+        "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+        "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+        "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+        "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+        "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+      ],
+      "source_scope": "Exact integration case generator, original fixture sources, existing process observer and native build/command owners; independent reference and comparison/evidence implementation. Production compiler/runtime applicability is separately bound by the owner receipt. Linked PE metadata resolves symbolic addresses and must match retained original input bytes."
+    },
+    {
+      "id": "managed.crossing-rejection.v1",
+      "case": "managed/crossing-rejection",
+      "sources": {
+        "tests/integration/memory_events.py": "82ce4ea7cd84bf600473db63d83d51910e3d5c36eeede45a79c6e9caea282f70",
+        "tests/integration/test_process.py": "3d5cf4d2d485cdf3e60ed76af63d1f2e6f41754e9a376199cc3246e934ad10b1",
+        "tests/integration/memory_event_reference.py": "9672b4927f1e0a2d664e339f3e9a9150ba87b48559fc39b778da21f9d33aba78",
+        "tests/integration/native_inputs.py": "22eaeace05c9771252a132575cd65206f04b329f0d3ebec8a192333e99a9b608",
+        "tests/integration/pe_layout.py": "8f37dbc133c897dfaa49a10f60bd996a764ac41f1142c075f227165ad22b8a4c",
+        "tests/support/process.cpp": "f88c91c2c6ef97b1e934c7d7fb37dcf05f40db88c41ca3f3babddccb8b6a25fa",
+        "tests/support/abi_services.cpp": "20dc123c16825f792ac64e64267f19806b874836e3b1c90006a3ed3529f84363",
+        "tests/support/abi_services.h": "d4bb986205a4c4bdc3d45b10a45af33ea8c72d42c2fb3b49f764e9d45c79fcc2",
+        "tests/fixtures/image.s": "d206f3ac4e26ea24322e846786578bcc6ea4b605cadf3ebf98d83e9ff96a40a8",
+        "tests/fixtures/stack.s": "fbf137fd71482d8aa20ea70f44ee5250e6a1707c4ed5bb178b8bbab11b22dfdb",
+        "tests/fixtures/generate.py": "9ab4a5161975d4a34c9ccc66c5a2678a04af801fd8cbda58da9962a95f8389c6",
+        "tests/differential/fixtures/arithmetic/operand.h": "c658b8f6c909b7a74c3ff92ed90a87eb8f6d0acd4c65273f58579594b2077342",
+        "tests/unit/lift.cpp": "23275975f42743008f7b6fc90afe421fc4b3a9094d7dfb0f7f99af293de1d923",
+        "tests/CMakeLists.txt": "d94609bb1e3eac6d5fe06e542e7d852caff271f504a62d09a0797c13b3c2939b",
+        "CMakeLists.txt": "24318f16dada2c42b291a9754ba9e296544156f83e3c9072335028943aa1dce4",
+        "cmake/llvm.cmake": "9faf18b8da33876bbfe500cf08cb2852b994dc6b7c09076cc1bf19515ee33483",
+        "compiler/CMakeLists.txt": "70f309554953f3b882b5f6b8c496762a36ba846fa873811e56122b58456523b1",
+        "runtime/CMakeLists.txt": "6147668c3ff9a99974a15cb2e10b562ef498c79f0b54bf088fa7811a390614de",
+        ".github/actions/native-test/action.yml": "52d568d2ac89463a4595e6d42342fd5367065fc1b2de27df4b32347334e76e16",
+        "tests/integration/test_memory_events.py": "0ba1a4ca05a19b0715acf9a2ce4be96e165c87ea5dee7382789dca0a361926ef",
+        "tests/integration/test_memory_event_reference.py": "252491c498ba78e61f67c3d40844cef80417b5cd64935081e44fb28d164b38bf",
+        "tests/differential/qualification.py": "95669de81b53aa38b91eccc0ecede0197d380310cdd75307cf5ddc339f1b9c79",
+        "tests/differential/qualification_evidence.py": "c2df7ee3a8d830bee0ad3e9d5410cf4ff3eae246c54833086f96fd84f3733eff",
+        "tests/differential/qualification_observations.py": "aa8e9ad14071d336456edb7b44d5c962ee4a4b73ddd2d9ac1a3bf64c0d28ae0a",
+        "tests/differential/test_memory_qualification.py": "2f1c53e67de7fcebe69288cb89f5870cfffebf0be417313f6099c6a6c951a6fd"
+      },
+      "manifest": {
+        "path": "tests/integration/memory_events.py",
+        "sha256": "82ce4ea7cd84bf600473db63d83d51910e3d5c36eeede45a79c6e9caea282f70"
+      },
+      "definition": {
+        "path": "tests/integration/memory_events.py",
+        "configurations": {
+          "dev": "7291f3151b459001fc118569c629cefc17b66e8fa85f182cadaf820070a63672",
+          "sanitize": "d82ddb79e61837c31d053f0dfc0d5834fe0d1db69813c91b8c5696880e0dc536",
+          "reference": "3959aed3733a689bbe861991965b7635655070e94bf41cb6c76e74ecf313cdf0"
+        }
+      },
+      "inputs_sha256": "e52faa1ccdf44ca8a479b60776732a636210029fb217dabf8eb99e5873e13d7c",
+      "observations": [
+        "managed-crossing-load-rejection",
+        "managed-crossing-inaccessible-fault",
+        "managed-crossing-store-rejection"
+      ],
+      "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+      "scope": "Current rejection of accessible cross-row MOV32 and first inaccessible byte on a partly mapped load.",
+      "limitations": [
+        "Passing unsupported outcomes qualify rejection only; successful crossing semantics await MEM.2b.",
+        "The store case preserves the existing rejection, with no crossing-store semantic claim.",
+        "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+        "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+        "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+        "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+        "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+      ],
+      "source_scope": "Exact integration case generator, original fixture sources, existing process observer and native build/command owners; independent reference and comparison/evidence implementation. Production compiler/runtime applicability is separately bound by the owner receipt. Linked PE metadata resolves symbolic addresses and must match retained original input bytes."
     }
   ],
   "forms": [
@@ -5372,6 +5677,505 @@
           ],
           "required": true,
           "observation_contract": "ordinary.arithmetic.sequence_stack.v1"
+        }
+      ]
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "label": "Managed scalar result and terminal fault observations",
+      "kind": "observation",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "64-bit",
+        "operation": "MOV32 load/store",
+        "operand_form": "Exact selected scalar memory/stack fixture forms",
+        "width": 32,
+        "encoding": "Original linked image.s/stack.s instruction bytes and selected exported entry",
+        "addressing": "Bounded image rows and managed entry stack addresses in the reviewed symbolic matrix",
+        "features": [
+          "baseline x86-64"
+        ],
+        "context": "Existing managed process harness, single admitted invocation",
+        "preconditions": [
+          "Fresh occurrence for each input; exact initialized fixture/stack bytes and marks",
+          "Complete reviewed matrix, bounded execution and exact tagged outcomes"
+        ],
+        "restrictions": [
+          "P0 exposes address/access/reason, not instruction PC, width or fault-time registers/flags.",
+          "Guest instruction attribution is the retained fixture and selected export only."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "Existing implemented managed consumer only. Crossing successful access, retry, restart and resumption remain unimplemented; expected unsupported outcomes qualify rejection observations only."
+      },
+      "obligations": [
+        {
+          "id": "x86-64.observation.managed-scalar-faults.managed-scalar-result",
+          "description": "Selected MOV32 load results and managed overflow, unmapped and write-permission outcomes. Observation: managed-scalar-result.",
+          "observation": "managed-scalar-result",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        },
+        {
+          "id": "x86-64.observation.managed-scalar-faults.managed-scalar-fault-category",
+          "description": "Selected MOV32 load results and managed overflow, unmapped and write-permission outcomes. Observation: managed-scalar-fault-category.",
+          "observation": "managed-scalar-fault-category",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        }
+      ],
+      "associations": [
+        {
+          "case": "managed/scalar-faults",
+          "obligations": [
+            "x86-64.observation.managed-scalar-faults.managed-scalar-result",
+            "x86-64.observation.managed-scalar-faults.managed-scalar-fault-category"
+          ],
+          "configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ],
+          "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+          "scope": "Selected MOV32 load results and managed overflow, unmapped and write-permission outcomes.",
+          "limitations": [
+            "P0 exposes address/access/reason, not instruction PC, width or fault-time registers/flags.",
+            "Guest instruction attribution is the retained fixture and selected export only.",
+            "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+            "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+            "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+            "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+            "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+          ],
+          "required": true,
+          "observation_contract": "managed.scalar-faults.v1"
+        }
+      ]
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "label": "Managed scalar byte extent and adjacent-byte preservation",
+      "kind": "observation",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "64-bit",
+        "operation": "MOV8/16/32/64 store and reload",
+        "operand_form": "Exact selected scalar memory/stack fixture forms",
+        "width": [
+          8,
+          16,
+          32,
+          64
+        ],
+        "encoding": "Original linked image.s/stack.s instruction bytes and selected exported entry",
+        "addressing": "Bounded image rows and managed entry stack addresses in the reviewed symbolic matrix",
+        "features": [
+          "baseline x86-64"
+        ],
+        "context": "Existing managed process harness, single admitted invocation",
+        "preconditions": [
+          "Fresh occurrence for each input; exact initialized fixture/stack bytes and marks",
+          "Complete reviewed matrix, bounded execution and exact tagged outcomes"
+        ],
+        "restrictions": [
+          "P2 observes retained bytes and initialization marks, not physical native access composition.",
+          "No overread claim outside the declared semantic observation window."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "Existing implemented managed consumer only. Crossing successful access, retry, restart and resumption remain unimplemented; expected unsupported outcomes qualify rejection observations only."
+      },
+      "obligations": [
+        {
+          "id": "x86-64.observation.managed-exact-width.managed-store-byte-extent",
+          "description": "MOV byte/word/dword/qword stores and readback inside the retained four-qword stack window. Observation: managed-store-byte-extent.",
+          "observation": "managed-store-byte-extent",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        },
+        {
+          "id": "x86-64.observation.managed-exact-width.managed-adjacent-byte-preservation",
+          "description": "MOV byte/word/dword/qword stores and readback inside the retained four-qword stack window. Observation: managed-adjacent-byte-preservation.",
+          "observation": "managed-adjacent-byte-preservation",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        }
+      ],
+      "associations": [
+        {
+          "case": "managed/exact-width",
+          "obligations": [
+            "x86-64.observation.managed-exact-width.managed-store-byte-extent",
+            "x86-64.observation.managed-exact-width.managed-adjacent-byte-preservation"
+          ],
+          "configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ],
+          "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+          "scope": "MOV byte/word/dword/qword stores and readback inside the retained four-qword stack window.",
+          "limitations": [
+            "P2 observes retained bytes and initialization marks, not physical native access composition.",
+            "No overread claim outside the declared semantic observation window.",
+            "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+            "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+            "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+            "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+            "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+          ],
+          "required": true,
+          "observation_contract": "managed.exact-width.v1"
+        }
+      ]
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "label": "Managed prior store, unsuccessful load and suppressed later store",
+      "kind": "sequence",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "64-bit",
+        "operation": "MOV64 store; MOV64 load; MOV64 dependent store",
+        "operand_form": "Exact selected scalar memory/stack fixture forms",
+        "width": 64,
+        "encoding": "Original linked image.s/stack.s instruction bytes and selected exported entry",
+        "addressing": "Bounded image rows and managed entry stack addresses in the reviewed symbolic matrix",
+        "features": [
+          "baseline x86-64"
+        ],
+        "context": "Existing managed process harness, single admitted invocation",
+        "preconditions": [
+          "Fresh occurrence for each input; exact initialized fixture/stack bytes and marks",
+          "Complete reviewed matrix, bounded execution and exact tagged outcomes"
+        ],
+        "restrictions": [
+          "P1 observes selected bytes at an available failure edge; P2 observes retained bytes after retirement.",
+          "Destination registers and arithmetic flags at fault are unavailable.",
+          "Representative P0 runs check terminal parity without the observation calls."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "Existing implemented managed consumer only. Crossing successful access, retry, restart and resumption remain unimplemented; expected unsupported outcomes qualify rejection observations only."
+      },
+      "obligations": [
+        {
+          "id": "x86-64.sequence.managed-prior-store.managed-prior-store",
+          "description": "A committed home-slot store followed by successful or faulting MOV64 and its dependent sentinel store. Observation: managed-prior-store.",
+          "observation": "managed-prior-store",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        },
+        {
+          "id": "x86-64.sequence.managed-prior-store.managed-following-store-suppression",
+          "description": "A committed home-slot store followed by successful or faulting MOV64 and its dependent sentinel store. Observation: managed-following-store-suppression.",
+          "observation": "managed-following-store-suppression",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        },
+        {
+          "id": "x86-64.sequence.managed-prior-store.managed-terminal-settlement",
+          "description": "A committed home-slot store followed by successful or faulting MOV64 and its dependent sentinel store. Observation: managed-terminal-settlement.",
+          "observation": "managed-terminal-settlement",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        }
+      ],
+      "associations": [
+        {
+          "case": "managed/prior-store",
+          "obligations": [
+            "x86-64.sequence.managed-prior-store.managed-prior-store",
+            "x86-64.sequence.managed-prior-store.managed-following-store-suppression",
+            "x86-64.sequence.managed-prior-store.managed-terminal-settlement"
+          ],
+          "configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ],
+          "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+          "scope": "A committed home-slot store followed by successful or faulting MOV64 and its dependent sentinel store.",
+          "limitations": [
+            "P1 observes selected bytes at an available failure edge; P2 observes retained bytes after retirement.",
+            "Destination registers and arithmetic flags at fault are unavailable.",
+            "Representative P0 runs check terminal parity without the observation calls.",
+            "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+            "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+            "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+            "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+            "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+          ],
+          "required": true,
+          "observation_contract": "managed.prior-store.v1"
+        }
+      ]
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "label": "Managed REP committed prefix, pending progress and zero count",
+      "kind": "observation",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "64-bit",
+        "operation": "REP STOSQ with DF=0 and DF=1",
+        "operand_form": "Exact selected scalar memory/stack fixture forms",
+        "width": 64,
+        "encoding": "Original linked image.s/stack.s instruction bytes and selected exported entry",
+        "addressing": "Bounded image rows and managed entry stack addresses in the reviewed symbolic matrix",
+        "features": [
+          "baseline x86-64"
+        ],
+        "context": "Existing managed process harness, single admitted invocation",
+        "preconditions": [
+          "Fresh occurrence for each input; exact initialized fixture/stack bytes and marks",
+          "Complete reviewed matrix, bounded execution and exact tagged outcomes"
+        ],
+        "restrictions": [
+          "P1/P2 privately observe RCX/RDI/DF at the failure edge and before close; this is not a public continuation API.",
+          "Protected synthetic return bytes are Forge safety policy, not a Windows page-fault model.",
+          "No retry, restart or execution resumption is implemented or qualified."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "Existing implemented managed consumer only. Crossing successful access, retry, restart and resumption remain unimplemented; expected unsupported outcomes qualify rejection observations only."
+      },
+      "obligations": [
+        {
+          "id": "x86-64.observation.managed-rep-progress.managed-rep-committed-prefix",
+          "description": "Forward/backward REP STOSQ stopped by the protected outer return slot, and zero-count suppression. Observation: managed-rep-committed-prefix.",
+          "observation": "managed-rep-committed-prefix",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        },
+        {
+          "id": "x86-64.observation.managed-rep-progress.managed-rep-pending-progress",
+          "description": "Forward/backward REP STOSQ stopped by the protected outer return slot, and zero-count suppression. Observation: managed-rep-pending-progress.",
+          "observation": "managed-rep-pending-progress",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        },
+        {
+          "id": "x86-64.observation.managed-rep-progress.managed-zero-count-no-access",
+          "description": "Forward/backward REP STOSQ stopped by the protected outer return slot, and zero-count suppression. Observation: managed-zero-count-no-access.",
+          "observation": "managed-zero-count-no-access",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        }
+      ],
+      "associations": [
+        {
+          "case": "managed/rep-progress",
+          "obligations": [
+            "x86-64.observation.managed-rep-progress.managed-rep-committed-prefix",
+            "x86-64.observation.managed-rep-progress.managed-rep-pending-progress",
+            "x86-64.observation.managed-rep-progress.managed-zero-count-no-access"
+          ],
+          "configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ],
+          "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+          "scope": "Forward/backward REP STOSQ stopped by the protected outer return slot, and zero-count suppression.",
+          "limitations": [
+            "P1/P2 privately observe RCX/RDI/DF at the failure edge and before close; this is not a public continuation API.",
+            "Protected synthetic return bytes are Forge safety policy, not a Windows page-fault model.",
+            "No retry, restart or execution resumption is implemented or qualified.",
+            "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+            "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+            "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+            "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+            "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+          ],
+          "required": true,
+          "observation_contract": "managed.rep-progress.v1"
+        }
+      ]
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "label": "Managed crossing scalar rejection and inaccessible-byte fault",
+      "kind": "observation",
+      "identity": {
+        "isa": "x86-64",
+        "mode": "64-bit",
+        "operation": "Cross-row MOV32 selection",
+        "operand_form": "Exact selected scalar memory/stack fixture forms",
+        "width": 32,
+        "encoding": "Original linked image.s/stack.s instruction bytes and selected exported entry",
+        "addressing": "Bounded image rows and managed entry stack addresses in the reviewed symbolic matrix",
+        "features": [
+          "baseline x86-64"
+        ],
+        "context": "Existing managed process harness, single admitted invocation",
+        "preconditions": [
+          "Fresh occurrence for each input; exact initialized fixture/stack bytes and marks",
+          "Complete reviewed matrix, bounded execution and exact tagged outcomes"
+        ],
+        "restrictions": [
+          "Passing unsupported outcomes qualify rejection only; successful crossing semantics await MEM.2b.",
+          "The store case preserves the existing rejection, with no crossing-store semantic claim."
+        ]
+      },
+      "admission": {
+        "status": "restricted",
+        "basis": "Existing implemented managed consumer only. Crossing successful access, retry, restart and resumption remain unimplemented; expected unsupported outcomes qualify rejection observations only."
+      },
+      "obligations": [
+        {
+          "id": "x86-64.observation.managed-crossing-rejection.managed-crossing-load-rejection",
+          "description": "Current rejection of accessible cross-row MOV32 and first inaccessible byte on a partly mapped load. Observation: managed-crossing-load-rejection.",
+          "observation": "managed-crossing-load-rejection",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        },
+        {
+          "id": "x86-64.observation.managed-crossing-rejection.managed-crossing-inaccessible-fault",
+          "description": "Current rejection of accessible cross-row MOV32 and first inaccessible byte on a partly mapped load. Observation: managed-crossing-inaccessible-fault.",
+          "observation": "managed-crossing-inaccessible-fault",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        },
+        {
+          "id": "x86-64.observation.managed-crossing-rejection.managed-crossing-store-rejection",
+          "description": "Current rejection of accessible cross-row MOV32 and first inaccessible byte on a partly mapped load. Observation: managed-crossing-store-rejection.",
+          "observation": "managed-crossing-store-rejection",
+          "classification": "required",
+          "justification": "Bounded implemented managed observation; no broader instruction support is inferred.",
+          "required_configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ]
+        }
+      ],
+      "associations": [
+        {
+          "case": "managed/crossing-rejection",
+          "obligations": [
+            "x86-64.observation.managed-crossing-rejection.managed-crossing-load-rejection",
+            "x86-64.observation.managed-crossing-rejection.managed-crossing-inaccessible-fault",
+            "x86-64.observation.managed-crossing-rejection.managed-crossing-store-rejection"
+          ],
+          "configurations": [
+            "managed-dev-baseline",
+            "managed-dev-o2",
+            "managed-sanitize-baseline",
+            "managed-sanitize-o2",
+            "managed-contract-reference"
+          ],
+          "comparison_policy": "exact-managed-output-and-complete-matrix; no normalization",
+          "scope": "Current rejection of accessible cross-row MOV32 and first inaccessible byte on a partly mapped load.",
+          "limitations": [
+            "Passing unsupported outcomes qualify rejection only; successful crossing semantics await MEM.2b.",
+            "The store case preserves the existing rejection, with no crossing-store semantic claim.",
+            "Windows x64 to macOS ARM64 only; Dev and Sanitize each require separate baseline/O2 execution.",
+            "P0 is the public tagged result; P1 is an existing private failure helper edge; P2 is occurrence-owned retained storage before close.",
+            "Instruction identity is bounded fixture/export knowledge; no general runtime fault PC, complete terminal registers or arithmetic flag snapshot.",
+            "Independent byte/effect formulas state Forge safety semantics. Fresh Unicorn observes only its explicitly comparable subset; no Windows exception equivalence.",
+            "Supplemental Linux execution and Mach-O object generation cannot fill required native execution cells."
+          ],
+          "required": true,
+          "observation_contract": "managed.crossing-rejection.v1"
         }
       ]
     }

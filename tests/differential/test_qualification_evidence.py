@@ -88,7 +88,7 @@ class QualificationEvidenceTests(unittest.TestCase):
         self.assertEqual(metadata["mode"], "structural-only")
         self.assertEqual(metadata["pilot"]["status"], "not-run")
         self.assertFalse(metadata["incomplete"])
-        self.assertEqual(len(cases), 20)
+        self.assertEqual(len(cases), 25)
         for case in cases.values():
             self.assertTrue(case["observations"])
             self.assertTrue(case["limitations"])
@@ -152,7 +152,7 @@ class QualificationEvidenceTests(unittest.TestCase):
             structural, _ = evidence.load_catalog()
             cases, metadata = evidence.load_cases()
         historical.assert_not_called()
-        self.assertEqual(len(structural), 20)
+        self.assertEqual(len(structural), 25)
         self.assertTrue(metadata["incomplete"])
         self.assertIn("requires Python 3.10 or newer", metadata["pilot"]["reason"])
         self.assertTrue(all(row["status"] == "unavailable"
@@ -216,7 +216,7 @@ class QualificationEvidenceTests(unittest.TestCase):
                 if not name.startswith("cpu3a/"):
                     continue
                 self.assertEqual(set(case["configurations"]), set(evidence.CONFIGURATIONS) -
-                                 {name for name in evidence.CONFIGURATIONS if name.startswith("differential-")})
+                                 {name for name in evidence.CONFIGURATIONS if name.startswith(("differential-", "managed-"))})
                 for outcome in case["configurations"].values():
                     self.assertEqual(outcome["status"], expected)
                     self.assertEqual(outcome["historical_status"], "passed")
@@ -1152,6 +1152,11 @@ class IndependentContractAcceptanceTests(unittest.TestCase):
             "x86-64.sequence.differential-sequence-shift",
             "x86-64.sequence.differential-sequence-join",
             "x86-64.sequence.differential-sequence-stack",
+            "x86-64.observation.managed-scalar-faults",
+            "x86-64.observation.managed-exact-width",
+            "x86-64.sequence.managed-prior-store",
+            "x86-64.observation.managed-rep-progress",
+            "x86-64.observation.managed-crossing-rejection",
         ])
         steps = re.findall(r"^      - .*?(?=^      - |^  \S|\Z)", workflow, re.MULTILINE | re.DOTALL)
 

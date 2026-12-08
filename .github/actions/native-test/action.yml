@@ -28,6 +28,8 @@ runs:
       id: verify
       env:
         PRESET: ${{ inputs.preset }}
+        FORGE_MEMORY_EVENT_CONFIGURATION: ${{ inputs.preset }}
+        FORGE_MEMORY_EVENT_EVIDENCE: ${{ github.workspace }}/build/${{ inputs.preset }}/memory-events.json
         CTEST_PARALLEL_LEVEL: ${{ env.FORGE_CTEST_PARALLEL_LEVEL || (inputs.preset == 'dev' && '3' || '2') }}
       shell: bash
       run: |
@@ -50,6 +52,8 @@ runs:
           build/${{ inputs.preset }}/stages.tsv
           build/${{ inputs.preset }}/inventory.json
           build/${{ inputs.preset }}/producer.json
+          build/${{ inputs.preset }}/memory-events.json
+          build/${{ inputs.preset }}/memory-events.artifacts
         if-no-files-found: warn
         retention-days: 7
     - name: Package the tested executable and contract helpers

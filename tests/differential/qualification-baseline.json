@@ -46,6 +46,22 @@
       "contract_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b"
     },
     {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "contract_sha256": "d2e9e12c7591d043e26d5a0ca228aaf301609d70caee4a094a0ef3278b5d9306"
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "contract_sha256": "912b40a5ffe5e35d1bfd1d25df8a71092570443638365536e5c248b596efd498"
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "contract_sha256": "fd2f99a272a4c62bef2be3addbdb732c2349a2551ea92f105831e33135c4f7c2"
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "contract_sha256": "95c79d30b76674979b7d07d2a47a28f9cdc6c46e58c6bc16359b611acd17c276"
+    },
+    {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
       "contract_sha256": "83f39be559f173b11c2847929c69ee9490053d733333872da6190cc69d78d043"
     },
@@ -76,6 +92,10 @@
     {
       "id": "x86-64.sequence.differential-sequence-stack",
       "contract_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5"
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "contract_sha256": "f07d744ab85ce5b0259eb8993d101dd4ff3980d3432aee5c0d6fa03bbc4a5c0c"
     },
     {
       "id": "x86-64.shr.m32-cl.unsupported",
@@ -554,9 +574,69 @@
       "from_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
       "to_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
       "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.observation.managed-crossing-rejection",
+      "from_sha256": null,
+      "to_sha256": "d2e9e12c7591d043e26d5a0ca228aaf301609d70caee4a094a0ef3278b5d9306",
+      "reason": "CPU.3e adds an implemented bounded managed observation through the existing guest_process owner and qualification evaluator. Dev/Sanitize baseline/O2 and independent managed-contract reference are required; unsupported/retry/full-state semantics are not promoted."
+    },
+    {
+      "id": "x86-64.observation.managed-exact-width",
+      "from_sha256": null,
+      "to_sha256": "912b40a5ffe5e35d1bfd1d25df8a71092570443638365536e5c248b596efd498",
+      "reason": "CPU.3e adds an implemented bounded managed observation through the existing guest_process owner and qualification evaluator. Dev/Sanitize baseline/O2 and independent managed-contract reference are required; unsupported/retry/full-state semantics are not promoted."
+    },
+    {
+      "id": "x86-64.observation.managed-rep-progress",
+      "from_sha256": null,
+      "to_sha256": "fd2f99a272a4c62bef2be3addbdb732c2349a2551ea92f105831e33135c4f7c2",
+      "reason": "CPU.3e adds an implemented bounded managed observation through the existing guest_process owner and qualification evaluator. Dev/Sanitize baseline/O2 and independent managed-contract reference are required; unsupported/retry/full-state semantics are not promoted."
+    },
+    {
+      "id": "x86-64.observation.managed-scalar-faults",
+      "from_sha256": null,
+      "to_sha256": "95c79d30b76674979b7d07d2a47a28f9cdc6c46e58c6bc16359b611acd17c276",
+      "reason": "CPU.3e adds an implemented bounded managed observation through the existing guest_process owner and qualification evaluator. Dev/Sanitize baseline/O2 and independent managed-contract reference are required; unsupported/retry/full-state semantics are not promoted."
+    },
+    {
+      "id": "x86-64.sequence.managed-prior-store",
+      "from_sha256": null,
+      "to_sha256": "f07d744ab85ce5b0259eb8993d101dd4ff3980d3432aee5c0d6fa03bbc4a5c0c",
+      "reason": "CPU.3e adds an implemented bounded managed observation through the existing guest_process owner and qualification evaluator. Dev/Sanitize baseline/O2 and independent managed-contract reference are required; unsupported/retry/full-state semantics are not promoted."
     }
   ],
   "observation_contracts": [
+    {
+      "id": "managed.crossing-rejection.v1",
+      "case": "managed/crossing-rejection",
+      "contract_sha256": "86c659c9ccb651d888fafb12c8cff4964e13dac5abb9dc3676408622ebe40bbb",
+      "active": true
+    },
+    {
+      "id": "managed.exact-width.v1",
+      "case": "managed/exact-width",
+      "contract_sha256": "7807cebbf9291bb966b1b0db819966a40bc8f07a83edc56913a58781ba6615a8",
+      "active": true
+    },
+    {
+      "id": "managed.prior-store.v1",
+      "case": "managed/prior-store",
+      "contract_sha256": "7abab92e7e53c2f16be8ecf69e840d8b5b4596768d4df96609d937b9fbcb0248",
+      "active": true
+    },
+    {
+      "id": "managed.rep-progress.v1",
+      "case": "managed/rep-progress",
+      "contract_sha256": "b037a7b53882af8afd1cd4747534b71bb9dd9f1abe2f557c8f97df874d1c2f61",
+      "active": true
+    },
+    {
+      "id": "managed.scalar-faults.v1",
+      "case": "managed/scalar-faults",
+      "contract_sha256": "abfc43bd3ea6adbe50c02375c3ab5c0c0f41fe81716fb7164865c504ac9183a5",
+      "active": true
+    },
     {
       "id": "ordinary.arithmetic.flag_add.v1",
       "case": "differential/arithmetic/flag_add",
@@ -1092,6 +1172,46 @@
       "to_id": "ordinary.arithmetic.sequence_stack.v1",
       "to_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
       "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "managed/crossing-rejection",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.crossing-rejection.v1",
+      "to_sha256": "86c659c9ccb651d888fafb12c8cff4964e13dac5abb9dc3676408622ebe40bbb",
+      "reason": "CPU.3e introduces a reviewed bounded P0/P1/P2 managed observer. Exact case generator, raw command/artifact validation and independent formulas require maintainer review; current hashes alone do not establish approval."
+    },
+    {
+      "case": "managed/exact-width",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.exact-width.v1",
+      "to_sha256": "7807cebbf9291bb966b1b0db819966a40bc8f07a83edc56913a58781ba6615a8",
+      "reason": "CPU.3e introduces a reviewed bounded P0/P1/P2 managed observer. Exact case generator, raw command/artifact validation and independent formulas require maintainer review; current hashes alone do not establish approval."
+    },
+    {
+      "case": "managed/prior-store",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.prior-store.v1",
+      "to_sha256": "7abab92e7e53c2f16be8ecf69e840d8b5b4596768d4df96609d937b9fbcb0248",
+      "reason": "CPU.3e introduces a reviewed bounded P0/P1/P2 managed observer. Exact case generator, raw command/artifact validation and independent formulas require maintainer review; current hashes alone do not establish approval."
+    },
+    {
+      "case": "managed/rep-progress",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.rep-progress.v1",
+      "to_sha256": "b037a7b53882af8afd1cd4747534b71bb9dd9f1abe2f557c8f97df874d1c2f61",
+      "reason": "CPU.3e introduces a reviewed bounded P0/P1/P2 managed observer. Exact case generator, raw command/artifact validation and independent formulas require maintainer review; current hashes alone do not establish approval."
+    },
+    {
+      "case": "managed/scalar-faults",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "managed.scalar-faults.v1",
+      "to_sha256": "abfc43bd3ea6adbe50c02375c3ab5c0c0f41fe81716fb7164865c504ac9183a5",
+      "reason": "CPU.3e introduces a reviewed bounded P0/P1/P2 managed observer. Exact case generator, raw command/artifact validation and independent formulas require maintainer review; current hashes alone do not establish approval."
     }
   ]
 }
