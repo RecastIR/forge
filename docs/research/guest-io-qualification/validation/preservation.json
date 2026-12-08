@@ -1,6 +1,6 @@
 {
   "starting_revision": "157c745e3676e139b99261bb7104b8304ce0cf02",
-  "validation_revision": "a220c3828e04b92b0304987e1a33aef7121fa090",
+  "validation_revision": "32a2f08d6abc3512011acd997a80b27a68a6c0ee",
   "unchanged_original_receipts": [
     "model-release",
     "model-sanitize",

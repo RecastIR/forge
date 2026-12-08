@@ -15,6 +15,7 @@
 - Initial v2 producer: `2c4bdda56f08627b77ef40ca98346abdb5b84e4b`.
 - Final formatted v2 producer: `ced36e5e2c058d83439199dcc8b3ac57db0a4698`.
 - Full registered-evidence checkpoint: `a220c3828e04b92b0304987e1a33aef7121fa090`.
+- Complete no-skip validation checkpoint: `32a2f08d6abc3512011acd997a80b27a68a6c0ee`.
 - Exact final PR head and its final Forge CI/regression-gate result are recorded in
   the completion section of [PR #64](https://github.com/RecastIR/forge/pull/64).
   A capture run or superseded CI run cannot stand in for that gate.
@@ -166,7 +167,7 @@ compiler aliases and the existing native characterizations.
 | --- | --- |
 | Initial v2 normal and ASan/UBSan | `2c4bdda...`; model jobs passed in [run 47961609125](https://github.com/RecastIR/forge/actions/runs/47961609125). The separate formatter job found serializer line wrapping; the complete run is not claimed successful. |
 | Final formatted v2 normal and ASan/UBSan | `ced36e5...`; both capture/control jobs and formatter passed in [run 47962311822](https://github.com/RecastIR/forge/actions/runs/47962311822). |
-| All registered receipts and preservation | `a220c382...`; [run 47962837361](https://github.com/RecastIR/forge/actions/runs/47962837361) passed historical validation, current source applicability, fresh restoration, formatting and runtime-only tests. |
+| All registered receipts and preservation | `32a2f08...`; [run 47964431466](https://github.com/RecastIR/forge/actions/runs/47964431466) passed historical validation, current source applicability, fresh restoration, formatting, all 21 shared evidence tests without skips and runtime-only tests. |
 
 All 12 receipts have distinct ledger entries; all eight original entries and
 receipt bytes are unchanged. The original failed receipt retains its identity.
@@ -196,7 +197,8 @@ native source scopes did not change. No native producer defect was found.
 
 ## Repository checks and final gate
 
-Executed at the registered-evidence checkpoint:
+Executed at the complete no-skip checkpoint `32a2f08...` in
+[run 47964431466](https://github.com/RecastIR/forge/actions/runs/47964431466):
 
 - Full historical check with `--require-profiles --require-model-traces --self-check`: passed.
 - Applicability at checked HEAD with both required-profile flags: passed.
@@ -204,10 +206,16 @@ Executed at the registered-evidence checkpoint:
 - All three standalone specimens: clang-format 23.1.5 passed.
 - Python AST and JSON parsing, `git diff --check`: passed.
 - Runtime-only Debug configure/build and all 4 CTests: passed.
-- Shared evidence tests: initial run passed 8 mechanism tests and skipped 13
-  unrelated RTP retained-history tests because their producer commits were absent.
-  The final validation recipe fetches those six recorded revisions and requires
-  the suite to run without skips; final results are recorded with the checked revision.
+- Shared evidence tests: all 21 passed, zero skips. The initial checkpoint ran
+  8 mechanism tests and skipped 13 unrelated RTP tests because their producer
+  history was absent. Fetching the six recorded revisions allowed the complete
+  suite to execute. [shared-tests.json](validation/shared-tests.json) records
+  the complete result.
+
+A post-main-integration attempt failed only because its whitespace comparison
+still used the older base and included already-merged FS raw logs. The comparison
+was corrected to the integrated PR base; no FS evidence was changed. The complete
+no-skip run above passed all checks.
 
 The final research diff removes temporary active workflow wiring while retaining
 [model-ci.yml](model-ci.yml) and [validation-ci.yml](validation-ci.yml).
