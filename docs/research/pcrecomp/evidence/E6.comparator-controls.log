@@ -1,0 +1,16 @@
+{
+  "civ3_length_negative_control": null,
+  "civ3_pointer_shaped_scalar_delta": [],
+  "civ3_small_scalar_negative_control": [
+    0
+  ],
+  "function_adjacent_float_word_integer_delta": [],
+  "function_gpr_negative_control": [
+    [
+      "eax",
+      "00000000",
+      "00000001"
+    ]
+  ],
+  "reference_fault_target_skip": []
+}

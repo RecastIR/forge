@@ -1,0 +1,2906 @@
+{
+  "schema": "forge.comp2.sources.v1",
+  "scope": "Checks cited historical source identities, citation inventory and line bounds only. Does not establish claim support, semantic correctness, execution, qualification or applicability to another revision. External license metadata is not byte-verified.",
+  "documents": [
+    {
+      "path": "docs/research/pcrecomp/translation-and-certification.md",
+      "sha256": "0815d9dd38945168b989e50e8c919d3e8c99e9bdbc70b840f627dc2026f41687"
+    },
+    {
+      "path": "docs/research/pcrecomp/memory-execution-runtime.md",
+      "sha256": "625fdcfb9a2be1c695071999537db19a059727bfee847d3725afc622fbb93db8"
+    },
+    {
+      "path": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+      "sha256": "0db4c1ae00cd0489e834ee2e04b8d92ea59f1773a10f5c75b22748a61c10524c"
+    },
+    {
+      "path": "docs/research/pcrecomp-comparative-investigation.md",
+      "sha256": "92a4ca14af6bf53c31a161d5a195f53bcff3f2e094b5b480b8f4d9fe973ddf22"
+    },
+    {
+      "path": "docs/research/pcrecomp/README.md",
+      "sha256": "1fba4839f50f44dff87dfd704e12fc6a299470f14fea11d64396a3b35d5772bb"
+    }
+  ],
+  "repositories": [
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "git_tree": "ab061f724e69dcd85e811e61e26496bd758fa47f"
+    },
+    {
+      "repository": "sp00nznet/civ3",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614",
+      "git_tree": "17e357d7bfb76f16a874bb2099afeb958472dd1f"
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "git_tree": "91631502519a27e14621dac7bc488ad970ab27c4"
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "git_tree": "c85b3d13938cd9aae2c030fda75dca58ee303e90"
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "git_tree": "a22078754bc85bee784289021090cc2d7c304109"
+    },
+    {
+      "repository": "sp00nznet/systemes3recomp",
+      "revision": "fc120d678d1ef6f967a3ba61fa1d2288cb13a20c",
+      "git_tree": "beb824506cb59109d8470ca88a1a5e5ee084f8ff"
+    }
+  ],
+  "sources": [
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/design-guide.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/design-guide.md",
+      "git_blob": "719f4ba2dd58b3dc6e1ac43199bc589fb7b4578a",
+      "sha256": "cacd7101405635f4e95cd2270e560d23f4847001fb260b3fb9fdf3f684b7c5b4",
+      "bytes": 25319,
+      "line_count": 176,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/design-guide.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/guest-memory-architecture.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/guest-memory-architecture.md",
+      "git_blob": "8500c1bf9e4f9aa45649d5ee526df1024172db13",
+      "sha256": "87c24a36ba079844e1f41af5e7a5808ea84e4481c176df75e7d58aee99d8e48b",
+      "bytes": 335659,
+      "line_count": 2025,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/guest-memory-architecture.md"
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/guest-memory-architecture.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/instruction-qualification.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/instruction-qualification.md",
+      "git_blob": "f1368cafdd30f600c936654e1434dc45f8cd830e",
+      "sha256": "451a7fa56f17e758c82f03dea62ac87157a693c6e792540570aedae235f50cb1",
+      "bytes": 48090,
+      "line_count": 691,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/instruction-qualification.md"
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/instruction-qualification.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/program-architecture.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/program-architecture.md",
+      "git_blob": "9548d8ebd457336da23f6c53eadd313a13682a38",
+      "sha256": "7ac5e29bae1e554b37a596b7a52d6167668f2cb63818d94e6f87495d2834d9d6",
+      "bytes": 90885,
+      "line_count": 582,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/program-architecture.md#L32-L65",
+          "lines": [
+            32,
+            65
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/program-architecture.md#L244-L258",
+          "lines": [
+            244,
+            258
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/program-architecture.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/research/compilation-scalability-architecture.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/compilation-scalability-architecture.md",
+      "git_blob": "6dcd24c480d4127efd121d933f23d8b9044a7009",
+      "sha256": "5da738d53994d1db16a46c67eb9034d89ea440dfcf119b615e3408cfa55baae4",
+      "bytes": 48953,
+      "line_count": 433,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/compilation-scalability-architecture.md#L155-L380",
+          "lines": [
+            155,
+            380
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/compilation-scalability-architecture.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/research/compilation-scalability.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/compilation-scalability.md",
+      "git_blob": "1423a800bbfbf30962c694f8aafbdeffbc1fafb6",
+      "sha256": "2369858250c95c78aaf80f909eec28e05578875920d7d1006cde0f29422ff08d",
+      "bytes": 48482,
+      "line_count": 763,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/compilation-scalability.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/research/concurrent-guest-execution-research.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/concurrent-guest-execution-research.md",
+      "git_blob": "f7228b42e224c1f6cfe3341960fec1cd39bdf4f0",
+      "sha256": "d880c155a8aa4c9456824bead30ab750b45be69ed162684f9ba6c439dc47c81c",
+      "bytes": 125011,
+      "line_count": 929,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/concurrent-guest-execution-research.md"
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/concurrent-guest-execution-research.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/research/daisy-comparative-investigation.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/daisy-comparative-investigation.md",
+      "git_blob": "27c89cbcd4f9bf4c6582d7b3d84bbdba16112d0c",
+      "sha256": "f29a04ccb6f97ae00c2e01f9a158790d2a410a9ab970f6d9a39a6a1f5c35e159",
+      "bytes": 126164,
+      "line_count": 1554,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/daisy-comparative-investigation.md"
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/daisy-comparative-investigation.md#L1136-L1153",
+          "lines": [
+            1136,
+            1153
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/daisy-comparative-investigation.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/research/evidence-revisions.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/evidence-revisions.md",
+      "git_blob": "c2585cdbb078e0f0e4c15cfee5053b7a9ae973ac",
+      "sha256": "8f2d0d38ec67a521c41d6c44b2e5272c840e4efb6fdb160c39dfca1b7edf55eb",
+      "bytes": 5580,
+      "line_count": 100,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/evidence-revisions.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/research/guest-architecture-extensibility.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-architecture-extensibility.md",
+      "git_blob": "0490b400d1304df95de5e2128d85eed1d85d0af9",
+      "sha256": "abbe75676b2a76b9dde37c55693a55132636902e2271423204e2a11e9c27ccee",
+      "bytes": 57792,
+      "line_count": 362,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-architecture-extensibility.md"
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-architecture-extensibility.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/research/guest-cpu-architecture.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-cpu-architecture.md",
+      "git_blob": "80422f6beb932f5e00d3bcab2cc15a25c69af202",
+      "sha256": "ce127361e17497b1c311c62c6ad319706091aa8c3e6c4eaa529731fcf4890e38",
+      "bytes": 130859,
+      "line_count": 1494,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-cpu-architecture.md#L998-L1006",
+          "lines": [
+            998,
+            1006
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-cpu-architecture.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/research/guest-execution-state-research.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-execution-state-research.md",
+      "git_blob": "9a5bd45ee964bbc223a73c35d2855fef33c0c813",
+      "sha256": "0253a54c3a09b3052ff3573019f610aa9eb0b4d98c19cd3f9b0ead90175d6467",
+      "bytes": 93503,
+      "line_count": 596,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-execution-state-research.md"
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-execution-state-research.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/research/guest-filesystem-architecture.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-filesystem-architecture.md",
+      "git_blob": "5e8bce2b0a307fd78fb87596ae3d0a9c1197b0be",
+      "sha256": "0ac500ce3aff2e0cc6119c4eab3386fb93062068211ae02f0adc7db98d0b22bf",
+      "bytes": 79942,
+      "line_count": 874,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-filesystem-architecture.md"
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-filesystem-architecture.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/research/guest-instruction-qualification.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-instruction-qualification.md",
+      "git_blob": "1d5543e88c6b9d78aaef1a9d651b424a4c9813cb",
+      "sha256": "a9f4afc2bad832ce5b5c5c329c3caa9721df5f0fad4880fb082439c0bbe5c071",
+      "bytes": 59149,
+      "line_count": 750,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-instruction-qualification.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/research/guest-io-execution-architecture.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-io-execution-architecture.md",
+      "git_blob": "21f3b83ef8cea0a81a416d85ebe34c97a0eeaa2d",
+      "sha256": "274d6fbeb18a78a39ad0d9b3c384d54efd99181db3b2923e25e108ac6ca7c18f",
+      "bytes": 85073,
+      "line_count": 991,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-io-execution-architecture.md"
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/research/guest-io-execution-architecture.md"
+        }
+      ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+      "path": "docs/runtime-provider-architecture.md",
+      "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/runtime-provider-architecture.md",
+      "git_blob": "a47f6371cf8d682fb406e49fb6416bb3aec21d49",
+      "sha256": "d7d5e0e5e51078fbcbbf119cacce3ad4671603546518b72cd112f5849c2ab43c",
+      "bytes": 145258,
+      "line_count": 1146,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/runtime-provider-architecture.md"
+        },
+        {
+          "document": "docs/research/pcrecomp-comparative-investigation.md",
+          "url": "https://github.com/RecastIR/forge/blob/20b0d8d984ec8a35e253c034d59194d252bf93bb/docs/runtime-provider-architecture.md"
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/civ3",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614",
+      "path": ".gitignore",
+      "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/.gitignore",
+      "git_blob": "a4c4247830cb50397d8b938aa5da4588ecde312b",
+      "sha256": "682ce6e1337093dc49fd44caafb2f6f8a2b280cc2232ca46e2790af9e81c6d27",
+      "bytes": 1059,
+      "line_count": 77,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/.gitignore#L27-L77",
+          "lines": [
+            27,
+            77
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/civ3",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614",
+      "path": "CMakeLists.txt",
+      "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/CMakeLists.txt",
+      "git_blob": "a52bbf186e9c6d72032beb8d108cc2acce394f31",
+      "sha256": "a6574e8ed599eb8d86f005de05276254383d313e43898ae18b455e2630e728f8",
+      "bytes": 4950,
+      "line_count": 90,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/CMakeLists.txt#L1-L85",
+          "lines": [
+            1,
+            85
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/CMakeLists.txt#L8-L90",
+          "lines": [
+            8,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/civ3",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614",
+      "path": "LICENSE",
+      "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/LICENSE",
+      "git_blob": "dfcc31791c5c11bec9429582ac3112fe0758433c",
+      "sha256": "20fe124dd7058b3648acc55c4805e0b58b3fa343a4e80552fb184ccc13a68940",
+      "bytes": 1912,
+      "line_count": 42,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/LICENSE#L1-L42",
+          "lines": [
+            1,
+            42
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/civ3",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614",
+      "path": "README.md",
+      "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/README.md",
+      "git_blob": "ee68aa8ff27593f2a4d4281f42e33235dcc30373",
+      "sha256": "393e2da078ba19cc8256adfc4d320c83351c61030ea2e2098ed23751eee9de9e",
+      "bytes": 15810,
+      "line_count": 298,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/README.md#L1-L209",
+          "lines": [
+            1,
+            209
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/civ3",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614",
+      "path": "docs/RECON.md",
+      "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/docs/RECON.md",
+      "git_blob": "2e319f0a8ee864c6f86df55e9197e762d644170a",
+      "sha256": "2c0fe35c1d5c00476fd33ecac2889662c43fd6d927d20f819dc1cef9ec80aa9e",
+      "bytes": 5101,
+      "line_count": 120,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/docs/RECON.md#L1-L45",
+          "lines": [
+            1,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/civ3",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614",
+      "path": "docs/testing.md",
+      "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/docs/testing.md",
+      "git_blob": "6290ea7d172dc8320d97b5e8a5e952d6fbb65124",
+      "sha256": "d09503af4e898ba2e44af35a40e67b6e82894d8ccf689cb7e6ee3d8ea93e0056",
+      "bytes": 5971,
+      "line_count": 105,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/docs/testing.md#L1-L105",
+          "lines": [
+            1,
+            105
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/civ3",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614",
+      "path": "run_lift.py",
+      "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/run_lift.py",
+      "git_blob": "81aaff6628217d71908970eef6dff4116083823a",
+      "sha256": "6ca6dda4f1f09ee7f8f83d32c39762143d35013a2f7c68ba32fbf79ed29841b3",
+      "bytes": 13094,
+      "line_count": 257,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/run_lift.py#L1-L145",
+          "lines": [
+            1,
+            145
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/civ3",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614",
+      "path": "src/linux/dispatch.c",
+      "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/src/linux/dispatch.c",
+      "git_blob": "66d33c106b8b10002b06d0bd3c44d0a4e8a54f16",
+      "sha256": "25c7656b8c2ad637d9a67ad0421581f1038befb12e1f88e5253207ca1e661f50",
+      "bytes": 870,
+      "line_count": 19,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/src/linux/dispatch.c#L1-L19",
+          "lines": [
+            1,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/civ3",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614",
+      "path": "tools/oracle.py",
+      "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/tools/oracle.py",
+      "git_blob": "22cb91915abe883be864c795efce7e70e23c03b0",
+      "sha256": "cbd8d7c95cef9913083fd25f1cb145b3214d2c7c5c74f09a822d617f87f88409",
+      "bytes": 5396,
+      "line_count": 116,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/tools/oracle.py#L1-L112",
+          "lines": [
+            1,
+            112
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/civ3",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614",
+      "path": "tools/setup.ps1",
+      "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/tools/setup.ps1",
+      "git_blob": "ede93490637d94b21d2297a5046c716e13c51d6b",
+      "sha256": "4c5ff0d9cbc53f427f64662c18bcf7f5892ce9e24fe4ac70be32a253f62c2087",
+      "bytes": 10919,
+      "line_count": 197,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/civ3/blob/672038e48cb295b703a4ab87aa93ce4acd822614/tools/setup.ps1#L164-L190",
+          "lines": [
+            164,
+            190
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": ".gitignore",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/.gitignore",
+      "git_blob": "44f903e79b105edbfce3ccc3c6185ae6e82491e2",
+      "sha256": "14032a27076c11f28b643bc8fa3523f834e5be330631523108152fac2629f2a2",
+      "bytes": 736,
+      "line_count": 55,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/.gitignore#L21-L48",
+          "lines": [
+            21,
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "CMakeLists.txt",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/CMakeLists.txt",
+      "git_blob": "b83262c5442a2dde82a5ffd3a174fd7167c96dbb",
+      "sha256": "2a117b676921233fe1a6e000fd4bab28044158bb502df5e1071b7697259d1e9e",
+      "bytes": 2759,
+      "line_count": 57,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/CMakeLists.txt#L1-L45",
+          "lines": [
+            1,
+            45
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/CMakeLists.txt#L8-L56",
+          "lines": [
+            8,
+            56
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "LICENSE",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/LICENSE",
+      "git_blob": "f5220efbb9a4a7e53828c3f5024fae377e05c220",
+      "sha256": "27fe760c6b141eccf08a111848cd0eefa3f7d7ad50739eecae04b74dc9c43079",
+      "bytes": 2011,
+      "line_count": 43,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/LICENSE#L1-L43",
+          "lines": [
+            1,
+            43
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "README.md",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/README.md",
+      "git_blob": "afcbefd5dc80c3c2122b88a36cdd5372323a5c2c",
+      "sha256": "0ba5222e402889aca3f3288ad7b5db0e1e47879cad7f0d64ef1615b81aa08909",
+      "bytes": 8230,
+      "line_count": 143,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/README.md#L1-L143",
+          "lines": [
+            1,
+            143
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "ROADMAP.md",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/ROADMAP.md",
+      "git_blob": "bc2ea6ecbf05f8d631505cb88a17558751337ed0",
+      "sha256": "8999e7aebee474de12c3cd1e24ac1d0c6decf7740a3c6f9d4017a2861678273d",
+      "bytes": 1844,
+      "line_count": 42,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/ROADMAP.md#L1-L42",
+          "lines": [
+            1,
+            42
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "conformance.json",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/conformance.json",
+      "git_blob": "f453a17e678d11a9a217a777d79e09d50b843f21",
+      "sha256": "ada4af634c42abfc123d446878cf4013b33fcfefc957e3ef18eaf2b80ee73d5f",
+      "bytes": 111,
+      "line_count": 8,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/conformance.json#L1-L8",
+          "lines": [
+            1,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "docs/RECON.md",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/docs/RECON.md",
+      "git_blob": "8121fde92410a9fb868de94702ecda163ccdc7a2",
+      "sha256": "fa5c199de7f6cb3ac6b54b3f7cc47e04bb6d35d0928573e9db7c9b73370a26f4",
+      "bytes": 6958,
+      "line_count": 119,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/docs/RECON.md#L1-L24",
+          "lines": [
+            1,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "docs/testing.md",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/docs/testing.md",
+      "git_blob": "1511740ae46356b0554be256516411b46f5a40d1",
+      "sha256": "e0e82eee8639f482fdaf87fb85185cf07cd84a87cff962e0af871ac2d25de57d",
+      "bytes": 5472,
+      "line_count": 121,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/docs/testing.md#L1-L121",
+          "lines": [
+            1,
+            121
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "launcher/launcher.json",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/launcher/launcher.json",
+      "git_blob": "92c482879bd23b7d1c2580552e3a26896a004627",
+      "sha256": "fb53267a45277910695040858f24b10bd518316b7536ee4c3a0fefc1f6a3c629",
+      "bytes": 792,
+      "line_count": 18,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/launcher/launcher.json#L1-L18",
+          "lines": [
+            1,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "run_lift.py",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/run_lift.py",
+      "git_blob": "0c69ea21a08733d1d4fd1148f6e475e315803b40",
+      "sha256": "2a04819c744cd5b6d1b6af06f161082c82e092a984d0d114bfd0aa0cb945a0ff",
+      "bytes": 10318,
+      "line_count": 209,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/run_lift.py#L1-L109",
+          "lines": [
+            1,
+            109
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/run_lift.py#L109-L204",
+          "lines": [
+            109,
+            204
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "src/runtime/oracle.c",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/src/runtime/oracle.c",
+      "git_blob": "4b5fa28e6c5731fb169044d1c922015441d0be7d",
+      "sha256": "2831bf279151dcaff70293eb0947c36b5fbaffb617b2d604fff51ec6bb8644f8",
+      "bytes": 7464,
+      "line_count": 165,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/src/runtime/oracle.c#L1-L140",
+          "lines": [
+            1,
+            140
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "tools/conformance.py",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/tools/conformance.py",
+      "git_blob": "50c02ab8d666e2b1164e9365537a2fddea42de5c",
+      "sha256": "05f5ca70f940f7d1d388323e3571ee741c863aa3f196426d61a9dcbdfa905a3e",
+      "bytes": 6199,
+      "line_count": 131,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/tools/conformance.py#L1-L127",
+          "lines": [
+            1,
+            127
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/kotor-recomp",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+      "path": "tools/setup.ps1",
+      "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/tools/setup.ps1",
+      "git_blob": "1561505737eb35c8e5cad9e17f404a9d3712b78b",
+      "sha256": "c2f874308ec1593b12b0281730bcb4045de64d6619a2708c3904ed953e9f24b6",
+      "bytes": 11711,
+      "line_count": 217,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/kotor-recomp/blob/32b287ab3a63e56f48ab9f42137f1b407b1894b7/tools/setup.ps1#L175-L202",
+          "lines": [
+            175,
+            202
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "LICENSE",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/LICENSE",
+      "git_blob": "78282757baaab014afb0969574c47cf0ffedbbb0",
+      "sha256": "de6601cea3a6bf2d821b6b89f59b9d6e719cc017e530bcb4bbe2fcf7306e6dda",
+      "bytes": 1063,
+      "line_count": 21,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/LICENSE#L1-L21",
+          "lines": [
+            1,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "README.md",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/README.md",
+      "git_blob": "34c3bbf11abc39b385c2c203d8679382d9033525",
+      "sha256": "1c22c2b2782d1e1967e1b1bf1c95cc5e632a71051ab7df9e60120c7966fc5821",
+      "bytes": 56164,
+      "line_count": 788,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/README.md#the-pipeline-by-architecture"
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/README.md#L15-L89",
+          "lines": [
+            15,
+            89
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "cmake/pcrecomp_gen.cmake",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/cmake/pcrecomp_gen.cmake",
+      "git_blob": "3f177a5cda1020056779d9c936a97f92f2d2486d",
+      "sha256": "a274fc576a82e25b56a0576d3f3551c6a4dc193337545ac3cd8ec1c7c266d922",
+      "bytes": 5971,
+      "line_count": 126,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/cmake/pcrecomp_gen.cmake#L1-L126",
+          "lines": [
+            1,
+            126
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/hybrid/hybrid.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/hybrid/hybrid.c",
+      "git_blob": "69c3b432b443ad822c132ec646524f4d2a9511aa",
+      "sha256": "4aaf91aace345e4067a160f8742fad8e05e3650fabbdf89dde85b994d872fc3f",
+      "bytes": 20230,
+      "line_count": 493,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/hybrid/hybrid.c#L1-L44",
+          "lines": [
+            1,
+            44
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/native32/eh32.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/native32/eh32.c",
+      "git_blob": "69c2ff59faa30c2926af82ddbde61e1e5e7de546",
+      "sha256": "c7dfb28fd9210420a9b0749fecede564bb8b58680846ce03b21ccb6c3f2e93ce",
+      "bytes": 18597,
+      "line_count": 400,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/native32/eh32.c#L1-L100",
+          "lines": [
+            1,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/native32/native32.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/native32/native32.c",
+      "git_blob": "758bcf9463deb66cdca9c07b1dfcc9ebccadb460",
+      "sha256": "27a86de780e0ee47a0ee108f6daf0610da487aff3fa99336803641380c454de4",
+      "bytes": 122594,
+      "line_count": 2406,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/native32/native32.c#L19-L78",
+          "lines": [
+            19,
+            78
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/native32/native32.h",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/native32/native32.h",
+      "git_blob": "ff01791b2f490d3614aff3b9a575bfd07f5973e9",
+      "sha256": "e46ea0496ef3e5b306e184d2ae2d4feacc23455325c4eedc8f7b448424f85b07",
+      "bytes": 25132,
+      "line_count": 408,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/native32/native32.h#L1-L29",
+          "lines": [
+            1,
+            29
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/native32/native32.h#L152-L170",
+          "lines": [
+            152,
+            170
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/native32/native32.h#L194-L240",
+          "lines": [
+            194,
+            240
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/recomp32/recomp_types.h",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h",
+      "git_blob": "82e1a98fc92a2dd1b50ccc7fb705c81a591cf804",
+      "sha256": "2de862687cb69d870e9742c8a87b1c258f0bdaf2d467b132d48a3f21e7145e66",
+      "bytes": 75093,
+      "line_count": 1628,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h#L1082-L1195",
+          "lines": [
+            1082,
+            1195
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h#L1240-L1275",
+          "lines": [
+            1240,
+            1275
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h#L1470-L1527",
+          "lines": [
+            1470,
+            1527
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h#L290-L307",
+          "lines": [
+            290,
+            307
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h#L310-L334",
+          "lines": [
+            310,
+            334
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h#L340-L355",
+          "lines": [
+            340,
+            355
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h#L43-L182",
+          "lines": [
+            43,
+            182
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h#L1312-L1349",
+          "lines": [
+            1312,
+            1349
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h#L1350-L1528",
+          "lines": [
+            1350,
+            1528
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h#L1451-L1528",
+          "lines": [
+            1451,
+            1528
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32/recomp_types.h#L208-L295",
+          "lines": [
+            208,
+            295
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/recomp32_cpu/cpu.h",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32_cpu/cpu.h",
+      "git_blob": "a234400c6efc9b9ea32afb556c7459a826a51342",
+      "sha256": "3ece22947823c58b0052c3b1c48edecebd90665419bbeb00381db93a854c7b96",
+      "bytes": 32837,
+      "line_count": 689,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32_cpu/cpu.h#L307-L321",
+          "lines": [
+            307,
+            321
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32_cpu/cpu.h#L37-L149",
+          "lines": [
+            37,
+            149
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32_cpu/cpu.h#L151-L184",
+          "lines": [
+            151,
+            184
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32_cpu/cpu.h#L70-L149",
+          "lines": [
+            70,
+            149
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/recomp32_cpu/cpu_selftest.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32_cpu/cpu_selftest.c",
+      "git_blob": "793412951ca4c1e53b9d848ec44cf524fb1fae55",
+      "sha256": "5c50dd33039cd991a4ad8e4d6608349a94468b098f607cecf22edb1fd872cfbc",
+      "bytes": 12775,
+      "line_count": 267,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp32_cpu/cpu_selftest.c#L50-L266",
+          "lines": [
+            50,
+            266
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/recomp64_cpu/cpu64.h",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp64_cpu/cpu64.h",
+      "git_blob": "d645a80fa65b081c66befe12cf41a1422f6824ac",
+      "sha256": "f05e1074479325482d6e23c274df52108ad18634f4049aa35531da7ee3e80909",
+      "bytes": 26146,
+      "line_count": 599,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp64_cpu/cpu64.h#L1-L107",
+          "lines": [
+            1,
+            107
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp64_cpu/cpu64.h#L191-L209",
+          "lines": [
+            191,
+            209
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp64_cpu/cpu64.h#L53-L131",
+          "lines": [
+            53,
+            131
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/recomp64_cpu/eh64.h",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp64_cpu/eh64.h",
+      "git_blob": "7c52e75b86fd88d0e2e60a10b98621037839c8aa",
+      "sha256": "8b5deb60934a9b58f46b24ee403541774a3f8c40c44dbad92650c4667f8aad8f",
+      "bytes": 3064,
+      "line_count": 70,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/recomp64_cpu/eh64.h#L1-L68",
+          "lines": [
+            1,
+            68
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/README.md",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/README.md",
+      "git_blob": "d04c393e163b16bad5401dbaaae51bc1427ebbfe",
+      "sha256": "fc4191695b9c5e477a0904e11a6392eed96b229f7073ee81ba4b867e3c60411f",
+      "bytes": 11131,
+      "line_count": 132,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/README.md#L12-L132",
+          "lines": [
+            12,
+            132
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/bink.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/bink.c",
+      "git_blob": "32938c49f450ab61d2d1992167b31f14d03db6c9",
+      "sha256": "84a7d5fa2efa9a96696c837846b65ad1d042b2f99e0162da5c078bd811decdd0",
+      "bytes": 32116,
+      "line_count": 661,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/bink.c#L351-L424",
+          "lines": [
+            351,
+            424
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/d3d_metal.m",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/d3d_metal.m",
+      "git_blob": "a695329224d8539dc94e8b086c99fea44a75c0da",
+      "sha256": "d321df3b3bb4d2d52f1d41c4533ef823aadc2e8d17a4c7005d674714e26d3631",
+      "bytes": 41511,
+      "line_count": 845,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/d3d_metal.m#L799-L845",
+          "lines": [
+            799,
+            845
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/ddraw.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/ddraw.c",
+      "git_blob": "1186eab9b577a4f5d61e9993a00040cbb7a28fc5",
+      "sha256": "40532131598f70c95429af67c0c69ad86ad244dc5329d5622f66c91522aaef57",
+      "bytes": 48476,
+      "line_count": 939,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/ddraw.c"
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/dsound.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/dsound.c",
+      "git_blob": "2756cb5aa62153792810a07484f17608a8194a75",
+      "sha256": "ed00bc8ccb7e6900b83b54edd0517397fbd2382e5050b1a189c58a2cdea9764d",
+      "bytes": 39240,
+      "line_count": 784,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/dsound.c#L278-L302",
+          "lines": [
+            278,
+            302
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/guest_mem.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/guest_mem.c",
+      "git_blob": "fb5e250a275ee9e91482a452121d22e1f7b6eb1f",
+      "sha256": "40fc60df41ddec8cc35dc33e31a90212e095dbbfd669a74f5db70e9fd865f364",
+      "bytes": 20354,
+      "line_count": 502,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/guest_mem.c#L103-L136",
+          "lines": [
+            103,
+            136
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/guest_mem.c#L139-L370",
+          "lines": [
+            139,
+            370
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/guest_mem.c#L374-L456",
+          "lines": [
+            374,
+            456
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/host.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/host.c",
+      "git_blob": "e32159dd187b1eb0eec59d87df6dde75922c2870",
+      "sha256": "6db87a13dea11571fae6070be5724e8eda03143b82927ca917c7b34807c9f594",
+      "bytes": 2649,
+      "line_count": 74,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/host.c#L16-L74",
+          "lines": [
+            16,
+            74
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/host_lite.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/host_lite.c",
+      "git_blob": "3a536fd8d795870250e2c130f1e009184df6aa75",
+      "sha256": "913a882f9996d68da50eae3f06f6eb0564dbe935fea299f18a23895adce5136b",
+      "bytes": 19212,
+      "line_count": 454,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/host_lite.c#L26-L229",
+          "lines": [
+            26,
+            229
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/host_lite.c#L375-L418",
+          "lines": [
+            375,
+            418
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/host_lite.c#L420-L454",
+          "lines": [
+            420,
+            454
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/kernel32.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/kernel32.c",
+      "git_blob": "6d59508fdb5a2927bc17d1520147c9f9fc6bdede",
+      "sha256": "bb5c48036880568dfa5689b2db4bc06bdf5c0b9b753acec4d8b0b9f835fbfff1",
+      "bytes": 33230,
+      "line_count": 698,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/kernel32.c#L160-L262",
+          "lines": [
+            160,
+            262
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/kernel32.c#L361-L366",
+          "lines": [
+            361,
+            366
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/kernel32.c#L40-L44",
+          "lines": [
+            40,
+            44
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/kernel32.c#L505-L515",
+          "lines": [
+            505,
+            515
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/kernel32.c#L76-L109",
+          "lines": [
+            76,
+            109
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/kernel32_crt.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/kernel32_crt.c",
+      "git_blob": "b4b150c804aaca6e3f934d5998ced923d2fb4dd9",
+      "sha256": "7e43e9cfdf9fe96f52bff23e5cb8cfd60cf6154eaad66291f48a0164088e0294",
+      "bytes": 27266,
+      "line_count": 545,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/kernel32_crt.c#L28-L96",
+          "lines": [
+            28,
+            96
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/kernel32_ext.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/kernel32_ext.c",
+      "git_blob": "8ec90c57a16372dab24073a68483cda36952b535",
+      "sha256": "a27d57ba5e1e38bddc3d0aa11c7a2ebc0973e7bf5c36129e4375d91a6a54b4d6",
+      "bytes": 40475,
+      "line_count": 897,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/kernel32_ext.c#L106-L179",
+          "lines": [
+            106,
+            179
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/module.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/module.c",
+      "git_blob": "fe33691e7aa8edce3c070cf927681b2e39bbde78",
+      "sha256": "07395275cce8a7048aff298630c1f5c2f6d5cae355c46cdfede0078541303920",
+      "bytes": 13339,
+      "line_count": 317,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/module.c#L127-L173",
+          "lines": [
+            127,
+            173
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/pe_loader.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/pe_loader.c",
+      "git_blob": "e94ab1881b1d93dd07a8d7289b2712c82f20ced8",
+      "sha256": "2fc940272028ab3576ef68bb647ac3124c68345f7efd56adeccc950fb59bf679",
+      "bytes": 6739,
+      "line_count": 145,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/pe_loader.c#L110-L145",
+          "lines": [
+            110,
+            145
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/user32.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/user32.c",
+      "git_blob": "4a41cb6adf2b1b3f5d10fb357c1d4d44895dd26c",
+      "sha256": "51944856909d4c1505ef4ad5019aeb5bc8fe2fed3577086fb39a5d20164ede59",
+      "bytes": 130717,
+      "line_count": 2506,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/user32.c#L163-L195",
+          "lines": [
+            163,
+            195
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/win32hle.h",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/win32hle.h",
+      "git_blob": "fa9112ddb123203ad771cc576e83c2e7fe9b8d62",
+      "sha256": "eeb54a147936564c267d7406dae15776e5e0cc322326b200593879961409e39d",
+      "bytes": 29755,
+      "line_count": 436,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/win32hle.h#L30-L96",
+          "lines": [
+            30,
+            96
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/winmm.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/winmm.c",
+      "git_blob": "817c4480c96515d8a21a516e51b6100bb201a5fb",
+      "sha256": "a1b07fa340e909a393e29f11b4190724e91e333f86dbca99e3dc365021e36597",
+      "bytes": 15927,
+      "line_count": 329,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/winmm.c#L25-L123",
+          "lines": [
+            25,
+            123
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "runtime/win32hle/wsock32.c",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/wsock32.c",
+      "git_blob": "116ed67cacb428cf6b9b83c1aecc7fe3370492f2",
+      "sha256": "18f888bd279af0ffb5c4027665b422b7992175bfef5bf4db04e4ae97583a8d2f",
+      "bytes": 19566,
+      "line_count": 433,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/runtime/win32hle/wsock32.c#L41-L433",
+          "lines": [
+            41,
+            433
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "third_party/ymfm/LICENSE",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/third_party/ymfm/LICENSE",
+      "git_blob": "f73e841aa27bc5490b6f23a9efb739dd46752eb1",
+      "sha256": "2d2e9213c170a9866c616fa85b6da993a6724e10befc61f468ed9bfb84c4691c",
+      "bytes": 1519,
+      "line_count": 29,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/third_party/ymfm/LICENSE#L1-L29",
+          "lines": [
+            1,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/disasm/disasm32.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/disasm/disasm32.py",
+      "git_blob": "cc4b7fbce6671eae7113aeeae03ea2251ea5b41b",
+      "sha256": "b087f69fc0064e2c22ef7cb90595bd3c433597866774c22fbc32b861a9c5ed3e",
+      "bytes": 118305,
+      "line_count": 2341,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/disasm/disasm32.py#L1450-L1590",
+          "lines": [
+            1450,
+            1590
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/disasm/disasm32.py#L1983-L2128",
+          "lines": [
+            1983,
+            2128
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/disasm/disasm32.py#L554-L654",
+          "lines": [
+            554,
+            654
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/disasm/disasm32.py#L780-L908",
+          "lines": [
+            780,
+            908
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/disasm/disasm32.py#L910-L1012",
+          "lines": [
+            910,
+            1012
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/disasm/disasm64.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/disasm/disasm64.py",
+      "git_blob": "ea7bc7f48a9806b548ca09e347cadb2e92b05d1f",
+      "sha256": "2fb37374526bf70c85e130dbffe04efaae8900786509bfe57e0d7df41a6c26c2",
+      "bytes": 25759,
+      "line_count": 562,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/disasm/disasm64.py#L105-L259",
+          "lines": [
+            105,
+            259
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/disasm/disasm64.py#L60-L85",
+          "lines": [
+            60,
+            85
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/disasm/seed_from_log.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/disasm/seed_from_log.py",
+      "git_blob": "9256e925401649051f8ff259a6c6a1be6def5c05",
+      "sha256": "03f2795c43b913ad26d07b759d874384cc70b81f2cffa974d6effab4f42b047b",
+      "bytes": 11244,
+      "line_count": 265,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/disasm/seed_from_log.py#L1-L45",
+          "lines": [
+            1,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/lift/difftest.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest.py",
+      "git_blob": "f045a8faff720e619b3b556a2c87b4bd10bc277c",
+      "sha256": "5eb23f44bf0da3b8c24271487dd823ece10c47acdf783aea38ec7348b6a3a423",
+      "bytes": 91483,
+      "line_count": 1720,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest.py#L1-L122",
+          "lines": [
+            1,
+            122
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest.py#L1006-L1092",
+          "lines": [
+            1006,
+            1092
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest.py#L1120-L1145",
+          "lines": [
+            1120,
+            1145
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest.py#L1255-L1318",
+          "lines": [
+            1255,
+            1318
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest.py#L1525-L1562",
+          "lines": [
+            1525,
+            1562
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest.py#L1565-L1585",
+          "lines": [
+            1565,
+            1585
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest.py#L1588-L1650",
+          "lines": [
+            1588,
+            1650
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest.py#L1674-L1716",
+          "lines": [
+            1674,
+            1716
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest.py#L865-L924",
+          "lines": [
+            865,
+            924
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/lift/difftest64.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest64.py",
+      "git_blob": "5de6fcf57cd917f32a8654506b68914402136bb1",
+      "sha256": "0496b918ad63337d31de40ea4c3cbde6f0043e98369a203383bb3b39b6a79423",
+      "bytes": 28036,
+      "line_count": 652,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest64.py#L1-L118",
+          "lines": [
+            1,
+            118
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest64.py#L135-L269",
+          "lines": [
+            135,
+            269
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest64.py#L455-L551",
+          "lines": [
+            455,
+            551
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/difftest64.py#L579-L648",
+          "lines": [
+            579,
+            648
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/lift/generate.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/generate.py",
+      "git_blob": "b86789826fcec6d269d10151d0f5d95bbd2a386c",
+      "sha256": "8cbac9a69f193d652b806745d419bdfa1862699acda20412cf5b238eac821fbb",
+      "bytes": 72520,
+      "line_count": 1432,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/generate.py#L1274-L1425",
+          "lines": [
+            1274,
+            1425
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/generate.py#L1367-L1373",
+          "lines": [
+            1367,
+            1373
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/generate.py#L796-L972",
+          "lines": [
+            796,
+            972
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/lift/generate64.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/generate64.py",
+      "git_blob": "dae767a8951308361bd50ba5e8d5256d506c3b84",
+      "sha256": "855539343a633f13dcfe8ef980c6090e5e3b67b657fbd06c53aee072bb8e21af",
+      "bytes": 28008,
+      "line_count": 688,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/generate64.py#L1-L33",
+          "lines": [
+            1,
+            33
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/generate64.py#L451-L585",
+          "lines": [
+            451,
+            585
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/lift/lift32.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32.py",
+      "git_blob": "71938b2b8f7301505ef282b16599ecfd91d99f7b",
+      "sha256": "3367c175ed905914d78db8c3802010235737b09c6b49a0ba538c461247dd116a",
+      "bytes": 144740,
+      "line_count": 2673,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32.py#L2432-L2435",
+          "lines": [
+            2432,
+            2435
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32.py#L2446-L2456",
+          "lines": [
+            2446,
+            2456
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32.py#L375-L517",
+          "lines": [
+            375,
+            517
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32.py#L542-L590",
+          "lines": [
+            542,
+            590
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32.py#L650-L780",
+          "lines": [
+            650,
+            780
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32.py#L867-L878",
+          "lines": [
+            867,
+            878
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/lift/lift32_cpu.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32_cpu.py",
+      "git_blob": "1550ab878507ef6a1cb44519a0613fe140c2f962",
+      "sha256": "b38afcbc103ed088564865915dc0efada9ad0076b5906d00d1d3a33adb7b4bce",
+      "bytes": 94184,
+      "line_count": 1783,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32_cpu.py#L190-L245",
+          "lines": [
+            190,
+            245
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32_cpu.py#L211-L223",
+          "lines": [
+            211,
+            223
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32_cpu.py#L428-L446",
+          "lines": [
+            428,
+            446
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32_cpu.py#L459-L469",
+          "lines": [
+            459,
+            469
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32_cpu.py#L592-L610",
+          "lines": [
+            592,
+            610
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift32_cpu.py#L764-L775",
+          "lines": [
+            764,
+            775
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/lift/lift64_cpu.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift64_cpu.py",
+      "git_blob": "b60d99f3aa3375ef142679f09ec16ca22f490667",
+      "sha256": "97cef556c7c6b3e14c0c3388ad5aa5b7b488fc1557e4f8fc1712841f345efbcc",
+      "bytes": 85310,
+      "line_count": 1851,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift64_cpu.py#L1018-L1028",
+          "lines": [
+            1018,
+            1028
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift64_cpu.py#L1030-L1103",
+          "lines": [
+            1030,
+            1103
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/lift64_cpu.py#L1475-L1518",
+          "lines": [
+            1475,
+            1518
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/lift/recover.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/recover.py",
+      "git_blob": "3725cd10f17421b53e22883c5d681634cf820b95",
+      "sha256": "1d5116c7514857dd0cc0575a464e8960d6b2f8e0f7e99f7f8d1b74d0759b3687",
+      "bytes": 12987,
+      "line_count": 295,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/recover.py#L1-L180",
+          "lines": [
+            1,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/lift/test_wrap_arith.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/test_wrap_arith.py",
+      "git_blob": "1ee8d4b84c4127747fd0849194165a022c4ceba3",
+      "sha256": "b680515ea7e0e6a5e4243011ea5ef3b8373c68d93bd9b4107cf0a7538e29121b",
+      "bytes": 1790,
+      "line_count": 55,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/test_wrap_arith.py#L1-L55",
+          "lines": [
+            1,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/lift/translator.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/translator.py",
+      "git_blob": "9387b169c9fda0c549deed542bd2bab2cec0c772",
+      "sha256": "28b208d228ca8f6d8c71fe2b0775023052d8da7397de8263365511e6364c9043",
+      "bytes": 10509,
+      "line_count": 264,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/translator.py#L116-L125",
+          "lines": [
+            116,
+            125
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/lift/translator.py#L25-L158",
+          "lines": [
+            25,
+            158
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/pcrecomp",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa",
+      "path": "tools/pe/pe_analyze.py",
+      "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/pe/pe_analyze.py",
+      "git_blob": "7dbda22653bb6dc02f1e2a53914eb0360d67cc9c",
+      "sha256": "5173eccf36309925c7f75385e73f295023baf2dfacb8f040dfbad362a451e8c9",
+      "bytes": 30138,
+      "line_count": 735,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/translation-and-certification.md",
+          "url": "https://github.com/sp00nznet/pcrecomp/blob/a23ba8b9f765946714590b475222050608df9bfa/tools/pe/pe_analyze.py#L182-L296",
+          "lines": [
+            182,
+            296
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": ".gitignore",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/.gitignore",
+      "git_blob": "10494543df70ffe9f3ccd2457a9bdfe598bf3575",
+      "sha256": "7b73b59ba92f44bb5c91ed0706499c57ce73cf977605246dc0868f147bf8e568",
+      "bytes": 1433,
+      "line_count": 83,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/.gitignore#L36-L64",
+          "lines": [
+            36,
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "CMakeLists.txt",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/CMakeLists.txt",
+      "git_blob": "6f21cc8c1c736e02aab1e62f02cfc554fc0165ba",
+      "sha256": "54abcd21d1674ee386ada06c989d3e9dff363bfb982e82d2e5c32b47d385700d",
+      "bytes": 8566,
+      "line_count": 160,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/CMakeLists.txt#L14-L107",
+          "lines": [
+            14,
+            107
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/CMakeLists.txt#L8-L159",
+          "lines": [
+            8,
+            159
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "NOTICE.md",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/NOTICE.md",
+      "git_blob": "ee79c4d4e4f29053bd675b2931c4613505fc27a7",
+      "sha256": "f3c7341de13108e82f34986f43070fdba2433e1cb953abd1a2260186667bff5e",
+      "bytes": 820,
+      "line_count": 16,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/NOTICE.md#L1-L16",
+          "lines": [
+            1,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "README.md",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/README.md",
+      "git_blob": "493ab0170af6e1360c25379cc4d23ef24d7100b7",
+      "sha256": "88e5ee80f0c468bd44a4717fabf9b25179ea94af0cdbb38bc464742fa657c8f8",
+      "bytes": 7195,
+      "line_count": 145,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/README.md#L1-L99",
+          "lines": [
+            1,
+            99
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "build-linux.sh",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/build-linux.sh",
+      "git_blob": "09f5974bb6bbd1606e7889a6fe9658d5bf479977",
+      "sha256": "20c73d59f72aa8c2db74f62afbe0bc90f6238144557c2303d59a75a02930277e",
+      "bytes": 1361,
+      "line_count": 27,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/build-linux.sh#L1-L27",
+          "lines": [
+            1,
+            27
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/build-linux.sh#L1-L27",
+          "lines": [
+            1,
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "build-macos.sh",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/build-macos.sh",
+      "git_blob": "7fc93eeecd2b1c75e22e17bbe48e39a15a336aef",
+      "sha256": "5d291743b3d67e4f20f1c7c6a93b39e52e54bbeff52560d1c28188507bbc2ac0",
+      "bytes": 1113,
+      "line_count": 24,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/build-macos.sh#L1-L24",
+          "lines": [
+            1,
+            24
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/build-macos.sh#L1-L24",
+          "lines": [
+            1,
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "docs/RECON.md",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/docs/RECON.md",
+      "git_blob": "58e266462122c378b63f7e587c1654569d06611c",
+      "sha256": "648f166d88461ab66bce0290f20e7156c4f1d4c1aa4129999df6a626b6df0d76",
+      "bytes": 5078,
+      "line_count": 116,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/docs/RECON.md#L1-L65",
+          "lines": [
+            1,
+            65
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "docs/building.md",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/docs/building.md",
+      "git_blob": "ad0542d2fe629e8fd012aa0d71bc71bacab010b0",
+      "sha256": "8be540b36e6c1300176143663332c1864083f333f0bf3983576a4cb590825e3b",
+      "bytes": 15863,
+      "line_count": 313,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/docs/building.md#L16-L41",
+          "lines": [
+            16,
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "docs/replays.md",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/docs/replays.md",
+      "git_blob": "1e656c932952d3f06c86a64a33c609a75756f0c3",
+      "sha256": "000543a64fe48c37ceea583f989305307c43ac03690060252f0c5fb0f4d9b377",
+      "bytes": 5748,
+      "line_count": 115,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/docs/replays.md#L1-L115",
+          "lines": [
+            1,
+            115
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "docs/testing.md",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/docs/testing.md",
+      "git_blob": "667f4c8656ae272091efc2dd3cfc669ada86cd3b",
+      "sha256": "2b71e47733c078de6b3d6386704ef209f393e753f266d221372ca47603521341",
+      "bytes": 10317,
+      "line_count": 187,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/docs/testing.md#L1-L160",
+          "lines": [
+            1,
+            160
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "launcher/launcher.json",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/launcher/launcher.json",
+      "git_blob": "75e7d06966649d72549c6d67a4298a0ac29703da",
+      "sha256": "5331d686428d7a33dfe5f8d4210983c3286efd5f3d32a6b2d84eecd44db0d9eb",
+      "bytes": 1263,
+      "line_count": 22,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/launcher/launcher.json#L1-L22",
+          "lines": [
+            1,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "mods/README.md",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/mods/README.md",
+      "git_blob": "da2d6d9265f32d5f41c2d91a1b9899b4d4ebba54",
+      "sha256": "1885151de0a7c70c00500f5890e839b6ec4b4b121780333a027bd9cd04fd18f0",
+      "bytes": 1472,
+      "line_count": 29,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/mods/README.md#L1-L29",
+          "lines": [
+            1,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "run_lift.py",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/run_lift.py",
+      "git_blob": "9aff9f7ffa939829d1d83206098319478b1bc985",
+      "sha256": "b74b5b4373651ce9537df893a0ef3a0bc0f4032d070ca74d989a3cc0605be81c",
+      "bytes": 55800,
+      "line_count": 979,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/run_lift.py#L122-L236",
+          "lines": [
+            122,
+            236
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/run_lift.py#L32-L77",
+          "lines": [
+            32,
+            77
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/run_lift.py#L649-L661",
+          "lines": [
+            649,
+            661
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/run_lift.py#L664-L736",
+          "lines": [
+            664,
+            736
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/run_lift.py#L739-L800",
+          "lines": [
+            739,
+            800
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/run_lift.py#L79-L119",
+          "lines": [
+            79,
+            119
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/run_lift.py#L835-L970",
+          "lines": [
+            835,
+            970
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "src/linux/main.c",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/src/linux/main.c",
+      "git_blob": "0d6d66b65d942da8bde01ca8940466b182c13444",
+      "sha256": "53427fe0c291d43d5cdc03591cab8b0032b0d058e8014466a1a8d02ee725a777",
+      "bytes": 28454,
+      "line_count": 606,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/src/linux/main.c#L49-L67",
+          "lines": [
+            49,
+            67
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "src/runtime/host.c",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/src/runtime/host.c",
+      "git_blob": "7d0fa09d6572949802d8325e5994335290892fe2",
+      "sha256": "d657a0d0095e6a7c2e9d13f3ce941fa3ad798e2685a9ba3ac6a6b4cf02887cc6",
+      "bytes": 85207,
+      "line_count": 1772,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/src/runtime/host.c#L1417-L1429",
+          "lines": [
+            1417,
+            1429
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/src/runtime/host.c#L1690-L1744",
+          "lines": [
+            1690,
+            1744
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "src/runtime/mods.c",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/src/runtime/mods.c",
+      "git_blob": "b9827d5c9755c489ee294f98eba5b62ffb18d75d",
+      "sha256": "2920ff2472bad7d13e3284f0200b40a8174b7559b5ce4eaf751a050b60979f9f",
+      "bytes": 11416,
+      "line_count": 270,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/src/runtime/mods.c#L1-L155",
+          "lines": [
+            1,
+            155
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "src/runtime/oracle.c",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/src/runtime/oracle.c",
+      "git_blob": "2a40cdbc1ae377eda1c214e1c8d8bb7e484d551f",
+      "sha256": "5b2831df81e804ddafa10bf141984f1b0964585271ff219543726fb80a03da94",
+      "bytes": 6898,
+      "line_count": 156,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/src/runtime/oracle.c#L124-L155",
+          "lines": [
+            124,
+            155
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "tools/deps-macos.sh",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/tools/deps-macos.sh",
+      "git_blob": "4c8ca67bcc24bec56da7726a4cc707a73f8a0abc",
+      "sha256": "c5652af196b2964378e01a02c4eb1b03e4eb24cabb2b61ea0d8ffb1e5407afaa",
+      "bytes": 5136,
+      "line_count": 85,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/tools/deps-macos.sh#L1-L84",
+          "lines": [
+            1,
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "tools/package_macos.py",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/tools/package_macos.py",
+      "git_blob": "05205c7e79cae79e9cb4ef26fec8a087d7557cd9",
+      "sha256": "75d741b68e162ce686cd74e6a740e9b58f5970d0a0e47d126ee2f65dd0d6f737",
+      "bytes": 17699,
+      "line_count": 395,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/tools/package_macos.py#L74-L391",
+          "lines": [
+            74,
+            391
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/redalert2-recomp",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+      "path": "tools/playtest.py",
+      "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/tools/playtest.py",
+      "git_blob": "33fef3f5282af83a17552fa6a0448b46749c0663",
+      "sha256": "6759bb8d6656fe8c951330c0a0f9a8ff097547a04b79ad9e5a8f3e064705d28d",
+      "bytes": 45347,
+      "line_count": 841,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/sp00nznet/redalert2-recomp/blob/c973ad7f6e04079f89a46ad38a905bcda7070e32/tools/playtest.py#L661-L837",
+          "lines": [
+            661,
+            837
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/systemes3recomp",
+      "revision": "fc120d678d1ef6f967a3ba61fa1d2288cb13a20c",
+      "path": "CMakeLists.txt",
+      "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/CMakeLists.txt",
+      "git_blob": "c79141f6073a9063f80ba63b3fecee9b0e6b5d8d",
+      "sha256": "ec06b57e25bb7580a02413065fcc842320b7bcdcb323f2e1786c80db62572a28",
+      "bytes": 13796,
+      "line_count": 260,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/CMakeLists.txt#L1-L35",
+          "lines": [
+            1,
+            35
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/CMakeLists.txt#L147-L216",
+          "lines": [
+            147,
+            216
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/systemes3recomp",
+      "revision": "fc120d678d1ef6f967a3ba61fa1d2288cb13a20c",
+      "path": "LICENSE",
+      "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/LICENSE",
+      "git_blob": "78282757baaab014afb0969574c47cf0ffedbbb0",
+      "sha256": "de6601cea3a6bf2d821b6b89f59b9d6e719cc017e530bcb4bbe2fcf7306e6dda",
+      "bytes": 1063,
+      "line_count": 21,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/LICENSE"
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/systemes3recomp",
+      "revision": "fc120d678d1ef6f967a3ba61fa1d2288cb13a20c",
+      "path": "README.md",
+      "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/README.md",
+      "git_blob": "40d2aeadfb7f8d7b30b75b8727c3c70c8ac28282",
+      "sha256": "10780f200f08b7af46ffcd5b96986afe75f9d4268cbb38a50e6819a935c65278",
+      "bytes": 15333,
+      "line_count": 292,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/README.md#L21-L57",
+          "lines": [
+            21,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/systemes3recomp",
+      "revision": "fc120d678d1ef6f967a3ba61fa1d2288cb13a20c",
+      "path": "src/runtime64/dispatch64.c",
+      "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/src/runtime64/dispatch64.c",
+      "git_blob": "c1d7276be1d3e8b6d7702c3415e10ef57eacd25c",
+      "sha256": "b6239a2e374f375fc032a159bbefc24788bb127c034bf5e644a60570842cb375",
+      "bytes": 80021,
+      "line_count": 1754,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/src/runtime64/dispatch64.c#L1629-L1753",
+          "lines": [
+            1629,
+            1753
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/systemes3recomp",
+      "revision": "fc120d678d1ef6f967a3ba61fa1d2288cb13a20c",
+      "path": "src/runtime64/loader64.c",
+      "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/src/runtime64/loader64.c",
+      "git_blob": "793fe538ee2bb4ba8d2feb40bbdd3016147a464a",
+      "sha256": "85d3120276a2388106bc6171448f50e33d549ef736ea5f81864c9cc22c3e1349",
+      "bytes": 17052,
+      "line_count": 375,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/src/runtime64/loader64.c#L164-L306",
+          "lines": [
+            164,
+            306
+          ]
+        },
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/src/runtime64/loader64.c#L34-L99",
+          "lines": [
+            34,
+            99
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "sp00nznet/systemes3recomp",
+      "revision": "fc120d678d1ef6f967a3ba61fa1d2288cb13a20c",
+      "path": "src/runtime64/thunk64.asm",
+      "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/src/runtime64/thunk64.asm",
+      "git_blob": "b49c3d58332ac71bd1daa1e1e4d2cfbad936710d",
+      "sha256": "a9060d968d3ab60ac31cb719ab1cab630e9d10d1275c6f2d34e110126b9b43c1",
+      "bytes": 3593,
+      "line_count": 100,
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/memory-execution-runtime.md",
+          "url": "https://github.com/sp00nznet/systemes3recomp/blob/fc120d678d1ef6f967a3ba61fa1d2288cb13a20c/src/runtime64/thunk64.asm#L1-L98",
+          "lines": [
+            1,
+            98
+          ]
+        }
+      ]
+    }
+  ],
+  "external_metadata": [
+    {
+      "bytes": 4346,
+      "git_blob": "371b0913ce7c199c4092d9344680c80f78ebeb2a",
+      "path": "LICENSE.md",
+      "provenance": "GitHub contents and git-tree metadata inspected during COMP.2; not revalidated by this offline checker",
+      "repository": "FFmpeg/FFmpeg",
+      "revision": "946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+      "url": "https://github.com/FFmpeg/FFmpeg/blob/946fcce07b6dcd0331c8cc609192aeff5e1924f8/LICENSE.md",
+      "verification": "metadata verified, no local bytes retained",
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/FFmpeg/FFmpeg/blob/946fcce07b6dcd0331c8cc609192aeff5e1924f8/LICENSE.md"
+        }
+      ]
+    },
+    {
+      "bytes": 2074,
+      "git_blob": "8b9ce9e2e6e32e71b2a3f4ec4a0c1308f1811083",
+      "path": "LICENSE.TXT",
+      "provenance": "GitHub contents and git-tree metadata inspected during COMP.2; not revalidated by this offline checker",
+      "repository": "freetype/freetype",
+      "revision": "42608f77f20749dd6ddc9e0536788eaad70ea4b5",
+      "url": "https://github.com/freetype/freetype/blob/42608f77f20749dd6ddc9e0536788eaad70ea4b5/LICENSE.TXT",
+      "verification": "metadata verified, no local bytes retained",
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/freetype/freetype/blob/42608f77f20749dd6ddc9e0536788eaad70ea4b5/LICENSE.TXT"
+        }
+      ]
+    },
+    {
+      "bytes": 884,
+      "git_blob": "e9adee4484511b4b1730461679fed21d9b13d88e",
+      "path": "LICENSE.txt",
+      "provenance": "GitHub contents and git-tree metadata inspected during COMP.2; not revalidated by this offline checker",
+      "repository": "libsdl-org/SDL",
+      "revision": "829a65d769d935c4852f8159e964312c0957260a",
+      "url": "https://github.com/libsdl-org/SDL/blob/829a65d769d935c4852f8159e964312c0957260a/LICENSE.txt",
+      "verification": "metadata verified, no local bytes retained",
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/libsdl-org/SDL/blob/829a65d769d935c4852f8159e964312c0957260a/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "bytes": 878,
+      "git_blob": "52d0ed38b843709d0d103d55bfb75715ec60550d",
+      "path": "LICENSE.txt",
+      "provenance": "GitHub contents and git-tree metadata inspected during COMP.2; not revalidated by this offline checker",
+      "repository": "libsdl-org/SDL_ttf",
+      "revision": "2a891473eaf05ba1707a4b7913e6c4db7de7458a",
+      "url": "https://github.com/libsdl-org/SDL_ttf/blob/2a891473eaf05ba1707a4b7913e6c4db7de7458a/LICENSE.txt",
+      "verification": "metadata verified, no local bytes retained",
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/libsdl-org/SDL_ttf/blob/2a891473eaf05ba1707a4b7913e6c4db7de7458a/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "bytes": 875,
+      "git_blob": "bb74fbe8592c7cc221261bc7d0b170be9645635f",
+      "path": "LICENSE.txt",
+      "provenance": "GitHub contents and git-tree metadata inspected during COMP.2; not revalidated by this offline checker",
+      "repository": "libsdl-org/sdl2-compat",
+      "revision": "e4df8a55f20da762290a78c2bbe8f8d89d01486a",
+      "url": "https://github.com/libsdl-org/sdl2-compat/blob/e4df8a55f20da762290a78c2bbe8f8d89d01486a/LICENSE.txt",
+      "verification": "metadata verified, no local bytes retained",
+      "references": [
+        {
+          "document": "docs/research/pcrecomp/ecosystem-preservation-build.md",
+          "url": "https://github.com/libsdl-org/sdl2-compat/blob/e4df8a55f20da762290a78c2bbe8f8d89d01486a/LICENSE.txt"
+        }
+      ]
+    }
+  ]
+}

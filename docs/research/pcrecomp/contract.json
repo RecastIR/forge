@@ -1,0 +1,45 @@
+{
+  "schema": "forge.comp2.probe-contract.v1",
+  "scope": "Bounded synthetic PE32 translation, Linux x86_64 native execution, upstream differential harnesses and synthetic negative controls; no commercial game execution or Forge instruction qualification.",
+  "repositories": {
+    "forge": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+    "pcrecomp": "a23ba8b9f765946714590b475222050608df9bfa",
+    "redalert2-recomp": "c973ad7f6e04079f89a46ad38a905bcda7070e32",
+    "civ3": "672038e48cb295b703a4ab87aa93ce4acd822614",
+    "kotor-recomp": "32b287ab3a63e56f48ab9f42137f1b407b1894b7",
+    "systemes3recomp": "fc120d678d1ef6f967a3ba61fa1d2288cb13a20c"
+  },
+  "python_dependencies": {"capstone": "5.0.6", "pefile": "2024.8.26", "unicorn": "2.1.3"},
+  "fixture": {
+    "format": "PE32 i386, two sections, no imports/relocations/CRT; independently authored bytes",
+    "image_base": 4194304,
+    "entry_rva": 4096,
+    "function_stride": 32,
+    "minimal_functions": 2,
+    "scalability_functions": 64,
+    "scalability_split": 8,
+    "leaf_value": 41,
+    "edit": "change only the final function's MOV EAX immediate from 41 to 42"
+  },
+  "native_build": {
+    "compiler": "/usr/bin/gcc",
+    "flags": ["-std=gnu11", "-O0", "-fno-strict-aliasing", "-include", "gen/recomp_funcs.h"],
+    "link_flags": ["-lm"],
+    "build_system": "independently authored, ordinary timestamp-based GNU Make rules; not an upstream game CMake build",
+    "parallelism": 1
+  },
+  "raw_cases": ["comp2.add-carry", "comp2.add-overflow", "comp2.partial-al", "comp2.inc-carry", "comp2.zero-shift", "comp2.backward-copy", "comp2.x87-store", "comp2.sse-store"],
+  "snapshots": ["minimal", "scale_cold", "scale_identical_before_build", "scale_edit_before_build", "scale_final"],
+  "stages": [
+    "environment", "E1.translate", "E1.reference", "E1.build-original", "E1.build", "E1.execute",
+    "E2.original-differential", "E2.libm-differential", "E2.raw-observations", "E2.failure-policies",
+    "E3.artifact", "E3.windows", "E3.arm64-macos",
+    "E4.patch-targets",
+    "E5.translate-cold", "E5.build-cold", "E5.build-noop",
+    "E5.translate-identical", "E5.build-identical", "E5.translate-edit",
+    "E5.build-edit", "E5.execute-edit",
+    "E6.function-self-check", "E6.comparator-controls", "E6.gameplay"
+  ],
+  "timeout_seconds_per_stage": 120,
+  "evidence_policy": "A nonzero subprocess result remains a failure observation. A blocked or skipped stage is not success. Verify checks retained integrity and inventory, not CPU semantics, coverage, game correctness or later source applicability. Generated upstream code and binaries stay outside the repository; retain their identities only."
+}

@@ -1,0 +1,1152 @@
+{
+  "captured_at_utc": "2026-12-08T15:17:44.456522+00:00",
+  "compiler_adapter": {
+    "content": "#!/bin/sh\nexec /usr/bin/gcc \"$@\" -lm\n",
+    "purpose": "explicit Linux libm link adaptation; upstream stays unchanged",
+    "sha256": "1ff08cb1bf98bbd65f203ef7a990d2c42caa8ded8c14aba63e1fc7033f2f82cf"
+  },
+  "host": {
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "timezone_for_report": "America/New_York"
+  },
+  "measurement": "wall time per stage; child_maxrss_kib is Linux wait4 ru_maxrss (largest individual child-process high-water mark, not aggregate concurrent RSS); serial warm OS caches, not controlled cold-cache benchmarking",
+  "paths": {
+    "deps": "/workspace/scratch/99352da6c123/probe-deps",
+    "producer": "/workspace/scratch/99352da6c123/forge/docs/research/pcrecomp/probe.py",
+    "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "upstream": "/workspace/scratch/99352da6c123/upstream",
+    "work": "/workspace/scratch/99352da6c123/comp2-qualified-capture"
+  },
+  "producers": {
+    "contract.json": "50894c2bf049f578f5f4778417c0f8383f191cae506a67269941c64fccc03877",
+    "probe.py": "aa7343cbbcab4cd8e4588adc3e415979b89d9fdafb3e6cc917a557ca052428e6"
+  },
+  "repositories": {
+    "civ3": {
+      "git_tree": "17e357d7bfb76f16a874bb2099afeb958472dd1f",
+      "revision": "672038e48cb295b703a4ab87aa93ce4acd822614"
+    },
+    "forge": {
+      "git_tree": "ab061f724e69dcd85e811e61e26496bd758fa47f",
+      "revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb"
+    },
+    "kotor-recomp": {
+      "git_tree": "91631502519a27e14621dac7bc488ad970ab27c4",
+      "revision": "32b287ab3a63e56f48ab9f42137f1b407b1894b7"
+    },
+    "pcrecomp": {
+      "git_tree": "c85b3d13938cd9aae2c030fda75dca58ee303e90",
+      "revision": "a23ba8b9f765946714590b475222050608df9bfa"
+    },
+    "redalert2-recomp": {
+      "git_tree": "a22078754bc85bee784289021090cc2d7c304109",
+      "revision": "c973ad7f6e04079f89a46ad38a905bcda7070e32"
+    },
+    "systemes3recomp": {
+      "git_tree": "beb824506cb59109d8470ca88a1a5e5ee084f8ff",
+      "revision": "fc120d678d1ef6f967a3ba61fa1d2288cb13a20c"
+    }
+  },
+  "schema": "forge.comp2.capture.v1",
+  "snapshots": {
+    "minimal": {
+      "Makefile": {
+        "bytes": 454,
+        "mtime_ns": 1796743064681307057,
+        "sha256": "b602b3232631f5cfa832182b10f7a56c0a74ba376a7c202e1f8d1b8dad765a76"
+      },
+      "functions.json": {
+        "bytes": 426,
+        "mtime_ns": 1796743064826068618,
+        "sha256": "857f899c1d152a54b1359ca27dfbf07393dd0f0b76c9a576934a2f10869a2b9b"
+      },
+      "gen/recomp_0000.c": {
+        "bytes": 1114,
+        "mtime_ns": 1796743064826252110,
+        "sha256": "6e90d7df8240249c5f518e19da0e2242f60b7a0d143afc8a20a82f3d34579906"
+      },
+      "gen/recomp_0000.o": {
+        "bytes": 3880,
+        "mtime_ns": 1796743065995345492,
+        "sha256": "e7639391756fcf287447b9bdac09c0f5d737501a0a506c9ab52b4c657447effb"
+      },
+      "gen/recomp_0001.c": {
+        "bytes": 878,
+        "mtime_ns": 1796743064826334402,
+        "sha256": "31639f14eefbd490f2c4de1c144996c73c541c49ae5025b4ccdec72640790249"
+      },
+      "gen/recomp_0001.o": {
+        "bytes": 3240,
+        "mtime_ns": 1796743066495313601,
+        "sha256": "0d7398cebfdd1247d6dc3d14867187b190eaa7d2d116ec87439c5b8f73388a35"
+      },
+      "gen/recomp_dispatch.c": {
+        "bytes": 278,
+        "mtime_ns": 1796743064826481059,
+        "sha256": "d30ec28c3370d6b92d17ef659cef6c8ad1032c8a9d68322d7527e4df7c63d3b9"
+      },
+      "gen/recomp_dispatch.o": {
+        "bytes": 2576,
+        "mtime_ns": 1796743066837322008,
+        "sha256": "74288e8b13d8c4b2d10ba754bfa1350c37ea2de41fe1cee29ba635293c805c4b"
+      },
+      "gen/recomp_funcs.h": {
+        "bytes": 208,
+        "mtime_ns": 1796743064826449873,
+        "sha256": "b7c1667d69dbf9195a02524f359aeb1f493ae3fd12110739023aa690b5b3f36d"
+      },
+      "harness.c": {
+        "bytes": 965,
+        "mtime_ns": 1796743064681188732,
+        "sha256": "7c7dca041225e3d34f9cffcee9d76945a73163ec762243153620a45848eb651a"
+      },
+      "harness.o": {
+        "bytes": 3880,
+        "mtime_ns": 1796743067267227418,
+        "sha256": "996857ae4fd317b0572a7374455db48eb75da43fe85599a8fa0f50df935e0bee"
+      },
+      "input.exe": {
+        "bytes": 1536,
+        "mtime_ns": 1796743064681153880,
+        "sha256": "46865680f1bd6da3138631525c9599a2a779472e6c06b6d70c521e34e81b8748"
+      },
+      "native-probe": {
+        "bytes": 18136,
+        "mtime_ns": 1796743067286862997,
+        "sha256": "49740a7df40902440f82c717c132127e7081c760e8cd3d54fb05028fd8e7eaa2"
+      }
+    },
+    "scale_cold": {
+      "Makefile": {
+        "bytes": 454,
+        "mtime_ns": 1796743064681473734,
+        "sha256": "b602b3232631f5cfa832182b10f7a56c0a74ba376a7c202e1f8d1b8dad765a76"
+      },
+      "functions.json": {
+        "bytes": 14314,
+        "mtime_ns": 1796743076770971698,
+        "sha256": "078c56dcfaaab53e17d5e087dbaa0261049e5e8ed08d6ea8652ca2b75f0789df"
+      },
+      "gen/recomp_0000.c": {
+        "bytes": 7393,
+        "mtime_ns": 1796743076771603433,
+        "sha256": "fda2fba4566189bde945500e44485fa1f625d6623b82a9b36feaf9a022807515"
+      },
+      "gen/recomp_0000.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743077103337013,
+        "sha256": "33d4e26e97779105de3f9379b12f55639aef11147c22bcb45165fb9b546a76ad"
+      },
+      "gen/recomp_0001.c": {
+        "bytes": 7394,
+        "mtime_ns": 1796743076771925951,
+        "sha256": "028f8989e058c040f52aa3a4ddca7a6a027ce2dc1b092365ba308e70f86234ba"
+      },
+      "gen/recomp_0001.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743077462361276,
+        "sha256": "279cd2685d3bc4a9d4cae76f1f7bcc851ec257358b541b6335d5594f0bf1fed8"
+      },
+      "gen/recomp_0002.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743076772284502,
+        "sha256": "2eeae8875b25bb4061aaa072393536faf81e0d616255ae9211ce3e53ca8c7272"
+      },
+      "gen/recomp_0002.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743077765234361,
+        "sha256": "5033a9be42c9ab28345114b2aefc2346c023ed9dd89841c5f342b42164f05e4d"
+      },
+      "gen/recomp_0003.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743076772511408,
+        "sha256": "e8a1a0a4c6500e211d01d731722aab6e905b49820c3b5836bab070275f486ca8"
+      },
+      "gen/recomp_0003.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743078224734508,
+        "sha256": "1481d93f96b8f08648f8f23ab8210b19bb59c2fe7211bcb0a593842965ff4ba3"
+      },
+      "gen/recomp_0004.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743076772769401,
+        "sha256": "e281f30106954044c6bf35c3f0ebd191042c17fe19e4831b507272e501f5ad04"
+      },
+      "gen/recomp_0004.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743078686479182,
+        "sha256": "d83b3a4c7f0a91f98592c8317a4ff3b43e40b8c546e59850342eebf431cba29e"
+      },
+      "gen/recomp_0005.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743076773090236,
+        "sha256": "dfe75a60380b5fc1921cd3629d076986e1d2c53fc8805894411bff39528346c9"
+      },
+      "gen/recomp_0005.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743079004863363,
+        "sha256": "50a95888f22b7e7395a78a780dfda2f1ba2bfb2a102c4ca8baef1c76e32c6620"
+      },
+      "gen/recomp_0006.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743076773308499,
+        "sha256": "05c28acfbe6990970d79e09a903ef7c35b3a6c51d5bea004474f37e144c872f7"
+      },
+      "gen/recomp_0006.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743079325499114,
+        "sha256": "c1854c9c5feeed7950990edd35a916ab641f0e779237af1468655c829fbea6fe"
+      },
+      "gen/recomp_0007.c": {
+        "bytes": 7159,
+        "mtime_ns": 1796743076773505140,
+        "sha256": "128d672a37d55ea3cbcf6fd5944c3bc7d8cf9d86185b6ebc71a101379801a8c0"
+      },
+      "gen/recomp_0007.o": {
+        "bytes": 14000,
+        "mtime_ns": 1796743079642473662,
+        "sha256": "aeb713a813f3fa5543feb25839f4d589be88f855824b5ab4d11cd35bbace3e74"
+      },
+      "gen/recomp_dispatch.c": {
+        "bytes": 2449,
+        "mtime_ns": 1796743076773652178,
+        "sha256": "d791859c107f43aff7e257c6ffda473639945eba32c15e86c50cff2b7381a226"
+      },
+      "gen/recomp_dispatch.o": {
+        "bytes": 7352,
+        "mtime_ns": 1796743079960971426,
+        "sha256": "51f56cb4aa68219594f54ae7261e5ed2bbc0813145254f04a70e667e08605d1d"
+      },
+      "gen/recomp_funcs.h": {
+        "bytes": 2875,
+        "mtime_ns": 1796743076773573722,
+        "sha256": "ad30f7f383c705c0292bf4fdb91c740e4e7c500218efd6aa2c7f4e373f473184"
+      },
+      "harness.c": {
+        "bytes": 965,
+        "mtime_ns": 1796743064681430219,
+        "sha256": "7c7dca041225e3d34f9cffcee9d76945a73163ec762243153620a45848eb651a"
+      },
+      "harness.o": {
+        "bytes": 3880,
+        "mtime_ns": 1796743080476725331,
+        "sha256": "996857ae4fd317b0572a7374455db48eb75da43fe85599a8fa0f50df935e0bee"
+      },
+      "input.exe": {
+        "bytes": 3072,
+        "mtime_ns": 1796743064681405633,
+        "sha256": "9151f4519a921958ec771506df7bad0afc98cf3c184137423dfa0517c17158aa"
+      },
+      "native-probe": {
+        "bytes": 53664,
+        "mtime_ns": 1796743080504811181,
+        "sha256": "fb2ebc824af47357feff0a8f7423ca185ccbc6f34f0ecb42bad2fe5a74c73e33"
+      }
+    },
+    "scale_edit_before_build": {
+      "Makefile": {
+        "bytes": 454,
+        "mtime_ns": 1796743064681473734,
+        "sha256": "b602b3232631f5cfa832182b10f7a56c0a74ba376a7c202e1f8d1b8dad765a76"
+      },
+      "functions.json": {
+        "bytes": 14314,
+        "mtime_ns": 1796743083941352627,
+        "sha256": "078c56dcfaaab53e17d5e087dbaa0261049e5e8ed08d6ea8652ca2b75f0789df"
+      },
+      "gen/recomp_0000.c": {
+        "bytes": 7393,
+        "mtime_ns": 1796743083942151580,
+        "sha256": "fda2fba4566189bde945500e44485fa1f625d6623b82a9b36feaf9a022807515"
+      },
+      "gen/recomp_0000.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743081000723194,
+        "sha256": "33d4e26e97779105de3f9379b12f55639aef11147c22bcb45165fb9b546a76ad"
+      },
+      "gen/recomp_0001.c": {
+        "bytes": 7394,
+        "mtime_ns": 1796743083942447258,
+        "sha256": "028f8989e058c040f52aa3a4ddca7a6a027ce2dc1b092365ba308e70f86234ba"
+      },
+      "gen/recomp_0001.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743081352970180,
+        "sha256": "279cd2685d3bc4a9d4cae76f1f7bcc851ec257358b541b6335d5594f0bf1fed8"
+      },
+      "gen/recomp_0002.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743083942772861,
+        "sha256": "2eeae8875b25bb4061aaa072393536faf81e0d616255ae9211ce3e53ca8c7272"
+      },
+      "gen/recomp_0002.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743081642165370,
+        "sha256": "5033a9be42c9ab28345114b2aefc2346c023ed9dd89841c5f342b42164f05e4d"
+      },
+      "gen/recomp_0003.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743083943038795,
+        "sha256": "e8a1a0a4c6500e211d01d731722aab6e905b49820c3b5836bab070275f486ca8"
+      },
+      "gen/recomp_0003.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743081929859739,
+        "sha256": "1481d93f96b8f08648f8f23ab8210b19bb59c2fe7211bcb0a593842965ff4ba3"
+      },
+      "gen/recomp_0004.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743083943292360,
+        "sha256": "e281f30106954044c6bf35c3f0ebd191042c17fe19e4831b507272e501f5ad04"
+      },
+      "gen/recomp_0004.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743082197934786,
+        "sha256": "d83b3a4c7f0a91f98592c8317a4ff3b43e40b8c546e59850342eebf431cba29e"
+      },
+      "gen/recomp_0005.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743083943703219,
+        "sha256": "dfe75a60380b5fc1921cd3629d076986e1d2c53fc8805894411bff39528346c9"
+      },
+      "gen/recomp_0005.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743082616716606,
+        "sha256": "50a95888f22b7e7395a78a780dfda2f1ba2bfb2a102c4ca8baef1c76e32c6620"
+      },
+      "gen/recomp_0006.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743083944068600,
+        "sha256": "05c28acfbe6990970d79e09a903ef7c35b3a6c51d5bea004474f37e144c872f7"
+      },
+      "gen/recomp_0006.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743082944715268,
+        "sha256": "c1854c9c5feeed7950990edd35a916ab641f0e779237af1468655c829fbea6fe"
+      },
+      "gen/recomp_0007.c": {
+        "bytes": 7159,
+        "mtime_ns": 1796743083944335145,
+        "sha256": "1f014f41ff0eab26a7b226317d4467698e65cc71436bee6933f0bb54aeb98461"
+      },
+      "gen/recomp_0007.o": {
+        "bytes": 14000,
+        "mtime_ns": 1796743083242430747,
+        "sha256": "aeb713a813f3fa5543feb25839f4d589be88f855824b5ab4d11cd35bbace3e74"
+      },
+      "gen/recomp_dispatch.c": {
+        "bytes": 2449,
+        "mtime_ns": 1796743083944578415,
+        "sha256": "d791859c107f43aff7e257c6ffda473639945eba32c15e86c50cff2b7381a226"
+      },
+      "gen/recomp_dispatch.o": {
+        "bytes": 7352,
+        "mtime_ns": 1796743083520712920,
+        "sha256": "51f56cb4aa68219594f54ae7261e5ed2bbc0813145254f04a70e667e08605d1d"
+      },
+      "gen/recomp_funcs.h": {
+        "bytes": 2875,
+        "mtime_ns": 1796743083944485487,
+        "sha256": "ad30f7f383c705c0292bf4fdb91c740e4e7c500218efd6aa2c7f4e373f473184"
+      },
+      "harness.c": {
+        "bytes": 965,
+        "mtime_ns": 1796743064681430219,
+        "sha256": "7c7dca041225e3d34f9cffcee9d76945a73163ec762243153620a45848eb651a"
+      },
+      "harness.o": {
+        "bytes": 3880,
+        "mtime_ns": 1796743083805996449,
+        "sha256": "996857ae4fd317b0572a7374455db48eb75da43fe85599a8fa0f50df935e0bee"
+      },
+      "input.exe": {
+        "bytes": 3072,
+        "mtime_ns": 1796743083839522634,
+        "sha256": "e61142254d71ab914d6735b9b61f5333fe32a5e4ead5b42964ce3b2172272435"
+      },
+      "native-probe": {
+        "bytes": 53664,
+        "mtime_ns": 1796743083824304398,
+        "sha256": "fb2ebc824af47357feff0a8f7423ca185ccbc6f34f0ecb42bad2fe5a74c73e33"
+      }
+    },
+    "scale_final": {
+      "Makefile": {
+        "bytes": 454,
+        "mtime_ns": 1796743064681473734,
+        "sha256": "b602b3232631f5cfa832182b10f7a56c0a74ba376a7c202e1f8d1b8dad765a76"
+      },
+      "functions.json": {
+        "bytes": 14314,
+        "mtime_ns": 1796743083941352627,
+        "sha256": "078c56dcfaaab53e17d5e087dbaa0261049e5e8ed08d6ea8652ca2b75f0789df"
+      },
+      "gen/recomp_0000.c": {
+        "bytes": 7393,
+        "mtime_ns": 1796743083942151580,
+        "sha256": "fda2fba4566189bde945500e44485fa1f625d6623b82a9b36feaf9a022807515"
+      },
+      "gen/recomp_0000.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743084302728443,
+        "sha256": "33d4e26e97779105de3f9379b12f55639aef11147c22bcb45165fb9b546a76ad"
+      },
+      "gen/recomp_0001.c": {
+        "bytes": 7394,
+        "mtime_ns": 1796743083942447258,
+        "sha256": "028f8989e058c040f52aa3a4ddca7a6a027ce2dc1b092365ba308e70f86234ba"
+      },
+      "gen/recomp_0001.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743084773019907,
+        "sha256": "279cd2685d3bc4a9d4cae76f1f7bcc851ec257358b541b6335d5594f0bf1fed8"
+      },
+      "gen/recomp_0002.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743083942772861,
+        "sha256": "2eeae8875b25bb4061aaa072393536faf81e0d616255ae9211ce3e53ca8c7272"
+      },
+      "gen/recomp_0002.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743085048706694,
+        "sha256": "5033a9be42c9ab28345114b2aefc2346c023ed9dd89841c5f342b42164f05e4d"
+      },
+      "gen/recomp_0003.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743083943038795,
+        "sha256": "e8a1a0a4c6500e211d01d731722aab6e905b49820c3b5836bab070275f486ca8"
+      },
+      "gen/recomp_0003.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743085394048214,
+        "sha256": "1481d93f96b8f08648f8f23ab8210b19bb59c2fe7211bcb0a593842965ff4ba3"
+      },
+      "gen/recomp_0004.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743083943292360,
+        "sha256": "e281f30106954044c6bf35c3f0ebd191042c17fe19e4831b507272e501f5ad04"
+      },
+      "gen/recomp_0004.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743085706036066,
+        "sha256": "d83b3a4c7f0a91f98592c8317a4ff3b43e40b8c546e59850342eebf431cba29e"
+      },
+      "gen/recomp_0005.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743083943703219,
+        "sha256": "dfe75a60380b5fc1921cd3629d076986e1d2c53fc8805894411bff39528346c9"
+      },
+      "gen/recomp_0005.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743086022909741,
+        "sha256": "50a95888f22b7e7395a78a780dfda2f1ba2bfb2a102c4ca8baef1c76e32c6620"
+      },
+      "gen/recomp_0006.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743083944068600,
+        "sha256": "05c28acfbe6990970d79e09a903ef7c35b3a6c51d5bea004474f37e144c872f7"
+      },
+      "gen/recomp_0006.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743086348701416,
+        "sha256": "c1854c9c5feeed7950990edd35a916ab641f0e779237af1468655c829fbea6fe"
+      },
+      "gen/recomp_0007.c": {
+        "bytes": 7159,
+        "mtime_ns": 1796743083944335145,
+        "sha256": "1f014f41ff0eab26a7b226317d4467698e65cc71436bee6933f0bb54aeb98461"
+      },
+      "gen/recomp_0007.o": {
+        "bytes": 14000,
+        "mtime_ns": 1796743086854298382,
+        "sha256": "c067e699e57daeb7798d9500da44246d3c237f23a1605277fb8c339c90a9fd47"
+      },
+      "gen/recomp_dispatch.c": {
+        "bytes": 2449,
+        "mtime_ns": 1796743083944578415,
+        "sha256": "d791859c107f43aff7e257c6ffda473639945eba32c15e86c50cff2b7381a226"
+      },
+      "gen/recomp_dispatch.o": {
+        "bytes": 7352,
+        "mtime_ns": 1796743087181680385,
+        "sha256": "51f56cb4aa68219594f54ae7261e5ed2bbc0813145254f04a70e667e08605d1d"
+      },
+      "gen/recomp_funcs.h": {
+        "bytes": 2875,
+        "mtime_ns": 1796743083944485487,
+        "sha256": "ad30f7f383c705c0292bf4fdb91c740e4e7c500218efd6aa2c7f4e373f473184"
+      },
+      "harness.c": {
+        "bytes": 965,
+        "mtime_ns": 1796743064681430219,
+        "sha256": "7c7dca041225e3d34f9cffcee9d76945a73163ec762243153620a45848eb651a"
+      },
+      "harness.o": {
+        "bytes": 3880,
+        "mtime_ns": 1796743087526521078,
+        "sha256": "996857ae4fd317b0572a7374455db48eb75da43fe85599a8fa0f50df935e0bee"
+      },
+      "input.exe": {
+        "bytes": 3072,
+        "mtime_ns": 1796743083839522634,
+        "sha256": "e61142254d71ab914d6735b9b61f5333fe32a5e4ead5b42964ce3b2172272435"
+      },
+      "native-probe": {
+        "bytes": 53664,
+        "mtime_ns": 1796743087548276818,
+        "sha256": "44e2f6f9e259b8ff04cbae67783bbd9875091f89b5bb89392782570137a08073"
+      }
+    },
+    "scale_identical_before_build": {
+      "Makefile": {
+        "bytes": 454,
+        "mtime_ns": 1796743064681473734,
+        "sha256": "b602b3232631f5cfa832182b10f7a56c0a74ba376a7c202e1f8d1b8dad765a76"
+      },
+      "functions.json": {
+        "bytes": 14314,
+        "mtime_ns": 1796743080653760122,
+        "sha256": "078c56dcfaaab53e17d5e087dbaa0261049e5e8ed08d6ea8652ca2b75f0789df"
+      },
+      "gen/recomp_0000.c": {
+        "bytes": 7393,
+        "mtime_ns": 1796743080654827513,
+        "sha256": "fda2fba4566189bde945500e44485fa1f625d6623b82a9b36feaf9a022807515"
+      },
+      "gen/recomp_0000.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743077103337013,
+        "sha256": "33d4e26e97779105de3f9379b12f55639aef11147c22bcb45165fb9b546a76ad"
+      },
+      "gen/recomp_0001.c": {
+        "bytes": 7394,
+        "mtime_ns": 1796743080655213986,
+        "sha256": "028f8989e058c040f52aa3a4ddca7a6a027ce2dc1b092365ba308e70f86234ba"
+      },
+      "gen/recomp_0001.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743077462361276,
+        "sha256": "279cd2685d3bc4a9d4cae76f1f7bcc851ec257358b541b6335d5594f0bf1fed8"
+      },
+      "gen/recomp_0002.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743080655552607,
+        "sha256": "2eeae8875b25bb4061aaa072393536faf81e0d616255ae9211ce3e53ca8c7272"
+      },
+      "gen/recomp_0002.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743077765234361,
+        "sha256": "5033a9be42c9ab28345114b2aefc2346c023ed9dd89841c5f342b42164f05e4d"
+      },
+      "gen/recomp_0003.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743080655850358,
+        "sha256": "e8a1a0a4c6500e211d01d731722aab6e905b49820c3b5836bab070275f486ca8"
+      },
+      "gen/recomp_0003.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743078224734508,
+        "sha256": "1481d93f96b8f08648f8f23ab8210b19bb59c2fe7211bcb0a593842965ff4ba3"
+      },
+      "gen/recomp_0004.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743080656154759,
+        "sha256": "e281f30106954044c6bf35c3f0ebd191042c17fe19e4831b507272e501f5ad04"
+      },
+      "gen/recomp_0004.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743078686479182,
+        "sha256": "d83b3a4c7f0a91f98592c8317a4ff3b43e40b8c546e59850342eebf431cba29e"
+      },
+      "gen/recomp_0005.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743080656420733,
+        "sha256": "dfe75a60380b5fc1921cd3629d076986e1d2c53fc8805894411bff39528346c9"
+      },
+      "gen/recomp_0005.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743079004863363,
+        "sha256": "50a95888f22b7e7395a78a780dfda2f1ba2bfb2a102c4ca8baef1c76e32c6620"
+      },
+      "gen/recomp_0006.c": {
+        "bytes": 7395,
+        "mtime_ns": 1796743080656789169,
+        "sha256": "05c28acfbe6990970d79e09a903ef7c35b3a6c51d5bea004474f37e144c872f7"
+      },
+      "gen/recomp_0006.o": {
+        "bytes": 14640,
+        "mtime_ns": 1796743079325499114,
+        "sha256": "c1854c9c5feeed7950990edd35a916ab641f0e779237af1468655c829fbea6fe"
+      },
+      "gen/recomp_0007.c": {
+        "bytes": 7159,
+        "mtime_ns": 1796743080657182672,
+        "sha256": "128d672a37d55ea3cbcf6fd5944c3bc7d8cf9d86185b6ebc71a101379801a8c0"
+      },
+      "gen/recomp_0007.o": {
+        "bytes": 14000,
+        "mtime_ns": 1796743079642473662,
+        "sha256": "aeb713a813f3fa5543feb25839f4d589be88f855824b5ab4d11cd35bbace3e74"
+      },
+      "gen/recomp_dispatch.c": {
+        "bytes": 2449,
+        "mtime_ns": 1796743080657451270,
+        "sha256": "d791859c107f43aff7e257c6ffda473639945eba32c15e86c50cff2b7381a226"
+      },
+      "gen/recomp_dispatch.o": {
+        "bytes": 7352,
+        "mtime_ns": 1796743079960971426,
+        "sha256": "51f56cb4aa68219594f54ae7261e5ed2bbc0813145254f04a70e667e08605d1d"
+      },
+      "gen/recomp_funcs.h": {
+        "bytes": 2875,
+        "mtime_ns": 1796743080657367065,
+        "sha256": "ad30f7f383c705c0292bf4fdb91c740e4e7c500218efd6aa2c7f4e373f473184"
+      },
+      "harness.c": {
+        "bytes": 965,
+        "mtime_ns": 1796743064681430219,
+        "sha256": "7c7dca041225e3d34f9cffcee9d76945a73163ec762243153620a45848eb651a"
+      },
+      "harness.o": {
+        "bytes": 3880,
+        "mtime_ns": 1796743080476725331,
+        "sha256": "996857ae4fd317b0572a7374455db48eb75da43fe85599a8fa0f50df935e0bee"
+      },
+      "input.exe": {
+        "bytes": 3072,
+        "mtime_ns": 1796743064681405633,
+        "sha256": "9151f4519a921958ec771506df7bad0afc98cf3c184137423dfa0517c17158aa"
+      },
+      "native-probe": {
+        "bytes": 53664,
+        "mtime_ns": 1796743080504811181,
+        "sha256": "fb2ebc824af47357feff0a8f7423ca185ccbc6f34f0ecb42bad2fe5a74c73e33"
+      }
+    }
+  },
+  "stages": [
+    {
+      "child_maxrss_kib": 44984,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "import importlib.metadata as m,json,platform,subprocess,hashlib,os; print(json.dumps({'packages':{x:m.version(x) for x in ['capstone','pefile','unicorn']},'distribution_metadata_sha256':{x:hashlib.sha256(m.distribution(x).read_text('METADATA').encode()).hexdigest() for x in ['capstone','pefile','unicorn']},'gcc_sha256':hashlib.sha256(open('/usr/bin/gcc','rb').read()).hexdigest(),'python_sha256':hashlib.sha256(open(__import__('sys').executable,'rb').read()).hexdigest(),'logical_cpus':os.cpu_count(),'physical_memory_bytes':os.sysconf('SC_PAGE_SIZE')*os.sysconf('SC_PHYS_PAGES'),'compiler':subprocess.check_output(['/usr/bin/gcc','--version'],text=True),'make':subprocess.check_output(['make','--version'],text=True),'cpu':platform.processor()},indent=2))"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/upstream",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "environment",
+      "log": "environment.log",
+      "log_sha256": "c9431f388307e98bcc9b47ffc267affa5bc7d3e0029414b5c4a2e7ce79c908fa",
+      "status": "observed",
+      "wall_seconds": 0.22237837100010438
+    },
+    {
+      "child_maxrss_kib": 24136,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "tools",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/minimal/input.exe",
+        "--all",
+        "--split",
+        "1",
+        "--output",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/minimal/gen",
+        "--functions-json",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/minimal/functions.json"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E1.translate",
+      "log": "E1.translate.log",
+      "log_sha256": "36dd0527bd86aba4fc5e7de6e831ed66a650be3288f3eb60f75a7c702429422e",
+      "status": "observed",
+      "wall_seconds": 0.16175606500019057
+    },
+    {
+      "child_maxrss_kib": 27168,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/99352da6c123/forge/docs/research/pcrecomp/probe.py",
+        "_api",
+        "synthetic-reference",
+        "/workspace/scratch/99352da6c123/upstream",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E1.reference",
+      "log": "E1.reference.log",
+      "log_sha256": "bb482358d7f29afcc4f64f076d45cab069a561e65b20940bc9dae4122c925ee5",
+      "status": "observed",
+      "wall_seconds": 0.16169165899964355
+    },
+    {
+      "child_maxrss_kib": 86812,
+      "command": [
+        "make",
+        "-j1",
+        "CFLAGS=-std=gnu11 -O0 -fno-strict-aliasing -I/workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32 -Igen"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture/minimal",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 2,
+      "id": "E1.build-original",
+      "log": "E1.build-original.log",
+      "log_sha256": "25bd24b905d1cb1a7be836d45106ab05d547aee5687a3ae9126e38e0b23fd6e4",
+      "status": "observed",
+      "wall_seconds": 0.5444773639997038
+    },
+    {
+      "child_maxrss_kib": 91008,
+      "command": [
+        "make",
+        "-j1"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture/minimal",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E1.build",
+      "log": "E1.build.log",
+      "log_sha256": "6f21e38498d75c856f9ba9ebe2913e289418896cca56487c1bbaa092c8f9492c",
+      "status": "observed",
+      "wall_seconds": 1.7554139939998095
+    },
+    {
+      "child_maxrss_kib": 13440,
+      "command": [
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/minimal/native-probe",
+        "42"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture/minimal",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E1.execute",
+      "log": "E1.execute.log",
+      "log_sha256": "e68d8beedfb711536c8b5c90e34c46a12124618c7da49e7173dfaca2ea4081ac",
+      "status": "observed",
+      "wall_seconds": 0.020842233000166743
+    },
+    {
+      "child_maxrss_kib": 226268,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/lift/difftest.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 1,
+      "id": "E2.original-differential",
+      "log": "E2.original-differential.log",
+      "log_sha256": "9f4d207c32e6b47a233364388a53c184226503801fdf591eaee6ea205de52cf9",
+      "status": "observed",
+      "wall_seconds": 1.935654162999981
+    },
+    {
+      "child_maxrss_kib": 226192,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/lift/difftest.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/workspace/scratch/99352da6c123/comp2-qualified-capture/gcc-with-libm"
+      },
+      "exit_code": 0,
+      "id": "E2.libm-differential",
+      "log": "E2.libm-differential.log",
+      "log_sha256": "edfd4dbc2c20bc531fd03d09dd170bcf23a83fb44a6f0e50423fb8a5bbadea0a",
+      "status": "observed",
+      "wall_seconds": 6.5211239670002215
+    },
+    {
+      "child_maxrss_kib": 98328,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/99352da6c123/forge/docs/research/pcrecomp/probe.py",
+        "_api",
+        "raw-observations",
+        "/workspace/scratch/99352da6c123/upstream",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/workspace/scratch/99352da6c123/comp2-qualified-capture/gcc-with-libm"
+      },
+      "exit_code": 0,
+      "id": "E2.raw-observations",
+      "log": "E2.raw-observations.log",
+      "log_sha256": "09c53f309fcfabbcedbbb3dd68a37756295b5ef85a748e5a7cfa6d7736cd39a7",
+      "status": "observed",
+      "wall_seconds": 0.6069533469999442
+    },
+    {
+      "child_maxrss_kib": 25528,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/99352da6c123/forge/docs/research/pcrecomp/probe.py",
+        "_api",
+        "failure-policies",
+        "/workspace/scratch/99352da6c123/upstream",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E2.failure-policies",
+      "log": "E2.failure-policies.log",
+      "log_sha256": "644fd2d1f79d3215693f7a57f2e7d4d52c880e7ea1375a8f104ddc6a5b11a356",
+      "status": "observed",
+      "wall_seconds": 0.1214728559998548
+    },
+    {
+      "child_maxrss_kib": 13440,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/99352da6c123/forge/docs/research/pcrecomp/probe.py",
+        "_api",
+        "artifact",
+        "/workspace/scratch/99352da6c123/upstream",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E3.artifact",
+      "log": "E3.artifact.log",
+      "log_sha256": "e28836f6161db48ed76ce31eabf8249783ba85cd1f6aaf650442658e8ab11c6b",
+      "status": "observed",
+      "wall_seconds": 0.06163508100007675
+    },
+    {
+      "id": "E3.windows",
+      "reason": "no Windows reference or Windows native SDK/compiler/runtime; no Windows artifact generated",
+      "status": "blocked"
+    },
+    {
+      "id": "E3.arm64-macos",
+      "reason": "no ARM64 execution host or Apple SDK; Linux x86_64 artifact is not cross-ISA evidence",
+      "status": "blocked"
+    },
+    {
+      "child_maxrss_kib": 24212,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/99352da6c123/forge/docs/research/pcrecomp/probe.py",
+        "_api",
+        "patch-targets",
+        "/workspace/scratch/99352da6c123/upstream",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E4.patch-targets",
+      "log": "E4.patch-targets.log",
+      "log_sha256": "725f54b1c40d88024774a3bb315748202797d47e3712c6de1aece7f53a641791",
+      "status": "observed",
+      "wall_seconds": 0.10160715100028028
+    },
+    {
+      "child_maxrss_kib": 24532,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "tools",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale/input.exe",
+        "--all",
+        "--split",
+        "8",
+        "--output",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale/gen",
+        "--functions-json",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale/functions.json"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E5.translate-cold",
+      "log": "E5.translate-cold.log",
+      "log_sha256": "d64ac92c65a9ff8e95a96a537ff390ab821f74bdaea73ee2268f13168c6ebefd",
+      "status": "observed",
+      "wall_seconds": 0.12178443299990249
+    },
+    {
+      "child_maxrss_kib": 91572,
+      "command": [
+        "make",
+        "-j1"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E5.build-cold",
+      "log": "E5.build-cold.log",
+      "log_sha256": "1a928f643e5b93a09e3f436404b0ff7943210a0796a7bf2da0f58ed687c50e8d",
+      "status": "observed",
+      "wall_seconds": 3.7103620570001112
+    },
+    {
+      "child_maxrss_kib": 13568,
+      "command": [
+        "make",
+        "-j1"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E5.build-noop",
+      "log": "E5.build-noop.log",
+      "log_sha256": "68c5f548009ee20966e380682cc0b78f39bea9c8895af0403577a7204fef2e99",
+      "status": "observed",
+      "wall_seconds": 0.022807752000062465
+    },
+    {
+      "child_maxrss_kib": 24532,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "tools",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale/input.exe",
+        "--all",
+        "--split",
+        "8",
+        "--output",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale/gen",
+        "--functions-json",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale/functions.json"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E5.translate-identical",
+      "log": "E5.translate-identical.log",
+      "log_sha256": "d64ac92c65a9ff8e95a96a537ff390ab821f74bdaea73ee2268f13168c6ebefd",
+      "status": "observed",
+      "wall_seconds": 0.1418361000000914
+    },
+    {
+      "child_maxrss_kib": 91564,
+      "command": [
+        "make",
+        "-j1"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E5.build-identical",
+      "log": "E5.build-identical.log",
+      "log_sha256": "1a928f643e5b93a09e3f436404b0ff7943210a0796a7bf2da0f58ed687c50e8d",
+      "status": "observed",
+      "wall_seconds": 3.143032739999853
+    },
+    {
+      "child_maxrss_kib": 24528,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "tools",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale/input.exe",
+        "--all",
+        "--split",
+        "8",
+        "--output",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale/gen",
+        "--functions-json",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale/functions.json"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E5.translate-edit",
+      "log": "E5.translate-edit.log",
+      "log_sha256": "d64ac92c65a9ff8e95a96a537ff390ab821f74bdaea73ee2268f13168c6ebefd",
+      "status": "observed",
+      "wall_seconds": 0.12156104799987588
+    },
+    {
+      "child_maxrss_kib": 91568,
+      "command": [
+        "make",
+        "-j1"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E5.build-edit",
+      "log": "E5.build-edit.log",
+      "log_sha256": "1a928f643e5b93a09e3f436404b0ff7943210a0796a7bf2da0f58ed687c50e8d",
+      "status": "observed",
+      "wall_seconds": 3.603831436999826
+    },
+    {
+      "child_maxrss_kib": 13696,
+      "command": [
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale/native-probe",
+        "105"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture/scale",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E5.execute-edit",
+      "log": "E5.execute-edit.log",
+      "log_sha256": "e36e5de6b3a1b3540467906ba1ce490e766c2543e8e5ad544f97b00aa410f9de",
+      "status": "observed",
+      "wall_seconds": 0.02097858500019356
+    },
+    {
+      "child_maxrss_kib": 101748,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/lift/difftest.py",
+        "--self-check"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E6.function-self-check",
+      "log": "E6.function-self-check.log",
+      "log_sha256": "bf07092c1a93c139ef71048224f621d214b7c41f04700381d2e0b6e28dcc7c14",
+      "status": "observed",
+      "wall_seconds": 1.9977351379998254
+    },
+    {
+      "child_maxrss_kib": 31484,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/99352da6c123/forge/docs/research/pcrecomp/probe.py",
+        "_api",
+        "comparator-controls",
+        "/workspace/scratch/99352da6c123/upstream",
+        "/workspace/scratch/99352da6c123/comp2-qualified-capture"
+      ],
+      "cwd": "/workspace/scratch/99352da6c123/comp2-qualified-capture",
+      "environment": {
+        "PCRECOMP": "/workspace/scratch/99352da6c123/upstream/pcrecomp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": "/workspace/scratch/99352da6c123/probe-deps",
+        "RECOMP_CC": "/usr/bin/gcc"
+      },
+      "exit_code": 0,
+      "id": "E6.comparator-controls",
+      "log": "E6.comparator-controls.log",
+      "log_sha256": "0e1ba0a01fec2336f93720276fecb3f84661b37361c073c8c5441aea3623c8fe",
+      "status": "observed",
+      "wall_seconds": 0.1430642830000579
+    },
+    {
+      "id": "E6.gameplay",
+      "reason": "no original game executables/assets/saves or Windows game execution environment; reported game scenarios not reproduced",
+      "status": "blocked"
+    }
+  ]
+}

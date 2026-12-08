@@ -43,6 +43,7 @@ the user guides above for current support.
 - [Multi-image reference fixture qualification (RTP.4a.0)](research/multi-image-reference-qualification.md)
 - [Rosetta-informed architecture and optimization review](research/rosetta-lessons.md)
 - [Daisy comparative architectural investigation (COMP.1)](research/daisy-comparative-investigation.md)
+- [pcrecomp, static recompilation and PC game preservation (COMP.2)](research/pcrecomp-comparative-investigation.md)
 - [Guest CPU architecture and multi-ISA extensibility (CPU.0)](research/guest-cpu-architecture.md)
 - [Guest instruction semantics, coverage and qualification (CPU.3a)](research/guest-instruction-qualification.md)
 - [Concurrent guest execution and shared-memory research](research/concurrent-guest-execution-research.md)

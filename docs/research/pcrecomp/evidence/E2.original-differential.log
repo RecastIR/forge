@@ -1,0 +1,33 @@
+no compiler could build the test:
+--- /usr/bin/gcc exited 1
+/usr/bin/ld: /tmp/ccYOLr6i.o: in function `sse_cvt_i32':
+/workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32/recomp_types.h:1042:(.text+0xabd): undefined reference to `nearbyint'
+/usr/bin/ld: /workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32/recomp_types.h:1043:(.text+0xad6): undefined reference to `floor'
+/usr/bin/ld: /workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32/recomp_types.h:1044:(.text+0xaef): undefined reference to `ceil'
+/usr/bin/ld: /workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32/recomp_types.h:1045:(.text+0xb08): undefined reference to `trunc'
+/usr/bin/ld: /tmp/ccYOLr6i.o: in function `fp_round_cw':
+/workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32/recomp_types.h:1177:(.text+0xf03): undefined reference to `nearbyint'
+/usr/bin/ld: /workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32/recomp_types.h:1178:(.text+0xf13): undefined reference to `floor'
+/usr/bin/ld: /workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32/recomp_types.h:1179:(.text+0xf23): undefined reference to `ceil'
+/usr/bin/ld: /workspace/scratch/99352da6c123/upstream/pcrecomp/runtime/recomp32/recomp_types.h:1180:(.text+0xf33): undefined reference to `trunc'
+/usr/bin/ld: /tmp/ccYOLr6i.o: in function `case_30':
+/tmp/difftest-fv6igu6z/difftest.c:519:(.text+0x3d77): undefined reference to `sqrt'
+/usr/bin/ld: /tmp/ccYOLr6i.o: in function `case_169':
+/tmp/difftest-fv6igu6z/difftest.c:2505:(.text+0xb2c3): undefined reference to `sin'
+/usr/bin/ld: /tmp/ccYOLr6i.o: in function `case_170':
+/tmp/difftest-fv6igu6z/difftest.c:2522:(.text+0xb491): undefined reference to `sin'
+/usr/bin/ld: /tmp/difftest-fv6igu6z/difftest.c:2522:(.text+0xb4ab): undefined reference to `cos'
+/usr/bin/ld: /tmp/ccYOLr6i.o: in function `case_171':
+/tmp/difftest-fv6igu6z/difftest.c:2536:(.text+0xb633): undefined reference to `sin'
+/usr/bin/ld: /tmp/difftest-fv6igu6z/difftest.c:2536:(.text+0xb64d): undefined reference to `cos'
+/usr/bin/ld: /tmp/ccYOLr6i.o: in function `case_175':
+/tmp/difftest-fv6igu6z/difftest.c:2591:(.text+0xbb30): undefined reference to `sin'
+/usr/bin/ld: /tmp/ccYOLr6i.o: in function `case_236':
+/tmp/difftest-fv6igu6z/difftest.c:3606:(.text+0x11d0d): undefined reference to `sqrtf'
+/usr/bin/ld: /tmp/ccYOLr6i.o: in function `case_248':
+/tmp/difftest-fv6igu6z/difftest.c:3798:(.text+0x12d8c): undefined reference to `sqrtf'
+/usr/bin/ld: /tmp/difftest-fv6igu6z/difftest.c:3798:(.text+0x12d9f): undefined reference to `sqrtf'
+/usr/bin/ld: /tmp/difftest-fv6igu6z/difftest.c:3798:(.text+0x12db2): undefined reference to `sqrtf'
+/usr/bin/ld: /tmp/difftest-fv6igu6z/difftest.c:3798:(.text+0x12dc5): undefined reference to `sqrtf'
+collect2: error: ld returned 1 exit status
+
