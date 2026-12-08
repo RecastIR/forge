@@ -5,8 +5,8 @@
  * end their initial thread in different ways, so they are never routed through the generator's
  * process-exit entry and never join an ordinary reference list.
  *
- * Records are fixed 16-byte rows {u32 tag word, u32 thread, u64 value} written with WriteFile to the
- * standard error handle, which the observer redirects to its record file. Standard output stays
+ * Records are fixed 16-byte rows {u32 tag word, u32 thread, u64 value} written with WriteFile to
+ * the standard error handle, which the observer redirects to its record file. Standard output stays
  * free for msvcrt's stream. Threaded variants receive a per-launch event name prefix as their last
  * command-line token. They order their phases only through events, never through sleeps.
  */
@@ -68,6 +68,7 @@ static DWORD initial_thread_id;
 static void record(DWORD tag, Word value) {
     DWORD stream = RECORD_STREAM();
     DWORD number = sequences[stream]++;
+
     struct {
         DWORD tag;
         DWORD thread;

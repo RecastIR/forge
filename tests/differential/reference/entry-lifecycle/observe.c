@@ -383,8 +383,8 @@ static void close_all(void) {
 
 /* Report PREFIX_ids, PREFIX_count and PREFIX_initial_live for the guest's live threads. */
 static void live_threads(const char *prefix) {
-    Handle snapshot = injected("snapshot") ? INVALID_HANDLE
-                                           : CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+    Handle snapshot =
+        injected("snapshot") ? INVALID_HANDLE : CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
     ThreadEntry entry = {sizeof(ThreadEntry), 0, 0, 0, 0, 0, 0};
     Word count = 0;
     int initial_live = 0;
@@ -551,7 +551,7 @@ static int finish(const char *outcome, int ended) {
     append("\n");
     int confirmed = clean_up(ended);
     close_all();
-    int status = !confirmed       ? STATUS_UNCONFIRMED
+    int status = !confirmed        ? STATUS_UNCONFIRMED
                  : observer_failed ? STATUS_OBSERVER_FAILURE
                                    : STATUS_COMPLETE;
     return publish(status);

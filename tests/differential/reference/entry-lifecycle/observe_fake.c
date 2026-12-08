@@ -9,7 +9,8 @@
  * returns, DIRECTORY/handles.txt reports how many handles it left open.
  *
  * This is not a lifecycle observation: it exercises the observer's own decisions. Native
- * behaviour is established only by the research workflow (docs/research/entry-lifecycle-semantics.md).
+ * behaviour is established only by the research workflow
+ * (docs/research/entry-lifecycle-semantics.md).
  */
 #define OBSERVE_HOST_FAKE 1
 #include "observe.c"
@@ -113,13 +114,9 @@ static void end_process(DWORD status, DWORD initial, DWORD worker) {
     }
 }
 
-unsigned short *GetCommandLineW(void) {
-    return command_line;
-}
+unsigned short *GetCommandLineW(void) { return command_line; }
 
-DWORD SetErrorMode(DWORD mode) {
-    return mode;
-}
+DWORD SetErrorMode(DWORD mode) { return mode; }
 
 Handle CreateFileW(const unsigned short *path, DWORD access, DWORD share, Security *security,
                    DWORD disposition, DWORD flags, Handle tmpl) {
@@ -362,17 +359,11 @@ int Thread32Next(Handle snapshot, ThreadEntry *item) {
     return 1;
 }
 
-Word GetTickCount64(void) {
-    return clock_ms;
-}
+Word GetTickCount64(void) { return clock_ms; }
 
-DWORD GetLastError(void) {
-    return last_error;
-}
+DWORD GetLastError(void) { return last_error; }
 
-void SetLastError(DWORD error) {
-    last_error = error;
-}
+void SetLastError(DWORD error) { last_error = error; }
 
 static void add_argument(size_t *length, const char *text) {
     if (*length) {

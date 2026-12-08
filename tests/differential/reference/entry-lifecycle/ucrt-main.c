@@ -18,6 +18,7 @@ static LONG sequences[3];
 static void record(DWORD tag, unsigned long long value) {
     DWORD stream = GetCurrentThreadId() == initial_thread_id ? 0u : 2u;
     DWORD number = (DWORD)sequences[stream]++;
+
     struct {
         DWORD tag;
         DWORD thread;
