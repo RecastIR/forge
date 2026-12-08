@@ -49,6 +49,25 @@ MOV16mr and MOV64rm. Their supporting selector/proof paths and existing tests
 are recorded in [the support inventory](support-inventory.md). This establishes
 an **admission expectation**, not execution evidence for these new bytes.
 
+The following links the concrete probes to stable category IDs in the
+[machine-readable inventory](support-inventory.json). It is an association for
+review, not a promotion of any enclosing category's qualification status.
+
+| Probe | Principal inventory category IDs | Specific obligation |
+| --- | --- | --- |
+| `cpuq_add8` | `alu-pair` | Byte ADD result and six projected defined flags |
+| `cpuq_alias8`, `cpuq_alias16`, `cpuq_alias32` | `mov-pair` | AH/AX preservation and EAX zero extension in RAX |
+| `cpuq_shift32` | `shift-cl` | Masked dword SHR result and the four declared flag projections |
+| `cpuq_sequence` | `alu-pair`, `mov-pair`, `effective-address`, `conditional-branch` | CMP carry preserved through MOV/LEA and consumed by JB |
+| `cpuq_memory` | `mov-store-register`, `mov-load` | Local-slot readback after overlapping stores; `alu-immediate` adjusts/restores the stack |
+
+Projection and setup helpers additionally use `set-condition`,
+`load-status-flags`, `movzx-register`, `shift-immediate` and the listed MOV/ALU
+categories; every probe uses `return`. Their use supplies evidence for each
+complete sequence's declared result, not independent coverage of every helper
+form, flag or preservation effect. The exact helper instructions remain in
+[the original assembly](pilot.s) and each receipt's encoded bodies.
+
 The Darwin capture must inspect and analyze each exact executable export, require
 one structurally liftable function record, successfully lift with `--signature i64(i64,i64)`, and
 run both emitted variants. A failed analysis, lift, compile or invocation is
@@ -126,6 +145,17 @@ binds the Forge hash to the existing native Dev producer receipt and its source
 revision, records tool hashes, generated IR/object/executable hashes and each stage's
 time. It does not retarget guest x64 instructions into an x64 Forge backend.
 
+The paired-container rule is specific to these probes: their bodies use only
+registers, local stack addresses and one relative branch within a function.
+They do not consume image-relative data, external addresses or relocations whose
+meaning could differ between the containers. Both callers supply the declared
+Win64 argument/stack contract. Future cases involving image addresses would need
+an explicit memory/relocation relation; equal instruction bytes alone would not
+establish equal execution context.
+The EXE serves as a function-lifting container with a linker entry symbol. The
+experiment invokes the selected exports through the harness; whole-application
+startup and executable-admission qualification remain outside this claim.
+
 Unicorn uses the same EXE bytes as Forge, one new VM per input, a bounded stack, known
 initial GPR sentinels, RCX/RDX inputs and RFLAGS=2. Every run must reach the
 sentinel return address with RSP restored and consume at most 100 instructions.
@@ -173,13 +203,73 @@ retains the subsequent 2.078-second prerequisite rejection, with **zero** Window
 observations. Neither attempt ran its ten semantic-comparator controls. Both
 came from [workflow run 47941290391](https://github.com/RecastIR/forge/actions/runs/47941290391).
 The [ledger](captures.json) binds their raw bytes and archive provenance.
+The ordinary Windows integer-reference steps after the research capture were
+skipped in that job. The initial `regression-gate` failed; its remaining Sanitize
+allocation was cancelled when the corrected producer superseded the run. The
+ordinary macOS native and differential stages had passed before the research
+failure. This initial run is not presented as a passing overall regression gate.
 
 The corrected producer links an admitted executable container for Forge and a
 sibling DLL for Windows from the same original object, checks every function's
 byte equality, and records their separate image identities. `pilot.s`, the input
 vectors and expected formulas are unchanged. Production DLL admission remains
-unchanged. A subsequent completed capture, rather than this correction alone,
-is required to establish target execution.
+unchanged. The completed captures below establish the corrected target and
+reference execution; the container correction alone is not that evidence.
+
+### Completed comparison
+
+The selected comparison uses the [Darwin receipt](evidence/darwin-exe.json),
+[Windows receipt](evidence/windows-dll.json) and repeated
+[Linux receipt](evidence/linux-exe-producer.json), all produced at
+`9e6d5b325b09b059ccfb9f59c25bf6e1d9699107`. The two hosted captures are from
+[run 47945791168, attempt 1](https://github.com/RecastIR/forge/actions/runs/47945791168).
+All seven functions passed actual Forge lifting admission. Each configuration
+executed the same 464 input vectors and matched every declared scalar result:
+
+| Configuration | Functions | Scalar observations | Outcome |
+| --- | ---: | ---: | --- |
+| Forge baseline LLVM IR → ARM64 | 7 | 464 | Passed |
+| Forge `verify,default<O2>,verify` → ARM64 | 7 | 464 | Passed |
+| Unicorn 2.1.4 x64 reference | 7 | 464 | Passed |
+| Native Windows x64 reference | 7 | 464 | Passed |
+| Supplementary native Linux x64 reference | 7 | 464 | Passed |
+
+This is **2,320 scalar observations across five configurations**, derived from
+464 vectors, not 2,320 distinct architectural cases. All ten control types were
+rejected independently in each of the three selected capture receipts. The
+earlier Linux success is retained as historical evidence and is not counted
+again; both failed hosted attempts contribute zero observations.
+
+All seven function bodies are byte-identical across the linked EXE, sibling DLL
+and Linux object. The EXE SHA-256 is
+`179ce5696ab4a4f58993b26ffd738b90a7040df596df4ebe90118549756dbef7`;
+the DLL SHA-256 is
+`27a09733331b279b4abf97c1099b5705a78a2e8275ffabd093fe26336be4ac1a`.
+The DLL is also identical to the initial rejected attempt's DLL. Windows binds
+the exact successful Darwin receipt, not just a similarly named image.
+
+| Environment | Recorded identity and scope |
+| --- | --- |
+| Target | macOS 26.7.2 / build 25G332, ARM64 VM, runner image `macos26` version `20261130.0538.1`, three logical CPUs and 7 GiB memory; Xcode 26.6 / 17F113, SDK 26.5 / 25F70; Apple clang 21.0.0 (`clang-2100.1.1.101`), CMake 4.5.1, Python 3.12.10, LLVM 23.1.5; Dev producer |
+| Emulator | Unicorn Python package 2.1.4, core version tuple `[2, 1, 33621247]`, default x86-64 CPU model with no override; per-input fresh VM |
+| Windows | Windows Server 2022, build `10.0.20348`, AMD64 Family 25 Model 1 Stepping 1, Python 3.12.10; native DLL workers |
+| Supplementary Linux | Linux 6.18.64 x86_64, AMD EPYC 9V74 / family 25 model 17 stepping 1 / microcode `0x1000065`; GCC 14.2.0 (Debian 14.2.0-19), GNU binutils 2.44, Python 3.12.16 |
+
+These are bounded result/flag/readback observations. In the retained
+`cpuq_memory.o2.ll`, the public `forge_lifted` wrapper has `memory(none)` and
+computes the readback with masks, a shift and an OR. Thus its O2 result checks the
+observable scalar value after the guest stack operations; it does not establish
+native store occurrence, a write-set or fault preservation. The artifact hash
+is in the Darwin receipt and the file is reproducible from the recorded commands.
+No full instruction category is promoted to qualified by this result.
+
+All 16 jobs in the corrected hosted run completed successfully, including
+`macos-dev`, `macos-sanitize`, `macos-presets`, `quality-linux`, ordinary Windows
+reference stages and `regression-gate`. The pilot itself used the Dev producer;
+the ordinary Sanitize result does not claim separate sanitizer instrumentation
+of the research probe. Temporary capture steps are removed from the final
+workflow; the inactive [step recipe](hosted-capture-steps.yml) preserves replay
+instructions without changing the established gate.
 
 ## Reproduction
 
@@ -210,7 +300,7 @@ use the same committed producer sources. From PowerShell:
 ```powershell
 python -B docs/research/guest-instruction-qualification/pilot.py capture `
   --mode windows-reference --image cpu3a-darwin/pilot.dll `
-  --input-receipt cpu3a-darwin/receipt.json --expected-revision $env:GITHUB_SHA `
+  --input-receipt cpu3a-darwin/receipt.json --expected-revision (git rev-parse HEAD) `
   --output cpu3a-windows
 ```
 
@@ -243,6 +333,11 @@ outcome and producer revision. Hosted entries additionally identify the workflow
 run, attempt, job, artifact and archive digest. The hosted producer's actual PR
 merge checkout is retained in this research branch's ancestry; it is distinct
 from both the PR head that triggered the run and the audited main revision.
+The corrected merge includes the concurrent MEM.2a.3 update described in the
+[applicability addendum](main-update-applicability.md); the initial failures retain
+their earlier source bindings. Raw Windows JSON receipts retain their CRLF bytes.
+The local data attributes disable newline conversion and recognize CRLF while
+retaining ordinary trailing-space, blank-EOF and space-before-tab checks.
 Fetch the research history if a recorded commit is absent locally:
 
 ```sh
@@ -254,6 +349,7 @@ python3 -B docs/research/guest-instruction-qualification/validate_sources.py
 
 The evidence reader checks exact receipt bytes and source identities, reruns the
 ten controls for each completed capture, keeps every backend outcome separate,
+validates the selected three-capture cohort and derives its observation total,
 and cross-binds Windows to the exact Darwin receipt, sibling DLL and identical
 Forge input bodies. It also reports
 whether the Linux and PE function bytes are identical. A failed capture retains
@@ -300,5 +396,92 @@ larger compilation measurement. A failure is reproduced first with its recorded
 input pair and bytes; remove inputs or instructions only while preserving the
 same admission prerequisites and mismatching observation. No automated sequence
 reducer is implemented.
+
+### Measured capture costs
+
+The following are elapsed times from the selected receipts, rounded to
+milliseconds. Native execution rows sum the seven recorded subprocess command
+times, including process startup and stream capture; Unicorn sums its seven
+in-process probe timers. They are not instruction latency measurements.
+
+| Stage | Observed duration |
+| --- | ---: |
+| Darwin: assemble object and link both PE containers | 0.149 s |
+| Darwin: seven Forge lifts | 0.193 s |
+| Darwin: IR verification and O2 | 0.238 s |
+| Darwin: shared host harness compilation | 1.526 s |
+| Darwin: baseline code generation + linking | 0.567 s |
+| Darwin: O2 code generation + linking | 0.506 s |
+| Darwin: baseline native execution, 464 vectors | 0.028 s |
+| Darwin: O2 native execution, 464 vectors | 0.029 s |
+| Darwin: Unicorn reference, 464 vectors | 0.114 s |
+| Darwin: complete capture | 8.804 s |
+| Windows: seven native workers, 464 vectors | 0.656 s |
+| Windows: complete capture | 4.875 s |
+| Linux: native execution, 464 vectors | 0.014 s |
+| Linux: complete supplementary capture | 1.213 s |
+
+The three complete captures sum to 14.891 seconds on separate hosts. This is
+not an end-to-end CI wall time: it excludes runner queues, provisioning, the
+ordinary Forge build and cross-job artifact transfer. Darwin's total includes
+tool/SDK discovery, hashing, comparison and controls in addition to the listed
+phases; the SDK query alone took 2.166 seconds. These single measurements have no
+variance estimate. They support trying small batches inside existing producers,
+not a throughput projection for all admitted forms or a new CI budget.
+
+| Retained material | Bytes and retention |
+| --- | --- |
+| Three selected raw receipts | 286,937 bytes, versioned with exact streams and hashes |
+| All six raw receipts, including earlier success and failures | 469,980 bytes, versioned |
+| Selected Darwin generated artifacts before receipt | 616,459 bytes in 48 files; all downloaded content hashes verified against the receipt |
+| Selected Darwin capture including receipt | 757,589 uncompressed bytes; hosted ZIP 102,538 bytes |
+| Selected Windows archive | One 70,756-byte receipt; hosted ZIP 7,096 bytes; DLL reused from Darwin |
+| Selected Linux generated artifacts before receipt | 123,924 bytes; identities and replay commands retained |
+
+Hosted archives had seven-day retention at capture. Their ZIP digests and sizes
+were verified against GitHub artifact metadata before extracting the receipts.
+Versioned receipts retain results and reproducible artifact identities after
+archive expiration; the binary archives are not a permanent storage guarantee.
+
+## Repository verification
+
+Local checks were repeated at corrected merge revision
+`9e6d5b325b09b059ccfb9f59c25bf6e1d9699107` while the final report/evidence files
+were being assembled. Production source files were clean. The final PR records
+hosted checks separately at its exact head; historical capture success is not a
+substitute for that gate.
+
+| Check | Actual result |
+| --- | --- |
+| `python3 -B docs/research/test_evidence_revisions.py` | 21 passed, zero skipped, after fetching the recorded PR #46/#48 histories |
+| `python3 -B tests/differential/test_manifests.py` | 6 passed |
+| `python3 -B tests/differential/test_coverage.py` | 38 passed, including expected rejection controls |
+| `python3 -B tests/differential/test_differential.py` | 50 passed; one case-insensitive-filesystem test skipped on the local case-sensitive volume |
+| `inventory.py` | 39 source identities and 49 bounded categories verified; all whole-category qualification remains unknown |
+| `validate_sources.py` | 107 revision/path identities, source-link bounds, relative artifacts and all 12 proposed decision IDs verified |
+| Optional pinned upstream cache validation | All 7 cached LLVM/Unicorn files match their recorded content identities; four primary-document metadata records checked |
+| `validate_evidence.py` | Retained outcomes, exact receipts, source bindings and completed-capture controls checked; failed attempts remain failed |
+| Local `make format-check` | Unavailable: `cmake` is not installed in this Linux workspace |
+| Local `make lint` | Unavailable: the lint preset and required LLVM toolchain are not provisioned |
+| `git diff --check` | Passed; a deliberate ordinary trailing-space mutation in a Windows receipt was still rejected with its CRLF-aware data attributes |
+
+The full-history evidence tests additionally need their historical research
+objects, which need not be reachable from a squash-merged main checkout:
+
+```sh
+git fetch origin refs/pull/46/head:refs/remotes/origin/rtp2a refs/pull/48/head:refs/remotes/origin/prefixed-nop
+```
+
+Upstream cache validation is optional and offline. With the exact source files
+retrieved for this investigation available locally, use:
+
+```sh
+python3 -B docs/research/guest-instruction-qualification/validate_sources.py \
+  --llvm-cache path/to/llvm-document-cache \
+  --unicorn-cache path/to/unicorn-source-responses.json
+```
+
+The validator checks supplied bytes; it does not fetch dependencies or claim a
+new upstream download. Missing caches are not replaced with a different version.
 
 [intel-sdm]: https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html

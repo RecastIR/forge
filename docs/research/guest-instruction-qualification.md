@@ -63,6 +63,25 @@ they are not relabelled as observations of this initial revision.
 [F-LLVM-CONFIG] [F-CI-HOST] [F-REQUIREMENTS] [P-LLVM-LANGREF]
 [P-INTEL1] [P-INTEL2A] [P-INTEL2B]
 
+### Concurrent main update during capture
+
+While the pilot was running, main advanced to
+`b2a44e51a89b0093dcbe1584e7ca401eb0993846` through MEM.2a.3 PR #59. The corrected
+hosted producer is the actual merge checkout
+`9e6d5b325b09b059ccfb9f59c25bf6e1d9699107`, combining that main revision with
+research producer `b17363016f15c44d153c60cf4c5225f21f1675ee`.
+The [applicability addendum](guest-instruction-qualification/main-update-applicability.md)
+records the separate source inspection. All 39 instruction-support source
+identities remain unchanged; runtime page-state changes are not relabelled as
+observations of the original baseline.
+
+The source inventory retains its original 82 Forge identities at `34ce8ca` and
+adds 25 separately pinned identities for the main-update diff. CPU.0/COMP.1's
+inherited baselines, the 49-category inventory and historical EXEC evidence are
+not advanced. Each new receipt identifies its own actual producer and production
+tree objects. Source applicability and the scope of the narrow leaf pilot remain
+distinct from qualification of changed managed-memory behavior.
+
 Current execution restrictions matter to qualification: initialized concrete
 inputs and permitted opaque-preservation operations; admitted Win64 leaf or
 managed entry; validated recovered control flow; protected guest returns and
@@ -209,6 +228,11 @@ when the claim needs those facts. Similarly, packing flag bits into RAX is a
 useful narrow sequence observation but not full-state certification; the packing
 instructions and their preservation rules are part of the case. [F-MEM]
 [F-EXEC2] [F-MEMORY]
+
+The later [MEM.2a.3 applicability review](guest-instruction-qualification/main-update-applicability.md)
+provides a concrete example: logical backing realization can be published before
+the machine store occurs. Observe that metadata and the changed bytes separately;
+one cannot serve as proof of the other.
 
 Future FP/SIMD work must declare lane widths, upper-lane behavior, NaN payload and
 sign rules, rounding mode, exception/status/control bits, denormal handling, x87
@@ -467,6 +491,29 @@ bytes and records both image identities. This changes the specimen container,
 not production support. The [attempt record](guest-instruction-qualification/README.md#attempt-record)
 retains the failure and distinguishes it from subsequent execution evidence.
 
+The corrected comparison completed at producer
+`9e6d5b325b09b059ccfb9f59c25bf6e1d9699107`: **seven functions, 464 vectors and
+2,320 scalar observations across five configurations**, with no mismatch in the
+declared projections. The [completed comparison](guest-instruction-qualification/README.md#completed-comparison)
+binds the actual tools, hosts, EXE/DLL byte relation and raw receipts.
+
+| Configuration | Observations | Result |
+| --- | ---: | --- |
+| Forge baseline LLVM IR → ARM64 | 464 | Passed |
+| Forge O2 LLVM IR → ARM64 | 464 | Passed |
+| Unicorn 2.1.4 x64 | 464 | Passed |
+| Native Windows x64 | 464 | Passed |
+| Supplementary native Linux x64 | 464 | Passed |
+
+Each selected capture rejected all ten comparator/provenance control types.
+The earlier Linux capture is retained separately; initial failed hosted attempts
+contribute zero observations. The corrected hosted run also passed its ordinary
+regression gate. These results qualify only the named projections, exact bytes,
+inputs and environments. They do not promote any of the 49 whole categories to
+qualified status. In particular, O2 eliminates the pilot's private stack memory
+operations into a scalar result: the memory claim is readback equivalence, not
+an observed native write-set or preserved fault boundary.
+
 The experiment records reference execution, translation, baseline/O2 native
 compilation and execution, total capture duration and retained evidence size
 where the stage runs. Unavailable stages have no fabricated timing or passing
@@ -474,6 +521,16 @@ result. Costs describe this small corpus on its recorded host, excluding ordinar
 CI provisioning unless stated. They do not predict a whole-ISA campaign or large
 application compilation; BUILD consumes stage measurements with their workload,
 toolchain and caching conditions intact.
+
+The [measured stages](guest-instruction-qualification/README.md#measured-capture-costs)
+include 0.193 seconds for seven lifts, 0.238 seconds for verification/O2,
+0.567/0.506 seconds for baseline/O2 code generation and linking, and
+0.028/0.029 seconds for their native runs. Complete Darwin, Windows and Linux
+captures took 8.804, 4.875 and 1.213 seconds respectively. Their sum is not CI
+wall time and excludes provisioning and the ordinary Forge build. The three
+selected raw receipts occupy 286,937 bytes; all six retained receipts occupy
+469,980 bytes. These single measurements justify evaluating small batches in
+existing producers; larger campaigns still require workload-specific budgets.
 
 The implemented sensitivity controls corrupt arithmetic, defined flags, register
 preservation and the observed memory projection; change the fixed flag-observation
@@ -591,7 +648,7 @@ can proceed by consumer without waiting for every CPU research track to finish.
 | Order / task | Scope and acceptance | Dependencies and exclusions |
 | --- | --- | --- |
 | **CPU.3b — Form-to-case association** | Add the smallest reviewable association for the currently changed forms and pilot categories; validate unique IDs, explicit restrictions, required observations and missing configuration rows; keep unknown remainder visible | CPU-QD acceptance; reuse existing manifests/evidence, no universal case schema or retrospective full-set certification |
-| **CPU.3c — Reference reset and observation gaps** | Qualify deterministic Unicorn initial-state/memory reset and declared observations; add preservation/flag fields only for selected current claims, with corruption/completion controls | Existing `differential` retained; preserve its O2 coverage and add baseline comparison explicitly. No broad full-state ABI |
+| **CPU.3c — Reference reset and observation gaps** | Qualify deterministic Unicorn reset and selected preservation/flag observations; separate validated input provenance from target success so an independent reference can observe a failing target case; retain corruption/completion controls | Existing `differential` retained; preserve its O2 coverage and add baseline comparison explicitly. No broad full-state ABI |
 | **CPU.3d — Sequence and LLVM regression slice** | Add short alias/flag/spill/call sequences and required native baseline/O2 comparisons; retain a replay bundle for any real defect | Depends on the particular form/observer, not all of CPU.2; do not repair unrelated production defects inside evidence refactoring |
 | **CPU.3e — Fault/event consumers** | Qualify accepted MEM-Q11 crossing scalar loads and MEM.3 pending-event retry cases when their implementation is proposed: exact width, bytes, alignment, fault order/attribution, partial effects, no overread/replay and fresh authority | CPU.4/MEM and applicable CPU.2/EXEC contract. Stores/RMW/atomics retain their restrictions; no new ordering/resumption policy |
 | **CPU.3f — Measured larger campaigns** | Add a bounded deterministic valid-input generator and opt-in random tier; measure setup/translation/native execution/storage, cap resources, retain seeds and failure inputs | Reliable replay/definedness and a demonstrated coverage need; no general reducer or second ISA until justified |

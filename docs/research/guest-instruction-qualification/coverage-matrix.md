@@ -298,6 +298,14 @@ PY
 | FP/SIMD/system state | No qualification established by this bounded scalar audit | Future dedicated state, definedness, reference and observation work |
 
 The table identifies available mechanisms, not present universal coverage.
+
+The later [CPU.3a pilot](README.md#completed-comparison) adds scoped observations
+for seven original sequences at its separately recorded producer. Its control
+that corrupts a projected defined flag bit was rejected in each completed
+capture. This fills that narrow comparison-sensitivity example; the complete
+per-form/width/input-class flag map, broader state observation and general
+definedness-mask application controls remain outstanding. It does not rewrite
+the baseline test architecture audited above.
 Its gaps cannot be filled by inferring unobserved effects from a matching RAX.
 [F-NATIVE] [F-INTEGER-FIXTURES] [F-PROCESS] [F-EXEC-RESEARCH]
 

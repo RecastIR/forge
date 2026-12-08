@@ -591,6 +591,188 @@
           "lines": 117
         }
       ]
+    },
+    {
+      "repository": "RecastIR/forge",
+      "revision": "b2a44e51a89b0093dcbe1584e7ca401eb0993846",
+      "scope": "Separate post-start main-update applicability inspection of MEM.2a.3 PR59; original82-source audit at34ce8ca and inherited comparative baselines remain unchanged.",
+      "files": [
+        {
+          "path": "cmake/analysis-owners.json",
+          "git_blob": "f99d70537f2bbc4d16e4d72da7fff5fa2a1cd6ec",
+          "sha256": "f0546a7257fbcbbc01743190bc0305372956d42aa314254df5e9852d45929ec4",
+          "bytes": 12495,
+          "lines": 317
+        },
+        {
+          "path": "docs/design-guide.md",
+          "git_blob": "2de50e82c0f2327d47eb4d80add1f859b1611aa1",
+          "sha256": "27d1ad63c6e869bce4ff78b7b532a0f9084b8ee2f3f51b3767780ecc5de2b8e2",
+          "bytes": 23049,
+          "lines": 141
+        },
+        {
+          "path": "docs/guest-memory-architecture.md",
+          "git_blob": "8a8f1f0d3f5b2ee065b88f9103787fa1cab71bb7",
+          "sha256": "e3479ef905d9ccf2d6ce700c1145fd0890449af0a847727a5f617cc48665b839",
+          "bytes": 287989,
+          "lines": 1754
+        },
+        {
+          "path": "docs/runtime-architecture.md",
+          "git_blob": "c57a0d24c4dcd0496ec753c90a1b8be5e86ed375",
+          "sha256": "6c58b36519582b60aa03ce3a7c3c1622ce459814860ca9b3cefb584073a12a1f",
+          "bytes": 156581,
+          "lines": 669
+        },
+        {
+          "path": "runtime/README.md",
+          "git_blob": "4b8ed734056fa039a758656d383c1b0761fc32fa",
+          "sha256": "cfdb3b3ea0e28bcae4fe56f57a9608b3d24d903cbcf0392f3fd36a3fd09d93b3",
+          "bytes": 10760,
+          "lines": 88
+        },
+        {
+          "path": "runtime/src/compat/crt/crt_parameters.cpp",
+          "git_blob": "21900de344adeb04dc24429ee71097c2d8402620",
+          "sha256": "6fec9a061532af65afde8c0dc0776c969aeb41d76e4748786b874f97f21ebeff",
+          "bytes": 8794,
+          "lines": 269
+        },
+        {
+          "path": "runtime/src/compat/win32/startup_info.cpp",
+          "git_blob": "23530136144fbcf27280e53e46e81c4815bf489c",
+          "sha256": "83858e0825b6c8e3345b4510296f83c5d2d5a8bf26d2119e20dccdb9dc77034a",
+          "bytes": 10088,
+          "lines": 244
+        },
+        {
+          "path": "runtime/src/compat/win32/virtual_protect.cpp",
+          "git_blob": "e1efa6cd39cce05b2c95651016d41374d66eb1ed",
+          "sha256": "49c01eeb776488e9a778c483811de7c3599512e2f7754d64fd872c52ab6a0dd8",
+          "bytes": 7453,
+          "lines": 166
+        },
+        {
+          "path": "runtime/src/compat/win32/virtual_query.cpp",
+          "git_blob": "75aed4b49ccc56f27fc4cf3330be7f99c0e9e527",
+          "sha256": "2a28d5a08547940cb0f27e6de9975c4bf68d724629c6b34a225b3d90aab232d6",
+          "bytes": 7108,
+          "lines": 162
+        },
+        {
+          "path": "runtime/src/core/address_space.cpp",
+          "git_blob": "2dbdba80b43c017c95364a7375416dd7757e46c8",
+          "sha256": "6ff6176a6f79c0ac6be5afaae2a1febd56d914d11bc4a3645be44761598fbe20",
+          "bytes": 40784,
+          "lines": 1034
+        },
+        {
+          "path": "runtime/src/core/address_space.h",
+          "git_blob": "6cb246362e62b711929bdf1d70a1a85cd87b5c42",
+          "sha256": "2c35848dece84f0bf4bc97561b807825e2252dd49d6e28ffa9be958405dd6958",
+          "bytes": 21644,
+          "lines": 426
+        },
+        {
+          "path": "runtime/src/core/guest_memory.cpp",
+          "git_blob": "b0deb84482cc589c6c41f21849231224e1e807e9",
+          "sha256": "ab4c5221a0f78d404d215460fb28d14d55f124a2b9f9843d461f4d3a2c3d8904",
+          "bytes": 22390,
+          "lines": 544
+        },
+        {
+          "path": "runtime/src/core/image_query.cpp",
+          "git_blob": "4885d0ef0631a9a713ccd2ab630f4d3aee884b05",
+          "sha256": "c44f7285b82d58bc2297e76ff7f41a8260f4cdd9f93038366533939f7fb3355d",
+          "bytes": 14613,
+          "lines": 392
+        },
+        {
+          "path": "runtime/src/core/page_protection.cpp",
+          "git_blob": "4485a24b068b0c5c4a0f93b1870a62d19f9a5a7d",
+          "sha256": "d13f260d5e3e8ace5d982b0614d9bed563df079d4b8ae33c3522081e18605264",
+          "bytes": 11247,
+          "lines": 272
+        },
+        {
+          "path": "runtime/src/core/page_protection.h",
+          "git_blob": "aabfac8d2af23d67a59cb18e6aaee85ab898cefc",
+          "sha256": "deaefedf8d6d47526ad165a26e641d7a5157eaa7a392adc37f6f8b74074d119a",
+          "bytes": 6844,
+          "lines": 121
+        },
+        {
+          "path": "runtime/src/core/process.cpp",
+          "git_blob": "5174eba88af5495c4a2ec6f2064e0552a6954114",
+          "sha256": "b8b311ef1855da6a1b2badc7f823c8b52d40a6f59e849f6847c041a3dafe08f1",
+          "bytes": 18967,
+          "lines": 464
+        },
+        {
+          "path": "runtime/src/core/process_image.h",
+          "git_blob": "3dfc5540e32c5c33f4862db48ffbe527524bf7a8",
+          "sha256": "98e967047fce70d0510739d75da45ac5f175587e59004868602dcc326e8f0f05",
+          "bytes": 1993,
+          "lines": 57
+        },
+        {
+          "path": "tests/CMakeLists.txt",
+          "git_blob": "6be96597d12c5e12183e223a96e28b156e7de90a",
+          "sha256": "e73ac7325d18da1a6440dc1c15f403ce657c201c46a93b43fdeefb9fce477043",
+          "bytes": 33471,
+          "lines": 574
+        },
+        {
+          "path": "tests/support/address_space_test_access.h",
+          "git_blob": "9d40753d11d84da4ee494b6c7ad45d1ff1d97ae2",
+          "sha256": "36414691dc4823edf245052f95241d1477594dcfe6b8b84b2c5c0b29b6a0af7b",
+          "bytes": 914,
+          "lines": 24
+        },
+        {
+          "path": "tests/unit/runtime.cpp",
+          "git_blob": "e700a9da2591c453ba74bb509bc76e511f34b361",
+          "sha256": "046543ef46e2ee51ccb5bf3a03266d4d69c1ef5b986d66cb0d33b1665aa22010",
+          "bytes": 8075,
+          "lines": 236
+        },
+        {
+          "path": "tests/unit/runtime_address_space.cpp",
+          "git_blob": "10b3f09238af703ec1800f8026a5b8e9490bef09",
+          "sha256": "d0b1469e92d13e9839b699db05f834ffa16e2ae77dd2454508f4e2ed0c4dac2e",
+          "bytes": 77987,
+          "lines": 1614
+        },
+        {
+          "path": "tests/unit/runtime_memory_query.cpp",
+          "git_blob": "1065dc3cd371145da7bd3959c3b9d05ecd14c7d4",
+          "sha256": "47e3848dd6247adf4060045874247c04c4a127c449db8bc811b633c7cb8db2ee",
+          "bytes": 30063,
+          "lines": 594
+        },
+        {
+          "path": "tests/unit/runtime_page_protection.cpp",
+          "git_blob": "d21456b71ebb3fb62db40f02e556f0e579a865ae",
+          "sha256": "6d54266dc61543882de12db7472af4f576251a8cb34474feacc58c2cd49cb882",
+          "bytes": 19633,
+          "lines": 375
+        },
+        {
+          "path": "tests/unit/runtime_page_state.cpp",
+          "git_blob": "5d05ddd8d465adc2b251ddf5a7a5037a6a4f1578",
+          "sha256": "0bd50fbe1d20fa409ad054ece23ff7276a487dae94d04720d320b3631cc385c0",
+          "bytes": 39912,
+          "lines": 829
+        },
+        {
+          "path": "tests/unit/runtime_process_admission.cpp",
+          "git_blob": "18a7f012de2de69153cc90c66d4b8af4e106fc36",
+          "sha256": "da8f88eed61da9439a60f7edc8a7159dbad205718ae75a8346c89816361266e4",
+          "bytes": 70033,
+          "lines": 1448
+        }
+      ]
     }
   ],
   "upstream": [

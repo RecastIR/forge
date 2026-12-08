@@ -33,7 +33,11 @@
         "artifact_id": 16116232338,
         "artifact_sha256": "fb46d1501dddd9a303245ef87f4ca42ed7f65cce4d348dc2a33744a5f1c8eb21",
         "pr_head_sha": "00e0f7c5ab922405c6aa533a58b0ac733831e81f",
-        "merge_sha": "e8113be1976e1c7d8cfe1f3f7441ebb516381307"
+        "merge_sha": "e8113be1976e1c7d8cfe1f3f7441ebb516381307",
+        "job_conclusion": "failure",
+        "run_conclusion": "cancelled",
+        "regression_gate": "failure",
+        "sanitize": "cancelled"
       },
       "classification": "test-container admission refusal"
     },
@@ -51,9 +55,73 @@
         "artifact_id": 16115784040,
         "artifact_sha256": "d6c85bd6b2bf153acbae81a95415f11a5d602044c43550b58fd05b66c4cbe358",
         "pr_head_sha": "00e0f7c5ab922405c6aa533a58b0ac733831e81f",
-        "merge_sha": "e8113be1976e1c7d8cfe1f3f7441ebb516381307"
+        "merge_sha": "e8113be1976e1c7d8cfe1f3f7441ebb516381307",
+        "job_conclusion": "failure",
+        "run_conclusion": "cancelled",
+        "regression_gate": "failure",
+        "sanitize": "cancelled"
       },
-      "classification": "reference prerequisite refusal; no Windows instruction execution"
+      "classification": "reference prerequisite refusal; no Windows instruction execution",
+      "ordinary_reference_stage": "Skipped after the research prerequisite failed in the initial attempt; no ordinary Windows integer-reference success is claimed for that job."
+    },
+    {
+      "id": "linux-exe-producer",
+      "path": "evidence/linux-exe-producer.json",
+      "sha256": "b6c3abcbb74a2dce4e4ad6815d9b2cca15f54d0774071fb6fe783b8792818b29",
+      "mode": "linux-reference",
+      "status": "completed",
+      "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+      "environment_note": "Supplementary hardware reference repeated at the actual corrected hosted merge revision, including concurrent main MEM.2a.3; same seven bodies, input vectors and formulas."
+    },
+    {
+      "id": "darwin-exe",
+      "path": "evidence/darwin-exe.json",
+      "sha256": "393b5b0eed8135426eed429d43b360cc03ecab85a444c44d1f9ea263188e79f3",
+      "mode": "darwin",
+      "status": "completed",
+      "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+      "workflow": {
+        "run_id": 47945791168,
+        "attempt": 1,
+        "job_id": 147072485746,
+        "artifact_id": 16118366672,
+        "artifact_sha256": "981f07abdeae821e2edb0f753d227fe9ceeda241442f6f9481a94db5be6ab220",
+        "pr_head_sha": "b17363016f15c44d153c60cf4c5225f21f1675ee",
+        "merge_sha": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+        "job_conclusion": "success",
+        "run_conclusion": "success",
+        "regression_gate": "success",
+        "sanitize": "success"
+      },
+      "classification": "admitted EXE function probes; separate baseline, O2 and Unicorn observations"
+    },
+    {
+      "id": "windows-dll",
+      "path": "evidence/windows-dll.json",
+      "sha256": "0218b9c979e2ea345765a9d63bd4851e135692d8eae5334ff9aeb135db482eed",
+      "mode": "windows-reference",
+      "status": "completed",
+      "source_revision": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+      "workflow": {
+        "run_id": 47945791168,
+        "attempt": 1,
+        "job_id": 147086745075,
+        "artifact_id": 16118261890,
+        "artifact_sha256": "d6c80b5ed5a9c5a8b864df9dc1927cf38d25058b12a8ba859667a0c7942ba560",
+        "pr_head_sha": "b17363016f15c44d153c60cf4c5225f21f1675ee",
+        "merge_sha": "9e6d5b325b09b059ccfb9f59c25bf6e1d9699107",
+        "job_conclusion": "success",
+        "run_conclusion": "success",
+        "regression_gate": "success",
+        "sanitize": "success"
+      },
+      "classification": "native Windows x64 reference; same instruction bodies as the separately hashed Forge EXE"
     }
-  ]
+  ],
+  "selected_comparison_captures": [
+    "linux-exe-producer",
+    "darwin-exe",
+    "windows-dll"
+  ],
+  "selection_note": "The corrected comparison uses one capture per environment at the same producer 9e6d5b3. The earlier Linux success and both hosted failures remain historical records and are not added to its 2,320-observation count."
 }

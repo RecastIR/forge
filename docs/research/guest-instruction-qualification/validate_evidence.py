@@ -199,7 +199,31 @@ def validate(ledger_path):
                 different = [name for name in FUNCTIONS if linux["code"][name]["hex"] != darwin["code"][name]["hex"]]
                 linux_bytes.append({"linux": left["id"], "darwin": right["id"], "different_probes": different,
                                     "status": "different" if different else "identical"})
+
+    selected = ledger.get("selected_comparison_captures")
+    require(isinstance(selected, list) and len(selected) == 3 and
+            all(isinstance(name, str) for name in selected) and len(set(selected)) == 3,
+            "selected comparison must name three distinct captures")
+    require(all(name in captures and captures[name][0]["status"] == "completed" for name in selected),
+            "selected comparison contains a missing or failed capture")
+    cohort = [captures[name][1] for name in selected]
+    require({receipt["mode"] for receipt in cohort} == set(BACKENDS),
+            "selected comparison must contain one completed capture per environment")
+    require(all(all(receipt[key] == cohort[0][key] for key in
+                    ("source_revision", "catalog_sha256", "source_files", "production_source_objects"))
+                for receipt in cohort), "selected comparison inputs or producers differ")
+    require(all(all(receipt["code"][name]["hex"] == cohort[0]["code"][name]["hex"]
+                    for name in FUNCTIONS) for receipt in cohort),
+            "selected comparison instruction bodies differ")
+    selected_backends = {backend: row for report in reports if report["id"] in selected
+                         for backend, row in report["backends"].items()}
+    require(all(row["status"] == "completed" for row in selected_backends.values()),
+            "selected comparison contains unavailable execution")
+    selection = {"captures": selected, "source_revision": cohort[0]["source_revision"],
+                 "backends": selected_backends,
+                 "scalar_observations": sum(row["observations"] for row in selected_backends.values())}
     return {"captures": reports, "windows_bindings": bindings, "linux_byte_comparisons": linux_bytes,
+            "selected_comparison": selection,
             "scope": "Receipt integrity and declared observations only; source equality is not semantic requalification."}
 
 
