@@ -1,0 +1,61 @@
+{
+  "command": "historical",
+  "captures": [
+    {
+      "name": "model-release",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "rejected_controls": 23,
+      "accepted_variations": 0
+    },
+    {
+      "name": "model-sanitize",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "rejected_controls": 24,
+      "accepted_variations": 0
+    },
+    {
+      "name": "windows-closure-predicate-failed",
+      "status": "failed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "failure_stage": "semantic-validation"
+    },
+    {
+      "name": "darwin-release",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "rejected_controls": 25,
+      "accepted_variations": 2
+    },
+    {
+      "name": "darwin-sanitize",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "rejected_controls": 26,
+      "accepted_variations": 2
+    },
+    {
+      "name": "windows-release",
+      "status": "passed",
+      "revision": "a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6",
+      "rejected_controls": 39,
+      "accepted_variations": 3
+    },
+    {
+      "name": "model-local-release",
+      "status": "passed",
+      "revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+      "rejected_controls": 23,
+      "accepted_variations": 0
+    },
+    {
+      "name": "model-local-sanitize",
+      "status": "passed",
+      "revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+      "rejected_controls": 24,
+      "accepted_variations": 0
+    }
+  ],
+  "scope": "Offline integrity and scenario semantics; not independent execution authentication"
+}

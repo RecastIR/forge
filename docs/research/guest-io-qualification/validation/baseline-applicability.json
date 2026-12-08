@@ -1,0 +1,82 @@
+{
+  "command": "applicability",
+  "captures": [
+    {
+      "name": "model-release",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "applicability": {
+        "observation": "model-release",
+        "recorded_revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "status": "unchanged"
+      }
+    },
+    {
+      "name": "model-sanitize",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "applicability": {
+        "observation": "model-sanitize",
+        "recorded_revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "status": "unchanged"
+      }
+    },
+    {
+      "name": "windows-closure-predicate-failed",
+      "status": "failed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "failure_stage": "semantic-validation"
+    },
+    {
+      "name": "darwin-release",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "applicability": {
+        "observation": "darwin-release",
+        "recorded_revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "status": "unchanged"
+      }
+    },
+    {
+      "name": "darwin-sanitize",
+      "status": "passed",
+      "revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+      "applicability": {
+        "observation": "darwin-sanitize",
+        "recorded_revision": "cd499a625a7c893a57c5d2d51e3e5991765d8aba",
+        "status": "unchanged"
+      }
+    },
+    {
+      "name": "windows-release",
+      "status": "passed",
+      "revision": "a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6",
+      "applicability": {
+        "observation": "windows-release",
+        "recorded_revision": "a7b8dd72aa5e9e0f787724b67ce576fcf2bd82f6",
+        "status": "unchanged"
+      }
+    },
+    {
+      "name": "model-local-release",
+      "status": "passed",
+      "revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+      "applicability": {
+        "observation": "model-local-release",
+        "recorded_revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+        "status": "unchanged"
+      }
+    },
+    {
+      "name": "model-local-sanitize",
+      "status": "passed",
+      "revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+      "applicability": {
+        "observation": "model-local-sanitize",
+        "recorded_revision": "24d45a344e4a854b9370bf47aac42720afa3ce8e",
+        "status": "unchanged"
+      }
+    }
+  ],
+  "scope": "Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation."
+}
