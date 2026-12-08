@@ -58,7 +58,7 @@ if(BUILD_TESTING OR CMAKE_EXPORT_COMPILE_COMMANDS)
   configure_forge_cxx(runtime_process_admission)
 
   add_executable(runtime_memory_qualification unit/runtime_memory_qualification.cpp
-    unit/runtime_memory_replay.cpp unit/runtime_memory_traces.cpp
+    unit/runtime_memory_replay.cpp unit/runtime_memory_traces.cpp unit/runtime_service_state.cpp
     support/allocation_injection.cpp support/memory_model.cpp support/memory_trace.cpp)
   target_link_libraries(runtime_memory_qualification PRIVATE forge_runtime)
   configure_forge_cxx(runtime_memory_qualification)
