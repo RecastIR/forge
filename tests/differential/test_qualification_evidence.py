@@ -88,7 +88,7 @@ class QualificationEvidenceTests(unittest.TestCase):
         self.assertEqual(metadata["mode"], "structural-only")
         self.assertEqual(metadata["pilot"]["status"], "not-run")
         self.assertFalse(metadata["incomplete"])
-        self.assertEqual(len(cases), 14)
+        self.assertEqual(len(cases), 20)
         for case in cases.values():
             self.assertTrue(case["observations"])
             self.assertTrue(case["limitations"])
@@ -152,7 +152,7 @@ class QualificationEvidenceTests(unittest.TestCase):
             structural, _ = evidence.load_catalog()
             cases, metadata = evidence.load_cases()
         historical.assert_not_called()
-        self.assertEqual(len(structural), 14)
+        self.assertEqual(len(structural), 20)
         self.assertTrue(metadata["incomplete"])
         self.assertIn("requires Python 3.10 or newer", metadata["pilot"]["reason"])
         self.assertTrue(all(row["status"] == "unavailable"
@@ -346,6 +346,24 @@ class HostedOrdinaryAssociationTests(unittest.TestCase):
         self.assertEqual(len(audit["categories"]), 49)
         self.assertTrue(all(row["qualification_status"] == "unknown" for row in audit["categories"]))
 
+    def test_complete_sequence_evidence_preserves_unresolved_instruction_and_pilot_claims(self):
+        import qualification
+
+        cases, _ = self.project(synthetic_hosted_result())
+        report = qualification.evaluate(qualification.read_json(qualification.ASSOCIATIONS), cases,
+                                        evidence.CONFIGURATIONS, qualification.read_json(qualification.BASELINE))
+        sequences = [row for row in report["forms"]
+                     if row["id"].startswith("x86-64.sequence.differential-sequence-")]
+        self.assertEqual(len(sequences), 6)
+        self.assertTrue(all(row["kind"] == "sequence" and row["status"] == "qualified" for row in sequences))
+        for form in report["forms"]:
+            if form["kind"] == "instruction" or form["id"] in {
+                    "x86-64.sequence.cmp-mov-lea-jb.leaf", "x86-64.observation.stack-overlap-readback.leaf"}:
+                self.assertNotEqual(form["status"], "qualified", form["id"])
+                if form["admission"]["status"] != "unsupported":
+                    self.assertTrue(any(row["classification"] in {"unresolved", "deferred"}
+                                        for row in form["obligations"]), form["id"])
+
     def test_failed_owner_imports_no_success_and_preserves_exact_failure(self):
         report = synthetic_hosted_result()
         report["gate"] = "failed"
@@ -484,8 +502,9 @@ class HostedOrdinaryAssociationTests(unittest.TestCase):
             self.assertEqual(saved["mode"], "hosted-ordinary")
             self.assertEqual(saved["evidence"]["pilot"]["status"], "not-run")
             qualified = [row for row in saved["forms"] if row["status"] == "qualified"]
-            self.assertEqual(len(qualified), 7)
-            self.assertTrue(all(row["kind"] == "observation" for row in qualified))
+            self.assertEqual(len(qualified), 13)
+            self.assertEqual(sum(row["kind"] == "observation" for row in qualified), 7)
+            self.assertEqual(sum(row["kind"] == "sequence" for row in qualified), 6)
             self.assertEqual(json.loads((root / "differential/coverage/coverage.json").read_bytes())["gate"], "passed")
 
     def test_bridge_failure_fails_requested_check_and_retains_owner_report(self):
@@ -1127,6 +1146,12 @@ class IndependentContractAcceptanceTests(unittest.TestCase):
             "x86-64.observation.differential-observe-mov-ax",
             "x86-64.observation.differential-observe-mov-eax",
             "x86-64.observation.differential-observe-shr-dword",
+            "x86-64.sequence.differential-sequence-alias",
+            "x86-64.sequence.differential-sequence-carry-borrow",
+            "x86-64.sequence.differential-sequence-flag-preserve",
+            "x86-64.sequence.differential-sequence-shift",
+            "x86-64.sequence.differential-sequence-join",
+            "x86-64.sequence.differential-sequence-stack",
         ])
         steps = re.findall(r"^      - .*?(?=^      - |^  \S|\Z)", workflow, re.MULTILINE | re.DOTALL)
 

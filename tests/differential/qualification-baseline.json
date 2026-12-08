@@ -3,47 +3,47 @@
   "required_forms": [
     {
       "id": "x86-64.add.r8-r8.low-byte.leaf",
-      "contract_sha256": "a57be6d8c67896954eda19f61215b2513c67eca7e3ee5ea31f68cf17e180edce"
+      "contract_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4"
     },
     {
       "id": "x86-64.mov.ah-dl.leaf",
-      "contract_sha256": "3f356729094ed3f955ef7bc2b5f2c7ce43dcac7ceb7e5f8a997ea426fece75f4"
+      "contract_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be"
     },
     {
       "id": "x86-64.mov.ax-dx.leaf",
-      "contract_sha256": "a54debd39e8c5879cde745f551d25963e90d3331e42ce16a2b046721c65cdd60"
+      "contract_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a"
     },
     {
       "id": "x86-64.mov.eax-edx.leaf",
-      "contract_sha256": "20f63b8246524b461a4b9d4ec453e12c5bef20662714cd8e6c379e29321565f0"
+      "contract_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3"
     },
     {
       "id": "x86-64.observation.differential-flag-add",
-      "contract_sha256": "b41d9346673caa5faee7ca0260340b4e8dcd79e0ff67214e8bcf86ff692734b7"
+      "contract_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80"
     },
     {
       "id": "x86-64.observation.differential-observe-add-byte",
-      "contract_sha256": "e71f35da5a3208b366b7147be8c62dece01db47a072141c39693fcb6ab303980"
+      "contract_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ah",
-      "contract_sha256": "4a85275fa1d4abece9df59f3df0a806578eb2e1555325d90bafb40f5bca3bd36"
+      "contract_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-ax",
-      "contract_sha256": "1da01b80980f24223c8866162e5dcdd5fae6309740d8c2697f5f9e642bf41013"
+      "contract_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979"
     },
     {
       "id": "x86-64.observation.differential-observe-mov-eax",
-      "contract_sha256": "fd0501daccc421c714a10997aaa132cc24b57c45fa1cfdf91c4e9343f3606ccb"
+      "contract_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2"
     },
     {
       "id": "x86-64.observation.differential-observe-shr-dword",
-      "contract_sha256": "03664dfcffc5de6bb9c1dd504c98e585009ec05bd6e17500d8de011996677899"
+      "contract_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169"
     },
     {
       "id": "x86-64.observation.differential-shift-dword",
-      "contract_sha256": "5a6d7732cc18c99b3cd4f928ac721302d3478a11a04336634e68a94bff3b8ae9"
+      "contract_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b"
     },
     {
       "id": "x86-64.observation.stack-overlap-readback.leaf",
@@ -54,12 +54,36 @@
       "contract_sha256": "4e129fe8c75f427cd03274c21d415ee8137032126a77c2a6d776b66578c6a855"
     },
     {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "contract_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "contract_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "contract_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "contract_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "contract_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703"
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "contract_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5"
+    },
+    {
       "id": "x86-64.shr.m32-cl.unsupported",
       "contract_sha256": "98578df1bd108bcaedc06eb9d93b966889d6e8d6f6804f52248150d3364b74f6"
     },
     {
       "id": "x86-64.shr.r32-cl.leaf",
-      "contract_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d"
+      "contract_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6"
     }
   ],
   "changes": [
@@ -422,6 +446,114 @@
       "from_sha256": "9ec4623a1e95fae65d74247d98c4846665d77120ec3d10d9d153c921c185cad9",
       "to_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
       "reason": "CPU.3c.1 merged review transition from CPU.3c c972ba3dcb74f35a3fcce82c573ff9d62c903637: preserve all CPU.3c instruction/observation claims, applicable obligations and required configurations while binding the merged reviewed observer successors. Main accepted observer history is unchanged; conflicting CPU.3c v2 identities remain at their immutable recorded source revision. This transition is not evidence of instruction correctness and cannot promote an enclosing form without applicable complete evidence."
+    },
+    {
+      "id": "x86-64.add.r8-r8.low-byte.leaf",
+      "from_sha256": "a57be6d8c67896954eda19f61215b2513c67eca7e3ee5ea31f68cf17e180edce",
+      "to_sha256": "a6da927035f7b13e6a984543243befe43a6c59242504a04f1f4c7f8ad89578a4",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.mov.ah-dl.leaf",
+      "from_sha256": "3f356729094ed3f955ef7bc2b5f2c7ce43dcac7ceb7e5f8a997ea426fece75f4",
+      "to_sha256": "b10b6dc3b52d898c142f4bab4fb1e13c50185a095387fef5c263269cd49b11be",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.mov.ax-dx.leaf",
+      "from_sha256": "a54debd39e8c5879cde745f551d25963e90d3331e42ce16a2b046721c65cdd60",
+      "to_sha256": "19167e8fd1673ce8aa734e17877af9378afb6c2608641ab8dec802079623868a",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.mov.eax-edx.leaf",
+      "from_sha256": "20f63b8246524b461a4b9d4ec453e12c5bef20662714cd8e6c379e29321565f0",
+      "to_sha256": "de8cc4df211ea5607765690f985540fdfe922f24951f4edfc47b73fcd553adb3",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-flag-add",
+      "from_sha256": "b41d9346673caa5faee7ca0260340b4e8dcd79e0ff67214e8bcf86ff692734b7",
+      "to_sha256": "aa58d9a07d0cb2481be3c706ad311f84ba90cd99d0225c9b8e3b6c3f9e032d80",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-add-byte",
+      "from_sha256": "e71f35da5a3208b366b7147be8c62dece01db47a072141c39693fcb6ab303980",
+      "to_sha256": "1bb92b75e5e0ecea35a24567946d41baaba714f42ad9ed8cb5c0d4de76f449bf",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ah",
+      "from_sha256": "4a85275fa1d4abece9df59f3df0a806578eb2e1555325d90bafb40f5bca3bd36",
+      "to_sha256": "a16f010275eb137a9a49b2602f04aac04559c3655be30e00956ba8386c81ac05",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-ax",
+      "from_sha256": "1da01b80980f24223c8866162e5dcdd5fae6309740d8c2697f5f9e642bf41013",
+      "to_sha256": "b4af34b451ffa591c2e90cfc0b44053d38a70afed8f27164f3bdbd86b5bee979",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-mov-eax",
+      "from_sha256": "fd0501daccc421c714a10997aaa132cc24b57c45fa1cfdf91c4e9343f3606ccb",
+      "to_sha256": "1247ee113af0aedf45a4ebc3eeb8de5b58b40cfa0ed62758e6ac1c3ef7659ca2",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-observe-shr-dword",
+      "from_sha256": "03664dfcffc5de6bb9c1dd504c98e585009ec05bd6e17500d8de011996677899",
+      "to_sha256": "10ccc8d8bde8bf7dc54f76fc5984e6fb0595af63b165fbc12479bf4837c8b169",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.observation.differential-shift-dword",
+      "from_sha256": "5a6d7732cc18c99b3cd4f928ac721302d3478a11a04336634e68a94bff3b8ae9",
+      "to_sha256": "f935b6c136989676c4f7aed9eebe294c9ca48e4d8768c1c011e2706d3452420b",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-alias",
+      "from_sha256": null,
+      "to_sha256": "8e64eec5834dc7a4c1acfef32b91135f82dc1591e6ef49f671db6679514a5590",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-carry-borrow",
+      "from_sha256": null,
+      "to_sha256": "f95fafb12ef8ccf011369556e52c400d79e1af0e63380e9786bbb142dae8b060",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-flag-preserve",
+      "from_sha256": null,
+      "to_sha256": "f24a3be412fc18a3fb686f42a55705413396192be7ed25f4a4c325f170623a3f",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-join",
+      "from_sha256": null,
+      "to_sha256": "70a57f2a81f643b6b08ecf88b9b192a9223e9bea32ade07b68a093679982c88c",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-shift",
+      "from_sha256": null,
+      "to_sha256": "11a5500e8a4ce2d6391ec40b5d4ab0b925ccbc4b8debf981b8c977b9d2b27703",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.sequence.differential-sequence-stack",
+      "from_sha256": null,
+      "to_sha256": "db22a1dfe1efc72f11448a2ff6ba6409af874df5c0d9dda4c7e5767d9521c8f5",
+      "reason": "CPU.3d adds a bounded kind:sequence claim with four composed observations, six mandatory Debug/Release baseline/O2/Wine cells per obligation and explicit finite-specimen limitations; no participating instruction claim is promoted."
+    },
+    {
+      "id": "x86-64.shr.r32-cl.leaf",
+      "from_sha256": "e99295eff2a75f95843154561b9daab34bc891ee87ecea30beee86f111741d3d",
+      "to_sha256": "596922b9d89bbf01c789f21234250c6c273043f2a0f97f9eeae8764cc0734cf6",
+      "reason": "CPU.3d rebinds existing ordinary associations to explicitly reassessed successor contracts after shared fixture/shape/test integration; all previous obligations, scope, required configurations and unresolved effects are preserved."
     }
   ],
   "observation_contracts": [
@@ -453,6 +585,12 @@
       "id": "ordinary.arithmetic.flag_add.v5",
       "case": "differential/arithmetic/flag_add",
       "contract_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.flag_add.v6",
+      "case": "differential/arithmetic/flag_add",
+      "contract_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
       "active": true
     },
     {
@@ -465,6 +603,12 @@
       "id": "ordinary.arithmetic.observe_add_byte.v2",
       "case": "differential/arithmetic/observe_add_byte",
       "contract_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_add_byte.v3",
+      "case": "differential/arithmetic/observe_add_byte",
+      "contract_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
       "active": true
     },
     {
@@ -477,6 +621,12 @@
       "id": "ordinary.arithmetic.observe_mov_ah.v2",
       "case": "differential/arithmetic/observe_mov_ah",
       "contract_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "case": "differential/arithmetic/observe_mov_ah",
+      "contract_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
       "active": true
     },
     {
@@ -489,6 +639,12 @@
       "id": "ordinary.arithmetic.observe_mov_ax.v2",
       "case": "differential/arithmetic/observe_mov_ax",
       "contract_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "case": "differential/arithmetic/observe_mov_ax",
+      "contract_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
       "active": true
     },
     {
@@ -501,6 +657,12 @@
       "id": "ordinary.arithmetic.observe_mov_eax.v2",
       "case": "differential/arithmetic/observe_mov_eax",
       "contract_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "case": "differential/arithmetic/observe_mov_eax",
+      "contract_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
       "active": true
     },
     {
@@ -513,6 +675,48 @@
       "id": "ordinary.arithmetic.observe_shr_dword.v2",
       "case": "differential/arithmetic/observe_shr_dword",
       "contract_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "case": "differential/arithmetic/observe_shr_dword",
+      "contract_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_alias.v1",
+      "case": "differential/arithmetic/sequence_alias",
+      "contract_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "contract_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "contract_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_join.v1",
+      "case": "differential/arithmetic/sequence_join",
+      "contract_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_shift.v1",
+      "case": "differential/arithmetic/sequence_shift",
+      "contract_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "active": true
+    },
+    {
+      "id": "ordinary.arithmetic.sequence_stack.v1",
+      "case": "differential/arithmetic/sequence_stack",
+      "contract_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
       "active": true
     },
     {
@@ -543,6 +747,12 @@
       "id": "ordinary.arithmetic.shift_dword.v5",
       "case": "differential/arithmetic/shift_dword",
       "contract_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
+      "active": false
+    },
+    {
+      "id": "ordinary.arithmetic.shift_dword.v6",
+      "case": "differential/arithmetic/shift_dword",
+      "contract_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
       "active": true
     }
   ],
@@ -778,6 +988,110 @@
       "to_id": "ordinary.arithmetic.shift_dword.v5",
       "to_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
       "reason": "CPU.3c.1 main integration with 7cfd438fa77baa7feff14261b03a206b8738ffe5: retain the previous immutable contract and bind the merged shared owner files tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Main CI.4/CI.4a reference failure publication and process-exit guards, concurrent BUILD/COMP build configuration, and CPU.3c fixture routing and test registration are all retained. Exact observation scope, input vectors, comparison policy and required configurations remain unchanged; fresh applicable execution is required. CPU.3c independently used ordinary.arithmetic.shift_dword.v2 with SHA256 4d3d58f3a68aece9286db95cbbe57db31e492bcf4f3265be5abafa58f6e5dd89 at c972ba3dcb74f35a3fcce82c573ff9d62c903637; that original definition and its receipts remain historical at the recorded source revision and are not replaced by main's differently hashed v2. This successor follows main v4 without relabeling either historical object."
+    },
+    {
+      "case": "differential/arithmetic/flag_add",
+      "from_id": "ordinary.arithmetic.flag_add.v5",
+      "from_sha256": "84eeceb0ed470e6c82f7e1e7397e5ea8edbc56298fb4c65ed84aa606debeefd4",
+      "to_id": "ordinary.arithmetic.flag_add.v6",
+      "to_sha256": "105bd75ef3adee8b98bfedcc0eb035cb7a31fc971fb746890627063e5c5109c0",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
+    },
+    {
+      "case": "differential/arithmetic/observe_add_byte",
+      "from_id": "ordinary.arithmetic.observe_add_byte.v2",
+      "from_sha256": "cd69280f14caf4f020635f79e0581164caa20fc072646481e0475509ae4039ae",
+      "to_id": "ordinary.arithmetic.observe_add_byte.v3",
+      "to_sha256": "102f35be7b46a12e2958f96431b28853f239f5aa0a19032a1d64e609a1105827",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ah",
+      "from_id": "ordinary.arithmetic.observe_mov_ah.v2",
+      "from_sha256": "4d9ac48e40bcb3344945855527ec2a1b477031de4f4ab932ec93162e9857d9e2",
+      "to_id": "ordinary.arithmetic.observe_mov_ah.v3",
+      "to_sha256": "cd99ca924b654f9dc8e44cd7edc3c64ad9dda01346c1abea9f8d326ab718013c",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_ax",
+      "from_id": "ordinary.arithmetic.observe_mov_ax.v2",
+      "from_sha256": "ccc672ca2ca79387f1df9b83e6a8894a20f1c6a533d844b6dc56a149f5df87a2",
+      "to_id": "ordinary.arithmetic.observe_mov_ax.v3",
+      "to_sha256": "2f6c6ef039461e7f0417fd7d0bb592b4b7bee26376e83d47c999116786662ad9",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
+    },
+    {
+      "case": "differential/arithmetic/observe_mov_eax",
+      "from_id": "ordinary.arithmetic.observe_mov_eax.v2",
+      "from_sha256": "1aa15261a31cc3b9f6ba57ade3c596d933610ed3102aec61d2048a0c2d41e5e9",
+      "to_id": "ordinary.arithmetic.observe_mov_eax.v3",
+      "to_sha256": "64a08d13e00268eec04e618297ff78a7402c6a31684e83dc3d5578e316183f5a",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
+    },
+    {
+      "case": "differential/arithmetic/observe_shr_dword",
+      "from_id": "ordinary.arithmetic.observe_shr_dword.v2",
+      "from_sha256": "709fbbf52dd05f34b813ba3ae4cefd6004f10b657ff502b52587cf9480b1b2ba",
+      "to_id": "ordinary.arithmetic.observe_shr_dword.v3",
+      "to_sha256": "199adf1c8e6bd5bd005fea317b41ecc7f5800ecdd15dd51f719cdeda18da6f11",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
+    },
+    {
+      "case": "differential/arithmetic/shift_dword",
+      "from_id": "ordinary.arithmetic.shift_dword.v5",
+      "from_sha256": "619cf79d24c736a0b9332d01c987fa9e5871ac3aad1f51aa3ea1cb8aa134b001",
+      "to_id": "ordinary.arithmetic.shift_dword.v6",
+      "to_sha256": "ab7818fedc33db0a6166a741255781a5af31e1c286a1a2ccb78ea10eb0cd03ef",
+      "reason": "CPU.3d explicit reassessment of shared ordinary owners after adding sequence fixture/shape/test integration: tests/CMakeLists.txt, tests/differential/build.py, tests/differential/fixtures/CMakeLists.txt. Existing case inputs, observations, configuration requirements, comparison policy and unresolved effects are unchanged. Fresh execution is still required; this is a maintainer review request."
+    },
+    {
+      "case": "differential/arithmetic/sequence_alias",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_alias.v1",
+      "to_sha256": "16998446506e30181f25b5d281ef2a544e2a7650078a4fe527e8f751bb0c2fd4",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_carry_borrow",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_carry_borrow.v1",
+      "to_sha256": "868021fed9643951199709370549b86b776ad02596badf32f2b9713c120b0809",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_flag_preserve",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_flag_preserve.v1",
+      "to_sha256": "862ff941a8ec237768d9a6378304495ff86fbe5e8fb36d9261da4d3c47f4e945",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_shift",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_shift.v1",
+      "to_sha256": "84f0ff34d988d2d5f7573d2283f8387c4b2aa58e99558cdd295a2c332718756e",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_join",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_join.v1",
+      "to_sha256": "0ffc7ad3f2bdb1d3eabb331d0e172245c805557df3161117f4028994872e027f",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
+    },
+    {
+      "case": "differential/arithmetic/sequence_stack",
+      "from_id": null,
+      "from_sha256": null,
+      "to_id": "ordinary.arithmetic.sequence_stack.v1",
+      "to_sha256": "33571f5deecfb0d414b22a40ef01cd4d48ccaa6267a81d6bba000092b2ceea3b",
+      "reason": "CPU.3d initial adoption of a bounded sequence observer with explicit finite input and four-projection dependencies. Exact source/case/manifest identities are a maintainer review request; they do not assert execution or instruction certification."
     }
   ]
 }
