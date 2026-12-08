@@ -1,6 +1,160 @@
 {
   "positive_controls": [
     {
+      "producer_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
+      "platform": "linux",
+      "profile": "linux-portability",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
+      "platform": "linux",
+      "profile": "linux-portability",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
+      "platform": "linux",
+      "profile": "linux-portability-sanitize",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
+      "platform": "linux",
+      "profile": "linux-portability-sanitize",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
+      "platform": "model",
+      "profile": "normal",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
+      "platform": "model",
+      "profile": "normal",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
+      "platform": "windows",
+      "profile": "windows-ntfs",
+      "recorded_outcome": "failed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
+      "platform": "windows",
+      "profile": "windows-ntfs",
+      "recorded_outcome": "failed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
+      "platform": "model",
+      "profile": "normal",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
+      "platform": "linux",
+      "profile": "linux-portability",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
+      "platform": "linux",
+      "profile": "linux-portability-sanitize",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
+      "platform": "windows",
+      "profile": "windows-ntfs",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "96260ece63fec881e421ecd0d17955d5cbf90c08",
+      "platform": "darwin",
+      "profile": "darwin-apfs-default",
+      "recorded_outcome": "failed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "96260ece63fec881e421ecd0d17955d5cbf90c08",
+      "platform": "darwin",
+      "profile": "darwin-apfs-sanitize",
+      "recorded_outcome": "failed",
+      "contract": "fs-capture-before-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+      "platform": "model",
+      "profile": "normal",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-with-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+      "platform": "linux",
+      "profile": "linux-portability",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-with-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+      "platform": "linux",
+      "profile": "linux-portability-sanitize",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-with-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+      "platform": "windows",
+      "profile": "windows-ntfs",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-with-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+      "platform": "darwin",
+      "profile": "darwin-apfs-default",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-with-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+      "platform": "darwin",
+      "profile": "darwin-apfs-sanitize",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-with-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "5cddc7fdd21fb25b0730420e57e9074e05f58c53",
+      "platform": "darwin",
+      "profile": "darwin-apfs-default",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-with-explicit-darwin-sdk"
+    },
+    {
+      "producer_revision": "5cddc7fdd21fb25b0730420e57e9074e05f58c53",
+      "platform": "darwin",
+      "profile": "darwin-apfs-sanitize",
+      "recorded_outcome": "passed",
+      "contract": "fs-capture-with-explicit-darwin-sdk"
+    },
+    {
       "producer_revision": "5cddc7fdd21fb25b0730420e57e9074e05f58c53",
       "platform": "darwin",
       "profile": "darwin-apfs-case-sensitive",
@@ -8,161 +162,638 @@
       "contract": "fs-capture-with-explicit-darwin-sdk"
     },
     {
-      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
-      "platform": "darwin",
-      "profile": "darwin-apfs-default",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-with-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "5cddc7fdd21fb25b0730420e57e9074e05f58c53",
-      "platform": "darwin",
-      "profile": "darwin-apfs-default",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-with-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "96260ece63fec881e421ecd0d17955d5cbf90c08",
-      "platform": "darwin",
-      "profile": "darwin-apfs-default",
-      "recorded_outcome": "failed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
-      "platform": "darwin",
-      "profile": "darwin-apfs-sanitize",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-with-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "5cddc7fdd21fb25b0730420e57e9074e05f58c53",
-      "platform": "darwin",
-      "profile": "darwin-apfs-sanitize",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-with-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "96260ece63fec881e421ecd0d17955d5cbf90c08",
-      "platform": "darwin",
-      "profile": "darwin-apfs-sanitize",
-      "recorded_outcome": "failed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
-      "platform": "linux",
-      "profile": "linux-portability",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-with-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
-      "platform": "linux",
-      "profile": "linux-portability",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
-      "platform": "linux",
-      "profile": "linux-portability",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
-      "platform": "linux",
-      "profile": "linux-portability",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
-      "platform": "linux",
-      "profile": "linux-portability-sanitize",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-with-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
-      "platform": "linux",
-      "profile": "linux-portability-sanitize",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
-      "platform": "linux",
-      "profile": "linux-portability-sanitize",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
-      "platform": "linux",
-      "profile": "linux-portability-sanitize",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
+      "producer_revision": "edf15423810f906d481ff1f681840d4a9e53dcb4",
       "platform": "model",
-      "profile": "normal",
+      "profile": "lifecycle-causality-v2",
       "recorded_outcome": "passed",
       "contract": "fs-capture-with-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
-      "platform": "model",
-      "profile": "normal",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
-      "platform": "model",
-      "profile": "normal",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
-      "platform": "model",
-      "profile": "normal",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "1462b8028bf65d3974fb23c1f60a63d743751041",
-      "platform": "windows",
-      "profile": "windows-ntfs",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-with-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "5aa4cbd3546a60032271209c25585af1420dddf7",
-      "platform": "windows",
-      "profile": "windows-ntfs",
-      "recorded_outcome": "failed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "f729bf035ecdcbdc2a8374544f63cb8853682658",
-      "platform": "windows",
-      "profile": "windows-ntfs",
-      "recorded_outcome": "passed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
-    },
-    {
-      "producer_revision": "f925607bf2532e6e5f93f9b584d8ace5a4b98682",
-      "platform": "windows",
-      "profile": "windows-ntfs",
-      "recorded_outcome": "failed",
-      "contract": "fs-capture-before-explicit-darwin-sdk"
     }
   ],
   "negative_controls": [
+    {
+      "id": "FS-N17",
+      "control": "extra-source/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N17",
+      "control": "incompatible-option/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N18",
+      "control": "reordered-stages/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N18",
+      "control": "repeated-stage/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N19",
+      "control": "unrelated-raw/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-platform/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-validator/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N21",
+      "control": "disconnected-compiler/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
+    },
+    {
+      "id": "FS-N21",
+      "control": "unrelated-compiler-version-output/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: Linux GCC probe header differs from fixture compiler identity"
+    },
+    {
+      "id": "FS-N22",
+      "control": "wrong-timeout/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/timeout-policy",
+      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
+    },
+    {
+      "id": "FS-N22",
+      "control": "false-success-after-timeout/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/command-outcome",
+      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-scope/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/instrumentation-scope",
+      "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-host/linux/f729bf0/False",
+      "rejection_layer": "producer-contract/host-profile",
+      "reason": "producer-contract/host-profile: native claim differs from executing host"
+    },
+    {
+      "id": "FS-N16",
+      "control": "recovery-override/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N17",
+      "control": "extra-source/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N17",
+      "control": "incompatible-option/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N18",
+      "control": "reordered-stages/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N18",
+      "control": "repeated-stage/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N19",
+      "control": "unrelated-raw/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-platform/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-validator/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N21",
+      "control": "disconnected-compiler/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
+    },
+    {
+      "id": "FS-N21",
+      "control": "unrelated-compiler-version-output/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: Linux GCC probe header differs from fixture compiler identity"
+    },
+    {
+      "id": "FS-N22",
+      "control": "wrong-timeout/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/timeout-policy",
+      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
+    },
+    {
+      "id": "FS-N22",
+      "control": "false-success-after-timeout/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/command-outcome",
+      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-scope/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/instrumentation-scope",
+      "reason": "producer-contract/instrumentation-scope: sanitizer scope changed"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-host/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/host-profile",
+      "reason": "producer-contract/host-profile: native claim differs from executing host"
+    },
+    {
+      "id": "FS-N23",
+      "control": "runtime-recovery-override/linux/f729bf0/True",
+      "rejection_layer": "producer-contract/sanitizer-environment",
+      "reason": "producer-contract/sanitizer-environment: retained profile requires UBSan halt_on_error=1"
+    },
+    {
+      "id": "FS-N17",
+      "control": "extra-source/model/f729bf0/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N17",
+      "control": "incompatible-option/model/f729bf0/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N18",
+      "control": "reordered-stages/model/f729bf0/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N18",
+      "control": "repeated-stage/model/f729bf0/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N19",
+      "control": "unrelated-raw/model/f729bf0/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-platform/model/f729bf0/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-validator/model/f729bf0/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N21",
+      "control": "disconnected-compiler/model/f729bf0/False",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
+    },
+    {
+      "id": "FS-N21",
+      "control": "unrelated-compiler-version-output/model/f729bf0/False",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: Go probe differs from model runtime compiler"
+    },
+    {
+      "id": "FS-N22",
+      "control": "wrong-timeout/model/f729bf0/False",
+      "rejection_layer": "producer-contract/timeout-policy",
+      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
+    },
+    {
+      "id": "FS-N22",
+      "control": "false-success-after-timeout/model/f729bf0/False",
+      "rejection_layer": "producer-contract/command-outcome",
+      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-scope/model/f729bf0/False",
+      "rejection_layer": "producer-contract/instrumentation-scope",
+      "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-host/model/f729bf0/False",
+      "rejection_layer": "producer-contract/host-profile",
+      "reason": "producer-contract/host-profile: model execution host differs from receipt"
+    },
+    {
+      "id": "FS-N17",
+      "control": "extra-source/windows/f729bf0/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N17",
+      "control": "incompatible-option/windows/f729bf0/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N18",
+      "control": "reordered-stages/windows/f729bf0/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N18",
+      "control": "repeated-stage/windows/f729bf0/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N19",
+      "control": "unrelated-raw/windows/f729bf0/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-platform/windows/f729bf0/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-validator/windows/f729bf0/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N22",
+      "control": "wrong-timeout/windows/f729bf0/False",
+      "rejection_layer": "producer-contract/timeout-policy",
+      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
+    },
+    {
+      "id": "FS-N22",
+      "control": "false-success-after-timeout/windows/f729bf0/False",
+      "rejection_layer": "producer-contract/command-outcome",
+      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-scope/windows/f729bf0/False",
+      "rejection_layer": "producer-contract/instrumentation-scope",
+      "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-host/windows/f729bf0/False",
+      "rejection_layer": "producer-contract/host-profile",
+      "reason": "producer-contract/host-profile: native claim differs from executing host"
+    },
+    {
+      "id": "FS-N17",
+      "control": "extra-source/model/1462b80/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N17",
+      "control": "incompatible-option/model/1462b80/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N18",
+      "control": "reordered-stages/model/1462b80/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N18",
+      "control": "repeated-stage/model/1462b80/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N19",
+      "control": "unrelated-raw/model/1462b80/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-platform/model/1462b80/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-validator/model/1462b80/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N21",
+      "control": "disconnected-compiler/model/1462b80/False",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
+    },
+    {
+      "id": "FS-N21",
+      "control": "unrelated-compiler-version-output/model/1462b80/False",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: Go probe differs from model runtime compiler"
+    },
+    {
+      "id": "FS-N22",
+      "control": "wrong-timeout/model/1462b80/False",
+      "rejection_layer": "producer-contract/timeout-policy",
+      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
+    },
+    {
+      "id": "FS-N22",
+      "control": "false-success-after-timeout/model/1462b80/False",
+      "rejection_layer": "producer-contract/command-outcome",
+      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-scope/model/1462b80/False",
+      "rejection_layer": "producer-contract/instrumentation-scope",
+      "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-host/model/1462b80/False",
+      "rejection_layer": "producer-contract/host-profile",
+      "reason": "producer-contract/host-profile: model execution host differs from receipt"
+    },
+    {
+      "id": "FS-N17",
+      "control": "extra-source/linux/1462b80/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N17",
+      "control": "incompatible-option/linux/1462b80/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N18",
+      "control": "reordered-stages/linux/1462b80/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N18",
+      "control": "repeated-stage/linux/1462b80/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N19",
+      "control": "unrelated-raw/linux/1462b80/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-platform/linux/1462b80/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-validator/linux/1462b80/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N21",
+      "control": "disconnected-compiler/linux/1462b80/False",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
+    },
+    {
+      "id": "FS-N21",
+      "control": "unrelated-compiler-version-output/linux/1462b80/False",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: Linux GCC probe header differs from fixture compiler identity"
+    },
+    {
+      "id": "FS-N22",
+      "control": "wrong-timeout/linux/1462b80/False",
+      "rejection_layer": "producer-contract/timeout-policy",
+      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
+    },
+    {
+      "id": "FS-N22",
+      "control": "false-success-after-timeout/linux/1462b80/False",
+      "rejection_layer": "producer-contract/command-outcome",
+      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-scope/linux/1462b80/False",
+      "rejection_layer": "producer-contract/instrumentation-scope",
+      "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-host/linux/1462b80/False",
+      "rejection_layer": "producer-contract/host-profile",
+      "reason": "producer-contract/host-profile: native claim differs from executing host"
+    },
+    {
+      "id": "FS-N16",
+      "control": "recovery-override/linux/1462b80/True",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N17",
+      "control": "extra-source/linux/1462b80/True",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N17",
+      "control": "incompatible-option/linux/1462b80/True",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N18",
+      "control": "reordered-stages/linux/1462b80/True",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N18",
+      "control": "repeated-stage/linux/1462b80/True",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N19",
+      "control": "unrelated-raw/linux/1462b80/True",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-platform/linux/1462b80/True",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-validator/linux/1462b80/True",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N21",
+      "control": "disconnected-compiler/linux/1462b80/True",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
+    },
+    {
+      "id": "FS-N21",
+      "control": "unrelated-compiler-version-output/linux/1462b80/True",
+      "rejection_layer": "producer-contract/compiler-identity",
+      "reason": "producer-contract/compiler-identity: Linux GCC probe header differs from fixture compiler identity"
+    },
+    {
+      "id": "FS-N22",
+      "control": "wrong-timeout/linux/1462b80/True",
+      "rejection_layer": "producer-contract/timeout-policy",
+      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
+    },
+    {
+      "id": "FS-N22",
+      "control": "false-success-after-timeout/linux/1462b80/True",
+      "rejection_layer": "producer-contract/command-outcome",
+      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-scope/linux/1462b80/True",
+      "rejection_layer": "producer-contract/instrumentation-scope",
+      "reason": "producer-contract/instrumentation-scope: sanitizer scope changed"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-host/linux/1462b80/True",
+      "rejection_layer": "producer-contract/host-profile",
+      "reason": "producer-contract/host-profile: native claim differs from executing host"
+    },
+    {
+      "id": "FS-N23",
+      "control": "runtime-recovery-override/linux/1462b80/True",
+      "rejection_layer": "producer-contract/sanitizer-environment",
+      "reason": "producer-contract/sanitizer-environment: retained profile requires UBSan halt_on_error=1"
+    },
+    {
+      "id": "FS-N17",
+      "control": "extra-source/windows/1462b80/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N17",
+      "control": "incompatible-option/windows/1462b80/False",
+      "rejection_layer": "producer-contract/compile-argv",
+      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+    },
+    {
+      "id": "FS-N18",
+      "control": "reordered-stages/windows/1462b80/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N18",
+      "control": "repeated-stage/windows/1462b80/False",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
+    },
+    {
+      "id": "FS-N19",
+      "control": "unrelated-raw/windows/1462b80/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-platform/windows/1462b80/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N20",
+      "control": "wrong-validator/windows/1462b80/False",
+      "rejection_layer": "producer-contract/semantic-command",
+      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
+    },
+    {
+      "id": "FS-N22",
+      "control": "wrong-timeout/windows/1462b80/False",
+      "rejection_layer": "producer-contract/timeout-policy",
+      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
+    },
+    {
+      "id": "FS-N22",
+      "control": "false-success-after-timeout/windows/1462b80/False",
+      "rejection_layer": "producer-contract/command-outcome",
+      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-scope/windows/1462b80/False",
+      "rejection_layer": "producer-contract/instrumentation-scope",
+      "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
+    },
+    {
+      "id": "FS-N23",
+      "control": "wrong-host/windows/1462b80/False",
+      "rejection_layer": "producer-contract/host-profile",
+      "reason": "producer-contract/host-profile: native claim differs from executing host"
+    },
     {
       "id": "FS-N17",
       "control": "extra-source/darwin/5cddc7f/False",
@@ -357,633 +988,99 @@
     },
     {
       "id": "FS-N17",
-      "control": "extra-source/linux/1462b80/False",
+      "control": "extra-source/model/edf1542/False",
       "rejection_layer": "producer-contract/compile-argv",
       "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
     },
     {
       "id": "FS-N17",
-      "control": "incompatible-option/linux/1462b80/False",
+      "control": "incompatible-option/model/edf1542/False",
       "rejection_layer": "producer-contract/compile-argv",
       "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
     },
     {
       "id": "FS-N18",
-      "control": "reordered-stages/linux/1462b80/False",
+      "control": "reordered-stages/model/edf1542/False",
       "rejection_layer": "producer-contract/stage-order",
       "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
     },
     {
       "id": "FS-N18",
-      "control": "repeated-stage/linux/1462b80/False",
+      "control": "repeated-stage/model/edf1542/False",
       "rejection_layer": "producer-contract/stage-order",
       "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
     },
     {
       "id": "FS-N19",
-      "control": "unrelated-raw/linux/1462b80/False",
+      "control": "unrelated-raw/model/edf1542/False",
       "rejection_layer": "producer-contract/semantic-command",
       "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
     },
     {
       "id": "FS-N20",
-      "control": "wrong-platform/linux/1462b80/False",
+      "control": "wrong-platform/model/edf1542/False",
       "rejection_layer": "producer-contract/semantic-command",
       "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
     },
     {
       "id": "FS-N20",
-      "control": "wrong-validator/linux/1462b80/False",
+      "control": "wrong-validator/model/edf1542/False",
       "rejection_layer": "producer-contract/semantic-command",
       "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
     },
     {
       "id": "FS-N21",
-      "control": "disconnected-compiler/linux/1462b80/False",
+      "control": "disconnected-compiler/model/edf1542/False",
       "rejection_layer": "producer-contract/compiler-identity",
       "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
     },
     {
       "id": "FS-N21",
-      "control": "unrelated-compiler-version-output/linux/1462b80/False",
-      "rejection_layer": "producer-contract/compiler-identity",
-      "reason": "producer-contract/compiler-identity: Linux GCC probe header differs from fixture compiler identity"
-    },
-    {
-      "id": "FS-N22",
-      "control": "wrong-timeout/linux/1462b80/False",
-      "rejection_layer": "producer-contract/timeout-policy",
-      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
-    },
-    {
-      "id": "FS-N22",
-      "control": "false-success-after-timeout/linux/1462b80/False",
-      "rejection_layer": "producer-contract/command-outcome",
-      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-scope/linux/1462b80/False",
-      "rejection_layer": "producer-contract/instrumentation-scope",
-      "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-host/linux/1462b80/False",
-      "rejection_layer": "producer-contract/host-profile",
-      "reason": "producer-contract/host-profile: native claim differs from executing host"
-    },
-    {
-      "id": "FS-N17",
-      "control": "extra-source/linux/f925607/False",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N17",
-      "control": "incompatible-option/linux/f925607/False",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N18",
-      "control": "reordered-stages/linux/f925607/False",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N18",
-      "control": "repeated-stage/linux/f925607/False",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N19",
-      "control": "unrelated-raw/linux/f925607/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-platform/linux/f925607/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-validator/linux/f925607/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N21",
-      "control": "disconnected-compiler/linux/f925607/False",
-      "rejection_layer": "producer-contract/compiler-identity",
-      "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
-    },
-    {
-      "id": "FS-N21",
-      "control": "unrelated-compiler-version-output/linux/f925607/False",
-      "rejection_layer": "producer-contract/compiler-identity",
-      "reason": "producer-contract/compiler-identity: Linux GCC probe header differs from fixture compiler identity"
-    },
-    {
-      "id": "FS-N22",
-      "control": "wrong-timeout/linux/f925607/False",
-      "rejection_layer": "producer-contract/timeout-policy",
-      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
-    },
-    {
-      "id": "FS-N22",
-      "control": "false-success-after-timeout/linux/f925607/False",
-      "rejection_layer": "producer-contract/command-outcome",
-      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-scope/linux/f925607/False",
-      "rejection_layer": "producer-contract/instrumentation-scope",
-      "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-host/linux/f925607/False",
-      "rejection_layer": "producer-contract/host-profile",
-      "reason": "producer-contract/host-profile: native claim differs from executing host"
-    },
-    {
-      "id": "FS-N16",
-      "control": "recovery-override/linux/1462b80/True",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N17",
-      "control": "extra-source/linux/1462b80/True",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N17",
-      "control": "incompatible-option/linux/1462b80/True",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N18",
-      "control": "reordered-stages/linux/1462b80/True",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N18",
-      "control": "repeated-stage/linux/1462b80/True",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N19",
-      "control": "unrelated-raw/linux/1462b80/True",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-platform/linux/1462b80/True",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-validator/linux/1462b80/True",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N21",
-      "control": "disconnected-compiler/linux/1462b80/True",
-      "rejection_layer": "producer-contract/compiler-identity",
-      "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
-    },
-    {
-      "id": "FS-N21",
-      "control": "unrelated-compiler-version-output/linux/1462b80/True",
-      "rejection_layer": "producer-contract/compiler-identity",
-      "reason": "producer-contract/compiler-identity: Linux GCC probe header differs from fixture compiler identity"
-    },
-    {
-      "id": "FS-N22",
-      "control": "wrong-timeout/linux/1462b80/True",
-      "rejection_layer": "producer-contract/timeout-policy",
-      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
-    },
-    {
-      "id": "FS-N22",
-      "control": "false-success-after-timeout/linux/1462b80/True",
-      "rejection_layer": "producer-contract/command-outcome",
-      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-scope/linux/1462b80/True",
-      "rejection_layer": "producer-contract/instrumentation-scope",
-      "reason": "producer-contract/instrumentation-scope: sanitizer scope changed"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-host/linux/1462b80/True",
-      "rejection_layer": "producer-contract/host-profile",
-      "reason": "producer-contract/host-profile: native claim differs from executing host"
-    },
-    {
-      "id": "FS-N23",
-      "control": "runtime-recovery-override/linux/1462b80/True",
-      "rejection_layer": "producer-contract/sanitizer-environment",
-      "reason": "producer-contract/sanitizer-environment: retained profile requires UBSan halt_on_error=1"
-    },
-    {
-      "id": "FS-N16",
-      "control": "recovery-override/linux/f925607/True",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N17",
-      "control": "extra-source/linux/f925607/True",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N17",
-      "control": "incompatible-option/linux/f925607/True",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N18",
-      "control": "reordered-stages/linux/f925607/True",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N18",
-      "control": "repeated-stage/linux/f925607/True",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N19",
-      "control": "unrelated-raw/linux/f925607/True",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-platform/linux/f925607/True",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-validator/linux/f925607/True",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N21",
-      "control": "disconnected-compiler/linux/f925607/True",
-      "rejection_layer": "producer-contract/compiler-identity",
-      "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
-    },
-    {
-      "id": "FS-N21",
-      "control": "unrelated-compiler-version-output/linux/f925607/True",
-      "rejection_layer": "producer-contract/compiler-identity",
-      "reason": "producer-contract/compiler-identity: Linux GCC probe header differs from fixture compiler identity"
-    },
-    {
-      "id": "FS-N22",
-      "control": "wrong-timeout/linux/f925607/True",
-      "rejection_layer": "producer-contract/timeout-policy",
-      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
-    },
-    {
-      "id": "FS-N22",
-      "control": "false-success-after-timeout/linux/f925607/True",
-      "rejection_layer": "producer-contract/command-outcome",
-      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-scope/linux/f925607/True",
-      "rejection_layer": "producer-contract/instrumentation-scope",
-      "reason": "producer-contract/instrumentation-scope: sanitizer scope changed"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-host/linux/f925607/True",
-      "rejection_layer": "producer-contract/host-profile",
-      "reason": "producer-contract/host-profile: native claim differs from executing host"
-    },
-    {
-      "id": "FS-N23",
-      "control": "runtime-recovery-override/linux/f925607/True",
-      "rejection_layer": "producer-contract/sanitizer-environment",
-      "reason": "producer-contract/sanitizer-environment: retained profile requires UBSan halt_on_error=1"
-    },
-    {
-      "id": "FS-N17",
-      "control": "extra-source/model/1462b80/False",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N17",
-      "control": "incompatible-option/model/1462b80/False",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N18",
-      "control": "reordered-stages/model/1462b80/False",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N18",
-      "control": "repeated-stage/model/1462b80/False",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N19",
-      "control": "unrelated-raw/model/1462b80/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-platform/model/1462b80/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-validator/model/1462b80/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N21",
-      "control": "disconnected-compiler/model/1462b80/False",
-      "rejection_layer": "producer-contract/compiler-identity",
-      "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
-    },
-    {
-      "id": "FS-N21",
-      "control": "unrelated-compiler-version-output/model/1462b80/False",
+      "control": "unrelated-compiler-version-output/model/edf1542/False",
       "rejection_layer": "producer-contract/compiler-identity",
       "reason": "producer-contract/compiler-identity: Go probe differs from model runtime compiler"
     },
     {
       "id": "FS-N22",
-      "control": "wrong-timeout/model/1462b80/False",
+      "control": "wrong-timeout/model/edf1542/False",
       "rejection_layer": "producer-contract/timeout-policy",
       "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
     },
     {
       "id": "FS-N22",
-      "control": "false-success-after-timeout/model/1462b80/False",
+      "control": "false-success-after-timeout/model/edf1542/False",
       "rejection_layer": "producer-contract/command-outcome",
       "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
     },
     {
       "id": "FS-N23",
-      "control": "wrong-scope/model/1462b80/False",
+      "control": "wrong-scope/model/edf1542/False",
       "rejection_layer": "producer-contract/instrumentation-scope",
       "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
     },
     {
       "id": "FS-N23",
-      "control": "wrong-host/model/1462b80/False",
+      "control": "wrong-host/model/edf1542/False",
       "rejection_layer": "producer-contract/host-profile",
       "reason": "producer-contract/host-profile: model execution host differs from receipt"
-    },
-    {
-      "id": "FS-N17",
-      "control": "extra-source/model/f925607/False",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N17",
-      "control": "incompatible-option/model/f925607/False",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N18",
-      "control": "reordered-stages/model/f925607/False",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N18",
-      "control": "repeated-stage/model/f925607/False",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N19",
-      "control": "unrelated-raw/model/f925607/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-platform/model/f925607/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-validator/model/f925607/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N21",
-      "control": "disconnected-compiler/model/f925607/False",
-      "rejection_layer": "producer-contract/compiler-identity",
-      "reason": "producer-contract/compiler-identity: compiler identity probe is disconnected from compile invocation"
-    },
-    {
-      "id": "FS-N21",
-      "control": "unrelated-compiler-version-output/model/f925607/False",
-      "rejection_layer": "producer-contract/compiler-identity",
-      "reason": "producer-contract/compiler-identity: Go probe differs from model runtime compiler"
-    },
-    {
-      "id": "FS-N22",
-      "control": "wrong-timeout/model/f925607/False",
-      "rejection_layer": "producer-contract/timeout-policy",
-      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
-    },
-    {
-      "id": "FS-N22",
-      "control": "false-success-after-timeout/model/f925607/False",
-      "rejection_layer": "producer-contract/command-outcome",
-      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-scope/model/f925607/False",
-      "rejection_layer": "producer-contract/instrumentation-scope",
-      "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-host/model/f925607/False",
-      "rejection_layer": "producer-contract/host-profile",
-      "reason": "producer-contract/host-profile: model execution host differs from receipt"
-    },
-    {
-      "id": "FS-N17",
-      "control": "extra-source/windows/1462b80/False",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N17",
-      "control": "incompatible-option/windows/1462b80/False",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N18",
-      "control": "reordered-stages/windows/1462b80/False",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N18",
-      "control": "repeated-stage/windows/1462b80/False",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N19",
-      "control": "unrelated-raw/windows/1462b80/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-platform/windows/1462b80/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-validator/windows/1462b80/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N22",
-      "control": "wrong-timeout/windows/1462b80/False",
-      "rejection_layer": "producer-contract/timeout-policy",
-      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
-    },
-    {
-      "id": "FS-N22",
-      "control": "false-success-after-timeout/windows/1462b80/False",
-      "rejection_layer": "producer-contract/command-outcome",
-      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-scope/windows/1462b80/False",
-      "rejection_layer": "producer-contract/instrumentation-scope",
-      "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-host/windows/1462b80/False",
-      "rejection_layer": "producer-contract/host-profile",
-      "reason": "producer-contract/host-profile: native claim differs from executing host"
-    },
-    {
-      "id": "FS-N17",
-      "control": "extra-source/windows/f729bf0/False",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N17",
-      "control": "incompatible-option/windows/f729bf0/False",
-      "rejection_layer": "producer-contract/compile-argv",
-      "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
-    },
-    {
-      "id": "FS-N18",
-      "control": "reordered-stages/windows/f729bf0/False",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N18",
-      "control": "repeated-stage/windows/f729bf0/False",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: missing, duplicate, reordered or unexpected stage"
-    },
-    {
-      "id": "FS-N19",
-      "control": "unrelated-raw/windows/f729bf0/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-platform/windows/f729bf0/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N20",
-      "control": "wrong-validator/windows/f729bf0/False",
-      "rejection_layer": "producer-contract/semantic-command",
-      "reason": "producer-contract/semantic-command: semantic validator/input/platform is disconnected from retained output"
-    },
-    {
-      "id": "FS-N22",
-      "control": "wrong-timeout/windows/f729bf0/False",
-      "rejection_layer": "producer-contract/timeout-policy",
-      "reason": "producer-contract/timeout-policy: compile: timeout differs from historical producer"
-    },
-    {
-      "id": "FS-N22",
-      "control": "false-success-after-timeout/windows/f729bf0/False",
-      "rejection_layer": "producer-contract/command-outcome",
-      "reason": "producer-contract/command-outcome: execute: timeout claims successful exit"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-scope/windows/f729bf0/False",
-      "rejection_layer": "producer-contract/instrumentation-scope",
-      "reason": "producer-contract/instrumentation-scope: uninstrumented prefix claims sanitizer coverage"
-    },
-    {
-      "id": "FS-N23",
-      "control": "wrong-host/windows/f729bf0/False",
-      "rejection_layer": "producer-contract/host-profile",
-      "reason": "producer-contract/host-profile: native claim differs from executing host"
     },
     {
       "id": "FS-N23",
       "control": "old-native-producer-cannot-claim-v2-identity-and-validator-summary",
       "rejection_layer": "producer-contract/source-identity-contract",
       "reason": "producer-contract/source-identity-contract: source identity shape/scope differs from historical revision.py"
+    },
+    {
+      "id": "FS-N18",
+      "control": "failed-prefix-promoted-to-success/windows-ntfs/f925607",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: successful capture lacks complete ordered stages"
+    },
+    {
+      "id": "FS-N18",
+      "control": "failed-prefix-promoted-to-success/windows-ntfs/5aa4cbd",
+      "rejection_layer": "producer-contract/stage-order",
+      "reason": "producer-contract/stage-order: successful capture lacks complete ordered stages"
     },
     {
       "id": "FS-N18",
@@ -998,28 +1095,16 @@
       "reason": "producer-contract/stage-order: successful capture lacks complete ordered stages"
     },
     {
-      "id": "FS-N18",
-      "control": "failed-prefix-promoted-to-success/windows-ntfs/5aa4cbd",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: successful capture lacks complete ordered stages"
-    },
-    {
-      "id": "FS-N18",
-      "control": "failed-prefix-promoted-to-success/windows-ntfs/f925607",
-      "rejection_layer": "producer-contract/stage-order",
-      "reason": "producer-contract/stage-order: successful capture lacks complete ordered stages"
-    },
-    {
       "id": "FS-N23",
       "control": "unknown-producer-does-not-inherit-current-contract",
       "rejection_layer": "producer-contract/applicability-required",
-      "reason": "unreviewed FS.1 capture producer 5cddc7fdd21fb25b0730420e57e9074e05f58c53 (a02d54d14b4b552cac14b1258328deb4a1e1252d462620c9e01cf5103bbb34e5); an explicit producer-contract applicability assessment is required"
+      "reason": "unreviewed FS.1 capture producer 5aa4cbd3546a60032271209c25585af1420dddf7 (5bee26b1de044d9bb05a4dfea67cc02220a34833d39fa0bdcfc5df588c807107); an explicit producer-contract applicability assessment is required"
     },
     {
       "id": "FS-N23",
       "control": "unknown-identity-producer-does-not-inherit-current-contract",
       "rejection_layer": "producer-contract/applicability-required",
-      "reason": "unreviewed FS.1 source identity producer 5cddc7fdd21fb25b0730420e57e9074e05f58c53 (28ef70c38f71409dbc06417bfdf139ef1a9d04c08c2d32a484b3a3aab6d07305); an explicit producer-contract applicability assessment is required"
+      "reason": "unreviewed FS.1 source identity producer 5aa4cbd3546a60032271209c25585af1420dddf7 (28ef70c38f71409dbc06417bfdf139ef1a9d04c08c2d32a484b3a3aab6d07305); an explicit producer-contract applicability assessment is required"
     }
   ],
   "digest_coordination": "producer-contract layer invoked directly after baseline validation; ledger hashes are outside this control"

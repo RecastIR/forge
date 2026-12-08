@@ -160,8 +160,9 @@ historical contract case.
 
 The final control and repository results are recorded in
 [validation.md](validation.md#fs1a-validation) and the associated machine-readable
-validation records. The capture ledger identifies the separately committed v2
-model producer and evidence.
+validation records. The [v2 receipt](evidence/model-v2-edf1542/receipt.json) identifies producer
+`edf15423810f906d481ff1f681840d4a9e53dcb4` and its six-file source scope.
+The new receipt is separately registered in the authoritative capture ledger.
 
 ## Preservation, applicability and native recapture
 

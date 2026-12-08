@@ -1,0 +1,2629 @@
+{
+  "validated_producer": "edf15423810f906d481ff1f681840d4a9e53dcb4",
+  "historical_inventory": {
+    "negative_controls": [
+      {
+        "control": "FS-N09-missing-linux-5aa4cbd",
+        "layer": "inventory-membership",
+        "reason": "missing registered receipt: evidence/linux-5aa4cbd/receipt.json"
+      },
+      {
+        "control": "FS-N09-missing-windows-f925607-failed",
+        "layer": "inventory-membership",
+        "reason": "missing registered receipt: evidence/windows-f925607-failed/receipt.json"
+      },
+      {
+        "control": "FS-N09-missing-raw-observations",
+        "layer": "inventory-membership",
+        "reason": "missing registered raw observations: evidence/linux-5aa4cbd/raw.json"
+      },
+      {
+        "control": "FS-N10-unregistered-receipt",
+        "layer": "inventory-membership",
+        "reason": "inventory-membership: unregistered committed evidence files: ['evidence/unregistered/receipt.json']"
+      },
+      {
+        "control": "FS-N11-substituted-capture-coordinated-digest",
+        "layer": "inventory-binding",
+        "reason": "inventory-binding: ledger/receipt producer revision disagree"
+      },
+      {
+        "control": "FS-N12-receipt-bytes-with-stale-ledger-digest",
+        "layer": "inventory-digest",
+        "reason": "inventory-digest: receipt SHA-256 differs: evidence/linux-5aa4cbd/receipt.json"
+      },
+      {
+        "control": "FS-N13-ledger-status",
+        "layer": "inventory-binding",
+        "reason": "inventory-binding: ledger/receipt status disagree: linux-5aa4cbd"
+      },
+      {
+        "control": "FS-N13-ledger-source_revision",
+        "layer": "inventory-binding",
+        "reason": "inventory-binding: ledger/receipt producer revision disagree"
+      },
+      {
+        "control": "FS-N13-ledger-platform",
+        "layer": "inventory-binding",
+        "reason": "inventory-binding: ledger/receipt platform disagree: linux-5aa4cbd"
+      },
+      {
+        "control": "FS-N14-duplicate-identity",
+        "layer": "inventory-membership",
+        "reason": "inventory-membership: duplicate capture identity: linux-5aa4cbd"
+      },
+      {
+        "control": "FS-N14-duplicate-receipt-path",
+        "layer": "inventory-membership",
+        "reason": "inventory-membership: duplicate receipt path: evidence/linux-5aa4cbd/receipt.json"
+      },
+      {
+        "control": "FS-N14-duplicate-raw-path",
+        "layer": "inventory-membership",
+        "reason": "inventory-membership: duplicate raw observation path: evidence/linux-5aa4cbd/raw.json"
+      },
+      {
+        "control": "FS-N14-unknown-ledger-schema",
+        "layer": "inventory-format",
+        "reason": "inventory-format: unknown ledger schema or changed production audit baseline"
+      },
+      {
+        "control": "FS-N14-escaping-or-noncanonical-path-../outside/receipt.json",
+        "layer": "inventory-path",
+        "reason": "inventory-path: path must be canonical and remain inside evidence/: '../outside/receipt.json'"
+      },
+      {
+        "control": "FS-N14-escaping-or-noncanonical-path-/tmp/receipt.json",
+        "layer": "inventory-path",
+        "reason": "inventory-path: path must be canonical and remain inside evidence/: '/tmp/receipt.json'"
+      },
+      {
+        "control": "FS-N14-escaping-or-noncanonical-path-evidence/../receipt.json",
+        "layer": "inventory-path",
+        "reason": "inventory-path: path must be canonical and remain inside evidence/: 'evidence/../receipt.json'"
+      },
+      {
+        "control": "FS-N14-escaping-or-noncanonical-path-evidence\\escape\\receipt.json",
+        "layer": "inventory-path",
+        "reason": "inventory-path: invalid evidence path: 'evidence\\\\escape\\\\receipt.json'"
+      },
+      {
+        "control": "FS-N14-escaping-or-noncanonical-path-evidence//escape/receipt.json",
+        "layer": "inventory-path",
+        "reason": "inventory-path: path must be canonical and remain inside evidence/: 'evidence//escape/receipt.json'"
+      },
+      {
+        "control": "FS-N15-hosted-GITHUB_RUN_ID",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: ledger and receipt hosted identity disagree: GITHUB_RUN_ID"
+      },
+      {
+        "control": "FS-N15-hosted-GITHUB_RUN_ATTEMPT",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: ledger and receipt hosted identity disagree: GITHUB_RUN_ATTEMPT"
+      },
+      {
+        "control": "FS-N15-hosted-GITHUB_REPOSITORY",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: ledger and receipt hosted identity disagree: GITHUB_REPOSITORY"
+      },
+      {
+        "control": "FS-N15-hosted-GITHUB_JOB",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: ledger and receipt hosted identity disagree: GITHUB_JOB"
+      },
+      {
+        "control": "FS-N15-hosted-workflow_source_revision",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: workflow source revision differs from recorded producer"
+      },
+      {
+        "control": "FS-N15-hosted-workflow_sha256",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: historical workflow source SHA-256 differs"
+      },
+      {
+        "control": "FS-N15-hosted-job-group",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: same workflow job/attempt has contradictory job IDs"
+      },
+      {
+        "control": "FS-N15-hosted-artifact-group",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: one artifact ID has contradictory run/job/digest identities"
+      },
+      {
+        "control": "FS-N15-hosted-artifact-ID-group",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: same workflow job/capture artifact has contradictory artifact IDs/digests"
+      },
+      {
+        "control": "FS-N15-hosted-run-url",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: run URL does not bind recorded repository/run"
+      },
+      {
+        "control": "FS-N15-event-producer-graph-coordinated-digest",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: synthetic merge event does not have recorded producer as its second parent"
+      },
+      {
+        "control": "FS-N15-existing-unrelated-workflow-job-coordinated-digest",
+        "layer": "hosted-binding",
+        "reason": "hosted-binding: selected workflow job does not invoke the recorded capture profile"
+      },
+      {
+        "control": "FS-N15-setup-bytes-with-stale-ledger-digest",
+        "layer": "inventory-digest",
+        "reason": "inventory-digest: image-setup log SHA-256 differs: evidence/darwin-5cddc7f-setup/apfs-image.log"
+      },
+      {
+        "control": "FS-N14-escaping-evidence-symlink",
+        "layer": "inventory-path",
+        "reason": "inventory-path: evidence directory is a symlink"
+      }
+    ],
+    "positive_controls": [
+      "all-original-success-and-failure-captures",
+      "local-hosted-distinction",
+      "shared-job-artifact-and-setup-log-identities",
+      "historical-workflow-bytes"
+    ],
+    "validated_captures": 24,
+    "offline_scope": "Retained receipt/run/job/artifact/workflow consistency only. This does not independently authenticate hosted execution or verify unavailable historical artifact or executable bytes."
+  },
+  "semantic_controls": [
+    {
+      "capture": "linux-5aa4cbd",
+      "profile": "linux-portability",
+      "recorded_outcome": "passed",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'linux'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('39', '999999999999999') != ('39', '41679')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "a83498800bd8a1841d5ea2f5dfc4d49648ea5bb7e8d8fd562c174a6208d4c6b4"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: named profile contradicts platform/instrumentation"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "linux-f925607",
+      "profile": "linux-portability",
+      "recorded_outcome": "passed",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'linux'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('39', '999999999999999') != ('39', '30249')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "4558da0e9e9fa6bb5002ceb19683f50a0cc2f501a1e224541a8d670e74cb6a81"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: named profile contradicts platform/instrumentation"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "linux-sanitize-5aa4cbd",
+      "profile": "linux-portability-sanitize",
+      "recorded_outcome": "passed",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'linux'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('39', '999999999999999') != ('39', '41704')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "0e0903ba3d076250e71aaffef2c32e64fa318a091a931ee91d60684eb79474ae"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "linux-sanitize-f925607",
+      "profile": "linux-portability-sanitize",
+      "recorded_outcome": "passed",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'linux'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('39', '999999999999999') != ('39', '30278')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "6b74360763c48a92104598558b1353f06dfa1759c6aea1be22cd23207376acbc"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "model-5aa4cbd",
+      "profile": "normal",
+      "recorded_outcome": "passed",
+      "qualification_scope": "historical v1 aggregate transitions only; no schedule-specific identity/admission proof",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'model'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "legacy-model-semantics",
+          "reason": "model scenario inventory"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "legacy-model-semantics",
+          "reason": "model scenario inventory"
+        },
+        {
+          "control": "one-way-sharing",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: bidirectional share admission: True != False"
+        },
+        {
+          "control": "publication-after-cutoff",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: duplicate-source-close-target-retirement: {'duplicate_published': True, 'second_settlement_rejected': True, 'target_active': False} != {'duplicate_published': False, 'target_active': False, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "lost-native-effect",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: failed-publication-effects: {'name_survives': False, 'published': False, 'second_settlement_rejected': True, 'size': 0} != {'published': False, 'name_survives': True, 'size': 0, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "independent-position-shared",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: independent-open-versus-duplicate-position: {'independent_position': 2, 'same_object': True, 'same_open': False, 'shared_position': 2} != {'shared_position': 2, 'independent_position': 0, 'same_object': True, 'same_open': False}"
+        },
+        {
+          "control": "stale-incarnation-accepted",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: native-id-and-handle-slot-reuse: {'new_binding_correct': True, 'new_generation': 2, 'new_identity': 'volume-A/native-17/incarnation-2', 'old_generation': 1, 'old_identity': 'volume-A/native-17/incarnation-1', 'stale_rejected': False} != {'stale_rejected': True, 'new_binding_correct': True, 'old_identity': 'volume-A/native-17/incarnation-1', 'new_identity': 'volume-A/native-17/incarnation-2', 'old_generation': 1, 'new_generation': 2}"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: duplicate-source-close-target-retirement: {'duplicate_published': True, 'second_settlement_rejected': 1, 'target_active': False} != {'duplicate_published': True, 'target_active': False, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "legacy-model-semantics",
+          "reason": "invalid integer: pending"
+        },
+        {
+          "control": "missing-reservation",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: trace transition reserve-duplicate: {'event': 'reserve-duplicate', 'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 7, 'position': 0, 'live': 1, 'pending': 0, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0} != {'event': 'reserve-duplicate', 'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 7, 'position': 0, 'live': 1, 'pending': 1, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0}"
+        },
+        {
+          "control": "double-native-close",
+          "layer": "legacy-model-semantics",
+          "reason": "repeated cleanup"
+        },
+        {
+          "control": "native-close-with-operation",
+          "layer": "legacy-model-semantics",
+          "reason": "native close while an admitted operation/storage pin remains"
+        },
+        {
+          "control": "operation-after-native-destruction",
+          "layer": "legacy-model-semantics",
+          "reason": "state transition after final native destruction"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "9337337328744e69361b2abdc0a2f5db1ba95b50c25f1e8ce698e41c2ef1543e"
+        }
+      ],
+      "positive_controls": [],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: instrumentation is only supported for the POSIX native fixture"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: model execution host differs from receipt"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "model-f925607",
+      "profile": "normal",
+      "recorded_outcome": "passed",
+      "qualification_scope": "historical v1 aggregate transitions only; no schedule-specific identity/admission proof",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'model'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "legacy-model-semantics",
+          "reason": "model scenario inventory"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "legacy-model-semantics",
+          "reason": "model scenario inventory"
+        },
+        {
+          "control": "one-way-sharing",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: bidirectional share admission: True != False"
+        },
+        {
+          "control": "publication-after-cutoff",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: duplicate-source-close-target-retirement: {'duplicate_published': True, 'second_settlement_rejected': True, 'target_active': False} != {'duplicate_published': False, 'target_active': False, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "lost-native-effect",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: failed-publication-effects: {'name_survives': False, 'published': False, 'second_settlement_rejected': True, 'size': 0} != {'published': False, 'name_survives': True, 'size': 0, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "independent-position-shared",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: independent-open-versus-duplicate-position: {'independent_position': 2, 'same_object': True, 'same_open': False, 'shared_position': 2} != {'shared_position': 2, 'independent_position': 0, 'same_object': True, 'same_open': False}"
+        },
+        {
+          "control": "stale-incarnation-accepted",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: native-id-and-handle-slot-reuse: {'new_binding_correct': True, 'new_generation': 2, 'new_identity': 'volume-A/native-17/incarnation-2', 'old_generation': 1, 'old_identity': 'volume-A/native-17/incarnation-1', 'stale_rejected': False} != {'stale_rejected': True, 'new_binding_correct': True, 'old_identity': 'volume-A/native-17/incarnation-1', 'new_identity': 'volume-A/native-17/incarnation-2', 'old_generation': 1, 'new_generation': 2}"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: duplicate-source-close-target-retirement: {'duplicate_published': True, 'second_settlement_rejected': 1, 'target_active': False} != {'duplicate_published': True, 'target_active': False, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "legacy-model-semantics",
+          "reason": "invalid integer: pending"
+        },
+        {
+          "control": "missing-reservation",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: trace transition reserve-duplicate: {'event': 'reserve-duplicate', 'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 7, 'position': 0, 'live': 1, 'pending': 0, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0} != {'event': 'reserve-duplicate', 'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 7, 'position': 0, 'live': 1, 'pending': 1, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0}"
+        },
+        {
+          "control": "double-native-close",
+          "layer": "legacy-model-semantics",
+          "reason": "repeated cleanup"
+        },
+        {
+          "control": "native-close-with-operation",
+          "layer": "legacy-model-semantics",
+          "reason": "native close while an admitted operation/storage pin remains"
+        },
+        {
+          "control": "operation-after-native-destruction",
+          "layer": "legacy-model-semantics",
+          "reason": "state transition after final native destruction"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "9337337328744e69361b2abdc0a2f5db1ba95b50c25f1e8ce698e41c2ef1543e"
+        }
+      ],
+      "positive_controls": [],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: instrumentation is only supported for the POSIX native fixture"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: model execution host differs from receipt"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "windows-f925607-failed",
+      "profile": "windows-ntfs",
+      "recorded_outcome": "failed",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification"
+    },
+    {
+      "capture": "windows-5aa4cbd-failed",
+      "profile": "windows-ntfs",
+      "recorded_outcome": "failed",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification"
+    },
+    {
+      "capture": "model-f729bf0",
+      "profile": "normal",
+      "recorded_outcome": "passed",
+      "qualification_scope": "historical v1 aggregate transitions only; no schedule-specific identity/admission proof",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'model'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "legacy-model-semantics",
+          "reason": "model scenario inventory"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "legacy-model-semantics",
+          "reason": "model scenario inventory"
+        },
+        {
+          "control": "one-way-sharing",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: bidirectional share admission: True != False"
+        },
+        {
+          "control": "publication-after-cutoff",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: duplicate-source-close-target-retirement: {'duplicate_published': True, 'second_settlement_rejected': True, 'target_active': False} != {'duplicate_published': False, 'target_active': False, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "lost-native-effect",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: failed-publication-effects: {'name_survives': False, 'published': False, 'second_settlement_rejected': True, 'size': 0} != {'published': False, 'name_survives': True, 'size': 0, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "independent-position-shared",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: independent-open-versus-duplicate-position: {'independent_position': 2, 'same_object': True, 'same_open': False, 'shared_position': 2} != {'shared_position': 2, 'independent_position': 0, 'same_object': True, 'same_open': False}"
+        },
+        {
+          "control": "stale-incarnation-accepted",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: native-id-and-handle-slot-reuse: {'new_binding_correct': True, 'new_generation': 2, 'new_identity': 'volume-A/native-17/incarnation-2', 'old_generation': 1, 'old_identity': 'volume-A/native-17/incarnation-1', 'stale_rejected': False} != {'stale_rejected': True, 'new_binding_correct': True, 'old_identity': 'volume-A/native-17/incarnation-1', 'new_identity': 'volume-A/native-17/incarnation-2', 'old_generation': 1, 'new_generation': 2}"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: duplicate-source-close-target-retirement: {'duplicate_published': True, 'second_settlement_rejected': 1, 'target_active': False} != {'duplicate_published': True, 'target_active': False, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "legacy-model-semantics",
+          "reason": "invalid integer: pending"
+        },
+        {
+          "control": "missing-reservation",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: trace transition reserve-duplicate: {'event': 'reserve-duplicate', 'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 7, 'position': 0, 'live': 1, 'pending': 0, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0} != {'event': 'reserve-duplicate', 'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 7, 'position': 0, 'live': 1, 'pending': 1, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0}"
+        },
+        {
+          "control": "double-native-close",
+          "layer": "legacy-model-semantics",
+          "reason": "repeated cleanup"
+        },
+        {
+          "control": "native-close-with-operation",
+          "layer": "legacy-model-semantics",
+          "reason": "native close while an admitted operation/storage pin remains"
+        },
+        {
+          "control": "operation-after-native-destruction",
+          "layer": "legacy-model-semantics",
+          "reason": "state transition after final native destruction"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "9337337328744e69361b2abdc0a2f5db1ba95b50c25f1e8ce698e41c2ef1543e"
+        }
+      ],
+      "positive_controls": [],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: instrumentation is only supported for the POSIX native fixture"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: model execution host differs from receipt"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "linux-f729bf0",
+      "profile": "linux-portability",
+      "recorded_outcome": "passed",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'linux'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('39', '999999999999999') != ('39', '54845')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "323b368fc2850f43adbb20abf1365be9b81dfec0096350d780b69e233a3f252c"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: named profile contradicts platform/instrumentation"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "linux-sanitize-f729bf0",
+      "profile": "linux-portability-sanitize",
+      "recorded_outcome": "passed",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'linux'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('39', '999999999999999') != ('39', '54870')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "db7bcc64772ec3385ccf2cbbe58d50341e308c71dc8a1f05125a7b2152020904"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "windows-f729bf0",
+      "profile": "windows-ntfs",
+      "recorded_outcome": "passed",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'windows'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: Windows inventory: ['FS-Q01', 'FS-Q02', 'FS-Q03', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q03', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: Windows inventory: ['FS-Q01', 'FS-Q02', 'FS-Q03', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q03', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-share-failure",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: sharing failure must not truncate: 0 != 4"
+        },
+        {
+          "control": "success-last-error-ignored",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: disposition defined error: 0 != 183"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_byte: 97 != 98"
+        },
+        {
+          "control": "one-way-sharing",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: new_share_conflict result: True != False"
+        },
+        {
+          "control": "duplicate-releases-sharing",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: after_original_close_conflict result: True != False"
+        },
+        {
+          "control": "metadata-only-invents-exclusive-sharing",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: data_after_metadata_zero_share result: False != True"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: retained_original_byte_before_close: 66 != 65"
+        },
+        {
+          "control": "classic-replacement-claims-posix-success",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: classic replacement rejects open target success: True != False"
+        },
+        {
+          "control": "delete-duplicates-lost",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: deletion/new name does not retarget retained duplicate: 0 != 68"
+        },
+        {
+          "control": "classic-delete-premature-recreation",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: classic pending create result: True != False"
+        },
+        {
+          "control": "new-delete-binding-aliases-retained-object",
+          "layer": "native-semantics",
+          "reason": "new deletion name reused the still-retained old object"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: truncate retains current position: 0 != 2"
+        },
+        {
+          "control": "failed-count-invented",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: reduced duplicate write unspecified failed count: 99 != None"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: close_original_success: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: large_position: 4294967313.0 != 4294967313"
+        },
+        {
+          "control": "uncoordinated-native-actor",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: child_before_close_exit: 0 != 32"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "8218961de421b2eb5f02a1d365c481a7d6905f8bebccad6cef07ceeb9f3aeaf1"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: instrumentation is only supported for the POSIX native fixture"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: Windows observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "darwin-default-96260ec-failed",
+      "profile": "darwin-apfs-default",
+      "recorded_outcome": "failed",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification"
+    },
+    {
+      "capture": "darwin-sanitize-96260ec-failed",
+      "profile": "darwin-apfs-sanitize",
+      "recorded_outcome": "failed",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification"
+    },
+    {
+      "capture": "model-1462b80",
+      "profile": "normal",
+      "recorded_outcome": "passed",
+      "qualification_scope": "historical v1 aggregate transitions only; no schedule-specific identity/admission proof",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'model'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "legacy-model-semantics",
+          "reason": "model scenario inventory"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "legacy-model-semantics",
+          "reason": "model scenario inventory"
+        },
+        {
+          "control": "one-way-sharing",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: bidirectional share admission: True != False"
+        },
+        {
+          "control": "publication-after-cutoff",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: duplicate-source-close-target-retirement: {'duplicate_published': True, 'second_settlement_rejected': True, 'target_active': False} != {'duplicate_published': False, 'target_active': False, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "lost-native-effect",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: failed-publication-effects: {'name_survives': False, 'published': False, 'second_settlement_rejected': True, 'size': 0} != {'published': False, 'name_survives': True, 'size': 0, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "independent-position-shared",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: independent-open-versus-duplicate-position: {'independent_position': 2, 'same_object': True, 'same_open': False, 'shared_position': 2} != {'shared_position': 2, 'independent_position': 0, 'same_object': True, 'same_open': False}"
+        },
+        {
+          "control": "stale-incarnation-accepted",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: native-id-and-handle-slot-reuse: {'new_binding_correct': True, 'new_generation': 2, 'new_identity': 'volume-A/native-17/incarnation-2', 'old_generation': 1, 'old_identity': 'volume-A/native-17/incarnation-1', 'stale_rejected': False} != {'stale_rejected': True, 'new_binding_correct': True, 'old_identity': 'volume-A/native-17/incarnation-1', 'new_identity': 'volume-A/native-17/incarnation-2', 'old_generation': 1, 'new_generation': 2}"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: duplicate-source-close-target-retirement: {'duplicate_published': True, 'second_settlement_rejected': 1, 'target_active': False} != {'duplicate_published': True, 'target_active': False, 'second_settlement_rejected': True}"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "legacy-model-semantics",
+          "reason": "invalid integer: pending"
+        },
+        {
+          "control": "missing-reservation",
+          "layer": "legacy-model-semantics",
+          "reason": "semantic mismatch: trace transition reserve-duplicate: {'event': 'reserve-duplicate', 'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 7, 'position': 0, 'live': 1, 'pending': 0, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0} != {'event': 'reserve-duplicate', 'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 7, 'position': 0, 'live': 1, 'pending': 1, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0}"
+        },
+        {
+          "control": "double-native-close",
+          "layer": "legacy-model-semantics",
+          "reason": "repeated cleanup"
+        },
+        {
+          "control": "native-close-with-operation",
+          "layer": "legacy-model-semantics",
+          "reason": "native close while an admitted operation/storage pin remains"
+        },
+        {
+          "control": "operation-after-native-destruction",
+          "layer": "legacy-model-semantics",
+          "reason": "state transition after final native destruction"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "9337337328744e69361b2abdc0a2f5db1ba95b50c25f1e8ce698e41c2ef1543e"
+        }
+      ],
+      "positive_controls": [],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: instrumentation is only supported for the POSIX native fixture"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: model execution host differs from receipt"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "linux-1462b80",
+      "profile": "linux-portability",
+      "recorded_outcome": "passed",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'linux'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('39', '999999999999999') != ('39', '66504')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "01259c321c9307761a0a6f12a271c58210d5b4a343ded2f2f184331f9fc50637"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: named profile contradicts platform/instrumentation"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "linux-sanitize-1462b80",
+      "profile": "linux-portability-sanitize",
+      "recorded_outcome": "passed",
+      "qualification_scope": "Linux portability only; not Windows or Darwin qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'linux'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('39', '999999999999999') != ('39', '66529')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "309494aadd5837ac82d631a0f0544d6378bbd84a104e327174403c28cf5d4b3f"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "windows-1462b80",
+      "profile": "windows-ntfs",
+      "recorded_outcome": "passed",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'windows'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: Windows inventory: ['FS-Q01', 'FS-Q02', 'FS-Q03', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q03', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: Windows inventory: ['FS-Q01', 'FS-Q02', 'FS-Q03', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q03', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-share-failure",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: sharing failure must not truncate: 0 != 4"
+        },
+        {
+          "control": "success-last-error-ignored",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: disposition defined error: 0 != 183"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_byte: 97 != 98"
+        },
+        {
+          "control": "one-way-sharing",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: new_share_conflict result: True != False"
+        },
+        {
+          "control": "duplicate-releases-sharing",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: after_original_close_conflict result: True != False"
+        },
+        {
+          "control": "metadata-only-invents-exclusive-sharing",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: data_after_metadata_zero_share result: False != True"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: retained_original_byte_before_close: 66 != 65"
+        },
+        {
+          "control": "classic-replacement-claims-posix-success",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: classic replacement rejects open target success: True != False"
+        },
+        {
+          "control": "delete-duplicates-lost",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: deletion/new name does not retarget retained duplicate: 0 != 68"
+        },
+        {
+          "control": "classic-delete-premature-recreation",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: classic pending create result: True != False"
+        },
+        {
+          "control": "new-delete-binding-aliases-retained-object",
+          "layer": "native-semantics",
+          "reason": "new deletion name reused the still-retained old object"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: truncate retains current position: 0 != 2"
+        },
+        {
+          "control": "failed-count-invented",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: reduced duplicate write unspecified failed count: 99 != None"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: close_original_success: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: large_position: 4294967313.0 != 4294967313"
+        },
+        {
+          "control": "uncoordinated-native-actor",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: child_before_close_exit: 0 != 32"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "e3a162ffd36c06dc37a8b3c40c4f91570d07ad1afac051437dab3ff11fe85899"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: instrumentation is only supported for the POSIX native fixture"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: Windows observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    },
+    {
+      "capture": "darwin-default-1462b80",
+      "profile": "darwin-apfs-default",
+      "recorded_outcome": "passed",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'darwin'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('16777230', '999999999999999') != ('16777230', '3129797')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "lost-original-unicode-spelling",
+          "layer": "native-semantics",
+          "reason": "APFS original composed filename spelling was not preserved"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "f7797b86c1d6ab24d6c65481cf247c460a2f02fcedc9e85c1fc8c9eb665b0b98"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: named profile contradicts platform/instrumentation"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        },
+        {
+          "control": "sdk-sysroot-missing",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "sdk-sysroot-disconnected-from-lookup",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "sdk-normalized-path-mismatch",
+          "layer": "producer-contract/sdk-selection",
+          "reason": "producer-contract/sdk-selection: normalized SDK differs from selected SDK"
+        },
+        {
+          "control": "sdk-multiline-lookup",
+          "layer": "producer-contract/sdk-selection",
+          "reason": "producer-contract/sdk-selection: SDK query must yield one absolute path"
+        }
+      ]
+    },
+    {
+      "capture": "darwin-sanitize-1462b80",
+      "profile": "darwin-apfs-sanitize",
+      "recorded_outcome": "passed",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'darwin'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('16777230', '999999999999999') != ('16777230', '3130090')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "lost-original-unicode-spelling",
+          "layer": "native-semantics",
+          "reason": "APFS original composed filename spelling was not preserved"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "c91b1fa6ba287c473de3ec7ca9ef4ce4b0f43c5730ecb721a71785e98a2d8398"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        },
+        {
+          "control": "sdk-sysroot-missing",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "sdk-sysroot-disconnected-from-lookup",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "sdk-normalized-path-mismatch",
+          "layer": "producer-contract/sdk-selection",
+          "reason": "producer-contract/sdk-selection: normalized SDK differs from selected SDK"
+        },
+        {
+          "control": "sdk-multiline-lookup",
+          "layer": "producer-contract/sdk-selection",
+          "reason": "producer-contract/sdk-selection: SDK query must yield one absolute path"
+        }
+      ]
+    },
+    {
+      "capture": "darwin-default-5cddc7f",
+      "profile": "darwin-apfs-default",
+      "recorded_outcome": "passed",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'darwin'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('16777231', '999999999999999') != ('16777231', '3129496')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "lost-original-unicode-spelling",
+          "layer": "native-semantics",
+          "reason": "APFS original composed filename spelling was not preserved"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "ba66bb1732cdf2e7fd4365161b49096add387d3b41424bd73045eb261efa3cfd"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: named profile contradicts platform/instrumentation"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        },
+        {
+          "control": "sdk-sysroot-missing",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "sdk-sysroot-disconnected-from-lookup",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "sdk-normalized-path-mismatch",
+          "layer": "producer-contract/sdk-selection",
+          "reason": "producer-contract/sdk-selection: normalized SDK differs from selected SDK"
+        },
+        {
+          "control": "sdk-multiline-lookup",
+          "layer": "producer-contract/sdk-selection",
+          "reason": "producer-contract/sdk-selection: SDK query must yield one absolute path"
+        }
+      ]
+    },
+    {
+      "capture": "darwin-sanitize-5cddc7f",
+      "profile": "darwin-apfs-sanitize",
+      "recorded_outcome": "passed",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'darwin'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('16777231', '999999999999999') != ('16777231', '3129537')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "lost-original-unicode-spelling",
+          "layer": "native-semantics",
+          "reason": "APFS original composed filename spelling was not preserved"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "09d6a3bdf375f3c0224bd828b0ffb3157ff901a5ec2b6d3f2d20cf77a66c8dbc"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        },
+        {
+          "control": "sdk-sysroot-missing",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "sdk-sysroot-disconnected-from-lookup",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "sdk-normalized-path-mismatch",
+          "layer": "producer-contract/sdk-selection",
+          "reason": "producer-contract/sdk-selection: normalized SDK differs from selected SDK"
+        },
+        {
+          "control": "sdk-multiline-lookup",
+          "layer": "producer-contract/sdk-selection",
+          "reason": "producer-contract/sdk-selection: SDK query must yield one absolute path"
+        }
+      ]
+    },
+    {
+      "capture": "darwin-case-sensitive-5cddc7f",
+      "profile": "darwin-apfs-case-sensitive",
+      "recorded_outcome": "passed",
+      "qualification_scope": "recorded standalone native fixture/profile only; no Forge production qualification",
+      "negative_controls": [
+        {
+          "control": "wrong-profile",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: platform: 'wrong' != 'darwin'"
+        },
+        {
+          "control": "missing-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "duplicated-scenario",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: POSIX inventory: ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08', 'FS-Q01'] != ['FS-Q01', 'FS-Q02', 'FS-Q04', 'FS-Q05', 'FS-Q06', 'FS-Q08']"
+        },
+        {
+          "control": "truncate-on-discovery",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: open/truncate effects: [6, 0, 0] != [6, 6, 0]"
+        },
+        {
+          "control": "creation-falsely-rolled-back",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: creation survives unpublished native close: False != True"
+        },
+        {
+          "control": "duplicate-position-independent",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: duplicate_hex: '61' != '62'"
+        },
+        {
+          "control": "replacement-retargets-open",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: old_after_replace_hex: '6e6577' != '6f6c64'"
+        },
+        {
+          "control": "share-lock-stops-native-write",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: native actor effect under advisory lock: '6f6c64' != '4e6f6c64'"
+        },
+        {
+          "control": "truncate-changes-position",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: position_after_truncate: 2 != 4294967314"
+        },
+        {
+          "control": "numeric-boolean",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: original_append: 1 != True"
+        },
+        {
+          "control": "integer-to-float",
+          "layer": "native-semantics",
+          "reason": "invalid integer: large_seek"
+        },
+        {
+          "control": "error-on-success",
+          "layer": "native-semantics",
+          "reason": "success errno must be unclaimed/null: zero_read"
+        },
+        {
+          "control": "missing-alias-identity",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: hardlink identity: ('16777243', '999999999999999') != ('16777243', '22')"
+        },
+        {
+          "control": "lost-partial-effect",
+          "layer": "native-semantics",
+          "reason": "semantic mismatch: partial bytes preserved after error: '' != '41424344'"
+        },
+        {
+          "control": "lost-original-unicode-spelling",
+          "layer": "native-semantics",
+          "reason": "APFS original composed filename spelling was not preserved"
+        },
+        {
+          "control": "normalized-only-mismatch",
+          "layer": "raw-normalized-equality",
+          "reason": "semantic mismatch: raw/normalized typed equality; full observation values omitted from this summary",
+          "full_diagnostic_sha256": "e261910216198239d7684d1455f014bb37ba7eb974a535f4d7056b4d6136b90f"
+        }
+      ],
+      "positive_controls": [
+        "coherent-native-identifier-variation",
+        "case-equivalence-characterization",
+        "unicode-equivalence-characterization"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: named profile contradicts platform/instrumentation"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: POSIX observed host/architecture disagrees"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        },
+        {
+          "control": "sdk-sysroot-missing",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "sdk-sysroot-disconnected-from-lookup",
+          "layer": "producer-contract/compile-argv",
+          "reason": "producer-contract/compile-argv: arguments differ from exact historical producer contract"
+        },
+        {
+          "control": "sdk-normalized-path-mismatch",
+          "layer": "producer-contract/sdk-selection",
+          "reason": "producer-contract/sdk-selection: normalized SDK differs from selected SDK"
+        },
+        {
+          "control": "sdk-multiline-lookup",
+          "layer": "producer-contract/sdk-selection",
+          "reason": "producer-contract/sdk-selection: SDK query must yield one absolute path"
+        }
+      ]
+    },
+    {
+      "capture": "model-v2-edf1542",
+      "profile": "lifecycle-causality-v2",
+      "recorded_outcome": "passed",
+      "qualification_scope": "bounded action/identity/admission causality; no native or production qualification",
+      "negative_controls": [
+        {
+          "id": "FS-N01",
+          "corruption": "exchange valid duplication traces",
+          "layer": "schedule-causality",
+          "reason": "executed action order differs from declared schedule: {'action': 'publish', 'event': 'action-begin', 'phase': 'schedule'} != {'event': 'action-begin', 'phase': 'schedule', 'action': 'close-source'}"
+        },
+        {
+          "id": "FS-N02",
+          "corruption": "exchange valid completion traces",
+          "layer": "schedule-causality",
+          "reason": "executed action order differs from declared schedule: {'action': 'complete', 'event': 'action-begin', 'phase': 'schedule'} != {'event': 'action-begin', 'phase': 'schedule', 'action': 'close-binding'}"
+        },
+        {
+          "id": "FS-N02-retirement",
+          "corruption": "exchange traces whose retirement cutoff previously was unobservable",
+          "layer": "schedule-causality",
+          "reason": "executed action order differs from declared schedule: {'action': 'retire-process', 'event': 'action-begin', 'phase': 'schedule'} != {'event': 'action-begin', 'phase': 'schedule', 'action': 'close-binding'}"
+        },
+        {
+          "id": "FS-N03",
+          "corruption": "move rejected publication decision before target retirement",
+          "layer": "publication-admission",
+          "reason": "publication target admission at decision: False != True"
+        },
+        {
+          "id": "FS-N04",
+          "corruption": "claim delivery after execution cutoff with coordinated aggregate",
+          "layer": "delivery-admission",
+          "reason": "delivery execution admission at decision: True != False"
+        },
+        {
+          "id": "FS-N05",
+          "corruption": "close another binding incarnation",
+          "layer": "handle-identity",
+          "reason": "binding incarnation is not live"
+        },
+        {
+          "id": "FS-N06-acquisition",
+          "corruption": "settle unknown acquisition",
+          "layer": "acquisition-identity",
+          "reason": "decision settles another acquisition: 'acquisition-2' != 'acquisition-1'"
+        },
+        {
+          "id": "FS-N06-operation",
+          "corruption": "complete unknown operation",
+          "layer": "operation-identity",
+          "reason": "unknown operation"
+        },
+        {
+          "id": "FS-N07",
+          "corruption": "omit process retirement while preserving executed action marker",
+          "layer": "action-causality",
+          "reason": "retire-target transition inventory: 0 != 1"
+        },
+        {
+          "id": "FS-N08",
+          "corruption": "aggregate delivery contradicts actual decision",
+          "layer": "aggregate-facts",
+          "reason": "facts differ from recorded transitions: {'committed_size': 4, 'guest_deliveries': 0, 'process_active': False} != {'committed_size': 4, 'guest_deliveries': 1, 'process_active': False}"
+        },
+        {
+          "id": "FS-N01-action-body",
+          "corruption": "relabel action and schedule but retain wrong executed body",
+          "layer": "action-causality",
+          "reason": "publish transition inventory: 1 != 2"
+        },
+        {
+          "id": "FS-N07-noop",
+          "corruption": "omit no-effect close while preserving its action envelope",
+          "layer": "action-causality",
+          "reason": "close-binding transition inventory: 0 != 1"
+        },
+        {
+          "id": "v2-one-way-sharing",
+          "corruption": "accept a bidirectional sharing conflict",
+          "layer": "sharing-admission",
+          "reason": "bidirectional sharing admission: True != False"
+        },
+        {
+          "id": "v2-typed-ownership",
+          "corruption": "replace integer pending count with float",
+          "layer": "ownership-state",
+          "reason": "state after reserve-open: {'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 7, 'position': 0, 'live': 0, 'pending': 1.0, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0} != {'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 7, 'position': 0, 'live': 0, 'pending': 1, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0}"
+        },
+        {
+          "id": "v2-typed-facts",
+          "corruption": "replace boolean settlement fact with integer",
+          "layer": "aggregate-facts",
+          "reason": "facts differ from recorded transitions: {'duplicate_published': True, 'second_settlement_rejected': 1, 'target_active': False} != {'duplicate_published': True, 'target_active': False, 'second_settlement_rejected': True}"
+        },
+        {
+          "id": "v2-cleanup-with-pending-acquisition",
+          "corruption": "clean open while duplicate acquisition remains pending",
+          "layer": "semantic-ownership",
+          "reason": "cleanup before live/pending ownership settled or repeated cleanup"
+        },
+        {
+          "id": "v2-destroy-with-operation",
+          "corruption": "destroy native owner while admitted operation remains",
+          "layer": "native-ownership",
+          "reason": "native destruction before operation/storage settlement"
+        },
+        {
+          "id": "v2-destroy-with-storage",
+          "corruption": "destroy native owner while storage pin remains",
+          "layer": "native-ownership",
+          "reason": "native destruction before operation/storage settlement"
+        },
+        {
+          "id": "v2-repeated-native-destruction",
+          "corruption": "destroy the same native owner twice",
+          "layer": "native-ownership",
+          "reason": "transition after final native destruction"
+        },
+        {
+          "id": "v2-committed-effect-rollback",
+          "corruption": "claim publication failure undoes committed native size effect",
+          "layer": "ownership-state",
+          "reason": "state after abort: {'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 8, 'position': 0, 'live': 0, 'pending': 0, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0} != {'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 0, 'position': 0, 'live': 0, 'pending': 0, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0}"
+        },
+        {
+          "id": "v2-duplicate-position-divergence",
+          "corruption": "claim duplicate read used an independent cursor",
+          "layer": "ownership-state",
+          "reason": "state after read: {'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 8, 'position': 1, 'live': 2, 'pending': 0, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0} != {'open': 1, 'object': 'volume-A/object-1/incarnation-1', 'size': 8, 'position': 2, 'live': 2, 'pending': 0, 'operations': 0, 'storage_pins': 0, 'cleanup': False, 'native_closed': False, 'cleanup_count': 0, 'native_close_count': 0}"
+        }
+      ],
+      "positive_controls": [
+        "all-21-schedules-and-eight-sharing-tuples",
+        "retirement-before-close-records-executed-noop",
+        "native-write-commits-before-all-completion-permutations",
+        "storage-pin-survives-semantic-cleanup"
+      ],
+      "receipt_negative_controls": [
+        {
+          "control": "sanitizer-label-without-instrumentation",
+          "layer": "producer-contract/profile",
+          "reason": "producer-contract/profile: instrumentation is only supported for the POSIX native fixture"
+        },
+        {
+          "control": "executed-binary-differs-from-build",
+          "layer": "producer-contract/execute-argv",
+          "reason": "producer-contract/execute-argv: execution does not select the compiled output with its admitted arguments"
+        },
+        {
+          "control": "fixture-host-architecture-disagreement",
+          "layer": "producer-contract/host-profile",
+          "reason": "producer-contract/host-profile: model execution host differs from receipt"
+        },
+        {
+          "control": "invalid-binary-digest",
+          "layer": "producer-contract/binary-digest",
+          "reason": "producer-contract/binary-digest: missing or invalid compiled-binary digest"
+        }
+      ]
+    }
+  ],
+  "producer_contract_controls": "../../producer-contract-controls.json",
+  "summary_policy": "Normalized-only mismatch diagnostics omit repeated full native/model observation values; each complete emitted diagnostic is bound by its SHA-256 and reproducible with --self-check. Rejection layer and reason are retained."
+}

@@ -190,3 +190,125 @@ whole-call no-mutation precondition, and preserves cleanup before current public
 terminal results. Real guest-handle publication, allocation-failure sweeps,
 namespace races, close-error ownership and native retirement integration remain
 production-consumer gates.
+
+## FS.1a validation
+
+This follow-up begins at reviewed head
+`58ed2223a9fac13e6e3b677a4fc815e193cdd4c7`. Before modification,
+`historical --self-check --require-native` reproduced 23 accepted receipts:
+19 successful captures and four preserved failed captures, with no native gaps.
+The previously pending baseline Forge CI run
+[47955006670](https://github.com/RecastIR/forge/actions/runs/47955006670)
+subsequently completed successfully. That is a baseline result, not qualification
+of the FS.1a revision.
+
+The corrected model/validation producer is
+`edf15423810f906d481ff1f681840d4a9e53dcb4`. Its separate
+[v2 model receipt](evidence/model-v2-edf1542/receipt.json) and
+[raw observations](evidence/model-v2-edf1542/raw.json) are registered under
+`lifecycle-causality-v2`. The driver remains unchanged and records all six ordered
+model stages: source identity, toolchain, compilation, execution, semantic
+validation and final source identity. Both identity observations match the
+committed six-file scope, including `lifecycle.py`.
+
+The model ran on Linux amd64 using Go 1.26.5 and passed all 21 bounded schedules
+and eight sharing tuples. Repeated development executions were byte-identical.
+The model uses no native filesystem calls and does not qualify Forge production
+code. Its write remains committed before the completion/close/retirement
+permutations. The original v1 evidence retains only its aggregate-transition
+scope; it cannot satisfy the v2 gate.
+
+### Corrected qualification and controls
+
+| Layer | Result |
+| --- | --- |
+| Authoritative historical inventory | 24/24 receipts consistent: 20 recorded successes and four retained failures; all original native gates satisfied |
+| Lifecycle v2 controls | 21 targeted negatives rejected at their intended layers, including FS-N01–FS-N08; four positives passed |
+| Ledger/hosted provenance controls | 32 negatives rejected at their intended layers, including FS-N09–FS-N15; four positive categories passed |
+| Historical producer contracts | 156 negatives rejected at their intended predicates, including FS-N16–FS-N23; all 24 applicable successful/failed captures remain positive contract cases |
+| CLI boundaries | 7/7 tests passed; raw and standalone validation cannot satisfy historical/native gates; selected-receipt bypass and missing retained raw observations reject |
+| Original semantic controls | Existing native identity/case/Unicode positive variations and historical v1/native corruption controls remain accepted/rejected as intended, with layer/reason reporting |
+| Source applicability | V2 model scope is unchanged at its committed producer. Original native/v1 observations retain historical validity while changes to validator/revision/model sources are reported separately. |
+
+All 23 required corruption classes are covered. The
+[control record](validation/fs1a/controls.json) reports each lifecycle, inventory,
+legacy/native semantic and receipt control's layer and reason. The
+[producer-control record](producer-contract-controls.json) separately records
+exact command/instrumentation controls across both historical driver contracts
+and old/new identity-helper contracts. Coordinated semantic mutations cross
+raw/normalized equality, and coordinated substitutions cross outer digests before
+the intended layer rejects. No incidental stale hash is credited as a semantic
+or producer-contract rejection.
+
+The [review disposition](fs1a-review.md) links the three pinned false-pass
+reproduction records. Cross-review additionally found and corrected invented
+v2 identity markers on old producers, Linux compiler-version disconnection,
+contradictory Darwin OS/SDK output, standalone missing raw files, evidence-root
+symlink handling, and ledger/receipt reread consistency.
+
+### Historical preservation and native recapture
+
+The [machine-readable validation record](validation/fs1a/validation.json)
+contains the original evidence-file SHA-256 manifest and preservation checks.
+All 47 original evidence files remain byte-for-byte identical: 23 receipts,
+21 raw observations and three APFS setup logs. All 23 original capture-ledger
+entries remain identical inside the new versioned envelope. All capture
+producer revisions remain ancestors of the correction branch.
+
+Native `windows.cpp`, `posix.cpp`, `capture/main.go`, the production source audit,
+production code, build files and active CI workflows are unchanged from the
+reviewed revision. Windows and Darwin recapture was not needed: the corrected
+validators exposed evidence-mechanism gaps, not a native fixture defect. No
+additional native experimental matrix was run. Existing failed compilations,
+failed executions, failed semantic validation and failed APFS setup attempts
+remain failures and contribute no successful profile.
+
+Offline provenance validation checks retained consistency and available Git
+relationships; it does not authenticate historical hosted execution or rehash
+unavailable artifact/executable bytes. All recorded synthetic event objects were
+available for this check and passed direct producer-parent/workflow binding.
+Future clones without those optional event objects report that graph limitation
+explicitly; producer/workflow source history remains mandatory. Preserve producer
+commit identities in the eventual merge rather than squashing/rebasing them away.
+
+### Repository checks
+
+These checks use the corrected research sources; runtime/build sources remain
+identical to the reviewed baseline. Exact invocations and outcomes are retained
+in the machine-readable record linked above.
+
+| Check | Result and scope |
+| --- | --- |
+| `validate.py historical --self-check --require-native --require-model-v2` | Passed with 24 ledger-bound captures and all required native/v2 profiles |
+| `validate.py applicability --require-native --require-model-v2 --target edf15423810f906d481ff1f681840d4a9e53dcb4` | Passed; historical validity and source applicability remain separate |
+| `test_validation.py` | 7/7 passed |
+| `test_evidence_revisions.py` | 21/21 passed, no skips after fetching the required historical RTP objects |
+| `go vet model.go` and `go vet capture/main.go` | Passed with Go 1.26.5, standard library only |
+| Model determinism and `gofmt` | Passed; repeated JSON output identical |
+| Python compilation, JSON parsing and whitespace checks | Passed |
+| `make format-check` | Default PATH lacked CMake; rerun of the actual repository formatting script with CMake 3.31.6 / clang-format 23.1.5 passed for the whole tree |
+| `make lint` | Not completed locally: lint preset/dependencies are not provisioned. Final hosted presets/static analysis supplies this gate. |
+| Runtime-only configure/build | Passed with CMake 3.31.6 / GCC 14.2.0; existing shadow warnings unchanged |
+| Runtime CTest | 4/4 passed: runtime contract, process admission, sleep adapter and C ABI smoke |
+
+The final branch head, synthetic merge identity, completed hosted run and
+`regression-gate` result are recorded in the PR #66 completion report after
+publication. Earlier, pending or superseded runs are not credited as final-head
+qualification. Documentation/evidence registration commits after the producer
+do not change the model's recorded source scope.
+
+### Memory and resource safety
+
+The Go machine retains bounded model objects through scenario completion and
+serialization; trace snapshots copy values and stable binding identities. The
+independent replay derives live/pending/operation/storage obligations before
+allowing semantic cleanup or native destruction. Controls exercise each
+retention boundary, stale identity and no-effect post-retirement close.
+
+Historical validation does not execute old producers. Canonical evidence paths,
+symlink rejection and ledger-bound receipt equality prevent filesystem escape
+or qualification of a different reread record. Source caches contain immutable
+Git bytes within one validation invocation. Native RAII owners and their existing
+sanitizer scope are unchanged. Neither the logical model nor Python validation
+adds a production race, native memory-safety, MEM-copyback or broader sanitizer
+claim.

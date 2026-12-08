@@ -562,6 +562,29 @@
         "image_setup_log_sha256": "9e9e08a0c1037fa27fcd3f80edc04e5cb3886e3353deabe31bddf4c00e4d2390",
         "image_setup_outcome": "help lists Case-sensitive APFS; sparse image creation, attachment and diskutil inspection passed; final detach logged disk7 ejected and capture step exited zero"
       }
+    },
+    {
+      "name": "model-v2-edf1542",
+      "receipt": "evidence/model-v2-edf1542/receipt.json",
+      "receipt_sha256": "b67bbbe94e915a1d026379123261e441f9d6f45a270691664ff1bde659e5ca8b",
+      "raw": "evidence/model-v2-edf1542/raw.json",
+      "raw_sha256": "1e2c9d93b4340980b29b8a3f947edb4661dea3e679f47906a566265a52a6f156",
+      "source_revision": "edf15423810f906d481ff1f681840d4a9e53dcb4",
+      "kind": "model",
+      "platform": "model",
+      "profile": "lifecycle-causality-v2",
+      "status": "passed",
+      "hosted": {
+        "GITHUB_JOB": "",
+        "GITHUB_REPOSITORY": "",
+        "GITHUB_RUN_ATTEMPT": "",
+        "GITHUB_RUN_ID": "",
+        "GITHUB_SHA": "",
+        "ImageOS": "",
+        "ImageVersion": "",
+        "RUNNER_ARCH": "",
+        "RUNNER_OS": ""
+      }
     }
   ]
 }
