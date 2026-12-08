@@ -51,6 +51,7 @@ the user guides above for current support.
 - [Guest architecture extensibility and 32-bit readiness](research/guest-architecture-extensibility.md)
 - [Host platform portability and native Windows execution (HOST.0)](research/host-platform-portability.md)
 - [Binary modification, community mods and software preservation (PATCH.0)](research/binary-modification-preservation.md)
+- [Historical PATCH evidence and native artifact validation (PATCH.0a)](research/binary-modification-replay-validation.md)
 - [Guest resource identity, ownership and lifecycle (IO.1a)](research/guest-resource-architecture.md)
 - [Guest I/O execution, retention, cancellation and completion (IO.1b)](research/guest-io-execution-architecture.md)
 - [Compilation scalability and resource consumption (BUILD.0)](research/compilation-scalability.md)
