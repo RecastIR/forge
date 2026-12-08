@@ -81,7 +81,7 @@ class InputProvenance(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
-        self.directory = Path(self.temporary.name)
+        self.directory = Path(self.temporary.name).resolve()
         self.provenance = provenance(self.directory)
 
     def check(self, value=None):
@@ -186,7 +186,7 @@ class FailureIndependence(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
-        self.directory = Path(self.temporary.name)
+        self.directory = Path(self.temporary.name).resolve()
         self.inputs = self.directory / "inputs"
         self.inputs.mkdir()
         self.provenance = provenance(self.inputs)

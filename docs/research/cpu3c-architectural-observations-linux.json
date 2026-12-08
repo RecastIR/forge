@@ -11,7 +11,7 @@
       "exit_code": 0,
       "stdout": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
       "stderr": "",
-      "elapsed_seconds": 0.0014575790000890265
+      "elapsed_seconds": 0.002563347999966936
     },
     {
       "label": "as-version",
@@ -22,7 +22,7 @@
       "exit_code": 0,
       "stdout": "GNU assembler (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-linux-gnu'.\n",
       "stderr": "",
-      "elapsed_seconds": 0.001471068999990166
+      "elapsed_seconds": 0.0020604230001026735
     },
     {
       "label": "objdump-version",
@@ -33,7 +33,7 @@
       "exit_code": 0,
       "stdout": "GNU objdump (GNU Binutils for Debian) 2.44\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) any later version.\nThis program has absolutely no warranty.\n",
       "stderr": "",
-      "elapsed_seconds": 0.0020689039999979286
+      "elapsed_seconds": 0.0019582610000270506
     },
     {
       "label": "compile-existing-harness",
@@ -44,12 +44,12 @@
         "-c",
         "/workspace/scratch/9d22a12b88c0/forge/tests/support/native_harness.cpp",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.39501978799989956
+      "elapsed_seconds": 0.5770876009999029
     },
     {
       "label": "assemble-original",
@@ -60,12 +60,12 @@
         "COFF=0",
         "/workspace/scratch/9d22a12b88c0/forge/tests/differential/fixtures/arithmetic/architectural_observations.S",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observations.o"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.003509988999894631
+      "elapsed_seconds": 0.003246104000027117
     },
     {
       "label": "extract-original-text",
@@ -74,13 +74,13 @@
         "--only-section=.text",
         "-O",
         "binary",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.bin"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observations.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observations.bin"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.0018831290001344314
+      "elapsed_seconds": 0.002219126999989385
     },
     {
       "label": "original-symbols",
@@ -88,137 +88,137 @@
         "nm",
         "--format=posix",
         "--print-size",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observations.o"
       ],
       "exit_code": 0,
       "stdout": "COFF a 0 \nobserve_add_byte T 0 233\nobserve_mov_ah T 233 230\nobserve_mov_ax T 463 231\nobserve_mov_eax T 694 230\nobserve_shr_dword T 8c4 2b7\n",
       "stderr": "",
-      "elapsed_seconds": 0.0016957810000803875
+      "elapsed_seconds": 0.0018487290001303336
     },
     {
       "label": "link/observe_add_byte",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_add_byte.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observations.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_add_byte.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_add_byte"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_add_byte"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.05875349500001903
+      "elapsed_seconds": 0.1032561980000537
     },
     {
       "label": "execute/observe_add_byte",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_add_byte"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_add_byte"
       ],
       "exit_code": 0,
       "stdout": "1122334455667700\n8877665544332200\nc001d00d5a5a5a5a\n4600\nffeeddccbbaa9910\n123456789abcd01\n123456789abcdef\n1200\n13579bdf2468ac80\nfedcba9876543201\nfedcba9876543210\n9201\n89abcdef01234500\n76543210fedcba01\n55aa55aa55aa55aa\n5700\n123456789abcd00\nfedcba9876543280\naa55aa55aa55aa55\n4701\nf0e1d2c3b4a59682\nf1e2d3c4b5a6901\n8000000000000001\n8600\n80000000000000fd\n7fffffffffffffff\n7ffffffffffffffe\n9300\n7fffffffffffffff\n80000000000000aa\n8899aabbccddeeff\n8600\n",
       "stderr": "",
-      "elapsed_seconds": 0.002319385000191687
+      "elapsed_seconds": 0.002401608000127453
     },
     {
       "label": "link/observe_mov_ah",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ah.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observations.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_mov_ah.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ah"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_mov_ah"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.05253999699993983
+      "elapsed_seconds": 0.10694638999984818
     },
     {
       "label": "execute/observe_mov_ah",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ah"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_mov_ah"
       ],
       "exit_code": 0,
       "stdout": "1122334455660000\n8877665544332200\nc001d00d5a5a5a5a\n4600\nffeeddccbbaa010f\n123456789abcd01\n123456789abcdef\n9700\n13579bdf2468017f\nfedcba9876543201\nfedcba9876543210\n200\n89abcdef012301ff\n76543210fedcba01\n55aa55aa55aa55aa\n1601\n123456789ab8080\nfedcba9876543280\naa55aa55aa55aa55\n8701\nf0e1d2c3b4a50181\nf1e2d3c4b5a6901\n8000000000000001\n1600\n800000000000fffe\n7fffffffffffffff\n7ffffffffffffffe\n200\n7fffffffffffaa55\n80000000000000aa\n8899aabbccddeeff\n8600\n",
       "stderr": "",
-      "elapsed_seconds": 0.0019861109999510518
+      "elapsed_seconds": 0.0021435099999962404
     },
     {
       "label": "link/observe_mov_ax",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ax.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observations.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_mov_ax.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ax"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_mov_ax"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.048343921999958184
+      "elapsed_seconds": 0.08847082300007969
     },
     {
       "label": "execute/observe_mov_ax",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_ax"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_mov_ax"
       ],
       "exit_code": 0,
       "stdout": "1122334455662200\n8877665544332200\nc001d00d5a5a5a5a\n4600\nffeeddccbbaacd01\n123456789abcd01\n123456789abcdef\n9700\n13579bdf24683201\nfedcba9876543201\nfedcba9876543210\n200\n89abcdef0123ba01\n76543210fedcba01\n55aa55aa55aa55aa\n1601\n123456789ab3280\nfedcba9876543280\naa55aa55aa55aa55\n8701\nf0e1d2c3b4a56901\nf1e2d3c4b5a6901\n8000000000000001\n1600\n800000000000ffff\n7fffffffffffffff\n7ffffffffffffffe\n200\n7fffffffffff00aa\n80000000000000aa\n8899aabbccddeeff\n8600\n",
       "stderr": "",
-      "elapsed_seconds": 0.0018870850001349027
+      "elapsed_seconds": 0.001879585000096995
     },
     {
       "label": "link/observe_mov_eax",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_eax.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observations.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_mov_eax.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_eax"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_mov_eax"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.04772968300017055
+      "elapsed_seconds": 0.15416138599994156
     },
     {
       "label": "execute/observe_mov_eax",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_mov_eax"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_mov_eax"
       ],
       "exit_code": 0,
       "stdout": "44332200\n8877665544332200\nc001d00d5a5a5a5a\n4600\n89abcd01\n123456789abcd01\n123456789abcdef\n9700\n76543201\nfedcba9876543201\nfedcba9876543210\n200\nfedcba01\n76543210fedcba01\n55aa55aa55aa55aa\n1601\n76543280\nfedcba9876543280\naa55aa55aa55aa55\n8701\n4b5a6901\nf1e2d3c4b5a6901\n8000000000000001\n1600\nffffffff\n7fffffffffffffff\n7ffffffffffffffe\n200\naa\n80000000000000aa\n8899aabbccddeeff\n8600\n",
       "stderr": "",
-      "elapsed_seconds": 0.0021486329999333975
+      "elapsed_seconds": 0.0023047349998250866
     },
     {
       "label": "link/observe_shr_dword",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observations.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_shr_dword.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observations.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_shr_dword.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_shr_dword"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_shr_dword"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.044003863999932946
+      "elapsed_seconds": 0.04920264599991242
     },
     {
       "label": "execute/observe_shr_dword",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/observe_shr_dword"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/observe_shr_dword"
       ],
       "exit_code": 0,
       "stdout": "80000001\n0\nc001d00d5a5a5a5a\n10100\n80000001\n20\n123456789abcdef\n1000101\n80000001\n40\nfedcba9876543210\n1000101\n80000001\n60\n55aa55aa55aa55aa\n0\n40000000\n1\naa55aa55aa55aa55\n101\n1\n1\n8000000000000001\n0\n3fffffff\n2\n7ffffffffffffffe\n101\n1\n1f\n8899aabbccddeeff\n0\n1999a222\n21\n102030405060708\n100\n0\n3f\n1122334455667788\n10101\n",
       "stderr": "",
-      "elapsed_seconds": 0.002315309999858073
+      "elapsed_seconds": 0.0026986579998720117
     },
     {
       "label": "assemble/destination-byte",
@@ -227,39 +227,39 @@
         "--64",
         "--defsym",
         "COFF=0",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/destination-byte.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte.o"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/destination-byte.o"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.015576560999988942
+      "elapsed_seconds": 0.00314687199988839
     },
     {
       "label": "link/destination-byte",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/destination-byte.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/destination-byte.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/destination-byte"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.0480600719999984
+      "elapsed_seconds": 0.1006180240001413
     },
     {
       "label": "execute/destination-byte",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/destination-byte"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/destination-byte"
       ],
       "exit_code": 0,
       "stdout": "1122334455667701\n8877665544332200\nc001d00d5a5a5a5a\n4600\n",
       "stderr": "",
-      "elapsed_seconds": 0.0020385499999520107
+      "elapsed_seconds": 0.003162053999858472
     },
     {
       "label": "assemble/preserved-upper-parent",
@@ -268,39 +268,39 @@
         "--64",
         "--defsym",
         "COFF=0",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-upper-parent.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent.o"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-upper-parent.o"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.003411082999946302
+      "elapsed_seconds": 0.0042892889998711325
     },
     {
       "label": "link/preserved-upper-parent",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-upper-parent.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-upper-parent.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-upper-parent"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.0509456009999667
+      "elapsed_seconds": 0.0682343910000327
     },
     {
       "label": "execute/preserved-upper-parent",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-upper-parent"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-upper-parent"
       ],
       "exit_code": 0,
       "stdout": "1122324455667700\n8877665544332200\nc001d00d5a5a5a5a\n4600\n",
       "stderr": "",
-      "elapsed_seconds": 0.0021009159997902316
+      "elapsed_seconds": 0.002453104000096573
     },
     {
       "label": "assemble/source-register",
@@ -309,39 +309,39 @@
         "--64",
         "--defsym",
         "COFF=0",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/source-register.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register.o"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/source-register.o"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.002992686999959915
+      "elapsed_seconds": 0.006072050000057061
     },
     {
       "label": "link/source-register",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/source-register.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/source-register.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/source-register"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.061328934999892226
+      "elapsed_seconds": 0.056883137999875544
     },
     {
       "label": "execute/source-register",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/source-register"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/source-register"
       ],
       "exit_code": 0,
       "stdout": "1122334455660000\n8877645544332200\nc001d00d5a5a5a5a\n4600\n",
       "stderr": "",
-      "elapsed_seconds": 0.0024049819999163446
+      "elapsed_seconds": 0.002665749000016149
     },
     {
       "label": "assemble/nondestination-r8",
@@ -350,39 +350,39 @@
         "--64",
         "--defsym",
         "COFF=0",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/nondestination-r8.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8.o"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/nondestination-r8.o"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.0025810579998051253
+      "elapsed_seconds": 0.003110597999921083
     },
     {
       "label": "link/nondestination-r8",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/nondestination-r8.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/nondestination-r8.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/nondestination-r8"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.047630656000137606
+      "elapsed_seconds": 0.07815957999991952
     },
     {
       "label": "execute/nondestination-r8",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/nondestination-r8"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/nondestination-r8"
       ],
       "exit_code": 0,
       "stdout": "1122334455667700\n8877665544332200\nc001f00d5a5a5a5a\n4600\n",
       "stderr": "",
-      "elapsed_seconds": 0.0021855630000118254
+      "elapsed_seconds": 0.0027911849999782135
     },
     {
       "label": "assemble/defined-add-carry",
@@ -391,39 +391,39 @@
         "--64",
         "--defsym",
         "COFF=0",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/defined-add-carry.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry.o"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/defined-add-carry.o"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.003391177999901629
+      "elapsed_seconds": 0.0036753949998455937
     },
     {
       "label": "link/defined-add-carry",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/defined-add-carry.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/defined-add-carry.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/defined-add-carry"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.05378930200004106
+      "elapsed_seconds": 0.0594719079999777
     },
     {
       "label": "execute/defined-add-carry",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/defined-add-carry"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/defined-add-carry"
       ],
       "exit_code": 0,
       "stdout": "1122334455667700\n8877665544332200\nc001d00d5a5a5a5a\n4700\n",
       "stderr": "",
-      "elapsed_seconds": 0.002011149000054502
+      "elapsed_seconds": 0.0024143719999756286
     },
     {
       "label": "assemble/preserved-mov-carry",
@@ -432,39 +432,39 @@
         "--64",
         "--defsym",
         "COFF=0",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-mov-carry.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry.o"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-mov-carry.o"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.0033217200000308367
+      "elapsed_seconds": 0.0034633359998679225
     },
     {
       "label": "link/preserved-mov-carry",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-mov-carry.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-mov-carry.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-mov-carry"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.04449422099992262
+      "elapsed_seconds": 0.06297439800005122
     },
     {
       "label": "execute/preserved-mov-carry",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-mov-carry"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-mov-carry"
       ],
       "exit_code": 0,
       "stdout": "1122334455660000\n8877665544332200\nc001d00d5a5a5a5a\n4700\n",
       "stderr": "",
-      "elapsed_seconds": 0.0019822360000034678
+      "elapsed_seconds": 0.002491081000016493
     },
     {
       "label": "assemble/preserved-shift-count",
@@ -473,39 +473,39 @@
         "--64",
         "--defsym",
         "COFF=0",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-shift-count.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count.o"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-shift-count.o"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.003308940999886545
+      "elapsed_seconds": 0.004287591999855067
     },
     {
       "label": "link/preserved-shift-count",
       "argv": [
         "g++",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/harness.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count.o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count.s",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/harness.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-shift-count.o",
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-shift-count.s",
         "-o",
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-shift-count"
       ],
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "elapsed_seconds": 0.04572036600006868
+      "elapsed_seconds": 0.05160180500001843
     },
     {
       "label": "execute/preserved-shift-count",
       "argv": [
-        "/tmp/forge-cpu-observation-controls-5ozlduce/preserved-shift-count"
+        "/tmp/forge-cpu-observation-controls-2mwz81xr/preserved-shift-count"
       ],
       "exit_code": 0,
       "stdout": "80000001\n1\nc001d00d5a5a5a5a\n10100\n",
       "stderr": "",
-      "elapsed_seconds": 0.0020322999998825253
+      "elapsed_seconds": 0.002330642000060834
     }
   ],
   "original_observations": [
@@ -646,7 +646,7 @@
       "stderr": "",
       "exit_code": 0,
       "comparison_errors": [],
-      "comparison_seconds": 0.00019764299986491096,
+      "comparison_seconds": 0.00012744900004690862,
       "status": "passed"
     },
     {
@@ -786,7 +786,7 @@
       "stderr": "",
       "exit_code": 0,
       "comparison_errors": [],
-      "comparison_seconds": 0.00012253199997758202,
+      "comparison_seconds": 8.772999990469543e-05,
       "status": "passed"
     },
     {
@@ -926,7 +926,7 @@
       "stderr": "",
       "exit_code": 0,
       "comparison_errors": [],
-      "comparison_seconds": 8.700900002622802e-05,
+      "comparison_seconds": 0.00021069200010970235,
       "status": "passed"
     },
     {
@@ -1066,7 +1066,7 @@
       "stderr": "",
       "exit_code": 0,
       "comparison_errors": [],
-      "comparison_seconds": 0.0001322859998253989,
+      "comparison_seconds": 0.00011100400001851085,
       "status": "passed"
     },
     {
@@ -1238,7 +1238,7 @@
       "stderr": "",
       "exit_code": 0,
       "comparison_errors": [],
-      "comparison_seconds": 0.00013197599992054165,
+      "comparison_seconds": 9.519099990029645e-05,
       "status": "passed"
     }
   ],
@@ -1538,7 +1538,7 @@
       "status": "detected-semantic-mismatch"
     }
   ],
-  "source_revision": "8c77a516eca781ae96cfd1fb71938d4253fc7b6f",
+  "source_revision": "a50fdd0cd27a535d0ed8086f389e288dcdb3dda8",
   "host": {
     "system": "Linux",
     "machine": "x86_64",
@@ -1585,5 +1585,5 @@
     }
   },
   "temporary_artifact_bytes": 241808,
-  "elapsed_seconds": 1.0939680250000947
+  "elapsed_seconds": 1.6698920490000546
 }

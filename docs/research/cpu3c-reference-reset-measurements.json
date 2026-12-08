@@ -1,7 +1,7 @@
 {
   "schema": "forge-cpu3c-reference-reset-measurements-v1",
-  "captured_at": "2026-12-08T14:29:16.162228+00:00",
-  "baseline_revision": "20b0d8d984ec8a35e253c034d59194d252bf93bb",
+  "captured_at": "2026-12-08T14:49:44.978448+00:00",
+  "baseline_revision": "a50fdd0cd27a535d0ed8086f389e288dcdb3dda8",
   "sources_sha256": {
     "tests/integration/test_unicorn_reference.py": "b3c3db09dec9dddd50dfcadc3fcd80c77e289bb664db277d273887855cf44c97",
     "tests/integration/unicorn_reference.py": "0be4d237935c0b8d3fc0de4c48d27713377bc8a295970df3e3ddd05e66433bb8"
@@ -407,164 +407,164 @@
       "strategy": "fresh-per-input",
       "repetition": 1,
       "inputs": 96,
-      "setup_seconds": 0.04154730000016116,
-      "reset_seconds": 0.000980219000211946,
-      "execution_seconds": 0.016966530000217972,
-      "observation_seconds": 0.0023085390001824635,
-      "total_seconds": 0.06190428700006123,
+      "setup_seconds": 0.052579399000933336,
+      "reset_seconds": 0.0018435320005210087,
+      "execution_seconds": 0.02363328799970077,
+      "observation_seconds": 0.0038183600004231266,
+      "total_seconds": 0.08197178199998234,
       "mismatches": 0
     },
     {
       "strategy": "fresh-per-input",
       "repetition": 2,
       "inputs": 96,
-      "setup_seconds": 0.038302369000689396,
-      "reset_seconds": 0.00088455500042528,
-      "execution_seconds": 0.01560117899953184,
-      "observation_seconds": 0.002490576000582223,
-      "total_seconds": 0.05745122099995115,
+      "setup_seconds": 0.048123499999746855,
+      "reset_seconds": 0.0012536300009742263,
+      "execution_seconds": 0.020222601999876133,
+      "observation_seconds": 0.0038597759996719105,
+      "total_seconds": 0.07374474900007044,
       "mismatches": 0
     },
     {
       "strategy": "fresh-per-input",
       "repetition": 3,
       "inputs": 96,
-      "setup_seconds": 0.03500889199995072,
-      "reset_seconds": 0.0009648999999853913,
-      "execution_seconds": 0.01629580500036809,
-      "observation_seconds": 0.001768819999938387,
-      "total_seconds": 0.0542062030000352,
+      "setup_seconds": 0.09023970900057066,
+      "reset_seconds": 0.00557052899921473,
+      "execution_seconds": 0.04012952199968822,
+      "observation_seconds": 0.008087129001069115,
+      "total_seconds": 0.14483537199998864,
       "mismatches": 0
     },
     {
       "strategy": "fresh-per-batch-four-register-reset",
       "repetition": 1,
       "inputs": 96,
-      "setup_seconds": 0.00028732900011618767,
-      "reset_seconds": 0.0006528860001253634,
-      "execution_seconds": 0.013084353000522242,
-      "observation_seconds": 0.0014150040007052667,
-      "total_seconds": 0.015659170000049016,
+      "setup_seconds": 0.00037493000149879663,
+      "reset_seconds": 0.0008435980009835475,
+      "execution_seconds": 0.02015542899926004,
+      "observation_seconds": 0.0018039710018911137,
+      "total_seconds": 0.023718287999827226,
       "mismatches": 95
     },
     {
       "strategy": "fresh-per-batch-four-register-reset",
       "repetition": 2,
       "inputs": 96,
-      "setup_seconds": 0.00043702400012080034,
-      "reset_seconds": 0.0006055950000245502,
-      "execution_seconds": 0.015138062999994872,
-      "observation_seconds": 0.0012025160007169688,
-      "total_seconds": 0.01767243699998744,
+      "setup_seconds": 0.0006091399991419166,
+      "reset_seconds": 0.0009337190006135643,
+      "execution_seconds": 0.017460115001085796,
+      "observation_seconds": 0.0023023580008612043,
+      "total_seconds": 0.023640591999992466,
       "mismatches": 95
     },
     {
       "strategy": "fresh-per-batch-four-register-reset",
       "repetition": 3,
       "inputs": 96,
-      "setup_seconds": 0.0005488079998485773,
-      "reset_seconds": 0.0006534879992159404,
-      "execution_seconds": 0.015050373000917716,
-      "observation_seconds": 0.0013082310003937891,
-      "total_seconds": 0.01787510199994813,
+      "setup_seconds": 0.0006977730022299511,
+      "reset_seconds": 0.0006672009983503813,
+      "execution_seconds": 0.01566874299965093,
+      "observation_seconds": 0.0016612240003723855,
+      "total_seconds": 0.019064193000076557,
       "mismatches": 95
     },
     {
       "strategy": "context-and-stack-reset",
       "repetition": 1,
       "inputs": 96,
-      "setup_seconds": 0.0005418250004822767,
-      "reset_seconds": 0.0008574479993512796,
-      "execution_seconds": 0.014616324000144232,
-      "observation_seconds": 0.0013514710000208652,
-      "total_seconds": 0.017650168999921334,
+      "setup_seconds": 0.0011212810006782092,
+      "reset_seconds": 0.001234317000808005,
+      "execution_seconds": 0.013789585000267834,
+      "observation_seconds": 0.0016390619991852873,
+      "total_seconds": 0.018112143000053038,
       "mismatches": 0
     },
     {
       "strategy": "context-and-stack-reset",
       "repetition": 2,
       "inputs": 96,
-      "setup_seconds": 0.0005488529998274316,
-      "reset_seconds": 0.0007729359992936224,
-      "execution_seconds": 0.014786928000148691,
-      "observation_seconds": 0.001231286000233922,
-      "total_seconds": 0.01765720000003057,
+      "setup_seconds": 0.0005488039987540105,
+      "reset_seconds": 0.0009468529992773256,
+      "execution_seconds": 0.014531441999679373,
+      "observation_seconds": 0.0016206869986490346,
+      "total_seconds": 0.018466046000185088,
       "mismatches": 0
     },
     {
       "strategy": "context-and-stack-reset",
       "repetition": 3,
       "inputs": 96,
-      "setup_seconds": 0.00044201599951065873,
-      "reset_seconds": 0.0008134689994676592,
-      "execution_seconds": 0.013723183999672983,
-      "observation_seconds": 0.0012482969997336113,
-      "total_seconds": 0.016534164999939094,
+      "setup_seconds": 0.0005128810009864537,
+      "reset_seconds": 0.0008722549987396633,
+      "execution_seconds": 0.015324319000683317,
+      "observation_seconds": 0.0014055020010346198,
+      "total_seconds": 0.018476792000001296,
       "mismatches": 0
     },
     {
       "strategy": "explicit-gpr-flags-stack-reset",
       "repetition": 1,
       "inputs": 96,
-      "setup_seconds": 0.0004256070005794754,
-      "reset_seconds": 0.003267268999479711,
-      "execution_seconds": 0.012023953999687365,
-      "observation_seconds": 0.0011549929997727304,
-      "total_seconds": 0.017151570000009997,
+      "setup_seconds": 0.0005049130008956126,
+      "reset_seconds": 0.004323898999928133,
+      "execution_seconds": 0.020888704000299185,
+      "observation_seconds": 0.001730106000422893,
+      "total_seconds": 0.027772283000103926,
       "mismatches": 0
     },
     {
       "strategy": "explicit-gpr-flags-stack-reset",
       "repetition": 2,
       "inputs": 96,
-      "setup_seconds": 0.00048393099996246747,
-      "reset_seconds": 0.0038509010003053845,
-      "execution_seconds": 0.01061362099994767,
-      "observation_seconds": 0.0014823319996821738,
-      "total_seconds": 0.01671882999994523,
+      "setup_seconds": 0.0009054940003352385,
+      "reset_seconds": 0.003661088000399104,
+      "execution_seconds": 0.012485894000064945,
+      "observation_seconds": 0.0013453350004510867,
+      "total_seconds": 0.02269871199996487,
       "mismatches": 0
     },
     {
       "strategy": "explicit-gpr-flags-stack-reset",
       "repetition": 3,
       "inputs": 96,
-      "setup_seconds": 0.00045269300085237774,
-      "reset_seconds": 0.003165370000033363,
-      "execution_seconds": 0.010431144999643038,
-      "observation_seconds": 0.0010749129996838747,
-      "total_seconds": 0.015416730999959327,
+      "setup_seconds": 0.0006264210007884685,
+      "reset_seconds": 0.0036919820006460213,
+      "execution_seconds": 0.012181089000932843,
+      "observation_seconds": 0.0011621919995832286,
+      "total_seconds": 0.02075073300011354,
       "mismatches": 0
     }
   ],
   "emulator_creation_samples": [
     {
       "inputs": 96,
-      "creation_seconds": 0.0007149360001221794
+      "creation_seconds": 0.0012825190021885646
     },
     {
       "inputs": 96,
-      "creation_seconds": 0.00042549300007976854
+      "creation_seconds": 0.0005032249998748739
     },
     {
       "inputs": 96,
-      "creation_seconds": 0.00043535000065730856
+      "creation_seconds": 0.0004720520000773831
     }
   ],
   "selected_helper_samples": [
     {
-      "total_seconds": 0.07770616899995275,
-      "comparison_seconds": 4.546799993931927e-05
+      "total_seconds": 0.1021663129999979,
+      "comparison_seconds": 9.07339999685064e-05
     },
     {
-      "total_seconds": 0.08319506999998794,
-      "comparison_seconds": 3.904800007603626e-05
+      "total_seconds": 0.1128331419999995,
+      "comparison_seconds": 4.3704000063371495e-05
     },
     {
-      "total_seconds": 0.0818606399999453,
-      "comparison_seconds": 4.3444999960229325e-05
+      "total_seconds": 0.0857530340001631,
+      "comparison_seconds": 4.432600007930887e-05
     }
   ],
-  "selected_helper_median_seconds": 0.0818606399999453,
+  "selected_helper_median_seconds": 0.1021663129999979,
   "limits": "100 instructions and 1000000 microseconds per input",
   "interpretation": "Local reset control, not native target qualification or whole-ISA throughput."
 }

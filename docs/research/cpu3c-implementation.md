@@ -167,6 +167,7 @@ passing Windows reference.
 | Provider-pair / fatal reference controls | 22 / 15 passed |
 | CTest qualification tooling controls | Four passed |
 | Original CPU.3a.1 historical evidence validator | 27 passed, zero skipped |
+| Historical evidence revision / multi-image retained evidence controls | 21 / 12 passed |
 | Native macOS ARM64 baseline/O2, sanitizer and final hosted named acceptance | Pending hosted execution; not available on the local Linux x64 host |
 
 Local `make format-check` stopped because CMake is absent. `make lint`,
@@ -196,12 +197,12 @@ in this infrastructure change.
 
 | Operation | Observed local cost |
 | --- | ---: |
-| Selected fresh ordinary reference, 96-input batch, median of three | 0.081861 s |
-| Independent fresh reset baseline, same 96 inputs | 0.057451 s |
-| Context plus stack reset, same bounded control | 0.017650 s |
-| Explicit GPR/flags/stack reset, same bounded control | 0.016719 s |
-| Original x64 observer and seven compiled mutant controls, including harness compilation | 1.093968 s |
-| Retained x64 observation/control receipt | 46,615 bytes |
+| Selected fresh ordinary reference, 96-input batch, median of three | 0.102166 s |
+| Independent fresh reset baseline, same 96 inputs | 0.081972 s |
+| Context plus stack reset, same bounded control | 0.018466 s |
+| Explicit GPR/flags/stack reset, same bounded control | 0.022699 s |
+| Original x64 observer and seven compiled mutant controls, including harness compilation | 1.669892 s |
+| Retained x64 observation/control receipt | 46,604 bytes |
 
 Rejected reuse alternatives are measurements, not qualified general reset
 implementations. Hosted pilot receipts separately record assembly/linking,

@@ -142,23 +142,25 @@ have not been rewritten.
 The [retained measurement record](cpu3c-reference-reset-measurements.json)
 contains the exact original specimen, all 96 input pairs, three samples per
 strategy, source-file SHA256 identities, baseline revision, host, Python and
-Unicorn versions. Each row below is a median of three serial runs on the same
+Unicorn versions. This retained rerun was captured at published producer
+`a50fdd0cd27a535d0ed8086f389e288dcdb3dda8`; all 15 reset controls passed in
+0.297 seconds before measurement. Each row below is a median of three serial runs on the same
 local host. Times are seconds per 96-input batch. Setup includes creating and
 mapping engines; reset includes input/register/memory writes; observation is the
 fixed copied record. Medians of components need not sum to the median total.
 
 | Strategy | Setup | Reset | Execution | Observation | Total | Mismatches |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fresh per input, independent control | 0.038302 | 0.000965 | 0.016296 | 0.002309 | 0.057451 | 0 |
-| Batch with old four-register reset | 0.000437 | 0.000653 | 0.015050 | 0.001308 | 0.017672 | 95 |
-| Context plus stack reset | 0.000542 | 0.000813 | 0.014616 | 0.001248 | 0.017650 | 0 |
-| Explicit GPR, flags and stack reset | 0.000453 | 0.003267 | 0.010614 | 0.001155 | 0.016719 | 0 |
+| Fresh per input, independent control | 0.052579 | 0.001844 | 0.023633 | 0.003860 | 0.081972 | 0 |
+| Batch with old four-register reset | 0.000609 | 0.000844 | 0.017460 | 0.001804 | 0.023641 | 95 |
+| Context plus stack reset | 0.000549 | 0.000947 | 0.014531 | 0.001621 | 0.018466 | 0 |
+| Explicit GPR, flags and stack reset | 0.000626 | 0.003692 | 0.012486 | 0.001345 | 0.022699 | 0 |
 
-Creating 96 empty engines took a median **0.000435 s**, excluding mapping,
+Creating 96 empty engines took a median **0.000503 s**, excluding mapping,
 initialization and destruction. The actual selected helper, including input
 validation, temporary completion hook, observation copies and comparison,
-took **0.081861 s** per 96-input batch. Its final exact comparison took
-**0.000043 s**. The retained JSON occupies **9,352 bytes**. These costs include
+took **0.102166 s** per 96-input batch. Its final exact comparison took
+**0.000044 s**. The retained JSON occupies **9,347 bytes**. These costs include
 the one-second execution-deadline mechanism and the unchanged 100-instruction
 budget; they do not imply a throughput estimate for the ISA or larger programs.
 
