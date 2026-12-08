@@ -13,6 +13,7 @@ on:
       - tests/differential/reference/lifecycle.py
       - tests/differential/reference/lifecycle_windows.py
       - tests/differential/reference/crt_streams.py
+      - tests/differential/reference/symbolize.py
       - tools/verify-windows-references.sh
   workflow_dispatch:
     inputs:
@@ -141,6 +142,13 @@ jobs:
           python -B tests/differential/reference/reliability.py run --arm windows-isolated --harness "$harness" \
             --executables executables --output evidence/isolated --seconds "$ISOLATED_SECONDS" \
             --load ${{ matrix.load }} --label "${{ matrix.harness }}-vm${{ matrix.vm }}"
+      - name: Symbolize retained stall evidence
+        if: always()
+        shell: pwsh
+        run: |
+          $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+          if (-not (Test-Path $cdb)) { Write-Output 'cdb is not installed; locations stay unresolved'; exit 0 }
+          python -B tests/differential/reference/symbolize.py evidence $cdb "srv*$env:RUNNER_TEMP\symbols*https://msdl.microsoft.com/download/symbols"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -185,6 +193,7 @@ jobs:
         shell: bash
         env:
           FORGE_LIFECYCLE_DIAGNOSTIC_SECONDS: '30'
+          FORGE_LIFECYCLE_DUMPS: ${{ github.workspace }}/evidence/dumps
         run: |
           (cd executables && sha256sum --strict --check --quiet SHA256SUMS)
           PE_MANIFEST_SHA256=$(sha256sum executables/SHA256SUMS | cut -d' ' -f1)
@@ -204,6 +213,13 @@ jobs:
             echo "repetition=$repetition outcome=$outcome seconds=$(( $(date +%s) - started ))" | tee -a evidence/suite.txt
           done
           test "$failures" = 0
+      - name: Symbolize retained stall evidence
+        if: always()
+        shell: pwsh
+        run: |
+          $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+          if (-not (Test-Path $cdb)) { Write-Output 'cdb is not installed; locations stay unresolved'; exit 0 }
+          python -B tests/differential/reference/symbolize.py evidence $cdb "srv*$env:RUNNER_TEMP\symbols*https://msdl.microsoft.com/download/symbols"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
