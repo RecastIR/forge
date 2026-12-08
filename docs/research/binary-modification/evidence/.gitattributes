@@ -1,0 +1,2 @@
+# Preserve the exact GCC --version output, including its final blank line.
+linux-x86_64-v1/gcc-version.stdout whitespace=-blank-at-eof

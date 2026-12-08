@@ -1,0 +1,408 @@
+{
+  "version": "PATCH.0a/historical-v1",
+  "observation_kind": "subsequent-offline-validation-no-new-execution",
+  "validated_utc": "2026-12-08T18:18:01Z",
+  "historical_integrity": "valid",
+  "research_baseline": "800a1d745473c676c4ab978b728bf84ac67e60b2",
+  "historical_producer": "b6b73f563a9b8921a256526b09217b259a3f64ba",
+  "historical_capture_revision": "b95fd0b1277b5ac79233b6fa5bedec29e55f7d84",
+  "historical_capture_path": "docs/research/binary-modification/evidence/linux-x86_64-v1",
+  "historical_capture_tree": "42114f132bb5681dd3a708db9f48996a45188dc9",
+  "historical_receipt": {
+    "git_blob": "44fd5f4e2e799775eeee3f83c431b6ac8f783adf",
+    "identity": {
+      "size": 10069,
+      "sha256": "524e3d0f4fee9bdf9bf6098ae8f7910492630019a7802904a384d4e642db08c9"
+    }
+  },
+  "historical_producer_objects": {
+    "capture.go": {
+      "git_blob": "b81b4855cb6620c287deeedd41e9bf89014cf5ae",
+      "identity": {
+        "size": 13866,
+        "sha256": "f142c124652e6f3f6cfd14bbe77a81b3e16a10f1e98dcb062f2be8bcd2d50d50"
+      }
+    },
+    "contract.json": {
+      "git_blob": "5940fa4aef66da5f58e24ad08b5e4712c02f4452",
+      "identity": {
+        "size": 1310,
+        "sha256": "9bacc5f2c77b5f42a9445867906d8ec4ed81ae03d31675f462b2f74accf0cc85"
+      }
+    },
+    "experiments_test.go": {
+      "git_blob": "0ffe3e2778e1cd77ba1beaf4f06d1061fa64cbce",
+      "identity": {
+        "size": 10522,
+        "sha256": "d975cc7d3461eae75936128c9544c56347283abd432f75637bb080dccc41be4b"
+      }
+    },
+    "fixture.go": {
+      "git_blob": "a509fe758c8702e61771f62a184b0cd3af1ea8ee",
+      "identity": {
+        "size": 9321,
+        "sha256": "e2c92753ec64f6b7f23e15e942a618418106ac924270eb3de1dd865a15f48c0b"
+      }
+    },
+    "fixtures/native-probe.c": {
+      "git_blob": "c922cff0333fc5f361b339c229ab58118f8a21e0",
+      "identity": {
+        "size": 2187,
+        "sha256": "69c388e96b6c15c1f1044088a991219eb5a67bf97524f341030ac18d467f153e"
+      }
+    },
+    "models.go": {
+      "git_blob": "5a209a94316114b7c497c11b89d1998223cfb24f",
+      "identity": {
+        "size": 8849,
+        "sha256": "300a2f5f7dd7cf7893686c6793684679e01d112310c7d8fe883c7f57e16cfa5f"
+      }
+    },
+    "verify.go": {
+      "git_blob": "c95975803149fd456feea586038b93e3ad842150",
+      "identity": {
+        "size": 19552,
+        "sha256": "b516b1b565fb7ced07390f889a08ad6ea0590cd6335463b1c7554b3d8274e06c"
+      }
+    }
+  },
+  "native_git_blob": "f34f628637be8d7ba754588b1d5b8c5884e1316e",
+  "native_artifact": {
+    "identity": {
+      "size": 16128,
+      "sha256": "ab66e96ded1992d46392958cfaaf172b3132f7c4fc28a9d813a1060bcfe6c7e1"
+    },
+    "format": "ELF",
+    "class": "ELFCLASS64",
+    "endianness": "ELFDATA2LSB",
+    "type": "ET_DYN",
+    "machine": "EM_X86_64",
+    "version": "EV_CURRENT",
+    "os_abi": "ELFOSABI_NONE",
+    "abi_version": 0,
+    "entry": 4288,
+    "header_size": 64,
+    "program_header_offset": 64,
+    "program_header_entry_size": 56,
+    "program_header_count": 14,
+    "section_header_offset": 14144,
+    "section_header_entry_size": 64,
+    "section_header_count": 31,
+    "section_string_table_index": 30,
+    "program_headers": [
+      {
+        "index": 0,
+        "type": "PT_PHDR",
+        "type_code": 6,
+        "flags": 4,
+        "file_offset": 64,
+        "virtual_address": 64,
+        "physical_address": 64,
+        "file_size": 784,
+        "memory_size": 784,
+        "alignment": 8
+      },
+      {
+        "index": 1,
+        "type": "PT_INTERP",
+        "type_code": 3,
+        "flags": 4,
+        "file_offset": 916,
+        "virtual_address": 916,
+        "physical_address": 916,
+        "file_size": 28,
+        "memory_size": 28,
+        "alignment": 1
+      },
+      {
+        "index": 2,
+        "type": "PT_LOAD",
+        "type_code": 1,
+        "flags": 4,
+        "file_offset": 0,
+        "virtual_address": 0,
+        "physical_address": 0,
+        "file_size": 1576,
+        "memory_size": 1576,
+        "alignment": 4096
+      },
+      {
+        "index": 3,
+        "type": "PT_LOAD",
+        "type_code": 1,
+        "flags": 5,
+        "file_offset": 4096,
+        "virtual_address": 4096,
+        "physical_address": 4096,
+        "file_size": 681,
+        "memory_size": 681,
+        "alignment": 4096
+      },
+      {
+        "index": 4,
+        "type": "PT_LOAD",
+        "type_code": 1,
+        "flags": 4,
+        "file_offset": 8192,
+        "virtual_address": 8192,
+        "physical_address": 8192,
+        "file_size": 708,
+        "memory_size": 708,
+        "alignment": 4096
+      },
+      {
+        "index": 5,
+        "type": "PT_LOAD",
+        "type_code": 1,
+        "flags": 6,
+        "file_offset": 11728,
+        "virtual_address": 15824,
+        "physical_address": 15824,
+        "file_size": 584,
+        "memory_size": 592,
+        "alignment": 4096
+      },
+      {
+        "index": 6,
+        "type": "PT_DYNAMIC",
+        "type_code": 2,
+        "flags": 6,
+        "file_offset": 11744,
+        "virtual_address": 15840,
+        "physical_address": 15840,
+        "file_size": 480,
+        "memory_size": 480,
+        "alignment": 8
+      },
+      {
+        "index": 7,
+        "type": "PT_NOTE",
+        "type_code": 4,
+        "flags": 4,
+        "file_offset": 848,
+        "virtual_address": 848,
+        "physical_address": 848,
+        "file_size": 32,
+        "memory_size": 32,
+        "alignment": 8
+      },
+      {
+        "index": 8,
+        "type": "PT_NOTE",
+        "type_code": 4,
+        "flags": 4,
+        "file_offset": 880,
+        "virtual_address": 880,
+        "physical_address": 880,
+        "file_size": 36,
+        "memory_size": 36,
+        "alignment": 4
+      },
+      {
+        "index": 9,
+        "type": "PT_NOTE",
+        "type_code": 4,
+        "flags": 4,
+        "file_offset": 8868,
+        "virtual_address": 8868,
+        "physical_address": 8868,
+        "file_size": 32,
+        "memory_size": 32,
+        "alignment": 4
+      },
+      {
+        "index": 10,
+        "type": "PT_GNU_PROPERTY",
+        "type_code": 1685382483,
+        "flags": 4,
+        "file_offset": 848,
+        "virtual_address": 848,
+        "physical_address": 848,
+        "file_size": 32,
+        "memory_size": 32,
+        "alignment": 8
+      },
+      {
+        "index": 11,
+        "type": "PT_GNU_EH_FRAME",
+        "type_code": 1685382480,
+        "flags": 4,
+        "file_offset": 8496,
+        "virtual_address": 8496,
+        "physical_address": 8496,
+        "file_size": 76,
+        "memory_size": 76,
+        "alignment": 4
+      },
+      {
+        "index": 12,
+        "type": "PT_GNU_STACK",
+        "type_code": 1685382481,
+        "flags": 6,
+        "file_offset": 0,
+        "virtual_address": 0,
+        "physical_address": 0,
+        "file_size": 0,
+        "memory_size": 0,
+        "alignment": 16
+      },
+      {
+        "index": 13,
+        "type": "PT_GNU_RELRO",
+        "type_code": 1685382482,
+        "flags": 4,
+        "file_offset": 11728,
+        "virtual_address": 15824,
+        "physical_address": 15824,
+        "file_size": 560,
+        "memory_size": 560,
+        "alignment": 1
+      }
+    ],
+    "loadable_segment_indices": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "entry_segment_index": 3,
+    "entry_file_offset": 4288,
+    "interpreter": "/lib64/ld-linux-x86-64.so.2",
+    "text_address": 4176,
+    "text_file_offset": 4176,
+    "text_size": 591
+  },
+  "configuration_checks": [
+    "33 required regular files and only their declared parent directories; no symlinks or extras",
+    "Linux x86_64; Go 1.27.4; GCC 14.2.0; GNU binutils 2.44 applicable version observations",
+    "canonical SHA-256 and positive tool sizes; GCC and objdump cross-command identities",
+    "historical capture action, output/source/Go selection, native compiler input/flags/output and execution argv",
+    "eight completed commands, exit zero, retained clean stderr; exact raw capture identities",
+    "five unavailable-not-executed lanes, original reasons, and six absent prerequisite observations"
+  ],
+  "experiment_checks": [
+    "E1: frozen v1 PE structure, exact immutable original and derived bytes, one-byte transformation, two pre-publication rejections",
+    "E2: eight frozen target requests/results, missing/ambiguous/boundary/byte/version and rebasing controls",
+    "E3/E6: historical native specimen and exact results 9/12/12; modeled preserved state, memory guard and pre-invocation signature rejection",
+    "E4: five frozen coherence policies, stale-code demonstration and no dispatch after invalidation",
+    "E5: six frozen transactional composition traces, rollback and conservative invalidation"
+  ],
+  "current_revision_applicability": {
+    "status": "changed",
+    "revision": "3da3d8e5e1ed0fa22f9fb6995a2915391f274047",
+    "changed_paths": [
+      "docs/research/binary-modification/capture.go",
+      "docs/research/binary-modification/verify.go"
+    ],
+    "scope": "Compares recorded source identities only. Toolchains, hosts, dependencies outside the listed scope and execution conditions are not compared. 'unchanged' and 'requalified' do not by themselves establish that the current implementation is qualified, and 'changed' does not invalidate the historical observation.",
+    "observation": "PATCH.0 historical producer",
+    "recorded_revision": "b6b73f563a9b8921a256526b09217b259a3f64ba"
+  },
+  "current_working_tree_applicability": {
+    "status": "changed",
+    "revision": "working-tree",
+    "changed_paths": [
+      "capture.go",
+      "verify.go"
+    ],
+    "scope": "Only the seven historical producer source identities; no execution or qualification claim."
+  },
+  "verifier_source_revision": "3da3d8e5e1ed0fa22f9fb6995a2915391f274047",
+  "verifier_source_identities": {
+    "../evidence_revisions.py": {
+      "size": 8263,
+      "sha256": "8ff0eb42e402e066e494a662a3c0c5a47f6ff358e5a9d9ae6cd035c1ca0b35f9"
+    },
+    "capture.go": {
+      "size": 15080,
+      "sha256": "15f321ca80a4944b7a6ee1bc4e4141282a72cee5288553e0aed227988f49ef63"
+    },
+    "experiments_test.go": {
+      "size": 10522,
+      "sha256": "d975cc7d3461eae75936128c9544c56347283abd432f75637bb080dccc41be4b"
+    },
+    "fixture.go": {
+      "size": 9321,
+      "sha256": "e2c92753ec64f6b7f23e15e942a618418106ac924270eb3de1dd865a15f48c0b"
+    },
+    "historical_applicability_test.go": {
+      "size": 3089,
+      "sha256": "e71e47f500fa5a8ac11e80ea10f4dbbf6598df593af3d78ef23a73c3a84812e0"
+    },
+    "historical_configuration.go": {
+      "size": 13617,
+      "sha256": "7741c3e4c142f077b2b494f0c590b21f683cdced00fc0a0e1dd0b9fe288dc5e4"
+    },
+    "historical_configuration_test.go": {
+      "size": 16995,
+      "sha256": "7fca9c9834dd5e4afc56312cc7785fbe295d6ffdb7438409762f9a771e180632"
+    },
+    "historical_errors.go": {
+      "size": 668,
+      "sha256": "7dcf4dadca880951a5a8890ec0b930056664155a1ba58e78afcb39c25789e62b"
+    },
+    "historical_history.py": {
+      "size": 7452,
+      "sha256": "dde406f231115949de174ce485bbd6401e8aeeab2189115c20cee4b9d6602a72"
+    },
+    "historical_json.go": {
+      "size": 1949,
+      "sha256": "24ec239604b1a6f0cbd52b73b196c932a36b321f0f9927cff8dfc80d6a3f75bf"
+    },
+    "historical_v1_fixture.go": {
+      "size": 9125,
+      "sha256": "eae4cf6b780f5833147da89c353a958dbdc52d58e9c741eb8c0853cd9913a15b"
+    },
+    "historical_v1_models.go": {
+      "size": 7802,
+      "sha256": "4ea5b8170ec09f8678eb30d742e7924a5886e837b43a91ac2a379703be08c2a7"
+    },
+    "historical_verification.go": {
+      "size": 16669,
+      "sha256": "a28d135a26b3ac3458bf25f32a7bde513f158c846ecc1c69f34a7307d39aa65a"
+    },
+    "historical_verification_test.go": {
+      "size": 18415,
+      "sha256": "5fe10b2bb36b9b6758d93d496ce46a579a31ea93bc5e578ff88ea0bfb2c7731e"
+    },
+    "models.go": {
+      "size": 8849,
+      "sha256": "300a2f5f7dd7cf7893686c6793684679e01d112310c7d8fe883c7f57e16cfa5f"
+    },
+    "native_artifact.go": {
+      "size": 16833,
+      "sha256": "ef85f3c94a978ac501cedcdfee56d126581539d1460d8c047790bc2e099617f5"
+    },
+    "native_artifact_test.go": {
+      "size": 10399,
+      "sha256": "23631b17d40bb028a4686a099d559c451d27fa963d49ffa33370ab4fdf308db4"
+    },
+    "verify.go": {
+      "size": 14913,
+      "sha256": "10e29674ba77c825efb3ed9cf0f0162dd2ae42a71e05a22d109898a62afd4ac6"
+    }
+  },
+  "replay_go_version": "go1.27.4",
+  "validation_invocation": [
+    "/workspace/scratch/2a961974d331/patch0a-work/fresh-patch0-replay",
+    "verify",
+    "-source",
+    "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout/docs/research/binary-modification",
+    "-out",
+    "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout/docs/research/binary-modification/evidence/linux-x86_64-v1",
+    "-history",
+    "/workspace/scratch/2a961974d331/patch0a-work/publication-checkout",
+    "-applicability",
+    "3da3d8e5e1ed0fa22f9fb6995a2915391f274047",
+    "-report",
+    "/workspace/scratch/2a961974d331/forge/docs/research/binary-modification/validation/patch0a-v1/publication-replay.json"
+  ],
+  "limitations": [
+    "Historical identity, bounded ELF inspection and recorded build/execution relationships are separate checks; none proves machine-code equivalence to C or cryptographic execution attestation.",
+    "No native recompilation, native specimen execution, GCC/objdump rerun, network access or automatic toolchain download occurs in replay.",
+    "Tool executable identities do not cover compiler subprocesses, shared libraries, operating system dependencies or a hermetic build.",
+    "RBX, flags and RSP are modeled guest fields, not physical register observations or Forge ABI qualification.",
+    "All five Forge/Windows/macOS integration and reference lanes remain unavailable; models and static inspection do not qualify production support.",
+    "Source applicability compares only the seven historical producer files; unchanged source does not establish current runtime qualification."
+  ]
+}
